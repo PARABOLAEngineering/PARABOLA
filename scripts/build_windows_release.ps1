@@ -1,0 +1,155 @@
+#!/usr/bin/env pwsh
+param(
+    [ValidateSet("full", "historical", "modern", "satellites")]
+    [string]$EpheProfile = "full",
+    [switch]$Msix,
+    [switch]$SkipRustBuild,
+    [string]$PackageName = "DeptOfTheUnseen.PARABOLA",
+    [string]$Publisher = "CN=Department of the Unseen",
+    [string]$PublisherDisplayName = "Department of the Unseen",
+    [string]$VersionQuad = "1.0.0.0",
+    [string]$CertPfxPath = "",
+    [string]$CertPassword = "",
+    [string]$DonateUrl = ""
+)
+
+$ErrorActionPreference = "Stop"
+
+$RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$env:PARABOLA_EPHE_PROFILE = $EpheProfile
+Set-Location $RootDir
+
+if (-not $SkipRustBuild) {
+    Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
+    cargo build --release -p parabola_cli --lib
+    cargo build --release -p parabola_cli --bin parabola
+}
+
+$DllCandidates = @(
+    (Join-Path $RootDir "target\release\parabola.dll"),
+    (Join-Path $RootDir "flutter_ui\windows\prebuilt\x64\parabola.dll")
+)
+$DllSource = $DllCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($null -eq $DllSource) {
+    throw "Expected parabola.dll not found. Run cargo build --release -p parabola_cli --lib or ./scripts/cross_build_windows_core.sh first."
+}
+
+$PrebuiltDir = Join-Path $RootDir "flutter_ui\windows\prebuilt\x64"
+New-Item -ItemType Directory -Path $PrebuiltDir -Force | Out-Null
+Copy-Item -Path $DllSource -Destination (Join-Path $PrebuiltDir "parabola.dll") -Force
+
+$DartDefines = @()
+if (-not [string]::IsNullOrWhiteSpace($DonateUrl)) {
+    $DartDefines += "--dart-define=PARABOLA_DONATE_URL=$DonateUrl"
+}
+
+Set-Location (Join-Path $RootDir "flutter_ui")
+flutter pub get
+flutter build windows --release @DartDefines
+
+$RunnerReleaseDir = Get-ChildItem -Path (Join-Path $RootDir "flutter_ui\build\windows") -Recurse -Directory -Filter "Release" |
+    Where-Object { Test-Path (Join-Path $_.FullName "parabola.exe") -or Test-Path (Join-Path $_.FullName "flutter_ui.exe") } |
+    Select-Object -First 1
+
+if ($null -eq $RunnerReleaseDir) {
+    throw "Could not locate Windows Release output directory under flutter_ui\build\windows."
+}
+
+Copy-Item -Path $DllSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola.dll") -Force
+Write-Host "==> Staged parabola.dll in $($RunnerReleaseDir.FullName)"
+
+$CliSource = @(
+    (Join-Path $RootDir "target\release\parabola.exe"),
+    (Join-Path $RootDir "dist\windows-x64-core\parabola-cli.exe")
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($null -ne $CliSource) {
+    Copy-Item -Path $CliSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola-cli.exe") -Force
+}
+
+$EpheBlobSource = Join-Path $RootDir "core_rust_rewrite\LaminarOne\ephe\ephe_blob.bin"
+if (-not (Test-Path $EpheBlobSource)) {
+    python (Join-Path $RootDir "core_rust_rewrite\LaminarOne\pack_ephe.py")
+}
+if (Test-Path $EpheBlobSource) {
+    # External ephe_blob.bin ensures MSVC-built parabola.dll also resolves full DE441 zero-copy mmap.
+    Copy-Item -Path $EpheBlobSource -Destination (Join-Path $RunnerReleaseDir.FullName "ephe_blob.bin") -Force
+    Write-Host "==> Copied ephe_blob.bin ($([math]::Round((Get-Item $EpheBlobSource).Length / 1MB, 2)) MiB)"
+}
+
+$DistDir = Join-Path $RootDir "dist"
+New-Item -ItemType Directory -Path $DistDir -Force | Out-Null
+
+$ZipOut = Join-Path $DistDir "PARABOLA-Windows-x64-Portable.zip"
+if (Test-Path $ZipOut) { Remove-Item $ZipOut -Force }
+Compress-Archive -Path (Join-Path $RunnerReleaseDir.FullName "*") -DestinationPath $ZipOut
+Write-Host "==> Portable ad-free ZIP ready: $ZipOut"
+
+if ($Msix) {
+    $ExeItem = Get-ChildItem -Path $RunnerReleaseDir.FullName -Filter "*.exe" |
+        Where-Object { $_.Name -ne "parabola-cli.exe" } |
+        Select-Object -First 1
+    if ($null -eq $ExeItem) {
+        throw "Could not determine main Flutter runner .exe inside $($RunnerReleaseDir.FullName)."
+    }
+
+    $MsixStage = Join-Path $DistDir "msix_stage"
+    if (Test-Path $MsixStage) { Remove-Item $MsixStage -Recurse -Force }
+    New-Item -ItemType Directory -Path $MsixStage -Force | Out-Null
+    Copy-Item -Path (Join-Path $RunnerReleaseDir.FullName "*") -Destination $MsixStage -Recurse -Force
+
+    $PackAssetsSrc = Join-Path $RootDir "flutter_ui\windows\packaging\Assets"
+    $PackAssetsDst = Join-Path $MsixStage "Assets"
+    if (Test-Path $PackAssetsSrc) {
+        Copy-Item -Path $PackAssetsSrc -Destination $MsixStage -Recurse -Force
+    } else {
+        New-Item -ItemType Directory -Path $PackAssetsDst -Force | Out-Null
+    }
+
+    $TemplatePath = Join-Path $RootDir "flutter_ui\windows\packaging\AppxManifest.xml.template"
+    $ManifestContent = Get-Content -Path $TemplatePath -Raw
+    $ManifestContent = $ManifestContent `
+        -replace "__PACKAGE_NAME__", $PackageName `
+        -replace "__PUBLISHER__", $Publisher `
+        -replace "__PUBLISHER_DISPLAY_NAME__", $PublisherDisplayName `
+        -replace "__VERSION_QUAD__", $VersionQuad `
+        -replace "__EXECUTABLE_NAME__", $ExeItem.Name
+    Set-Content -Path (Join-Path $MsixStage "AppxManifest.xml") -Value $ManifestContent -Encoding UTF8
+
+    $MakeAppx = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -match "\\x64\\" } |
+        Sort-Object FullName -Descending |
+        Select-Object -First 1
+    if ($null -eq $MakeAppx) {
+        throw "Windows 10/11 SDK makeappx.exe not found under Program Files (x86)\Windows Kits\10\bin."
+    }
+
+    $MsixOut = Join-Path $DistDir "PARABOLA-Windows-x64-Store.msix"
+    if (Test-Path $MsixOut) { Remove-Item $MsixOut -Force }
+    & $MakeAppx.FullName pack /d $MsixStage /p $MsixOut /o
+    if ($LASTEXITCODE -ne 0) {
+        throw "makeappx pack failed with exit code $LASTEXITCODE"
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($CertPfxPath) -and (Test-Path $CertPfxPath)) {
+        $SignTool = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match "\\x64\\" } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1
+        if ($null -eq $SignTool) {
+            throw "Windows SDK signtool.exe not found."
+        }
+        $SignArgs = @("sign", "/fd", "SHA256", "/f", $CertPfxPath)
+        if (-not [string]::IsNullOrWhiteSpace($CertPassword)) {
+            $SignArgs += @("/p", $CertPassword)
+        }
+        $SignArgs += $MsixOut
+        & $SignTool.FullName @SignArgs
+        if ($LASTEXITCODE -ne 0) {
+            throw "signtool failed with exit code $LASTEXITCODE"
+        }
+    }
+
+    Write-Host "==> Microsoft Store MSIX ready: $MsixOut"
+}
+
+Write-Host "==> Windows release complete. Optional portable associations: .\scripts\register_windows_associations.ps1"

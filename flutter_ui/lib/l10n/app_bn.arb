@@ -1,0 +1,246 @@
+{
+  "@@locale": "bn",
+  "appTitle": "PARABOLA",
+  "appBrandHeader": "PARABOLA কেসসমূহ",
+  "navDashboard": "ড্যাশবোর্ড",
+  "navCases": "কেসসমূহ",
+  "navCurrentSky": "তাৎক্ষণিক আকাশ",
+  "navKnowledgebase": "তথ্যভাণ্ডার",
+  "navObservatory": "মানমন্দির",
+  "navTools": "অনুসন্ধান ও সরঞ্জাম",
+  "navSettings": "সেটিংস",
+  "actionSave": "সংরক্ষণ করুন",
+  "actionCancel": "বাতিল করুন",
+  "actionClose": "বন্ধ করুন",
+  "actionDone": "সম্পন্ন",
+  "actionEdit": "সম্পাদনা করুন",
+  "actionDelete": "মুছে ফেলুন",
+  "actionRetry": "পুনরায় চেষ্টা করুন",
+  "actionShowAll": "সব দেখান",
+  "actionClear": "পরিষ্কার করুন",
+  "actionBack": "পেছনে",
+  "actionConfirm": "নিশ্চিত করুন",
+  "actionOpen": "খুলুন",
+  "actionPinToDashboard": "ড্যাশবোর্ডে পিন করুন",
+  "actionPinnedToDashboard": "ড্যাশবোর্ডে পিন করা হয়েছে",
+  "actionUnpinFromDashboard": "ড্যাশবোর্ড থেকে পিন সরান",
+  "actionOpenInObservatory": "মানমন্দিরে খুলুন",
+  "dashSearchTooltip": "সমস্ত সরঞ্জাম ও তথ্যভাণ্ডার অনুসন্ধান করুন",
+  "dashNotificationsTooltip": "সতর্কতা ও জাতক অনুস্মারক",
+  "dashLockVaultTooltip": "এনক্রিপ্টেড ভল্ট লক করুন",
+  "dashPinnedSectionTitle": "পিন করা মানমন্দির সরঞ্জাম",
+  "dashPinnedEmptyHint": "এখানে পিন করতে যেকোনো জ্যোতিষ, হেলেনিস্টিক বা গবেষণা সরঞ্জাম খুঁজুন।",
+  "dashEmptyCasesTitle": "ভল্টে এখনো কোনো কেস নেই",
+  "dashEmptyCasesSubtitle": "শুরু করতে একটি জন্মকুণ্ডলী, ঘটনা, সম্পর্ক বা অনুসন্ধানমূলক কেস তৈরি করুন।",
+  "dashNewCaseButton": "নতুন কেস",
+  "dashMassImportButton": "একত্রে কুণ্ডলী আমদানি",
+  "dashLiveSkyBannerTitle": "তাৎক্ষণিক আকাশ",
+  "dashOpenLiveSkyButton": "সরাসরি কুণ্ডলী খুলুন",
+  "dashRecentCasesTitle": "সাম্প্রতিক কেসসমূহ",
+  "dashToolsObservatoryTitle": "PARABOLA মানমন্দির",
+  "dashToolsObservatorySubtitle": "জ্যোতিষ, জৈমিনি, হেলেনিস্টিক, মধ্যযুগীয় ও কাল-গণনার সকল ইঞ্জিন",
+  "dashToolsChartDefaults": "ডিফল্ট কুণ্ডলী সেটিংস",
+  "dashToolsAppearance": "রূপ ও ব্যবহার-সহজতা",
+  "dashToolsWidgets": "হোম ও ডেস্কটপ উইজেট",
+  "dashToolsBackup": "ব্যাকআপ ও LAN সিঙ্ক",
+  "dashToolsProfile": "গবেষক প্রোফাইল",
+  "profileWelcomeTitle": "PARABOLA-য় স্বাগতম",
+  "profileSheetTitle": "গবেষক প্রোফাইল",
+  "profileWelcomeSubtitle": "আপনার গবেষক প্রোফাইল, ব্যক্তিগত জন্মকুণ্ডলী কেস এবং ডিফল্ট কুণ্ডলী বিন্যাস সেট আপ করুন।",
+  "profileManageSubtitle": "আপনার সংযুক্ত জন্মকুণ্ডলী কেস, প্রধান পরম্পরা, ভাষা এবং ডিফল্ট কুণ্ডলী বিন্যাস পরিচালনা করুন।",
+  "profileNameLabel": "আপনার নাম / গবেষক পরিচিতি *",
+  "profileHandleLabel": "হ্যান্ডেল (ঐচ্ছিক)",
+  "profilePronounsLabel": "সর্বনাম",
+  "profileTraditionSection": "প্রধান চর্চা / গবেষণার পরম্পরা",
+  "profileBioLabel": "গবেষণা নোট / পরিচিতি (ঐচ্ছিক)",
+  "profileLanguageSection": "ভাষার পছন্দসমূহ",
+  "profilePrimaryLanguageLabel": "ডিফল্ট ভাষা",
+  "profileSecondaryLanguageLabel": "দ্রুত-পরিবর্তন দ্বিতীয় ভাষা (ঐচ্ছিক)",
+  "profileSecondaryNone": "কোনোটিই নয় (একক ভাষা)",
+  "profileQuickToggleHint": "দুটি ভাষা নির্ধারিত থাকলে তাৎক্ষণিক পরিবর্তনের জন্য উপরের বারে একটি সংক্ষিপ্ত সুইচ প্রদর্শিত হয়।",
+  "profileDualToggleTooltip": "ইন্টারফেস ও তথ্যভাণ্ডারের ভাষা পরিবর্তন করুন ({lang})",
+  "@profileDualToggleTooltip": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNatalCaseSection": "ব্যক্তিগত জন্মকুণ্ডলী কেস",
+  "profileCaseCreateNew": "আমার জন্মকুণ্ডলী কেস তৈরি করুন",
+  "profileCaseLinkExisting": "বিদ্যমান কেস সংযুক্ত করুন",
+  "profileCaseProfileOnly": "শুধুমাত্র প্রোফাইল (কুণ্ডলী পরে যোগ করুন)",
+  "caseNewTitle": "নতুন কেস",
+  "caseEditTitle": "কেস সম্পাদনা",
+  "chartEditScreenTitle": "কুণ্ডলী সম্পাদনা",
+  "chartAddToCaseTitle": "{caseTitle}-এ কুণ্ডলী যোগ করুন",
+  "@chartAddToCaseTitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartEditDataHeading": "কুণ্ডলীর তথ্য সম্পাদনা",
+  "chartSaveChangesButton": "কুণ্ডলীর পরিবর্তন সংরক্ষণ করুন",
+  "chartEnterBirthDataHeading": "জন্মতথ্য লিখুন",
+  "chartEnterEventDataHeading": "ঘটনার তথ্য লিখুন",
+  "chartEditTooltip": "কুণ্ডলীর তথ্য সম্পাদনা করুন",
+  "chartLabelField": "নাম / কুণ্ডলীর শিরোনাম *",
+  "chartDateTimeField": "তারিখ ও সময়",
+  "chartLocationField": "স্থান (শহর, অঞ্চল)",
+  "chartHouseSystemLabel": "ভাব পদ্ধতি",
+  "chartZodiacModeLabel": "রাশিচক্র পদ্ধতি",
+  "chartTropicalLabel": "সায়ন (Tropical)",
+  "chartSiderealLabel": "নিরয়ণ (Sidereal)",
+  "caseWorkspaceChartsTab": "কুণ্ডলী",
+  "caseWorkspaceNotesTab": "নোট",
+  "caseWorkspaceMetaTab": "কেস তথ্য",
+  "caseAddChartButton": "কুণ্ডলী যোগ করুন",
+  "caseEditMetadataButton": "কেস মেটাডাটা সম্পাদনা",
+  "chartStatusWinding": "চলমান কাল",
+  "chartStatusWound": "সমায়োজিত কাল",
+  "chartStatusNatal": "জন্মকালীন",
+  "chartRevertToStart": "প্রারম্ভিক সময়ে ফিরুন",
+  "chartRevertCompact": "ফিরুন",
+  "chartRevertTooltip": "প্রারম্ভিক সময়ে ({utc}) ফিরে যান",
+  "@chartRevertTooltip": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNowButton": "এখন",
+  "chartAddOuterRingButton": "+ বাহ্যিক বলয়",
+  "chartSaveTabButton": "+ ট্যাব সংরক্ষণ",
+  "chartNewTabButton": "+ নতুন ট্যাব",
+  "chartZoomInTooltip": "জুম ইন",
+  "chartZoomOutTooltip": "জুম আউট",
+  "chartShrinkTooltip": "কুণ্ডলী ফ্রেম ছোট করুন",
+  "chartExpandTooltip": "কুণ্ডলী ফ্রেম বড় করুন",
+  "chartSettingsTitle": "কুণ্ডলী সেটিংস",
+  "chartOverlaysHeading": "গবেষণা আচ্ছাদন (বৃত্ত ও বর্গাকার ছক)",
+  "chartOverlaysTraditionalHint": "ঐতিহ্যবাহী আচ্ছাদনের জন্য হেলেনিস্টিক বা মধ্যযুগীয় পরম্পরা লেন্স সক্রিয় থাকা আবশ্যক।",
+  "inspectorMasterCrownBadge": "জন্মকুণ্ডলীর অধিপতি",
+  "inspectorMasterWhatIsButton": "জন্মকুণ্ডলীর অধিপতি কী?",
+  "inspectorMasterBreakdownButton": "সম্পূর্ণ বিশ্লেষণ",
+  "inspectorMasterCrownTooltip": "জন্মকুণ্ডলীর অধিপতি: {verdict}",
+  "@inspectorMasterCrownTooltip": {
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorBodyFactsTitle": "জ্যোতির্বিজ্ঞান ও মহাজাগতিক বলবিদ্যা",
+  "inspectorAspectsHeading": "দৃষ্টি (Aspects)",
+  "inspectorDignityHeading": "মৌলিক বল ও মর্যাদা (Essential Dignity)",
+  "inspectorObservatoryJumps": "মানমন্দির সরঞ্জাম",
+  "kbScreenTitle": "তথ্যভাণ্ডার ও পরম্পরাসমূহ",
+  "kbTabScienceTraditions": "বিজ্ঞান ও পরম্পরা",
+  "kbTabClassicalLibrary": "ধ্রুপদী গ্রন্থাগার",
+  "kbSearchHint": "বয়স ২৯, প্রোফেকশন, ফিরদারিয়া, শনির প্রত্যাবর্তন, সিজিগি খুঁজুন...",
+  "kbAllLensesActive": "পরম্পরা লেন্স: সব সক্রিয়",
+  "kbSomeLensesActive": "পরম্পরা লেন্স: {count}টি সক্রিয়",
+  "@kbSomeLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbLensesButton": "লেন্স",
+  "kbContributeButton": "অবদান রাখুন",
+  "kbTraditionLensesTitle": "পরম্পরা লেন্স",
+  "kbTraditionLensesSubtitle": "তথ্যভাণ্ডারের নিবন্ধ, টুলটিপ ও পরিভাষা নোটে কোন জ্যোতিষীয় ও জ্যোতির্বৈজ্ঞানিক পরম্পরা প্রদর্শিত হবে তা নির্ধারণ করুন। সব একসাথে দেখতে সকল লেন্স চালু করুন।",
+  "kbActivateAllLensesTitle": "সকল পরম্পরা লেন্স সক্রিয় করুন",
+  "kbActivateAllLensesSubtitle": "জ্যোতির্বিজ্ঞান, প্রাচীন, প্রাচ্য ও আধুনিক পদ্ধতির সমস্ত তথ্য ও পরিভাষা প্রদর্শন করে",
+  "kbIndividualLensesHeader": "পৃথক পরম্পরা লেন্স",
+  "kbSectionAstronomy": "জ্যোতির্বৈজ্ঞানিক বলবিদ্যা",
+  "kbSectionSymbolicImage": "প্রতীকী চিত্র ও ক্রান্তিবৃত্ত বিস্তার",
+  "kbSectionAstrologyContext": "স্থানাঙ্ক ও ঐতিহাসিক প্রেক্ষাপট",
+  "kbSectionSabianSynthesis": "জ্যোতিষীয় সমন্বয় ও মেরুতা",
+  "kbSectionObsNotes": "পর্যবেক্ষণ ও সফটওয়্যার নোট",
+  "kbSectionFactoids": "পরম্পরা তথ্যকণিকা ও পরিভাষা ({visible}/{total})",
+  "@kbSectionFactoids": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kbAddFactoidButton": "তথ্যকণিকা যোগ করুন",
+  "kbFactsTelemetryHeading": "NASA / IAU টেলিমেট্রি ও ভৌত পরিমাপ",
+  "kbFactsSignHeading": "রাশি মর্যাদা, ত্রিকোণ-ত্রয়ী ও খণ্ড",
+  "kbFactsHouseHeading": "ভাব / হাউস দিবা-জ্যামিতি, জয় (হর্ষ-স্থান) ও কারক",
+  "kbFactsNakshatraHeading": "নক্ষত্র বিস্তার, যোগতারা, বিংশোত্তরী অধিপতি ও পদ",
+  "kbFactsDecanHeading": "ক্যালডীয় মুখ (Face) ও দ্রেক্কাণ (D-3) স্থানাঙ্ক",
+  "kbFactsYearHeading": "প্রোফেকশন, ফিরদারিয়া ও কক্ষীয় টেলিমেট্রি",
+  "kbFactsSabianHeading": "সেবিয়ান অংশ স্থানাঙ্ক ও কাঠামো",
+  "obsTitle": "PARABOLA মানমন্দির",
+  "obsExposureStandard": "সাধারণ",
+  "obsExposureAdvanced": "উন্নত",
+  "obsExposureResearch": "গবেষণা",
+  "obsFilterAll": "সব",
+  "obsFilterSidereal": "নিরয়ণ",
+  "obsFilterTropical": "সায়ন",
+  "obsRunQueryButton": "অনুসন্ধান চালান",
+  "obsSaveQueryButton": "সংরক্ষণ ({count})",
+  "@obsSaveQueryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "obsExportCsvButton": "CSV রপ্তানি",
+  "obsDocsButton": "নথিপত্র",
+  "searchModalHint": "জ্যোতিষ, হেলেনিস্টিক, দশা, নাড়্যাংশ, তথ্যভাণ্ডার নিবন্ধ খুঁজুন...",
+  "searchNoHitsTitle": "অনুরূপ কোনো সরঞ্জাম বা নিবন্ধ পাওয়া যায়নি",
+  "searchNoHitsSubtitle": "নবাংশ, ষড়্বল, আলমুতেন, মুহূর্ত, প্রোফেকশন বা নাড়্যাংশ লিখে খুঁজুন।",
+  "vargaAccordionTitle": "বৈদিক বর্গ কুণ্ডলী (D1–D150)",
+  "vargaAccordionSubtitle": "সকল ২২টি বর্গীয় হার্মোনিক্স দেখুন, সরাসরি পূর্বরূপ ও পরম্পরা বিধি খুলুন, নির্ধারণ বা সংরক্ষণ করুন।",
+  "vargaSearchHint": "D1–D150, রাশি, নবাংশ, নাড়্যাংশ খুঁজুন...",
+  "vargaFilterAll": "সব",
+  "vargaFilterShodasha": "ষোড়শবর্গ",
+  "vargaFilterHigher": "উপ-বর্গ ও গবেষণা",
+  "vargaSettleAction": "{code} নির্ধারণ করুন",
+  "@vargaSettleAction": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "vargaSaveChartAction": "কুণ্ডলী সংরক্ষণ করুন",
+  "chartContextVaultBtn": "ভল্ট কুণ্ডলী",
+  "chartContextLiveSkyBtn": "সরাসরি আকাশ",
+  "chartContextCustomBtn": "তারিখ / শহর",
+  "chartContextOpenMainBtn": "মূল কুণ্ডলীতে খুলুন",
+  "vargaOpenMainChartBtn": "মূল চিত্রায়িত কুণ্ডলী হিসেবে খুলুন",
+  "vargaSensitivityHeading": "জন্ম-সময় সংবেদনশীলতা (±Δt সময় সংশোধন)",
+  "asteroidsOverlayHeading": "NASA ৩০০-গ্রহাণু আচ্ছাদন",
+  "asteroidsShowOnChart": "কুণ্ডলীতে গ্রহাণু দেখান",
+  "casePickerHeading": "কেস কর্মক্ষেত্র নির্বাচন করুন",
+  "casePickerCreateNew": "নতুন কেস তৈরি করুন",
+  "casePickerSubtitle": "ভল্ট থেকে বিদ্যমান কোনো অনুসন্ধানমূলক কেস বেছে নিন অথবা নতুন একটি শুরু করুন।",
+  "casePickerEmptyHint": "ভল্টে এখনো কোনো সংরক্ষিত কেস নেই। আপনার প্রথম কুণ্ডলী বা অনুসন্ধান যোগ করতে \"নতুন কেস তৈরি করুন\"-এ ট্যাপ করুন।",
+  "vargaDivisionHeading": "বৈদিক বর্গ বিভাজন (D1–D150)",
+  "vargaAll22AccordionBtn": "সকল ২২টি বর্গের তালিকা…",
+  "vargaAll22CardTitle": "সকল ২২টি বৈদিক বর্গ কুণ্ডলী (D1–D150)",
+  "vargaConventionsTitle": "বর্গ রীতি-বিধি (৭টি ধ্রুপদী পরম্পরা)",
+  "vargaConventionsSubtitle": "D2, D3, D24, D30, D60, D108 ও D150-এর বিধি নির্ধারণ করুন",
+  "vargaUnequalD150Label": "অসম ষোড়শবর্গ D-150 সীমা ব্যবহার করুন",
+  "asteroidsEphemSubtitle": "NAIF DE440 + AST300 চেবিশেভ পঞ্জিকা",
+  "chartMenuAsteroidsShow": "NASA গ্রহাণু দেখান (৩০০)",
+  "chartMenuAsteroidsHide": "কুণ্ডলীতে NASA গ্রহাণু লুকান",
+  "obsOpenFullDashaBtn": "পূর্ণ দশা অনুক্রম খুলুন",
+  "obsOpenFullZrBtn": "পূর্ণ রাশি মোচন (জোডিয়াকাল রিলিজিং) খুলুন",
+  "zrSaveToCaseLabel": "কেসে সংরক্ষণ",
+  "zrCurrentButtonLabel": "বর্তমান",
+  "navBackToDashboard": "ড্যাশবোর্ড"
+}

@@ -1,0 +1,20 @@
+An explanatory table would appear as follows:
+year: 360 days
+month: 30 days
+Four Levels of Time Periods
+First & Second Levels
+Years/Months                    Third Level 	Fourth Level
+Sun 	19 	                    47.5 days 	    3 days 23 hours
+Moon 	25 	                    62.5 days 	    5 days 5 hours
+Mercury 	20 	                50 days 	    4 days 4 hours
+Venus 	8 	                    20 days 	    1 day 16 hours
+Mars 	15 	                    37.5 days 	    3 days 3 hours
+Jupiter 	12 	                30 days 	    2 days 12hours
+Saturn (Aquarius) 	30 	        75 days 	    6 days 6 hours
+Saturn (Capricorn) 	27 	        67.5 days 	    5 days 15 hours
+
+each level is 1/12 of the previous level.
+each subperiod begins with the sign of the previous period, 
+and proceeds in zodiacal order. however, if the subperiod progresses
+back to the same sign, the next subperiod shifts to the opposite sign.
+this is known as a Loosing Of The Bond.

@@ -1,0 +1,14 @@
+PARABOLA is a free, libre, open-source astrological computation and research suite engineered in Rust (Laminar One) and Flutter, licensed under AGPL-3.0-or-later.
+
+Highlights:
+• Offline JPL DE441 + Swiss Ephemeris Core — ±13,000-year planetary, lunar, node, asteroid, and fixed-star precision computed natively offline with zero telemetry and zero cloud lookups.
+• Full Case Vault — Organize natal, event, mundane, and horary charts alongside Markdown field notes, saved Zodiacal Releasing timelines, and evidence media attachments.
+• Context-Aware Timeline Scrubber — Scrub transits, progressions, and biwheel overlays across smart contextual horizons with transit activity spikes, plus opt-in long-span orbital cycle views.
+• Interactive Chart Winding & Classic Timing — Drag any planet directly around the zodiac wheel to locate exact stations and alignments, explore Seven-Lot Zodiacal Releasing (L1–L8), Lunations, and Void-of-Course windows.
+• 3D Astrocartography Globe & Parans — Interactive orthographic 3D globe, 2D world map, horizon parans, and city orb ranking.
+• Night Sky Planetarium & Heliocentric Orrery — Local sky dome with real horizons and orbital mechanics views.
+• Knowledgebase & Classical Library — NASA public-domain astronomical imagery and articles, Tradition Lenses (Astronomy, Hellenistic, Vedic, Modern, Uranian), user-contributed articles/notes, and 11 offline pre-1929 public-domain Western & Jyotish/Sidereal EPUBs opened in your preferred system reader.
+• Custom Wallpapers & Frosted Glass UI — Personalize chart backdrops with curated space vistas or custom images and translucent glass wheels, plus WCAG AAA themes and screen-reader chart narration.
+• Cloud-Free Portability — Share charts via compressed themed QR codes (parabola://), portable .parabola bundles, and BLAKE3-verified .parabola-backup Vault archives with Android SAF folder sync.
+
+The F-Droid edition is built via --fdroid with zero proprietary Google Mobile Ads, Google Play Services, or telemetry libraries.

@@ -1,0 +1,1243 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../accessibility/astro_semantics.dart';
+import '../ffi_bridge.dart';
+import '../l10n/parabola_l10n.dart';
+import '../theme.dart';
+import '../widgets/ios_chrome.dart';
+import 'chart_wheel_painter.dart';
+import 'dashboard_screen.dart';
+
+const List<Color> _kCuratedSwatches = [
+  Color(0xFF0B0C0F),
+  Color(0xFF1C1C1E),
+  Color(0xFF2C2C2E),
+  Color(0xFFF2F2F7),
+  Color(0xFFFFFFFF),
+  Color(0xFFE5E5EA),
+  Color(0xFF0A84FF),
+  Color(0xFF007AFF),
+  Color(0xFF64D2FF),
+  Color(0xFF56B4E9),
+  Color(0xFFF0E442),
+  Color(0xFFFFD60A),
+  Color(0xFFE69F00),
+  Color(0xFFD55E00),
+  Color(0xFFFF453A),
+  Color(0xFF30D158),
+  Color(0xFFCC79A7),
+  Color(0xFFBF5AF2),
+  Color(0xFFF5F5F7),
+  Color(0xFF1D1D1F),
+  Color(0xFFA1A1AA),
+  Color(0xFF5C5C62),
+];
+
+final List<Map<String, dynamic>> _kPreviewPlanets = [
+  {
+    'name': 'Sun',
+    'glyph': '☉',
+    'lon': 280.5,
+    'signName': 'Capricorn',
+    'house': 10,
+  },
+  {
+    'name': 'Moon',
+    'glyph': '☽',
+    'lon': 40.5,
+    'signName': 'Taurus',
+    'house': 2,
+  },
+  {
+    'name': 'Saturn',
+    'glyph': '♄',
+    'lon': 100.5,
+    'signName': 'Cancer',
+    'house': 4,
+  },
+  {
+    'name': 'Jupiter',
+    'glyph': '♃',
+    'lon': 160.5,
+    'signName': 'Virgo',
+    'house': 6,
+  },
+];
+
+final List<double> _kPreviewCusps =
+    List<double>.generate(13, (i) => i == 0 ? 0.0 : ((i - 1) * 30.0 + 15.0));
+
+final List<Map<String, dynamic>> _kPreviewAspects = [
+  {'bodyA': 'Sun', 'bodyB': 'Moon', 'aspectName': 'Trine', 'orbDeg': 0.5},
+  {'bodyA': 'Sun', 'bodyB': 'Saturn', 'aspectName': 'Opposition', 'orbDeg': 0.8},
+  {'bodyA': 'Moon', 'bodyB': 'Saturn', 'aspectName': 'Sextile', 'orbDeg': 1.1},
+  {'bodyA': 'Saturn', 'bodyB': 'Jupiter', 'aspectName': 'Sextile', 'orbDeg': 1.4},
+  {'bodyA': 'Moon', 'bodyB': 'Jupiter', 'aspectName': 'Trine', 'orbDeg': 0.9},
+];
+
+class AppearanceAndAccessibilityScreen extends StatefulWidget {
+  final int initialTab;
+
+  const AppearanceAndAccessibilityScreen({
+    super.key,
+    this.initialTab = 0,
+  });
+
+  @override
+  State<AppearanceAndAccessibilityScreen> createState() =>
+      _AppearanceAndAccessibilityScreenState();
+}
+
+class _AppearanceAndAccessibilityScreenState
+    extends State<AppearanceAndAccessibilityScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabCtrl;
+
+  // Custom theme draft editor state
+  late ParabolaThemePalette _draft;
+  final TextEditingController _draftNameCtrl = TextEditingController();
+  final TextEditingController _draftIdCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _tabCtrl = TabController(
+      length: 4,
+      vsync: this,
+      initialIndex: widget.initialTab.clamp(0, 3),
+    );
+    _resetDraftFrom(AppThemeController.instance.activeTheme);
+  }
+
+  void _resetDraftFrom(ParabolaThemePalette base) {
+    final ts = DateTime.now().millisecondsSinceEpoch % 10000;
+    _draft = base.copyWith(
+      id: base.isBuiltin ? 'custom_${base.id}_$ts' : base.id,
+      name: base.isBuiltin ? '${base.name} Custom' : base.name,
+      subtitle: 'Custom theme derived from ${base.name}',
+      isBuiltin: false,
+    );
+    _draftNameCtrl.text = _draft.name;
+    _draftIdCtrl.text = _draft.id;
+  }
+
+  Widget _sectionHeader(String label, {Color? color}) => Text(
+        label,
+        style: TextStyle(
+          color: color ?? AppTheme.secondary,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.2,
+        ),
+      );
+
+  Widget _styledSwitch({
+    Key? key,
+    required String title,
+    String? subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) =>
+      SwitchListTile(
+        key: key,
+        title: Text(
+          title,
+          style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600),
+        ),
+        subtitle: subtitle == null
+            ? null
+            : Text(
+                subtitle,
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              ),
+        value: value,
+        onChanged: onChanged,
+      );
+
+  @override
+  void dispose() {
+    _tabCtrl.dispose();
+    _draftNameCtrl.dispose();
+    _draftIdCtrl.dispose();
+    super.dispose();
+  }
+
+  ThemeContrastSummary _auditDraft() {
+    if (ParabolaBridge.isAvailable) {
+      try {
+        final raw = ParabolaBridge().auditThemeContrast(_draft.toWire());
+        if (raw != null) return ThemeContrastSummary.fromWire(raw);
+      } catch (_) {}
+    }
+    return ThemeContrastSummary.computeLocal(_draft);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) {
+        final ctrl = AppThemeController.instance;
+        final active = ctrl.activeTheme;
+        final a11y = ctrl.accessibility;
+        final themes = ctrl.themes;
+        final contrast = ctrl.contrast;
+
+        return Scaffold(
+          key: const Key('appearance_settings_screen'),
+          appBar: AppBar(
+            title: const Text('APPEARANCE & ACCESSIBILITY'),
+            actions: const [
+              LanguageQuickToggleButton(),
+            ],
+            bottom: TabBar(
+              controller: _tabCtrl,
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
+              tabs: const [
+                Tab(text: 'Themes'),
+                Tab(text: 'Custom Theme'),
+                Tab(text: 'Screen Reader'),
+                Tab(key: Key('settings_tab_advanced'), text: 'Advanced'),
+              ],
+            ),
+          ),
+          body: TabBarView(
+            controller: _tabCtrl,
+            children: [
+              _buildThemesTab(context, ctrl, active, themes, contrast),
+              _buildCustomThemeTab(context, ctrl),
+              _buildScreenReaderTab(context, ctrl, a11y),
+              _buildAdvancedTab(context, ctrl),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildWallpaperAndLensesSection(
+    BuildContext context,
+    AppThemeController ctrl,
+  ) {
+    final appearance = ctrl.chartAppearance;
+    final lenses = ctrl.knowledgeLenses;
+    final activePreset = kChartWallpaperPresets.firstWhere(
+      (p) => p.id == appearance.wallpaperPresetId,
+      orElse: () => kChartWallpaperPresets.first,
+    );
+
+    return Column(
+      key: const Key('appearance_wallpaper_section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        IosGroupedCard(
+          header: 'CHART WALLPAPER & FROSTED GLASS',
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: SizedBox(
+                      height: 112,
+                      child: ChartWallpaperBackdrop(
+                        appearance: appearance,
+                        child: Center(
+                          child: FrostedWheelFrame(
+                            enabled: appearance.wheelFrostedGlass ||
+                                AppTheme.isGlassTheme,
+                            blurSigma: appearance.wheelBlurSigma,
+                            wheelSize: 80,
+                            borderColor: AppTheme.border,
+                            child: Container(
+                              width: 80,
+                              height: 80,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppTheme.surface.withValues(
+                                  alpha: appearance.wheelFrostedGlass
+                                      ? appearance.wheelGlassOpacity
+                                      : (AppTheme.isLiquidGlass
+                                          ? 0.78
+                                          : (AppTheme.isHeavyFrosted
+                                              ? 0.82
+                                              : 0.92)),
+                                ),
+                                border: Border.all(
+                                  color: AppTheme.secondary,
+                                  width: 1.4,
+                                ),
+                              ),
+                              alignment: Alignment.center,
+                              child: Icon(
+                                Icons.auto_awesome_rounded,
+                                color: AppTheme.secondary,
+                                size: 28,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final preset in kChartWallpaperPresets)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ChoiceChip(
+                              label: Text(preset.title,
+                                  style: const TextStyle(fontSize: 11.5)),
+                              selected: appearance.wallpaperKind == 'preset'
+                                  ? appearance.wallpaperPresetId == preset.id
+                                  : preset.id == 'none' &&
+                                      !appearance.hasWallpaper,
+                              onSelected: (_) {
+                                ctrl.updateChartAppearance(
+                                  appearance.copyWith(
+                                    wallpaperKind:
+                                        preset.id == 'none' ? 'none' : 'preset',
+                                    wallpaperPresetId: preset.id,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SwitchListTile.adaptive(
+              key: const Key('appearance_frosted_wheel_switch'),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              title: Text(
+                'Frosted Glass Chart Wheel',
+                style: TextStyle(
+                    color: AppTheme.text,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                'Translucent iOS BackdropFilter blur behind the chart wheel.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              ),
+              value: appearance.wheelFrostedGlass,
+              onChanged: (v) => ctrl.updateChartAppearance(
+                appearance.copyWith(wheelFrostedGlass: v),
+              ),
+            ),
+            IosGroupedRow(
+              icon: Icons.wallpaper_rounded,
+              iconBgColor: AppTheme.primary,
+              title: 'Wallpaper, Photo & Blur Controls',
+              subtitle: appearance.wallpaperKind == 'custom_file'
+                  ? 'Custom image • Dim ${(appearance.wallpaperDim * 100).round()}%'
+                  : '${activePreset.title} • Blur ${appearance.wheelBlurSigma.round()}',
+              onTap: () => showChartWallpaperSheet(context),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        IosGroupedCard(
+          header: 'KNOWLEDGEBASE TRADITION LENSES',
+          children: [
+            IosGroupedRow(
+              icon: Icons.filter_alt_outlined,
+              iconBgColor: const Color(0xFF5E5CE6),
+              title: 'Active Tradition Lenses',
+              subtitle: lenses.showAllLenses
+                  ? 'Showing all traditions & terms'
+                  : '${lenses.enabledLenses.length} lenses active (${lenses.enabledLenses.join(', ')})',
+              onTap: () => showTraditionLensesSheet(context),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildThemesTab(
+    BuildContext context,
+    AppThemeController ctrl,
+    ParabolaThemePalette active,
+    List<ParabolaThemePalette> themes,
+    ThemeContrastSummary contrast,
+  ) {
+    return ListView(
+      key: const Key('appearance_themes_list'),
+      padding: const EdgeInsets.all(16),
+      children: [
+        // Live mini wheel & WCAG contrast badge
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 92,
+                  height: 92,
+                  child: CustomPaint(
+                    painter: ChartWheelPainter(
+                      _kPreviewPlanets,
+                      _kPreviewCusps,
+                      aspects: _kPreviewAspects,
+                      paletteId: active.id,
+                      dashAspects: AppTheme.useAspectDashPatterns,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        active.name,
+                        style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        active.subtitle,
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          _BadgeChip(
+                            label: contrast.wcagAaaNormal
+                                ? 'WCAG AAA (${contrast.textOnSurface}:1)'
+                                : contrast.wcagAaNormal
+                                    ? 'WCAG AA (${contrast.textOnSurface}:1)'
+                                    : 'Low Contrast (${contrast.textOnSurface}:1)',
+                            color: contrast.wcagAaNormal
+                                ? AppTheme.success
+                                : AppTheme.warning,
+                          ),
+                          if (active.isColorblindSafe)
+                            _BadgeChip(
+                              label: 'Colorblind Safe',
+                              color: AppTheme.secondary,
+                            ),
+                          if (AppTheme.useAspectDashPatterns)
+                            _BadgeChip(
+                              label: 'Aspect Dash Geometry',
+                              color: AppTheme.primary,
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _styledSwitch(
+          key: const Key('appearance_dash_aspects_switch'),
+          title: 'Geometric Aspect Line Patterns',
+          subtitle:
+              'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.',
+          value: ctrl.accessibility.alwaysShowAspectPatterns ||
+              active.useAspectDashPatterns,
+          onChanged: (v) {
+            ctrl.updateAccessibility(
+              ctrl.accessibility.copyWith(alwaysShowAspectPatterns: v),
+            );
+            announceForAccessibility(
+              context,
+              v
+                  ? 'Geometric aspect dash patterns enabled'
+                  : 'Geometric aspect dash patterns set to theme default',
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+        Semantics(
+          header: true,
+          child: _sectionHeader('SELECT THEME'),
+        ),
+        const SizedBox(height: 8),
+        ...themes.map((t) {
+          final selected = t.id == active.id;
+          return Semantics(
+            button: true,
+            selected: selected,
+            label:
+                '${t.name} theme. ${t.subtitle}. ${selected ? "Currently active." : "Double tap to activate."}',
+            child: Card(
+              key: Key('theme_card_${t.id}'),
+              margin: const EdgeInsets.only(bottom: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(t.cornerRadius),
+                side: BorderSide(
+                  color: selected ? AppTheme.primary : AppTheme.border,
+                  width: selected ? 2.0 : 0.9,
+                ),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(t.cornerRadius),
+                onTap: () {
+                  ctrl.setActiveTheme(t.id);
+                  announceForAccessibility(
+                    context,
+                    'Activated ${t.name} theme.',
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      // Swatch preview pill
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: t.background,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: t.border),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _swatchDot(t.primary, 11),
+                                const SizedBox(width: 4),
+                                _swatchDot(t.secondary, 11),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _swatchDot(t.fireElement, 8),
+                                const SizedBox(width: 3),
+                                _swatchDot(t.earthElement, 8),
+                                const SizedBox(width: 3),
+                                _swatchDot(t.airElement, 8),
+                                const SizedBox(width: 3),
+                                _swatchDot(t.waterElement, 8),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  t.name,
+                                  style: TextStyle(
+                                    color: AppTheme.text,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                if (t.id == kDefaultThemeId)
+                                  _BadgeChip(
+                                    label: 'DEFAULT',
+                                    color: AppTheme.primary,
+                                  ),
+                                if (t.surfaceStyle == 'liquid_glass')
+                                  _BadgeChip(
+                                    label: 'LIQUID GLASS',
+                                    color: t.primary,
+                                  ),
+                                if (t.surfaceStyle == 'heavy_frosted')
+                                  _BadgeChip(
+                                    label: 'FROSTED GLASS',
+                                    color: t.secondary,
+                                  ),
+                                if (t.surfaceStyle == 'hacker_terminal')
+                                  _BadgeChip(
+                                    label: 'TERMINAL',
+                                    color: t.primary,
+                                  ),
+                                if (t.isColorblindSafe)
+                                  _BadgeChip(
+                                    label: 'COLORBLIND',
+                                    color: AppTheme.secondary,
+                                  ),
+                                if (!t.isBuiltin)
+                                  _BadgeChip(
+                                    label: 'CUSTOM',
+                                    color: AppTheme.gold,
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              t.subtitle,
+                              style: TextStyle(
+                                color: AppTheme.textMuted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!t.isBuiltin)
+                        IconButton(
+                          tooltip: 'Delete custom theme ${t.name}',
+                          icon: Icon(Icons.delete_outline_rounded,
+                              color: AppTheme.error),
+                          onPressed: () async {
+                            final confirmed = await confirmDestructiveAction(
+                              context,
+                              title: 'Delete Custom Theme?',
+                              message:
+                                  'Delete custom theme "${t.name}" from your Vault?',
+                              confirmLabel: 'Delete Theme',
+                              isPermanent: true,
+                            );
+                            if (confirmed) {
+                              ctrl.deleteCustomTheme(t.id);
+                            }
+                          },
+                        ),
+                      Icon(
+                        selected
+                            ? Icons.check_circle_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        color: selected ? AppTheme.primary : AppTheme.textMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          key: const Key('customize_active_theme_btn'),
+          onPressed: () {
+            setState(() => _resetDraftFrom(active));
+            _tabCtrl.animateTo(1);
+          },
+          icon: const Icon(Icons.palette_outlined, size: 18),
+          label: const Text('Duplicate Active Theme Into Custom Studio'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('open_backup_sync_btn'),
+          onPressed: () => Navigator.pushNamed(context, '/backup'),
+          icon: const Icon(Icons.backup_rounded, size: 18),
+          label: const Text('Backup & Cloud Sync (Manual File / iCloud / Drive)'),
+        ),
+        const SizedBox(height: 16),
+        _buildWallpaperAndLensesSection(context, ctrl),
+      ],
+    );
+  }
+
+  Widget _buildCustomThemeTab(BuildContext context, AppThemeController ctrl) {
+    final audit = _auditDraft();
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionHeader('LIVE WCAG 2.1 CONTRAST AUDIT'),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    _BadgeChip(
+                      label: 'Text/Bg ${audit.textOnBackground}:1',
+                      color: audit.textOnBackground >= 4.5
+                          ? AppTheme.success
+                          : AppTheme.error,
+                    ),
+                    _BadgeChip(
+                      label: 'Text/Card ${audit.textOnSurface}:1',
+                      color: audit.textOnSurface >= 4.5
+                          ? AppTheme.success
+                          : AppTheme.error,
+                    ),
+                    _BadgeChip(
+                      label: 'Muted ${audit.mutedOnSurface}:1',
+                      color: audit.mutedOnSurface >= 4.5
+                          ? AppTheme.success
+                          : AppTheme.warning,
+                    ),
+                    _BadgeChip(
+                      label: audit.wcagAaaNormal
+                          ? 'AAA PASS'
+                          : (audit.wcagAaNormal ? 'AA PASS' : 'CHECK CONTRAST'),
+                      color: audit.wcagAaNormal
+                          ? AppTheme.success
+                          : AppTheme.error,
+                    ),
+                  ],
+                ),
+                if (audit.warnings.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  ...audit.warnings.map(
+                    (w) => Text(
+                      '• $w',
+                      style: TextStyle(color: AppTheme.warning, fontSize: 11),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('custom_theme_name_field'),
+          controller: _draftNameCtrl,
+          decoration: const InputDecoration(labelText: 'Theme Display Name'),
+          onChanged: (v) => setState(() {
+            _draft = _draft.copyWith(name: v.trim().isEmpty ? 'Custom Theme' : v.trim());
+          }),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          key: const Key('custom_theme_id_field'),
+          controller: _draftIdCtrl,
+          decoration: const InputDecoration(
+            labelText: 'Theme ID Slug',
+            hintText: 'e.g. midnight_amber',
+          ),
+          onChanged: (v) => setState(() {
+            _draft = _draft.copyWith(id: v.trim());
+          }),
+        ),
+        const SizedBox(height: 10),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text('Dark Brightness Mode',
+              style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
+          value: _draft.isDark,
+          onChanged: (v) => setState(() => _draft = _draft.copyWith(isDark: v)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text('Colorblind Safe & Aspect Dash Geometry',
+              style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
+          value: _draft.useAspectDashPatterns,
+          onChanged: (v) => setState(() => _draft = _draft.copyWith(
+              useAspectDashPatterns: v, isColorblindSafe: v)),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Surface Material Style',
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+        ),
+        const SizedBox(height: 6),
+        DropdownButtonFormField<String>(
+          key: const Key('custom_theme_surface_style_dropdown'),
+          value: _draft.surfaceStyle,
+          isExpanded: true,
+          decoration: const InputDecoration(isDense: true),
+          items: const [
+            DropdownMenuItem(
+              value: 'apple_frosted',
+              child: Text('Apple Frosted', overflow: TextOverflow.ellipsis),
+            ),
+            DropdownMenuItem(
+              value: 'liquid_glass',
+              child: Text('Liquid Glass (Specular)',
+                  overflow: TextOverflow.ellipsis),
+            ),
+            DropdownMenuItem(
+              value: 'heavy_frosted',
+              child: Text('Frosted Glass (Heavy)',
+                  overflow: TextOverflow.ellipsis),
+            ),
+            DropdownMenuItem(
+              value: 'hacker_terminal',
+              child:
+                  Text('Terminal / Matrix', overflow: TextOverflow.ellipsis),
+            ),
+            DropdownMenuItem(
+              value: 'classic_observatory',
+              child: Text('Classic Observatory',
+                  overflow: TextOverflow.ellipsis),
+            ),
+            DropdownMenuItem(
+              value: 'flat_high_contrast',
+              child: Text('Flat High Contrast',
+                  overflow: TextOverflow.ellipsis),
+            ),
+          ],
+          onChanged: (v) {
+            if (v != null) {
+              setState(() => _draft = _draft.copyWith(surfaceStyle: v));
+            }
+          },
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Card Corner Radius: ${_draft.cornerRadius.round()} px',
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+        ),
+        Slider(
+          value: _draft.cornerRadius.clamp(4.0, 26.0),
+          min: 4.0,
+          max: 26.0,
+          divisions: 11,
+          onChanged: (v) =>
+              setState(() => _draft = _draft.copyWith(cornerRadius: v)),
+        ),
+        const SizedBox(height: 8),
+        _colorRow('Background', _draft.background,
+            (c) => setState(() => _draft = _draft.copyWith(background: c))),
+        _colorRow('Card Surface', _draft.surface,
+            (c) => setState(() => _draft = _draft.copyWith(surface: c))),
+        _colorRow(
+            'Highlight Surface',
+            _draft.surfaceHighlight,
+            (c) =>
+                setState(() => _draft = _draft.copyWith(surfaceHighlight: c))),
+        _colorRow('Primary Accent', _draft.primary,
+            (c) => setState(() => _draft = _draft.copyWith(primary: c))),
+        _colorRow('Secondary Accent', _draft.secondary,
+            (c) => setState(() => _draft = _draft.copyWith(secondary: c))),
+        _colorRow('Body Text', _draft.text,
+            (c) => setState(() => _draft = _draft.copyWith(text: c))),
+        _colorRow('Muted Text', _draft.textMuted,
+            (c) => setState(() => _draft = _draft.copyWith(textMuted: c))),
+        _colorRow('Fire Element', _draft.fireElement,
+            (c) => setState(() => _draft = _draft.copyWith(fireElement: c))),
+        _colorRow('Water Element', _draft.waterElement,
+            (c) => setState(() => _draft = _draft.copyWith(waterElement: c))),
+        const SizedBox(height: 14),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ElevatedButton.icon(
+              key: const Key('save_custom_theme_btn'),
+              onPressed: () {
+                final slug = (_draftIdCtrl.text.trim().isEmpty
+                        ? _draftNameCtrl.text.trim()
+                        : _draftIdCtrl.text.trim())
+                    .toLowerCase()
+                    .replaceAll(RegExp(r'[^a-z0-9_-]+'), '_');
+                final toSave = _draft.copyWith(
+                  id: slug.isEmpty ? 'custom_theme' : slug,
+                  name: _draftNameCtrl.text.trim().isEmpty
+                      ? 'Custom Theme'
+                      : _draftNameCtrl.text.trim(),
+                  isBuiltin: false,
+                );
+                ctrl.saveCustomTheme(toSave, activate: true);
+                announceForAccessibility(
+                  context,
+                  'Saved and activated custom theme ${toSave.name}.',
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Saved & activated "${toSave.name}"')),
+                );
+              },
+              icon: const Icon(Icons.save_rounded, size: 17),
+              label: const Text('Save & Activate Custom Theme'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final jsonStr =
+                    const JsonEncoder.withIndent('  ').convert(_draft.toWire());
+                await Clipboard.setData(ClipboardData(text: jsonStr));
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Copied custom theme JSON')),
+                );
+              },
+              icon: const Icon(Icons.copy_rounded, size: 16),
+              label: const Text('Export JSON'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildScreenReaderTab(
+    BuildContext context,
+    AppThemeController ctrl,
+    AccessibilityConfig a11y,
+  ) {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionHeader('BLIND & SCREEN-READER ASTROLOGY'),
+                const SizedBox(height: 6),
+                Text(
+                  'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.',
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _styledSwitch(
+          key: const Key('a11y_screen_reader_switch'),
+          title: 'Screen Reader Astrology Mode',
+          subtitle:
+              'Enables full semantic trees on charts, wheels, globes & planetarium domes.',
+          value: a11y.screenReaderOptimized,
+          onChanged: (v) {
+            ctrl.updateAccessibility(a11y.copyWith(screenReaderOptimized: v));
+            announceForAccessibility(
+              context,
+              v
+                  ? 'Screen reader astrology mode enabled.'
+                  : 'Screen reader astrology mode disabled.',
+            );
+          },
+        ),
+        _styledSwitch(
+          key: const Key('a11y_clock_face_switch'),
+          title: '12-Hour Clock-Face Wheel Orientation',
+          subtitle:
+              'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).',
+          value: a11y.clockFaceWheelNavigation,
+          onChanged: (v) =>
+              ctrl.updateAccessibility(a11y.copyWith(clockFaceWheelNavigation: v)),
+        ),
+        _styledSwitch(
+          key: const Key('a11y_announce_winding_switch'),
+          title: 'Announce Time Winding & Planet Changes',
+          value: a11y.announceTimeWinding,
+          onChanged: (v) =>
+              ctrl.updateAccessibility(a11y.copyWith(announceTimeWinding: v)),
+        ),
+        _styledSwitch(
+          title: 'Reduce Motion Animations',
+          value: a11y.reduceMotion,
+          onChanged: (v) =>
+              ctrl.updateAccessibility(a11y.copyWith(reduceMotion: v)),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          'Spoken Narration Verbosity',
+          style: TextStyle(
+              color: AppTheme.text, fontWeight: FontWeight.w600, fontSize: 13),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final v in const [
+              ('concise', 'Concise'),
+              ('standard', 'Standard'),
+              ('detailed', 'Detailed'),
+            ])
+              ChoiceChip(
+                label: Text(v.$2),
+                selected: a11y.verbosity == v.$1,
+                onSelected: (_) => ctrl.updateAccessibility(
+                  a11y.copyWith(verbosity: v.$1),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'Typography Text Scale: ${a11y.largeTextScale.toStringAsFixed(2)}×',
+          style: TextStyle(
+              color: AppTheme.text, fontWeight: FontWeight.w600, fontSize: 13),
+        ),
+        Slider(
+          value: a11y.largeTextScale.clamp(0.85, 2.0),
+          min: 0.85,
+          max: 2.0,
+          divisions: 23,
+          onChanged: (v) =>
+              ctrl.updateAccessibility(a11y.copyWith(largeTextScale: v)),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton.icon(
+          key: const Key('a11y_test_announcement_btn'),
+          onPressed: () {
+            announceForAccessibility(
+              context,
+              'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.',
+            );
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Sent test screen-reader announcement')),
+            );
+          },
+          icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+          label: const Text('Test Screen Reader Announcement'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAdvancedTab(BuildContext context, AppThemeController ctrl) {
+    final devEnabled = ctrl.developerOptionsEnabled;
+    return ListView(
+      key: const Key('appearance_advanced_list'),
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Developer Options',
+                  style: TextStyle(
+                    color: AppTheme.text,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.',
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: _styledSwitch(
+            key: const Key('developer_options_switch'),
+            title: 'Developer Options',
+            subtitle:
+                'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.',
+            value: devEnabled,
+            onChanged: (v) => ctrl.setDeveloperOptionsEnabled(v),
+          ),
+        ),
+        if (devEnabled) ...[
+          const SizedBox(height: 14),
+          _sectionHeader('DIAGNOSTICS & BENCHMARKS', color: AppTheme.textMuted),
+          const SizedBox(height: 8),
+          ElevatedButton.icon(
+            key: const Key('dev_open_diagnostics_btn'),
+            onPressed: () => showSystemDiagnosticsSheet(context),
+            icon: const Icon(Icons.terminal_rounded, size: 18),
+            label: const Text('Open System Diagnostics & Intent Bus'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const Key('dev_open_scripting_studio_btn'),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              '/developer_console',
+              arguments: const {'initialTab': 1},
+            ),
+            icon: const Icon(Icons.code_rounded, size: 18),
+            label: const Text('Open PARABOLA Scripting Studio'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const Key('dev_open_script_guide_btn'),
+            onPressed: () => Navigator.pushNamed(context, '/script_guide'),
+            icon: const Icon(Icons.menu_book_rounded, size: 18),
+            label: const Text('Open PARABOLA Scripting Language Guide'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const Key('dev_open_sidereal_obs_btn'),
+            onPressed: () =>
+                Navigator.pushNamed(context, '/sidereal_observatory'),
+            icon: const Icon(Icons.analytics_outlined, size: 18),
+            label: const Text('Open Sidereal Diagnostics & Benchmarks'),
+          ),
+        ],
+        const SizedBox(height: 14),
+        _sectionHeader(
+          'BROWSER TABS & DESKTOP WINDOWS',
+          color: AppTheme.textMuted,
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              _styledSwitch(
+                key: const Key('advanced_multi_tab_switch'),
+                title: 'Multi-Tab Browser Mode',
+                subtitle:
+                    'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.',
+                value: ctrl.multiTabEnabled,
+                onChanged: (v) => ctrl.setMultiTabEnabled(v),
+              ),
+              Divider(height: 1, color: AppTheme.border),
+              _styledSwitch(
+                key: const Key('advanced_multi_window_switch'),
+                title: 'Multiple Desktop Windows',
+                subtitle:
+                    'Allow popping tabs, charts, and cases into independent desktop OS windows.',
+                value: ctrl.multiWindowEnabled,
+                onChanged: (v) => ctrl.setMultiWindowEnabled(v),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _swatchDot(Color c, double size) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: c,
+          shape: BoxShape.circle,
+        ),
+      );
+
+  Widget _colorRow(
+    String label,
+    Color current,
+    ValueChanged<Color> onPick,
+  ) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(label, style: TextStyle(color: AppTheme.text, fontSize: 13)),
+      subtitle: Text(
+        ParabolaThemePalette.formatHex(current),
+        style: TextStyle(
+            color: AppTheme.textMuted, fontSize: 11, fontFamily: 'monospace'),
+      ),
+      trailing: Container(
+        width: 34,
+        height: 24,
+        decoration: BoxDecoration(
+          color: current,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppTheme.border),
+        ),
+      ),
+      onTap: () async {
+        final hexCtrl =
+            TextEditingController(text: ParabolaThemePalette.formatHex(current));
+        final chosen = await showDialog<Color>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text('Pick $label Color'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _kCuratedSwatches
+                        .map(
+                          (sw) => InkWell(
+                            onTap: () => Navigator.pop(ctx, sw),
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: sw,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: AppTheme.border),
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: hexCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Hex (#RRGGBB)',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(
+                  ctx,
+                  ParabolaThemePalette.parseHex(hexCtrl.text, current),
+                ),
+                child: const Text('Apply'),
+              ),
+            ],
+          ),
+        );
+        hexCtrl.dispose();
+        if (chosen != null) onPick(chosen);
+      },
+    );
+  }
+}
+
+class _BadgeChip extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _BadgeChip({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(color: color.withValues(alpha: 0.45)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 10,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}

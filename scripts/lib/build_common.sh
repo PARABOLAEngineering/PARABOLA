@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Shared, bash-3.2-compatible helpers for PARABOLA release & build scripts.
+
+ensure_cargo_on_path() {
+  [ -d "${HOME:-}/.cargo/bin" ] && PATH="$HOME/.cargo/bin:$PATH"
+  if [ "$(uname -s)" = "Darwin" ]; then
+    [ -d /opt/homebrew/bin ] && PATH="/opt/homebrew/bin:$PATH"
+    [ -d /usr/local/bin ] && PATH="/usr/local/bin:$PATH"
+  fi
+  export PATH
+}
+
+ensure_rust_target() {
+  local target="$1"
+  if ! rustup target list --installed | grep -qx "$target"; then
+    echo "==> Installing Rust target $target..."
+    rustup target add "$target"
+  fi
+}
+
+resolve_android_sdk_root() {
+  local c
+  for c in "${ANDROID_SDK_ROOT:-}" "${ANDROID_HOME:-}" "${HOME:-}/Android/Sdk" "${HOME:-}/Library/Android/sdk" "/opt/android-sdk"; do
+    [ -n "$c" ] && [ -d "$c" ] && { printf '%s\n' "$c"; return 0; }
+  done
+  printf '%s\n' "${HOME:-/tmp}/Android/Sdk"
+}
+
+resolve_android_ndk_home() {
+  local ndk="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}" c latest sort_cmd="sort -t. -k1,1n -k2,2n -k3,3n"
+  [ -n "$ndk" ] && [ -d "$ndk" ] && { printf '%s\n' "$ndk"; return 0; }
+  sort -V </dev/null >/dev/null 2>&1 && sort_cmd="sort -V"
+  for c in "${1:-}" "${ANDROID_SDK_ROOT:-}" "${ANDROID_HOME:-}" "${HOME:-}/Android/Sdk" "${HOME:-}/Library/Android/sdk" "/opt/android-sdk"; do
+    if [ -n "$c" ] && [ -d "$c/ndk" ]; then
+      latest="$(ls -1 "$c/ndk" 2>/dev/null | $sort_cmd | tail -n 1 || true)"
+      [ -n "$latest" ] && [ -d "$c/ndk/$latest" ] && { printf '%s\n' "$c/ndk/$latest"; return 0; }
+    fi
+  done
+  printf '%s\n' "/opt/android-ndk"
+}
+
+resolve_android_ndk_bin() {
+  local ndk="$1" host_dirs="" d
+  case "$(uname -s)" in
+    Darwin) host_dirs="darwin-arm64 darwin-x86_64" ;;
+    Linux)  host_dirs="linux-x86_64" ;;
+  esac
+  for d in $host_dirs; do
+    [ -d "$ndk/toolchains/llvm/prebuilt/$d/bin" ] && { printf '%s\n' "$ndk/toolchains/llvm/prebuilt/$d/bin"; return 0; }
+  done
+  for d in "$ndk"/toolchains/llvm/prebuilt/*/bin; do
+    [ -d "$d" ] && { printf '%s\n' "$d"; return 0; }
+  done
+  echo "ERROR: Android NDK toolchain bin directory not found under $ndk" >&2
+  return 1
+}
+
+clean_ios_flutter_plugin_state() {
+  local f="$1"
+  rm -rf "$f/ios/Pods" "$f/ios/Podfile.lock" "$f/ios/.symlinks" \
+         "$f/ios/Runner/GeneratedPluginRegistrant.m" "$f/ios/Runner/GeneratedPluginRegistrant.h"
+}
+
+assert_fdroid_clean_plugins() {
+  local f="$1"
+  if [ -f "$f/pubspec.lock" ] && grep -q "google_mobile_ads" "$f/pubspec.lock"; then
+    echo "ERROR: google_mobile_ads leaked into F-Droid pubspec.lock" >&2; return 1
+  fi
+  if [ -f "$f/ios/Runner/GeneratedPluginRegistrant.m" ] && \
+     grep -qE "google_mobile_ads|webview_flutter_wkwebview" "$f/ios/Runner/GeneratedPluginRegistrant.m"; then
+    echo "ERROR: Proprietary or stale iOS plugin leaked into GeneratedPluginRegistrant.m" >&2; return 1
+  fi
+}
+
+check_macho_ffi_symbols() {
+  local bin="$1" arch="${2:-}" info syms sym
+  [ -f "$bin" ] || { echo "ERROR: Missing Mach-O binary at $bin" >&2; return 1; }
+  if [ -n "$arch" ] && command -v lipo >/dev/null 2>&1; then
+    info="$(lipo -info "$bin")"
+    echo "    lipo -info: $info"
+    echo "$info" | grep -q "$arch" || { echo "ERROR: Expected arch '$arch' in $bin, got: $info" >&2; return 1; }
+  fi
+  if command -v nm >/dev/null 2>&1; then
+    syms="$(nm -gU "$bin" 2>/dev/null || true)"
+    for sym in _dispatch_intent_json _init_astrology_engine _free_parabola_string; do
+      echo "$syms" | grep -q "$sym" || { echo "ERROR: Required FFI symbol '$sym' missing from $bin" >&2; return 1; }
+    done
+  fi
+}
+
+write_sha256_file() {
+  local dir="$1" out="$2" tool f; shift 2
+  if command -v sha256sum >/dev/null 2>&1; then tool="sha256sum"
+  elif command -v shasum >/dev/null 2>&1; then tool="shasum -a 256"
+  else echo "ERROR: Neither sha256sum nor shasum found" >&2; return 1; fi
+  (
+    cd "$dir"
+    : > "$out"
+    for f in "$@"; do
+      [ -e "$f" ] && $tool "$f" >> "$out"
+    done
+    [ -s "$out" ] || rm -f "$out"
+  )
+}

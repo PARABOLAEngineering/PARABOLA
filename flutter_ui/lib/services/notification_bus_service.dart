@@ -1,0 +1,216 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import '../ffi_bridge.dart';
+import 'platform_service.dart';
+
+/// Cross-platform proactive astrology notification scheduler and state bus.
+///
+/// Automatically evaluates the investigator's own chart(s) unless opted out,
+/// and evaluates other charts (friends/family or `"client"` charts) only when
+/// explicitly opted in. Coordinates immediate OS alerts for due items and
+/// schedules upcoming notifications within the user's configured lead window.
+class NotificationBusService extends ChangeNotifier {
+  NotificationBusService._internal();
+
+  static final NotificationBusService instance =
+      NotificationBusService._internal();
+
+  Timer? _timer;
+  bool _started = false;
+  bool _evaluating = false;
+  bool _pendingReeval = false;
+  bool _pendingDispatchOs = false;
+  NotificationBusSnapshot? _snapshot;
+  DateTime? _lastEvaluatedUtc;
+  String? _lastError;
+
+  NotificationBusSnapshot? get snapshot => _snapshot;
+  bool get evaluating => _evaluating;
+  DateTime? get lastEvaluatedUtc => _lastEvaluatedUtc;
+  String? get lastError => _lastError;
+  bool get isStarted => _started;
+
+  int get activeAlertCount =>
+      _snapshot?.alerts.where((a) => !a.dismissed).length ?? 0;
+
+  int get dueNowCount =>
+      _snapshot?.dueNow.where((a) => !a.dismissed).length ?? 0;
+
+  void start() {
+    if (_started) return;
+    _started = true;
+    final inTest = Platform.environment['FLUTTER_TEST'] == 'true';
+    if (!inTest) {
+      unawaited(evaluateNow());
+      _schedulePeriodicTimer();
+    }
+  }
+
+  void stop() {
+    _started = false;
+    _pendingReeval = false;
+    _pendingDispatchOs = false;
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  void clearCachedState() {
+    _snapshot = null;
+    _lastEvaluatedUtc = null;
+    _lastError = null;
+    _pendingReeval = false;
+    _pendingDispatchOs = false;
+    notifyListeners();
+  }
+
+  void _schedulePeriodicTimer() {
+    _timer?.cancel();
+    if (!_started || Platform.environment['FLUTTER_TEST'] == 'true') return;
+    final intervalMinutes =
+        (_snapshot?.preferences.checkIntervalMinutes ?? 60).clamp(5, 1440);
+    _timer = Timer.periodic(Duration(minutes: intervalMinutes), (_) {
+      unawaited(evaluateNow());
+    });
+  }
+
+  Future<NotificationBusSnapshot?> evaluateNow({
+    double? referenceJdUt,
+    bool dispatchOsAlerts = true,
+  }) async {
+    if (_evaluating) {
+      _pendingReeval = true;
+      _pendingDispatchOs = _pendingDispatchOs || dispatchOsAlerts;
+      return _snapshot;
+    }
+    if (!ParabolaBridge.isAvailable) return null;
+
+    _evaluating = true;
+    _lastError = null;
+    notifyListeners();
+
+    try {
+      final sec = ParabolaBridge().getVaultSecurityStatus();
+      if (sec.vaultEncrypted && !sec.unlocked) {
+        return null;
+      }
+
+      final snap = ParabolaBridge().evaluateNotificationBus(
+        referenceJdUt: referenceJdUt,
+      );
+      _snapshot = snap;
+      _lastEvaluatedUtc = DateTime.now().toUtc();
+
+      if (dispatchOsAlerts && snap.preferences.enabled) {
+        await _syncOsNotifications(snap);
+      }
+
+      _schedulePeriodicTimer();
+      return snap;
+    } catch (e) {
+      _lastError = e.toString();
+      return null;
+    } finally {
+      _evaluating = false;
+      notifyListeners();
+      if (_pendingReeval) {
+        final pendingDispatch = _pendingDispatchOs;
+        _pendingReeval = false;
+        _pendingDispatchOs = false;
+        unawaited(evaluateNow(dispatchOsAlerts: pendingDispatch));
+      }
+    }
+  }
+
+  Future<void> _syncOsNotifications(NotificationBusSnapshot snap) async {
+    final deliveredIds = <String>[];
+    for (final item in snap.dueNow) {
+      if (item.dismissed || item.delivered) continue;
+      final nid = item.id.hashCode & 0x7fffffff;
+      final ok =
+          await ParabolaPlatformService.instance.dispatchLocalNotification(
+        title: item.title,
+        body: item.body,
+        deepLinkUri: item.deepLinkUri,
+        notificationId: nid,
+      );
+      if (ok) {
+        deliveredIds.add(item.id);
+      }
+    }
+    if (deliveredIds.isNotEmpty) {
+      try {
+        ParabolaBridge().markNotificationsDelivered(deliveredIds);
+      } catch (_) {}
+    }
+
+    // Schedule upcoming items within configured lead/horizon window
+    final nowUtc = DateTime.now().toUtc();
+    var scheduledCount = 0;
+    for (final item in snap.upcomingSchedule) {
+      if (scheduledCount >= 20) break;
+      if (item.dismissed || item.delivered) continue;
+      final trigger = DateTime.tryParse(item.notifyAtUtc)?.toUtc();
+      if (trigger == null || !trigger.isAfter(nowUtc.add(const Duration(seconds: 5)))) {
+        continue;
+      }
+      final nid = item.id.hashCode & 0x7fffffff;
+      await ParabolaPlatformService.instance.scheduleLocalNotification(
+        notificationId: nid,
+        title: item.title,
+        body: item.body,
+        triggerAtUtc: trigger,
+        deepLinkUri: item.deepLinkUri,
+      );
+      scheduledCount += 1;
+    }
+  }
+
+  Future<bool> dismiss(String alertId) async {
+    if (!ParabolaBridge.isAvailable) return false;
+    final ok = ParabolaBridge().dismissNotification(alertId);
+    if (ok) {
+      await evaluateNow(dispatchOsAlerts: false);
+    }
+    return ok;
+  }
+
+  Future<bool> snooze(String alertId, {int hours = 24}) async {
+    if (!ParabolaBridge.isAvailable) return false;
+    final ok = ParabolaBridge().snoozeNotification(alertId, hours: hours);
+    if (ok) {
+      await evaluateNow(dispatchOsAlerts: false);
+    }
+    return ok;
+  }
+
+  Future<NotificationPreferences?> updatePreferences(
+    NotificationPreferences prefs,
+  ) async {
+    if (!ParabolaBridge.isAvailable) return null;
+    final updated = ParabolaBridge().updateNotificationPreferences(prefs);
+    await evaluateNow(dispatchOsAlerts: false);
+    return updated;
+  }
+
+  Future<bool> setChartSubscription({
+    required String caseId,
+    required String chartId,
+    required bool enabled,
+    int? leadDays,
+  }) async {
+    if (!ParabolaBridge.isAvailable) return false;
+    final ok = ParabolaBridge().setChartAlertSubscription(
+      caseId: caseId,
+      chartId: chartId,
+      enabled: enabled,
+      leadDays: leadDays,
+    );
+    if (ok) {
+      await evaluateNow(dispatchOsAlerts: false);
+    }
+    return ok;
+  }
+}

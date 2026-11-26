@@ -1,0 +1,5900 @@
+//! Compiled cross-layer PARABOLA Knowledgebase (`kb://...` & `parabola://v1/knowledge/...`)
+//! and Public-Domain Classical Literature Library Reader.
+//!
+//! Grounds PARABOLA's reference encyclopedia in NASA / JPL / IAU physical data and
+//! Full-HD (`1920x1080`) NASA public-domain imagery across celestial bodies, astronomical
+//! concepts (Galactic Center, Syzygies, Perigee/Apogee & Apsides, Retrograde Loops,
+//! Planetary Phases & Seasons, Precession, Fixed-Star Proper Motion, and Declination OOB),
+//! lunar octants, synodic cycles, and searchable public-domain primary historical texts.
+
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::fs;
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, OnceLock};
+
+use chrono::Utc;
+use flate2::Compression;
+use flate2::read::{DeflateDecoder, GzDecoder};
+use flate2::write::ZlibEncoder;
+use serde::{Deserialize, Serialize};
+
+use crate::ui_theme::resolve_vault_root_dir;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScienceFact {
+    pub label: String,
+    pub value: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TraditionLensInfo {
+    pub id: String,
+    pub label: String,
+    pub symbol: String,
+    pub description: String,
+    pub is_builtin: bool,
+    pub article_count: usize,
+    pub factoid_count: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TraditionFactoid {
+    pub id: String,
+    pub tradition: String,
+    #[serde(default)]
+    pub term: String,
+    pub text: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub is_user_contributed: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_utc: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_utc: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct KnowledgeFactoidInput {
+    #[serde(default)]
+    pub id: Option<String>,
+    pub tradition: String,
+    #[serde(default)]
+    pub term: String,
+    pub text: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct UserKnowledgeArticleInput {
+    #[serde(default)]
+    pub slug: Option<String>,
+    pub title: String,
+    #[serde(default)]
+    pub subtitle: String,
+    #[serde(default)]
+    pub symbol: String,
+    #[serde(default)]
+    pub category: String,
+    pub body: String,
+    #[serde(default)]
+    pub notes: String,
+    #[serde(default)]
+    pub traditions: Vec<String>,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub related_slugs: Vec<String>,
+    #[serde(default)]
+    pub factoids: Vec<KnowledgeFactoidInput>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct KnowledgeArticle {
+    pub slug: String,
+    pub category: String, // "bodies" | "astronomy" | "transits" | "aspects" | "lunations" | "cycles" | "traditions" | "user_notes"
+    pub title: String,
+    pub subtitle: String,
+    pub symbol: String,
+    pub astronomy: String,
+    pub astrology: String,
+    pub preparation_notes: String,
+    pub keywords: Vec<String>,
+    pub related_slugs: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preset_query_key: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_asset: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nasa_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nasa_credit: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nasa_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub science_facts: Vec<ScienceFact>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sources: Vec<String>,
+    pub deep_link_uri: String,
+    #[serde(default)]
+    pub traditions: Vec<String>,
+    #[serde(default)]
+    pub user_tags: Vec<String>,
+    #[serde(default)]
+    pub factoids: Vec<TraditionFactoid>,
+    #[serde(default)]
+    pub is_user_contributed: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_utc: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_utc: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct KnowledgeLink {
+    pub slug: String,
+    pub title: String,
+    pub subtitle: String,
+    pub category: String,
+    pub symbol: String,
+    pub deep_link_uri: String,
+    #[serde(default)]
+    pub traditions: Vec<String>,
+}
+
+impl KnowledgeArticle {
+    pub fn to_link(&self) -> KnowledgeLink {
+        KnowledgeLink {
+            slug: self.slug.clone(),
+            title: self.title.clone(),
+            subtitle: self.subtitle.clone(),
+            category: self.category.clone(),
+            symbol: self.symbol.clone(),
+            deep_link_uri: self.deep_link_uri.clone(),
+            traditions: self.traditions.clone(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PublicDomainBookMeta {
+    pub id: String,
+    pub title: String,
+    pub author: String,
+    pub era: String,
+    pub original_year: String,
+    pub edition_note: String,
+    pub license: String,
+    pub source_url: String,
+    pub asset_file: String,
+    pub bundled_locally: bool,
+    pub tradition: String,
+    pub traditions: Vec<String>,
+    pub summary: String,
+    pub approx_chars: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LibraryBookExport {
+    pub book: PublicDomainBookMeta,
+    pub format: String,
+    pub mime_type: String,
+    pub path: String,
+    pub size_bytes: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LibrarySearchHit {
+    pub offset_chars: usize,
+    pub snippet: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LibraryBookExcerpt {
+    pub book: PublicDomainBookMeta,
+    pub offset_chars: usize,
+    pub returned_chars: usize,
+    pub total_chars: usize,
+    pub text: String,
+    pub matches: Vec<LibrarySearchHit>,
+    pub available: bool,
+}
+
+pub const MAX_YEAR_OF_LIFE_AGE: u32 = 120;
+
+fn strip_kb_prefix(s: &str) -> &str {
+    s.strip_prefix("parabola://v1/knowledge/")
+        .or_else(|| s.strip_prefix("parabola://knowledge/"))
+        .or_else(|| s.strip_prefix("kb://"))
+        .unwrap_or(s)
+        .trim_matches('/')
+}
+
+/// Extracts an age in `0..=MAX_YEAR_OF_LIFE_AGE` from canonical or alias year slugs.
+pub fn parse_year_of_life_age(raw: &str) -> Option<u32> {
+    let trimmed = raw
+        .trim()
+        .split('?')
+        .next()
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    let stripped = strip_kb_prefix(&trimmed);
+
+    let num_str = stripped
+        .strip_prefix("years/age-")
+        .or_else(|| stripped.strip_prefix("years/"))
+        .or_else(|| stripped.strip_prefix("age/"))
+        .or_else(|| stripped.strip_prefix("profection/"))
+        .or_else(|| stripped.strip_prefix("age-"))?;
+
+    if num_str.is_empty() || !num_str.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let age = num_str.parse::<u32>().ok()?;
+    (age <= MAX_YEAR_OF_LIFE_AGE).then_some(age)
+}
+
+pub fn is_builtin_year_of_life_slug(raw: &str) -> bool {
+    parse_year_of_life_age(raw).is_some()
+}
+
+/// Extracts a 1-based Sabian Symbol index (`1..=360`) from explicit `sabian/` or `sabian-` slugs/URIs.
+pub fn parse_sabian_slug_index(raw: &str) -> Option<u16> {
+    let lower = raw
+        .trim()
+        .split('?')
+        .next()
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    let stripped = strip_kb_prefix(&lower);
+    let rest = stripped
+        .strip_prefix("sabian/")
+        .or_else(|| stripped.strip_prefix("sabian-"))?;
+    crate::sabian::parse_sabian_ref(rest)
+}
+
+pub fn make_knowledge_deep_link(slug: &str) -> String {
+    let trimmed = normalize_knowledge_slug(slug);
+    let path = trimmed.strip_prefix("kb://").unwrap_or(&trimmed);
+    format!("parabola://v1/knowledge/{path}")
+}
+
+/// Normalizes `"parabola://v1/knowledge/transits/saturn-return?foo=1"`,
+/// `"kb://planetarium/bodies/jupiter"`, `"kb://transits/saturn-return"`,
+/// `"kb://age/29"`, `"kb://sabian/135"`, or `"transits/saturn-return"` into a canonical article slug.
+pub fn normalize_knowledge_slug(raw: &str) -> String {
+    let s = raw.trim().split('?').next().unwrap_or("").trim();
+    if let Some(age) = parse_year_of_life_age(s) {
+        return format!("kb://years/age-{age}");
+    }
+    if let Some(sab_idx) = parse_sabian_slug_index(s)
+        && let Some(sym) = crate::sabian::sabian_by_index(sab_idx)
+    {
+        return sym.slug;
+    }
+    if let Some(z_slug) = crate::knowledge_zodiac::canonical_zodiac_slug_if_match(s) {
+        return z_slug;
+    }
+    let stripped = strip_kb_prefix(s);
+
+    if let Some(body) = stripped.strip_prefix("planetarium/bodies/") {
+        return format!("kb://bodies/{body}");
+    }
+    if stripped.starts_with("planetarium/stars/") {
+        return "kb://astronomy/fixed-stars-and-proper-motion".to_string();
+    }
+    match stripped {
+        "vedic/panchanga" | "vedic/rahu-kaal" | "vedic/muhurta" | "timing/planetary-hours" => {
+            return "kb://traditions/panchanga-muhurta".to_string();
+        }
+        "vedic/vimshottari-dasha" => return "kb://traditions/vimshottari-dasha".to_string(),
+        "vedic/nakshatras" | "vedic/tara-bala" => {
+            return "kb://traditions/nakshatras-lunar-mansions".to_string();
+        }
+        "vedic/gochar" => return "kb://traditions/vedic-square-charts".to_string(),
+        "vedic/ayanamsa" | "foundations/zodiac-systems" => {
+            return "kb://traditions/ayanamsa-sidereal-zodiac".to_string();
+        }
+        "timing/zodiacal-releasing" | "lots/part-of-fortune" => {
+            return "kb://traditions/zodiacal-releasing".to_string();
+        }
+        "timing/profections" => return "kb://traditions/annual-profections".to_string(),
+        "timing/firdaria" => return "kb://traditions/firdaria-time-lords".to_string(),
+        "timing/transits" => return "kb://cycles/pattern-resonance".to_string(),
+        "motions/retrograde-planets" => {
+            return "kb://astronomy/retrograde-and-synodic-cycles".to_string();
+        }
+        "motions/lunar-phases" => return "kb://astronomy/syzygy".to_string(),
+        "motions/eclipses" => return "kb://lunations/eclipses".to_string(),
+        "foundations/intro" => {
+            return "kb://astronomy/equinoxes-solstices-precession".to_string();
+        }
+        "charts/the-big-three" | "houses/angles" => return "kb://houses/1".to_string(),
+        _ => {}
+    }
+    format!("kb://{stripped}")
+}
+
+#[derive(Clone, Copy)]
+struct FactPair(&'static str, &'static str);
+
+struct ArticleDef {
+    slug: &'static str,
+    category: &'static str,
+    title: &'static str,
+    subtitle: &'static str,
+    symbol: &'static str,
+    astronomy: &'static str,
+    astrology: &'static str,
+    preparation_notes: &'static str,
+    keywords: &'static [&'static str],
+    related_slugs: &'static [&'static str],
+    preset_query_key: Option<&'static str>,
+    image_asset: Option<&'static str>,
+    nasa_id: Option<&'static str>,
+    nasa_credit: Option<&'static str>,
+    nasa_url: Option<&'static str>,
+    science_facts: &'static [FactPair],
+    sources: &'static [&'static str],
+}
+
+const ARTICLES: &[ArticleDef] = &[
+    // ── NASA / IAU CELESTIAL BODIES ──────────────────────────────────────────
+    ArticleDef {
+        slug: "kb://bodies/sun",
+        category: "bodies",
+        title: "Sun (Sol • G2V Main-Sequence Star)",
+        subtitle: "99.86% of Solar System mass • Solar System barycentric anchor",
+        symbol: "☉",
+        astronomy: "A population-I G2V yellow dwarf star fusing ~600 million tonnes of hydrogen into helium every second inside a ~15 million K core. Earth's 23.439° axial obliquity makes the Sun's apparent ecliptic position sweep symmetrically between declinations −23.44° and +23.44° over one 365.2422-day tropical year, defining terrestrial seasons (L_s).",
+        astrology: "Traditional chart anchor defining solar illumination, planetary elongation, sect (diurnal above horizon / nocturnal below), and cazimi/combustion solar proximity bands tracked live in PARABOLA via swe_pheno_ut.",
+        preparation_notes: "Never view directly without ISO 12312-2 solar filtration. Earth reaches perihelion (~0.983 AU) in early January and aphelion (~1.017 AU) in early July.",
+        keywords: &["Sun", "Sol", "SDO", "1 AU", "Solar Cycle", "Earth Seasons"],
+        related_slugs: &["kb://bodies/earth", "kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/syzygy"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/sun.jpg"),
+        nasa_id: Some("PIA17669"),
+        nasa_credit: Some("NASA / Solar Dynamics Observatory (SDO) / AIA"),
+        nasa_url: Some("https://science.nasa.gov/sun/"),
+        science_facts: &[
+            FactPair("Mean Radius", "696,340 km (109 × Earth)"),
+            FactPair("Mass Share", "1.9885 × 10³⁰ kg (99.86%)"),
+            FactPair("1 AU Light Time", "8 min 19.0 s (149,597,871 km)"),
+            FactPair("Photosphere", "5,772 K (~5,500 °C)"),
+            FactPair("Visual Magnitude", "−26.74 mag"),
+            FactPair("Galactic Orbit", "~225–250 Myr"),
+        ],
+        sources: &[
+            "NASA Sun Science — https://science.nasa.gov/sun/",
+            "NASA NSSDCA Sun Fact Sheet",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/moon",
+        category: "bodies",
+        title: "Moon (Luna • Earth's Natural Satellite)",
+        subtitle: "Tidally locked rocky world • 29.53-day synodic cycle & tidal driver",
+        symbol: "☽",
+        astronomy: "Formed ~4.5 billion years ago likely via a giant Mars-sized impact (Theia) with proto-Earth. Its orbit averages 384,400 km away, tilted 5.145° to the ecliptic with eccentricity 0.0549—producing regular perigee (~356,500–363,300 km) and apogee (~405,500–406,700 km) distance extremes plus ~18.613-year Major/Minor Lunar Standstills.",
+        astrology: "Moves ~13.2° per day across all 12 signs in 27.32 days (sidereal) and completes its eight observational phase octants in 29.53 days (synodic). Eclipses occur strictly when New or Full Moon syzygies fall close to its orbital nodes.",
+        preparation_notes: "PARABOLA computes live Moon perigee/apogee distance percentages, horizontal parallax (~0.90°–1.02°), and terminator illumination directly from Swiss Ephemeris swe_pheno_ut and swe_nod_aps_ut.",
+        keywords: &["Moon", "Luna", "LRO", "Perigee", "Apogee", "Lunar Standstill"],
+        related_slugs: &["kb://astronomy/perigee-apogee-apsides", "kb://astronomy/syzygy", "kb://bodies/lunar-nodes"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / Goddard Space Flight Center / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("Mean Radius", "1,737.4 km (0.273 × Earth)"),
+            FactPair("Mean Distance", "384,400 km (0.00257 AU)"),
+            FactPair("Perigee – Apogee", "~356,500 – 406,700 km"),
+            FactPair("Synodic Month", "29.53059 days"),
+            FactPair("Orbital Inclination", "5.145° to Ecliptic"),
+            FactPair("Apparent Diameter", "29.4' – 33.5' arcmin"),
+        ],
+        sources: &[
+            "NASA Moon Science — https://science.nasa.gov/moon/",
+            "NASA NSSDCA Moon Fact Sheet",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/mercury",
+        category: "bodies",
+        title: "Mercury (☿ • Innermost Rocky Planet)",
+        subtitle: "3:2 spin-orbit resonance • Extreme orbital eccentricity (0.2056)",
+        symbol: "☿",
+        astronomy: "Mercury races around the Sun every 87.97 days at a semi-major axis of 0.3871 AU with the highest eccentricity of any major planet (0.3075 AU at perihelion to 0.4667 AU at aphelion). Locked in a 3:2 spin-orbit resonance with nearly zero axial tilt (0.034°), it experiences no seasonal shift—surface heating swings from 100 K to 700 K purely from distance and slow solar insolation.",
+        astrology: "As an inferior planet always within 18°–28° of the Sun, Mercury shifts frequently between Morning Star (oriental, rising before dawn) and Evening Star (occidental, setting after dusk), executing three ~22-day retrograde loops per year.",
+        preparation_notes: "Look near the horizon during greatest eastern or western elongation—rarely dark-sky overhead due to its tight solar tether.",
+        keywords: &["Mercury", "MESSENGER", "Elongation", "3:2 Resonance", "Perihelion"],
+        related_slugs: &["kb://astronomy/retrograde-and-synodic-cycles", "kb://astronomy/planetary-phases-and-seasons"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/mercury.jpg"),
+        nasa_id: Some("PIA15162"),
+        nasa_credit: Some("NASA / Johns Hopkins APL / Carnegie Inst. of Washington"),
+        nasa_url: Some("https://science.nasa.gov/mercury/"),
+        science_facts: &[
+            FactPair("Mean Radius", "2,439.7 km"),
+            FactPair("Semi-Major Axis", "0.3871 AU (e = 0.2056)"),
+            FactPair("Sidereal Orbit", "87.969 days"),
+            FactPair("Synodic Period", "115.88 days"),
+            FactPair("Axial Tilt", "0.034° (No Seasons)"),
+            FactPair("Max Elongation", "18° – 28° from Sun"),
+        ],
+        sources: &[
+            "NASA Mercury Exploration — https://science.nasa.gov/mercury/",
+            "NASA MESSENGER Mission Fact Sheet",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/venus",
+        category: "bodies",
+        title: "Venus (♀ • Cloud-Veiled Terrestrial World)",
+        subtitle: "Retrograde axial rotation • Full crescent-to-gibbous telescopic phases",
+        symbol: "♀",
+        astronomy: "Almost Earth's twin in size (6,051.8 km radius) and density, Venus orbits every 224.70 days at 0.7233 AU in nearly a pure circle (e = 0.0068). It rotates backward on its axis (243.02 Earth days, axial tilt 177.36°), yielding an effective tilt of only 2.64° and negligible seasons beneath a super-rotating 92-bar CO₂ atmosphere and reflective sulfuric-acid cloud deck.",
+        astrology: "Galileo's 1610 observation of Venus passing through complete crescent, quarter, and gibbous phases proved heliocentric geometry. Earth and Venus trace a near-exact 8:13 orbital resonance every 8 years (~5 synodic cycles of 583.92 days).",
+        preparation_notes: "Venus appears brightest (mag −4.5 to −4.8) during its ~25–35% crescent phase shortly before or after inferior conjunction due to closer proximity (~0.28 AU).",
+        keywords: &["Venus", "Magellan", "Morning Star", "Evening Star", "Phases", "Galileo"],
+        related_slugs: &["kb://astronomy/planetary-phases-and-seasons", "kb://astronomy/retrograde-and-synodic-cycles"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/venus.jpg"),
+        nasa_id: Some("PIA00271"),
+        nasa_credit: Some("NASA / JPL-Caltech / Magellan"),
+        nasa_url: Some("https://science.nasa.gov/venus/"),
+        science_facts: &[
+            FactPair("Mean Radius", "6,051.8 km (0.949 × Earth)"),
+            FactPair("Semi-Major Axis", "0.7233 AU (e = 0.0068)"),
+            FactPair("Sidereal Orbit", "224.70 days"),
+            FactPair("Synodic Cycle", "583.92 days (5 in 8 yrs)"),
+            FactPair("Axial Tilt", "177.36° (Retrograde Spin)"),
+            FactPair("Peak Magnitude", "−4.8 mag (Max Elong ~47°)"),
+        ],
+        sources: &[
+            "NASA Venus Facts — https://science.nasa.gov/venus/",
+            "Galileo Galilei, Sidereus Nuncius (1610)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/earth",
+        category: "bodies",
+        title: "Earth (⊕ • Reference Geocentric Frame)",
+        subtitle: "1.000 AU ecliptic baseline • 23.439° obliquity & 25,772-year precession",
+        symbol: "⊕",
+        astronomy: "Astronomical charts measure geocentric apparent longitudes along the plane of Earth's orbit (the ecliptic), inclined ~23.439° to Earth's rotational equator. Earth moves fastest near early-January perihelion (0.983 AU, 30.29 km/s) and slowest near early-July aphelion (1.017 AU, 29.29 km/s)—making Northern Hemisphere astronomical spring and summer ~7 days longer than autumn and winter.",
+        astrology: "In heliocentric or planetary-view modes, Earth occupies the exact 180° opposite ecliptic longitude of the geocentric Sun. PARABOLA uses Earth's J2000 equatorial vector directly to calculate seasons and parallax across all observers.",
+        preparation_notes: "Lunisolar gravitational torque slowly pivots Earth's spin axis clockwise at 50.29\"/yr (~1° per 71.6 years), separating the Tropical equinox frame from fixed stars and Sidereal ayanamsas.",
+        keywords: &["Earth", "Blue Marble", "Apollo 17", "Ecliptic", "Obliquity", "Precession"],
+        related_slugs: &["kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/perigee-apogee-apsides", "kb://bodies/sun"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/earth.jpg"),
+        nasa_id: Some("AS17-148-22727"),
+        nasa_credit: Some("NASA / Apollo 17 Crew"),
+        nasa_url: Some("https://science.nasa.gov/earth/"),
+        science_facts: &[
+            FactPair("Mean Radius", "6,371.0 km"),
+            FactPair("Perihelion – Aphelion", "0.9833 – 1.0167 AU"),
+            FactPair("Tropical / Sidereal Yr", "365.2422 / 365.2564 d"),
+            FactPair("Axial Obliquity", "23.439° (decreasing)"),
+            FactPair("Precession Cycle", "~25,772 years"),
+            FactPair("Solar Constant", "1,361 W/m² at 1 AU"),
+        ],
+        sources: &[
+            "NASA Earth Facts — https://science.nasa.gov/earth/",
+            "IAU SOFA / Swiss Ephemeris Precession Model",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/mars",
+        category: "bodies",
+        title: "Mars (♂ • Terrestrial Desert World)",
+        subtitle: "25.19° axial tilt (Earth-like seasons) • Eccentric opposition brightness",
+        symbol: "♂",
+        astronomy: "Orbiting at 1.5237 AU with marked eccentricity (0.0934), Mars alternates between bright 'perihelic' oppositions (~0.38 AU, −2.9 mag) and dimmer 'aphelic' oppositions (~0.68 AU, −1.4 mag). Its 25.19° axial obliquity and 24h 39m solar day create unmistakable spring, summer, autumn, and winter polar CO₂ ice-cap retreats tracked via Areocentric Solar Longitude (L_s).",
+        astrology: "Retrogrades roughly every 26 months (synodic period 779.94 days) centered at Earth-Mars opposition, tracing wide z-shaped or looped apparent sky tracks due to changing orbital inclination near opposition.",
+        preparation_notes: "PARABOLA reports Mars's live L_s solar longitude, subsolar latitude, and Northern/Southern Martian seasons via Swiss Ephemeris + IAU WGCCRE pole vectors.",
+        keywords: &["Mars", "Hubble", "Areocentric Ls", "Opposition", "Retrograde"],
+        related_slugs: &["kb://astronomy/planetary-phases-and-seasons", "kb://astronomy/retrograde-and-synodic-cycles"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/mars.jpg"),
+        nasa_id: Some("PIA00407"),
+        nasa_credit: Some("NASA / JPL-Caltech / MSSS"),
+        nasa_url: Some("https://science.nasa.gov/mars/"),
+        science_facts: &[
+            FactPair("Mean Radius", "3,389.5 km (0.532 × Earth)"),
+            FactPair("Semi-Major Axis", "1.5237 AU (e = 0.0934)"),
+            FactPair("Sidereal Orbit", "686.98 days (~1.881 yr)"),
+            FactPair("Synodic Period", "779.94 days"),
+            FactPair("Axial Tilt", "25.19° (Strong Seasons)"),
+            FactPair("Day Length (Sol)", "24 h 39 m 35 s"),
+        ],
+        sources: &[
+            "NASA Mars Exploration — https://science.nasa.gov/mars/",
+            "NASA Mars24 Solar Longitude Standard (Allison & McEwen)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/jupiter",
+        category: "bodies",
+        title: "Jupiter (♃ • Solar System Mass Anchor Giant)",
+        subtitle: "11.86-year orbit • 2.5× mass of all other planets & Galilean moons",
+        symbol: "♃",
+        astronomy: "Containing 2.5 times the combined mass of all other Solar System planets, Jupiter shields inner worlds via gravitational scattering and anchors the Asteroid Belt's Kirkwood gaps. Rotating in under 10 hours with only 3.13° axial tilt (negligible seasons), Jupiter's banded cloud tops and Great Red Spot outshine every planet except Venus and peak-opposition Mars.",
+        astrology: "Sweeps roughly one zodiac sign per year (~30°/yr) with ~121-day annual retrograde arcs every 398.9 days, pairing with Saturn every 19.86 years in the Great Conjunction cycle.",
+        preparation_notes: "Ordinary 10×50 binoculars resolve Io, Europa, Ganymede, and Callisto—the four moons whose discovery by Galileo in January 1610 forms a cornerstone in PARABOLA's classical library.",
+        keywords: &["Jupiter", "Juno", "Galilean Moons", "11.86 Years", "Great Conjunction"],
+        related_slugs: &["kb://transits/jupiter-return", "kb://cycles/great-conjunction"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA22946"),
+        nasa_credit: Some("NASA / JPL-Caltech / SwRI / MSSS / Kevin M. Gill"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Mean Radius", "69,911 km (11.0 × Earth)"),
+            FactPair("Mass", "1.898 × 10²⁷ kg (317.8 M⊕)"),
+            FactPair("Semi-Major Axis", "5.204 AU (4,332.6 d)"),
+            FactPair("Synodic Period", "398.88 days"),
+            FactPair("Axial Tilt", "3.13° (Minimal Seasons)"),
+            FactPair("Rotation Period", "9 h 55 m 30 s"),
+        ],
+        sources: &[
+            "NASA Jupiter Science — https://science.nasa.gov/jupiter/",
+            "NASA NSSDCA Jupiter Fact Sheet",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/saturn",
+        category: "bodies",
+        title: "Saturn (♄ • Ringed Chronokrator Giant)",
+        subtitle: "29.46-year orbit • 26.73° seasonal ring-plane tilt cycle",
+        symbol: "♄",
+        astronomy: "Orbiting at 9.58 AU every 29.457 Julian years, Saturn has a bulk density lower than liquid water (0.687 g/cm³) and an iconic 282,000-km-wide ring system of nearly pure water ice averaging meters thick. Because Saturn's 26.73° axial tilt mirrors Earth's obliquity, it experiences dramatic 7.4-year seasons—causing the rings to turn completely edge-on twice per Saturnian year (August 2009 and March 2025) and alter Saturn's visual magnitude (computed via Mallama-Hilton ring factor in swe_pheno_ut).",
+        astrology: "Known across classical texts as Chronokrator (Timekeeper) for its ~29.5-year return and crisp visibility (~0.0 to +0.8 mag) moving ~12.2°/year.",
+        preparation_notes: "Notice how Saturn's ring-plane crossings in 2009 and 2025 correspond directly to Saturn L_s ≈ 0° / 180° in PARABOLA's seasonal telemetry readout.",
+        keywords: &["Saturn", "Cassini", "Rings", "Saturn Return", "Ring Equinox"],
+        related_slugs: &["kb://transits/saturn-return", "kb://astronomy/planetary-phases-and-seasons"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[
+            FactPair("Mean Radius", "58,232 km (9.1 × Earth)"),
+            FactPair("Semi-Major Axis", "9.583 AU (e = 0.0565)"),
+            FactPair("Orbital Period", "29.457 Julian yrs"),
+            FactPair("Synodic Period", "378.09 days"),
+            FactPair("Axial Tilt", "26.73° (~7.4 yr/season)"),
+            FactPair("Ring Span", "~282,000 km (<30 m thick)"),
+        ],
+        sources: &[
+            "NASA Saturn Science — https://science.nasa.gov/saturn/",
+            "Swiss Ephemeris Ring Magnitude Model (Mallama & Hilton 2018)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/uranus",
+        category: "bodies",
+        title: "Uranus (♅ • Sideways Ice Giant)",
+        subtitle: "84.02-year orbit • Extreme 97.77° axial obliquity (42-year polar day/night)",
+        symbol: "♅",
+        astronomy: "Discovered telescopically by William Herschel on March 13, 1781, Uranus is a cold ice giant (water, ammonia, methane ices over rock) orbiting at 19.19 AU every 84.02 years. Rolled 97.77° onto its side, each Uranian pole endures roughly 42 continuous Earth years of sunlight followed by 42 years of darkness—driving stark seasonal hemispheric shifts across its 21-year quarters.",
+        astrology: "Averaging ~+5.7 visual magnitude, Uranus straddles the naked-eye limit in dark skies and spends ~7 years per zodiac sign, placing the opposition at ~age 42.",
+        preparation_notes: "Trace along the ecliptic using binoculars from PARABOLA's Night Sky planetarium mode to spot its subtle pale-cyan pinpoint disk.",
+        keywords: &["Uranus", "Voyager 2", "Ice Giant", "Axial Tilt", "84 Years"],
+        related_slugs: &["kb://transits/uranus-opposition", "kb://astronomy/planetary-phases-and-seasons"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/uranus.jpg"),
+        nasa_id: Some("PIA18182"),
+        nasa_credit: Some("NASA / JPL-Caltech / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/uranus/"),
+        science_facts: &[
+            FactPair("Mean Radius", "25,362 km (4.0 × Earth)"),
+            FactPair("Semi-Major Axis", "19.191 AU"),
+            FactPair("Orbital Period", "84.02 Julian yrs"),
+            FactPair("Axial Tilt", "97.77° (Sideways Spin)"),
+            FactPair("Polar Day / Night", "~42 Earth yrs each"),
+            FactPair("Visual Magnitude", "+5.4 to +6.0 mag"),
+        ],
+        sources: &[
+            "NASA Uranus Science — https://science.nasa.gov/uranus/",
+            "NASA Voyager 2 Uranus Fact Sheet",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/neptune",
+        category: "bodies",
+        title: "Neptune (♆ • Outer Methane Ice Giant)",
+        subtitle: "164.8-year orbit • First planet discovered via gravitational perturbation math",
+        symbol: "♆",
+        astronomy: "Never visible to the naked eye (+7.8 mag), Neptune was mathematically predicted independently by Urbain Le Verrier and John Couch Adams from unexplained anomalies in Uranus's orbit, then observed telescopically by Johann Galle on September 23, 1846. At 30.07 AU, sunlight is ~900× fainter than at Earth, yet internal heat drives supersonic winds exceeding 2,000 km/h across 41-year Neptunian seasons.",
+        astrology: "Completed its very first full orbital revolution since discovery in July 2011; moves roughly 2.2° per year (~14 years per sign).",
+        preparation_notes: "Requires 7×50 binoculars or small telescope; sweeps only ~0.006°/day against background stars.",
+        keywords: &["Neptune", "Voyager 2", "Perturbation", "164.8 Years", "Ice Giant"],
+        related_slugs: &["kb://cycles/outer-triple", "kb://bodies/pluto"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/neptune.jpg"),
+        nasa_id: Some("PIA01492"),
+        nasa_credit: Some("NASA / JPL / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/neptune/"),
+        science_facts: &[
+            FactPair("Mean Radius", "24,622 km"),
+            FactPair("Semi-Major Axis", "30.07 AU (4.5B km)"),
+            FactPair("Orbital Period", "164.79 Julian yrs"),
+            FactPair("Axial Tilt", "28.32° (~41 yr/season)"),
+            FactPair("Discovery Date", "Sep 23, 1846 (Math)"),
+            FactPair("Visual Magnitude", "+7.7 to +8.0 mag"),
+        ],
+        sources: &[
+            "NASA Neptune Science — https://science.nasa.gov/neptune/",
+            "NASA Voyager 2 Neptune Encounter Data",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/pluto",
+        category: "bodies",
+        title: "Pluto (♇ • Kuiper Belt Dwarf Planet)",
+        subtitle: "247.9-year 3:2 resonant orbit • 17.16° inclination & asymmetric sign speed",
+        symbol: "♇",
+        astronomy: "Revealed in crisp detail by NASA's New Horizons flyby in July 2015, Pluto spans 2,377 km in diameter with a nitrogen-ice Sputnik Planitia basin and water-ice mountains. Its highly eccentric (0.2488) and 17.16°-inclined orbit brings it inside Neptune's orbit at perihelion (29.66 AU, 1979–1999) out to 49.31 AU aphelion—causing sign transit durations to vary from ~11.5 years (Scorpio) to ~31 years (Taurus).",
+        astrology: "Tracked in PARABOLA over the full 30,390-year JPL DE441 barycentric span; reaches high ecliptic latitudes (up to ±17° Out of Ecliptic Plane).",
+        preparation_notes: "At ~+14.3 mag, Pluto requires medium-to-large amateur telescopes (~250 mm aperture) visually.",
+        keywords: &["Pluto", "New Horizons", "Kuiper Belt", "3:2 Resonance", "248 Years"],
+        related_slugs: &["kb://cycles/saturn-pluto", "kb://cycles/uranus-pluto", "kb://cycles/outer-triple"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/pluto.jpg"),
+        nasa_id: Some("PIA19952"),
+        nasa_credit: Some("NASA / JHUAPL / SwRI / New Horizons"),
+        nasa_url: Some("https://science.nasa.gov/dwarf-planets/pluto/"),
+        science_facts: &[
+            FactPair("Mean Radius", "1,188.3 km"),
+            FactPair("Orbit Span", "29.66 – 49.31 AU (e=0.249)"),
+            FactPair("Orbital Period", "247.94 Julian yrs"),
+            FactPair("Orbital Inclination", "17.16° to Ecliptic"),
+            FactPair("Axial Tilt", "122.53°"),
+            FactPair("Companion", "Charon (Binary Barycenter)"),
+        ],
+        sources: &[
+            "NASA Pluto & New Horizons — https://science.nasa.gov/dwarf-planets/pluto/",
+            "JPL DE441 Kuiper-Belt Integration",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/chiron",
+        category: "bodies",
+        title: "2060 Chiron / 95P (⚷ • Prototype Centaur)",
+        subtitle: "50.4-year planet-crossing orbit bridging Saturn & Uranus",
+        symbol: "⚷",
+        astronomy: "Discovered by Charles Kowal in 1977, 2060 Chiron (~218 km wide) was the first recognized member of the 'Centaur' population—icy planetesimals scattered inward from the Kuiper Belt into dynamically chaotic, planet-crossing orbits between the giant planets. At perihelion (~8.47 AU inside Saturn's orbit), Chiron sublimes volatile ices into an active cometary coma (dual-designated 95P/Chiron).",
+        astrology: "Due to high eccentricity (0.379), sign residence ranges unevenly from under 2 years (Libra) to over 8 years (Aries), returning to its natal longitude around ages 49–51.",
+        preparation_notes: "PARABOLA computes Chiron directly from Swiss Ephemeris main asteroid elements across multi-century DE441 ranges.",
+        keywords: &["Chiron", "Centaur", "2060 Chiron", "95P", "Planetesimal"],
+        related_slugs: &["kb://transits/chiron-return", "kb://bodies/saturn", "kb://bodies/uranus"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/minor_body.jpg"),
+        nasa_id: Some("PIA21906"),
+        nasa_credit: Some("NASA / JPL-Caltech / Dawn Mission (Comparative Minor Body)"),
+        nasa_url: Some("https://science.nasa.gov/solar-system/asteroids/"),
+        science_facts: &[
+            FactPair("Minor Planet #", "2060 Chiron / Comet 95P"),
+            FactPair("Estimated Diameter", "~218 km"),
+            FactPair("Perihelion – Aphelion", "8.47 – 18.89 AU (e=0.379)"),
+            FactPair("Orbital Period", "50.42 years"),
+            FactPair("Inclination", "6.93° to Ecliptic"),
+            FactPair("Class", "Active Centaur (Ringed)"),
+        ],
+        sources: &[
+            "NASA Solar System Minor Bodies — https://science.nasa.gov/solar-system/asteroids/",
+            "JPL Small-Body Database 2060 Chiron",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://bodies/lunar-nodes",
+        category: "bodies",
+        title: "Lunar Nodes (☊ North • ☋ South)",
+        subtitle: "Ecliptic plane intersection axis • 18.613-year retrograde regression",
+        symbol: "☊",
+        astronomy: "Rather than physical masses, the Lunar Nodes are the two opposing geometric points where the Moon's 5.145°-inclined orbital plane pierces the ecliptic plane (North/Ascending crossing from south to north; South/Descending opposite at 180°). Solar tidal torques pull this intersection backward along the ecliptic at −19.35°/yr, driving the 173.31-day eclipse seasons and the 18.613-year Lunar Standstill cycle.",
+        astrology: "Every solar and lunar eclipse requires New or Full Moon syzygy near ☊ or ☋. Mean Node smooths short-term solar perturbations; True Node oscillates through stationary turns every few weeks.",
+        preparation_notes: "Watch the 2024–2026 eclipse seasons track through the Pisces–Virgo / Aries–Libra nodal transition as the Moon completes its Major Lunar Standstill.",
+        keywords: &["Lunar Nodes", "Rahu", "Ketu", "Draconic Cycle", "Eclipse Axis", "18.6 Years"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://transits/nodal-return", "kb://astronomy/ecliptic-declination-out-of-bounds"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/eclipses/"),
+        science_facts: &[
+            FactPair("Nodal Period", "18.613 years (6,798.4 d)"),
+            FactPair("Mean Motion", "−3'10.6\" / day (Retrograde)"),
+            FactPair("Draconic Month", "27.21222 days"),
+            FactPair("Eclipse Year", "346.62 days"),
+            FactPair("Lunar Plane Tilt", "5.145° to Ecliptic"),
+            FactPair("Solar Eclipse Limit", "|λ_Sun − λ_Node| ≤ 18.5°"),
+        ],
+        sources: &[
+            "NASA Eclipse Science — https://science.nasa.gov/moon/eclipses/",
+            "Explanatory Supplement to the Astronomical Almanac",
+        ],
+    },
+
+    // ── CORE ASTRONOMICAL CONCEPTS RELEVANT TO ASTROLOGERS ───────────────────
+    ArticleDef {
+        slug: "kb://astronomy/galactic-center",
+        category: "astronomy",
+        title: "Galactic Center (Sagittarius A* • IAU Sgr Region)",
+        subtitle: "4.3 million M☉ supermassive black hole • ~27°10' Sagittarius (2026 Tropical)",
+        symbol: "✦G",
+        astronomy: "Located 8.178 kpc (~26,670 light-years) away toward the constellation Sagittarius, the Galactic Center hosts Sagittarius A* (Sgr A*), a ~4.3-million-solar-mass supermassive black hole directly imaged by the Event Horizon Telescope. Its IAU 1958 coordinate origin lies at J2000 RA 17h45m40.04s, Dec −29°00'28.1\" (ecliptic longitude ~266°51' at J2000, precessing +50.29\"/yr to ~27°10' Sagittarius in 2026, ~5.6° south of the ecliptic). Because the Solar System orbits Sgr A* at ~220–230 km/s tilted ~60.2° to the Milky Way disk, the plane of our galaxy cuts sharply across the zodiac near ~27° Sagittarius and ~27° Gemini.",
+        astrology: "Serves both as a prominent fixed deep-sky reference point (~27° Sagittarius Tropical) and as the 0° Sagittarius anchor in Swiss Ephemeris galactic-aligned sidereal systems (available in PARABOLA's Laminar One Sidereal modes: SE_SIDM_GALCENT_0SAG and SE_SIDM_GALEQU_IAU1958).",
+        preparation_notes: "Dark-sky observers in Northern summer or Southern winter can spot the dense Lagoon, Trifid, and Pipe star clouds framing the Galactic Bulge low above the Sagittarius horizon.",
+        keywords: &["Galactic Center", "Sagittarius A*", "Milky Way", "Chandra", "Spitzer", "27 Sagittarius"],
+        related_slugs: &["kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/fixed-stars-and-proper-motion"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/galactic_center.jpg"),
+        nasa_id: Some("PIA12348"),
+        nasa_credit: Some("NASA / JPL-Caltech / ESA / CXC / STScI (Hubble + Spitzer + Chandra)"),
+        nasa_url: Some("https://science.nasa.gov/universe/exoplanets/our-milky-way-galaxy-how-do-we-know-what-it-looks-like/"),
+        science_facts: &[
+            FactPair("Distance", "8.178 kpc (~26,670 ly)"),
+            FactPair("Central SMBH Mass", "~4.30 × 10⁶ Solar Masses"),
+            FactPair("2026 Tropical Lon", "~27°10' Sagittarius (267.17°)"),
+            FactPair("Ecliptic Latitude", "−5.61° South of Ecliptic"),
+            FactPair("Solar Gal. Orbit", "~225–250 Myr at ~230 km/s"),
+            FactPair("Galactic Tilt", "60.2° to Ecliptic Plane"),
+        ],
+        sources: &[
+            "NASA / JPL PIA12348 Great Observatories Galactic Core Composite",
+            "ESO GRAVITY Collaboration (Abuter et al.) & Event Horizon Telescope (Sgr A*)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/syzygy",
+        category: "astronomy",
+        title: "Syzygy (Collinear Gravitational Alignment)",
+        subtitle: "New Moon, Full Moon, eclipses, transits & maximal tidal alignment",
+        symbol: "☌☍",
+        astronomy: "From the Ancient Greek 'syzygia' (yoking together), a syzygy occurs whenever three celestial bodies align approximately along a straight line in space—principally Sun, Earth, and Moon at 0° conjunction (New Moon) and 180° opposition (Full Moon). During syzygy, solar and lunar tidal potentials add constructively, producing Spring Tides with ~40% greater coastal range than quadrature Neap Tides. When syzygy also falls near the Moon's orbital nodes (latitudes under ~±1.5° at New or ±1.0° at Full Moon), solar or lunar eclipses take place; Mercury and Venus transits across the solar disk are rarer planetary syzygies.",
+        astrology: "Hellenistic astrology (Ptolemy's Tetrabiblos, Vettius Valens) treated the pre-natal syzygy—the last New or Full Moon preceding birth—as a foundational chronological anchor for length-of-life, profection, and eclipse sensitivity.",
+        preparation_notes: "Pair PARABOLA's Pattern Search 'Separate by Moon Phases' with 'Eclipse Only' to distinguish ordinary monthly syzygies from nodal eclipse syzygies.",
+        keywords: &["Syzygy", "New Moon", "Full Moon", "Eclipse", "Spring Tide", "Opposition", "Conjunction"],
+        related_slugs: &["kb://lunations/eclipses", "kb://astronomy/perigee-apogee-apsides", "kb://aspects/conjunction"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/solar_eclipse.jpg"),
+        nasa_id: Some("AFRC2017-0233-009"),
+        nasa_credit: Some("NASA / Carla Thomas (Armstrong Flight Research Center)"),
+        nasa_url: Some("https://science.nasa.gov/eclipses/"),
+        science_facts: &[
+            FactPair("Syzygy Elongations", "0° (Conj.) & 180° (Opp.)"),
+            FactPair("Tidal Effect", "Constructive Spring Tides"),
+            FactPair("Saros Eclipse Cycle", "18 yrs 11.3 d (223 lunations)"),
+            FactPair("Node Margin (Solar)", "±15.4° – 18.5° along ecliptic"),
+            FactPair("Node Margin (Lunar)", "±9.6° – 12.2° along ecliptic"),
+            FactPair("Moon Disk Match", "~0.5° (~400× smaller, ~400× closer)"),
+        ],
+        sources: &[
+            "NASA Eclipse Science & Geometry — https://science.nasa.gov/eclipses/",
+            "Claudius Ptolemy, Tetrabiblos Book III (Pre-natal Syzygy)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/perigee-apogee-apsides",
+        category: "astronomy",
+        title: "Perigee, Apogee & Orbital Apsides",
+        subtitle: "Kepler's Second Law • Closest/farthest distance, angular speed & supermoons",
+        symbol: "◉",
+        astronomy: "No planetary or lunar orbit is a perfect circle: every ellipse has two apsides—its closest point (Perigee for Earth-orbiting Moon; Perihelion for Sun-orbiting planets) and its farthest point (Apogee / Aphelion). By Kepler's Second Law (conservation of angular momentum, r²θ' = const), every body sweeps its fastest ecliptic speed at periapsis and slowest at apoapsis. At lunar perigee (~356,500–363,300 km), the Moon appears ~14% wider in angular diameter and ~30% brighter than at apogee (~405,500–406,700 km). When Full Moon coincides with perigee, tidal forcing reaches a Proxigean Spring Tide.",
+        astrology: "The Moon's Black Moon / Mean Apogee ('Lilith') tracks the Moon's apogee axis, advancing slowly prograde in ~8.85 years. PARABOLA computes live `swe_nod_aps_ut` perigee/perihelion positions directly per chart epoch.",
+        preparation_notes: "Check the Planet Inspector inside Chart View to see exact live apsidal progress (`0%` = Perigee/Perihelion, `100%` = Apogee/Aphelion) and apparent angular size in arcseconds.",
+        keywords: &["Perigee", "Apogee", "Perihelion", "Aphelion", "Apsides", "Supermoon", "Kepler"],
+        related_slugs: &["kb://bodies/moon", "kb://astronomy/syzygy", "kb://lunations/full-moon"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
+        nasa_id: Some("MAF_20250314_BloodMoonEclipse01"),
+        nasa_credit: Some("NASA / Michoud Assembly Facility"),
+        nasa_url: Some("https://science.nasa.gov/moon/supermoons/"),
+        science_facts: &[
+            FactPair("Moon Perigee Speed", "~1.08 km/s (~15.3°/day)"),
+            FactPair("Moon Apogee Speed", "~0.97 km/s (~11.8°/day)"),
+            FactPair("Anomalistic Month", "27.55455 days (apse-to-apse)"),
+            FactPair("Apsidal Precession", "8.85 yrs prograde (Moon)"),
+            FactPair("Supermoon vs Micro", "+14% diameter / +30% light"),
+            FactPair("Earth Perihelion", "~Jan 3–4 (0.9833 AU)"),
+        ],
+        sources: &[
+            "NASA Supermoon & Lunar Orbit Overview — https://science.nasa.gov/moon/supermoons/",
+            "Swiss Ephemeris `swe_nod_aps_ut` Apsidal Computation",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/retrograde-and-synodic-cycles",
+        category: "astronomy",
+        title: "Apparent Retrograde Motion & Synodic Loops",
+        subtitle: "Orbital overtaking parallax • Stationary inflection points (dλ/dt = 0)",
+        symbol: "℞",
+        astronomy: "Planets never physically reverse in their heliocentric orbits. Apparent retrograde motion occurs purely from relative Earth–planet parallax as a faster inner orbit overtakes a slower outer orbit: just as a faster car passing another on a highway makes the slower car briefly appear to drift backward against distant mountains, Earth overtaking Mars, Jupiter, or Saturn reverses their apparent westward-to-eastward track against background constellations. Superior planets always reach minimum Earth distance and peak visual brilliance squarely around retrograde midpoint (solar opposition).",
+        astrology: "Retrograde stations (S℞ / SD) mark inflection zeros of ecliptic speed (dλ/dt = 0) along the synodic cycle, emphasized in classical planetary visibility doctrines as peaks of brightness (acronychal rising) for outer planets and unseen interior passes for Venus and Mercury.",
+        preparation_notes: "Drag any planet smoothly in PARABOLA's Watch-Hand Winding mode to watch superior planets reverse cleanly across oppositions and inferior planets loop around conjunctions.",
+        keywords: &["Retrograde", "Stationary", "Synodic Cycle", "Parallax", "Opposition", "Station"],
+        related_slugs: &["kb://bodies/mars", "kb://bodies/mercury", "kb://astronomy/planetary-phases-and-seasons"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/mars.jpg"),
+        nasa_id: Some("PIA00407"),
+        nasa_credit: Some("NASA / JPL-Caltech / MSSS"),
+        nasa_url: Some("https://science.nasa.gov/mars/"),
+        science_facts: &[
+            FactPair("Mercury Retrograde", "~21–24 days (every 116 d)"),
+            FactPair("Venus Retrograde", "~40–42 days (every 584 d)"),
+            FactPair("Mars Retrograde", "~72 days (every 780 d)"),
+            FactPair("Jupiter Retrograde", "~121 days (every 399 d)"),
+            FactPair("Saturn Retrograde", "~138 days (every 378 d)"),
+            FactPair("Peak Outer Brightness", "Retrograde Midpoint (180°)"),
+        ],
+        sources: &[
+            "NASA Mars Opposition & Retrograde Guide — https://science.nasa.gov/mars/",
+            "Ptolemy Almagest & Galileo Sidereus Nuncius",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/equinoxes-solstices-precession",
+        category: "astronomy",
+        title: "Equinoxes, Solstices & Axial Precession",
+        subtitle: "Tropical coordinate origin vs IAU constellations & Sidereal frames",
+        symbol: "♈︎⚖",
+        astronomy: "Earth's 23.439° tilt creates two planes intersecting at the Vernal (March) and Autumnal (September) Equinoxes. Because Earth has an equatorial bulge pulled by the Moon and Sun, its spin axis precesses westward once every ~25,772 years (~50.29\"/yr = 1° per ~71.6 years). Consequently, 0° Tropical Aries—anchored astronomically to the northern spring equinox—drifts smoothly westward across the IAU background constellations by one full sign roughly every 2,148 years.",
+        astrology: "Tropical astrology aligns zodiacal degrees with Earth's seasonal solar insolation curve (L_s), whereas Sidereal systems apply an Ayanamsa offset anchored to fixed stars (Spica, Aldebaran) or the Galactic Center—all benchmarked simultaneously in PARABOLA's Laminar One engine.",
+        preparation_notes: "Explore the precession rate side-by-side across millennia using PARABOLA's Sidereal Research mode or DE441 deep-time timelines.",
+        keywords: &["Precession", "Equinox", "Solstice", "Tropical", "Sidereal", "Ayanamsa", "Obliquity"],
+        related_slugs: &["kb://bodies/earth", "kb://astronomy/galactic-center", "kb://astronomy/planetary-phases-and-seasons"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/earth.jpg"),
+        nasa_id: Some("AS17-148-22727"),
+        nasa_credit: Some("NASA / Apollo 17 Crew"),
+        nasa_url: Some("https://science.nasa.gov/earth/"),
+        science_facts: &[
+            FactPair("Axial Precession", "50.29\"/yr (~25,772 yr cycle)"),
+            FactPair("Sign Drift Time", "~2,148 years per 30°"),
+            FactPair("Mean Obliquity (J2000)", "23°26'21.4\" (23.4393°)"),
+            FactPair("Nutation Amplitude", "±9.21\" in 18.613 yr cycle"),
+            FactPair("Solar Solstices", "Declination ±23.44° Max/Min"),
+        ],
+        sources: &[
+            "NASA Seasons & Obliquity Science — https://science.nasa.gov/earth/",
+            "IAU 2006 Fukushima-Williams Precession-Nutation (Laminar One)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/planetary-phases-and-seasons",
+        category: "astronomy",
+        title: "Planetary Phases, Disk Size & Seasonal Cycles (L_s)",
+        subtitle: "Optical illumination physics (`swe_pheno_ut`) & IAU spin-pole seasons",
+        symbol: "◐",
+        astronomy: "Every non-luminous Solar System body exhibits sunlight illumination phases governed by its Sun–Planet–Earth phase angle: Venus and Mercury swing from full (0% phase angle near superior conjunction) down to razor-thin crescents near inferior conjunction, while outer planets never exceed small gibbous phase angles (Mars up to ~47°, Jupiter ≤12°, Saturn ≤6.4°). Meanwhile, combining Swiss Ephemeris heliocentric J2000 equatorial vectors with IAU/NASA WGCCRE spin poles computes true planetocentric solar longitude (L_s) and seasons for Earth (23.4°), Mars (25.2°), Saturn (26.7°), Uranus (97.8°), Neptune (28.3°), and Pluto (122.5°).",
+        astrology: "Enables examining heliacal visibility phases (Morning Star vs Evening Star, Combust, Cazimi, Dichotomy) and each planet's own hemispheric solar season alongside traditional chart longitudes.",
+        preparation_notes: "Open any planet in Chart View -> Planet Inspector or run `parabola kb phenomena` to read live phase illumination %, apparent arcsecond diameter, magnitude, and seasonal L_s.",
+        keywords: &["Planetary Phase", "Mars Seasons", "Saturn Rings", "Solar Longitude", "swe_pheno_ut"],
+        related_slugs: &["kb://bodies/venus", "kb://bodies/mars", "kb://bodies/saturn", "kb://bodies/uranus"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[
+            FactPair("Venus Phase Range", "0% – 100% ( Crescent – Full )"),
+            FactPair("Mars Max Phase Defect", "~87% Min Lit (Phase Angle ~47°)"),
+            FactPair("Saturn Season Span", "~7.4 Earth yrs per season"),
+            FactPair("Uranus Season Span", "~21.0 Earth yrs per season"),
+            FactPair("Mercury / Jupiter", "<4° tilt (Virtually Seasonless)"),
+        ],
+        sources: &[
+            "NASA / IAU WGCCRE 2015 Cartographic Coordinates Report",
+            "Swiss Ephemeris `swe_pheno_ut` (Mallama & Hilton 2018)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/fixed-stars-and-proper-motion",
+        category: "astronomy",
+        title: "Fixed Stars, Spectral Color & Proper Motion",
+        subtitle: "3D space velocities, parallax distances & epoch precession across millennia",
+        symbol: "★",
+        astronomy: "Although classical astronomers called background stars 'fixed' relative to fast-wandering planets, every star moves through three-dimensional Milky Way space. Across decades and millennia, nearby stars measurably shift position via transverse proper motion (e.g., Sirius −1.34\"/yr at 8.6 ly, Arcturus 2.28\"/yr at 37 ly, Barnard's Star 10.3\"/yr at 5.96 ly) superimposed atop Earth's faster 50.29\"/yr axial precession.",
+        astrology: "Conjunctions and horizon parans with bright ecliptic/zodiacal stars (Regulus, Aldebaran, Antares, Fomalhaut, Spica, Sirius) require epoch-exact precession from J2000—handled natively across PARABOLA's 144-star sky catalog and `swe_fixstar2_ut`.",
+        preparation_notes: "In Night Sky Planetarium mode, tap any star to inspect its J2000 coordinates, B-V spectral color temperature index, and live visual magnitude.",
+        keywords: &["Fixed Stars", "Proper Motion", "Sirius", "Regulus", "Parallax", "Hubble"],
+        related_slugs: &["kb://astronomy/galactic-center", "kb://astronomy/equinoxes-solstices-precession"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/deep_sky.jpg"),
+        nasa_id: Some("PIA15415"),
+        nasa_credit: Some("NASA / JPL-Caltech / GALEX (Cygnus Loop Supernova Remnant)"),
+        nasa_url: Some("https://science.nasa.gov/universe/stars/"),
+        science_facts: &[
+            FactPair("Sirius Distance", "8.60 light-years (−1.46 mag)"),
+            FactPair("Regulus (Leo)", "79 ly (Crossed into Virgo 2011)"),
+            FactPair("Spica (Virgo)", "250 ly (Sidereal Fagan/Lahiri Ref)"),
+            FactPair("Aldebaran (Tau)", "65 ly (Orange Giant K5III)"),
+            FactPair("Fomalhaut (PsA)", "25 ly (Royal Star + Debris Disk)"),
+        ],
+        sources: &[
+            "NASA Stars Overview — https://science.nasa.gov/universe/stars/",
+            "ESA Gaia DR3 / Hipparcos Astrometric Catalog",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://astronomy/ecliptic-declination-out-of-bounds",
+        category: "astronomy",
+        title: "Declination & Out-of-Bounds Limits (±23.44°)",
+        subtitle: "Why Moon, Venus, Mars & Pluto climb past the Solar Solstice Tropics",
+        symbol: "↕",
+        astronomy: "Because the Sun travels strictly along the ecliptic plane (latitude β = 0°), solar declination never exceeds Earth's axial obliquity (±23°26' at the Tropics of Cancer and Capricorn). Planets and the Moon have non-zero orbital inclinations (Moon 5.15°, Venus 3.39°, Mercury 7.00°, Pluto 17.16°). Whenever a body reaches high positive or negative ecliptic latitude near 0° Cancer or 0° Capricorn, its north/south declination pushes past ±23°26' ('Out of Bounds')—producing the extreme ±28.6° Moon declinations of the 18.613-year Major Lunar Standstill (active 2024–2025).",
+        astrology: "Used alongside parallels and contraparallels of declination (δ₁ ≈ ±δ₂) as three-dimensional spherical geometry supplements to flat 2D ecliptic longitudes.",
+        preparation_notes: "Bodies flagged 'OUT OF BOUNDS' in PARABOLA's Chart View exhibit noticeably higher or lower local rise/set azimuth extremes on the Horizon Sky dome.",
+        keywords: &["Out of Bounds", "Declination", "Lunar Standstill", "Parallels", "Obliquity"],
+        related_slugs: &["kb://bodies/moon", "kb://bodies/pluto", "kb://astronomy/equinoxes-solstices-precession"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("Solar Max Dec", "±23°26' (Earth Obliquity ε)"),
+            FactPair("Moon Max Standstill", "±28°35' (when ☊ near 0° Ari)"),
+            FactPair("Moon Minor Standstill", "±18°17' (when ☊ near 0° Lib)"),
+            FactPair("Standstill Period", "18.613 years"),
+            FactPair("Pluto Max Dec", "~±23°–24°+ (i = 17.16°)"),
+        ],
+        sources: &[
+            "NASA Lunar Standstill & Ecliptic Geometry Notes",
+            "IAU Spherical Astronomy Standards",
+        ],
+    },
+
+    // ── LIFECYCLE RETURNS & MAJOR TRANSIT THRESHOLDS ──────────────────────────
+    ArticleDef {
+        slug: "kb://transits/saturn-return",
+        category: "transits",
+        title: "Saturn Return (♄ ☌ Natal ♄)",
+        subtitle: "~29.46-year sidereal/tropical orbital period return",
+        symbol: "♄",
+        astronomy: "Saturn completes one heliocentric orbit in ~29.457 Julian years (~10,759 days). Because Earth overtakes Saturn roughly every 378 days, a Saturn Return commonly manifests as either a single clean direct transit or a three-pass retrograde sequence spanning 8 to 11 months. Approaching alerts fire at a 5° applying orb—roughly 3 to 6 months before first exact conjunction—when transiting Saturn enters the active return corridor.",
+        astrology: "Historically studied around ~29.5, ~59, and ~88.5 years of age as Saturn returns to the ecliptic longitude it held at birth.",
+        preparation_notes: "Audit where time, labor, and obligations are overextended. When Saturn enters the 5° applying pre-exact shadow ('about to begin'), document existing commitments before the first exact station clarifies what remains sustainable.",
+        keywords: &["Saturn Return", "Age 29", "Age 59", "Age 88", "Maturation", "Boundaries", "Retrograde Passes"],
+        related_slugs: &["kb://bodies/saturn", "kb://transits/saturn-opposition", "kb://transits/saturn-square", "kb://cycles/saturn-pluto"],
+        preset_query_key: Some("saturn_return_approaching"),
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[
+            FactPair("Orbital Period", "29.457 yrs (~10,759 d)"),
+            FactPair("Mean Motion", "~12.22° per Earth year"),
+            FactPair("Synodic Retrograde", "Every ~378.1 days (~138 d Rx)"),
+        ],
+        sources: &["NASA Saturn Fact Sheet — https://science.nasa.gov/saturn/"],
+    },
+    ArticleDef {
+        slug: "kb://transits/saturn-opposition",
+        category: "transits",
+        title: "Saturn Opposition (♄ ☍ Natal ♄)",
+        subtitle: "~14.7-year half-cycle culmination & polarity check",
+        symbol: "♄",
+        astronomy: "Occurs halfway between Saturn Returns (~14.5–15 years after birth or previous return) when transiting Saturn stands 180° opposite natal Saturn's ecliptic longitude, often involving up to three exact passes across retrograde motion.",
+        astrology: "Illuminates outward results and relational counterweights to the foundations laid at the prior Saturn Return or birth. External pressures mirror whether chosen responsibilities match inner purpose.",
+        preparation_notes: "Compare current obligations against commitments started ~7 or ~14 years ago; adjust unsustainable workloads before pruning becomes involuntary.",
+        keywords: &["Saturn Opposition", "Half Return", "Age 14", "Age 44", "Accountability"],
+        related_slugs: &["kb://transits/saturn-return", "kb://transits/saturn-square", "kb://aspects/opposition"],
+        preset_query_key: Some("saturn_opposition"),
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[],
+        sources: &["NASA Saturn Fact Sheet"],
+    },
+    ArticleDef {
+        slug: "kb://transits/saturn-square",
+        category: "transits",
+        title: "Saturn Square (♄ □ Natal ♄)",
+        subtitle: "Opening (~7.3y) & closing (~22.1y) quarter-cycle pivots",
+        symbol: "♄",
+        astronomy: "Occurs at ±90° (~7.3 years and ~22.1 years into the 29.46-year Saturn cycle) when Saturn forms an exact quadrature to its natal longitude.",
+        astrology: "Acts as a structural stress test: the waxing square demands assertive action to build real form, while the waning square clears obsolete obligations ahead of the upcoming Saturn Return.",
+        preparation_notes: "Focus on bottleneck elimination and skill consolidation rather than sweeping overexpansion.",
+        keywords: &["Saturn Square", "Crisis in Action", "Age 7", "Age 22", "Age 36", "Age 51"],
+        related_slugs: &["kb://transits/saturn-return", "kb://transits/saturn-opposition", "kb://aspects/square"],
+        preset_query_key: Some("saturn_square"),
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[],
+        sources: &["NASA Saturn Fact Sheet"],
+    },
+    ArticleDef {
+        slug: "kb://transits/jupiter-return",
+        category: "transits",
+        title: "Jupiter Return (♃ ☌ Natal ♃)",
+        subtitle: "~11.86-year horizon, growth & publishing renewal cycle",
+        symbol: "♃",
+        astronomy: "Jupiter returns to its natal ecliptic degree roughly every 11.86 years (~4,332.6 days), frequently repeating exact passes across its ~121-day annual retrograde arc.",
+        astrology: "Marks completion of one full Jovian revolution (~30°/year average progression across all twelve signs).",
+        preparation_notes: "Inspect multi-pass retrograde timing using Timeline Scrubbing or Pattern Search.",
+        keywords: &["Jupiter Return", "Age 12", "Age 24", "Age 36", "Age 48", "Expansion"],
+        related_slugs: &["kb://bodies/jupiter", "kb://cycles/great-conjunction", "kb://aspects/conjunction"],
+        preset_query_key: Some("jupiter_return"),
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA22946"),
+        nasa_credit: Some("NASA / JPL-Caltech / SwRI / MSSS / Kevin M. Gill"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Orbital Period", "11.862 yrs (4,332.6 d)"),
+            FactPair("Mean Speed", "~30.35° per year"),
+        ],
+        sources: &["NASA Jupiter Science — https://science.nasa.gov/jupiter/"],
+    },
+    ArticleDef {
+        slug: "kb://transits/uranus-opposition",
+        category: "transits",
+        title: "Uranus Opposition (♅ ☍ Natal ♅)",
+        subtitle: "~42-year half-orbit opposition across Uranus's 84.02-year path",
+        symbol: "♅",
+        astronomy: "Because Uranus orbits in ~84.02 years with noticeable orbital eccentricity (perihelion 1966 / aphelion 2009), the exact Uranus Opposition falls anywhere between ages ~38 and ~45 and typically executes 3 to 5 passes.",
+        astrology: "Halfway cycle (~180° longitude difference) relative to birth position along Uranus's slow 84-year revolution.",
+        preparation_notes: "Inspect exact multi-pass dates across consecutive ~155-day Uranian retrogrades.",
+        keywords: &["Uranus Opposition", "Midlife", "Age 42", "Individuation", "Awakening"],
+        related_slugs: &["kb://bodies/uranus", "kb://transits/saturn-return", "kb://cycles/uranus-pluto", "kb://aspects/opposition"],
+        preset_query_key: Some("uranus_opposition"),
+        image_asset: Some("assets/knowledge/nasa/uranus.jpg"),
+        nasa_id: Some("PIA18182"),
+        nasa_credit: Some("NASA / JPL-Caltech / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/uranus/"),
+        science_facts: &[FactPair("Orbital Period", "84.02 yrs (~42 yr half-orbit)")],
+        sources: &["NASA Uranus Science — https://science.nasa.gov/uranus/"],
+    },
+    ArticleDef {
+        slug: "kb://transits/nodal-return",
+        category: "transits",
+        title: "Lunar Nodal Return (☊ ☌ Natal ☊)",
+        subtitle: "~18.613-year draconic eclipse-axis & lunar standstill cycle",
+        symbol: "☊",
+        astronomy: "The Moon's orbital nodes regress along the ecliptic at ~19.35° per year, completing a full 360° draconic cycle every 18.613 years (~6,798.4 days). Both True Node (oscillating) and Mean Node are supported.",
+        astrology: "Re-synchronizes lunar eclipse corridors with the birth nodal axis around ages 18.6, 37.2, 55.8, and 74.5.",
+        preparation_notes: "Pay special attention to solar and lunar eclipses occurring within months of exact Nodal Return.",
+        keywords: &["Nodal Return", "Age 18", "Age 37", "Age 56", "Eclipse Axis"],
+        related_slugs: &["kb://bodies/lunar-nodes", "kb://transits/nodal-reversal", "kb://lunations/eclipses"],
+        preset_query_key: Some("nodal_return"),
+        image_asset: Some("assets/knowledge/nasa/solar_eclipse.jpg"),
+        nasa_id: Some("AFRC2017-0233-009"),
+        nasa_credit: Some("NASA / Carla Thomas (AFRC)"),
+        nasa_url: Some("https://science.nasa.gov/moon/eclipses/"),
+        science_facts: &[],
+        sources: &["NASA Eclipse & Nodal Science"],
+    },
+    ArticleDef {
+        slug: "kb://transits/nodal-reversal",
+        category: "transits",
+        title: "Inverse Nodal Return (☊ ☍ Natal ☊)",
+        subtitle: "~9.3-year Nodal polarity & directional recalibration",
+        symbol: "☋",
+        astronomy: "Occurs halfway through the 18.61-year nodal cycle (~9.3 years), when transiting North Node aligns with natal South Node and vice versa.",
+        astrology: "Occurs at half-draconic cycle (~9.3 years) when the Moon's ascending and descending ecliptic crossings invert relative to birth.",
+        preparation_notes: "Inspect eclipse seasons coinciding near this 180° nodal inversion.",
+        keywords: &["Nodal Reversal", "Inverse Nodes", "Age 9", "Age 28", "Age 46"],
+        related_slugs: &["kb://bodies/lunar-nodes", "kb://transits/nodal-return", "kb://lunations/eclipses"],
+        preset_query_key: Some("nodal_reversal"),
+        image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
+        nasa_id: Some("MAF_20250314_BloodMoonEclipse01"),
+        nasa_credit: Some("NASA / Michoud Assembly Facility"),
+        nasa_url: Some("https://science.nasa.gov/moon/eclipses/"),
+        science_facts: &[],
+        sources: &["NASA Eclipse & Nodal Science"],
+    },
+    ArticleDef {
+        slug: "kb://transits/chiron-return",
+        category: "transits",
+        title: "Chiron Return (⚷ ☌ Natal ⚷)",
+        subtitle: "~50.4-year eccentric Centaur orbital return",
+        symbol: "⚷",
+        astronomy: "Centaur Chiron follows a strongly eccentric orbit (50.42 years, perihelion inside Saturn's orbit, aphelion near Uranus), so the first Chiron Return arrives around age 49–51 depending on birth decade.",
+        astrology: "Marks one complete revolution of 2060 Chiron back to its birth longitude.",
+        preparation_notes: "Compare Chiron's variable orbital angular velocity between Aries (~2°/yr) and Libra (~20°/yr).",
+        keywords: &["Chiron Return", "Age 50", "Centaur", "Eccentric Orbit"],
+        related_slugs: &["kb://bodies/chiron", "kb://transits/uranus-opposition", "kb://transits/saturn-return"],
+        preset_query_key: Some("chiron_return"),
+        image_asset: Some("assets/knowledge/nasa/minor_body.jpg"),
+        nasa_id: Some("PIA21906"),
+        nasa_credit: Some("NASA / JPL-Caltech / Dawn"),
+        nasa_url: Some("https://science.nasa.gov/solar-system/asteroids/"),
+        science_facts: &[],
+        sources: &["JPL Small-Body Database 2060 Chiron"],
+    },
+    ArticleDef {
+        slug: "kb://transits/mars-return",
+        category: "transits",
+        title: "Mars Return (♂ ☌ Natal ♂)",
+        subtitle: "~687-day (~1.88-year) sidereal/tropical revolution",
+        symbol: "♂",
+        astronomy: "Mars returns to its natal ecliptic degree roughly every 687 days—longer when retrograde overlaps the natal degree (every ~15–17 years).",
+        astrology: "Completes one 687-day Martian orbit back to birth longitude.",
+        preparation_notes: "Inspect Mars distance, apparent magnitude, and Areocentric season (L_s) in Chart View.",
+        keywords: &["Mars Return", "687 Days", "2-Year Cycle"],
+        related_slugs: &["kb://bodies/mars", "kb://aspects/conjunction"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/mars.jpg"),
+        nasa_id: Some("PIA00407"),
+        nasa_credit: Some("NASA / JPL-Caltech / MSSS"),
+        nasa_url: Some("https://science.nasa.gov/mars/"),
+        science_facts: &[],
+        sources: &["NASA Mars Fact Sheet"],
+    },
+    ArticleDef {
+        slug: "kb://transits/solar-return",
+        category: "transits",
+        title: "Solar Return (☉ ☌ Natal ☉)",
+        subtitle: "Exact annual solar-longitude alignment (~365.242 days)",
+        symbol: "☉",
+        astronomy: "Computed to the exact arcsecond where apparent tropical (or chosen sidereal) Sun matches natal Solar longitude once per tropical/sidereal year.",
+        astrology: "Annual solar return timestamp coinciding with birth solar longitude within ~±1 day due to leap-year calendar drift.",
+        preparation_notes: "Compare the Solar Return chart with current outer-planet transits and Moon phase.",
+        keywords: &["Solar Return", "Annual Chart", "Tropical Year"],
+        related_slugs: &["kb://bodies/sun", "kb://aspects/conjunction", "kb://lunations/new-moon"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/sun.jpg"),
+        nasa_id: Some("PIA17669"),
+        nasa_credit: Some("NASA / SDO / AIA"),
+        nasa_url: Some("https://science.nasa.gov/sun/"),
+        science_facts: &[],
+        sources: &["NASA Sun Fact Sheet"],
+    },
+
+    // ── ASPECT GEOMETRY ───────────────────────────────────────────────────────
+    ArticleDef {
+        slug: "kb://aspects/conjunction",
+        category: "aspects",
+        title: "Conjunction (0° • Syzygy)",
+        subtitle: "Direct longitudinal fusion & cycle seed point",
+        symbol: "☌",
+        astronomy: "Two bodies share the same ecliptic longitude (|λ₁ − λ₂| ≈ 0°). Marks the synodic zero-point where a new planetary relationship begins.",
+        astrology: "Fundamental alignment of shared ecliptic longitude; compare with ecliptic latitude β to see whether a true close appulse or occultation occurs.",
+        preparation_notes: "Check which planet moves slower and check live elongation / phase metrics via `swe_pheno_ut`.",
+        keywords: &["Conjunction", "0 deg", "Syzygy", "Cycle Seed"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://cycles/great-conjunction", "kb://aspects/opposition"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/solar_eclipse.jpg"),
+        nasa_id: Some("AFRC2017-0233-009"),
+        nasa_credit: Some("NASA / Carla Thomas"),
+        nasa_url: Some("https://science.nasa.gov/eclipses/"),
+        science_facts: &[],
+        sources: &["IAU Celestial Mechanics"],
+    },
+    ArticleDef {
+        slug: "kb://aspects/semisextile",
+        category: "aspects",
+        title: "Semisextile (30° • Twelfth Harmonic)",
+        subtitle: "360° / 12 longitudinal separation",
+        symbol: "⚺",
+        astronomy: "30° ecliptic separation (360° / 12)—one zodiac sign apart.",
+        astrology: "Twelfth-harmonic angular separation.",
+        preparation_notes: "Use tight orbs (1°–2°) for crisp timing.",
+        keywords: &["Semisextile", "30 deg", "Minor Aspect", "12th Harmonic"],
+        related_slugs: &["kb://aspects/quincunx", "kb://aspects/sextile"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/semisquare",
+        category: "aspects",
+        title: "Semisquare (45° • Eighth Harmonic)",
+        subtitle: "360° / 8 octile angular separation",
+        symbol: "∠",
+        astronomy: "45° separation (360° / 8), bisecting the 90° square.",
+        astrology: "Eighth-harmonic octile separation.",
+        preparation_notes: "Effective with tight orbs (1.5°–2.5°).",
+        keywords: &["Semisquare", "45 deg", "Octile", "8th Harmonic"],
+        related_slugs: &["kb://aspects/sesquiquadrate", "kb://aspects/square"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/sextile",
+        category: "aspects",
+        title: "Sextile (60° • Sixth Harmonic)",
+        subtitle: "360° / 6 hexagonal angular separation",
+        symbol: "⚹",
+        astronomy: "60° angular separation (360° / 6).",
+        astrology: "Sixth-harmonic aspect.",
+        preparation_notes: "Check whether the separation is applying (orb shrinking) or separating.",
+        keywords: &["Sextile", "60 deg", "Hexagon", "6th Harmonic"],
+        related_slugs: &["kb://aspects/trine", "kb://aspects/conjunction"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/quintile",
+        category: "aspects",
+        title: "Quintile (72° • Fifth Harmonic)",
+        subtitle: "360° / 5 pentagonal angular separation",
+        symbol: "Q",
+        astronomy: "72° angular separation (360° / 5), matching Venus's 5-lobed synodic pentagram symmetry over 8 years.",
+        astrology: "Fifth-harmonic pentagonal separation.",
+        preparation_notes: "Evaluate with tight orbs (≤ 2°) in pattern clusters.",
+        keywords: &["Quintile", "72 deg", "5th Harmonic"],
+        related_slugs: &["kb://aspects/biquintile", "kb://aspects/custom-harmonic"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/square",
+        category: "aspects",
+        title: "Square (90° • Quadrature)",
+        subtitle: "360° / 4 orthogonal separation (First/Last Quarter)",
+        symbol: "□",
+        astronomy: "90° quadrature (360° / 4), corresponding geometrically to First Quarter (dichotomy) and Last Quarter in a synodic phase cycle.",
+        astrology: "Fourth-harmonic perpendicular aspect.",
+        preparation_notes: "Distinguish waxing vs. waning phase and check which planet is retrograde.",
+        keywords: &["Square", "90 deg", "Quadrature", "4th Harmonic"],
+        related_slugs: &["kb://cycles/uranus-pluto", "kb://transits/saturn-square"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/trine",
+        category: "aspects",
+        title: "Trine (120° • Third Harmonic)",
+        subtitle: "360° / 3 equilateral triangle separation",
+        symbol: "△",
+        astronomy: "120° separation (360° / 3), forming an equilateral triangle along the ecliptic.",
+        astrology: "Third-harmonic aspect uniting signs 120° apart.",
+        preparation_notes: "Inspect applying vs. separating orb trend.",
+        keywords: &["Trine", "120 deg", "3rd Harmonic"],
+        related_slugs: &["kb://aspects/sextile", "kb://cycles/pattern-resonance"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/sesquiquadrate",
+        category: "aspects",
+        title: "Sesquiquadrate (135° • Eighth Harmonic)",
+        subtitle: "3 × 45° eighth-harmonic separation",
+        symbol: "⚼",
+        astronomy: "135° ecliptic separation (3 × 45°).",
+        astrology: "Supplementary octile separation.",
+        preparation_notes: "Helpful with tight orbs inside broader transit windows.",
+        keywords: &["Sesquiquadrate", "135 deg", "8th Harmonic"],
+        related_slugs: &["kb://aspects/semisquare", "kb://aspects/square"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/biquintile",
+        category: "aspects",
+        title: "Biquintile (144° • Fifth Harmonic)",
+        subtitle: "2 × 72° pentagonal star geometry",
+        symbol: "bQ",
+        astronomy: "144° separation (2 × 72°).",
+        astrology: "Second-multiple fifth-harmonic aspect.",
+        preparation_notes: "Use orbs of 1°–2° when scanning multi-century epochs.",
+        keywords: &["Biquintile", "144 deg", "5th Harmonic"],
+        related_slugs: &["kb://aspects/quintile", "kb://aspects/custom-harmonic"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/quincunx",
+        category: "aspects",
+        title: "Quincunx / Inconjunct (150°)",
+        subtitle: "5-sign ecliptic separation (5 × 30°)",
+        symbol: "⚻",
+        astronomy: "150° separation (5 signs apart, 5/12 of the ecliptic circle).",
+        astrology: "Non-Ptolemaic ecliptic separation.",
+        preparation_notes: "Use tight 1°–2.5° orbs.",
+        keywords: &["Quincunx", "Inconjunct", "150 deg"],
+        related_slugs: &["kb://aspects/semisextile", "kb://aspects/opposition"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+    ArticleDef {
+        slug: "kb://aspects/opposition",
+        category: "aspects",
+        title: "Opposition (180° • Polarity & Outer Syzygy)",
+        subtitle: "180° ecliptic elongation (Full phase for Sun–outer planets)",
+        symbol: "☍",
+        astronomy: "180° ecliptic elongation across complementary points (such as Full Moon and superior planet oppositions at closest Earth approach).",
+        astrology: "Maximum angular separation in ecliptic longitude; superior planets always peak in brightness and retrofit backward near 180° solar opposition.",
+        preparation_notes: "Inspect live Earth-distance AU and apparent magnitude at opposition.",
+        keywords: &["Opposition", "180 deg", "Syzygy", "Brightness Peak"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://transits/saturn-opposition", "kb://lunations/full-moon"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
+        nasa_id: Some("MAF_20250314_BloodMoonEclipse01"),
+        nasa_credit: Some("NASA / Michoud Assembly Facility"),
+        nasa_url: Some("https://science.nasa.gov/moon/eclipses/"),
+        science_facts: &[],
+        sources: &["NASA Lunar & Planetary Opposition Reference"],
+    },
+    ArticleDef {
+        slug: "kb://aspects/custom-harmonic",
+        category: "aspects",
+        title: "Custom Angle & Harmonic Pattern Queries",
+        subtitle: "Arbitrary ecliptic separations across DE441",
+        symbol: "∠*",
+        astronomy: "PARABOLA's search engine evaluates arbitrary target angles (0°–180°) with customizable orbs across any pair of bodies or fixed chart degrees across 30,390 years of JPL DE441.",
+        astrology: "Supports testing any harmonic division (360°/N) across the full deep-time ephemeris.",
+        preparation_notes: "Combine multiple clauses with AND or OR, optionally separated by Moon phase.",
+        keywords: &["Custom Aspect", "Harmonic", "All Time", "Pattern Search"],
+        related_slugs: &["kb://cycles/pattern-resonance"],
+        preset_query_key: None,
+        image_asset: None, nasa_id: None, nasa_credit: None, nasa_url: None, science_facts: &[], sources: &[],
+    },
+
+    // ── MOON PHASES & LUNATIONS ───────────────────────────────────────────────
+    ArticleDef {
+        slug: "kb://lunations/new-moon",
+        category: "lunations",
+        title: "New Moon Phase (337.5° – 22.5°)",
+        subtitle: "Conjunction syzygy octant • 0%–4% illumination",
+        symbol: "🌑",
+        astronomy: "Moon-Sun ecliptic elongation within ±22.5° around 0° conjunction (~3.7 days centered on New Moon, out of the ~29.53-day synodic month). Produces maximum solar-lunar Spring Tides and (near a lunar node) solar eclipses.",
+        astrology: "First of the eight observational lunar phase octants.",
+        preparation_notes: "Use 'Separate by Moon Phases' to compare planetary transits across lunar octants.",
+        keywords: &["New Moon", "Syzygy", "Lunation Octant 1"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://lunations/full-moon", "kb://lunations/eclipses"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/solar_eclipse.jpg"),
+        nasa_id: Some("AFRC2017-0233-009"),
+        nasa_credit: Some("NASA / Carla Thomas"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide — https://science.nasa.gov/moon/moon-phases/"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/waxing-crescent",
+        category: "lunations",
+        title: "Waxing Crescent Phase (22.5° – 67.5°)",
+        subtitle: "First emerging arc • 4%–31% illumination",
+        symbol: "🌒",
+        astronomy: "Moon leads the Sun by 22.5° to 67.5° in ecliptic longitude, appearing cleanly in the western evening sky shortly after sunset.",
+        astrology: "Second lunar phase octant.",
+        preparation_notes: "Look low above the western dusk horizon 1–4 evenings after New Moon.",
+        keywords: &["Waxing Crescent", "Crescent Moon", "Lunation Octant 2"],
+        related_slugs: &["kb://lunations/new-moon", "kb://lunations/first-quarter"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/first-quarter",
+        category: "lunations",
+        title: "First Quarter Phase (67.5° – 112.5°)",
+        subtitle: "Opening quadrature (Neap Tide) • ~50% illumination",
+        symbol: "🌓",
+        astronomy: "Moon is 67.5°–112.5° ahead of the Sun (opening 90° quadrature), where solar and lunar tides partially cancel into Neap Tides and crater shadow contrast peaks along the lunar central terminator.",
+        astrology: "Third lunar phase octant.",
+        preparation_notes: "Sharpest telescopic shadows along the Moon's central mountain chains.",
+        keywords: &["First Quarter", "Opening Square", "Neap Tide", "Lunation Octant 3"],
+        related_slugs: &["kb://lunations/waxing-crescent", "kb://aspects/square"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/waxing-gibbous",
+        category: "lunations",
+        title: "Waxing Gibbous Phase (112.5° – 157.5°)",
+        subtitle: "Between quadrature and opposition • 69%–96% illumination",
+        symbol: "🌔",
+        astronomy: "Moon stands 112.5° to 157.5° ahead of the Sun, high in the evening sky through midnight.",
+        astrology: "Fourth lunar phase octant.",
+        preparation_notes: "Visible from afternoon until the pre-dawn hours.",
+        keywords: &["Waxing Gibbous", "Gibbous Moon", "Lunation Octant 4"],
+        related_slugs: &["kb://lunations/first-quarter", "kb://lunations/full-moon"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/full-moon",
+        category: "lunations",
+        title: "Full Moon Phase (157.5° – 202.5°)",
+        subtitle: "180° opposition syzygy • 96%–100% illumination",
+        symbol: "🌕",
+        astronomy: "Moon-Sun elongation spans 157.5°–202.5° around exact 180° opposition; rises at sunset, transits near local midnight, and triggers Spring Tides and lunar eclipses when near a nodal crossing.",
+        astrology: "Fifth lunar phase octant.",
+        preparation_notes: "Compare perigee ('supermoon') vs apogee ('micromoon') angular sizes using `swe_nod_aps_ut`.",
+        keywords: &["Full Moon", "Syzygy", "Opposition", "Lunation Octant 5"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://astronomy/perigee-apogee-apsides", "kb://lunations/eclipses"],
+        preset_query_key: Some("full_moon_t_square"),
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[
+            FactPair("Elongation Window", "157.5° – 202.5°"),
+            FactPair("Brightness Peak", "Opposition Surge (~−12.7 mag)"),
+        ],
+        sources: &["NASA Moon Phases Guide — https://science.nasa.gov/moon/moon-phases/"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/waning-gibbous",
+        category: "lunations",
+        title: "Waning Gibbous (Disseminating) Phase (202.5° – 247.5°)",
+        subtitle: "Post-opposition waning arc • 96%–69% illumination",
+        symbol: "🌖",
+        astronomy: "Moon trails 112.5°–157.5° behind the Sun (202.5°–247.5° forward elongation), rising several hours after sunset.",
+        astrology: "Sixth lunar phase octant.",
+        preparation_notes: "Inspect evening-to-morning sky shift across dark skies after midnight.",
+        keywords: &["Waning Gibbous", "Disseminating", "Lunation Octant 6"],
+        related_slugs: &["kb://lunations/full-moon", "kb://lunations/last-quarter"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/last-quarter",
+        category: "lunations",
+        title: "Last Quarter (Third Quarter) Phase (247.5° – 292.5°)",
+        subtitle: "Closing quadrature (Neap Tide) • ~50% illumination",
+        symbol: "🌗",
+        astronomy: "Moon stands 247.5°–292.5° ahead of the Sun (90° closing quadrature), rising near midnight and transiting near sunrise.",
+        astrology: "Seventh lunar phase octant.",
+        preparation_notes: "Often clearly visible in bright blue morning daylight high in the western sky.",
+        keywords: &["Last Quarter", "Third Quarter", "Neap Tide", "Lunation Octant 7"],
+        related_slugs: &["kb://lunations/waning-gibbous", "kb://lunations/waning-crescent"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/waning-crescent",
+        category: "lunations",
+        title: "Waning Crescent (Balsamic) Phase (292.5° – 337.5°)",
+        subtitle: "Pre-conjunction morning crescent • 31%–4% illumination",
+        symbol: "🌘",
+        astronomy: "Final octant (292.5°–337.5° forward elongation) visible in the eastern dawn sky just prior to the next New Moon syzygy.",
+        astrology: "Eighth lunar phase octant.",
+        preparation_notes: "Earthshine dimly illuminates the dark lunar hemisphere just before sunrise.",
+        keywords: &["Waning Crescent", "Balsamic", "Earthshine", "Lunation Octant 8"],
+        related_slugs: &["kb://lunations/last-quarter", "kb://lunations/new-moon"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / GSFC / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/moon-phases/"),
+        science_facts: &[],
+        sources: &["NASA Moon Phases Guide"],
+    },
+    ArticleDef {
+        slug: "kb://lunations/eclipses",
+        category: "lunations",
+        title: "Solar & Lunar Eclipses (Nodal Syzygies)",
+        subtitle: "Ecliptic-latitude alignment within ±1.5° lunar latitude",
+        symbol: "🌑",
+        astronomy: "Occurs when New or Full Moon takes place sufficiently close to the Moon's orbital nodes (eclipse limit reflected in low geocentric ecliptic latitude). Total vs annular solar eclipses depend directly on whether the Moon lies near Perigee or Apogee.",
+        astrology: "Occurs exclusively at syzygies tightly aligned to the nodal axis.",
+        preparation_notes: "Toggle 'Eclipse Only' in pattern search to isolate nodal syzygies.",
+        keywords: &["Solar Eclipse", "Lunar Eclipse", "Syzygy", "Nodes", "Perigee"],
+        related_slugs: &["kb://astronomy/syzygy", "kb://astronomy/perigee-apogee-apsides", "kb://transits/nodal-return"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
+        nasa_id: Some("MAF_20250314_BloodMoonEclipse01"),
+        nasa_credit: Some("NASA / Michoud Assembly Facility"),
+        nasa_url: Some("https://science.nasa.gov/eclipses/"),
+        science_facts: &[],
+        sources: &["NASA Eclipse Portal — https://science.nasa.gov/eclipses/"],
+    },
+
+    // ── MUNDANE SYNODIC CYCLES & PATTERN RESONANCE ────────────────────────────
+    ArticleDef {
+        slug: "kb://cycles/great-conjunction",
+        category: "cycles",
+        title: "Great Conjunction (♃ ☌ ♄)",
+        subtitle: "~19.86-year Jupiter–Saturn synodic conjunction cycle",
+        symbol: "♃☌♄",
+        astronomy: "Jupiter overtakes Saturn roughly every 19.859 years (~7,253.5 days), stepping ~243° around the zodiac so successive conjunctions stay in one triplicity/element for ~200 years (such as the ultra-close 6-arcminute Dec 21, 2020 Aquarius conjunction).",
+        astrology: "Historical chronological benchmark tracked since Babylonian, Hellenistic, Persian, and Medieval astronomy (Māshā'allāh, Abū Ma'shar).",
+        preparation_notes: "Scan across all 30,390 years of DE441 to inspect complete ~800-year triplicity shifts.",
+        keywords: &["Great Conjunction", "Chronocrator", "20 Years", "Aquarius 2020"],
+        related_slugs: &["kb://bodies/jupiter", "kb://bodies/saturn", "kb://cycles/outer-triple"],
+        preset_query_key: Some("great_conjunction"),
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA22946"),
+        nasa_credit: Some("NASA / JPL-Caltech / SwRI / MSSS"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Synodic Period", "19.859 yrs (7,253.5 d)"),
+            FactPair("2020 Separation", "0.10° (~6.1 arcminutes)"),
+        ],
+        sources: &["NASA Great Conjunction Astronomy Overview"],
+    },
+    ArticleDef {
+        slug: "kb://cycles/saturn-pluto",
+        category: "cycles",
+        title: "Saturn–Pluto Synodic Cycle (♄ ☌ ♇)",
+        subtitle: "~33–38 year synodic conjunction cycle",
+        symbol: "♄☌♇",
+        astronomy: "Variable 32–38 year synodic period due to Pluto's eccentric inclination (1914–1915, 1947, 1982, 2020, 2053–2054), spending several months within tight orb.",
+        astrology: "Tracked across modern secular chronologies.",
+        preparation_notes: "Enable 'Separate by Moon Phases' on Saturn ☌ Pluto windows in Pattern Search.",
+        keywords: &["Saturn-Pluto", "1982", "2020", "2053"],
+        related_slugs: &["kb://transits/saturn-return", "kb://cycles/uranus-pluto"],
+        preset_query_key: Some("saturn_pluto_conjunction"),
+        image_asset: Some("assets/knowledge/nasa/pluto.jpg"),
+        nasa_id: Some("PIA19952"),
+        nasa_credit: Some("NASA / JHUAPL / SwRI / New Horizons"),
+        nasa_url: Some("https://science.nasa.gov/dwarf-planets/pluto/"),
+        science_facts: &[],
+        sources: &["JPL DE441 Ephemeris"],
+    },
+    ArticleDef {
+        slug: "kb://cycles/uranus-pluto",
+        category: "cycles",
+        title: "Uranus–Pluto Cycle (♅–♇)",
+        subtitle: "~127-year synodic arc (1965–1966 ☌, 2012–2015 □)",
+        symbol: "♅□♇",
+        astronomy: "Mean synodic period ~126.9 years, shifting dramatically between ~111 and ~140 years because of Pluto's perihelion/aphelion asymmetry (e.g. ~1965–66 conjunction vs. 2012–2015 opening square).",
+        astrology: "Long-baseline planetary alignment tracked across modern centuries.",
+        preparation_notes: "Use all-time pattern search across DE441 to inspect historical recurrence.",
+        keywords: &["Uranus-Pluto", "1965", "2012", "127 Years"],
+        related_slugs: &["kb://transits/uranus-opposition", "kb://cycles/saturn-pluto"],
+        preset_query_key: Some("uranus_pluto_square"),
+        image_asset: Some("assets/knowledge/nasa/uranus.jpg"),
+        nasa_id: Some("PIA18182"),
+        nasa_credit: Some("NASA / JPL-Caltech / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/uranus/"),
+        science_facts: &[],
+        sources: &["JPL DE441 Ephemeris"],
+    },
+    ArticleDef {
+        slug: "kb://cycles/outer-triple",
+        category: "cycles",
+        title: "Outer Planet Triple Conjunctions (♅–♆–♇)",
+        subtitle: "Multi-century Uranus, Neptune & Pluto clustering across DE441",
+        symbol: "♅☌♆☌♇",
+        astronomy: "Neptune and Pluto resonate in a ~492-year conjunction cycle (~576 BCE, ~1398 BCE, 1891–1892 CE); Uranus joins ~every 1,500–3,000+ years inside broad orbs across the 30,390-year DE441 span (-13,200 BCE to +17,191 CE).",
+        astrology: "Multi-millennial outer planetary clustering tracked over DE441.",
+        preparation_notes: "Search with 5°–12° orbs across full DE441 horizon.",
+        keywords: &["Outer Triple", "Uranus Neptune Pluto", "Deep Time", "DE441"],
+        related_slugs: &["kb://cycles/great-conjunction", "kb://cycles/pattern-resonance"],
+        preset_query_key: Some("outer_triple_conjunction"),
+        image_asset: Some("assets/knowledge/nasa/neptune.jpg"),
+        nasa_id: Some("PIA01492"),
+        nasa_credit: Some("NASA / JPL / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/neptune/"),
+        science_facts: &[],
+        sources: &["JPL DE441 Outer-Planet Dynamics"],
+    },
+    ArticleDef {
+        slug: "kb://cycles/pattern-resonance",
+        category: "cycles",
+        title: "Cross-Epoch Pattern Resonance & Similarity Matching",
+        subtitle: "Discovering structurally analogous skies across 30,390 years of DE441",
+        symbol: "◈",
+        astronomy: "Extract a chart's active planetary aspect geometry (sky-to-sky or relative to natal longitudes) via `extract_chart_pattern` and scan DE441 with `find_celestial_patterns` for past or future echoes.",
+        astrology: "Locates exact or tight-orb recurrences of arbitrary angular combinations and monitors approaching returns.",
+        preparation_notes: "Open Chart View -> PATTERN SEARCH or tap 'Match Chart's Sky Pattern'.",
+        keywords: &["Pattern Resonance", "Historical Twins", "Alerts", "Push Notifications"],
+        related_slugs: &["kb://transits/saturn-return", "kb://cycles/great-conjunction"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/galactic_center.jpg"),
+        nasa_id: Some("PIA12348"),
+        nasa_credit: Some("NASA / JPL-Caltech / ESA / CXC / STScI"),
+        nasa_url: Some("https://images.nasa.gov/details-PIA12348"),
+        science_facts: &[],
+        sources: &["JPL DE441 Ephemeris Search Engine"],
+    },
+    // ── TRADITION TERMINOLOGY & FRAMEWORK REFERENCES ──────────────────────────
+    ArticleDef {
+        slug: "kb://traditions/sect-hairesis",
+        category: "traditions",
+        title: "Sect (Hairesis • Diurnal & Nocturnal Alignment)",
+        subtitle: "Solar hemisphere partitioning across Hellenistic & Medieval traditions",
+        symbol: "☀☽",
+        astronomy: "A purely horizon-based astronomical classification: when the Sun stands above the local astronomical horizon (altitude > 0°, Houses 7–12), the chart is diurnal; when below the horizon (Houses 1–6), it is nocturnal.",
+        astrology: "Hellenistic authors (Dorotheus, Vettius Valens, Paulus Alexandrinus) pair Jupiter/Saturn/Sun with the diurnal team and Venus/Mars/Moon with the nocturnal team, evaluating relative hemisphere placement and hayz.",
+        preparation_notes: "Toggle Diurnal vs. Nocturnal chart metrics natively inside Chart View and Time Scrubber.",
+        keywords: &["Sect", "Hairesis", "Diurnal", "Nocturnal", "Hayz", "Hellenistic", "Medieval"],
+        related_slugs: &["kb://bodies/sun", "kb://bodies/moon", "kb://traditions/essential-dignities-receptions"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/solar_eclipse.jpg"),
+        nasa_id: Some("AFRC2017-0233-009"),
+        nasa_credit: Some("NASA / Carla Thomas"),
+        nasa_url: Some("https://science.nasa.gov/sun/"),
+        science_facts: &[
+            FactPair("Geometric Threshold", "Solar Horizon Crossing (DSC / ASC)"),
+            FactPair("Primary Era", "1st–7th c. CE Alexandria & Late Antiquity"),
+        ],
+        sources: &["Claudius Ptolemy — Tetrabiblos Book I", "Vettius Valens — Anthologies"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/zodiacal-releasing",
+        category: "traditions",
+        title: "Zodiacal Releasing (Aphesis from the Lots)",
+        subtitle: "Discrete Hellenistic planetary-year chaptering derived from Lot longitudes",
+        symbol: "℧",
+        astronomy: "Maps fixed minor planetary period integer lengths (Sun 19, Moon 25, Mercury 20, Venus 8, Mars 15, Jupiter 12, Saturn 30) around the ecliptic sequentially across consecutive 30° signs using 360-day or solar-year scaling.",
+        astrology: "Described in Book IV of Vettius Valens's Anthologies (Aphesis): partitions timelines into hierarchical Levels 1–4 starting from Lot of Fortune, Lot of Spirit, or Eros, flagging Loosing of the Bond sign shifts.",
+        preparation_notes: "Dedicated multi-level calculator available inside Chart View -> Techniques -> ZR.",
+        keywords: &["Zodiacal Releasing", "Aphesis", "Valens", "Lot of Fortune", "Lot of Spirit", "Hellenistic"],
+        related_slugs: &["kb://traditions/sect-hairesis", "kb://cycles/pattern-resonance"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/deep_sky.jpg"),
+        nasa_id: Some("STScI-J22021a"),
+        nasa_credit: Some("NASA, ESA, CSA, STScI"),
+        nasa_url: Some("https://science.nasa.gov/mission/webb/"),
+        science_facts: &[
+            FactPair("Period Scale", "12 Sign Dwellings • Minor Planetary Years"),
+            FactPair("Primary Text", "Vettius Valens Anthologies, Book IV (~150 CE)"),
+        ],
+        sources: &["Vettius Valens — Anthologies (Book IV, Kroll Ed.)"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/nakshatras-lunar-mansions",
+        category: "traditions",
+        title: "Nakshatras (27 Sidereal Lunar Mansions)",
+        subtitle: "13°20′ equal sidereal arcs synchronized with the Moon's 27.32-day orbit",
+        symbol: "ॐ",
+        astronomy: "The Moon takes 27.32166 days to complete one 360° sidereal circuit against distant stars, stepping ~13°10′–13°20′ per day. Dividing 360° by 27 yields exact 13°20′ sectors (108 Padas of 3°20′ each).",
+        astrology: "Core structural coordinate grid of Vedic Jyotisha alongside Navamsha (D-9 harmonic subdivision) and Vimshottari 120-year planetary dasha sequences keyed to lunar sidereal arc.",
+        preparation_notes: "Pair with Lahiri Chitrapaksha, True Citra, or Pushya Paksha inside PARABOLA's Sidereal Observatory.",
+        keywords: &["Nakshatra", "Lunar Mansions", "Jyotisha", "Vedic", "13°20'", "Pada", "Chandra"],
+        related_slugs: &["kb://bodies/moon", "kb://traditions/ayanamsa-sidereal-zodiac", "kb://traditions/vimshottari-dasha", "kb://traditions/vedic-square-charts"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / Goddard Space Flight Center / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("Division Width", "13°20′ per Nakshatra (360° / 27)"),
+            FactPair("Quad Subdivision", "4 Padas × 3°20′ (1/9th sign = Navamsha)"),
+        ],
+        sources: &["Surya Siddhanta / Vedanga Jyotisha", "IAU Sidereal Month Parameters"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/ayanamsa-sidereal-zodiac",
+        category: "traditions",
+        title: "Ayanamsa & Precessional Sidereal Reference Frames",
+        subtitle: "Angular offset (Δλ ≈ 24° in 2026) between Vernal Equinox and Fixed-Star Origins",
+        symbol: "Υ⋆",
+        astronomy: "Lunisolar axial precession moves the Earth's vernal equinox point retrograde along the ecliptic at ~50.29″ per year (1° per ~71.6 years). The Ayanamsa is the instantaneous ecliptic longitude difference between 0° Tropical Aries and a chosen stellar zero-point.",
+        astrology: "Vedic Jyotisha and Sidereal Western systems anchor 0° Mesha/Aries relative to reference stars like Spica at 180° (Chitrapaksha / True Citra), Aldebaran at 15° Taurus (Fagan–Bradley), or Zeta Piscium (Revati).",
+        preparation_notes: "Laminar One natively supports 40+ Swiss Ephemeris Ayanamsa models plus custom epoch zero-points.",
+        keywords: &["Ayanamsa", "Sidereal", "Precession", "Lahiri", "Fagan-Bradley", "Spica", "Vedic"],
+        related_slugs: &["kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/fixed-stars-and-proper-motion"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/earth.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e002131"),
+        nasa_credit: Some("NASA / DSCOVR EPIC"),
+        nasa_url: Some("https://science.nasa.gov/earth/"),
+        science_facts: &[
+            FactPair("Precession Rate", "~50.29″ / Julian Year (~25,772 yr circle)"),
+            FactPair("2026 Spica Anchor", "~24°13′ Lahiri Chitrapaksha"),
+        ],
+        sources: &["Swiss Ephemeris Sidereal Reference Tables", "IAU P03 Precession Model"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/uranian-midpoints-90-dial",
+        category: "traditions",
+        title: "Uranian Midpoints, Planetary Pictures & 90° Harmonics",
+        subtitle: "4th-harmonic (modulus 90°) equidistant symmetries & Cosmobiology axes",
+        symbol: "⌖",
+        astronomy: "Maps every longitude λ onto λ mod 90° (folding Cardinal 0°, Fixed 30°, and Mutable 60° degrees atop one ring) so conjunctions (0°), squares (90°), oppositions (180°), and 45°/135° octile aspects align visually along a single pointer.",
+        astrology: "Introduced by Alfred Witte's Hamburg School and Reinhold Ebertin's Cosmobiology: evaluates symmetric midpoints M(A,B) = (A+B)/2 (±180°) and four-body equations A + B − C − D = 0 mod 90°.",
+        preparation_notes: "Search arbitrary octile/harmonic symmetries cleanly via Pattern Search -> Harmonics.",
+        keywords: &["Uranian", "Cosmobiology", "Midpoints", "90 Dial", "Hamburg School", "Harmonic 4", "Planetary Pictures"],
+        related_slugs: &["kb://aspects/square", "kb://aspects/semisquare", "kb://aspects/sesquiquadrate"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/uranus.jpg"),
+        nasa_id: Some("PIA18182"),
+        nasa_credit: Some("NASA / JPL-Caltech"),
+        nasa_url: Some("https://science.nasa.gov/uranus/"),
+        science_facts: &[
+            FactPair("Modulus Ring", "λ mod 90° (4th Harmonic Projection)"),
+            FactPair("Symmetric Axis", "(λ₁ + λ₂) / 2 mod 180° Midpoint Formula"),
+        ],
+        sources: &["Witte, Regelwerk für Planetenbilder (1928)", "Ebertin, Combination of Stellar Influences"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/essential-dignities-receptions",
+        category: "traditions",
+        title: "Essential Dignities, Bounds & Mutual Receptions",
+        subtitle: "5-tier zodiacal dispositor taxonomy across Hellenistic & Medieval charts",
+        symbol: "⚜",
+        astronomy: "Partitions each 30° zodiacal sign into nested degree intervals (five unequal Ptolemaic/Egyptian Bounds, three 10° Decans/Faces) indexed deterministically to the seven classical Chaldean/geocentric-speed bodies.",
+        astrology: "Classical texts by Ptolemy, Dorotheus, Mashallah, Bonatti, and William Lilly track Domicile, Exaltation, Triplicity, Bound (Term), and Decan rulership links alongside reciprocal Reception networks.",
+        preparation_notes: "Use Case Notes & Custom Knowledge Entries to record preferred Egyptian vs. Ptolemaic term tables.",
+        keywords: &["Dignities", "Bounds", "Terms", "Triplicity", "Reception", "Domicile", "Medieval", "Hellenistic"],
+        related_slugs: &["kb://traditions/decans-faces", "kb://traditions/sect-hairesis", "kb://bodies/saturn"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA22946"),
+        nasa_credit: Some("NASA / JPL-Caltech / SwRI / MSSS"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Sign Partitions", "30° Sign = 3 Decans (10°) = 5 Asymmetric Bounds"),
+            FactPair("Classical Planets", "7 Naked-Eye Wandering Bodies (Luminaries + 5)"),
+        ],
+        sources: &["William Lilly — Christian Astrology (1647)", "Ptolemy — Tetrabiblos Book I"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/outer-planet-epochs",
+        category: "traditions",
+        title: "Telescopic Outer-Planet & Centaur Epochs",
+        subtitle: "Historical discovery timeline & heliocentric resonances of post-1781 bodies",
+        symbol: "♅♆♇",
+        astronomy: "Reflects the observational leap after Herschel's telescope (Uranus 1781, Pallas/Ceres 1801, Neptune 1846, Pluto 1930, Chiron 1977) expanding tracked solar system periods from Saturn's 29.5 years out to 248 years.",
+        astrology: "Modern & Mundane astrological frameworks study slow outer synodic cycles (Uranus–Pluto ~115–143y, Neptune–Pluto ~492y, Chiron–Uranus crosses) alongside generational sign ingresses tracked across DE441.",
+        preparation_notes: "Query multi-century outer alignments instantaneously via Pattern Search & Deep-Time Scrubber.",
+        keywords: &["Modern", "Mundane", "Outer Planets", "Uranus", "Neptune", "Pluto", "Chiron"],
+        related_slugs: &["kb://cycles/uranus-pluto", "kb://cycles/outer-triple", "kb://bodies/chiron"],
+        preset_query_key: Some("outer_triple_conjunction"),
+        image_asset: Some("assets/knowledge/nasa/neptune.jpg"),
+        nasa_id: Some("PIA01492"),
+        nasa_credit: Some("NASA / JPL / Voyager 2"),
+        nasa_url: Some("https://science.nasa.gov/neptune/"),
+        science_facts: &[
+            FactPair("Discovery Span", "1781 (Uranus) -> 1977 (2060 Chiron)"),
+            FactPair("Orbital Band", "50.7 yrs (Chiron) – 247.9 yrs (Pluto)"),
+        ],
+        sources: &["JPL Solar System Dynamics", "IAU Minor Planet Center"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/annual-profections",
+        category: "traditions",
+        title: "Annual Profections (12-Year Time-Lord Wheel)",
+        subtitle: "Year-by-year whole-sign house activation (Age mod 12 + 1) & Lord of the Year",
+        symbol: "🕛",
+        astronomy: "Synchronizes the tropical year (~365.2422 days) onto a discrete 12-step harmonic wheel advancing one 30° house per completed birthday (1 full cycle every 12.00 years) and one 30° sign per ~30.44-day Solar Return month.",
+        astrology: "Foundational Hellenistic & Persian time-lord method (Dorotheus, Vettius Valens, Paulus Alexandrinus, Abu Ma'shar). From birth until the 1st birthday (Age 0) the 1st House is profected; Age 1 activates the 2nd House, repeating every 12 years (Ages 12, 24, 36, 48, 60, 72, 84, 96, 108, 120 return to the 1st House). The traditional domicile ruler of the profected sign becomes Lord of the Year.",
+        preparation_notes: "Check the natal condition of the Lord of the Year, planets occupying the profected whole-sign house, Solar Return placements, and transits made by or to that Time Lord throughout the year.",
+        keywords: &["Profections", "Annual Profections", "Lord of the Year", "Time Lord", "Valens", "Whole Sign", "Muntha"],
+        related_slugs: &["kb://years/age-0", "kb://years/age-12", "kb://years/age-29", "kb://traditions/firdaria-time-lords", "kb://traditions/sect-hairesis"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/earth.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e002131"),
+        nasa_credit: Some("NASA / DSCOVR EPIC"),
+        nasa_url: Some("https://science.nasa.gov/earth/"),
+        science_facts: &[
+            FactPair("Cycle Cadence", "12 Years per Complete 360° House Circuit"),
+            FactPair("Annual Formula", "House = (Completed Age mod 12) + 1"),
+            FactPair("Monthly Cadence", "~30.437 Days per Profected Sign"),
+        ],
+        sources: &["Vettius Valens — Anthologies Book IV", "Paulus Alexandrinus — Introductory Matters"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/firdaria-time-lords",
+        category: "traditions",
+        title: "Firdaria (75-Year Sect Planetary Chronokrator Cycle)",
+        subtitle: "Medieval Persian diurnal/nocturnal planetary chapters & 7-fold Chaldean sub-periods",
+        symbol: "⏳",
+        astronomy: "Subdivides a 75-year human lifespan arc across the 7 naked-eye geocentric Chaldean spheres ordered by synodic/orbital period (Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon) plus the 2 lunar nodes totaling 75 Julian years.",
+        astrology: "Transmitted via Abu Ma'shar and Al-Biruni: Diurnal (day) charts follow Sun (10y) -> Venus (8y) -> Mercury (13y) -> Moon (9y) -> Saturn (11y) -> Jupiter (12y) -> Mars (7y) -> North Node (3y) -> South Node (2y). Nocturnal (night) charts open with the Nocturnal Sect Luminary: Moon (9y) -> Saturn (11y) -> Jupiter (12y) -> Mars (7y) -> Sun (10y) -> Venus (8y) -> Mercury (13y) -> North Node (3y) -> South Node (2y). Each planetary major period divides evenly into 7 Chaldean sub-periods starting with the Major Lord; nodes carry no sub-lords.",
+        preparation_notes: "Verify Solar altitude relative to the horizon at birth to establish Day vs. Night sect before reading Firdaria chapters; note Guido Bonatti's nocturnal variant places the Lunar Nodes directly after Mars (Ages 39–44).",
+        keywords: &["Firdaria", "Alfridaria", "Time Lords", "Sect", "Day Chart", "Night Chart", "Chaldean Order", "Abu Mashar"],
+        related_slugs: &["kb://traditions/sect-hairesis", "kb://traditions/annual-profections", "kb://years/age-29", "kb://years/age-75"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA11141"),
+        nasa_credit: Some("NASA / JPL-Caltech / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[
+            FactPair("Full Cycle Span", "75.0 Years (repeats at Age 75)"),
+            FactPair("Planetary Lengths", "☉10 • ☽9 • ☿13 • ♀8 • ♂7 • ♃12 • ♄11 • ☊3 • ☋2"),
+            FactPair("Sub-Period Ratio", "7 Equal Segments of L / 7 Years in Chaldean Order"),
+        ],
+        sources: &["Al-Biruni — Elements of the Art of Astrology", "Abu Ma'shar — On Solar Revolutions", "Guido Bonatti — Liber Astronomiae"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/decans-faces",
+        category: "traditions",
+        title: "Decans (Faces / 10° Sign Subdivisions)",
+        subtitle: "How each 30° sign divides into three 10° decans — Chaldean & Triplicity rulers",
+        symbol: "◰",
+        astronomy: "Historically rooted in the 36 Egyptian decanal star groups whose heliacal risings marked 10-day calendar hours across the night sky, dividing the 360° ecliptic cleanly into thirty-six uniform 10° sectors (0°–10°, 10°–20°, and 20°–30° inside each sign).",
+        astrology: "Each 30° sign contains three 10° Decans (also called Faces or prosōpa). In classical Hellenistic and Medieval practice, a planet in its own Decan holds minor essential dignity (+1 Face). Classical Decans cycle in descending Chaldean planetary order starting with Mars at 0° Aries (♄ -> ♃ -> ♂ -> ☉ -> ♀ -> ☿ -> ☽): Aries ♂☉♀ • Taurus ☿☽♄ • Gemini ♃♂☉ • Cancer ♀☿☽ • Leo ♄♃♂ • Virgo ☉♀☿ • Libra ☽♄♃ • Scorpio ♂☉♀ • Sagittarius ☿☽♄ • Capricorn ♃♂☉ • Aquarius ♀☿☽ • Pisces ♄♃♂. Modern & Vedic (Drekkana D-3) systems instead assign the three 10° thirds by element Triplicity: 1st decan = same sign, 2nd decan = 5th sign, 3rd decan = 9th sign of the same element.",
+        preparation_notes: "Toggle Decan dividers and Chaldean ruler glyphs directly on the wheel via Chart Defaults -> Wheel Geometry -> Zodiac Ring Style -> Decans (10°).",
+        keywords: &["Decans", "Decanates", "Faces", "Chaldean", "Drekkana", "D3", "Sign Subdivisions", "10 degrees"],
+        related_slugs: &["kb://traditions/essential-dignities-receptions", "kb://traditions/sect-hairesis", "kb://traditions/nakshatras-lunar-mansions"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/mars.jpg"),
+        nasa_id: Some("PIA04591"),
+        nasa_credit: Some("NASA / JPL-Caltech / USGS"),
+        nasa_url: Some("https://science.nasa.gov/mars/"),
+        science_facts: &[
+            FactPair("Partition Size", "36 × 10° Sectors = 360° Ecliptic Circle"),
+            FactPair("Classical Sequence", "Chaldean Descending Speed (♄ ♃ ♂ ☉ ♀ ☿ ☽)"),
+            FactPair("Triplicity / D-3 Order", "1st: Same Sign • 2nd: +120° (5th) • 3rd: +240° (9th)"),
+        ],
+        sources: &["Firmicus Maternus — Mathesis", "William Lilly — Christian Astrology (1647)", "Brihat Parashara Hora Shastra — Drekkana (D-3)"],
+    },
+    ArticleDef {
+        slug: "kb://traditions/sabian-symbols",
+        category: "traditions",
+        title: "Sabian Symbols (360° Ecliptic Degree Cycle)",
+        subtitle: "1925 Marc Edmund Jones & Elsie Wheeler degree taxonomy • 180° polarity axes & 5-fold structure",
+        symbol: "◎",
+        astronomy: "Maps continuous ecliptic longitudes [0°, 360°) across all 360 integral zodiac degrees from 1° Aries (0°00′–0°59′59″ Aries) through 30° Pisces (29°00′–29°59′59″ Pisces) using the 1-indexed ceiling convention: index = floor(lon mod 360) + 1. Opposite points pair symmetrically across 180° axes (Polarities), while each 30° sign hosts 6 five-degree sequences, two 15° scenes, and three 10° decans.",
+        astrology: "Originating in San Diego in 1925 when Marc Edmund Jones and clairvoyant Elsie Wheeler recorded vivid visual vignettes for 360 shuffled degree cards, the Sabian system offers degree-resolution symbolic texture for natal planets, Ascendant, Midheaven, Arabic Parts, and slow outer transits. Later cyclic structuring (1973) grouped every five degrees into progressive Impulse, Contrast, Synthesis, Form, and Release phases. PARABOLA ships newly authored FOSS interpretations alongside pre-1929 Public Domain plates from Urania's Mirror (1824) and Cellarius's Harmonia Macrocosmica (1660).",
+        preparation_notes: "Inspect any planet or angle's live Sabian degree directly in Chart View -> Planet Inspector, browse all 360 degrees in Knowledgebase -> Sabian Symbols (360°), or query via CLI (`parabola kb sabian --lon 134.5`) and `GetSabianSymbol` intents.",
+        keywords: &["Sabian Symbols", "360 Degrees", "Elsie Wheeler", "Marc Edmund Jones", "Polarity", "Degree Meanings"],
+        related_slugs: &["kb://sabian/aries-1", "kb://sabian/leo-15", "kb://traditions/decans-faces"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain via Wikimedia Commons"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("Degree Mapping Rule", "1-based ceiling: 0°00′–0°59′59″ -> 1°, 29°00′–29°59′59″ -> 30°"),
+            FactPair("Ecliptic Resolution", "360 × 1° Degrees • 72 × 5° Sequences • 24 × 15° Scenes"),
+            FactPair("Historical Origin", "San Diego, 1925 (Marc Edmund Jones & Elsie Wheeler)"),
+            FactPair("Visual Plates License", "Public Domain (1660 Harmonia Macrocosmica & 1824 Urania's Mirror)"),
+        ],
+        sources: &[
+            "1925 San Diego Degree Taxonomy (Jones & Wheeler)",
+            "Sidney Hall — Urania's Mirror (London, 1824, Public Domain)",
+            "Andreas Cellarius — Harmonia Macrocosmica (Amsterdam, 1660, Public Domain)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/vimshottari-dasha",
+        category: "traditions",
+        title: "Vimshottari & Yogini Dashas (Vedic Planetary Time-Lords)",
+        subtitle: "120-year lunar Nakshatra Mahadasha–Pranadasha hierarchy & 36-year Yogini cycle",
+        symbol: "⏳",
+        astronomy: "Anchors strictly to the Moon's (or Lagna's) true sidereal longitude across the 27 equal 13°20′ Nakshatras. The fraction remaining inside the birth Nakshatra sets the exact birth Mahadasha balance, while all 9×9×9 sub-periods partition unclipped parent durations via exact rational planetary year ratios.",
+        astrology: "In Brihat Parashara Hora Shastra (BPHS), Vimshottari spans 120 years across Ketu (7y), Venus (20y), Sun (6y), Moon (10y), Mars (7y), Rahu (18y), Jupiter (16y), Saturn (19y), and Mercury (17y), drilling cleanly through Mahadasha (L1), Antardasha (L2), Pratyantardasha (L3), Sookshmadasha (L4), and Pranadasha (L5). PARABOLA also computes the 36-year Yogini Dasha cycle (Mangala 1y -> Pingala 2y -> Dhanya 3y -> Bhramari 4y -> Bhadrika 5y -> Ulka 6y -> Siddha 7y -> Sankata 8y) and supports 365.2422d solar, 365.25d Julian, 365.2564d sidereal, and 360d Savana year bases.",
+        preparation_notes: "Sidereal charts automatically bake Vimshottari Dasha telemetry into Chart View and exports. Subscribe to upcoming L1/L2/L3 Dasha Shift alerts from the Chart Dashas banner, Dasha Explorer, or Notification Bus.",
+        keywords: &["Vimshottari", "Dasha", "Yogini", "Mahadasha", "Antardasha", "Pratyantardasha", "Jyotish", "Nakshatra"],
+        related_slugs: &["kb://traditions/nakshatras-lunar-mansions", "kb://traditions/vedic-square-charts", "kb://traditions/ayanamsa-sidereal-zodiac"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("GSFC_20171208_Archive_e000868"),
+        nasa_credit: Some("NASA / Goddard Space Flight Center / LRO"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("Vimshottari Cycle", "120 Years (Ketu 7 • ♀20 • ☉6 • ☽10 • ♂7 • ☊18 • ♃16 • ♄19 • ☿17)"),
+            FactPair("Yogini Cycle", "36 Years (Mangala 1..Sankata 8; start = (Nak0 + 3) mod 8)"),
+            FactPair("Supported Year Bases", "365.2422d Solar • 365.25d Julian • 365.2564d Sidereal • 360d Savana"),
+            FactPair("Resolution Depth", "5 Levels: Mahadasha -> Antardasha -> Pratyantardasha -> Sookshma -> Prana"),
+        ],
+        sources: &[
+            "Brihat Parashara Hora Shastra (BPHS), Chapters 46–47",
+            "Mantreswara — Phaladeepika (Dasha Balance & Antardasha)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/vedic-square-charts",
+        category: "traditions",
+        title: "Vedic Square Charts (North Indian Diamond & South Indian Fixed Grid)",
+        subtitle: "Two classical Rashi D-1 rectangular geometries preserving house vs sign orientation",
+        symbol: "❖",
+        astronomy: "Projects exact ecliptic planetary longitudes and sidereal Whole-Sign Rashi boundaries onto planar geometric matrices instead of circular horizons, highlighting whole-sign angular kendras (1-4-7-10) and trinal konas (1-5-9).",
+        astrology: "The North Indian (Lagna Kundali) chart keeps the 12 houses fixed counter-clockwise starting from the top-center Lagna diamond, rotating the movable 1–12 Rashi numbers inside each polygon. The South Indian (Rashi Kundali) chart keeps the 12 signs fixed clockwise around the perimeter starting with Aries in the top-row second cell (Pisces at top-left), marking the Ascendant with a double diagonal hatch and dedicating the open center 2×2 square to Ayanamsa, Janma Nakshatra, and active Vimshottari Dashas.",
+        preparation_notes: "Switch freely between Circular Wheel, North Indian Diamond, and South Indian Square at the top of Chart View or set your default layout in Chart Defaults -> Jyotish / Sidereal.",
+        keywords: &["North Indian Chart", "South Indian Chart", "Kundali", "Rashi", "Vedic Square", "Kendra", "Jyotish"],
+        related_slugs: &["kb://traditions/vimshottari-dasha", "kb://traditions/nakshatras-lunar-mansions", "kb://traditions/ayanamsa-sidereal-zodiac"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain via Wikimedia Commons"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("North Indian Layout", "Fixed 12 Houses (CCW from top diamond) • Movable Rashi 1–12"),
+            FactPair("South Indian Layout", "Fixed 12 Rashis (CW from Pis/Ari top row) • Lagna Diagonal Hatch"),
+            FactPair("Kendra Pillars", "Houses 1, 4, 7, 10 form the central North diamond & South sides"),
+        ],
+        sources: &[
+            "Brihat Parashara Hora Shastra — Rashi Chakra & Kendra Symmetry",
+            "Varahamihira — Brihat Jataka (Zodiacal Rashi Tradition)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/shodashavarga",
+        category: "traditions",
+        title: "Shodashavarga (Sixteen Classical & Nadi Divisional Harmonics)",
+        subtitle: "Parashari D-1 through D-60 plus higher D-81, D-108 & D-150 harmonics with convention controls",
+        symbol: "⊞",
+        astronomy: "Maps each 30° sidereal Rashi through exact arithmetic or conditional odd/even/movable/fixed/dual sign-step formulas into sub-divisions down to 0°12' (D-150), with birth-time ±Δt boundary sensitivity checks.",
+        astrology: "Each harmonic probes a domain of life (D-2 Hora wealth, D-3 Drekkana siblings/courage, D-9 Navamsha spouse/dharma, D-10 Dashamsha career, D-60 Shashtiamsha root karma). Alternative lineages (Jagannatha, Somanatha, Kashinatha, Parivritti) remain explicitly selectable alongside Vargottama and Pushkara flags.",
+        preparation_notes: "Inspect the Shodashavarga grid and toggle D-2/D-3/D-24/D-30/D-60/D-108/D-150 conventions or run ±Δt sensitivity in Observatory -> Varga Explorer.",
+        keywords: &["Shodashavarga", "Varga", "D9", "Navamsha", "D10", "D60", "Vargottama", "Pushkara"],
+        related_slugs: &["kb://traditions/d150-nadiamsa", "kb://traditions/shadbala-and-avasthas", "kb://traditions/vedic-square-charts"],
+        preset_query_key: Some("observatory:varga_explorer"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("BPHS Sixteen", "D-1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60"),
+            FactPair("Higher Harmonics", "D-81 (Navanavamsha), D-108 (Ashtottaramsha), D-150 (Nadiamsha)"),
+            FactPair("Special Dignities", "Vargottama (D1=D9 sign) • Pushkara Navamsha & Pushkara Bhaga"),
+        ],
+        sources: &[
+            "Brihat Parashara Hora Shastra (BPHS), Chapters 6–7 — Shodashavarga",
+            "Jaimini & South Indian Hora/Drekkana Lineages",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/d150-nadiamsa",
+        category: "traditions",
+        title: "Nadiamsha (D-150 Equal 0°12' & Unequal Shodashavarga 150)",
+        subtitle: "Rectification-grade 150-part zodiacal cell mapping from Chandra Kala Nadi & Deva Keralam",
+        symbol: "⋈",
+        astronomy: "Partitions each 30° sign either uniformly into 150 cells of 0°12'00\" (720\") or unevenly via the least-common-denominator union of all 16 Parashari Shodashavarga boundaries (151 rational cusps yielding 150 unequal sub-intervals).",
+        astrology: "Because the tropical/sidereal Lagna advances ~1° every ~4 minutes (~0°12' every ~48 seconds at mid-latitudes), Nadiamsha transitions act as the finest classical rectification microscope. Movable signs count forward, fixed signs reverse (150 down to 1), and dual signs cycle from mid-cycle.",
+        preparation_notes: "Pair D-150 cell lookup with the ±Δt Birth-Time Sensitivity table in Observatory -> Varga Explorer.",
+        keywords: &["D150", "Nadiamsa", "Nadiamsha", "Deva Keralam", "Chandra Kala Nadi", "Rectification"],
+        related_slugs: &["kb://traditions/shodashavarga", "kb://traditions/vedic-square-charts"],
+        preset_query_key: Some("observatory:varga_d150"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("Equal Cell Width", "0°12'00\" (720 arcseconds; 150 cells per 30° sign)"),
+            FactPair("Unequal Partitions", "150 cells derived from union of Shodashavarga divisors"),
+            FactPair("Modality Direction", "Movable +1..150 • Fixed 150..1 • Dual 76..150,1..75"),
+        ],
+        sources: &[
+            "Achyuta — Deva Keralam (Chandra Kala Nadi)",
+            "Satyacharya — Satya Jatakam (Nadiamsa Tradition)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/shadbala-and-avasthas",
+        category: "traditions",
+        title: "Shadbala (Six-Fold Strength), Vimsopaka & Classical Avasthas",
+        subtitle: "Exact virupa quantification across Sthana, Dig, Kala, Cheshta, Naisargika & Drik Bala",
+        symbol: "⚖",
+        astronomy: "Integrates ecliptic longitude, Sripati Bhava Madhyas, declination-derived Kranti (Krantivarta), synodic solar phase angles, true solar-noon/midnight illumination, retrograde Cheshta arc, and planetary velocity into virupa totals (60 virupas = 1 rupa).",
+        astrology: "Six strengths combine into Ishta vs. Kashta Phala, Bhava Bala (Bhavadhipati, Bhava Dig, Bhava Drik), Vimsopaka Bala (20-point Shodashavarga weighted average), Baladi/Jagradadi/Deeptadi/Lajjitadi Avasthas, and quantitative qualification of Pancha Mahapurusha and Neecha Bhanga Yogas.",
+        preparation_notes: "Open Observatory -> Planetary Strength (Shadbala) to inspect all 6 virupa pillars, minimum rupa thresholds, and 5-state Yoga statuses.",
+        keywords: &["Shadbala", "Virupa", "Rupa", "Bhava Bala", "Vimsopaka", "Avastha", "Ishta Phala", "Yoga"],
+        related_slugs: &["kb://traditions/shodashavarga", "kb://traditions/essential-dignities-receptions"],
+        preset_query_key: Some("observatory:shadbala"),
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA02873"),
+        nasa_credit: Some("NASA / JPL / Cassini"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Units", "60 Virupas (Shashtiamshas) = 1.00 Rupa"),
+            FactPair("Required Rupas", "Su 6.5 • Mo 6.0 • Ma 5.0 • Me 7.0 • Ju 6.5 • Ve 5.5 • Sa 5.0"),
+            FactPair("Naisargika Fixed", "Su 60 • Mo 51.43 • Ve 42.86 • Ju 34.29 • Me 25.71 • Ma 17.14 • Sa 8.57"),
+        ],
+        sources: &[
+            "Sripati — Sripati Paddhati (Mathematical Shadbala & Bhava Bala)",
+            "Brihat Parashara Hora Shastra (BPHS), Chapters 27 & 45",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/ashtakavarga",
+        category: "traditions",
+        title: "Ashtakavarga, Shodhana Reductions & Kakshya Transit Timing",
+        subtitle: "8-contributor Bindu/Rekha matrices (SAV 337), Shodhya Pinda & 3°45' Kakshya sub-lords",
+        symbol: "❖",
+        astronomy: "Divides each 30° sign into eight exact 3°45' Kakshyas ruled in order of slowest to fastest orbital speed (Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, Lagna) and scores benefic houses relative to all seven classical planets plus Lagna.",
+        astrology: "Sarvashtakavarga (SAV) sums to 337 bindus across the 12 signs (28–30+ indicates strong natal support). Trikona and Ekadhipatya Shodhana strip redundant points before Shodhya Pinda multiplication; transits turn maximally fruitful when passing both high-BAV signs and an active benefic 3°45' Kakshya.",
+        preparation_notes: "Inspect the 7-planet BAV matrix, 337 SAV wheel, and Kakshya transit evaluator in Observatory -> Ashtakavarga.",
+        keywords: &["Ashtakavarga", "BAV", "SAV", "337", "Bindu", "Kakshya", "Trikona Shodhana", "Ekadhipatya", "Shodhya Pinda"],
+        related_slugs: &["kb://traditions/shadbala-and-avasthas", "kb://traditions/dasha-systems"],
+        preset_query_key: Some("observatory:ashtakavarga"),
+        image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
+        nasa_id: Some("PIA06193"),
+        nasa_credit: Some("NASA / JPL / Space Science Institute"),
+        nasa_url: Some("https://science.nasa.gov/saturn/"),
+        science_facts: &[
+            FactPair("Total SAV", "337 Bindus (Su 48 + Mo 49 + Ma 39 + Me 54 + Ju 56 + Ve 52 + Sa 39)"),
+            FactPair("Kakshya Width", "3°45'00\" (8 Kakshyas × 12 signs = 96 zodiacal slices)"),
+            FactPair("Reductions", "Trikona Shodhana (trines) followed by Ekadhipatya (dual signs)"),
+        ],
+        sources: &[
+            "Brihat Parashara Hora Shastra (BPHS), Chapters 66–72",
+            "Varahamihira — Brihat Jataka, Chapter 9 (Ashtakavarga)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/dasha-systems",
+        category: "traditions",
+        title: "Classical Jyotish Dasha Suite (Vimshottari to Kalachakra)",
+        subtitle: "Rational nanosecond u128 hierarchies for Vimshottari, Ashtottari, Yogini, Dwisaptati, Shattrimshat & Kalachakra",
+        symbol: "⏳",
+        astronomy: "Measures exact elapsed arc inside the Janma Nakshatra (or Pada for Kalachakra) as an integer rational tick ratio to guarantee zero floating-point boundary drift down through L4 Sookshmadasha and L5 Pranadasha.",
+        astrology: "Conditional Udu Dashas apply alongside universal 120-year Vimshottari: 108y Ashtottari (28-nakshatra with Abhijit or Ardra), 36y Yogini, 72y Dwisaptati Sama (Lagna/7th lord mutual placement), 36y Shattrimshat Sama (day Sun / night Moon Lagna), and Apasavya/Savya Kalachakra with Deha & Jeeva Rashis.",
+        preparation_notes: "Switch systems and year basis (365.2422d, 365.25d, 365.2564d, Savana 360d) on the Dasha Timeline or Temporal Query Lab.",
+        keywords: &["Dasha", "Vimshottari", "Ashtottari", "Yogini", "Dwisaptati", "Shattrimshat", "Kalachakra", "Pranadasha"],
+        related_slugs: &["kb://traditions/vimshottari-dasha", "kb://traditions/jaimini-sutras"],
+        preset_query_key: Some("observatory:dasha_explorer"),
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("PIA00405"),
+        nasa_credit: Some("NASA / JPL"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("Temporal Precision", "Exact u128 nanosecond rational partitioning through Level 5"),
+            FactPair("Conditional Rules", "Dwisaptati (L1/L7 exchange) • Shattrimshat (Day Sun / Night Moon)"),
+            FactPair("Kalachakra Keys", "Deha Rashi (physical) & Jeeva Rashi (vital) by Savya/Apasavya Pada"),
+        ],
+        sources: &[
+            "Brihat Parashara Hora Shastra (BPHS), Chapters 46–48",
+            "Kalyana Varma — Saravali (Kalachakra & Conditional Dashas)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/jaimini-sutras",
+        category: "traditions",
+        title: "Jaimini Sutras (Chara Karakas, Arudha Padas, Argala & Chara Dasha)",
+        subtitle: "Sign-based Parashara-independent Rashi Drishti, Karakamsa/Svamsa, AL/UL & KN Rao / PVR Dashas",
+        symbol: "◈",
+        astronomy: "Ranks planets strictly by degrees traveled inside any 30° sign (measuring Rahu/Ketu backward from 30° = 30° − deg) while modeling symmetric Rashi Drishti across Movable, Fixed, and Dual signs rather than planetary opposition longitudes.",
+        astrology: "Covers 7- and 8-Chara-Karaka conventions (AK down to DK), Swami Bala dual-lord selection (Saturn/Rahu in Aquarius, Mars/Ketu in Scorpio), Karakamsa vs. Svamsa, Arudha Padas with 1st/7th exception shift (+9 signs), Argala/Virodhargala obstructions, and sign-based Chara, Narayana, Sthira & Shoola Dashas.",
+        preparation_notes: "Inspect the Jaimini Observatory tab to toggle 7-Karaka Fixed vs. 8-Karaka Varaha/Sub-degrees and compare Chara vs. Narayana Dasha.",
+        keywords: &["Jaimini", "Atmakaraka", "Karakamsa", "Svamsa", "Arudha", "Upapada", "Argala", "Rashi Drishti", "Chara Dasha", "Narayana Dasha"],
+        related_slugs: &["kb://traditions/dasha-systems", "kb://traditions/shodashavarga"],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("Rahu/Ketu Degree", "Measured retrogressively inside sign: 30° − (lon mod 30°)"),
+            FactPair("Arudha Exception", "If Arudha falls in H1 or H7 from seed sign, shift +9 signs (H10)"),
+            FactPair("Rashi Drishti", "Movable->Fixed (adj skip); Fixed->Movable (adj skip); Dual<->Dual"),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras",
+            "K.N. Rao & P.V.R. Narasimha Rao — Jaimini Chara & Narayana Dasha Frameworks",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/panchanga-muhurta",
+        category: "traditions",
+        title: "Panchanga (Five Daily Limbs) & Electional Muhurta",
+        subtitle: "Lunar-solar Tithi phases, Vara sunrise day, Nakshatra, Nitya Yoga, Karana, Choghadiya & Muhurta search",
+        symbol: "☀",
+        astronomy: "Computes exact Moon−Sun elongation modulo 360° for the 30 Tithis (12° each) and 60 Karanas (6° each), Sun+Moon longitude sum mod 360° for the 27 Nitya Yogas (13°20' each), and topocentric observer sunrise/sunset bounds for daytime/nighttime octant windows.",
+        astrology: "Evaluates Vedic day-from-sunrise Vara, Rahu/Yamaganda/Gulika Kalam, Abhijit Muhurta (noon 8th of 15 diurnal Muhurtas), Panchaka dosha, Day/Night Choghadiya, Planetary Hora, and activity-filtered Muhurta search (Travel, Marriage, House Entry, Business, Learning, Medical).",
+        preparation_notes: "Review daily limbs or sweep multi-day Muhurta election windows in Observatory -> Panchanga & Muhurta.",
+        keywords: &["Panchanga", "Tithi", "Vara", "Karana", "Vishti", "Bhadra", "Rahu Kalam", "Choghadiya", "Hora", "Muhurta"],
+        related_slugs: &["kb://traditions/nakshatras-lunar-mansions", "kb://astronomy/syzygy"],
+        preset_query_key: Some("observatory:panchanga"),
+        image_asset: Some("assets/knowledge/nasa/sun.jpg"),
+        nasa_id: Some("PIA17669"),
+        nasa_credit: Some("NASA / SDO / AIA"),
+        nasa_url: Some("https://science.nasa.gov/sun/"),
+        science_facts: &[
+            FactPair("Five Limbs", "Tithi (12° M−S) • Vara (Sunrise Day) • Nakshatra • Yoga (M+S) • Karana (6°)"),
+            FactPair("Vishti / Bhadra", "7th movable Karana — flagged carefully during electional searches"),
+            FactPair("Abhijit Muhurta", "Mid-day 48-min sweet spot (mean ≈ 24m around local solar noon)"),
+        ],
+        sources: &[
+            "Madhava — Kala Madhava (Vedic Calendrical Sunrise Convention)",
+            "Chintamani — Muhurta Chintamani (Classical Electional Rules)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/varshaphala-tajika",
+        category: "traditions",
+        title: "Tajika Varshaphala (Solar Return, Panchavargiya, Sahams & Mudda)",
+        subtitle: "Annual sidereal solar revolution, Muntha progression, Varshesha lord, 16 Tajika Yogas & 36 Sahams",
+        symbol: "✺",
+        astronomy: "Solves the exact millisecond instant each year when the sidereal Sun returns to its radical natal longitude to sub-arcsecond tolerance using Brent root-finding, and constructs annual muntha/saham coordinates.",
+        astrology: "Evaluates Muntha ((Lagna + completed year − 1) mod 12), Panchavargiya Bala (20-point strength), Varshesha (Lord of the Year), the 16 Tajika Yogas (Ithasala applying within deepta orbs, Easarapha separating, Nakta, Yamaya, Manau, Kamboola), 36 diurnal/nocturnal polarity-aware Sahams, plus Mudda and Patyayini Dashas.",
+        preparation_notes: "Explore annual Tajika revolutions, Varshesha candidates, and 36 Saham coordinates in Observatory -> Varshaphala & KP.",
+        keywords: &["Tajika", "Varshaphala", "Solar Return", "Muntha", "Varshesha", "Ithasala", "Saham", "Mudda Dasha", "Patyayini"],
+        related_slugs: &["kb://traditions/dasha-systems", "kb://traditions/krishnamurti-paddhati"],
+        preset_query_key: Some("observatory:varshaphala_kp"),
+        image_asset: Some("assets/knowledge/nasa/sun.jpg"),
+        nasa_id: Some("PIA17669"),
+        nasa_credit: Some("NASA / SDO"),
+        nasa_url: Some("https://science.nasa.gov/sun/"),
+        science_facts: &[
+            FactPair("Annual Year", "True Sidereal Solar Revolution when Δλ(Sun) = 0°"),
+            FactPair("Mudda Dasha", "120-year Vimshottari proportional proportions scaled to 360° solar year"),
+            FactPair("36 Sahams", "Annual Arabic-derived lots with automatic day/night polarity switching"),
+        ],
+        sources: &[
+            "Nilakantha — Tajika Nilakanthi (Samjna, Varsha & Bhava Tantra)",
+            "Kesava & Balabhadra — Hayana Ratna",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/krishnamurti-paddhati",
+        category: "traditions",
+        title: "Krishnamurti Paddhati (KP) 4-Fold Sub-Lords & 249 Horary Prashna",
+        subtitle: "Rashi-Nakshatra-Sub-SubSub uneven Vimshottari subdivisions, Placidus cuspal sub-lords & ABCDE significators",
+        symbol: "◈",
+        astronomy: "Subdivides each 13°20' Nakshatra unevenly in strict 120-year Vimshottari proportional ratios (Ke 7/120, Ve 20/120, Su 6/120, Mo 10/120, Ma 7/120, Ra 18/120, Ju 16/120, Sa 19/120, Me 17/120) recursively to yield 249 distinct Sign-Star-Sub boundaries and 2,193 Sub-Sub arcs.",
+        astrology: "Assigns every planet and Placidus house cusp a Star Lord (result nature), Sub-Lord (final arbiter yes/no gatekeeper), and Sub-Sub Lord, ranking A-B-C-D house significators, Ruling Planets (Day, Moon Star/Sign, Lagna Star/Sign), and seeded 1–249 KP Prashna horary charts.",
+        preparation_notes: "Enter any KP Horary number 1–249 or inspect natal Placidus cuspal Sub-Lords in Observatory -> Varshaphala & KP.",
+        keywords: &["KP", "Krishnamurti", "Sub Lord", "249", "Horary", "Prashna", "Significators", "Ruling Planets"],
+        related_slugs: &["kb://traditions/varshaphala-tajika", "kb://traditions/ayanamsa-sidereal-zodiac"],
+        preset_query_key: Some("observatory:varshaphala_kp"),
+        image_asset: Some("assets/knowledge/nasa/moon.jpg"),
+        nasa_id: Some("PIA00405"),
+        nasa_credit: Some("NASA / JPL"),
+        nasa_url: Some("https://science.nasa.gov/moon/"),
+        science_facts: &[
+            FactPair("249 Table", "243 Nakshatra subs + 6 sign-boundary splits across 360°"),
+            FactPair("Boundary Verification", "15°00' Ari -> Ma-Ve-Ve-Sa (#10); 29°55' Ari -> Ma-Su-Ra-Sa (#22)"),
+            FactPair("Ayanamsa Default", "KP New (VP-291 • swe_set_sid_mode = 5 / 45)"),
+        ],
+        sources: &[
+            "Prof. K.S. Krishnamurti — Readers I–VI (Krishnamurti Paddhati)",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/hellenistic-and-medieval-methods",
+        category: "traditions",
+        title: "Tropical Dignities, Triplicities, Bounds & Primary Directions",
+        subtitle: "Egyptian/Lilly bounds, Dorothean triplicity lords, Hayz/Doryphory, Dispositor trees & Spherical Directions",
+        symbol: "♃",
+        astronomy: "Computes spherical right ascension, ascensional difference sin(AD) = tan(δ)·tan(φ), and oblique ascension OA = RA − AD with explicit polar-circle latitude clamping (|lat| >= 90° − ε) before projecting equatorial arcs into years via Naibod (0°59'08.3\"/yr), Ptolemy (1°/yr), or Solar speed keys.",
+        astrology: "Integrates 5 classical Essential Dignities (Domicile +5, Exaltation +4, Triplicity +3, Egyptian/Ptolemaic/Lilly Bound +2, Decan +1) with Peregrine scoring (−5), Mutual Receptions by sign or degree, Sect & Hayz, Cazimi/Combustion, Maltreatment/Bonification, Distributions through the Bounds, and equatorial Primary Directions.",
+        preparation_notes: "Toggle Bound tables (Egyptian / Valens / Lilly) and inspect Dispositor graphs or Primary Directions in Observatory -> Tropical Research.",
+        keywords: &["Dignities", "Bounds", "Terms", "Triplicity", "Dorotheus", "Hayz", "Peregrine", "Distributions", "Primary Directions", "Naibod"],
+        related_slugs: &["kb://traditions/essential-dignities-receptions", "kb://traditions/master-of-the-nativity", "kb://traditions/antiscia-contra-antiscia"],
+        preset_query_key: Some("observatory:tropical_dignities"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("Bound Sum", "Each of 12 signs has 5 bounds totaling exactly 30°"),
+            FactPair("Egyptian Checksum", "Sum of lord degrees: Ju 57 • Ve 79 • Me 66 • Ma 82 • Sa 76 (=360°)"),
+            FactPair("Polar Guard", "Safe fallback for circumpolar latitudes where |tan(δ)·tan(φ)| >= 1"),
+        ],
+        sources: &[
+            "Vettius Valens — Anthologies • Dorotheus of Sidon — Carmen Astrologicum",
+            "Claudius Ptolemy — Tetrabiblos • Regiomontanus & Placidus — Primary Directions",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/master-of-the-nativity",
+        category: "traditions",
+        title: "Master of the Nativity (Oikodespotes, Kurios, Dominus Geniturae & Almuten Figuris)",
+        subtitle: "Classical sovereign steward of a natal chart (subtle crown ♛ under Traditional lenses; the Sun is never Master)",
+        symbol: "♛",
+        astronomy: "Evaluates sect (solar horizon altitude), whole-sign angularity and witnessing (beholding vs. 2nd/6th/8th/12th aversion), solar proximity (cazimi <= 17', combust < 8.5°, under beams < 15°), true astronomical Midheaven, local sunrise-anchored unequal planetary hours, and the prenatal syzygy—taking the luminary above the horizon at a prenatal Full Moon.",
+        astrology: "Traditional astrology distinguishes four offices that modern summaries often conflate: the Predominator (Epikratetor), the Master of the Nativity (Oikodespotes / Dominus Geniturae), the Lord of the Nativity (Kurios), and the Medieval Almuten Figuris.\n\n• Why the Sun Can Never Be Master of the Nativity: In classical doctrine, the Sun is the Sovereign Light and primary diurnal Predominator (the vital anchor itself), never the subordinate estate steward (Oikodespotes). Julius Firmicus Maternus (Mathesis IV.19) states explicitly that neither the Sun nor the Moon can be Lord of the Geniture because, as cosmic rulers of the whole world, they decline rulership of individual nativities. Moreover, only the five wandering planets (Saturn, Jupiter, Mars, Venus, Mercury) own zodiacal Bounds (Terms)—the Sun and Moon hold zero bounds—and the Sun cannot behold itself as an external witness or undergo heliacal phases free from its own beams.\n\n• Hellenistic Lens (Porphyry ch. 30 / Antiochus, Valens, Firmicus): First determines the Predominator by sect, horizon, and operative houses (1st, 10th, 7th, 11th, 9th; below-horizon 4th/5th secondarily; disqualifying averse/dark 12th, 8th, 6th, 2nd, 3rd—falling back to the contrary light and then the Ascendant). From the Predominator's degree, the Oikodespotes is tested in strict order: Domicile Lord -> Co-Master Bound Lord -> Exaltation -> sect-ordered Triplicity -> Face, rejecting the Sun, planets in whole-sign aversion to the Predominator, and combust (non-cazimi) planets, with Valens's 5-planet Bound Lord as universal guarantee. PARABOLA also computes Firmicus Maternus's 5-planet Dominus (ruler of the next non-luminary sign the Moon enters) and Porphyry's Kurios (Captain) using the true astronomical Midheaven and planetary visibility.\n\n• Medieval Lens (Ibn Ezra, Schoener & Bonatti): Scores all 7 classical bodies transparently across the 5 hylegical places (Sun, Moon, Ascendant, sect-reversing Lot of Fortune, and prenatal Syzygy using the above-horizon luminary at Full Moon), sunrise-anchored Day (+7) & unequal Hour (+6) rulers, and house strength (up to +12) with the verified 101-point essential checksum. If the Sun leads the raw arithmetic tally, PARABOLA displays that raw score transparently while awarding the Master of the Nativity crown (♛) to the highest-scoring eligible planet.\n\n• Subtle Crown Indicator (♛): Shown exclusively on personal natal charts when a Hellenistic or Medieval Tradition Lens is active; omitted on Live Sky, Event, Transit, or non-traditional charts, and never placed on the Sun.",
+        preparation_notes: "Enable the Hellenistic or Medieval Tradition Lens to display the subtle golden crown (♛) on a person chart, or compare Oikodespotes, Firmicus Dominus, Kurios, and Almuten Figuris side by side in Observatory -> Master of the Nativity.",
+        keywords: &["Almuten", "Almuten Figuris", "Dominus Geniturae", "Crown", "Ibn Ezra", "Oikodespotes", "Kurios", "Predominator", "Firmicus", "Porphyry", "Master of the Nativity", "Syzygy"],
+        related_slugs: &["kb://traditions/hellenistic-and-medieval-methods", "kb://traditions/sect-hairesis"],
+        preset_query_key: Some("observatory:master_of_nativity"),
+        image_asset: Some("assets/knowledge/nasa/jupiter.jpg"),
+        nasa_id: Some("PIA02873"),
+        nasa_credit: Some("NASA / JPL / Cassini"),
+        nasa_url: Some("https://science.nasa.gov/jupiter/"),
+        science_facts: &[
+            FactPair("Non-Solar Rule", "Sun is a Light/Predominator, never Oikodespotes, Kurios, or Master crown"),
+            FactPair("Five-Planet Bounds", "Only Saturn, Jupiter, Mars, Venus & Mercury own zodiacal bounds (360° total)"),
+            FactPair("Aversion & Beams", "Master checks whole-sign witnessing (excluding 2/6/8/12) & freedom from combustion (<8.5°)"),
+            FactPair("5 Hylegical Points", "Sun • Moon • Ascendant • Lot of Fortune • Prenatal Syzygy (above-horizon luminary at Full Moon)"),
+        ],
+        sources: &[
+            "Porphyry — Introduction to the Tetrabiblos, ch. 30 (preserving Antiochus of Athens)",
+            "Julius Firmicus Maternus — Mathesis, Book IV, ch. 19 (De domino geniturae)",
+            "Vettius Valens — Anthologies, Book III • Paulus Alexandrinus — Introduction, ch. 36",
+            "Abraham Ibn Ezra — Sefer ha-Moladot • Guido Bonatti — Liber Astronomiae • Johannes Schoener",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/antiscia-contra-antiscia",
+        category: "traditions",
+        title: "Antiscia & Contra-Antiscia (Solstitial & Equinoctial Reflections)",
+        subtitle: "Integer-tick 180° − λ and 360° − λ ecliptic mirrors, bodily declination reflections & wheel chord overlays",
+        symbol: "⇄",
+        astronomy: "Because solar declination δ obeys sin(δ) = sin(ε)·sin(λ), points symmetric around the Solstice axis (90°/270°: 180° − λ, e.g. 15° Gemini <-> 15° Cancer) share identical diurnal arc length and declination; points symmetric around the Equinox axis (0°/180°: 360° − λ) share equal-opposite declinations.",
+        astrology: "Antiscia ('shadow casting') function as hidden conjunctions / covert harmonies, while Contra-Antiscia function as hidden oppositions across signs of equal ascending time or equal power. PARABOLA supports both strict zodiacal antiscia and bodily mirrors corrected for planetary latitude β.",
+        preparation_notes: "Toggle the Antiscia chord overlay directly on any Chart Wheel or inspect tight natal & transit mirrors in Observatory -> Antiscia.",
+        keywords: &["Antiscia", "Contra-Antiscia", "Solstice Axis", "Equinox Axis", "Beholding", "Declination", "Hidden Aspect"],
+        related_slugs: &["kb://traditions/hellenistic-and-medieval-methods", "kb://astronomy/equinoxes-solstices-precession"],
+        preset_query_key: Some("observatory:antiscia"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("Antiscion Formula", "(180° − λ) mod 360° • Reflects across 0° Cancer / 0° Capricorn"),
+            FactPair("Contra-Antiscion", "(360° − λ) mod 360° • Reflects across 0° Aries / 0° Libra"),
+            FactPair("Equal Day Pairs", "Gemini<->Cancer • Taurus<->Leo • Aries<->Virgo • Pisces<->Libra"),
+        ],
+        sources: &[
+            "Firmicus Maternus — Mathesis, Book II (Antiscia & Sending Rays)",
+            "William Lilly — Christian Astrology (Solstitial Mirror Aspects)",
+        ],
+    },
+];
+
+pub const KB_USER_STORE_FILENAME: &str = "knowledge_user.json";
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StoredUserArticle {
+    pub slug: String,
+    #[serde(default = "default_user_cat")]
+    pub category: String,
+    pub title: String,
+    #[serde(default)]
+    pub subtitle: String,
+    #[serde(default = "default_user_symbol")]
+    pub symbol: String,
+    pub body: String,
+    #[serde(default)]
+    pub notes: String,
+    #[serde(default)]
+    pub traditions: Vec<String>,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub related_slugs: Vec<String>,
+    #[serde(default)]
+    pub factoids: Vec<TraditionFactoid>,
+    #[serde(default)]
+    pub created_utc: String,
+    #[serde(default)]
+    pub updated_utc: String,
+}
+
+fn default_user_cat() -> String {
+    "user_notes".to_string()
+}
+
+fn default_user_symbol() -> String {
+    "✎".to_string()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StoredAttachedFactoid {
+    pub target_slug: String,
+    pub factoid: TraditionFactoid,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct UserKnowledgeStore {
+    #[serde(default)]
+    pub articles: Vec<StoredUserArticle>,
+    #[serde(default)]
+    pub factoid_additions: Vec<StoredAttachedFactoid>,
+}
+
+struct BuiltinLensDef {
+    id: &'static str,
+    label: &'static str,
+    symbol: &'static str,
+    description: &'static str,
+}
+
+const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
+    BuiltinLensDef {
+        id: "astronomy",
+        label: "Astronomy & Science",
+        symbol: "🔭",
+        description: "NASA / JPL physical metrics, orbital mechanics, and Swiss Ephemeris optical telemetry.",
+    },
+    BuiltinLensDef {
+        id: "hellenistic",
+        label: "Hellenistic",
+        symbol: "🏛",
+        description: "2nd BCE–7th CE Mediterranean terminology (hairesis/sect, whole-sign houses, kleroi lots, aphesis).",
+    },
+    BuiltinLensDef {
+        id: "medieval",
+        label: "Medieval & Traditional",
+        symbol: "⚜",
+        description: "Classical dignities, terms/bounds, hayz, mutual reception, and Renaissance sources.",
+    },
+    BuiltinLensDef {
+        id: "vedic",
+        label: "Vedic / Jyotisha",
+        symbol: "ॐ",
+        description: "Sidereal rashi frames, ayanamsa models, 27 nakshatras, graha names, and drishti.",
+    },
+    BuiltinLensDef {
+        id: "modern",
+        label: "Modern",
+        symbol: "✦",
+        description: "Post-1781 telescopic outer bodies (Uranus, Neptune, Pluto, Chiron) and archetypal frameworks.",
+    },
+    BuiltinLensDef {
+        id: "uranian",
+        label: "Uranian / Cosmobiology",
+        symbol: "⌖",
+        description: "Hamburg School / Ebertin 90° and 45° dial symmetries, midpoints, and 4th-harmonic axes.",
+    },
+    BuiltinLensDef {
+        id: "mundane",
+        label: "Mundane & Cycles",
+        symbol: "🌐",
+        description: "Secular synodic conjunctions, eclipse series (Saros), solstitial ingresses, and deep-time clusters.",
+    },
+    BuiltinLensDef {
+        id: "personal",
+        label: "My Notes",
+        symbol: "✎",
+        description: "Your own contributed Knowledgebase articles, field research, and personal study notes.",
+    },
+];
+
+pub fn normalize_tradition_id(raw: &str) -> String {
+    let clean = raw.trim().to_ascii_lowercase();
+    match clean.as_str() {
+        "science" | "nasa" | "iau" | "astrophysics" | "astronomy & science" => {
+            "astronomy".to_string()
+        }
+        "ancient" | "greco-roman" | "valens" | "ptolemy" => "hellenistic".to_string(),
+        "traditional" | "renaissance" | "arabic" | "persian" | "lilly" | "bonatti" => {
+            "medieval".to_string()
+        }
+        "jyotish" | "jyotisha" | "indian" | "sidereal" => "vedic".to_string(),
+        "psychological" | "contemporary" | "humanistic" => "modern".to_string(),
+        "cosmobiology" | "hamburg" | "midpoint" | "midpoints" => "uranian".to_string(),
+        "historical" | "secular" | "cycles" => "mundane".to_string(),
+        "custom" | "mine" | "my notes" | "user" => "personal".to_string(),
+        _ => clean,
+    }
+}
+
+fn clean_list(items: &[String], normalize_lower: bool) -> Vec<String> {
+    let mut out = Vec::new();
+    for raw in items {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let val = if normalize_lower {
+            normalize_tradition_id(trimmed)
+        } else {
+            trimmed.to_string()
+        };
+        if !val.is_empty() && !out.iter().any(|x: &String| x.eq_ignore_ascii_case(&val)) {
+            out.push(val);
+        }
+    }
+    out
+}
+
+pub(crate) fn bf(tradition: &str, slug_key: &str, term: &str, text: &str) -> TraditionFactoid {
+    TraditionFactoid {
+        id: format!("builtin_{tradition}_{slug_key}"),
+        tradition: tradition.to_string(),
+        term: term.to_string(),
+        text: text.to_string(),
+        tags: Vec::new(),
+        is_user_contributed: false,
+        created_utc: None,
+        updated_utc: None,
+    }
+}
+
+fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, Vec<TraditionFactoid>) {
+    let mut traditions = vec!["astronomy".to_string()];
+    let mut factoids: Vec<TraditionFactoid> = Vec::new();
+    let tail = slug.strip_prefix("kb://").unwrap_or(slug);
+
+    match tail {
+        "bodies/sun" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "sun", "G2V Solar Anchor", "Fuses ~600M tonnes H/sec; defines the ecliptic plane and 365.2422d tropical seasons."));
+            factoids.push(bf("hellenistic", "sun", "Helios (Diurnal Sect Leader)", "Anchors diurnal vs. nocturnal sect (Hairesis); ~15° under beams vs. <1° cazimi center."));
+            factoids.push(bf("vedic", "sun", "Surya (Atmakaraka Indicator)", "Observed across 12 solar Makara/Mesha Sankranti sign ingresses in sidereal Panchanga calendars."));
+            factoids.push(bf("medieval", "sun", "Domicile in Leo / Exaltation in 19° Aries", "Charioteer of sect; <17′ longitudinal proximity defines Cazimi in medieval dignity texts."));
+        }
+        "bodies/moon" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern", "mundane"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "moon", "Orbital Eccentricity & Nodes", "e = 0.0549, 5.145° ecliptic inclination; 29.53d synodic & 27.32d sidereal months."));
+            factoids.push(bf("hellenistic", "moon", "Selene (Nocturnal Sect Luminary)", "Primary indicator alongside Lot of Fortune (Solar-Lunar distance arc mirrored from ASC)."));
+            factoids.push(bf("vedic", "moon", "Chandra & 27 Nakshatras", "Seats the birth Nakshatra (~13°20′ arc) and anchors the starting balance of Vimshottari Dasha."));
+            factoids.push(bf("medieval", "moon", "Void of Course & Waxing/Waning", "Tracks last applied aspect before sign egress plus Mansion passages and planetary speed."));
+        }
+        "bodies/mercury" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "mercury", "3:2 Spin-Orbit Resonance", "Always within ~28° solar elongation; three ~22-day apparent retrograde stations yearly."));
+            factoids.push(bf("hellenistic", "mercury", "Hermes (Common Sect Adapter)", "Adapts to diurnal sect as morning star (oriental) and nocturnal sect as evening star (occidental)."));
+            factoids.push(bf("vedic", "mercury", "Budha", "Swift intellectual & analytical significator linked to Gemini (Mithuna) and Virgo (Kanya)."));
+        }
+        "bodies/venus" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "venus", "583.92d Synodic Pentagram", "Tracing five synodic inferior conjunctions across 8 Earth years along the ecliptic within ±48° elongation."));
+            factoids.push(bf("hellenistic", "venus", "Aphrodite (Nocturnal Benefic)", "Called Phosphoros when rising ahead of sunrise and Hesperos after sunset."));
+            factoids.push(bf("vedic", "venus", "Shukra", "Rules Taurus (Vrishabha) and Libra (Tula) in sidereal Jyotisha; exalted in Pisces."));
+        }
+        "bodies/earth" => {
+            traditions.extend(["astronomy", "mundane", "uranian"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "earth", "23.439° Obliquity & Barycenter", "Defines tropical solstice/equinox zero-points and heliocentric 180° opposite of apparent Sun."));
+            factoids.push(bf("uranian", "earth", "Earth Axis in Cosmobiology", "Used alongside Cardinal 0° Aries point to track global terrestrial midpoint axes."));
+        }
+        "bodies/mars" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "mars", "779.94d Synodic Cycle", "Exhibits largest angular brightness and retrograde motion swing among classical superior planets."));
+            factoids.push(bf("hellenistic", "mars", "Ares (Nocturnal Pole Star-Band)", "Valens and Dorotheus contrast nocturnal moderation versus excess heat in diurnal charts."));
+            factoids.push(bf("vedic", "mars", "Mangala / Kuja", "Notable for Graha Drishti 4th & 8th full-strength aspects in Jyotisha."));
+        }
+        "bodies/jupiter" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern", "mundane"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "jupiter", "11.862-Year Orbit", "Largest planetary mass anchor in the Solar System; nearly 1 sign (~30°) traversed per year."));
+            factoids.push(bf("hellenistic", "jupiter", "Zeus / Phaethon (Diurnal Benefic)", "Anchors 12-year circumambulations and diurnal-sect benefic testimony."));
+            factoids.push(bf("vedic", "jupiter", "Guru / Brihaspati", "Cast full 5th & 9th trinal Graha Drishti aspects in classical Parashari Jyotisha."));
+        }
+        "bodies/saturn" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern", "mundane"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "saturn", "29.457-Year Ringed Chronokrator", "26.73° ring-plane tilt cycles edge-on ~twice per orbit; ~30-year return to birth longitude."));
+            factoids.push(bf("hellenistic", "saturn", "Kronos (Outermost Classical Boundary)", "Belongs to the diurnal sect; traditionally linked to endurance, bounds, and slow timekeeping."));
+            factoids.push(bf("vedic", "saturn", "Shani", "Casts full 3rd & 10th Graha Drishti; Sade Sati tracks Saturn transiting ±1 sign of natal Chandra."));
+            factoids.push(bf("medieval", "saturn", "Joy in the 12th & Triplicity", "Outermost Chaldean sphere in medieval planetary hours and profections."));
+        }
+        "bodies/uranus" | "bodies/neptune" | "bodies/pluto" | "bodies/chiron" => {
+            traditions.extend(["modern", "uranian", "mundane"].into_iter().map(str::to_string));
+            factoids.push(bf("modern", tail.trim_start_matches("bodies/"), "Telescopic Outer Discovery", "Integrated into modern and evolutionary systems following telescopic discovery post-1781 (or 1977 for Centaur Chiron)."));
+            factoids.push(bf("uranian", tail.trim_start_matches("bodies/"), "Harmonic & Midpoint Sensitive", "Keyed prominently on 90° and 45° Cosmobiology dials across generational transits."));
+        }
+        "bodies/lunar-nodes" => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            factoids.push(bf("astronomy", "nodes", "18.613-Year Retrograde Precession", "Crossing points where the Moon's 5.145°-inclined orbit pierces the ecliptic plane (Mean vs. True)."));
+            factoids.push(bf("vedic", "nodes", "Rahu & Ketu (Chaya Grahas)", "Shadow-point pair treated as primary eclipse and karmic axes in Jyotisha (usually Mean Node)."));
+            factoids.push(bf("hellenistic", "nodes", "Anabibazon & Katabibazon", "Ascending and Descending Dragon Head/Tail demarcating eclipse syzygy limits."));
+        }
+        s if s.starts_with("astronomy/") => {
+            if s.contains("precession") || s.contains("fixed-stars") {
+                traditions.extend(["vedic", "hellenistic", "mundane"].into_iter().map(str::to_string));
+            }
+            if s.contains("syzygy") || s.contains("perigee") || s.contains("retrograde") {
+                traditions.extend(["hellenistic", "medieval", "vedic"].into_iter().map(str::to_string));
+            }
+            factoids.push(bf("astronomy", "astro", "IAU / JPL Geometry", "Grounded in Swiss Ephemeris / DE441 spherical astronomy and physical telemetry."));
+        }
+        s if s.starts_with("transits/") => {
+            if s.contains("uranus") || s.contains("chiron") {
+                traditions.extend(["modern", "uranian"].into_iter().map(str::to_string));
+            } else {
+                traditions.extend(["hellenistic", "medieval", "vedic", "modern"].into_iter().map(str::to_string));
+            }
+            if s.contains("saturn-return") {
+                factoids.push(bf("modern", "saturn-ret", "~29.5 & ~59 Year Milestones", "Exact longitudinal crossings (~29.46 yrs) tracked by modern and evolutionary astrologers."));
+                factoids.push(bf("hellenistic", "saturn-ret", "Whole-Sign Saturn Transit", "Monitored both by degree exactness and whole-sign return to Saturn's natal zoidion."));
+            }
+        }
+        s if s.starts_with("aspects/") => {
+            if s.contains("semisquare") || s.contains("sesqui") || s.contains("custom-harmonic") {
+                traditions.extend(["uranian", "modern"].into_iter().map(str::to_string));
+                factoids.push(bf("uranian", "octile", "4th / 8th Harmonic Dial Family", "Unifies 45°, 90°, 135°, and 180° aspects onto a single needle on the 90° dial."));
+            } else if s.contains("quintile") || s.contains("biquintile") {
+                traditions.push("modern".to_string());
+                factoids.push(bf("modern", "kepler", "Keplerian Harmonic Aspect", "Proposed by Johannes Kepler (Harmonices Mundi, 1619) from 5-fold circle symmetry."));
+            } else {
+                traditions.extend(["hellenistic", "medieval", "vedic", "modern", "uranian"].into_iter().map(str::to_string));
+                factoids.push(bf("hellenistic", "ptol-asp", "Sign-Based Testimony (Symmartyria)", "Classical Hellenistic geometry evaluated sign intervals alongside exact degree orbs."));
+                factoids.push(bf("vedic", "drishti", "Graha Drishti vs. Angular Aspects", "Alongside Tajika exact aspects, Parashari Jyotisha assigns asymmetric planetary glances (7th full + Mars/Jupiter/Saturn specials)."));
+            }
+        }
+        s if s.starts_with("lunations/") => {
+            traditions.extend(["hellenistic", "medieval", "vedic", "modern", "mundane"].into_iter().map(str::to_string));
+            factoids.push(bf("vedic", "tithi", "Tithi (12° Elongation Steps)", "30 Vedic lunar Tithis advance every 12° of Moon−Sun elongation, structuring Panchanga timing."));
+            factoids.push(bf("hellenistic", "prenatal-syz", "Prenatal Syzygy (SAN)", "Prior New or Full Moon before birth serves as a pivotal anchor in Ptolemaic Hellenistic doctrine."));
+        }
+        s if s.starts_with("cycles/") => {
+            traditions.extend(["mundane", "modern"].into_iter().map(str::to_string));
+            if s.contains("great-conjunction") {
+                traditions.extend(["hellenistic", "medieval", "vedic"].into_iter().map(str::to_string));
+                factoids.push(bf("medieval", "al-kindi", "Triplicity Mutation Epochs (~200 yrs)", "Tracked by Al-Kindi, Abu Ma'shar, and Masha'allah as Jupiter–Saturn shifts elemental triplicities."));
+            }
+        }
+        "traditions/sect-hairesis" => {
+            traditions = vec!["hellenistic".to_string(), "medieval".to_string(), "astronomy".to_string()];
+        }
+        "traditions/zodiacal-releasing" => {
+            traditions = vec!["hellenistic".to_string(), "astronomy".to_string()];
+        }
+        "traditions/nakshatras-lunar-mansions"
+        | "traditions/ayanamsa-sidereal-zodiac"
+        | "traditions/vimshottari-dasha"
+        | "traditions/vedic-square-charts" => {
+            traditions = vec!["vedic".to_string(), "astronomy".to_string()];
+            if tail.ends_with("vimshottari-dasha") {
+                factoids.push(bf(
+                    "vedic",
+                    "dasha-unclipped-balance",
+                    "Virtual-Start Sub-Period Partitioning",
+                    "Child Antardashas always divide the full unclipped Mahadasha duration from its virtual start in the birth Nakshatra, preserving exact birth-balance boundaries.",
+                ));
+            }
+            if tail.ends_with("vedic-square-charts") {
+                factoids.push(bf(
+                    "vedic",
+                    "north-vs-south-rashi",
+                    "Fixed Houses (North) vs. Fixed Signs (South)",
+                    "North Indian charts orient immediately by angular Kendras from Lagna, while South Indian charts preserve eternal seasonal sign relationships at a glance.",
+                ));
+            }
+        }
+        "traditions/uranian-midpoints-90-dial" => {
+            traditions = vec!["uranian".to_string(), "modern".to_string(), "astronomy".to_string()];
+        }
+        "traditions/essential-dignities-receptions" => {
+            traditions = vec!["medieval".to_string(), "hellenistic".to_string(), "astronomy".to_string()];
+        }
+        "traditions/outer-planet-epochs" => {
+            traditions = vec!["modern".to_string(), "mundane".to_string(), "astronomy".to_string()];
+        }
+        "traditions/annual-profections" => {
+            traditions = vec![
+                "hellenistic".to_string(),
+                "medieval".to_string(),
+                "vedic".to_string(),
+                "astronomy".to_string(),
+            ];
+            factoids.push(bf(
+                "hellenistic",
+                "profections-lord",
+                "Lord of the Year (Time Lord)",
+                "Domicile ruler of the profected whole-sign house governs annual topics alongside any natal planets situated there.",
+            ));
+            factoids.push(bf(
+                "vedic",
+                "profections-muntha",
+                "Muntha (Varshaphala Annual Sign)",
+                "Tajika annual solar-return charts advance the natal ascendant 1 sign per completed year identically to Hellenistic profections.",
+            ));
+        }
+        "traditions/firdaria-time-lords" => {
+            traditions = vec![
+                "medieval".to_string(),
+                "hellenistic".to_string(),
+                "astronomy".to_string(),
+            ];
+            factoids.push(bf(
+                "medieval",
+                "firdaria-bonatti",
+                "Abu Ma'shar / Al-Biruni vs. Bonatti Night Chart",
+                "Abu Ma'shar and Al-Biruni place North/South Nodes at Ages 70–75 in both sects; Guido Bonatti shifts nocturnal Nodes to Ages 39–44 after Mars.",
+            ));
+            factoids.push(bf(
+                "hellenistic",
+                "firdaria-sect",
+                "Sect-Split Inheritance",
+                "Diurnal charts begin with Helios (Sun 10y); nocturnal charts begin with Selene (Moon 9y), echoing Hellenistic Hairesis.",
+            ));
+        }
+        "traditions/decans-faces" => {
+            traditions = vec![
+                "hellenistic".to_string(),
+                "medieval".to_string(),
+                "vedic".to_string(),
+                "modern".to_string(),
+                "astronomy".to_string(),
+            ];
+            factoids.push(bf(
+                "hellenistic",
+                "decan-chaldean-faces",
+                "Chaldean Faces (+1 Minor Dignity)",
+                "Starting from Mars at 0°–10° Aries, decan rulers repeat every 70° down the Chaldean sphere ladder (♄ ♃ ♂ ☉ ♀ ☿ ☽), ending with Mars at 20°–30° Pisces.",
+            ));
+            factoids.push(bf(
+                "vedic",
+                "decan-drekkana",
+                "Drekkana (D-3 Divisional Chart)",
+                "Parashara assigns each 10° decan to the 1st, 5th, and 9th signs of the same element, mapping courage, siblings, and initiative.",
+            ));
+            factoids.push(bf(
+                "modern",
+                "decan-triplicity",
+                "Triplicity Element Shading",
+                "Modern western textbooks shade Decan I with the home sign, Decan II with the second sign of the same element, and Decan III with the third.",
+            ));
+        }
+        "traditions/sabian-symbols" => {
+            traditions = vec!["modern".to_string(), "astronomy".to_string()];
+            factoids.push(bf(
+                "modern",
+                "sabian-ceiling-rule",
+                "1-Based Degree Rounding Rule",
+                "Just as a person in their first year spans age 0..1 as their 1st year of life, 0°00′–0°59′59″ of a sign corresponds to Sabian Degree 1°.",
+            ));
+            factoids.push(bf(
+                "modern",
+                "sabian-polarity-axes",
+                "180° Opposition Polarities",
+                "Each Sabian degree pairs naturally with the degree directly 180° opposite across the wheel (e.g., 15° Leo <-> 15° Aquarius) to balance individual versus collective emphasis.",
+            ));
+            factoids.push(bf(
+                "astronomy",
+                "sabian-pd-plates",
+                "Verified Public Domain Artwork",
+                "Illustrated cleanly with pre-1929 Public Domain engravings by Andreas Cellarius (1660) and Sidney Hall's Urania's Mirror (1824) alongside newly authored FOSS interpretations.",
+            ));
+        }
+        _ => {}
+    }
+
+    let mut dedup_trad = Vec::new();
+    for t in traditions {
+        if !dedup_trad.contains(&t) {
+            dedup_trad.push(t);
+        }
+    }
+    let _ = category;
+    (dedup_trad, factoids)
+}
+
+fn to_article(def: &ArticleDef) -> KnowledgeArticle {
+    let (traditions, factoids) = builtin_traditions_and_factoids(def.slug, def.category);
+    KnowledgeArticle {
+        slug: def.slug.to_string(),
+        category: def.category.to_string(),
+        title: def.title.to_string(),
+        subtitle: def.subtitle.to_string(),
+        symbol: def.symbol.to_string(),
+        astronomy: def.astronomy.to_string(),
+        astrology: def.astrology.to_string(),
+        preparation_notes: def.preparation_notes.to_string(),
+        keywords: def.keywords.iter().map(|s| (*s).to_string()).collect(),
+        related_slugs: def.related_slugs.iter().map(|s| (*s).to_string()).collect(),
+        preset_query_key: def.preset_query_key.map(str::to_string),
+        image_asset: def.image_asset.map(str::to_string),
+        nasa_id: def.nasa_id.map(str::to_string),
+        nasa_credit: def.nasa_credit.map(str::to_string),
+        nasa_url: def.nasa_url.map(str::to_string),
+        science_facts: def
+            .science_facts
+            .iter()
+            .map(|f| ScienceFact {
+                label: f.0.to_string(),
+                value: f.1.to_string(),
+            })
+            .collect(),
+        sources: def.sources.iter().map(|s| (*s).to_string()).collect(),
+        deep_link_uri: make_knowledge_deep_link(def.slug),
+        traditions,
+        user_tags: Vec::new(),
+        factoids,
+        is_user_contributed: false,
+        created_utc: None,
+        updated_utc: None,
+    }
+}
+
+// ── PROCEDURAL YEARS-OF-LIFE ENCYCLOPEDIA (AGES 0..=120) ──────────────────────
+
+fn ordinal_en(n: u32) -> String {
+    let mod100 = n % 100;
+    let suffix = if (11..=13).contains(&mod100) {
+        "th"
+    } else {
+        match n % 10 {
+            1 => "st",
+            2 => "nd",
+            3 => "rd",
+            _ => "th",
+        }
+    };
+    format!("{n}{suffix}")
+}
+
+pub(crate) use crate::tropical::timing::{
+    BONATTI_NOCTURNAL_FIRDARIA, DIURNAL_FIRDARIA, NOCTURNAL_FIRDARIA, PROFECTION_HOUSES,
+    compute_firdaria_for_year,
+};
+
+struct AgeTransitHit {
+    headline: String,
+    badge: String,
+    related_slug: Option<&'static str>,
+    is_major_milestone: bool,
+}
+
+struct OrbitalMilestoneRule {
+    period_years: f64,
+    fraction: f64,
+    window_radius: f64,
+    prefix: &'static str,
+    badge_label: &'static str,
+    related_slug: Option<&'static str>,
+    major_milestone: bool,
+}
+
+const fn rule(
+    period_years: f64,
+    fraction: f64,
+    window_radius: f64,
+    prefix: &'static str,
+    badge_label: &'static str,
+    related_slug: Option<&'static str>,
+    major_milestone: bool,
+) -> OrbitalMilestoneRule {
+    OrbitalMilestoneRule {
+        period_years,
+        fraction,
+        window_radius,
+        prefix,
+        badge_label,
+        related_slug,
+        major_milestone,
+    }
+}
+
+const ORBITAL_MILESTONE_RULES: &[OrbitalMilestoneRule] = &[
+    // Jupiter (~11.862y)
+    rule(11.8622, 0.0, 0.95, "Jupiter Return", "Jupiter Return", Some("kb://transits/jupiter-return"), true),
+    rule(11.8622, 0.5, 0.55, "Jupiter Opposition", "Jupiter Opp.", Some("kb://transits/jupiter-return"), false),
+    rule(11.8622, 0.25, 0.50, "Jupiter Opening Square", "Jupiter Square", Some("kb://bodies/jupiter"), false),
+    rule(11.8622, 0.75, 0.50, "Jupiter Closing Square", "Jupiter Square", Some("kb://bodies/jupiter"), false),
+    // Lunar Nodes (~18.613y)
+    rule(18.613, 0.0, 0.95, "Lunar Nodal Return", "Nodal Return", Some("kb://transits/nodal-return"), true),
+    rule(18.613, 0.5, 0.60, "Inverse Nodal Return", "Inverse Nodes", Some("kb://transits/nodal-reversal"), true),
+    rule(18.613, 0.25, 0.50, "Nodal Bending / Square (1st Quarter)", "Nodal Square", Some("kb://bodies/lunar-nodes"), false),
+    rule(18.613, 0.75, 0.50, "Nodal Bending / Square (3rd Quarter)", "Nodal Square", Some("kb://bodies/lunar-nodes"), false),
+    // Secondary Progressed Moon (~27.322y) & Progressed Lunation (~29.531y)
+    rule(27.32166, 0.0, 0.60, "Progressed Moon Return", "Prog. Moon Return", Some("kb://bodies/moon"), true),
+    rule(27.32166, 0.5, 0.55, "Progressed Moon Opposition", "Prog. Moon Opp.", Some("kb://bodies/moon"), false),
+    rule(27.32166, 0.25, 0.50, "Progressed Moon Waxing Square", "Prog. Moon Sq.", Some("kb://bodies/moon"), false),
+    rule(27.32166, 0.75, 0.50, "Progressed Moon Waning Square", "Prog. Moon Sq.", Some("kb://bodies/moon"), false),
+    rule(29.53059, 0.0, 0.55, "Progressed Synodic Lunation Reset", "Prog. Lunation", Some("kb://lunations/new-moon"), true),
+    // Saturn (~29.457y)
+    rule(29.457, 0.0, 1.25, "Saturn Return", "Saturn Return", Some("kb://transits/saturn-return"), true),
+    rule(29.457, 0.5, 0.90, "Saturn Opposition", "Saturn Opp.", Some("kb://transits/saturn-opposition"), true),
+    rule(29.457, 0.25, 0.75, "Saturn Opening Square", "Saturn Square", Some("kb://transits/saturn-square"), true),
+    rule(29.457, 0.75, 0.75, "Saturn Closing Square", "Saturn Square", Some("kb://transits/saturn-square"), true),
+    // Uranus (~84.02y)
+    rule(84.02, 0.25, 1.10, "Uranus Opening Square", "Uranus Square", Some("kb://bodies/uranus"), true),
+    rule(84.02, 1.0 / 3.0, 1.0, "Uranus Opening Trine", "Uranus Trine", Some("kb://bodies/uranus"), false),
+    rule(84.02, 0.5, 1.60, "Uranus Opposition", "Uranus Opp.", Some("kb://transits/uranus-opposition"), true),
+    rule(84.02, 2.0 / 3.0, 1.0, "Uranus Closing Trine", "Uranus Trine", Some("kb://bodies/uranus"), false),
+    rule(84.02, 0.75, 1.10, "Uranus Closing Square", "Uranus Square", Some("kb://bodies/uranus"), true),
+    rule(84.02, 0.0, 1.50, "Uranus Return", "Uranus Return", Some("kb://bodies/uranus"), true),
+    // Neptune (~164.79y)
+    rule(164.79, 1.0 / 6.0, 1.0, "Neptune Opening Sextile", "Neptune Sextile", Some("kb://bodies/neptune"), false),
+    rule(164.79, 0.25, 1.50, "Neptune Opening Square", "Neptune Square", Some("kb://bodies/neptune"), true),
+    rule(164.79, 1.0 / 3.0, 1.50, "Neptune Opening Trine", "Neptune Trine", Some("kb://bodies/neptune"), false),
+    rule(164.79, 0.5, 1.80, "Neptune Opposition", "Neptune Opp.", Some("kb://bodies/neptune"), true),
+    rule(164.79, 2.0 / 3.0, 1.50, "Neptune Closing Trine", "Neptune Trine", Some("kb://bodies/neptune"), false),
+];
+
+fn collect_age_transit_hits(age: u32) -> Vec<AgeTransitHit> {
+    let mut hits = Vec::new();
+    let yr_start = age as f64;
+    let yr_end = (age + 1) as f64;
+    let yr_mid = yr_start + 0.5;
+
+    if age == 0 {
+        hits.push(AgeTransitHit {
+            headline: "Birth Epoch (Radix Solar Alignment — Year 1 begins)".to_string(),
+            badge: "Birth Epoch".to_string(),
+            related_slug: Some("kb://transits/solar-return"),
+            is_major_milestone: true,
+        });
+        return hits;
+    }
+
+    // Annual Solar Return
+    hits.push(AgeTransitHit {
+        headline: format!("{} Solar Return (birthday annual revolution)", ordinal_en(age)),
+        badge: format!("{} Solar Return", ordinal_en(age)),
+        related_slug: Some("kb://transits/solar-return"),
+        is_major_milestone: false,
+    });
+
+    // Venus 8-Year Star-Point Resonance (5 synodic cycles = 8 Earth years)
+    if age % 8 == 0 {
+        let pentagrams = age / 8;
+        hits.push(AgeTransitHit {
+            headline: format!(
+                "{} Venus Star-Point Return ({}× 5-petal synodic pentagram)",
+                ordinal_en(pentagrams),
+                pentagrams
+            ),
+            badge: "Venus Star Point".to_string(),
+            related_slug: Some("kb://bodies/venus"),
+            is_major_milestone: true,
+        });
+    } else if age % 4 == 0 {
+        hits.push(AgeTransitHit {
+            headline: "Venus 4-Year Synodic Half-Cycle (inverted inferior/superior phase)".to_string(),
+            badge: "Venus Half-Cycle".to_string(),
+            related_slug: Some("kb://bodies/venus"),
+            is_major_milestone: false,
+        });
+    }
+
+    // Metonic 19-year Lunar-Solar birthday phase alignment
+    if age % 19 == 0 {
+        hits.push(AgeTransitHit {
+            headline: format!(
+                "{} Metonic Cycle (Moon phase & sign align closely with birth birthday)",
+                ordinal_en(age / 19)
+            ),
+            badge: "Metonic 19y".to_string(),
+            related_slug: Some("kb://astronomy/syzygy"),
+            is_major_milestone: true,
+        });
+    }
+
+    // Mars Orbital Return (~1.8808y, plus ~15/32/47/64y synodic-birthday alignments)
+    let mars_k_min = ((yr_start / 1.880815).floor() as i32).max(1) as u32;
+    for k in mars_k_min..=mars_k_min + 1 {
+        let target = k as f64 * 1.880815;
+        if target >= yr_start && target < yr_end {
+            let birthday_sync = matches!(age, 15 | 17 | 32 | 47 | 64 | 79 | 96 | 111);
+            hits.push(AgeTransitHit {
+                headline: if birthday_sync {
+                    format!(
+                        "{} Mars Orbital Return + ~{age}-Year Synodic-Solar Alignment (~{target:.1}y)",
+                        ordinal_en(k)
+                    )
+                } else {
+                    format!("{} Mars Orbital Return (~{target:.1}y)", ordinal_en(k))
+                },
+                badge: if birthday_sync {
+                    "Mars Synodic Return".to_string()
+                } else {
+                    "Mars Return".to_string()
+                },
+                related_slug: Some("kb://transits/mars-return"),
+                is_major_milestone: birthday_sync,
+            });
+            break;
+        }
+    }
+
+    // Standard periodic rules (Jupiter, Nodes, Progressed Moon/Lunation, Saturn, Uranus, Neptune)
+    for rule in ORBITAL_MILESTONE_RULES {
+        let approx_k = ((yr_mid / rule.period_years) - rule.fraction).round().max(0.0) as u32;
+        for k in approx_k.saturating_sub(1)..=approx_k + 1 {
+            if k == 0 && rule.fraction == 0.0 {
+                continue;
+            }
+            let target = (k as f64 + rule.fraction) * rule.period_years;
+            if (target - yr_mid).abs() <= rule.window_radius {
+                let pass_tag = if target >= yr_start && target < yr_end {
+                    format!("peak ~{target:.1}y")
+                } else if target > yr_mid {
+                    format!("approaching shadow; exact ~{target:.1}y")
+                } else {
+                    format!("retrograde/integration pass; exact ~{target:.1}y")
+                };
+                let cycle_prefix = if rule.fraction == 0.0 {
+                    format!("{} {}", ordinal_en(k), rule.prefix)
+                } else if k > 0 && rule.period_years < 50.0 {
+                    format!("{} (Cycle #{})", rule.prefix, k + 1)
+                } else {
+                    rule.prefix.to_string()
+                };
+                hits.push(AgeTransitHit {
+                    headline: format!("{cycle_prefix} ({pass_tag})"),
+                    badge: rule.badge_label.to_string(),
+                    related_slug: rule.related_slug,
+                    is_major_milestone: rule.major_milestone,
+                });
+                break;
+            }
+        }
+    }
+
+    // Elliptical Chiron (~50.42y mean, ~49-51y 1st Return; e=0.379 gives cohort-wide opposition spread)
+    if (49..=51).contains(&age) || (100..=102).contains(&age) {
+        let num = if age < 75 { "1st" } else { "2nd" };
+        let phase = match age {
+            49 | 100 => "entering return corridor (varies by birth decade)",
+            50 | 101 => "peak Chiron Return corridor",
+            _ => "separating return pass",
+        };
+        hits.push(AgeTransitHit {
+            headline: format!("{num} Chiron Return ({phase})"),
+            badge: "Chiron Return".to_string(),
+            related_slug: Some("kb://transits/chiron-return"),
+            is_major_milestone: true,
+        });
+    } else if (20..=25).contains(&age) {
+        hits.push(AgeTransitHit {
+            headline: "Chiron Opposition Corridor (~19–26y depending on elliptical perihelion cohort)".to_string(),
+            badge: "Chiron Opp. Window".to_string(),
+            related_slug: Some("kb://bodies/chiron"),
+            is_major_milestone: false,
+        });
+    }
+
+    // Elliptical Pluto (~247.94y, e=0.249 cohort windows)
+    if (37..=43).contains(&age) {
+        hits.push(AgeTransitHit {
+            headline: "Pluto Square Nativity Corridor (~36–43y for late-20th-c. fast-perihelion cohorts; ~44–50y otherwise)".to_string(),
+            badge: "Pluto Square Window".to_string(),
+            related_slug: Some("kb://bodies/pluto"),
+            is_major_milestone: true,
+        });
+    } else if (55..=62).contains(&age) {
+        hits.push(AgeTransitHit {
+            headline: "Pluto Opening Trine Corridor (cohorts born near 1989 Scorpio perihelion)".to_string(),
+            badge: "Pluto Trine Window".to_string(),
+            related_slug: Some("kb://bodies/pluto"),
+            is_major_milestone: false,
+        });
+    } else if (82..=92).contains(&age) {
+        hits.push(AgeTransitHit {
+            headline: "Pluto Opposition Corridor (fast-perihelion cohorts)".to_string(),
+            badge: "Pluto Opp. Window".to_string(),
+            related_slug: Some("kb://bodies/pluto"),
+            is_major_milestone: false,
+        });
+    }
+
+    // Symbolic Solar Arc / 1°-per-year directional landmarks
+    if let Some((deg, aspect)) = match age {
+        30 => Some((30, "Semisextile (+1 Sign Arc)")),
+        45 => Some((45, "Semisquare Arc")),
+        60 => Some((60, "Sextile (+2 Signs Arc)")),
+        72 => Some((72, "Quintile Arc")),
+        90 => Some((90, "Square (+3 Signs Arc)")),
+        120 => Some((120, "Trine (+4 Signs Arc)")),
+        _ => None,
+    } {
+        hits.push(AgeTransitHit {
+            headline: format!("Solar Arc ~{deg}° {aspect} (every natal planet & angle shifts +{deg}°)"),
+            badge: format!("Solar Arc {deg}°"),
+            related_slug: None,
+            is_major_milestone: deg == 30 || deg == 60 || deg == 90,
+        });
+    }
+
+    hits
+}
+
+fn orbital_phase_summary(age: f64, period: f64) -> String {
+    let cycles = age / period;
+    let deg = (cycles.fract() * 360.0).rem_euclid(360.0);
+    format!("{cycles:.2} orbits ({deg:.0}° phase)")
+}
+
+fn build_year_of_life_article(age: u32) -> KnowledgeArticle {
+    let house_idx = (age % 12) as usize;
+    let prof = &PROFECTION_HOUSES[house_idx];
+    let prof_cycle = (age / 12) + 1;
+    let day_fird = compute_firdaria_for_year(age, &DIURNAL_FIRDARIA);
+    let night_fird = compute_firdaria_for_year(age, &NOCTURNAL_FIRDARIA);
+    let bonatti_night = compute_firdaria_for_year(age, &BONATTI_NOCTURNAL_FIRDARIA);
+    let hits = collect_age_transit_hits(age);
+
+    let milestone_badges: Vec<&str> = hits
+        .iter()
+        .filter(|h| h.is_major_milestone)
+        .map(|h| h.badge.as_str())
+        .collect();
+    let mut headline_parts = vec![
+        format!("{} House Profection", prof.ordinal),
+        format!("Day: {}", day_fird.short_label),
+        format!("Night: {}", night_fird.short_label),
+    ];
+    if !milestone_badges.is_empty() {
+        headline_parts.push(milestone_badges.join(" • "));
+    }
+    let subtitle = headline_parts.join(" • ");
+
+    let active_summary_list: String = hits
+        .iter()
+        .map(|h| format!("• {}", h.headline))
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    let age_f = age as f64;
+    let saturn_phase = orbital_phase_summary(age_f, 29.457);
+    let jupiter_phase = orbital_phase_summary(age_f, 11.8622);
+    let node_phase = orbital_phase_summary(age_f, 18.613);
+    let prog_moon_phase = orbital_phase_summary(age_f, 27.32166);
+    let uranus_arc = orbital_phase_summary(age_f, 84.02);
+    let neptune_arc = orbital_phase_summary(age_f, 164.79);
+
+    let joy_note = prof
+        .joy
+        .map(|j| format!(" Traditionally holds the Planetary Joy of {j}."))
+        .unwrap_or_default();
+
+    let astronomy = format!(
+        "At completed age {age} ({} Solar Year of Life), Earth has completed {age} tropical revolutions (~{:.1} days elapsed). Major heliocentric/geocentric cycles stand at: Saturn {saturn_phase}, Jupiter {jupiter_phase}, Lunar Nodes {node_phase}, Secondary Progressed Moon {prog_moon_phase}, Uranus {uranus_arc}, and Neptune {neptune_arc}.\n\nActive Recurring Transits (Age {age}–{}):\n{active_summary_list}",
+        ordinal_en(age + 1),
+        age_f * 365.2422,
+        age + 1,
+    );
+
+    let bonatti_note = if (age % 75) >= 39 && day_fird.cycle == night_fird.cycle {
+        format!(
+            " (Bonatti nocturnal order places {} in {}).",
+            bonatti_night.short_label,
+            ordinal_en(age + 1)
+        )
+    } else {
+        String::new()
+    };
+
+    let astrology = format!(
+        "Annual Profection: Completes age {age} into the {} House — {} ({}).{} Focus areas: {}. Identify whichever zodiac sign occupies your natal {} Whole-Sign House: its traditional ruler serves as Lord of the Year, highlighting any natal planets seated in the {} House and monthly profections advancing one sign every ~30.4 days.\n\nFirdaria Chronokrator (Cycle #{}):\n• Diurnal (Day Birth): {}\n• Nocturnal (Night Birth): {}{}",
+        prof.ordinal,
+        prof.greek_name,
+        prof.angularity,
+        joy_note,
+        prof.topics,
+        prof.ordinal,
+        prof.ordinal,
+        day_fird.cycle,
+        day_fird.detail_label,
+        night_fird.detail_label,
+        bonatti_note,
+    );
+
+    let preparation_notes = format!(
+        "1. Open your natal chart (whole-sign houses recommended) and locate the {} House and its domicile ruler (Lord of the Year).\n2. Confirm birth sect (Sun above horizon = Day / below horizon = Night): trace transits and natal aspects involving the active Firdaria Lord(s) — Day: {}, Night: {}.\n3. Pull the Solar Return chart for Birthday #{age} and mark active recurring transits listed above.",
+        prof.ordinal,
+        day_fird.short_label,
+        night_fird.short_label,
+    );
+
+    let active_compact = hits
+        .iter()
+        .map(|h| h.badge.as_str())
+        .take(5)
+        .collect::<Vec<_>>()
+        .join(", ");
+
+    let science_facts = vec![
+        ScienceFact {
+            label: "Annual Profection".to_string(),
+            value: format!(
+                "{} House (Cycle #{prof_cycle}, {})",
+                prof.ordinal, prof.angularity
+            ),
+        },
+        ScienceFact {
+            label: "Day Chart Firdaria".to_string(),
+            value: format!("{} (Cycle #{})", day_fird.detail_label, day_fird.cycle),
+        },
+        ScienceFact {
+            label: "Night Chart Firdaria".to_string(),
+            value: format!("{} (Cycle #{})", night_fird.detail_label, night_fird.cycle),
+        },
+        ScienceFact {
+            label: "Active Major Transits".to_string(),
+            value: active_compact,
+        },
+        ScienceFact {
+            label: "Saturn Orbital Phase".to_string(),
+            value: saturn_phase.clone(),
+        },
+        ScienceFact {
+            label: "Jupiter Orbital Phase".to_string(),
+            value: jupiter_phase.clone(),
+        },
+        ScienceFact {
+            label: "Lunar Nodal Phase".to_string(),
+            value: node_phase.clone(),
+        },
+        ScienceFact {
+            label: "Progressed Moon Phase".to_string(),
+            value: prog_moon_phase.clone(),
+        },
+        ScienceFact {
+            label: "Uranus / Neptune Arc".to_string(),
+            value: format!("♅ {uranus_arc} • ♆ {neptune_arc}"),
+        },
+    ];
+
+    let major_text_summary = hits
+        .iter()
+        .map(|h| h.headline.as_str())
+        .collect::<Vec<_>>()
+        .join("; ");
+
+    let age_key = format!("age_{age}");
+    let factoids = vec![
+        bf(
+            "hellenistic",
+            &format!("{age_key}_prof"),
+            &format!("{} House Annual Profection", prof.ordinal),
+            &format!(
+                "{} — {} (Cycle #{prof_cycle}).{} Topics: {}.",
+                prof.greek_name, prof.angularity, joy_note, prof.topics
+            ),
+        ),
+        bf(
+            "medieval",
+            &format!("{age_key}_fird"),
+            &format!(
+                "Firdaria (Day: {} | Night: {})",
+                day_fird.short_label, night_fird.short_label
+            ),
+            &format!(
+                "Diurnal: {}. Nocturnal (Abu Ma'shar / Al-Biruni): {}.{}",
+                day_fird.detail_label,
+                night_fird.detail_label,
+                if (age % 75) >= 39 {
+                    format!(" Bonatti nocturnal variant: {}.", bonatti_night.detail_label)
+                } else {
+                    String::new()
+                }
+            ),
+        ),
+        bf(
+            "modern",
+            &format!("{age_key}_transits"),
+            &format!("Recurring Age {age} Transits & Progressions"),
+            &major_text_summary,
+        ),
+        bf(
+            "vedic",
+            &format!("{age_key}_jyotish"),
+            &format!(
+                "Tajika Varshaphala Muntha ({} Bhava) & Shani/Guru Cycles",
+                prof.ordinal
+            ),
+            &format!(
+                "In Tajika Varshaphala annual horoscopy, the natal Muntha advances to the {} House from natal Lagna ({} of 120-yr Paramayus Vimshottari span).",
+                prof.ordinal,
+                ordinal_en(age + 1)
+            ),
+        ),
+        bf(
+            "astronomy",
+            &format!("{age_key}_astro"),
+            &format!("Orbital Mechanics at {age} Tropical Years"),
+            &format!(
+                "Saturn: {saturn_phase} | Jupiter: {jupiter_phase} | Lunar Nodes: {node_phase} | Uranus: {uranus_arc}."
+            ),
+        ),
+    ];
+
+    let mut keywords = vec![
+        format!("Age {age}"),
+        format!("{age} years old"),
+        format!("Year {}", age + 1),
+        format!("{} House Profection", prof.ordinal),
+        "Profection".to_string(),
+        "Firdaria".to_string(),
+        day_fird.major.to_string(),
+        night_fird.major.to_string(),
+    ];
+    for h in &hits {
+        if !keywords.contains(&h.badge) {
+            keywords.push(h.badge.clone());
+        }
+    }
+
+    let mut related_slugs: Vec<String> = Vec::new();
+    if age > 0 {
+        related_slugs.push(format!("kb://years/age-{}", age - 1));
+    }
+    if age < MAX_YEAR_OF_LIFE_AGE {
+        related_slugs.push(format!("kb://years/age-{}", age + 1));
+    }
+    for base in [
+        "kb://traditions/annual-profections",
+        "kb://traditions/firdaria-time-lords",
+        "kb://traditions/sect-hairesis",
+    ] {
+        related_slugs.push(base.to_string());
+    }
+    for h in &hits {
+        if let Some(s) = h.related_slug {
+            let s_str = s.to_string();
+            if !related_slugs.contains(&s_str) {
+                related_slugs.push(s_str);
+            }
+        }
+    }
+
+    let slug = format!("kb://years/age-{age}");
+    KnowledgeArticle {
+        slug: slug.clone(),
+        category: "years_of_life".to_string(),
+        title: format!(
+            "Age {age} — {} House Profection ({} Year of Life)",
+            prof.ordinal,
+            ordinal_en(age + 1)
+        ),
+        subtitle,
+        symbol: format!("{age}"),
+        astronomy,
+        astrology,
+        preparation_notes,
+        keywords,
+        related_slugs,
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts,
+        sources: vec![
+            "Vettius Valens — Anthologies (Annual Profections, House = Age mod 12 + 1)".to_string(),
+            "Abu Ma'shar / Al-Biruni — Kitab al-Tafhim (75-Year Firdaria)".to_string(),
+            "JPL Planetary Mean Orbital Periods (DE441 Reference Constants)".to_string(),
+        ],
+        deep_link_uri: make_knowledge_deep_link(&slug),
+        traditions: vec![
+            "hellenistic".to_string(),
+            "medieval".to_string(),
+            "modern".to_string(),
+            "vedic".to_string(),
+            "astronomy".to_string(),
+        ],
+        user_tags: Vec::new(),
+        factoids,
+        is_user_contributed: false,
+        created_utc: None,
+        updated_utc: None,
+    }
+}
+
+static YEAR_OF_LIFE_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
+
+pub fn year_of_life_articles() -> &'static [KnowledgeArticle] {
+    YEAR_OF_LIFE_ARTICLES.get_or_init(|| {
+        (0..=MAX_YEAR_OF_LIFE_AGE)
+            .map(build_year_of_life_article)
+            .collect()
+    })
+}
+
+pub(crate) fn get_year_of_life_article_in_root(
+    vault_root: &Path,
+    age: u32,
+) -> Option<KnowledgeArticle> {
+    let base = year_of_life_articles().get(age as usize)?.clone();
+    let store = load_user_knowledge_store_in_root(vault_root);
+    Some(attach_user_factoids_to_builtin(base, &store.factoid_additions))
+}
+
+pub fn get_year_of_life_article(age: u32) -> Option<KnowledgeArticle> {
+    get_year_of_life_article_in_root(&resolve_vault_root_dir(), age)
+}
+
+// ── SABIAN SYMBOLS ENCYCLOPEDIA (360° ECLIPTIC DEGREES) ────────────────────────
+
+fn build_sabian_article(sym: crate::sabian::SabianSymbol) -> KnowledgeArticle {
+    let prev_idx = if sym.index == 1 { 360 } else { sym.index - 1 };
+    let next_idx = if sym.index == 360 { 1 } else { sym.index + 1 };
+    let prev_slug = crate::sabian::sabian_by_index(prev_idx)
+        .map(|s| s.slug)
+        .unwrap_or_else(|| "kb://sabian/pisces-30".to_string());
+    let next_slug = crate::sabian::sabian_by_index(next_idx)
+        .map(|s| s.slug)
+        .unwrap_or_else(|| "kb://sabian/aries-1".to_string());
+
+    let span_text = format!(
+        "{}°00′–{}°59′59″ {} (Absolute ecliptic longitude {:.0}°–{:.0}°, Degree {}/360 in {})",
+        sym.degree - 1,
+        sym.degree - 1,
+        sym.sign,
+        sym.lon_start_deg,
+        sym.lon_end_deg,
+        sym.index,
+        sym.quarter,
+    );
+
+    let astronomy = format!(
+        "Symbolic Vignette: “{}” (Keynote: {}).\n\nEcliptic Span: {}. Falls inside {} Decan {} ({} Face), Sequence #{} of 72 (5-fold step {}/5: {}).",
+        sym.image_title,
+        sym.keyword,
+        span_text,
+        sym.sign,
+        sym.decan,
+        sym.chaldean_face_ruler,
+        sym.sequence_number,
+        sym.five_fold_step,
+        sym.five_fold_phase,
+    );
+
+    let astrology = format!(
+        "{}\n\nBalanced Expression: {}.\n\nShadow / Overextension: {}.\n\n180° Opposition Polarity: {} — “{}”. Studying the degree alongside its opposite axis clarifies how {} effort matures inside {} ({}).",
+        sym.interpretation,
+        sym.constructive,
+        sym.shadow,
+        sym.polarity_label,
+        sym.polarity_image_title,
+        sym.label,
+        sym.polarity_label,
+        sym.hemicycle,
+    );
+
+    let preparation_notes = format!(
+        "1. Degree Rounding Check: Any chart body or angle in {0}°00′–{0}°59′59″ {1} activates {2} (#{3}/360).\n2. Compare Direct Polarity Axis: Cross-read {2} alongside {4} to evaluate self-expression versus relational reciprocity.\n3. Five-Fold Rhythm: Positioned at Step {5}/5 ({6}) within Scene {7}/24 and {1} Decan {8} ({9}).",
+        sym.degree - 1,
+        sym.sign,
+        sym.label,
+        sym.index,
+        sym.polarity_label,
+        sym.five_fold_step,
+        sym.five_fold_phase,
+        sym.scene_number,
+        sym.decan,
+        sym.chaldean_face_ruler,
+    );
+
+    let science_facts = vec![
+        ScienceFact {
+            label: "Ecliptic Span".to_string(),
+            value: format!(
+                "{}°00′–{}°59′59″ {} ({:.0}°–{:.0}° abs)",
+                sym.degree - 1,
+                sym.degree - 1,
+                sym.sign,
+                sym.lon_start_deg,
+                sym.lon_end_deg
+            ),
+        },
+        ScienceFact {
+            label: "Degree Index".to_string(),
+            value: format!("{} / 360", sym.index),
+        },
+        ScienceFact {
+            label: "Opposite Polarity".to_string(),
+            value: sym.polarity_label.clone(),
+        },
+        ScienceFact {
+            label: "Hemicycle".to_string(),
+            value: sym.hemicycle.clone(),
+        },
+        ScienceFact {
+            label: "Quarter".to_string(),
+            value: sym.quarter.clone(),
+        },
+        ScienceFact {
+            label: "Five-Fold Phase".to_string(),
+            value: format!(
+                "Seq {}/72 • Step {}/5 ({})",
+                sym.sequence_number, sym.five_fold_step, sym.five_fold_phase
+            ),
+        },
+        ScienceFact {
+            label: "Decan & Face Ruler".to_string(),
+            value: format!("Decan {} ({})", sym.decan, sym.chaldean_face_ruler),
+        },
+    ];
+
+    let sab_key = format!("sabian_{}_{}", sym.sign_slug, sym.degree);
+    let factoids = vec![
+        bf(
+            "modern",
+            &format!("{sab_key}_keynote"),
+            &format!("{} • {}", sym.keyword, sym.polarity_label),
+            &format!(
+                "“{}” — pairs across 180° with {} (“{}”). {}",
+                sym.image_title,
+                sym.polarity_label,
+                sym.polarity_image_title,
+                sym.interpretation,
+            ),
+        ),
+        bf(
+            "modern",
+            &format!("{sab_key}_polarity"),
+            "Constructive vs. Shadow Expression",
+            &format!(
+                "Integrated: {}. Overextended: {}. Five-fold phase {}/5 ({}).",
+                sym.constructive, sym.shadow, sym.five_fold_step, sym.five_fold_phase
+            ),
+        ),
+        bf(
+            "astronomy",
+            &format!("{sab_key}_span"),
+            &format!("{} Ecliptic Sector & Chaldean Face", sym.label),
+            &format!(
+                "{}. Lies inside {} Decan {} (Chaldean face ruler: {}), Scene {}/24.",
+                span_text, sym.sign, sym.decan, sym.chaldean_face_ruler, sym.scene_number
+            ),
+        ),
+    ];
+
+    let keywords = vec![
+        "Sabian Symbol".to_string(),
+        sym.sign.clone(),
+        sym.label.clone(),
+        sym.keyword.clone(),
+        sym.polarity_label.clone(),
+        sym.five_fold_phase.clone(),
+        format!("{} Decan", sym.chaldean_face_ruler),
+    ];
+
+    KnowledgeArticle {
+        slug: sym.slug.clone(),
+        category: "sabian_symbols".to_string(),
+        title: format!("{} — {}", sym.label, sym.image_title),
+        subtitle: format!(
+            "{} • Polarity: {} • Decan {} ({})",
+            sym.keyword, sym.polarity_label, sym.decan, sym.chaldean_face_ruler
+        ),
+        symbol: format!("{}°{}", sym.degree, sym.sign_glyph),
+        astronomy,
+        astrology,
+        preparation_notes,
+        keywords,
+        related_slugs: vec![
+            prev_slug,
+            next_slug,
+            sym.polarity_slug.clone(),
+            "kb://traditions/sabian-symbols".to_string(),
+            "kb://traditions/decans-faces".to_string(),
+        ],
+        preset_query_key: None,
+        image_asset: Some(sym.image_asset.clone()),
+        nasa_id: Some(format!("PD-1824 • Urania's Mirror ({})", sym.sign)),
+        nasa_credit: Some(sym.image_credit.clone()),
+        nasa_url: Some(sym.image_source_url.clone()),
+        science_facts,
+        sources: vec![
+            "1925 San Diego Sabian Taxonomy (Jones & Wheeler) — Original PARABOLA Synthesis".to_string(),
+            "1973 Cyclic Five-Fold Framing (Rudhyar)".to_string(),
+            sym.image_credit,
+        ],
+        deep_link_uri: make_knowledge_deep_link(&sym.slug),
+        traditions: vec!["modern".to_string(), "astronomy".to_string()],
+        user_tags: Vec::new(),
+        factoids,
+        is_user_contributed: false,
+        created_utc: None,
+        updated_utc: None,
+    }
+}
+
+static SABIAN_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
+
+pub fn sabian_symbol_articles() -> &'static [KnowledgeArticle] {
+    SABIAN_ARTICLES.get_or_init(|| {
+        crate::sabian::all_sabian_symbols()
+            .into_iter()
+            .map(build_sabian_article)
+            .collect()
+    })
+}
+
+pub(crate) fn get_sabian_knowledge_article_in_root(
+    vault_root: &Path,
+    raw: &str,
+) -> Option<KnowledgeArticle> {
+    let idx = parse_sabian_slug_index(raw).or_else(|| crate::sabian::parse_sabian_ref(raw))?;
+    let base = sabian_symbol_articles().get((idx - 1) as usize)?.clone();
+    let store = load_user_knowledge_store_in_root(vault_root);
+    Some(attach_user_factoids_to_builtin(base, &store.factoid_additions))
+}
+
+pub fn get_sabian_knowledge_article(raw: &str) -> Option<KnowledgeArticle> {
+    get_sabian_knowledge_article_in_root(&resolve_vault_root_dir(), raw)
+}
+
+fn user_knowledge_path_in_root(vault_root: &Path) -> PathBuf {
+    vault_root.join(KB_USER_STORE_FILENAME)
+}
+
+pub(crate) fn load_user_knowledge_store_in_root(vault_root: &Path) -> UserKnowledgeStore {
+    let path = user_knowledge_path_in_root(vault_root);
+    let Ok(bytes) = crate::vault_crypto::read_vault_file_bytes(vault_root, &path) else {
+        return UserKnowledgeStore::default();
+    };
+    let Ok(raw) = String::from_utf8(bytes) else {
+        return UserKnowledgeStore::default();
+    };
+    serde_json::from_str::<UserKnowledgeStore>(&raw).unwrap_or_default()
+}
+
+pub(crate) fn save_user_knowledge_store_in_root(
+    vault_root: &Path,
+    store: &UserKnowledgeStore,
+) -> Result<(), String> {
+    fs::create_dir_all(vault_root)
+        .map_err(|e| format!("Failed creating vault directory: {e}"))?;
+    let json = serde_json::to_string_pretty(store)
+        .map_err(|e| format!("Failed serializing user knowledgebase: {e}"))?;
+    crate::vault_crypto::write_vault_file_bytes(
+        vault_root,
+        &user_knowledge_path_in_root(vault_root),
+        json.as_bytes(),
+    )
+    .map_err(|e| format!("Failed writing user knowledgebase: {e}"))
+}
+
+fn stored_user_article_to_public(
+    u: &StoredUserArticle,
+    attached: &[StoredAttachedFactoid],
+) -> KnowledgeArticle {
+    let mut traditions = clean_list(&u.traditions, true);
+    if traditions.is_empty() {
+        traditions.push("personal".to_string());
+    }
+    let mut factoids = u.factoids.clone();
+    for att in attached {
+        if att.target_slug.eq_ignore_ascii_case(&u.slug) {
+            if !traditions
+                .iter()
+                .any(|t| t.eq_ignore_ascii_case(&att.factoid.tradition))
+            {
+                traditions.push(normalize_tradition_id(&att.factoid.tradition));
+            }
+            if !factoids.iter().any(|f| f.id == att.factoid.id) {
+                factoids.push(att.factoid.clone());
+            }
+        }
+    }
+    for f in &factoids {
+        let norm_t = normalize_tradition_id(&f.tradition);
+        if !norm_t.is_empty() && !traditions.contains(&norm_t) {
+            traditions.push(norm_t);
+        }
+    }
+    KnowledgeArticle {
+        slug: u.slug.clone(),
+        category: if u.category.trim().is_empty() {
+            "user_notes".to_string()
+        } else {
+            u.category.trim().to_ascii_lowercase()
+        },
+        title: u.title.clone(),
+        subtitle: u.subtitle.clone(),
+        symbol: if u.symbol.trim().is_empty() {
+            "✎".to_string()
+        } else {
+            u.symbol.clone()
+        },
+        astronomy: u.body.clone(),
+        astrology: String::new(),
+        preparation_notes: u.notes.clone(),
+        keywords: u.tags.clone(),
+        related_slugs: u.related_slugs.clone(),
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: Vec::new(),
+        sources: vec!["User-Contributed PARABOLA Vault Entry".to_string()],
+        deep_link_uri: make_knowledge_deep_link(&u.slug),
+        traditions,
+        user_tags: u.tags.clone(),
+        factoids,
+        is_user_contributed: true,
+        created_utc: Some(u.created_utc.clone()),
+        updated_utc: Some(u.updated_utc.clone()),
+    }
+}
+
+fn attach_user_factoids_to_builtin(
+    mut article: KnowledgeArticle,
+    attached: &[StoredAttachedFactoid],
+) -> KnowledgeArticle {
+    for att in attached {
+        if att.target_slug.eq_ignore_ascii_case(&article.slug) {
+            let norm_t = normalize_tradition_id(&att.factoid.tradition);
+            if !norm_t.is_empty() && !article.traditions.contains(&norm_t) {
+                article.traditions.push(norm_t);
+            }
+            for tag in &att.factoid.tags {
+                if !tag.trim().is_empty() && !article.user_tags.contains(tag) {
+                    article.user_tags.push(tag.clone());
+                }
+            }
+            article.factoids.push(att.factoid.clone());
+        }
+    }
+    article
+}
+
+fn slugify_kb_tail(title: &str) -> String {
+    let mut out = String::new();
+    let mut prev_dash = false;
+    for ch in title.chars() {
+        if ch.is_ascii_alphanumeric() {
+            out.push(ch.to_ascii_lowercase());
+            prev_dash = false;
+        } else if !prev_dash && !out.is_empty() {
+            out.push('-');
+            prev_dash = true;
+        }
+    }
+    let clean = out.trim_matches('-').chars().take(48).collect::<String>();
+    if clean.is_empty() {
+        format!("entry-{}", Utc::now().timestamp())
+    } else {
+        clean
+    }
+}
+
+pub(crate) fn upsert_user_knowledge_article_in_root(
+    vault_root: &Path,
+    input: UserKnowledgeArticleInput,
+) -> Result<KnowledgeArticle, String> {
+    let title = input.title.trim().to_string();
+    let body = input.body.trim().to_string();
+    if title.is_empty() {
+        return Err("Knowledge entry title cannot be empty".to_string());
+    }
+    if body.is_empty() {
+        return Err("Knowledge entry body/notes cannot be empty".to_string());
+    }
+
+    let mut store = load_user_knowledge_store_in_root(vault_root);
+    let now_utc = Utc::now().to_rfc3339();
+    let requested_slug = input
+        .slug
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(normalize_knowledge_slug);
+
+    let canonical_slug = match requested_slug {
+        Some(s) => {
+            if ARTICLES.iter().any(|b| b.slug.eq_ignore_ascii_case(&s))
+                || is_builtin_year_of_life_slug(&s)
+            {
+                return Err(format!(
+                    "Cannot overwrite built-in article '{s}'; attach a factoid or use a custom title instead"
+                ));
+            }
+            if !s.starts_with("kb://user/") {
+                let tail = s.strip_prefix("kb://").unwrap_or(&s);
+                format!("kb://user/{}", slugify_kb_tail(tail))
+            } else {
+                s
+            }
+        }
+        None => {
+            let base_tail = slugify_kb_tail(&title);
+            let mut candidate = format!("kb://user/{base_tail}");
+            let mut n = 2usize;
+            while store
+                .articles
+                .iter()
+                .any(|a| a.slug.eq_ignore_ascii_case(&candidate))
+            {
+                candidate = format!("kb://user/{base_tail}-{n}");
+                n += 1;
+            }
+            candidate
+        }
+    };
+
+    let cat_raw = input.category.trim().to_ascii_lowercase();
+    let category = match cat_raw.as_str() {
+        "bodies" | "astronomy" | "transits" | "aspects" | "lunations" | "cycles"
+        | "traditions" | "years_of_life" | "sabian_symbols" | "signs" | "decans"
+        | "nakshatras" | "houses" | "user_notes" => cat_raw,
+        _ => "user_notes".to_string(),
+    };
+
+    let mut traditions = clean_list(&input.traditions, true);
+    if traditions.is_empty() {
+        traditions.push("personal".to_string());
+    }
+    let tags = clean_list(&input.tags, false);
+    let existing = store
+        .articles
+        .iter()
+        .find(|a| a.slug.eq_ignore_ascii_case(&canonical_slug))
+        .cloned();
+
+    let mut related_slugs: Vec<String> = input
+        .related_slugs
+        .iter()
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .map(normalize_knowledge_slug)
+        .collect();
+    if related_slugs.is_empty()
+        && let Some(ref ex) = existing
+    {
+        related_slugs = ex.related_slugs.clone();
+    }
+
+    let mut factoids: Vec<TraditionFactoid> = input
+        .factoids
+        .into_iter()
+        .filter(|f| !f.text.trim().is_empty())
+        .enumerate()
+        .map(|(idx, f)| {
+            let trad = {
+                let n = normalize_tradition_id(&f.tradition);
+                if n.is_empty() { "personal".to_string() } else { n }
+            };
+            TraditionFactoid {
+                id: f
+                    .id
+                    .filter(|s| !s.trim().is_empty())
+                    .unwrap_or_else(|| {
+                        format!(
+                            "uf_{}_{idx}",
+                            Utc::now().timestamp_nanos_opt().unwrap_or(0)
+                        )
+                    }),
+                tradition: trad,
+                term: f.term.trim().to_string(),
+                text: f.text.trim().to_string(),
+                tags: clean_list(&f.tags, false),
+                is_user_contributed: true,
+                created_utc: Some(now_utc.clone()),
+                updated_utc: Some(now_utc.clone()),
+            }
+        })
+        .collect();
+    if factoids.is_empty()
+        && let Some(ref ex) = existing
+    {
+        factoids = ex.factoids.clone();
+    }
+
+    let created_utc = existing
+        .map(|a| a.created_utc)
+        .unwrap_or_else(|| now_utc.clone());
+
+    let stored = StoredUserArticle {
+        slug: canonical_slug.clone(),
+        category,
+        title,
+        subtitle: input.subtitle.trim().to_string(),
+        symbol: if input.symbol.trim().is_empty() {
+            "✎".to_string()
+        } else {
+            input.symbol.trim().to_string()
+        },
+        body,
+        notes: input.notes.trim().to_string(),
+        traditions,
+        tags,
+        related_slugs,
+        factoids,
+        created_utc,
+        updated_utc: now_utc,
+    };
+
+    if let Some(slot) = store
+        .articles
+        .iter_mut()
+        .find(|a| a.slug.eq_ignore_ascii_case(&canonical_slug))
+    {
+        *slot = stored.clone();
+    } else {
+        store.articles.push(stored.clone());
+    }
+
+    save_user_knowledge_store_in_root(vault_root, &store)?;
+    Ok(stored_user_article_to_public(&stored, &store.factoid_additions))
+}
+
+pub fn upsert_user_knowledge_article(
+    input: UserKnowledgeArticleInput,
+) -> Result<KnowledgeArticle, String> {
+    upsert_user_knowledge_article_in_root(&resolve_vault_root_dir(), input)
+}
+
+pub(crate) fn delete_user_knowledge_article_in_root(
+    vault_root: &Path,
+    slug_or_uri: &str,
+) -> Result<bool, String> {
+    let canonical = normalize_knowledge_slug(slug_or_uri);
+    if ARTICLES
+        .iter()
+        .any(|b| b.slug.eq_ignore_ascii_case(&canonical))
+        || is_builtin_year_of_life_slug(&canonical)
+        || parse_sabian_slug_index(&canonical).is_some()
+        || crate::knowledge_zodiac::is_builtin_zodiac_kb_slug(&canonical)
+    {
+        return Err(format!("Cannot delete built-in article '{canonical}'"));
+    }
+    let mut store = load_user_knowledge_store_in_root(vault_root);
+    let before = store.articles.len();
+    store
+        .articles
+        .retain(|a| !a.slug.eq_ignore_ascii_case(&canonical));
+    if store.articles.len() == before {
+        return Ok(false);
+    }
+    store
+        .factoid_additions
+        .retain(|f| !f.target_slug.eq_ignore_ascii_case(&canonical));
+    save_user_knowledge_store_in_root(vault_root, &store)?;
+    Ok(true)
+}
+
+pub fn delete_user_knowledge_article(slug_or_uri: &str) -> Result<bool, String> {
+    delete_user_knowledge_article_in_root(&resolve_vault_root_dir(), slug_or_uri)
+}
+
+pub(crate) fn add_knowledge_factoid_in_root(
+    vault_root: &Path,
+    target_slug_or_uri: &str,
+    input: KnowledgeFactoidInput,
+) -> Result<KnowledgeArticle, String> {
+    let text = input.text.trim().to_string();
+    if text.is_empty() {
+        return Err("Factoid text cannot be empty".to_string());
+    }
+    let existing = get_knowledge_article_in_root(vault_root, target_slug_or_uri).ok_or_else(|| {
+        format!("Knowledgebase article '{target_slug_or_uri}' not found")
+    })?;
+    let target_slug = existing.slug.clone();
+    let trad = {
+        let norm = normalize_tradition_id(&input.tradition);
+        if norm.is_empty() { "personal".to_string() } else { norm }
+    };
+    let now_utc = Utc::now().to_rfc3339();
+    let fid = input
+        .id
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| {
+            format!(
+                "uf_{}",
+                Utc::now().timestamp_nanos_opt().unwrap_or(0)
+            )
+        });
+    let factoid = TraditionFactoid {
+        id: fid.clone(),
+        tradition: trad.clone(),
+        term: input.term.trim().to_string(),
+        text,
+        tags: clean_list(&input.tags, false),
+        is_user_contributed: true,
+        created_utc: Some(now_utc.clone()),
+        updated_utc: Some(now_utc),
+    };
+
+    let mut store = load_user_knowledge_store_in_root(vault_root);
+    if let Some(user_art) = store
+        .articles
+        .iter_mut()
+        .find(|a| a.slug.eq_ignore_ascii_case(&target_slug))
+    {
+        if !user_art
+            .traditions
+            .iter()
+            .any(|t| t.eq_ignore_ascii_case(&trad))
+        {
+            user_art.traditions.push(trad);
+        }
+        if let Some(slot) = user_art.factoids.iter_mut().find(|f| f.id == fid) {
+            *slot = factoid;
+        } else {
+            user_art.factoids.push(factoid);
+        }
+    } else if let Some(slot) = store
+        .factoid_additions
+        .iter_mut()
+        .find(|f| f.target_slug.eq_ignore_ascii_case(&target_slug) && f.factoid.id == fid)
+    {
+        slot.factoid = factoid;
+    } else {
+        store.factoid_additions.push(StoredAttachedFactoid {
+            target_slug: target_slug.clone(),
+            factoid,
+        });
+    }
+
+    save_user_knowledge_store_in_root(vault_root, &store)?;
+    get_knowledge_article_in_root(vault_root, &target_slug)
+        .ok_or_else(|| "Failed reloading updated article".to_string())
+}
+
+pub fn add_knowledge_factoid(
+    target_slug_or_uri: &str,
+    input: KnowledgeFactoidInput,
+) -> Result<KnowledgeArticle, String> {
+    add_knowledge_factoid_in_root(&resolve_vault_root_dir(), target_slug_or_uri, input)
+}
+
+pub(crate) fn delete_knowledge_factoid_in_root(
+    vault_root: &Path,
+    target_slug_or_uri: &str,
+    factoid_id: &str,
+) -> Result<KnowledgeArticle, String> {
+    let canonical = normalize_knowledge_slug(target_slug_or_uri);
+    let mut store = load_user_knowledge_store_in_root(vault_root);
+    let mut removed = false;
+    if let Some(user_art) = store
+        .articles
+        .iter_mut()
+        .find(|a| a.slug.eq_ignore_ascii_case(&canonical))
+    {
+        let before = user_art.factoids.len();
+        user_art.factoids.retain(|f| f.id != factoid_id);
+        removed = user_art.factoids.len() < before;
+    }
+    let before_att = store.factoid_additions.len();
+    store
+        .factoid_additions
+        .retain(|a| !(a.target_slug.eq_ignore_ascii_case(&canonical) && a.factoid.id == factoid_id));
+    if store.factoid_additions.len() < before_att {
+        removed = true;
+    }
+    if !removed {
+        return Err(format!(
+            "User-contributed factoid '{factoid_id}' not found on '{canonical}'"
+        ));
+    }
+    save_user_knowledge_store_in_root(vault_root, &store)?;
+    get_knowledge_article_in_root(vault_root, &canonical)
+        .ok_or_else(|| format!("Article '{canonical}' not found"))
+}
+
+pub fn delete_knowledge_factoid(
+    target_slug_or_uri: &str,
+    factoid_id: &str,
+) -> Result<KnowledgeArticle, String> {
+    delete_knowledge_factoid_in_root(&resolve_vault_root_dir(), target_slug_or_uri, factoid_id)
+}
+
+fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
+    let store = load_user_knowledge_store_in_root(vault_root);
+    let years = year_of_life_articles();
+    let sabians = sabian_symbol_articles();
+    let signs = crate::knowledge_zodiac::sign_articles();
+    let decans = crate::knowledge_zodiac::decan_articles();
+    let naks = crate::knowledge_zodiac::nakshatra_articles();
+    let houses = crate::knowledge_zodiac::house_articles();
+    let mut out: Vec<KnowledgeArticle> = Vec::with_capacity(
+        ARTICLES.len()
+            + years.len()
+            + sabians.len()
+            + signs.len()
+            + decans.len()
+            + naks.len()
+            + houses.len()
+            + store.articles.len(),
+    );
+    for u in store.articles.iter().rev() {
+        out.push(stored_user_article_to_public(u, &store.factoid_additions));
+    }
+    let builtins = ARTICLES
+        .iter()
+        .map(to_article)
+        .chain(signs.iter().cloned())
+        .chain(decans.iter().cloned())
+        .chain(naks.iter().cloned())
+        .chain(houses.iter().cloned())
+        .chain(years.iter().cloned())
+        .chain(sabians.iter().cloned());
+    for art in builtins {
+        out.push(attach_user_factoids_to_builtin(art, &store.factoid_additions));
+    }
+    out
+}
+
+pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionLensInfo> {
+    let articles = all_merged_articles_in_root(vault_root);
+    let mut article_counts: BTreeMap<String, usize> = BTreeMap::new();
+    let mut factoid_counts: BTreeMap<String, usize> = BTreeMap::new();
+    let mut discovered_order: Vec<String> = Vec::new();
+
+    for def in BUILTIN_TRADITION_LENSES {
+        discovered_order.push(def.id.to_string());
+    }
+
+    for art in &articles {
+        let mut art_trads: BTreeSet<String> = BTreeSet::new();
+        for t in &art.traditions {
+            let norm = normalize_tradition_id(t);
+            if !norm.is_empty() {
+                art_trads.insert(norm.clone());
+                if !discovered_order.contains(&norm) {
+                    discovered_order.push(norm);
+                }
+            }
+        }
+        for f in &art.factoids {
+            let norm = normalize_tradition_id(&f.tradition);
+            if !norm.is_empty() {
+                *factoid_counts.entry(norm.clone()).or_insert(0) += 1;
+                art_trads.insert(norm.clone());
+                if !discovered_order.contains(&norm) {
+                    discovered_order.push(norm);
+                }
+            }
+        }
+        for t in art_trads {
+            *article_counts.entry(t).or_insert(0) += 1;
+        }
+    }
+
+    discovered_order
+        .into_iter()
+        .map(|id| {
+            if let Some(def) = BUILTIN_TRADITION_LENSES.iter().find(|b| b.id == id) {
+                TraditionLensInfo {
+                    id: def.id.to_string(),
+                    label: def.label.to_string(),
+                    symbol: def.symbol.to_string(),
+                    description: def.description.to_string(),
+                    is_builtin: true,
+                    article_count: *article_counts.get(def.id).unwrap_or(&0),
+                    factoid_count: *factoid_counts.get(def.id).unwrap_or(&0),
+                }
+            } else {
+                let mut chars = id.chars();
+                let cap_label = match chars.next() {
+                    Some(first) => format!("{}{}", first.to_uppercase(), chars.as_str()),
+                    None => id.clone(),
+                };
+                TraditionLensInfo {
+                    id: id.clone(),
+                    label: cap_label,
+                    symbol: "◈".to_string(),
+                    description: "Custom user-contributed tradition lens.".to_string(),
+                    is_builtin: false,
+                    article_count: *article_counts.get(&id).unwrap_or(&0),
+                    factoid_count: *factoid_counts.get(&id).unwrap_or(&0),
+                }
+            }
+        })
+        .collect()
+}
+
+pub fn list_tradition_lenses() -> Vec<TraditionLensInfo> {
+    list_tradition_lenses_in_root(&resolve_vault_root_dir())
+}
+
+pub(crate) fn list_knowledge_articles_filtered_in_root(
+    vault_root: &Path,
+    category: Option<&str>,
+    search: Option<&str>,
+    lenses: Option<&[String]>,
+    tag: Option<&str>,
+    include_user: bool,
+) -> Vec<KnowledgeArticle> {
+    let cat_filter = category
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty() && s != "all");
+    let query = search
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty());
+    let tag_filter = tag
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty());
+    let lens_set: Option<BTreeSet<String>> = lenses.map(|arr| {
+        arr.iter()
+            .map(|s| normalize_tradition_id(s))
+            .filter(|s| !s.is_empty())
+            .collect()
+    });
+
+    all_merged_articles_in_root(vault_root)
+        .into_iter()
+        .filter(|a| {
+            if !include_user && a.is_user_contributed {
+                return false;
+            }
+            if let Some(ref c) = cat_filter
+                && a.category != *c
+            {
+                return false;
+            }
+            if let Some(ref active_lenses) = lens_set {
+                if active_lenses.is_empty() {
+                    return false;
+                }
+                let matches_trad = a
+                    .traditions
+                    .iter()
+                    .any(|t| active_lenses.contains(&normalize_tradition_id(t)));
+                let matches_fact = a
+                    .factoids
+                    .iter()
+                    .any(|f| active_lenses.contains(&normalize_tradition_id(&f.tradition)));
+                if !matches_trad && !matches_fact {
+                    return false;
+                }
+            }
+            if let Some(ref tg) = tag_filter {
+                let tag_hit = a.user_tags.iter().any(|t| t.eq_ignore_ascii_case(tg))
+                    || a.keywords.iter().any(|k| k.eq_ignore_ascii_case(tg))
+                    || a.factoids
+                        .iter()
+                        .any(|f| f.tags.iter().any(|t| t.eq_ignore_ascii_case(tg)));
+                if !tag_hit {
+                    return false;
+                }
+            }
+            if let Some(ref q) = query {
+                let fact_hay: Vec<String> = a
+                    .factoids
+                    .iter()
+                    .map(|f| format!("{} {} {}", f.tradition, f.term, f.text))
+                    .collect();
+                let hay = format!(
+                    "{} {} {} {} {} {} {} {} {}",
+                    a.slug,
+                    a.title,
+                    a.subtitle,
+                    a.astronomy,
+                    a.astrology,
+                    a.keywords.join(" "),
+                    a.user_tags.join(" "),
+                    a.traditions.join(" "),
+                    fact_hay.join(" ")
+                )
+                .to_ascii_lowercase();
+                return hay.contains(q);
+            }
+            true
+        })
+        .collect()
+}
+
+pub fn list_knowledge_articles_filtered(
+    category: Option<&str>,
+    search: Option<&str>,
+    lenses: Option<&[String]>,
+    tag: Option<&str>,
+    include_user: bool,
+) -> Vec<KnowledgeArticle> {
+    list_knowledge_articles_filtered_in_root(
+        &resolve_vault_root_dir(),
+        category,
+        search,
+        lenses,
+        tag,
+        include_user,
+    )
+}
+
+pub fn list_knowledge_articles(
+    category: Option<&str>,
+    search: Option<&str>,
+) -> Vec<KnowledgeArticle> {
+    list_knowledge_articles_filtered(category, search, None, None, true)
+}
+
+fn resolve_builtin_by_canonical(canonical: &str) -> Option<KnowledgeArticle> {
+    if let Some(found) = ARTICLES.iter().find(|a| a.slug.eq_ignore_ascii_case(canonical)) {
+        return Some(to_article(found));
+    }
+    if let Some(age) = parse_year_of_life_age(canonical) {
+        return year_of_life_articles().get(age as usize).cloned();
+    }
+    if let Some(sab_idx) = parse_sabian_slug_index(canonical) {
+        return sabian_symbol_articles().get((sab_idx - 1) as usize).cloned();
+    }
+    if let Some(sign_idx) = crate::knowledge_zodiac::parse_sign_slug_index(canonical) {
+        return crate::knowledge_zodiac::sign_articles().get(sign_idx).cloned();
+    }
+    if let Some(dec_idx) = crate::knowledge_zodiac::parse_decan_slug_index(canonical) {
+        return crate::knowledge_zodiac::decan_articles().get(dec_idx).cloned();
+    }
+    if let Some(nak_idx) = crate::knowledge_zodiac::parse_nakshatra_slug_index(canonical) {
+        return crate::knowledge_zodiac::nakshatra_articles().get(nak_idx).cloned();
+    }
+    if let Some(house_idx) = crate::knowledge_zodiac::parse_house_slug_index(canonical) {
+        return crate::knowledge_zodiac::house_articles().get(house_idx).cloned();
+    }
+    None
+}
+
+pub(crate) fn get_knowledge_article_in_root(
+    vault_root: &Path,
+    slug_or_uri: &str,
+) -> Option<KnowledgeArticle> {
+    let canonical = normalize_knowledge_slug(slug_or_uri);
+    let store = load_user_knowledge_store_in_root(vault_root);
+
+    if let Some(found_user) = store.articles.iter().find(|a| a.slug.eq_ignore_ascii_case(&canonical)) {
+        return Some(stored_user_article_to_public(found_user, &store.factoid_additions));
+    }
+    if let Some(builtin) = resolve_builtin_by_canonical(&canonical) {
+        return Some(attach_user_factoids_to_builtin(builtin, &store.factoid_additions));
+    }
+
+    let tail = canonical
+        .strip_prefix("kb://")
+        .unwrap_or(&canonical)
+        .to_ascii_lowercase();
+    let tail_match = |slug: &str| {
+        slug.strip_prefix("kb://")
+            .map(|s| s.ends_with(&tail) || s.eq_ignore_ascii_case(&tail))
+            .unwrap_or(false)
+    };
+    if let Some(found_user) = store.articles.iter().find(|a| tail_match(&a.slug)) {
+        return Some(stored_user_article_to_public(found_user, &store.factoid_additions));
+    }
+    ARTICLES
+        .iter()
+        .find(|a| tail_match(a.slug))
+        .map(|def| attach_user_factoids_to_builtin(to_article(def), &store.factoid_additions))
+}
+
+pub fn get_knowledge_article(slug_or_uri: &str) -> Option<KnowledgeArticle> {
+    get_knowledge_article_in_root(&resolve_vault_root_dir(), slug_or_uri)
+}
+
+pub fn knowledge_link_for_slug(slug_or_uri: &str) -> Option<KnowledgeLink> {
+    get_knowledge_article(slug_or_uri).map(|a| a.to_link())
+}
+
+pub fn knowledge_link_for_aspect(angle_deg: f64) -> KnowledgeLink {
+    let candidates: &[(f64, &str)] = &[
+        (0.0, "kb://aspects/conjunction"),
+        (30.0, "kb://aspects/semisextile"),
+        (45.0, "kb://aspects/semisquare"),
+        (60.0, "kb://aspects/sextile"),
+        (72.0, "kb://aspects/quintile"),
+        (90.0, "kb://aspects/square"),
+        (120.0, "kb://aspects/trine"),
+        (135.0, "kb://aspects/sesquiquadrate"),
+        (144.0, "kb://aspects/biquintile"),
+        (150.0, "kb://aspects/quincunx"),
+        (180.0, "kb://aspects/opposition"),
+    ];
+    let norm = angle_deg.abs().rem_euclid(360.0);
+    let folded = if norm > 180.0 { 360.0 - norm } else { norm };
+    let slug = candidates
+        .iter()
+        .find(|(a, _)| (folded - *a).abs() <= 1.2)
+        .map(|(_, s)| *s)
+        .unwrap_or("kb://aspects/custom-harmonic");
+    knowledge_link_for_slug(slug).expect("aspect slug always exists in ARTICLES")
+}
+
+pub fn knowledge_link_for_moon_phase(octant_idx: u8) -> KnowledgeLink {
+    let slug = match octant_idx % 8 {
+        0 => "kb://lunations/new-moon",
+        1 => "kb://lunations/waxing-crescent",
+        2 => "kb://lunations/first-quarter",
+        3 => "kb://lunations/waxing-gibbous",
+        4 => "kb://lunations/full-moon",
+        5 => "kb://lunations/waning-gibbous",
+        6 => "kb://lunations/last-quarter",
+        _ => "kb://lunations/waning-crescent",
+    };
+    knowledge_link_for_slug(slug).expect("moon phase slug always exists in ARTICLES")
+}
+
+// ── PUBLIC-DOMAIN CLASSICAL LIBRARY ──────────────────────────────────────────
+
+struct BookDef {
+    id: &'static str,
+    title: &'static str,
+    author: &'static str,
+    era: &'static str,
+    original_year: &'static str,
+    edition_note: &'static str,
+    license: &'static str,
+    source_url: &'static str,
+    asset_file: &'static str,
+    bundled_locally: bool,
+    tradition: &'static str,
+    traditions: &'static [&'static str],
+    summary: &'static str,
+    approx_chars: usize,
+}
+
+const LIBRARY_BOOKS: &[BookDef] = &[
+    BookDef {
+        id: "ptolemy_tetrabiblos",
+        title: "Tetrabiblos (Four Books on the Influence of the Stars)",
+        author: "Claudius Ptolemy (tr. J. M. Ashmand)",
+        era: "Hellenistic Alexandria / Regency Translation",
+        original_year: "~150 CE (tr. 1822)",
+        edition_note: "J. M. Ashmand 1822 translation (1900 reprint digitization); unedited historical source (EPUB 3).",
+        license: "Public Domain (Expired Copyright, pre-1929)",
+        source_url: "https://archive.org/details/ptolemystetrabib00ptol",
+        asset_file: "ptolemy_tetrabiblos_ashmand_1822.epub",
+        bundled_locally: true,
+        tradition: "hellenistic",
+        traditions: &["hellenistic", "astronomy"],
+        summary: "Foundational four-book Hellenistic treatise connecting astronomical geometry, seasons, syzygies, eclipses, and natal methods.",
+        approx_chars: 513_202,
+    },
+    BookDef {
+        id: "lilly_christian_astrology",
+        title: "An Introduction to Astrology (Lilly & Zadkiel 1852 Edition)",
+        author: "William Lilly (ed. Zadkiel, 1852 Bohn Edition)",
+        era: "17th-Century English / 1852 London Edition",
+        original_year: "1647 / 1852",
+        edition_note: "Unrestricted 1852 H. G. Bohn Public Domain digitization from Harvard Library / Internet Archive (`anintroductiont00zadkgoog`), derived from Lilly's 1647 Christian Astrology.",
+        license: "Public Domain (Published 1852, pre-1929 PD)",
+        source_url: "https://archive.org/details/anintroductiont00zadkgoog",
+        asset_file: "lilly_introduction_astrology_1852.epub",
+        bundled_locally: true,
+        tradition: "medieval_renaissance",
+        traditions: &["medieval", "hellenistic"],
+        summary: "Classical English horary and natal manual detailing ephemeris usage, planetary tables, aspects, and traditional essential dignities.",
+        approx_chars: 871_097,
+    },
+    BookDef {
+        id: "bonatti_anima_astrologiae",
+        title: "Anima Astrologiae (The Astrologer's Guide)",
+        author: "Guido Bonatti & Jerome Cardan (tr. Henry Coley / ed. W. Lilly)",
+        era: "Medieval Italian / 17th-c. English",
+        original_year: "1676 (reprint 1886)",
+        edition_note: "1886 London edition compiled by William Clarke Serjeant from Lilly's 1676 edition (EPUB 3).",
+        license: "Public Domain (Published 1676 / 1886)",
+        source_url: "https://archive.org/details/astrologersguide00lill",
+        asset_file: "bonatti_lilly_anima_astrologiae_1676.epub",
+        bundled_locally: true,
+        tradition: "medieval_renaissance",
+        traditions: &["medieval"],
+        summary: "146 classical aphorisms from Guido Bonatti alongside Cardan's aphorisms—a historical window into medieval astronomical aphorism collections.",
+        approx_chars: 306_629,
+    },
+    BookDef {
+        id: "galileo_sidereus_nuncius",
+        title: "Sidereus Nuncius (The Sidereal Messenger)",
+        author: "Galileo Galilei (tr. Edward Stafford Carlos)",
+        era: "Early Telescopic Astronomy (Padua)",
+        original_year: "1610 (tr. 1880)",
+        edition_note: "Project Gutenberg / Archive.org proofread English translation (Ebook #46036, EPUB 3).",
+        license: "Public Domain (1610 / 1880)",
+        source_url: "https://archive.org/details/thesiderealmesse46036gut",
+        asset_file: "galileo_sidereus_nuncius_1610.epub",
+        bundled_locally: true,
+        tradition: "astronomy",
+        traditions: &["astronomy"],
+        summary: "Landmark astronomical report documenting lunar mountains, Milky Way star resolution, and the 1610 discovery of Jupiter's four Galilean moons.",
+        approx_chars: 156_516,
+    },
+    BookDef {
+        id: "sepharial_astrology_1920",
+        title: "Astrology: How to Make and Read Your Own Horoscope",
+        author: "Sepharial (Walter Gorn Old)",
+        era: "Early 20th Century",
+        original_year: "~1913",
+        edition_note: "Project Gutenberg proofread plain text (Ebook #46963, EPUB 3).",
+        license: "Public Domain (Pre-1929 US PD)",
+        source_url: "https://archive.org/details/astrologyhowtoma46963gut",
+        asset_file: "sepharial_astrology_1920.epub",
+        bundled_locally: true,
+        tradition: "modern",
+        traditions: &["modern", "astronomy"],
+        summary: "Clear turn-of-the-century manual walking through hand calculation from ephemerides, sidereal time, houses, and aspect orbs.",
+        approx_chars: 203_659,
+    },
+    BookDef {
+        id: "surya_siddhanta_1860",
+        title: "Surya-Siddhanta: A Text-Book of Hindu Astronomy",
+        author: "Rev. Ebenezer Burgess (Translator & Annotator)",
+        era: "Classical Indian Astronomy / 1860 Translation",
+        original_year: "c. 400 CE (tr. 1860)",
+        edition_note: "Journal of the American Oriental Society Vol. 6 (1858–1860) digitized on Internet Archive (`jstor-592174` / `in.ernet.dli.2015.96668`, EPUB 3).",
+        license: "Public Domain (Published 1860, pre-1929 PD)",
+        source_url: "https://archive.org/details/in.ernet.dli.2015.96668",
+        asset_file: "surya_siddhanta_burgess_1860.epub",
+        bundled_locally: true,
+        tradition: "jyotish_sidereal",
+        traditions: &["vedic", "astronomy"],
+        summary: "Foundational Sanskrit astronomical treatise with Rev. Burgess's mathematical commentary on mean/true planetary motions, epicycles, eclipses, Nakshatras, and sidereal ayanamsa.",
+        approx_chars: 1_087_883,
+    },
+    BookDef {
+        id: "varahamihira_brihat_jataka_1885",
+        title: "The Brihat Jataka of Varaha Mihira",
+        author: "Varahamihira (tr. N. Chidambaram Iyer)",
+        era: "6th Century CE Classical Jyotish",
+        original_year: "~550 CE (tr. 1885 / 1905)",
+        edition_note: "N. Chidambaram Iyer's English translation of the foundational Jyotish natal treatise (Internet Archive `brihatjataka00varaiala`, EPUB 3).",
+        license: "Public Domain (Published 1885 / 1905, pre-1929 PD)",
+        source_url: "https://archive.org/details/brihatjataka00varaiala",
+        asset_file: "varahamihira_brihat_jataka_1885.epub",
+        bundled_locally: true,
+        tradition: "jyotish_sidereal",
+        traditions: &["vedic"],
+        summary: "Classic 28-chapter Jyotish manual detailing rashi signs, graha strengths (Shadbala foundations), yogas, vargas, and ayurdaya calculations.",
+        approx_chars: 463_415,
+    },
+    BookDef {
+        id: "varahamihira_brihat_samhita_1884",
+        title: "The Brihat Samhita of Varaha Mihira",
+        author: "Varahamihira (tr. N. Chidambaram Iyer)",
+        era: "6th Century CE Classical Jyotish & Astronomy",
+        original_year: "~550 CE (tr. 1884)",
+        edition_note: "N. Chidambaram Iyer 1884 Madura English translation covering Indian astronomy, eclipses, planetary courses, and mundane cycles (`bihatsahitvarah00iyergoog`, EPUB 3).",
+        license: "Public Domain (Published 1884, pre-1929 PD)",
+        source_url: "https://archive.org/details/bihatsahitvarah00iyergoog",
+        asset_file: "varahamihira_brihat_samhita_1884.epub",
+        bundled_locally: true,
+        tradition: "jyotish_sidereal",
+        traditions: &["vedic", "mundane", "astronomy"],
+        summary: "Encyclopedic 6th-century treatise on mundane Jyotish, planetary synodic transits through Nakshatras, solar/lunar eclipses, and seasonal meteorology.",
+        approx_chars: 822_058,
+    },
+    BookDef {
+        id: "brennand_hindu_astronomy_1896",
+        title: "Hindu Astronomy",
+        author: "W. Brennand",
+        era: "19th-Century Comparative Siddhanta Study",
+        original_year: "1896",
+        edition_note: "Chas. Straker & Sons (London, 1896) digitization from University of Toronto Library (`hinduastronomy00brenuoft`, EPUB 3).",
+        license: "Public Domain (Published 1896, pre-1929 PD)",
+        source_url: "https://archive.org/details/hinduastronomy00brenuoft",
+        asset_file: "brennand_hindu_astronomy_1896.epub",
+        bundled_locally: true,
+        tradition: "jyotish_sidereal",
+        traditions: &["vedic", "astronomy"],
+        summary: "Detailed mathematical study comparing the Surya Siddhanta, Vedanga Jyotisha, Nakshatra coordinates, precession models, and planetary epochs.",
+        approx_chars: 560_709,
+    },
+    BookDef {
+        id: "allen_star_names_1899",
+        title: "Star-Names and Their Meanings",
+        author: "Richard Hinckley Allen",
+        era: "Sidereal Fixed-Star & Nakshatra Catalog",
+        original_year: "1899",
+        edition_note: "G. E. Stechert (New York, 1899) public-domain reference (`starnamesandthe00allegoog`, EPUB 3).",
+        license: "Public Domain (Published 1899, pre-1929 PD)",
+        source_url: "https://archive.org/details/starnamesandthe00allegoog",
+        asset_file: "allen_star_names_1899.epub",
+        bundled_locally: true,
+        tradition: "jyotish_sidereal",
+        traditions: &["astronomy", "vedic", "hellenistic"],
+        summary: "Classic comparative reference indexing fixed-star names, ecliptic positions, zodiacal constellations, Arabic manazil, and Vedic Nakshatra fiducials (Spica/Chitra, Regulus, Aldebaran).",
+        approx_chars: 1_506_518,
+    },
+    BookDef {
+        id: "newcomb_spherical_astronomy_1906",
+        title: "A Compendium of Spherical Astronomy",
+        author: "Simon Newcomb",
+        era: "Modern Celestial Mechanics & Precession Reference",
+        original_year: "1906",
+        edition_note: "Macmillan Co. (New York, 1906) digitization (`compendiumofsphe00newcrich`, EPUB 3).",
+        license: "Public Domain (Published 1906, pre-1929 PD)",
+        source_url: "https://archive.org/details/compendiumofsphe00newcrich",
+        asset_file: "newcomb_spherical_astronomy_1906.epub",
+        bundled_locally: true,
+        tradition: "astronomy",
+        traditions: &["astronomy"],
+        summary: "Foundational astrometric treatise deriving precession, nutation, obliquity of the ecliptic, sidereal time, and reduction of fixed-star catalogs.",
+        approx_chars: 754_605,
+    },
+    BookDef {
+        id: "valens_anthologies_ref",
+        title: "Anthologies (Anthologiarum Libri IX) — Classical Catalog Reference",
+        author: "Vettius Valens of Antioch",
+        era: "2nd Century CE Hellenistic",
+        original_year: "~150–175 CE (Kroll Greek 1908)",
+        edition_note: "Wilhelm Kroll 1908 Public Domain Greek critical edition archived externally; Mark T. Riley's 2022 English print edition is copyrighted and excluded for strict license hygiene.",
+        license: "External Reference Only (Kroll 1908 Greek Public Domain)",
+        source_url: "https://archive.org/details/bub_gb_OQ_gAAAAMAAJ",
+        asset_file: "",
+        bundled_locally: false,
+        tradition: "hellenistic",
+        traditions: &["hellenistic"],
+        summary: "2nd-century practitioner handbook of ~130 historical horoscopes, Zodiacal Releasing, lots, and Alexandrian solar/lunar tables.",
+        approx_chars: 0,
+    },
+    BookDef {
+        id: "bphs_parashara_ref",
+        title: "Brihat Parashara Hora Shastra — Archival Catalog Reference",
+        author: "attributed to Sage Parashara",
+        era: "Classical Jyotish Compilation",
+        original_year: "Classical Sanskrit Tradition",
+        edition_note: "Links to public-domain Sanskrit/archival scans on Internet Archive; contemporary copyrighted English translations (e.g., Santhanam/Sharma) are omitted for strict license hygiene.",
+        license: "External Reference Only (Modern Copyrighted Translations Omitted)",
+        source_url: "https://archive.org/details/brihat-parashara-hora-sastra",
+        asset_file: "",
+        bundled_locally: false,
+        tradition: "jyotish_sidereal",
+        traditions: &["vedic"],
+        summary: "Root treatise of Parashari Jyotish organizing Shodashvarga harmonic divisions, Vimshottari Dasha periods, Ashtakavarga bindus, and planetary yogas.",
+        approx_chars: 0,
+    },
+];
+
+impl BookDef {
+    fn to_meta(&self) -> PublicDomainBookMeta {
+        PublicDomainBookMeta {
+            id: self.id.to_string(),
+            title: self.title.to_string(),
+            author: self.author.to_string(),
+            era: self.era.to_string(),
+            original_year: self.original_year.to_string(),
+            edition_note: self.edition_note.to_string(),
+            license: self.license.to_string(),
+            source_url: self.source_url.to_string(),
+            asset_file: self.asset_file.to_string(),
+            bundled_locally: self.bundled_locally,
+            tradition: self.tradition.to_string(),
+            traditions: self.traditions.iter().map(|s| (*s).to_string()).collect(),
+            summary: self.summary.to_string(),
+            approx_chars: self.approx_chars,
+        }
+    }
+}
+
+pub fn list_library_books() -> Vec<PublicDomainBookMeta> {
+    LIBRARY_BOOKS.iter().map(BookDef::to_meta).collect()
+}
+
+fn find_ebook_path(asset_file: &str) -> Option<PathBuf> {
+    if asset_file.is_empty() {
+        return None;
+    }
+    let mut roots: Vec<PathBuf> = Vec::new();
+    if let Ok(custom) = std::env::var("PARABOLA_ASSETS_DIR") {
+        roots.push(PathBuf::from(custom).join("ebooks"));
+    }
+    roots.push(std::env::temp_dir().join("parabola_library").join("cache"));
+    if let Some(vault_root) = Some(resolve_vault_root_dir()) {
+        roots.push(vault_root.join("ebooks_cache"));
+    }
+    if let Ok(cwd) = std::env::current_dir() {
+        roots.push(cwd.join("flutter_ui/assets/ebooks"));
+        roots.push(cwd.join("assets/ebooks"));
+        roots.push(cwd.join("../flutter_ui/assets/ebooks"));
+    }
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+    {
+        roots.push(dir.join("data/flutter_assets/assets/ebooks"));
+        roots.push(dir.join("assets/ebooks"));
+    }
+    roots.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("flutter_ui/assets/ebooks"));
+
+    for root in roots {
+        let p = root.join(asset_file);
+        if p.is_file() {
+            return Some(p);
+        }
+    }
+    None
+}
+
+fn read_u16_le(bytes: &[u8], off: usize) -> Option<u16> {
+    let slice: [u8; 2] = bytes.get(off..off + 2)?.try_into().ok()?;
+    Some(u16::from_le_bytes(slice))
+}
+
+fn read_u32_le(bytes: &[u8], off: usize) -> Option<u32> {
+    let slice: [u8; 4] = bytes.get(off..off + 4)?.try_into().ok()?;
+    Some(u32::from_le_bytes(slice))
+}
+
+fn extract_epub_entries(zip_bytes: &[u8]) -> Result<BTreeMap<String, Vec<u8>>, String> {
+    if zip_bytes.len() < 22 {
+        return Err("EPUB ZIP archive is truncated".to_string());
+    }
+    let search_start = zip_bytes.len().saturating_sub(65_557);
+    let mut eocd_pos: Option<usize> = None;
+    for pos in (search_start..=zip_bytes.len() - 22).rev() {
+        if zip_bytes[pos..pos + 4] == [0x50, 0x4b, 0x05, 0x06] {
+            let comment_len = read_u16_le(zip_bytes, pos + 20).unwrap_or(u16::MAX) as usize;
+            if pos + 22 + comment_len == zip_bytes.len() {
+                eocd_pos = Some(pos);
+                break;
+            }
+        }
+    }
+    let eocd = eocd_pos.ok_or_else(|| "Missing ZIP End-of-Central-Directory record".to_string())?;
+    let cd_size = read_u32_le(zip_bytes, eocd + 12).ok_or("Invalid ZIP CD size")? as usize;
+    let cd_offset = read_u32_le(zip_bytes, eocd + 16).ok_or("Invalid ZIP CD offset")? as usize;
+    let cd_end = cd_offset
+        .checked_add(cd_size)
+        .filter(|&end| end <= eocd)
+        .ok_or_else(|| "Corrupt ZIP central directory bounds".to_string())?;
+
+    let mut entries = BTreeMap::new();
+    let mut cursor = cd_offset;
+    while cursor + 46 <= cd_end {
+        if zip_bytes.get(cursor..cursor + 4) != Some(&[0x50, 0x4b, 0x01, 0x02][..]) {
+            return Err("Corrupt ZIP central directory entry signature".to_string());
+        }
+        let method = read_u16_le(zip_bytes, cursor + 10).ok_or("Missing ZIP method")?;
+        let comp_size = read_u32_le(zip_bytes, cursor + 20).ok_or("Missing comp_size")? as usize;
+        let fname_len = read_u16_le(zip_bytes, cursor + 28).ok_or("Missing fname_len")? as usize;
+        let extra_len = read_u16_le(zip_bytes, cursor + 30).ok_or("Missing extra_len")? as usize;
+        let comment_len = read_u16_le(zip_bytes, cursor + 32).ok_or("Missing comment_len")? as usize;
+        let local_off = read_u32_le(zip_bytes, cursor + 42).ok_or("Missing local_off")? as usize;
+
+        let name_start = cursor + 46;
+        let name_end = name_start + fname_len;
+        let name_bytes = zip_bytes
+            .get(name_start..name_end)
+            .ok_or("Truncated ZIP entry name")?;
+        let name = String::from_utf8_lossy(name_bytes).into_owned();
+
+        cursor = name_end + extra_len + comment_len;
+
+        if name.ends_with('/') || (!name.starts_with("OEBPS/") && name != "mimetype") {
+            continue;
+        }
+        if zip_bytes.get(local_off..local_off + 4) != Some(&[0x50, 0x4b, 0x03, 0x04][..]) {
+            return Err(format!("Invalid local header for ZIP entry '{name}'"));
+        }
+        let loc_fname_len = read_u16_le(zip_bytes, local_off + 26).ok_or("Missing local fname_len")? as usize;
+        let loc_extra_len = read_u16_le(zip_bytes, local_off + 28).ok_or("Missing local extra_len")? as usize;
+        let data_start = local_off + 30 + loc_fname_len + loc_extra_len;
+        let data_end = data_start
+            .checked_add(comp_size)
+            .filter(|&end| end <= zip_bytes.len())
+            .ok_or_else(|| format!("Truncated compressed data for '{name}'"))?;
+        let raw_slice = &zip_bytes[data_start..data_end];
+        let decoded = match method {
+            0 => raw_slice.to_vec(),
+            8 => {
+                let mut dec = DeflateDecoder::new(raw_slice);
+                let mut out = Vec::new();
+                dec.read_to_end(&mut out)
+                    .map_err(|e| format!("Failed inflating EPUB entry '{name}': {e}"))?;
+                out
+            }
+            other => return Err(format!("Unsupported ZIP compression method {other} for '{name}'")),
+        };
+        entries.insert(name, decoded);
+    }
+
+    Ok(entries)
+}
+
+fn unescape_xml_entities(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    let mut rest = input;
+    while let Some(amp) = rest.find('&') {
+        out.push_str(&rest[..amp]);
+        rest = &rest[amp + 1..];
+        if let Some(semi) = rest.find(';').filter(|&i| i <= 12) {
+            let entity = &rest[..semi];
+            let replaced = match entity {
+                "amp" => Some('&'),
+                "lt" => Some('<'),
+                "gt" => Some('>'),
+                "quot" => Some('"'),
+                "apos" | "#39" => Some('\''),
+                "nbsp" => Some(' '),
+                s if s.starts_with("#x") || s.starts_with("#X") => u32::from_str_radix(&s[2..], 16)
+                    .ok()
+                    .and_then(char::from_u32),
+                s if s.starts_with('#') => s[1..].parse::<u32>().ok().and_then(char::from_u32),
+                _ => None,
+            };
+            if let Some(ch) = replaced {
+                out.push(ch);
+                rest = &rest[semi + 1..];
+                continue;
+            }
+        }
+        out.push('&');
+    }
+    out.push_str(rest);
+    out
+}
+
+fn extract_tag_inner(doc: &str, open_tag: &str, close_tag: &str) -> Option<String> {
+    let start = doc.find(open_tag)?;
+    let after_open = doc[start..].find('>')? + start + 1;
+    let end = doc[after_open..].rfind(close_tag)? + after_open;
+    Some(doc[after_open..end].to_string())
+}
+
+fn strip_xhtml_to_text(xhtml: &str) -> String {
+    let body = extract_tag_inner(xhtml, "<body", "</body>").unwrap_or_else(|| xhtml.to_string());
+    let mut out = String::with_capacity(body.len());
+    let mut in_tag = false;
+    let mut tag_buf = String::new();
+    for ch in body.chars() {
+        if in_tag {
+            if ch == '>' {
+                in_tag = false;
+                let tag_lower = tag_buf.trim().to_ascii_lowercase();
+                if matches!(
+                    tag_lower.as_str(),
+                    "/p" | "/h1" | "/h2" | "/h3" | "/dt" | "/dd" | "/section" | "/li"
+                ) {
+                    if !out.ends_with("\n\n") {
+                        out.push_str("\n\n");
+                    }
+                } else if tag_lower.starts_with("br") {
+                    out.push('\n');
+                }
+                tag_buf.clear();
+            } else {
+                tag_buf.push(ch);
+            }
+        } else if ch == '<' {
+            in_tag = true;
+            tag_buf.clear();
+        } else {
+            out.push(ch);
+        }
+    }
+    let decoded = unescape_xml_entities(&out);
+    decoded
+        .lines()
+        .map(str::trim)
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+#[derive(Debug, Clone)]
+enum DocBlock {
+    Heading1(String),
+    Heading2(String),
+    Paragraph(String),
+}
+
+fn parse_xhtml_blocks(xhtml: &str) -> Vec<DocBlock> {
+    let body = extract_tag_inner(xhtml, "<body", "</body>").unwrap_or_else(|| xhtml.to_string());
+    let mut blocks = Vec::new();
+    let mut cur = body.as_str();
+    while let Some(open) = cur.find('<') {
+        cur = &cur[open..];
+        let (tag_name, is_h1, is_h2) = if cur.starts_with("<h1") {
+            ("</h1>", true, false)
+        } else if cur.starts_with("<h2") {
+            ("</h2>", false, true)
+        } else if cur.starts_with("<p") {
+            ("</p>", false, false)
+        } else if cur.starts_with("<dt") {
+            ("</dt>", false, true)
+        } else if cur.starts_with("<dd") {
+            ("</dd>", false, false)
+        } else {
+            if let Some(gt) = cur.find('>') {
+                cur = &cur[gt + 1..];
+                continue;
+            }
+            break;
+        };
+        let Some(gt) = cur.find('>') else { break };
+        cur = &cur[gt + 1..];
+        let Some(end) = cur.find(tag_name) else { break };
+        let inner_raw = &cur[..end];
+        cur = &cur[end + tag_name.len()..];
+        // Strip inline HTML tags inside `<p>` (e.g. `<strong>`, `<a>`).
+        let mut plain = String::with_capacity(inner_raw.len());
+        let mut inside = false;
+        for ch in inner_raw.chars() {
+            if inside {
+                if ch == '>' {
+                    inside = false;
+                }
+            } else if ch == '<' {
+                inside = true;
+            } else {
+                plain.push(ch);
+            }
+        }
+        let cleaned = unescape_xml_entities(&plain).trim().to_string();
+        if cleaned.is_empty() {
+            continue;
+        }
+        if is_h1 {
+            blocks.push(DocBlock::Heading1(cleaned));
+        } else if is_h2 {
+            blocks.push(DocBlock::Heading2(cleaned));
+        } else {
+            blocks.push(DocBlock::Paragraph(cleaned));
+        }
+    }
+    blocks
+}
+
+fn collect_epub_chapters(entries: &BTreeMap<String, Vec<u8>>) -> Vec<(String, String, String)> {
+    let mut chapters = Vec::new();
+    for (name, bytes) in entries {
+        let is_chap = name.starts_with("OEBPS/chap_") && name.ends_with(".xhtml");
+        if !is_chap {
+            continue;
+        }
+        let raw = String::from_utf8_lossy(bytes).into_owned();
+        let title = extract_tag_inner(&raw, "<h1", "</h1>")
+            .map(|s| unescape_xml_entities(&s).trim().to_string())
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| name.trim_start_matches("OEBPS/").to_string());
+        let body = extract_tag_inner(&raw, "<body", "</body>").unwrap_or(raw);
+        let id = name
+            .trim_start_matches("OEBPS/")
+            .trim_end_matches(".xhtml")
+            .to_string();
+        chapters.push((id, title, body));
+    }
+    chapters
+}
+
+fn load_decompressed_book(book_id: &str, asset_file: &str) -> Result<Arc<String>, String> {
+    static BOOK_CACHE: OnceLock<Mutex<HashMap<String, Arc<String>>>> = OnceLock::new();
+    let cache = BOOK_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Ok(guard) = cache.lock()
+        && let Some(hit) = guard.get(book_id)
+    {
+        return Ok(Arc::clone(hit));
+    }
+
+    let path = find_ebook_path(asset_file)
+        .ok_or_else(|| format!("Bundled public-domain ebook asset '{asset_file}' not found"))?;
+    let raw_bytes =
+        fs::read(&path).map_err(|e| format!("Failed reading ebook {}: {e}", path.display()))?;
+
+    let text = if asset_file.ends_with(".epub") {
+        let entries = extract_epub_entries(&raw_bytes)?;
+        let mut combined = String::new();
+        for (name, data) in &entries {
+            if name == "OEBPS/titlepage.xhtml"
+                || (name.starts_with("OEBPS/chap_") && name.ends_with(".xhtml"))
+            {
+                let xhtml = String::from_utf8_lossy(data);
+                if !combined.is_empty() {
+                    combined.push_str("\n\n");
+                }
+                combined.push_str(&strip_xhtml_to_text(&xhtml));
+            }
+        }
+        if combined.is_empty() {
+            return Err(format!("No readable XHTML chapters inside EPUB '{}'", path.display()));
+        }
+        combined
+    } else {
+        let mut decoder = GzDecoder::new(&raw_bytes[..]);
+        let mut out = String::new();
+        decoder
+            .read_to_string(&mut out)
+            .map_err(|e| format!("Failed decompressing ebook {}: {e}", path.display()))?;
+        out
+    };
+
+    let arc = Arc::new(text);
+    if let Ok(mut guard) = cache.lock() {
+        guard.insert(book_id.to_string(), Arc::clone(&arc));
+    }
+    Ok(arc)
+}
+
+fn html_escape(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for ch in raw.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+fn render_library_book_html(def: &BookDef, entries: &BTreeMap<String, Vec<u8>>) -> String {
+    let chapters = collect_epub_chapters(entries);
+    let mut toc_links = String::new();
+    let mut sections_html = String::new();
+    for (id, title, body) in &chapters {
+        let escaped_title = html_escape(title);
+        toc_links.push_str(&format!(
+            "<li><a href=\"#{id}\">{escaped_title}</a></li>\n"
+        ));
+        sections_html.push_str(&format!("<article id=\"{id}\" class=\"chapter\">\n{body}\n</article>\n"));
+    }
+    format!(
+        r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{title}</title>
+  <style>
+    :root {{ --bg:#0d1018; --fg:#ebedf2; --muted:#9aa3b5; --card:#171c29; --accent:#5ac8fa; --border:#2b3347; }}
+    body.light {{ --bg:#fbfaf6; --fg:#1d1e22; --muted:#5c616e; --card:#f2efe6; --accent:#007aff; --border:#dcd6c8; }}
+    body.sepia {{ --bg:#f4ecd8; --fg:#3b2f21; --muted:#6f5c46; --card:#eadec3; --accent:#9b5418; --border:#d4c3a1; }}
+    * {{ box-sizing:border-box; }}
+    body {{ margin:0; background:var(--bg); color:var(--fg); font-family:Georgia,'Times New Roman',serif; font-size:18px; line-height:1.68; transition:background .15s,color .15s; }}
+    header.bar {{ position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--border); font-family:system-ui,-apple-system,sans-serif; }}
+    .brand {{ font-weight:700; font-size:14px; max-width:52vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+    .controls {{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }}
+    button {{ cursor:pointer; border:1px solid var(--border); background:var(--bg); color:var(--fg); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:600; }}
+    button:hover {{ border-color:var(--accent); color:var(--accent); }}
+    .layout {{ display:flex; max-width:1180px; margin:0 auto; }}
+    nav#toc {{ width:280px; flex-shrink:0; padding:18px 14px; border-right:1px solid var(--border); max-height:calc(100vh - 54px); position:sticky; top:54px; overflow-y:auto; font-family:system-ui,-apple-system,sans-serif; font-size:13px; }}
+    nav#toc.hidden {{ display:none; }}
+    nav#toc h2 {{ font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px 0; }}
+    nav#toc ol {{ padding-left:18px; margin:0; }}
+    nav#toc li {{ margin:6px 0; }}
+    nav#toc a {{ color:var(--fg); text-decoration:none; }}
+    nav#toc a:hover {{ color:var(--accent); text-decoration:underline; }}
+    main {{ flex:1; min-width:0; padding:26px 22px 64px; max-width:68ch; margin:0 auto; }}
+    .provenance {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:28px; font-family:system-ui,-apple-system,sans-serif; font-size:13px; }}
+    .provenance h1 {{ margin:0 0 6px 0; font-size:24px; line-height:1.25; font-family:Georgia,serif; }}
+    .provenance a {{ color:var(--accent); }}
+    article.chapter {{ margin-bottom:44px; padding-bottom:24px; border-bottom:1px solid var(--border); }}
+    article.chapter h1 {{ font-family:system-ui,-apple-system,sans-serif; font-size:1.35em; color:var(--accent); margin-top:0; }}
+    article.chapter h2 {{ font-family:system-ui,-apple-system,sans-serif; font-size:1.1em; margin-top:1.4em; }}
+    article.chapter p {{ margin:0 0 0.95em 0; text-align:justify; }}
+    @media (max-width:840px) {{ nav#toc {{ position:fixed; left:0; top:52px; bottom:0; background:var(--card); z-index:19; box-shadow:0 8px 28px #0006; }} }}
+  </style>
+</head>
+<body class="sepia">
+  <header class="bar">
+    <div class="brand">{title} — {author}</div>
+    <div class="controls">
+      <button onclick="document.getElementById('toc').classList.toggle('hidden')">Contents</button>
+      <button onclick="setTheme('sepia')">Sepia</button>
+      <button onclick="setTheme('light')">Light</button>
+      <button onclick="setTheme('dark')">Dark</button>
+      <button onclick="adjFont(-1)">A-</button>
+      <button onclick="adjFont(1)">A+</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="toc" class="hidden">
+      <h2>Chapters ({chap_count})</h2>
+      <ol>{toc_links}</ol>
+    </nav>
+    <main id="reader">
+      <div class="provenance">
+        <h1>{title}</h1>
+        <div><strong>Author / Translator:</strong> {author} ({year})</div>
+        <div><strong>Edition:</strong> {edition}</div>
+        <div><strong>License:</strong> {license}</div>
+        <div><strong>Archival Record:</strong> <a href="{url}" target="_blank" rel="noopener">{url}</a></div>
+      </div>
+      {sections_html}
+    </main>
+  </div>
+  <script>
+    let sz = 18;
+    function setTheme(t) {{ document.body.className = t === 'dark' ? '' : t; }}
+    function adjFont(d) {{ sz = Math.min(28, Math.max(13, sz + d)); document.getElementById('reader').style.fontSize = sz + 'px'; }}
+  </script>
+</body>
+</html>
+"#,
+        title = html_escape(def.title),
+        author = html_escape(def.author),
+        year = html_escape(def.original_year),
+        edition = html_escape(def.edition_note),
+        license = html_escape(def.license),
+        url = html_escape(def.source_url),
+        chap_count = chapters.len(),
+        toc_links = toc_links,
+        sections_html = sections_html,
+    )
+}
+
+fn sanitize_pdf_winansi(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for ch in input.chars() {
+        let mapped = match ch {
+            '\u{2018}' | '\u{2019}' => '\'',
+            '\u{201C}' | '\u{201D}' => '"',
+            '\u{2013}' | '\u{2014}' => '-',
+            '\u{2026}' => '.',
+            '\u{00A0}' | '\t' | '\n' | '\r' => ' ',
+            'ā' | 'Ā' => if ch.is_uppercase() { 'A' } else { 'a' },
+            'ī' | 'Ī' => if ch.is_uppercase() { 'I' } else { 'i' },
+            'ū' | 'Ū' => if ch.is_uppercase() { 'U' } else { 'u' },
+            'ṛ' | 'ṝ' | 'Ṛ' => if ch.is_uppercase() { 'R' } else { 'r' },
+            'ś' | 'ṣ' | 'Ś' | 'Ṣ' => if ch.is_uppercase() { 'S' } else { 's' },
+            'ṇ' | 'ṅ' | 'ñ' | 'Ṇ' => if ch.is_uppercase() { 'N' } else { 'n' },
+            'ṭ' | 'Ṭ' => if ch.is_uppercase() { 'T' } else { 't' },
+            'ḍ' | 'Ḍ' => if ch.is_uppercase() { 'D' } else { 'd' },
+            'ṁ' | 'ṃ' | 'Ṃ' => if ch.is_uppercase() { 'M' } else { 'm' },
+            'ḥ' | 'Ḥ' => if ch.is_uppercase() { 'H' } else { 'h' },
+            ' ' ..= '~' => ch,
+            c if (0xA0..=0xFF).contains(&(c as u32)) => c,
+            _ => ' ',
+        };
+        out.push(mapped);
+    }
+    out
+}
+
+fn pdf_escape_bytes(winansi_text: &str) -> Vec<u8> {
+    let mut out = Vec::with_capacity(winansi_text.len() + 8);
+    out.push(b'(');
+    for ch in winansi_text.chars() {
+        let code = ch as u32;
+        let b = if code <= 0xFF { code as u8 } else { b' ' };
+        if b == b'(' || b == b')' || b == b'\\' {
+            out.push(b'\\');
+        }
+        out.push(b);
+    }
+    out.push(b')');
+    out
+}
+
+fn wrap_words(text: &str, max_cols: usize) -> Vec<String> {
+    let sanitized = sanitize_pdf_winansi(text);
+    let mut lines = Vec::new();
+    let mut cur = String::new();
+    for word in sanitized.split_whitespace() {
+        if cur.is_empty() {
+            cur.push_str(word);
+        } else if cur.len() + 1 + word.len() <= max_cols {
+            cur.push(' ');
+            cur.push_str(word);
+        } else {
+            lines.push(std::mem::take(&mut cur));
+            cur.push_str(word);
+        }
+    }
+    if !cur.is_empty() {
+        lines.push(cur);
+    }
+    lines
+}
+
+fn emit_pdf_line(stream: &mut Vec<u8>, font: &str, size: f32, x: f32, y: f32, text: &str) {
+    stream.extend_from_slice(format!("BT {font} {size} Tf {x:.0} {y:.1} Td ").as_bytes());
+    stream.extend_from_slice(&pdf_escape_bytes(text));
+    stream.extend_from_slice(b" Tj ET\n");
+}
+
+fn render_library_book_pdf(def: &BookDef, entries: &BTreeMap<String, Vec<u8>>) -> Result<Vec<u8>, String> {
+    let mut page_streams: Vec<Vec<u8>> = Vec::new();
+    // Title page
+    {
+        let mut s = Vec::with_capacity(2048);
+        let mut y = 690.0f32;
+        for line in wrap_words(def.title, 48) {
+            emit_pdf_line(&mut s, "/F2", 18.0, 54.0, y, &line);
+            y -= 24.0;
+        }
+        y -= 10.0;
+        for (label, val) in [
+            ("Author / Translator", def.author),
+            ("Date", def.original_year),
+            ("License", def.license),
+            ("Edition", def.edition_note),
+            ("Archive URL", def.source_url),
+            ("Summary", def.summary),
+        ] {
+            for (idx, line) in wrap_words(&format!("{label}: {val}"), 82).iter().enumerate() {
+                emit_pdf_line(&mut s, if idx == 0 { "/F2" } else { "/F1" }, 11.0, 54.0, y, line);
+                y -= 15.0;
+                if y < 72.0 {
+                    break;
+                }
+            }
+            y -= 6.0;
+        }
+        page_streams.push(s);
+    }
+
+    let mut cur_stream = Vec::<u8>::with_capacity(8192);
+    let mut y = 730.0f32;
+    let running_hdr: String = sanitize_pdf_winansi(def.title).chars().take(72).collect();
+
+    let flush_page = |stream: &mut Vec<u8>, pages: &mut Vec<Vec<u8>>, y_pos: &mut f32| {
+        if stream.is_empty() {
+            return;
+        }
+        let page_num = pages.len() + 1;
+        emit_pdf_line(stream, "/F1", 8.5, 54.0, 762.0, &running_hdr);
+        emit_pdf_line(stream, "/F1", 8.5, 286.0, 32.0, &format!("Page {page_num}"));
+        pages.push(std::mem::take(stream));
+        *y_pos = 730.0;
+    };
+
+    for (name, bytes) in entries {
+        if !(name.starts_with("OEBPS/chap_") && name.ends_with(".xhtml")) {
+            continue;
+        }
+        let xhtml = String::from_utf8_lossy(bytes);
+        for blk in parse_xhtml_blocks(&xhtml) {
+            let (text, width, font, size, dy, min_y, gap_after, flush_if_low) = match blk {
+                DocBlock::Heading1(h) => (h, 64usize, "/F2", 13.5f32, 18.0f32, 64.0f32, 6.0f32, Some(680.0f32)),
+                DocBlock::Heading2(h) => (h, 74, "/F2", 11.5, 15.0, 86.0, 4.0, Some(86.0)),
+                DocBlock::Paragraph(p) => (p, 88, "/F1", 10.5, 14.0, 58.0, 5.0, None),
+            };
+            if let Some(low) = flush_if_low
+                && y < low
+                && !cur_stream.is_empty()
+            {
+                flush_page(&mut cur_stream, &mut page_streams, &mut y);
+            }
+            for line in wrap_words(&text, width) {
+                if y < min_y {
+                    flush_page(&mut cur_stream, &mut page_streams, &mut y);
+                }
+                emit_pdf_line(&mut cur_stream, font, size, 54.0, y, &line);
+                y -= dy;
+            }
+            y -= gap_after;
+        }
+    }
+    if !cur_stream.is_empty() {
+        flush_page(&mut cur_stream, &mut page_streams, &mut y);
+    }
+
+    // Object numbering:
+    // 1: Catalog, 2: Pages, 3: Font F1 (Times-Roman), 4: Font F2 (Times-Bold)
+    // For each page i in 0..N:
+    //   page obj id = 5 + i*2
+    //   content stream obj id = 6 + i*2
+    let page_count = page_streams.len();
+    let total_objs = 4 + page_count * 2;
+    let mut offsets = vec![0usize; total_objs + 1];
+    let mut pdf = Vec::<u8>::with_capacity(page_count * 2048);
+    pdf.extend_from_slice(b"%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+
+    let push_obj = |id: usize, body: &[u8], out: &mut Vec<u8>, offs: &mut Vec<usize>| {
+        offs[id] = out.len();
+        out.extend_from_slice(format!("{id} 0 obj\n").as_bytes());
+        out.extend_from_slice(body);
+        out.extend_from_slice(b"\nendobj\n");
+    };
+
+    push_obj(1, b"<< /Type /Catalog /Pages 2 0 R >>", &mut pdf, &mut offsets);
+
+    let kids: String = (0..page_count)
+        .map(|i| format!("{} 0 R", 5 + i * 2))
+        .collect::<Vec<_>>()
+        .join(" ");
+    push_obj(
+        2,
+        format!("<< /Type /Pages /Count {page_count} /Kids [{kids}] >>").as_bytes(),
+        &mut pdf,
+        &mut offsets,
+    );
+    push_obj(
+        3,
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>",
+        &mut pdf,
+        &mut offsets,
+    );
+    push_obj(
+        4,
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>",
+        &mut pdf,
+        &mut offsets,
+    );
+
+    for (i, raw_stream) in page_streams.iter().enumerate() {
+        let page_id = 5 + i * 2;
+        let content_id = 6 + i * 2;
+        push_obj(
+            page_id,
+            format!(
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents {content_id} 0 R >>"
+            )
+            .as_bytes(),
+            &mut pdf,
+            &mut offsets,
+        );
+
+        let mut enc = ZlibEncoder::new(Vec::new(), Compression::fast());
+        enc.write_all(raw_stream)
+            .map_err(|e| format!("PDF stream compress error: {e}"))?;
+        let compressed = enc
+            .finish()
+            .map_err(|e| format!("PDF stream finalize error: {e}"))?;
+
+        offsets[content_id] = pdf.len();
+        pdf.extend_from_slice(
+            format!(
+                "{content_id} 0 obj\n<< /Length {} /Filter /FlateDecode >>\nstream\n",
+                compressed.len()
+            )
+            .as_bytes(),
+        );
+        pdf.extend_from_slice(&compressed);
+        pdf.extend_from_slice(b"\nendstream\nendobj\n");
+    }
+
+    let xref_pos = pdf.len();
+    pdf.extend_from_slice(format!("xref\n0 {}\n0000000000 65535 f \n", total_objs + 1).as_bytes());
+    for off in offsets.iter().skip(1) {
+        pdf.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
+    }
+    pdf.extend_from_slice(
+        format!(
+            "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n",
+            total_objs + 1
+        )
+        .as_bytes(),
+    );
+    Ok(pdf)
+}
+
+pub fn export_library_book(
+    book_id: &str,
+    format: &str,
+    out_path: Option<&str>,
+) -> Result<LibraryBookExport, String> {
+    let def = LIBRARY_BOOKS
+        .iter()
+        .find(|b| b.id.eq_ignore_ascii_case(book_id.trim()))
+        .ok_or_else(|| format!("Unknown classical library book '{book_id}'"))?;
+
+    if !def.bundled_locally || def.asset_file.is_empty() {
+        return Err(format!(
+            "'{}' is an external archival reference ({}). Open the archive URL in your browser.",
+            def.title, def.source_url
+        ));
+    }
+
+    let normalized_fmt = match format.trim().to_ascii_lowercase().as_str() {
+        "epub" | "" => "epub",
+        "pdf" => "pdf",
+        "html" | "htm" => "html",
+        other => {
+            return Err(format!(
+                "Unsupported export format '{other}' (expected epub, pdf, or html)"
+            ))
+        }
+    };
+    let mime_type = match normalized_fmt {
+        "epub" => "application/epub+zip",
+        "pdf" => "application/pdf",
+        "html" => "text/html",
+        _ => unreachable!(),
+    };
+
+    let src_path = find_ebook_path(def.asset_file).ok_or_else(|| {
+        format!("Bundled public-domain ebook asset '{}' not found", def.asset_file)
+    })?;
+    let epub_bytes = fs::read(&src_path)
+        .map_err(|e| format!("Failed reading EPUB asset {}: {e}", src_path.display()))?;
+
+    let target_path = match out_path.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(p) => PathBuf::from(p),
+        None => std::env::temp_dir()
+            .join("parabola_library")
+            .join(format!("{}.{normalized_fmt}", def.id)),
+    };
+    if let Some(parent) = target_path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)
+            .map_err(|e| format!("Failed creating export dir {}: {e}", parent.display()))?;
+    }
+
+    let out_bytes: Vec<u8> = match normalized_fmt {
+        "epub" => epub_bytes,
+        "html" => {
+            let entries = extract_epub_entries(&epub_bytes)?;
+            render_library_book_html(def, &entries).into_bytes()
+        }
+        "pdf" => {
+            let entries = extract_epub_entries(&epub_bytes)?;
+            render_library_book_pdf(def, &entries)?
+        }
+        _ => unreachable!(),
+    };
+
+    let tmp_target = target_path.with_extension(format!("{normalized_fmt}.tmp"));
+    fs::write(&tmp_target, &out_bytes)
+        .map_err(|e| format!("Failed writing exported book {}: {e}", target_path.display()))?;
+    fs::rename(&tmp_target, &target_path)
+        .map_err(|e| format!("Failed finalizing exported book {}: {e}", target_path.display()))?;
+
+    Ok(LibraryBookExport {
+        book: def.to_meta(),
+        format: normalized_fmt.to_string(),
+        mime_type: mime_type.to_string(),
+        path: target_path.to_string_lossy().into_owned(),
+        size_bytes: out_bytes.len(),
+    })
+}
+
+pub fn read_library_book(
+    book_id: &str,
+    offset_chars: usize,
+    max_chars: usize,
+    search: Option<&str>,
+) -> Result<LibraryBookExcerpt, String> {
+    let def = LIBRARY_BOOKS
+        .iter()
+        .find(|b| b.id.eq_ignore_ascii_case(book_id.trim()))
+        .ok_or_else(|| format!("Unknown classical library book '{book_id}'"))?;
+
+    if !def.bundled_locally || def.asset_file.is_empty() {
+        return Ok(LibraryBookExcerpt {
+            book: def.to_meta(),
+            offset_chars: 0,
+            returned_chars: 0,
+            total_chars: 0,
+            text: format!(
+                "{}\n\n{}\n\nExternal Archive URL: {}",
+                def.title, def.edition_note, def.source_url
+            ),
+            matches: Vec::new(),
+            available: false,
+        });
+    }
+
+    let full = load_decompressed_book(def.id, def.asset_file)?;
+    let total_chars = full.chars().count();
+    let clamped_max = max_chars.clamp(128, 32_000);
+    let safe_start_char = offset_chars.min(total_chars);
+    let safe_end_char = (safe_start_char + clamped_max).min(total_chars);
+
+    let start_byte = full
+        .char_indices()
+        .nth(safe_start_char)
+        .map(|(idx, _)| idx)
+        .unwrap_or(full.len());
+    let end_byte = if safe_end_char >= total_chars {
+        full.len()
+    } else {
+        full.char_indices()
+            .nth(safe_end_char)
+            .map(|(idx, _)| idx)
+            .unwrap_or(full.len())
+    };
+    let slice = full[start_byte..end_byte].to_string();
+    let returned_chars = slice.chars().count();
+
+    let mut matches = Vec::new();
+    if let Some(q) = search.map(str::trim).filter(|q| !q.is_empty()) {
+        let q_lower = q.to_ascii_lowercase();
+        let q_bytes = q_lower.as_bytes();
+        let bytes = full.as_bytes();
+        let mut cursor = 0usize;
+        let mut prev_byte = 0usize;
+        let mut prev_char = 0usize;
+        while matches.len() < 16 && cursor + q_bytes.len() <= bytes.len() {
+            let Some(rel) = (cursor..=bytes.len() - q_bytes.len()).position(|i| {
+                bytes[i].to_ascii_lowercase() == q_bytes[0]
+                    && full.is_char_boundary(i)
+                    && bytes[i..i + q_bytes.len()]
+                        .iter()
+                        .zip(q_bytes.iter())
+                        .all(|(a, b)| a.to_ascii_lowercase() == *b)
+            }) else {
+                break;
+            };
+            let match_byte = cursor + rel;
+            prev_char += full[prev_byte..match_byte].chars().count();
+            prev_byte = match_byte;
+            let win_start = full[..match_byte]
+                .char_indices()
+                .rev()
+                .nth(44)
+                .map(|(b, _)| b)
+                .unwrap_or(0);
+            let win_end = full[match_byte..]
+                .char_indices()
+                .nth(115)
+                .map(|(b, _)| match_byte + b)
+                .unwrap_or(full.len());
+            matches.push(LibrarySearchHit {
+                offset_chars: prev_char,
+                snippet: full[win_start..win_end].replace('\n', " "),
+            });
+            cursor = match_byte + q_bytes.len().max(1);
+            while cursor < full.len() && !full.is_char_boundary(cursor) {
+                cursor += 1;
+            }
+        }
+    }
+
+    Ok(LibraryBookExcerpt {
+        book: def.to_meta(),
+        offset_chars: safe_start_char,
+        returned_chars,
+        total_chars,
+        text: slice,
+        matches,
+        available: true,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn knowledge_lookup_normalizes_deep_links_and_aspect_angles() {
+        let saturn = get_knowledge_article("parabola://v1/knowledge/transits/saturn-return?caseId=abc")
+            .expect("Saturn Return article must exist");
+        assert_eq!(saturn.slug, "kb://transits/saturn-return");
+        assert_eq!(
+            saturn.deep_link_uri,
+            "parabola://v1/knowledge/transits/saturn-return"
+        );
+        assert_eq!(saturn.preset_query_key.as_deref(), Some("saturn_return_approaching"));
+
+        let planetarium_jup = get_knowledge_article("kb://planetarium/bodies/jupiter")
+            .expect("Planetarium alias should resolve to NASA Jupiter article");
+        assert_eq!(planetarium_jup.slug, "kb://bodies/jupiter");
+        assert_eq!(planetarium_jup.nasa_id.as_deref(), Some("PIA22946"));
+
+        let gc = get_knowledge_article("kb://astronomy/galactic-center")
+            .expect("Galactic Center article must exist");
+        assert_eq!(gc.nasa_id.as_deref(), Some("PIA12348"));
+        assert!(!gc.science_facts.is_empty());
+
+        assert!(get_knowledge_article("kb://astronomy/syzygy").is_some());
+        assert!(get_knowledge_article("kb://astronomy/perigee-apogee-apsides").is_some());
+        assert!(list_knowledge_articles(Some("bodies"), None).len() >= 13);
+        assert!(list_knowledge_articles(Some("astronomy"), None).len() >= 8);
+        assert!(list_knowledge_articles(Some("transits"), None).len() >= 9);
+
+        assert_eq!(knowledge_link_for_aspect(0.0).slug, "kb://aspects/conjunction");
+        assert_eq!(knowledge_link_for_aspect(90.0).slug, "kb://aspects/square");
+        assert_eq!(knowledge_link_for_aspect(51.43).slug, "kb://aspects/custom-harmonic");
+        assert_eq!(knowledge_link_for_moon_phase(4).slug, "kb://lunations/full-moon");
+    }
+
+    #[test]
+    fn reads_and_searches_and_exports_bundled_public_domain_ebooks() {
+        let books = list_library_books();
+        assert_eq!(books.len(), 13);
+        assert!(books.iter().any(|b| b.id == "surya_siddhanta_1860" && b.tradition == "jyotish_sidereal"));
+        assert!(books.iter().any(|b| b.id == "varahamihira_brihat_jataka_1885"));
+        assert!(books.iter().any(|b| b.id == "varahamihira_brihat_samhita_1884"));
+        assert!(books.iter().any(|b| b.id == "brennand_hindu_astronomy_1896"));
+        assert!(books.iter().any(|b| b.id == "allen_star_names_1899"));
+        assert!(books.iter().any(|b| b.id == "newcomb_spherical_astronomy_1906"));
+        assert!(books.iter().any(|b| b.id == "bphs_parashara_ref" && !b.bundled_locally));
+
+        for b in books.iter().filter(|b| b.bundled_locally) {
+            let excerpt = read_library_book(&b.id, 0, 600, Some("Sun")).unwrap();
+            assert!(excerpt.available);
+            assert!(excerpt.total_chars > 50_000, "{} too small", b.id);
+            assert!(!excerpt.text.is_empty());
+        }
+
+        let surya = read_library_book("surya_siddhanta_1860", 0, 600, Some("Jupiter")).unwrap();
+        assert!(surya.available);
+        assert!(surya.total_chars > 900_000);
+
+        let valens = read_library_book("valens_anthologies_ref", 0, 500, None).unwrap();
+        assert!(!valens.available);
+        assert!(valens.text.contains("https://archive.org/details/bub_gb_OQ_gAAAAMAAJ"));
+
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_lib_export_test_{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = fs::create_dir_all(&tmp);
+
+        let epub_path = tmp.join("ptolemy.epub");
+        let epub_exp = export_library_book(
+            "ptolemy_tetrabiblos",
+            "epub",
+            Some(epub_path.to_str().unwrap()),
+        )
+        .unwrap();
+        assert_eq!(epub_exp.mime_type, "application/epub+zip");
+        let epub_bytes = fs::read(&epub_path).unwrap();
+        assert!(epub_bytes.starts_with(b"PK\x03\x04"));
+
+        let html_path = tmp.join("surya.html");
+        let html_exp = export_library_book(
+            "surya_siddhanta_1860",
+            "html",
+            Some(html_path.to_str().unwrap()),
+        )
+        .unwrap();
+        assert_eq!(html_exp.mime_type, "text/html");
+        let html_str = fs::read_to_string(&html_path).unwrap();
+        assert!(html_str.contains("<!DOCTYPE html>"));
+        assert!(html_str.contains("Surya-Siddhanta"));
+
+        let pdf_path = tmp.join("galileo.pdf");
+        let pdf_exp = export_library_book(
+            "galileo_sidereus_nuncius",
+            "pdf",
+            Some(pdf_path.to_str().unwrap()),
+        )
+        .unwrap();
+        assert_eq!(pdf_exp.mime_type, "application/pdf");
+        let pdf_bytes = fs::read(&pdf_path).unwrap();
+        assert!(pdf_bytes.starts_with(b"%PDF-1.4"));
+        assert!(pdf_bytes.ends_with(b"%%EOF\n"));
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn user_contributions_factoids_and_tradition_lenses_persist_hermetically() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_kb_user_test_{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = fs::create_dir_all(&tmp);
+
+        let created = upsert_user_knowledge_article_in_root(
+            &tmp,
+            UserKnowledgeArticleInput {
+                slug: None,
+                title: "Dorothean Triplicity Lords".to_string(),
+                subtitle: "Day & night rulers".to_string(),
+                symbol: "△".to_string(),
+                category: "traditions".to_string(),
+                body: "Three planetary rulers govern each elemental triplicity sequentially."
+                    .to_string(),
+                notes: "Check diurnal vs nocturnal chart sect.".to_string(),
+                traditions: vec!["Hellenistic".to_string(), "Horary_Custom".to_string()],
+                tags: vec!["sect".to_string(), "triplicity".to_string(), "dorothean-custom".to_string()],
+                related_slugs: vec!["kb://traditions/sect-hairesis".to_string()],
+                factoids: Vec::new(),
+            },
+        )
+        .unwrap();
+        assert!(created.is_user_contributed);
+        assert_eq!(created.slug, "kb://user/dorothean-triplicity-lords");
+        assert!(created.traditions.contains(&"hellenistic".to_string()));
+        assert!(created.traditions.contains(&"horary_custom".to_string()));
+
+        // Attach a custom factoid to a built-in NASA article
+        let saturn = add_knowledge_factoid_in_root(
+            &tmp,
+            "kb://bodies/saturn",
+            KnowledgeFactoidInput {
+                id: None,
+                tradition: "uranian".to_string(),
+                term: "Saturn/Pluto Axis".to_string(),
+                text: "Custom user note on structural persistence geometry.".to_string(),
+                tags: vec!["field-note".to_string()],
+            },
+        )
+        .unwrap();
+        assert!(saturn
+            .factoids
+            .iter()
+            .any(|f| f.is_user_contributed && f.tradition == "uranian"));
+
+        let lenses = list_tradition_lenses_in_root(&tmp);
+        assert!(lenses.iter().any(|l| l.id == "astronomy" && l.article_count >= 50));
+        assert!(lenses.iter().any(|l| l.id == "horary_custom" && !l.is_builtin));
+
+        let uranian_only = list_knowledge_articles_filtered_in_root(
+            &tmp,
+            None,
+            None,
+            Some(&["uranian".to_string()]),
+            None,
+            true,
+        );
+        assert!(uranian_only.iter().any(|a| a.slug == "kb://bodies/saturn"));
+        assert!(!uranian_only.iter().any(|a| a.slug == created.slug));
+
+        let custom_tag_only = list_knowledge_articles_filtered_in_root(
+            &tmp,
+            None,
+            None,
+            None,
+            Some("dorothean-custom"),
+            true,
+        );
+        assert_eq!(custom_tag_only.len(), 1);
+        assert_eq!(custom_tag_only[0].slug, created.slug);
+
+        let attached_fid = saturn
+            .factoids
+            .iter()
+            .find(|f| f.is_user_contributed)
+            .unwrap()
+            .id
+            .clone();
+        let after_del_f = delete_knowledge_factoid_in_root(&tmp, "kb://bodies/saturn", &attached_fid)
+            .unwrap();
+        assert!(!after_del_f.factoids.iter().any(|f| f.id == attached_fid));
+
+        assert!(delete_user_knowledge_article_in_root(&tmp, "kb://bodies/saturn").is_err());
+        assert!(delete_user_knowledge_article_in_root(&tmp, "kb://years/age-29").is_err());
+        assert!(delete_user_knowledge_article_in_root(&tmp, &created.slug).unwrap());
+        assert!(get_knowledge_article_in_root(&tmp, &created.slug).is_none());
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn every_year_of_life_has_profection_firdaria_and_transits() {
+        let years = list_knowledge_articles(Some("years_of_life"), None);
+        assert_eq!(years.len(), (MAX_YEAR_OF_LIFE_AGE + 1) as usize);
+        assert!(get_year_of_life_article(MAX_YEAR_OF_LIFE_AGE + 1).is_none());
+
+        // Slug alias normalization
+        for alias in [
+            "kb://years/age-29",
+            "kb://years/29",
+            "kb://age/29",
+            "kb://profection/29",
+            "parabola://v1/knowledge/years/age-29",
+        ] {
+            let resolved = get_knowledge_article(alias).unwrap();
+            assert_eq!(resolved.slug, "kb://years/age-29");
+        }
+
+        // Profections wrap accurately 1st..12th -> 1st..
+        assert!(get_year_of_life_article(0).unwrap().title.contains("1st House Profection"));
+        assert!(get_year_of_life_article(11).unwrap().title.contains("12th House Profection"));
+        assert!(get_year_of_life_article(12).unwrap().title.contains("1st House Profection"));
+        assert!(get_year_of_life_article(29).unwrap().title.contains("6th House Profection"));
+        assert!(get_year_of_life_article(30).unwrap().title.contains("7th House Profection"));
+        assert!(get_year_of_life_article(36).unwrap().title.contains("1st House Profection"));
+        assert!(get_year_of_life_article(120).unwrap().title.contains("1st House Profection"));
+
+        // Diurnal & Nocturnal Firdaria + exact Chaldean sub-periods & nodal periods
+        let age0 = get_year_of_life_article(0).unwrap();
+        assert!(age0.subtitle.contains("Day: Sun–Sun"));
+        assert!(age0.subtitle.contains("Night: Moon–Moon"));
+
+        let age1 = get_year_of_life_article(1).unwrap();
+        assert!(age1.subtitle.contains("Day: Sun–Sun -> Sun–Venus"));
+
+        let age29 = get_year_of_life_article(29).unwrap();
+        assert!(age29.subtitle.contains("Day: Mercury–Sun -> Mercury–Venus"));
+        assert!(age29.subtitle.contains("Night: Jupiter–Moon"));
+        assert!(age29.subtitle.contains("Saturn Return"));
+        assert!(age29.related_slugs.contains(&"kb://transits/saturn-return".to_string()));
+        assert!(age29.related_slugs.contains(&"kb://years/age-28".to_string()));
+        assert!(age29.related_slugs.contains(&"kb://years/age-30".to_string()));
+
+        let age40 = get_year_of_life_article(40).unwrap();
+        assert!(age40.astrology.contains("Bonatti nocturnal order places North Node in 41st"));
+
+        let age70 = get_year_of_life_article(70).unwrap();
+        assert!(age70.subtitle.contains("Day: North Node"));
+        assert!(age70.subtitle.contains("Night: North Node"));
+
+        let age73 = get_year_of_life_article(73).unwrap();
+        assert!(age73.subtitle.contains("Day: South Node"));
+
+        let age75 = get_year_of_life_article(75).unwrap();
+        assert!(age75.astrology.contains("Cycle #2"));
+        assert!(age75.subtitle.contains("Day: Sun–Sun"));
+        assert!(age75.subtitle.contains("Night: Moon–Moon"));
+
+        // Major recurring transits at key ages
+        assert!(get_year_of_life_article(8).unwrap().subtitle.contains("Venus Star Point"));
+        assert!(get_year_of_life_article(12).unwrap().subtitle.contains("Jupiter Return"));
+        assert!(get_year_of_life_article(19).unwrap().subtitle.contains("Nodal Return"));
+        assert!(get_year_of_life_article(19).unwrap().subtitle.contains("Metonic 19y"));
+        assert!(get_year_of_life_article(42).unwrap().subtitle.contains("Uranus Opp."));
+        assert!(get_year_of_life_article(42).unwrap().subtitle.contains("Neptune Square"));
+        assert!(get_year_of_life_article(50).unwrap().subtitle.contains("Chiron Return"));
+        assert!(get_year_of_life_article(59).unwrap().subtitle.contains("Saturn Return"));
+        assert!(get_year_of_life_article(84).unwrap().subtitle.contains("Uranus Return"));
+
+        // Every age carries 5 tradition-tagged lenses/factoids and ScienceFacts
+        for age in 0..=MAX_YEAR_OF_LIFE_AGE {
+            let art = get_year_of_life_article(age).unwrap();
+            assert_eq!(art.category, "years_of_life");
+            assert_eq!(art.factoids.len(), 5, "Expected 5 lens factoids at age {age}");
+            assert!(!art.science_facts.is_empty(), "Expected science facts at age {age}");
+        }
+    }
+
+    #[test]
+    fn decans_explainer_article_is_discoverable_and_tagged() {
+        let dec = get_knowledge_article("kb://traditions/decans-faces")
+            .expect("decans explainer article missing");
+        assert_eq!(dec.category, "traditions");
+        assert!(dec.astrology.contains("Chaldean"));
+        assert!(dec.astrology.contains("Drekkana"));
+        assert!(dec.factoids.len() >= 3);
+
+        let hits = list_knowledge_articles(None, Some("decan"));
+        assert!(
+            hits.iter().any(|a| a.slug == "kb://traditions/decans-faces"),
+            "search for 'decan' should return kb://traditions/decans-faces"
+        );
+    }
+
+    #[test]
+    fn sabian_symbols_360_articles_and_overview_resolve_cleanly() {
+        let overview = get_knowledge_article("kb://traditions/sabian-symbols")
+            .expect("sabian overview missing");
+        assert_eq!(overview.category, "traditions");
+        assert_eq!(
+            overview.image_asset.as_deref(),
+            Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg")
+        );
+        assert!(overview.astrology.contains("Marc Edmund Jones"));
+
+        let sabians = list_knowledge_articles(Some("sabian_symbols"), None);
+        assert_eq!(sabians.len(), 360);
+        assert_eq!(sabians.first().unwrap().slug, "kb://sabian/aries-1");
+        assert_eq!(sabians.last().unwrap().slug, "kb://sabian/pisces-30");
+
+        let leo15 = get_knowledge_article("parabola://v1/knowledge/sabian/leo-15")
+            .expect("15 Leo KB missing");
+        assert!(leo15.title.contains("15° Leo"));
+        assert!(leo15.subtitle.contains("15° Aquarius"));
+        assert_eq!(
+            leo15.image_asset.as_deref(),
+            Some("assets/knowledge/sabian/leo.jpg")
+        );
+        assert!(leo15.nasa_credit.as_deref().unwrap_or("").contains("Urania's Mirror"));
+        assert_eq!(leo15.factoids.len(), 3);
+
+        let by_num = get_knowledge_article("kb://sabian/1").expect("kb://sabian/1 missing");
+        assert_eq!(by_num.slug, "kb://sabian/aries-1");
+
+        let search_hits = list_knowledge_articles(Some("sabian_symbols"), Some("Swallowtail"));
+        assert_eq!(search_hits.len(), 2);
+        assert!(search_hits.iter().any(|a| a.slug == "kb://sabian/libra-1"));
+        assert!(search_hits.iter().any(|a| a.slug == "kb://sabian/aries-1"));
+    }
+
+    #[test]
+    fn signs_decans_and_nakshatras_kb_articles_resolve_cleanly() {
+        let signs = list_knowledge_articles(Some("signs"), None);
+        assert_eq!(signs.len(), 12);
+        assert_eq!(signs.first().unwrap().slug, "kb://signs/aries");
+        assert_eq!(signs.last().unwrap().slug, "kb://signs/pisces");
+
+        let leo = get_knowledge_article("kb://rashi/leo").expect("leo via rashi alias missing");
+        assert_eq!(leo.slug, "kb://signs/leo");
+        assert!(leo.subtitle.contains("Sun"));
+
+        let decans = list_knowledge_articles(Some("decans"), None);
+        assert_eq!(decans.len(), 36);
+        assert_eq!(decans.first().unwrap().slug, "kb://decans/aries-1");
+        assert_eq!(decans.last().unwrap().slug, "kb://decans/pisces-3");
+
+        let aries1 = get_knowledge_article("kb://decan/aries-1").expect("aries-1 decan missing");
+        assert_eq!(aries1.slug, "kb://decans/aries-1");
+        assert!(aries1.subtitle.contains("Mars"));
+        assert_eq!(
+            get_knowledge_article("kb://decans/1").unwrap().slug,
+            "kb://decans/aries-1"
+        );
+        let aries2 = get_knowledge_article("kb://decans/aries-2").expect("aries-2 decan missing");
+        assert!(aries2.subtitle.contains("Sun"));
+        assert!(aries2.subtitle.contains("Leo"));
+
+        let naks = list_knowledge_articles(Some("nakshatras"), None);
+        assert_eq!(naks.len(), 27);
+        assert_eq!(naks.first().unwrap().slug, "kb://nakshatras/ashwini");
+        assert_eq!(naks.last().unwrap().slug, "kb://nakshatras/revati");
+
+        let pushya = get_knowledge_article("kb://naks/pushya").expect("pushya via naks alias missing");
+        assert_eq!(pushya.slug, "kb://nakshatras/pushya");
+        assert!(pushya.subtitle.contains("Saturn"));
+        assert_eq!(
+            get_knowledge_article("kb://nakshatras/27").unwrap().slug,
+            "kb://nakshatras/revati"
+        );
+    }
+
+    #[test]
+    fn upsert_user_article_preserves_existing_factoids_and_related_slugs_when_omitted() {
+        let dir = std::env::temp_dir().join(format!(
+            "parabola_kb_preserve_{}",
+            Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = std::fs::create_dir_all(&dir);
+        let first = upsert_user_knowledge_article_in_root(
+            &dir,
+            UserKnowledgeArticleInput {
+                slug: None,
+                category: "user_notes".to_string(),
+                title: "Custom Test Entry".to_string(),
+                subtitle: "Original".to_string(),
+                symbol: "✎".to_string(),
+                body: "Body v1".to_string(),
+                notes: "".to_string(),
+                traditions: vec!["personal".to_string()],
+                tags: vec![],
+                related_slugs: vec!["kb://bodies/sun".to_string()],
+                factoids: vec![KnowledgeFactoidInput {
+                    id: Some("f1".to_string()),
+                    tradition: "personal".to_string(),
+                    term: "Note".to_string(),
+                    text: "Important factoid".to_string(),
+                    tags: vec![],
+                }],
+            },
+        )
+        .unwrap();
+        let second = upsert_user_knowledge_article_in_root(
+            &dir,
+            UserKnowledgeArticleInput {
+                slug: Some(first.slug.clone()),
+                category: "user_notes".to_string(),
+                title: "Custom Test Entry".to_string(),
+                subtitle: "Edited".to_string(),
+                symbol: "✎".to_string(),
+                body: "Body v2".to_string(),
+                notes: "".to_string(),
+                traditions: vec!["personal".to_string()],
+                tags: vec![],
+                related_slugs: vec![],
+                factoids: vec![],
+            },
+        )
+        .unwrap();
+        assert_eq!(second.astronomy, "Body v2");
+        assert_eq!(second.related_slugs, vec!["kb://bodies/sun".to_string()]);
+        assert_eq!(second.factoids.len(), 1);
+        assert_eq!(second.factoids[0].text, "Important factoid");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn houses_12_bhavas_kb_articles_resolve_cleanly() {
+        let all = list_knowledge_articles(Some("houses"), None);
+        assert_eq!(all.len(), 12, "Expected 12 House / Bhāva KB articles");
+        assert_eq!(all.first().unwrap().slug, "kb://houses/1");
+        assert_eq!(all.last().unwrap().slug, "kb://houses/12");
+
+        for n in 1..=12 {
+            let art = get_knowledge_article(&format!("kb://houses/{n}"))
+                .unwrap_or_else(|| panic!("Missing House {n} KB article"));
+            assert_eq!(art.category, "houses");
+            assert_eq!(art.traditions.len(), 5);
+            assert!(
+                art.factoids.iter().any(|f| f.tradition == "vedic")
+                    && art.factoids.iter().any(|f| f.tradition == "hellenistic")
+                    && art.factoids.iter().any(|f| f.tradition == "modern"),
+                "House {n} should carry astronomy/hellenistic/medieval/vedic/modern lenses"
+            );
+        }
+
+        // Canonical alias resolution across Sanskrit, Greek, ordinals, and deep links.
+        assert_eq!(
+            get_knowledge_article("kb://houses/tanu").unwrap().slug,
+            "kb://houses/1"
+        );
+        assert_eq!(
+            get_knowledge_article("kb://bhavas/tanu").unwrap().slug,
+            "kb://houses/1"
+        );
+        assert_eq!(
+            get_knowledge_article("kb://house/karma").unwrap().slug,
+            "kb://houses/10"
+        );
+        assert_eq!(
+            get_knowledge_article("kb://houses/horoskopos").unwrap().slug,
+            "kb://houses/1"
+        );
+        assert_eq!(
+            get_knowledge_article("parabola://v1/knowledge/houses/12th")
+                .unwrap()
+                .slug,
+            "kb://houses/12"
+        );
+        assert_eq!(
+            get_knowledge_article("kb://nakshatras/dhanishtha")
+                .unwrap()
+                .slug,
+            "kb://nakshatras/dhanishta"
+        );
+
+        for alias in [
+            "kb://vedic/panchanga",
+            "kb://vedic/rahu-kaal",
+            "kb://vedic/muhurta",
+            "kb://vedic/vimshottari-dasha",
+            "kb://vedic/nakshatras",
+            "kb://vedic/tara-bala",
+            "kb://vedic/gochar",
+            "kb://vedic/ayanamsa",
+            "kb://timing/zodiacal-releasing",
+            "kb://timing/profections",
+            "kb://timing/firdaria",
+            "kb://timing/planetary-hours",
+            "kb://timing/transits",
+            "kb://motions/retrograde-planets",
+            "kb://motions/lunar-phases",
+            "kb://motions/eclipses",
+            "kb://foundations/zodiac-systems",
+            "kb://foundations/intro",
+            "kb://charts/the-big-three",
+            "kb://houses/angles",
+            "kb://lots/part-of-fortune",
+        ] {
+            assert!(
+                get_knowledge_article(alias).is_some(),
+                "Expected KB alias {alias} to resolve cleanly"
+            );
+        }
+    }
+}

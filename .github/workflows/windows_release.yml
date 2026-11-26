@@ -1,0 +1,45 @@
+name: Windows Desktop Release (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ephe_profile:
+        description: "DE441 ephemeris profile (full | historical | modern | satellites)"
+        required: true
+        default: "full"
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Pack DE441 ephemeris blob
+        shell: pwsh
+        run: python core_rust_rewrite/LaminarOne/pack_ephe.py --profile "${{ inputs.ephe_profile || 'full' }}"
+
+      - name: Build Windows x64 GUI + CLI portable archive
+        shell: pwsh
+        run: .\scripts\build_windows_release.ps1 -EpheProfile "${{ inputs.ephe_profile || 'full' }}"
+
+      - name: Upload Windows Portable Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: PARABOLA-Windows-x64-Portable
+          path: dist/PARABOLA-Windows-x64-Portable.zip

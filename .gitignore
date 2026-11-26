@@ -1,0 +1,53 @@
+target
+target/debug
+target/release
+*.a
+*.o
+*.d
+*.so
+*.rlib
+*.db
+cities500.txt
+cities15000.txt
+allcountries.txt
+allcountries.tsv
+assets/allcountries.db
+# Added by cargo
+
+/target
+
+# Added by cargo
+#
+# already existing elements were commented out
+
+#/target
+core_rust_rewrite/LaminarOne/ephe/*.eph
+core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin
+core_rust_rewrite/LaminarOne/ephe/ephe_blob_embedded.bin
+core_rust_rewrite/LaminarOne/ephe/ast300_cheb.bin
+core_rust_rewrite/LaminarOne/ephe/*.bsp
+core_rust_rewrite/LaminarOne/ephe/naif_cache/
+core_rust_rewrite/LaminarOne/ephe/testpo.*
+dist/
+*.dll
+*.exe
+flutter_ui/windows/prebuilt/
+
+# Local user Vault, personal/test chart dumps, keystores & build staging
+PARABOLA_VAULT/
+RE_charts/
+rules.txt
+# PARABOLA Recon extension is maintained in its own separate Git repository (`PARABOLA_recon`).
+browser_extension/
+reed_marin_*
+ty_*_chart.md
+flutter_ui/android/key.properties
+*-signing.properties
+*.jks
+*.keystore
+*.p12
+flutter_ui/android/app/src/main/jniLibs/
+flutter_ui/android/.gradle/
+.claude/
+/experimental_cleanroom_core/
+*.bin

@@ -1,0 +1,173 @@
+name: iOS Build & IPA Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ephe_profile:
+        description: "DE441 ephemeris profile (full | historical | modern | satellites)"
+        required: true
+        default: "full"
+      build_mode:
+        description: "Build mode (unsigned-ipa | simulator-check | signed-ipa | all)"
+        required: true
+        type: choice
+        options:
+          - unsigned-ipa
+          - simulator-check
+          - signed-ipa
+          - all
+        default: "unsigned-ipa"
+      build_xcframework:
+        description: "Also package universal ParabolaCore.xcframework"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: ["main", "master", "mistress"]
+    paths:
+      - "flutter_ui/ios/**"
+      - "scripts/build_ios_release.sh"
+      - "scripts/xcode_build_rust_ios.sh"
+      - ".github/workflows/ios_release.yml"
+  pull_request:
+    paths:
+      - "flutter_ui/ios/**"
+      - "scripts/build_ios_release.sh"
+      - "scripts/xcode_build_rust_ios.sh"
+      - ".github/workflows/ios_release.yml"
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: iOS Build & Binary Audit
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - name: Verify Xcode & macOS SDK toolchain
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          sudo xcodebuild -runFirstLaunch || true
+
+      - name: Install Rust stable & iOS targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ios-workflow
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Pack DE441 ephemeris & verify Swiss Ephemeris parity
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: |
+          python3 core_rust_rewrite/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/run_swisseph_parity_suite.sh
+
+      - name: Verify iOS plist, shell scripts, and Flutter F-Droid analyzer
+        run: |
+          plutil -lint flutter_ui/ios/Runner/Info.plist
+          bash -n scripts/build_ios_release.sh scripts/xcode_build_rust_ios.sh
+          flutter analyze --no-pub --no-fatal-infos flutter_ui/lib flutter_ui/test
+
+      - name: Build unsigned arm64 IPA (with optional XCFramework)
+        if: ${{ (inputs.build_mode || 'unsigned-ipa') == 'unsigned-ipa' || (inputs.build_mode || '') == 'all' }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: |
+          if [ "${{ inputs.build_xcframework || false }}" = "true" ]; then
+            ./scripts/build_ios_release.sh --unsigned-ipa --xcframework
+          else
+            ./scripts/build_ios_release.sh --unsigned-ipa
+          fi
+
+      - name: Verify iOS Simulator build
+        if: ${{ (inputs.build_mode || '') == 'simulator-check' || (inputs.build_mode || '') == 'all' }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: ./scripts/build_ios_release.sh --simulator
+
+      - name: Build signed IPA (when triggered & signing secrets configured)
+        if: >-
+          ${{
+            ((inputs.build_mode || '') == 'signed-ipa' || (inputs.build_mode || '') == 'all') &&
+            secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' &&
+            secrets.IOS_P12_PASSWORD != '' &&
+            secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' &&
+            secrets.IOS_TEAM_ID != ''
+          }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          IOS_BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          KEYCHAIN_PATH="$RUNNER_TEMP/parabola-signing.keychain-db"
+          KEYCHAIN_PASS="$(openssl rand -hex 16)"
+          CERT_PATH="$RUNNER_TEMP/ios_dist.p12"
+          PROFILE_PATH="$RUNNER_TEMP/parabola.mobileprovision"
+          EXPORT_PLIST="$RUNNER_TEMP/ExportOptions.plist"
+
+          printf '%s' "$IOS_BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERT_PATH"
+          printf '%s' "$IOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROFILE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$IOS_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+
+          PROFILE_UUID="$(security cms -D -i "$PROFILE_PATH" | /usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin)"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+          cat > "$EXPORT_PLIST" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${IOS_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+          </dict>
+          </plist>
+          PLIST
+
+          ./scripts/build_ios_release.sh --ipa --export-options "$EXPORT_PLIST"
+
+      - name: Clean up ephemeral Apple signing credentials
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/ios_dist.p12" "$RUNNER_TEMP/parabola.mobileprovision" "$RUNNER_TEMP/ExportOptions.plist" || true
+          security delete-keychain "$RUNNER_TEMP/parabola-signing.keychain-db" >/dev/null 2>&1 || true
+
+      - name: Upload iOS artifacts
+        if: ${{ (inputs.build_mode || 'unsigned-ipa') != 'simulator-check' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: PARABOLA-ios-artifacts
+          path: |
+            dist/PARABOLA-ios-*.ipa
+            dist/PARABOLA-ios-*.ipa.sha256

@@ -1,0 +1,791 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../ffi_bridge.dart';
+import '../planetarium/planetarium_renderer.dart';
+import '../planetarium/planetarium_scene.dart';
+import '../services/cast_session_service.dart';
+import '../services/platform_service.dart';
+import '../theme.dart';
+import 'acg_globe_painter.dart';
+import 'acg_view_screen.dart' show AcgWorldMapPainter;
+import 'chart_wheel_painter.dart';
+
+double _bodyLonDeg(Map<String, dynamic> m) =>
+    ((m['lon'] ?? m['longitude'] ?? 0) as num).toDouble();
+
+/// Root Flutter entrypoint widget hosted by native secondary engines (Android
+/// `ParabolaTvPresentation` / iOS AirPlay `UIScreen`) running `"externalDisplayMain"`.
+class ParabolaExternalStageApp extends StatefulWidget {
+  const ParabolaExternalStageApp({super.key});
+
+  @override
+  State<ParabolaExternalStageApp> createState() =>
+      _ParabolaExternalStageAppState();
+}
+
+class _ParabolaExternalStageAppState extends State<ParabolaExternalStageApp> {
+  StreamSubscription<Map<String, dynamic>>? _stageSub;
+  CastStageSnapshot _overrideSnapshot = CastSessionService.instance.state;
+  bool _hasPlatformPush = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ParabolaPlatformService.instance.getInitialExternalStageState().then((raw) {
+      if (raw != null && mounted) {
+        setState(() {
+          _overrideSnapshot = _overrideSnapshot.mergeFullPayload(raw);
+          _hasPlatformPush = true;
+        });
+      }
+    });
+    _stageSub =
+        ParabolaPlatformService.instance.externalStageStream.listen((raw) {
+      final base = _hasPlatformPush
+          ? _overrideSnapshot
+          : CastSessionService.instance.state;
+      final next = base.mergeFullPayload(raw);
+      if (mounted) {
+        setState(() {
+          _overrideSnapshot = next;
+          _hasPlatformPush = true;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _stageSub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) => MaterialApp(
+        title: 'PARABOLA Wide Stage',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.themeData,
+        home: _hasPlatformPush
+            ? WideStageScreen(snapshotOverride: _overrideSnapshot)
+            : const WideStageScreen(),
+      ),
+    );
+  }
+}
+
+/// 16:9 Wide Display / TV / Desktop Stage synchronized with phone remote control
+/// via `CastSessionService` (or external secondary-display MethodChannel payloads).
+class WideStageScreen extends StatelessWidget {
+  final CastStageSnapshot? snapshotOverride;
+  final bool showExitButton;
+
+  const WideStageScreen({
+    super.key,
+    this.snapshotOverride,
+    this.showExitButton = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: CastSessionService.instance,
+      builder: (context, _) {
+        final st = snapshotOverride ?? CastSessionService.instance.state;
+        return Scaffold(
+          key: const Key('wide_stage_screen'),
+          backgroundColor: AppTheme.background,
+          body: SafeArea(
+            child: Column(
+              children: [
+                _StageHeaderBar(st: st, showExitButton: showExitButton),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isWide = constraints.maxWidth >= 760;
+                      if (isWide) {
+                        return Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                flex: 12,
+                                child: _StagePrimaryCanvas(st: st),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                flex: 8,
+                                child: _StageTelemetrySidebar(st: st),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return SingleChildScrollView(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: math.min(
+                                  420, constraints.maxWidth * 0.92),
+                              child: _StagePrimaryCanvas(st: st),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 360,
+                              child: _StageTelemetrySidebar(st: st),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _StageHeaderBar extends StatelessWidget {
+  final CastStageSnapshot st;
+  final bool showExitButton;
+
+  const _StageHeaderBar({required this.st, required this.showExitButton});
+
+  String _modeLabel(String mode) {
+    switch (mode) {
+      case 'acg_globe':
+        return 'ASTROCARTOGRAPHY GLOBE';
+      case 'planetarium_sky':
+        return 'NIGHT SKY PLANETARIUM';
+      case 'planetarium_solar':
+        return 'SOLAR SYSTEM ORRERY';
+      case 'synastry':
+        return 'SYNASTRY STAGE';
+      case 'zr':
+        return 'ZODIACAL RELEASING';
+      case 'year_ephemeris':
+        return 'ANNUAL EPHEMERIS';
+      default:
+        return 'NATAL & TRANSIT WHEEL';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final jdText = formatJdUtc(st.jdUt);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppTheme.appBarSurface,
+        border: Border(bottom: BorderSide(color: AppTheme.border)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: AppTheme.secondary.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: AppTheme.secondary.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.cast_connected_rounded,
+                    color: AppTheme.secondary, size: 15),
+                const SizedBox(width: 6),
+                Text(
+                  _modeLabel(st.viewMode),
+                  style: TextStyle(
+                    color: AppTheme.secondary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  st.title.isEmpty ? 'PARABOLA STAGE' : st.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.text,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  '${st.subtitle} • $jdText',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (st.frozen)
+            Container(
+              margin: const EdgeInsets.only(right: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppTheme.warning.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: AppTheme.warning.withValues(alpha: 0.5),
+                ),
+              ),
+              child: Text(
+                'FROZEN',
+                style: TextStyle(
+                  color: AppTheme.warning,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          Text(
+            st.deviceName.isNotEmpty ? st.deviceName : 'WIDE DISPLAY',
+            style: TextStyle(
+              color: AppTheme.gold,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          if (showExitButton) ...[
+            const SizedBox(width: 10),
+            IconButton(
+              tooltip: 'Close Preview',
+              icon: Icon(Icons.close_rounded, color: AppTheme.text),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _StagePrimaryCanvas extends StatelessWidget {
+  final CastStageSnapshot st;
+
+  const _StagePrimaryCanvas({required this.st});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppTheme.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: _buildCanvasContent(),
+    );
+  }
+
+  Widget _buildCanvasContent() {
+    if (st.viewMode == 'acg_globe') {
+      final selIdx = st.selectedPlanetIndex;
+      final highlightedPlanet =
+          (selIdx != null && selIdx >= 0 && selIdx < st.planets.length)
+              ? st.planets[selIdx]['name'] as String?
+              : null;
+      return CustomPaint(
+        painter: st.acg2dMode
+            ? AcgWorldMapPainter(
+                curves: st.acgCurves,
+                cities: st.acgCities,
+                parans: st.acgParans,
+                birthLat: st.hasLocation ? st.lat : null,
+                birthLon: st.hasLocation ? st.lon : null,
+                hoveredPlanet: highlightedPlanet,
+              )
+            : AcgGlobePainter(
+                curves: st.acgCurves,
+                cities: st.acgCities,
+                parans: st.acgParans,
+                centerLonDeg: st.globeLon,
+                centerLatDeg: st.globeLat,
+                zoom: st.globeZoom,
+                birthLat: st.hasLocation ? st.lat : null,
+                birthLon: st.hasLocation ? st.lon : null,
+                hoveredPlanet: highlightedPlanet,
+                themeToken: AcgGlobePainter.currentThemeToken(),
+              ),
+        child: const SizedBox.expand(),
+      );
+    }
+
+    if (st.viewMode == 'zr') {
+      return _StageZrPanel(periods: st.zrPeriods);
+    }
+
+    if (st.viewMode == 'planetarium_sky' ||
+        st.viewMode == 'planetarium_solar') {
+      final scene = st.planetariumScene ??
+          PlanetariumScene.demoFallback(
+            jdUt: st.jdUt,
+            hasObserver: st.hasLocation,
+            lat: st.lat,
+            lon: st.lon,
+          );
+      final mode = st.viewMode == 'planetarium_solar'
+          ? PlanetariumMode.solarSystem
+          : PlanetariumMode.nightSky;
+      final camera = PlanetariumCameraState(
+        azimuthDeg: st.skyAzimuthDeg,
+        altitudeDeg: st.skyAltitudeDeg,
+        fovScale: st.skyFovScale,
+        orreryYawDeg: st.orreryYawDeg,
+        orreryPitchDeg: st.orreryPitchDeg,
+        orreryZoom: st.orreryZoom,
+      );
+      final strategy = PlanetariumRendererRegistry.instance.defaultStrategy;
+      return strategy.buildViewport(
+        scene: scene,
+        mode: mode,
+        camera: camera,
+        options: const PlanetariumDisplayOptions(),
+        selectedTargetId: st.selectedBodyName,
+        hoveredTargetId: null,
+      );
+    }
+
+    return Center(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final wheelSide = math.max(
+            160.0,
+            math.min(constraints.maxWidth, constraints.maxHeight) - 24.0,
+          );
+          return _StageWheelWithGlyphs(st: st, wheelSide: wheelSide);
+        },
+      ),
+    );
+  }
+}
+
+class _StageWheelWithGlyphs extends StatelessWidget {
+  final CastStageSnapshot st;
+  final double wheelSide;
+
+  const _StageWheelWithGlyphs({required this.st, required this.wheelSide});
+
+  @override
+  Widget build(BuildContext context) {
+    final normalizedPlanets = st.planets
+        .map((p) => {
+              ...p,
+              'lon': _bodyLonDeg(p),
+            })
+        .toList();
+    final rawLons = normalizedPlanets.map(_bodyLonDeg).toList();
+    final spreadLons = computeSpreadLongitudes(rawLons);
+    final ascLon = st.cusps.length > 1 ? st.cusps[1] : 0.0;
+    final mcLon = st.cusps.length > 10 ? st.cusps[10] : null;
+    final radius = wheelSide / 2.0;
+    final chartDefs = AppThemeController.instance.defaultChartSettings;
+    final geom = ChartWheelGeometry.compute(
+      radius,
+      cuspsCount: st.cusps.length,
+      hasOuter: false,
+      zodiacRingStyle: chartDefs.zodiacRingStyle,
+      showNakshatras: chartDefs.showNakshatrasDefault,
+    );
+    final glyphR = geom.glyphR;
+
+    return SizedBox(
+      width: wheelSide,
+      height: wheelSide,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          CustomPaint(
+            size: Size(wheelSide, wheelSide),
+            painter: ChartWheelPainter(
+              normalizedPlanets,
+              st.cusps,
+              lots: st.lots
+                  .map((l) => {...l, 'lon': _bodyLonDeg(l)})
+                  .toList(),
+              aspects: st.aspects,
+              ascOverride: st.cusps.length > 1 ? ascLon : null,
+              mcOverride: mcLon,
+              showAspects: st.showAspects,
+              showLots: st.showLots,
+              selectedPlanetIndex: st.selectedPlanetIndex,
+            ),
+          ),
+          for (var i = 0; i < normalizedPlanets.length; i++)
+            () {
+              final p = normalizedPlanets[i];
+              final rad =
+                  ((180.0 + ascLon - spreadLons[i]) % 360.0) * math.pi / 180.0;
+              final x = radius + glyphR * math.cos(rad) - 14.0;
+              final y = radius + glyphR * math.sin(rad) - 14.0;
+              final isSel = st.selectedPlanetIndex == i;
+              final isRx = p['isRetrograde'] == true;
+              final name = (p['name'] as String?) ?? '';
+              final glyph = bodyGlyph(name);
+              return Positioned(
+                key: Key('stage_wheel_glyph_$i'),
+                left: x,
+                top: y,
+                child: GestureDetector(
+                  onTap: () => CastSessionService.instance
+                      .selectPlanet(isSel ? null : i),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: isSel
+                          ? AppTheme.secondary.withValues(alpha: 0.24)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(14),
+                      border: isSel
+                          ? Border.all(color: AppTheme.secondary, width: 1.3)
+                          : null,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          glyph,
+                          style: TextStyle(
+                            fontFamily: 'AstroSymbols',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: isSel ? AppTheme.gold : AppTheme.text,
+                          ),
+                        ),
+                        if (isRx)
+                          Text(
+                            '℞',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.error,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }(),
+        ],
+      ),
+    );
+  }
+}
+
+class _StageZrPanel extends StatelessWidget {
+  final List<Map<String, dynamic>> periods;
+
+  const _StageZrPanel({required this.periods});
+
+  @override
+  Widget build(BuildContext context) {
+    if (periods.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 14),
+          ),
+        ),
+      );
+    }
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: periods.length,
+      separatorBuilder: (_, _) =>
+          Divider(height: 1, color: AppTheme.border),
+      itemBuilder: (context, i) {
+        final p = periods[i];
+        final sign = (p['sign'] as String?) ?? '';
+        final ruler = (p['ruler'] as String?) ?? '';
+        final start = (p['start'] as String?) ?? '';
+        final end = (p['end'] as String?) ?? '';
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 96,
+                child: Text(
+                  sign,
+                  style: TextStyle(
+                    color: AppTheme.secondary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 84,
+                child: Text(
+                  ruler,
+                  style: TextStyle(color: AppTheme.gold, fontSize: 13),
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  '${start.length >= 10 ? start.substring(0, 10) : start}  →  ${end.length >= 10 ? end.substring(0, 10) : end}',
+                  style:
+                      TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _StageTelemetrySidebar extends StatelessWidget {
+  final CastStageSnapshot st;
+
+  const _StageTelemetrySidebar({required this.st});
+
+  @override
+  Widget build(BuildContext context) {
+    final planets = st.planets;
+    final selIdx = st.selectedPlanetIndex;
+    final selected =
+        (selIdx != null && selIdx >= 0 && selIdx < planets.length)
+            ? planets[selIdx]
+            : null;
+    final aspects = st.aspects;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppTheme.border),
+      ),
+      padding: const EdgeInsets.all(14),
+      child: ListView(
+        children: [
+          if (selected != null) ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                color: AppTheme.gold.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppTheme.gold.withValues(alpha: 0.45)),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    bodyGlyph((selected['name'] as String?) ?? ''),
+                    style: TextStyle(fontSize: 24, color: AppTheme.gold),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'SPOTLIGHT: ${selected['name']}',
+                          style: TextStyle(
+                            color: AppTheme.gold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          '${formatSignDms(_bodyLonDeg(selected), includeSeconds: false)}'
+                          '${selected['isRetrograde'] == true ? ' ℞' : ''}'
+                          '${selected['house'] != null ? ' • House ${selected['house']}' : ''}',
+                          style: TextStyle(
+                            color: AppTheme.text,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          Text(
+            'PLANETARY POSITIONS',
+            style: TextStyle(
+              color: AppTheme.secondary,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (planets.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceHighlight,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                'Chart geometry ready (${st.hasLocation ? '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°' : 'Houseless'}) • Adjust via phone remote.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              ),
+            )
+          else
+            for (var i = 0; i < planets.length; i++)
+              Container(
+                margin: const EdgeInsets.only(bottom: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: i == selIdx
+                      ? AppTheme.secondary.withValues(alpha: 0.14)
+                      : AppTheme.surfaceHighlight,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 24,
+                      child: Text(
+                        bodyGlyph((planets[i]['name'] as String?) ?? ''),
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: AppTheme.secondary,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        (planets[i]['name'] as String?) ?? 'Body',
+                        style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      formatSignDms(_bodyLonDeg(planets[i]),
+                          includeSeconds: false, shortSign: true),
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                    if (planets[i]['house'] != null) ...[
+                      const SizedBox(width: 8),
+                      Text(
+                        'H${planets[i]['house']}',
+                        style: TextStyle(
+                          color: AppTheme.gold,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+          if (st.showAspects && aspects.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              'KEY ASPECTS',
+              style: TextStyle(
+                color: AppTheme.secondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.2,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: aspects.take(10).map((a) {
+                final b1 = (a['bodyA'] ?? a['body1'] ?? '') as String;
+                final b2 = (a['bodyB'] ?? a['body2'] ?? '') as String;
+                final typ = (a['aspectName'] ?? a['aspectType'] ?? '') as String;
+                final orb = ((a['orbDeg'] ?? a['orb']) as num?)?.toDouble() ?? 0.0;
+                final col = kAspectColors[typ] ?? AppTheme.border;
+                return Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surfaceHighlight,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: col.withValues(alpha: 0.55)),
+                  ),
+                  child: Text(
+                    '$b1 ${kAspectGlyphs[typ] ?? typ} $b2 (${orb.toStringAsFixed(1)}°)',
+                    style: TextStyle(color: AppTheme.text, fontSize: 11),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+          if (st.showLots && st.lots.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              'HERMETIC LOTS',
+              style: TextStyle(
+                color: AppTheme.secondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.2,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: st.lots.map((l) {
+                return Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surfaceHighlight,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppTheme.border),
+                  ),
+                  child: Text(
+                    '${l['name']}: ${formatSignDms(_bodyLonDeg(l), includeSeconds: false, shortSign: true)}',
+                    style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,4 @@
+// Application-level settings for the Runner target.
+PRODUCT_NAME = PARABOLA
+PRODUCT_BUNDLE_IDENTIFIER = org.deptoftheunseen.PARABOLA
+PRODUCT_COPYRIGHT = Copyright © 2026 Department of the Unseen.

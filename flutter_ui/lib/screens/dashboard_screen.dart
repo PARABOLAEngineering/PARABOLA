@@ -1,0 +1,3174 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import '../accessibility/astro_semantics.dart';
+import '../feature_gates.dart';
+import '../l10n/parabola_l10n.dart';
+import '../theme.dart';
+import 'aphelion_console_screen.dart';
+import 'backup_sync_screen.dart';
+import 'chart_wheel_painter.dart';
+import 'create_case_screen.dart';
+import '../ffi_bridge.dart';
+import '../services/lan_sync_service.dart';
+import '../services/notification_bus_service.dart';
+import '../services/platform_service.dart';
+import '../services/user_location_service.dart';
+import '../services/workspace_tab_manager.dart';
+import '../widgets/astro_primitives.dart';
+import '../widgets/cast_remote_sheet.dart';
+import '../widgets/chart_context_selector_bar.dart';
+import '../widgets/dashboard/pinned_features_strip.dart';
+import '../widgets/dashboard/universal_search_sheet.dart';
+import '../widgets/investigator_profile_sheet.dart';
+import '../widgets/knowledgebase_sheet.dart';
+import '../widgets/ios_chrome.dart';
+import '../widgets/qr_import_sheet.dart';
+import '../widgets/qr_share_sheet.dart';
+import '../widgets/support_parabola_sheet.dart';
+import '../widgets/vault_lock_gate.dart';
+
+Map<String, dynamic> _computeCurrentSkyIsolate(Map<String, dynamic> req) {
+  final jdNow = (req['jdNow'] as num).toDouble();
+  final lat = (req['lat'] as num?)?.toDouble() ?? 51.4779;
+  final lon = (req['lon'] as num?)?.toDouble() ?? -0.0015;
+  final hsys = (req['hsys'] as String?) ?? 'W';
+  final bridge = ParabolaBridge();
+  final analysis = bridge.getChartAnalysis(
+    jdUt: jdNow,
+    lat: lat,
+    lon: lon,
+    hsys: hsys,
+  );
+  final lunCtx = bridge.getLunationContext(
+    jdEvent: jdNow,
+    daysBefore: 35.0,
+    daysAfter: 35.0,
+  );
+  return {
+    'jdUt': jdNow,
+    'analysis': analysis,
+    'lunationContext': lunCtx,
+  };
+}
+
+class DashboardScreen extends StatefulWidget {
+  final bool debugEmptyVault;
+  final bool forceFirstRunPrompt;
+
+  const DashboardScreen({
+    Key? key,
+    this.debugEmptyVault = false,
+    this.forceFirstRunPrompt = false,
+  }) : super(key: key);
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  int _selectedNavTab = 0;
+  int _kbSubTab = 0;
+  List<Map<String, dynamic>> _cases = [];
+  bool _loading = true;
+  String _searchQuery = '';
+  String _typeFilter = 'all'; // all, natal, event
+  bool _firstRunPromptTriggered = false;
+
+  // Current Sky state
+  bool _skyLoading = true;
+  bool _daemonConnected = false;
+  Map<String, dynamic>? _skyData;
+  String? _skyError;
+  StreamSubscription<IncomingPlatformPayload>? _incomingSub;
+  bool _handlingIncoming = false;
+  double? _lastSkyLat;
+  double? _lastSkyLon;
+
+  @override
+  void initState() {
+    super.initState();
+    UserLocationService.instance.addListener(_onUserLocationChanged);
+    _loadCases();
+    _loadCurrentSky();
+    _initPlatformIntents();
+    UserLocationService.instance.ensureDetected();
+  }
+
+  @override
+  void dispose() {
+    UserLocationService.instance.removeListener(_onUserLocationChanged);
+    _incomingSub?.cancel();
+    super.dispose();
+  }
+
+  void _onUserLocationChanged() {
+    if (!mounted) return;
+    final loc = UserLocationService.instance.currentLocation;
+    if (_lastSkyLat == null ||
+        _lastSkyLon == null ||
+        (loc.lat - _lastSkyLat!).abs() > 1e-4 ||
+        (loc.lon - _lastSkyLon!).abs() > 1e-4) {
+      _loadCurrentSky();
+    } else {
+      setState(() {});
+    }
+  }
+
+  Future<void> _initPlatformIntents() async {
+    _incomingSub =
+        ParabolaPlatformService.instance.incomingStream.listen((payload) {
+      if (mounted) _handleIncomingPayload(payload);
+    });
+    final initial =
+        await ParabolaPlatformService.instance.consumeInitialIncoming();
+    if (initial != null && mounted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _handleIncomingPayload(initial);
+      });
+    }
+  }
+
+  Future<void> _handleIncomingPayload(IncomingPlatformPayload payload) async {
+    if (_handlingIncoming || !mounted) return;
+    _handlingIncoming = true;
+    try {
+      if (payload.type == 'share_payload' && payload.shareText != null) {
+        final rawShare = payload.shareText!.trim();
+        if (rawShare.startsWith('parabola://v1/knowledge/') ||
+            rawShare.startsWith('kb://')) {
+          await showKnowledgebaseArticleSheet(context, slug: rawShare);
+          return;
+        }
+        if (rawShare.startsWith('parabola://v1/patterns')) {
+          await Navigator.pushNamed(context, '/pattern_search');
+          return;
+        }
+        final parsedUri = Uri.tryParse(rawShare);
+        if (parsedUri != null &&
+            parsedUri.scheme == 'parabola' &&
+            parsedUri.host == 'v1' &&
+            parsedUri.pathSegments.length >= 2 &&
+            (parsedUri.pathSegments.first == 'case' ||
+                parsedUri.pathSegments.first == 'cases')) {
+          final caseId = Uri.decodeComponent(parsedUri.pathSegments[1]).trim();
+          var chartId = parsedUri.queryParameters['chart']?.trim();
+          if ((chartId == null || chartId.isEmpty) &&
+              parsedUri.pathSegments.length >= 4 &&
+              parsedUri.pathSegments[2] == 'charts') {
+            chartId = Uri.decodeComponent(parsedUri.pathSegments[3]).trim();
+          }
+          if (caseId.isNotEmpty) {
+            await Navigator.pushNamed(
+              context,
+              '/case_workspace',
+              arguments: {
+                'caseId': caseId,
+                if (chartId != null && chartId.isNotEmpty)
+                  'openChartId': chartId,
+              },
+            );
+            if (mounted) await _loadCases();
+            return;
+          }
+        }
+        if (rawShare.startsWith('parabola://v1/timeline')) {
+          await Navigator.pushNamed(context, '/timeline');
+          return;
+        }
+        if (rawShare.startsWith('parabola://v1/widget/')) {
+          final uri = Uri.tryParse(rawShare);
+          final wid = (uri != null && uri.pathSegments.length >= 2)
+              ? Uri.decodeComponent(uri.pathSegments[1]).trim()
+              : null;
+          await Navigator.pushNamed(
+            context,
+            '/widget_studio',
+            arguments: {
+              if (wid != null && wid.isNotEmpty) 'initialWidgetId': wid,
+            },
+          );
+          return;
+        }
+        if (rawShare.contains('parabola://v1/cast') ||
+            rawShare.contains('parabola://v1/import') ||
+            rawShare.contains('parabola://v1/extract') ||
+            rawShare.contains('"parabola-extract-v1"')) {
+          await Navigator.pushNamed(
+            context,
+            '/mass_import',
+            arguments: {
+              'initialText': rawShare,
+              'initialTabIndex': 1,
+            },
+          );
+          if (mounted) await _loadCases();
+          return;
+        }
+        final imported = await showQrImportSheet(
+          context,
+          initialPayloads: [rawShare],
+        );
+        if (imported != null && mounted) {
+          await _loadCases();
+          if (!mounted) return;
+          Navigator.pushNamed(
+            context,
+            '/case_workspace',
+            arguments: {'caseId': imported['id'], 'caseData': imported},
+          );
+        }
+        return;
+      }
+
+      if (payload.type == 'assistant_text' && payload.shareText != null) {
+        await Navigator.pushNamed(
+          context,
+          '/mass_import',
+          arguments: {
+            'initialText': payload.shareText!,
+            'initialTabIndex': 2,
+          },
+        );
+        if (mounted) await _loadCases();
+        return;
+      }
+
+      if (payload.type == 'import_files' && payload.files.isNotEmpty) {
+        await Navigator.pushNamed(
+          context,
+          '/mass_import',
+          arguments: {
+            'initialFiles': payload.files,
+            'initialTabIndex': 0,
+          },
+        );
+        if (mounted) await _loadCases();
+        return;
+      }
+
+      final file = payload.mediaFile;
+      if (payload.type == 'media_file' && file != null) {
+        final lowerName = file.name.toLowerCase();
+        bool isVaultBackup = lowerName.endsWith('.parabola-backup') ||
+            file.mimeType == 'application/vnd.parabola.backup+json';
+        if (!isVaultBackup &&
+            (lowerName.endsWith('.json') || lowerName.endsWith('.parabola'))) {
+          try {
+            final head = await File(file.path)
+                .openRead(0, 512)
+                .transform(utf8.decoder)
+                .join();
+            if (head.contains('parabola-vault-backup-v1')) {
+              isVaultBackup = true;
+            }
+          } catch (_) {}
+        }
+        if (isVaultBackup) {
+          final stageDir =
+              Directory.systemTemp.createTempSync('parabola_incoming_bak_');
+          final stagedCopy =
+              '${stageDir.path}${Platform.pathSeparator}${file.name}';
+          await File(file.path).copy(stagedCopy);
+          await ParabolaPlatformService.instance.safeDeleteTempFile(file);
+          if (!mounted) return;
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  BackupAndSyncScreen(initialRestoreFilePath: stagedCopy),
+            ),
+          );
+          if (mounted) {
+            await _loadCases();
+          }
+          return;
+        }
+        if (file.name.toLowerCase().endsWith('.parabola') ||
+            file.mimeType == 'application/vnd.parabola+json') {
+          try {
+            final rawText = (await File(file.path).readAsString()).trim();
+            await ParabolaPlatformService.instance.safeDeleteTempFile(file);
+            if (!mounted || rawText.isEmpty) return;
+            final imported = await showQrImportSheet(
+              context,
+              initialPayloads: [rawText],
+            );
+            if (imported != null && mounted) {
+              await _loadCases();
+              if (!mounted) return;
+              Navigator.pushNamed(
+                context,
+                '/case_workspace',
+                arguments: {'caseId': imported['id'], 'caseData': imported},
+              );
+            }
+          } catch (_) {}
+          return;
+        }
+        if (file.mimeType.startsWith('image/') && ParabolaBridge.isAvailable) {
+          final qrRes = ParabolaBridge().decodeQrImageDetailed(file.path);
+          if (qrRes.payloads.any((p) => p.contains('parabola://v1/'))) {
+            await ParabolaPlatformService.instance.safeDeleteTempFile(file);
+            if (!mounted) return;
+            final imported = await showQrImportSheet(
+              context,
+              initialPayloads: qrRes.payloads,
+            );
+            if (imported != null && mounted) {
+              await _loadCases();
+            }
+            return;
+          }
+        }
+        const rivalExts = [
+          '.chd',
+          '.qck',
+          '.aaf',
+          '.as',
+          '.zbs',
+          '.sfcht',
+          '.xml',
+          '.json',
+          '.csv',
+          '.tsv',
+          '.html',
+          '.htm',
+        ];
+        if (rivalExts.any(lowerName.endsWith)) {
+          await Navigator.pushNamed(
+            context,
+            '/mass_import',
+            arguments: {
+              'initialFiles': [file],
+              'initialTabIndex': 0,
+            },
+          );
+          if (mounted) await _loadCases();
+          return;
+        }
+        await _promptAttachIncomingFile(file);
+      }
+    } finally {
+      _handlingIncoming = false;
+    }
+  }
+
+  Future<void> _promptAttachIncomingFile(PickedMediaFile file) async {
+    if (_cases.isEmpty) {
+      await _loadCases();
+    }
+    if (!mounted) return;
+    final seenCaseIds = <String>{};
+    final validCases = [
+      for (final c in _cases)
+        if (c['id'] is String &&
+            (c['id'] as String).trim().isNotEmpty &&
+            seenCaseIds.add(c['id'] as String))
+          c,
+    ];
+    String? targetCaseId =
+        validCases.isNotEmpty ? validCases.first['id'] as String : null;
+    final captionCtrl = TextEditingController();
+    final newCaseTitleCtrl = TextEditingController();
+    bool createNew = validCases.isEmpty;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          backgroundColor: AppTheme.surface,
+          title: Text('Attach Received File to Case',
+              style: TextStyle(color: AppTheme.text, fontSize: 16)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '${file.name} (${(file.sizeBytes / 1024.0).toStringAsFixed(1)} KB)',
+                  style: TextStyle(
+                      color: AppTheme.secondary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 12),
+                if (validCases.isNotEmpty)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: createNew,
+                    title: Text('Create new Case for this file',
+                        style: TextStyle(color: AppTheme.text, fontSize: 13)),
+                    onChanged: (v) =>
+                        setDialogState(() => createNew = v ?? false),
+                  ),
+                if (createNew)
+                  TextField(
+                    controller: newCaseTitleCtrl,
+                    style: TextStyle(color: AppTheme.text),
+                    decoration: const InputDecoration(
+                      labelText: 'New Case Title',
+                      hintText: 'e.g. Incoming Evidence',
+                    ),
+                  )
+                else if (validCases.isNotEmpty)
+                  DropdownButtonFormField<String>(
+                    initialValue: (targetCaseId != null &&
+                            validCases.any((c) => c['id'] == targetCaseId))
+                        ? targetCaseId
+                        : validCases.first['id'] as String,
+                    isExpanded: true,
+                    menuMaxHeight: 360,
+                    dropdownColor: AppTheme.surfaceHighlight,
+                    decoration: const InputDecoration(labelText: 'Target Case'),
+                    items: validCases
+                        .map(
+                          (c) => DropdownMenuItem<String>(
+                            value: c['id'] as String,
+                            child: Text(
+                              (c['label'] as String?) ??
+                                  (c['id'] as String),
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: AppTheme.text, fontSize: 13),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) => setDialogState(() => targetCaseId = v),
+                  ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: captionCtrl,
+                  style: TextStyle(color: AppTheme.text),
+                  decoration: const InputDecoration(
+                    labelText: 'Caption (optional)',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text('Cancel',
+                  style: TextStyle(color: AppTheme.textMuted)),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Attach'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final cap = captionCtrl.text.trim();
+    final newTitle = newCaseTitleCtrl.text.trim();
+    captionCtrl.dispose();
+    newCaseTitleCtrl.dispose();
+
+    try {
+      if (confirmed == true && ParabolaBridge.isAvailable) {
+        String? cid = targetCaseId;
+        if (createNew || cid == null) {
+          final created = ParabolaBridge().createCase(
+            title: newTitle.isNotEmpty ? newTitle : file.name,
+            category: 'investigation',
+            summary: 'Created from shared file',
+          );
+          cid = created?['id'] as String?;
+        }
+        if (cid != null) {
+          ParabolaBridge().attachCaseMedia(
+            caseId: cid,
+            sourcePath: file.path,
+            caption: cap,
+            displayName: file.name,
+          );
+          await _loadCases();
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Attached "${file.name}" to case')),
+            );
+          }
+        }
+      }
+    } finally {
+      await ParabolaPlatformService.instance.safeDeleteTempFile(file);
+    }
+  }
+
+  Future<void> _openQrImporter() async {
+    final imported = await showQrImportSheet(context);
+    if (imported == null || !mounted) return;
+    await _loadCases();
+    if (!mounted) return;
+    Navigator.pushNamed(
+      context,
+      '/case_workspace',
+      arguments: {'caseId': imported['id'], 'caseData': imported},
+    );
+  }
+
+  Future<void> _loadCurrentSky() async {
+    setState(() {
+      _skyLoading = true;
+      _skyError = null;
+    });
+    try {
+      final daemonAvailable = await const DaemonClient().isDaemonAvailable();
+      if (!ParabolaBridge.isAvailable) {
+        if (!mounted) return;
+        setState(() {
+          _daemonConnected = daemonAvailable;
+          _skyLoading = false;
+          _skyError = 'Native engine not loaded in current environment';
+        });
+        return;
+      }
+
+      final jdNow = nowUtcJd();
+      final loc = UserLocationService.instance.currentLocation;
+      _lastSkyLat = loc.lat;
+      _lastSkyLon = loc.lon;
+      final data = await compute(_computeCurrentSkyIsolate, {
+        'jdNow': jdNow,
+        'lat': loc.lat,
+        'lon': loc.lon,
+        'hsys': AppThemeController.instance.defaultChartSettings.houseSystem,
+      });
+      if (!mounted) return;
+      setState(() {
+        _daemonConnected = daemonAvailable;
+        _skyData = data;
+        _skyLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _skyLoading = false;
+        _skyError = e.toString();
+      });
+    }
+  }
+
+  Directory _resolveVaultCasesDir() => resolveLocalVaultCasesDir();
+
+  Future<void> _moveDirToLocalTrash(Directory srcDir, String caseId) async {
+    final trashRoot = Directory(
+      '${resolveLocalVaultRoot().path}${Platform.pathSeparator}trash',
+    );
+    await trashRoot.create(recursive: true);
+    final ts = DateTime.now().toUtc().millisecondsSinceEpoch;
+    final dest = Directory(
+      '${trashRoot.path}${Platform.pathSeparator}${ts}_case_$caseId',
+    );
+    try {
+      await srcDir.rename(dest.path);
+    } catch (_) {
+      await dest.create(recursive: true);
+      await for (final entity in srcDir.list(recursive: false)) {
+        final name = entity.path.split(Platform.pathSeparator).last;
+        if (entity is File) {
+          await entity.copy('${dest.path}${Platform.pathSeparator}$name');
+        }
+      }
+      await srcDir.delete(recursive: true);
+    }
+  }
+
+  Future<void> _openInvestigatorProfileSheet({bool isFirstRun = false}) async {
+    final res = await showInvestigatorProfileSheet(
+      context,
+      isFirstRun: isFirstRun,
+      existingCases: _cases,
+    );
+    if (res != null && mounted) {
+      await _loadCases();
+    }
+  }
+
+  void _maybePromptInvestigatorProfile() {
+    if (!mounted || _firstRunPromptTriggered) return;
+    if (Platform.environment.containsKey('FLUTTER_TEST') &&
+        !widget.forceFirstRunPrompt) {
+      return;
+    }
+    final ctrl = AppThemeController.instance;
+    if (ctrl.investigatorProfile.promptCompleted ||
+        ctrl.investigatorProfile.caseId != null ||
+        _cases.isNotEmpty) {
+      return;
+    }
+    _firstRunPromptTriggered = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _openInvestigatorProfileSheet(isFirstRun: true);
+    });
+  }
+
+  Future<void> _loadCases() async {
+    if (widget.debugEmptyVault) {
+      if (mounted) {
+        setState(() {
+          _cases = [];
+          _loading = false;
+        });
+        _maybePromptInvestigatorProfile();
+      }
+      return;
+    }
+    final vaultDir = _resolveVaultCasesDir();
+    List<Map<String, dynamic>> loadedCases = [];
+    final bridgeAvailable = ParabolaBridge.isAvailable;
+
+    if (bridgeAvailable) {
+      try {
+        final summaries = ParabolaBridge().listCases();
+        for (final s in summaries) {
+          final category = ((s['category'] as String?) ?? 'person').toLowerCase();
+          final primaryChart = s['primaryChart'] as Map<String, dynamic>?;
+          final mappedType = category == 'event'
+              ? 'event'
+              : (category == 'person' ? 'natal' : category);
+          loadedCases.add({
+            'id': s['id'],
+            'label': (s['title'] as String?) ?? (s['id'] as String?) ?? 'Case',
+            'category': category,
+            'type': mappedType,
+            'summary': (s['summary'] as String?) ?? '',
+            'tags': s['tags'] ?? const [],
+            'date': (s['primaryDate'] as String?) ?? '',
+            'location': (s['primaryLocation'] as String?)?.isNotEmpty == true
+                ? s['primaryLocation']
+                : ((s['chartCount'] as num?)?.toInt() == 0
+                    ? 'Empty Case'
+                    : 'Unknown Location'),
+            'chartCount': (s['chartCount'] as num?)?.toInt() ?? 0,
+            'noteCount': (s['noteCount'] as num?)?.toInt() ?? 0,
+            'zrCount': (s['zrCount'] as num?)?.toInt() ?? 0,
+            'mediaCount': (s['mediaCount'] as num?)?.toInt() ?? 0,
+            'primaryChart': primaryChart,
+            'hasHouses': primaryChart?['hasHouses'] ?? true,
+            'hasLocation': primaryChart?['locationKnown'] ?? true,
+            'datePrecision': primaryChart?['datePrecision'] ?? 'exact_date',
+            'year': primaryChart?['year'],
+            'month': primaryChart?['month'],
+            'day': primaryChart?['day'],
+            'timeType': primaryChart?['timeType'] ?? 'EXACT',
+            'pronouns': primaryChart?['pronouns'] ?? '',
+            'subjectDesignation':
+                primaryChart?['subjectDesignation'] ?? 'personal',
+            'isEncrypted': s['isEncrypted'] == true,
+            'isLocked': s['isLocked'] == true,
+            if (primaryChart != null)
+              'chartData': {
+                'jdUt': primaryChart['jdUt'] ?? 2451545.0,
+                'lat': primaryChart['lat'] ?? 0.0,
+                'lon': primaryChart['lon'] ?? 0.0,
+                'timezone': primaryChart['timezone'] ?? 'UTC',
+                'hasHouses': primaryChart['hasHouses'] ?? true,
+              },
+          });
+        }
+        if (mounted) {
+          setState(() {
+            _cases = loadedCases;
+            _loading = false;
+          });
+          _maybePromptInvestigatorProfile();
+        }
+        return;
+      } catch (e) {
+        debugPrint('Bridge listCases fallback to filesystem: $e');
+        loadedCases.clear();
+      }
+    }
+
+    if (await vaultDir.exists()) {
+      final subdirs = await vaultDir.list().toList();
+      for (var dir in subdirs) {
+        if (dir is Directory) {
+          final caseName = dir.path.split('/').last;
+          final files = await dir.list().toList();
+          File? tomlFile;
+
+          for (final name in [
+            'natal_v2.toml',
+            'natal.toml',
+            'event_v2.toml',
+            'event.toml',
+          ]) {
+            final f = File('${dir.path}/$name');
+            if (await f.exists()) {
+              tomlFile = f;
+              break;
+            }
+          }
+
+          if (tomlFile == null) {
+            for (var f in files) {
+              if (f is File && f.path.endsWith('.toml')) {
+                tomlFile = f;
+                break;
+              }
+            }
+          }
+
+          if (tomlFile != null) {
+            try {
+              final content = await tomlFile.readAsString();
+              final document = parseSimpleVaultToml(content);
+              final birth = (document['birth'] as Map?) ?? {};
+              final dateStr = (birth['date'] as String?) ?? '';
+              final timeStr = (birth['time'] as String?) ?? '12:00 pm';
+              final timeType =
+                  ((birth['time_type'] as String?) ?? 'EXACT').toUpperCase();
+              final location = (birth['location'] as String?) ?? '';
+              double lat = (birth['lat'] as num?)?.toDouble() ?? 0.0;
+              double lon = (birth['lon'] as num?)?.toDouble() ?? 0.0;
+              final storedJdUt = (birth['jd_ut'] as num?)?.toDouble();
+              final pronouns = (document['pronouns'] as String?) ?? '';
+
+              final isApproximateTime =
+                  timeType != 'EXACT' ||
+                  const {'sunrise', 'noon', 'unknown'}
+                      .contains(timeStr.trim().toLowerCase());
+              final parsedDate = parseLegacyVaultDateTimeUtc(
+                dateStr,
+                isApproximateTime ? null : timeStr,
+              );
+
+              double jdUt = storedJdUt ?? 2451545.0;
+              if (storedJdUt == null && parsedDate != null) {
+                final resolved = (location.isEmpty || !bridgeAvailable)
+                    ? null
+                    : ParabolaBridge().resolveLocalDateTime(
+                        year: parsedDate.year,
+                        month: parsedDate.month,
+                        day: parsedDate.day,
+                        hour: parsedDate.hour,
+                        minute: parsedDate.minute,
+                        second: parsedDate.second,
+                        locationName: location,
+                      );
+                if (resolved != null) {
+                  jdUt = resolved.jdUt;
+                  lat = resolved.lat;
+                  lon = resolved.lon;
+                } else {
+                  jdUt =
+                      parsedDate.millisecondsSinceEpoch / 86400000.0 + 2440587.5;
+                }
+              }
+
+              final editDateStr = parsedDate != null
+                  ? formatIsoDateTime(parsedDate,
+                      includeSeconds: parsedDate.second != 0)
+                  : '';
+
+              loadedCases.add({
+                'id': caseName,
+                'label': (document['name'] as String?) ?? caseName,
+                'date': dateStr,
+                'time': timeStr,
+                'timeType': timeType,
+                'pronouns': pronouns,
+                'location': location.isNotEmpty ? location : 'Unknown Location',
+                'chartData': {
+                  'jdUt': jdUt,
+                  'lat': lat,
+                  'lon': lon,
+                  'timezone': birth['timezone'] ?? '',
+                },
+                'type': ((document['type'] as String?) ?? 'natal').toLowerCase(),
+                'editDateStr': editDateStr,
+              });
+            } catch (e) {
+              debugPrint('Error loading case $caseName: $e');
+            }
+          }
+        }
+      }
+    }
+
+    loadedCases.sort((a, b) => (a['label'] as String)
+        .toLowerCase()
+        .compareTo((b['label'] as String).toLowerCase()));
+
+    if (!mounted) return;
+    setState(() {
+      _cases = loadedCases;
+      _loading = false;
+    });
+    _maybePromptInvestigatorProfile();
+  }
+
+  List<Map<String, dynamic>> get _filteredCases {
+    final q = _searchQuery.trim().toLowerCase();
+    return _cases.where((c) {
+      final type = (c['type'] as String? ?? 'natal').toLowerCase();
+      if (_typeFilter != 'all' && type != _typeFilter) return false;
+      if (q.isEmpty) return true;
+      final label = (c['label'] as String? ?? '').toLowerCase();
+      final loc = (c['location'] as String? ?? '').toLowerCase();
+      final date = (c['date'] as String? ?? '').toLowerCase();
+      return label.contains(q) || loc.contains(q) || date.contains(q);
+    }).toList();
+  }
+
+  Future<void> _openCaseWorkspace(Map<String, dynamic> c) async {
+    await Navigator.pushNamed(
+      context,
+      '/case_workspace',
+      arguments: {'caseId': c['id']},
+    );
+    _loadCases();
+  }
+
+  Future<void> _addChartToExistingCase(Map<String, dynamic> c) async {
+    final caseCharts = (c['charts'] is List && (c['charts'] as List).isNotEmpty)
+        ? (c['charts'] as List)
+        : [
+            if (c['primaryChart'] is Map)
+              c['primaryChart']
+            else if (c['chartData'] is Map)
+              {
+                ...(c['chartData'] as Map),
+                if (c['location'] != null) 'locationName': c['location'],
+                if (c['hasLocation'] != null) 'locationKnown': c['hasLocation'],
+              },
+          ];
+    final recentLoc =
+        UserLocationService.mostRecentChartLocationInCase(caseCharts);
+    await Navigator.pushNamed(
+      context,
+      '/create_case',
+      arguments: {
+        'caseId': c['id'],
+        'caseTitle': c['label'],
+        if (recentLoc != null) 'caseRecentLocation': recentLoc,
+      },
+    );
+    _loadCases();
+  }
+
+  void _openPrimaryChartDirect(Map<String, dynamic> c) {
+    final pc = c['primaryChart'] as Map<String, dynamic>?;
+    if (pc != null && pc['datePrecision'] == 'year_only') {
+      Navigator.pushNamed(
+        context,
+        '/year_ephemeris',
+        arguments: {
+          'year': (pc['year'] as num?)?.toInt() ?? DateTime.now().year,
+          if (pc['locationKnown'] == true) 'locationName': pc['locationName'],
+          if (pc['locationKnown'] == true && pc['lat'] != null)
+            'lat': (pc['lat'] as num).toDouble(),
+          if (pc['locationKnown'] == true && pc['lon'] != null)
+            'lon': (pc['lon'] as num).toDouble(),
+          'caseId': c['id'],
+          'caseTitle': c['label'],
+        },
+      );
+      return;
+    }
+    Navigator.pushNamed(
+      context,
+      '/chart_view',
+      arguments: {
+        ...c,
+        'caseId': c['id'],
+        if (pc != null) 'chartId': pc['id'],
+      },
+    );
+  }
+
+  Future<void> _editCase(Map<String, dynamic> c) async {
+    final pc = c['primaryChart'];
+    final args = (pc is Map && c['id'] is String)
+        ? buildEditChartRouteArgs(
+            caseId: c['id'] as String,
+            caseTitle: (c['label'] ?? c['title']) as String?,
+            chartRecord: pc.cast<String, dynamic>(),
+          )
+        : <String, dynamic>{
+            'folderName': c['id'],
+            'label': c['label'],
+            'editDateStr': c['editDateStr'],
+            'location': c['location'],
+            'type': c['type'],
+            'pronouns': c['pronouns'],
+            'timeType': c['timeType'],
+          };
+    await Navigator.pushNamed(context, '/create_case', arguments: args);
+    _loadCases();
+  }
+
+  Future<void> _confirmDeleteCase(Map<String, dynamic> c) async {
+    final caseTitle =
+        (c['label'] ?? c['title'] ?? c['name'] ?? 'this case').toString();
+    final confirmed = await confirmDestructiveAction(
+      context,
+      title: 'Move "$caseTitle" to Recovery Bin?',
+      message:
+          'This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.',
+      confirmLabel: 'Move to Recovery Bin',
+    );
+    if (!confirmed) return;
+
+    String? undoTrashId;
+    try {
+      bool deletedViaBridge = false;
+      final caseId = c['id'] as String?;
+      if (ParabolaBridge.isAvailable && caseId != null) {
+        deletedViaBridge = ParabolaBridge().deleteCase(caseId);
+        if (deletedViaBridge) {
+          final trash = ParabolaBridge().listTrash();
+          for (final item in trash) {
+            if (item['kind'] == 'case' && item['caseId'] == caseId) {
+              undoTrashId = item['trashId'] as String?;
+              break;
+            }
+          }
+        }
+      }
+      if (!deletedViaBridge && caseId != null) {
+        final dir = Directory('${_resolveVaultCasesDir().path}/$caseId');
+        if (await dir.exists()) {
+          await _moveDirToLocalTrash(dir, caseId);
+        }
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Could not delete case: $e')));
+      return;
+    }
+    if (!mounted) return;
+    _loadCases();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Moved "$caseTitle" to Recovery Bin.'),
+        action: undoTrashId == null
+            ? null
+            : SnackBarAction(
+                label: 'UNDO',
+                onPressed: () {
+                  try {
+                    ParabolaBridge().restoreTrashItem(undoTrashId!);
+                    if (mounted) _loadCases();
+                  } catch (_) {}
+                },
+              ),
+      ),
+    );
+  }
+
+  void _openPlanetariumNow() {
+    final jdNow = (_skyData?['jdUt'] as num?)?.toDouble() ?? nowUtcJd();
+    final loc = UserLocationService.instance.currentLocation;
+    Navigator.pushNamed(
+      context,
+      '/planetarium',
+      arguments: {
+        'jdUt': jdNow,
+        'lat': loc.lat,
+        'lon': loc.lon,
+        'locationName': loc.locationName,
+        'timezone': loc.timezone,
+        'label': loc.isFallback ? 'LIVE SKY' : 'HERE & NOW — ${loc.locationName}',
+      },
+    );
+  }
+
+  void _openLiveSkyChart() {
+    final jdNow = (_skyData?['jdUt'] as num?)?.toDouble() ?? nowUtcJd();
+    final loc = UserLocationService.instance.currentLocation;
+    Navigator.pushNamed(
+      context,
+      '/chart_view',
+      arguments: {
+        'label': loc.isFallback ? 'LIVE SKY (UTC)' : 'HERE & NOW — ${loc.locationName}',
+        'date': formatJdUtc(jdNow),
+        'location': loc.locationName,
+        'timezone': loc.timezone,
+        'hasLocation': true,
+        'locationKnown': true,
+        'type': 'event',
+        'isLiveSky': true,
+        'chartData': {
+          'jdUt': jdNow,
+          'lat': loc.lat,
+          'lon': loc.lon,
+          'timezone': loc.timezone,
+        },
+      },
+    );
+  }
+
+  void _openSystemIntentSheet() {
+    showSystemDiagnosticsSheet(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visibleCases = _filteredCases;
+
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) {
+        final devEnabled = AppThemeController.instance.developerOptionsEnabled;
+        final l10n = l10nOf(context);
+        final navTitles = [
+          l10n.appBrandHeader,
+          l10n.navKnowledgebase,
+          l10n.navTools,
+          l10n.navSettings,
+        ];
+        return Scaffold(
+          appBar: AppBar(
+            title: _selectedNavTab == 0
+                ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(7),
+                  child: Image.asset(
+                    'assets/images/parabola_logo.png',
+                    width: 26,
+                    height: 26,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Icon(
+                      Icons.auto_awesome,
+                      size: 20,
+                      color: AppTheme.secondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    l10n.appBrandHeader,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            )
+                : Text(
+                    navTitles[_selectedNavTab],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.text,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                    ),
+                  ),
+            actions: [
+              const LanguageQuickToggleButton(),
+              ListenableBuilder(
+                listenable: Listenable.merge([
+                  NotificationBusService.instance,
+                  VaultSecurityController.instance,
+                ]),
+                builder: (context, _) {
+                  final alertCount =
+                      NotificationBusService.instance.activeAlertCount;
+                  final canLock =
+                      VaultSecurityController.instance.status.vaultEncrypted;
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: const Key('dashboard_notifications_btn'),
+                        tooltip: l10n.dashNotificationsTooltip,
+                        visualDensity: VisualDensity.compact,
+                        constraints:
+                            const BoxConstraints(minWidth: 30, minHeight: 32),
+                        padding: const EdgeInsets.all(4),
+                        iconSize: 19,
+                        icon: Badge(
+                          isLabelVisible: alertCount > 0,
+                          label: Text('$alertCount'),
+                          child: Icon(
+                            Icons.notifications_outlined,
+                            color: AppTheme.secondary,
+                          ),
+                        ),
+                        onPressed: () =>
+                            Navigator.pushNamed(context, '/notifications'),
+                      ),
+                      if (canLock)
+                        IconButton(
+                          key: const Key('dashboard_lock_vault_btn'),
+                          tooltip: l10n.dashLockVaultTooltip,
+                          visualDensity: VisualDensity.compact,
+                          constraints:
+                              const BoxConstraints(minWidth: 30, minHeight: 32),
+                          padding: const EdgeInsets.all(4),
+                          iconSize: 19,
+                          icon: Icon(
+                            Icons.lock_outline_rounded,
+                            color: AppTheme.warning,
+                          ),
+                          onPressed: () {
+                            NotificationBusService.instance.stop();
+                            NotificationBusService.instance.clearCachedState();
+                            VaultSecurityController.instance.lockVaultNow();
+                          },
+                        ),
+                    ],
+                  );
+                },
+              ),
+              IconButton(
+                key: const Key('dashboard_appearance_btn'),
+                tooltip: 'Appearance, Accessibility & Advanced',
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
+                padding: const EdgeInsets.all(4),
+                iconSize: 19,
+                icon: Icon(
+                  Icons.palette_outlined,
+                  color: AppTheme.secondary,
+                ),
+                onPressed: () => Navigator.pushNamed(context, '/appearance'),
+              ),
+              IconButton(
+                key: const Key('dashboard_donate_btn'),
+                tooltip: 'Support PARABOLA',
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
+                padding: const EdgeInsets.all(4),
+                iconSize: 19,
+                icon: Icon(
+                  Icons.volunteer_activism_rounded,
+                  color: AppTheme.secondary,
+                ),
+                onPressed: () => showSupportParabolaSheet(context),
+              ),
+              if (ParabolaFeatureGates.castingEnabled)
+                IconButton(
+                  key: const Key('dashboard_cast_btn'),
+                  tooltip: 'Cast / Wide TV Stage',
+                  visualDensity: VisualDensity.compact,
+                  constraints:
+                      const BoxConstraints(minWidth: 30, minHeight: 32),
+                  padding: const EdgeInsets.all(4),
+                  iconSize: 19,
+                  icon: Icon(
+                    Icons.cast_rounded,
+                    color: AppTheme.secondary,
+                  ),
+                  onPressed: () => showCastConnectSheet(context),
+                ),
+              IconButton(
+                tooltip: 'Scan or Import Chart / Case QR',
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
+                padding: const EdgeInsets.all(4),
+                iconSize: 19,
+                icon: Icon(
+                  Icons.qr_code_scanner_rounded,
+                  color: AppTheme.secondary,
+                ),
+                onPressed: _openQrImporter,
+              ),
+              if (devEnabled)
+                IconButton(
+                  key: const Key('dashboard_diagnostics_btn'),
+                  tooltip: 'System Diagnostics & Intent Bus',
+                  visualDensity: VisualDensity.compact,
+                  constraints:
+                      const BoxConstraints(minWidth: 30, minHeight: 32),
+                  padding: const EdgeInsets.all(4),
+                  iconSize: 19,
+                  icon: Icon(
+                    Icons.terminal_rounded,
+                    color:
+                        _daemonConnected ? AppTheme.success : AppTheme.secondary,
+                  ),
+                  onPressed: _openSystemIntentSheet,
+                ),
+              IconButton(
+                key: const Key('dashboard_universal_search_btn'),
+                tooltip: l10n.dashSearchTooltip,
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
+                padding: const EdgeInsets.all(4),
+                iconSize: 19,
+                icon: Icon(Icons.search_rounded, color: AppTheme.secondary),
+                onPressed: () => showUniversalSearchSheet(context),
+              ),
+              const SizedBox(width: 2),
+              PopupMenuButton<String>(
+                key: const Key('dashboard_more_menu_btn'),
+                tooltip: 'More Options & Lenses',
+                padding: const EdgeInsets.all(2),
+                icon: Icon(
+                  Icons.more_horiz_rounded,
+                  color: AppTheme.secondary,
+                  size: 19,
+                ),
+                color: AppTheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(color: AppTheme.border),
+                ),
+                onSelected: (value) {
+                  switch (value) {
+                    case 'investigator_profile':
+                      _openInvestigatorProfileSheet();
+                      break;
+                    case 'chart_defaults':
+                      Navigator.pushNamed(context, '/chart_defaults');
+                      break;
+                    case 'lenses':
+                      showTraditionLensesSheet(context);
+                      break;
+                    case 'wallpaper':
+                      showChartWallpaperSheet(context);
+                      break;
+                    case 'contribute':
+                      showKnowledgeEntryEditorSheet(context);
+                      break;
+                    case 'backup':
+                      Navigator.pushNamed(context, '/backup')
+                          .then((_) { if (mounted) _loadCases(); });
+                      break;
+                    case 'recovery_bin':
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const BackupAndSyncScreen(
+                            initialTab: 3,
+                          ),
+                        ),
+                      ).then((_) { if (mounted) _loadCases(); });
+                      break;
+                    case 'appearance':
+                      Navigator.pushNamed(context, '/appearance');
+                      break;
+                    case 'toggle_multi_tab':
+                      AppThemeController.instance.setMultiTabEnabled(
+                        !AppThemeController.instance.multiTabEnabled,
+                      );
+                      break;
+                    case 'new_window':
+                      ParabolaPlatformService.instance.openNewDesktopWindow(
+                        route: '/new_tab',
+                        title: 'New Window',
+                      );
+                      break;
+                    case 'intent':
+                      _openSystemIntentSheet();
+                      break;
+                  }
+                },
+                itemBuilder: (context) => [
+                  themedMenuItem(
+                    value: 'investigator_profile',
+                    icon: Icons.badge_outlined,
+                    iconColor: AppTheme.secondary,
+                    label: 'Investigator Profile',
+                  ),
+                  themedMenuItem(
+                    value: 'chart_defaults',
+                    icon: Icons.tune_rounded,
+                    iconColor: AppTheme.primary,
+                    label: 'Default Chart Settings',
+                  ),
+                  const PopupMenuDivider(),
+                  themedMenuItem(
+                    value: 'lenses',
+                    icon: Icons.filter_alt_outlined,
+                    iconColor: AppTheme.secondary,
+                    label: 'Tradition Lenses',
+                  ),
+                  themedMenuItem(
+                    value: 'wallpaper',
+                    icon: Icons.wallpaper_rounded,
+                    iconColor: AppTheme.primary,
+                    label: 'Chart Wallpaper & Glass',
+                  ),
+                  themedMenuItem(
+                    value: 'contribute',
+                    icon: Icons.edit_note_rounded,
+                    iconColor: AppTheme.secondary,
+                    label: 'Contribute to KB',
+                  ),
+                  const PopupMenuDivider(),
+                  themedMenuItem(
+                    value: 'backup',
+                    icon: Icons.cloud_done_outlined,
+                    iconColor: AppTheme.text,
+                    label: 'Vault Backup & Sync',
+                  ),
+                  themedMenuItem(
+                    value: 'recovery_bin',
+                    icon: Icons.restore_from_trash_outlined,
+                    iconColor: AppTheme.secondary,
+                    label: 'Recovery Bin',
+                  ),
+                  themedMenuItem(
+                    value: 'appearance',
+                    icon: Icons.palette_outlined,
+                    iconColor: AppTheme.text,
+                    label: 'Themes & Accessibility',
+                  ),
+                  themedMenuItem(
+                    key: const Key('dashboard_menu_toggle_multi_tab'),
+                    value: 'toggle_multi_tab',
+                    icon: AppThemeController.instance.multiTabEnabled
+                        ? Icons.tab_rounded
+                        : Icons.tab_unselected_rounded,
+                    iconColor: AppThemeController.instance.multiTabEnabled
+                        ? AppTheme.secondary
+                        : AppTheme.textMuted,
+                    label: AppThemeController.instance.multiTabEnabled
+                        ? 'Disable Multi-Tab Browser'
+                        : 'Enable Multi-Tab Browser',
+                  ),
+                  if (ParabolaPlatformService.instance.supportsMultiWindow &&
+                      AppThemeController.instance.multiWindowEnabled)
+                    themedMenuItem(
+                      key: const Key('dashboard_menu_new_window'),
+                      value: 'new_window',
+                      icon: Icons.open_in_new_rounded,
+                      iconColor: AppTheme.secondary,
+                      label: 'New Desktop Window',
+                    ),
+                  if (devEnabled)
+                    themedMenuItem(
+                      value: 'intent',
+                      icon: Icons.terminal_rounded,
+                      iconColor: AppTheme.textMuted,
+                      label: 'Aphelion Intent Bus',
+                    ),
+                ],
+              ),
+            ],
+          ),
+      body: IndexedStack(
+        index: _selectedNavTab,
+        children: [
+          RefreshIndicator(
+        onRefresh: () async {
+          await Future.wait([_loadCases(), _loadCurrentSky()]);
+        },
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildCurrentSkyBanner(),
+                    const PinnedFeaturesStrip(),
+                    const SizedBox(height: 10),
+                    if (AppThemeController.instance.investigatorProfile.hasProfile) ...[
+                      _buildInvestigatorProfileCard(AppThemeController.instance),
+                      const SizedBox(height: 12),
+                    ],
+                    _buildExploreToolsSection(),
+                    const SizedBox(height: 14),
+                    _buildSearchAndFilters(),
+                    if (!_loading && visibleCases.isEmpty)
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 24, 8, 32),
+                          child: _cases.isEmpty
+                              ? ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 420),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(20),
+                                    decoration: BoxDecoration(
+                                      color: AppTheme.surface,
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: Border.all(color: AppTheme.border),
+                                    ),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.folder_open_rounded,
+                                          color: AppTheme.secondary,
+                                          size: 40,
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          'Your PARABOLA Vault is Empty',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: AppTheme.text,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          'Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: AppTheme.textMuted,
+                                            fontSize: 13,
+                                            height: 1.4,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 18),
+                                        Wrap(
+                                          spacing: 10,
+                                          runSpacing: 10,
+                                          alignment: WrapAlignment.center,
+                                          children: [
+                                            ElevatedButton.icon(
+                                              key: const Key('empty_vault_create_btn'),
+                                              onPressed: () {
+                                                Navigator.pushNamed(
+                                                  context,
+                                                  '/create_case',
+                                                ).then((_) {
+                                                  if (mounted) _loadCases();
+                                                });
+                                              },
+                                              icon: const Icon(Icons.add_rounded),
+                                              label: const Text('Create First Chart'),
+                                            ),
+                                            OutlinedButton.icon(
+                                              key: const Key('empty_vault_restore_btn'),
+                                              onPressed: () {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (_) =>
+                                                        const BackupAndSyncScreen(
+                                                      initialTab: 0,
+                                                    ),
+                                                  ),
+                                                ).then((_) {
+                                                  if (mounted) _loadCases();
+                                                });
+                                              },
+                                              icon: const Icon(
+                                                  Icons.restore_page_outlined),
+                                              label: const Text('Restore Backup'),
+                                            ),
+                                            OutlinedButton.icon(
+                                              key: const Key(
+                                                  'empty_vault_investigator_btn'),
+                                              onPressed: () =>
+                                                  _openInvestigatorProfileSheet(),
+                                              icon: const Icon(Icons.badge_outlined),
+                                              label: const Text(
+                                                  'Set Up Investigator Profile'),
+                                            ),
+                                            OutlinedButton.icon(
+                                              key: const Key(
+                                                  'empty_vault_mass_import_btn'),
+                                              onPressed: () =>
+                                                  Navigator.pushNamed(
+                                                          context, '/mass_import')
+                                                      .then((_) {
+                                                if (mounted) _loadCases();
+                                              }),
+                                              icon: const Icon(
+                                                  Icons.upload_file_rounded),
+                                              label:
+                                                  const Text('Import Rival Charts'),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              : Text(
+                                  'No cases match "$_searchQuery".',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: AppTheme.textMuted),
+                                ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            if (_loading)
+              const SliverFillRemaining(
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (visibleCases.isNotEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => _buildCaseCard(visibleCases[index]),
+                    childCount: visibleCases.length,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+          _buildDashboardKnowledgeTab(),
+          _buildToolsTabBody(devEnabled),
+          _buildSettingsTabBody(devEnabled),
+        ],
+      ),
+      floatingActionButton: _buildDashboardFab(),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IosFrostedNavBar(
+            key: const Key('parabola_bottom_nav_bar'),
+            currentIndex: _selectedNavTab,
+            onTap: (idx) => setState(() => _selectedNavTab = idx),
+            items: [
+              IosNavItem(
+                key: const Key('nav_tab_cases'),
+                icon: Icons.auto_awesome_mosaic_outlined,
+                activeIcon: Icons.auto_awesome_mosaic_rounded,
+                label: l10n.navCases,
+              ),
+              IosNavItem(
+                key: const Key('nav_tab_knowledge'),
+                icon: Icons.menu_book_outlined,
+                activeIcon: Icons.menu_book_rounded,
+                label: AppThemeController.instance.activeLanguageCode == 'en'
+                    ? 'Knowledge'
+                    : l10n.navKnowledgebase,
+              ),
+              IosNavItem(
+                key: const Key('nav_tab_tools'),
+                icon: Icons.explore_outlined,
+                activeIcon: Icons.explore_rounded,
+                label: AppThemeController.instance.activeLanguageCode == 'en'
+                    ? 'Tools'
+                    : l10n.navTools,
+              ),
+              IosNavItem(
+                key: const Key('nav_tab_settings'),
+                icon: Icons.tune_outlined,
+                activeIcon: Icons.tune_rounded,
+                label: l10n.navSettings,
+              ),
+            ],
+          ),
+        ],
+      ),
+        );
+      },
+    );
+  }
+
+  Widget? _buildDashboardFab() {
+    if (_selectedNavTab == 0) {
+      return FloatingActionButton(
+        key: const Key('dashboard_new_case_fab'),
+        onPressed: () async {
+          await Navigator.pushNamed(context, '/create_case');
+          _loadCases();
+        },
+        backgroundColor: AppTheme.primary,
+        elevation: 10,
+        child: const Icon(Icons.add, size: 32, color: Colors.white),
+      );
+    }
+    if (_selectedNavTab == 1 && _kbSubTab == 0) {
+      return FloatingActionButton(
+        key: const Key('kb_fab_contribute_btn'),
+        tooltip: 'Contribute Knowledge Entry',
+        onPressed: () => showKnowledgeEntryEditorSheet(context),
+        backgroundColor: AppTheme.secondary,
+        elevation: 10,
+        child: const Icon(Icons.edit_note_rounded, size: 28, color: Colors.white),
+      );
+    }
+    return null;
+  }
+
+  Widget _buildDashboardKnowledgeTab() {
+    final showLibrary =
+        ParabolaFeatureGates.knowledgeLibraryEnabled && _kbSubTab == 1;
+    return Column(
+      key: const Key('dashboard_kb_tab_view'),
+      children: [
+        if (ParabolaFeatureGates.knowledgeLibraryEnabled)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+            child: SegmentedButton<int>(
+              showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                selectedBackgroundColor:
+                    AppTheme.primary.withValues(alpha: 0.2),
+                selectedForegroundColor: AppTheme.secondary,
+              ),
+              segments: const [
+                ButtonSegment<int>(
+                  value: 0,
+                  label: Text(
+                    'Articles & Lenses',
+                    key: Key('dashboard_kb_seg_articles'),
+                  ),
+                ),
+                ButtonSegment<int>(
+                  value: 1,
+                  label: Text(
+                    'Classical Library',
+                    key: Key('dashboard_kb_seg_library'),
+                  ),
+                ),
+              ],
+              selected: {_kbSubTab},
+              onSelectionChanged: (sel) =>
+                  setState(() => _kbSubTab = sel.first),
+            ),
+          ),
+        Expanded(
+          child: showLibrary
+              ? const PublicDomainLibraryView()
+              : const KnowledgebaseBrowserView(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildToolsTabBody(bool devEnabled) {
+    final ctrl = AppThemeController.instance;
+    final lenses = ctrl.knowledgeLenses;
+    final appearance = ctrl.chartAppearance;
+    final lensSummary = lenses.showAllLenses
+        ? 'All traditions shown'
+        : '${lenses.enabledLenses.length} tradition lenses active';
+    final wallpaperTitle = kChartWallpaperPresets
+        .firstWhere(
+          (p) => p.id == appearance.wallpaperPresetId,
+          orElse: () => kChartWallpaperPresets.first,
+        )
+        .title;
+
+    return ListView(
+      key: const Key('dashboard_tools_tab_view'),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      children: [
+        IosGroupedCard(
+          header: 'EPHEMERIS & SKY TOOLS',
+          children: [
+            IosGroupedRow(
+              icon: Icons.public_rounded,
+              iconBgColor: AppTheme.secondary,
+              title: 'Here & Now Sky Chart',
+              subtitle: 'Open real-time sky ephemeris with Timeline Scrubber',
+              onTap: _openLiveSkyChart,
+            ),
+            IosGroupedRow(
+              icon: Icons.travel_explore_rounded,
+              iconBgColor: AppTheme.primary,
+              title: 'Live Planetarium',
+              subtitle: 'Sky positions, altitude/azimuth & NASA body cards',
+              onTap: _openPlanetariumNow,
+            ),
+            IosGroupedRow(
+              icon: Icons.linear_scale_rounded,
+              iconBgColor: const Color(0xFF0A84FF),
+              title: 'Timeline Scrubber',
+              subtitle: 'Scrub arbitrary time spans with transit activity spikes',
+              onTap: () => Navigator.pushNamed(context, '/timeline'),
+            ),
+            IosGroupedRow(
+              icon: Icons.manage_search_rounded,
+              iconBgColor: const Color(0xFF30D158),
+              title: 'Aspect & Pattern Search',
+              subtitle: 'Find exact synods, retrogrades & harmonic aspects',
+              onTap: () => Navigator.pushNamed(context, '/pattern_search'),
+            ),
+            IosGroupedRow(
+              icon: Icons.auto_awesome_rounded,
+              iconBgColor: const Color(0xFFBF5AF2),
+              title: 'Sidereal Observatory',
+              subtitle: 'Precession, ayanamsha models & fixed star alignment',
+              onTap: () => Navigator.pushNamed(context, '/sidereal_observatory'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_observatory_hub_row'),
+              icon: Icons.auto_awesome_mosaic_rounded,
+              iconBgColor: const Color(0xFF5E5CE6),
+              title: 'Advanced Observatory Hub (Jyotish & Tropical)',
+              subtitle:
+                  'Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab',
+              onTap: () {
+                final ctx = resolveSmartChartFallback();
+                Navigator.pushNamed(
+                  context,
+                  '/observatory',
+                  arguments: ctx.toObservatoryArgs(),
+                );
+              },
+            ),
+            IosGroupedRow(
+              key: const Key('tools_widget_studio_row'),
+              icon: Icons.widgets_rounded,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: 'OS Widgets & Custom Studio',
+              subtitle: 'Vedic & Tropical widgets, custom slots, pscript & PNG cards',
+              onTap: () => Navigator.pushNamed(context, '/widget_studio'),
+            ),
+            IosGroupedRow(
+              icon: Icons.calendar_month_outlined,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: 'Year Ephemeris (Last Resort)',
+              subtitle: 'Fallback table when exact birth time is unavailable',
+              onTap: () => Navigator.pushNamed(context, '/year_ephemeris'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_lan_sync_row'),
+              icon: Icons.devices_rounded,
+              iconBgColor: const Color(0xFF0A84FF),
+              title: 'LAN Sync & Unlimited Device Pairing',
+              subtitle: LanSyncService.instance.isServerRunning
+                  ? 'Serving • ${LanSyncService.instance.peers.length} paired'
+                  : 'Open on desktop & sync Vaults over local WebSocket',
+              onTap: () => Navigator.pushNamed(context, '/lan_sync'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'KNOWLEDGE & PERSONALIZATION',
+          children: [
+            IosGroupedRow(
+              icon: Icons.filter_alt_outlined,
+              iconBgColor: const Color(0xFF5E5CE6),
+              title: 'Tradition Lenses',
+              subtitle: lensSummary,
+              onTap: () => showTraditionLensesSheet(context),
+            ),
+            IosGroupedRow(
+              icon: Icons.edit_note_rounded,
+              iconBgColor: const Color(0xFFFF375F),
+              title: 'Contribute Knowledge Entry',
+              subtitle: 'Add custom articles & tradition-tagged notes to Vault',
+              onTap: () => showKnowledgeEntryEditorSheet(context),
+            ),
+            IosGroupedRow(
+              icon: Icons.wallpaper_rounded,
+              iconBgColor: const Color(0xFF64D2FF),
+              title: 'Chart Wallpaper & Frosted Glass',
+              subtitle: appearance.wheelFrostedGlass
+                  ? '$wallpaperTitle • Frosted Wheel ON'
+                  : wallpaperTitle,
+              onTap: () => showChartWallpaperSheet(context),
+            ),
+            if (devEnabled)
+              IosGroupedRow(
+                icon: Icons.input_rounded,
+                iconBgColor: const Color(0xFF8E8E93),
+                title: 'Aphelion System Intent Bus',
+                subtitle: 'Execute CLI / daemon intent commands directly',
+                onTap: _openSystemIntentSheet,
+              ),
+            if (devEnabled)
+              IosGroupedRow(
+                key: const Key('tools_scripting_studio_row'),
+                icon: Icons.code_rounded,
+                iconBgColor: const Color(0xFF5E5CE6),
+                title: 'PARABOLA Scripting Studio',
+                subtitle: 'Run multi-century queries & save `.pcalc.json` into Cases',
+                onTap: () => showSystemDiagnosticsSheet(context, initialTab: 1),
+              ),
+            if (devEnabled)
+              IosGroupedRow(
+                key: const Key('tools_script_guide_row'),
+                icon: Icons.menu_book_rounded,
+                iconBgColor: const Color(0xFF30D158),
+                title: 'PARABOLA Scripting Guide',
+                subtitle: 'Syntax reference, predicates & example recipes',
+                onTap: () => Navigator.pushNamed(context, '/script_guide'),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildInvestigatorProfileCard(AppThemeController ctrl) {
+    final prof = ctrl.investigatorProfile;
+    final defs = ctrl.defaultChartSettings;
+    final cleanName = prof.displayName.trim().isNotEmpty
+        ? prof.displayName.trim()
+        : 'Investigator Profile';
+    final initials = cleanName
+        .split(RegExp(r'\s+'))
+        .where((s) => s.isNotEmpty)
+        .take(2)
+        .map((s) => s[0].toUpperCase())
+        .join();
+    final traditionLabel = prof.focusTradition.isEmpty
+        ? 'ECLECTIC'
+        : prof.focusTradition.toUpperCase();
+
+    return Container(
+      key: const Key('dashboard_investigator_card'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppTheme.primary.withValues(alpha: 0.35),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundColor: AppTheme.primary.withValues(alpha: 0.18),
+                child: Text(
+                  initials.isEmpty ? 'I' : initials,
+                  style: TextStyle(
+                    color: AppTheme.primary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            cleanName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppTheme.text,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.5,
+                            ),
+                          ),
+                        ),
+                        if (prof.pronouns.trim().isNotEmpty) ...[
+                          const SizedBox(width: 6),
+                          Text(
+                            '(${prof.pronouns.trim()})',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppTheme.textMuted,
+                              fontSize: 11.5,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      defs.summaryLabel(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppTheme.secondary.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: AppTheme.secondary.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: Text(
+                  traditionLabel,
+                  style: TextStyle(
+                    color: AppTheme.secondary,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              if (prof.caseId != null)
+                FilledButton.tonalIcon(
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      '/case_workspace',
+                      arguments: {'caseId': prof.caseId},
+                    ).then((_) {
+                      if (mounted) _loadCases();
+                    });
+                  },
+                  icon: const Icon(Icons.auto_graph_rounded, size: 15),
+                  label: const Text('My Case', style: TextStyle(fontSize: 12)),
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 6),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    Navigator.pushNamed(context, '/chart_defaults'),
+                icon: const Icon(Icons.tune_rounded, size: 15),
+                label: const Text('Chart Defaults',
+                    style: TextStyle(fontSize: 12)),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                ),
+              ),
+              OutlinedButton.icon(
+                key: const Key('dashboard_investigator_edit_btn'),
+                onPressed: () => _openInvestigatorProfileSheet(),
+                icon: const Icon(Icons.edit_outlined, size: 15),
+                label: const Text('Edit Profile',
+                    style: TextStyle(fontSize: 12)),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSettingsTabBody(bool devEnabled) {
+    final ctrl = AppThemeController.instance;
+    final prof = ctrl.investigatorProfile;
+    final appearance = ctrl.chartAppearance;
+    final lenses = ctrl.knowledgeLenses;
+    final wallpaperTitle = appearance.wallpaperKind == 'custom_file'
+        ? 'Custom Photo'
+        : kChartWallpaperPresets
+            .firstWhere(
+              (p) => p.id == appearance.wallpaperPresetId,
+              orElse: () => kChartWallpaperPresets.first,
+            )
+            .title;
+
+    return ListView(
+      key: const Key('dashboard_settings_tab_view'),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      children: [
+        IosGroupedCard(
+          header: 'APPEARANCE & CHART GLASS',
+          children: [
+            IosGroupedRow(
+              icon: Icons.palette_outlined,
+              iconBgColor: AppTheme.primary,
+              title: 'Themes, Accessibility & Screen Reader',
+              subtitle: 'Palettes, custom colors, high contrast & spoken wheel',
+              onTap: () => Navigator.pushNamed(context, '/appearance'),
+            ),
+            IosGroupedRow(
+              icon: Icons.wallpaper_rounded,
+              iconBgColor: const Color(0xFF0A84FF),
+              title: 'Chart Wallpaper & Frosted Glass',
+              subtitle: appearance.wheelFrostedGlass
+                  ? '$wallpaperTitle • Blur ${appearance.wheelBlurSigma.round()}'
+                  : wallpaperTitle,
+              onTap: () => showChartWallpaperSheet(context),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'KNOWLEDGE & VAULT BACKUP',
+          children: [
+            IosGroupedRow(
+              icon: Icons.filter_alt_outlined,
+              iconBgColor: const Color(0xFF5E5CE6),
+              title: 'Tradition Lenses',
+              subtitle: lenses.showAllLenses
+                  ? 'All lenses enabled'
+                  : lenses.enabledLenses.join(', '),
+              onTap: () => showTraditionLensesSheet(context),
+            ),
+            IosGroupedRow(
+              icon: Icons.menu_book_outlined,
+              iconBgColor: const Color(0xFF30D158),
+              title: 'Open Knowledgebase Screen',
+              subtitle: 'Browse NASA reference, traditions & custom articles',
+              onTap: () => Navigator.pushNamed(context, '/knowledgebase'),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_notifications_row'),
+              icon: Icons.notifications_active_outlined,
+              iconBgColor: const Color(0xFFFF453A),
+              title: 'Notification Bus & Client Alerts',
+              subtitle:
+                  'Advance transits, lunations, ZR shifts & opt-in client check-ins',
+              onTap: () => Navigator.pushNamed(context, '/notifications'),
+            ),
+            IosGroupedRow(
+              icon: Icons.cloud_done_outlined,
+              iconBgColor: const Color(0xFF64D2FF),
+              title: 'Vault Backup, Encryption & Sync',
+              subtitle:
+                  'Full-vault or selective encryption, encrypted backups & Recovery Bin',
+              onTap: () => Navigator.pushNamed(context, '/backup')
+                  .then((_) { if (mounted) _loadCases(); }),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_recovery_bin_row'),
+              icon: Icons.restore_from_trash_outlined,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: 'Recovery Bin',
+              subtitle:
+                  'Restore deleted cases, notes, media & overwritten chart revisions',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const BackupAndSyncScreen(initialTab: 3),
+                ),
+              ).then((_) { if (mounted) _loadCases(); }),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'DEVELOPER & DIAGNOSTICS',
+          children: [
+            IosGroupedRow(
+              icon: Icons.developer_mode_rounded,
+              iconBgColor: const Color(0xFF8E8E93),
+              title: 'Developer Options',
+              subtitle: 'Show daemon & ephemeris diagnostic controls',
+              trailing: Switch.adaptive(
+                key: const Key('settings_tab_dev_options_switch'),
+                value: devEnabled,
+                onChanged: (v) => ctrl.setDeveloperOptionsEnabled(v),
+              ),
+              onTap: () => ctrl.setDeveloperOptionsEnabled(!devEnabled),
+            ),
+            if (devEnabled)
+              IosGroupedRow(
+                icon: Icons.terminal_rounded,
+                iconBgColor: const Color(0xFFFF9F0A),
+                title: 'Aphelion Intent Bus Console',
+                subtitle: 'Run raw daemon intent commands',
+                onTap: _openSystemIntentSheet,
+              ),
+            if (devEnabled)
+              IosGroupedRow(
+                key: const Key('settings_scripting_studio_row'),
+                icon: Icons.code_rounded,
+                iconBgColor: const Color(0xFF5E5CE6),
+                title: 'PARABOLA Scripting Studio & Guide',
+                subtitle: 'Complex cross-time queries & `.pcalc.json` Case scripts',
+                onTap: () => showSystemDiagnosticsSheet(context, initialTab: 1),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'INVESTIGATOR & CHART DEFAULTS',
+          children: [
+            IosGroupedRow(
+              key: const Key('settings_investigator_profile_row'),
+              icon: Icons.badge_outlined,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: 'Investigator Profile',
+              subtitle: prof.hasProfile
+                  ? '${prof.displayName.isNotEmpty ? prof.displayName : 'Profile'} • ${prof.focusTradition}'
+                  : 'Set up your personal profile & natal case',
+              onTap: () => _openInvestigatorProfileSheet(),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_chart_defaults_row'),
+              icon: Icons.tune_rounded,
+              iconBgColor: const Color(0xFFBF5AF2),
+              title: 'Default Chart Settings',
+              subtitle: ctrl.defaultChartSettings.summaryLabel(),
+              onTap: () => Navigator.pushNamed(context, '/chart_defaults'),
+            ),
+            Builder(
+              builder: (_) {
+                final userLoc = UserLocationService.instance.currentLocation;
+                return IosGroupedRow(
+                  key: const Key('settings_user_location_row'),
+                  icon: Icons.my_location_rounded,
+                  iconBgColor: const Color(0xFF0A84FF),
+                  title: 'Here & Now Location',
+                  subtitle: '${userLoc.locationName} (${userLoc.source})',
+                  onTap: () => UserLocationService.instance.ensureDetected(
+                    forceRefresh: true,
+                    promptPermission: true,
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'WORKSPACE, TABS & WINDOWS',
+          children: [
+            IosGroupedRow(
+              icon: Icons.tab_rounded,
+              iconBgColor: AppTheme.primary,
+              title: 'Multi-Tab Browser Mode',
+              subtitle: 'Open charts, cases, and tools in parallel tabs & Split View',
+              trailing: Switch.adaptive(
+                key: const Key('settings_multi_tab_switch'),
+                value: ctrl.multiTabEnabled,
+                onChanged: (v) => ctrl.setMultiTabEnabled(v),
+              ),
+              onTap: () => ctrl.setMultiTabEnabled(!ctrl.multiTabEnabled),
+            ),
+            IosGroupedRow(
+              icon: Icons.open_in_new_rounded,
+              iconBgColor: const Color(0xFF30D158),
+              title: 'Multiple Desktop Windows',
+              subtitle: 'Pop charts & cases into independent OS windows on desktop',
+              trailing: Switch.adaptive(
+                key: const Key('settings_multi_window_switch'),
+                value: ctrl.multiWindowEnabled,
+                onChanged: (v) => ctrl.setMultiWindowEnabled(v),
+              ),
+              onTap: () => ctrl.setMultiWindowEnabled(!ctrl.multiWindowEnabled),
+            ),
+            IosGroupedRow(
+              icon: Icons.restore_rounded,
+              iconBgColor: const Color(0xFF64D2FF),
+              title: 'Reopen Tabs on Startup',
+              subtitle: 'Restore saved workspace tabs between sessions',
+              trailing: Switch.adaptive(
+                key: const Key('settings_reopen_tabs_switch'),
+                value: ctrl.workspacePreferences.reopenTabsOnStartup,
+                onChanged: (v) => ctrl.updateWorkspacePreferences(
+                  ctrl.workspacePreferences.copyWith(reopenTabsOnStartup: v),
+                ),
+              ),
+              onTap: () => ctrl.updateWorkspacePreferences(
+                ctrl.workspacePreferences.copyWith(
+                  reopenTabsOnStartup:
+                      !ctrl.workspacePreferences.reopenTabsOnStartup,
+                ),
+              ),
+            ),
+            if (ctrl.multiTabEnabled)
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Row(
+                  children: [
+                    Icon(Icons.view_stream_rounded,
+                        size: 18, color: AppTheme.textMuted),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Tab Bar Position',
+                        style: TextStyle(
+                          color: AppTheme.text,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                    ChoiceChip(
+                      key: const Key('settings_tab_bar_top_chip'),
+                      label: const Text('Top'),
+                      selected:
+                          ctrl.workspacePreferences.tabBarPosition != 'bottom',
+                      onSelected: (_) => ctrl.updateWorkspacePreferences(
+                        ctrl.workspacePreferences
+                            .copyWith(tabBarPosition: 'top'),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    ChoiceChip(
+                      key: const Key('settings_tab_bar_bottom_chip'),
+                      label: const Text('Bottom'),
+                      selected:
+                          ctrl.workspacePreferences.tabBarPosition == 'bottom',
+                      onSelected: (_) => ctrl.updateWorkspacePreferences(
+                        ctrl.workspacePreferences
+                            .copyWith(tabBarPosition: 'bottom'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (ParabolaPlatformService.instance.supportsMultiWindow &&
+                ctrl.multiWindowEnabled)
+              IosGroupedRow(
+                key: const Key('settings_open_new_window_btn'),
+                icon: Icons.add_to_queue_rounded,
+                iconBgColor: const Color(0xFFFF9F0A),
+                title: 'Open New Desktop Window',
+                subtitle: 'Launch an independent PARABOLA workspace window',
+                onTap: () =>
+                    ParabolaPlatformService.instance.openNewDesktopWindow(
+                  route: '/new_tab',
+                  title: 'New Window',
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: 'ABOUT & OPEN SOURCE',
+          children: [
+            IosGroupedRow(
+              key: const Key('settings_support_row'),
+              icon: Icons.volunteer_activism_rounded,
+              iconBgColor: const Color(0xFFFF375F),
+              title: 'Support PARABOLA',
+              subtitle: 'Voluntary sponsorships & community links',
+              onTap: () => showSupportParabolaSheet(context),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_licenses_row'),
+              icon: Icons.gavel_rounded,
+              iconBgColor: const Color(0xFF5E5CE6),
+              title: 'Open-Source Licenses & Attributions',
+              subtitle: 'Apache-2.0 • Laminar One (JPL DE441 & NASA AST300) • NASA • Texts',
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: 'PARABOLA',
+                applicationVersion: '1.0.0',
+                applicationLegalese:
+                    'Apache-2.0 • Laminar One (Clean-Room Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • NASA Public Domain Imagery • Pre-1929 Public Domain Classical Texts',
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCurrentSkyBanner() {
+    final analysis = _skyData?['analysis'] as Map<String, dynamic>?;
+    final lunCtx = _skyData?['lunationContext'] as Map<String, dynamic>?;
+    final rawPlanets = (analysis?['planets'] as List?) ?? const [];
+    final isVoc = lunCtx?['isMoonVoidOfCourse'] as bool? ?? false;
+    final phaseName = lunCtx?['moonPhaseName'] as String? ?? '';
+    final jdNow = (_skyData?['jdUt'] as num?)?.toDouble();
+    final currentLoc = UserLocationService.instance.currentLocation;
+
+    final enrichedPlanets = rawPlanets
+        .whereType<Map>()
+        .map((raw) {
+          final p = raw.cast<String, dynamic>();
+          final name = (p['name'] as String?) ?? '?';
+          return <String, dynamic>{
+            ...p,
+            'glyph': (p['glyph'] as String?) ?? bodyGlyph(name),
+          };
+        })
+        .toList();
+    final cusps = ((analysis?['cusps'] as List?) ?? const [])
+        .whereType<num>()
+        .map((e) => e.toDouble())
+        .toList();
+    final aspects = ((analysis?['aspects'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    final asc = (analysis?['asc'] as num?)?.toDouble() ?? 0.0;
+    final mc = (analysis?['mc'] as num?)?.toDouble() ?? 270.0;
+    final chartDefs = AppThemeController.instance.defaultChartSettings;
+
+    final topBodies = enrichedPlanets
+        .where((p) =>
+            const {'Sun', 'Moon', 'Mercury', 'Venus', 'Mars'}.contains(p['name']))
+        .toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // ── Primary Hero: Current Sky Chart ───────────────────────────────
+        Container(
+          key: const Key('dashboard_current_chart_hero'),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                AppTheme.surfaceHighlight,
+                AppTheme.primary.withValues(alpha: 0.16),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: AppTheme.primary.withValues(alpha: 0.42),
+              width: 1.2,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.track_changes, color: AppTheme.secondary, size: 17),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Text(
+                          l10nOf(context).dashLiveSkyBannerTitle.toUpperCase(),
+                          style: TextStyle(
+                            color: AppTheme.secondary,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.4,
+                          ),
+                        ),
+                        if (phaseName.isNotEmpty) ...[
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppTheme.surface,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: AppTheme.border),
+                              ),
+                              child: Text(
+                                isVoc ? '$phaseName • VoC' : phaseName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: isVoc ? AppTheme.error : AppTheme.textMuted,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(Icons.refresh, size: 16, color: AppTheme.textMuted),
+                    tooltip: 'Refresh Current Sky',
+                    onPressed: _loadCurrentSky,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final wide = constraints.maxWidth >= 560;
+                  final wheelDim = wide ? 142.0 : 108.0;
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Semantics(
+                        button: true,
+                        label: 'Open Live Sky Chart Wheel',
+                        child: InkWell(
+                          key: const Key('dashboard_live_sky_wheel_preview'),
+                          onTap: _openLiveSkyChart,
+                          borderRadius: BorderRadius.circular(wheelDim / 2),
+                          child: Container(
+                            width: wheelDim,
+                            height: wheelDim,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppTheme.surface.withValues(alpha: 0.72),
+                              border: Border.all(
+                                color: AppTheme.primary.withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: enrichedPlanets.isNotEmpty
+                                ? ClipOval(
+                                    child: CustomPaint(
+                                      size: Size(wheelDim, wheelDim),
+                                      painter: ChartWheelPainter(
+                                        enrichedPlanets,
+                                        cusps,
+                                        aspects: aspects,
+                                        ascOverride: cusps.length > 1 ? asc : 0.0,
+                                        mcOverride: cusps.length > 1 ? mc : 270.0,
+                                        drawInnerPlanetGlyphs: true,
+                                        showAspects: true,
+                                        showLots: false,
+                                        showDegreeIndicators: false,
+                                        wheelOrientation:
+                                            chartDefs.wheelOrientation,
+                                        wheelRotationOffsetDeg:
+                                            chartDefs.wheelRotationOffsetDeg,
+                                        clockwise:
+                                            chartDefs.wheelDirection == 'clockwise',
+                                        zodiacRingStyle: chartDefs.zodiacRingStyle,
+                                      ),
+                                    ),
+                                  )
+                                : Center(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.donut_large_rounded,
+                                          size: wide ? 36 : 28,
+                                          color: AppTheme.secondary,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          'NOW',
+                                          style: TextStyle(
+                                            color: AppTheme.textMuted,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: 1.0,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              jdNow != null
+                                  ? '${currentLoc.locationName} • ${formatJdUtc(jdNow, includeSeconds: false)}'
+                                  : '${currentLoc.locationName} • Live Transit Moment',
+                              key: const Key('dashboard_current_sky_location'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.text,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            if (_skyLoading)
+                              const LinearProgressIndicator(minHeight: 2)
+                            else if (_skyError != null)
+                              Text(
+                                _skyError!,
+                                style: TextStyle(
+                                  color: AppTheme.textMuted,
+                                  fontSize: 11.5,
+                                ),
+                              )
+                            else if (topBodies.isNotEmpty)
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 5,
+                                children: topBodies.map((p) {
+                                  final name = p['name'] as String;
+                                  final deg = (p['deg'] as num).toInt();
+                                  final min = (p['min'] as num).toInt();
+                                  final signIdx =
+                                      (p['signIndex'] as num).toInt().clamp(0, 11);
+                                  final rx =
+                                      p['isRetrograde'] == true ? ' ℞' : '';
+                                  final spoken =
+                                      formatSpokenPlanet(p, includeClock: false);
+                                  return Semantics(
+                                    label: spoken,
+                                    excludeSemantics: true,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 7, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: AppTheme.surface
+                                            .withValues(alpha: 0.78),
+                                        borderRadius: BorderRadius.circular(8),
+                                        border:
+                                            Border.all(color: AppTheme.border),
+                                      ),
+                                      child: Text(
+                                        '${bodyGlyph(name)} $deg°${min.toString().padLeft(2, '0')}\' ${kSignShortNames[signIdx]}$rx',
+                                        style: TextStyle(
+                                          color: AppTheme.text,
+                                          fontSize: 11,
+                                          fontFamily: 'AstroSymbols',
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
+                              )
+                            else
+                              Text(
+                                'Inspect transits, angles & exact positions now.',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: AppTheme.textMuted,
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            const SizedBox(height: 10),
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton.icon(
+                                key: const Key('dashboard_live_sky_btn'),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: AppTheme.primary,
+                                  foregroundColor: AppTheme.onPrimary,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 10,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                onPressed: _openLiveSkyChart,
+                                icon: const Icon(Icons.track_changes, size: 16),
+                                label: Text(
+                                  AppThemeController.instance.activeLanguageCode == 'en'
+                                      ? 'LIVE SKY CHART'
+                                      : l10nOf(context).dashOpenLiveSkyButton.toUpperCase(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.7,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        // ── Subordinate Companion (~60% weight): Live Planetarium ─────────
+        Container(
+          key: const Key('dashboard_planetarium_card'),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: AppTheme.surface.withValues(alpha: 0.62),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppTheme.border.withValues(alpha: 0.8),
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.auto_awesome_rounded,
+                color: AppTheme.secondary.withValues(alpha: 0.85),
+                size: 15,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Sky dome, altitude & horizon view',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                key: const Key('dashboard_planetarium_btn'),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  foregroundColor: AppTheme.secondary,
+                  backgroundColor: Colors.transparent,
+                  side: BorderSide(
+                    color: AppTheme.secondary.withValues(alpha: 0.38),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                ),
+                onPressed: _openPlanetariumNow,
+                child: const Text(
+                  'PLANETARIUM',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExploreToolsSection() {
+    final items = <({
+      Key key,
+      String title,
+      String subtitle,
+      IconData icon,
+      Color color,
+      VoidCallback onTap,
+    })>[
+      (
+        key: const Key('dashboard_knowledgebase_btn'),
+        title: 'Knowledgebase',
+        subtitle: ParabolaFeatureGates.knowledgeLibraryEnabled
+            ? 'NASA science & books'
+            : 'NASA science & concepts',
+        icon: Icons.menu_book_rounded,
+        color: AppTheme.gold,
+        onTap: () => Navigator.pushNamed(context, '/knowledgebase'),
+      ),
+      (
+        key: const Key('dashboard_timeline_pill_btn'),
+        title: 'Time Scrubber',
+        subtitle: 'Deep-time dial',
+        icon: Icons.linear_scale_rounded,
+        color: AppTheme.primary,
+        onTap: () => Navigator.pushNamed(context, '/timeline'),
+      ),
+      (
+        key: const Key('dashboard_aspect_search_btn'),
+        title: 'Aspect Search',
+        subtitle: 'All-time patterns',
+        icon: Icons.saved_search_rounded,
+        color: AppTheme.secondary,
+        onTap: () => Navigator.pushNamed(context, '/pattern_search'),
+      ),
+      (
+        key: const Key('dashboard_backup_pill_btn'),
+        title: 'Backup & Sync',
+        subtitle: 'Cloud & vault',
+        icon: Icons.cloud_done_rounded,
+        color: AppTheme.success,
+        onTap: () => Navigator.pushNamed(context, '/backup').then((_) {
+          if (mounted) _loadCases();
+        }),
+      ),
+      (
+        key: const Key('dashboard_appearance_pill_btn'),
+        title: 'Appearance',
+        subtitle: 'Themes & accessibility',
+        icon: Icons.tune_rounded,
+        color: AppTheme.warning,
+        onTap: () => Navigator.pushNamed(context, '/appearance'),
+      ),
+      (
+        key: const Key('dashboard_mass_import_btn'),
+        title: 'Mass Import',
+        subtitle: 'Rival files & AI',
+        icon: Icons.auto_awesome_rounded,
+        color: AppTheme.primary,
+        onTap: () => Navigator.pushNamed(context, '/mass_import').then((_) {
+          if (mounted) _loadCases();
+        }),
+      ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          child: Text(
+            'EXPLORE & TOOLS',
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.1,
+            ),
+          ),
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cols = constraints.maxWidth >= 900
+                ? 6
+                : (constraints.maxWidth >= 560 ? 3 : 2);
+            final rowCount = (items.length + cols - 1) ~/ cols;
+            return Column(
+              children: List.generate(rowCount, (r) {
+                return Padding(
+                  padding: EdgeInsets.only(bottom: r + 1 < rowCount ? 8 : 0),
+                  child: Row(
+                    children: List.generate(cols, (c) {
+                      final idx = r * cols + c;
+                      return Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(right: c + 1 < cols ? 8 : 0),
+                          child: idx < items.length
+                              ? _buildIosExploreTile(items[idx])
+                              : const SizedBox.shrink(),
+                        ),
+                      );
+                    }),
+                  ),
+                );
+              }),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildIosExploreTile(
+    ({
+      Key key,
+      String title,
+      String subtitle,
+      IconData icon,
+      Color color,
+      VoidCallback onTap,
+    }) item,
+  ) {
+    return Material(
+      color: AppTheme.surface,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        key: item.key,
+        borderRadius: BorderRadius.circular(14),
+        onTap: item.onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppTheme.border),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: item.color.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(item.icon, size: 16, color: item.color),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      item.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      item.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 16,
+                color: AppTheme.textMuted,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSearchAndFilters() {
+    return Column(
+      children: [
+        TextField(
+          onChanged: (v) => setState(() => _searchQuery = v),
+          style: TextStyle(color: AppTheme.text, fontSize: 14),
+          decoration: InputDecoration(
+            hintText: 'Search cases by name, city, or date...',
+            hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 13),
+            prefixIcon: Icon(Icons.search, color: AppTheme.textMuted, size: 18),
+            filled: true,
+            fillColor: AppTheme.surface,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppTheme.border),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppTheme.primary),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _filterChip('all', 'All (${_cases.length})'),
+                const SizedBox(width: 8),
+                _filterChip(
+                  'natal',
+                  'Natal (${_cases.where((c) => c['type'] == 'natal').length})',
+                ),
+                const SizedBox(width: 8),
+                _filterChip(
+                  'event',
+                  'Event (${_cases.where((c) => c['type'] == 'event').length})',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _filterChip(String value, String label) {
+    final selected = _typeFilter == value;
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: TextStyle(
+          color: selected ? Colors.white : AppTheme.textMuted,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      selected: selected,
+      selectedColor: AppTheme.primary,
+      backgroundColor: AppTheme.surface,
+      side: BorderSide(color: selected ? AppTheme.primary : AppTheme.border),
+      onSelected: (_) => setState(() => _typeFilter = value),
+    );
+  }
+
+  Widget _buildCaseCard(Map<String, dynamic> c) {
+    final type = (c['category'] as String? ?? c['type'] as String? ?? 'natal')
+        .toUpperCase();
+    final isEvent = type == 'EVENT' || type == 'MUNDANE';
+    final chartCount = (c['chartCount'] as num?)?.toInt() ?? 1;
+    final noteCount = (c['noteCount'] as num?)?.toInt() ?? 0;
+    final zrCount = (c['zrCount'] as num?)?.toInt() ?? 0;
+    final mediaCount = (c['mediaCount'] as num?)?.toInt() ?? 0;
+    final hasPrimary = c['primaryChart'] != null || c['chartData'] != null;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: Material(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(16.0),
+        child: InkWell(
+          onTap: () => _openCaseWorkspace(c),
+          borderRadius: BorderRadius.circular(16.0),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.0),
+              border: Border.all(color: AppTheme.border),
+            ),
+            child: Stack(
+              clipBehavior: Clip.hardEdge,
+              children: [
+                Positioned(
+                  top: -50,
+                  right: -50,
+                  child: Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: (isEvent ? AppTheme.secondary : AppTheme.primary)
+                          .withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 80, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: (isEvent
+                                      ? AppTheme.secondary
+                                      : AppTheme.primary)
+                                  .withOpacity(0.18),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Text(
+                              type,
+                              style: TextStyle(
+                                color: isEvent
+                                    ? AppTheme.secondary
+                                    : AppTheme.primary,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1,
+                              ),
+                            ),
+                          ),
+                          if (c['subjectDesignation'] == 'client') ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppTheme.gold.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Text(
+                                'CLIENT',
+                                style: TextStyle(
+                                  color: AppTheme.gold,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.8,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (c['isLocked'] == true || c['isEncrypted'] == true) ...[
+                            const SizedBox(width: 6),
+                            Icon(
+                              c['isLocked'] == true
+                                  ? Icons.lock_rounded
+                                  : Icons.lock_open_rounded,
+                              size: 14,
+                              color: c['isLocked'] == true
+                                  ? AppTheme.warning
+                                  : AppTheme.success,
+                            ),
+                          ],
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              c['label'] as String,
+                              style: TextStyle(
+                                color: AppTheme.text,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        c['isLocked'] == true
+                            ? 'Encrypted & Locked Case • Tap to unlock inside workspace'
+                            : '${c['date']} • ${c['location']}',
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          _countPill('$chartCount chart${chartCount == 1 ? "" : "s"}',
+                              AppTheme.secondary),
+                          if (noteCount > 0)
+                            _countPill('$noteCount note${noteCount == 1 ? "" : "s"}',
+                                AppTheme.primary),
+                          if (zrCount > 0)
+                            _countPill('$zrCount ZR', AppTheme.gold),
+                          if (mediaCount > 0)
+                            _countPill('$mediaCount media', AppTheme.success),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  top: 6,
+                  right: 6,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (hasPrimary)
+                        IconButton(
+                          tooltip: 'Open Primary Chart Wheel',
+                          icon: Icon(Icons.donut_large_rounded,
+                              color: AppTheme.secondary, size: 19),
+                          onPressed: () => _openPrimaryChartDirect(c),
+                        ),
+                      PopupMenuButton<String>(
+                        icon: Icon(Icons.more_vert,
+                            color: AppTheme.textMuted),
+                        color: AppTheme.surface,
+                        onSelected: (value) {
+                          if (value == 'workspace') {
+                            _openCaseWorkspace(c);
+                          } else if (value == 'open_tab') {
+                            WorkspaceTabManager.instance.openTab(
+                              route: '/case_workspace',
+                              kind: 'case',
+                              title: (c['label'] as String?) ?? 'Case',
+                              args: {'caseId': c['id']},
+                            );
+                          } else if (value == 'new_window') {
+                            ParabolaPlatformService.instance
+                                .openNewDesktopWindow(
+                              route: '/case_workspace',
+                              title: (c['label'] as String?) ?? 'Case',
+                              caseId: c['id'] as String?,
+                              args: {'caseId': c['id']},
+                            );
+                          } else if (value == 'add_chart') {
+                            _addChartToExistingCase(c);
+                          } else if (value == 'share_qr') {
+                            final pc = c['primaryChart'] as Map<String, dynamic>?;
+                            final cd = c['chartData'] as Map<String, dynamic>?;
+                            showQrShareSheet(
+                              context,
+                              caseId: c['id'] as String?,
+                              fallbackTitle: c['label'] as String? ?? 'Case',
+                              stickerContext: (pc != null || cd != null)
+                                  ? {
+                                      if (cd != null) ...cd,
+                                      if (pc != null) ...pc,
+                                      'title': pc?['label'] ?? c['label'] ?? 'Case',
+                                      'hasLocation': pc?['locationKnown'] ??
+                                          c['hasLocation'] ??
+                                          true,
+                                    }
+                                  : null,
+                            );
+                          } else if (value == 'edit') {
+                            _editCase(c);
+                          } else if (value == 'delete') {
+                            _confirmDeleteCase(c);
+                          }
+                        },
+                        itemBuilder: (context) => [
+                          PopupMenuItem(
+                              value: 'workspace',
+                              child: Text('Open Case Workspace')),
+                          if (AppThemeController.instance.multiTabEnabled)
+                            PopupMenuItem(
+                              key: Key('case_card_open_tab_${c['id']}'),
+                              value: 'open_tab',
+                              child: Text('Open in Browser Tab'),
+                            ),
+                          if (ParabolaPlatformService
+                                  .instance.supportsMultiWindow &&
+                              AppThemeController.instance.multiWindowEnabled)
+                            PopupMenuItem(
+                              key: Key('case_card_new_window_${c['id']}'),
+                              value: 'new_window',
+                              child: Text('Open in New Window'),
+                            ),
+                          PopupMenuItem(
+                              value: 'add_chart',
+                              child: Text('Add Chart to Case')),
+                          PopupMenuItem(
+                              value: 'share_qr',
+                              child: Text('Share via QR Code')),
+                          PopupMenuItem(
+                              value: 'edit', child: Text('Edit Legacy Entry')),
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Text('Delete',
+                                style: TextStyle(color: AppTheme.error)),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _countPill(String text, Color color) =>
+      AstroStatusPill(label: text, color: color);
+}
+
+// ─── Developer Diagnostics, Intent Console & Scripting Studio Screen ─────────
+
+/// Opens the developer-only Aphelion Developer Console (`Intent Bus & Debug`
+/// + `PARABOLA Scripting Studio`), gated behind Developer Options.
+Future<void> showSystemDiagnosticsSheet(
+  BuildContext context, {
+  int initialTab = 0,
+  String? initialScript,
+  String? caseId,
+}) {
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => AphelionConsoleScreen(
+        initialTab: initialTab,
+        initialScript: initialScript,
+        targetCaseId: caseId,
+      ),
+    ),
+  );
+}

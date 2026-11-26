@@ -1,0 +1,246 @@
+{
+  "@@locale": "hi",
+  "appTitle": "PARABOLA",
+  "appBrandHeader": "PARABOLA प्रकरण",
+  "navDashboard": "डैशबोर्ड",
+  "navCases": "प्रकरण",
+  "navCurrentSky": "तात्कालिक आकाश",
+  "navKnowledgebase": "ज्ञानकोश",
+  "navObservatory": "वेधशाला",
+  "navTools": "अन्वेषण एवं उपकरण",
+  "navSettings": "सेटिंग्स",
+  "actionSave": "सहेजें",
+  "actionCancel": "रद्द करें",
+  "actionClose": "बंद करें",
+  "actionDone": "पूर्ण",
+  "actionEdit": "संपादित करें",
+  "actionDelete": "हटाएँ",
+  "actionRetry": "पुनः प्रयास करें",
+  "actionShowAll": "सभी दिखाएँ",
+  "actionClear": "साफ़ करें",
+  "actionBack": "वापस",
+  "actionConfirm": "पुष्टि करें",
+  "actionOpen": "खोलें",
+  "actionPinToDashboard": "डैशबोर्ड पर पिन करें",
+  "actionPinnedToDashboard": "डैशबोर्ड पर पिन किया गया",
+  "actionUnpinFromDashboard": "डैशबोर्ड से पिन हटाएँ",
+  "actionOpenInObservatory": "वेधशाला में खोलें",
+  "dashSearchTooltip": "सभी उपकरण और ज्ञानकोश खोजें",
+  "dashNotificationsTooltip": "सूचनाएँ एवं जातक अनुवर्ती संदेश",
+  "dashLockVaultTooltip": "एन्क्रिप्टेड तिजोरी लॉक करें",
+  "dashPinnedSectionTitle": "पिन किए गए वेधशाला उपकरण",
+  "dashPinnedEmptyHint": "यहाँ पिन करने के लिए किसी भी ज्योतिष, हेलेनिस्टिक या शोध उपकरण को खोजें।",
+  "dashEmptyCasesTitle": "तिजोरी में अभी कोई प्रकरण नहीं है",
+  "dashEmptyCasesSubtitle": "आरंभ करने के लिए एक जन्मपत्री, घटना, संबंध या शोध प्रकरण बनाएँ।",
+  "dashNewCaseButton": "नया प्रकरण",
+  "dashMassImportButton": "सामूहिक कुंडली आयात",
+  "dashLiveSkyBannerTitle": "तात्कालिक आकाश",
+  "dashOpenLiveSkyButton": "प्रत्यक्ष कुंडली खोलें",
+  "dashRecentCasesTitle": "हाल के प्रकरण",
+  "dashToolsObservatoryTitle": "PARABOLA वेधशाला",
+  "dashToolsObservatorySubtitle": "ज्योतिष, जैमिनी, हेलेनिस्टिक, मध्यकालीन एवं काल-गणना के समस्त इंजन",
+  "dashToolsChartDefaults": "डिफ़ॉल्ट कुंडली सेटिंग्स",
+  "dashToolsAppearance": "स्वरूप एवं सुगम्यता",
+  "dashToolsWidgets": "होम एवं डेस्कटॉप विजेट्स",
+  "dashToolsBackup": "बैकअप एवं LAN सिंक",
+  "dashToolsProfile": "शोधकर्ता प्रोफ़ाइल",
+  "profileWelcomeTitle": "PARABOLA में आपका स्वागत है",
+  "profileSheetTitle": "शोधकर्ता प्रोफ़ाइल",
+  "profileWelcomeSubtitle": "अपनी शोधकर्ता प्रोफ़ाइल, व्यक्तिगत जन्मपत्री प्रकरण और डिफ़ॉल्ट कुंडली अंशांकन सेट करें।",
+  "profileManageSubtitle": "अपना संबद्ध जन्मपत्री प्रकरण, प्रमुख परंपरा, भाषाएँ और डिफ़ॉल्ट कुंडली व्यवस्था प्रबंधित करें।",
+  "profileNameLabel": "आपका नाम / शोधकर्ता परिचय *",
+  "profileHandleLabel": "हैंडल (वैकल्पिक)",
+  "profilePronounsLabel": "सर्वनाम",
+  "profileTraditionSection": "प्रमुख साधना / अध्ययन परंपरा",
+  "profileBioLabel": "शोध टिप्पणियाँ / परिचय (वैकल्पिक)",
+  "profileLanguageSection": "भाषा प्राथमिकताएँ",
+  "profilePrimaryLanguageLabel": "डिफ़ॉल्ट भाषा",
+  "profileSecondaryLanguageLabel": "त्वरित-स्विच द्वितीय भाषा (वैकल्पिक)",
+  "profileSecondaryNone": "कोई नहीं (एकल भाषा)",
+  "profileQuickToggleHint": "जब दो भाषाएँ निर्धारित होती हैं, तो तुरंत भाषा बदलने के लिए शीर्ष पट्टी में एक संक्षिप्त स्विच दिखाई देता है।",
+  "profileDualToggleTooltip": "इंटरफ़ेस और ज्ञानकोश की भाषा बदलें ({lang})",
+  "@profileDualToggleTooltip": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNatalCaseSection": "व्यक्तिगत जन्मपत्री प्रकरण",
+  "profileCaseCreateNew": "मेरा जन्मपत्री प्रकरण बनाएँ",
+  "profileCaseLinkExisting": "मौजूदा प्रकरण संबद्ध करें",
+  "profileCaseProfileOnly": "केवल प्रोफ़ाइल (कुंडली बाद में जोड़ें)",
+  "caseNewTitle": "नया प्रकरण",
+  "caseEditTitle": "प्रकरण संपादित करें",
+  "chartEditScreenTitle": "कुंडली संपादित करें",
+  "chartAddToCaseTitle": "{caseTitle} में कुंडली जोड़ें",
+  "@chartAddToCaseTitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartEditDataHeading": "कुंडली विवरण संपादित करें",
+  "chartSaveChangesButton": "कुंडली परिवर्तन सहेजें",
+  "chartEnterBirthDataHeading": "जन्म विवरण दर्ज करें",
+  "chartEnterEventDataHeading": "घटना विवरण दर्ज करें",
+  "chartEditTooltip": "कुंडली विवरण संपादित करें",
+  "chartLabelField": "नाम / कुंडली शीर्षक *",
+  "chartDateTimeField": "दिनांक एवं समय",
+  "chartLocationField": "स्थान (नगर, क्षेत्र)",
+  "chartHouseSystemLabel": "भाव पद्धति",
+  "chartZodiacModeLabel": "राशिचक्र प्रणाली",
+  "chartTropicalLabel": "सायन (Tropical)",
+  "chartSiderealLabel": "निरयण (Sidereal)",
+  "caseWorkspaceChartsTab": "कुंडलियाँ",
+  "caseWorkspaceNotesTab": "टिप्पणियाँ",
+  "caseWorkspaceMetaTab": "प्रकरण विवरण",
+  "caseAddChartButton": "कुंडली जोड़ें",
+  "caseEditMetadataButton": "प्रकरण मेटाडेटा संपादित करें",
+  "chartStatusWinding": "गतिशील काल",
+  "chartStatusWound": "समायोजित काल",
+  "chartStatusNatal": "जन्मकालिक",
+  "chartRevertToStart": "प्रारंभिक समय पर लौटें",
+  "chartRevertCompact": "लौटें",
+  "chartRevertTooltip": "प्रारंभिक समय ({utc}) पर लौटें",
+  "@chartRevertTooltip": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNowButton": "अभी",
+  "chartAddOuterRingButton": "+ बाह्य चक्र",
+  "chartSaveTabButton": "+ टैब सहेजें",
+  "chartNewTabButton": "+ नया टैब",
+  "chartZoomInTooltip": "ज़ूम इन करें",
+  "chartZoomOutTooltip": "ज़ूम आउट करें",
+  "chartShrinkTooltip": "कुंडली फ़्रेम छोटा करें",
+  "chartExpandTooltip": "कुंडली फ़्रेम बड़ा करें",
+  "chartSettingsTitle": "कुंडली सेटिंग्स",
+  "chartOverlaysHeading": "शोध आच्छादन (वृत्त एवं वर्ग चक्र)",
+  "chartOverlaysTraditionalHint": "पारंपरिक आच्छादनों के लिए हेलेनिस्टिक या मध्यकालीन परंपरा लेंस सक्रिय होना आवश्यक है।",
+  "inspectorMasterCrownBadge": "जन्मकुंडली स्वामी",
+  "inspectorMasterWhatIsButton": "जन्मकुंडली स्वामी क्या है?",
+  "inspectorMasterBreakdownButton": "पूर्ण विश्लेषण",
+  "inspectorMasterCrownTooltip": "जन्मकुंडली स्वामी: {verdict}",
+  "@inspectorMasterCrownTooltip": {
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorBodyFactsTitle": "खगोलशास्त्र एवं खगोलीय यांत्रिकी",
+  "inspectorAspectsHeading": "दृष्टियाँ (Aspects)",
+  "inspectorDignityHeading": "मौलिक बल एवं मर्यादा (Essential Dignity)",
+  "inspectorObservatoryJumps": "वेधशाला उपकरण",
+  "kbScreenTitle": "ज्ञानकोश एवं परंपराएँ",
+  "kbTabScienceTraditions": "विज्ञान एवं परंपराएँ",
+  "kbTabClassicalLibrary": "शास्त्रीय ग्रंथागार",
+  "kbSearchHint": "आयु 29, प्रोफ़ेक्शन, फ़िर्दारिया, शनि प्रत्यागमन, सिज़िगी खोजें...",
+  "kbAllLensesActive": "परंपरा लेंस: सभी सक्रिय",
+  "kbSomeLensesActive": "परंपरा लेंस: {count} सक्रिय",
+  "@kbSomeLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbLensesButton": "लेंस",
+  "kbContributeButton": "योगदान दें",
+  "kbTraditionLensesTitle": "परंपरा लेंस",
+  "kbTraditionLensesSubtitle": "ज्ञानकोश लेखों, टूलटिप्स और शब्दावली टिप्पणियों में कौन-सी ज्योतिषीय व खगोलीय परंपराएँ दिखें, यह चुनें। सब कुछ एक साथ देखने हेतु सभी लेंस चालू करें।",
+  "kbActivateAllLensesTitle": "सभी परंपरा लेंस सक्रिय करें",
+  "kbActivateAllLensesSubtitle": "खगोलशास्त्र, प्राचीन, पूर्वी और आधुनिक पद्धतियों के सभी तथ्य एवं शब्द दिखाता है",
+  "kbIndividualLensesHeader": "अलग-अलग परंपरा लेंस",
+  "kbSectionAstronomy": "खगोलीय यांत्रिकी",
+  "kbSectionSymbolicImage": "प्रतीकात्मक छवि एवं क्रांतिवृत्त विस्तार",
+  "kbSectionAstrologyContext": "निर्देशांक एवं ऐतिहासिक संदर्भ",
+  "kbSectionSabianSynthesis": "ज्योतिषीय समन्वय एवं ध्रुवीयता",
+  "kbSectionObsNotes": "अवलोकन एवं सॉफ़्टवेयर टिप्पणियाँ",
+  "kbSectionFactoids": "परंपरा तथ्य एवं पारिभाषिक शब्द ({visible}/{total})",
+  "@kbSectionFactoids": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kbAddFactoidButton": "तथ्य जोड़ें",
+  "kbFactsTelemetryHeading": "NASA / IAU दूरमिति एवं भौतिक मापदंड",
+  "kbFactsSignHeading": "राशि मर्यादा, त्रिराशि (Triplicities) एवं खंड",
+  "kbFactsHouseHeading": "भाव (House) दैनिक ज्यामिति, हर्ष-स्थान एवं कारक",
+  "kbFactsNakshatraHeading": "नक्षत्र विस्तार, योगतारा, विंशोत्तरी स्वामी एवं पद",
+  "kbFactsDecanHeading": "कैल्डियन मुख (Face) एवं द्रेक्काण (D-3) निर्देशांक",
+  "kbFactsYearHeading": "प्रोफ़ेक्शन, फ़िर्दारिया एवं कक्षीय दूरमिति",
+  "kbFactsSabianHeading": "सेबियन अंश निर्देशांक एवं संरचना",
+  "obsTitle": "PARABOLA वेधशाला",
+  "obsExposureStandard": "मानक",
+  "obsExposureAdvanced": "उन्नत",
+  "obsExposureResearch": "शोध",
+  "obsFilterAll": "सभी",
+  "obsFilterSidereal": "निरयण",
+  "obsFilterTropical": "सायन",
+  "obsRunQueryButton": "खोज चलाएँ",
+  "obsSaveQueryButton": "सहेजें ({count})",
+  "@obsSaveQueryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "obsExportCsvButton": "CSV निर्यात करें",
+  "obsDocsButton": "दस्तावेज़",
+  "searchModalHint": "ज्योतिष, हेलेनिस्टिक, दशा, नाड्यांश, ज्ञानकोश लेख खोजें...",
+  "searchNoHitsTitle": "कोई मेल खाने वाला उपकरण या लेख नहीं मिला",
+  "searchNoHitsSubtitle": "नवांश, षड्बल, अलमुतेन, मुहूर्त, प्रोफ़ेक्शन या नाड्यांश खोजकर देखें।",
+  "vargaAccordionTitle": "वैदिक वर्ग कुंडलियाँ (D1–D150)",
+  "vargaAccordionSubtitle": "सभी 22 विभागीय वर्ग हार्मोनिक्स देखें, प्रत्यक्ष पूर्वावलोकन व परंपरा नियम खोलें, लागू करें या सहेजें।",
+  "vargaSearchHint": "D1–D150, राशि, नवांश, नाड्यांश खोजें...",
+  "vargaFilterAll": "सभी",
+  "vargaFilterShodasha": "षोडशवर्ग",
+  "vargaFilterHigher": "उप-वर्ग एवं शोध",
+  "vargaSettleAction": "{code} लागू करें",
+  "@vargaSettleAction": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "vargaSaveChartAction": "कुंडली सहेजें",
+  "chartContextVaultBtn": "तिजोरी कुंडली",
+  "chartContextLiveSkyBtn": "प्रत्यक्ष आकाश",
+  "chartContextCustomBtn": "दिनांक / नगर",
+  "chartContextOpenMainBtn": "मुख्य कुंडली में खोलें",
+  "vargaOpenMainChartBtn": "मुख्य आरेखीय कुंडली के रूप में खोलें",
+  "vargaSensitivityHeading": "जन्म-समय संवेदनशीलता (±Δt समय संशोधन)",
+  "asteroidsOverlayHeading": "NASA 300-क्षुद्रग्रह आच्छादन",
+  "asteroidsShowOnChart": "कुंडली पर क्षुद्रग्रह दिखाएँ",
+  "casePickerHeading": "प्रकरण कार्यक्षेत्र चुनें",
+  "casePickerCreateNew": "नया प्रकरण बनाएँ",
+  "casePickerSubtitle": "तिजोरी से कोई मौजूदा शोध प्रकरण चुनें या एक नया प्रकरण आरंभ करें।",
+  "casePickerEmptyHint": "तिजोरी में अभी कोई सहेजा गया प्रकरण नहीं है। अपनी पहली कुंडली या शोध जोड़ने के लिए \"नया प्रकरण बनाएँ\" पर टैप करें।",
+  "vargaDivisionHeading": "वैदिक वर्ग विभाजन (D1–D150)",
+  "vargaAll22AccordionBtn": "सभी 22 वर्गों की सूची…",
+  "vargaAll22CardTitle": "सभी 22 वैदिक वर्ग कुंडलियाँ (D1–D150)",
+  "vargaConventionsTitle": "वर्ग संप्रदाय नियम (7 शास्त्रीय परंपराएँ)",
+  "vargaConventionsSubtitle": "D2, D3, D24, D30, D60, D108 एवं D150 के नियम निर्धारित करें",
+  "vargaUnequalD150Label": "असमान षोडशवर्ग D-150 सीमाएँ उपयोग करें",
+  "asteroidsEphemSubtitle": "NAIF DE440 + AST300 चेबिशेव पंचांग",
+  "chartMenuAsteroidsShow": "NASA क्षुद्रग्रह दिखाएँ (300)",
+  "chartMenuAsteroidsHide": "कुंडली पर NASA क्षुद्रग्रह छिपाएँ",
+  "obsOpenFullDashaBtn": "पूर्ण दशा पदानुक्रम खोलें",
+  "obsOpenFullZrBtn": "पूर्ण राशि मोचन (ज़ोडिएकल रिलीज़िंग) खोलें",
+  "zrSaveToCaseLabel": "प्रकरण में सहेजें",
+  "zrCurrentButtonLabel": "वर्तमान",
+  "navBackToDashboard": "डैशबोर्ड"
+}

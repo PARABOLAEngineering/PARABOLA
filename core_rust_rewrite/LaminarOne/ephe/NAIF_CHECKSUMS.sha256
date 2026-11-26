@@ -1,0 +1,5 @@
+# Pinned SHA-256 checksums for NASA/JPL NAIF 300-asteroid SPICE files
+# Upstream: https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/asteroids/
+7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0  codes_300ast_20100725.bsp
+6fffa31a3d91276aa9bcb2ef9737806df57c6d95702193a785f6cc53534de1f8  codes_300ast_20100725.cmt
+15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40  codes_300ast_20100725.tf

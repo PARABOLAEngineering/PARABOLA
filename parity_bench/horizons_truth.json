@@ -1,0 +1,4152 @@
+{
+  "source": "NASA/JPL Horizons API (https://ssd.jpl.nasa.gov/api/horizons.api)",
+  "ephemeris": "DE441 / JPL SBDB",
+  "center": "500@399 (Geocentric)",
+  "epochs": [
+    {
+      "label": "1850-01-01T00:00",
+      "jd": 2396758.5
+    },
+    {
+      "label": "1900-01-01T00:00",
+      "jd": 2415020.5
+    },
+    {
+      "label": "1925-07-04T00:00",
+      "jd": 2424335.5
+    },
+    {
+      "label": "1950-01-01T00:00",
+      "jd": 2433282.5
+    },
+    {
+      "label": "1975-06-21T00:00",
+      "jd": 2442584.5
+    },
+    {
+      "label": "2000-01-01T12:00",
+      "jd": 2451545.0
+    },
+    {
+      "label": "2009-08-11T00:00",
+      "jd": 2455054.5
+    },
+    {
+      "label": "2024-04-08T18:14",
+      "jd": 2460409.26
+    },
+    {
+      "label": "2026-03-20T14:46",
+      "jd": 2461120.115
+    },
+    {
+      "label": "2026-06-21T12:00",
+      "jd": 2461213.0
+    },
+    {
+      "label": "2035-01-01T00:00",
+      "jd": 2464328.5
+    },
+    {
+      "label": "2050-01-01T00:00",
+      "jd": 2469807.5
+    }
+  ],
+  "bodies": {
+    "0": {
+      "swe_id": 0,
+      "name": "Sun",
+      "horizons_command": "10",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 283.467865825,
+          "dec_icrf_deg": -22.880608473,
+          "ra_app_deg": 281.191849007,
+          "dec_app_deg": -23.057445813,
+          "dist_au": 0.9832319757103,
+          "deldot_kms": 0.006278,
+          "obs_ec_lon_deg": 280.2875882,
+          "obs_ec_lat_deg": -1.55e-05
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 282.559291423,
+          "dec_icrf_deg": -22.949564197,
+          "ra_app_deg": 281.045942957,
+          "dec_app_deg": -23.062916418,
+          "dist_au": 0.98326627292084,
+          "deldot_kms": -0.0078851,
+          "obs_ec_lon_deg": 280.1533171,
+          "obs_ec_lat_deg": 6.48e-05
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 103.627230221,
+          "dec_icrf_deg": 22.857546894,
+          "ra_app_deg": 102.491918481,
+          "dec_app_deg": 22.950513597,
+          "dist_au": 1.01673224818014,
+          "deldot_kms": -0.0048588,
+          "obs_ec_lon_deg": 101.4890046,
+          "obs_ec_lat_deg": 0.0001875
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 281.648074249,
+          "dec_icrf_deg": -23.013585027,
+          "ra_app_deg": 280.884363872,
+          "dec_app_deg": -23.070766086,
+          "dist_au": 0.98324362996603,
+          "deldot_kms": -0.0245931,
+          "obs_ec_lon_deg": 280.0044888,
+          "obs_ec_lat_deg": -9.3e-06
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 89.315757434,
+          "dec_icrf_deg": 23.441050831,
+          "ra_app_deg": 88.940658074,
+          "dec_app_deg": 23.437506186,
+          "dist_au": 1.01620838559216,
+          "deldot_kms": 0.1108274,
+          "obs_ec_lon_deg": 89.0280684,
+          "obs_ec_lat_deg": 5.65e-05
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 281.288163619,
+          "dec_icrf_deg": -23.03331004,
+          "ra_app_deg": 281.277554826,
+          "dec_app_deg": -23.032489039,
+          "dist_au": 0.98332763198913,
+          "deldot_kms": -0.0127338,
+          "obs_ec_lon_deg": 280.3681519,
+          "obs_ec_lat_deg": 0.0002381
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 140.775393519,
+          "dec_icrf_deg": 15.331045802,
+          "ra_app_deg": 140.906801849,
+          "dec_app_deg": 15.290768859,
+          "dist_au": 1.01349231300446,
+          "deldot_kms": -0.2781935,
+          "obs_ec_lon_deg": 138.4732706,
+          "obs_ec_lat_deg": 0.0001902
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.591743267,
+          "dec_icrf_deg": 7.463691313,
+          "ra_app_deg": 17.901098975,
+          "dec_app_deg": 7.590441167,
+          "dist_au": 1.00150620354959,
+          "deldot_kms": 0.4944727,
+          "obs_ec_lon_deg": 19.3952312,
+          "obs_ec_lat_deg": -5.32e-05
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 359.666777629,
+          "dec_icrf_deg": -0.144677423,
+          "ra_app_deg": 359.9989933,
+          "dec_app_deg": -0.000331987,
+          "dist_au": 0.9959172522475,
+          "deldot_kms": 0.4786078,
+          "obs_ec_lon_deg": 359.9989443,
+          "obs_ec_lat_deg": 9.58e-05
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 89.755560896,
+          "dec_icrf_deg": 23.435600752,
+          "ra_app_deg": 90.154821714,
+          "dec_app_deg": 23.437852159,
+          "dist_au": 1.01620269729797,
+          "deldot_kms": 0.1021155,
+          "obs_ec_lon_deg": 90.1420477,
+          "obs_ec_lat_deg": -5.76e-05
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 280.759657158,
+          "dec_icrf_deg": -23.066047134,
+          "ra_app_deg": 281.282036833,
+          "dec_app_deg": -23.026699906,
+          "dist_au": 0.98333499865723,
+          "deldot_kms": -0.0174357,
+          "obs_ec_lon_deg": 280.3727145,
+          "obs_ec_lat_deg": 0.0001749
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 280.933112118,
+          "dec_icrf_deg": -23.052240814,
+          "ra_app_deg": 281.687957237,
+          "dec_app_deg": -22.996321694,
+          "dist_au": 0.98334932999012,
+          "deldot_kms": -0.0383149,
+          "obs_ec_lon_deg": 280.7475666,
+          "obs_ec_lat_deg": 0.0001128
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 283.467986341,
+          "dec_icrf_deg": -22.880598127,
+          "ra_app_deg": 281.191969848,
+          "dec_app_deg": -23.057437194,
+          "dist_au": 0.98323197610715,
+          "deldot_kms": 0.0062792,
+          "obs_ec_lon_deg": 280.2876997,
+          "obs_ec_lat_deg": -1.55e-05
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 282.559266594,
+          "dec_icrf_deg": -22.949566185,
+          "ra_app_deg": 281.045918084,
+          "dec_app_deg": -23.062918169,
+          "dist_au": 0.98326627302333,
+          "deldot_kms": -0.0078853,
+          "obs_ec_lon_deg": 280.1532941,
+          "obs_ec_lat_deg": 6.48e-05
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 103.627515309,
+          "dec_icrf_deg": 22.857522145,
+          "ra_app_deg": 102.492203985,
+          "dec_app_deg": 22.950490876,
+          "dist_au": 1.01673224740296,
+          "deldot_kms": -0.0048604,
+          "obs_ec_lon_deg": 101.4892684,
+          "obs_ec_lat_deg": 0.0001875
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 281.648443784,
+          "dec_icrf_deg": -23.013557604,
+          "ra_app_deg": 280.884733739,
+          "dec_app_deg": -23.070740433,
+          "dist_au": 0.98324362521005,
+          "deldot_kms": -0.0245895,
+          "obs_ec_lon_deg": 280.0048301,
+          "obs_ec_lat_deg": -9.3e-06
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 89.316313205,
+          "dec_icrf_deg": 23.44105327,
+          "ra_app_deg": 88.941213858,
+          "dec_app_deg": 23.437509949,
+          "dist_au": 1.01620841980642,
+          "deldot_kms": 0.1108242,
+          "obs_ec_lon_deg": 89.0285784,
+          "obs_ec_lat_deg": 5.66e-05
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 281.288984,
+          "dec_icrf_deg": -23.033251079,
+          "ra_app_deg": 281.278375239,
+          "dec_app_deg": -23.03243013,
+          "dist_au": 0.98332762652701,
+          "deldot_kms": -0.0127281,
+          "obs_ec_lon_deg": 280.3689092,
+          "obs_ec_lat_deg": 0.0002381
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 140.776118324,
+          "dec_icrf_deg": 15.330819405,
+          "ra_app_deg": 140.907526375,
+          "dec_app_deg": 15.290542021,
+          "dist_au": 1.01349218992722,
+          "deldot_kms": -0.2781976,
+          "obs_ec_lon_deg": 138.4740054,
+          "obs_ec_lat_deg": 0.0001902
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.592477825,
+          "dec_icrf_deg": 7.463989757,
+          "ra_app_deg": 17.901833955,
+          "dec_app_deg": 7.590739124,
+          "dist_au": 1.0015064322259,
+          "deldot_kms": 0.4944697,
+          "obs_ec_lon_deg": 19.3960183,
+          "obs_ec_lat_deg": -5.31e-05
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 359.667507892,
+          "dec_icrf_deg": -0.14436085,
+          "ra_app_deg": 359.999723551,
+          "dec_app_deg": -1.5373e-05,
+          "dist_au": 0.99591747358738,
+          "deldot_kms": 0.4786074,
+          "obs_ec_lon_deg": 359.9997402,
+          "obs_ec_lat_deg": 9.59e-05
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 89.756393801,
+          "dec_icrf_deg": 23.435602024,
+          "ra_app_deg": 90.155654652,
+          "dec_app_deg": 23.437851309,
+          "dist_au": 1.01620274452142,
+          "deldot_kms": 0.1021089,
+          "obs_ec_lon_deg": 90.1428119,
+          "obs_ec_lat_deg": -5.76e-05
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 280.760541646,
+          "dec_icrf_deg": -23.065986522,
+          "ra_app_deg": 281.282920842,
+          "dec_app_deg": -23.02663639,
+          "dist_au": 0.98333499059547,
+          "deldot_kms": -0.0174285,
+          "obs_ec_lon_deg": 280.3735306,
+          "obs_ec_lat_deg": 0.0001749
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 280.933996436,
+          "dec_icrf_deg": -23.052179294,
+          "ra_app_deg": 281.688840858,
+          "dec_app_deg": -22.996255968,
+          "dist_au": 0.98334931227247,
+          "deldot_kms": -0.0383075,
+          "obs_ec_lon_deg": 280.7483826,
+          "obs_ec_lat_deg": 0.0001127
+        }
+      ]
+    },
+    "1": {
+      "swe_id": 1,
+      "name": "Moon",
+      "horizons_command": "301",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 138.676793211,
+          "dec_icrf_deg": 15.037425426,
+          "ra_app_deg": 136.603194151,
+          "dec_app_deg": 15.6524834,
+          "dist_au": 0.00241856590639,
+          "deldot_kms": 0.0497853,
+          "obs_ec_lon_deg": 134.4073388,
+          "obs_ec_lat_deg": -0.9071992
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 274.121835103,
+          "dec_icrf_deg": -22.289339513,
+          "ra_app_deg": 272.611978856,
+          "dec_app_deg": -22.321444131,
+          "dist_au": 0.00246249985371,
+          "deldot_kms": -0.0451811,
+          "obs_ec_lon_deg": 272.4165886,
+          "obs_ec_lat_deg": 1.1082961
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 250.529769131,
+          "dec_icrf_deg": -17.934311804,
+          "ra_app_deg": 249.451138784,
+          "dec_app_deg": -17.790741996,
+          "dist_au": 0.00242748132932,
+          "deldot_kms": -0.0510556,
+          "obs_ec_lon_deg": 250.4182886,
+          "obs_ec_lat_deg": 4.2701347
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 59.191821628,
+          "dec_icrf_deg": 24.292588378,
+          "ra_app_deg": 58.447440171,
+          "dec_app_deg": 24.151400468,
+          "dist_au": 0.00267134177131,
+          "deldot_kms": -0.0348961,
+          "obs_ec_lon_deg": 61.411324,
+          "obs_ec_lat_deg": 3.7815845
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 233.624337733,
+          "dec_icrf_deg": -19.72156931,
+          "ra_app_deg": 233.280200364,
+          "dec_app_deg": -19.641175529,
+          "dist_au": 0.00253040429606,
+          "deldot_kms": 0.0340801,
+          "obs_ec_lon_deg": 235.7273068,
+          "obs_ec_lat_deg": -0.462536
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 222.450309522,
+          "dec_icrf_deg": -10.900636339,
+          "ra_app_deg": 222.443585389,
+          "dec_app_deg": -10.897906428,
+          "dist_au": 0.00268997545281,
+          "deldot_kms": 0.0321755,
+          "obs_ec_lon_deg": 223.3148557,
+          "obs_ec_lat_deg": 5.1708744
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 11.216012352,
+          "dec_icrf_deg": 10.324440546,
+          "ra_app_deg": 11.348011201,
+          "dec_app_deg": 10.379731469,
+          "dist_au": 0.00261369783281,
+          "deldot_kms": -0.047313,
+          "obs_ec_lon_deg": 14.49067,
+          "obs_ec_lat_deg": 5.0666636
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.391697798,
+          "dec_icrf_deg": 7.752078844,
+          "ra_app_deg": 17.70118634,
+          "dec_app_deg": 7.878960407,
+          "dist_au": 0.00240510008763,
+          "deldot_kms": 0.0216424,
+          "obs_ec_lon_deg": 19.3211632,
+          "obs_ec_lat_deg": 0.3419972
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 17.258386774,
+          "dec_icrf_deg": 11.092740733,
+          "ra_app_deg": 17.598964722,
+          "dec_app_deg": 11.231488545,
+          "dist_au": 0.00246507779398,
+          "deldot_kms": -0.0239141,
+          "obs_ec_lon_deg": 20.5003152,
+          "obs_ec_lat_deg": 3.4823378
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 174.460523936,
+          "dec_icrf_deg": 0.201362629,
+          "ra_app_deg": 174.801173243,
+          "dec_app_deg": 0.054000606,
+          "dist_au": 0.00258090626033,
+          "deldot_kms": 0.0671909,
+          "obs_ec_lon_deg": 175.2066355,
+          "obs_ec_lat_deg": -2.0158994
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 185.346614549,
+          "dec_icrf_deg": -0.560900959,
+          "ra_app_deg": 185.794898612,
+          "dec_app_deg": -0.754544473,
+          "dist_au": 0.00262925636078,
+          "deldot_kms": 0.0605568,
+          "obs_ec_lon_deg": 185.6187408,
+          "obs_ec_lat_deg": 1.6081954
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 15.251835898,
+          "dec_icrf_deg": 10.176976566,
+          "ra_app_deg": 15.910943015,
+          "dec_app_deg": 10.446904042,
+          "dist_au": 0.00253148946486,
+          "deldot_kms": 0.0521882,
+          "obs_ec_lon_deg": 18.6647918,
+          "obs_ec_lat_deg": 3.3919518
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 138.67843741,
+          "dec_icrf_deg": 15.037078676,
+          "ra_app_deg": 136.604846709,
+          "dec_app_deg": 15.652152891,
+          "dist_au": 0.00241856905299,
+          "deldot_kms": 0.0497871,
+          "obs_ec_lon_deg": 134.4089578,
+          "obs_ec_lat_deg": -0.9070553
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 274.12148784,
+          "dec_icrf_deg": -22.289377685,
+          "ra_app_deg": 272.611631101,
+          "dec_app_deg": -22.321478929,
+          "dist_au": 0.00246250044096,
+          "deldot_kms": -0.0451814,
+          "obs_ec_lon_deg": 272.4162663,
+          "obs_ec_lat_deg": 1.1082671
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 250.533987205,
+          "dec_icrf_deg": -17.935069783,
+          "ra_app_deg": 249.455347883,
+          "dec_app_deg": -17.79152863,
+          "dist_au": 0.00242747316419,
+          "deldot_kms": -0.0510513,
+          "obs_ec_lon_deg": 250.4223785,
+          "obs_ec_lat_deg": 4.2699171
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 59.196146646,
+          "dec_icrf_deg": 24.293650669,
+          "ra_app_deg": 58.451755325,
+          "dec_app_deg": 24.152480764,
+          "dist_au": 0.0026713350217,
+          "deldot_kms": -0.0348987,
+          "obs_ec_lon_deg": 61.4154091,
+          "obs_ec_lat_deg": 3.7818195
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 233.631978437,
+          "dec_icrf_deg": -19.722636758,
+          "ra_app_deg": 233.287835408,
+          "dec_app_deg": -19.642257163,
+          "dist_au": 0.00253041481826,
+          "deldot_kms": 0.0340827,
+          "obs_ec_lon_deg": 235.7345488,
+          "obs_ec_lat_deg": -0.4618763
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 222.458925724,
+          "dec_icrf_deg": -10.903383826,
+          "ra_app_deg": 222.452200851,
+          "dec_app_deg": -10.90065378,
+          "dist_au": 0.00268998925442,
+          "deldot_kms": 0.0321666,
+          "obs_ec_lon_deg": 223.323786,
+          "obs_ec_lat_deg": 5.1707422
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 11.225010461,
+          "dec_icrf_deg": 10.328469538,
+          "ra_app_deg": 11.35701097,
+          "dec_app_deg": 10.383758582,
+          "dist_au": 0.00261367690165,
+          "deldot_kms": -0.0473174,
+          "obs_ec_lon_deg": 14.5004306,
+          "obs_ec_lat_deg": 5.0669033
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.402483524,
+          "dec_icrf_deg": 7.757662783,
+          "ra_app_deg": 17.711979079,
+          "dec_app_deg": 7.884537314,
+          "dist_au": 0.00240511010038,
+          "deldot_kms": 0.0216591,
+          "obs_ec_lon_deg": 19.3331702,
+          "obs_ec_lat_deg": 0.3431071
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 17.268882677,
+          "dec_icrf_deg": 11.097826582,
+          "ra_app_deg": 17.609469745,
+          "dec_app_deg": 11.236567132,
+          "dist_au": 0.00246506673654,
+          "deldot_kms": -0.0239035,
+          "obs_ec_lon_deg": 20.5117969,
+          "obs_ec_lat_deg": 3.483122
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 174.46969852,
+          "dec_icrf_deg": 0.196482851,
+          "ra_app_deg": 174.810347252,
+          "dec_app_deg": 0.049117817,
+          "dist_au": 0.00258093733582,
+          "deldot_kms": 0.0671862,
+          "obs_ec_lon_deg": 175.2169999,
+          "obs_ec_lat_deg": -2.016746
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 185.356099877,
+          "dec_icrf_deg": -0.564078562,
+          "ra_app_deg": 185.80438464,
+          "dec_app_deg": -0.757718229,
+          "dist_au": 0.0026292843615,
+          "deldot_kms": 0.0605485,
+          "obs_ec_lon_deg": 185.6287116,
+          "obs_ec_lat_deg": 1.6090349
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 15.262240608,
+          "dec_icrf_deg": 10.180440101,
+          "ra_app_deg": 15.921362425,
+          "dec_app_deg": 10.450353948,
+          "dist_au": 0.00253151360238,
+          "deldot_kms": 0.0521874,
+          "obs_ec_lon_deg": 18.6755973,
+          "obs_ec_lat_deg": 3.3912133
+        }
+      ]
+    },
+    "2": {
+      "swe_id": 2,
+      "name": "Mercury",
+      "horizons_command": "199",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 291.783106304,
+          "dec_icrf_deg": -24.090279486,
+          "ra_app_deg": 289.500926692,
+          "dec_app_deg": -24.383789918,
+          "dist_au": 1.38040036592731,
+          "deldot_kms": -16.2189814,
+          "obs_ec_lon_deg": 287.7132556,
+          "obs_ec_lat_deg": -2.1193127
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 259.6359701,
+          "dec_icrf_deg": -21.980951258,
+          "ra_app_deg": 258.134636762,
+          "dec_app_deg": -21.872980164,
+          "dist_au": 1.14206697430704,
+          "deldot_kms": 29.6824501,
+          "obs_ec_lon_deg": 258.9977313,
+          "obs_ec_lat_deg": 1.1264188
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 120.338154061,
+          "dec_icrf_deg": 22.432949912,
+          "ra_app_deg": 119.224401494,
+          "dec_app_deg": 22.639413155,
+          "dist_au": 1.22919856804525,
+          "deldot_kms": -21.5292413,
+          "obs_ec_lon_deg": 116.7983172,
+          "obs_ec_lat_deg": 1.8707453
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 302.620058779,
+          "dec_icrf_deg": -21.319484081,
+          "ra_app_deg": 301.881106892,
+          "dec_app_deg": -21.471400115,
+          "dist_au": 1.00299133781732,
+          "deldot_kms": -44.1648234,
+          "obs_ec_lon_deg": 299.4468936,
+          "obs_ec_lat_deg": -1.2244212
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 74.720529265,
+          "dec_icrf_deg": 18.219374255,
+          "ra_app_deg": 74.361679905,
+          "dec_app_deg": 18.181523558,
+          "dist_au": 0.61375065217208,
+          "deldot_kms": 19.7213459,
+          "obs_ec_lon_deg": 75.1149001,
+          "obs_ec_lat_deg": -4.4550063
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 272.083946338,
+          "dec_icrf_deg": -24.420325103,
+          "ra_app_deg": 272.073366975,
+          "dec_app_deg": -24.418845941,
+          "dist_au": 1.41546603886886,
+          "deldot_kms": 7.9956367,
+          "obs_ec_lon_deg": 271.8881138,
+          "obs_ec_lat_deg": -0.9947466
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 163.638297756,
+          "dec_icrf_deg": 6.993722866,
+          "ra_app_deg": 163.762667477,
+          "dec_app_deg": 6.943041299,
+          "dist_au": 1.11373973644552,
+          "deldot_kms": -22.5728003,
+          "obs_ec_lon_deg": 162.3773645,
+          "obs_ec_lat_deg": 0.0285226
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 21.598689607,
+          "dec_icrf_deg": 12.117238342,
+          "ra_app_deg": 21.913119561,
+          "dec_app_deg": 12.24107078,
+          "dist_au": 0.60672115507148,
+          "deldot_kms": -16.6377368,
+          "obs_ec_lon_deg": 24.8012177,
+          "obs_ec_lat_deg": 2.8349048
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 339.392848716,
+          "dec_icrf_deg": -7.559286551,
+          "ra_app_deg": 339.732356341,
+          "dec_app_deg": -7.424802305,
+          "dist_au": 0.6873889233623,
+          "deldot_kms": 20.0595254,
+          "obs_ec_lon_deg": 338.4927321,
+          "obs_ec_lat_deg": 1.0353874
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 115.161307699,
+          "dec_icrf_deg": 21.316026672,
+          "ra_app_deg": 115.549538909,
+          "dec_app_deg": 21.255356641,
+          "dist_au": 0.73059964878667,
+          "deldot_kms": -25.8653418,
+          "obs_ec_lon_deg": 113.700325,
+          "obs_ec_lat_deg": -0.1051527
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 298.49282752,
+          "dec_icrf_deg": -22.884484295,
+          "ra_app_deg": 299.005841761,
+          "dec_app_deg": -22.789732035,
+          "dist_au": 1.1999321250425,
+          "deldot_kms": -33.4817948,
+          "obs_ec_lon_deg": 296.571517,
+          "obs_ec_lat_deg": -1.9927957
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 269.322102211,
+          "dec_icrf_deg": -20.295520316,
+          "ra_app_deg": 270.064147571,
+          "dec_app_deg": -20.295583196,
+          "dist_au": 0.70148595342846,
+          "deldot_kms": 20.2393438,
+          "obs_ec_lon_deg": 270.0602552,
+          "obs_ec_lat_deg": 3.1357087
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 291.783300423,
+          "dec_icrf_deg": -24.090254827,
+          "ra_app_deg": 289.501121651,
+          "dec_app_deg": -24.383767928,
+          "dist_au": 1.38039934070661,
+          "deldot_kms": -16.2191181,
+          "obs_ec_lon_deg": 287.7134346,
+          "obs_ec_lat_deg": -2.1193146
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 259.635939451,
+          "dec_icrf_deg": -21.980946034,
+          "ra_app_deg": 258.134606194,
+          "dec_app_deg": -21.872974648,
+          "dist_au": 1.14206658855507,
+          "deldot_kms": 29.6824738,
+          "obs_ec_lon_deg": 258.9977026,
+          "obs_ec_lat_deg": 1.126422
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 120.338699461,
+          "dec_icrf_deg": 22.43283969,
+          "ra_app_deg": 119.224948546,
+          "dec_app_deg": 22.639306397,
+          "dist_au": 1.22919512461711,
+          "deldot_kms": -21.5294611,
+          "obs_ec_lon_deg": 116.7988335,
+          "obs_ec_lat_deg": 1.8707387
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 302.620421505,
+          "dec_icrf_deg": -21.319350821,
+          "ra_app_deg": 301.88147065,
+          "dec_app_deg": -21.471268343,
+          "dist_au": 1.00298279472208,
+          "deldot_kms": -44.165124,
+          "obs_ec_lon_deg": 299.4472523,
+          "obs_ec_lat_deg": -1.2243635
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 74.720462088,
+          "dec_icrf_deg": 18.21935756,
+          "ra_app_deg": 74.361612835,
+          "dec_app_deg": 18.181506711,
+          "dist_au": 0.61375674016061,
+          "deldot_kms": 19.7222065,
+          "obs_ec_lon_deg": 75.1148347,
+          "obs_ec_lat_deg": -4.4550162
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 272.085216823,
+          "dec_icrf_deg": -24.420380797,
+          "ra_app_deg": 272.074637466,
+          "dec_app_deg": -24.418901716,
+          "dist_au": 1.41546946904999,
+          "deldot_kms": 7.9949329,
+          "obs_ec_lon_deg": 271.8892699,
+          "obs_ec_lat_deg": -0.994819
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 163.6392736,
+          "dec_icrf_deg": 6.993202692,
+          "ra_app_deg": 163.763643085,
+          "dec_app_deg": 6.942520836,
+          "dist_au": 1.11372974876341,
+          "deldot_kms": -22.5730201,
+          "obs_ec_lon_deg": 162.3784583,
+          "obs_ec_lat_deg": 0.0284114
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 21.598251552,
+          "dec_icrf_deg": 12.116934253,
+          "ra_app_deg": 21.91268104,
+          "dec_app_deg": 12.240767033,
+          "dist_au": 0.60671346065903,
+          "deldot_kms": -16.6356042,
+          "obs_ec_lon_deg": 24.8007066,
+          "obs_ec_lat_deg": 2.8347809
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 339.392907556,
+          "dec_icrf_deg": -7.559474687,
+          "ra_app_deg": 339.732415369,
+          "dec_app_deg": -7.424990366,
+          "dist_au": 0.68739819945792,
+          "deldot_kms": 20.0603336,
+          "obs_ec_lon_deg": 338.4927163,
+          "obs_ec_lat_deg": 1.0351911
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 115.161789584,
+          "dec_icrf_deg": 21.315767772,
+          "ra_app_deg": 115.550019906,
+          "dec_app_deg": 21.255096615,
+          "dist_au": 0.7305876855808,
+          "deldot_kms": -25.8646918,
+          "obs_ec_lon_deg": 113.7008113,
+          "obs_ec_lat_deg": -0.105332
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 298.494104028,
+          "dec_icrf_deg": -22.884202732,
+          "ra_app_deg": 299.007116438,
+          "dec_app_deg": -22.789446743,
+          "dist_au": 1.19991663839477,
+          "deldot_kms": -33.4830107,
+          "obs_ec_lon_deg": 296.5727259,
+          "obs_ec_lat_deg": -1.9927425
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 269.321286457,
+          "dec_icrf_deg": -20.295462361,
+          "ra_app_deg": 270.063331566,
+          "dec_app_deg": -20.295529199,
+          "dist_au": 0.70149531333634,
+          "deldot_kms": 20.2423572,
+          "obs_ec_lon_deg": 270.0594888,
+          "obs_ec_lat_deg": 3.1357631
+        }
+      ]
+    },
+    "3": {
+      "swe_id": 3,
+      "name": "Venus",
+      "horizons_command": "299",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 267.486252773,
+          "dec_icrf_deg": -23.180375201,
+          "ra_app_deg": 265.200066812,
+          "dec_app_deg": -23.124611752,
+          "dist_au": 1.63223218879532,
+          "deldot_kms": 4.5255686,
+          "obs_ec_lon_deg": 265.5864809,
+          "obs_ec_lat_deg": 0.2583352
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 310.645910439,
+          "dec_icrf_deg": -19.961536292,
+          "ra_app_deg": 309.207984101,
+          "dec_app_deg": -20.318598959,
+          "dist_au": 1.46459621445749,
+          "deldot_kms": -7.5549636,
+          "obs_ec_lon_deg": 306.3744005,
+          "obs_ec_lat_deg": -1.6830907
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 124.118920339,
+          "dec_icrf_deg": 21.240315076,
+          "ra_app_deg": 123.019645164,
+          "dec_app_deg": 21.470350485,
+          "dist_au": 1.59850698001218,
+          "deldot_kms": -6.6811134,
+          "obs_ec_lon_deg": 120.4824914,
+          "obs_ec_lat_deg": 1.4503463
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 319.92879072,
+          "dec_icrf_deg": -14.936208003,
+          "ra_app_deg": 319.234765284,
+          "dec_app_deg": -15.151313401,
+          "dist_au": 0.37468540542986,
+          "deldot_kms": -10.5148087,
+          "obs_ec_lon_deg": 316.9793589,
+          "obs_ec_lat_deg": 0.6307218
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 137.734146933,
+          "dec_icrf_deg": 18.125701856,
+          "ra_app_deg": 137.389486928,
+          "dec_app_deg": 18.225578411,
+          "dist_au": 0.6869620943949,
+          "deldot_kms": -14.0695054,
+          "obs_ec_lon_deg": 134.378096,
+          "obs_ec_lat_deg": 1.7844623
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 239.900259399,
+          "dec_icrf_deg": -18.451653789,
+          "ra_app_deg": 239.891836699,
+          "dec_app_deg": -18.448719557,
+          "dist_au": 1.1375744254882,
+          "deldot_kms": 11.2283685,
+          "obs_ec_lon_deg": 241.5648812,
+          "obs_ec_lat_deg": 2.0663757
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 102.274635845,
+          "dec_icrf_deg": 21.846917807,
+          "ra_app_deg": 102.418718206,
+          "dec_app_deg": 21.836820914,
+          "dist_au": 1.19872471436714,
+          "deldot_kms": 11.4800644,
+          "obs_ec_lon_deg": 101.5171287,
+          "obs_ec_lat_deg": -1.1073808
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 4.362785908,
+          "dec_icrf_deg": 0.258136596,
+          "ra_app_deg": 4.667321084,
+          "dec_app_deg": 0.390281297,
+          "dist_au": 1.64679380343492,
+          "deldot_kms": 5.0724926,
+          "obs_ec_lon_deg": 4.4385589,
+          "obs_ec_lat_deg": -1.4965111
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 16.210022174,
+          "dec_icrf_deg": 5.956941375,
+          "ra_app_deg": 16.546560769,
+          "dec_app_deg": 6.09623903,
+          "dist_au": 1.60683905516257,
+          "deldot_kms": -5.2552543,
+          "obs_ec_lon_deg": 17.583462,
+          "obs_ec_lat_deg": -0.871157
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 131.947413912,
+          "dec_icrf_deg": 19.926402608,
+          "ra_app_deg": 132.324386359,
+          "dec_app_deg": 19.829825541,
+          "dist_au": 1.11379051508958,
+          "deldot_kms": -12.6423094,
+          "obs_ec_lon_deg": 129.329652,
+          "obs_ec_lat_deg": 1.9826601
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 231.507658393,
+          "dec_icrf_deg": -15.305495865,
+          "ra_app_deg": 231.993695797,
+          "dec_app_deg": -15.423069984,
+          "dist_au": 0.67212774455514,
+          "deldot_kms": 13.1610682,
+          "obs_ec_lon_deg": 233.5175627,
+          "obs_ec_lat_deg": 3.3272393
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 281.526493853,
+          "dec_icrf_deg": -23.617840804,
+          "ra_app_deg": 282.284309027,
+          "dec_app_deg": -23.559152216,
+          "dist_au": 1.71069185117178,
+          "deldot_kms": -0.0918069,
+          "obs_ec_lon_deg": 281.2470307,
+          "obs_ec_lat_deg": -0.6060336
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 267.486402148,
+          "dec_icrf_deg": -23.18038215,
+          "ra_app_deg": 265.200215992,
+          "dec_app_deg": -23.124620884,
+          "dist_au": 1.63223247482945,
+          "deldot_kms": 4.5255614,
+          "obs_ec_lon_deg": 265.5866183,
+          "obs_ec_lat_deg": 0.2583307
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 310.645881655,
+          "dec_icrf_deg": -19.961543395,
+          "ra_app_deg": 309.20795519,
+          "dec_app_deg": -20.318605847,
+          "dist_au": 1.46459631266161,
+          "deldot_kms": -7.5549622,
+          "obs_ec_lon_deg": 306.3743725,
+          "obs_ec_lat_deg": -1.6830905
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 124.119274997,
+          "dec_icrf_deg": 21.240244164,
+          "ra_app_deg": 123.020000894,
+          "dec_app_deg": 21.470281734,
+          "dist_au": 1.59850591147208,
+          "deldot_kms": -6.6811382,
+          "obs_ec_lon_deg": 120.4828295,
+          "obs_ec_lat_deg": 1.450351
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 319.928887204,
+          "dec_icrf_deg": -14.93611025,
+          "ra_app_deg": 319.234862202,
+          "dec_app_deg": -15.151215943,
+          "dist_au": 0.37468337166614,
+          "deldot_kms": -10.5147507,
+          "obs_ec_lon_deg": 316.9794775,
+          "obs_ec_lat_deg": 0.6307865
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 137.734640195,
+          "dec_icrf_deg": 18.125520987,
+          "ra_app_deg": 137.38998083,
+          "dec_app_deg": 18.225398329,
+          "dist_au": 0.68695775033483,
+          "deldot_kms": -14.0695009,
+          "obs_ec_lon_deg": 134.3785975,
+          "obs_ec_lat_deg": 1.7844276
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 239.901182168,
+          "dec_icrf_deg": -18.451853395,
+          "ra_app_deg": 239.892759465,
+          "dec_app_deg": -18.448919196,
+          "dist_au": 1.13757924245212,
+          "deldot_kms": 11.2283324,
+          "obs_ec_lon_deg": 241.5657794,
+          "obs_ec_lat_deg": 2.0663548
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 102.275599323,
+          "dec_icrf_deg": 21.846883798,
+          "ra_app_deg": 102.419681579,
+          "dec_app_deg": 21.836786015,
+          "dist_au": 1.19872979278551,
+          "deldot_kms": 11.4800163,
+          "obs_ec_lon_deg": 101.5180229,
+          "obs_ec_lat_deg": -1.107339
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 4.363693459,
+          "dec_icrf_deg": 0.258529203,
+          "ra_app_deg": 4.668228702,
+          "dec_app_deg": 0.390673778,
+          "dist_au": 1.64679614918213,
+          "deldot_kms": 5.0724315,
+          "obs_ec_lon_deg": 4.439548,
+          "obs_ec_lat_deg": -1.4965108
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 16.210932819,
+          "dec_icrf_deg": 5.957344836,
+          "ra_app_deg": 16.547471933,
+          "dec_app_deg": 6.096641884,
+          "dist_au": 1.60683662464886,
+          "deldot_kms": -5.2553236,
+          "obs_ec_lon_deg": 17.5844532,
+          "obs_ec_lat_deg": -0.8711301
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 131.948356419,
+          "dec_icrf_deg": 19.926147019,
+          "ra_app_deg": 132.325327761,
+          "dec_app_deg": 19.829568135,
+          "dist_au": 1.11378466782647,
+          "deldot_kms": -12.6423525,
+          "obs_ec_lon_deg": 129.3305747,
+          "obs_ec_lat_deg": 1.9826494
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 231.508475813,
+          "dec_icrf_deg": -15.30569466,
+          "ra_app_deg": 231.994514264,
+          "dec_app_deg": -15.423266598,
+          "dist_au": 0.67213383039078,
+          "deldot_kms": 13.1610689,
+          "obs_ec_lon_deg": 233.5183772,
+          "obs_ec_lat_deg": 3.3272422
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 281.527592542,
+          "dec_icrf_deg": -23.617789711,
+          "ra_app_deg": 282.285406947,
+          "dec_app_deg": -23.559095893,
+          "dist_au": 1.71069180870161,
+          "deldot_kms": -0.091861,
+          "obs_ec_lon_deg": 281.2480383,
+          "obs_ec_lat_deg": -0.6060626
+        }
+      ]
+    },
+    "4": {
+      "swe_id": 4,
+      "name": "Mars Barycenter",
+      "horizons_command": "4",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 82.763646495,
+          "dec_icrf_deg": 26.609606344,
+          "ra_app_deg": 80.433299818,
+          "dec_app_deg": 26.485572046,
+          "dist_au": 0.62171606592319,
+          "deldot_kms": 7.0776448,
+          "obs_ec_lon_deg": 81.4309067,
+          "obs_ec_lat_deg": 3.3133912
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 286.681831154,
+          "dec_icrf_deg": -23.497253216,
+          "ra_app_deg": 285.166286914,
+          "dec_app_deg": -23.6495304,
+          "dist_au": 2.40096342547831,
+          "deldot_kms": -0.8755122,
+          "obs_ec_lon_deg": 283.8676927,
+          "obs_ec_lat_deg": -0.9254022
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 128.544080088,
+          "dec_icrf_deg": 19.985071354,
+          "ra_app_deg": 127.460521888,
+          "dec_app_deg": 20.241399744,
+          "dist_au": 2.54321444257651,
+          "deldot_kms": 6.8299832,
+          "obs_ec_lon_deg": 124.8046336,
+          "obs_ec_lat_deg": 1.2071177
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 183.668115264,
+          "dec_icrf_deg": 1.148024116,
+          "ra_app_deg": 183.02781785,
+          "dec_app_deg": 1.425643993,
+          "dist_au": 1.2155205515723,
+          "deldot_kms": -16.8109622,
+          "obs_ec_lon_deg": 182.2110736,
+          "obs_ec_lat_deg": 2.5124763
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 21.933207127,
+          "dec_icrf_deg": 7.402822302,
+          "ra_app_deg": 21.614245502,
+          "dec_app_deg": 7.276263851,
+          "dist_au": 1.42886445321872,
+          "deldot_kms": -8.7989812,
+          "obs_ec_lon_deg": 22.6922465,
+          "obs_ec_lat_deg": -1.6705642
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 330.524049117,
+          "dec_icrf_deg": -13.180707612,
+          "ra_app_deg": 330.516247655,
+          "dec_app_deg": -13.182689444,
+          "dist_au": 1.84968383439878,
+          "deldot_kms": 9.3886287,
+          "obs_ec_lon_deg": 327.9627159,
+          "obs_ec_lat_deg": -1.0677844
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 79.455784481,
+          "dec_icrf_deg": 22.938572098,
+          "ra_app_deg": 79.602625569,
+          "dec_app_deg": 22.949687867,
+          "dist_au": 1.71586824662035,
+          "deldot_kms": -8.6087015,
+          "obs_ec_lon_deg": 80.4336494,
+          "obs_ec_lat_deg": -0.1450344
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 344.545761579,
+          "dec_icrf_deg": -7.937136903,
+          "ra_app_deg": 344.856237518,
+          "dec_app_deg": -7.809784956,
+          "dist_au": 2.06078370793908,
+          "deldot_kms": -6.6041359,
+          "obs_ec_lon_deg": 343.0473079,
+          "obs_ec_lat_deg": -1.2447074
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 345.515390957,
+          "dec_icrf_deg": -7.354208963,
+          "ra_app_deg": 345.852642231,
+          "dec_app_deg": -7.21486763,
+          "dist_au": 2.31253107291306,
+          "deldot_kms": -2.6208686,
+          "obs_ec_lon_deg": 344.1882769,
+          "obs_ec_lat_deg": -1.0759531
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 52.127971716,
+          "dec_icrf_deg": 18.467214239,
+          "ra_app_deg": 52.503235694,
+          "dec_app_deg": 18.558420302,
+          "dist_au": 2.13358228459999,
+          "deldot_kms": -4.712146,
+          "obs_ec_lon_deg": 54.7547209,
+          "obs_ec_lat_deg": -0.4098807
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 230.34544453,
+          "dec_icrf_deg": -17.872725073,
+          "ra_app_deg": 230.838274667,
+          "dec_app_deg": -17.993184468,
+          "dist_au": 2.10295900470375,
+          "deldot_kms": -13.5728274,
+          "obs_ec_lon_deg": 233.0831547,
+          "obs_ec_lat_deg": 0.5629269
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 224.778918073,
+          "dec_icrf_deg": -16.170881221,
+          "ra_app_deg": 225.478193491,
+          "dec_app_deg": -16.366459836,
+          "dist_au": 2.01200521152731,
+          "deldot_kms": -14.6325309,
+          "obs_ec_lon_deg": 227.7141852,
+          "obs_ec_lat_deg": 0.7726841
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 82.763609842,
+          "dec_icrf_deg": 26.609605677,
+          "ra_app_deg": 80.433263222,
+          "dec_app_deg": 26.485570855,
+          "dist_au": 0.62171651328252,
+          "deldot_kms": 7.0776807,
+          "obs_ec_lon_deg": 81.4308739,
+          "obs_ec_lat_deg": 3.3133922
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 286.68181236,
+          "dec_icrf_deg": -23.497255069,
+          "ra_app_deg": 285.166268077,
+          "dec_app_deg": -23.649532078,
+          "dist_au": 2.40096343685807,
+          "deldot_kms": -0.8755115,
+          "obs_ec_lon_deg": 283.8676754,
+          "obs_ec_lat_deg": -0.9254021
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 128.544259877,
+          "dec_icrf_deg": 19.985027638,
+          "ra_app_deg": 127.460702271,
+          "dec_app_deg": 20.241357061,
+          "dist_au": 2.54321553488005,
+          "deldot_kms": 6.8299553,
+          "obs_ec_lon_deg": 124.8048082,
+          "obs_ec_lat_deg": 1.2071172
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 183.668230562,
+          "dec_icrf_deg": 1.147980751,
+          "ra_app_deg": 183.027933187,
+          "dec_app_deg": 1.425600572,
+          "dist_au": 1.21551730045837,
+          "deldot_kms": -16.8109589,
+          "obs_ec_lon_deg": 182.2111967,
+          "obs_ec_lat_deg": 2.5124824
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 21.933570042,
+          "dec_icrf_deg": 7.402965866,
+          "ra_app_deg": 21.614608232,
+          "dec_app_deg": 7.276407741,
+          "dist_au": 1.42886173695017,
+          "deldot_kms": -8.7989806,
+          "obs_ec_lon_deg": 22.6926341,
+          "obs_ec_lat_deg": -1.6705636
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 330.524600893,
+          "dec_icrf_deg": -13.180499386,
+          "ra_app_deg": 330.516799463,
+          "dec_app_deg": -13.182481236,
+          "dist_au": 1.84968786270251,
+          "deldot_kms": 9.388632,
+          "obs_ec_lon_deg": 327.9632921,
+          "obs_ec_lat_deg": -1.0677752
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 79.456332791,
+          "dec_icrf_deg": 22.938620477,
+          "ra_app_deg": 79.603174008,
+          "dec_app_deg": 22.949735737,
+          "dist_au": 1.7158644382199,
+          "deldot_kms": -8.6087494,
+          "obs_ec_lon_deg": 80.4341565,
+          "obs_ec_lat_deg": -0.1450229
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 344.546342698,
+          "dec_icrf_deg": -7.936900026,
+          "ra_app_deg": 344.856818313,
+          "dec_app_deg": -7.80954769,
+          "dist_au": 2.06078065385693,
+          "deldot_kms": -6.6041341,
+          "obs_ec_lon_deg": 343.0479304,
+          "obs_ec_lat_deg": -1.2447093
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 345.515975842,
+          "dec_icrf_deg": -7.353965012,
+          "ra_app_deg": 345.853226778,
+          "dec_app_deg": -7.214623282,
+          "dist_au": 2.31252986086834,
+          "deldot_kms": -2.6208761,
+          "obs_ec_lon_deg": 344.1889063,
+          "obs_ec_lat_deg": -1.0759514
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 52.12855971,
+          "dec_icrf_deg": 18.467363947,
+          "ra_app_deg": 52.503824362,
+          "dec_app_deg": 18.55856884,
+          "dist_au": 2.13358010547065,
+          "deldot_kms": -4.7121826,
+          "obs_ec_lon_deg": 54.7552983,
+          "obs_ec_lat_deg": -0.4098717
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 230.345975754,
+          "dec_icrf_deg": -17.872865065,
+          "ra_app_deg": 230.838806696,
+          "dec_app_deg": -17.99332307,
+          "dist_au": 2.10295272789877,
+          "deldot_kms": -13.5728773,
+          "obs_ec_lon_deg": 233.0836793,
+          "obs_ec_lat_deg": 0.5629198
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 224.779424449,
+          "dec_icrf_deg": -16.171030536,
+          "ra_app_deg": 225.478700981,
+          "dec_app_deg": -16.366607404,
+          "dist_au": 2.0119984446769,
+          "deldot_kms": -14.6325772,
+          "obs_ec_lon_deg": 227.714694,
+          "obs_ec_lat_deg": 0.7726782
+        }
+      ]
+    },
+    "5": {
+      "swe_id": 5,
+      "name": "Jupiter Barycenter",
+      "horizons_command": "5",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 176.007675092,
+          "dec_icrf_deg": 3.110638575,
+          "ra_app_deg": 174.081345193,
+          "dec_app_deg": 3.942812132,
+          "dist_au": 5.04557731459475,
+          "deldot_kms": -26.436137,
+          "obs_ec_lon_deg": 173.0056506,
+          "obs_ec_lat_deg": 1.2680543
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 240.631078621,
+          "dec_icrf_deg": -19.880213592,
+          "ra_app_deg": 239.177825542,
+          "dec_app_deg": -19.600556566,
+          "dist_au": 6.11306347250569,
+          "deldot_kms": -18.0563358,
+          "obs_ec_lon_deg": 241.1358825,
+          "obs_ec_lat_deg": 0.8142902
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 291.118974592,
+          "dec_icrf_deg": -22.239673075,
+          "ra_app_deg": 290.006958401,
+          "dec_app_deg": -22.383574598,
+          "dist_au": 4.16839003940218,
+          "deldot_kms": -3.8533972,
+          "obs_ec_lon_deg": 288.4428347,
+          "obs_ec_lat_deg": -0.208502
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 309.769219945,
+          "dec_icrf_deg": -19.039021611,
+          "ra_app_deg": 309.048383161,
+          "dec_app_deg": -19.219122212,
+          "dist_au": 5.9353655887607,
+          "deldot_kms": 11.7665214,
+          "obs_ec_lon_deg": 306.5052593,
+          "obs_ec_lat_deg": -0.5839971
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 19.418904605,
+          "dec_icrf_deg": 6.869718991,
+          "ra_app_deg": 19.10130053,
+          "dec_app_deg": 6.741182538,
+          "dist_au": 5.22842108741826,
+          "deldot_kms": -24.7048707,
+          "obs_ec_lon_deg": 20.1777143,
+          "obs_ec_lat_deg": -1.2365742
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 23.869806808,
+          "dec_icrf_deg": 8.59588605,
+          "ra_app_deg": 23.867814307,
+          "dec_app_deg": 8.594249289,
+          "dist_au": 4.62116360178851,
+          "deldot_kms": 26.8770515,
+          "obs_ec_lon_deg": 25.2530433,
+          "obs_ec_lat_deg": -1.2621906
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 325.131387906,
+          "dec_icrf_deg": -15.055062025,
+          "ra_app_deg": 325.272738277,
+          "dec_app_deg": -15.008610682,
+          "dist_au": 4.03037061268057,
+          "deldot_kms": -2.1267016,
+          "obs_ec_lon_deg": 322.558608,
+          "obs_ec_lat_deg": -1.0727894
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 46.485532271,
+          "dec_icrf_deg": 16.617666399,
+          "ra_app_deg": 46.818952202,
+          "dec_app_deg": 16.710509692,
+          "dist_au": 5.85173212502754,
+          "deldot_kms": 14.2107181,
+          "obs_ec_lon_deg": 49.0445735,
+          "obs_ec_lat_deg": -0.8016611
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 106.175971123,
+          "dec_icrf_deg": 22.968046128,
+          "ra_app_deg": 106.575014789,
+          "dec_app_deg": 22.928994519,
+          "dist_au": 4.88982736942537,
+          "deldot_kms": 26.9723211,
+          "obs_ec_lon_deg": 105.2324703,
+          "obs_ec_lat_deg": 0.3627616
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 119.960418408,
+          "dec_icrf_deg": 21.02235289,
+          "ra_app_deg": 120.345934728,
+          "dec_app_deg": 20.950755489,
+          "dist_au": 6.14839868767378,
+          "deldot_kms": 13.2829405,
+          "obs_ec_lon_deg": 118.1532736,
+          "obs_ec_lat_deg": 0.4295327
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 5.420798901,
+          "dec_icrf_deg": 0.929452414,
+          "ra_app_deg": 5.868470122,
+          "dec_app_deg": 1.122423083,
+          "dist_au": 4.93282956113405,
+          "deldot_kms": 27.4920453,
+          "obs_ec_lon_deg": 5.8319473,
+          "obs_ec_lat_deg": -1.2994587
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 123.308915608,
+          "dec_icrf_deg": 20.380987977,
+          "ra_app_deg": 124.044986906,
+          "dec_app_deg": 20.223282525,
+          "dist_au": 4.31113856911812,
+          "deldot_kms": -9.3007526,
+          "obs_ec_lon_deg": 121.6916442,
+          "obs_ec_lat_deg": 0.4580687
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 176.00767747,
+          "dec_icrf_deg": 3.110638109,
+          "ra_app_deg": 174.08134759,
+          "dec_app_deg": 3.942811663,
+          "dist_au": 5.0455756436694,
+          "deldot_kms": -26.4361218,
+          "obs_ec_lon_deg": 173.005653,
+          "obs_ec_lat_deg": 1.2680548
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 240.631074032,
+          "dec_icrf_deg": -19.880212739,
+          "ra_app_deg": 239.177820966,
+          "dec_app_deg": -19.600555674,
+          "dist_au": 6.11306370719594,
+          "deldot_kms": -18.0563288,
+          "obs_ec_lon_deg": 241.1358781,
+          "obs_ec_lat_deg": 0.8142902
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 291.118937214,
+          "dec_icrf_deg": -22.239678776,
+          "ra_app_deg": 290.006920965,
+          "dec_app_deg": -22.383580041,
+          "dist_au": 4.16838942315623,
+          "deldot_kms": -3.8532572,
+          "obs_ec_lon_deg": 288.4427997,
+          "obs_ec_lat_deg": -0.2085027
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 309.769297142,
+          "dec_icrf_deg": -19.039002659,
+          "ra_app_deg": 309.048460532,
+          "dec_app_deg": -19.219103546,
+          "dist_au": 5.93536786442,
+          "deldot_kms": 11.7664095,
+          "obs_ec_lon_deg": 306.5053347,
+          "obs_ec_lat_deg": -0.5839974
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 19.418981521,
+          "dec_icrf_deg": 6.869747949,
+          "ra_app_deg": 19.101377472,
+          "dec_app_deg": 6.741211581,
+          "dist_au": 5.22841346055684,
+          "deldot_kms": -24.7049416,
+          "obs_ec_lon_deg": 20.177796,
+          "obs_ec_lat_deg": -1.236576
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 23.869833948,
+          "dec_icrf_deg": 8.59590066,
+          "ra_app_deg": 23.86784141,
+          "dec_app_deg": 8.594263882,
+          "dist_au": 4.62117513332102,
+          "deldot_kms": 26.8771423,
+          "obs_ec_lon_deg": 25.2530736,
+          "obs_ec_lat_deg": -1.2621868
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 325.131290867,
+          "dec_icrf_deg": -15.055096131,
+          "ra_app_deg": 325.272641296,
+          "dec_app_deg": -15.00864484,
+          "dist_au": 4.03036967188648,
+          "deldot_kms": -2.1263097,
+          "obs_ec_lon_deg": 322.5585083,
+          "obs_ec_lat_deg": -1.072791
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 46.485709643,
+          "dec_icrf_deg": 16.617716718,
+          "ra_app_deg": 46.819129727,
+          "dec_app_deg": 16.710559704,
+          "dist_au": 5.85173869696924,
+          "deldot_kms": 14.2104652,
+          "obs_ec_lon_deg": 49.0447507,
+          "obs_ec_lat_deg": -0.8016593
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 106.175997675,
+          "dec_icrf_deg": 22.968044047,
+          "ra_app_deg": 106.575041251,
+          "dec_app_deg": 22.92899237,
+          "dist_au": 4.88983984331163,
+          "deldot_kms": 26.9724167,
+          "obs_ec_lon_deg": 105.2324948,
+          "obs_ec_lat_deg": 0.3627622
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 119.960593682,
+          "dec_icrf_deg": 21.022320502,
+          "ra_app_deg": 120.346109823,
+          "dec_app_deg": 20.950722713,
+          "dist_au": 6.14840483054115,
+          "deldot_kms": 13.2826865,
+          "obs_ec_lon_deg": 118.1534404,
+          "obs_ec_lat_deg": 0.4295334
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 5.420875727,
+          "dec_icrf_deg": 0.929489399,
+          "ra_app_deg": 5.868546917,
+          "dec_app_deg": 1.122460017,
+          "dist_au": 4.93284227538712,
+          "deldot_kms": 27.4920211,
+          "obs_ec_lon_deg": 5.8320325,
+          "obs_ec_lat_deg": -1.2994552
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 123.308817472,
+          "dec_icrf_deg": 20.381010826,
+          "ra_app_deg": 124.044889034,
+          "dec_app_deg": 20.223305756,
+          "dist_au": 4.31113426794677,
+          "deldot_kms": -9.3003452,
+          "obs_ec_lon_deg": 121.6915495,
+          "obs_ec_lat_deg": 0.4580709
+        }
+      ]
+    },
+    "6": {
+      "swe_id": 6,
+      "name": "Saturn Barycenter",
+      "horizons_command": "6",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 4.585744951,
+          "dec_icrf_deg": -0.614789707,
+          "ra_app_deg": 2.662710234,
+          "dec_app_deg": -1.450107504,
+          "dist_au": 9.53785217792224,
+          "deldot_kms": 28.3932133,
+          "obs_ec_lon_deg": 1.8658041,
+          "obs_ec_lat_deg": -2.3900037
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 269.041737207,
+          "dec_icrf_deg": -22.441663121,
+          "ra_app_deg": 267.530240289,
+          "dec_app_deg": -22.424383255,
+          "dist_au": 11.0246699296101,
+          "deldot_kms": -6.2852163,
+          "obs_ec_lon_deg": 267.7167438,
+          "obs_ec_lat_deg": 1.0076937
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 217.138972035,
+          "dec_icrf_deg": -12.079987068,
+          "ra_app_deg": 216.131542816,
+          "dec_app_deg": -11.745505305,
+          "dist_au": 9.37150877464537,
+          "deldot_kms": 25.7687984,
+          "obs_ec_lon_deg": 217.6755408,
+          "obs_ec_lat_deg": 2.461791
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 171.727053134,
+          "dec_icrf_deg": 5.752976053,
+          "ra_app_deg": 171.083458955,
+          "dec_app_deg": 6.027989641,
+          "dist_au": 8.96249210305969,
+          "deldot_kms": -26.861124,
+          "obs_ec_lon_deg": 169.4374162,
+          "obs_ec_lat_deg": 2.0062054
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 111.301933731,
+          "dec_icrf_deg": 21.92352745,
+          "ra_app_deg": 110.934900983,
+          "dec_app_deg": 21.971536046,
+          "dist_au": 9.98938647869557,
+          "deldot_kms": 10.0634035,
+          "obs_ec_lon_deg": 109.3511001,
+          "obs_ec_lat_deg": -0.0740023
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 38.766027502,
+          "dec_icrf_deg": 12.616279675,
+          "ra_app_deg": 38.765415018,
+          "dec_app_deg": 12.614765627,
+          "dist_au": 8.65278568673054,
+          "deldot_kms": 24.9104532,
+          "obs_ec_lon_deg": 40.395664,
+          "obs_ec_lat_deg": -2.44486
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 171.873281277,
+          "dec_icrf_deg": 5.65744242,
+          "ra_app_deg": 171.996910991,
+          "dec_app_deg": 5.604916026,
+          "dist_au": 10.2762349046,
+          "deldot_kms": 15.2683458,
+          "obs_ec_lon_deg": 170.4402434,
+          "obs_ec_lat_deg": 1.9766622
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 346.02756929,
+          "dec_icrf_deg": -7.801614914,
+          "ra_app_deg": 346.337420846,
+          "dec_app_deg": -7.673347439,
+          "dist_au": 10.513238767232,
+          "deldot_kms": -16.5672124,
+          "obs_ec_lon_deg": 344.4546658,
+          "obs_ec_lat_deg": -1.6844276
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 4.2982679,
+          "dec_icrf_deg": -0.453008802,
+          "ra_app_deg": 4.630470464,
+          "dec_app_deg": -0.308907939,
+          "dist_au": 10.4866098354667,
+          "deldot_kms": 2.0215965,
+          "obs_ec_lon_deg": 4.127246,
+          "obs_ec_lat_deg": -2.1237037
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 13.184122851,
+          "dec_icrf_deg": 3.10656909,
+          "ra_app_deg": 13.525708175,
+          "dec_app_deg": 3.250959086,
+          "dist_au": 9.65213084695906,
+          "deldot_kms": -27.9586043,
+          "obs_ec_lon_deg": 13.7091534,
+          "obs_ec_lat_deg": -2.3410529
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 125.466238131,
+          "dec_icrf_deg": 19.799207837,
+          "ra_app_deg": 125.975491431,
+          "dec_app_deg": 19.682256444,
+          "dist_au": 8.16044460194878,
+          "deldot_kms": -11.2246371,
+          "obs_ec_lon_deg": 123.5818692,
+          "obs_ec_lat_deg": 0.3446503
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 298.95735708,
+          "dec_icrf_deg": -20.976083773,
+          "ra_app_deg": 299.689083324,
+          "dec_app_deg": -20.838747484,
+          "dist_au": 10.9220057179228,
+          "deldot_kms": 8.2357032,
+          "obs_ec_lon_deg": 297.5741805,
+          "obs_ec_lat_deg": -0.2035783
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 4.585749678,
+          "dec_icrf_deg": -0.614787206,
+          "ra_app_deg": 2.662714956,
+          "dec_app_deg": -1.450105,
+          "dist_au": 9.53785397257094,
+          "deldot_kms": 28.3932057,
+          "obs_ec_lon_deg": 1.8658095,
+          "obs_ec_lat_deg": -2.3900033
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 269.041734377,
+          "dec_icrf_deg": -22.441663087,
+          "ra_app_deg": 267.530237458,
+          "dec_app_deg": -22.424383193,
+          "dist_au": 11.0246700113034,
+          "deldot_kms": -6.2852062,
+          "obs_ec_lon_deg": 267.7167412,
+          "obs_ec_lat_deg": 1.0076937
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 217.138968241,
+          "dec_icrf_deg": -12.079987095,
+          "ra_app_deg": 216.131539023,
+          "dec_app_deg": -11.745505313,
+          "dist_au": 9.37151289574452,
+          "deldot_kms": 25.768857,
+          "obs_ec_lon_deg": 217.6755373,
+          "obs_ec_lat_deg": 2.4617898
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 171.727052653,
+          "dec_icrf_deg": 5.752977912,
+          "ra_app_deg": 171.083458523,
+          "dec_app_deg": 6.027991478,
+          "dist_au": 8.96248690812258,
+          "deldot_kms": -26.8610633,
+          "obs_ec_lon_deg": 169.4374151,
+          "obs_ec_lat_deg": 2.0062069
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 111.302004843,
+          "dec_icrf_deg": 21.923518628,
+          "ra_app_deg": 110.93497216,
+          "dec_app_deg": 21.971527375,
+          "dist_au": 9.98938958545132,
+          "deldot_kms": 10.0631961,
+          "obs_ec_lon_deg": 109.3511667,
+          "obs_ec_lat_deg": -0.0740015
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 38.766011995,
+          "dec_icrf_deg": 12.616278444,
+          "ra_app_deg": 38.765399477,
+          "dec_app_deg": 12.614764381,
+          "dist_au": 8.65279637448391,
+          "deldot_kms": 24.9106487,
+          "obs_ec_lon_deg": 40.3956492,
+          "obs_ec_lat_deg": -2.4448565
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 171.873360299,
+          "dec_icrf_deg": 5.657407916,
+          "ra_app_deg": 171.996989977,
+          "dec_app_deg": 5.604881518,
+          "dist_au": 10.2762416594502,
+          "deldot_kms": 15.2680716,
+          "obs_ec_lon_deg": 170.4403293,
+          "obs_ec_lat_deg": 1.9766615
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 346.027650175,
+          "dec_icrf_deg": -7.801583417,
+          "ra_app_deg": 346.337501728,
+          "dec_app_deg": -7.673315872,
+          "dist_au": 10.5132311053876,
+          "deldot_kms": -16.5675027,
+          "obs_ec_lon_deg": 344.454752,
+          "obs_ec_lat_deg": -1.6844295
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 4.298359499,
+          "dec_icrf_deg": -0.452969311,
+          "ra_app_deg": 4.63056207,
+          "dec_app_deg": -0.308868462,
+          "dist_au": 10.4866107703078,
+          "deldot_kms": 2.021246,
+          "obs_ec_lon_deg": 4.1273459,
+          "obs_ec_lat_deg": -2.1237038
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 13.184166448,
+          "dec_icrf_deg": 3.1065837,
+          "ra_app_deg": 13.525751864,
+          "dec_app_deg": 3.250973706,
+          "dist_au": 9.65211791704498,
+          "deldot_kms": -27.9586864,
+          "obs_ec_lon_deg": 13.7091993,
+          "obs_ec_lat_deg": -2.3410563
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 125.466178959,
+          "dec_icrf_deg": 19.799222729,
+          "ra_app_deg": 125.975432404,
+          "dec_app_deg": 19.682271488,
+          "dist_au": 8.16043941103677,
+          "deldot_kms": -11.2242353,
+          "obs_ec_lon_deg": 123.5818116,
+          "obs_ec_lat_deg": 0.344652
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 298.957454578,
+          "dec_icrf_deg": -20.97606682,
+          "ra_app_deg": 299.689180653,
+          "dec_app_deg": -20.838730113,
+          "dist_au": 10.9220095265855,
+          "deldot_kms": 8.2353543,
+          "obs_ec_lon_deg": 297.5742731,
+          "obs_ec_lat_deg": -0.2035792
+        }
+      ]
+    },
+    "7": {
+      "swe_id": 7,
+      "name": "Uranus Barycenter",
+      "horizons_command": "7",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 22.830676675,
+          "dec_icrf_deg": 8.933236364,
+          "ra_app_deg": 20.862128646,
+          "dec_app_deg": 8.156542352,
+          "dist_au": 19.6745227244352,
+          "deldot_kms": 29.0935653,
+          "obs_ec_lon_deg": 22.3263364,
+          "obs_ec_lat_deg": -0.582539
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 250.009676238,
+          "dec_icrf_deg": -22.116355426,
+          "ra_app_deg": 248.518161745,
+          "dec_app_deg": -21.918580664,
+          "dist_au": 19.8378175749187,
+          "deldot_kms": -14.6687612,
+          "obs_ec_lon_deg": 250.1392484,
+          "obs_ec_lat_deg": 0.0634028
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 357.108308699,
+          "dec_icrf_deg": -2.096564649,
+          "ra_app_deg": 356.150887644,
+          "dec_app_deg": -2.511389905,
+          "dist_au": 19.792724082354,
+          "deldot_kms": -27.8268206,
+          "obs_ec_lon_deg": 355.470662,
+          "obs_ec_lat_deg": -0.7743386
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 93.686914477,
+          "dec_icrf_deg": 23.671464313,
+          "ra_app_deg": 92.929841184,
+          "dec_app_deg": 23.689731723,
+          "dist_au": 17.9698662694634,
+          "deldot_kms": 3.5352957,
+          "obs_ec_lon_deg": 92.6827976,
+          "obs_ec_lat_deg": 0.2689173
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 206.966296379,
+          "dec_icrf_deg": -10.547809589,
+          "ra_app_deg": 206.647417093,
+          "dec_app_deg": -10.42765152,
+          "dist_au": 17.960624946407,
+          "deldot_kms": 25.3269766,
+          "obs_ec_lon_deg": 208.4707257,
+          "obs_ec_lat_deg": 0.5392768
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 317.483783318,
+          "dec_icrf_deg": -17.018850631,
+          "ra_app_deg": 317.474779911,
+          "dec_app_deg": -17.020339467,
+          "dist_au": 20.7271633761192,
+          "deldot_kms": 17.1062743,
+          "obs_ec_lon_deg": 314.809137,
+          "obs_ec_lat_deg": -0.658324
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 356.509702896,
+          "dec_icrf_deg": -2.375035975,
+          "ra_app_deg": 356.641110263,
+          "dec_app_deg": -2.318155013,
+          "dist_au": 19.2849860278977,
+          "deldot_kms": -17.4792353,
+          "obs_ec_lon_deg": 355.9970683,
+          "obs_ec_lat_deg": -0.7920755
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 48.479390078,
+          "dec_icrf_deg": 17.700656172,
+          "ra_app_deg": 48.81588913,
+          "dec_app_deg": 17.790202596,
+          "dist_au": 20.4418512469976,
+          "deldot_kms": 15.6255994,
+          "obs_ec_lon_deg": 51.1708443,
+          "obs_ec_lat_deg": -0.2705886
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 55.722354945,
+          "dec_icrf_deg": 19.52866434,
+          "ra_app_deg": 56.099452965,
+          "dec_app_deg": 19.612277737,
+          "dist_au": 19.9810492355774,
+          "deldot_kms": 25.1046984,
+          "obs_ec_lon_deg": 58.3049788,
+          "obs_ec_lat_deg": -0.1738862
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 60.828002107,
+          "dec_icrf_deg": 20.571286656,
+          "ra_app_deg": 61.212232603,
+          "dec_app_deg": 20.644008837,
+          "dist_au": 20.3601787788776,
+          "deldot_kms": -13.3336355,
+          "obs_ec_lon_deg": 63.2148361,
+          "obs_ec_lat_deg": -0.1571298
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 98.687913027,
+          "dec_icrf_deg": 23.531362439,
+          "ra_app_deg": 99.225272552,
+          "dec_app_deg": 23.498101475,
+          "dist_au": 17.9059970629676,
+          "deldot_kms": 0.726494,
+          "obs_ec_lon_deg": 98.4545365,
+          "obs_ec_lat_deg": 0.3362844
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 171.145815933,
+          "dec_icrf_deg": 4.672918109,
+          "ra_app_deg": 171.795349846,
+          "dec_app_deg": 4.394945342,
+          "dist_au": 17.9239954022171,
+          "deldot_kms": -28.0910513,
+          "obs_ec_lon_deg": 170.7325278,
+          "obs_ec_lat_deg": 0.786725
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 22.830676687,
+          "dec_icrf_deg": 8.93323644,
+          "ra_app_deg": 20.862128653,
+          "dec_app_deg": 8.156542427,
+          "dist_au": 19.6745245633454,
+          "deldot_kms": 29.0935774,
+          "obs_ec_lon_deg": 22.3263364,
+          "obs_ec_lat_deg": -0.5825389
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 250.009674909,
+          "dec_icrf_deg": -22.116355254,
+          "ra_app_deg": 248.518160417,
+          "dec_app_deg": -21.91858048,
+          "dist_au": 19.8378177655787,
+          "deldot_kms": -14.6687515,
+          "obs_ec_lon_deg": 250.1392472,
+          "obs_ec_lat_deg": 0.0634028
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 357.108308086,
+          "dec_icrf_deg": -2.096565098,
+          "ra_app_deg": 356.150887072,
+          "dec_app_deg": -2.511390336,
+          "dist_au": 19.7927196321432,
+          "deldot_kms": -27.8267828,
+          "obs_ec_lon_deg": 355.4706614,
+          "obs_ec_lat_deg": -0.7743387
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 93.686898894,
+          "dec_icrf_deg": 23.671464722,
+          "ra_app_deg": 92.929825616,
+          "dec_app_deg": 23.689732053,
+          "dist_au": 17.9698669532115,
+          "deldot_kms": 3.5354763,
+          "obs_ec_lon_deg": 92.6827834,
+          "obs_ec_lat_deg": 0.2689173
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 206.966289294,
+          "dec_icrf_deg": -10.547807269,
+          "ra_app_deg": 206.647410004,
+          "dec_app_deg": -10.427649185,
+          "dist_au": 17.9606327654034,
+          "deldot_kms": 25.3271057,
+          "obs_ec_lon_deg": 208.4707184,
+          "obs_ec_lat_deg": 0.5392765
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 317.483820663,
+          "dec_icrf_deg": -17.018839489,
+          "ra_app_deg": 317.474817245,
+          "dec_app_deg": -17.020328327,
+          "dist_au": 20.7271707153874,
+          "deldot_kms": 17.1059693,
+          "obs_ec_lon_deg": 314.8091744,
+          "obs_ec_lat_deg": -0.6583238
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 356.509682517,
+          "dec_icrf_deg": -2.375045107,
+          "ra_app_deg": 356.641089936,
+          "dec_app_deg": -2.318164125,
+          "dist_au": 19.2849782949346,
+          "deldot_kms": -17.4789286,
+          "obs_ec_lon_deg": 355.997046,
+          "obs_ec_lat_deg": -0.7920758
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 48.479431615,
+          "dec_icrf_deg": 17.700667202,
+          "ra_app_deg": 48.815930676,
+          "dec_app_deg": 17.790213539,
+          "dist_au": 20.4418584732475,
+          "deldot_kms": 15.6252711,
+          "obs_ec_lon_deg": 51.1708854,
+          "obs_ec_lat_deg": -0.2705884
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 55.722385058,
+          "dec_icrf_deg": 19.52867109,
+          "ra_app_deg": 56.099483049,
+          "dec_app_deg": 19.612284401,
+          "dist_au": 19.9810608456299,
+          "deldot_kms": 25.1044892,
+          "obs_ec_lon_deg": 58.3050079,
+          "obs_ec_lat_deg": -0.173886
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 60.828046949,
+          "dec_icrf_deg": 20.571295021,
+          "ra_app_deg": 61.212277539,
+          "dec_app_deg": 20.644017112,
+          "dist_au": 20.3601726124392,
+          "deldot_kms": -13.3339654,
+          "obs_ec_lon_deg": 63.2148789,
+          "obs_ec_lat_deg": -0.1571298
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 98.687875405,
+          "dec_icrf_deg": 23.531364634,
+          "ra_app_deg": 99.225234966,
+          "dec_app_deg": 23.498103797,
+          "dist_au": 17.905997399048,
+          "deldot_kms": 0.7269309,
+          "obs_ec_lon_deg": 98.4545019,
+          "obs_ec_lat_deg": 0.3362845
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 171.145811689,
+          "dec_icrf_deg": 4.672920526,
+          "ra_app_deg": 171.795345698,
+          "dec_app_deg": 4.394947721,
+          "dist_au": 17.9239824110945,
+          "deldot_kms": -28.090905,
+          "obs_ec_lon_deg": 170.7325231,
+          "obs_ec_lat_deg": 0.7867255
+        }
+      ]
+    },
+    "8": {
+      "swe_id": 8,
+      "name": "Neptune Barycenter",
+      "horizons_command": "8",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 336.903240228,
+          "dec_icrf_deg": -10.42604749,
+          "ra_app_deg": 334.911077472,
+          "dec_app_deg": -11.189886035,
+          "dist_au": 30.5654017925141,
+          "deldot_kms": 23.8029866,
+          "obs_ec_lon_deg": 332.6856967,
+          "obs_ec_lat_deg": -0.7132975
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 86.335918153,
+          "dec_icrf_deg": 22.10956006,
+          "ra_app_deg": 84.841069687,
+          "dec_app_deg": 22.066379319,
+          "dist_au": 28.9202265660462,
+          "deldot_kms": 7.7998271,
+          "obs_ec_lon_deg": 85.2186466,
+          "obs_ec_lat_deg": -1.299653
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 144.365529142,
+          "dec_icrf_deg": 14.534190695,
+          "ra_app_deg": 143.338756434,
+          "dec_app_deg": 14.870804326,
+          "dist_au": 30.8794566914296,
+          "deldot_kms": 18.479408,
+          "obs_ec_lon_deg": 140.8345469,
+          "obs_ec_lat_deg": 0.3336518
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 197.177060117,
+          "dec_icrf_deg": -5.578121863,
+          "ra_app_deg": 196.527069021,
+          "dec_app_deg": -5.311858517,
+          "dist_au": 30.4037158886326,
+          "deldot_kms": -29.8393225,
+          "obs_ec_lon_deg": 197.2660375,
+          "obs_ec_lat_deg": 1.5917245
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 248.868193167,
+          "dec_icrf_deg": -20.40398138,
+          "ra_app_deg": 248.516780469,
+          "dec_app_deg": -20.354304392,
+          "dist_au": 29.3384827804581,
+          "deldot_kms": 9.4032522,
+          "obs_ec_lon_deg": 249.9100274,
+          "obs_ec_lat_deg": 1.6007951
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 305.442623555,
+          "dec_icrf_deg": -19.21243795,
+          "ra_app_deg": 305.432803804,
+          "dec_app_deg": -19.213246467,
+          "dist_au": 31.0244926146295,
+          "deldot_kms": 11.6092766,
+          "obs_ec_lon_deg": 303.1929735,
+          "obs_ec_lat_deg": 0.2350034
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 327.539275502,
+          "dec_icrf_deg": -13.540517831,
+          "ra_app_deg": 327.67917427,
+          "dec_app_deg": -13.492695169,
+          "dist_au": 29.0217192196364,
+          "deldot_kms": -3.2144923,
+          "obs_ec_lon_deg": 325.2618777,
+          "obs_ec_lat_deg": -0.4161001
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 358.520426207,
+          "dec_icrf_deg": -1.973353866,
+          "ra_app_deg": 358.825269086,
+          "dec_app_deg": -1.841020348,
+          "dist_au": 30.8325246058733,
+          "deldot_kms": -10.2758131,
+          "obs_ec_lon_deg": 358.1899469,
+          "obs_ec_lat_deg": -1.2219158
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 1.814243981,
+          "dec_icrf_deg": -0.637423235,
+          "ra_app_deg": 2.146493484,
+          "dec_app_deg": -0.493085195,
+          "dist_au": 30.8779752897882,
+          "deldot_kms": 1.3550994,
+          "obs_ec_lon_deg": 1.7734639,
+          "obs_ec_lat_deg": -1.306072
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 4.1890508,
+          "dec_icrf_deg": 0.3338402,
+          "ra_app_deg": 4.529785275,
+          "dec_app_deg": 0.48174058,
+          "dist_au": 29.9377463092738,
+          "deldot_kms": -29.0703811,
+          "obs_ec_lon_deg": 4.3485697,
+          "obs_ec_lat_deg": -1.3579501
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 18.234464991,
+          "dec_icrf_deg": 5.928662082,
+          "ra_app_deg": 18.689799975,
+          "dec_app_deg": 6.112482983,
+          "dist_au": 29.6654342901801,
+          "deldot_kms": 29.6862101,
+          "obs_ec_lon_deg": 19.5622369,
+          "obs_ec_lat_deg": -1.6620698
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 50.964585037,
+          "dec_icrf_deg": 16.785272439,
+          "ra_app_deg": 51.679730462,
+          "dec_app_deg": 16.959948559,
+          "dist_au": 29.1396334551482,
+          "deldot_kms": 22.0862435,
+          "obs_ec_lon_deg": 53.6034448,
+          "obs_ec_lat_deg": -1.7627926
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 336.903242901,
+          "dec_icrf_deg": -10.426046437,
+          "ra_app_deg": 334.911080157,
+          "dec_app_deg": -11.189884999,
+          "dist_au": 30.5654032970209,
+          "deldot_kms": 23.8029527,
+          "obs_ec_lon_deg": 332.6856995,
+          "obs_ec_lat_deg": -0.7132975
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 86.335918815,
+          "dec_icrf_deg": 22.109560068,
+          "ra_app_deg": 84.841070347,
+          "dec_app_deg": 22.066379333,
+          "dist_au": 28.9202264646663,
+          "deldot_kms": 7.7998152,
+          "obs_ec_lon_deg": 85.2186473,
+          "obs_ec_lat_deg": -1.299653
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 144.365537287,
+          "dec_icrf_deg": 14.534188018,
+          "ra_app_deg": 143.338764608,
+          "dec_app_deg": 14.870801681,
+          "dist_au": 30.8794596467507,
+          "deldot_kms": 18.4793061,
+          "obs_ec_lon_deg": 140.8345553,
+          "obs_ec_lat_deg": 0.3336518
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 197.177063354,
+          "dec_icrf_deg": -5.578122832,
+          "ra_app_deg": 196.527072308,
+          "dec_app_deg": -5.311859511,
+          "dist_au": 30.4037101176793,
+          "deldot_kms": -29.8393439,
+          "obs_ec_lon_deg": 197.2660409,
+          "obs_ec_lat_deg": 1.5917248
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 248.86817892,
+          "dec_icrf_deg": -20.403979653,
+          "ra_app_deg": 248.51676625,
+          "dec_app_deg": -20.354302629,
+          "dist_au": 29.3384856834808,
+          "deldot_kms": 9.4035061,
+          "obs_ec_lon_deg": 249.9100139,
+          "obs_ec_lat_deg": 1.6007949
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 305.442650822,
+          "dec_icrf_deg": -19.21243202,
+          "ra_app_deg": 305.432831073,
+          "dec_app_deg": -19.213240535,
+          "dist_au": 31.02449759544,
+          "deldot_kms": 11.6089284,
+          "obs_ec_lon_deg": 303.1929999,
+          "obs_ec_lat_deg": 0.2350032
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 327.539255456,
+          "dec_icrf_deg": -13.540524948,
+          "ra_app_deg": 327.67915425,
+          "dec_app_deg": -13.492702289,
+          "dist_au": 29.0217177975895,
+          "deldot_kms": -3.2141061,
+          "obs_ec_lon_deg": 325.261857,
+          "obs_ec_lat_deg": -0.4161003
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 358.520452666,
+          "dec_icrf_deg": -1.973342719,
+          "ra_app_deg": 358.825295571,
+          "dec_app_deg": -1.841009183,
+          "dist_au": 30.8325198535706,
+          "deldot_kms": -10.2761806,
+          "obs_ec_lon_deg": 358.1899756,
+          "obs_ec_lat_deg": -1.2219161
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 1.814271845,
+          "dec_icrf_deg": -0.637411232,
+          "ra_app_deg": 2.146521362,
+          "dec_app_deg": -0.493073205,
+          "dist_au": 30.8779759163843,
+          "deldot_kms": 1.354702,
+          "obs_ec_lon_deg": 1.7734943,
+          "obs_ec_lat_deg": -1.3060721
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 4.189057347,
+          "dec_icrf_deg": 0.333842262,
+          "ra_app_deg": 4.529791906,
+          "dec_app_deg": 0.481742677,
+          "dist_au": 29.9377328651987,
+          "deldot_kms": -29.0704075,
+          "obs_ec_lon_deg": 4.3485767,
+          "obs_ec_lat_deg": -1.3579508
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 18.234465276,
+          "dec_icrf_deg": 5.928662973,
+          "ra_app_deg": 18.689800204,
+          "dec_app_deg": 6.112483851,
+          "dist_au": 29.6654480190774,
+          "deldot_kms": 29.6862794,
+          "obs_ec_lon_deg": 19.5622375,
+          "obs_ec_lat_deg": -1.6620691
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 50.964570999,
+          "dec_icrf_deg": 16.785269632,
+          "ra_app_deg": 51.679716365,
+          "dec_app_deg": 16.95994579,
+          "dist_au": 29.1396436693678,
+          "deldot_kms": 22.0865331,
+          "obs_ec_lon_deg": 53.6034311,
+          "obs_ec_lat_deg": -1.7627919
+        }
+      ]
+    },
+    "9": {
+      "swe_id": 9,
+      "name": "Pluto Barycenter",
+      "horizons_command": "9",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 32.941259296,
+          "dec_icrf_deg": -4.805231388,
+          "ra_app_deg": 31.059977563,
+          "dec_app_deg": -5.516591933,
+          "dist_au": 48.5201674524737,
+          "deldot_kms": 27.963968,
+          "obs_ec_lon_deg": 26.9139885,
+          "obs_ec_lat_deg": -17.0141542
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 76.479621255,
+          "dec_icrf_deg": 13.050723873,
+          "ra_app_deg": 75.084669617,
+          "dec_app_deg": 12.913923358,
+          "dist_au": 46.079029794347,
+          "deldot_kms": 11.9033919,
+          "obs_ec_lon_deg": 75.2513852,
+          "obs_ec_lat_deg": -9.7769668
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 105.074953214,
+          "dec_icrf_deg": 20.841563528,
+          "ra_app_deg": 103.95726199,
+          "dec_app_deg": 20.944825937,
+          "dist_au": 43.361255382718,
+          "deldot_kms": -0.2754002,
+          "obs_ec_lon_deg": 103.0253065,
+          "obs_ec_lat_deg": -1.8734125
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 143.672960378,
+          "dec_icrf_deg": 23.070289793,
+          "ra_app_deg": 142.965638642,
+          "dec_app_deg": 23.293288162,
+          "dist_au": 35.5511011582988,
+          "deldot_kms": -19.474047,
+          "obs_ec_lon_deg": 137.7983722,
+          "obs_ec_lat_deg": 8.201427
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 193.033375791,
+          "dec_icrf_deg": 12.793771075,
+          "ra_app_deg": 192.730787104,
+          "dec_app_deg": 12.926814895,
+          "dist_au": 30.6076102490476,
+          "deldot_kms": 26.8946288,
+          "obs_ec_lon_deg": 186.4851032,
+          "obs_ec_lat_deg": 16.8990609
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 251.428089878,
+          "dec_icrf_deg": -11.396437622,
+          "ra_app_deg": 251.419140922,
+          "dec_app_deg": -11.394293212,
+          "dist_au": 31.0643668709995,
+          "deldot_kms": -13.7851593,
+          "obs_ec_lon_deg": 251.4547382,
+          "obs_ec_lat_deg": 10.8552379
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 270.801514169,
+          "dec_icrf_deg": -17.818454645,
+          "ra_app_deg": 270.950324749,
+          "dec_app_deg": -17.818477253,
+          "dist_au": 30.9997008300512,
+          "deldot_kms": 22.5220885,
+          "obs_ec_lon_deg": 270.9091014,
+          "obs_ec_lat_deg": 5.6178644
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 304.587143852,
+          "dec_icrf_deg": -22.68343336,
+          "ra_app_deg": 304.941963511,
+          "dec_app_deg": -22.608882706,
+          "dist_au": 35.193476982512,
+          "deldot_kms": -27.5810574,
+          "obs_ec_lon_deg": 301.967595,
+          "obs_ec_lat_deg": -2.9641546
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 307.996366675,
+          "dec_icrf_deg": -22.896918237,
+          "ra_app_deg": 308.379442399,
+          "dec_app_deg": -22.808779137,
+          "dist_au": 36.0360644212864,
+          "deldot_kms": -22.8667407,
+          "obs_ec_lon_deg": 305.0054504,
+          "obs_ec_lat_deg": -3.9129136
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 308.118251726,
+          "dec_icrf_deg": -23.16536247,
+          "ra_app_deg": 308.514349534,
+          "dec_app_deg": -23.073782719,
+          "dist_au": 34.7038117158193,
+          "deldot_kms": -15.5289762,
+          "obs_ec_lon_deg": 305.0602563,
+          "obs_ec_lat_deg": -4.2007979
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 321.320727919,
+          "dec_icrf_deg": -23.354798167,
+          "ra_app_deg": 321.814844046,
+          "dec_app_deg": -23.202707869,
+          "dist_au": 38.5088234613638,
+          "deldot_kms": 18.9380492,
+          "obs_ec_lon_deg": 316.8168999,
+          "obs_ec_lat_deg": -7.7899564
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 343.552836577,
+          "dec_icrf_deg": -20.744199209,
+          "ra_app_deg": 344.223403083,
+          "dec_app_deg": -20.47700624,
+          "dist_au": 41.9511721446952,
+          "deldot_kms": 25.7051414,
+          "obs_ec_lon_deg": 337.5330391,
+          "obs_ec_lat_deg": -12.6913705
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 32.941258722,
+          "dec_icrf_deg": -4.805230912,
+          "ra_app_deg": 31.05997698,
+          "dec_app_deg": -5.516591463,
+          "dist_au": 48.5201692199815,
+          "deldot_kms": 27.9639841,
+          "obs_ec_lon_deg": 26.9139881,
+          "obs_ec_lat_deg": -17.0141536
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 76.479621652,
+          "dec_icrf_deg": 13.050723859,
+          "ra_app_deg": 75.084670013,
+          "dec_app_deg": 12.913923348,
+          "dist_au": 46.0790296396298,
+          "deldot_kms": 11.903381,
+          "obs_ec_lon_deg": 75.2513856,
+          "obs_ec_lat_deg": -9.7769668
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 105.074960744,
+          "dec_icrf_deg": 20.841563067,
+          "ra_app_deg": 103.957269548,
+          "dec_app_deg": 20.944825522,
+          "dist_au": 43.3612553386637,
+          "deldot_kms": -0.2755326,
+          "obs_ec_lon_deg": 103.0253136,
+          "obs_ec_lat_deg": -1.8734123
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 143.672954685,
+          "dec_icrf_deg": 23.070292886,
+          "ra_app_deg": 142.965632974,
+          "dec_app_deg": 23.293291226,
+          "dist_au": 35.5510973919979,
+          "deldot_kms": -19.4739064,
+          "obs_ec_lon_deg": 137.7983662,
+          "obs_ec_lat_deg": 8.2014283
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 193.033374912,
+          "dec_icrf_deg": 12.793766378,
+          "ra_app_deg": 192.730786206,
+          "dec_app_deg": 12.926810208,
+          "dist_au": 30.6076185520177,
+          "deldot_kms": 26.8946611,
+          "obs_ec_lon_deg": 186.4851044,
+          "obs_ec_lat_deg": 16.8990563
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 251.428115901,
+          "dec_icrf_deg": -11.396439833,
+          "ra_app_deg": 251.419167009,
+          "dec_app_deg": -11.39429544,
+          "dist_au": 31.0643609565104,
+          "deldot_kms": -13.7854854,
+          "obs_ec_lon_deg": 251.4547643,
+          "obs_ec_lat_deg": 10.855239
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 270.801502087,
+          "dec_icrf_deg": -17.818457761,
+          "ra_app_deg": 270.950312623,
+          "dec_app_deg": -17.818480373,
+          "dist_au": 30.9997107941412,
+          "deldot_kms": 22.5223482,
+          "obs_ec_lon_deg": 270.9090897,
+          "obs_ec_lat_deg": 5.6178614
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 304.587153849,
+          "dec_icrf_deg": -22.683433534,
+          "ra_app_deg": 304.941973586,
+          "dec_app_deg": -22.608882832,
+          "dist_au": 35.1934642272357,
+          "deldot_kms": -27.5811452,
+          "obs_ec_lon_deg": 301.9676041,
+          "obs_ec_lat_deg": -2.9641569
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 307.996384628,
+          "dec_icrf_deg": -22.896916413,
+          "ra_app_deg": 308.379460404,
+          "dec_app_deg": -22.808777248,
+          "dist_au": 36.0360538461814,
+          "deldot_kms": -22.8669718,
+          "obs_ec_lon_deg": 305.005467,
+          "obs_ec_lat_deg": -3.9129159
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 308.118236889,
+          "dec_icrf_deg": -23.165368054,
+          "ra_app_deg": 308.514334785,
+          "dec_app_deg": -23.073788324,
+          "dist_au": 34.7038045342961,
+          "deldot_kms": -15.5286451,
+          "obs_ec_lon_deg": 305.0602417,
+          "obs_ec_lat_deg": -4.2007999
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 321.320748308,
+          "dec_icrf_deg": -23.35479115,
+          "ra_app_deg": 321.814864362,
+          "dec_app_deg": -23.202700812,
+          "dist_au": 38.5088322194648,
+          "deldot_kms": 18.9377223,
+          "obs_ec_lon_deg": 316.81692,
+          "obs_ec_lat_deg": -7.7899556
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 343.552848351,
+          "dec_icrf_deg": -20.744191328,
+          "ra_app_deg": 344.223414775,
+          "dec_app_deg": -20.476998349,
+          "dist_au": 41.9511840323709,
+          "deldot_kms": 25.7049178,
+          "obs_ec_lon_deg": 337.5330526,
+          "obs_ec_lat_deg": -12.6913675
+        }
+      ]
+    },
+    "17": {
+      "swe_id": 17,
+      "name": "Ceres",
+      "horizons_command": "1;",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 310.153614413,
+          "dec_icrf_deg": -24.964843899,
+          "ra_app_deg": 307.918006691,
+          "dec_app_deg": -25.491358676,
+          "dist_au": 3.8386112110734,
+          "deldot_kms": 10.1748928,
+          "obs_ec_lon_deg": 303.9300432,
+          "obs_ec_lat_deg": -6.393685
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 272.655448059,
+          "dec_icrf_deg": -24.441037277,
+          "ra_app_deg": 271.120594473,
+          "dec_app_deg": -24.458744209,
+          "dist_au": 3.81714724208998,
+          "deldot_kms": -2.6494637,
+          "obs_ec_lon_deg": 271.0201796,
+          "obs_ec_lat_deg": -1.0110551
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 91.823662779,
+          "dec_icrf_deg": 24.234591933,
+          "ra_app_deg": 90.67246085,
+          "dec_app_deg": 24.242040481,
+          "dist_au": 3.64982725661762,
+          "deldot_kms": -5.5170086,
+          "obs_ec_lon_deg": 90.6132195,
+          "obs_ec_lat_deg": 0.7961474
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 234.459295436,
+          "dec_icrf_deg": -13.521376788,
+          "ra_app_deg": 233.759493462,
+          "dec_app_deg": -13.359267796,
+          "dist_au": 3.26414885305831,
+          "deldot_kms": -15.3058975,
+          "obs_ec_lon_deg": 234.6834805,
+          "obs_ec_lat_deg": 5.7551629
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 47.765055473,
+          "dec_icrf_deg": 11.398318239,
+          "ra_app_deg": 47.430457984,
+          "dec_app_deg": 11.305474129,
+          "dist_au": 3.54219165341096,
+          "deldot_kms": -16.0922935,
+          "obs_ec_lon_deg": 48.14723,
+          "obs_ec_lat_deg": -6.1666527
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 188.81826252,
+          "dec_icrf_deg": 9.0896625,
+          "ra_app_deg": 188.814563081,
+          "dec_app_deg": 9.090110963,
+          "dist_au": 2.25682815284856,
+          "deldot_kms": -21.9193756,
+          "obs_ec_lon_deg": 184.4528993,
+          "obs_ec_lat_deg": 11.8375403
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 185.565537094,
+          "dec_icrf_deg": 5.800121841,
+          "ra_app_deg": 185.688719664,
+          "dec_app_deg": 5.747108674,
+          "dist_au": 3.22017925720098,
+          "deldot_kms": 16.0384885,
+          "obs_ec_lon_deg": 182.9288374,
+          "obs_ec_lat_deg": 7.5334934
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 289.139795376,
+          "dec_icrf_deg": -23.610040193,
+          "ra_app_deg": 289.505221285,
+          "dec_app_deg": -23.567836069,
+          "dist_au": 2.62871751773185,
+          "deldot_kms": -22.4817143,
+          "obs_ec_lon_deg": 287.8258054,
+          "obs_ec_lat_deg": -1.3280514
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 31.309309963,
+          "dec_icrf_deg": 7.276732211,
+          "ra_app_deg": 31.651899923,
+          "dec_app_deg": 7.401208652,
+          "dist_au": 3.62051625307143,
+          "deldot_kms": 11.739244,
+          "obs_ec_lon_deg": 32.0583512,
+          "obs_ec_lat_deg": -5.0947144
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 67.961747028,
+          "dec_icrf_deg": 19.331569354,
+          "ra_app_deg": 68.345397547,
+          "dec_app_deg": 19.388012742,
+          "dist_au": 3.68305856187942,
+          "deldot_kms": -9.2645664,
+          "obs_ec_lon_deg": 69.6090282,
+          "obs_ec_lat_deg": -2.5302504
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 357.584209515,
+          "dec_icrf_deg": -11.309192969,
+          "ra_app_deg": 358.031634545,
+          "dec_app_deg": -11.116253572,
+          "dist_au": 3.04980915721508,
+          "deldot_kms": 22.3730149,
+          "obs_ec_lon_deg": 353.7388283,
+          "obs_ec_lat_deg": -9.409991
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 108.196179296,
+          "dec_icrf_deg": 29.346439936,
+          "ra_app_deg": 108.995933816,
+          "dec_app_deg": 29.254938395,
+          "dist_au": 1.6400746235408,
+          "deldot_kms": -3.2332298,
+          "obs_ec_lon_deg": 106.6224746,
+          "obs_ec_lat_deg": 6.9128746
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 310.153658982,
+          "dec_icrf_deg": -24.964833913,
+          "ra_app_deg": 307.918051593,
+          "dec_app_deg": -25.491349199,
+          "dist_au": 3.8386118541975,
+          "deldot_kms": 10.1748661,
+          "obs_ec_lon_deg": 303.9300851,
+          "obs_ec_lat_deg": -6.3936858
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 272.655438006,
+          "dec_icrf_deg": -24.441036813,
+          "ra_app_deg": 271.120584422,
+          "dec_app_deg": -24.458743648,
+          "dist_au": 3.81714727652665,
+          "deldot_kms": -2.649458,
+          "obs_ec_lon_deg": 271.0201705,
+          "obs_ec_lat_deg": -1.0110545
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 91.823792469,
+          "dec_icrf_deg": 24.234599098,
+          "ra_app_deg": 90.672590505,
+          "dec_app_deg": 24.242048591,
+          "dist_au": 3.64982637430282,
+          "deldot_kms": -5.517065,
+          "obs_ec_lon_deg": 90.6133377,
+          "obs_ec_lat_deg": 0.796156
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 234.45942552,
+          "dec_icrf_deg": -13.521409947,
+          "ra_app_deg": 233.759623355,
+          "dec_app_deg": -13.359301481,
+          "dist_au": 3.2641458929373,
+          "deldot_kms": -15.3059561,
+          "obs_ec_lon_deg": 234.683612,
+          "obs_ec_lat_deg": 5.75516
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 47.765246452,
+          "dec_icrf_deg": 11.398373774,
+          "ra_app_deg": 47.430648854,
+          "dec_app_deg": 11.305530009,
+          "dist_au": 3.54218668541251,
+          "deldot_kms": -16.0923906,
+          "obs_ec_lon_deg": 48.1474265,
+          "obs_ec_lat_deg": -6.1666496
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 188.818433535,
+          "dec_icrf_deg": 9.089650117,
+          "ra_app_deg": 188.814734176,
+          "dec_app_deg": 9.090098545,
+          "dist_au": 2.25681874872925,
+          "deldot_kms": -21.9193454,
+          "obs_ec_lon_deg": 184.4530625,
+          "obs_ec_lat_deg": 11.8375968
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 185.565813491,
+          "dec_icrf_deg": 5.799971099,
+          "ra_app_deg": 185.688996024,
+          "dec_app_deg": 5.746957954,
+          "dist_au": 3.22018635290684,
+          "deldot_kms": 16.0383825,
+          "obs_ec_lon_deg": 182.9291524,
+          "obs_ec_lat_deg": 7.533465
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 289.13996704,
+          "dec_icrf_deg": -23.610057363,
+          "ra_app_deg": 289.50539301,
+          "dec_app_deg": -23.567852833,
+          "dist_au": 2.6287071209483,
+          "deldot_kms": -22.4817073,
+          "obs_ec_lon_deg": 287.8259592,
+          "obs_ec_lat_deg": -1.328089
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 31.309590856,
+          "dec_icrf_deg": 7.276862365,
+          "ra_app_deg": 31.652181044,
+          "dec_app_deg": 7.401338438,
+          "dist_au": 3.62052168211679,
+          "deldot_kms": 11.7390677,
+          "obs_ec_lon_deg": 32.0586587,
+          "obs_ec_lat_deg": -5.0946871
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 67.962084118,
+          "dec_icrf_deg": 19.331637747,
+          "ra_app_deg": 68.345734967,
+          "dec_app_deg": 19.388080348,
+          "dist_au": 3.68305427730257,
+          "deldot_kms": -9.2647343,
+          "obs_ec_lon_deg": 69.6093532,
+          "obs_ec_lat_deg": -2.5302303
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 357.58438937,
+          "dec_icrf_deg": -11.309067586,
+          "ra_app_deg": 358.03181423,
+          "dec_app_deg": -11.116128183,
+          "dist_au": 3.04981950418028,
+          "deldot_kms": 22.372946,
+          "obs_ec_lon_deg": 353.7390431,
+          "obs_ec_lat_deg": -9.4099473
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 108.195976402,
+          "dec_icrf_deg": 29.346519254,
+          "ra_app_deg": 108.995731633,
+          "dec_app_deg": 29.255018658,
+          "dist_au": 1.64007312837167,
+          "deldot_kms": -3.2328301,
+          "obs_ec_lon_deg": 106.6222879,
+          "obs_ec_lat_deg": 6.9129312
+        }
+      ]
+    },
+    "18": {
+      "swe_id": 18,
+      "name": "Pallas",
+      "horizons_command": "2;",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 293.936941007,
+          "dec_icrf_deg": 1.734420674,
+          "ra_app_deg": 292.029198373,
+          "dec_app_deg": 1.409574969,
+          "dist_au": 4.27766929345762,
+          "deldot_kms": 6.7813864,
+          "obs_ec_lon_deg": 294.0467772,
+          "obs_ec_lat_deg": 23.0445568
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 262.859348526,
+          "dec_icrf_deg": 3.532950469,
+          "ra_app_deg": 261.611753988,
+          "dec_app_deg": 3.608009711,
+          "dist_au": 3.90148196863208,
+          "deldot_kms": -4.3278464,
+          "obs_ec_lon_deg": 260.6135761,
+          "obs_ec_lat_deg": 26.7866259
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 52.987354655,
+          "dec_icrf_deg": -0.549971278,
+          "ra_app_deg": 52.029796121,
+          "dec_app_deg": -0.804163378,
+          "dist_au": 3.04368679425525,
+          "deldot_kms": -21.023183,
+          "obs_ec_lon_deg": 49.3930561,
+          "obs_ec_lat_deg": -19.0580794
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 218.419600131,
+          "dec_icrf_deg": -1.632367255,
+          "ra_app_deg": 217.770877666,
+          "dec_app_deg": -1.414681499,
+          "dist_au": 2.72091024155586,
+          "deldot_kms": -16.7816005,
+          "obs_ec_lon_deg": 215.8785846,
+          "obs_ec_lat_deg": 12.7679621
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 1.162804094,
+          "dec_icrf_deg": 6.914943744,
+          "ra_app_deg": 0.851993959,
+          "dec_app_deg": 6.779286206,
+          "dist_au": 3.10333855442023,
+          "deldot_kms": -27.7874655,
+          "obs_ec_lon_deg": 3.487213,
+          "obs_ec_lat_deg": 5.8790551
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 122.131618612,
+          "dec_icrf_deg": -29.707588507,
+          "ra_app_deg": 122.135428582,
+          "dec_app_deg": -29.707390461,
+          "dist_au": 1.43714830732964,
+          "deldot_kms": -10.110208,
+          "obs_ec_lon_deg": 134.0434933,
+          "obs_ec_lat_deg": -48.3508092
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 154.047489614,
+          "dec_icrf_deg": 4.758659587,
+          "ra_app_deg": 154.171586354,
+          "dec_app_deg": 4.71134505,
+          "dist_au": 3.1610494101377,
+          "deldot_kms": 8.4004436,
+          "obs_ec_lon_deg": 154.3352316,
+          "obs_ec_lat_deg": -5.5871219
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 252.416740074,
+          "dec_icrf_deg": 18.480692213,
+          "ra_app_deg": 252.687103004,
+          "dec_app_deg": 18.434522108,
+          "dist_au": 2.22627857795523,
+          "deldot_kms": -8.7456183,
+          "obs_ec_lon_deg": 248.1815208,
+          "obs_ec_lat_deg": 40.5708884
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 346.845362643,
+          "dec_icrf_deg": -0.499866384,
+          "ra_app_deg": 347.177942913,
+          "dec_app_deg": -0.359825732,
+          "dist_au": 4.16601422852476,
+          "deldot_kms": -7.3074982,
+          "obs_ec_lon_deg": 348.0644264,
+          "obs_ec_lat_deg": 4.7328254
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 15.021312153,
+          "dec_icrf_deg": 3.784865444,
+          "ra_app_deg": 15.363415787,
+          "dec_app_deg": 3.928088799,
+          "dist_au": 3.14976046797862,
+          "deldot_kms": -27.2118342,
+          "obs_ec_lon_deg": 15.6642072,
+          "obs_ec_lat_deg": -2.4233026
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 312.06232569,
+          "dec_icrf_deg": -1.986113167,
+          "ra_app_deg": 312.509897537,
+          "dec_app_deg": -1.85380506,
+          "dist_au": 4.10472456199906,
+          "deldot_kms": 13.5709998,
+          "obs_ec_lon_deg": 314.4324233,
+          "obs_ec_lat_deg": 15.2662924
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 11.761365758,
+          "dec_icrf_deg": -18.809721923,
+          "ra_app_deg": 12.385896416,
+          "dec_app_deg": -18.538467831,
+          "dist_au": 2.56144881338304,
+          "deldot_kms": 18.3463693,
+          "obs_ec_lon_deg": 3.7173274,
+          "obs_ec_lat_deg": -21.8754958
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 293.936977762,
+          "dec_icrf_deg": 1.734421214,
+          "ra_app_deg": 292.02923513,
+          "dec_app_deg": 1.409575008,
+          "dist_au": 4.27766972208521,
+          "deldot_kms": 6.7813579,
+          "obs_ec_lon_deg": 294.0468167,
+          "obs_ec_lat_deg": 23.0445509
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 262.859340147,
+          "dec_icrf_deg": 3.53294987,
+          "ra_app_deg": 261.611745602,
+          "dec_app_deg": 3.608009193,
+          "dist_au": 3.90148202488327,
+          "deldot_kms": -4.3278416,
+          "obs_ec_lon_deg": 260.6135668,
+          "obs_ec_lat_deg": 26.7866248
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 52.987470101,
+          "dec_icrf_deg": -0.549983983,
+          "ra_app_deg": 52.029911672,
+          "dec_app_deg": -0.804175405,
+          "dist_au": 3.0436834321197,
+          "deldot_kms": -21.0232037,
+          "obs_ec_lon_deg": 49.3931709,
+          "obs_ec_lat_deg": -19.0581209
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 218.419727893,
+          "dec_icrf_deg": -1.632345065,
+          "ra_app_deg": 217.771005519,
+          "dec_app_deg": -1.414659716,
+          "dist_au": 2.72090699608081,
+          "deldot_kms": -16.7816295,
+          "obs_ec_lon_deg": 215.8787015,
+          "obs_ec_lat_deg": 12.7680239
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 1.162895737,
+          "dec_icrf_deg": 6.914946349,
+          "ra_app_deg": 0.852085644,
+          "dec_app_deg": 6.779288845,
+          "dist_au": 3.10332997587521,
+          "deldot_kms": -27.7874852,
+          "obs_ec_lon_deg": 3.487298,
+          "obs_ec_lat_deg": 5.8790211
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 122.131504237,
+          "dec_icrf_deg": -29.707580816,
+          "ra_app_deg": 122.135314263,
+          "dec_app_deg": -29.707382847,
+          "dist_au": 1.43714396965924,
+          "deldot_kms": -10.1100566,
+          "obs_ec_lon_deg": 134.043348,
+          "obs_ec_lat_deg": -48.3508336
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 154.047877644,
+          "dec_icrf_deg": 4.758619204,
+          "ra_app_deg": 154.171974342,
+          "dec_app_deg": 4.711304507,
+          "dist_au": 3.16105312656681,
+          "deldot_kms": 8.4003288,
+          "obs_ec_lon_deg": 154.3356087,
+          "obs_ec_lat_deg": -5.5870207
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 252.416719845,
+          "dec_icrf_deg": 18.480888903,
+          "ra_app_deg": 252.687082369,
+          "dec_app_deg": 18.434718776,
+          "dist_au": 2.22627453356517,
+          "deldot_kms": -8.7454027,
+          "obs_ec_lon_deg": 248.181455,
+          "obs_ec_lat_deg": 40.5710796
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 346.845628246,
+          "dec_icrf_deg": -0.499810807,
+          "ra_app_deg": 347.178208494,
+          "dec_app_deg": -0.359769987,
+          "dist_au": 4.16601084897855,
+          "deldot_kms": -7.3077415,
+          "obs_ec_lon_deg": 348.0646937,
+          "obs_ec_lat_deg": 4.7327734
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 15.021512046,
+          "dec_icrf_deg": 3.784856756,
+          "ra_app_deg": 15.363615772,
+          "dec_app_deg": 3.928080019,
+          "dist_au": 3.14974788344498,
+          "deldot_kms": -27.2118976,
+          "obs_ec_lon_deg": 15.6643882,
+          "obs_ec_lat_deg": -2.4233873
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 312.062578348,
+          "dec_icrf_deg": -1.986115237,
+          "ra_app_deg": 312.510150172,
+          "dec_app_deg": -1.85380653,
+          "dist_au": 4.10473083814078,
+          "deldot_kms": 13.5707988,
+          "obs_ec_lon_deg": 314.4326742,
+          "obs_ec_lat_deg": 15.2662207
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 11.761519893,
+          "dec_icrf_deg": -18.809651259,
+          "ra_app_deg": 12.386050341,
+          "dec_app_deg": -18.538397343,
+          "dist_au": 2.56145729822059,
+          "deldot_kms": 18.3463085,
+          "obs_ec_lon_deg": 3.717502,
+          "obs_ec_lat_deg": -21.8754929
+        }
+      ]
+    },
+    "19": {
+      "swe_id": 19,
+      "name": "Juno",
+      "horizons_command": "3;",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 202.728053383,
+          "dec_icrf_deg": -6.69454567,
+          "ra_app_deg": 200.769637095,
+          "dec_app_deg": -5.916761351,
+          "dist_au": 2.99397644108689,
+          "deldot_kms": -21.0715353,
+          "obs_ec_lon_deg": 201.4070055,
+          "obs_ec_lat_deg": 2.6271973
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 294.213409078,
+          "dec_icrf_deg": -13.510682147,
+          "ra_app_deg": 292.807885895,
+          "dec_app_deg": -13.732201504,
+          "dist_au": 3.79552794038334,
+          "deldot_kms": 1.0321738,
+          "obs_ec_lon_deg": 292.3480318,
+          "obs_ec_lat_deg": 7.9666014
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 248.6634477,
+          "dec_icrf_deg": -4.117170629,
+          "ra_app_deg": 247.683135626,
+          "dec_app_deg": -3.960596277,
+          "dist_au": 2.42291705892695,
+          "deldot_kms": 11.8028515,
+          "obs_ec_lon_deg": 246.5704019,
+          "obs_ec_lat_deg": 17.6893359
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 182.09117081,
+          "dec_icrf_deg": -3.567908952,
+          "ra_app_deg": 181.449960196,
+          "dec_app_deg": -3.289411114,
+          "dist_au": 2.34662326093043,
+          "deldot_kms": -19.3059582,
+          "obs_ec_lon_deg": 182.6394156,
+          "obs_ec_lat_deg": -2.4409015
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 87.381098329,
+          "dec_icrf_deg": 14.771134024,
+          "ra_app_deg": 87.029291745,
+          "dec_app_deg": 14.763003956,
+          "dist_au": 3.0391457288898,
+          "deldot_kms": 1.8857845,
+          "obs_ec_lon_deg": 87.094381,
+          "obs_ec_lat_deg": -8.6480597
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 278.131132983,
+          "dec_icrf_deg": -13.762528362,
+          "ra_app_deg": 278.121196947,
+          "dec_app_deg": -13.761518184,
+          "dist_au": 4.08443863985348,
+          "deldot_kms": -4.0408933,
+          "obs_ec_lon_deg": 277.9957947,
+          "obs_ec_lat_deg": 9.451055
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 3.545822202,
+          "dec_icrf_deg": 3.033495082,
+          "ra_app_deg": 3.676706724,
+          "dec_app_deg": 3.090172753,
+          "dist_au": 1.49379817912761,
+          "deldot_kms": -19.1044179,
+          "obs_ec_lon_deg": 4.6009674,
+          "obs_ec_lat_deg": 1.3745504
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 158.383530568,
+          "dec_icrf_deg": 9.364657851,
+          "ra_app_deg": 158.705570673,
+          "dec_app_deg": 9.238851406,
+          "dist_au": 1.95088898592731,
+          "deldot_kms": 20.0255949,
+          "obs_ec_lon_deg": 156.8749813,
+          "obs_ec_lat_deg": 0.2706112
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 297.032769752,
+          "dec_icrf_deg": -9.88827317,
+          "ra_app_deg": 297.390552482,
+          "dec_app_deg": -9.824927263,
+          "dist_au": 3.40389247317561,
+          "deldot_kms": -24.5186645,
+          "obs_ec_lon_deg": 297.5063951,
+          "obs_ec_lat_deg": 11.036378
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 308.38790955,
+          "dec_icrf_deg": -3.477257255,
+          "ra_app_deg": 308.740432415,
+          "dec_app_deg": -3.3863308,
+          "dist_au": 2.05229519021889,
+          "deldot_kms": -18.8765195,
+          "obs_ec_lon_deg": 310.2518347,
+          "obs_ec_lat_deg": 14.8037616
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 282.795546535,
+          "dec_icrf_deg": -13.870150209,
+          "ra_app_deg": 283.283825024,
+          "dec_app_deg": -13.824154363,
+          "dist_au": 4.01478161350548,
+          "deldot_kms": -2.2254499,
+          "obs_ec_lon_deg": 283.0561301,
+          "obs_ec_lat_deg": 9.0080615
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 149.932291049,
+          "dec_icrf_deg": -0.029948021,
+          "ra_app_deg": 150.580140069,
+          "dec_app_deg": -0.274200615,
+          "dist_au": 1.58590201210071,
+          "deldot_kms": -12.638685,
+          "obs_ec_lon_deg": 152.74066,
+          "obs_ec_lat_deg": -11.5203755
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 202.728077335,
+          "dec_icrf_deg": -6.694549017,
+          "ra_app_deg": 200.769661007,
+          "dec_app_deg": -5.916764833,
+          "dist_au": 2.99397510926369,
+          "deldot_kms": -21.0715443,
+          "obs_ec_lon_deg": 201.4070289,
+          "obs_ec_lat_deg": 2.6272029
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 294.213399895,
+          "dec_icrf_deg": -13.510683025,
+          "ra_app_deg": 292.807876693,
+          "dec_app_deg": -13.7322023,
+          "dist_au": 3.79552792696716,
+          "deldot_kms": 1.0321796,
+          "obs_ec_lon_deg": 292.3480228,
+          "obs_ec_lat_deg": 7.966602
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 248.66340714,
+          "dec_icrf_deg": -4.11717961,
+          "ra_app_deg": 247.683095016,
+          "dec_app_deg": -3.960604978,
+          "dist_au": 2.42291894653811,
+          "deldot_kms": 11.8029528,
+          "obs_ec_lon_deg": 246.5703614,
+          "obs_ec_lat_deg": 17.6893209
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 182.091221222,
+          "dec_icrf_deg": -3.567915727,
+          "ra_app_deg": 181.450010639,
+          "dec_app_deg": -3.28941792,
+          "dist_au": 2.34661952727294,
+          "deldot_kms": -19.305948,
+          "obs_ec_lon_deg": 182.6394646,
+          "obs_ec_lat_deg": -2.4408877
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 87.381412964,
+          "dec_icrf_deg": 14.771141227,
+          "ra_app_deg": 87.029606385,
+          "dec_app_deg": 14.763011908,
+          "dist_au": 3.03914631105854,
+          "deldot_kms": 1.885736,
+          "obs_ec_lon_deg": 87.0946889,
+          "obs_ec_lat_deg": -8.6480581
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 278.131413776,
+          "dec_icrf_deg": -13.76251865,
+          "ra_app_deg": 278.121477771,
+          "dec_app_deg": -13.761508493,
+          "dist_au": 4.0844369060734,
+          "deldot_kms": -4.0411054,
+          "obs_ec_lon_deg": 277.9960713,
+          "obs_ec_lat_deg": 9.4510491
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 3.545845095,
+          "dec_icrf_deg": 3.033427867,
+          "ra_app_deg": 3.67672967,
+          "dec_app_deg": 3.090105567,
+          "dist_au": 1.49378972718692,
+          "deldot_kms": -19.1042196,
+          "obs_ec_lon_deg": 4.6009617,
+          "obs_ec_lat_deg": 1.3744796
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 158.383483761,
+          "dec_icrf_deg": 9.364730803,
+          "ra_app_deg": 158.705523901,
+          "dec_app_deg": 9.23892442,
+          "dist_au": 1.95089824714426,
+          "deldot_kms": 20.0258561,
+          "obs_ec_lon_deg": 156.8749114,
+          "obs_ec_lat_deg": 0.2706619
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 297.032995719,
+          "dec_icrf_deg": -9.888208444,
+          "ra_app_deg": 297.390778308,
+          "dec_app_deg": -9.824862009,
+          "dist_au": 3.40388113414308,
+          "deldot_kms": -24.5187732,
+          "obs_ec_lon_deg": 297.5066302,
+          "obs_ec_lat_deg": 11.0364006
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 308.387830533,
+          "dec_icrf_deg": -3.477251519,
+          "ra_app_deg": 308.740353457,
+          "dec_app_deg": -3.386325196,
+          "dist_au": 2.05228646050522,
+          "deldot_kms": -18.8762635,
+          "obs_ec_lon_deg": 310.2517574,
+          "obs_ec_lat_deg": 14.8037873
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 282.795855997,
+          "dec_icrf_deg": -13.8701349,
+          "ra_app_deg": 283.284134386,
+          "dec_app_deg": -13.824138053,
+          "dist_au": 4.0147805842459,
+          "deldot_kms": -2.225673,
+          "obs_ec_lon_deg": 283.0564345,
+          "obs_ec_lat_deg": 9.00805
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 149.93226867,
+          "dec_icrf_deg": -0.029931458,
+          "ra_app_deg": 150.580117809,
+          "dec_app_deg": -0.274184044,
+          "dist_au": 1.58589616738379,
+          "deldot_kms": -12.6384985,
+          "obs_ec_lon_deg": 152.7406327,
+          "obs_ec_lat_deg": -11.5203678
+        }
+      ]
+    },
+    "20": {
+      "swe_id": 20,
+      "name": "Vesta",
+      "horizons_command": "4;",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 116.489975489,
+          "dec_icrf_deg": 22.115940307,
+          "ra_app_deg": 114.262526598,
+          "dec_app_deg": 22.471293015,
+          "dist_au": 1.55294534135399,
+          "deldot_kms": -5.885933,
+          "obs_ec_lon_deg": 112.318945,
+          "obs_ec_lat_deg": 0.8763828
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 20.045959625,
+          "dec_icrf_deg": 0.576898522,
+          "ra_app_deg": 18.769514606,
+          "dec_app_deg": 0.052903698,
+          "dist_au": 2.21751880168901,
+          "deldot_kms": 23.7450516,
+          "obs_ec_lon_deg": 17.3357874,
+          "obs_ec_lat_deg": -7.3081764
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 63.116263364,
+          "dec_icrf_deg": 16.509813033,
+          "ra_app_deg": 62.045320691,
+          "dec_app_deg": 16.316093261,
+          "dist_au": 3.26506838200075,
+          "deldot_kms": -12.9950322,
+          "obs_ec_lon_deg": 63.1712497,
+          "obs_ec_lat_deg": -4.5646559
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 314.912513616,
+          "dec_icrf_deg": -20.620045564,
+          "ra_app_deg": 314.191587839,
+          "dec_app_deg": -20.818830093,
+          "dist_au": 3.06141613806766,
+          "deldot_kms": 12.592128,
+          "obs_ec_lon_deg": 310.7454641,
+          "obs_ec_lat_deg": -3.4042359
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 359.44096704,
+          "dec_icrf_deg": -6.664019447,
+          "ra_app_deg": 359.130065847,
+          "dec_app_deg": -6.798319985,
+          "dist_au": 2.01479318059462,
+          "deldot_kms": -18.8490941,
+          "obs_ec_lon_deg": 356.488721,
+          "obs_ec_lat_deg": -5.8893775
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 244.865702345,
+          "dec_icrf_deg": -17.115681683,
+          "ra_app_deg": 244.856953264,
+          "dec_app_deg": -17.113003115,
+          "dist_au": 2.8985404984718,
+          "deldot_kms": -12.2854386,
+          "obs_ec_lon_deg": 245.9715994,
+          "obs_ec_lat_deg": 4.2520423
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 114.237498765,
+          "dec_icrf_deg": 21.431421259,
+          "ra_app_deg": 114.37924652,
+          "dec_app_deg": 21.410697607,
+          "dist_au": 3.41429400158428,
+          "deldot_kms": -10.7866669,
+          "obs_ec_lon_deg": 112.5996134,
+          "obs_ec_lat_deg": -0.1362666
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 92.324650787,
+          "dec_icrf_deg": 24.712359792,
+          "ra_app_deg": 92.694395447,
+          "dec_app_deg": 24.709207854,
+          "dist_au": 2.61981608706584,
+          "deldot_kms": 20.7348686,
+          "obs_ec_lon_deg": 92.4481657,
+          "obs_ec_lat_deg": 1.293377
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 337.597359369,
+          "dec_icrf_deg": -12.9721283,
+          "ra_app_deg": 337.943039005,
+          "dec_app_deg": -12.839154745,
+          "dist_au": 3.12747885757506,
+          "deldot_kms": -6.954516,
+          "obs_ec_lon_deg": 334.8468872,
+          "obs_ec_lat_deg": -3.3389584
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 16.000170414,
+          "dec_icrf_deg": -0.135788458,
+          "ra_app_deg": 16.339662279,
+          "dec_app_deg": 0.007155897,
+          "dist_au": 2.40614295764314,
+          "deldot_kms": -18.4929993,
+          "obs_ec_lon_deg": 15.0580033,
+          "obs_ec_lat_deg": -6.4183154
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 102.726498902,
+          "dec_icrf_deg": 22.400337236,
+          "ra_app_deg": 103.258154984,
+          "dec_app_deg": 22.35350812,
+          "dist_au": 1.56571244860167,
+          "deldot_kms": -1.5324268,
+          "obs_ec_lon_deg": 102.2462595,
+          "obs_ec_lat_deg": -0.5168709
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 169.360444949,
+          "dec_icrf_deg": 11.204994223,
+          "ra_app_deg": 170.016520789,
+          "dec_app_deg": 10.927799843,
+          "dist_au": 1.84451308255692,
+          "deldot_kms": -21.944629,
+          "obs_ec_lon_deg": 166.5330072,
+          "obs_ec_lat_deg": 6.0992588
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 116.489947656,
+          "dec_icrf_deg": 22.11595046,
+          "ra_app_deg": 114.26249855,
+          "dec_app_deg": 22.471302801,
+          "dist_au": 1.55294496932612,
+          "deldot_kms": -5.8858797,
+          "obs_ec_lon_deg": 112.3189178,
+          "obs_ec_lat_deg": 0.8763882
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 20.045956026,
+          "dec_icrf_deg": 0.576895627,
+          "ra_app_deg": 18.769511017,
+          "dec_app_deg": 0.052900791,
+          "dist_au": 2.21751849305136,
+          "deldot_kms": 23.7450506,
+          "obs_ec_lon_deg": 17.3357829,
+          "obs_ec_lat_deg": -7.3081778
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 63.116378558,
+          "dec_icrf_deg": 16.509833775,
+          "ra_app_deg": 62.045435652,
+          "dec_app_deg": 16.316114751,
+          "dist_au": 3.26506630379525,
+          "deldot_kms": -12.9950812,
+          "obs_ec_lon_deg": 63.1713624,
+          "obs_ec_lat_deg": -4.5646554
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 314.91268507,
+          "dec_icrf_deg": -20.620003378,
+          "ra_app_deg": 314.191759697,
+          "dec_app_deg": -20.818788494,
+          "dist_au": 3.06141857341595,
+          "deldot_kms": 12.5920764,
+          "obs_ec_lon_deg": 310.7456303,
+          "obs_ec_lat_deg": -3.4042406
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 359.441109049,
+          "dec_icrf_deg": -6.663994334,
+          "ra_app_deg": 359.13020796,
+          "dec_app_deg": -6.798294849,
+          "dist_au": 2.01478736168122,
+          "deldot_kms": -18.8490873,
+          "obs_ec_lon_deg": 356.4888611,
+          "obs_ec_lat_deg": -5.8894109
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 244.866098544,
+          "dec_icrf_deg": -17.115753044,
+          "ra_app_deg": 244.857349507,
+          "dec_app_deg": -17.1130745,
+          "dist_au": 2.89853522754889,
+          "deldot_kms": -12.2855374,
+          "obs_ec_lon_deg": 245.9719858,
+          "obs_ec_lat_deg": 4.2520361
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 114.237847741,
+          "dec_icrf_deg": 21.431384086,
+          "ra_app_deg": 114.379595437,
+          "dec_app_deg": 21.410660127,
+          "dist_au": 3.41428922942852,
+          "deldot_kms": -10.7868189,
+          "obs_ec_lon_deg": 112.59994,
+          "obs_ec_lat_deg": -0.1362502
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 92.324922475,
+          "dec_icrf_deg": 24.712373193,
+          "ra_app_deg": 92.694667113,
+          "dec_app_deg": 24.709220612,
+          "dist_au": 2.61982567648042,
+          "deldot_kms": 20.7347941,
+          "obs_ec_lon_deg": 92.4484123,
+          "obs_ec_lat_deg": 1.2933944
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 337.597744361,
+          "dec_icrf_deg": -12.97200197,
+          "ra_app_deg": 337.943423678,
+          "dec_app_deg": -12.839028018,
+          "dist_au": 3.12747564137225,
+          "deldot_kms": -6.954647,
+          "obs_ec_lon_deg": 334.8472833,
+          "obs_ec_lat_deg": -3.3389791
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 16.000432955,
+          "dec_icrf_deg": -0.135717788,
+          "ra_app_deg": 16.339924925,
+          "dec_app_deg": 0.007226417,
+          "dist_au": 2.40613440551489,
+          "deldot_kms": -18.4930485,
+          "obs_ec_lon_deg": 15.0582745,
+          "obs_ec_lat_deg": -6.4183511
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 102.726274209,
+          "dec_icrf_deg": 22.400393078,
+          "ra_app_deg": 103.25793061,
+          "dec_app_deg": 22.353564708,
+          "dist_au": 1.56571173999894,
+          "deldot_kms": -1.5320185,
+          "obs_ec_lon_deg": 102.2460477,
+          "obs_ec_lat_deg": -0.5168335
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 169.360543574,
+          "dec_icrf_deg": 11.205015325,
+          "ra_app_deg": 170.016619423,
+          "dec_app_deg": 10.927820821,
+          "dist_au": 1.84450293411454,
+          "deldot_kms": -21.9445072,
+          "obs_ec_lon_deg": 166.5330884,
+          "obs_ec_lat_deg": 6.0993163
+        }
+      ]
+    },
+    "15": {
+      "swe_id": 15,
+      "name": "Chiron",
+      "horizons_command": "2060;",
+      "tt": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 246.718998881,
+          "dec_icrf_deg": -18.061498079,
+          "ra_app_deg": 244.545181341,
+          "dec_app_deg": -17.713774342,
+          "dist_au": 10.3922964169173,
+          "deldot_kms": -13.7511067,
+          "obs_ec_lon_deg": 245.7798851,
+          "obs_ec_lat_deg": 3.6265337
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 259.803981882,
+          "dec_icrf_deg": -18.343543653,
+          "ra_app_deg": 258.341856299,
+          "dec_app_deg": -18.237493315,
+          "dist_au": 11.258363671482,
+          "deldot_kms": -7.474167,
+          "obs_ec_lon_deg": 258.8961957,
+          "obs_ec_lat_deg": 4.7656987
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 26.850472716,
+          "dec_icrf_deg": 11.542644086,
+          "ra_app_deg": 25.854397003,
+          "dec_app_deg": 11.168246667,
+          "dist_au": 18.5493197171509,
+          "deldot_kms": -28.7804492,
+          "obs_ec_lon_deg": 28.0072824,
+          "obs_ec_lat_deg": 0.4275409
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 255.792654891,
+          "dec_icrf_deg": -18.287797812,
+          "ra_app_deg": 255.056583,
+          "dec_app_deg": -18.219534383,
+          "dist_au": 10.9757558694341,
+          "deldot_kms": -9.0057788,
+          "obs_ec_lon_deg": 255.7772502,
+          "obs_ec_lat_deg": 4.4935356
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 25.585179076,
+          "dec_icrf_deg": 11.169649556,
+          "ra_app_deg": 25.26102012,
+          "dec_app_deg": 11.046139707,
+          "dist_au": 18.8798942766692,
+          "deldot_kms": -26.3654729,
+          "obs_ec_lon_deg": 27.4199259,
+          "obs_ec_lat_deg": 0.5254963
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 250.678698221,
+          "dec_icrf_deg": -18.143472116,
+          "ra_app_deg": 250.669511469,
+          "dec_app_deg": -18.14097297,
+          "dist_au": 10.6635289955077,
+          "deldot_kms": -11.1751467,
+          "obs_ec_lon_deg": 251.6175241,
+          "obs_ec_lat_deg": 4.0717016
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 323.89384147,
+          "dec_icrf_deg": -7.19524507,
+          "ra_app_deg": 324.030532594,
+          "dec_app_deg": -7.149588263,
+          "dist_au": 14.9341732942517,
+          "deldot_kms": -0.1059047,
+          "obs_ec_lon_deg": 323.9643671,
+          "obs_ec_lat_deg": 6.7553338
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.151086704,
+          "dec_icrf_deg": 8.552793174,
+          "ra_app_deg": 17.460987374,
+          "dec_app_deg": 8.679928674,
+          "dist_au": 19.6921510743782,
+          "deldot_kms": -0.090613,
+          "obs_ec_lon_deg": 19.4049793,
+          "obs_ec_lat_deg": 1.173276
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 22.729917955,
+          "dec_icrf_deg": 9.919298347,
+          "ra_app_deg": 23.072152149,
+          "dec_app_deg": 10.053487855,
+          "dist_au": 19.2638459967254,
+          "deldot_kms": 11.987748,
+          "obs_ec_lon_deg": 25.0544581,
+          "obs_ec_lat_deg": 0.3826051
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 27.513343804,
+          "dec_icrf_deg": 11.624321491,
+          "ra_app_deg": 27.865640256,
+          "dec_app_deg": 11.755543882,
+          "dist_au": 18.7976845860492,
+          "deldot_kms": -26.1246214,
+          "obs_ec_lon_deg": 30.0585112,
+          "obs_ec_lat_deg": 0.2815861
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 60.450604204,
+          "dec_icrf_deg": 16.395890849,
+          "ra_app_deg": 60.953396927,
+          "dec_app_deg": 16.489371272,
+          "dist_au": 14.1264620005552,
+          "deldot_kms": 15.6959765,
+          "obs_ec_lon_deg": 62.1735345,
+          "obs_ec_lat_deg": -4.1816049
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 244.64342626,
+          "dec_icrf_deg": -17.811476705,
+          "ra_app_deg": 245.365008177,
+          "dec_app_deg": -17.927837558,
+          "dist_au": 10.3407621977315,
+          "deldot_kms": -13.718544,
+          "obs_ec_lon_deg": 246.5875109,
+          "obs_ec_lat_deg": 3.5241939
+        }
+      ],
+      "ut": [
+        {
+          "jd": 2396758.5,
+          "ra_icrf_deg": 246.719011768,
+          "dec_icrf_deg": -18.061499284,
+          "ra_app_deg": 244.545194196,
+          "dec_app_deg": -17.713775723,
+          "dist_au": 10.3922955477644,
+          "deldot_kms": -13.7511473,
+          "obs_ec_lon_deg": 245.7798975,
+          "obs_ec_lat_deg": 3.6265345
+        },
+        {
+          "jd": 2415020.5,
+          "ra_icrf_deg": 259.803979237,
+          "dec_icrf_deg": -18.343543588,
+          "ra_app_deg": 258.341853654,
+          "dec_app_deg": -18.237493224,
+          "dist_au": 11.2583637686279,
+          "deldot_kms": -7.4741574,
+          "obs_ec_lon_deg": 258.8961931,
+          "obs_ec_lat_deg": 4.7656986
+        },
+        {
+          "jd": 2424335.5,
+          "ra_icrf_deg": 26.850479344,
+          "dec_icrf_deg": 11.542646307,
+          "ra_app_deg": 25.854403658,
+          "dec_app_deg": 11.168248925,
+          "dist_au": 18.5493151144093,
+          "deldot_kms": -28.7804863,
+          "obs_ec_lon_deg": 28.0072893,
+          "obs_ec_lat_deg": 0.4275406
+        },
+        {
+          "jd": 2433282.5,
+          "ra_icrf_deg": 255.792694807,
+          "dec_icrf_deg": -18.287799684,
+          "ra_app_deg": 255.056622927,
+          "dec_app_deg": -18.219536448,
+          "dist_au": 10.975754127714,
+          "deldot_kms": -9.005916,
+          "obs_ec_lon_deg": 255.7772883,
+          "obs_ec_lat_deg": 4.4935375
+        },
+        {
+          "jd": 2442584.5,
+          "ra_icrf_deg": 25.585196667,
+          "dec_icrf_deg": 11.169655757,
+          "ra_app_deg": 25.261037771,
+          "dec_app_deg": 11.04614595,
+          "dist_au": 18.8798861370543,
+          "deldot_kms": -26.3655922,
+          "obs_ec_lon_deg": 27.4199444,
+          "obs_ec_lat_deg": 0.5254959
+        },
+        {
+          "jd": 2451545.0,
+          "ra_icrf_deg": 250.678787146,
+          "dec_icrf_deg": -18.143478749,
+          "ra_app_deg": 250.669600456,
+          "dec_app_deg": -18.140979616,
+          "dist_au": 10.6635242008757,
+          "deldot_kms": -11.1754421,
+          "obs_ec_lon_deg": 251.617609,
+          "obs_ec_lat_deg": 4.0717061
+        },
+        {
+          "jd": 2455054.5,
+          "ra_icrf_deg": 323.89380444,
+          "dec_icrf_deg": -7.195257708,
+          "ra_app_deg": 324.030495588,
+          "dec_app_deg": -7.149600907,
+          "dist_au": 14.9341732474848,
+          "deldot_kms": -0.1055144,
+          "obs_ec_lon_deg": 323.964328,
+          "obs_ec_lat_deg": 6.7553338
+        },
+        {
+          "jd": 2460409.26,
+          "ra_icrf_deg": 17.151131316,
+          "dec_icrf_deg": 8.552810349,
+          "ra_app_deg": 17.461031957,
+          "dec_app_deg": 8.679945793,
+          "dist_au": 19.6921510323839,
+          "deldot_kms": -0.0909967,
+          "obs_ec_lon_deg": 19.4050266,
+          "obs_ec_lat_deg": 1.1732751
+        },
+        {
+          "jd": 2461120.115,
+          "ra_icrf_deg": 22.729960409,
+          "dec_icrf_deg": 9.919313723,
+          "ra_app_deg": 23.072194612,
+          "dec_app_deg": 10.053503176,
+          "dist_au": 19.263851540594,
+          "deldot_kms": 11.9873948,
+          "obs_ec_lon_deg": 25.0545026,
+          "obs_ec_lat_deg": 0.382604
+        },
+        {
+          "jd": 2461213.0,
+          "ra_icrf_deg": 27.513371383,
+          "dec_icrf_deg": 11.624330848,
+          "ra_app_deg": 27.865667935,
+          "dec_app_deg": 11.755553234,
+          "dist_au": 18.7976725042143,
+          "deldot_kms": -26.1248087,
+          "obs_ec_lon_deg": 30.0585399,
+          "obs_ec_lat_deg": 0.2815853
+        },
+        {
+          "jd": 2464328.5,
+          "ra_icrf_deg": 60.450571185,
+          "dec_icrf_deg": 16.395885757,
+          "ra_app_deg": 60.953363844,
+          "dec_app_deg": 16.48936627,
+          "dist_au": 14.1264692595674,
+          "deldot_kms": 15.696318,
+          "obs_ec_lon_deg": 62.1735023,
+          "obs_ec_lat_deg": -4.1816036
+        },
+        {
+          "jd": 2469807.5,
+          "ra_icrf_deg": 244.643521312,
+          "dec_icrf_deg": -17.811486919,
+          "ra_app_deg": 245.365103408,
+          "dec_app_deg": -17.927847361,
+          "dist_au": 10.3407558533648,
+          "deldot_kms": -13.7188408,
+          "obs_ec_lon_deg": 246.5876021,
+          "obs_ec_lat_deg": 3.5241993
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1768 @@
+import 'dart:io';
+import 'dart:ui' show ImageFilter;
+
+import 'package:flutter/material.dart';
+
+import '../ffi_bridge.dart';
+import '../l10n/parabola_l10n.dart';
+import '../services/platform_service.dart';
+import '../theme.dart';
+
+class ChartWallpaperPreset {
+  final String id;
+  final String title;
+  final String subtitle;
+  final String? assetPath;
+  final List<Color> gradientColors;
+
+  const ChartWallpaperPreset({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    this.assetPath,
+    required this.gradientColors,
+  });
+}
+
+const List<ChartWallpaperPreset> kChartWallpaperPresets = [
+  ChartWallpaperPreset(
+    id: 'none',
+    title: 'Clean Canvas',
+    subtitle: 'Theme background',
+    gradientColors: [Color(0xFF1C1C1E), Color(0xFF0B0C0F)],
+  ),
+  ChartWallpaperPreset(
+    id: 'deep_sky',
+    title: 'Deep Sky',
+    subtitle: 'NASA JWST field',
+    assetPath: 'assets/knowledge/nasa/deep_sky.jpg',
+    gradientColors: [Color(0xFF0B1021), Color(0xFF1E294D)],
+  ),
+  ChartWallpaperPreset(
+    id: 'galactic_center',
+    title: 'Galactic Core',
+    subtitle: 'Sagittarius A*',
+    assetPath: 'assets/knowledge/nasa/galactic_center.jpg',
+    gradientColors: [Color(0xFF1F122B), Color(0xFF0F2038)],
+  ),
+  ChartWallpaperPreset(
+    id: 'lunar_eclipse',
+    title: 'Blood Moon',
+    subtitle: 'NASA Lunar Umbra',
+    assetPath: 'assets/knowledge/nasa/lunar_eclipse.jpg',
+    gradientColors: [Color(0xFF2B1012), Color(0xFF12101A)],
+  ),
+  ChartWallpaperPreset(
+    id: 'solar_eclipse',
+    title: 'Solar Corona',
+    subtitle: 'Totality corona',
+    assetPath: 'assets/knowledge/nasa/solar_eclipse.jpg',
+    gradientColors: [Color(0xFF0D1422), Color(0xFF23304A)],
+  ),
+  ChartWallpaperPreset(
+    id: 'saturn',
+    title: 'Saturn Rings',
+    subtitle: 'Cassini backlit',
+    assetPath: 'assets/knowledge/nasa/saturn.jpg',
+    gradientColors: [Color(0xFF261E14), Color(0xFF121418)],
+  ),
+  ChartWallpaperPreset(
+    id: 'earth_orbit',
+    title: 'Earth Orbit',
+    subtitle: 'DSCOVR EPIC',
+    assetPath: 'assets/knowledge/nasa/earth.jpg',
+    gradientColors: [Color(0xFF0D253F), Color(0xFF0B101B)],
+  ),
+  ChartWallpaperPreset(
+    id: 'midnight_aurora',
+    title: 'Cupertino Twilight',
+    subtitle: 'Ambient gradient',
+    gradientColors: [Color(0xFF0B1528), Color(0xFF183654), Color(0xFF261C47)],
+  ),
+];
+
+Directory resolveLocalVaultRoot() {
+  final custom = Platform.environment['PARABOLA_VAULT_DIR']?.trim() ?? '';
+  if (custom.isNotEmpty) {
+    if (custom.endsWith('/cases') || custom.endsWith('\\cases')) {
+      return Directory(custom).parent;
+    }
+    return Directory(custom);
+  }
+  if (Directory('PARABOLA_VAULT').existsSync()) {
+    return Directory('PARABOLA_VAULT');
+  }
+  if (Directory('../PARABOLA_VAULT').existsSync()) {
+    return Directory('../PARABOLA_VAULT');
+  }
+  final home = Platform.environment['HOME']?.trim() ?? '';
+  if (home.isNotEmpty) {
+    final legacy = Directory('$home/.parabola_vault');
+    if (legacy.existsSync()) return legacy;
+  }
+  if (Platform.isMacOS && home.isNotEmpty) {
+    return Directory('$home/Library/Application Support/PARABOLA_VAULT');
+  }
+  if (Platform.isWindows) {
+    final localApp = (Platform.environment['LOCALAPPDATA']?.trim() ?? '').isNotEmpty
+        ? Platform.environment['LOCALAPPDATA']!.trim()
+        : (Platform.environment['USERPROFILE']?.trim() ?? '.');
+    return Directory('$localApp\\PARABOLA_VAULT');
+  }
+  final xdg = Platform.environment['XDG_DATA_HOME']?.trim() ?? '';
+  if (xdg.isNotEmpty) {
+    return Directory('$xdg/PARABOLA_VAULT');
+  }
+  if (home.isNotEmpty) {
+    return Directory('$home/.local/share/PARABOLA_VAULT');
+  }
+  return Directory('PARABOLA_VAULT');
+}
+
+Directory resolveLocalVaultCasesDir() {
+  final custom = Platform.environment['PARABOLA_VAULT_DIR']?.trim() ?? '';
+  if (custom.isNotEmpty) {
+    if (custom.endsWith('/cases') || custom.endsWith('\\cases')) {
+      return Directory(custom);
+    }
+    return Directory('$custom/cases');
+  }
+  final root = resolveLocalVaultRoot();
+  final sep = Platform.pathSeparator;
+  return Directory('${root.path}${sep}cases');
+}
+
+File? resolveWallpaperFile(String? rawPath) {
+  final path = rawPath?.trim() ?? '';
+  if (path.isEmpty) return null;
+  final direct = File(path);
+  if (direct.isAbsolute && direct.existsSync()) return direct;
+
+  final sep = Platform.pathSeparator;
+  final localRoot = resolveLocalVaultRoot().path;
+  final candidates = <String>[
+    '$localRoot$sep$path',
+    'PARABOLA_VAULT/$path',
+    '../PARABOLA_VAULT/$path',
+    path,
+  ];
+  for (final c in candidates) {
+    final f = File(c);
+    if (f.existsSync()) return f;
+  }
+  return null;
+}
+
+class ChartWallpaperBackdrop extends StatelessWidget {
+  final ChartAppearanceConfig appearance;
+  final Widget child;
+
+  const ChartWallpaperBackdrop({
+    super.key,
+    required this.appearance,
+    required this.child,
+  });
+
+  static Widget _ambientGradientLayer({
+    required List<Color> linearColors,
+    required Alignment radialCenter,
+    required List<Color> radialColors,
+    required Widget child,
+  }) {
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: linearColors,
+                ),
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: radialCenter,
+                    radius: 1.05,
+                    colors: radialColors,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+
+  static Widget _fallbackGradientBox({
+    List<Color> colors = const [Color(0xFF0B1528), Color(0xFF1F2B47)],
+  }) =>
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: colors,
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    if (!appearance.hasWallpaper) {
+      if (AppTheme.isLiquidGlass) {
+        return _ambientGradientLayer(
+          linearColors: const [
+            Color(0xFF06101E),
+            Color(0xFF0C223F),
+            Color(0xFF132D52),
+            Color(0xFF0A1426),
+          ],
+          radialCenter: const Alignment(-0.55, -0.45),
+          radialColors: const [
+            Color(0x1C5AC8FA),
+            Color(0x14BF5AF2),
+            Colors.transparent,
+          ],
+          child: child,
+        );
+      }
+      if (AppTheme.isHeavyFrosted) {
+        return _ambientGradientLayer(
+          linearColors: const [
+            Color(0xFFE7F0FA),
+            Color(0xFFD7E6F7),
+            Color(0xFFE3E0F5),
+            Color(0xFFD9EAF5),
+          ],
+          radialCenter: const Alignment(0.55, -0.5),
+          radialColors: const [
+            Color(0x38FFFFFF),
+            Color(0x1C7EC8FF),
+            Colors.transparent,
+          ],
+          child: child,
+        );
+      }
+      if (AppTheme.isHackerTheme) {
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _HackerMatrixGridPainter(
+                    accentColor: AppTheme.primary,
+                    backgroundColor: AppTheme.background,
+                  ),
+                ),
+              ),
+            ),
+            child,
+          ],
+        );
+      }
+      return child;
+    }
+
+    Widget backdropLayer;
+    if (appearance.wallpaperKind == 'custom_file') {
+      final f = resolveWallpaperFile(appearance.customWallpaperPath);
+      backdropLayer = f != null
+          ? Image.file(
+              f,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => _fallbackGradientBox(),
+            )
+          : _fallbackGradientBox();
+    } else if (appearance.wallpaperPresetId == 'midnight_aurora') {
+      backdropLayer = _fallbackGradientBox(
+        colors: const [
+          Color(0xFF091324),
+          Color(0xFF153252),
+          Color(0xFF281C48),
+          Color(0xFF0D1420),
+        ],
+      );
+    } else {
+      final asset = appearance.resolvedPresetAsset;
+      backdropLayer = (asset != null && asset.isNotEmpty)
+          ? Image.asset(
+              asset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => _fallbackGradientBox(
+                colors: const [Color(0xFF0B1021), Color(0xFF1F2A44)],
+              ),
+            )
+          : const SizedBox.shrink();
+    }
+
+    final scrimColor = AppTheme.isDark
+        ? Colors.black.withValues(alpha: appearance.wallpaperDim.clamp(0.0, 0.85))
+        : Colors.white
+            .withValues(alpha: (appearance.wallpaperDim * 0.72).clamp(0.0, 0.7));
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          key: const Key('chart_wallpaper_layer'),
+          child: IgnorePointer(child: backdropLayer),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(child: ColoredBox(color: scrimColor)),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+class _HackerMatrixGridPainter extends CustomPainter {
+  final Color accentColor;
+  final Color backgroundColor;
+
+  const _HackerMatrixGridPainter({
+    required this.accentColor,
+    required this.backgroundColor,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bgPaint = Paint()
+      ..shader = RadialGradient(
+        center: const Alignment(0, -0.25),
+        radius: 1.05,
+        colors: [
+          Color.lerp(backgroundColor, accentColor, 0.08)!,
+          backgroundColor,
+        ],
+      ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, bgPaint);
+
+    final gridPaint = Paint()
+      ..color = accentColor.withValues(alpha: 0.055)
+      ..strokeWidth = 0.7;
+    const step = 28.0;
+    for (double x = 0; x <= size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
+    }
+    for (double y = 0; y <= size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _HackerMatrixGridPainter old) =>
+      old.accentColor != accentColor || old.backgroundColor != backgroundColor;
+}
+
+/// Circular iOS frosted-glass frame wrapping a chart wheel over custom wallpapers or glass themes.
+class FrostedWheelFrame extends StatelessWidget {
+  final bool enabled;
+  final double blurSigma;
+  final double wheelSize;
+  final Color? borderColor;
+  final bool isSquare;
+  final Widget child;
+
+  const FrostedWheelFrame({
+    super.key,
+    required this.enabled,
+    required this.blurSigma,
+    required this.wheelSize,
+    this.borderColor,
+    this.isSquare = false,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final liquid = AppTheme.isLiquidGlass;
+    final heavyFrost = AppTheme.isHeavyFrosted;
+    final active = enabled || liquid || heavyFrost;
+    if (!active) return child;
+    final baseSigma = blurSigma.clamp(0.0, 28.0);
+    final sigma = (liquid || heavyFrost)
+        ? baseSigma.clamp(8.0, 14.0)
+        : baseSigma.clamp(0.0, 18.0);
+    final rimColor = liquid
+        ? AppTheme.border.withValues(alpha: 0.45)
+        : heavyFrost
+            ? AppTheme.border.withValues(alpha: 0.65)
+            : (borderColor ?? (AppTheme.isDark ? Colors.white : Colors.black))
+                .withValues(alpha: AppTheme.isDark ? 0.22 : 0.12);
+    final boxShape = isSquare ? BoxShape.rectangle : BoxShape.circle;
+    final boxRadius = isSquare ? BorderRadius.circular(14) : null;
+
+    Widget clipShape(Widget w) => isSquare
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
+            child: w,
+          )
+        : ClipOval(
+            clipBehavior: Clip.antiAlias,
+            child: w,
+          );
+
+    // Keep BackdropFilter purely in an under-layer Stack child so vector
+    // CustomPaint lines inside `child` never suffer saveLayer bitmap tearing
+    // when resized or zoomed inside ChartZoomResizeFrame.
+    final frostedUnderlay = clipShape(
+      BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: sigma,
+          sigmaY: sigma,
+          tileMode: TileMode.clamp,
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (liquid)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: boxShape,
+                  borderRadius: boxRadius,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      AppTheme.background.withValues(alpha: 0.26),
+                      AppTheme.background.withValues(alpha: 0.18),
+                      AppTheme.background.withValues(alpha: 0.30),
+                    ],
+                  ),
+                ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: boxShape,
+                    borderRadius: boxRadius,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Colors.white.withValues(alpha: 0.045),
+                        Colors.transparent,
+                      ],
+                      stops: const [0.0, 0.42],
+                    ),
+                  ),
+                ),
+              ),
+            if (heavyFrost)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: boxShape,
+                  borderRadius: boxRadius,
+                  color: AppTheme.surface.withValues(alpha: 0.26),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    final content = Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(child: frostedUnderlay),
+        ),
+        child,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: boxShape,
+                borderRadius: boxRadius,
+                border: Border.all(
+                  color: rimColor,
+                  width: 1.1,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+
+    return Container(
+      key: const Key('chart_wheel_frosted_frame'),
+      width: wheelSize,
+      height: wheelSize,
+      decoration: BoxDecoration(
+        shape: boxShape,
+        borderRadius: boxRadius,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: AppTheme.isDark ? 0.42 : 0.14),
+            blurRadius: 18,
+            spreadRadius: 0,
+          ),
+        ],
+      ),
+      child: clipShape(content),
+    );
+  }
+}
+
+class IosNavItem {
+  final Key? key;
+  final IconData icon;
+  final IconData activeIcon;
+  final String label;
+
+  const IosNavItem({
+    this.key,
+    required this.icon,
+    required this.activeIcon,
+    required this.label,
+  });
+}
+
+/// Translucent Apple HIG frosted bottom tab bar supporting compact phones and wide desktops.
+class IosFrostedNavBar extends StatelessWidget {
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+  final List<IosNavItem> items;
+
+  const IosFrostedNavBar({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+    required this.items,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppTheme.palette;
+    final liquid = AppTheme.isLiquidGlass;
+    final heavyFrost = AppTheme.isHeavyFrosted;
+    final hacker = AppTheme.isHackerTheme;
+    final sigma = liquid ? 26.0 : (heavyFrost ? 24.0 : 18.0);
+    final surfaceBg = liquid
+        ? p.appBarSurface.withValues(alpha: 0.62)
+        : heavyFrost
+            ? p.appBarSurface.withValues(alpha: 0.72)
+            : p.appBarSurface.withValues(alpha: p.isDark ? 0.84 : 0.88);
+    final barBorder = liquid
+        ? Colors.white.withValues(alpha: 0.26)
+        : heavyFrost
+            ? Colors.white.withValues(alpha: 0.82)
+            : hacker
+                ? p.primary.withValues(alpha: 0.45)
+                : p.border.withValues(alpha: p.isDark ? 0.55 : 0.72);
+    final activeColor = p.isDark ? p.secondary : p.primary;
+
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+        child: Container(
+          decoration: BoxDecoration(
+            color: surfaceBg,
+            border: Border(
+              top: BorderSide(
+                color: barBorder,
+                width: (liquid || heavyFrost || hacker) ? 1.0 : 0.7,
+              ),
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: SizedBox(
+                  height: 58,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < items.length; i++)
+                        Expanded(
+                          child: InkWell(
+                            key: items[i].key,
+                            onTap: () => onTap(i),
+                            borderRadius: BorderRadius.circular(12),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 160),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: currentIndex == i
+                                        ? activeColor.withValues(alpha: 0.16)
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Icon(
+                                    currentIndex == i
+                                        ? items[i].activeIcon
+                                        : items[i].icon,
+                                    size: 20,
+                                    color: currentIndex == i
+                                        ? activeColor
+                                        : AppTheme.textMuted,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  items[i].label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: currentIndex == i
+                                        ? activeColor
+                                        : AppTheme.textMuted,
+                                    fontSize: 10.5,
+                                    fontWeight: currentIndex == i
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Apple HIG inset-grouped list container with subtle border and hairline dividers.
+class IosGroupedCard extends StatelessWidget {
+  final String? header;
+  final List<Widget> children;
+
+  const IosGroupedCard({
+    super.key,
+    this.header,
+    required this.children,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppTheme.palette;
+    final liquid = AppTheme.isLiquidGlass;
+    final heavyFrost = AppTheme.isHeavyFrosted;
+    final hacker = AppTheme.isHackerTheme;
+    final cardColumn = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          children[i],
+          if (i + 1 < children.length)
+            Divider(
+              height: 0.7,
+              indent: 52,
+              color: liquid
+                  ? Colors.white.withValues(alpha: 0.16)
+                  : hacker
+                      ? p.primary.withValues(alpha: 0.24)
+                      : p.border.withValues(alpha: 0.45),
+            ),
+        ],
+      ],
+    );
+
+    Widget frostedShell({
+      required double sigma,
+      required BoxDecoration decoration,
+    }) =>
+        ClipRRect(
+          borderRadius: BorderRadius.circular(p.cornerRadius),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+            child: DecoratedBox(
+              decoration: decoration,
+              child: Material(
+                color: Colors.transparent,
+                child: cardColumn,
+              ),
+            ),
+          ),
+        );
+
+    Widget solidShell({
+      required Color color,
+      required BorderSide side,
+    }) =>
+        Material(
+          color: color,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cornerRadius),
+            side: side,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: cardColumn,
+        );
+
+    final Widget cardBody;
+    if (liquid) {
+      cardBody = Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(p.cornerRadius),
+          boxShadow: [
+            BoxShadow(
+              color: p.primary.withValues(alpha: 0.10),
+              blurRadius: 20,
+              spreadRadius: 0.5,
+            ),
+          ],
+        ),
+        child: frostedShell(
+          sigma: 22,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(p.cornerRadius),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                p.surface.withValues(alpha: 0.58),
+                p.surfaceHighlight.withValues(alpha: 0.44),
+              ],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.28),
+              width: 1.15,
+            ),
+          ),
+        ),
+      );
+    } else if (heavyFrost) {
+      cardBody = frostedShell(
+        sigma: 20,
+        decoration: BoxDecoration(
+          color: p.surface.withValues(alpha: 0.66),
+          borderRadius: BorderRadius.circular(p.cornerRadius),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.72),
+            width: 1.1,
+          ),
+        ),
+      );
+    } else if (hacker) {
+      cardBody = Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(p.cornerRadius),
+          boxShadow: [
+            BoxShadow(
+              color: p.primary.withValues(alpha: 0.12),
+              blurRadius: 12,
+              spreadRadius: 0,
+            ),
+          ],
+        ),
+        child: solidShell(
+          color: p.surface,
+          side: BorderSide(
+            color: p.primary.withValues(alpha: 0.42),
+            width: 1.1,
+          ),
+        ),
+      );
+    } else {
+      cardBody = solidShell(
+        color: p.surface.withValues(alpha: p.isDark ? 0.94 : 0.98),
+        side: BorderSide(
+          color: p.border.withValues(alpha: p.isDark ? 0.55 : 0.72),
+          width: 0.85,
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (header != null && header!.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(6, 0, 6, 6),
+            child: Text(
+              header!.toUpperCase(),
+              style: TextStyle(
+                color: hacker ? p.primary : AppTheme.textMuted,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: hacker ? 1.2 : 0.8,
+                fontFamily: hacker ? 'monospace' : null,
+              ),
+            ),
+          ),
+        cardBody,
+      ],
+    );
+  }
+}
+
+class IosGroupedRow extends StatelessWidget {
+  final IconData icon;
+  final Color iconBgColor;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  const IosGroupedRow({
+    super.key,
+    required this.icon,
+    required this.iconBgColor,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          child: Row(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: iconBgColor.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, size: 17, color: iconBgColor),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (subtitle != null && subtitle!.isNotEmpty) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        subtitle!,
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              trailing ??
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: AppTheme.textMuted,
+                  ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Knowledgebase Tradition Lenses Catalog & Controls ─────────────────────────
+
+const List<Map<String, dynamic>> kBuiltinTraditionLensesFallback = [
+  {
+    'id': 'astronomy',
+    'label': 'Astronomy & Science',
+    'symbol': '🔭',
+    'description': 'NASA / JPL physical metrics & Swiss Ephemeris telemetry.',
+    'isBuiltin': true,
+    'articleCount': 50,
+    'factoidCount': 12,
+  },
+  {
+    'id': 'hellenistic',
+    'label': 'Hellenistic',
+    'symbol': '🏛',
+    'description': 'Sect (hairesis), lots, whole-sign houses, and aphesis.',
+    'isBuiltin': true,
+    'articleCount': 32,
+    'factoidCount': 14,
+  },
+  {
+    'id': 'medieval',
+    'label': 'Medieval & Traditional',
+    'symbol': '⚜',
+    'description': 'Essential dignities, bounds, cazimi, and triplicity lords.',
+    'isBuiltin': true,
+    'articleCount': 24,
+    'factoidCount': 8,
+  },
+  {
+    'id': 'vedic',
+    'label': 'Vedic / Jyotisha',
+    'symbol': 'ॐ',
+    'description': 'Sidereal ayanamsa, 27 nakshatras, graha names, drishti, tithi.',
+    'isBuiltin': true,
+    'articleCount': 28,
+    'factoidCount': 12,
+  },
+  {
+    'id': 'modern',
+    'label': 'Modern',
+    'symbol': '✦',
+    'description': 'Outer-planet discovery eras (Uranus, Neptune, Pluto, Chiron).',
+    'isBuiltin': true,
+    'articleCount': 34,
+    'factoidCount': 10,
+  },
+  {
+    'id': 'uranian',
+    'label': 'Uranian / Cosmobiology',
+    'symbol': '⌖',
+    'description': '90° and 45° dial harmonics, midpoints, and planetary pictures.',
+    'isBuiltin': true,
+    'articleCount': 18,
+    'factoidCount': 6,
+  },
+  {
+    'id': 'mundane',
+    'label': 'Mundane & Cycles',
+    'symbol': '🌐',
+    'description': 'Secular synodic cycles, eclipses, and deep-time conjunctions.',
+    'isBuiltin': true,
+    'articleCount': 14,
+    'factoidCount': 6,
+  },
+  {
+    'id': 'personal',
+    'label': 'My Notes',
+    'symbol': '✎',
+    'description': 'User-contributed Knowledgebase articles and field notes.',
+    'isBuiltin': true,
+    'articleCount': 0,
+    'factoidCount': 0,
+  },
+];
+
+List<Map<String, dynamic>> resolveTraditionLensCatalog({
+  List<String> extraCustomIds = const [],
+}) {
+  List<Map<String, dynamic>> items = [];
+  if (ParabolaBridge.isAvailable) {
+    try {
+      final raw = ParabolaBridge().listTraditionLenses();
+      final list = (raw?['lenses'] as List?)
+          ?.whereType<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
+      if (list != null && list.isNotEmpty) {
+        items = list;
+      }
+    } catch (_) {}
+  }
+  if (items.isEmpty) {
+    items = kBuiltinTraditionLensesFallback
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
+  }
+  final seen = items.map((e) => (e['id'] as String?)?.toLowerCase() ?? '').toSet();
+  for (final raw in extraCustomIds) {
+    final clean = raw.trim().toLowerCase();
+    if (clean.isEmpty || !seen.add(clean)) continue;
+    items.add({
+      'id': clean,
+      'label': clean[0].toUpperCase() + clean.substring(1),
+      'symbol': '◈',
+      'description': 'Custom user tradition lens.',
+      'isBuiltin': false,
+      'articleCount': 1,
+      'factoidCount': 0,
+    });
+  }
+  return items;
+}
+
+Color colorForTraditionLens(String id) {
+  switch (id.trim().toLowerCase()) {
+    case 'astronomy':
+      return AppTheme.secondary;
+    case 'hellenistic':
+      return AppTheme.gold;
+    case 'medieval':
+      return AppTheme.warning;
+    case 'vedic':
+      return AppTheme.success;
+    case 'modern':
+      return AppTheme.primary;
+    case 'uranian':
+      return AppTheme.palette.aspectQuincunx;
+    case 'mundane':
+      return AppTheme.error;
+    case 'personal':
+      return AppTheme.gold;
+    default:
+      return AppTheme.secondary;
+  }
+}
+
+String labelForTraditionLens(String id) {
+  final clean = id.trim().toLowerCase();
+  for (final item in kBuiltinTraditionLensesFallback) {
+    if (item['id'] == clean) return item['label'] as String;
+  }
+  if (clean.isEmpty) return 'General';
+  return clean[0].toUpperCase() + clean.substring(1);
+}
+
+class TraditionLensChipBar extends StatelessWidget {
+  final List<Map<String, dynamic>>? lenses;
+  final VoidCallback? onOpenSheet;
+
+  const TraditionLensChipBar({
+    super.key,
+    this.lenses,
+    this.onOpenSheet,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) {
+        final cfg = AppThemeController.instance.knowledgeLenses;
+        final items = lenses ?? resolveTraditionLensCatalog();
+        final allIds = items.map((e) => (e['id'] as String?) ?? '').toList();
+
+        return SingleChildScrollView(
+          key: const Key('kb_lenses_bar'),
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: FilterChip(
+                  key: const Key('kb_lens_all'),
+                  selected: cfg.showAllLenses,
+                  avatar: const Text('✦', style: TextStyle(fontSize: 12)),
+                  label: const Text('All Lenses', style: TextStyle(fontSize: 11)),
+                  visualDensity: VisualDensity.compact,
+                  onSelected: (selected) {
+                    if (selected) {
+                      AppThemeController.instance
+                          .enableAllKnowledgeLenses(knownAllLensIds: allIds);
+                    } else {
+                      AppThemeController.instance.setKnowledgeLenses(
+                        showAllLenses: false,
+                        enabledLenses: const ['astronomy', 'personal'],
+                      );
+                    }
+                  },
+                ),
+              ),
+              for (final lens in items)
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: _buildLensChip(lens, cfg, allIds),
+                ),
+              if (onOpenSheet != null)
+                ActionChip(
+                  avatar: Icon(Icons.tune_rounded,
+                      size: 14, color: AppTheme.secondary),
+                  label: const Text('Customize', style: TextStyle(fontSize: 11)),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: onOpenSheet,
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildLensChip(
+    Map<String, dynamic> lens,
+    KnowledgeLensConfig cfg,
+    List<String> allIds,
+  ) {
+    final id = (lens['id'] as String?) ?? '';
+    final sym = (lens['symbol'] as String?) ?? '◈';
+    final label = (lens['label'] as String?) ?? id;
+    final active = cfg.isLensActive(id);
+    final accent = colorForTraditionLens(id);
+
+    return FilterChip(
+      key: Key('kb_lens_$id'),
+      selected: active,
+      selectedColor: accent.withValues(alpha: 0.22),
+      checkmarkColor: accent,
+      side: BorderSide(
+        color: active ? accent.withValues(alpha: 0.65) : AppTheme.border,
+      ),
+      avatar: Text(sym, style: const TextStyle(fontSize: 12)),
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+          color: active ? AppTheme.text : AppTheme.textMuted,
+        ),
+      ),
+      visualDensity: VisualDensity.compact,
+      onSelected: (_) => AppThemeController.instance
+          .toggleKnowledgeLens(id, knownAllLensIds: allIds),
+    );
+  }
+}
+
+Future<void> _showIosDraggableSheet({
+  required BuildContext context,
+  required Key sheetKey,
+  required double minChildSize,
+  required IconData icon,
+  required String title,
+  Widget? Function(BuildContext ctx, AppThemeController ctrl)? trailingBuilder,
+  required List<Widget> Function(BuildContext ctx, AppThemeController ctrl)
+      childrenBuilder,
+}) async {
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppTheme.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+    ),
+    builder: (ctx) => ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (ctx, _) {
+        final ctrl = AppThemeController.instance;
+        final trailing = trailingBuilder?.call(ctx, ctrl);
+        return DraggableScrollableSheet(
+          key: sheetKey,
+          expand: false,
+          initialChildSize: 0.72,
+          minChildSize: minChildSize,
+          maxChildSize: 0.92,
+          builder: (_, scrollCtrl) => ListView(
+            controller: scrollCtrl,
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+            children: [
+              Center(
+                child: Container(
+                  width: 38,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppTheme.border,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Icon(icon, color: AppTheme.secondary, size: 22),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  if (trailing != null) trailing,
+                ],
+              ),
+              ...childrenBuilder(ctx, ctrl),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+}
+
+Future<void> showTraditionLensesSheet(BuildContext context) {
+  final initL10n = l10nOf(context);
+  return _showIosDraggableSheet(
+      context: context,
+      sheetKey: const Key('tradition_lenses_sheet'),
+      minChildSize: 0.45,
+      icon: Icons.filter_alt_rounded,
+      title: initL10n.kbTraditionLensesTitle,
+      trailingBuilder: (tCtx, ctrl) {
+        final l10n = l10nOf(tCtx);
+        final allIds = resolveTraditionLensCatalog()
+            .map((e) => (e['id'] as String?) ?? '')
+            .toList();
+        return TextButton(
+          key: const Key('lenses_enable_all_btn'),
+          onPressed: () => ctrl.enableAllKnowledgeLenses(
+            knownAllLensIds: allIds,
+          ),
+          child: Text(l10n.actionShowAll),
+        );
+      },
+      childrenBuilder: (ctx, ctrl) {
+        final l10n = l10nOf(ctx);
+        final lang = ctrl.activeLanguageCode;
+        final cfg = ctrl.knowledgeLenses;
+        final rawLenses = resolveTraditionLensCatalog();
+        final lenses = [
+          for (final l in rawLenses) KbLocalizer.localizeLens(l, lang),
+        ];
+        final allIds = lenses.map((e) => (e['id'] as String?) ?? '').toList();
+        return [
+              Text(
+                l10n.kbTraditionLensesSubtitle,
+                style: TextStyle(
+                  color: AppTheme.textMuted,
+                  fontSize: 12,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 12),
+              SwitchListTile.adaptive(
+                key: const Key('lenses_show_all_switch'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  l10n.kbActivateAllLensesTitle,
+                  style: TextStyle(
+                    color: AppTheme.text,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+                subtitle: Text(
+                  l10n.kbActivateAllLensesSubtitle,
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                ),
+                value: cfg.showAllLenses,
+                onChanged: (val) {
+                  if (val) {
+                    AppThemeController.instance
+                        .enableAllKnowledgeLenses(knownAllLensIds: allIds);
+                  } else {
+                    AppThemeController.instance.setKnowledgeLenses(
+                      showAllLenses: false,
+                      enabledLenses: const ['astronomy', 'personal'],
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  ActionChip(
+                    label: const Text('Astronomy Only',
+                        style: TextStyle(fontSize: 11)),
+                    onPressed: () =>
+                        AppThemeController.instance.setKnowledgeLenses(
+                      showAllLenses: false,
+                      enabledLenses: const ['astronomy', 'personal'],
+                    ),
+                  ),
+                  ActionChip(
+                    label: const Text('Hellenistic + Astronomy',
+                        style: TextStyle(fontSize: 11)),
+                    onPressed: () =>
+                        AppThemeController.instance.setKnowledgeLenses(
+                      showAllLenses: false,
+                      enabledLenses: const [
+                        'astronomy',
+                        'hellenistic',
+                        'medieval',
+                        'personal',
+                      ],
+                    ),
+                  ),
+                  ActionChip(
+                    label: const Text('Vedic + Astronomy',
+                        style: TextStyle(fontSize: 11)),
+                    onPressed: () =>
+                        AppThemeController.instance.setKnowledgeLenses(
+                      showAllLenses: false,
+                      enabledLenses: const ['astronomy', 'vedic', 'personal'],
+                    ),
+                  ),
+                  ActionChip(
+                    label: const Text('Modern + Uranian',
+                        style: TextStyle(fontSize: 11)),
+                    onPressed: () =>
+                        AppThemeController.instance.setKnowledgeLenses(
+                      showAllLenses: false,
+                      enabledLenses: const [
+                        'astronomy',
+                        'modern',
+                        'uranian',
+                        'mundane',
+                        'personal',
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              IosGroupedCard(
+                header: 'Individual Tradition Lenses',
+                children: [
+                  for (final l in lenses)
+                    Builder(
+                      builder: (_) {
+                        final id = (l['id'] as String?) ?? '';
+                        final label = (l['label'] as String?) ?? id;
+                        final desc = (l['description'] as String?) ?? '';
+                        final sym = (l['symbol'] as String?) ?? '◈';
+                        final artCount = (l['articleCount'] as num?)?.toInt() ?? 0;
+                        final facCount = (l['factoidCount'] as num?)?.toInt() ?? 0;
+                        final active = cfg.isLensActive(id);
+                        return SwitchListTile.adaptive(
+                          key: Key('lenses_sheet_toggle_$id'),
+                          secondary: Text(sym, style: const TextStyle(fontSize: 18)),
+                          title: Text(
+                            label,
+                            style: TextStyle(
+                              color: AppTheme.text,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          subtitle: Text(
+                            '$desc ($artCount entries • $facCount notes)',
+                            style: TextStyle(
+                              color: AppTheme.textMuted,
+                              fontSize: 11,
+                            ),
+                          ),
+                          value: active,
+                          onChanged: (_) => AppThemeController.instance
+                              .toggleKnowledgeLens(id, knownAllLensIds: allIds),
+                        );
+                      },
+                    ),
+                ],
+              ),
+            ];
+          },
+    );
+}
+
+// ── Chart Wallpaper & Frosted Glass Picker Sheet ─────────────────────────────
+
+Future<void> showChartWallpaperSheet(BuildContext context) =>
+    _showIosDraggableSheet(
+      context: context,
+      sheetKey: const Key('chart_wallpaper_sheet'),
+      minChildSize: 0.48,
+      icon: Icons.wallpaper_rounded,
+      title: 'Chart Wallpaper & Frosted Glass',
+      trailingBuilder: (_, ctrl) {
+        final app = ctrl.chartAppearance;
+        if (!app.hasWallpaper) return null;
+        return TextButton(
+          onPressed: () => ctrl.updateChartAppearance(
+            app.copyWith(
+              wallpaperKind: 'none',
+              wallpaperPresetId: 'none',
+              clearCustomWallpaper: true,
+              wheelFrostedGlass: false,
+            ),
+          ),
+          child: const Text('Reset'),
+        );
+      },
+      childrenBuilder: (ctx, ctrl) {
+        final app = ctrl.chartAppearance;
+        Future<void> pickCustomPhoto() async {
+          String? pickedPath;
+          String? pickedName;
+          final files = await ParabolaPlatformService.instance.pickMediaFiles(
+            allowMultiple: false,
+            mimeTypes: const ['image/*'],
+          );
+          if (files.isNotEmpty) {
+            pickedPath = files.first.path;
+            pickedName = files.first.name;
+          } else if (ctx.mounted) {
+            pickedPath = await showDialog<String>(
+              context: ctx,
+              builder: (_) => const _ManualWallpaperPathDialog(),
+            );
+          }
+          if (pickedPath != null && pickedPath.trim().isNotEmpty) {
+            ctrl.importChartWallpaper(pickedPath.trim(), label: pickedName);
+          }
+        }
+        return [
+              const SizedBox(height: 4),
+              Text(
+                'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.',
+                style: TextStyle(
+                  color: AppTheme.textMuted,
+                  fontSize: 12,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'COSMIC & STUDIO PRESETS',
+                style: TextStyle(
+                  color: AppTheme.textMuted,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.0,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: kChartWallpaperPresets.map((p) {
+                  final selected = (p.id == 'none' && !app.hasWallpaper) ||
+                      (app.wallpaperKind == 'preset' &&
+                          app.wallpaperPresetId == p.id);
+                  return InkWell(
+                    key: Key('wallpaper_preset_${p.id}'),
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => ctrl.updateChartAppearance(
+                      app.copyWith(
+                        wallpaperKind: p.id == 'none' ? 'none' : 'preset',
+                        wallpaperPresetId: p.id,
+                      ),
+                    ),
+                    child: Container(
+                      width: 96,
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: AppTheme.surfaceHighlight,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: selected ? AppTheme.primary : AppTheme.border,
+                          width: selected ? 2.0 : 1.0,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: SizedBox(
+                              width: 82,
+                              height: 52,
+                              child: (p.assetPath != null)
+                                  ? Image.asset(
+                                      p.assetPath!,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (_, _, _) => DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: p.gradientColors,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  : DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: p.gradientColors,
+                                        ),
+                                      ),
+                                      child: p.id == 'none'
+                                          ? Icon(Icons.layers_clear_rounded,
+                                              size: 20, color: AppTheme.textMuted)
+                                          : null,
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            p.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: selected ? AppTheme.secondary : AppTheme.text,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('wallpaper_pick_custom_btn'),
+                onPressed: pickCustomPhoto,
+                icon: const Icon(Icons.add_photo_alternate_rounded, size: 18),
+                label: Text(
+                  app.wallpaperKind == 'custom_file' &&
+                          app.customWallpaperPath != null
+                      ? 'Custom Photo (${app.customWallpaperPath!.split('/').last})'
+                      : 'Choose Custom Photo from Device...',
+                ),
+              ),
+              const SizedBox(height: 14),
+              IosGroupedCard(
+                header: 'Frosted Glass Wheel & Readability',
+                children: [
+                  SwitchListTile.adaptive(
+                    key: const Key('wallpaper_frosted_switch'),
+                    title: Text(
+                      'Frosted Glass Wheel Blur',
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                    subtitle: Text(
+                      'Applies live Gaussian glass blur behind chart wheel geometry',
+                      style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                    ),
+                    value: app.wheelFrostedGlass,
+                    onChanged: (v) => ctrl.updateChartAppearance(
+                      app.copyWith(wheelFrostedGlass: v),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _sliderRow(
+                          'Glass Blur Radius',
+                          '${app.wheelBlurSigma.toStringAsFixed(0)} px',
+                          app.wheelBlurSigma,
+                          0.0,
+                          24.0,
+                          (v) => ctrl.updateChartAppearance(
+                            app.copyWith(wheelBlurSigma: v),
+                          ),
+                        ),
+                        _sliderRow(
+                          'Wheel Surface Tint',
+                          '${(app.wheelGlassOpacity * 100).round()}%',
+                          app.wheelGlassOpacity,
+                          0.25,
+                          0.95,
+                          (v) => ctrl.updateChartAppearance(
+                            app.copyWith(wheelGlassOpacity: v),
+                          ),
+                        ),
+                        _sliderRow(
+                          'Wallpaper Dimming',
+                          '${(app.wallpaperDim * 100).round()}%',
+                          app.wallpaperDim,
+                          0.0,
+                          0.85,
+                          (v) => ctrl.updateChartAppearance(
+                            app.copyWith(wallpaperDim: v),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ];
+          },
+    );
+
+Widget _sliderRow(
+  String label,
+  String valueLabel,
+  double value,
+  double min,
+  double max,
+  ValueChanged<double> onChanged,
+) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              color: AppTheme.text,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            valueLabel,
+            style: TextStyle(
+              color: AppTheme.secondary,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+      Slider(
+        value: value.clamp(min, max),
+        min: min,
+        max: max,
+        onChanged: onChanged,
+      ),
+    ],
+  );
+}
+
+class _ManualWallpaperPathDialog extends StatefulWidget {
+  const _ManualWallpaperPathDialog();
+
+  @override
+  State<_ManualWallpaperPathDialog> createState() =>
+      _ManualWallpaperPathDialogState();
+}
+
+class _ManualWallpaperPathDialogState extends State<_ManualWallpaperPathDialog> {
+  final TextEditingController _pathCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _pathCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppTheme.surface,
+      title: const Text('Custom Wallpaper Image Path'),
+      content: TextField(
+        key: const Key('wallpaper_manual_path_field'),
+        controller: _pathCtrl,
+        decoration: const InputDecoration(
+          labelText: 'Path to .jpg / .png / .webp image',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        ElevatedButton(
+          key: const Key('wallpaper_manual_path_apply_btn'),
+          onPressed: () => Navigator.pop(context, _pathCtrl.text.trim()),
+          child: const Text('Use Photo'),
+        ),
+      ],
+    );
+  }
+}
+
+Future<bool> confirmDestructiveAction(
+  BuildContext context, {
+  required String title,
+  required String message,
+  String confirmLabel = 'Move to Recovery Bin',
+  String cancelLabel = 'Cancel',
+  bool isPermanent = false,
+  String? secondaryDetail,
+}) async {
+  final res = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: AppTheme.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      title: Row(
+        children: [
+          Icon(
+            isPermanent
+                ? Icons.warning_amber_rounded
+                : Icons.delete_outline_rounded,
+            color: AppTheme.error,
+            size: 22,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              title,
+              style: TextStyle(
+                color: AppTheme.text,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            message,
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: 13.5,
+              height: 1.4,
+            ),
+          ),
+          if (secondaryDetail != null && secondaryDetail.trim().isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppTheme.error.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppTheme.error.withValues(alpha: 0.25),
+                ),
+              ),
+              child: Text(
+                secondaryDetail,
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 12,
+                  height: 1.35,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(cancelLabel),
+        ),
+        ElevatedButton(
+          key: const Key('confirm_destructive_action_btn'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppTheme.error,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
+  );
+  return res == true;
+}

@@ -1,0 +1,101 @@
+# PARABOLA — Astronomical Validation, Numerical Stability & Birth-Time Sensitivity (Phase 0)
+
+**Authority:** Agent F (Astronomy & Orbital Mechanics), Agent G (Applied Mathematics & Computational Geometry), Agent E (Sidereal Parity)  
+**Primary Core Reuse:** `core_rust_rewrite/LaminarOne` (vendored Swiss Ephemeris `2.10.03`, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+
+---
+
+## 1. Existing Numerical & Astronomical Bugs Identified in Phase 0
+
+| Location | Defect Found | Required Phase 1 Fix |
+| :--- | :--- | :--- |
+| `src/lots.rs:198`, `src/zodiac.rs:107` | `if r < 0.0 { r + 360.0 }` allows `-1e-17 + 360.0 == 360.0`, producing sign index `12`; preserves `-0.0` | Route all normalization through strict `mod_360(deg)` in `laminar_one::geom` |
+| `src/zodiac.rs:119-136` | `sec_rem.round()` carries `29°59'59.6"` into `0°00'00"` of next sign while `(lon / 30.0).floor()` stays in previous sign | Classify sign/DMS uniformly from exact `CircleTicks` (floor seconds or carry consistently across engine & UI) |
+| `LaminarOne/src/sidereal/models.rs:485` | `span = 360.0 / 27.0; (deg / span).floor()` fails at exact rationals like `280.0 / 3.0` (`6.999999999999999` → Punarvasu `6` instead of Pushya `7`) | Replace with exact `CircleTicks::partition_exact(TICKS_PER_NAKSHATRA)` (`k ∈ {1,7,11,14,22,25}` now exact) |
+| `src/patterns.rs:873`, `lunations.rs:306`, `engine.rs:367` | Redundant golden-section (26 evals on non-smooth `|sep - α|`), wrap bug in `crosses()`, ~1,540-eval ingress scan skipping Moon | Replace with unified `brent_root_offset` + adaptive Lipschitz-guarded bracketing |
+| `src/lunations.rs:234, 424` | `is_out_of_bounds` reads tuple slot 5 (hardcoded `0.0`) instead of `dec`, and hardcodes `23.439°` instead of true obliquity | Fix tuple index and use `crate::analysis::true_obliquity_deg(jd)` |
+| `src/analysis.rs:1121` | `SOUTH_NODE_ID` fallback omits `SEFLG_SIDEREAL` when `sidereal_config.is_some()` | Route through `calculate_planets_sidereal` and enforce `λ_Ketu = mod_360(λ_Rahu + 180.0)` |
+| `src/ops.rs:565` | `jd_to_utc` rounding `59.999s` hits `hour = 24` rollover | Adopt pre-rounded `jd + 0.5 / 86400.0` idiom from `src/patterns.rs:62` |
+| `LaminarOne/src/sidereal/batch.rs:65` | `cache_key()` heap-allocates `Vec::with_capacity(128)` per TLS lookup | Use stack-only streaming FNV-1a 64-bit key |
+
+---
+
+## 2. DE441 Precision, Time Scales & Coordinate Modes
+
+- **Precession / Nutation / $\Delta T$ Defaults (`LaminarOne/src/bindings.rs:712,720,746`):** `SEMOD_PREC_VONDRAK_2011` (stable ±200,000 yr), `SEMOD_NUT_IAU_2000B` (`< 1 mas` 1995–2050; optional `IAU_2000A`), `SEMOD_DELTAT_STEPHENSON_ETC_2016` (`SE_TIDAL_DE441 = -25.936 "/cy²`).
+- **Four Coordinate Modes vs. JPL Horizons:**
+  1. **Apparent Geocentric of Date** (`SEFLG_SWIEPH | SEFLG_SPEED`, default): `< 0.001"` (1500–2500 CE), `< 0.05"` deep time.
+  2. **Astrometric (`SEFLG_ASTROMETRIC`)**: removes annual aberration (`~20.5"`) & solar deflection (`≤ 1.75"`), `< 0.001"`.
+  3. **True Geometric (`SEFLG_TRUEPOS`)**: instantaneous geometric vector (`~4'–5'` outer-planet diff), `< 0.001"`.
+  4. **Topocentric (`SEFLG_TOPOCTR` + `swe_set_topo`)**: Moon parallax up to `61.5'` (`1.025°`), `< 0.01"` via `ScopedSweStateGuard`.
+- **Deep-Time $\Delta T$ Advisory:** Expose `delta_t_sec` (`swe_deltat_ex`) and `jd_tt`. When `|year - 2000| > 400`, surface an informational uncertainty note indicating Earth rotation uncertainty shifts ASC/MC (~`0.25°/min` of $\Delta T$ uncertainty) without affecting geocentric planetary longitudes.
+
+---
+
+## 3. Horizon Events (`swe_rise_trans`) & Polar Graceful Degradation
+
+Wrap `swe_rise_trans` in a non-panicking enum `RiseTransOutcome`:
+```rust
+pub enum RiseTransOutcome {
+    Event { jd_ut: f64 },
+    CircumpolarAlwaysAbove { min_alt_deg: f64 },
+    CircumpolarAlwaysBelow { max_alt_deg: f64 },
+    Unavailable(String),
+}
+```
+When `swe_rise_trans` returns `-2` (`|φ| ≳ 65.7°` Sun or `≳ 61°` OOB Moon), query instantaneous altitude via `swe_azalt(jd_ut, SE_EQU2HOR, ...)` (`xaz[2]` apparent, `xaz[1]` true) to classify `CircumpolarAlwaysAbove` vs `CircumpolarAlwaysBelow`.
+- **Polar House Fallback (`|φ| > 90° - ε ≈ 66.56°`):** When Placidus (`'P'`) or Koch (`'K'`) fails in `swe_houses_ex2`, accept Porphyry fallback cusps (`house_system_fallback: Some("Porphyry (polar latitude)")`) instead of aborting, and surface `asc_is_retrograde: ascmc_speed[0] < 0.0`.
+- **Planetary Day / Hour Fallback:** Use `SE_CALC_MTRANSIT` (solar noon $t_{\text{noon}}$) & `SE_CALC_ITRANSIT` (solar midnight) to synthesize equal 12-hour day/night spans (`polar_hour_fallback: Some("meridian_equal_12h")`) and avoid `NaN`.
+
+---
+
+## 4. Exact Integer-Scaled Circle Lattice (`laminar_one::geom`)
+
+Define one canonical 40-bit integer circle modulus divisible by **every** classical astrological partition and milli-arcsecond unit:
+$$\text{CIRCLE\_TICKS} = 2^{10} \cdot 3^{6} \cdot 5^{6} \cdot 7 \cdot 11 = \mathbf{898{,}128{,}000{,}000} \quad (\approx 1.443\;\mu\text{as/tick})$$
+
+- **Exact Integer Cell Widths:** Signs (`÷12`): `74_844_000_000`; Nakshatras (`÷27`): `33_264_000_000`; Padas/D9 (`÷108`): `8_316_000_000`; D2–D60, D81 (`924_000_000`), D108 (`693_000_000`), D144 (`519_750_000`), D150 (`498_960_000`), Kakshya (`÷8` of sign = `9_355_500_000`), KP Sub-Lords (`÷3240` base: `277_200_000`, Sub-Sub `2_310_000`), Tithi (`29_937_600_000`), Karana (`14_968_800_000`), Yoga (`33_264_000_000`), Antiscia axis (`449_064_000_000`).
+- **Cross-Platform x86_64 vs. ARM64 FMA Invariance Proof:** DE441 Chebyshev + `sidereal` 3×3 rotation + ayanamsa subtraction accumulates $\le 4.0 \times 10^{-12}\ ^\circ = 0.010\;\text{ticks} \ll 0.5\;\text{ticks}$ (`50×` safety margin). Rounding via `round_ties_even` onto `CircleTicks` yields bit-identical discrete indices across x86_64, ARM64, and RISC-V, while retaining `1 tick = 1.443 μas` (`693×` finer than DE441 precision).
+- **Unified Primitive (`AngleDeg`):** Pairs `deg: f64` in `[0.0, 360.0)` with `ticks: CircleTicks` and exposes `BoundaryProximity { dist_lower_arcsec, dist_upper_arcsec, distance_to_boundary_arcsec, nearest_side }` directly for Birth-Time Sensitivity.
+
+---
+
+## 5. Unified Root-Finding Tolerances (`brent_root_offset`)
+
+All continuous event roots solve `g(t_ref + u) == 0` using relative offset `u` around `JulianDate` (preserving sub-millisecond resolution across the 30,390-year DE441 span) with branch-cut guard `|g(a)| < 90° && |g(b)| < 90° && g(a)*g(b) <= 0`:
+- **Solar Return:** Seed `t_birth + ΔY · P_yr`, 1 Newton step + Brent -> **`< 1e-6°` (`< 0.1 s`, target `< 1e-8°` in `3–5` calls)**.
+- **Lunar Return:** Seed `t_birth + n · 27.321582`, bracket `±2.5 d` -> **`< 1e-5°` (`< 0.1 s`, `4–5` calls)**.
+- **Stations ($\dot{\lambda} = 0$):** Exact `SEFLG_SPEED` velocity (`1d/2d/5d/15d` steps) + Brent -> **`|v| < 1e-7°/d`, `|Δt| < 1e-5 d` (`5–7` calls)**.
+- **Eclipses:** Native `swe_sol_eclipse_when_glob` / `swe_sol_eclipse_when_loc` / `swe_lun_eclipse_when` (`< 1.0 s` on central/umbral contacts).
+- **Panchanga Boundaries:** Newton estimate from instantaneous speed + `±1.5 h` bracket + Brent (`3–4` calls/limb, `< 10 ms`).
+
+---
+
+## 6. Birth-Time Sensitivity Engine (`±Δt` Uncertainty Propagation)
+
+Ascendant speed $\dot{\lambda}_{\text{Asc}}$ varies strongly with latitude (`0.14–0.55°/min` at `51.5°N`, spiking `> 2.5°/min` at `64.15°N` Reykjavik = `12s/D60, 5s/D150`, and reversing sign above `66.56°`). Rather than brute-forcing every second:
+1. Build a `K`-anchor `swe_houses_ex2` grid across `[t0 - Δt, t0 + Δt]` (`~10 min` spacing, `2 min` above `63°`, detecting retrograde ASC flips cleanly). Special Lagnas (`HL/GL/BL/PP`) solve closed-form linear equations in `O(1)`; Arudhas change only when D1 flips.
+2. **Stage A (Zero-Cost Prune):** Any factor whose `BoundaryProximity > V_max * Δt` returns immediately with `stable = true, stability_score = 1.0, total_flips_in_window = 0`.
+3. **Stage B (Brent Flip Extraction):** Solve exact boundary flip timestamps `[t_prev, t_next]`, uniform score $S_{\text{unif}} = (t_{\text{hi}} - t_{\text{lo}}) / (2\Delta t)$, Gaussian posterior confidence ($\sigma = \Delta t / 2$), `nearest_flip_margin_sec`, and alternative outcome list.
+
+---
+
+## 7. Cross-Software Parity Gates & Mandatory Test Vectors (`T1–T15`)
+
+- **Software Parity Targets (vs. SwissEph `2.10.03`, JHora, Maitreya):** Ayanamsa `< 0.01"`; planetary longitude `< 0.5"` (same DE441/nutation) or `< 1.0"` (cross-nutation); cusps `< 1.0"`; Solar Return `< 1.0 s`; 100% discrete label match whenever `>= 1"` from boundary.
+- **Mandatory Edge-Case Vector Suite (`T1–T15`):**
+  - `T1`: `mod_360` (`{-0.0, -1e-17, 360.0, 359.99999999999994}`) → `+0.0`, `sign = 0`.
+  - `T2`: `29.999999999999996°` (`sign=1`) vs `29.9999°` (`sign=0, DMS=29°59'59"`).
+  - `T3`: `k·40/3` (`280.0/3.0°` Pushya boundary exact match).
+  - `T4`: `D150` non-binary decimals (`0.6° / 0.2° -> 3` exact).
+  - `T5`: Parashara unequal `D30` boundaries (`5, 10, 18, 25°` odd; `5, 12, 20, 25°` even).
+  - `T6`: `D108` non-commutativity (`D9∘D12 != D12∘D9` at `4° Ari`) + `D81 == D9∘D9`.
+  - `T7`: Antiscia & Contra-Antiscia seam wraps & involutions.
+  - `T8`: Retrograde Saturn triple pass + Mercury grazing non-crossing minimum.
+  - `T9`: Solar Return across `0°/360°` equinox seam (`<= 5` calls, `< 1e-8°`).
+  - `T10`: Reykjavik (`64.15°N`) D60/D150 cadence & Tromsø (`69.65°N`) polar ASC reversal.
+  - `T11`: Deep-time precision at `JD = -3_000_000` & `+7_900_000` (`< 10 ms`).
+  - `T12`: Chara Karaka near-tie degree swap detection (`< 0.1 s`).
+  - `T13`: `IntervalSet` boolean algebra identities (`∩, ∪, \, ^c`).
+  - `T14`: Cubic Hermite spline `max |err| < 0.01"` across 18.6-yr Saros (100k test epochs vs DE441).
+  - `T15`: Exact `u128` rational Vimshottari L1–L5 & `1/9 ns` ZR L1–L8 sum invariants.

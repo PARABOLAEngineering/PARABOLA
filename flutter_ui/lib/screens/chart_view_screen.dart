@@ -1,0 +1,5936 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import '../accessibility/accessible_chart_briefing_sheet.dart';
+import '../accessibility/astro_semantics.dart';
+import '../data/zodiac_kb_catalog.dart';
+import '../feature_gates.dart';
+import '../l10n/parabola_l10n.dart';
+import '../theme.dart';
+import '../ffi_bridge.dart';
+import 'create_case_screen.dart';
+import '../services/case_tab_session.dart';
+import '../services/cast_session_service.dart';
+import '../services/chart_overlays_fallback.dart';
+import '../services/feature_route_dispatcher.dart';
+import '../services/notification_bus_service.dart';
+import '../services/platform_service.dart';
+import '../services/user_location_service.dart';
+import '../services/workspace_tab_manager.dart';
+import '../timeline/chart_timeline_scrubber.dart';
+import '../timeline/timeline_controller.dart';
+import '../timeline/timeline_models.dart';
+import '../winding_controller.dart';
+import '../widgets/advanced_sidereal_options_dropdown.dart';
+import '../widgets/astro_info_tooltip.dart';
+import '../widgets/cast_remote_sheet.dart';
+import '../widgets/chart_case_actions_sheet.dart';
+import '../widgets/chart_zoom_resize_frame.dart';
+import '../widgets/export_and_send_sheet.dart';
+import '../widgets/ios_chrome.dart';
+import '../widgets/knowledgebase_sheet.dart';
+import '../widgets/nakshatra_pictograms.dart';
+import '../widgets/qr_share_sheet.dart';
+import '../widgets/varga_accordion_sheet.dart';
+import '../widgets/vedic_square_chart.dart';
+import 'chart_wheel_painter.dart';
+import 'dasha_view_screen.dart'
+    show
+        DashaTimelineArgs,
+        dashaLevelName,
+        dashaTimelineIsolateEntry,
+        formatDashaDuration,
+        formatDashaTimestamp;
+
+
+part '../widgets/chart/chart_inspector_panel.dart';
+part '../widgets/chart/chart_analysis_panel.dart';
+part '../widgets/chart/chart_settings_sheet.dart';
+
+/// Returns true only when [data] represents a timed natal person chart
+/// (excluding Live Sky, Event, Transit, Horary, Year Profile, and Unknown-Time charts).
+bool isPersonNatalChartData(
+  Map<String, dynamic>? data, {
+  required bool hasLocation,
+  required bool hasHouses,
+}) {
+  if (data == null) return false;
+  if (data['isLive'] == true ||
+      data['isLiveSky'] == true ||
+      data['liveSky'] == true) {
+    return false;
+  }
+  final desig =
+      ((data['subjectDesignation'] as String?) ?? '').trim().toLowerCase();
+  if (desig == 'event') return false;
+  final type = ((data['type'] as String?) ?? '').trim().toLowerCase();
+  if (type == 'event' || type == 'mundane') return false;
+  final role = ((data['role'] as String?) ?? '').trim().toLowerCase();
+  const nonPersonRoles = {'event', 'transit', 'horary', 'year_profile'};
+  if (nonPersonRoles.contains(role)) return false;
+  final timeType =
+      ((data['timeType'] as String?) ?? 'EXACT').trim().toUpperCase();
+  if (timeType == 'UNKNOWN') return false;
+  final prec =
+      ((data['datePrecision'] as String?) ?? 'exact_date').trim().toLowerCase();
+  if (prec == 'year_only') return false;
+  if (!hasLocation || !hasHouses) return false;
+  return true;
+}
+
+class ChartViewScreen extends StatefulWidget {
+  final Map<String, dynamic>? initialArgs;
+  final bool embeddedInTabHost;
+  final String? tabId;
+  final VoidCallback? onAttachmentChanged;
+
+  const ChartViewScreen({
+    super.key,
+    this.initialArgs,
+    this.embeddedInTabHost = false,
+    this.tabId,
+    this.onAttachmentChanged,
+  });
+
+  @override
+  State<ChartViewScreen> createState() => _ChartViewScreenState();
+}
+
+class _ChartViewScreenState extends State<ChartViewScreen>
+    with TickerProviderStateMixin {
+  WindingController? _winding;
+  TimelineController? _timeline;
+  bool _timelineCollapsed = false;
+  bool _biwheelScrubMode = false;
+  bool _isNatalTransitContext = false;
+  bool _canToggleTransits = false;
+  bool _showTransitsOverlay = false;
+  double _rollingHalfYears = kDefaultRollingTransitHalfYears;
+  double _lifeSpanYears = kDefaultLifeSpanYears;
+  double? _lastAppliedTimelineJd;
+  bool _timelineBootstrapped = false;
+
+  Map<String, dynamic>? _caseData;
+  Map<String, dynamic>? _catalog;
+  Map<String, dynamic>? _siderealCatalog;
+  Map<String, dynamic>? _biwheelOuterChartArgs;
+  List<Map<String, dynamic>> _comparisonOuterPlanets = const [];
+  List<Map<String, dynamic>> _comparisonCrossAspects = const [];
+  final List<_PinnedOuterTransitRing> _pinnedTransitRings = [];
+  int _pinnedRingSeq = 0;
+  bool _applyingSyncedEpoch = false;
+  int? _lastSeenEpochSeq;
+
+  late AnimationController _tickController;
+  late Animation<double> _tickAnim;
+  late AnimationController _dragVisualController;
+
+  final GlobalKey _wheelKey = GlobalKey();
+  int? _draggingPlanetIndex;
+  double _desktopChartRatio = 0.45;
+  double? _frozenWheelAnchorLon;
+  double _settleStartAnchorLon = 0.0;
+  bool _isSettlingRelease = false;
+  double? _prevPointerLon;
+  double _unwrappedDragDeltaDeg = 0.0;
+
+  int? _selectedPlanetIndex;
+  int _activeTab = 0; // 0=Planets, 1=Houses, 2=Lots, 3=Aspects, 4=Midpoints, 5=Stars, 6=Dashas
+  bool _showAspects = true;
+  bool _showLots = true;
+
+  String? _chartStyleOverride;
+  String? _vedicLabelStyleOverride;
+  bool? _showNakshatrasOverride;
+  bool _preferUserDefaults = false;
+  ChartWheelRingHit? _hoveredWheelHit;
+  Map<String, dynamic>? _liveDashaTimeline;
+  bool _loadingChartDasha = false;
+  bool _dashaSubscribed = false;
+  final Set<String> _expandedChartDashaPaths = {};
+  double? _lastDashaRefJd;
+  int? _lastDashaAyanamsa;
+  Map<String, dynamic>? _masterOfNativityReport;
+  String? _masterOfNativityCacheKey;
+
+  bool _arabicPartsEnabled = false;
+  bool _showArabicPartsOnWheel = false;
+  String _arabicPartsQuery = '';
+  String _arabicPartsCategory = 'All';
+  bool _arabicPartsTraditionalOnly = false;
+  Set<String> _pinnedArabicPartIds = {};
+  List<Map<String, dynamic>> _arabicParts = const [];
+  List<Map<String, dynamic>> _pinnedArabicPartOverlays = const [];
+  int _arabicPartsTotalCatalog = 0;
+  bool _arabicPartsEffectiveDay = true;
+
+  bool _showFixedStarsOnWheel = false;
+  String _fixedStarCatalog = 'behenian_15';
+  double _fixedStarOrbDeg = 1.5;
+  bool _fixedStarConjunctionsOnly = true;
+  String _fixedStarsQuery = '';
+  Set<String> _pinnedFixedStarIds = {};
+  List<Map<String, dynamic>> _fixedStars = const [];
+  int _fixedStarsTotalCatalog = 0;
+
+  bool _showAsteroidsOnWheel = false;
+  String _asteroidTier = 'goddess_4';
+  double _asteroidOrbDeg = 1.5;
+  bool _asteroidConjunctionsOnly = true;
+  String _asteroidsQuery = '';
+  Set<int> _pinnedAsteroidIds = {};
+  List<Map<String, dynamic>> _asteroids = const [];
+  int _asteroidsTotalCatalog = 300;
+
+  static const List<_StepOption> _stepOptions = [
+    _StepOption('1H', 1 / 24),
+    _StepOption('1D', 1),
+    _StepOption('1W', 7),
+    _StepOption('1M', 30.4368),
+    _StepOption('1Y', 365.25),
+  ];
+  int _selectedStep = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _tickController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 220),
+    );
+    _tickAnim =
+        CurvedAnimation(parent: _tickController, curve: Curves.easeOutBack);
+    _dragVisualController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+      reverseDuration: const Duration(milliseconds: 420),
+    );
+    _dragVisualController.addStatusListener((status) {
+      if (status == AnimationStatus.dismissed &&
+          _isSettlingRelease &&
+          mounted) {
+        setState(() {
+          _isSettlingRelease = false;
+        });
+      }
+    });
+    WorkspaceTabManager.instance.epochBus.addListener(_onWorkspaceEpochSignal);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_caseData == null) {
+      final routeArgs =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final srcArgs = widget.initialArgs ?? routeArgs;
+      final defaultLoc = UserLocationService.instance.currentLocation;
+      _caseData = srcArgs != null
+          ? Map<String, dynamic>.from(srcArgs)
+          : <String, dynamic>{
+              'label': 'CHART',
+              'location': defaultLoc.locationName,
+              'chartData': {
+                'jdUt': nowUtcJd(),
+                'lat': defaultLoc.lat,
+                'lon': defaultLoc.lon,
+              },
+            };
+      _loadCatalog();
+      _initWinding();
+      final outerRaw = _caseData?['biwheelOuterChart'];
+      if (outerRaw is Map) {
+        _biwheelOuterChartArgs =
+            Map<String, dynamic>.from(outerRaw.cast<String, dynamic>());
+        _loadComparisonBiwheel();
+      }
+    }
+  }
+
+  String? get _currentCaseId {
+    final v = (_caseData?['caseId'] as String?)?.trim();
+    return (v != null && v.isNotEmpty) ? v : null;
+  }
+
+  String? get _currentChartId {
+    final v = (_caseData?['chartId'] as String?)?.trim();
+    return (v != null && v.isNotEmpty) ? v : null;
+  }
+
+  String? get _currentCaseTitle {
+    final v = (_caseData?['caseTitle'] as String?)?.trim();
+    return (v != null && v.isNotEmpty) ? v : null;
+  }
+
+  bool get _isSavedInCase =>
+      _currentCaseId != null &&
+      (_currentChartId != null || _caseData?['isSaved'] == true);
+
+  Map<String, dynamic> _effectiveChartArgsForAction(WindingController w) {
+    final merged = Map<String, dynamic>.from(_caseData ?? const {});
+    final cd = Map<String, dynamic>.from(
+      (merged['chartData'] as Map?)?.cast<String, dynamic>() ?? const {},
+    );
+    cd['jdUt'] = w.currentJd;
+    if (w.hasLocation) {
+      cd['lat'] = w.lat;
+      cd['lon'] = w.lon;
+    }
+    cd['hsys'] = w.hsys;
+    if (w.siderealAyanamsa != null) {
+      cd['siderealAyanamsa'] = w.siderealAyanamsa;
+    }
+    if (w.siderealConfig != null) {
+      cd['siderealConfig'] = w.siderealConfig;
+    }
+    cd['vargaDivision'] = w.vargaDivision;
+    if (w.vargaConventions.isNotEmpty) {
+      cd['vargaConventions'] = w.vargaConventions;
+    }
+    merged['chartData'] = cd;
+    merged['hasLocation'] = w.hasLocation;
+    merged['hsys'] = w.hsys;
+    merged['vargaDivision'] = w.vargaDivision;
+    if (w.vargaConventions.isNotEmpty) {
+      merged['vargaConventions'] = w.vargaConventions;
+    }
+    return merged;
+  }
+
+  Future<void> _openSaveOrAttachSheet(WindingController w) async {
+    await showSaveOrAttachChartSheet(
+      context,
+      chartArgs: _effectiveChartArgsForAction(w),
+      currentCaseId: _currentCaseId,
+      currentCaseTitle: _currentCaseTitle,
+      currentChartId: _currentChartId,
+      tabId: widget.tabId,
+      onAttachmentUpdated: ({
+        String? caseId,
+        String? caseTitle,
+        String? chartId,
+        String? label,
+        required bool isSaved,
+      }) {
+        if (!mounted) return;
+        final next = Map<String, dynamic>.from(_caseData ?? const {});
+        if (caseId != null && caseId.isNotEmpty) {
+          next['caseId'] = caseId;
+        } else {
+          next.remove('caseId');
+        }
+        if (caseTitle != null && caseTitle.isNotEmpty) {
+          next['caseTitle'] = caseTitle;
+        } else if (caseId == null) {
+          next.remove('caseTitle');
+        }
+        if (chartId != null && chartId.isNotEmpty) {
+          next['chartId'] = chartId;
+        } else {
+          next.remove('chartId');
+        }
+        if (label != null && label.isNotEmpty) {
+          next['label'] = label;
+        }
+        next['isSaved'] = isSaved;
+        _caseData = next;
+      },
+      onChanged: () {
+        if (!mounted) return;
+        widget.onAttachmentChanged?.call();
+        setState(() {});
+      },
+    );
+  }
+
+  Future<void> _revertToStartingEpoch(WindingController w) async {
+    _draggingPlanetIndex = null;
+    _isSettlingRelease = false;
+    _frozenWheelAnchorLon = null;
+    _prevPointerLon = null;
+    _unwrappedDragDeltaDeg = 0.0;
+    if (_dragVisualController.status != AnimationStatus.dismissed) {
+      _dragVisualController.reverse();
+    }
+    w.isDragging = false;
+    w.dragPlanetIndex = null;
+    await w.jumpToJd(w.natalJd);
+    _lastAppliedTimelineJd = w.natalJd;
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Map<String, dynamic> _buildEditArgsForCurrentChart(WindingController w) {
+    final caseId = _currentCaseId;
+    final chartId = _currentChartId;
+    if (caseId != null && chartId != null && ParabolaBridge.isAvailable) {
+      try {
+        final detail = ParabolaBridge().getCase(caseId);
+        final charts = (detail?['charts'] as List?) ?? const [];
+        for (final item in charts) {
+          if (item is Map && item['id'] == chartId) {
+            return buildEditChartRouteArgs(
+              caseId: caseId,
+              caseTitle: (detail?['title'] as String?) ?? _currentCaseTitle,
+              chartRecord: item.cast<String, dynamic>(),
+            );
+          }
+        }
+      } catch (_) {}
+    }
+
+    final data = _caseData ?? const <String, dynamic>{};
+    final sq = (data['sparseQuery'] as Map?)?.cast<String, dynamic>();
+    final dt = jdToUtcDateTime(w.natalJd);
+    final synth = <String, dynamic>{
+      if (chartId != null) 'id': chartId,
+      'label': resolveChartTitle(data, fallback: 'Natal Chart'),
+      'role': (data['role'] as String?) ??
+          ((data['type'] as String?) == 'event' ? 'event' : 'natal'),
+      if (data['subjectDesignation'] != null)
+        'subjectDesignation': data['subjectDesignation'],
+      if (data['alertsOptIn'] != null) 'alertsOptIn': data['alertsOptIn'],
+      if (data['contactInfo'] is Map) 'contactInfo': data['contactInfo'],
+      if (data['pronouns'] != null) 'pronouns': data['pronouns'],
+      'datePrecision': (data['datePrecision'] as String?) ?? 'exact_date',
+      'timeType': (data['timeType'] as String?) ?? 'EXACT',
+      'year': (data['year'] as num?)?.toInt() ??
+          (sq?['year'] as num?)?.toInt() ??
+          dt.year,
+      'month': (data['month'] as num?)?.toInt() ??
+          (sq?['month'] as num?)?.toInt() ??
+          dt.month,
+      'day': (data['day'] as num?)?.toInt() ??
+          (sq?['day'] as num?)?.toInt() ??
+          dt.day,
+      'timeStr': (sq?['timeStr'] as String?) ??
+          '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}',
+      if (w.hasLocation && data['location'] != null) 'location': data['location'],
+      if (w.hasLocation) 'lat': w.lat,
+      if (w.hasLocation) 'lon': w.lon,
+      if ((data['chartData'] as Map?)?['timezone'] != null)
+        'timezone': (data['chartData'] as Map)['timezone'],
+      'hsys': w.hsys,
+      if (w.siderealAyanamsa != null) 'siderealAyanamsa': w.siderealAyanamsa,
+      if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+      if (data['receivedSettings'] is Map)
+        'receivedSettings': data['receivedSettings'],
+      if (data['preferUserDefaults'] != null)
+        'preferUserDefaults': data['preferUserDefaults'],
+      if (data['settingsSourceLabel'] != null)
+        'settingsSourceLabel': data['settingsSourceLabel'],
+      if (data['sourceFormat'] != null) 'sourceFormat': data['sourceFormat'],
+    };
+    if (caseId != null && chartId != null) {
+      return buildEditChartRouteArgs(
+        caseId: caseId,
+        caseTitle: _currentCaseTitle,
+        chartRecord: synth,
+      );
+    }
+    final adHoc = buildEditChartRouteArgs(
+      caseId: '',
+      chartRecord: synth,
+    );
+    adHoc.remove('caseId');
+    adHoc.remove('chartId');
+    adHoc['editAdHoc'] = true;
+    return adHoc;
+  }
+
+  Future<void> _editCurrentChart(WindingController w) async {
+    final res = await Navigator.pushNamed(
+      context,
+      '/create_case',
+      arguments: _buildEditArgsForCurrentChart(w),
+    );
+    if (!mounted || res == null) return;
+
+    Map<String, dynamic>? updatedCaseData;
+    if (res is Map && res['editAdHocResult'] == true) {
+      final r = res.cast<String, dynamic>();
+      final next = Map<String, dynamic>.from(_caseData ?? const {});
+      next['label'] = r['label'];
+      next['date'] = r['date'];
+      next['location'] = r['location'];
+      next['hasLocation'] = r['hasLocation'];
+      next['datePrecision'] = r['datePrecision'];
+      next['year'] = r['year'];
+      if (r['month'] != null) {
+        next['month'] = r['month'];
+      } else {
+        next.remove('month');
+      }
+      if (r['day'] != null) {
+        next['day'] = r['day'];
+      } else {
+        next.remove('day');
+      }
+      next['type'] = r['type'];
+      next['role'] = r['role'];
+      next['subjectDesignation'] = r['subjectDesignation'];
+      next['alertsOptIn'] = r['alertsOptIn'];
+      if (r['contactInfo'] != null) next['contactInfo'] = r['contactInfo'];
+      next['pronouns'] = r['pronouns'];
+      next['timeType'] = r['timeType'];
+      next['hsys'] = r['hsys'];
+      next['sparseQuery'] = r['sparseQuery'];
+      if (r['siderealAyanamsa'] != null) {
+        next['siderealAyanamsa'] = r['siderealAyanamsa'];
+      } else {
+        next.remove('siderealAyanamsa');
+      }
+      if (r['siderealConfig'] != null) {
+        next['siderealConfig'] = r['siderealConfig'];
+      } else {
+        next.remove('siderealConfig');
+      }
+      next['chartData'] = {
+        'jdUt': r['jdUt'],
+        'lat': r['lat'],
+        'lon': r['lon'],
+        'timezone': r['timezone'],
+        'hasHouses': r['hasHouses'],
+        'hsys': r['hsys'],
+      };
+      updatedCaseData = next;
+    } else if (_currentCaseId != null && _currentChartId != null) {
+      Map<String, dynamic>? caseDetail =
+          res is Map ? res.cast<String, dynamic>() : null;
+      if (caseDetail == null && ParabolaBridge.isAvailable) {
+        try {
+          caseDetail = ParabolaBridge().getCase(_currentCaseId!);
+        } catch (_) {}
+      }
+      final charts = (caseDetail?['charts'] as List?) ?? const [];
+      Map<String, dynamic>? editedRec;
+      for (final item in charts) {
+        if (item is Map && item['id'] == _currentChartId) {
+          editedRec = item.cast<String, dynamic>();
+          break;
+        }
+      }
+      if (editedRec != null) {
+        final next = Map<String, dynamic>.from(_caseData ?? const {});
+        final hasLoc = editedRec['locationKnown'] == true &&
+            editedRec['lat'] != null &&
+            editedRec['lon'] != null;
+        next['label'] = editedRec['label'] ?? next['label'];
+        next['role'] = editedRec['role'];
+        next['type'] = (editedRec['role'] == 'event') ? 'event' : 'natal';
+        next['subjectDesignation'] = editedRec['subjectDesignation'];
+        next['alertsOptIn'] = editedRec['alertsOptIn'];
+        next['contactInfo'] = editedRec['contactInfo'];
+        next['pronouns'] = editedRec['pronouns'];
+        next['datePrecision'] = editedRec['datePrecision'];
+        next['timeType'] = editedRec['timeType'];
+        next['year'] = editedRec['year'];
+        next['month'] = editedRec['month'];
+        next['day'] = editedRec['day'];
+        next['location'] = editedRec['locationName'] ?? next['location'];
+        next['hasLocation'] = hasLoc;
+        next['locationKnown'] = editedRec['locationKnown'];
+        next['hsys'] = editedRec['hsys'];
+        if (editedRec['siderealAyanamsa'] != null) {
+          next['siderealAyanamsa'] = editedRec['siderealAyanamsa'];
+        } else {
+          next.remove('siderealAyanamsa');
+        }
+        if (editedRec['siderealConfig'] != null) {
+          next['siderealConfig'] = editedRec['siderealConfig'];
+        } else {
+          next.remove('siderealConfig');
+        }
+        if (editedRec['receivedSettings'] != null) {
+          next['receivedSettings'] = editedRec['receivedSettings'];
+        }
+        if (editedRec['preferUserDefaults'] != null) {
+          next['preferUserDefaults'] = editedRec['preferUserDefaults'];
+        }
+        next.remove('sparseQuery');
+        next.remove('initialDashaTimeline');
+        next['chartData'] = {
+          'jdUt': editedRec['jdUt'],
+          'lat': editedRec['lat'] ?? 0.0,
+          'lon': editedRec['lon'] ?? 0.0,
+          'timezone': editedRec['timezone'] ?? 'UTC',
+          'hsys': editedRec['hsys'],
+          'hasHouses': hasLoc &&
+              editedRec['datePrecision'] == 'exact_date' &&
+              ((editedRec['timeType'] as String?) ?? 'EXACT') != 'UNKNOWN',
+        };
+        updatedCaseData = next;
+      }
+    }
+
+    if (updatedCaseData == null) return;
+    _caseData = updatedCaseData;
+    _timeline?.removeListener(_onTimelineChanged);
+    _timeline?.dispose();
+    _timeline = null;
+    _winding?.removeListener(_onWindingChanged);
+    _winding?.dispose();
+    _winding = null;
+    _masterOfNativityReport = null;
+    _masterOfNativityCacheKey = null;
+    _liveDashaTimeline = null;
+    _selectedPlanetIndex = null;
+    _initWinding();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  bool _shouldShowMasterOfNativity(WindingController w) {
+    if (!AppThemeController.instance.isTraditionalLensActive) return false;
+    return isPersonNatalChartData(
+      _caseData,
+      hasLocation: w.hasLocation,
+      hasHouses: w.hasHouses,
+    );
+  }
+
+  void _ensureMasterOfNativityLoaded(WindingController w) {
+    if (!_shouldShowMasterOfNativity(w)) return;
+    final lens = AppThemeController.instance.preferredMasterOfNativityLens;
+    final allowModern = AppThemeController
+        .instance.defaultChartSettings.allowModernMasterOfNativity;
+    final key =
+        '${w.natalJd.toStringAsFixed(6)}|${w.lat.toStringAsFixed(4)}|${w.lon.toStringAsFixed(4)}|${w.hsys}|${w.zodiacMode}|${w.siderealAyanamsa}|$lens|$allowModern';
+    if (_masterOfNativityCacheKey == key) return;
+    _masterOfNativityCacheKey = key;
+    final res = ParabolaBridge().getMasterOfNativitySync(
+      jdUt: w.natalJd,
+      lat: w.lat,
+      lon: w.lon,
+      hsys: w.hsys,
+      lens: lens,
+      allowModernPlanets: allowModern,
+    );
+    final rpt = (res['report'] as Map?)?.cast<String, dynamic>();
+    if (rpt != null) {
+      _masterOfNativityReport = rpt;
+    }
+  }
+
+  String? _masterOfNativityPlanetName(WindingController w) {
+    if (!_shouldShowMasterOfNativity(w)) return null;
+    final rpt = _masterOfNativityReport;
+    if (rpt == null || rpt['isOfflineFallback'] == true) return null;
+    final lens = (rpt['lens'] as String?) ??
+        AppThemeController.instance.preferredMasterOfNativityLens;
+    final raw = (rpt['masterPlanet'] as String?) ??
+        (lens == 'hellenistic'
+            ? ((rpt['oikodespotesWinner'] as String?) ??
+                (rpt['oikodespotesDomicile'] as String?) ??
+                (rpt['oikodespotesBound'] as String?))
+            : (rpt['almutenWinner'] as String?));
+    final trimmed = raw?.trim();
+    if (trimmed == null || trimmed.isEmpty || trimmed.toLowerCase() == 'sun') {
+      return null;
+    }
+    return trimmed;
+  }
+
+  Future<void> _deriveChartFromMoment(
+    WindingController w, {
+    required double jdUt,
+    required String label,
+    required String sourceFormat,
+  }) async {
+    await CaseTabSessionManager.instance.deriveChartAndOpenTab(
+      context: context,
+      caseId: _currentCaseId,
+      caseTitle: _currentCaseTitle,
+      sourceChartId: _currentChartId,
+      label: label,
+      jdUt: jdUt,
+      lat: w.lat,
+      lon: w.lon,
+      hasLocation: w.hasLocation,
+      locationName: _caseData?['location'] as String?,
+      hsys: w.hsys,
+      siderealAyanamsa: w.siderealAyanamsa,
+      siderealConfig: w.siderealConfig,
+      role: 'derived',
+      sourceFormat: sourceFormat,
+    );
+  }
+
+  Widget _buildSaveOrCaseStrip(WindingController w) {
+    final saved = _isSavedInCase;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: (saved ? AppTheme.primary : AppTheme.warning)
+            .withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: (saved ? AppTheme.primary : AppTheme.warning)
+              .withValues(alpha: 0.45),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            saved
+                ? Icons.folder_special_rounded
+                : Icons.bookmark_border_rounded,
+            size: 16,
+            color: saved ? AppTheme.primary : AppTheme.warning,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: saved
+                ? Text(
+                    'Case: ${_currentCaseTitle ?? _currentCaseId}',
+                    key: const Key('chart_case_chip'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  )
+                : Text(
+                    'Unsaved Chart',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.warning,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+          ),
+          const SizedBox(width: 8),
+          if (!saved)
+            FilledButton.icon(
+              key: const Key('chart_save_btn'),
+              onPressed: () => _openSaveOrAttachSheet(w),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppTheme.warning,
+                foregroundColor: AppTheme.background,
+                visualDensity: VisualDensity.compact,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              ),
+              icon: const Icon(Icons.bookmark_add_rounded, size: 15),
+              label: const Text(
+                'Save to Case',
+                softWrap: false,
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+              ),
+            )
+          else
+            OutlinedButton.icon(
+              key: const Key('chart_case_manage_btn'),
+              onPressed: () => _openSaveOrAttachSheet(w),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppTheme.primary,
+                side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.5)),
+                visualDensity: VisualDensity.compact,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              ),
+              icon: const Icon(Icons.drive_file_move_outlined, size: 15),
+              label: const Text(
+                'Move / Unattach',
+                softWrap: false,
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _loadCatalog() {
+    if (!ParabolaBridge.isAvailable) return;
+    try {
+      _catalog = ParabolaBridge().getSystemCatalog();
+      _siderealCatalog = ParabolaBridge().getSiderealCatalog();
+    } catch (_) {}
+  }
+
+  Map<String, dynamic>? _buildSparseQueryFromCaseData(Map<String, dynamic> data) {
+    final explicit = data['sparseQuery'];
+    if (explicit is Map) {
+      return explicit.cast<String, dynamic>();
+    }
+    final prec = data['datePrecision'] as String?;
+    final hasLoc = (data['hasLocation'] as bool?) ??
+        (data['locationKnown'] as bool?) ??
+        true;
+    final tType =
+        ((data['timeType'] as String?) ?? (data['time_type'] as String?) ?? 'EXACT')
+            .toUpperCase();
+    final isSparse = !hasLoc ||
+        (prec != null && prec != 'exact_date') ||
+        tType == 'UNKNOWN';
+    if (!isSparse) return null;
+
+    final chartData = data['chartData'] as Map<String, dynamic>? ?? {};
+    final jd = (chartData['jdUt'] as num?)?.toDouble() ??
+        (chartData['jd_ut'] as num?)?.toDouble() ??
+        (data['jdUt'] as num?)?.toDouble() ??
+        (data['jd_ut'] as num?)?.toDouble() ??
+        2451545.0;
+    final dt = jdToUtcDateTime(jd);
+    return {
+      'year': (data['year'] as num?)?.toInt() ?? dt.year,
+      if (prec == 'year_month' || prec == 'exact_date' || prec == null)
+        'month': (data['month'] as num?)?.toInt() ?? dt.month,
+      if (prec == 'exact_date' || prec == null)
+        'day': (data['day'] as num?)?.toInt() ?? dt.day,
+      'timeType': tType,
+      if (tType == 'EXACT' && data['time'] is String)
+        'timeStr': data['time'],
+      if (hasLoc && data['location'] is String)
+        'locationName': data['location'],
+      if (hasLoc && chartData['lat'] != null)
+        'lat': (chartData['lat'] as num).toDouble(),
+      if (hasLoc && chartData['lon'] != null)
+        'lon': (chartData['lon'] as num).toDouble(),
+      if (hasLoc && chartData['timezone'] is String)
+        'timezone': chartData['timezone'],
+      'hsys': (data['hsys'] as String?) ?? 'W',
+      if (data['siderealAyanamsa'] != null)
+        'siderealAyanamsa': (data['siderealAyanamsa'] as num).toInt(),
+      if (data['siderealConfig'] is Map)
+        'siderealConfig': (data['siderealConfig'] as Map).cast<String, dynamic>(),
+      'bodyIds': List<int>.from(kPlanetIds),
+    };
+  }
+
+  void _initWinding() {
+    final data = _caseData!;
+    final chartData = data['chartData'] as Map<String, dynamic>? ?? {};
+    final jd = (chartData['jdUt'] as num?)?.toDouble() ??
+        (chartData['jd_ut'] as num?)?.toDouble() ??
+        (data['jdUt'] as num?)?.toDouble() ??
+        (data['jd_ut'] as num?)?.toDouble() ??
+        2451545.0;
+    final lat = (chartData['lat'] as num?)?.toDouble() ??
+        (data['lat'] as num?)?.toDouble() ??
+        0.0;
+    final lon = (chartData['lon'] as num?)?.toDouble() ??
+        (data['lon'] as num?)?.toDouble() ??
+        0.0;
+    final hasLoc = (data['hasLocation'] as bool?) ??
+        (data['locationKnown'] as bool?) ??
+        true;
+    final sparseQuery = _buildSparseQueryFromCaseData(data);
+    final rawSidCfg = data['siderealConfig'] ??
+        sparseQuery?['siderealConfig'] ??
+        chartData['siderealConfig'];
+
+    _preferUserDefaults = (data['preferUserDefaults'] as bool?) ?? false;
+    final defs = _effectiveBaseSettings;
+    _showAspects = defs.showAspectsDefault;
+    _showLots = defs.showLotsDefault;
+    _arabicPartsEnabled = defs.showArabicPartsDefault;
+    _pinnedArabicPartIds = Set<String>.from(defs.pinnedArabicPartIds);
+    _showArabicPartsOnWheel =
+        defs.showArabicPartsDefault && defs.pinnedArabicPartIds.isNotEmpty;
+    _showFixedStarsOnWheel = defs.showFixedStarsDefault;
+    _fixedStarCatalog = defs.fixedStarCatalog;
+    _fixedStarOrbDeg = defs.fixedStarOrbDeg;
+    _fixedStarConjunctionsOnly = defs.fixedStarConjunctionsOnly;
+    _pinnedFixedStarIds = Set<String>.from(defs.pinnedFixedStarIds);
+    _showAsteroidsOnWheel = defs.showAsteroidsOverlayDefault;
+    _asteroidTier = defs.asteroidCatalogTier;
+    _asteroidOrbDeg = defs.asteroidOrbDeg;
+    _asteroidConjunctionsOnly = defs.asteroidConjunctionsOnly;
+    _pinnedAsteroidIds = Set<int>.from(defs.pinnedAsteroidIds);
+    final rawVargaDiv = (_hasReceivedSettings && _preferUserDefaults)
+        ? defs.vargaDivision
+        : ((data['vargaDivision'] as String?) ??
+            (chartData['vargaDivision'] as String?) ??
+            defs.vargaDivision);
+    final rawVargaConv = (_hasReceivedSettings && _preferUserDefaults)
+        ? defs.vargaConventions.toWire()
+        : ((data['vargaConventions'] as Map?)?.cast<String, dynamic>() ??
+            (chartData['vargaConventions'] as Map?)?.cast<String, dynamic>() ??
+            defs.vargaConventions.toWire());
+    final rawHsys = (_hasReceivedSettings && _preferUserDefaults)
+        ? defs.houseSystem
+        : ((data['hsys'] as String?) ??
+            (chartData['hsys'] as String?) ??
+            defs.houseSystem);
+    final rawAyanamsa = (_hasReceivedSettings && _preferUserDefaults)
+        ? defs.effectiveSiderealAyanamsa
+        : ((data['siderealAyanamsa'] as num?)?.toInt() ??
+            (sparseQuery?['siderealAyanamsa'] as num?)?.toInt() ??
+            defs.effectiveSiderealAyanamsa);
+    final effectiveSidCfg =
+        (_hasReceivedSettings && _preferUserDefaults && defs.zodiacMode != 'sidereal')
+            ? null
+            : (rawSidCfg is Map ? rawSidCfg.cast<String, dynamic>() : null);
+
+    _winding = WindingController(
+      currentJd: jd,
+      lat: lat,
+      lon: lon,
+      hsys: rawHsys,
+      siderealAyanamsa: rawAyanamsa,
+      siderealConfig: effectiveSidCfg,
+      bodyIds: defs.effectiveBodyIds(),
+      chartOptions: defs.toWire(),
+      hasLocation: hasLoc,
+      sparseQuery: sparseQuery,
+      initialVargaDivision: rawVargaDiv,
+      initialVargaConventions: rawVargaConv,
+    );
+    _winding!.addListener(_onWindingChanged);
+    _winding!.loadInitialChart();
+    _winding!.ensureVargaSuiteCached();
+    if (_showAsteroidsOnWheel || _activeTab == 7) {
+      Future.microtask(() {
+        if (mounted) _refreshAsteroids(notify: true);
+      });
+    }
+    _initChartTimeline();
+    _syncCastStage();
+    _syncChartDashaSubscription();
+    if (_caseData?['initialDashaTimeline'] is Map) {
+      _liveDashaTimeline =
+          (_caseData!['initialDashaTimeline'] as Map).cast<String, dynamic>();
+    } else if (_shouldShowBakedDashas(_winding!)) {
+      Future.microtask(() {
+        if (mounted && _winding != null) {
+          _refreshChartDasha(_winding!);
+        }
+      });
+    }
+  }
+
+  bool get _hasReceivedSettings => _caseData?['receivedSettings'] is Map;
+
+  String get _settingsSourceLabel {
+    final raw = (_caseData?['settingsSourceLabel'] as String?)?.trim() ?? '';
+    return raw.isNotEmpty ? raw : 'Received Defaults';
+  }
+
+  DefaultChartSettingsConfig get _effectiveBaseSettings {
+    final userDefs = AppThemeController.instance.defaultChartSettings;
+    if (_hasReceivedSettings && !_preferUserDefaults) {
+      final raw = _caseData!['receivedSettings'] as Map;
+      return DefaultChartSettingsConfig.fromWire(raw.cast<String, dynamic>());
+    }
+    return userDefs;
+  }
+
+  void _applySettingsProfile(DefaultChartSettingsConfig next) {
+    _showAspects = next.showAspectsDefault;
+    _showLots = next.showLotsDefault;
+    _arabicPartsEnabled = next.showArabicPartsDefault;
+    _pinnedArabicPartIds = Set<String>.from(next.pinnedArabicPartIds);
+    _showArabicPartsOnWheel =
+        next.showArabicPartsDefault && next.pinnedArabicPartIds.isNotEmpty;
+    _showFixedStarsOnWheel = next.showFixedStarsDefault;
+    _fixedStarCatalog = next.fixedStarCatalog;
+    _fixedStarOrbDeg = next.fixedStarOrbDeg;
+    _fixedStarConjunctionsOnly = next.fixedStarConjunctionsOnly;
+    _pinnedFixedStarIds = Set<String>.from(next.pinnedFixedStarIds);
+    _showAsteroidsOnWheel = next.showAsteroidsOverlayDefault;
+    _asteroidTier = next.asteroidCatalogTier;
+    _asteroidOrbDeg = next.asteroidOrbDeg;
+    _asteroidConjunctionsOnly = next.asteroidConjunctionsOnly;
+    _pinnedAsteroidIds = Set<int>.from(next.pinnedAsteroidIds);
+    final explicitShowTransits = _caseData?['showTransits'] as bool?;
+    _showTransitsOverlay = _isNatalTransitContext
+        ? (explicitShowTransits ?? next.showTransitsDefault)
+        : (explicitShowTransits == true);
+    final aya = next.effectiveSiderealAyanamsa;
+    _winding?.updateSettings(
+      hsys: next.houseSystem,
+      siderealAyanamsa: aya,
+      clearAyanamsa: aya == null,
+      clearSiderealConfig: next.zodiacMode != 'sidereal',
+      bodyIds: next.effectiveBodyIds(),
+      chartOptions: next.toWire(),
+    );
+    if (_winding != null) {
+      _refreshPinnedTransitRings(_winding!);
+      if (_shouldShowBakedDashas(_winding!)) {
+        _refreshChartDasha(_winding!);
+      }
+      if (_arabicPartsEnabled) _refreshArabicParts(notify: false);
+      if (_showFixedStarsOnWheel) _refreshFixedStars(notify: false);
+      if (_showAsteroidsOnWheel || _activeTab == 7) {
+        _refreshAsteroids(notify: false);
+      }
+    }
+  }
+
+  void _toggleSettingsSource() {
+    if (!_hasReceivedSettings) return;
+    setState(() {
+      _preferUserDefaults = !_preferUserDefaults;
+      _chartStyleOverride = null;
+      _vedicLabelStyleOverride = null;
+      _showNakshatrasOverride = null;
+      _caseData = <String, dynamic>{
+        ...(_caseData ?? const {}),
+        'preferUserDefaults': _preferUserDefaults,
+      };
+      _applySettingsProfile(_effectiveBaseSettings);
+    });
+    final cid = _currentCaseId;
+    final chId = _currentChartId;
+    if (cid != null && chId != null && ParabolaBridge.isAvailable) {
+      try {
+        ParabolaBridge().updateChartMetadata(
+          caseId: cid,
+          chartId: chId,
+          preferUserDefaults: _preferUserDefaults,
+        );
+      } catch (_) {}
+    }
+  }
+
+  String get _effectiveChartStyle {
+    final raw = _chartStyleOverride ??
+        (_preferUserDefaults
+            ? _effectiveBaseSettings.chartStyle
+            : ((_caseData?['chartStyle'] as String?) ??
+                _effectiveBaseSettings.chartStyle));
+    if (raw == 'vedic_north' || raw == 'vedic_south') return raw;
+    return 'western_wheel';
+  }
+
+  String get _effectiveVedicLabelStyle {
+    final raw = _vedicLabelStyleOverride ??
+        (_preferUserDefaults
+            ? _effectiveBaseSettings.vedicPlanetLabelStyle
+            : ((_caseData?['vedicPlanetLabelStyle'] as String?) ??
+                _effectiveBaseSettings.vedicPlanetLabelStyle));
+    return normalizeVedicLabelStyle(raw);
+  }
+
+  bool get _effectiveShowNakshatras {
+    final defs = _effectiveBaseSettings;
+    final fromCase = _caseData?['showNakshatras'];
+    if (_showNakshatrasOverride != null) return _showNakshatrasOverride!;
+    if (!_preferUserDefaults && fromCase is bool) return fromCase;
+    return defs.showNakshatrasDefault || defs.zodiacRingStyle == 'nakshatras';
+  }
+
+  double _effectiveNakshatraOffset(WindingController w) =>
+      w.isSidereal ? 0.0 : w.lahiriAyanamsaDeg;
+
+  bool _shouldShowBakedDashas(WindingController w) =>
+      w.isSidereal || _effectiveChartStyle != 'western_wheel';
+
+  void _syncChartDashaSubscription() {
+    final cid = _currentCaseId;
+    final chId = _currentChartId;
+    if (cid == null || chId == null || !ParabolaBridge.isAvailable) return;
+    try {
+      final prefs = ParabolaBridge().getNotificationPreferences();
+      final ov = prefs.perChartOverrides['$cid:$chId'];
+      _dashaSubscribed = prefs.categories.dashaShifts && (ov?.enabled ?? false);
+    } catch (_) {}
+  }
+
+  Future<void> _refreshChartDasha(WindingController w) async {
+    if (!mounted ||
+        !ParabolaBridge.isAvailable ||
+        _loadingChartDasha ||
+        !_shouldShowBakedDashas(w)) {
+      return;
+    }
+    final defs = _effectiveBaseSettings;
+    final refJd = w.isWound ? w.currentJd : nowUtcJd();
+    final aya = w.siderealAyanamsa;
+    setState(() => _loadingChartDasha = true);
+    try {
+      final res = await compute(
+        dashaTimelineIsolateEntry,
+        DashaTimelineArgs(
+          jdUt: w.natalJd,
+          lat: w.hasLocation ? w.lat : null,
+          lon: w.hasLocation ? w.lon : null,
+          hsys: w.hsys,
+          system: defs.dashaSystem,
+          yearBasis: defs.dashaYearBasis,
+          seed: 'moon',
+          maxLevel: 2,
+          spanYears: defs.dashaSystem == 'yogini' ? 108.0 : 120.0,
+          referenceJdUt: refJd,
+          siderealAyanamsa: aya,
+          siderealConfig: w.siderealConfig,
+        ),
+      );
+      if (!mounted || _winding != w) return;
+      setState(() {
+        if (res != null) _liveDashaTimeline = res;
+        _lastDashaRefJd = refJd;
+        _lastDashaAyanamsa = aya;
+        _loadingChartDasha = false;
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() => _loadingChartDasha = false);
+      }
+    }
+  }
+
+  Future<void> _toggleChartDashaSubscription(WindingController w) async {
+    final cid = _currentCaseId;
+    final chId = _currentChartId;
+    if (cid == null || chId == null) {
+      await Navigator.pushNamed(context, '/notifications');
+      return;
+    }
+    if (!ParabolaBridge.isAvailable) return;
+    final defs = _effectiveBaseSettings;
+    final next = !_dashaSubscribed;
+    try {
+      ParabolaBridge().subscribeChartDashaAlerts(
+        caseId: cid,
+        chartId: chId,
+        enabled: next,
+        system: defs.dashaSystem,
+        yearBasis: defs.dashaYearBasis,
+      );
+      await NotificationBusService.instance
+          .evaluateNow(dispatchOsAlerts: false);
+      if (!mounted) return;
+      setState(() => _dashaSubscribed = next);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            next
+                ? 'Subscribed to ${defs.dashaSystem} Dasha alerts for this chart.'
+                : 'Unsubscribed from Dasha alerts for this chart.',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not update Dasha alert subscription: $e')),
+      );
+    }
+  }
+
+  void _initChartTimeline() {
+    final w = _winding;
+    final data = _caseData;
+    if (w == null || data == null) return;
+    final smart = buildSmartChartTimelineSpec(
+      baseJdUt: w.natalJd,
+      chartType: (data['type'] as String?) ?? (data['chartType'] as String?),
+      caseCategory: data['caseCategory'] as String?,
+      hasLocation: w.hasLocation,
+      hasHouses: w.hasHouses,
+      isLiveSky: data['isLiveSky'] == true,
+      caseId: data['caseId'] as String?,
+      lat: w.lat,
+      lon: w.lon,
+      locationName: data['location'] as String?,
+      hsys: w.hsys,
+      siderealAyanamsa: w.siderealAyanamsa,
+      siderealConfig: w.siderealConfig,
+      lifeSpanYears: _lifeSpanYears,
+      label: resolveChartTitle(data, fallback: 'Base Chart'),
+    );
+    _biwheelScrubMode = smart.defaultBiwheelMode;
+    _isNatalTransitContext = smart.defaultBiwheelMode;
+    _canToggleTransits = data['isLiveSky'] != true;
+    final explicitShowTransits = data['showTransits'] as bool?;
+    final defaultShowTransits = _effectiveBaseSettings.showTransitsDefault;
+    _showTransitsOverlay = _isNatalTransitContext
+        ? (explicitShowTransits ?? defaultShowTransits)
+        : (explicitShowTransits == true);
+    _timeline?.removeListener(_onTimelineChanged);
+    _timeline?.dispose();
+    final ctrl = TimelineController(
+      initialSpec: smart.spec,
+      initialJd: smart.initialJd,
+    );
+    _lastAppliedTimelineJd = ctrl.currentJd;
+    ctrl.addListener(_onTimelineChanged);
+    _timeline = ctrl;
+    _timelineBootstrapped = false;
+    if (!_isNatalTransitContext || _showTransitsOverlay) {
+      Future.microtask(() {
+        if (!mounted || _timeline != ctrl || _timelineBootstrapped) return;
+        _timelineBootstrapped = true;
+        ctrl.loadSpec(smart.spec, initialJd: smart.initialJd);
+      });
+    }
+  }
+
+  void _setShowTransitsOverlay(bool enabled) {
+    final w = _winding;
+    final tl = _timeline;
+    if (!enabled) {
+      setState(() {
+        _showTransitsOverlay = false;
+      });
+      return;
+    }
+    setState(() {
+      _showTransitsOverlay = true;
+      _biwheelScrubMode = true;
+      _timelineCollapsed = false;
+    });
+    if (tl == null) return;
+    if (tl.spec.referenceCharts.isEmpty && w != null) {
+      _timelineBootstrapped = true;
+      tl.loadSpec(
+        tl.spec.copyWith(
+          referenceJdUt: w.natalJd,
+          referenceCharts: [
+            TimelineReferenceChartModel(
+              id: 'base',
+              label: resolveChartTitle(_caseData, fallback: 'Base Chart'),
+              jdUt: w.natalJd,
+              hasLocation: w.hasLocation && w.hasHouses,
+              lat: w.lat,
+              lon: w.lon,
+              hsys: w.hsys,
+            ),
+          ],
+          activityMode: 'transits',
+        ),
+        initialJd: tl.currentJd,
+      );
+    } else if (!_timelineBootstrapped) {
+      _timelineBootstrapped = true;
+      tl.loadSpec(tl.spec, initialJd: tl.currentJd);
+    }
+  }
+
+  void _onTimelineChanged() {
+    final tl = _timeline;
+    final w = _winding;
+    if (!mounted || tl == null || w == null) return;
+    if (_isNatalTransitContext && !_showTransitsOverlay) return;
+    if (!_biwheelScrubMode) {
+      final frame = tl.currentFrame;
+      final prev = _lastAppliedTimelineJd;
+      if (frame != null &&
+          (prev == null || (tl.currentJd - prev).abs() > 1e-6)) {
+        _lastAppliedTimelineJd = tl.currentJd;
+        w.applyTimelineFrame(frame);
+      }
+    }
+    setState(() {});
+  }
+
+  void _syncCastStage() {
+    if (!ParabolaFeatureGates.castingEnabled) return;
+    final w = _winding;
+    if (w == null || !mounted) return;
+    CastSessionService.instance.syncFromWindingController(
+      w,
+      chartTitle: resolveChartTitle(_caseData, fallback: 'Chart'),
+      locationName: (_caseData?['location'] as String?) ?? 'Observatory',
+    );
+  }
+
+  Map<String, dynamic> _natalNavArgs() {
+    final chartData = _caseData!['chartData'] as Map<String, dynamic>? ?? {};
+    final jd = (chartData['jdUt'] as num?)?.toDouble() ??
+        (chartData['jd_ut'] as num?)?.toDouble() ??
+        (_caseData!['jdUt'] as num?)?.toDouble() ??
+        (_caseData!['jd_ut'] as num?)?.toDouble() ??
+        _winding?.natalJd ??
+        2451545.0;
+    final lat = (chartData['lat'] as num?)?.toDouble() ??
+        (_caseData!['lat'] as num?)?.toDouble() ??
+        0.0;
+    final lon = (chartData['lon'] as num?)?.toDouble() ??
+        (_caseData!['lon'] as num?)?.toDouble() ??
+        0.0;
+    return {
+      'jdUt': jd,
+      'jd': jd,
+      'lat': lat,
+      'lon': lon,
+      'hsys': _winding?.hsys ?? 'W',
+      'bodyIds': _winding?.bodyIds ?? kPlanetIds,
+      'isDayBirth': _winding?.isDayChart ?? true,
+      'hasLocation': _winding?.hasLocation ?? true,
+      if (_winding?.siderealAyanamsa != null)
+        'siderealAyanamsa': _winding!.siderealAyanamsa,
+      if (_winding?.siderealConfig != null)
+        'siderealConfig': _winding!.siderealConfig,
+      if (_caseData!['caseId'] != null) 'caseId': _caseData!['caseId'],
+      if (_caseData!['chartId'] != null) 'chartId': _caseData!['chartId'],
+      if (_caseData!['caseTitle'] != null)
+        'caseTitle': _caseData!['caseTitle'],
+      if (_caseData!['location'] != null) 'location': _caseData!['location'],
+      if (_caseData!['year'] != null) 'year': _caseData!['year'],
+      'label': resolveChartTitle(_caseData, fallback: 'Chart'),
+      'name': resolveChartTitle(_caseData, fallback: 'Chart'),
+    };
+  }
+
+  void _shareChartViaQr() {
+    final w = _winding;
+    final data = _caseData ?? const <String, dynamic>{};
+    final caseId = data['caseId'] as String?;
+    final chartId = data['chartId'] as String?;
+    final label = resolveChartTitle(data, fallback: 'Chart');
+
+    final jd = w?.currentJd ??
+        ((data['chartData'] as Map?)?['jdUt'] as num?)?.toDouble() ??
+        ((data['chartData'] as Map?)?['jd_ut'] as num?)?.toDouble() ??
+        (data['jdUt'] as num?)?.toDouble() ??
+        (data['jd_ut'] as num?)?.toDouble() ??
+        nowUtcJd();
+    final dt = jdToUtcDateTime(jd);
+    final locRaw = (data['location'] as String?)?.trim() ?? '';
+    final locKnown = locRaw.isNotEmpty &&
+        locRaw != 'Unknown Location' &&
+        locRaw != 'Unknown Location (Houseless)';
+    final hasLoc = w?.hasLocation ?? locKnown;
+    final chartMap = data['chartData'] as Map<String, dynamic>?;
+    final lat = hasLoc
+        ? (w?.lat ??
+            (chartMap?['lat'] as num?)?.toDouble() ??
+            (data['lat'] as num?)?.toDouble())
+        : null;
+    final lon = hasLoc
+        ? (w?.lon ??
+            (chartMap?['lon'] as num?)?.toDouble() ??
+            (data['lon'] as num?)?.toDouble())
+        : null;
+    final hsys = w?.hsys ?? (data['hsys'] as String?) ?? 'W';
+    final ay = w?.siderealAyanamsa ?? (data['siderealAyanamsa'] as num?)?.toInt();
+    final stickerCtx = <String, dynamic>{
+      'jdUt': jd,
+      'hasLocation': hasLoc,
+      if (lat != null) 'lat': lat,
+      if (lon != null) 'lon': lon,
+      'hsys': hsys,
+      if (ay != null) 'siderealAyanamsa': ay,
+      if (w?.siderealConfig != null || data['siderealConfig'] != null)
+        'siderealConfig': w?.siderealConfig ?? data['siderealConfig'],
+      'title': w?.isWound == true ? '$label (Wound)' : label,
+    };
+
+    if (caseId != null &&
+        chartId != null &&
+        (w == null || !w.isWound)) {
+      showQrShareSheet(
+        context,
+        caseId: caseId,
+        chartId: chartId,
+        fallbackTitle: label,
+        stickerContext: stickerCtx,
+      );
+      return;
+    }
+
+    showQrShareSheet(
+      context,
+      fallbackTitle: label,
+      stickerContext: stickerCtx,
+      chartInput: {
+        'label': w?.isWound == true ? '$label (Wound)' : label,
+        'role': (data['role'] as String?) ??
+            ((data['type'] as String?) == 'event' ? 'event' : 'natal'),
+        if (data['pronouns'] is String && (data['pronouns'] as String).isNotEmpty)
+          'pronouns': data['pronouns'],
+        'jdUt': jd,
+        'year': dt.year,
+        'month': dt.month,
+        'day': dt.day,
+        'timeType': 'EXACT',
+        'timeStr':
+            '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}:${dt.second.toString().padLeft(2, '0')}',
+        if (locKnown) 'locationName': locRaw,
+        'timezone': 'UTC',
+        if (lat != null) 'lat': lat,
+        if (lon != null) 'lon': lon,
+        'hasLocation': hasLoc,
+        'hsys': hsys,
+        if (ay != null) 'siderealAyanamsa': ay,
+        if (w?.siderealConfig != null) 'siderealConfig': w!.siderealConfig,
+      },
+    );
+  }
+
+  void _onWorkspaceEpochSignal() {
+    final w = _winding;
+    final tid = widget.tabId;
+    if (!mounted || w == null || tid == null) return;
+    final tab = WorkspaceTabManager.instance.tabs
+        .where((t) => t.id == tid)
+        .firstOrNull;
+    if (tab == null || !tab.linkedTime) return;
+    final sig = WorkspaceTabManager.instance.epochBus.value;
+    if (sig == null ||
+        sig.sourceTabId == tid ||
+        sig.seq == _lastSeenEpochSeq) {
+      return;
+    }
+    _lastSeenEpochSeq = sig.seq;
+    if ((w.currentJd - sig.jdUt).abs() <= 1e-6) return;
+    _applyingSyncedEpoch = true;
+    w.jumpToJd(sig.jdUt).whenComplete(() {
+      _applyingSyncedEpoch = false;
+    });
+  }
+
+  List<Map<String, dynamic>> _computeComparisonCrossAspects(
+    List<Map<String, dynamic>> inner,
+    List<Map<String, dynamic>> outer,
+  ) {
+    final out = <Map<String, dynamic>>[];
+    const targets = [
+      ('Conjunction', 0.0, 6.0),
+      ('Opposition', 180.0, 6.0),
+      ('Trine', 120.0, 5.0),
+      ('Square', 90.0, 5.0),
+      ('Sextile', 60.0, 4.0),
+      ('Quincunx', 150.0, 2.5),
+    ];
+    for (final pA in inner) {
+      final nameA = pA['name'] as String?;
+      final lonA = (pA['lon'] as num?)?.toDouble();
+      if (nameA == null || lonA == null) continue;
+      for (final pB in outer) {
+        final nameB = pB['name'] as String?;
+        final lonB = (pB['lon'] as num?)?.toDouble();
+        if (nameB == null || lonB == null) continue;
+        var diff = (lonA - lonB).abs() % 360.0;
+        if (diff > 180.0) diff = 360.0 - diff;
+        for (final (aspName, angle, maxOrb) in targets) {
+          final orb = (diff - angle).abs();
+          if (orb <= maxOrb) {
+            out.add({
+              'bodyA': nameA,
+              'bodyB': nameB,
+              'aspectName': aspName,
+              'orbDeg': orb,
+              'certain': true,
+            });
+            break;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  void _loadComparisonBiwheel() {
+    final outer = _biwheelOuterChartArgs;
+    final w = _winding;
+    if (outer == null || w == null) return;
+
+    List<Map<String, dynamic>> outerList = const [];
+    final presetPlanets = outer['planets'];
+    if (presetPlanets is List && presetPlanets.isNotEmpty) {
+      outerList = presetPlanets
+          .whereType<Map>()
+          .map((m) => m.cast<String, dynamic>())
+          .toList();
+    } else if (ParabolaBridge.isAvailable) {
+      final cd = outer['chartData'] is Map
+          ? (outer['chartData'] as Map).cast<String, dynamic>()
+          : const <String, dynamic>{};
+      final outerJd = (cd['jdUt'] as num?)?.toDouble() ??
+          (cd['jd_ut'] as num?)?.toDouble() ??
+          (outer['jdUt'] as num?)?.toDouble() ??
+          nowUtcJd();
+      final fallbackLoc = UserLocationService.instance.currentLocation;
+      final outerLat = (cd['lat'] as num?)?.toDouble() ??
+          (outer['lat'] as num?)?.toDouble() ??
+          fallbackLoc.lat;
+      final outerLon = (cd['lon'] as num?)?.toDouble() ??
+          (outer['lon'] as num?)?.toDouble() ??
+          fallbackLoc.lon;
+      final outerHsys = (cd['hsys'] as String?) ??
+          (outer['hsys'] as String?) ??
+          'W';
+      final defs = _effectiveBaseSettings;
+      try {
+        final res = ParabolaBridge().getChartAnalysis(
+          jdUt: outerJd,
+          lat: outerLat,
+          lon: outerLon,
+          hsys: outerHsys,
+          bodyIds: defs.effectiveBodyIds(),
+          chartOptions: defs.toWire(),
+        );
+        final rawPlanets = (res?['planets'] as List?) ?? const [];
+        outerList = rawPlanets
+            .whereType<Map>()
+            .map((raw) {
+              final m = raw.cast<String, dynamic>();
+              final name = (m['name'] as String?) ?? '?';
+              return <String, dynamic>{
+                ...m,
+                'glyph': (m['glyph'] as String?) ?? bodyGlyph(name),
+              };
+            })
+            .toList();
+      } catch (_) {}
+    }
+
+    final cross = outerList.isNotEmpty
+        ? _computeComparisonCrossAspects(w.planets, outerList)
+        : const <Map<String, dynamic>>[];
+
+    if (mounted) {
+      setState(() {
+        _comparisonOuterPlanets = outerList;
+        _comparisonCrossAspects = cross;
+      });
+    }
+  }
+
+  List<Color> get _pinnedRingColors => [
+        AppTheme.secondary,
+        AppTheme.gold,
+        AppTheme.success,
+      ];
+
+  Map<String, dynamic> _buildWoundRingChartArgs(
+    WindingController w, {
+    required double woundJd,
+    required String label,
+    required List<Map<String, dynamic>> planets,
+  }) {
+    final dt = jdToUtcDateTime(woundJd);
+    final hh = dt.hour.toString().padLeft(2, '0');
+    final mm = dt.minute.toString().padLeft(2, '0');
+    final isoDate =
+        '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+    return <String, dynamic>{
+      'label': label,
+      'date': isoDate,
+      'time': '$hh:$mm UTC',
+      'timezone': 'UTC',
+      'type': 'transit',
+      'role': 'transit',
+      'hsys': w.hsys,
+      'hasLocation': w.hasLocation,
+      if (w.hasLocation && _caseData?['location'] != null)
+        'location': _caseData!['location'],
+      if (w.siderealAyanamsa != null) 'siderealAyanamsa': w.siderealAyanamsa,
+      if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+      if (_currentChartId != null) 'derivedFromChartId': _currentChartId,
+      'sourceFormat': 'parabola_wound_transit_ring',
+      'planets': planets,
+      'chartData': {
+        'jdUt': woundJd,
+        if (w.hasLocation) 'lat': w.lat,
+        if (w.hasLocation) 'lon': w.lon,
+        'hsys': w.hsys,
+        if (w.hasLocation && _caseData?['location'] != null)
+          'location': _caseData!['location'],
+        if (w.siderealAyanamsa != null) 'siderealAyanamsa': w.siderealAyanamsa,
+        if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+      },
+    };
+  }
+
+  _PinnedOuterTransitRing _evaluatePinnedRingData({
+    required WindingController w,
+    required double woundJd,
+    required String fallbackUtc,
+    required List<Map<String, dynamic>> fallbackPlanets,
+    required Color color,
+    String? existingId,
+    String? existingLabel,
+    String? savedChartId,
+    String? savedCaseId,
+  }) {
+    final baseTitle = resolveChartTitle(_caseData, fallback: 'Natal Chart');
+    List<Map<String, dynamic>> ringPlanets =
+        fallbackPlanets.map((p) => decoratePlanetMapForWheel(p)).toList();
+    List<Map<String, dynamic>> cross = const [];
+    List<Map<String, dynamic>> placements = const [];
+    var ringUtc = fallbackUtc;
+
+    if (ParabolaBridge.isAvailable) {
+      try {
+        final built = ParabolaBridge().buildTransitRing({
+          'baseJdUt': w.natalJd,
+          'transitJdUt': woundJd,
+          'hasLocation': w.hasLocation,
+          'lat': w.lat,
+          'lon': w.lon,
+          'hsys': w.hsys,
+          if (w.siderealAyanamsa != null) 'siderealAyanamsa': w.siderealAyanamsa,
+          if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+          'bodyIds': w.bodyIds,
+          'chartOptions': w.effectiveChartOptions(),
+          if (existingLabel != null && existingLabel.trim().isNotEmpty)
+            'ringLabel': existingLabel.trim(),
+        });
+        if (built != null) {
+          final tAnalysis = (built['transitAnalysis'] as Map?)?.cast<String, dynamic>();
+          final rawPlanets = (tAnalysis?['planets'] as List?) ?? const [];
+          if (rawPlanets.isNotEmpty) {
+            ringPlanets = rawPlanets
+                .whereType<Map>()
+                .map((m) => decoratePlanetMapForWheel(m.cast<String, dynamic>()))
+                .toList();
+          }
+          final tUtc = (built['transitUtcDatetime'] as String?)?.trim();
+          if (tUtc != null && tUtc.isNotEmpty) {
+            ringUtc = tUtc;
+          }
+          final rawCross = (built['crossAspects'] as List?) ?? const [];
+          cross = rawCross
+              .whereType<Map>()
+              .map((m) => m.cast<String, dynamic>())
+              .toList();
+          final rawPlacements = (built['transitInBaseHouses'] as List?) ?? const [];
+          placements = rawPlacements
+              .whereType<Map>()
+              .map((m) => m.cast<String, dynamic>())
+              .toList();
+        }
+      } catch (_) {}
+    }
+
+    final resolvedLabel = existingLabel ?? '$baseTitle Transit ($ringUtc)';
+    if (cross.isEmpty && ringPlanets.isNotEmpty && w.planets.isNotEmpty) {
+      cross = _computeComparisonCrossAspects(ringPlanets, w.planets)
+        ..sort(
+          (a, b) => ((a['orbDeg'] as num?)?.toDouble() ?? 99.0)
+              .compareTo((b['orbDeg'] as num?)?.toDouble() ?? 99.0),
+        );
+    }
+
+    return _PinnedOuterTransitRing(
+      id: existingId ?? 'pinned_ring_${++_pinnedRingSeq}',
+      label: resolvedLabel,
+      jdUt: woundJd,
+      utcDatetime: ringUtc,
+      chartArgs: _buildWoundRingChartArgs(
+        w,
+        woundJd: woundJd,
+        label: resolvedLabel,
+        planets: ringPlanets,
+      ),
+      planets: ringPlanets,
+      crossAspects: cross,
+      transitInBaseHouses: placements,
+      color: color,
+      savedChartId: savedChartId,
+      savedCaseId: savedCaseId,
+    );
+  }
+
+  Future<void> _addWoundChartAsOuterTransitRing(WindingController w) async {
+    if (!w.isWound) return;
+    final woundJd = w.currentJd;
+    final woundUtc =
+        w.utcDatetime.isNotEmpty ? w.utcDatetime : formatJdUtc(woundJd);
+    final fallbackPlanets =
+        w.planets.map((p) => Map<String, dynamic>.from(p)).toList();
+
+    final existingIdx = _pinnedTransitRings
+        .indexWhere((r) => (r.jdUt - woundJd).abs() < 1e-5);
+    final color = existingIdx >= 0
+        ? _pinnedTransitRings[existingIdx].color
+        : _pinnedRingColors[
+            _pinnedTransitRings.length % _pinnedRingColors.length];
+    final nextRing = _evaluatePinnedRingData(
+      w: w,
+      woundJd: woundJd,
+      fallbackUtc: woundUtc,
+      fallbackPlanets: fallbackPlanets,
+      color: color,
+      existingId: existingIdx >= 0 ? _pinnedTransitRings[existingIdx].id : null,
+      savedChartId:
+          existingIdx >= 0 ? _pinnedTransitRings[existingIdx].savedChartId : null,
+      savedCaseId:
+          existingIdx >= 0 ? _pinnedTransitRings[existingIdx].savedCaseId : null,
+    );
+
+    setState(() {
+      if (existingIdx >= 0) {
+        _pinnedTransitRings[existingIdx] = nextRing;
+      } else {
+        if (_pinnedTransitRings.length >= 3) {
+          _pinnedTransitRings.removeAt(0);
+        }
+        _pinnedTransitRings.add(nextRing);
+      }
+    });
+
+    final ringIdx = _pinnedTransitRings.indexWhere((r) => r.id == nextRing.id);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Added $woundUtc as outer transit ring on original chart',
+          overflow: TextOverflow.ellipsis,
+        ),
+        action: ringIdx >= 0
+            ? SnackBarAction(
+                label: nextRing.isSaved ? 'Saved' : 'Save',
+                onPressed: () {
+                  if (!nextRing.isSaved && mounted) {
+                    _savePinnedTransitRing(w, ringIdx);
+                  }
+                },
+              )
+            : null,
+      ),
+    );
+
+    // Restore original birth chart onto the inner wheel cleanly.
+    if (w.isWound) {
+      await w.jumpToJd(w.natalJd);
+    }
+  }
+
+  Future<void> _savePinnedTransitRing(WindingController w, int index) async {
+    if (index < 0 || index >= _pinnedTransitRings.length) return;
+    final ring = _pinnedTransitRings[index];
+    if (_currentCaseId != null) {
+      final entry = await CaseTabSessionManager.instance.deriveChartAndOpenTab(
+        context: context,
+        caseId: _currentCaseId,
+        caseTitle: _currentCaseTitle,
+        sourceChartId: _currentChartId,
+        label: ring.label,
+        jdUt: ring.jdUt,
+        lat: w.lat,
+        lon: w.lon,
+        hasLocation: w.hasLocation,
+        locationName: _caseData?['location'] as String?,
+        hsys: w.hsys,
+        siderealAyanamsa: w.siderealAyanamsa,
+        siderealConfig: w.siderealConfig,
+        role: 'transit',
+        sourceFormat: 'parabola_wound_transit_ring',
+        navigate: false,
+      );
+      if (!mounted) return;
+      setState(() {
+        ring.savedChartId = entry.chartId ?? 'saved_${ring.id}';
+        ring.savedCaseId = _currentCaseId;
+      });
+      widget.onAttachmentChanged?.call();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Saved outer transit ring "${ring.label}" to Case',
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+      return;
+    }
+
+    await showSaveOrAttachChartSheet(
+      context,
+      chartArgs: ring.chartArgs,
+      tabId: null,
+      onAttachmentUpdated: ({
+        String? caseId,
+        String? caseTitle,
+        String? chartId,
+        String? label,
+        required bool isSaved,
+      }) {
+        if (!mounted || !isSaved) return;
+        setState(() {
+          ring.savedChartId = chartId ?? 'saved_${ring.id}';
+          ring.savedCaseId = caseId;
+        });
+      },
+      onChanged: () {
+        if (!mounted) return;
+        widget.onAttachmentChanged?.call();
+        setState(() {});
+      },
+    );
+  }
+
+  Future<void> _openPinnedTransitRingInTab(
+    WindingController w,
+    int index,
+  ) async {
+    if (index < 0 || index >= _pinnedTransitRings.length) return;
+    final ring = _pinnedTransitRings[index];
+    if (_currentCaseId != null) {
+      final entry = CaseTabSessionManager.instance.openOrFocusTab(
+        caseId: _currentCaseId,
+        caseTitle: _currentCaseTitle,
+        chartArgs: ring.chartArgs,
+        label: ring.label,
+        chartId: ring.savedChartId,
+        role: 'transit',
+        derivedFromChartId: _currentChartId,
+        sourceFormat: 'parabola_wound_transit_ring',
+        isSaved: ring.isSaved,
+        forceNewTab: true,
+      );
+      await Navigator.pushNamed(
+        context,
+        '/tabbed_charts',
+        arguments: {
+          'caseId': _currentCaseId,
+          if (_currentCaseTitle != null) 'caseTitle': _currentCaseTitle,
+          'focusTabId': entry.tabId,
+        },
+      );
+      return;
+    }
+    if (AppThemeController.instance.multiTabEnabled &&
+        WorkspaceTabManager.instance.tabs.isNotEmpty) {
+      WorkspaceTabManager.instance.openTab(
+        route: '/chart_view',
+        kind: 'chart',
+        title: ring.label,
+        args: ring.chartArgs,
+        forceNew: true,
+        activate: true,
+      );
+      return;
+    }
+    await Navigator.pushNamed(
+      context,
+      '/chart_view',
+      arguments: ring.chartArgs,
+    );
+  }
+
+  void _removePinnedTransitRing(int index) {
+    if (index < 0 || index >= _pinnedTransitRings.length) return;
+    setState(() {
+      _pinnedTransitRings.removeAt(index);
+    });
+  }
+
+  void _clearPinnedTransitRings() {
+    if (_pinnedTransitRings.isEmpty) return;
+    setState(() {
+      _pinnedTransitRings.clear();
+    });
+  }
+
+  void _refreshPinnedTransitRings(WindingController w) {
+    if (!mounted || _pinnedTransitRings.isEmpty) return;
+    setState(() {
+      for (var i = 0; i < _pinnedTransitRings.length; i++) {
+        final r = _pinnedTransitRings[i];
+        _pinnedTransitRings[i] = _evaluatePinnedRingData(
+          w: w,
+          woundJd: r.jdUt,
+          fallbackUtc: r.utcDatetime,
+          fallbackPlanets: r.planets,
+          color: r.color,
+          existingId: r.id,
+          existingLabel: r.label,
+          savedChartId: r.savedChartId,
+          savedCaseId: r.savedCaseId,
+        );
+      }
+    });
+  }
+
+  Future<void> _swapBiwheelCharts() async {
+    final outer = _biwheelOuterChartArgs;
+    final w = _winding;
+    if (outer == null || w == null) return;
+
+    final prevInner = _effectiveChartArgsForAction(w)
+      ..remove('biwheelOuterChart');
+    prevInner['label'] = resolveChartTitle(_caseData, fallback: 'Inner');
+    if (w.planets.isNotEmpty) {
+      prevInner['planets'] = w.planets;
+    }
+
+    final newOuter = prevInner;
+    final newInner = Map<String, dynamic>.from(outer);
+    final innerCd = newInner['chartData'] is Map
+        ? (newInner['chartData'] as Map).cast<String, dynamic>()
+        : const <String, dynamic>{};
+    final newInnerJd = (innerCd['jdUt'] as num?)?.toDouble() ??
+        (innerCd['jd_ut'] as num?)?.toDouble() ??
+        (newInner['jdUt'] as num?)?.toDouble() ??
+        w.currentJd;
+
+    setState(() {
+      _caseData = <String, dynamic>{
+        ...newInner,
+        'biwheelOuterChart': newOuter,
+      };
+      _biwheelOuterChartArgs = newOuter;
+    });
+
+    await w.jumpToJd(newInnerJd);
+    _loadComparisonBiwheel();
+  }
+
+  void _refreshArabicParts({bool notify = true}) {
+    final w = _winding;
+    if (w == null || !mounted) return;
+    final defs = _effectiveBaseSettings;
+    final q = _arabicPartsQuery.trim();
+    final cat = _arabicPartsCategory == 'All' ? null : _arabicPartsCategory;
+    Map<String, dynamic>? res;
+    if (ParabolaBridge.isAvailable) {
+      try {
+        res = ParabolaBridge().getArabicParts(
+          jdUt: w.currentJd,
+          lat: w.lat,
+          lon: w.lon,
+          hsys: w.hsys,
+          siderealAyanamsa: w.siderealAyanamsa,
+          siderealConfig: w.siderealConfig,
+          query: q.isEmpty ? null : q,
+          category: cat,
+          traditionalOnly: _arabicPartsTraditionalOnly,
+          lotPolarityMode: defs.lotPolarityMode,
+          bodyIds: w.bodyIds,
+          chartOptions: defs.toWire(),
+        );
+      } catch (_) {}
+    }
+    res ??= fallbackComputeArabicParts(
+      jdUt: w.currentJd,
+      hsys: w.hsys,
+      planets: w.planets,
+      cusps: w.cusps,
+      isDayChart: w.isDayChart,
+      query: q.isEmpty ? null : q,
+      category: cat,
+      traditionalOnly: _arabicPartsTraditionalOnly,
+      lotPolarityMode: defs.lotPolarityMode,
+    );
+    final parsed = ((res['parts'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((m) => m.cast<String, dynamic>())
+        .toList();
+
+    List<Map<String, dynamic>> pinnedList = const [];
+    if (_pinnedArabicPartIds.isNotEmpty) {
+      final byId = {for (final p in parsed) (p['id'] as String? ?? ''): p};
+      final missing =
+          _pinnedArabicPartIds.where((id) => !byId.containsKey(id)).toList();
+      if (missing.isEmpty) {
+        pinnedList = _pinnedArabicPartIds
+            .map((id) => byId[id])
+            .whereType<Map<String, dynamic>>()
+            .toList();
+      } else {
+        Map<String, dynamic>? pinRes;
+        if (ParabolaBridge.isAvailable) {
+          try {
+            pinRes = ParabolaBridge().getArabicParts(
+              jdUt: w.currentJd,
+              lat: w.lat,
+              lon: w.lon,
+              hsys: w.hsys,
+              siderealAyanamsa: w.siderealAyanamsa,
+              siderealConfig: w.siderealConfig,
+              lotPolarityMode: defs.lotPolarityMode,
+              includeIds: _pinnedArabicPartIds.toList(),
+              bodyIds: w.bodyIds,
+              chartOptions: defs.toWire(),
+            );
+          } catch (_) {}
+        }
+        pinRes ??= fallbackComputeArabicParts(
+          jdUt: w.currentJd,
+          hsys: w.hsys,
+          planets: w.planets,
+          cusps: w.cusps,
+          isDayChart: w.isDayChart,
+          lotPolarityMode: defs.lotPolarityMode,
+          includeIds: _pinnedArabicPartIds.toList(),
+        );
+        pinnedList = ((pinRes['parts'] as List?) ?? const [])
+            .whereType<Map>()
+            .map((m) => m.cast<String, dynamic>())
+            .toList();
+      }
+    }
+
+    void assign() {
+      _arabicParts = parsed;
+      _pinnedArabicPartOverlays = pinnedList;
+      _arabicPartsTotalCatalog =
+          (res!['totalCatalogCount'] as num?)?.toInt() ?? parsed.length;
+      _arabicPartsEffectiveDay =
+          (res['effectiveDayFormula'] as bool?) ?? w.isDayChart;
+    }
+
+    if (notify) {
+      setState(assign);
+    } else {
+      assign();
+    }
+  }
+
+  void _refreshFixedStars({bool notify = true}) {
+    final w = _winding;
+    if (w == null || !mounted) return;
+    final defs = _effectiveBaseSettings;
+    Map<String, dynamic>? res;
+    if (ParabolaBridge.isAvailable) {
+      try {
+        res = ParabolaBridge().getFixedStars(
+          jdUt: w.currentJd,
+          lat: w.lat,
+          lon: w.lon,
+          hsys: w.hsys,
+          siderealAyanamsa: w.siderealAyanamsa,
+          siderealConfig: w.siderealConfig,
+          catalog: _fixedStarCatalog,
+          orbDeg: _fixedStarOrbDeg,
+          conjunctionsOnly: _fixedStarConjunctionsOnly,
+          pinnedIds: _pinnedFixedStarIds.toList(),
+          bodyIds: w.bodyIds,
+          chartOptions: defs.toWire(),
+        );
+      } catch (_) {}
+    }
+    res ??= fallbackComputeFixedStars(
+      jdUt: w.currentJd,
+      hsys: w.hsys,
+      planets: w.planets,
+      cusps: w.cusps,
+      ayanamsaDeg: w.ayanamsaDeg,
+      catalog: _fixedStarCatalog,
+      orbDeg: _fixedStarOrbDeg,
+      conjunctionsOnly: _fixedStarConjunctionsOnly,
+      pinnedIds: _pinnedFixedStarIds.toList(),
+    );
+    final rawStars = ((res['stars'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((m) => m.cast<String, dynamic>())
+        .toList();
+
+    void assign() {
+      _fixedStars = rawStars;
+      _fixedStarsTotalCatalog =
+          (res!['totalCatalogCount'] as num?)?.toInt() ?? rawStars.length;
+    }
+
+    if (notify) {
+      setState(assign);
+    } else {
+      assign();
+    }
+  }
+
+  void _toggleArabicPartPin(String id) {
+    setState(() {
+      if (_pinnedArabicPartIds.contains(id)) {
+        _pinnedArabicPartIds = Set<String>.from(_pinnedArabicPartIds)..remove(id);
+      } else {
+        _pinnedArabicPartIds = Set<String>.from(_pinnedArabicPartIds)..add(id);
+        _showArabicPartsOnWheel = true;
+      }
+    });
+    _refreshArabicParts();
+  }
+
+  void _toggleFixedStarPin(String id) {
+    setState(() {
+      if (_pinnedFixedStarIds.contains(id)) {
+        _pinnedFixedStarIds = Set<String>.from(_pinnedFixedStarIds)..remove(id);
+      } else {
+        _pinnedFixedStarIds = Set<String>.from(_pinnedFixedStarIds)..add(id);
+        _showFixedStarsOnWheel = true;
+      }
+    });
+    _refreshFixedStars();
+  }
+
+  void _refreshAsteroids({bool notify = true}) {
+    final w = _winding;
+    if (w == null || !mounted) return;
+    Map<String, dynamic>? res;
+    if (ParabolaBridge.isAvailable) {
+      try {
+        res = ParabolaBridge().computeAsteroidPositions(
+          jdUt: w.currentJd,
+          lat: w.lat,
+          lon: w.lon,
+          hsys: w.hsys,
+          siderealAyanamsa: w.siderealAyanamsa,
+          tier: _asteroidTier,
+          orbDeg: _asteroidOrbDeg,
+          conjunctionsOnly: _asteroidConjunctionsOnly,
+          pinnedIds: _pinnedAsteroidIds.toList(),
+          bodyIds: w.bodyIds,
+          siderealConfig: w.siderealConfig,
+          chartOptions: w.effectiveChartOptions(),
+        );
+      } catch (_) {}
+    }
+
+    final rawList = ((res?['asteroids'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((m) {
+          final map = Map<String, dynamic>.from(m.cast<String, dynamic>());
+          final degInSign = (map['degInSign'] as num?)?.toDouble() ?? 0.0;
+          final degInt = (map['deg'] as num?)?.toInt() ?? degInSign.floor();
+          final minInt = (map['min'] as num?)?.toInt() ??
+              (((degInSign - degInt) * 60.0).floor().clamp(0, 59));
+          map.putIfAbsent('deg', () => degInt);
+          map.putIfAbsent('min', () => minInt);
+          return map;
+        })
+        .toList();
+
+    final totalCat =
+        (res?['totalCatalogCount'] as num?)?.toInt() ?? _asteroidsTotalCatalog;
+
+    void assign() {
+      _asteroids = rawList;
+      _asteroidsTotalCatalog = totalCat;
+      w.asteroids = rawList;
+      w.asteroidTotalCount = totalCat;
+    }
+
+    if (notify) {
+      setState(assign);
+    } else {
+      assign();
+    }
+  }
+
+  void _toggleAsteroidPin(int sweId) {
+    setState(() {
+      if (_pinnedAsteroidIds.contains(sweId)) {
+        _pinnedAsteroidIds = Set<int>.from(_pinnedAsteroidIds)..remove(sweId);
+      } else {
+        _pinnedAsteroidIds = Set<int>.from(_pinnedAsteroidIds)..add(sweId);
+        _showAsteroidsOnWheel = true;
+      }
+    });
+    _refreshAsteroids();
+  }
+
+  Future<void> _setChartVarga(
+    WindingController w,
+    String division, {
+    VargaConventionsConfig? conventions,
+  }) async {
+    final norm = normalizeVargaCode(division);
+    final convMap = conventions?.toWire() ?? w.vargaConventions;
+    await w.setVarga(norm, conventions: convMap);
+    if (!mounted) return;
+    setState(() {
+      if (norm != 'D1' &&
+          _effectiveChartStyle == 'western_wheel' &&
+          _chartStyleOverride == null) {
+        // Keep wheel badge visible; user can switch wheel/North Sq/South Sq freely.
+      }
+    });
+    if (_showAsteroidsOnWheel || _activeTab == 7) {
+      _refreshAsteroids(notify: true);
+    }
+  }
+
+  Future<void> _saveVargaAsChart(
+    WindingController w,
+    String division,
+    VargaConventionsConfig conv,
+  ) async {
+    await _setChartVarga(w, division, conventions: conv);
+    if (!mounted) return;
+    final cid = _currentCaseId;
+    final chId = _currentChartId;
+    if (cid != null && chId != null && ParabolaBridge.isAvailable) {
+      try {
+        ParabolaBridge().setChartVarga(
+          caseId: cid,
+          chartId: chId,
+          vargaDivision: normalizeVargaCode(division),
+          vargaConventions: conv.toWire(),
+        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Saved ${normalizeVargaCode(division)} ${vargaMetaForCode(division).sanskrit} to chart',
+              ),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      } catch (_) {}
+    }
+    await _openSaveOrAttachSheet(w);
+  }
+
+  Future<void> _openVargaAccordion(WindingController w) async {
+    await showVargaAccordionPopup(
+      context,
+      controller: w,
+      chartStyle: _effectiveChartStyle,
+      vedicLabelStyle: _effectiveVedicLabelStyle,
+      showNakshatras: _effectiveShowNakshatras,
+      onSettleDivision: (div, conv) async {
+        await _setChartVarga(w, div, conventions: conv);
+      },
+      onSaveDivisionAsChart: (div, conv) async {
+        await _saveVargaAsChart(w, div, conv);
+      },
+    );
+  }
+
+  void _onWindingChanged() {
+    final w = _winding;
+    if (w != null && !w.isDragging && !_isSettlingRelease) {
+      _tickController.forward(from: 0);
+    }
+    if (mounted) {
+      if (_selectedPlanetIndex != null &&
+          w != null &&
+          _selectedPlanetIndex! >= w.planets.length) {
+        _selectedPlanetIndex = null;
+      }
+      if (_biwheelOuterChartArgs != null &&
+          w != null &&
+          _comparisonOuterPlanets.isNotEmpty) {
+        _comparisonCrossAspects =
+            _computeComparisonCrossAspects(w.planets, _comparisonOuterPlanets);
+      }
+      if (_pinnedTransitRings.isNotEmpty && w != null && !w.isDragging) {
+        for (var i = 0; i < _pinnedTransitRings.length; i++) {
+          final r = _pinnedTransitRings[i];
+          if (r.planets.isNotEmpty && w.planets.isNotEmpty) {
+            final refreshedCross =
+                _computeComparisonCrossAspects(r.planets, w.planets)
+                  ..sort(
+                    (a, b) => ((a['orbDeg'] as num?)?.toDouble() ?? 99.0)
+                        .compareTo((b['orbDeg'] as num?)?.toDouble() ?? 99.0),
+                  );
+            _pinnedTransitRings[i] = _PinnedOuterTransitRing(
+              id: r.id,
+              label: r.label,
+              jdUt: r.jdUt,
+              utcDatetime: r.utcDatetime,
+              chartArgs: r.chartArgs,
+              planets: r.planets,
+              crossAspects: refreshedCross,
+              transitInBaseHouses: r.transitInBaseHouses,
+              color: r.color,
+              savedChartId: r.savedChartId,
+              savedCaseId: r.savedCaseId,
+            );
+          }
+        }
+      }
+      if (w != null && !w.isDragging) {
+        if (_arabicPartsEnabled || _showArabicPartsOnWheel) {
+          _refreshArabicParts(notify: false);
+        }
+        if (_showFixedStarsOnWheel || _activeTab == 5) {
+          _refreshFixedStars(notify: false);
+        }
+        if (_showAsteroidsOnWheel || _activeTab == 7) {
+          _refreshAsteroids(notify: false);
+        }
+        if (_shouldShowBakedDashas(w)) {
+          final targetRef = w.isWound ? w.currentJd : (_lastDashaRefJd ?? nowUtcJd());
+          final refMoved = _lastDashaRefJd == null ||
+              (targetRef - _lastDashaRefJd!).abs() > 0.25;
+          final ayaChanged = _lastDashaAyanamsa != w.siderealAyanamsa;
+          if (_liveDashaTimeline == null || refMoved || ayaChanged) {
+            _refreshChartDasha(w);
+          }
+        }
+      }
+      if (widget.tabId != null && w != null && !_applyingSyncedEpoch) {
+        final tab = WorkspaceTabManager.instance.tabs
+            .where((t) => t.id == widget.tabId)
+            .firstOrNull;
+        if (tab != null && tab.linkedTime && !w.isDragging) {
+          WorkspaceTabManager.instance.broadcastEpoch(
+            w.currentJd,
+            sourceTabId: widget.tabId,
+          );
+        }
+      }
+      setState(() {});
+      if (ParabolaFeatureGates.castingEnabled &&
+          (w == null ||
+              !w.isDragging ||
+              CastSessionService.instance.isCasting)) {
+        _syncCastStage();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    WorkspaceTabManager.instance.epochBus
+        .removeListener(_onWorkspaceEpochSignal);
+    _timeline?.removeListener(_onTimelineChanged);
+    _timeline?.dispose();
+    _winding?.removeListener(_onWindingChanged);
+    _winding?.dispose();
+    _tickController.dispose();
+    _dragVisualController.dispose();
+    super.dispose();
+  }
+
+  // ── Geometry & Continuous Watch-Hand Dragging ───────────────────────────────
+
+  double get _ascLon {
+    final w = _winding;
+    if (w == null) return 0.0;
+    if (w.cusps.length > 1) return w.asc;
+    return 0.0;
+  }
+
+  double _currentDisplayedWheelAnchor(WindingController w) {
+    final defs = _effectiveBaseSettings;
+    final ascDeg = (w.hasHouses && w.cusps.length > 1) ? w.asc : 0.0;
+    final mcDeg =
+        (w.hasHouses && w.cusps.length > 10) ? w.mc : (ascDeg + 270.0) % 360.0;
+    final restAnchor = resolveWheelAnchorLon(
+      orientation: defs.wheelOrientation,
+      ascLon: ascDeg,
+      mcLon: mcDeg,
+      hasHouses: w.hasHouses && w.cusps.length > 1,
+    );
+    if (_frozenWheelAnchorLon != null) {
+      return _frozenWheelAnchorLon!;
+    }
+    if (_isSettlingRelease) {
+      final tSettle = Curves.easeInOutCubic.transform(
+        1.0 - _dragVisualController.value,
+      );
+      return lerpAngleDeg(_settleStartAnchorLon, restAnchor, tSettle);
+    }
+    return restAnchor;
+  }
+
+  double _screenPosToLon(Offset localPos, double radius, double anchorLon) {
+    final defs = _effectiveBaseSettings;
+    return wheelScreenPosToLon(
+      localPos,
+      radius,
+      anchorLon: anchorLon,
+      baseScreenDeg: resolveWheelBaseScreenDeg(
+        defs.wheelOrientation,
+        defs.wheelRotationOffsetDeg,
+      ),
+      clockwise: defs.wheelDirection == 'clockwise',
+    );
+  }
+
+  void _onPlanetDragStart(int planetIndex, DragStartDetails details) {
+    final w = _winding;
+    if (w == null || planetIndex >= w.planets.length) return;
+
+    final anchor = _currentDisplayedWheelAnchor(w);
+    final box = _wheelKey.currentContext?.findRenderObject() as RenderBox?;
+
+    double? startPointerLon;
+    if (box != null) {
+      final localPos = box.globalToLocal(details.globalPosition);
+      final radius = box.size.width / 2;
+      final dx = localPos.dx - radius;
+      final dy = localPos.dy - radius;
+      if (dx * dx + dy * dy >= 14.0 * 14.0) {
+        startPointerLon = _screenPosToLon(localPos, radius, anchor);
+      }
+    } else {
+      startPointerLon = (w.planets[planetIndex]['lon'] as num).toDouble();
+    }
+
+    setState(() {
+      _frozenWheelAnchorLon = anchor;
+      _isSettlingRelease = false;
+      _draggingPlanetIndex = planetIndex;
+      _prevPointerLon = startPointerLon;
+      _unwrappedDragDeltaDeg = 0.0;
+    });
+
+    if (AppThemeController.instance.accessibility.reduceMotion) {
+      _dragVisualController.value = 1.0;
+    } else {
+      _dragVisualController.forward();
+    }
+
+    w.beginDrag(planetIndex);
+  }
+
+  void _onPlanetDragUpdate(DragUpdateDetails details) {
+    final w = _winding;
+    if (_draggingPlanetIndex == null || w == null) return;
+    final box = _wheelKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null) return;
+
+    final localPos = box.globalToLocal(details.globalPosition);
+    final radius = box.size.width / 2;
+    final dx = localPos.dx - radius;
+    final dy = localPos.dy - radius;
+    if (dx * dx + dy * dy < 14.0 * 14.0) return;
+
+    final anchor = _frozenWheelAnchorLon ?? _currentDisplayedWheelAnchor(w);
+    final pointerLon = _screenPosToLon(localPos, radius, anchor);
+
+    if (_prevPointerLon == null) {
+      _prevPointerLon = pointerLon;
+      return;
+    }
+
+    final delta = signedAngleDiffDeg(_prevPointerLon!, pointerLon);
+    _prevPointerLon = pointerLon;
+    _unwrappedDragDeltaDeg += delta;
+
+    w.updateDragDelta(_unwrappedDragDeltaDeg);
+  }
+
+  void _onPlanetDragEnd(DragEndDetails details) {
+    if (!mounted) return;
+    final w = _winding;
+    if (w == null && _draggingPlanetIndex == null) return;
+    final currentAnchor = _frozenWheelAnchorLon ??
+        (w != null ? _currentDisplayedWheelAnchor(w) : 0.0);
+
+    setState(() {
+      _settleStartAnchorLon = currentAnchor;
+      _draggingPlanetIndex = null;
+      _frozenWheelAnchorLon = null;
+      _prevPointerLon = null;
+      _isSettlingRelease =
+          !AppThemeController.instance.accessibility.reduceMotion;
+    });
+
+    w?.commitDrag();
+    _syncCastStage();
+
+    if (AppThemeController.instance.accessibility.reduceMotion) {
+      _dragVisualController.value = 0.0;
+    } else {
+      _dragVisualController.reverse();
+    }
+  }
+
+  void _onPlanetDragCancel() {
+    final wasActive =
+        _draggingPlanetIndex != null || (_winding?.isDragging ?? false);
+    _draggingPlanetIndex = null;
+    _frozenWheelAnchorLon = null;
+    _prevPointerLon = null;
+    if (!mounted || !wasActive) return;
+    final w = _winding;
+    if (w == null) return;
+    final currentAnchor = _currentDisplayedWheelAnchor(w);
+
+    setState(() {
+      _settleStartAnchorLon = currentAnchor;
+      _isSettlingRelease =
+          !AppThemeController.instance.accessibility.reduceMotion;
+    });
+
+    w.cancelDrag();
+
+    if (AppThemeController.instance.accessibility.reduceMotion) {
+      _dragVisualController.value = 0.0;
+    } else {
+      _dragVisualController.reverse();
+    }
+  }
+
+  void _openSpokenChartBriefing() {
+    final w = _winding;
+    if (w == null) return;
+    final title = resolveChartTitle(_caseData, fallback: 'Natal Chart');
+    final a11y = AppThemeController.instance.accessibility;
+    Map<String, dynamic>? narration;
+    if (ParabolaBridge.isAvailable && w.hasHouses && w.windowHours <= 0.01) {
+      try {
+        narration = ParabolaBridge().narrateChart(
+          jdUt: w.currentJd,
+          lat: w.lat,
+          lon: w.lon,
+          hsys: w.hsys,
+          chartTitle: title,
+          verbosity: a11y.verbosity,
+          clockFace: a11y.clockFaceWheelNavigation,
+          siderealAyanamsa: w.siderealAyanamsa,
+          siderealConfig: w.siderealConfig,
+        );
+      } catch (_) {}
+    }
+    narration ??= synthesizeDartChartNarration(
+      chartTitle: title,
+      utcDatetime: w.utcDatetime.isNotEmpty
+          ? w.utcDatetime
+          : formatJdUtc(w.currentJd),
+      zodiacMode: w.zodiacMode,
+      hsys: w.hsys,
+      hasHouses: w.hasHouses,
+      asc: w.asc,
+      mc: w.mc,
+      dsc: w.dsc,
+      ic: w.ic,
+      planets: w.planets,
+      cusps: w.cusps,
+      aspects: w.aspects,
+      lots: w.lots,
+    );
+    showAccessibleChartBriefingSheet(context, narration: narration);
+  }
+
+  void _openSettingsSheet() {
+    final w = _winding;
+    if (w == null) return;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppTheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) => _ChartSettingsSheet(
+        catalog: _catalog,
+        siderealCatalog: _siderealCatalog,
+        currentJdUt: w.currentJd,
+        currentHsys: w.hsys,
+        currentAyanamsa: w.siderealAyanamsa,
+        currentSiderealConfig: w.siderealConfig,
+        currentBodyIds: w.bodyIds,
+        currentVargaDivision: w.vargaDivision,
+        onVargaChanged: (div) => _setChartVarga(w, div),
+        onOpenVargaAccordion: () => _openVargaAccordion(w),
+        showAsteroidsOnWheel: _showAsteroidsOnWheel,
+        asteroidTier: _asteroidTier,
+        asteroidOrbDeg: _asteroidOrbDeg,
+        onAsteroidSettingsChanged: (showOnWheel, tier, orbDeg) {
+          setState(() {
+            _showAsteroidsOnWheel = showOnWheel;
+            _asteroidTier = tier;
+            _asteroidOrbDeg = orbDeg;
+          });
+          if (_showAsteroidsOnWheel || _activeTab == 7) {
+            _refreshAsteroids();
+          }
+        },
+        onApply: (hsys, ayanamsa, siderealConfig, bodyIds) {
+          w.updateSettings(
+            hsys: hsys,
+            siderealAyanamsa: ayanamsa,
+            clearAyanamsa: ayanamsa == null && siderealConfig == null,
+            siderealConfig: siderealConfig,
+            clearSiderealConfig: siderealConfig == null,
+            bodyIds: bodyIds,
+          );
+          _refreshPinnedTransitRings(w);
+        },
+      ),
+    );
+  }
+
+  String _houseSystemLabel(String code) {
+    final list = (_catalog?['houseSystems'] as List?) ?? const [];
+    for (final item in list) {
+      if (item['code'] == code) return item['label'] as String;
+    }
+    return DefaultChartSettingsConfig.houseSystemLabel(code);
+  }
+
+  void _openChartExportSheet(WindingController w) {
+    final chartTitle = resolveChartTitle(_caseData, fallback: 'Chart');
+    showExportAndSendSheet(
+      context,
+      artifactKind: 'chart',
+      title: chartTitle,
+      caseId: _currentCaseId,
+      itemId: _currentChartId,
+      jdUt: w.currentJd,
+      lat: w.lat,
+      lon: w.lon,
+      hsys: w.hsys,
+      siderealAyanamsa: w.siderealAyanamsa,
+      vargaDivision: w.vargaDivision,
+      chartInput: {
+        'label': chartTitle,
+        'role': 'natal',
+        'year': 2000,
+        'month': 1,
+        'day': 1,
+        'timeType': 'EXACT',
+        'jdUtOverride': w.currentJd,
+        'lat': w.lat,
+        'lon': w.lon,
+        'hsys': w.hsys,
+        if (w.siderealAyanamsa != null)
+          'siderealAyanamsa': w.siderealAyanamsa,
+        if (_caseData?['location'] != null)
+          'locationName': _caseData!['location'],
+      },
+    );
+  }
+
+  Widget _barIconBtn({
+    Key? key,
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+    Color? color,
+  }) =>
+      IconButton(
+        key: key,
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.all(2),
+        constraints: const BoxConstraints(minWidth: 26, minHeight: 34),
+        style: IconButton.styleFrom(
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          minimumSize: const Size(26, 34),
+          padding: const EdgeInsets.all(2),
+        ),
+        icon: Icon(icon, color: color ?? AppTheme.secondary, size: 17),
+        tooltip: tooltip,
+        onPressed: onPressed,
+      );
+
+  Future<void> _openDashaView(
+    WindingController w, {
+    Map<String, dynamic>? baseArgs,
+  }) =>
+      Navigator.pushNamed(
+        context,
+        '/dasha_view',
+        arguments: {
+          ...(baseArgs ?? _natalNavArgs()),
+          'jdUt': w.natalJd,
+          'referenceJdUt': w.isWound ? w.currentJd : nowUtcJd(),
+        },
+      );
+
+  Future<void> _openTimelineScrubber(
+    WindingController w, {
+    required Map<String, dynamic> arguments,
+  }) async {
+    final pickedJd = await Navigator.pushNamed<double>(
+      context,
+      '/timeline',
+      arguments: arguments,
+    );
+    if (pickedJd != null && mounted) {
+      await w.jumpToJd(pickedJd);
+    }
+  }
+
+  List<Widget> _buildAppBarActions(WindingController? w) {
+    final l10n = l10nOf(context);
+    final themeCtrl = AppThemeController.instance;
+    final canPopOut = ParabolaPlatformService.instance.supportsMultiWindow &&
+        themeCtrl.multiWindowEnabled;
+    final chartTitle = resolveChartTitle(_caseData, fallback: 'Chart');
+    final isCompactBar = MediaQuery.sizeOf(context).width < 540;
+    return [
+          const LanguageQuickToggleButton(),
+          if (w != null && w.isWound)
+            isCompactBar
+                ? _barIconBtn(
+                    key: const Key('chart_appbar_revert_start_btn'),
+                    icon: Icons.restore_rounded,
+                    color: AppTheme.primary,
+                    tooltip: l10n.chartRevertToStart,
+                    onPressed: () => _revertToStartingEpoch(w),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: TextButton.icon(
+                      key: const Key('chart_appbar_revert_start_btn'),
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
+                        foregroundColor: AppTheme.primary,
+                      ),
+                      onPressed: () => _revertToStartingEpoch(w),
+                      icon: const Icon(Icons.restore_rounded, size: 15),
+                      label: Text(
+                        l10n.chartRevertCompact,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+          if (w != null)
+            _barIconBtn(
+              key: const Key('chart_edit_btn'),
+              icon: Icons.edit_outlined,
+              tooltip: l10n.chartEditTooltip,
+              onPressed: () => _editCurrentChart(w),
+            ),
+          if (canPopOut && w != null)
+            _barIconBtn(
+              key: const Key('chart_popout_window_btn'),
+              icon: Icons.open_in_new_rounded,
+              tooltip: 'Open in New Desktop Window',
+              onPressed: () {
+                ParabolaPlatformService.instance.openNewDesktopWindow(
+                  route: '/chart_view',
+                  title: chartTitle,
+                  args: _effectiveChartArgsForAction(w),
+                  caseId: _currentCaseId,
+                  chartId: _currentChartId,
+                );
+              },
+            ),
+          _barIconBtn(
+            key: const Key('chart_a11y_briefing_btn'),
+            icon: Icons.record_voice_over_rounded,
+            tooltip: 'Spoken Chart Briefing & Clock-Face Wheel',
+            onPressed: _openSpokenChartBriefing,
+          ),
+          if (ParabolaFeatureGates.castingEnabled)
+            _barIconBtn(
+              key: const Key('chart_cast_btn'),
+              icon: Icons.cast_rounded,
+              tooltip: 'Cast / Wide TV Stage',
+              onPressed: () {
+                _syncCastStage();
+                showCastConnectSheet(context);
+              },
+            ),
+          if (w != null && !widget.embeddedInTabHost)
+            _barIconBtn(
+              key: const Key('chart_export_send_btn'),
+              icon: Icons.ios_share_rounded,
+              tooltip: 'Export (MD / CSV / HTML / JSON) or Send to Paired Device',
+              onPressed: () => _openChartExportSheet(w),
+            ),
+          if (w?.isLoading == true)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Center(
+                child: SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: AppTheme.secondary),
+                ),
+              ),
+            ),
+          PopupMenuButton<String>(
+            key: const Key('chart_techniques_menu_btn'),
+            tooltip: 'Astrological Techniques',
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            color: AppTheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: AppTheme.border),
+            ),
+            onSelected: (value) async {
+              if (w == null) return;
+              final baseArgs = <String, dynamic>{
+                'jdUt': w.currentJd,
+                'lat': w.lat,
+                'lon': w.lon,
+                'hasLocation': w.hasLocation,
+                'hsys': w.hsys,
+                if (_currentCaseId != null) 'caseId': _currentCaseId,
+                if (_currentChartId != null) 'chartId': _currentChartId,
+                if (_currentCaseTitle != null) 'caseTitle': _currentCaseTitle,
+                if (_caseData?['location'] != null)
+                  'location': _caseData!['location'],
+                if (w.siderealAyanamsa != null)
+                  'siderealAyanamsa': w.siderealAyanamsa,
+                if (w.siderealConfig != null)
+                  'siderealConfig': w.siderealConfig,
+              };
+              switch (value) {
+                case 'zr':
+                  await Navigator.pushNamed(context, '/zr_view',
+                      arguments: baseArgs);
+                  break;
+                case 'dashas':
+                  await _openDashaView(w, baseArgs: baseArgs);
+                  break;
+                case 'acg':
+                  await Navigator.pushNamed(context, '/acg_view',
+                      arguments: baseArgs);
+                  break;
+                case 'lunations':
+                  await Navigator.pushNamed(context, '/lunations_view',
+                      arguments: baseArgs);
+                  break;
+                case 'planetarium':
+                  await Navigator.pushNamed(
+                    context,
+                    '/planetarium',
+                    arguments: {
+                      ...baseArgs,
+                      'label': (_caseData?['name'] as String?) ?? 'Chart Sky',
+                    },
+                  );
+                  break;
+                case 'patterns':
+                  await Navigator.pushNamed(context, '/pattern_search',
+                      arguments: baseArgs);
+                  break;
+                case 'timeline':
+                  await _openTimelineScrubber(
+                    w,
+                    arguments: {
+                      ...baseArgs,
+                      'returnJdOnApply': true,
+                    },
+                  );
+                  break;
+                case 'sidereal':
+                  await Navigator.pushNamed(context, '/sidereal_observatory');
+                  break;
+                case 'year_ephemeris':
+                  await Navigator.pushNamed(
+                    context,
+                    '/year_ephemeris',
+                    arguments: {
+                      ...baseArgs,
+                      'year': jdToUtcDateTime(w.currentJd).year,
+                    },
+                  );
+                  break;
+                case 'export_send':
+                  _openChartExportSheet(w);
+                  break;
+              }
+            },
+            itemBuilder: (context) => [
+              themedMenuItem(
+                key: const Key('chart_tech_zr'),
+                value: 'zr',
+                icon: Icons.timelapse_rounded,
+                iconColor: AppTheme.primary,
+                label: 'Zodiacal Releasing',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_dashas'),
+                value: 'dashas',
+                icon: Icons.auto_graph_rounded,
+                iconColor: AppTheme.gold,
+                label: 'Vedic Dashas (Vimshottari)',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_acg'),
+                value: 'acg',
+                icon: Icons.public_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Astrocartography',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_lunations'),
+                value: 'lunations',
+                icon: Icons.brightness_3_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Lunations & Eclipses',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_planetarium'),
+                value: 'planetarium',
+                icon: Icons.travel_explore_rounded,
+                iconColor: AppTheme.primary,
+                label: 'Live Planetarium',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_patterns'),
+                value: 'patterns',
+                icon: Icons.manage_search_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Pattern & Aspect Search',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_timeline'),
+                value: 'timeline',
+                icon: Icons.linear_scale_rounded,
+                iconColor: AppTheme.primary,
+                label: 'Full Timeline Scrubber',
+              ),
+              const PopupMenuDivider(),
+              themedMenuItem(
+                key: const Key('chart_tech_sidereal'),
+                value: 'sidereal',
+                icon: Icons.auto_awesome_rounded,
+                iconColor: AppTheme.textMuted,
+                label: 'Sidereal Observatory',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_year'),
+                value: 'year_ephemeris',
+                icon: Icons.calendar_month_outlined,
+                iconColor: AppTheme.textMuted,
+                label: 'Year Ephemeris (Last Resort)',
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_export_send'),
+                value: 'export_send',
+                icon: Icons.ios_share_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Export / Send to Drive or LAN',
+              ),
+            ],
+            child: Container(
+              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+              padding: EdgeInsets.symmetric(
+                horizontal: isCompactBar ? 6 : 8,
+                vertical: 3,
+              ),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceHighlight.withValues(alpha: 0.72),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppTheme.border),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (isCompactBar)
+                    Icon(
+                      Icons.auto_awesome_mosaic_rounded,
+                      size: 14,
+                      color: AppTheme.secondary,
+                    )
+                  else
+                    Text(
+                      'Techniques',
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  const SizedBox(width: 2),
+                  Icon(Icons.keyboard_arrow_down_rounded,
+                      size: 14, color: AppTheme.secondary),
+                ],
+              ),
+            ),
+          ),
+          PopupMenuButton<String>(
+            key: const Key('chart_more_menu_btn'),
+            tooltip: 'Chart Style, Lenses & Options',
+            padding: const EdgeInsets.all(2),
+            style: IconButton.styleFrom(
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              minimumSize: const Size(26, 34),
+              padding: const EdgeInsets.all(2),
+            ),
+            icon: Icon(Icons.more_horiz_rounded,
+                color: AppTheme.secondary, size: 19),
+            color: AppTheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: AppTheme.border),
+            ),
+            onSelected: (value) {
+              switch (value) {
+                case 'wallpaper':
+                  showChartWallpaperSheet(context);
+                  break;
+                case 'lenses':
+                  showTraditionLensesSheet(context);
+                  break;
+                case 'contribute':
+                  showKnowledgeEntryEditorSheet(context);
+                  break;
+                case 'lots':
+                  setState(() => _showLots = !_showLots);
+                  break;
+                case 'arabic_parts':
+                  setState(() {
+                    _arabicPartsEnabled = !_arabicPartsEnabled;
+                    if (_arabicPartsEnabled) {
+                      _activeTab = 2;
+                    } else {
+                      _showArabicPartsOnWheel = false;
+                    }
+                  });
+                  if (_arabicPartsEnabled) {
+                    _refreshArabicParts();
+                  }
+                  break;
+                case 'fixed_stars':
+                  setState(() {
+                    _showFixedStarsOnWheel = !_showFixedStarsOnWheel;
+                    if (_showFixedStarsOnWheel) {
+                      _activeTab = 5;
+                    }
+                  });
+                  if (_showFixedStarsOnWheel || _activeTab == 5) {
+                    _refreshFixedStars();
+                  }
+                  break;
+                case 'asteroids':
+                  setState(() {
+                    _showAsteroidsOnWheel = !_showAsteroidsOnWheel;
+                    if (_showAsteroidsOnWheel) {
+                      _activeTab = 7;
+                    }
+                  });
+                  if (_showAsteroidsOnWheel || _activeTab == 7) {
+                    _refreshAsteroids();
+                  }
+                  break;
+                case 'aspects':
+                  setState(() => _showAspects = !_showAspects);
+                  break;
+                case 'transits':
+                  _setShowTransitsOverlay(!_showTransitsOverlay);
+                  break;
+                case 'add_wound_outer_ring':
+                  if (w != null && w.isWound) {
+                    _addWoundChartAsOuterTransitRing(w);
+                  }
+                  break;
+                case 'save_wound_chart':
+                  if (w != null && w.isWound) {
+                    _deriveChartFromMoment(
+                      w,
+                      jdUt: w.currentJd,
+                      label:
+                          '${resolveChartTitle(_caseData, fallback: "Chart")} (Wound)',
+                      sourceFormat: 'parabola_derived_wound',
+                    );
+                  }
+                  break;
+                case 'qr':
+                  _shareChartViaQr();
+                  break;
+                case 'settings':
+                  _openSettingsSheet();
+                  break;
+                case 'duplicate_tab':
+                  if (w != null) {
+                    WorkspaceTabManager.instance.openTab(
+                      route: '/chart_view',
+                      kind: _biwheelOuterChartArgs != null ? 'biwheel' : 'chart',
+                      title: chartTitle,
+                      args: _effectiveChartArgsForAction(w),
+                      forceNew: true,
+                      activate: true,
+                    );
+                  }
+                  break;
+                case 'chart_defaults':
+                  Navigator.pushNamed(context, '/chart_defaults').then((_) {
+                    if (!mounted) return;
+                    if (_hasReceivedSettings && !_preferUserDefaults) return;
+                    setState(() {
+                      _applySettingsProfile(_effectiveBaseSettings);
+                    });
+                  });
+                  break;
+                case 'client_alerts':
+                  _openChartAlertsAndContactDialog();
+                  break;
+              }
+            },
+            itemBuilder: (context) => [
+              themedMenuItem(
+                key: const Key('chart_menu_wallpaper'),
+                value: 'wallpaper',
+                icon: Icons.wallpaper_rounded,
+                iconColor: AppTheme.primary,
+                label: 'Wallpaper & Frosted Glass',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_lenses'),
+                value: 'lenses',
+                icon: Icons.filter_alt_outlined,
+                iconColor: AppTheme.secondary,
+                label: 'Tradition Lenses',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_contribute'),
+                value: 'contribute',
+                icon: Icons.edit_note_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Contribute to KB',
+              ),
+              const PopupMenuDivider(),
+              themedMenuItem(
+                key: const Key('chart_menu_lots'),
+                value: 'lots',
+                icon: _showLots
+                    ? Icons.brightness_7
+                    : Icons.brightness_7_outlined,
+                iconColor: _showLots ? AppTheme.gold : AppTheme.textMuted,
+                label: _showLots
+                    ? 'Hide Lots (Fortune/Spirit)'
+                    : 'Show Lots (Fortune/Spirit)',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_arabic_parts'),
+                value: 'arabic_parts',
+                icon: _arabicPartsEnabled
+                    ? Icons.diamond_rounded
+                    : Icons.diamond_outlined,
+                iconColor:
+                    _arabicPartsEnabled ? AppTheme.gold : AppTheme.textMuted,
+                label: _arabicPartsEnabled
+                    ? 'Hide Arabic Parts Catalog'
+                    : 'Arabic Parts Catalog (150+)',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_fixed_stars'),
+                value: 'fixed_stars',
+                icon: _showFixedStarsOnWheel
+                    ? Icons.auto_awesome_rounded
+                    : Icons.auto_awesome_outlined,
+                iconColor:
+                    _showFixedStarsOnWheel ? AppTheme.gold : AppTheme.textMuted,
+                label: _showFixedStarsOnWheel
+                    ? 'Hide Fixed Stars on Wheel'
+                    : 'Show Fixed Stars on Wheel',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_asteroids'),
+                value: 'asteroids',
+                icon: _showAsteroidsOnWheel
+                    ? Icons.scatter_plot_rounded
+                    : Icons.scatter_plot_outlined,
+                iconColor: _showAsteroidsOnWheel
+                    ? AppTheme.secondary
+                    : AppTheme.textMuted,
+                label: _showAsteroidsOnWheel
+                    ? l10nOf(context).chartMenuAsteroidsHide
+                    : l10nOf(context).chartMenuAsteroidsShow,
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_aspects'),
+                value: 'aspects',
+                icon: _showAspects ? Icons.hub_rounded : Icons.hub_outlined,
+                iconColor:
+                    _showAspects ? AppTheme.secondary : AppTheme.textMuted,
+                label: _showAspects ? 'Hide Aspect Lines' : 'Show Aspect Lines',
+              ),
+              if (_canToggleTransits && _biwheelOuterChartArgs == null)
+                themedMenuItem(
+                  key: const Key('chart_menu_transits'),
+                  value: 'transits',
+                  icon: _showTransitsOverlay
+                      ? Icons.track_changes_rounded
+                      : Icons.visibility_outlined,
+                  iconColor: _showTransitsOverlay
+                      ? AppTheme.secondary
+                      : AppTheme.textMuted,
+                  label:
+                      _showTransitsOverlay ? 'Hide Transits' : 'Show Transits',
+                ),
+              if (w != null && w.isWound) ...[
+                themedMenuItem(
+                  key: const Key('chart_menu_add_wound_outer_ring'),
+                  value: 'add_wound_outer_ring',
+                  icon: Icons.donut_large_rounded,
+                  iconColor: AppTheme.secondary,
+                  label: 'Add Wound as Outer Transit Ring',
+                ),
+                themedMenuItem(
+                  key: const Key('chart_menu_save_wound_chart'),
+                  value: 'save_wound_chart',
+                  icon: Icons.bookmark_add_rounded,
+                  iconColor: AppTheme.gold,
+                  label: 'Save Wound Chart to Case / Tab',
+                ),
+              ],
+              themedMenuItem(
+                key: const Key('chart_menu_qr'),
+                value: 'qr',
+                icon: Icons.qr_code_2_rounded,
+                iconColor: AppTheme.text,
+                label: 'Share via QR',
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_settings'),
+                value: 'settings',
+                icon: Icons.tune_rounded,
+                iconColor: AppTheme.text,
+                label: 'House & Zodiac Settings',
+              ),
+              if (themeCtrl.multiTabEnabled && w != null)
+                themedMenuItem(
+                  key: const Key('chart_menu_duplicate_tab'),
+                  value: 'duplicate_tab',
+                  icon: Icons.tab_rounded,
+                  iconColor: AppTheme.primary,
+                  label: 'Open in New Tab',
+                ),
+              themedMenuItem(
+                key: const Key('chart_menu_chart_defaults'),
+                value: 'chart_defaults',
+                icon: Icons.settings_suggest_rounded,
+                iconColor: AppTheme.secondary,
+                label: 'Default Chart Settings (35+)',
+              ),
+              if (_currentCaseId != null && _currentChartId != null)
+                themedMenuItem(
+                  key: const Key('chart_menu_client_alerts'),
+                  value: 'client_alerts',
+                  icon: Icons.notifications_active_outlined,
+                  iconColor: AppTheme.gold,
+                  label: 'Alerts, Client Role & Contact',
+                ),
+            ],
+          ),
+        ];
+  }
+
+  Widget _buildEmbeddedUtilityStrip(
+    WindingController w,
+    List<String> subtitleParts,
+  ) {
+    return Container(
+      height: 40,
+      padding: const EdgeInsets.only(left: 12, right: 6),
+      decoration: BoxDecoration(
+        color: AppTheme.surface.withValues(alpha: 0.9),
+        border: Border(bottom: BorderSide(color: AppTheme.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              subtitleParts.isNotEmpty
+                  ? subtitleParts.join(' • ')
+                  : formatJdUtc(w.currentJd),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppTheme.textMuted,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ..._buildAppBarActions(w),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = _winding;
+    final label = resolveChartTitle(_caseData, fallback: 'Natal Chart');
+    final dateStr = (_caseData?['date'] as String?)?.trim() ?? '';
+    final locStr = (_caseData?['location'] as String?)?.trim() ?? '';
+    final subtitleParts = [
+      if (dateStr.isNotEmpty) dateStr,
+      if (locStr.isNotEmpty) locStr,
+    ];
+    final screenWidth = MediaQuery.of(context).size.width;
+    final size = math.min(screenWidth - 32.0, 420.0);
+
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) {
+        final chartGlass = AppThemeController.instance.chartAppearance;
+        return Scaffold(
+      backgroundColor: AppTheme.background,
+      appBar: widget.embeddedInTabHost
+          ? null
+          : AppBar(
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if ((_caseData?['subjectDesignation'] as String?) ==
+                          'client') ...[
+                        const SizedBox(width: 8),
+                        Container(
+                          key: const Key('chart_view_client_badge'),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: AppTheme.gold.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            'CLIENT',
+                            style: TextStyle(
+                              color: AppTheme.gold,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (subtitleParts.isNotEmpty)
+                    Text(
+                      subtitleParts.join(' • '),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                ],
+              ),
+              actions: _buildAppBarActions(w),
+            ),
+      body: ChartWallpaperBackdrop(
+        appearance: chartGlass,
+        child: w == null
+            ? const Center(child: CircularProgressIndicator())
+            : (widget.embeddedInTabHost
+                ? Column(
+                    children: [
+                      _buildEmbeddedUtilityStrip(w, subtitleParts),
+                      Expanded(child: _buildBody(w, size)),
+                    ],
+                  )
+                : _buildBody(w, size)),
+      ),
+      bottomNavigationBar:
+          (w == null || (_isNatalTransitContext && !_showTransitsOverlay))
+              ? null
+              : _buildEmbeddedTimelineDock(w),
+    );
+      },
+    );
+  }
+
+  Widget _buildUncertaintyBanner(WindingController w) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppTheme.warning.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.warning.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.blur_on_rounded, color: AppTheme.warning, size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  w.hasHouses
+                      ? 'TIME UNCERTAINTY WINDOW (±${(w.windowHours / 2).toStringAsFixed(1)}h)'
+                      : 'HOUSELESS CHART • ±${(w.windowHours / 2).toStringAsFixed(1)}h WINDOW',
+                  style: TextStyle(
+                    color: AppTheme.warning,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                if (w.uncertaintyNote.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    w.uncertaintyNote,
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildComparisonBiwheelBanner(WindingController w) {
+    final innerTitle = resolveChartTitle(_caseData, fallback: 'Inner');
+    final outerTitle = resolveChartTitle(_biwheelOuterChartArgs, fallback: 'Outer');
+    return Container(
+      key: const Key('chart_biwheel_comparison_banner'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppTheme.surface.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.donut_large_rounded, size: 15, color: AppTheme.secondary),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              'BIWHEEL: $innerTitle × $outerTitle',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppTheme.text,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          TextButton.icon(
+            key: const Key('chart_biwheel_swap_btn'),
+            onPressed: _swapBiwheelCharts,
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            ),
+            icon: const Icon(Icons.swap_horiz_rounded, size: 15),
+            label: const Text('Swap', style: TextStyle(fontSize: 11)),
+          ),
+          TextButton(
+            key: const Key('chart_biwheel_clear_btn'),
+            onPressed: () {
+              setState(() {
+                _biwheelOuterChartArgs = null;
+                _comparisonOuterPlanets = const [];
+                _comparisonCrossAspects = const [];
+                _caseData?.remove('biwheelOuterChart');
+              });
+            },
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            ),
+            child: Text('Clear',
+                style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPinnedTransitRingsBanner(
+    WindingController w, {
+    String? liveTransitUtc,
+  }) {
+    final innerTitle = resolveChartTitle(_caseData, fallback: 'Natal Chart');
+    final newest = _pinnedTransitRings.last;
+    return Container(
+      key: const Key('chart_pinned_transit_rings_banner'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppTheme.surface.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.45)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.donut_large_rounded,
+                  size: 15, color: AppTheme.secondary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  _pinnedTransitRings.length == 1
+                      ? 'OUTER TRANSIT RING: $innerTitle × ${newest.utcDatetime}'
+                      : '${_pinnedTransitRings.length} OUTER RINGS • $innerTitle',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.text,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              if (_pinnedTransitRings.length > 1)
+                InkWell(
+                  key: const Key('chart_pinned_rings_clear_btn'),
+                  onTap: _clearPinnedTransitRings,
+                  borderRadius: BorderRadius.circular(6),
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    child: Text(
+                      'Clear All',
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          for (var i = 0; i < _pinnedTransitRings.length; i++) ...[
+            if (i > 0) const SizedBox(height: 4),
+            Builder(
+              builder: (_) {
+                final ring = _pinnedTransitRings[i];
+                final isOutermost = i == _pinnedTransitRings.length - 1;
+                final roleTag = _pinnedTransitRings.length == 1
+                    ? 'Outer'
+                    : (isOutermost ? 'Outer' : 'Ring ${i + 1}');
+                return Row(
+                  key: Key('chart_pinned_ring_row_$i'),
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: ring.color,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        '$roleTag • ${ring.utcDatetime}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    InkWell(
+                      key: Key('chart_pinned_ring_save_btn_$i'),
+                      onTap: ring.isSaved
+                          ? null
+                          : () => _savePinnedTransitRing(w, i),
+                      borderRadius: BorderRadius.circular(6),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 7, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: (ring.isSaved
+                                  ? AppTheme.success
+                                  : AppTheme.gold)
+                              .withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(
+                            color: (ring.isSaved
+                                    ? AppTheme.success
+                                    : AppTheme.gold)
+                                .withValues(alpha: 0.5),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              ring.isSaved
+                                  ? Icons.check_rounded
+                                  : Icons.bookmark_add_outlined,
+                              size: 11,
+                              color: ring.isSaved
+                                  ? AppTheme.success
+                                  : AppTheme.gold,
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              ring.isSaved ? 'Saved' : 'Save',
+                              style: TextStyle(
+                                color: ring.isSaved
+                                    ? AppTheme.success
+                                    : AppTheme.gold,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Tooltip(
+                      message: 'Open transit ring in standalone tab',
+                      child: InkWell(
+                        key: Key('chart_pinned_ring_open_btn_$i'),
+                        onTap: () => _openPinnedTransitRingInTab(w, i),
+                        borderRadius: BorderRadius.circular(6),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            Icons.open_in_new_rounded,
+                            size: 14,
+                            color: AppTheme.secondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Tooltip(
+                      message: 'Remove outer transit ring',
+                      child: InkWell(
+                        key: Key('chart_pinned_ring_remove_btn_$i'),
+                        onTap: () => _removePinnedTransitRing(i),
+                        borderRadius: BorderRadius.circular(6),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 14,
+                            color: AppTheme.textMuted,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+          if (liveTransitUtc != null && liveTransitUtc.isNotEmpty) ...[
+            const SizedBox(height: 5),
+            Row(
+              children: [
+                Icon(Icons.track_changes_rounded,
+                    size: 12, color: AppTheme.primary),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: Text(
+                    'Live Transits Ring: $liveTransitUtc',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                InkWell(
+                  key: const Key('chart_pinned_hide_live_transits_btn'),
+                  onTap: () => _setShowTransitsOverlay(false),
+                  borderRadius: BorderRadius.circular(5),
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                    child: Text(
+                      'Hide Live',
+                      style: TextStyle(
+                        color: AppTheme.primary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWheelView(WindingController w, double wheelSize) {
+    final tlFrame = _timeline?.currentFrame;
+    final hasStaticBiwheel =
+        _biwheelOuterChartArgs != null && _comparisonOuterPlanets.isNotEmpty;
+    final hasPinnedRings = !hasStaticBiwheel && _pinnedTransitRings.isNotEmpty;
+    final showScrubBiwheel = !hasStaticBiwheel &&
+        _showTransitsOverlay &&
+        _biwheelScrubMode &&
+        !w.isDragging &&
+        !_isSettlingRelease &&
+        tlFrame != null &&
+        tlFrame.planets.isNotEmpty;
+
+    final List<ChartWheelRing> extraRings;
+    final List<Map<String, dynamic>> outerPlanets;
+    final List<Map<String, dynamic>> crossAspects;
+
+    if (hasStaticBiwheel) {
+      extraRings = const [];
+      outerPlanets = _comparisonOuterPlanets;
+      crossAspects = _comparisonCrossAspects;
+    } else if (hasPinnedRings) {
+      final priorPinned = <ChartWheelRing>[
+        for (var i = 0; i < _pinnedTransitRings.length - 1; i++)
+          ChartWheelRing(
+            label: _pinnedTransitRings[i].utcDatetime,
+            planets: _pinnedTransitRings[i].planets,
+            color: _pinnedTransitRings[i].color,
+          ),
+      ];
+      if (showScrubBiwheel && priorPinned.length < 3) {
+        priorPinned.add(
+          ChartWheelRing(
+            label: 'Live ${tlFrame.displayUtc}',
+            planets: tlFrame.planets,
+            color: AppTheme.primary,
+          ),
+        );
+      }
+      extraRings = priorPinned;
+      outerPlanets = _pinnedTransitRings.last.planets;
+      crossAspects = _pinnedTransitRings.last.crossAspects;
+    } else if (showScrubBiwheel) {
+      extraRings = const [];
+      outerPlanets = tlFrame.planets;
+      crossAspects = w.isWound
+          ? (_computeComparisonCrossAspects(tlFrame.planets, w.planets)
+            ..sort(
+              (a, b) => ((a['orbDeg'] as num?)?.toDouble() ?? 99.0)
+                  .compareTo((b['orbDeg'] as num?)?.toDouble() ?? 99.0),
+            ))
+          : tlFrame.crossAspects;
+    } else {
+      extraRings = const [];
+      outerPlanets = const [];
+      crossAspects = const [];
+    }
+
+    final effectiveStyle = _effectiveChartStyle;
+    final effectiveVedicLabelStyle = _effectiveVedicLabelStyle;
+    final effectiveShowNakshatras = _effectiveShowNakshatras;
+    final effectiveNakshatraOffset = _effectiveNakshatraOffset(w);
+    _ensureMasterOfNativityLoaded(w);
+    final masterPlanetName = _masterOfNativityPlanetName(w);
+    final tradLensActive = AppThemeController.instance.isTraditionalLensActive;
+    if (effectiveStyle == 'vedic_north' || effectiveStyle == 'vedic_south') {
+      final chartGlass = AppThemeController.instance.chartAppearance;
+      final effectiveWheelGlass =
+          chartGlass.wheelFrostedGlass || AppTheme.isGlassTheme;
+      final effectiveDasha = _liveDashaTimeline ?? w.dashaSummary;
+      final sq = VedicSquareChart(
+        style: effectiveStyle,
+        planetLabelStyle: effectiveVedicLabelStyle,
+        showNakshatras: effectiveShowNakshatras,
+        nakshatraOffsetDeg: effectiveNakshatraOffset,
+        planets: w.planets,
+        outerPlanets: outerPlanets,
+        ascLon: w.asc,
+        hasHouses: w.hasHouses,
+        selectedPlanetIndex: _selectedPlanetIndex,
+        onPlanetSelected: (i) => setState(
+          () => _selectedPlanetIndex = (_selectedPlanetIndex == i ? null : i),
+        ),
+        chartTitle: resolveChartTitle(
+          _caseData,
+          fallback: w.vargaDivision == 'D1'
+              ? 'Rashi D-1'
+              : '${w.vargaDivision} ${vargaMetaForCode(w.vargaDivision).sanskrit}',
+        ),
+        ayanamsaLabel: w.zodiacMode,
+        dashaSummary: effectiveDasha,
+        transparentBackground: effectiveWheelGlass,
+        masterOfNativityPlanetName: masterPlanetName,
+        vargaDivision: w.vargaDivision,
+        asteroids: _asteroids,
+        showAsteroids: _showAsteroidsOnWheel,
+      );
+      return FrostedWheelFrame(
+        enabled: effectiveWheelGlass,
+        blurSigma: chartGlass.wheelBlurSigma,
+        wheelSize: wheelSize,
+        isSquare: true,
+        child: SizedBox(
+          width: wheelSize,
+          height: wheelSize,
+          child: sq,
+        ),
+      );
+    }
+
+    final wheelAnim = AnimatedBuilder(
+      animation: Listenable.merge([_tickAnim, _dragVisualController]),
+      builder: (context, _) {
+        final dragAmt = _isSettlingRelease
+            ? (1.0 -
+                Curves.easeInOutCubic.transform(
+                  1.0 - _dragVisualController.value,
+                ))
+            : Curves.easeOutCubic.transform(_dragVisualController.value);
+        final houseOpacity = (1.0 - dragAmt).clamp(0.0, 1.0);
+        final spreadFactor = (1.0 - dragAmt).clamp(0.0, 1.0);
+        final watchHandOpacity = dragAmt.clamp(0.0, 1.0);
+        final wheelAnchorLon = _currentDisplayedWheelAnchor(w);
+        final scale = (w.isDragging || _isSettlingRelease)
+            ? 1.0
+            : (1.0 + 0.01 * math.sin(_tickAnim.value * math.pi));
+
+        final chartGlass = AppThemeController.instance.chartAppearance;
+        final chartDefs = _effectiveBaseSettings;
+        final effectiveWheelGlass =
+            chartGlass.wheelFrostedGlass || AppTheme.isGlassTheme;
+        final effectiveWheelOpacity = chartGlass.wheelFrostedGlass
+            ? chartGlass.wheelGlassOpacity
+            : (AppTheme.isLiquidGlass
+                ? 0.78
+                : (AppTheme.isHeavyFrosted ? 0.82 : 1.0));
+        return Transform.scale(
+          scale: scale,
+          child: FrostedWheelFrame(
+            enabled: effectiveWheelGlass,
+            blurSigma: chartGlass.wheelBlurSigma,
+            wheelSize: wheelSize,
+            borderColor: AppTheme.border,
+            child: SizedBox(
+              key: _wheelKey,
+              width: wheelSize,
+              height: wheelSize,
+              child: Builder(
+                builder: (wheelCtx) {
+                  final baseScreenDeg = resolveWheelBaseScreenDeg(
+                    chartDefs.wheelOrientation,
+                    chartDefs.wheelRotationOffsetDeg,
+                  );
+                  final isClockwise = chartDefs.wheelDirection == 'clockwise';
+                  ChartWheelRingHit? hitAt(Offset localPos) =>
+                      hitTestChartWheelRing(
+                        localPos: localPos,
+                        wheelSize: wheelSize,
+                        cuspsCount: w.cusps.length,
+                        hasOuter: outerPlanets.isNotEmpty,
+                        extraRingCount: extraRings.length,
+                        anchorLon: wheelAnchorLon,
+                        baseScreenDeg: baseScreenDeg,
+                        clockwise: isClockwise,
+                        zodiacRingStyle: chartDefs.zodiacRingStyle,
+                        showNakshatras: effectiveShowNakshatras,
+                        nakshatraOffsetDeg: effectiveNakshatraOffset,
+                      );
+                  return Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        MouseRegion(
+                          cursor: _hoveredWheelHit != null
+                              ? SystemMouseCursors.click
+                              : MouseCursor.defer,
+                          onHover: (evt) {
+                            final hit = hitAt(evt.localPosition);
+                            if (hit != _hoveredWheelHit) {
+                              setState(() => _hoveredWheelHit = hit);
+                            }
+                          },
+                          onExit: (_) {
+                            if (_hoveredWheelHit != null) {
+                              setState(() => _hoveredWheelHit = null);
+                            }
+                          },
+                          child: GestureDetector(
+                            key: const Key('chart_wheel_ring_hit_area'),
+                            behavior: HitTestBehavior.translucent,
+                            onTapUp: (details) {
+                              final hit = hitAt(details.localPosition);
+                              if (hit == null) return;
+                              switch (hit.kind) {
+                                case ChartWheelRingHitKind.sign:
+                                  showSignTooltipPopover(
+                                    wheelCtx,
+                                    hit.signIndex,
+                                  );
+                                case ChartWheelRingHitKind.decan:
+                                  showDecanTooltipPopover(
+                                    wheelCtx,
+                                    hit.signIndex,
+                                    hit.decan1to3,
+                                  );
+                                case ChartWheelRingHitKind.nakshatra:
+                                  showNakshatraTooltipPopover(
+                                    wheelCtx,
+                                    hit.nakshatraIndex,
+                                    pada: hit.pada1to4,
+                                  );
+                              }
+                            },
+                            child: CustomPaint(
+                              size: Size(wheelSize, wheelSize),
+                              painter: ChartWheelPainter(
+                                w.planets,
+                                w.cusps,
+                                lots: w.lots,
+                                aspects: w.aspects,
+                                extraRings: extraRings,
+                                outerPlanets: outerPlanets,
+                                crossAspects: crossAspects,
+                                ascOverride: w.cusps.length > 1 ? w.asc : null,
+                                mcOverride: w.cusps.length > 1 ? w.mc : null,
+                                wheelAnchorLon: wheelAnchorLon,
+                                houseOpacity: houseOpacity,
+                                spreadFactor: spreadFactor,
+                                watchHandOpacity: watchHandOpacity,
+                                draggingPlanetIndex: _draggingPlanetIndex,
+                                showAspects: _showAspects,
+                                showLots: _showLots,
+                                showDegreeIndicators:
+                                    chartDefs.showDegreeIndicatorsDefault,
+                                selectedPlanetIndex: _selectedPlanetIndex,
+                                backgroundOpacity: effectiveWheelOpacity,
+                                wheelOrientation: chartDefs.wheelOrientation,
+                                wheelRotationOffsetDeg:
+                                    chartDefs.wheelRotationOffsetDeg,
+                                clockwise: isClockwise,
+                                zodiacRingStyle: chartDefs.zodiacRingStyle,
+                                showNakshatras: effectiveShowNakshatras,
+                                nakshatraOffsetDeg: effectiveNakshatraOffset,
+                                degreeLabelPrecision:
+                                    chartDefs.degreeLabelPrecision,
+                                planetGlyphSpreadDeg:
+                                    chartDefs.planetGlyphSpreadDeg,
+                                showRetrogradeBadge:
+                                    chartDefs.showRetrogradeBadge,
+                                showOobBadge: chartDefs.showOobBadge,
+                                arabicParts: _pinnedArabicPartOverlays,
+                                showArabicPartsOnWheel: _showArabicPartsOnWheel &&
+                                    _pinnedArabicPartOverlays.isNotEmpty,
+                                fixedStars: _fixedStars,
+                                showFixedStarsOnWheel: _showFixedStarsOnWheel,
+                                asteroids: _asteroids,
+                                showAsteroidsOnWheel: _showAsteroidsOnWheel,
+                                vargaDivision: w.vargaDivision,
+                                masterOfNativityPlanetName: masterPlanetName,
+                                traditionalLensActive: tradLensActive,
+                              ),
+                            ),
+                          ),
+                        ),
+                        ..._buildPlanetGlyphs(
+                          w.planets,
+                          wheelSize,
+                          cuspsCount: w.cusps.length,
+                          hasOuter: outerPlanets.isNotEmpty,
+                          extraRingCount: extraRings.length,
+                          wheelAnchorLon: wheelAnchorLon,
+                          spreadFactor: spreadFactor,
+                          showNakshatras: effectiveShowNakshatras,
+                          masterOfNativityPlanetName: masterPlanetName,
+                          showMasterCrown: _shouldShowMasterOfNativity(w),
+                        ),
+                      if (_hoveredWheelHit != null)
+                        Positioned(
+                          bottom: 6,
+                          left: 8,
+                          right: 8,
+                          child: IgnorePointer(
+                            child: Center(
+                              child: Container(
+                                key: const Key('wheel_ring_hover_tooltip'),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.surface
+                                      .withValues(alpha: 0.94),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: AppTheme.secondary
+                                        .withValues(alpha: 0.55),
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color:
+                                          Colors.black.withValues(alpha: 0.28),
+                                      blurRadius: 8,
+                                    ),
+                                  ],
+                                ),
+                                child: Builder(
+                                  builder: (_) {
+                                    final h = _hoveredWheelHit!;
+                                    final text = switch (h.kind) {
+                                      ChartWheelRingHitKind.sign =>
+                                        signHoverSummary(h.signIndex),
+                                      ChartWheelRingHitKind.decan =>
+                                        decanHoverSummary(
+                                          h.signIndex,
+                                          h.decan1to3,
+                                        ),
+                                      ChartWheelRingHitKind.nakshatra =>
+                                        nakshatraHoverSummary(
+                                          h.nakshatraIndex,
+                                          pada: h.pada1to4,
+                                        ),
+                                    };
+                                    return Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        if (h.kind ==
+                                            ChartWheelRingHitKind.nakshatra) ...[
+                                          NakshatraPictogramIcon(
+                                            index: h.nakshatraIndex,
+                                            size: 13,
+                                            color: AppTheme.gold,
+                                          ),
+                                          const SizedBox(width: 5),
+                                        ],
+                                        Flexible(
+                                          child: Text(
+                                            text,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: AppTheme.text,
+                                              fontSize: 10.5,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+                },
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    return wheelAnim;
+  }
+
+  List<Widget> _buildWheelOverlayBanners(WindingController w) {
+    if (_biwheelOuterChartArgs != null) {
+      return [
+        _buildComparisonBiwheelBanner(w),
+        const SizedBox(height: 6),
+      ];
+    }
+    if (_pinnedTransitRings.isNotEmpty) {
+      final tlFrame = _timeline?.currentFrame;
+      final hasStaticBiwheel =
+          _biwheelOuterChartArgs != null && _comparisonOuterPlanets.isNotEmpty;
+      final showScrubBiwheel = !hasStaticBiwheel &&
+          _showTransitsOverlay &&
+          _biwheelScrubMode &&
+          !w.isDragging &&
+          !_isSettlingRelease &&
+          tlFrame != null &&
+          tlFrame.planets.isNotEmpty;
+      return [
+        _buildPinnedTransitRingsBanner(
+          w,
+          liveTransitUtc: showScrubBiwheel ? tlFrame.displayUtc : null,
+        ),
+        const SizedBox(height: 6),
+      ];
+    }
+    return const [];
+  }
+
+  List<Widget> _buildActionNavButtons(WindingController w) {
+    final prec = (_caseData?['datePrecision'] as String?) ?? '';
+    final showYearEphemeris = prec == 'year_only' ||
+        (_caseData?['isLiveSky'] != true &&
+            _caseData?['month'] == null &&
+            !w.hasHouses);
+    return [
+      Row(
+        children: [
+          _ActionNavBtn(
+            'ZR',
+            () => Navigator.pushNamed(context, '/zr_view',
+                arguments: _natalNavArgs()),
+          ),
+          _ActionNavBtn(
+            'DASHAS',
+            () => _openDashaView(w),
+            key: const Key('chart_nav_dashas_btn'),
+          ),
+          if (w.hasLocation)
+            _ActionNavBtn(
+              'ACG',
+              () => Navigator.pushNamed(context, '/acg_view',
+                  arguments: _natalNavArgs()),
+            ),
+          _ActionNavBtn(
+            'LUNATIONS',
+            () => Navigator.pushNamed(context, '/lunations_view',
+                arguments: _natalNavArgs()),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          _ActionNavBtn(
+            'PLANETARIUM',
+            () {
+              Navigator.pushNamed(
+                context,
+                '/planetarium',
+                arguments: {
+                  'jdUt': w.currentJd,
+                  if (w.hasLocation) 'lat': w.lat,
+                  if (w.hasLocation) 'lon': w.lon,
+                  if (_caseData?['location'] is String &&
+                      (_caseData!['location'] as String).trim().isNotEmpty)
+                    'locationName': _caseData!['location'],
+                  'label': _caseData!['label'] ?? _caseData!['name'] ?? 'Sky',
+                },
+              );
+            },
+          ),
+          if (showYearEphemeris)
+            _ActionNavBtn(
+              'YEAR EPHEMERIS',
+              () {
+                final dt = jdToUtcDateTime(w.currentJd);
+                Navigator.pushNamed(
+                  context,
+                  '/year_ephemeris',
+                  arguments: {
+                    'year': (_caseData!['year'] as num?)?.toInt() ?? dt.year,
+                    if (w.hasLocation) 'lat': w.lat,
+                    if (w.hasLocation) 'lon': w.lon,
+                    if (w.siderealAyanamsa != null)
+                      'siderealAyanamsa': w.siderealAyanamsa,
+                    if (w.siderealConfig != null)
+                      'siderealConfig': w.siderealConfig,
+                    if (_caseData!['caseId'] != null)
+                      'caseId': _caseData!['caseId'],
+                    if (_caseData!['caseTitle'] != null)
+                      'caseTitle': _caseData!['caseTitle'],
+                  },
+                );
+              },
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          _ActionNavBtn(
+            'PATTERN SEARCH',
+            () => Navigator.pushNamed(
+              context,
+              '/pattern_search',
+              arguments: {
+                'jdUt': w.currentJd,
+                if (_caseData?['caseId'] != null) 'caseId': _caseData!['caseId'],
+                if (_caseData?['chartId'] != null)
+                  'chartId': _caseData!['chartId'],
+                if (_caseData?['caseTitle'] != null)
+                  'caseTitle': _caseData!['caseTitle'],
+                if (w.siderealAyanamsa != null)
+                  'siderealAyanamsa': w.siderealAyanamsa,
+                if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+              },
+            ),
+          ),
+          _ActionNavBtn(
+            'TIMELINE SCRUB',
+            () => _openTimelineScrubber(
+              w,
+              arguments: {
+                'jdUt': w.currentJd,
+                'hasLocation': w.hasLocation,
+                'lat': w.lat,
+                'lon': w.lon,
+                'locationName':
+                    (_caseData?['location'] as String?) ?? 'Chart Location',
+                'hsys': w.hsys,
+                'returnJdOnApply': true,
+                if (_currentCaseId != null) 'caseId': _currentCaseId,
+                if (_currentChartId != null) 'chartId': _currentChartId,
+                if (_currentCaseTitle != null) 'caseTitle': _currentCaseTitle,
+                if (w.siderealAyanamsa != null)
+                  'siderealAyanamsa': w.siderealAyanamsa,
+                if (w.siderealConfig != null)
+                  'siderealConfig': w.siderealConfig,
+                if (_timeline != null && _timeline!.isPersonalTransitContext) ...{
+                  'referenceJdUt': _timeline!.spec.referenceJdUt ?? w.natalJd,
+                  'referenceCharts': _timeline!.spec.referenceCharts
+                      .map((r) => r.toWire())
+                      .toList(),
+                  'activityMode': 'transits',
+                },
+              },
+            ),
+          ),
+        ],
+      ),
+    ];
+  }
+
+  Widget _switcherPill({
+    required Key key,
+    required bool active,
+    required Color activeColor,
+    required VoidCallback onTap,
+    required String label,
+    Widget? leading,
+    EdgeInsetsGeometry padding =
+        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    Color? inactiveBorderColor,
+  }) =>
+      InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: padding,
+          decoration: BoxDecoration(
+            color: active
+                ? activeColor.withValues(alpha: 0.18)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: active
+                  ? activeColor.withValues(
+                      alpha: activeColor == AppTheme.gold ? 0.70 : 0.65)
+                  : (inactiveBorderColor ?? Colors.transparent),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (leading != null) ...[leading, const SizedBox(width: 4)],
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: active ? activeColor : AppTheme.textMuted,
+                  fontSize: 11,
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _buildChartStyleSwitcher(WindingController w) {
+    final style = _effectiveChartStyle;
+    final labelStyle = _effectiveVedicLabelStyle;
+    final showNakshatras = _effectiveShowNakshatras;
+    return Container(
+      key: const Key('chart_style_switcher'),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppTheme.surface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final opt in const [
+            ('western_wheel', 'Wheel', Icons.adjust_rounded),
+            ('vedic_north', 'North Sq', Icons.grid_view_rounded),
+            ('vedic_south', 'South Sq', Icons.apps_rounded),
+          ])
+            _switcherPill(
+              key: Key('chart_style_${opt.$1}'),
+              active: style == opt.$1,
+              activeColor: AppTheme.secondary,
+              leading: Icon(
+                opt.$3,
+                size: 13,
+                color:
+                    style == opt.$1 ? AppTheme.secondary : AppTheme.textMuted,
+              ),
+              label: opt.$2,
+              onTap: () {
+                setState(() => _chartStyleOverride = opt.$1);
+                if (opt.$1 != 'western_wheel' && _liveDashaTimeline == null) {
+                  _refreshChartDasha(w);
+                }
+              },
+            ),
+          _switcherPill(
+            key: const Key('chart_nakshatras_toggle_btn'),
+            active: showNakshatras,
+            activeColor: AppTheme.gold,
+            inactiveBorderColor: AppTheme.border.withValues(alpha: 0.5),
+            leading: NakshatraPictogramIcon(
+              index: 7,
+              size: 12,
+              color: showNakshatras ? AppTheme.gold : AppTheme.textMuted,
+            ),
+            label: 'Nakshatras',
+            onTap: () =>
+                setState(() => _showNakshatrasOverride = !showNakshatras),
+          ),
+          if (style != 'western_wheel')
+            for (final vs in const [
+              ('vedic_abbr', 'Ab'),
+              ('western_glyphs', '☉'),
+              ('both', '☉Ab'),
+            ])
+              _switcherPill(
+                key: Key('vedic_label_style_${vs.$1}'),
+                active: labelStyle == vs.$1,
+                activeColor: AppTheme.primary,
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                inactiveBorderColor: AppTheme.border.withValues(alpha: 0.45),
+                label: vs.$2,
+                onTap: () => setState(() => _vedicLabelStyleOverride = vs.$1),
+              ),
+          _buildVargaSwitcherPill(w),
+          if (w.vargaDivision != 'D1')
+            _switcherPill(
+              key: const Key('chart_varga_reset_d1_btn'),
+              active: false,
+              activeColor: AppTheme.gold,
+              inactiveBorderColor: AppTheme.gold.withValues(alpha: 0.65),
+              label: '× D1',
+              onTap: () => _setChartVarga(w, 'D1'),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVargaSwitcherPill(WindingController w) {
+    final isDivisional = w.vargaDivision != 'D1';
+    final meta = vargaMetaForCode(w.vargaDivision);
+    return _switcherPill(
+      key: const Key('chart_varga_switcher_btn'),
+      active: isDivisional,
+      activeColor: AppTheme.gold,
+      inactiveBorderColor: AppTheme.border.withValues(alpha: 0.55),
+      leading: Icon(
+        Icons.expand_circle_down_outlined,
+        size: 13,
+        color: isDivisional ? AppTheme.gold : AppTheme.textMuted,
+      ),
+      label: isDivisional ? '${w.vargaDivision} ${meta.sanskrit}' : 'D1–D150',
+      onTap: () => _openVargaAccordion(w),
+    );
+  }
+
+  Widget _buildBakedDashaBanner(WindingController w) {
+    final d = _liveDashaTimeline ?? w.dashaSummary;
+    if (d == null) return const SizedBox.shrink();
+    final nakName = (d['nakshatraName'] as String?) ?? '?';
+    final pada = (d['nakshatraPada'] as num?)?.toInt() ?? 1;
+    final nakLord = (d['nakshatraLord'] as String?) ?? '';
+    final nakIdx = resolveNakshatraIndex(
+      index: (d['nakshatraIndex'] as num?)?.toInt(),
+      name: nakName,
+      siderealLon: (d['seedSiderealLon'] as num?)?.toDouble(),
+    );
+    final active = (d['active'] as Map?)?.cast<String, dynamic>();
+    final summaryLine = (active?['summaryLine'] as String?) ??
+        (d['birthBalanceDisplay'] as String?) ??
+        'Vimshottari Dasha';
+    final isFallback = d['isFallbackLahiri'] == true;
+
+    return Container(
+      key: const Key('chart_baked_dasha_banner'),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppTheme.secondary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        children: [
+          if (nakIdx != null)
+            Tooltip(
+              message: nakshatraHoverSummary(nakIdx, pada: pada),
+              child: InkWell(
+                key: const Key('chart_baked_dasha_nak_tap'),
+                borderRadius: BorderRadius.circular(6),
+                onTap: () => showNakshatraTooltipPopover(
+                  context,
+                  nakIdx,
+                  pada: pada,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: NakshatraPictogramIcon(
+                    index: nakIdx,
+                    size: 18,
+                    color: AppTheme.gold,
+                  ),
+                ),
+              ),
+            )
+          else
+            Icon(Icons.auto_graph_rounded, size: 16, color: AppTheme.gold),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Tooltip(
+              message: nakIdx != null
+                  ? nakshatraHoverSummary(nakIdx, pada: pada)
+                  : '$nakName P$pada ($nakLord)',
+              child: InkWell(
+                borderRadius: BorderRadius.circular(6),
+                onTap: nakIdx == null
+                    ? null
+                    : () => showNakshatraTooltipPopover(
+                          context,
+                          nakIdx,
+                          pada: pada,
+                        ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$nakName P$pada ($nakLord) • $summaryLine',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (isFallback || (d['birthBalanceDisplay'] != null))
+                      Text(
+                        'Balance: ${d['birthBalanceDisplay'] ?? '—'}'
+                        '${isFallback ? ' • Lahiri Sidereal' : ''}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 10,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          TextButton(
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () => _openDashaView(w),
+            child: Text(
+              'Explorer',
+              style: TextStyle(
+                color: AppTheme.secondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody(WindingController w, double size) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final showUncertainty = !w.hasHouses || w.windowHours > 0.01;
+        final showBakedDashas = _shouldShowBakedDashas(w);
+        final effectiveDasha = _liveDashaTimeline ?? w.dashaSummary;
+        final activeDasha =
+            (effectiveDasha?['active'] as Map?)?.cast<String, dynamic>();
+        final navButtons = _buildActionNavButtons(w);
+        final inspector = _selectedPlanetIndex != null &&
+                _selectedPlanetIndex! < w.planets.length
+            ? _PlanetInspectorCard(
+                planet: w.planets[_selectedPlanetIndex!],
+                jdUt: w.currentJd,
+                aspects: w.aspects,
+                activeDasha: showBakedDashas ? activeDasha : null,
+                nakshatraOffsetDeg: _effectiveNakshatraOffset(w),
+                masterOfNativityReport: _shouldShowMasterOfNativity(w)
+                    ? _masterOfNativityReport
+                    : null,
+                masterPlanetName: _masterOfNativityPlanetName(w),
+                onClose: () => setState(() => _selectedPlanetIndex = null),
+              )
+            : null;
+        final stepControls = _StepControls(
+          controller: w,
+          stepOptions: _stepOptions,
+          selectedStep: _selectedStep,
+          onStepSelected: (i) => setState(() => _selectedStep = i),
+        );
+        final analysisPanel = _AnalysisTabPanel(
+          controller: w,
+          activeTab: _activeTab,
+          selectedPlanetIndex: _selectedPlanetIndex,
+          onTabChanged: (t) {
+            setState(() => _activeTab = t);
+            if (t == 2 && _arabicPartsEnabled && _arabicParts.isEmpty) {
+              _refreshArabicParts();
+            } else if (t == 5) {
+              _refreshFixedStars();
+            } else if (t == 7) {
+              _refreshAsteroids();
+            }
+          },
+          onPlanetTapped: (idx) => setState(() =>
+              _selectedPlanetIndex = (_selectedPlanetIndex == idx ? null : idx)),
+          arabicParts: _ArabicPartsTabConfig(
+            enabled: _arabicPartsEnabled,
+            showOnWheel: _showArabicPartsOnWheel,
+            query: _arabicPartsQuery,
+            category: _arabicPartsCategory,
+            traditionalOnly: _arabicPartsTraditionalOnly,
+            pinnedIds: _pinnedArabicPartIds,
+            parts: _arabicParts,
+            totalCatalog: _arabicPartsTotalCatalog,
+            effectiveDay: _arabicPartsEffectiveDay,
+            onToggleEnabled: (v) {
+              setState(() {
+                _arabicPartsEnabled = v;
+                if (!v) _showArabicPartsOnWheel = false;
+              });
+              if (v) _refreshArabicParts();
+            },
+            onToggleOnWheel: (v) {
+              setState(() {
+                _showArabicPartsOnWheel = v;
+                if (v && _pinnedArabicPartIds.isEmpty) {
+                  _pinnedArabicPartIds = {'fortune', 'spirit'};
+                }
+              });
+              if (v || _arabicPartsEnabled) _refreshArabicParts();
+            },
+            onQueryChanged: (q) {
+              setState(() => _arabicPartsQuery = q);
+              _refreshArabicParts();
+            },
+            onCategoryChanged: (cat) {
+              setState(() => _arabicPartsCategory = cat);
+              _refreshArabicParts();
+            },
+            onToggleTraditionalOnly: (v) {
+              setState(() => _arabicPartsTraditionalOnly = v);
+              _refreshArabicParts();
+            },
+            onTogglePin: _toggleArabicPartPin,
+          ),
+          fixedStars: _FixedStarsTabConfig(
+            showOnWheel: _showFixedStarsOnWheel,
+            catalog: _fixedStarCatalog,
+            orbDeg: _fixedStarOrbDeg,
+            conjunctionsOnly: _fixedStarConjunctionsOnly,
+            query: _fixedStarsQuery,
+            pinnedIds: _pinnedFixedStarIds,
+            stars: _fixedStars,
+            totalCatalog: _fixedStarsTotalCatalog,
+            onToggleOnWheel: (v) {
+              setState(() => _showFixedStarsOnWheel = v);
+              _refreshFixedStars();
+            },
+            onCatalogChanged: (cat) {
+              setState(() => _fixedStarCatalog = cat);
+              _refreshFixedStars();
+            },
+            onOrbChanged: (orb) {
+              setState(() => _fixedStarOrbDeg = orb);
+              _refreshFixedStars();
+            },
+            onToggleConjunctionsOnly: (v) {
+              setState(() => _fixedStarConjunctionsOnly = v);
+              _refreshFixedStars();
+            },
+            onQueryChanged: (q) => setState(() => _fixedStarsQuery = q),
+            onTogglePin: _toggleFixedStarPin,
+          ),
+          asteroids: _AsteroidsTabConfig(
+            showOnWheel: _showAsteroidsOnWheel,
+            tier: _asteroidTier,
+            orbDeg: _asteroidOrbDeg,
+            conjunctionsOnly: _asteroidConjunctionsOnly,
+            query: _asteroidsQuery,
+            pinnedIds: _pinnedAsteroidIds,
+            asteroids: _asteroids,
+            totalCatalog: _asteroidsTotalCatalog,
+            onToggleOnWheel: (v) {
+              setState(() => _showAsteroidsOnWheel = v);
+              _refreshAsteroids();
+            },
+            onTierChanged: (tier) {
+              setState(() => _asteroidTier = tier);
+              _refreshAsteroids();
+            },
+            onOrbChanged: (orb) {
+              setState(() => _asteroidOrbDeg = orb);
+              _refreshAsteroids();
+            },
+            onToggleConjunctionsOnly: (v) {
+              setState(() => _asteroidConjunctionsOnly = v);
+              _refreshAsteroids();
+            },
+            onQueryChanged: (q) => setState(() => _asteroidsQuery = q),
+            onTogglePin: _toggleAsteroidPin,
+          ),
+          dashas: _DashaTabConfig(
+            showTab: showBakedDashas,
+            data: effectiveDasha,
+            loading: _loadingChartDasha,
+            subscribed: _dashaSubscribed,
+            expandedPaths: _expandedChartDashaPaths,
+            onTogglePath: (path) {
+              setState(() {
+                if (_expandedChartDashaPaths.contains(path)) {
+                  _expandedChartDashaPaths.remove(path);
+                } else {
+                  _expandedChartDashaPaths.add(path);
+                }
+              });
+            },
+            onOpenFull: () => _openDashaView(w),
+            onToggleSubscribe: () => _toggleChartDashaSubscription(w),
+          ),
+        );
+
+        final windingOverlay = AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          child: w.isDragging
+              ? _WindingOverlay(controller: w)
+              : const SizedBox.shrink(),
+        );
+        final statusHeaderWidgets = <Widget>[
+          _buildSaveOrCaseStrip(w),
+          const SizedBox(height: 8),
+          _JdStatusBar(
+            controller: w,
+            isInCase: _currentCaseId != null,
+            onRevertToStart: () => _revertToStartingEpoch(w),
+            onDeriveWoundChart: () => _deriveChartFromMoment(
+              w,
+              jdUt: w.currentJd,
+              label:
+                  '${resolveChartTitle(_caseData, fallback: "Chart")} (Wound)',
+              sourceFormat: 'parabola_derived_wound',
+            ),
+            onAddWoundAsOuterRing: () => _addWoundChartAsOuterTransitRing(w),
+          ),
+          const SizedBox(height: 10),
+          _buildQuickSettingsRow(w),
+          if (showUncertainty) ...[
+            const SizedBox(height: 10),
+            _buildUncertaintyBanner(w),
+          ],
+          if (showBakedDashas && effectiveDasha != null) ...[
+            const SizedBox(height: 10),
+            _buildBakedDashaBanner(w),
+          ],
+        ];
+
+        if (constraints.maxWidth >= 900) {
+          final maxH = constraints.hasBoundedHeight
+              ? constraints.maxHeight - 108.0
+              : 540.0;
+          final availableLeftWidth =
+              ((constraints.maxWidth - 52.0) * _desktopChartRatio)
+                  .clamp(240.0, 920.0);
+          final desktopWheelSize =
+              math.min(maxH, availableLeftWidth).clamp(240.0, 720.0);
+          return Container(
+            key: const Key('chart_desktop_wide_layout'),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: (_desktopChartRatio * 100).round().clamp(32, 70),
+                  child: SingleChildScrollView(
+                    physics: w.isDragging
+                        ? const NeverScrollableScrollPhysics()
+                        : null,
+                    child: Column(
+                      children: [
+                        Center(child: _buildChartStyleSwitcher(w)),
+                        const SizedBox(height: 8),
+                        ..._buildWheelOverlayBanners(w),
+                        Center(
+                          child: ChartZoomResizeFrame(
+                            baseSize: desktopWheelSize,
+                            minSize: 200.0,
+                            maxSize: math.min(
+                              900.0,
+                              math.max(240.0, availableLeftWidth - 8.0),
+                            ),
+                            interactionLocked:
+                                w.isDragging || _draggingPlanetIndex != null,
+                            builder: (effectiveSize) =>
+                                _buildWheelView(w, effectiveSize),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        windingOverlay,
+                        const SizedBox(height: 12),
+                        stepControls,
+                      ],
+                    ),
+                  ),
+                ),
+                MouseRegion(
+                  cursor: SystemMouseCursors.resizeColumn,
+                  child: GestureDetector(
+                    key: const Key('chart_desktop_split_handle'),
+                    behavior: HitTestBehavior.opaque,
+                    onHorizontalDragUpdate: (details) {
+                      if (constraints.maxWidth <= 0) return;
+                      setState(() {
+                        _desktopChartRatio = (_desktopChartRatio +
+                                details.delta.dx / constraints.maxWidth)
+                            .clamp(0.32, 0.70);
+                      });
+                    },
+                    child: SizedBox(
+                      width: 20,
+                      child: Center(
+                        child: Container(
+                          width: 4,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: AppTheme.border.withValues(alpha: 0.6),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: ((1.0 - _desktopChartRatio) * 100).round().clamp(30, 68),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ...statusHeaderWidgets,
+                        if (inspector != null) ...[
+                          const SizedBox(height: 12),
+                          inspector,
+                        ],
+                        const SizedBox(height: 12),
+                        _buildActiveTransitsPanel(w),
+                        const SizedBox(height: 14),
+                        analysisPanel,
+                        const SizedBox(height: 16),
+                        ...navButtons,
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final mobileWheelSize = constraints.hasBoundedHeight
+            ? math.min(size, math.max(220.0, constraints.maxHeight - 175.0))
+            : size;
+
+        return SingleChildScrollView(
+          physics: w.isDragging ? const NeverScrollableScrollPhysics() : null,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          child: Column(
+            children: [
+              ...statusHeaderWidgets,
+              const SizedBox(height: 10),
+              Center(child: _buildChartStyleSwitcher(w)),
+              const SizedBox(height: 10),
+              ..._buildWheelOverlayBanners(w),
+              ChartZoomResizeFrame(
+              baseSize: mobileWheelSize,
+              minSize: 180.0,
+              maxSize: (constraints.maxWidth - 24.0).clamp(220.0, 560.0),
+              interactionLocked:
+                  w.isDragging || _draggingPlanetIndex != null,
+              builder: (effectiveSize) => _buildWheelView(w, effectiveSize),
+            ),
+              const SizedBox(height: 14),
+              windingOverlay,
+              if (inspector != null) ...[
+                const SizedBox(height: 12),
+                inspector,
+              ],
+              const SizedBox(height: 12),
+              stepControls,
+              const SizedBox(height: 16),
+              _buildActiveTransitsPanel(w),
+              const SizedBox(height: 16),
+              analysisPanel,
+              const SizedBox(height: 20),
+              ...navButtons,
+              const SizedBox(height: 16),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildQuickSettingsRow(WindingController w) {
+    final showTransits = _canToggleTransits && _biwheelOuterChartArgs == null;
+    final showSourceToggle = _hasReceivedSettings;
+    if (!showTransits && !showSourceToggle) {
+      return _buildQuickSettingsBar(w);
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final chips = <Widget>[
+          if (showSourceToggle) _buildSettingsSourceToggleChip(),
+          if (showTransits) _buildTransitsToggleChip(w),
+        ];
+        if (constraints.maxWidth >= 460 || chips.length == 1) {
+          return Row(
+            children: [
+              Expanded(child: _buildQuickSettingsBar(w)),
+              for (final chip in chips) ...[
+                const SizedBox(width: 6),
+                chip,
+              ],
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildQuickSettingsBar(w),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              alignment: WrapAlignment.end,
+              children: chips,
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildSettingsSourceToggleChip() {
+    final usingReceived = !_preferUserDefaults;
+    final sourceLabel = _settingsSourceLabel;
+    final color = usingReceived ? AppTheme.gold : AppTheme.primary;
+    return Tooltip(
+      message: usingReceived
+          ? '$sourceLabel active — tap to preview with My Defaults'
+          : 'Using My Defaults — tap to restore $sourceLabel',
+      child: Material(
+        color: color.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: const Key('chart_settings_source_toggle'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: _toggleSettingsSource,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: color, width: 1.1),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  usingReceived
+                      ? Icons.download_done_rounded
+                      : Icons.tune_rounded,
+                  size: 14,
+                  color: color,
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  usingReceived ? 'Received' : 'My Defaults',
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTransitsToggleChip(WindingController w) {
+    final active = _showTransitsOverlay;
+    return Tooltip(
+      message: active
+          ? 'Hide transits to view clean primary chart'
+          : 'Show transits on natal chart',
+      child: Material(
+        color: active
+            ? AppTheme.secondary.withValues(alpha: 0.18)
+            : AppTheme.surface,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: const Key('chart_transits_toggle_btn'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: () => _setShowTransitsOverlay(!active),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: active ? AppTheme.secondary : AppTheme.border,
+                width: active ? 1.2 : 0.9,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.track_changes_rounded,
+                  size: 14,
+                  color: active ? AppTheme.secondary : AppTheme.textMuted,
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  'Transits',
+                  style: TextStyle(
+                    color: active ? AppTheme.secondary : AppTheme.text,
+                    fontSize: 11,
+                    fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
+                if (active) ...[
+                  const SizedBox(width: 5),
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: AppTheme.secondary,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildQuickSettingsBar(WindingController w) {
+    return InkWell(
+      onTap: _openSettingsSheet,
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppTheme.surface,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppTheme.border),
+        ),
+        child: Row(
+          children: [
+            Flexible(
+              child: _pill(_houseSystemLabel(w.hsys), AppTheme.secondary),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                w.zodiacMode,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: AppTheme.text, fontSize: 11),
+              ),
+            ),
+            Text(
+              '${w.bodyIds.length} bodies',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+            ),
+            const SizedBox(width: 4),
+            Icon(Icons.keyboard_arrow_down,
+                size: 16, color: AppTheme.textMuted),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _pill(String label, Color color) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.16),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              color: color, fontSize: 10, fontWeight: FontWeight.w700),
+        ),
+      );
+
+  Widget _buildActiveTransitsPanel(WindingController w) {
+    final tlFrame = _timeline?.currentFrame;
+    final hasStaticBiwheel =
+        _biwheelOuterChartArgs != null && _comparisonCrossAspects.isNotEmpty;
+    final hasPinnedRing =
+        !hasStaticBiwheel && _pinnedTransitRings.isNotEmpty;
+    final isLiveBiwheel = !hasStaticBiwheel &&
+        !hasPinnedRing &&
+        _showTransitsOverlay &&
+        _biwheelScrubMode &&
+        tlFrame != null;
+    final isBiwheel = hasStaticBiwheel || hasPinnedRing || isLiveBiwheel;
+
+    final List<Map<String, dynamic>> rawList;
+    final String panelHeading;
+    final String dateStr;
+
+    if (hasStaticBiwheel) {
+      rawList = _comparisonCrossAspects;
+      panelHeading = 'BIWHEEL CROSS-ASPECTS';
+      dateStr = resolveChartTitle(_biwheelOuterChartArgs, fallback: 'Outer');
+    } else if (hasPinnedRing) {
+      rawList = _pinnedTransitRings.last.crossAspects;
+      panelHeading = 'OUTER TRANSIT RING ASPECTS';
+      dateStr = _pinnedTransitRings.last.utcDatetime;
+    } else if (isLiveBiwheel && tlFrame.crossAspects.isNotEmpty) {
+      rawList = tlFrame.crossAspects;
+      panelHeading = 'RELEVANT TRANSITS & CYCLES';
+      dateStr = tlFrame.displayUtc;
+    } else {
+      rawList = w.aspects;
+      panelHeading = isLiveBiwheel
+          ? 'RELEVANT TRANSITS & CYCLES'
+          : 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+      dateStr = isLiveBiwheel
+          ? tlFrame.displayUtc
+          : (w.utcDatetime.isNotEmpty
+              ? w.utcDatetime
+              : formatJdUtc(w.currentJd));
+    }
+
+    final sorted = List<Map<String, dynamic>>.from(rawList)
+      ..sort(
+        (a, b) => ((a['orbDeg'] as num?)?.toDouble() ?? 99.0)
+            .compareTo((b['orbDeg'] as num?)?.toDouble() ?? 99.0),
+      );
+    final topItems = sorted.take(isBiwheel ? 4 : 3).toList();
+
+    return Container(
+      key: const Key('chart_active_transits_panel'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.menu_book_rounded,
+                size: 15,
+                color: AppTheme.secondary,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  panelHeading,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.secondary,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                  ),
+                ),
+              ),
+              if (_canToggleTransits &&
+                  !_showTransitsOverlay &&
+                  _biwheelOuterChartArgs == null)
+                InkWell(
+                  key: const Key('chart_panel_enable_transits_btn'),
+                  onTap: () => _setShowTransitsOverlay(true),
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppTheme.secondary.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: AppTheme.secondary.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Text(
+                      '+ Transits',
+                      style: TextStyle(
+                        color: AppTheme.secondary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                Text(
+                  'Tap card or link',
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 10),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (topItems.isEmpty)
+            TransitTooltipCard(
+              key: const Key('chart_transit_tooltip_0'),
+              compact: true,
+              title: isBiwheel
+                  ? 'No tight cross-aspects within orb ($dateStr)'
+                  : 'Clear geometric horizon ($dateStr)',
+              subtitle:
+                  'Scrub across highlighted spikes on the timeline or explore planetary cycles below.',
+              headline: tlFrame?.activityLabel ?? 'Planetary Cycles',
+              dateDisplay: dateStr,
+              accentColor: AppTheme.secondary,
+            )
+          else
+            for (var i = 0; i < topItems.length; i++) ...[
+              if (i > 0) const SizedBox(height: 8),
+              Builder(
+                builder: (context) {
+                  final asp = topItems[i];
+                  final bodyA = (asp['bodyA'] as String?) ?? '';
+                  final bodyB = (asp['bodyB'] as String?) ?? '';
+                  final aspName = (asp['aspectName'] as String?) ?? '';
+                  final orb = (asp['orbDeg'] as num?)?.toDouble();
+                  final applying = asp['isApplying'] as bool?;
+                  final aspectGlyph = kAspectGlyphs[aspName] ?? aspName;
+                  final col = kAspectColors[aspName] ?? AppTheme.secondary;
+                  final cardTitle = isBiwheel
+                      ? '${bodyGlyph(bodyA)} $bodyA (T) $aspectGlyph ${bodyGlyph(bodyB)} $bodyB (N)'
+                      : '${bodyGlyph(bodyA)} $bodyA $aspectGlyph ${bodyGlyph(bodyB)} $bodyB';
+                  final chartTag = asp['chartLabel'] as String?;
+                  return TransitTooltipCard(
+                    key: Key('chart_transit_tooltip_$i'),
+                    compact: true,
+                    title: cardTitle,
+                    subtitle: isBiwheel
+                        ? 'Transiting $bodyA ${aspName.toLowerCase()} natal $bodyB • $dateStr'
+                        : '$bodyA ${aspName.toLowerCase()} $bodyB • $dateStr',
+                    bodyA: bodyA,
+                    bodyB: bodyB,
+                    aspectName: aspName,
+                    headline: tlFrame?.activityLabel,
+                    orbDeg: orb,
+                    isApplying: applying,
+                    dateDisplay: dateStr,
+                    chartLabel: chartTag,
+                    accentColor: col,
+                  );
+                },
+              ),
+            ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmbeddedTimelineDock(WindingController w) {
+    final tl = _timeline;
+    if (tl == null) return const SizedBox.shrink();
+    return AnimatedBuilder(
+      animation: tl,
+      builder: (context, _) {
+        final spanYears = tl.spec.spanDays / 365.25;
+        final isFullSpan = spanYears > 5000.0;
+        final isRolling = !isFullSpan && spanYears <= 32.0;
+        final isCycleMap = !isFullSpan && spanYears > 32.0 && spanYears <= 210.0;
+
+        return Material(
+          color: AppTheme.surface,
+          child: SafeArea(
+            top: false,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                border: Border(top: BorderSide(color: AppTheme.border)),
+              ),
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: 24,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.timeline_rounded,
+                          size: 14,
+                          color: AppTheme.secondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            key: const Key('chart_timeline_header'),
+                            _biwheelScrubMode
+                                ? 'BIWHEEL TRANSIT TIMELINE • ${tl.spec.title}'
+                                : 'EPHEMERIS TIMELINE • ${tl.spec.title}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppTheme.secondary,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.9,
+                            ),
+                          ),
+                        ),
+                        InkWell(
+                          key: const Key('timeline_derive_chart_btn'),
+                          onTap: () => _deriveChartFromMoment(
+                            w,
+                            jdUt: tl.currentJd,
+                            label: 'Timeline ${formatJdUtc(tl.currentJd)}',
+                            sourceFormat: 'parabola_derived_timeline',
+                          ),
+                          borderRadius: BorderRadius.circular(6),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppTheme.primary.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: AppTheme.primary.withValues(alpha: 0.4),
+                              ),
+                            ),
+                            child: Text(
+                              _currentCaseId != null ? '+ Save Moment' : '+ Tab',
+                              softWrap: false,
+                              style: TextStyle(
+                                color: AppTheme.primary,
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        if (_canToggleTransits && _showTransitsOverlay)
+                          IconButton(
+                            key: const Key('chart_timeline_hide_transits_btn'),
+                            tooltip: 'Hide Transits',
+                            visualDensity: VisualDensity.compact,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                                minWidth: 26, minHeight: 24),
+                            icon: Icon(
+                              Icons.visibility_off_rounded,
+                              color: AppTheme.textMuted,
+                              size: 16,
+                            ),
+                            onPressed: () => _setShowTransitsOverlay(false),
+                          ),
+                        IconButton(
+                          key: const Key('chart_timeline_toggle_btn'),
+                          tooltip: _timelineCollapsed
+                              ? 'Expand Timeline Scrubber'
+                              : 'Collapse Timeline Scrubber',
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints:
+                              const BoxConstraints(minWidth: 28, minHeight: 24),
+                          icon: Icon(
+                            _timelineCollapsed
+                                ? Icons.keyboard_arrow_up_rounded
+                                : Icons.keyboard_arrow_down_rounded,
+                            color: AppTheme.textMuted,
+                            size: 18,
+                          ),
+                          onPressed: () => setState(
+                            () => _timelineCollapsed = !_timelineCollapsed,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (!_timelineCollapsed) ...[
+                    const SizedBox(height: 3),
+                    SizedBox(
+                      height: 24,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            _TimelineDockChip(
+                              key: const Key('chart_timeline_span_rolling'),
+                              label: '±${_rollingHalfYears.round()}Y Horizon',
+                              active: isRolling,
+                              onTap: () {
+                                if (!isRolling) {
+                                  tl.loadRollingWindow(
+                                    centerJd: nowUtcJd(),
+                                    halfYears: _rollingHalfYears,
+                                    referenceJdUt: w.natalJd,
+                                    refs: tl.spec.referenceCharts,
+                                  );
+                                } else {
+                                  _showRollingHorizonDialog(w);
+                                }
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                            _TimelineDockChip(
+                              key: const Key('chart_timeline_span_life'),
+                              label: '${_lifeSpanYears.round()}Y Cycle Map ▾',
+                              active: isCycleMap,
+                              onTap: () => _openCycleMapFlow(w),
+                            ),
+                            const SizedBox(width: 6),
+                            _TimelineDockChip(
+                              key: const Key('chart_timeline_span_full'),
+                              label: 'Full Ephemeris',
+                              active: isFullSpan,
+                              onTap: () => tl.loadFullEphemeris(
+                                anchorJd:
+                                    _biwheelScrubMode ? tl.currentJd : w.currentJd,
+                                refs: tl.spec.referenceCharts,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            _TimelineDockChip(
+                              key: const Key('chart_timeline_biwheel_toggle'),
+                              label: _biwheelScrubMode
+                                  ? 'Biwheel Transits'
+                                  : 'Direct Wheel',
+                              active: _biwheelScrubMode,
+                              onTap: () {
+                                setState(() {
+                                  _biwheelScrubMode = !_biwheelScrubMode;
+                                });
+                                if (!_biwheelScrubMode) {
+                                  final f = tl.currentFrame;
+                                  if (f != null) {
+                                    _lastAppliedTimelineJd = tl.currentJd;
+                                    w.applyTimelineFrame(f);
+                                  }
+                                } else {
+                                  if ((w.currentJd - w.natalJd).abs() > 1e-6) {
+                                    w.jumpToJd(w.natalJd);
+                                  }
+                                  if (tl.spec.referenceCharts.isEmpty) {
+                                    tl.loadSpec(
+                                      tl.spec.copyWith(
+                                        referenceJdUt: w.natalJd,
+                                        referenceCharts: [
+                                          TimelineReferenceChartModel(
+                                            id: 'base',
+                                            label: resolveChartTitle(
+                                              _caseData,
+                                              fallback: 'Base Chart',
+                                            ),
+                                            jdUt: w.natalJd,
+                                            hasLocation:
+                                                w.hasLocation && w.hasHouses,
+                                            lat: w.lat,
+                                            lon: w.lon,
+                                            hsys: w.hsys,
+                                          ),
+                                        ],
+                                        activityMode: 'transits',
+                                      ),
+                                      initialJd: tl.currentJd,
+                                    );
+                                  }
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    ChartTimelineScrubberBar(
+                      key: const Key('chart_embedded_timeline_scrubber'),
+                      controller: tl,
+                      compact: true,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showRollingHorizonDialog(WindingController w) async {
+    final tl = _timeline;
+    if (tl == null) return;
+    double draft = _rollingHalfYears;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) => AlertDialog(
+          backgroundColor: AppTheme.surface,
+          title: const Text('Transit Horizon Window'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Center the symmetric orbital track around today with your chosen half-width.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [1.0, 5.0, 15.0].map((halfYr) {
+                  return ChoiceChip(
+                    label: Text('±${halfYr.round()}Y'),
+                    selected: (draft - halfYr).abs() < 0.1,
+                    onSelected: (_) => setDialog(() => draft = halfYr),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                setState(() => _rollingHalfYears = draft);
+                tl.loadRollingWindow(
+                  centerJd: nowUtcJd(),
+                  halfYears: draft,
+                  referenceJdUt: w.natalJd,
+                  refs: tl.spec.referenceCharts,
+                );
+                Navigator.pop(ctx);
+              },
+              child: const Text('Apply'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openCycleMapFlow(WindingController w) async {
+    final tl = _timeline;
+    if (tl == null) return;
+    final spanYears = tl.spec.spanDays / 365.25;
+    final alreadyOnCycleMap = spanYears > 32.0 && spanYears <= 210.0;
+    if (!AppThemeController.instance.cycleMapConfirmed) {
+      await _showCycleMapDialog(w, requireConfirmFraming: true);
+      return;
+    }
+    if (!alreadyOnCycleMap) {
+      tl.loadLifeSpan(
+        birthJd: w.natalJd,
+        years: _lifeSpanYears,
+        refs: tl.spec.referenceCharts,
+      );
+    } else {
+      await _showCycleMapDialog(w, requireConfirmFraming: false);
+    }
+  }
+
+  Future<void> _showCycleMapDialog(
+    WindingController w, {
+    required bool requireConfirmFraming,
+  }) async {
+    final tl = _timeline;
+    if (tl == null) return;
+    double draft = _lifeSpanYears;
+    final customCtrl = TextEditingController(text: '${draft.round()}');
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) => AlertDialog(
+          key: Key(
+            requireConfirmFraming
+                ? 'cycle_map_framing_dialog'
+                : 'cycle_map_adjust_dialog',
+          ),
+          backgroundColor: AppTheme.surface,
+          title: Text(
+            requireConfirmFraming
+                ? 'Orbital Cycle Map'
+                : 'Adjust Orbital Cycle Map',
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.',
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [30, 60, 84, 100, 120, 150].map((yr) {
+                    final selected = draft.round() == yr;
+                    return ChoiceChip(
+                      label: Text('${yr}Y'),
+                      selected: selected,
+                      onSelected: (_) => setDialog(() {
+                        draft = yr.toDouble();
+                        customCtrl.text = '$yr';
+                      }),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: customCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Custom Years (1 - 200)',
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (v) {
+                    final parsed = double.tryParse(v.trim());
+                    if (parsed != null) {
+                      draft = parsed.clamp(1.0, 200.0);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              key: const Key('cycle_map_confirm_btn'),
+              onPressed: () {
+                final parsed = double.tryParse(customCtrl.text.trim()) ?? draft;
+                final years = parsed.clamp(1.0, 200.0);
+                AppThemeController.instance.markCycleMapConfirmed();
+                setState(() => _lifeSpanYears = years);
+                tl.loadLifeSpan(
+                  birthJd: w.natalJd,
+                  years: years,
+                  refs: tl.spec.referenceCharts,
+                );
+                Navigator.pop(ctx);
+              },
+              child: Text(
+                requireConfirmFraming ? 'Open Cycle Map' : 'Apply',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    customCtrl.dispose();
+  }
+
+  List<Widget> _buildPlanetGlyphs(
+    List<Map<String, dynamic>> planets,
+    double size, {
+    required int cuspsCount,
+    bool hasOuter = false,
+    int extraRingCount = 0,
+    required double wheelAnchorLon,
+    required double spreadFactor,
+    bool showNakshatras = false,
+    String? masterOfNativityPlanetName,
+    bool showMasterCrown = false,
+  }) {
+    final radius = size / 2;
+    final s = (radius / 160.0).clamp(0.82, 1.75);
+    final boxW = 44.0 * s;
+    final boxH = 36.0 * s;
+    final defs = _effectiveBaseSettings;
+    final rawLons = planets.map((p) => (p['lon'] as num).toDouble()).toList();
+    final spreadLons = computeBlendedSpreadLongitudes(
+      rawLons,
+      spreadFactor,
+      minGapDeg: defs.planetGlyphSpreadDeg,
+    );
+    final baseScreenDeg = resolveWheelBaseScreenDeg(
+      defs.wheelOrientation,
+      defs.wheelRotationOffsetDeg,
+    );
+    final clockwise = defs.wheelDirection == 'clockwise';
+    final geom = ChartWheelGeometry.compute(
+      radius,
+      cuspsCount: cuspsCount,
+      hasOuter: hasOuter,
+      extraRingCount: extraRingCount,
+      zodiacRingStyle: defs.zodiacRingStyle,
+      showNakshatras: showNakshatras,
+    );
+    final glyphR = geom.glyphR;
+    final l10n = l10nOf(context);
+    final masterNorm = masterOfNativityPlanetName?.trim().toLowerCase();
+
+    return planets.asMap().entries.map((entry) {
+      final i = entry.key;
+      final p = entry.value;
+      final rad = wheelLonToRad(
+        spreadLons[i],
+        anchorLon: wheelAnchorLon,
+        baseScreenDeg: baseScreenDeg,
+        clockwise: clockwise,
+      );
+      final cx = radius + glyphR * math.cos(rad);
+      final cy = radius + glyphR * math.sin(rad);
+      final isDragging = _draggingPlanetIndex == i;
+      final isSelected = _selectedPlanetIndex == i;
+      final isRx = defs.showRetrogradeBadge && p['isRetrograde'] == true;
+      final isOob = defs.showOobBadge && p['isOutOfBounds'] == true;
+      final isMaster = showMasterCrown &&
+          masterNorm != null &&
+          masterNorm.isNotEmpty &&
+          ((p['name'] as String?) ?? '').trim().toLowerCase() == masterNorm;
+      final spokenLabel = formatSpokenPlanet(
+        p,
+        ascAnchorLon: _ascLon,
+        includeClock: AppThemeController.instance.accessibility.clockFaceWheelNavigation,
+      );
+
+      return Positioned(
+        left: cx - boxW * 0.5,
+        top: cy - boxH * 0.5,
+        width: boxW,
+        height: boxH,
+        child: Semantics(
+          button: true,
+          selected: isSelected,
+          label: isMaster
+              ? '$spokenLabel — ${l10n.inspectorMasterCrownBadge}'
+              : spokenLabel,
+          hint: 'Double tap to inspect planet or drag around wheel to wind time.',
+          excludeSemantics: true,
+          child: Center(
+            child: RawGestureDetector(
+              key: Key('chart_planet_glyph_$i'),
+              behavior: HitTestBehavior.opaque,
+              gestures: <Type, GestureRecognizerFactory>{
+                TapGestureRecognizer:
+                    GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+                  () => TapGestureRecognizer(),
+                  (instance) {
+                    instance.onTap = () => setState(() {
+                          _selectedPlanetIndex =
+                              (_selectedPlanetIndex == i) ? null : i;
+                        });
+                  },
+                ),
+                _PlanetPanRecognizer:
+                    GestureRecognizerFactoryWithHandlers<_PlanetPanRecognizer>(
+                  () => _PlanetPanRecognizer(),
+                  (instance) {
+                    instance.onStart = (d) => _onPlanetDragStart(i, d);
+                    instance.onUpdate = _onPlanetDragUpdate;
+                    instance.onEnd = _onPlanetDragEnd;
+                    instance.onCancel = _onPlanetDragCancel;
+                  },
+                ),
+              },
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4 * s,
+                      vertical: 2 * s,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDragging
+                          ? AppTheme.primary.withValues(alpha: 0.34)
+                          : isSelected
+                              ? AppTheme.secondary.withValues(alpha: 0.20)
+                              : AppTheme.background.withValues(alpha: 0.70),
+                      borderRadius: BorderRadius.circular(14 * s),
+                      border: isDragging || isSelected
+                          ? Border.all(
+                              color: isDragging
+                                  ? AppTheme.primary
+                                  : AppTheme.secondary,
+                              width: 1.3)
+                          : null,
+                      boxShadow: (isDragging || isSelected)
+                          ? [
+                              BoxShadow(
+                                color: (isDragging
+                                        ? AppTheme.primary
+                                        : AppTheme.secondary)
+                                    .withValues(alpha: 0.28),
+                                blurRadius: 6,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            p['glyph'] as String,
+                            style: TextStyle(
+                              color: (isDragging || isSelected)
+                                  ? AppTheme.secondary
+                                  : AppTheme.text,
+                              fontSize: (isDragging ? 20.0 : 17.0) *
+                                  math.min(s, 1.45),
+                              fontFamily: 'AstroSymbols',
+                              fontWeight: FontWeight.bold,
+                              shadows: isDragging
+                                  ? [
+                                      Shadow(
+                                          color: AppTheme.secondary
+                                              .withValues(alpha: 0.8),
+                                          blurRadius: 8)
+                                    ]
+                                  : null,
+                            ),
+                          ),
+                          if (isRx)
+                            Transform.translate(
+                              offset: const Offset(0, -3),
+                              child: Text(
+                                '℞',
+                                style: TextStyle(
+                                  color: AppTheme.error,
+                                  fontSize: 8.5 * math.min(s, 1.35),
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          if (isOob)
+                            Transform.translate(
+                              offset: const Offset(0, -3),
+                              child: Text(
+                                '⁺',
+                                style: TextStyle(
+                                  color: AppTheme.warning,
+                                  fontSize: 8.5 * math.min(s, 1.35),
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (isMaster)
+                  Positioned(
+                    top: -4.5 * s,
+                    left: 0,
+                    right: 0,
+                    child: IgnorePointer(
+                      child: Tooltip(
+                        message: l10n.inspectorMasterCrownTooltip(
+                          (_masterOfNativityReport?['headlineBadge']
+                                  as String?) ??
+                              p['name'] as String? ??
+                              '',
+                        ),
+                        child: Center(
+                          child: SubtleCrownMark(
+                            key: const Key('master_of_nativity_crown_badge'),
+                            width: (8.5 * math.min(s, 1.32)).clamp(7.5, 11.2),
+                            color: AppTheme.gold.withValues(alpha: 0.68),
+                            strokeWidth: (0.85 * math.min(s, 1.25)).clamp(0.75, 1.05),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            ),
+          ),
+        ),
+      );
+    }).toList();
+  }
+
+  Future<void> _openChartAlertsAndContactDialog() async {
+    final caseId = _currentCaseId;
+    final chartId = _currentChartId;
+    if (caseId == null || chartId == null || !ParabolaBridge.isAvailable) {
+      return;
+    }
+    var desig =
+        ((_caseData?['subjectDesignation'] as String?) ?? 'personal')
+            .toLowerCase();
+    var alertsOptIn = _caseData?['alertsOptIn'] == true || desig == 'self';
+    final contactMap =
+        (_caseData?['contactInfo'] as Map?)?.cast<String, dynamic>();
+    final contactInfo =
+        contactMap != null ? ChartContactInfo.fromJson(contactMap) : null;
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlg) => AlertDialog(
+          key: const Key('chart_view_alerts_contact_dialog'),
+          backgroundColor: AppTheme.surface,
+          title: Text(
+            'Chart Role, Alerts & Contact',
+            style: TextStyle(color: AppTheme.text, fontSize: 16),
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final d in const [
+                      ('self', 'Self (Investigator)'),
+                      ('personal', 'Personal'),
+                      ('client', 'Client'),
+                      ('event', 'Event'),
+                    ])
+                      ChoiceChip(
+                        label: Text(d.$2),
+                        selected: desig == d.$1,
+                        onSelected: (_) => setDlg(() {
+                          desig = d.$1;
+                          alertsOptIn = d.$1 == 'self';
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    desig == 'client'
+                        ? 'Opt-in to Client Check-In Alerts'
+                        : 'Enable Alerts for this Chart',
+                    style: TextStyle(color: AppTheme.text, fontSize: 13),
+                  ),
+                  value: alertsOptIn,
+                  onChanged: (v) => setDlg(() => alertsOptIn = v),
+                ),
+                if (contactInfo != null && !contactInfo.isEmpty) ...[
+                  const Divider(),
+                  Text(
+                    'Contact Info',
+                    style: TextStyle(
+                      color: AppTheme.secondary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if ((contactInfo.phone ?? '').isNotEmpty)
+                    Text('Phone: ${contactInfo.phone}',
+                        style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
+                  if ((contactInfo.email ?? '').isNotEmpty)
+                    Text('Email: ${contactInfo.email}',
+                        style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
+                  if (contactInfo.formattedAddress.isNotEmpty)
+                    Text('Address: ${contactInfo.formattedAddress}',
+                        style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
+                ],
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                final vcf = ParabolaBridge().exportChartVCard(
+                  caseId: caseId,
+                  chartId: chartId,
+                );
+                if (vcf.isNotEmpty) {
+                  final tmp =
+                      Directory.systemTemp.createTempSync('parabola_cv_vcf_');
+                  final f =
+                      File('${tmp.path}${Platform.pathSeparator}contact.vcf');
+                  await f.writeAsString(vcf);
+                  await ParabolaPlatformService.instance.saveBackupDocument(
+                    sourcePath: f.path,
+                    suggestedName: 'parabola_contact.vcf',
+                  );
+                }
+              },
+              child: const Text('Export .vcf'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (saved == true) {
+      ParabolaBridge().updateChartMetadata(
+        caseId: caseId,
+        chartId: chartId,
+        subjectDesignation: desig,
+        alertsOptIn: alertsOptIn,
+      );
+      ParabolaBridge().setChartAlertSubscription(
+        caseId: caseId,
+        chartId: chartId,
+        enabled: alertsOptIn,
+      );
+      NotificationBusService.instance.evaluateNow(dispatchOsAlerts: false);
+      if (mounted) {
+        setState(() {
+          _caseData = <String, dynamic>{
+            ...(_caseData ?? const {}),
+            'subjectDesignation': desig,
+            'alertsOptIn': alertsOptIn,
+          };
+        });
+      }
+    }
+  }
+}
+

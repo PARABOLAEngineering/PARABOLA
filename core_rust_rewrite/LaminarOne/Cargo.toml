@@ -1,0 +1,16 @@
+[package]
+name = "laminar_one"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+rayon = "1.10.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "laminar_cz_pack"
+path = "src/bin/laminar_cz_pack.rs"

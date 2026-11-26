@@ -1,0 +1,50 @@
+app-id: org.deptoftheunseen.PARABOLA
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: parabola
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-documents:create
+modules:
+  - name: parabola
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+    build-commands:
+      - |
+        install -d /app/lib/parabola /app/bin \
+          /app/share/applications /app/share/metainfo /app/share/icons/hicolor/512x512/apps
+        cp -a bundle/. /app/lib/parabola/
+        install -Dm755 parabola-launcher.sh /app/bin/parabola
+        if [ -f /app/lib/parabola/parabola-cli ]; then
+          ln -sf ../lib/parabola/parabola-cli /app/bin/parabola-cli
+        fi
+        if [ -f /app/lib/parabola/apheliond ]; then
+          ln -sf ../lib/parabola/apheliond /app/bin/apheliond
+        fi
+        install -Dm644 org.deptoftheunseen.PARABOLA.desktop \
+          /app/share/applications/org.deptoftheunseen.PARABOLA.desktop
+        install -Dm644 org.deptoftheunseen.PARABOLA.metainfo.xml \
+          /app/share/metainfo/org.deptoftheunseen.PARABOLA.metainfo.xml
+        install -Dm644 org.deptoftheunseen.PARABOLA.png \
+          /app/share/icons/hicolor/512x512/apps/org.deptoftheunseen.PARABOLA.png
+    sources:
+      - type: dir
+        path: ../../dist/linux-bundle
+        dest: bundle
+      - type: file
+        path: ../linux/parabola-launcher.sh
+      - type: file
+        path: ../linux/org.deptoftheunseen.PARABOLA.desktop
+      - type: file
+        path: ../linux/org.deptoftheunseen.PARABOLA.metainfo.xml
+      - type: file
+        path: ../linux/org.deptoftheunseen.PARABOLA.png

@@ -1,0 +1,8 @@
+PARABOLA v1.0.0 — Public GitHub & F-Droid release:
+- org.deptoftheunseen.PARABOLA (--fdroid, zero GMS/ads)
+- Embedded JPL DE441 ephemeris & GeoNames built from source
+- Case Vault, Timeline Scrubber, Chart Winding & 7-Lot ZR
+- Multi-tab browser mode & default-off natal transits toggle
+- Liquid Glass, Frosted Glass & Neon Terminal WCAG AA themes
+- Offline device location detection & default case/profile routing
+- NASA KB, 11 PD EPUBs, frosted UI & BLAKE3 backups

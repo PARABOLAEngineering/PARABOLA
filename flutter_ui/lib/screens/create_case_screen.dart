@@ -1,0 +1,1834 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+
+import '../ffi_bridge.dart';
+import '../l10n/parabola_l10n.dart';
+import '../services/notification_bus_service.dart';
+import '../services/platform_service.dart';
+import '../services/user_location_service.dart';
+import '../theme.dart';
+import '../widgets/advanced_sidereal_options_dropdown.dart';
+import '../widgets/contact_info_form.dart';
+import '../widgets/ios_chrome.dart';
+
+/// Formats an existing [CaseChartRecord] map into `/create_case` route arguments
+/// so charts can be edited non-destructively from Case Workspace, Dashboard, or Chart View.
+Map<String, dynamic> buildEditChartRouteArgs({
+  required String caseId,
+  String? caseTitle,
+  required Map<String, dynamic> chartRecord,
+}) {
+  final precision = (chartRecord['datePrecision'] as String?) ?? 'exact_date';
+  final timeType = ((chartRecord['timeType'] as String?) ?? 'EXACT').toUpperCase();
+  final y = (chartRecord['year'] as num?)?.toInt();
+  final m = (chartRecord['month'] as num?)?.toInt();
+  final d = (chartRecord['day'] as num?)?.toInt();
+  final rawTime = (chartRecord['timeStr'] as String?)?.trim() ?? '';
+  String editDateStr = (chartRecord['editDateStr'] as String?) ?? '';
+  if (editDateStr.isEmpty && y != null) {
+    if (precision == 'year_only' || m == null) {
+      editDateStr = '$y';
+    } else if (precision == 'year_month' || d == null) {
+      editDateStr = '$y-${m.toString().padLeft(2, '0')}';
+    } else {
+      final datePart =
+          '$y-${m.toString().padLeft(2, '0')}-${d.toString().padLeft(2, '0')}';
+      if (timeType == 'EXACT' && rawTime.isNotEmpty) {
+        final hhmm = rawTime.length >= 5 ? rawTime.substring(0, 5) : rawTime;
+        editDateStr = '$datePart $hhmm';
+      } else {
+        editDateStr = datePart;
+      }
+    }
+  }
+  final role = ((chartRecord['role'] as String?) ?? 'natal').toLowerCase();
+  return <String, dynamic>{
+    'caseId': caseId,
+    if (caseTitle != null) 'caseTitle': caseTitle,
+    if (chartRecord['id'] != null) 'chartId': chartRecord['id'],
+    if (chartRecord['label'] != null) 'label': chartRecord['label'],
+    'role': role,
+    'type': role == 'event' ? 'event' : 'natal',
+    if (chartRecord['subjectDesignation'] != null)
+      'subjectDesignation': chartRecord['subjectDesignation'],
+    if (chartRecord['alertsOptIn'] != null)
+      'alertsOptIn': chartRecord['alertsOptIn'],
+    if (chartRecord['contactInfo'] is Map)
+      'contactInfo': chartRecord['contactInfo'],
+    if (chartRecord['pronouns'] != null) 'pronouns': chartRecord['pronouns'],
+    'datePrecision': precision,
+    'timeType': timeType,
+    if (editDateStr.isNotEmpty) 'editDateStr': editDateStr,
+    if ((chartRecord['locationName'] as String?)?.isNotEmpty == true)
+      'location': chartRecord['locationName'],
+    if (chartRecord['location'] != null &&
+        (chartRecord['locationName'] as String?)?.isNotEmpty != true)
+      'location': chartRecord['location'],
+    if (chartRecord['lat'] is num) 'lat': (chartRecord['lat'] as num).toDouble(),
+    if (chartRecord['lon'] is num) 'lon': (chartRecord['lon'] as num).toDouble(),
+    if (chartRecord['timezone'] != null) 'timezone': chartRecord['timezone'],
+    if (chartRecord['hsys'] != null) 'hsys': chartRecord['hsys'],
+    if (chartRecord['siderealAyanamsa'] != null)
+      'siderealAyanamsa': chartRecord['siderealAyanamsa'],
+    if (chartRecord['siderealConfig'] is Map)
+      'siderealConfig': chartRecord['siderealConfig'],
+    if (chartRecord['receivedSettings'] is Map)
+      'receivedSettings': chartRecord['receivedSettings'],
+    if (chartRecord['preferUserDefaults'] != null)
+      'preferUserDefaults': chartRecord['preferUserDefaults'],
+    if (chartRecord['settingsSourceLabel'] != null)
+      'settingsSourceLabel': chartRecord['settingsSourceLabel'],
+    if (chartRecord['sourceFormat'] != null)
+      'sourceFormat': chartRecord['sourceFormat'],
+  };
+}
+
+class CreateCaseScreen extends StatefulWidget {
+  const CreateCaseScreen({Key? key}) : super(key: key);
+
+  @override
+  State<CreateCaseScreen> createState() => _CreateCaseScreenState();
+}
+
+class _CreateCaseScreenState extends State<CreateCaseScreen> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _pronounsController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
+  final TextEditingController _locationController = TextEditingController();
+
+  final FocusNode _nameFocus = FocusNode();
+  final FocusNode _pronounsFocus = FocusNode();
+  final FocusNode _dateFocus = FocusNode();
+  final FocusNode _locationFocus = FocusNode();
+
+  bool _saving = false;
+  String? _editFolderName;
+  String? _targetCaseId;
+  String? _targetCaseTitle;
+  String? _editChartId;
+  bool _editAdHoc = false;
+  Map<String, dynamic>? _preservedReceivedSettings;
+  bool? _preservedPreferUserDefaults;
+  String? _preservedSettingsSourceLabel;
+  String? _preservedSourceFormat;
+  String _caseType = 'natal'; // natal | event | relationship | investigation
+  String _chartRole = 'natal'; // natal | partner | event | transit | horary | year_profile
+  String _subjectDesignation = 'personal'; // self | personal | client | event
+  bool _alertsOptIn = false;
+  bool _contactExpanded = false;
+  ContactsCapabilities _contactsCaps = const ContactsCapabilities();
+
+  final ContactInfoFormController _contactCtrl = ContactInfoFormController();
+
+  String _datePrecision = 'exact_date'; // exact_date | year_month | year_only
+  String _timeType = 'EXACT'; // EXACT, SUNRISE, NOON, UNKNOWN
+  String _hsys = 'W';
+  bool _createEmptyCase = false;
+  bool _sidereal = false;
+  int _ayanamsaId = 1;
+  Map<String, dynamic>? _siderealConfig;
+  Map<String, dynamic>? _siderealCatalog;
+  bool _argsLoaded = false;
+  bool _hasUnsavedEdits = false;
+  bool _applyingInitialArgs = false;
+  bool _userEditedLocation = false;
+  bool _hasCaseRecentLocation = false;
+
+  // Live city autocomplete state
+  Timer? _cityDebounce;
+  List<Map<String, dynamic>> _citySuggestions = const [];
+  Map<String, dynamic>? _selectedCity;
+  bool _suppressCitySearch = false;
+
+  bool get _isEditing =>
+      _editFolderName != null || _editChartId != null || _editAdHoc;
+  bool get _isEditingChart => _editChartId != null || _editAdHoc;
+  bool get _isInCaseChartFlow => _targetCaseId != null;
+  bool get _isAddingToCase => _targetCaseId != null && _editChartId == null;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final ctrl in [
+      _nameController,
+      _pronounsController,
+      _dateController,
+      _locationController,
+    ]) {
+      ctrl.addListener(_markUnsavedEdit);
+    }
+    UserLocationService.instance.addListener(_onUserLocationUpdated);
+    UserLocationService.instance.ensureDetected();
+    ParabolaPlatformService.instance.getContactsCapabilities().then((caps) {
+      if (mounted) setState(() => _contactsCaps = caps);
+    });
+  }
+
+  void _onUserLocationUpdated() {
+    if (!mounted ||
+        _isEditing ||
+        _hasCaseRecentLocation ||
+        _userEditedLocation ||
+        _locationController.text.trim().isNotEmpty) {
+      return;
+    }
+    final locSvc = UserLocationService.instance;
+    if (!locSvc.hasDetectedLocation) return;
+    _applyCityPrefillWithoutDirty(locSvc.currentLocation.toCityMap());
+    if (mounted) setState(() {});
+  }
+
+  void _applyCityPrefillWithoutDirty(Map<String, dynamic> cityMap) {
+    final prevApplying = _applyingInitialArgs;
+    _applyingInitialArgs = true;
+    _suppressCitySearch = true;
+    _selectedCity = Map<String, dynamic>.from(cityMap);
+    _locationController.text = (cityMap['name'] as String?) ?? '';
+    _applyingInitialArgs = prevApplying;
+  }
+
+  void _markUnsavedEdit() {
+    if (_applyingInitialArgs || _saving || _hasUnsavedEdits) return;
+    if (mounted) {
+      setState(() => _hasUnsavedEdits = true);
+    } else {
+      _hasUnsavedEdits = true;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_argsLoaded) return;
+    _argsLoaded = true;
+    _applyingInitialArgs = true;
+    final defs = AppThemeController.instance.defaultChartSettings;
+    _hsys = defs.houseSystem;
+    _timeType = defs.defaultTimePrecision;
+    _sidereal = defs.zodiacMode == 'sidereal';
+    _ayanamsaId = defs.siderealAyanamsa ?? 1;
+
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is Map) {
+      _editFolderName = args['folderName'] as String?;
+      _targetCaseId = args['caseId'] as String?;
+      _targetCaseTitle = args['caseTitle'] as String?;
+      _editChartId = args['chartId'] as String?;
+      _editAdHoc = args['editAdHoc'] == true;
+      if (args['receivedSettings'] is Map) {
+        _preservedReceivedSettings =
+            (args['receivedSettings'] as Map).cast<String, dynamic>();
+      }
+      if (args['preferUserDefaults'] is bool) {
+        _preservedPreferUserDefaults = args['preferUserDefaults'] as bool;
+      }
+      _preservedSettingsSourceLabel = args['settingsSourceLabel'] as String?;
+      _preservedSourceFormat = args['sourceFormat'] as String?;
+      _caseType = (args['type'] as String?) ?? 'natal';
+      _chartRole = (args['role'] as String?) ?? (_caseType == 'event' ? 'event' : 'natal');
+      final rawDesig = (args['subjectDesignation'] as String?)?.trim().toLowerCase();
+      if (rawDesig != null && rawDesig.isNotEmpty) {
+        _subjectDesignation = rawDesig;
+      } else {
+        _subjectDesignation =
+            (_caseType == 'event' || _chartRole == 'event' || _chartRole == 'transit')
+                ? 'event'
+                : 'personal';
+      }
+      _alertsOptIn = args['alertsOptIn'] == true || _subjectDesignation == 'self';
+      if (args['contactInfo'] is Map) {
+        final ci = ChartContactInfo.fromJson(
+          (args['contactInfo'] as Map).cast<String, dynamic>(),
+        );
+        _contactCtrl.populateFrom(ci);
+        if (!ci.isEmpty) _contactExpanded = true;
+      }
+      _datePrecision = (args['datePrecision'] as String?) ?? 'exact_date';
+      if (args['timeType'] is String) {
+        _timeType = (args['timeType'] as String).toUpperCase();
+      }
+      if (args['hsys'] is String && (args['hsys'] as String).trim().isNotEmpty) {
+        _hsys = (args['hsys'] as String).trim().toUpperCase();
+      }
+      _nameController.text = (args['label'] as String?) ?? '';
+      _pronounsController.text = (args['pronouns'] as String?) ?? '';
+      _dateController.text = (args['editDateStr'] as String?) ?? '';
+      _locationController.text = (args['location'] as String?) ?? '';
+      if (args['lat'] is num && args['lon'] is num) {
+        _suppressCitySearch = true;
+        _selectedCity = <String, dynamic>{
+          'name': _locationController.text.trim(),
+          'lat': (args['lat'] as num).toDouble(),
+          'lon': (args['lon'] as num).toDouble(),
+          'timezone': (args['timezone'] as String?) ?? 'UTC',
+        };
+      }
+      if (args['siderealAyanamsa'] is num) {
+        _sidereal = true;
+        _ayanamsaId = (args['siderealAyanamsa'] as num).toInt();
+      } else if (_editFolderName != null || _editChartId != null || _editAdHoc) {
+        _sidereal = false;
+      }
+      if (args['siderealConfig'] is Map) {
+        _sidereal = true;
+        _siderealConfig =
+            (args['siderealConfig'] as Map).cast<String, dynamic>();
+      }
+    }
+
+    if (!_isEditing && _locationController.text.trim().isEmpty) {
+      Map<String, dynamic>? caseLoc;
+      if (_isAddingToCase) {
+        if (args is Map && args['caseRecentLocation'] is Map) {
+          caseLoc = (args['caseRecentLocation'] as Map).cast<String, dynamic>();
+        } else if (ParabolaBridge.isAvailable &&
+            (!Platform.environment.containsKey('FLUTTER_TEST') ||
+                Platform.environment.containsKey('PARABOLA_VAULT_DIR'))) {
+          try {
+            final cDetail = ParabolaBridge().getCase(_targetCaseId!);
+            caseLoc = UserLocationService.mostRecentChartLocationInCase(
+              (cDetail?['charts'] as List?) ?? const [],
+            );
+          } catch (_) {}
+        }
+      }
+      if (caseLoc != null) {
+        _hasCaseRecentLocation = true;
+        _applyCityPrefillWithoutDirty(caseLoc);
+      } else if (UserLocationService.instance.hasDetectedLocation) {
+        _applyCityPrefillWithoutDirty(
+          UserLocationService.instance.currentLocation.toCityMap(),
+        );
+      }
+    }
+    _applyingInitialArgs = false;
+    if (ParabolaBridge.isAvailable) {
+      try {
+        _siderealCatalog = ParabolaBridge().getSiderealCatalog();
+      } catch (_) {}
+    }
+  }
+
+  @override
+  void dispose() {
+    UserLocationService.instance.removeListener(_onUserLocationUpdated);
+    _cityDebounce?.cancel();
+    _nameFocus.dispose();
+    _pronounsFocus.dispose();
+    _dateFocus.dispose();
+    _locationFocus.dispose();
+    _nameController.dispose();
+    _pronounsController.dispose();
+    _dateController.dispose();
+    _locationController.dispose();
+    _contactCtrl.dispose();
+    super.dispose();
+  }
+
+  void _onLocationChanged(String value) {
+    if (_suppressCitySearch) {
+      _suppressCitySearch = false;
+      return;
+    }
+    _userEditedLocation = true;
+    _selectedCity = null;
+    _cityDebounce?.cancel();
+    final trimmed = value.trim();
+    if (trimmed.length < 2) {
+      setState(() => _citySuggestions = const []);
+      return;
+    }
+    _cityDebounce = Timer(const Duration(milliseconds: 160), () {
+      if (!mounted || !ParabolaBridge.isAvailable) return;
+      final hits = ParabolaBridge().searchCities(trimmed, limit: 10);
+      if (mounted) {
+        setState(() => _citySuggestions = hits);
+      }
+    });
+  }
+
+  void _selectCity(Map<String, dynamic> city) {
+    final name = city['name'] as String? ?? '';
+    final admin1 = city['admin1'] as String? ?? '';
+    final country = city['country'] as String? ?? '';
+    final display = [
+      name,
+      if (admin1.isNotEmpty) admin1,
+      if (country.isNotEmpty) country,
+    ].join(', ');
+    _suppressCitySearch = true;
+    _locationController.text = display;
+    _locationController.selection =
+        TextSelection.collapsed(offset: display.length);
+    setState(() {
+      _selectedCity = city;
+      _citySuggestions = const [];
+    });
+  }
+
+  Future<void> _pickDate() async {
+    final initial = _parseLocalDateTime(_dateController.text) ?? DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime(initial.year, initial.month, initial.day),
+      firstDate: DateTime(1800),
+      lastDate: DateTime(2200),
+    );
+    if (picked == null || !mounted) return;
+    final prev = _parseLocalDateTime(_dateController.text);
+    final hh = prev?.hour ?? 12;
+    final mm = prev?.minute ?? 0;
+    final ss = prev?.second ?? 0;
+    if (_timeType == 'EXACT') {
+      final base = '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} '
+          '${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}';
+      _dateController.text = ss != 0 ? '$base:${ss.toString().padLeft(2, '0')}' : base;
+    } else {
+      _dateController.text =
+          '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+    }
+    setState(() {});
+  }
+
+  Future<void> _pickTime() async {
+    final prev = _parseLocalDateTime(_dateController.text) ?? DateTime.now();
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: prev.hour, minute: prev.minute),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _timeType = 'EXACT');
+    final y = prev.year.toString().padLeft(4, '0');
+    final m = prev.month.toString().padLeft(2, '0');
+    final d = prev.day.toString().padLeft(2, '0');
+    final hh = picked.hour.toString().padLeft(2, '0');
+    final mm = picked.minute.toString().padLeft(2, '0');
+    _dateController.text = '$y-$m-$d $hh:$mm';
+  }
+
+  String get _caseCategory {
+    switch (_caseType) {
+      case 'natal':
+        return 'person';
+      case 'event':
+        return 'event';
+      case 'relationship':
+        return 'relationship';
+      case 'investigation':
+        return 'investigation';
+      default:
+        return 'person';
+    }
+  }
+
+  String get _effectiveRole {
+    if (_isInCaseChartFlow) return _chartRole;
+    if (_editAdHoc) return _chartRole;
+    if (_datePrecision == 'year_only') return 'year_profile';
+    return _caseType == 'event' ? 'event' : 'natal';
+  }
+
+  Future<void> _handleBackWithUnsavedCheck() async {
+    final discard = await confirmDestructiveAction(
+      context,
+      title: 'Discard unsaved changes?',
+      message: 'You have unsaved chart details that have not been saved yet.',
+      confirmLabel: 'Discard Changes',
+      isPermanent: true,
+    );
+    if (!discard || !mounted) return;
+    setState(() => _hasUnsavedEdits = false);
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
+    final screenTitle = _isEditingChart
+        ? l10n.chartEditScreenTitle
+        : (_isAddingToCase
+            ? l10n.chartAddToCaseTitle(_targetCaseTitle ?? 'CASE')
+            : (_isEditing ? l10n.caseEditTitle : l10n.caseNewTitle));
+
+    return PopScope(
+      canPop: !_hasUnsavedEdits || _saving,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_saving && _hasUnsavedEdits) {
+          _handleBackWithUnsavedCheck();
+        }
+      },
+      child: Scaffold(
+      appBar: AppBar(
+        title: Text(screenTitle),
+        actions: const [LanguageQuickToggleButton()],
+      ),
+      body: KeyboardAvoidingWrapper(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _isEditingChart
+                    ? l10n.chartEditDataHeading
+                    : (_isAddingToCase
+                        ? 'ADD CHART TO CASE'
+                        : (_caseType == 'event'
+                            ? l10n.chartEnterEventDataHeading
+                            : l10n.chartEnterBirthDataHeading)),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 2,
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              if (!_isInCaseChartFlow && !_editAdHoc) ...[
+                // Case type selector (Natal / Event / Relationship / Investigation)
+                _sectionLabel('CASE TYPE'),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    _typeChip('natal', 'NATAL CHART', Icons.person_outline),
+                    const SizedBox(width: 12),
+                    _typeChip('event', 'EVENT CHART', Icons.event_note_outlined),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    _typeChip('relationship', 'RELATIONSHIP',
+                        Icons.people_outline_rounded),
+                    const SizedBox(width: 12),
+                    _typeChip('investigation', 'INVESTIGATION',
+                        Icons.folder_special_outlined),
+                  ],
+                ),
+                const SizedBox(height: 20),
+              ] else ...[
+                _sectionLabel('CHART ROLE IN CASE'),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final role in const [
+                      ('natal', 'Natal'),
+                      ('partner', 'Partner'),
+                      ('event', 'Event'),
+                      ('transit', 'Transit'),
+                      ('year_profile', 'Year Profile'),
+                    ])
+                      ChoiceChip(
+                        label: Text(
+                          role.$2,
+                          style: TextStyle(
+                            color: _chartRole == role.$1
+                                ? Colors.white
+                                : AppTheme.textMuted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        selected: _chartRole == role.$1,
+                        selectedColor: AppTheme.primary,
+                        backgroundColor: AppTheme.surface,
+                        side: BorderSide(
+                          color: _chartRole == role.$1
+                              ? AppTheme.primary
+                              : AppTheme.border,
+                        ),
+                        onSelected: (_) => setState(() {
+                          _chartRole = role.$1;
+                          if (role.$1 == 'year_profile') {
+                            _datePrecision = 'year_only';
+                          }
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+              ],
+
+              _buildInputGroup(
+                _isInCaseChartFlow || _editAdHoc
+                    ? l10n.chartLabelField.replaceAll(' *', '')
+                    : (_caseType == 'event' ? 'EVENT TITLE' : 'NATIVE NAME'),
+                _isInCaseChartFlow || _editAdHoc
+                    ? 'e.g. Partner Natal or Solar Return'
+                    : (_caseType == 'event'
+                        ? 'e.g. Solar Eclipse'
+                        : 'e.g. Aileen'),
+                _nameController,
+                groupKey: const ValueKey('group_name'),
+                focusNode: _nameFocus,
+              ),
+              const SizedBox(height: 16),
+
+              if (_caseType == 'natal' && !_isAddingToCase) ...[
+                _buildInputGroup(
+                  'PRONOUNS (OPTIONAL)',
+                  'e.g. she/her, he/him, they/them',
+                  _pronounsController,
+                  groupKey: const ValueKey('group_pronouns'),
+                  focusNode: _pronounsFocus,
+                ),
+                const SizedBox(height: 16),
+              ],
+
+              if (!_createEmptyCase) ...[
+                _sectionLabel('SUBJECT DESIGNATION & ALERTS'),
+                const SizedBox(height: 8),
+                SubjectDesignationPicker(
+                  chipKeyPrefix: 'designation_chip_',
+                  spacing: 8,
+                  selectedDesignation: _subjectDesignation,
+                  onSelected: (desig) => setState(() {
+                    _subjectDesignation = desig;
+                    _alertsOptIn = desig == 'self';
+                    _hasUnsavedEdits = true;
+                  }),
+                ),
+                const SizedBox(height: 8),
+                Material(
+                  color: AppTheme.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(color: AppTheme.border),
+                  ),
+                  child: SwitchListTile(
+                    key: const Key('create_chart_alerts_switch'),
+                    dense: true,
+                    title: Text(
+                      _subjectDesignation == 'self'
+                          ? 'Auto-receive personal guidance alerts'
+                          : _subjectDesignation == 'client'
+                              ? 'Opt-in to client check-in alerts (e.g. Saturn Return)'
+                              : 'Opt-in to transit & return alerts for this chart',
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    value: _alertsOptIn,
+                    activeColor: AppTheme.secondary,
+                    onChanged: (v) => setState(() {
+                      _alertsOptIn = v;
+                      _hasUnsavedEdits = true;
+                    }),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (_subjectDesignation != 'event') ...[
+                  Material(
+                    color: AppTheme.surface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(color: AppTheme.border),
+                    ),
+                    child: ExpansionTile(
+                      key: const Key('create_contact_expansion'),
+                      initiallyExpanded: _contactExpanded,
+                      onExpansionChanged: (v) =>
+                          setState(() => _contactExpanded = v),
+                      title: Text(
+                        'CONTACT INFO & ADDRESS (OPTIONAL)',
+                        style: TextStyle(
+                          color: AppTheme.secondary,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Phone, email, mailing address & OS Contacts / .vcf import',
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 11,
+                        ),
+                      ),
+                      childrenPadding:
+                          const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                      children: [
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            if (_contactsCaps.canImport)
+                              OutlinedButton.icon(
+                                key: const Key('create_import_os_contact_btn'),
+                                onPressed: _importFromSystemContacts,
+                                icon: const Icon(Icons.contacts_outlined,
+                                    size: 16),
+                                label: const Text('Import from OS Contacts'),
+                              ),
+                            OutlinedButton.icon(
+                              key: const Key('create_import_vcf_btn'),
+                              onPressed: _importFromVCardFile,
+                              icon: const Icon(Icons.contact_page_outlined,
+                                  size: 16),
+                              label: const Text('Import .vcf Card'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        ContactInfoFormFields(
+                          controller: _contactCtrl,
+                          compactStyle: true,
+                          fullNameLabel: 'Full Contact Name',
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ],
+
+              if (!_isAddingToCase && !_isEditing) ...[
+                Material(
+                  color: AppTheme.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(color: AppTheme.border),
+                  ),
+                  child: SwitchListTile(
+                    dense: true,
+                    title: Text(
+                      'Create empty case folder first (add charts later)',
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    value: _createEmptyCase,
+                    activeColor: AppTheme.secondary,
+                    onChanged: (v) => setState(() {
+                      _createEmptyCase = v;
+                      _hasUnsavedEdits = true;
+                    }),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+
+              if (!_createEmptyCase) ...[
+                // Date precision selector
+                _sectionLabel('DATE PRECISION'),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _datePrecisionChip('exact_date', 'Full Date'),
+                    _datePrecisionChip('year_month', 'Year + Month'),
+                    _datePrecisionChip('year_only', 'Year Only'),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                if (_datePrecision == 'exact_date') ...[
+                  // Time precision selector
+                  _sectionLabel('TIME PRECISION'),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _precisionChip('EXACT', 'Exact Time'),
+                      _precisionChip('SUNRISE', 'Sunrise'),
+                      _precisionChip('NOON', 'Noon'),
+                      _precisionChip('UNKNOWN', 'Unknown'),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // Date & Time input with picker buttons
+                _sectionLabel(_datePrecision == 'year_only'
+                    ? 'YEAR (YYYY)'
+                    : (_datePrecision == 'year_month'
+                        ? 'YEAR & MONTH (YYYY-MM)'
+                        : 'LOCAL DATE & TIME')),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        key: const ValueKey('field_date'),
+                        focusNode: _dateFocus,
+                        controller: _dateController,
+                        style: TextStyle(color: AppTheme.text, fontSize: 16),
+                        decoration: _inputDecoration(
+                          _datePrecision == 'year_only'
+                              ? 'YYYY (e.g. 1995)'
+                              : (_datePrecision == 'year_month'
+                                  ? 'YYYY-MM (e.g. 1995-07)'
+                                  : (_timeType == 'EXACT'
+                                      ? 'YYYY-MM-DD HH:MM[:SS]'
+                                      : 'YYYY-MM-DD')),
+                        ),
+                      ),
+                    ),
+                    if (_datePrecision == 'exact_date') ...[
+                      const SizedBox(width: 8),
+                      _pickerButton(
+                        icon: Icons.calendar_today_rounded,
+                        tooltip: 'Pick Date',
+                        onTap: _pickDate,
+                      ),
+                      const SizedBox(width: 6),
+                      _pickerButton(
+                        icon: Icons.access_time_rounded,
+                        tooltip: 'Pick Time',
+                        onTap: _pickTime,
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // Location field (optional) + Live Autocomplete Dropdown
+                _sectionLabel('LOCATION (OPTIONAL — BLANK FOR HOUSELESS)'),
+                const SizedBox(height: 8),
+                ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: _locationController,
+                  builder: (context, value, _) {
+                    return TextField(
+                      key: const ValueKey('field_location'),
+                      focusNode: _locationFocus,
+                      controller: _locationController,
+                      onChanged: _onLocationChanged,
+                      style: TextStyle(color: AppTheme.text, fontSize: 16),
+                      decoration: _inputDecoration(
+                              'City, State, Country (or leave blank)')
+                          .copyWith(
+                        suffixIcon: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              key: const Key('create_case_detect_location_btn'),
+                              tooltip: 'Use Current Detected Location',
+                              icon: Icon(Icons.my_location_rounded,
+                                  color: AppTheme.secondary, size: 17),
+                              onPressed: () async {
+                                final loc = await UserLocationService.instance
+                                    .ensureDetected(
+                                  forceRefresh: true,
+                                  promptPermission: true,
+                                );
+                                if (!mounted || loc.isFallback) return;
+                                setState(() {
+                                  _userEditedLocation = false;
+                                  _hasCaseRecentLocation = false;
+                                  _suppressCitySearch = true;
+                                  _selectedCity = loc.toCityMap();
+                                  _locationController.text = loc.locationName;
+                                  _citySuggestions = const [];
+                                });
+                              },
+                            ),
+                            if (_selectedCity != null)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: Icon(Icons.check_circle,
+                                    color: AppTheme.success, size: 18),
+                              )
+                            else if (value.text.isNotEmpty)
+                              IconButton(
+                                icon: Icon(Icons.clear,
+                                    color: AppTheme.textMuted, size: 18),
+                                onPressed: () {
+                                  _userEditedLocation = true;
+                                  _locationController.clear();
+                                  setState(() {
+                                    _selectedCity = null;
+                                    _citySuggestions = const [];
+                                  });
+                                },
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                if (_citySuggestions.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 220),
+                    child: Material(
+                      color: AppTheme.surfaceHighlight,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: BorderSide(color: AppTheme.primary.withOpacity(0.5)),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (int index = 0;
+                                index < _citySuggestions.length;
+                                index++) ...[
+                              if (index > 0)
+                                Divider(height: 1, color: AppTheme.border),
+                              Builder(
+                                builder: (context) {
+                                  final c = _citySuggestions[index];
+                                  final title = [
+                                    c['name'] ?? '',
+                                    if ((c['admin1'] as String? ?? '').isNotEmpty)
+                                      c['admin1'],
+                                    if ((c['country'] as String? ?? '').isNotEmpty)
+                                      c['country'],
+                                  ].join(', ');
+                                  final tz = c['timezone'] as String? ?? 'UTC';
+                                  final lat = (c['lat'] as num).toDouble();
+                                  final lon = (c['lon'] as num).toDouble();
+                                  return ListTile(
+                                    dense: true,
+                                    title: Text(
+                                      title,
+                                      style: TextStyle(
+                                        color: AppTheme.text,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      '$tz • ${lat.toStringAsFixed(2)}°, ${lon.toStringAsFixed(2)}°',
+                                      style: TextStyle(
+                                        color: AppTheme.textMuted,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                    onTap: () => _selectCity(c),
+                                  );
+                                },
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  _datePrecision == 'year_only'
+                      ? 'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.'
+                      : (_datePrecision == 'year_month'
+                          ? 'Month-only entries produce a houseless sparse chart with uncertainty arcs.'
+                          : (_locationController.text.trim().isEmpty
+                              ? 'Blank location computes a houseless chart with ±12h timezone uncertainty.'
+                              : 'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.')),
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                ),
+                const SizedBox(height: 18),
+                _sectionLabel('HOUSE SYSTEM'),
+                const SizedBox(height: 8),
+                DropdownButtonFormField<String>(
+                  key: const Key('create_case_hsys_dropdown'),
+                  initialValue: kBuiltinHouseSystems.any((h) => h.code == _hsys)
+                      ? _hsys
+                      : 'W',
+                  dropdownColor: AppTheme.surfaceHighlight,
+                  decoration: _inputDecoration('Select house system'),
+                  items: kBuiltinHouseSystems
+                      .map(
+                        (h) => DropdownMenuItem<String>(
+                          value: h.code,
+                          child: Text(
+                            '${h.code} — ${h.label}',
+                            style: TextStyle(color: AppTheme.text, fontSize: 13),
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) {
+                      setState(() => _hsys = v);
+                    }
+                  },
+                ),
+                const SizedBox(height: 18),
+                _sectionLabel('ZODIAC SYSTEM'),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Tropical'),
+                      selected: !_sidereal,
+                      selectedColor: AppTheme.primary,
+                      backgroundColor: AppTheme.surface,
+                      onSelected: (_) => setState(() => _sidereal = false),
+                    ),
+                    const SizedBox(width: 10),
+                    ChoiceChip(
+                      label: const Text('Sidereal'),
+                      selected: _sidereal,
+                      selectedColor: AppTheme.primary,
+                      backgroundColor: AppTheme.surface,
+                      onSelected: (_) => setState(() => _sidereal = true),
+                    ),
+                  ],
+                ),
+                if (_sidereal) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: const [
+                      (1, 'Lahiri'),
+                      (0, 'Fagan/Bradley'),
+                      (3, 'Raman'),
+                      (5, 'KP'),
+                      (27, 'True Chitrapaksha'),
+                    ].map((pair) {
+                      final selected = _ayanamsaId == pair.$1;
+                      return ChoiceChip(
+                        label: Text(
+                          pair.$2,
+                          style: TextStyle(
+                            color: selected ? Colors.white : AppTheme.textMuted,
+                            fontSize: 11,
+                          ),
+                        ),
+                        selected: selected,
+                        selectedColor: AppTheme.secondary.withValues(alpha: 0.75),
+                        backgroundColor: AppTheme.surface,
+                        onSelected: (_) => setState(() => _ayanamsaId = pair.$1),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 10),
+                  AdvancedSiderealOptionsDropdown(
+                    initialConfig: _siderealConfig,
+                    ayanamshaId: _ayanamsaId,
+                    siderealCatalog: _siderealCatalog,
+                    onAyanamshaIdChanged: (id) =>
+                        setState(() => _ayanamsaId = id),
+                    onChanged: (cfg) => setState(() => _siderealConfig = cfg),
+                  ),
+                ],
+              ],
+              const SizedBox(height: 28),
+
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primary,
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
+                  elevation: 10,
+                  shadowColor: AppTheme.primary.withOpacity(0.3),
+                ),
+                onPressed: _saving ? null : _onCalculatePressed,
+                child: _saving
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(
+                        _createEmptyCase
+                            ? 'CREATE CASE WORKSPACE'
+                            : (_isEditingChart
+                                ? l10n.chartSaveChangesButton
+                                : (_isAddingToCase
+                                    ? 'ADD CHART TO CASE'
+                                    : (_isEditing
+                                        ? 'SAVE CHANGES'
+                                        : 'CALCULATE CHART'))),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2,
+                          fontSize: 14,
+                        ),
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+    );
+  }
+
+  Widget _datePrecisionChip(String code, String label) {
+    final selected = _datePrecision == code;
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: TextStyle(
+          color: selected ? Colors.white : AppTheme.textMuted,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      selected: selected,
+      selectedColor: AppTheme.secondary.withOpacity(0.85),
+      backgroundColor: AppTheme.surface,
+      side: BorderSide(color: selected ? AppTheme.secondary : AppTheme.border),
+      onSelected: (_) => setState(() {
+        _datePrecision = code;
+        if (code != 'exact_date') {
+          _timeType = 'UNKNOWN';
+        }
+      }),
+    );
+  }
+
+  Widget _sectionLabel(String label) => Text(
+        label,
+        style: TextStyle(
+          color: AppTheme.primary,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1,
+        ),
+      );
+
+  Widget _typeChip(String type, String label, IconData icon) {
+    final selected = _caseType == type;
+    return Expanded(
+      child: Material(
+        color: selected
+            ? AppTheme.primary.withOpacity(0.2)
+            : AppTheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(
+            color: selected ? AppTheme.primary : AppTheme.border,
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            if (type == 'event' && _pronounsFocus.hasFocus) {
+              _pronounsFocus.unfocus();
+            }
+            setState(() => _caseType = type);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon,
+                    size: 16,
+                    color: selected ? AppTheme.primary : AppTheme.textMuted),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? AppTheme.text : AppTheme.textMuted,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _precisionChip(String code, String label) {
+    final selected = _timeType == code;
+    return ChoiceChip(
+      label: Text(label,
+          style: TextStyle(
+              color: selected ? Colors.white : AppTheme.textMuted,
+              fontSize: 12,
+              fontWeight: FontWeight.w600)),
+      selected: selected,
+      selectedColor: AppTheme.primary,
+      backgroundColor: AppTheme.surface,
+      side: BorderSide(color: selected ? AppTheme.primary : AppTheme.border),
+      onSelected: (_) => setState(() => _timeType = code),
+    );
+  }
+
+  Widget _pickerButton({
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onTap,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: SizedBox(
+        width: 48,
+        height: 52,
+        child: Material(
+          color: AppTheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: AppTheme.border),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Center(
+              child: Icon(icon, color: AppTheme.secondary, size: 20),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Parses "YYYY-MM-DD HH:MM[:SS]" (falling back to "YYYY-MM-DD" at 12:00)
+  /// into local calendar/clock fields only.
+  DateTime? _parseLocalDateTime(String input) {
+    final trimmed = input.trim();
+    final m = RegExp(
+      r'^(-?\d{1,4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$',
+    ).firstMatch(trimmed);
+    if (m == null) return null;
+    final y = int.parse(m.group(1)!);
+    final mo = int.parse(m.group(2)!);
+    final d = int.parse(m.group(3)!);
+    final h = m.group(4) != null ? int.parse(m.group(4)!) : 12;
+    final mi = m.group(5) != null ? int.parse(m.group(5)!) : 0;
+    final s = m.group(6) != null ? int.parse(m.group(6)!) : 0;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59 || s > 59) {
+      return null;
+    }
+    return DateTime.utc(y, mo, d, h, mi, s);
+  }
+
+  ({int year, int? month, int? day, DateTime? localDate, String? timeStr})?
+      _parseFlexibleDate(String input) {
+    final trimmed = input.trim();
+    if (trimmed.isEmpty) return null;
+
+    if (_datePrecision == 'year_only') {
+      final yMatch = RegExp(r'^(-?\d{1,4})').firstMatch(trimmed);
+      final y = yMatch != null ? int.tryParse(yMatch.group(1)!) : null;
+      if (y == null) return null;
+      return (
+        year: y,
+        month: null,
+        day: null,
+        localDate: DateTime.utc(y, 7, 2, 12, 0, 0),
+        timeStr: null,
+      );
+    }
+
+    if (_datePrecision == 'year_month') {
+      final ymMatch = RegExp(r'^(-?\d{1,4})[-/](\d{1,2})').firstMatch(trimmed);
+      if (ymMatch != null) {
+        final y = int.tryParse(ymMatch.group(1)!);
+        final m = int.tryParse(ymMatch.group(2)!);
+        if (y != null && m != null && m >= 1 && m <= 12) {
+          return (
+            year: y,
+            month: m,
+            day: null,
+            localDate: DateTime.utc(y, m, 15, 12, 0, 0),
+            timeStr: null,
+          );
+        }
+      }
+      return null;
+    }
+
+    final exactDt = _parseLocalDateTime(trimmed);
+    if (exactDt == null) return null;
+    final dt = _timeType == 'EXACT'
+        ? exactDt
+        : DateTime.utc(exactDt.year, exactDt.month, exactDt.day, 12, 0, 0);
+    final tStr = _timeType == 'EXACT'
+        ? '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}:${dt.second.toString().padLeft(2, '0')}'
+        : null;
+    return (
+      year: dt.year,
+      month: dt.month,
+      day: dt.day,
+      localDate: dt,
+      timeStr: tStr,
+    );
+  }
+
+  Future<void> _onCalculatePressed() async {
+    final label = _nameController.text.trim().isNotEmpty
+        ? _nameController.text.trim()
+        : 'Unknown';
+    final pronouns = _pronounsController.text.trim();
+
+    if (_createEmptyCase) {
+      setState(() => _saving = true);
+      try {
+        if (ParabolaBridge.isAvailable) {
+          final created = ParabolaBridge().createCase(
+            title: label,
+            category: _caseCategory,
+            subjectPronouns: pronouns.isNotEmpty ? pronouns : null,
+          );
+          if (!mounted) return;
+          setState(() {
+            _saving = false;
+            _hasUnsavedEdits = false;
+          });
+          if (created != null) {
+            Navigator.pushReplacementNamed(
+              context,
+              '/case_workspace',
+              arguments: {
+                'caseId': created['id'],
+                'initialCaseData': created,
+              },
+            );
+            return;
+          }
+        }
+        // Filesystem fallback when native library is absent
+        final casesDir = resolveLocalVaultCasesDir();
+        await casesDir.create(recursive: true);
+        final folderName = _uniqueFolderName(casesDir, _sanitizeFolderName(label));
+        await Directory('${casesDir.path}/$folderName').create(recursive: true);
+        if (!mounted) return;
+        setState(() {
+          _saving = false;
+          _hasUnsavedEdits = false;
+        });
+        Navigator.pop(context, true);
+      } catch (e) {
+        if (!mounted) return;
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not create case: $e')),
+        );
+      }
+      return;
+    }
+
+    final parsed = _parseFlexibleDate(_dateController.text);
+    if (parsed == null) {
+      final fmtHint = _datePrecision == 'year_only'
+          ? 'YYYY'
+          : (_datePrecision == 'year_month'
+              ? 'YYYY-MM'
+              : 'YYYY-MM-DD HH:MM');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Enter the date & time as $fmtHint')),
+      );
+      return;
+    }
+
+    final localDate = parsed.localDate!;
+    final rawLocation = _locationController.text.trim();
+    final hasLocation = rawLocation.isNotEmpty;
+
+    double? lat;
+    double? lon;
+    String timezone = 'UTC';
+    double jdUt =
+        2451545.0 + localDate.difference(DateTime.utc(2000, 1, 1, 12)).inSeconds / 86400.0;
+
+    if (hasLocation) {
+      if (_datePrecision == 'exact_date' && ParabolaBridge.isAvailable) {
+        final resolved = ParabolaBridge().resolveLocalDateTime(
+          year: localDate.year,
+          month: localDate.month,
+          day: localDate.day,
+          hour: localDate.hour,
+          minute: localDate.minute,
+          second: localDate.second,
+          locationName: rawLocation,
+        );
+        if (resolved == null) {
+          if (_selectedCity != null &&
+              _selectedCity!['lat'] is num &&
+              _selectedCity!['lon'] is num) {
+            lat = (_selectedCity!['lat'] as num).toDouble();
+            lon = (_selectedCity!['lon'] as num).toDouble();
+            timezone = (_selectedCity!['timezone'] as String?) ?? 'UTC';
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Could not find "$rawLocation" — select from city suggestions',
+                ),
+              ),
+            );
+            return;
+          }
+        } else {
+          lat = resolved.lat;
+          lon = resolved.lon;
+          timezone = resolved.timezone;
+          jdUt = resolved.jdUt;
+        }
+      } else if (_selectedCity != null) {
+        lat = (_selectedCity!['lat'] as num).toDouble();
+        lon = (_selectedCity!['lon'] as num).toDouble();
+        timezone = (_selectedCity!['timezone'] as String?) ?? 'UTC';
+      } else if (ParabolaBridge.isAvailable) {
+        final hits = ParabolaBridge().searchCities(rawLocation, limit: 1);
+        if (hits.isEmpty) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Could not find "$rawLocation" — select from city suggestions or leave blank',
+              ),
+            ),
+          );
+          return;
+        }
+        lat = (hits.first['lat'] as num).toDouble();
+        lon = (hits.first['lon'] as num).toDouble();
+        timezone = (hits.first['timezone'] as String?) ?? 'UTC';
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not find "$rawLocation" — select from city suggestions',
+            ),
+          ),
+        );
+        return;
+      }
+    }
+
+    final contactInfo = _contactCtrl.toOptionalInfo();
+    final chartInput = <String, dynamic>{
+      if (_editChartId != null) 'id': _editChartId,
+      'label': label,
+      'role': _effectiveRole,
+      'subjectDesignation': _subjectDesignation,
+      'alertsOptIn': _alertsOptIn,
+      if (contactInfo != null) 'contactInfo': contactInfo.toJson(),
+      if (pronouns.isNotEmpty) 'pronouns': pronouns,
+      'year': parsed.year,
+      if (parsed.month != null) 'month': parsed.month,
+      if (parsed.day != null) 'day': parsed.day,
+      'timeType': _datePrecision == 'exact_date' ? _timeType : 'UNKNOWN',
+      if (parsed.timeStr != null && _datePrecision == 'exact_date')
+        'timeStr': parsed.timeStr,
+      if (hasLocation) 'locationName': rawLocation,
+      if (hasLocation) 'timezone': timezone,
+      if (lat != null) 'lat': lat,
+      if (lon != null) 'lon': lon,
+      'hsys': _hsys,
+      if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+      if (_sidereal && _siderealConfig != null)
+        'siderealConfig': _siderealConfig,
+      if (_preservedReceivedSettings != null)
+        'receivedSettings': _preservedReceivedSettings,
+      if (_preservedPreferUserDefaults != null)
+        'preferUserDefaults': _preservedPreferUserDefaults,
+      if (_preservedSettingsSourceLabel != null)
+        'settingsSourceLabel': _preservedSettingsSourceLabel,
+      if (_preservedSourceFormat != null)
+        'sourceFormat': _preservedSourceFormat,
+    };
+
+    if (_editAdHoc) {
+      setState(() => _hasUnsavedEdits = false);
+      Navigator.pop(context, <String, dynamic>{
+        'editAdHocResult': true,
+        'label': label,
+        'date': formatLongDate(localDate),
+        'location': hasLocation ? rawLocation : 'Unknown Location (Houseless)',
+        'hasLocation': hasLocation,
+        'datePrecision': _datePrecision,
+        'year': parsed.year,
+        if (parsed.month != null) 'month': parsed.month,
+        if (parsed.day != null) 'day': parsed.day,
+        'type': _caseType,
+        'role': _effectiveRole,
+        'subjectDesignation': _subjectDesignation,
+        'alertsOptIn': _alertsOptIn,
+        if (contactInfo != null) 'contactInfo': contactInfo.toJson(),
+        'pronouns': pronouns,
+        'timeType': _datePrecision == 'exact_date' ? _timeType : 'UNKNOWN',
+        'hsys': _hsys,
+        'sparseQuery': chartInput,
+        if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+        if (_sidereal && _siderealConfig != null)
+          'siderealConfig': _siderealConfig,
+        'jdUt': jdUt,
+        'lat': lat ?? 0.0,
+        'lon': lon ?? 0.0,
+        'timezone': timezone,
+        'hasHouses': hasLocation &&
+            _datePrecision == 'exact_date' &&
+            _timeType != 'UNKNOWN',
+      });
+      return;
+    }
+
+    setState(() => _saving = true);
+    String? saveError;
+    Map<String, dynamic>? savedCase;
+    try {
+      final editCaseId = _targetCaseId ?? _editFolderName;
+      if ((_isAddingToCase || _isEditing) &&
+          editCaseId != null &&
+          ParabolaBridge.isAvailable) {
+        final editInput = Map<String, dynamic>.from(chartInput);
+        if (_editChartId != null) {
+          editInput['id'] = _editChartId;
+        }
+        savedCase = ParabolaBridge().upsertCaseChart(
+          caseId: editCaseId,
+          chart: editInput,
+        );
+      } else if (!_isEditing && ParabolaBridge.isAvailable) {
+        savedCase = ParabolaBridge().createCase(
+          title: label,
+          category: _caseCategory,
+          subjectPronouns: pronouns.isNotEmpty ? pronouns : null,
+          initialChart: chartInput,
+        );
+      } else {
+        await _saveCaseToVault(
+          label: label,
+          pronouns: pronouns,
+          localDate: localDate,
+          jdUt: jdUt,
+          timezone: timezone,
+          location: hasLocation ? rawLocation : 'Unknown Location',
+          lat: lat ?? 0.0,
+          lon: lon ?? 0.0,
+        );
+      }
+    } catch (e) {
+      saveError = e.toString();
+    }
+    if (!mounted) return;
+    setState(() {
+      _saving = false;
+      if (saveError == null) {
+        _hasUnsavedEdits = false;
+      }
+    });
+
+    if (saveError != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not save case: $saveError')),
+      );
+      return;
+    }
+
+    NotificationBusService.instance.evaluateNow(dispatchOsAlerts: false);
+
+    if (_isAddingToCase || _isEditing) {
+      Navigator.pop(context, savedCase ?? true);
+      return;
+    }
+
+    if (savedCase != null) {
+      Navigator.pushReplacementNamed(
+        context,
+        '/case_workspace',
+        arguments: {
+          'caseId': savedCase['id'],
+          'initialCaseData': savedCase,
+        },
+      );
+      return;
+    }
+
+    Navigator.pushReplacementNamed(
+      context,
+      '/chart_view',
+      arguments: {
+        'label': label,
+        'date': formatLongDate(localDate),
+        'location': hasLocation ? rawLocation : 'Unknown Location (Houseless)',
+        'hasLocation': hasLocation,
+        'datePrecision': _datePrecision,
+        'year': parsed.year,
+        if (parsed.month != null) 'month': parsed.month,
+        if (parsed.day != null) 'day': parsed.day,
+        'type': _caseType,
+        'pronouns': pronouns,
+        'timeType': _timeType,
+        'sparseQuery': chartInput,
+        if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+        if (_sidereal && _siderealConfig != null)
+          'siderealConfig': _siderealConfig,
+        'chartData': {
+          'jdUt': jdUt,
+          'lat': lat ?? 0.0,
+          'lon': lon ?? 0.0,
+          'timezone': timezone,
+          'hasHouses': hasLocation &&
+              _datePrecision == 'exact_date' &&
+              _timeType != 'UNKNOWN',
+        },
+      },
+    );
+  }
+
+  Future<void> _saveFileAtomically(File target, String content) async {
+    await target.parent.create(recursive: true);
+    final tmp = File(
+      '${target.path}.tmp.${DateTime.now().microsecondsSinceEpoch}',
+    );
+    await tmp.writeAsString(content, flush: true);
+    await tmp.rename(target.path);
+  }
+
+  /// Persists the case's **local** wall-clock date/time (`localDate`),
+  /// alongside the resolved IANA `timezone` and `jd_ut`.
+  Future<void> _saveCaseToVault({
+    required String label,
+    required String pronouns,
+    required DateTime localDate,
+    required double jdUt,
+    required String timezone,
+    required String location,
+    required double lat,
+    required double lon,
+  }) async {
+    final casesDir = resolveLocalVaultCasesDir();
+    await casesDir.create(recursive: true);
+
+    final dateStr = formatLongDate(localDate);
+    final String timeStr = _timeType == 'EXACT'
+        ? formatClock12h(localDate, includeSeconds: localDate.second != 0)
+        : _timeType.toLowerCase();
+
+    String esc(String s) => s.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+    final pronounsLine =
+        pronouns.isNotEmpty ? 'pronouns = "${esc(pronouns)}"\n' : '';
+    final toml =
+        '''
+name = "${esc(label)}"
+type = "$_caseType"
+$pronounsLine
+[birth]
+date = "${esc(dateStr)}"
+time = "${esc(timeStr)}"
+time_type = "$_timeType"
+location = "${esc(location)}"
+timezone = "${esc(timezone)}"
+jd_ut = $jdUt
+lat = $lat
+lon = $lon
+''';
+
+    if (_isEditing) {
+      final targetFolder = _editFolderName ??
+          _targetCaseId ??
+          _uniqueFolderName(casesDir, _sanitizeFolderName(label));
+      final caseDir = Directory('${casesDir.path}/$targetFolder');
+      final targetFile = await _findCaseTomlFile(caseDir);
+      await _saveFileAtomically(
+        targetFile ?? File('${caseDir.path}/natal.toml'),
+        toml,
+      );
+      return;
+    }
+
+    final folderName = _uniqueFolderName(casesDir, _sanitizeFolderName(label));
+    final caseDir = Directory('${casesDir.path}/$folderName');
+    await caseDir.create(recursive: true);
+    final fileName = _caseType == 'event' ? 'event.toml' : 'natal.toml';
+    await _saveFileAtomically(File('${caseDir.path}/$fileName'), toml);
+  }
+
+  Future<File?> _findCaseTomlFile(Directory caseDir) async {
+    for (final name in [
+      'natal_v2.toml',
+      'natal.toml',
+      'event_v2.toml',
+      'event.toml',
+    ]) {
+      final f = File('${caseDir.path}/$name');
+      if (await f.exists()) return f;
+    }
+    if (await caseDir.exists()) {
+      for (final entry in await caseDir.list().toList()) {
+        if (entry is File && entry.path.endsWith('.toml')) return entry;
+      }
+    }
+    return null;
+  }
+
+  String _sanitizeFolderName(String raw) {
+    final cleaned = raw.trim().replaceAll(RegExp(r'[/\\:*?"<>|]'), '_');
+    return cleaned.isEmpty ? 'Untitled Case' : cleaned;
+  }
+
+  String _uniqueFolderName(Directory parent, String base) {
+    var candidate = base;
+    var n = 2;
+    while (Directory('${parent.path}/$candidate').existsSync()) {
+      candidate = '$base ($n)';
+      n++;
+    }
+    return candidate;
+  }
+
+  InputDecoration _inputDecoration(String placeholder) => InputDecoration(
+        hintText: placeholder,
+        hintStyle: TextStyle(color: AppTheme.textMuted),
+        filled: true,
+        fillColor: AppTheme.surface,
+        contentPadding: const EdgeInsets.all(16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: AppTheme.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: AppTheme.primary),
+        ),
+      );
+
+  Widget _buildInputGroup(
+    String label,
+    String placeholder,
+    TextEditingController controller, {
+    Key? groupKey,
+    FocusNode? focusNode,
+  }) {
+    return Column(
+      key: groupKey,
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionLabel(label),
+        const SizedBox(height: 8),
+        TextField(
+          focusNode: focusNode,
+          controller: controller,
+          style: TextStyle(color: AppTheme.text, fontSize: 16),
+          decoration: _inputDecoration(placeholder),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _importFromSystemContacts() async {
+    final picked = await ParabolaPlatformService.instance.pickSystemContact();
+    if (!mounted || picked == null) return;
+    setState(() {
+      _contactExpanded = true;
+      _hasUnsavedEdits = true;
+      _contactCtrl.populateFromSystemContact(picked);
+      final fullName = (picked['fullName'] as String?)?.trim() ?? '';
+      if (fullName.isNotEmpty && _nameController.text.trim().isEmpty) {
+        _nameController.text = fullName;
+      }
+      final bday = (picked['birthday'] as String?)?.trim() ?? '';
+      if (bday.isNotEmpty && _dateController.text.trim().isEmpty) {
+        _dateController.text = bday;
+      }
+    });
+  }
+
+  Future<void> _importFromVCardFile() async {
+    String? vcfText;
+    final picked = await ParabolaPlatformService.instance.pickMediaFiles(
+      allowMultiple: false,
+      mimeTypes: const ['text/vcard', 'text/x-vcard', 'text/plain'],
+    );
+    if (picked.isNotEmpty) {
+      try {
+        vcfText = await File(picked.first.path).readAsString();
+      } catch (_) {
+      } finally {
+        await ParabolaPlatformService.instance.safeDeleteTempFile(picked.first);
+      }
+    }
+    if ((vcfText == null || vcfText.trim().isEmpty) && mounted) {
+      final ctrl = TextEditingController();
+      try {
+        vcfText = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            backgroundColor: AppTheme.surface,
+            title:
+                Text('Paste vCard (.vcf)', style: TextStyle(color: AppTheme.text)),
+            content: TextField(
+              controller: ctrl,
+              maxLines: 6,
+              decoration: const InputDecoration(
+                hintText: 'BEGIN:VCARD\nFN:Morgan Lee\n...\nEND:VCARD',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, ctrl.text),
+                child: const Text('Import'),
+              ),
+            ],
+          ),
+        );
+      } finally {
+        ctrl.dispose();
+      }
+    }
+    if (vcfText == null || vcfText.trim().isEmpty || !mounted) return;
+    if (!ParabolaBridge.isAvailable) return;
+    try {
+      final imported = ParabolaBridge().importContactsVcf(
+        vcfRaw: vcfText,
+        defaultDesignation: _subjectDesignation,
+        attachCaseId: _targetCaseId,
+      );
+      if (!mounted) return;
+      if (imported.isNotEmpty) {
+        Navigator.pushReplacementNamed(
+          context,
+          '/case_workspace',
+          arguments: {
+            'caseId': imported.first['id'],
+            'initialCaseData': imported.first,
+          },
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('vCard import failed: $e')),
+        );
+      }
+    }
+  }
+}
+
+class KeyboardAvoidingWrapper extends StatelessWidget {
+  final Widget child;
+  const KeyboardAvoidingWrapper({Key? key, required this.child})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: child,
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,2131 @@
+part of '../../screens/chart_view_screen.dart';
+
+// ─── Tabbed Analysis Panel ────────────────────────────────────────────────────
+
+class _DashaTabConfig {
+  final bool showTab;
+  final Map<String, dynamic>? data;
+  final bool loading;
+  final bool subscribed;
+  final Set<String> expandedPaths;
+  final ValueChanged<String> onTogglePath;
+  final VoidCallback onOpenFull;
+  final VoidCallback? onToggleSubscribe;
+
+  const _DashaTabConfig({
+    required this.showTab,
+    required this.data,
+    required this.loading,
+    required this.subscribed,
+    required this.expandedPaths,
+    required this.onTogglePath,
+    required this.onOpenFull,
+    this.onToggleSubscribe,
+  });
+}
+
+class _ArabicPartsTabConfig {
+  final bool enabled;
+  final bool showOnWheel;
+  final String query;
+  final String category;
+  final bool traditionalOnly;
+  final Set<String> pinnedIds;
+  final List<Map<String, dynamic>> parts;
+  final int totalCatalog;
+  final bool effectiveDay;
+  final ValueChanged<bool> onToggleEnabled;
+  final ValueChanged<bool> onToggleOnWheel;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<String> onCategoryChanged;
+  final ValueChanged<bool> onToggleTraditionalOnly;
+  final ValueChanged<String> onTogglePin;
+
+  const _ArabicPartsTabConfig({
+    required this.enabled,
+    required this.showOnWheel,
+    required this.query,
+    required this.category,
+    required this.traditionalOnly,
+    required this.pinnedIds,
+    required this.parts,
+    required this.totalCatalog,
+    required this.effectiveDay,
+    required this.onToggleEnabled,
+    required this.onToggleOnWheel,
+    required this.onQueryChanged,
+    required this.onCategoryChanged,
+    required this.onToggleTraditionalOnly,
+    required this.onTogglePin,
+  });
+}
+
+class _FixedStarsTabConfig {
+  final bool showOnWheel;
+  final String catalog;
+  final double orbDeg;
+  final bool conjunctionsOnly;
+  final String query;
+  final Set<String> pinnedIds;
+  final List<Map<String, dynamic>> stars;
+  final int totalCatalog;
+  final ValueChanged<bool> onToggleOnWheel;
+  final ValueChanged<String> onCatalogChanged;
+  final ValueChanged<double> onOrbChanged;
+  final ValueChanged<bool> onToggleConjunctionsOnly;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<String> onTogglePin;
+
+  const _FixedStarsTabConfig({
+    required this.showOnWheel,
+    required this.catalog,
+    required this.orbDeg,
+    required this.conjunctionsOnly,
+    required this.query,
+    required this.pinnedIds,
+    required this.stars,
+    required this.totalCatalog,
+    required this.onToggleOnWheel,
+    required this.onCatalogChanged,
+    required this.onOrbChanged,
+    required this.onToggleConjunctionsOnly,
+    required this.onQueryChanged,
+    required this.onTogglePin,
+  });
+}
+
+class _AsteroidsTabConfig {
+  final bool showOnWheel;
+  final String tier;
+  final double orbDeg;
+  final bool conjunctionsOnly;
+  final String query;
+  final Set<int> pinnedIds;
+  final List<Map<String, dynamic>> asteroids;
+  final int totalCatalog;
+  final ValueChanged<bool> onToggleOnWheel;
+  final ValueChanged<String> onTierChanged;
+  final ValueChanged<double> onOrbChanged;
+  final ValueChanged<bool> onToggleConjunctionsOnly;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<int> onTogglePin;
+
+  const _AsteroidsTabConfig({
+    required this.showOnWheel,
+    required this.tier,
+    required this.orbDeg,
+    required this.conjunctionsOnly,
+    required this.query,
+    required this.pinnedIds,
+    required this.asteroids,
+    required this.totalCatalog,
+    required this.onToggleOnWheel,
+    required this.onTierChanged,
+    required this.onOrbChanged,
+    required this.onToggleConjunctionsOnly,
+    required this.onQueryChanged,
+    required this.onTogglePin,
+  });
+}
+
+class _AnalysisTabPanel extends StatelessWidget {
+  final WindingController controller;
+  final int activeTab;
+  final int? selectedPlanetIndex;
+  final ValueChanged<int> onTabChanged;
+  final ValueChanged<int> onPlanetTapped;
+  final _DashaTabConfig dashas;
+  final _ArabicPartsTabConfig arabicParts;
+  final _FixedStarsTabConfig fixedStars;
+  final _AsteroidsTabConfig asteroids;
+
+  const _AnalysisTabPanel({
+    required this.controller,
+    required this.activeTab,
+    required this.selectedPlanetIndex,
+    required this.onTabChanged,
+    required this.onPlanetTapped,
+    required this.dashas,
+    required this.arabicParts,
+    required this.fixedStars,
+    required this.asteroids,
+  });
+
+  static Widget _catalogCard({required List<Widget> children}) => Material(
+        color: AppTheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: AppTheme.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      );
+
+  static Widget _catalogSearchField({
+    required Key key,
+    required String initialValue,
+    required ValueChanged<String> onChanged,
+    required String hintText,
+  }) =>
+      TextFormField(
+        key: key,
+        initialValue: initialValue,
+        onChanged: onChanged,
+        style: TextStyle(color: AppTheme.text, fontSize: 12.5),
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: hintText,
+          hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          prefixIcon: Icon(Icons.search_rounded, size: 16, color: AppTheme.textMuted),
+          filled: true,
+          fillColor: AppTheme.surfaceHighlight,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(color: AppTheme.border),
+          ),
+        ),
+      );
+
+  static Widget _wheelPinButton({
+    required Key key,
+    required bool isPinned,
+    required String pinTooltip,
+    required VoidCallback onPressed,
+  }) =>
+      IconButton(
+        key: key,
+        style: IconButton.styleFrom(
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(28, 28),
+        ),
+        constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+        tooltip: isPinned ? 'Unpin from wheel' : pinTooltip,
+        icon: Icon(
+          isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
+          size: 16,
+          color: isPinned ? AppTheme.gold : AppTheme.textMuted,
+        ),
+        onPressed: onPressed,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final tabDefs = <({int idx, String label, Key? key})>[
+      (idx: 0, label: 'Planets (${controller.planets.length})', key: null),
+      (idx: 1, label: 'Houses', key: null),
+      (idx: 2, label: 'Lots (${controller.lots.length})', key: null),
+      (idx: 3, label: 'Aspects (${controller.aspects.length})', key: null),
+      (idx: 4, label: 'Midpoints (${controller.midpoints.length})', key: null),
+      (
+        idx: 5,
+        label: fixedStars.stars.isNotEmpty
+            ? 'Stars (${fixedStars.stars.length})'
+            : 'Stars',
+        key: const Key('chart_tab_fixed_stars'),
+      ),
+      if (dashas.showTab) (idx: 6, label: 'Dashas', key: null),
+      (
+        idx: 7,
+        label: asteroids.asteroids.isNotEmpty
+            ? 'Asteroids (${asteroids.asteroids.length})'
+            : 'Asteroids',
+        key: const Key('chart_tab_asteroids'),
+      ),
+    ];
+    final effectiveTab = (!dashas.showTab && activeTab == 6) ? 0 : activeTab;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.surfaceHighlight,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: tabDefs.map((tab) {
+                final selected = tab.idx == activeTab;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    key: tab.key,
+                    label: Text(
+                      tab.label,
+                      style: TextStyle(
+                        color: selected ? Colors.white : AppTheme.textMuted,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    selected: selected,
+                    selectedColor: AppTheme.primary,
+                    backgroundColor: AppTheme.surface,
+                    side: BorderSide(
+                        color: selected ? AppTheme.primary : AppTheme.border),
+                    onSelected: (_) => onTabChanged(tab.idx),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (effectiveTab == 0) _buildPlanetsTab(),
+          if (effectiveTab == 1) _buildHousesTab(context),
+          if (effectiveTab == 2) _buildLotsTab(context),
+          if (effectiveTab == 3) _buildAspectsTab(context),
+          if (effectiveTab == 4) _buildMidpointsTab(),
+          if (effectiveTab == 5) _buildFixedStarsTab(context),
+          if (effectiveTab == 6 && dashas.showTab) _buildDashasTab(context),
+          if (effectiveTab == 7) _buildAsteroidsTab(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDashasTab(BuildContext context) {
+    final d = dashas.data;
+    if (dashas.loading && d == null) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 20),
+        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    }
+    if (d == null) {
+      return Column(
+        key: const Key('chart_dashas_tab_panel'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const Key('chart_dasha_open_explorer_btn'),
+            onPressed: dashas.onOpenFull,
+            icon: Icon(Icons.auto_graph_rounded, size: 16, color: AppTheme.gold),
+            label: Text(
+              'Open Dasha Explorer (L1–L5)',
+              style: TextStyle(color: AppTheme.secondary, fontSize: 12),
+            ),
+          ),
+        ],
+      );
+    }
+
+    final nakName = (d['nakshatraName'] as String?) ?? '?';
+    final pada = (d['nakshatraPada'] as num?)?.toInt() ?? 1;
+    final nakLord = (d['nakshatraLord'] as String?) ?? '?';
+    final balanceStr = (d['birthBalanceDisplay'] as String?) ?? '—';
+    final ayanamsaName = (d['ayanamsaName'] as String?) ?? 'Lahiri';
+    final active = (d['active'] as Map?)?.cast<String, dynamic>();
+    final summaryLine = (active?['summaryLine'] as String?) ?? '—';
+    final mahadashas = ((d['mahadashas'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+
+    return Column(
+      key: const Key('chart_dashas_tab_panel'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              'BAKED ${((d['system'] as String?) ?? 'vimshottari').toUpperCase()} DASHA',
+              style: TextStyle(
+                color: AppTheme.primary,
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+              ),
+            ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                if (dashas.onToggleSubscribe != null)
+                  OutlinedButton.icon(
+                    key: const Key('chart_dasha_subscribe_btn'),
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 4),
+                      side: BorderSide(
+                        color: dashas.subscribed
+                            ? AppTheme.gold
+                            : AppTheme.secondary.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    onPressed: dashas.onToggleSubscribe,
+                    icon: Icon(
+                      dashas.subscribed
+                          ? Icons.notifications_active_rounded
+                          : Icons.notifications_none_rounded,
+                      size: 14,
+                      color:
+                          dashas.subscribed ? AppTheme.gold : AppTheme.secondary,
+                    ),
+                    label: Text(
+                      dashas.subscribed
+                          ? 'Dasha Alerts Active'
+                          : 'Subscribe Dasha Alerts',
+                      style: TextStyle(
+                        color: dashas.subscribed
+                            ? AppTheme.gold
+                            : AppTheme.secondary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                IconButton(
+                  tooltip: 'Vimshottari Dasha Guide',
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 28, minHeight: 28),
+                  icon: Icon(Icons.menu_book_rounded,
+                      size: 16, color: AppTheme.secondary),
+                  onPressed: () => showKnowledgebaseArticleSheet(
+                    context,
+                    slug: 'kb://traditions/vimshottari-dasha',
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: AppTheme.surface.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppTheme.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Builder(builder: (_) {
+                final nakIdx = resolveNakshatraIndex(
+                  index: (d['nakshatraIndex'] as num?)?.toInt(),
+                  name: nakName,
+                  siderealLon: (d['seedSiderealLon'] as num?)?.toDouble(),
+                );
+                return Tooltip(
+                  message: nakIdx != null
+                      ? nakshatraHoverSummary(nakIdx, pada: pada)
+                      : '$nakName (Pada $pada) • Lord: $nakLord',
+                  child: InkWell(
+                    key: const Key('chart_dasha_nak_kb_tap'),
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: nakIdx == null
+                        ? null
+                        : () => showNakshatraTooltipPopover(
+                              context,
+                              nakIdx,
+                              pada: pada,
+                            ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        children: [
+                          if (nakIdx != null) ...[
+                            NakshatraPictogramIcon(
+                              index: nakIdx,
+                              size: 16,
+                              color: AppTheme.gold,
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Expanded(
+                            child: Text(
+                              '$nakName (Pada $pada) • Lord: $nakLord • Ayanamsa: $ayanamsaName',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.text,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                decoration: nakIdx != null
+                                    ? TextDecoration.underline
+                                    : null,
+                                decorationColor:
+                                    AppTheme.gold.withValues(alpha: 0.45),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }),
+              const SizedBox(height: 3),
+              Text(
+                'Birth Balance: $balanceStr • Active: $summaryLine',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppTheme.secondary,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (final md in mahadashas) ...[
+          _buildChartDashaMdRow(md),
+        ],
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          key: const Key('chart_dasha_open_explorer_btn'),
+          onPressed: dashas.onOpenFull,
+          icon: Icon(Icons.open_in_new_rounded,
+              size: 15, color: AppTheme.secondary),
+          label: Text(
+            'Open Full Dasha Explorer (L1–L5)',
+            style: TextStyle(color: AppTheme.secondary, fontSize: 12),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChartDashaMdRow(Map<String, dynamic> md) {
+    final path = (md['path'] as String?) ?? '${md['lord']}';
+    final lord = (md['lord'] as String?) ?? '?';
+    final glyph = (md['lordGlyph'] as String?) ?? '•';
+    final isActive = md['isActive'] == true;
+    final isBalance = md['isBirthBalance'] == true;
+    final expanded = dashas.expandedPaths.contains(path) || isActive;
+    final subs = ((md['subperiods'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    final start = formatDashaTimestamp(md['startUtc'] as String?, 1);
+    final end = formatDashaTimestamp(md['endUtc'] as String?, 1);
+    final dur = formatDashaDuration(
+      (md['durationYears'] as num?)?.toDouble(),
+      (md['durationDays'] as num?)?.toDouble(),
+    );
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      decoration: BoxDecoration(
+        color: isActive
+            ? AppTheme.secondary.withValues(alpha: 0.1)
+            : AppTheme.surface.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: isActive ? AppTheme.secondary : AppTheme.border,
+        ),
+      ),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: subs.isNotEmpty ? () => dashas.onTogglePath(path) : null,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              child: Row(
+                children: [
+                  Text(
+                    glyph,
+                    style: TextStyle(
+                      color: isActive ? AppTheme.secondary : AppTheme.primary,
+                      fontSize: 15,
+                      fontFamily: 'AstroSymbols',
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${dashaLevelName(1)}: $lord${isBalance ? " (bal)" : ""}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: AppTheme.text,
+                                  fontSize: 12,
+                                  fontWeight: isActive
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            if (isActive)
+                              Text(
+                                'ACTIVE',
+                                style: TextStyle(
+                                  color: AppTheme.secondary,
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                          ],
+                        ),
+                        Text(
+                          '$start -> $end ($dur)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 10,
+                            fontFamily: 'monospace',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (subs.isNotEmpty)
+                    Icon(
+                      expanded
+                          ? Icons.expand_less_rounded
+                          : Icons.expand_more_rounded,
+                      size: 16,
+                      color: AppTheme.textMuted,
+                    ),
+                ],
+              ),
+            ),
+          ),
+          if (expanded && subs.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 8, 6),
+              child: Column(
+                children: [
+                  for (final ad in subs)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Row(
+                        children: [
+                          Text(
+                            '${ad['lord'] ?? '?'} AD',
+                            style: TextStyle(
+                              color: ad['isActive'] == true
+                                  ? AppTheme.secondary
+                                  : AppTheme.text,
+                              fontSize: 10.5,
+                              fontWeight: ad['isActive'] == true
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                            ),
+                          ),
+                          const Spacer(),
+                          Flexible(
+                            child: Text(
+                              '${formatDashaTimestamp(ad['startUtc'] as String?, 2)} -> ${formatDashaTimestamp(ad['endUtc'] as String?, 2)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.textMuted,
+                                fontSize: 9.5,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPlanetsTab() {
+    if (controller.planets.isEmpty) {
+      return Text('No planetary data.',
+          style: TextStyle(color: AppTheme.textMuted));
+    }
+    return Column(
+      children: controller.planets.asMap().entries.map((entry) {
+        final i = entry.key;
+        final p = entry.value;
+        final isSelected = selectedPlanetIndex == i;
+        final isRx = p['isRetrograde'] == true;
+        final isOob = p['isOutOfBounds'] == true;
+        final dignity = p['dignity'] as String?;
+        final house = p['house'];
+        final speed = (p['speedLon'] as num?)?.toDouble() ?? 0.0;
+
+        final houseNum = (house as num?)?.toInt() ?? 0;
+        final uncSpan = (p['uncertaintySpanDeg'] as num?)?.toDouble() ?? 0.0;
+        final possibleSigns = ((p['possibleSigns'] as List?) ?? const [])
+            .map((e) => e.toString())
+            .toList();
+
+        final spokenPlanet = formatSpokenPlanet(
+          p,
+          ascAnchorLon: controller.hasHouses ? controller.asc : 0.0,
+          includeClock: AppThemeController.instance.accessibility.clockFaceWheelNavigation,
+        );
+        final planetLon = (p['lon'] as num?)?.toDouble();
+        final planetSabian =
+            planetLon != null ? resolveSabianSummaryForLon(planetLon) : null;
+
+        return Semantics(
+          button: true,
+          selected: isSelected,
+          label: spokenPlanet,
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: () => onPlanetTapped(i),
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? AppTheme.secondary.withOpacity(0.12)
+                  : AppTheme.surface.withOpacity(0.6),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                  color: isSelected ? AppTheme.secondary : AppTheme.border),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 24,
+                  child: Text(
+                    p['glyph'] as String,
+                    style: TextStyle(
+                      color: AppTheme.primary,
+                      fontSize: 16,
+                      fontFamily: 'AstroSymbols',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Wrap(
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              runSpacing: 2,
+                              children: [
+                                Text(
+                                  p['name'] as String,
+                                  style: TextStyle(
+                                      color: AppTheme.text,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600),
+                                ),
+                                if (isRx) _tag('℞', AppTheme.error),
+                                if (isOob) _tag('OOB', AppTheme.gold),
+                                if (dignity != null)
+                                  _tag(dignity, AppTheme.success),
+                                if (p['isVargottama'] == true)
+                                  _tag('Vargottama', AppTheme.gold),
+                                if (p['isPushkaraNavamsa'] == true ||
+                                    p['isPushkaraBhaga'] == true)
+                                  _tag('Pushkara', AppTheme.success),
+                                if (p['d60Deity'] is String)
+                                  _tag(
+                                    'D60: ${p['d60Deity']}',
+                                    p['d60IsBenefic'] == true
+                                        ? AppTheme.success
+                                        : AppTheme.warning,
+                                  ),
+                                if (p['nakshatra'] != null)
+                                  Builder(builder: (itemCtx) {
+                                    final pNakIdx = resolveNakshatraIndex(
+                                      index:
+                                          (p['nakshatraIndex'] as num?)?.toInt(),
+                                      name: p['nakshatra'] as String?,
+                                      siderealLon:
+                                          (p['lon'] as num?)?.toDouble(),
+                                    );
+                                    final pPada =
+                                        (p['nakshatraPada'] as num?)?.toInt() ??
+                                            1;
+                                    final badgeRow = Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        if (pNakIdx != null) ...[
+                                          NakshatraPictogramIcon(
+                                            index: pNakIdx,
+                                            size: 13,
+                                            color: AppTheme.secondary,
+                                          ),
+                                          const SizedBox(width: 4),
+                                        ],
+                                        Flexible(
+                                          child: _tag(
+                                              '${p['nakshatra']} P$pPada • ${p['nakshatraLord'] ?? ''}',
+                                              AppTheme.secondary),
+                                        ),
+                                      ],
+                                    );
+                                    if (pNakIdx == null) return badgeRow;
+                                    return Tooltip(
+                                      message: nakshatraHoverSummary(
+                                        pNakIdx,
+                                        pada: pPada,
+                                      ),
+                                      child: InkWell(
+                                        borderRadius: BorderRadius.circular(6),
+                                        onTap: () => showNakshatraTooltipPopover(
+                                          itemCtx,
+                                          pNakIdx,
+                                          pada: pPada,
+                                        ),
+                                        child: badgeRow,
+                                      ),
+                                    );
+                                  }),
+                                if (uncSpan >= 0.4)
+                                  _tag('±${(uncSpan / 2).toStringAsFixed(1)}°',
+                                      AppTheme.warning),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Builder(builder: (posCtx) {
+                              final pLon = (p['lon'] as num?)?.toDouble();
+                              final pSignIdx =
+                                  (p['signIndex'] as num?)?.toInt() ??
+                                      (pLon != null
+                                          ? ((((pLon % 360.0) + 360.0) % 360.0) ~/
+                                                  30.0)
+                                              .clamp(0, 11)
+                                          : null);
+                              final fmtText = Text(
+                                p['formatted'] as String,
+                                textAlign: TextAlign.right,
+                                style: TextStyle(
+                                  color: AppTheme.text,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: 'monospace',
+                                  decoration: pSignIdx != null
+                                      ? TextDecoration.underline
+                                      : null,
+                                  decorationColor: AppTheme.secondary
+                                      .withValues(alpha: 0.4),
+                                ),
+                              );
+                              if (pSignIdx == null) return fmtText;
+                              return Tooltip(
+                                message: signHoverSummary(pSignIdx),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(4),
+                                  onTap: () => showSignTooltipPopover(
+                                    posCtx,
+                                    pSignIdx,
+                                  ),
+                                  child: fmtText,
+                                ),
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${houseNum > 0 ? "H$houseNum" : "Houseless"} • ${speed >= 0 ? "+" : ""}${speed.toStringAsFixed(3)}°/d'
+                        '${p['crossesSignBoundary'] == true && possibleSigns.isNotEmpty ? " • Signs: ${possibleSigns.join("/")}" : ""}',
+                        style: TextStyle(
+                            color: AppTheme.textMuted, fontSize: 10),
+                      ),
+                      if (planetSabian != null) ...[
+                        const SizedBox(height: 1.5),
+                        Text(
+                          '◎ ${planetSabian['degree']}°${planetSabian['signGlyph']} • ${planetSabian['imageTitle']}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppTheme.secondary.withValues(alpha: 0.85),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _tag(String label, Color color) => Container(
+        margin: const EdgeInsets.only(left: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.18),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+              color: color, fontSize: 9, fontWeight: FontWeight.w800),
+        ),
+      );
+
+  Widget _buildHousesTab(BuildContext context) {
+    if (!controller.hasHouses) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _metaBox('Houses', 'Omitted (Houseless)'),
+              _metaBox('Zodiac', controller.zodiacMode),
+              if (controller.ayanamsaDeg != 0)
+                _metaBox(
+                    'Ayanamsa', '${controller.ayanamsaDeg.toStringAsFixed(4)}°'),
+              _metaBox('Obliquity',
+                  '${controller.trueObliquityDeg.toStringAsFixed(4)}°'),
+            ],
+          ),
+          if (controller.reproducibilityFingerprint != null) ...[
+            const SizedBox(height: 10),
+            _siderealProvenanceBar(context),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          ),
+        ],
+      );
+    }
+
+    final cusps = controller.cusps;
+    final angles = [
+      ('Ascendant (ASC)', controller.asc, AppTheme.secondary),
+      ('Midheaven (MC)', controller.mc, AppTheme.primary),
+      ('Descendant (DSC)', controller.dsc, AppTheme.secondary),
+      ('Imum Coeli (IC)', controller.ic, AppTheme.primary),
+      ('ARMC', controller.armc, AppTheme.textMuted),
+      ('Vertex', controller.vertex, AppTheme.textMuted),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _metaBox('House System', controller.hsys),
+            _metaBox('Zodiac', controller.zodiacMode),
+            if (controller.ayanamsaDeg != 0)
+              _metaBox('Ayanamsa', '${controller.ayanamsaDeg.toStringAsFixed(4)}°'),
+            _metaBox(
+                'Obliquity', '${controller.trueObliquityDeg.toStringAsFixed(4)}°'),
+            _metaBox('Sect', controller.isDayChart ? 'Day' : 'Night'),
+          ],
+        ),
+        if (controller.reproducibilityFingerprint != null) ...[
+          const SizedBox(height: 10),
+          _siderealProvenanceBar(context),
+        ],
+        const SizedBox(height: 12),
+        Text(
+          'CARDINAL ANGLES',
+          style: TextStyle(
+              color: AppTheme.primary,
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.2),
+        ),
+        const SizedBox(height: 6),
+        ...angles.map((a) {
+          final normLon = ((a.$2 % 360.0) + 360.0) % 360.0;
+          final signIdx = (normLon ~/ 30.0).clamp(0, 11);
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(a.$1,
+                    style: TextStyle(
+                        color: a.$3,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600)),
+                Tooltip(
+                  message: signHoverSummary(signIdx),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(4),
+                    onTap: () => showSignTooltipPopover(context, signIdx),
+                    child: Text(
+                      formatSignDms(a.$2),
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 12,
+                        fontFamily: 'monospace',
+                        decoration: TextDecoration.underline,
+                        decorationColor:
+                            AppTheme.secondary.withValues(alpha: 0.4),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            ActionChip(
+              key: const Key('houses_asc_sabian_chip'),
+              visualDensity: VisualDensity.compact,
+              avatar: Text('◎',
+                  style: TextStyle(color: AppTheme.secondary, fontSize: 12)),
+              label: Text(
+                'ASC ${resolveSabianSummaryForLon(controller.asc)['label']}',
+                style: const TextStyle(fontSize: 11),
+              ),
+              onPressed: () => showKnowledgebaseArticleSheet(
+                context,
+                slug: sabianSlugForLongitude(controller.asc),
+              ),
+            ),
+            ActionChip(
+              key: const Key('houses_mc_sabian_chip'),
+              visualDensity: VisualDensity.compact,
+              avatar: Text('◎',
+                  style: TextStyle(color: AppTheme.primary, fontSize: 12)),
+              label: Text(
+                'MC ${resolveSabianSummaryForLon(controller.mc)['label']}',
+                style: const TextStyle(fontSize: 11),
+              ),
+              onPressed: () => showKnowledgebaseArticleSheet(
+                context,
+                slug: sabianSlugForLongitude(controller.mc),
+              ),
+            ),
+          ],
+        ),
+        if (cusps.length >= 13) ...[
+          const SizedBox(height: 12),
+          Text(
+            'HOUSE CUSPS',
+            style: TextStyle(
+                color: AppTheme.primary,
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.2),
+          ),
+          const SizedBox(height: 6),
+          ...List.generate(12, (idx) {
+            final house = idx + 1;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Tooltip(
+                    message: houseHoverSummary(house),
+                    child: InkWell(
+                      key: Key('house_cusp_kb_link_$house'),
+                      borderRadius: BorderRadius.circular(4),
+                      onTap: () => showHouseTooltipPopover(context, house),
+                      child: Text(
+                        'House $house',
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 12,
+                          decoration: TextDecoration.underline,
+                          decorationColor:
+                              AppTheme.primary.withValues(alpha: 0.45),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Text(formatSignDms(cusps[house]),
+                      style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 12,
+                          fontFamily: 'monospace')),
+                ],
+              ),
+            );
+          }),
+        ],
+      ],
+    );
+  }
+
+  Widget _siderealProvenanceBar(BuildContext context) {
+    final fp = controller.reproducibilityFingerprint ?? '';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.verified_outlined, size: 15, color: AppTheme.secondary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'SIDEREAL REPRODUCIBILITY FINGERPRINT',
+                  style: TextStyle(
+                      color: AppTheme.secondary,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  fp,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: AppTheme.text,
+                      fontSize: 11,
+                      fontFamily: 'monospace'),
+                ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushNamed(
+              context,
+              '/sidereal_observatory',
+              arguments: {
+                'jdUt': controller.currentJd,
+                'bodyIds': controller.bodyIds,
+                'initialConfig': controller.siderealConfig,
+                'ayanamshaId': controller.siderealAyanamsa ?? 1,
+              },
+            ),
+            child: const Text('OBSERVATORY', style: TextStyle(fontSize: 10)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _metaBox(String label, String value) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppTheme.surface,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppTheme.border),
+        ),
+        child: Text(
+          '$label: $value',
+          style: TextStyle(color: AppTheme.text, fontSize: 11),
+        ),
+      );
+
+  Widget _buildLotsTab(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (controller.lots.isEmpty)
+          Text(
+            'Hermetic Lots unavailable (requires Sun & classical planets).',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          )
+        else
+          ...controller.lots.map((lot) {
+            final name = lot['name'] as String? ?? '';
+            final formula = lot['formulaSummary'] as String? ?? '';
+            final sign = lot['signName'] as String? ?? '';
+            final deg = (lot['deg'] as num).toInt();
+            final min = (lot['min'] as num).toInt();
+            final sec = (lot['sec'] as num).toInt();
+            final house = lot['house'];
+            final glyph =
+                name == 'Fortune' ? '⊗' : (name == 'Spirit' ? '⊕' : '◈');
+            return Semantics(
+              label: formatSpokenLot(lot),
+              excludeSemantics: true,
+              child: Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: AppTheme.surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppTheme.border),
+                ),
+                child: Row(
+                  children: [
+                    Text(glyph,
+                        style: TextStyle(
+                            color: AppTheme.gold,
+                            fontSize: 16,
+                            fontFamily: 'AstroSymbols')),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Lot of $name (H$house)',
+                              style: TextStyle(
+                                  color: AppTheme.text,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600)),
+                          Text(formula,
+                              style: TextStyle(
+                                  color: AppTheme.textMuted, fontSize: 10)),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" $sign',
+                      style: TextStyle(
+                          color: AppTheme.secondary,
+                          fontSize: 12,
+                          fontFamily: 'monospace'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
+        const SizedBox(height: 8),
+        _buildArabicPartsCatalogSection(context),
+      ],
+    );
+  }
+
+  Widget _buildArabicPartsCatalogSection(BuildContext context) {
+    const categories = [
+      'All',
+      'Hermetic',
+      'Love & Family',
+      'Career & Wealth',
+      'Mind & Spirit',
+      'Health & Crisis',
+      'Travel & Destiny',
+      'General',
+    ];
+    return _catalogCard(
+      children: [
+        SwitchListTile.adaptive(
+          key: const Key('chart_arabic_parts_enable_switch'),
+          dense: true,
+          title: Text(
+            'Arabic Parts Catalog (150+ Parts)',
+            style: TextStyle(
+              color: AppTheme.text,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          subtitle: Text(
+            'Off by default to keep charts uncluttered; browse & pin parts to the wheel.',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+          ),
+          value: arabicParts.enabled,
+          onChanged: arabicParts.onToggleEnabled,
+        ),
+        if (arabicParts.enabled) ...[
+          Divider(height: 1, color: AppTheme.border),
+          SwitchListTile.adaptive(
+            key: const Key('chart_arabic_parts_wheel_switch'),
+            dense: true,
+            title: Text(
+              'Plot Pinned Parts on Wheel (${arabicParts.pinnedIds.length})',
+              style: TextStyle(
+                color: AppTheme.text,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            subtitle: Text(
+              'Tap any pin icon below to toggle its ◇ diamond marker on the chart.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
+            ),
+            value: arabicParts.showOnWheel,
+            onChanged: arabicParts.onToggleOnWheel,
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _catalogSearchField(
+                  key: const Key('chart_arabic_parts_search'),
+                  initialValue: arabicParts.query,
+                  onChanged: arabicParts.onQueryChanged,
+                  hintText: 'Search Arabic parts, formulas, topics...',
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    FilterChip(
+                      key: const Key('chart_arabic_parts_traditional_chip'),
+                      label: const Text('Traditional',
+                          style: TextStyle(fontSize: 10.5)),
+                      selected: arabicParts.traditionalOnly,
+                      onSelected: arabicParts.onToggleTraditionalOnly,
+                    ),
+                    for (final cat in categories)
+                      ChoiceChip(
+                        key: Key(
+                            'chart_arabic_parts_cat_${cat.toLowerCase().replaceAll(RegExp(r"[^a-z0-9]+"), "_")}'),
+                        label:
+                            Text(cat, style: const TextStyle(fontSize: 10.5)),
+                        selected: arabicParts.category == cat,
+                        onSelected: (_) => arabicParts.onCategoryChanged(cat),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Showing ${arabicParts.parts.length}${arabicParts.totalCatalog > 0 ? ' of ${arabicParts.totalCatalog}' : ''} parts • ${arabicParts.effectiveDay ? 'Day' : 'Night'} formulas',
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (arabicParts.parts.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      'No Arabic parts match this filter.',
+                      style: TextStyle(
+                          color: AppTheme.textMuted, fontSize: 11.5),
+                    ),
+                  )
+                else
+                  for (final part in arabicParts.parts) ...[
+                    Builder(
+                      builder: (context) {
+                        final id = (part['id'] as String?) ?? '';
+                        final name = (part['name'] as String?) ?? '';
+                        final formula =
+                            (part['formulaSummary'] as String?) ?? '';
+                        final sign = (part['signName'] as String?) ?? '';
+                        final deg = (part['deg'] as num?)?.toInt() ?? 0;
+                        final min = (part['min'] as num?)?.toInt() ?? 0;
+                        final house = (part['house'] as num?)?.toInt() ?? 1;
+                        final isPinned = arabicParts.pinnedIds.contains(id);
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 6),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: AppTheme.surfaceHighlight,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: isPinned
+                                  ? AppTheme.gold.withValues(alpha: 0.7)
+                                  : AppTheme.border,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                '◇',
+                                style: TextStyle(
+                                  color: isPinned
+                                      ? AppTheme.gold
+                                      : AppTheme.textMuted,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '$name (H$house)',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: AppTheme.text,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 2,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign',
+                                          style: TextStyle(
+                                            color: AppTheme.secondary,
+                                            fontSize: 10.5,
+                                            fontFamily: 'monospace',
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Text(
+                                          formula,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: AppTheme.textMuted,
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              _wheelPinButton(
+                                key: Key('arabic_part_pin_$id'),
+                                isPinned: isPinned,
+                                pinTooltip: 'Pin onto wheel',
+                                onPressed: () => arabicParts.onTogglePin(id),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildFixedStarsTab(BuildContext context) {
+    final q = fixedStars.query.trim().toLowerCase();
+    final filtered = fixedStars.stars.where((s) {
+      if (q.isEmpty) return true;
+      final hay = [
+        s['name'],
+        s['bayer'],
+        s['constellation'],
+        s['nature'],
+        s['brief'],
+      ].whereType<String>().join(' ').toLowerCase();
+      return hay.contains(q);
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _catalogCard(
+          children: [
+            SwitchListTile.adaptive(
+              key: const Key('chart_fixed_stars_wheel_switch'),
+              dense: true,
+              title: Text(
+                'Show Fixed Stars on Wheel',
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              subtitle: Text(
+                'Precessed J2000 catalog (${fixedStars.totalCatalog > 0 ? fixedStars.totalCatalog : fixedStars.stars.length} stars); off by default.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+              ),
+              value: fixedStars.showOnWheel,
+              onChanged: fixedStars.onToggleOnWheel,
+            ),
+            Divider(height: 1, color: AppTheme.border),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Star Catalog Preset',
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final cat in const [
+                        ('royal_4', 'Royal 4'),
+                        ('behenian_15', 'Behenian 15'),
+                        ('major_30', 'Major 30'),
+                        ('all', 'All Stars'),
+                      ])
+                        ChoiceChip(
+                          key: Key('chart_star_catalog_${cat.$1}'),
+                          label: Text(cat.$2,
+                              style: const TextStyle(fontSize: 10.5)),
+                          selected: fixedStars.catalog == cat.$1,
+                          onSelected: (_) => fixedStars.onCatalogChanged(cat.$1),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Conjunction Orb',
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final orb in const [1.0, 1.5, 2.0, 3.0])
+                        ChoiceChip(
+                          key: Key('chart_star_orb_${orb.toStringAsFixed(1)}'),
+                          label: Text('${orb.toStringAsFixed(1)}°',
+                              style: const TextStyle(fontSize: 10.5)),
+                          selected: (fixedStars.orbDeg - orb).abs() < 0.05,
+                          onSelected: (_) => fixedStars.onOrbChanged(orb),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SwitchListTile.adaptive(
+              key: const Key('chart_star_conj_only_switch'),
+              dense: true,
+              title: Text(
+                'Conjunctions Only (≤ ${fixedStars.orbDeg.toStringAsFixed(1)}°)',
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                'Pinned stars remain visible even without a tight contact.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
+              ),
+              value: fixedStars.conjunctionsOnly,
+              onChanged: fixedStars.onToggleConjunctionsOnly,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+              child: _catalogSearchField(
+                key: const Key('chart_fixed_stars_search'),
+                initialValue: fixedStars.query,
+                onChanged: fixedStars.onQueryChanged,
+                hintText: 'Filter stars, Bayer designation, nature...',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        if (filtered.isEmpty)
+          Text(
+            fixedStars.conjunctionsOnly
+                ? 'No fixed stars within ${fixedStars.orbDeg.toStringAsFixed(1)}° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.'
+                : 'No fixed stars match the current search.',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          )
+        else
+          for (final star in filtered) ...[
+            Builder(
+              builder: (context) {
+                final id = (star['id'] as String?) ?? '';
+                final name = (star['name'] as String?) ?? '';
+                final bayer = (star['bayer'] as String?) ?? '';
+                final constellation = (star['constellation'] as String?) ?? '';
+                final mag = (star['mag'] as num?)?.toDouble() ?? 0.0;
+                final nature = (star['nature'] as String?) ?? '';
+                final brief = (star['brief'] as String?) ?? '';
+                final sign = (star['signName'] as String?) ?? '';
+                final deg = (star['deg'] as num?)?.toInt() ?? 0;
+                final min = (star['min'] as num?)?.toInt() ?? 0;
+                final house = (star['house'] as num?)?.toInt() ?? 1;
+                final contacts = (star['contacts'] as List?) ?? const [];
+                final isPinned = fixedStars.pinnedIds.contains(id);
+                final isRoyal = star['isRoyal'] == true;
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: contacts.isNotEmpty || isPinned
+                          ? AppTheme.gold.withValues(alpha: 0.72)
+                          : AppTheme.border,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            '✦',
+                            style: TextStyle(
+                              color: contacts.isNotEmpty
+                                  ? AppTheme.gold
+                                  : AppTheme.secondary,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '$name ($bayer • $constellation)',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: AppTheme.text,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign (H$house)',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: AppTheme.secondary,
+                                    fontSize: 11,
+                                    fontFamily: 'monospace',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          _wheelPinButton(
+                            key: Key('fixed_star_pin_$id'),
+                            isPinned: isPinned,
+                            pinTooltip: 'Pin star onto wheel',
+                            onPressed: () => fixedStars.onTogglePin(id),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${isRoyal ? 'Royal Star • ' : ''}Mag ${mag.toStringAsFixed(2)} • $nature',
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (brief.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text(
+                          brief,
+                          style: TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                      ],
+                      if (contacts.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            for (final c in contacts.whereType<Map>())
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.gold.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(
+                                    color:
+                                        AppTheme.gold.withValues(alpha: 0.45),
+                                  ),
+                                ),
+                                child: Text(
+                                  '☌ ${c['targetName']} ${((c['orbDeg'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
+                                  style: TextStyle(
+                                    color: AppTheme.gold,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
+      ],
+    );
+  }
+
+  Widget _buildAspectsTab(BuildContext context) {
+    if (controller.aspects.isEmpty) {
+      return Text('No major aspects within orb.',
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 12));
+    }
+    return Column(
+      children: controller.aspects.map((asp) {
+        final a = asp['bodyA'] as String? ?? '';
+        final b = asp['bodyB'] as String? ?? '';
+        final name = asp['aspectName'] as String? ?? '';
+        final orb = (asp['orbDeg'] as num).toDouble();
+        final applying = asp['isApplying'] == true;
+        final color = kAspectColors[name] ?? AppTheme.textMuted;
+        final orbDeg = orb.floor();
+        final orbMin = ((orb - orbDeg) * 60).round();
+        final hasCertainty =
+            asp.containsKey('certain') && controller.windowHours > 0.01;
+        final certain = asp['certain'] != false;
+        final activeFrac =
+            (asp['activeFraction'] as num?)?.toDouble() ?? 1.0;
+
+        return Semantics(
+          label: formatSpokenAspect(asp),
+          excludeSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => showTransitTooltipDialog(
+                context,
+                title:
+                    '${bodyGlyph(a)} $a ${kAspectGlyphs[name] ?? name} ${bodyGlyph(b)} $b',
+                subtitle:
+                    '$a ${name.toLowerCase()} $b • $orbDeg°${orbMin.toString().padLeft(2, '0')}\' ${applying ? "Applying" : "Separating"}',
+                bodyA: a,
+                bodyB: b,
+                aspectName: name,
+                orbDeg: orb,
+                isApplying: applying,
+                dateDisplay: controller.utcDatetime.isNotEmpty
+                    ? controller.utcDatetime
+                    : formatJdUtc(controller.currentJd),
+                accentColor: color,
+              ),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                decoration: BoxDecoration(
+                  color: AppTheme.surface,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppTheme.border),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${bodyGlyph(a)} $a  ${kAspectGlyphs[name] ?? ""}  ${bodyGlyph(b)} $b',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 12.5,
+                          fontFamily: 'AstroSymbols',
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '$name $orbDeg°${orbMin.toString().padLeft(2, '0')}\'',
+                      style: TextStyle(
+                          color: color,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(width: 6),
+                    Tooltip(
+                      message: '$name angle geometry & astronomy info',
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(6),
+                          border:
+                              Border.all(color: color.withValues(alpha: 0.4)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.menu_book_rounded,
+                                size: 12, color: color),
+                            const SizedBox(width: 3),
+                            Text(
+                              'KB',
+                              style: TextStyle(
+                                color: color,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+              if (hasCertainty) ...[
+                const SizedBox(width: 6),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: (certain
+                            ? AppTheme.success
+                            : AppTheme.warning)
+                        .withOpacity(0.16),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    certain
+                        ? 'CERTAIN'
+                        : 'TIME-DEP ${(activeFrac * 100).round()}%',
+                    style: TextStyle(
+                      color: certain
+                          ? AppTheme.success
+                          : AppTheme.warning,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: (applying ? AppTheme.success : AppTheme.textMuted)
+                      .withOpacity(0.16),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  applying ? 'APP' : 'SEP',
+                  style: TextStyle(
+                    color: applying ? AppTheme.success : AppTheme.textMuted,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        ),
+        ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildMidpointsTab() {
+    if (controller.midpoints.isEmpty) {
+      return Text('No midpoints available.',
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 12));
+    }
+    return Column(
+      children: controller.midpoints.map((mp) {
+        final pair = mp['pair'] as String? ?? '';
+        final sign = mp['signName'] as String? ?? '';
+        final deg = (mp['deg'] as num).toInt();
+        final min = (mp['min'] as num).toInt();
+        final sec = (mp['sec'] as num).toInt();
+        return Semantics(
+          label: '$pair midpoint at $deg degrees $min minutes $sign',
+          excludeSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(pair,
+                    style: TextStyle(
+                        color: AppTheme.textMuted, fontSize: 12)),
+                Text(
+                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" $sign',
+                  style: TextStyle(
+                      color: AppTheme.text,
+                      fontSize: 12,
+                      fontFamily: 'monospace'),
+                ),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildAsteroidsTab(BuildContext context) {
+    final q = asteroids.query.trim().toLowerCase();
+    final filtered = asteroids.asteroids.where((a) {
+      if (q.isEmpty) return true;
+      final hay = [
+        a['name'],
+        a['orbitClass'],
+        a['signName'],
+        a['number']?.toString(),
+      ].whereType<String>().join(' ').toLowerCase();
+      return hay.contains(q);
+    }).toList();
+
+    return Column(
+      key: const Key('chart_asteroids_tab_panel'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _catalogCard(
+          children: [
+            SwitchListTile.adaptive(
+              key: const Key('chart_asteroids_wheel_switch'),
+              dense: true,
+              title: Text(
+                'Show Asteroids on Wheel',
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              subtitle: Text(
+                'NASA/JPL NAIF 300-Asteroid Ephemeris (${asteroids.totalCatalog > 0 ? asteroids.totalCatalog : 300} bodies).',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+              ),
+              value: asteroids.showOnWheel,
+              onChanged: asteroids.onToggleOnWheel,
+            ),
+            Divider(height: 1, color: AppTheme.border),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Asteroid Catalog Tier',
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final t in const [
+                        ('goddess_4', 'Goddess 4'),
+                        ('classic_16', 'Classic 16'),
+                        ('extended_50', 'Extended 50'),
+                        ('all_300', 'All 300'),
+                      ])
+                        ChoiceChip(
+                          key: Key('chart_asteroid_tier_${t.$1}'),
+                          label: Text(t.$2,
+                              style: const TextStyle(fontSize: 10.5)),
+                          selected: asteroids.tier == t.$1,
+                          onSelected: (_) => asteroids.onTierChanged(t.$1),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Aspect Orb (${asteroids.orbDeg.toStringAsFixed(1)}°)',
+                    style: TextStyle(
+                      color: AppTheme.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final orb in const [0.5, 1.0, 1.5, 2.5, 3.5])
+                        ChoiceChip(
+                          label: Text('${orb.toStringAsFixed(1)}°',
+                              style: const TextStyle(fontSize: 10.5)),
+                          selected: (asteroids.orbDeg - orb).abs() < 0.05,
+                          onSelected: (_) => asteroids.onOrbChanged(orb),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  SwitchListTile.adaptive(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      'Conjunctions Only (≤ ${asteroids.orbDeg.toStringAsFixed(1)}°)',
+                      style: TextStyle(color: AppTheme.text, fontSize: 12),
+                    ),
+                    value: asteroids.conjunctionsOnly,
+                    onChanged: asteroids.onToggleConjunctionsOnly,
+                  ),
+                  const SizedBox(height: 6),
+                  _catalogSearchField(
+                    key: const Key('chart_asteroids_search_field'),
+                    initialValue: asteroids.query,
+                    onChanged: asteroids.onQueryChanged,
+                    hintText: 'Filter by name, MPC number, or orbit class...',
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        if (filtered.isEmpty)
+          Text(
+            asteroids.conjunctionsOnly
+                ? 'No asteroid conjunctions within ${asteroids.orbDeg.toStringAsFixed(1)}°. Turn off Conjunctions Only or widen orb to browse.'
+                : 'Enable asteroids or widen catalog tier to inspect positions.',
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          )
+        else
+          ...filtered.take(80).map((ast) {
+            final id = (ast['sweId'] as num?)?.toInt() ??
+                (ast['id'] as num?)?.toInt() ??
+                0;
+            final name = (ast['name'] as String?) ?? 'Asteroid';
+            final numStr = ast['mpcNumber'] ?? ast['number'];
+            final orbClass = (ast['orbitClass'] as String?) ?? '';
+            final sign = (ast['signName'] as String?) ?? '';
+            final deg = (ast['deg'] as num?)?.toInt() ?? 0;
+            final min = (ast['min'] as num?)?.toInt() ?? 0;
+            final house = (ast['house'] as num?)?.toInt() ?? 1;
+            final isRx = ast['isRetrograde'] == true;
+            final contacts = (ast['contacts'] as List?) ?? const [];
+            final isPinned = asteroids.pinnedIds.contains(id);
+            return Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: contacts.isNotEmpty || isPinned
+                      ? AppTheme.secondary.withValues(alpha: 0.72)
+                      : AppTheme.border,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        '⚳',
+                        style: TextStyle(
+                          color: contacts.isNotEmpty
+                              ? AppTheme.gold
+                              : AppTheme.secondary,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${numStr != null ? '($numStr) ' : ''}$name${isRx ? ' ℞' : ''}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.text,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign (H$house)${orbClass.isNotEmpty ? ' • $orbClass' : ''}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.secondary,
+                                fontSize: 11,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      _wheelPinButton(
+                        key: Key('asteroid_pin_$id'),
+                        isPinned: isPinned,
+                        pinTooltip: 'Pin asteroid onto wheel',
+                        onPressed: () => asteroids.onTogglePin(id),
+                      ),
+                    ],
+                  ),
+                  if (contacts.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: contacts.take(3).whereType<Map>().map((c) {
+                        final orb = (c['orbDeg'] as num?)?.toDouble() ?? 0.0;
+                        return _tag(
+                          '${c['aspectName'] ?? ''} ${c['bodyName'] ?? ''} (${orb.toStringAsFixed(2)}°)',
+                          AppTheme.gold,
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          }),
+      ],
+    );
+  }
+}
+

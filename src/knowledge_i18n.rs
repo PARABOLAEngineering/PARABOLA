@@ -1,0 +1,355 @@
+//! Embedded offline translations for PARABOLA Knowledgebase articles,
+//! tradition lenses, categories, and zodiac/lunar entries across all 14 languages.
+//!
+//! Uses `include_str!` + `OnceLock` with existing `serde_json` (zero extra crates,
+//! 100% deterministic offline operation).
+
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
+use serde::Deserialize;
+
+use crate::knowledge::{
+    KnowledgeArticle, TraditionLensInfo, get_knowledge_article,
+    list_knowledge_articles_filtered,
+};
+use crate::ui_theme::normalize_language_code;
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct KbLensTrans {
+    label: String,
+    description: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct KbArticleTrans {
+    title: String,
+    subtitle: String,
+    astronomy: String,
+    astrology: String,
+    preparation_notes: String,
+    keywords: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct KbSignTrans {
+    name: String,
+    overview: String,
+    astronomy_note: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct KbHouseTrans {
+    title: String,
+    overview: String,
+    diurnal_zone: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+struct KbNakshatraTrans {
+    name: String,
+    deity: String,
+    shakti: String,
+    interpretation: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default)]
+struct KbZodiacTrans {
+    signs: HashMap<String, KbSignTrans>,
+    houses: HashMap<String, KbHouseTrans>,
+    nakshatras: HashMap<String, KbNakshatraTrans>,
+    planets: HashMap<String, String>,
+    templates: HashMap<String, String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default)]
+struct KbPack {
+    categories: HashMap<String, String>,
+    lenses: HashMap<String, KbLensTrans>,
+    articles: HashMap<String, KbArticleTrans>,
+    zodiac: KbZodiacTrans,
+}
+
+static KB_PACKS: OnceLock<HashMap<&'static str, KbPack>> = OnceLock::new();
+
+fn kb_packs() -> &'static HashMap<&'static str, KbPack> {
+    KB_PACKS.get_or_init(|| {
+        let raw_entries: &[(&'static str, &'static str)] = &[
+            ("es", include_str!("../flutter_ui/assets/l10n/kb_es.json")),
+            ("fr", include_str!("../flutter_ui/assets/l10n/kb_fr.json")),
+            ("ja", include_str!("../flutter_ui/assets/l10n/kb_ja.json")),
+            ("el", include_str!("../flutter_ui/assets/l10n/kb_el.json")),
+            ("ru", include_str!("../flutter_ui/assets/l10n/kb_ru.json")),
+            ("ar", include_str!("../flutter_ui/assets/l10n/kb_ar.json")),
+            ("pt_BR", include_str!("../flutter_ui/assets/l10n/kb_pt_BR.json")),
+            ("hi", include_str!("../flutter_ui/assets/l10n/kb_hi.json")),
+            ("bn", include_str!("../flutter_ui/assets/l10n/kb_bn.json")),
+            ("mr", include_str!("../flutter_ui/assets/l10n/kb_mr.json")),
+            ("zh_Hans", include_str!("../flutter_ui/assets/l10n/kb_zh_Hans.json")),
+            ("zh_Hant", include_str!("../flutter_ui/assets/l10n/kb_zh_Hant.json")),
+            ("ko", include_str!("../flutter_ui/assets/l10n/kb_ko.json")),
+        ];
+        let mut map = HashMap::with_capacity(raw_entries.len());
+        for (code, raw) in raw_entries {
+            if let Ok(parsed) = serde_json::from_str::<KbPack>(raw) {
+                map.insert(*code, parsed);
+            }
+        }
+        map
+    })
+}
+
+/// Resolves an explicit language override or falls back to the Investigator Profile language.
+pub fn resolve_effective_kb_lang(explicit_lang: Option<&str>) -> String {
+    if let Some(raw) = explicit_lang {
+        let trimmed = raw.trim();
+        if !trimmed.is_empty() {
+            return normalize_language_code(trimmed);
+        }
+    }
+    normalize_language_code(
+        crate::ui_theme::get_ui_preferences()
+            .investigator_profile
+            .effective_language(),
+    )
+}
+
+/// Translates a `TraditionLensInfo` in place when a non-English language pack exists.
+pub fn localize_tradition_lens(lens: &mut TraditionLensInfo, lang: &str) {
+    let norm = normalize_language_code(lang);
+    if norm == "en" {
+        return;
+    }
+    let Some(pack) = kb_packs().get(norm.as_str()) else {
+        return;
+    };
+    if let Some(tr) = pack.lenses.get(&lens.id) {
+        if !tr.label.trim().is_empty() {
+            lens.label = tr.label.clone();
+        }
+        if !tr.description.trim().is_empty() {
+            lens.description = tr.description.clone();
+        }
+    }
+}
+
+/// Translates a `KnowledgeArticle` in place when a non-English language pack exists.
+pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
+    if article.is_user_contributed {
+        return;
+    }
+    let norm = normalize_language_code(lang);
+    if norm == "en" {
+        return;
+    }
+    let Some(pack) = kb_packs().get(norm.as_str()) else {
+        return;
+    };
+
+    if let Some(tr) = pack.articles.get(&article.slug) {
+        if !tr.title.trim().is_empty() {
+            article.title = tr.title.clone();
+        }
+        if !tr.subtitle.trim().is_empty() {
+            article.subtitle = tr.subtitle.clone();
+        }
+        if !tr.astronomy.trim().is_empty() {
+            article.astronomy = tr.astronomy.clone();
+        }
+        if !tr.astrology.trim().is_empty() {
+            article.astrology = tr.astrology.clone();
+        }
+        if !tr.preparation_notes.trim().is_empty() {
+            article.preparation_notes = tr.preparation_notes.clone();
+        }
+        if !tr.keywords.is_empty() {
+            article.keywords = tr.keywords.clone();
+        }
+        return;
+    }
+
+    if article.slug.starts_with("kb://signs/")
+        && let Some(tr) = pack.zodiac.signs.get(&article.slug)
+    {
+        if !tr.name.trim().is_empty() {
+            article.title = if article.symbol.trim().is_empty() {
+                tr.name.clone()
+            } else {
+                format!("{} {}", article.symbol.trim(), tr.name.trim())
+            };
+        }
+        if !tr.overview.trim().is_empty() {
+            article.astrology = tr.overview.clone();
+        }
+        if !tr.astronomy_note.trim().is_empty() {
+            article.astronomy = tr.astronomy_note.clone();
+        }
+        return;
+    }
+
+    if article.slug.starts_with("kb://houses/")
+        && let Some(tr) = pack.zodiac.houses.get(&article.slug)
+    {
+        if !tr.title.trim().is_empty() {
+            article.title = tr.title.clone();
+        }
+        if !tr.overview.trim().is_empty() {
+            article.astrology = tr.overview.clone();
+        }
+        if !tr.diurnal_zone.trim().is_empty() {
+            article.astronomy = tr.diurnal_zone.clone();
+        }
+        return;
+    }
+
+    if article.slug.starts_with("kb://nakshatras/")
+        && let Some(tr) = pack.zodiac.nakshatras.get(&article.slug)
+    {
+        if !tr.name.trim().is_empty() {
+            article.title = tr.name.clone();
+        }
+        if !tr.deity.trim().is_empty() && !tr.shakti.trim().is_empty() {
+            article.subtitle = format!("{} • {}", tr.deity.trim(), tr.shakti.trim());
+        }
+        if !tr.interpretation.trim().is_empty() {
+            article.astrology = tr.interpretation.clone();
+        }
+    }
+}
+
+/// Lists Knowledgebase articles filtered by category/lenses/tag and Unicode search
+/// in the resolved language.
+pub fn list_knowledge_articles_filtered_localized(
+    category: Option<&str>,
+    search: Option<&str>,
+    lenses: Option<&[String]>,
+    tag: Option<&str>,
+    include_user: bool,
+    lang: Option<&str>,
+) -> Vec<KnowledgeArticle> {
+    let eff_lang = resolve_effective_kb_lang(lang);
+    if eff_lang == "en" {
+        return list_knowledge_articles_filtered(category, search, lenses, tag, include_user);
+    }
+
+    let query = search
+        .map(|s| s.trim().to_lowercase())
+        .filter(|s| !s.is_empty());
+
+    let articles = list_knowledge_articles_filtered(category, None, lenses, tag, include_user);
+    let mut out = Vec::with_capacity(articles.len());
+    for mut art in articles {
+        let orig_hay = if query.is_some() {
+            Some(format!(
+                "{} {} {} {}",
+                art.slug,
+                art.title,
+                art.keywords.join(" "),
+                art.user_tags.join(" "),
+            )
+            .to_lowercase())
+        } else {
+            None
+        };
+        localize_knowledge_article(&mut art, &eff_lang);
+        if let Some(ref q) = query {
+            let loc_hay = format!(
+                "{} {} {} {} {} {} {}",
+                art.slug,
+                art.title,
+                art.subtitle,
+                art.astronomy,
+                art.astrology,
+                art.keywords.join(" "),
+                art.user_tags.join(" "),
+            )
+            .to_lowercase();
+            let orig_match = orig_hay.as_deref().is_some_and(|h| h.contains(q));
+            if !loc_hay.contains(q) && !orig_match {
+                continue;
+            }
+        }
+        out.push(art);
+    }
+    out
+}
+
+/// Resolves and localizes a single Knowledgebase article by slug or deep-link URI.
+pub fn get_knowledge_article_localized(
+    slug_or_uri: &str,
+    lang: Option<&str>,
+) -> Option<KnowledgeArticle> {
+    let mut art = get_knowledge_article(slug_or_uri)?;
+    let eff_lang = resolve_effective_kb_lang(lang);
+    localize_knowledge_article(&mut art, &eff_lang);
+    Some(art)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ui_theme::SUPPORTED_LANGUAGE_CODES;
+
+    #[test]
+    fn all_13_non_english_kb_packs_load_and_localize_master_of_nativity() {
+        let packs = kb_packs();
+        assert_eq!(packs.len(), 13);
+
+        for code in SUPPORTED_LANGUAGE_CODES.iter().copied() {
+            let art = get_knowledge_article_localized(
+                "kb://traditions/master-of-the-nativity",
+                Some(code),
+            )
+            .expect("master-of-the-nativity exists");
+            assert!(!art.title.trim().is_empty(), "empty title for {code}");
+            assert!(!art.astrology.trim().is_empty(), "empty astrology for {code}");
+            if code != "en" {
+                let en_art = get_knowledge_article("kb://traditions/master-of-the-nativity").unwrap();
+                assert_ne!(art.title, en_art.title, "untranslated title for {code}");
+                assert_ne!(art.astrology, en_art.astrology, "untranslated body for {code}");
+            }
+        }
+    }
+
+    #[test]
+    fn marathi_distinct_from_hindi_and_chinese_scripts_distinct() {
+        let hi = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("hi"))
+            .unwrap();
+        let mr = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("mr"))
+            .unwrap();
+        assert_ne!(hi.astronomy, mr.astronomy);
+        assert_ne!(hi.astrology, mr.astrology);
+
+        let hans = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("zh_Hans"))
+            .unwrap();
+        let hant = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("zh_Hant"))
+            .unwrap();
+        assert_ne!(hans.title, hant.title);
+        assert_ne!(hans.astrology, hant.astrology);
+    }
+
+    #[test]
+    fn localized_search_finds_entries_in_native_script_and_english_slug() {
+        let ja_hits = list_knowledge_articles_filtered_localized(
+            None,
+            Some("ネイタル"),
+            None,
+            None,
+            true,
+            Some("ja"),
+        );
+        assert!(
+            ja_hits
+                .iter()
+                .any(|a| a.slug == "kb://traditions/master-of-the-nativity"),
+            "Expected Japanese search hit for Master of the Nativity"
+        );
+    }
+}

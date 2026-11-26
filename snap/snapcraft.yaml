@@ -1,0 +1,58 @@
+name: parabola
+base: core24
+version: '1.0.0'
+summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library
+description: |
+  PARABOLA is a free, libre, open-source astrological computation and research
+  suite engineered in Rust (Laminar One) and Flutter under AGPL-3.0-or-later.
+  Computes +/-13,000-year planetary, lunar, node, asteroid, and fixed-star
+  ephemerides natively offline using JPL DE441 / Swiss Ephemeris with zero
+  telemetry and zero cloud dependencies.
+license: AGPL-3.0-or-later
+grade: stable
+confinement: strict
+icon: packaging/linux/org.deptoftheunseen.PARABOLA.png
+
+apps:
+  parabola:
+    command: bin/parabola
+    desktop: meta/gui/parabola.desktop
+    extensions: [gnome]
+    plugs:
+      - home
+      - removable-media
+      - network
+      - network-bind
+      - audio-playback
+  cli:
+    command: bin/parabola-cli
+    plugs:
+      - home
+      - network
+  apheliond:
+    command: bin/apheliond
+    plugs:
+      - network
+      - network-bind
+
+parts:
+  parabola-bundle:
+    plugin: dump
+    source: .
+    organize:
+      dist/linux-bundle: lib/parabola
+      packaging/linux/parabola-launcher.sh: bin/parabola
+      packaging/linux/org.deptoftheunseen.PARABOLA.png: meta/gui/parabola.png
+    stage:
+      - lib/parabola
+      - bin/parabola
+      - meta/gui/parabola.png
+    override-prime: |
+      craftctl default
+      mkdir -p "$CRAFT_PRIME/bin" "$CRAFT_PRIME/meta/gui"
+      cp -f "$CRAFT_PRIME/lib/parabola/parabola-cli" "$CRAFT_PRIME/bin/parabola-cli"
+      cp -f "$CRAFT_PRIME/lib/parabola/apheliond" "$CRAFT_PRIME/bin/apheliond"
+      chmod +x "$CRAFT_PRIME/bin/parabola" "$CRAFT_PRIME/bin/parabola-cli" "$CRAFT_PRIME/bin/apheliond"
+      sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/parabola.png|' \
+        "$CRAFT_PART_SRC/packaging/linux/org.deptoftheunseen.PARABOLA.desktop" \
+        > "$CRAFT_PRIME/meta/gui/parabola.desktop"

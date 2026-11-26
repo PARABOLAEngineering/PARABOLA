@@ -1,0 +1,1773 @@
+{
+  "categories": {
+    "all": "Tout",
+    "signs": "Signes du Zodiaque (12)",
+    "decans": "Décans / Faces (36)",
+    "nakshatras": "Nakshatras (27)",
+    "houses": "Maisons / Bhāvas (12)",
+    "bodies": "Corps célestes (NASA)",
+    "astronomy": "Astronomie et concepts",
+    "traditions": "Traditions et notions",
+    "sabian_symbols": "Symboles sabians (360°)",
+    "user_notes": "Mes notes",
+    "years_of_life": "Années de vie (0–120)",
+    "transits": "Retours et transits",
+    "aspects": "Aspects",
+    "lunations": "Phases lunaires",
+    "cycles": "Cycles mondiaux"
+  },
+  "lenses": {
+    "astronomy": {
+      "label": "Astronomie et science",
+      "description": "Métriques physiques NASA / JPL, mécanique orbitale et télémétrie optique Swiss Ephemeris."
+    },
+    "hellenistic": {
+      "label": "Hellénistique",
+      "description": "Terminologie méditerranéenne du IIe s. av. n. è. au VIIe s. de n. è. (hairesis/secte, maisons en signes entiers, lots ou kleroi, aphesis)."
+    },
+    "medieval": {
+      "label": "Médiévale et traditionnelle",
+      "description": "Dignités essentielles, termes/bornes, hayz, réception mutuelle et sources de la Renaissance."
+    },
+    "vedic": {
+      "label": "Védique / Jyotisha",
+      "description": "Référentiels sidéraux des rashis, modèles d'ayanamsa, 27 nakshatras, noms des grahas et drishti."
+    },
+    "modern": {
+      "label": "Moderne",
+      "description": "Corps extérieurs télescopiques postérieurs à 1781 (Uranus, Neptune, Pluton, Chiron) et approches archétypales."
+    },
+    "uranian": {
+      "label": "Uranienne / Cosmobiologie",
+      "description": "Symétries de cadran à 90° et 45° de l'École de Hambourg / Ebertin, mi-points et axes du 4e harmonique."
+    },
+    "mundane": {
+      "label": "Mondiale et cycles",
+      "description": "Conjonctions synodiques séculaires, séries d'éclipses (Saros), ingrès solsticiaux et conjonctions de long terme."
+    },
+    "personal": {
+      "label": "Mes notes",
+      "description": "Vos propres articles ajoutés à la Base de connaissances, recherches de terrain et notes d'étude personnelles."
+    }
+  },
+  "articles": {
+    "kb://bodies/sun": {
+      "title": "Soleil (Sol • Étoile de séquence principale G2V)",
+      "subtitle": "99,86 % de la masse du Système solaire • Ancre barycentrique du Système solaire",
+      "astronomy": "Étoile naine jaune G2V de population I fusionnant ~600 millions de tonnes d'hydrogène en hélium chaque seconde dans un cœur à ~15 millions de K. L'obliquité axiale terrestre de 23,439° fait osciller symétriquement la position écliptique apparente du Soleil entre les déclinaisons −23,44° et +23,44° sur une année tropique de 365,2422 jours, définissant les saisons terrestres (L_s).",
+      "astrology": "Ancre traditionnelle du thème astrologique déterminant l'éclairement solaire, l'élongation planétaire, la secte (diurne au-dessus de l'horizon / nocturne au-dessous) et les bandes de proximité solaire cazimi/combustion calculées en direct dans PARABOLA via swe_pheno_ut.",
+      "preparationNotes": "Ne jamais observer directement sans filtre solaire certifié ISO 12312-2. La Terre atteint son périhélie (~0,983 UA) début janvier et son aphélie (~1,017 UA) début juillet.",
+      "keywords": [
+        "Soleil",
+        "Sol",
+        "SDO",
+        "1 UA",
+        "Cycle solaire",
+        "Saisons terrestres"
+      ]
+    },
+    "kb://bodies/moon": {
+      "title": "Lune (Luna • Satellite naturel de la Terre)",
+      "subtitle": "Astre rocheux en rotation synchrone • Cycle synodique de 29,53 jours et moteur des marées",
+      "astronomy": "Formée il y a ~4,5 milliards d'années, probablement lors d'un impact géant d'un corps de la taille de Mars (Théia) avec la proto-Terre. Son orbite s'établit en moyenne à 384 400 km, inclinée de 5,145° sur l'écliptique avec une excentricité de 0,0549, produisant les extrêmes réguliers de périgée (~356 500–363 300 km) et d'apogée (~405 500–406 700 km) ainsi que les lunistices majeurs et mineurs de ~18,613 ans.",
+      "astrology": "Parcourt ~13,2° par jour en traversant les 12 signes en 27,32 jours (sidéral) et accomplit ses huit octants de phase observationnels en 29,53 jours (synodique). Les éclipses se produisent strictement lorsque les syzygies de Nouvelle ou Pleine Lune tombent près de ses nœuds orbitaux.",
+      "preparationNotes": "PARABOLA calcule en direct les pourcentages de distance périgée/apogée de la Lune, la parallaxe horizontale (~0,90°–1,02°) et l'éclairement du terminateur directement à partir de swe_pheno_ut et swe_nod_aps_ut de Swiss Ephemeris.",
+      "keywords": [
+        "Lune",
+        "Luna",
+        "LRO",
+        "Périgée",
+        "Apogée",
+        "Lunistice / Arrêt lunaire"
+      ]
+    },
+    "kb://bodies/mercury": {
+      "title": "Mercure (☿ • Planète tellurique la plus interne)",
+      "subtitle": "Résonance spin-orbite 3:2 • Excentricité orbitale extrême (0,2056)",
+      "astronomy": "Mercure fait le tour du Soleil tous les 87,97 jours à un demi-grand axe de 0,3871 UA avec la plus forte excentricité de toutes les planètes majeures (0,3075 UA au périhélie à 0,4667 UA à l'aphélie). Verrouillé en résonance spin-orbite 3:2 avec une inclinaison axiale quasi nulle (0,034°), il ne connaît aucune saison : l'échauffement de surface oscille entre 100 K et 700 K uniquement selon la distance et la lente insolation solaire.",
+      "astrology": "Planète inférieure toujours située à moins de 18°–28° du Soleil, Mercure alterne fréquemment entre Étoile du Matin (orientale, se levant avant l'aube) et Étoile du Soir (occidentale, se couchant après le crépuscule), exécutant trois boucles rétrogrades d'environ 22 jours par an.",
+      "preparationNotes": "Observez-le près de l'horizon lors de sa plus grande élongation orientale ou occidentale : il s'élève rarement haut dans un ciel noir en raison de son attache solaire serrée.",
+      "keywords": [
+        "Mercure",
+        "MESSENGER",
+        "Élongation",
+        "Résonance 3:2",
+        "Périhélie"
+      ]
+    },
+    "kb://bodies/venus": {
+      "title": "Vénus (♀ • Monde tellurique voilé de nuages)",
+      "subtitle": "Rotation axiale rétrograde • Phases télescopiques complètes du croissant à la gibbeuse",
+      "astronomy": "Presque jumelle de la Terre par la taille (6051,8 km de rayon) et la densité, Vénus orbite tous les 224,70 jours à 0,7233 UA selon une trajectoire quasi circulaire (e = 0,0068). Elle tourne à l'envers sur son axe (243,02 jours terrestres, obliquité de 177,36°), donnant une inclinaison effective de seulement 2,64° et des saisons négligeables sous une atmosphère de CO₂ super-rotative à 92 bars et un manteau réfléchissant d'acide sulfurique.",
+      "astrology": "L'observation par Galilée en 1610 de Vénus parcourant des phases complètes — croissant, quartier et gibbeuse — démontra la géométrie héliocentrique. La Terre et Vénus tracent une résonance orbitale quasi exacte de 8:13 tous les 8 ans (~5 cycles synodiques de 583,92 jours).",
+      "preparationNotes": "Vénus brille le plus intensément (mag −4,5 à −4,8) durant sa phase en croissant d'environ 25–35 %, peu avant ou après la conjonction inférieure en raison de sa proximité (~0,28 UA).",
+      "keywords": [
+        "Vénus",
+        "Magellan",
+        "Étoile du matin",
+        "Étoile du soir",
+        "Phases",
+        "Galilée"
+      ]
+    },
+    "kb://bodies/earth": {
+      "title": "Terre (⊕ • Référentiel géocentrique)",
+      "subtitle": "Ligne de base écliptique de 1,000 UA • Obliquité de 23,439° et précession de 25 772 ans",
+      "astronomy": "Les thèmes astronomiques mesurent les longitudes géocentriques apparentes le long du plan de l'orbite terrestre (l'écliptique), incliné de ~23,439° sur l'équateur de rotation terrestre. La Terre se déplace le plus vite près du périhélie début janvier (0,983 UA, 30,29 km/s) et le plus lentement près de l'aphélie début juillet (1,017 UA, 29,29 km/s), rendant le printemps et l'été astronomiques boréaux ~7 jours plus longs que l'automne et l'hiver.",
+      "astrology": "En mode héliocentrique ou vue planétaire, la Terre se situe exactement à 180° à l'opposé de la longitude écliptique du Soleil géocentrique. PARABOLA utilise directement le vecteur équatorial J2000 de la Terre pour calculer les saisons et la parallaxe pour tout observateur.",
+      "preparationNotes": "Le couple gravitationnel lunisolaire fait pivoter lentement l'axe de rotation terrestre dans le sens horaire à raison de 50,29\"/an (~1° tous les 71,6 ans), séparant le référentiel équinoxial tropique des étoiles fixes et des ayanamsas sidéraux.",
+      "keywords": [
+        "Terre",
+        "Bille bleue",
+        "Apollo 17",
+        "Écliptique",
+        "Obliquité",
+        "Précession"
+      ]
+    },
+    "kb://bodies/mars": {
+      "title": "Mars (♂ • Monde désertique tellurique)",
+      "subtitle": "Inclinaison axiale de 25,19° (saisons proches de la Terre) • Éclat excentrique en opposition",
+      "astronomy": "Orbitant à 1,5237 UA avec une excentricité marquée (0,0934), Mars alterne entre oppositions « périhéliques » brillantes (~0,38 UA, −2,9 mag) et oppositions « aphéliques » plus faibles (~0,68 UA, −1,4 mag). Son obliquité axiale de 25,19° et son jour solaire de 24 h 39 min engendrent des retraits saisonniers nets des calottes polaires de CO₂ mesurés par la longitude solaire aréocentrique (L_s).",
+      "astrology": "Rétrograde environ tous les 26 mois (période synodique de 779,94 jours) autour de l'opposition Terre-Mars, traçant de vastes boucles ou trajectoires apparentes en Z sous l'effet de l'inclinaison orbitale près de l'opposition.",
+      "preparationNotes": "PARABOLA rapporte en direct la longitude solaire L_s de Mars, la latitude subsolaire et les saisons martiennes boréale/australe via Swiss Ephemeris + vecteurs polaires IAU WGCCRE.",
+      "keywords": [
+        "Mars",
+        "Hubble",
+        "Ls aréocentrique",
+        "Opposition",
+        "Rétrograde"
+      ]
+    },
+    "kb://bodies/jupiter": {
+      "title": "Jupiter (♃ • Géante ancre de masse du Système solaire)",
+      "subtitle": "Orbite de 11,86 ans • 2,5× la masse de toutes les autres planètes et lunes galiléennes",
+      "astronomy": "Renfermant 2,5 fois la masse combinée de toutes les autres planètes du Système solaire, Jupiter protège les mondes intérieurs par diffusion gravitationnelle et sculpte les lacunes de Kirkwood dans la ceinture d'astéroïdes. Tournant en moins de 10 heures avec seulement 3,13° d'inclinaison axiale (saisons négligeables), ses bandes nuageuses et sa Grande Tache Rouge éclipsent toutes les planètes hormis Vénus et Mars au maximum d'opposition.",
+      "astrology": "Parcourt environ un signe zodiacal par an (~30°/an) avec des arcs rétrogrades annuels de ~121 jours tous les 398,9 jours, rejoignant Saturne tous les 19,86 ans dans le cycle de la Grande Conjonction.",
+      "preparationNotes": "De simples jumelles 10×50 résolvent Io, Europe, Ganymède et Callisto — les quatre lunes dont la découverte par Galilée en janvier 1610 constitue un jalon majeur de la bibliothèque classique de PARABOLA.",
+      "keywords": [
+        "Jupiter",
+        "Juno",
+        "Lunes galiléennes",
+        "11,86 ans",
+        "Grande Conjonction"
+      ]
+    },
+    "kb://bodies/saturn": {
+      "title": "Saturne (♄ • Géante annelée Chronocrator)",
+      "subtitle": "Orbite de 29,46 ans • Cycle saisonnier d'inclinaison du plan des anneaux de 26,73°",
+      "astronomy": "Orbitant à 9,58 UA tous les 29,457 ans juliens, Saturne affiche une densité moyenne inférieure à celle de l'eau liquide (0,687 g/cm³) et un système emblématique d'anneaux large de 282 000 km, fait de glace d'eau presque pure de quelques mètres d'épaisseur moyenne. Son obliquité de 26,73° reflétant celle de la Terre, il connaît des saisons marquées de 7,4 ans, plaçant les anneaux rigoureusement par la tranche deux fois par année saturnienne (août 2009 et mars 2025) et modulant sa magnitude visuelle (calculée via le facteur d'anneaux Mallama-Hilton dans swe_pheno_ut).",
+      "astrology": "Surnommé Chronocrator (Maître du Temps) dans les textes classiques pour son retour de ~29,5 ans et sa visibilité nette (~0,0 à +0,8 mag) à ~12,2°/an.",
+      "preparationNotes": "Remarquez comme les passages par le plan des anneaux de Saturne en 2009 et 2025 correspondent directement à Saturne L_s ≈ 0° / 180° dans la télémétrie saisonnière de PARABOLA.",
+      "keywords": [
+        "Saturne",
+        "Cassini",
+        "Anneaux",
+        "Retour de Saturne",
+        "Équinoxe des anneaux"
+      ]
+    },
+    "kb://bodies/uranus": {
+      "title": "Uranus (♅ • Géante de glace couchée sur le flanc)",
+      "subtitle": "Orbite de 84,02 ans • Obliquité axiale extrême de 97,77° (jour/nuit polaire de 42 ans)",
+      "astronomy": "Découvert au télescope par William Herschel le 13 mars 1781, Uranus est une froide géante de glaces (glaces d'eau, d'ammoniac et de méthane sur noyau rocheux) orbitant à 19,19 UA tous les 84,02 ans. Basculé à 97,77° sur le flanc, chaque pôle uranien subit environ 42 années terrestres continues de lumière solaire suivies de 42 ans d'obscurité, générant de vifs contrastes saisonniers hémisphériques au fil de ses quarts de 21 ans.",
+      "astrology": "Avec une magnitude visuelle moyenne de ~+5,7, Uranus frôle la limite de l'œil nu sous ciel noir et demeure ~7 ans par signe zodiacal, situant son opposition vers 42 ans.",
+      "preparationNotes": "Suivez l'écliptique aux jumelles depuis le mode planétarium Ciel Nocturne de PARABOLA pour repérer son discret disque ponctuel cyan pâle.",
+      "keywords": [
+        "Uranus",
+        "Voyager 2",
+        "Géante de glace",
+        "Inclinaison axiale",
+        "84 ans"
+      ]
+    },
+    "kb://bodies/neptune": {
+      "title": "Neptune (♆ • Géante de glace extérieure au méthane)",
+      "subtitle": "Orbite de 164,8 ans • Première planète découverte par le calcul des perturbations gravitationnelles",
+      "astronomy": "Jamais visible à l'œil nu (+7,8 mag), Neptune fut prédit mathématiquement indépendamment par Urbain Le Verrier et John Couch Adams à partir d'anomalies inexpliquées de l'orbite d'Uranus, puis observé au télescope par Johann Galle le 23 septembre 1846. À 30,07 UA, l'éclairement solaire est ~900× plus faible que sur Terre, mais la chaleur interne alimente des vents supersoniques dépassant 2000 km/h durant ses saisons de 41 ans.",
+      "astrology": "A achevé sa toute première révolution orbitale complète depuis sa découverte en juillet 2011 ; progresse d'environ 2,2° par an (~14 ans par signe).",
+      "preparationNotes": "Requiert des jumelles 7×50 ou un petit télescope ; n'avance que d'environ 0,006°/jour devant les étoiles d'arrière-plan.",
+      "keywords": [
+        "Neptune",
+        "Voyager 2",
+        "Perturbation",
+        "164,8 ans",
+        "Géante de glace"
+      ]
+    },
+    "kb://bodies/pluto": {
+      "title": "Pluton (♇ • Planète naine de la ceinture de Kuiper)",
+      "subtitle": "Orbite résonante 3:2 de 247,9 ans • Inclinaison de 17,16° et vitesse asymétrique par signe",
+      "astronomy": "Révélé avec une netteté inédite par le survol de New Horizons de la NASA en juillet 2015, Pluton mesure 2377 km de diamètre avec le bassin de glace d'azote Sputnik Planitia et des montagnes de glace d'eau. Son orbite très excentrique (0,2488) et inclinée de 17,16° le fait pénétrer à l'intérieur de l'orbite de Neptune au périhélie (29,66 UA, 1979–1999) jusqu'à 49,31 UA à l'aphélie, faisant varier la durée de traversée d'un signe de ~11,5 ans (Scorpion) à ~31 ans (Taureau).",
+      "astrology": "Suivi dans PARABOLA sur toute l'étendue barycentrique JPL DE441 de 30 390 ans ; atteint de hautes latitudes écliptiques (jusqu'à ±17° hors du plan de l'écliptique).",
+      "preparationNotes": "À ~+14,3 mag, Pluton exige visuellement des télescopes d'amateur moyens à grands (~250 mm d'ouverture).",
+      "keywords": [
+        "Pluton",
+        "New Horizons",
+        "Ceinture de Kuiper",
+        "Résonance 3:2",
+        "248 ans"
+      ]
+    },
+    "kb://bodies/chiron": {
+      "title": "2060 Chiron / 95P (⚷ • Centaure prototype)",
+      "subtitle": "Orbite de 50,4 ans croisant les planètes entre Saturne et Uranus",
+      "astronomy": "Découvert par Charles Kowal en 1977, 2060 Chiron (~218 km de large) fut le premier membre reconnu de la population des « centaures » : des planétésimaux glacés dispersés vers l'intérieur depuis la ceinture de Kuiper sur des orbites chaotiques croisant les planètes géantes. Au périhélie (~8,47 UA, à l'intérieur de l'orbite de Saturne), Chiron sublime des glaces volatiles en une chevelure cométaire active (double désignation 95P/Chiron).",
+      "astrology": "En raison de sa forte excentricité (0,379), son séjour par signe varie inégalement de moins de 2 ans (Balance) à plus de 8 ans (Bélier), revenant à sa longitude natale vers 49–51 ans.",
+      "preparationNotes": "PARABOLA calcule Chiron directement depuis les éléments principaux d'astéroïdes de Swiss Ephemeris sur les plages multiséculaires DE441.",
+      "keywords": [
+        "Chiron",
+        "Centaure",
+        "2060 Chiron",
+        "95P",
+        "Planétésimal"
+      ]
+    },
+    "kb://bodies/lunar-nodes": {
+      "title": "Nœuds lunaires (☊ Nord • ☋ Sud)",
+      "subtitle": "Axe d'intersection avec le plan écliptique • Régression rétrograde de 18,613 ans",
+      "astronomy": "Plutôt que des masses physiques, les Nœuds lunaires sont les deux points géométriques opposés où le plan orbital lunaire incliné à 5,145° coupe le plan de l'écliptique (Nœud Nord/Ascendant au passage du sud au nord ; Nœud Sud/Descendant opposé à 180°). Les couples de marée solaires entraînent cette intersection à reculons le long de l'écliptique à −19,35°/an, gouvernant les saisons d'éclipses de 173,31 jours et le cycle du lunistice de 18,613 ans.",
+      "astrology": "Chaque éclipse solaire et lunaire impose une syzygie de Nouvelle ou Pleine Lune près de ☊ ou ☋. Le Nœud Moyen lisse les perturbations solaires à court terme ; le Nœud Vrai oscille par des stations toutes les quelques semaines.",
+      "preparationNotes": "Observez les saisons d'éclipses 2024–2026 suivre la transition nodale Poissons–Vierge / Bélier–Balance tandis que la Lune achève son Lunistice majeur.",
+      "keywords": [
+        "Nœuds lunaires",
+        "Rahu",
+        "Ketu",
+        "Cycle draconique",
+        "Axe des éclipses",
+        "18,6 ans"
+      ]
+    },
+    "kb://astronomy/galactic-center": {
+      "title": "Centre galactique (Sagittarius A* • Région IAU Sgr)",
+      "subtitle": "Trou noir supermassif de 4,3 millions de M☉ • ~27°10' Sagittaire (Tropique 2026)",
+      "astronomy": "Situé à 8,178 kpc (~26 670 années-lumière) en direction de la constellation du Sagittaire, le Centre galactique abrite Sagittarius A* (Sgr A*), un trou noir supermassif d'environ 4,3 millions de masses solaires directement imagé par l'Event Horizon Telescope. Son origine de coordonnées IAU 1958 se situe en J2000 AD 17h45m40,04s, Déc −29°00'28,1\" (longitude écliptique ~266°51' à J2000, précessant à +50,29\"/an jusqu'à ~27°10' Sagittaire en 2026, ~5,6° au sud de l'écliptique). Comme le Système solaire orbite autour de Sgr A* à ~220–230 km/s selon une inclinaison de ~60,2° sur le disque de la Voie lactée, le plan galactique coupe nettement le zodiaque vers 27° Sagittaire et ~27° Gémeaux.",
+      "astrology": "Sert à la fois de point de référence notable du ciel profond (~27° Sagittaire tropique) et d'ancre à 0° Sagittaire dans les systèmes sidéraux alignés sur la galaxie de Swiss Ephemeris (disponibles dans les modes sidéraux Laminar One de PARABOLA : SE_SIDM_GALCENT_0SAG et SE_SIDM_GALEQU_IAU1958).",
+      "preparationNotes": "Sous un ciel noir d'été boréal ou d'hiver austral, on distingue les denses nuages stellaires de la Lagune, Trifide et de la Pipe encadrant le bulbe galactique bas au-dessus de l'horizon du Sagittaire.",
+      "keywords": [
+        "Centre galactique",
+        "Sagittarius A*",
+        "Voie lactée",
+        "Chandra",
+        "Spitzer",
+        "27 Sagittaire"
+      ]
+    },
+    "kb://astronomy/syzygy": {
+      "title": "Syzygie (Alignement gravitationnel colinéaire)",
+      "subtitle": "Nouvelle Lune, Pleine Lune, éclipses, transits et alignement maximal des marées",
+      "astronomy": "Du grec ancien « syzygia » (attelage commun), une syzygie survient lorsque trois corps célestes s'alignent approximativement en ligne droite dans l'espace — principalement Soleil, Terre et Lune en conjonction à 0° (Nouvelle Lune) et en opposition à 180° (Pleine Lune). Durant la syzygie, les potentiels de marée solaire et lunaire s'additionnent constructivement, générant des marées de vives-eaux d'une amplitude côtière supérieure d'environ 40 % aux mortes-eaux de quadrature. Lorsqu'une syzygie tombe en outre près des nœuds lunaires (latitudes inférieures à ~±1,5° à la Nouvelle ou ±1,0° à la Pleine Lune), des éclipses solaires ou lunaires se produisent ; les transits de Mercure et Vénus devant le disque solaire sont des syzygies planétaires plus rares.",
+      "astrology": "L'astrologie hellénistique (Tétrabible de Ptolémée, Vettius Valens) considérait la syzygie prénatale — la dernière Nouvelle ou Pleine Lune précédant la naissance — comme un repère chronologique fondamental pour la durée de vie, la profection et la sensibilité aux éclipses.",
+      "preparationNotes": "Associez dans la Recherche de Motifs de PARABOLA « Séparer par phases lunaires » et « Éclipses uniquement » pour distinguer les syzygies mensuelles ordinaires des syzygies d'éclipses nodales.",
+      "keywords": [
+        "Syzygie",
+        "Nouvelle Lune",
+        "Pleine Lune",
+        "Éclipse",
+        "Vives-eaux",
+        "Opposition",
+        "Conjonction"
+      ]
+    },
+    "kb://astronomy/perigee-apogee-apsides": {
+      "title": "Périgée, apogée et apsides orbitales",
+      "subtitle": "Deuxième loi de Kepler • Distance minimale/maximale, vitesse angulaire et superlunes",
+      "astronomy": "Aucune orbite planétaire ou lunaire n'est un cercle parfait : toute ellipse possède deux apsides — son point le plus proche (Périgée pour la Lune orbitant la Terre ; Périhélie pour les planètes autour du Soleil) et son point le plus éloigné (Apogée / Aphélie). Selon la deuxième loi de Kepler (conservation du moment cinétique, r²θ' = cte), chaque corps atteint sa plus grande vitesse écliptique au périapside et la plus faible à l'apoapside. Au périgée lunaire (~356 500–363 300 km), la Lune paraît ~14 % plus large en diamètre angulaire et ~30 % plus brillante qu'à l'apogée (~405 500–406 700 km). Lorsque la Pleine Lune coïncide avec le périgée, le forçage des marées atteint une vive-eau périgéenne.",
+      "astrology": "La Lune Noire / Apogée Moyen lunaire (« Lilith ») suit l'axe d'apogée de la Lune en avançant lentement en sens direct en ~8,85 ans. PARABOLA calcule en direct les positions `swe_nod_aps_ut` de périgée/périhélie par époque de thème.",
+      "preparationNotes": "Consultez l'Inspecteur de Planètes dans la Vue Thème pour lire la progression apsidale exacte (`0%` = Périgée/Périhélie, `100%` = Apogée/Aphélie) et le diamètre angulaire apparent en secondes d'arc.",
+      "keywords": [
+        "Périgée",
+        "Apogée",
+        "Périhélie",
+        "Aphélie",
+        "Apsides",
+        "Superlune",
+        "Kepler"
+      ]
+    },
+    "kb://astronomy/retrograde-and-synodic-cycles": {
+      "title": "Mouvement rétrograde apparent et boucles synodiques",
+      "subtitle": "Parallaxe de dépassement orbital • Points d'inflexion stationnaires (dλ/dt = 0)",
+      "astronomy": "Les planètes n'inversent jamais physiquement le sens de leur orbite héliocentrique. Le mouvement rétrograde apparent résulte purement de la parallaxe relative Terre–planète lorsqu'une orbite intérieure plus rapide dépasse une orbite extérieure plus lente : à l'image d'une voiture plus rapide qui en double une plus lente sur l'autoroute et donne l'illusion que cette dernière recule brièvement devant des montagnes lointaines, la Terre dépassant Mars, Jupiter ou Saturne inverse leur trajectoire apparente d'ouest en est devant les constellations d'arrière-plan. Les planètes supérieures atteignent toujours leur distance minimale à la Terre et leur éclat maximal exactement au milieu de la rétrogradation (opposition solaire).",
+      "astrology": "Les stations rétrograde et directe (S℞ / SD) marquent des zéros d'inflexion de la vitesse écliptique (dλ/dt = 0) le long du cycle synodique, mis en relief dans les doctrines classiques de visibilité planétaire comme pics d'éclat (lever acronyque) pour les planètes extérieures et passages intérieurs invisibles pour Vénus et Mercure.",
+      "preparationNotes": "Faites glisser n'importe quelle planète en douceur dans le mode Réglage par aiguille de montre de PARABOLA pour observer les planètes supérieures inverser nettement leur course aux oppositions et les inférieures boucler autour des conjonctions.",
+      "keywords": [
+        "Rétrograde",
+        "Stationnaire",
+        "Cycle synodique",
+        "Parallaxe",
+        "Opposition",
+        "Station"
+      ]
+    },
+    "kb://astronomy/equinoxes-solstices-precession": {
+      "title": "Équinoxes, solstices et précession axiale",
+      "subtitle": "Origine des coordonnées tropiques face aux constellations IAU et référentiels sidéraux",
+      "astronomy": "L'inclinaison terrestre de 23,439° crée deux plans qui se coupent aux équinoxes vernal (mars) et automnal (septembre). Comme la Terre possède un bourrelet équatorial attiré par la Lune et le Soleil, son axe de rotation précesse vers l'ouest en ~25 772 ans (~50,29\"/an = 1° tous les ~71,6 ans). Par conséquent, le 0° Bélier tropique — ancré astronomiquement à l'équinoxe de printemps boréal — dérive régulièrement vers l'ouest à travers les constellations d'arrière-plan IAU d'un signe complet environ tous les 2148 ans.",
+      "astrology": "L'astrologie tropique aligne les degrés zodiacaux sur la courbe saisonnière d'insolation solaire terrestre (L_s), tandis que les systèmes sidéraux appliquent un décalage Ayanamsa ancré sur des étoiles fixes (Spica, Aldébaran) ou le Centre galactique — tous comparés simultanément dans le moteur Laminar One de PARABOLA.",
+      "preparationNotes": "Explorez côte à côte le taux de précession à travers les millénaires grâce au mode Recherche sidérale ou aux chronologies profondes DE441 de PARABOLA.",
+      "keywords": [
+        "Précession",
+        "Équinoxe",
+        "Solstice",
+        "Tropique",
+        "Sidéral",
+        "Ayanamsa",
+        "Obliquité"
+      ]
+    },
+    "kb://astronomy/planetary-phases-and-seasons": {
+      "title": "Phases planétaires, diamètre apparent et cycles saisonniers (L_s)",
+      "subtitle": "Physique d'éclairement optique (`swe_pheno_ut`) et saisons des pôles de rotation IAU",
+      "astronomy": "Tout corps non lumineux du Système solaire présente des phases d'éclairement solaire régies par son angle de phase Soleil–Planète–Terre : Vénus et Mercure oscillent d'une phase pleine (angle de phase de 0° près de la conjonction supérieure) à de fins croissants près de la conjonction inférieure, tandis que les planètes extérieures ne dépassent jamais de faibles angles gibbeux (Mars jusqu'à ~47°, Jupiter ≤12°, Saturne ≤6,4°). Par ailleurs, la combinaison des vecteurs équatoriaux héliocentriques J2000 de Swiss Ephemeris avec les pôles de rotation IAU/NASA WGCCRE calcule la véritable longitude solaire planétocentrique (L_s) et les saisons pour Terre (23,4°), Mars (25,2°), Saturne (26,7°), Uranus (97,8°), Neptune (28,3°) et Pluton (122,5°).",
+      "astrology": "Permet d'examiner les phases de visibilité héliaque (Étoile du Matin vs Étoile du Soir, Combuste, Cazimi, Dichotomie) et la saison solaire hémisphérique propre à chaque planète parallèlement aux longitudes traditionnelles du thème.",
+      "preparationNotes": "Ouvrez n'importe quelle planète dans Vue Thème -> Inspecteur de Planètes ou exécutez `parabola kb phenomena` pour lire en direct le pourcentage d'illumination, le diamètre apparent en secondes d'arc, la magnitude et le L_s saisonnier.",
+      "keywords": [
+        "Phase planétaire",
+        "Saisons de Mars",
+        "Anneaux de Saturne",
+        "Longitude solaire",
+        "swe_pheno_ut"
+      ]
+    },
+    "kb://astronomy/fixed-stars-and-proper-motion": {
+      "title": "Étoiles fixes, couleur spectrale et mouvement propre",
+      "subtitle": "Vitesses spatiales 3D, distances par parallaxe et précession d'époque à travers les millénaires",
+      "astronomy": "Bien que les astronomes classiques aient qualifié les étoiles d'arrière-plan de « fixes » par rapport aux planètes errantes, chaque étoile se déplace dans l'espace tridimensionnel de la Voie lactée. Sur des décennies et des millénaires, les étoiles proches déplacent mesurablement leur position par mouvement propre transverse (par ex. Sirius −1,34\"/an à 8,6 années-lumière, Arcturus 2,28\"/an à 37 années-lumière, étoile de Barnard 10,3\"/an à 5,96 années-lumière) superposé à la précession axiale terrestre de 50,29\"/an.",
+      "astrology": "Les conjonctions et parans d'horizon avec les étoiles écliptiques et zodiacales brillantes (Régulus, Aldébaran, Antarès, Fomalhaut, Spica, Sirius) exigent une précession exacte à l'époque depuis J2000 — prise en charge nativement par le catalogue de 144 étoiles de PARABOLA et `swe_fixstar2_ut`.",
+      "preparationNotes": "En mode planétarium Ciel Nocturne, touchez n'importe quelle étoile pour inspecter ses coordonnées J2000, son indice de température de couleur spectrale B-V et sa magnitude visuelle en direct.",
+      "keywords": [
+        "Étoiles fixes",
+        "Mouvement propre",
+        "Sirius",
+        "Régulus",
+        "Parallaxe",
+        "Hubble"
+      ]
+    },
+    "kb://astronomy/ecliptic-declination-out-of-bounds": {
+      "title": "Déclinaison et limites écliptiques : Hors Limites (±23,44°)",
+      "subtitle": "Pourquoi la Lune, Vénus, Mars et Pluton dépassent les tropiques solsticiaux du Soleil",
+      "astronomy": "Comme le Soleil se déplace strictement dans le plan de l'écliptique (latitude β = 0°), sa déclinaison ne dépasse jamais l'obliquité axiale de la Terre (±23°26' aux tropiques du Cancer et du Capricorne). Les planètes et la Lune présentent des inclinaisons orbitales non nulles (Lune 5,15°, Vénus 3,39°, Mercure 7,00°, Pluton 17,16°). Lorsqu'un astre atteint une forte latitude écliptique positive ou négative près de 0° Cancer ou 0° Capricorne, sa déclinaison nord/sud dépasse ±23°26' (« Hors Limites ») — engendrant les déclinaisons extrêmes de ±28,6° de la Lune lors du Lunistice majeur de 18,613 ans (actif en 2024–2025).",
+      "astrology": "Employé conjointement aux parallèles et contre-parallèles de déclinaison (δ₁ ≈ ±δ₂) comme compléments géométriques sphériques en 3D aux longitudes écliptiques planes en 2D.",
+      "preparationNotes": "Les corps marqués « OUT OF BOUNDS » (Hors Limites) dans la Vue Thème de PARABOLA présentent des azimuts extrêmes de lever et de coucher nettement plus élevés ou plus bas sur la voûte céleste locale.",
+      "keywords": [
+        "Hors Limites",
+        "Déclinaison",
+        "Lunistice",
+        "Parallèles",
+        "Obliquité"
+      ]
+    },
+    "kb://transits/saturn-return": {
+      "title": "Retour de Saturne (♄ ☌ ♄ natal)",
+      "subtitle": "Retour sur période orbitale sidérale/tropique d'environ 29,46 ans",
+      "astronomy": "Saturne accomplit une orbite héliocentrique en ~29,457 années juliennes (~10 759 jours). Comme la Terre rattrape Saturne environ tous les 378 jours, un Retour de Saturne se manifeste habituellement soit par un passage direct unique, soit par une séquence rétrograde en trois passages s'étalant sur 8 à 11 mois. Les alertes d'approche se déclenchent à un orbe applicatif de 5° — environ 3 à 6 mois avant la première conjonction exacte — lorsque Saturne en transit entre dans le corridor actif de retour.",
+      "astrology": "Étudié historiquement vers 29,5, 59 et 88,5 ans lorsque Saturne retrouve la longitude écliptique qu'il occupait à la naissance.",
+      "preparationNotes": "Faites le bilan des domaines où le temps, le labeur et les engagements sont surextendus. Dès que Saturne entre dans l'ombre applicative de 5° (« sur le point de commencer »), consignez vos engagements actuels avant que la première station exacte ne révèle ce qui reste viable.",
+      "keywords": [
+        "Retour de Saturne",
+        "Âge 29",
+        "Âge 59",
+        "Âge 88",
+        "Maturation",
+        "Limites",
+        "Passages rétrogrades"
+      ]
+    },
+    "kb://transits/saturn-opposition": {
+      "title": "Opposition de Saturne (♄ ☍ ♄ natal)",
+      "subtitle": "Culmination à mi-cycle de ~14,7 ans et mise à l'épreuve des polarités",
+      "astronomy": "Survient à mi-parcours entre les Retours de Saturne (~14,5–15 ans après la naissance ou le retour précédent) lorsque Saturne en transit se trouve à 180° opposé à la longitude écliptique de Saturne natal, impliquant souvent jusqu'à trois passages exacts par rétrogradation.",
+      "astrology": "Met en lumière les résultats extérieurs et les contrepoids relationnels face aux fondations posées lors du Retour de Saturne précédent ou de la naissance. Les pressions externes révèlent si les responsabilités assumées correspondent au dessein intérieur.",
+      "preparationNotes": "Comparez vos obligations actuelles aux engagements pris il y a ~7 ou ~14 ans ; réajustez les charges insoutenables avant que l'élagage ne devienne contraint.",
+      "keywords": [
+        "Opposition de Saturne",
+        "Demi-retour",
+        "Âge 14",
+        "Âge 44",
+        "Responsabilité"
+      ]
+    },
+    "kb://transits/saturn-square": {
+      "title": "Carré de Saturne (♄ □ ♄ natal)",
+      "subtitle": "Pivots de quart de cycle ouvrant (~7,3 ans) et fermant (~22,1 ans)",
+      "astronomy": "Se produit à ±90° (~7,3 ans et ~22,1 ans dans le cycle saturnien de 29,46 ans) quand Saturne forme une quadrature exacte avec sa longitude natale.",
+      "astrology": "Agit comme un banc d'essai structurel : le carré croissant exige une action résolue pour bâtir une forme concrète, tandis que le carré décroissant apure les obligations obsolètes avant le prochain Retour de Saturne.",
+      "preparationNotes": "Concentrez-vous sur l'élimination des goulets d'étranglement et la consolidation des compétences plutôt que sur une expansion démesurée.",
+      "keywords": [
+        "Carré de Saturne",
+        "Crise d'action",
+        "Âge 7",
+        "Âge 22",
+        "Âge 36",
+        "Âge 51"
+      ]
+    },
+    "kb://transits/jupiter-return": {
+      "title": "Retour de Jupiter (♃ ☌ ♃ natal)",
+      "subtitle": "Cycle d'horizon, de croissance et de renouveau éditorial d'environ 11,86 ans",
+      "astronomy": "Jupiter revient à son degré écliptique natal environ tous les 11,86 ans (~4332,6 jours), répétant fréquemment des passages exacts au cours de son arc rétrograde annuel de ~121 jours.",
+      "astrology": "Marque l'achèvement d'une révolution jovienne complète (~30°/an de progression moyenne à travers les douze signes).",
+      "preparationNotes": "Inspectez les dates des multiples passages rétrogrades à l'aide du défilement chronologique ou de la Recherche de Motifs.",
+      "keywords": [
+        "Retour de Jupiter",
+        "Âge 12",
+        "Âge 24",
+        "Âge 36",
+        "Âge 48",
+        "Expansion"
+      ]
+    },
+    "kb://transits/uranus-opposition": {
+      "title": "Opposition d'Uranus (♅ ☍ ♅ natal)",
+      "subtitle": "Opposition à mi-orbite de ~42 ans sur la trajectoire de 84,02 ans d'Uranus",
+      "astronomy": "Comme Uranus orbite en ~84,02 ans avec une excentricité orbitale notable (périhélie en 1966 / aphélie en 2009), l'Opposition exacte d'Uranus tombe entre ~38 et ~45 ans et exécute généralement de 3 à 5 passages.",
+      "astrology": "Demi-cycle (~180° d'écart de longitude) par rapport à la position natale le long de la lente révolution de 84 ans d'Uranus.",
+      "preparationNotes": "Inspectez les dates exactes des passages multiples au fil des rétrogradations uraniennes consécutives d'environ 155 jours.",
+      "keywords": [
+        "Opposition d'Uranus",
+        "Mi-vie",
+        "Âge 42",
+        "Individuation",
+        "Éveil"
+      ]
+    },
+    "kb://transits/nodal-return": {
+      "title": "Retour nodal lunaire (☊ ☌ ☊ natal)",
+      "subtitle": "Cycle draconique d'axe d'éclipses et de lunistice de ~18,613 ans",
+      "astronomy": "Les nœuds orbitaux de la Lune régressent le long de l'écliptique à ~19,35° par an, accomplissant un cycle draconique complet de 360° tous les 18,613 ans (~6798,4 jours). Le Nœud Vrai (oscillant) et le Nœud Moyen sont tous deux pris en charge.",
+      "astrology": "Resynchronise les couloirs d'éclipses lunaires avec l'axe nodal natal vers les âges de 18,6, 37,2, 55,8 et 74,5 ans.",
+      "preparationNotes": "Portez une attention particulière aux éclipses solaires et lunaires survenant à quelques mois du Retour nodal exact.",
+      "keywords": [
+        "Retour nodal",
+        "Âge 18",
+        "Âge 37",
+        "Âge 56",
+        "Axe des éclipses"
+      ]
+    },
+    "kb://transits/nodal-reversal": {
+      "title": "Inversion nodale (☊ ☍ ☊ natal)",
+      "subtitle": "Polarité nodale de ~9,3 ans et recalibrage directionnel",
+      "astronomy": "Se produit à mi-parcours du cycle nodal de 18,61 ans (~9,3 ans), lorsque le Nœud Nord en transit s'aligne sur le Nœud Sud natal et inversement.",
+      "astrology": "Survient au demi-cycle draconique (~9,3 ans) lorsque les traversées écliptiques ascendante et descendante de la Lune s'inversent par rapport à la naissance.",
+      "preparationNotes": "Examinez les saisons d'éclipses coïncidant à proximité de cette inversion nodale à 180°.",
+      "keywords": [
+        "Inversion nodale",
+        "Nœuds inverses",
+        "Âge 9",
+        "Âge 28",
+        "Âge 46"
+      ]
+    },
+    "kb://transits/chiron-return": {
+      "title": "Retour de Chiron (⚷ ☌ ⚷ natal)",
+      "subtitle": "Retour orbital excentrique du centaure en ~50,4 ans",
+      "astronomy": "Le centaure Chiron décrit une orbite fortement excentrique (50,42 ans, périhélie à l'intérieur de l'orbite de Saturne et aphélie près d'Uranus), si bien que le premier Retour de Chiron survient vers 49–51 ans selon la décennie de naissance.",
+      "astrology": "Marque une révolution complète de 2060 Chiron revenant à sa longitude natale.",
+      "preparationNotes": "Comparez la vitesse angulaire orbitale variable de Chiron entre le Bélier (~2°/an) et la Balance (~20°/an).",
+      "keywords": [
+        "Retour de Chiron",
+        "Âge 50",
+        "Centaure",
+        "Orbite excentrique"
+      ]
+    },
+    "kb://transits/mars-return": {
+      "title": "Retour de Mars (♂ ☌ ♂ natal)",
+      "subtitle": "Révolution sidérale/tropique de ~687 jours (~1,88 an)",
+      "astronomy": "Mars revient à son degré écliptique natal environ tous les 687 jours — davantage lorsqu'une rétrogradation chevauche le degré natal (tous les ~15–17 ans).",
+      "astrology": "Accomplit une orbite martienne de 687 jours ramenant la planète à sa longitude de naissance.",
+      "preparationNotes": "Inspectez la distance de Mars, sa magnitude apparente et sa saison aréocentrique (L_s) dans la Vue Thème.",
+      "keywords": [
+        "Retour de Mars",
+        "687 jours",
+        "Cycle de 2 ans"
+      ]
+    },
+    "kb://transits/solar-return": {
+      "title": "Révolution solaire (☉ ☌ ☉ natal)",
+      "subtitle": "Alignement annuel exact sur la longitude solaire natale (~365,242 jours)",
+      "astronomy": "Calculée à la seconde d'arc exacte où le Soleil apparent tropique (ou le référentiel sidéral choisi) égale la longitude solaire natale une fois par année tropique ou sidérale.",
+      "astrology": "Instant annuel de retour solaire coïncidant avec la longitude solaire de naissance à ~±1 jour près en raison du décalage calendaire des années bissextiles.",
+      "preparationNotes": "Comparez le thème de Révolution solaire avec les transits actuels des planètes extérieures et la phase lunaire.",
+      "keywords": [
+        "Révolution solaire",
+        "Thème annuel",
+        "Année tropique"
+      ]
+    },
+    "kb://aspects/conjunction": {
+      "title": "Conjonction (0° • Syzygie)",
+      "subtitle": "Fusion longitudinale directe et point germe du cycle",
+      "astronomy": "Deux corps partagent la même longitude écliptique (|λ₁ − λ₂| ≈ 0°). Marque le point zéro synodique où s'amorce une nouvelle relation planétaire.",
+      "astrology": "Alignement fondamental de longitude écliptique partagée ; comparez avec la latitude écliptique β pour vérifier s'il y a véritable appulse rapproché ou occultation.",
+      "preparationNotes": "Vérifiez quelle planète est la plus lente et consultez les mesures d'élongation et de phase en direct via `swe_pheno_ut`.",
+      "keywords": [
+        "Conjonction",
+        "0 degré",
+        "Syzygie",
+        "Germe de cycle"
+      ]
+    },
+    "kb://aspects/semisextile": {
+      "title": "Semi-sextile (30° • Douzième harmonique)",
+      "subtitle": "Écart longitudinal de 360° / 12",
+      "astronomy": "Séparation écliptique de 30° (360° / 12) — un signe zodiacal d'écart.",
+      "astrology": "Écart angulaire du douzième harmonique.",
+      "preparationNotes": "Utilisez des orbes serrés (1°–2°) pour un chronométrage précis.",
+      "keywords": [
+        "Semi-sextile",
+        "30 degrés",
+        "Aspect mineur",
+        "12e harmonique"
+      ]
+    },
+    "kb://aspects/semisquare": {
+      "title": "Semi-carré (45° • Huitième harmonique)",
+      "subtitle": "Écart angulaire octile de 360° / 8",
+      "astronomy": "Séparation de 45° (360° / 8), coupant en deux le carré de 90°.",
+      "astrology": "Séparation octile du huitième harmonique.",
+      "preparationNotes": "Efficace avec des orbes serrés (1,5°–2,5°).",
+      "keywords": [
+        "Semi-carré",
+        "45 degrés",
+        "Octile",
+        "8e harmonique"
+      ]
+    },
+    "kb://aspects/sextile": {
+      "title": "Sextile (60° • Sixième harmonique)",
+      "subtitle": "Écart angulaire hexagonal de 360° / 6",
+      "astronomy": "Séparation angulaire de 60° (360° / 6).",
+      "astrology": "Aspect du sixième harmonique.",
+      "preparationNotes": "Vérifiez si l'écart est applicatif (orbe décroissant) ou séparatif.",
+      "keywords": [
+        "Sextile",
+        "60 degrés",
+        "Hexagone",
+        "6e harmonique"
+      ]
+    },
+    "kb://aspects/quintile": {
+      "title": "Quintile (72° • Cinquième harmonique)",
+      "subtitle": "Écart angulaire pentagonal de 360° / 5",
+      "astronomy": "Séparation angulaire de 72° (360° / 5), correspondant à la symétrie en pentagramme à 5 lobes du cycle synodique de Vénus sur 8 ans.",
+      "astrology": "Séparation pentagonale du cinquième harmonique.",
+      "preparationNotes": "Évaluez-le avec des orbes serrés (≤ 2°) dans les agrégats de configurations.",
+      "keywords": [
+        "Quintile",
+        "72 degrés",
+        "5e harmonique"
+      ]
+    },
+    "kb://aspects/square": {
+      "title": "Carré (90° • Quadrature)",
+      "subtitle": "Écart orthogonal de 360° / 4 (Premier / Dernier Quartier)",
+      "astronomy": "Quadrature de 90° (360° / 4), correspondant géométriquement au Premier Quartier (dichotomie) et au Dernier Quartier d'un cycle de phase synodique.",
+      "astrology": "Aspect perpendiculaire du quatrième harmonique.",
+      "preparationNotes": "Distinguez phase croissante et phase décroissante et vérifiez quelle planète est rétrograde.",
+      "keywords": [
+        "Carré",
+        "90 degrés",
+        "Quadrature",
+        "4e harmonique"
+      ]
+    },
+    "kb://aspects/trine": {
+      "title": "Trigone (120° • Troisième harmonique)",
+      "subtitle": "Écart en triangle équilatéral de 360° / 3",
+      "astronomy": "Séparation de 120° (360° / 3), formant un triangle équilatéral le long de l'écliptique.",
+      "astrology": "Aspect du troisième harmonique unissant des signes espacés de 120°.",
+      "preparationNotes": "Observez la tendance d'orbe applicatif par rapport à séparatif.",
+      "keywords": [
+        "Trigone",
+        "120 degrés",
+        "3e harmonique"
+      ]
+    },
+    "kb://aspects/sesquiquadrate": {
+      "title": "Sesqui-carré (135° • Huitième harmonique)",
+      "subtitle": "Écart du huitième harmonique de 3 × 45°",
+      "astronomy": "Séparation écliptique de 135° (3 × 45°).",
+      "astrology": "Séparation octile supplémentaire.",
+      "preparationNotes": "Utile avec des orbes serrés au sein de fenêtres de transit plus larges.",
+      "keywords": [
+        "Sesqui-carré",
+        "135 degrés",
+        "8e harmonique"
+      ]
+    },
+    "kb://aspects/biquintile": {
+      "title": "Bi-quintile (144° • Cinquième harmonique)",
+      "subtitle": "Géométrie étoilée pentagonale de 2 × 72°",
+      "astronomy": "Séparation de 144° (2 × 72°).",
+      "astrology": "Second multiple de l'aspect du cinquième harmonique.",
+      "preparationNotes": "Employez des orbes de 1°–2° lors du balayage d'époques multiséculaires.",
+      "keywords": [
+        "Bi-quintile",
+        "144 degrés",
+        "5e harmonique"
+      ]
+    },
+    "kb://aspects/quincunx": {
+      "title": "Quinconce / Inconjoint (150°)",
+      "subtitle": "Écart écliptique de 5 signes (5 × 30°)",
+      "astronomy": "Séparation de 150° (5 signes d'écart, 5/12 du cercle écliptique).",
+      "astrology": "Séparation écliptique non ptoléméenne.",
+      "preparationNotes": "Utilisez des orbes serrés de 1°–2,5°.",
+      "keywords": [
+        "Quinconce",
+        "Inconjoint",
+        "150 degrés"
+      ]
+    },
+    "kb://aspects/opposition": {
+      "title": "Opposition (180° • Polarité et syzygie extérieure)",
+      "subtitle": "Élongation écliptique de 180° (phase pleine pour Soleil–planètes extérieures)",
+      "astronomy": "Élongation écliptique de 180° entre points complémentaires (tels que la Pleine Lune et les oppositions de planètes supérieures au plus près de la Terre).",
+      "astrology": "Séparation angulaire maximale en longitude écliptique ; les planètes supérieures culminent toujours en éclat et rétrogradent autour de l'opposition solaire à 180°.",
+      "preparationNotes": "Inspectez en direct la distance à la Terre en UA et la magnitude apparente lors de l'opposition.",
+      "keywords": [
+        "Opposition",
+        "180 degrés",
+        "Syzygie",
+        "Pic d'éclat"
+      ]
+    },
+    "kb://aspects/custom-harmonic": {
+      "title": "Requêtes d'angles personnalisés et motifs harmoniques",
+      "subtitle": "Séparations écliptiques arbitraires à travers DE441",
+      "astronomy": "Le moteur de recherche de PARABOLA évalue des angles cibles arbitraires (0°–180°) avec orbes réglables entre toute paire de corps ou degrés fixes du thème sur 30 390 années de JPL DE441.",
+      "astrology": "Permet de tester toute division harmonique (360°/N) à travers l'ensemble de l'éphéméride en temps profond.",
+      "preparationNotes": "Combinez plusieurs clauses avec ET (AND) ou OU (OR), éventuellement séparées par phase lunaire.",
+      "keywords": [
+        "Aspect personnalisé",
+        "Harmonique",
+        "Toute époque",
+        "Recherche de motifs"
+      ]
+    },
+    "kb://lunations/new-moon": {
+      "title": "Phase de Nouvelle Lune (337,5° – 22,5°)",
+      "subtitle": "Octant de syzygie en conjonction • 0 %–4 % d'éclairement",
+      "astronomy": "Élongation écliptique Lune–Soleil comprise dans ±22,5° autour de la conjonction à 0° (~3,7 jours centrés sur la Nouvelle Lune, sur un mois synodique de ~29,53 jours). Génère les marées de vives-eaux maximales et, près d'un nœud lunaire, des éclipses solaires.",
+      "astrology": "Premier des huit octants observationnels de la phase lunaire.",
+      "preparationNotes": "Utilisez « Séparer par phases lunaires » pour comparer les transits planétaires selon les octants lunaires.",
+      "keywords": [
+        "Nouvelle Lune",
+        "Syzygie",
+        "Octant de lunaison 1"
+      ]
+    },
+    "kb://lunations/waxing-crescent": {
+      "title": "Phase de Premier Croissant (22,5° – 67,5°)",
+      "subtitle": "Premier arc émergent • 4 %–31 % d'éclairement",
+      "astronomy": "La Lune devance le Soleil de 22,5° à 67,5° en longitude écliptique, apparaissant nettement dans le ciel occidental du soir peu après le coucher du Soleil.",
+      "astrology": "Deuxième octant de la phase lunaire.",
+      "preparationNotes": "Cherchez-la bas au-dessus de l'horizon ouest au crépuscule 1 à 4 soirs après la Nouvelle Lune.",
+      "keywords": [
+        "Premier Croissant",
+        "Croissant de Lune",
+        "Octant de lunaison 2"
+      ]
+    },
+    "kb://lunations/first-quarter": {
+      "title": "Phase de Premier Quartier (67,5° – 112,5°)",
+      "subtitle": "Quadrature ouvrante (Morte-eau) • ~50 % d'éclairement",
+      "astronomy": "La Lune se situe de 67,5° à 112,5° en avant du Soleil (quadrature ouvrante de 90°), où les marées solaire et lunaire se compensent partiellement en mortes-eaux et où le contraste des ombres des cratères culmine le long du terminateur central lunaire.",
+      "astrology": "Troisième octant de la phase lunaire.",
+      "preparationNotes": "Les ombres télescopiques les plus nettes le long des chaînes montagneuses centrales de la Lune.",
+      "keywords": [
+        "Premier Quartier",
+        "Carré ouvrant",
+        "Morte-eau",
+        "Octant de lunaison 3"
+      ]
+    },
+    "kb://lunations/waxing-gibbous": {
+      "title": "Phase Gibbeuse Croissante (112,5° – 157,5°)",
+      "subtitle": "Entre la quadrature et l'opposition • 69 %–96 % d'éclairement",
+      "astronomy": "La Lune se tient de 112,5° à 157,5° en avant du Soleil, haute dans le ciel du soir jusqu'à minuit.",
+      "astrology": "Quatrième octant de la phase lunaire.",
+      "preparationNotes": "Visible de l'après-midi jusqu'aux heures précédant l'aube.",
+      "keywords": [
+        "Gibbeuse Croissante",
+        "Lune gibbeuse",
+        "Octant de lunaison 4"
+      ]
+    },
+    "kb://lunations/full-moon": {
+      "title": "Phase de Pleine Lune (157,5° – 202,5°)",
+      "subtitle": "Syzygie d'opposition à 180° • 96 %–100 % d'éclairement",
+      "astronomy": "L'élongation Lune–Soleil s'étend de 157,5° à 202,5° autour de l'opposition exacte à 180° ; elle se lève au coucher du Soleil, culmine vers minuit local et déclenche vives-eaux et éclipses lunaires lorsqu'elle coïncide près d'un passage nodal.",
+      "astrology": "Cinquième octant de la phase lunaire.",
+      "preparationNotes": "Comparez les diamètres angulaires au périgée (« superlune ») et à l'apogée (« microlune ») à l'aide de `swe_nod_aps_ut`.",
+      "keywords": [
+        "Pleine Lune",
+        "Syzygie",
+        "Opposition",
+        "Octant de lunaison 5"
+      ]
+    },
+    "kb://lunations/waning-gibbous": {
+      "title": "Phase Gibbeuse Décroissante / Disséminatrice (202,5° – 247,5°)",
+      "subtitle": "Arc décroissant post-opposition • 96 %–69 % d'éclairement",
+      "astronomy": "La Lune suit le Soleil à 112,5°–157,5° en arrière (202,5°–247,5° d'élongation directe), se levant plusieurs heures après le coucher du Soleil.",
+      "astrology": "Sixième octant de la phase lunaire.",
+      "preparationNotes": "Observez le glissement du ciel du soir au ciel du matin sous ciel noir après minuit.",
+      "keywords": [
+        "Gibbeuse Décroissante",
+        "Disséminatrice",
+        "Octant de lunaison 6"
+      ]
+    },
+    "kb://lunations/last-quarter": {
+      "title": "Phase de Dernier Quartier / Troisième Quartier (247,5° – 292,5°)",
+      "subtitle": "Quadrature fermante (Morte-eau) • ~50 % d'éclairement",
+      "astronomy": "La Lune se situe à 247,5°–292,5° en avant du Soleil (quadrature fermante de 90°), se levant vers minuit et culminant vers l'aube.",
+      "astrology": "Septième octant de la phase lunaire.",
+      "preparationNotes": "Souvent nettement visible en plein jour bleu du matin, haut dans le ciel occidental.",
+      "keywords": [
+        "Dernier Quartier",
+        "Troisième Quartier",
+        "Morte-eau",
+        "Octant de lunaison 7"
+      ]
+    },
+    "kb://lunations/waning-crescent": {
+      "title": "Phase de Dernier Croissant / Balsamique (292,5° – 337,5°)",
+      "subtitle": "Croissant matinal pré-conjonction • 31 %–4 % d'éclairement",
+      "astronomy": "Dernier octant (292,5°–337,5° d'élongation directe) visible dans le ciel oriental à l'aube juste avant la syzygie de Nouvelle Lune suivante.",
+      "astrology": "Huitième octant de la phase lunaire.",
+      "preparationNotes": "La lumière cendrée éclaire faiblement l'hémisphère lunaire nocturne juste avant le lever du Soleil.",
+      "keywords": [
+        "Dernier Croissant",
+        "Balsamique",
+        "Lumière cendrée",
+        "Octant de lunaison 8"
+      ]
+    },
+    "kb://lunations/eclipses": {
+      "title": "Éclipses solaires et lunaires (Syzygies nodales)",
+      "subtitle": "Alignement en latitude écliptique dans ±1,5° de latitude lunaire",
+      "astronomy": "Survient lorsque la Nouvelle ou la Pleine Lune se produit suffisamment près des nœuds orbitaux de la Lune (limite d'éclipse traduite par une faible latitude écliptique géocentrique). Les éclipses solaires totales ou annulaires dépendent directement de la proximité du Périgée ou de l'Apogée lunaire.",
+      "astrology": "Se produit exclusivement lors des syzygies étroitement alignées sur l'axe nodal.",
+      "preparationNotes": "Activez « Éclipses uniquement » dans la recherche de motifs pour isoler les syzygies nodales.",
+      "keywords": [
+        "Éclipse solaire",
+        "Éclipse lunaire",
+        "Syzygie",
+        "Nœuds",
+        "Périgée"
+      ]
+    },
+    "kb://cycles/great-conjunction": {
+      "title": "Grande Conjonction (♃ ☌ ♄)",
+      "subtitle": "Cycle de conjonction synodique Jupiter–Saturne de ~19,86 ans",
+      "astronomy": "Jupiter dépasse Saturne environ tous les 19,859 ans (~7253,5 jours), avançant de ~243° sur le zodiaque de sorte que les conjonctions successives restent dans une même triplicité/élément pendant ~200 ans (comme la conjonction ultra-serrée à 6 minutes d'arc du 21 décembre 2020 en Verseau).",
+      "astrology": "Repère chronologique historique suivi depuis l'astronomie babylonienne, hellénistique, persane et médiévale (Māshā'allāh, Abū Ma'shar).",
+      "preparationNotes": "Balayez les 30 390 années complètes de DE441 pour observer les transitions complètes de triplicité sur ~800 ans.",
+      "keywords": [
+        "Grande Conjonction",
+        "Chronocrator",
+        "20 ans",
+        "Verseau 2020"
+      ]
+    },
+    "kb://cycles/saturn-pluto": {
+      "title": "Cycle synodique Saturne–Pluton (♄ ☌ ♇)",
+      "subtitle": "Cycle de conjonction synodique de ~33–38 ans",
+      "astronomy": "Période synodique variable de 32–38 ans due à l'inclinaison excentrique de Pluton (1914–1915, 1947, 1982, 2020, 2053–2054), séjournant plusieurs mois dans un orbe serré.",
+      "astrology": "Suivi à travers les chronologies séculières modernes.",
+      "preparationNotes": "Activez « Séparer par phases lunaires » sur les fenêtres Saturne ☌ Pluton dans la Recherche de Motifs.",
+      "keywords": [
+        "Saturne-Pluton",
+        "1982",
+        "2020",
+        "2053"
+      ]
+    },
+    "kb://cycles/uranus-pluto": {
+      "title": "Cycle Uranus–Pluton (♅–♇)",
+      "subtitle": "Arc synodique de ~127 ans (☌ 1965–1966, □ 2012–2015)",
+      "astronomy": "Période synodique moyenne de ~126,9 ans, variant fortement entre ~111 et ~140 ans en raison de l'asymétrie périhélie/aphélie de Pluton (p. ex. conjonction ~1965–66 vs carré ouvrant 2012–2015).",
+      "astrology": "Alignement planétaire de longue durée étudié à travers les siècles modernes.",
+      "preparationNotes": "Utilisez la recherche de motifs sur toute la période DE441 pour examiner les récurrences historiques.",
+      "keywords": [
+        "Uranus-Pluton",
+        "1965",
+        "2012",
+        "127 ans"
+      ]
+    },
+    "kb://cycles/outer-triple": {
+      "title": "Triples conjonctions des planètes extérieures (♅–♆–♇)",
+      "subtitle": "Regroupement multiséculaire d'Uranus, Neptune et Pluton sur DE441",
+      "astronomy": "Neptune et Pluton résonnent selon un cycle de conjonction de ~492 ans (~576 av. n. è., ~1398 av. n. è., 1891–1892) ; Uranus s'y joint environ tous les 1500–3000+ ans avec de larges orbes sur l'intervalle de 30 390 ans de DE441 (−13 200 av. n. è. à +17 191).",
+      "astrology": "Regroupements planétaires extérieurs multimillénaires suivis sur DE441.",
+      "preparationNotes": "Recherchez avec des orbes de 5°–12° sur tout l'horizon DE441.",
+      "keywords": [
+        "Triple extérieure",
+        "Uranus Neptune Pluton",
+        "Temps profond",
+        "DE441"
+      ]
+    },
+    "kb://cycles/pattern-resonance": {
+      "title": "Résonance de motifs inter-époques et recherche de similarités",
+      "subtitle": "Découvrir des ciels structurellement analogues sur 30 390 ans de DE441",
+      "astronomy": "Extrait la géométrie active des aspects planétaires d'un thème (ciel-à-ciel ou par rapport aux longitudes natales) via `extract_chart_pattern` et explore DE441 avec `find_celestial_patterns` à la recherche d'échos passés ou futurs.",
+      "astrology": "Localise les récurrences exactes ou à orbe serré de combinaisons angulaires arbitraires et surveille les retours imminents.",
+      "preparationNotes": "Ouvrez Vue Thème -> RECHERCHE DE MOTIFS ou touchez « Faire correspondre le motif céleste du thème ».",
+      "keywords": [
+        "Résonance de motifs",
+        "Jumeaux historiques",
+        "Alertes",
+        "Notifications push"
+      ]
+    },
+    "kb://traditions/sect-hairesis": {
+      "title": "Secte (Hairesis • Alignement diurne et nocturne)",
+      "subtitle": "Partition hémisphérique solaire dans les traditions hellénistique et médiévale",
+      "astronomy": "Classification astronomique purement fondée sur l'horizon : lorsque le Soleil se trouve au-dessus de l'horizon astronomique local (altitude > 0°, Maisons 7–12), le thème est diurne ; lorsqu'il est sous l'horizon (Maisons 1–6), il est nocturne.",
+      "astrology": "Les auteurs hellénistiques (Dorothée, Vettius Valens, Paul d'Alexandrie) associent Jupiter/Saturne/Soleil au parti diurne et Vénus/Mars/Lune au parti nocturne, évaluant la position hémisphérique relative et le hayz.",
+      "preparationNotes": "Basculez nativement les métriques de thème diurne ou nocturne dans la Vue Thème et le curseur temporel.",
+      "keywords": [
+        "Secte",
+        "Hairesis",
+        "Diurne",
+        "Nocturne",
+        "Hayz",
+        "Hellénistique",
+        "Médiévale"
+      ]
+    },
+    "kb://traditions/zodiacal-releasing": {
+      "title": "Libération zodiacale (Aphesis à partir des Lots)",
+      "subtitle": "Séquences hellénistiques discrètes d'années planétaires issues des longitudes des Lots",
+      "astronomy": "Projette les durées entières des périodes planétaires mineures (Soleil 19, Lune 25, Mercure 20, Vénus 8, Mars 15, Jupiter 12, Saturne 30) séquentiellement le long de l'écliptique à travers des signes consécutifs de 30° selon une échelle d'année solaire ou de 360 jours.",
+      "astrology": "Décrite au Livre IV des Anthologies de Vettius Valens (Aphesis) : découpe les chronologies en Niveaux hiérarchiques 1–4 à partir du Lot de Fortune, du Lot de l'Esprit ou d'Éros, en signalant les sauts de signe du Dénouement du Lien (Loosing of the Bond).",
+      "preparationNotes": "Calculateur multiniveau dédié disponible dans Vue Thème -> Techniques -> LZ (ZR).",
+      "keywords": [
+        "Libération zodiacale",
+        "Aphesis",
+        "Valens",
+        "Lot de Fortune",
+        "Lot de l'Esprit",
+        "Hellénistique"
+      ]
+    },
+    "kb://traditions/nakshatras-lunar-mansions": {
+      "title": "Nakshatras (27 demeures lunaires sidérales)",
+      "subtitle": "Arcs sidéraux égaux de 13°20′ synchronisés avec l'orbite lunaire de 27,32 jours",
+      "astronomy": "La Lune met 27,32166 jours pour accomplir un circuit sidéral de 360° devant les étoiles lointaines, progressant d'environ 13°10′–13°20′ par jour. Diviser 360° par 27 donne des secteurs exacts de 13°20′ (108 Padas de 3°20′ chacun).",
+      "astrology": "Grille structurelle centrale du Jyotisha védique avec la subdivision harmonique Navamsha (D-9) et les séquences planétaires Vimshottari Dasha de 120 ans calées sur l'arc sidéral lunaire.",
+      "preparationNotes": "Associez-les à Lahiri Chitrapaksha, True Citra ou Pushya Paksha dans l'Observatoire sidéral de PARABOLA.",
+      "keywords": [
+        "Nakshatra",
+        "Demeures lunaires",
+        "Jyotisha",
+        "Védique",
+        "13°20'",
+        "Pada",
+        "Chandra"
+      ]
+    },
+    "kb://traditions/ayanamsa-sidereal-zodiac": {
+      "title": "Ayanamsa et référentiels sidéraux précessionnels",
+      "subtitle": "Décalage angulaire (Δλ ≈ 24° en 2026) entre l'équinoxe vernal et les origines stellaires fixes",
+      "astronomy": "La précession axiale lunisolaire fait reculer le point vernal terrestre le long de l'écliptique à raison de ~50,29″ par an (1° tous les ~71,6 ans). L'Ayanamsa est la différence instantanée de longitude écliptique entre 0° Bélier tropique et un point zéro stellaire choisi.",
+      "astrology": "Le Jyotisha védique et les systèmes occidentaux sidéraux ancrent 0° Mesha/Bélier par rapport à des étoiles de référence telles que Spica à 180° (Chitrapaksha / True Citra), Aldébaran à 15° Taureau (Fagan–Bradley) ou Zeta Piscium (Revati).",
+      "preparationNotes": "Laminar One prend en charge nativement plus de 40 modèles d'Ayanamsa Swiss Ephemeris ainsi que des points zéro d'époque personnalisés.",
+      "keywords": [
+        "Ayanamsa",
+        "Sidéral",
+        "Précession",
+        "Lahiri",
+        "Fagan-Bradley",
+        "Spica",
+        "Védique"
+      ]
+    },
+    "kb://traditions/uranian-midpoints-90-dial": {
+      "title": "Mi-points uraniens, figures planétaires et harmoniques à 90°",
+      "subtitle": "Symétries équidistantes du 4e harmonique (modulo 90°) et axes de Cosmobiologie",
+      "astronomy": "Projette chaque longitude λ sur λ mod 90° (repliant les degrés Cardinaux 0°, Fixes 30° et Mutables 60° sur un même anneau) afin que conjonctions (0°), carrés (90°), oppositions (180°) et aspects octiles à 45°/135° s'alignent visuellement sous un seul index.",
+      "astrology": "Introduite par l'École de Hambourg d'Alfred Witte et la Cosmobiologie de Reinhold Ebertin : évalue les mi-points symétriques M(A,B) = (A+B)/2 (±180°) et les équations à quatre corps A + B − C − D = 0 mod 90°.",
+      "preparationNotes": "Recherchez proprement des symétries octiles ou harmoniques arbitraires via Recherche de Motifs -> Harmoniques.",
+      "keywords": [
+        "Uranienne",
+        "Cosmobiologie",
+        "Mi-points",
+        "Cadran 90°",
+        "École de Hambourg",
+        "Harmonique 4",
+        "Figures planétaires"
+      ]
+    },
+    "kb://traditions/essential-dignities-receptions": {
+      "title": "Dignités essentielles, termes/bornes et réceptions mutuelles",
+      "subtitle": "Taxonomie des maîtres zodiacaux à 5 niveaux dans les thèmes hellénistiques et médiévaux",
+      "astronomy": "Subdivise chaque signe zodiacal de 30° en intervalles de degrés imbriqués (cinq termes/bornes inégaux ptoléméens ou égyptiens, trois décans/faces de 10°) indexés de façon déterministe sur les sept astres classiques selon l'ordre chaldéen des vitesses géocentriques.",
+      "astrology": "Les textes classiques de Ptolémée, Dorothée, Māshā'allāh, Bonatti et William Lilly suivent les liens de maîtrise par Domicile, Exaltation, Triplicité, Terme (Borne) et Décan ainsi que les réseaux de Réception mutuelle.",
+      "preparationNotes": "Utilisez les Notes de dossier et les Entrées personnalisées pour consigner vos tables préférées de termes égyptiens ou ptoléméens.",
+      "keywords": [
+        "Dignités",
+        "Bornes",
+        "Termes",
+        "Triplicité",
+        "Réception",
+        "Domicile",
+        "Médiévale",
+        "Hellénistique"
+      ]
+    },
+    "kb://traditions/outer-planet-epochs": {
+      "title": "Époques des planètes extérieures télescopiques et des centaures",
+      "subtitle": "Chronologie historique des découvertes et résonances héliocentriques post-1781",
+      "astronomy": "Reflète le bond observationnel consécutif au télescope de Herschel (Uranus 1781, Pallas/Cérès 1801, Neptune 1846, Pluton 1930, Chiron 1977), étendant les périodes suivies du Système solaire de 29,5 ans pour Saturne jusqu'à 248 ans.",
+      "astrology": "Les cadres moderne et mondial étudient les cycles synodiques lents des planètes extérieures (Uranus–Pluton ~115–143 a., Neptune–Pluton ~492 a., croisements Chiron–Uranus) ainsi que les ingrès générationnels en signe suivis sur DE441.",
+      "preparationNotes": "Interrogez instantanément les alignements extérieurs multiséculaires via Recherche de Motifs et le Curseur Temps Profond.",
+      "keywords": [
+        "Moderne",
+        "Mondiale",
+        "Planètes extérieures",
+        "Uranus",
+        "Neptune",
+        "Pluton",
+        "Chiron"
+      ]
+    },
+    "kb://traditions/annual-profections": {
+      "title": "Profections annuelles (Roue des Maîtres du Temps sur 12 ans)",
+      "subtitle": "Activation année par année des maisons en signes entiers (Âge mod 12 + 1) et Maître de l'Année",
+      "astronomy": "Synchronise l'année tropique (~365,2422 jours) sur une roue harmonique discrète à 12 pas avançant d'une maison de 30° par anniversaire accompli (1 cycle complet tous les 12,00 ans) et d'un signe de 30° par mois de Révolution solaire d'environ 30,44 jours.",
+      "astrology": "Méthode fondatrice des maîtres du temps hellénistique et persane (Dorothée, Vettius Valens, Paul d'Alexandrie, Abū Ma'shar). De la naissance au 1er anniversaire (Âge 0), la Maison 1 est profectée ; l'Âge 1 active la Maison 2, avec un retour tous les 12 ans (Âges 12, 24, 36, 48, 60, 72, 84, 96, 108, 120 sur la Maison 1). Le gouverneur traditionnel en domicile du signe profecté devient le Maître de l'Année.",
+      "preparationNotes": "Examinez l'état natal du Maître de l'Année, les planètes occupant la maison en signes entiers profectée, les positions en Révolution solaire et les transits effectués par ou vers ce Maître du Temps au cours de l'année.",
+      "keywords": [
+        "Profections",
+        "Profection annuelle",
+        "Maître de l'Année",
+        "Maître du Temps",
+        "Valens",
+        "Signes entiers",
+        "Muntha"
+      ]
+    },
+    "kb://traditions/firdaria-time-lords": {
+      "title": "Firdaria (Cycle chronocrator planétaire de secte sur 75 ans)",
+      "subtitle": "Chapitres planétaires diurnes/nocturnes persans médiévaux et 7 sous-périodes chaldéennes",
+      "astronomy": "Subdivise un arc de vie humaine de 75 ans à travers les 7 sphères géocentriques chaldéennes visibles à l'œil nu classées par période synodique/orbitale (Saturne, Jupiter, Mars, Soleil, Vénus, Mercure, Lune) plus les 2 nœuds lunaires, totalisant 75 années juliennes.",
+      "astrology": "Transmis par Abū Ma'shar et Al-Biruni : les thèmes diurnes suivent Soleil (10 ans) -> Vénus (8 ans) -> Mercure (13 ans) -> Lune (9 ans) -> Saturne (11 ans) -> Jupiter (12 ans) -> Mars (7 ans) -> Nœud Nord (3 ans) -> Nœud Sud (2 ans). Les thèmes nocturnes s'ouvrent sur le luminaire de secte nocturne : Lune (9 ans) -> Saturne (11 ans) -> Jupiter (12 ans) -> Mars (7 ans) -> Soleil (10 ans) -> Vénus (8 ans) -> Mercure (13 ans) -> Nœud Nord (3 ans) -> Nœud Sud (2 ans). Chaque période majeure planétaire se divise également en 7 sous-périodes chaldéennes commençant par le Maître majeur ; les nœuds ne portent pas de sous-maîtres.",
+      "preparationNotes": "Vérifiez l'altitude solaire par rapport à l'horizon à la naissance pour établir la secte Diurne ou Nocturne avant de lire les chapitres du Firdaria ; notez que la variante nocturne de Guido Bonatti place les Nœuds lunaires juste après Mars (Âges 39–44).",
+      "keywords": [
+        "Firdaria",
+        "Alfridarie",
+        "Maîtres du Temps",
+        "Secte",
+        "Thème diurne",
+        "Thème nocturne",
+        "Ordre chaldéen",
+        "Abu Mashar"
+      ]
+    },
+    "kb://traditions/decans-faces": {
+      "title": "Décans (Faces / Subdivisions des signes en 10°)",
+      "subtitle": "Comment chaque signe de 30° se divise en trois décans de 10° — Maîtres chaldéens et par triplicité",
+      "astronomy": "Historiquement issus des 36 groupes stellaires décanaux égyptiens dont les levers héliaques rythmaient des heures calendaires de 10 jours dans le ciel nocturne, découpant nettement l'écliptique de 360° en trente-six secteurs uniformes de 10° (0°–10°, 10°–20° et 20°–30° dans chaque signe).",
+      "astrology": "Chaque signe de 30° renferme trois Décans de 10° (appelés aussi Faces ou prosōpa). Dans la pratique classique hellénistique et médiévale, une planète dans son propre Décan détient une dignité essentielle mineure (+1 Face). Les Décans classiques se succèdent dans l'ordre planétaire chaldéen descendant en commençant par Mars à 0° Bélier (♄ -> ♃ -> ♂ -> ☉ -> ♀ -> ☿ -> ☽) : Bélier ♂☉♀ • Taureau ☿☽♄ • Gémeaux ♃♂☉ • Cancer ♀☿☽ • Lion ♄♃♂ • Vierge ☉♀☿ • Balance ☽♄♃ • Scorpion ♂☉♀ • Sagittaire ☿☽♄ • Capricorne ♃♂☉ • Verseau ♀☿☽ • Poissons ♄♃♂. Les systèmes modernes et védiques (Drekkana D-3) attribuent plutôt les trois tiers de 10° selon la triplicité d'élément : 1er décan = même signe, 2e décan = 5e signe, 3e décan = 9e signe du même élément.",
+      "preparationNotes": "Affichez les séparateurs de Décans et les glyphes des maîtres chaldéens directement sur la roue via Paramètres par défaut -> Géométrie de la roue -> Style d'anneau zodiacal -> Décans (10°).",
+      "keywords": [
+        "Décans",
+        "Décanats",
+        "Faces",
+        "Chaldéen",
+        "Drekkana",
+        "D3",
+        "Subdivisions de signe",
+        "10 degrés"
+      ]
+    },
+    "kb://traditions/sabian-symbols": {
+      "title": "Symboles sabians (Cycle des 360° de l'écliptique)",
+      "subtitle": "Taxonomie des degrés de 1925 par Marc Edmund Jones et Elsie Wheeler • Axes de polarité à 180° et structure quintuple",
+      "astronomy": "Associe les longitudes écliptiques continues [0°, 360°) aux 360 degrés zodiacaux entiers de 1° Bélier (0°00′–0°59′59″ Bélier) jusqu'à 30° Poissons (29°00′–29°59′59″ Poissons) selon la convention plafond indexée à 1 : indice = floor(lon mod 360) + 1. Les points opposés s'appairent symétriquement selon des axes de 180° (Polarités), tandis que chaque signe de 30° abrite 6 séquences de cinq degrés, deux scènes de 15° et trois décans de 10°.",
+      "astrology": "Né à San Diego en 1925 lorsque Marc Edmund Jones et la voyante Elsie Wheeler consignèrent de vives vignettes visuelles pour 360 cartes de degrés battues, le système sabian offre une trame symbolique au degré près pour les planètes natales, l'Ascendant, le Milieu du Ciel, les Parts arabes et les transits lents extérieurs. Une structuration cyclique ultérieure (1973) regroupa chaque tranche de cinq degrés en phases progressives d'Impulsion, Contraste, Synthèse, Forme et Libération. PARABOLA fournit des interprétations FOSS originales accompagnées de planches du domaine public antérieures à 1929 tirées d'Urania's Mirror (1824) et de l'Harmonia Macrocosmica de Cellarius (1660).",
+      "preparationNotes": "Inspectez en direct le degré sabian de toute planète ou angle dans Vue Thème -> Inspecteur de Planètes, parcourez les 360 degrés dans Base de connaissances -> Symboles sabians (360°), ou interrogez-les en CLI (`parabola kb sabian --lon 134.5`) et via l'intent `GetSabianSymbol`.",
+      "keywords": [
+        "Symboles sabians",
+        "360 degrés",
+        "Elsie Wheeler",
+        "Marc Edmund Jones",
+        "Polarité",
+        "Significations des degrés"
+      ]
+    },
+    "kb://traditions/vimshottari-dasha": {
+      "title": "Dashas Vimshottari et Yogini (Maîtres du temps planétaires védiques)",
+      "subtitle": "Hiérarchie Mahadasha–Pranadasha lunaire par Nakshatra sur 120 ans et cycle Yogini de 36 ans",
+      "astronomy": "S'ancre strictement sur la longitude sidérale vraie de la Lune (ou du Lagna) à travers les 27 Nakshatras égaux de 13°20′. La fraction restante dans le Nakshatra de naissance fixe le solde exact du Mahadasha natal, tandis que l'ensemble des sous-périodes 9×9×9 partitionne les durées parentes sans troncature selon des rapports rationnels exacts d'années planétaires.",
+      "astrology": "Dans le Brihat Parashara Hora Shastra (BPHS), Vimshottari couvre 120 ans répartis entre Ketu (7 ans), Vénus (20 ans), Soleil (6 ans), Lune (10 ans), Mars (7 ans), Rahu (18 ans), Jupiter (16 ans), Saturne (19 ans) et Mercure (17 ans), se déclinant nettement en Mahadasha (L1), Antardasha (L2), Pratyantardasha (L3), Sookshmadasha (L4) et Pranadasha (L5). PARABOLA calcule également le cycle Yogini Dasha de 36 ans (Mangala 1 an -> Pingala 2 ans -> Dhanya 3 ans -> Bhramari 4 ans -> Bhadrika 5 ans -> Ulka 6 ans -> Siddha 7 ans -> Sankata 8 ans) et prend en charge les bases annuelles solaire de 365,2422 j, julienne de 365,25 j, sidérale de 365,2564 j et Savana de 360 j.",
+      "preparationNotes": "Les thèmes sidéraux intègrent automatiquement la télémétrie Vimshottari Dasha dans la Vue Thème et les exports. Abonnez-vous aux prochaines alertes de bascule de Dasha L1/L2/L3 depuis la bannière Dashas du thème, l'Explorateur de Dashas ou le bus de notifications.",
+      "keywords": [
+        "Vimshottari",
+        "Dasha",
+        "Yogini",
+        "Mahadasha",
+        "Antardasha",
+        "Pratyantardasha",
+        "Jyotish",
+        "Nakshatra"
+      ]
+    },
+    "kb://traditions/vedic-square-charts": {
+      "title": "Thèmes carrés védiques (Losange du Nord de l'Inde et Grille fixe du Sud)",
+      "subtitle": "Deux géométries rectangulaires classiques Rashi D-1 préservant l'orientation maisons vs signes",
+      "astronomy": "Projette les longitudes écliptiques planétaires exactes et les limites sidérales des Rashis en signes entiers sur des matrices géométriques planes plutôt que sur des horizons circulaires, mettant en valeur les kendras angulaires (1-4-7-10) et les konas trigones (1-5-9).",
+      "astrology": "Le thème du Nord de l'Inde (Lagna Kundali) garde les 12 maisons fixes dans le sens antihoraire en commençant par le losange supérieur central du Lagna, faisant tourner les numéros mobiles 1–12 des Rashis à l'intérieur de chaque polygone. Le thème du Sud de l'Inde (Rashi Kundali) garde les 12 signes fixes dans le sens horaire sur le pourtour à partir du Bélier dans la deuxième case du haut (Poissons en haut à gauche), marquant l'Ascendant d'une double hachure diagonale et consacrant le carré central ouvert 2×2 à l'Ayanamsa, au Janma Nakshatra et aux Vimshottari Dashas actifs.",
+      "preparationNotes": "Basculez librement entre Roue circulaire, Losange du Nord de l'Inde et Carré du Sud de l'Inde en haut de la Vue Thème, ou définissez votre présentation par défaut dans Paramètres par défaut -> Jyotish / Sidéral.",
+      "keywords": [
+        "Thème Inde du Nord",
+        "Thème Inde du Sud",
+        "Kundali",
+        "Rashi",
+        "Carré védique",
+        "Kendra",
+        "Jyotish"
+      ]
+    },
+    "kb://traditions/shodashavarga": {
+      "title": "Shodashavarga (Seize harmoniques divisionnels classiques et Nadi)",
+      "subtitle": "Harmoniques Parashari D-1 à D-60 ainsi que les harmoniques supérieurs D-81, D-108 et D-150 avec contrôles de convention",
+      "astronomy": "Projette chaque Rashi sidéral de 30° par des formules arithmétiques exactes ou conditionnelles (signe impair/pair/mobile/fixe/dual) en subdivisions jusqu'à 0°12' (D-150), avec vérifications de sensibilité aux frontières d'heure de naissance ±Δt.",
+      "astrology": "Chaque harmonique sonde un domaine d'existence (D-2 Hora richesse, D-3 Drekkana fratrie/courage, D-9 Navamsha conjoint/dharma, D-10 Dashamsha carrière, D-60 Shashtiamsha karma racine). Des lignées alternatives (Jagannatha, Somanatha, Kashinatha, Parivritti) restent explicitement sélectionnables aux côtés des indicateurs Vargottama et Pushkara.",
+      "preparationNotes": "Inspectez la grille Shodashavarga, changez les conventions D-2/D-3/D-24/D-30/D-60/D-108/D-150 ou lancez la sensibilité ±Δt dans Observatoire -> Explorateur de Vargas.",
+      "keywords": [
+        "Shodashavarga",
+        "Varga",
+        "D9",
+        "Navamsha",
+        "D10",
+        "D60",
+        "Vargottama",
+        "Pushkara"
+      ]
+    },
+    "kb://traditions/d150-nadiamsa": {
+      "title": "Nadiamsha (D-150 égal à 0°12' et Shodashavarga 150 inégal)",
+      "subtitle": "Cartographie zodiacale à 150 divisions pour la rectification selon Chandra Kala Nadi et Deva Keralam",
+      "astronomy": "Partitionne chaque signe de 30° soit uniformément en 150 cellules de 0°12'00\" (720\"), soit inégalement par l'union au plus petit dénominateur commun de toutes les frontières des 16 Shodashavargas Parashari (151 cuspides rationnelles produisant 150 sous-intervalles inégaux).",
+      "astrology": "Comme le Lagna tropique/sidéral avance d'environ 1° toutes les 4 minutes (~0°12' toutes les ~48 secondes aux latitudes moyennes), les transitions de Nadiamsha constituent le microscope classique de rectification le plus fin. Les signes mobiles comptent vers l'avant, les signes fixes à rebours (de 150 à 1) et les signes duaux cyclent depuis le milieu du cycle.",
+      "preparationNotes": "Associez la lecture de cellule D-150 au tableau de Sensibilité d'heure natale ±Δt dans Observatoire -> Explorateur de Vargas.",
+      "keywords": [
+        "D150",
+        "Nadiamsa",
+        "Nadiamsha",
+        "Deva Keralam",
+        "Chandra Kala Nadi",
+        "Rectification"
+      ]
+    },
+    "kb://traditions/shadbala-and-avasthas": {
+      "title": "Shadbala (Force sextuple), Vimsopaka et Avasthas classiques",
+      "subtitle": "Quantification exacte en virupas de Sthana, Dig, Kala, Cheshta, Naisargika et Drik Bala",
+      "astronomy": "Intègre longitude écliptique, Sripati Bhava Madhyas, Kranti dérivé de la déclinaison (Krantivarta), angles de phase solaire synodique, éclairement vrai du midi/minuit solaire, arc rétrograde de Cheshta et vitesse planétaire en totaux en virupas (60 virupas = 1 rupa).",
+      "astrology": "Les six forces se combinent en Ishta vs Kashta Phala, Bhava Bala (Bhavadhipati, Bhava Dig, Bhava Drik), Vimsopaka Bala (moyenne pondérée Shodashavarga sur 20 points), Avasthas Baladi/Jagradadi/Deeptadi/Lajjitadi et qualification quantitative des Yogas Pancha Mahapurusha et Neecha Bhanga.",
+      "preparationNotes": "Ouvrez Observatoire -> Force planétaire (Shadbala) pour inspecter les 6 piliers en virupas, les seuils minimaux en rupas et les 5 états de qualification des Yogas.",
+      "keywords": [
+        "Shadbala",
+        "Virupa",
+        "Rupa",
+        "Bhava Bala",
+        "Vimsopaka",
+        "Avastha",
+        "Ishta Phala",
+        "Yoga"
+      ]
+    },
+    "kb://traditions/ashtakavarga": {
+      "title": "Ashtakavarga, réductions Shodhana et datation des transits Kakshya",
+      "subtitle": "Matrices à 8 contributeurs Bindu/Rekha (SAV 337), Shodhya Pinda et sous-maîtres Kakshya de 3°45'",
+      "astronomy": "Divise chaque signe de 30° en huit Kakshyas exacts de 3°45' gouvernés par ordre de vitesse orbitale croissante (Saturne, Jupiter, Mars, Soleil, Vénus, Mercure, Lune, Lagna) et comptabilise les maisons bénéfiques relativement aux sept astres classiques plus le Lagna.",
+      "astrology": "Le Sarvashtakavarga (SAV) totalise 337 bindus sur les 12 signes (28–30+ signale un solide soutien natal). Trikona et Ekadhipatya Shodhana retranchent les points redondants avant la multiplication Shodhya Pinda ; les transits deviennent particulièrement fructueux lorsqu'ils traversent à la fois des signes à BAV élevé et un Kakshya bénéfique actif de 3°45'.",
+      "preparationNotes": "Inspectez la matrice BAV des 7 planètes, la roue SAV 337 et l'évaluateur de transits Kakshya dans Observatoire -> Ashtakavarga.",
+      "keywords": [
+        "Ashtakavarga",
+        "BAV",
+        "SAV",
+        "337",
+        "Bindu",
+        "Kakshya",
+        "Trikona Shodhana",
+        "Ekadhipatya",
+        "Shodhya Pinda"
+      ]
+    },
+    "kb://traditions/dasha-systems": {
+      "title": "Suite classique des Dashas Jyotish (de Vimshottari à Kalachakra)",
+      "subtitle": "Hiérarchies rationnelles u128 à la nanoseconde pour Vimshottari, Ashtottari, Yogini, Dwisaptati, Shattrimshat et Kalachakra",
+      "astronomy": "Mesure l'arc exact écoulé dans le Janma Nakshatra (ou Pada pour Kalachakra) sous forme de rapport rationnel entier de ticks afin de garantir une dérive nulle aux frontières en virgule flottante jusqu'à L4 Sookshmadasha et L5 Pranadasha.",
+      "astrology": "Les Udu Dashas conditionnels s'appliquent aux côtés du Vimshottari universel de 120 ans : Ashtottari 108 a. (28 nakshatras avec Abhijit ou Ardra), Yogini 36 a., Dwisaptati Sama 72 a. (placement mutuel des maîtres du Lagna et de la 7e), Shattrimshat Sama 36 a. (Lagna diurne solaire / nocturne lunaire) et Kalachakra Apasavya/Savya avec Rashis Deha et Jeeva.",
+      "preparationNotes": "Basculez de système et de base annuelle (365,2422 j, 365,25 j, 365,2564 j, Savana 360 j) sur la Chronologie des Dashas ou le Laboratoire de Requêtes Temporelles.",
+      "keywords": [
+        "Dasha",
+        "Vimshottari",
+        "Ashtottari",
+        "Yogini",
+        "Dwisaptati",
+        "Shattrimshat",
+        "Kalachakra",
+        "Pranadasha"
+      ]
+    },
+    "kb://traditions/jaimini-sutras": {
+      "title": "Sutras de Jaimini (Chara Karakas, Arudha Padas, Argala et Chara Dasha)",
+      "subtitle": "Rashi Drishti fondé sur les signes indépendant de Parashara, Karakamsa/Svamsa, AL/UL et Dashas KN Rao / PVR",
+      "astronomy": "Classe les planètes strictement d'après les degrés parcourus dans tout signe de 30° (mesurant Rahu/Ketu à rebours depuis 30° = 30° − deg) tout en modélisant le Rashi Drishti symétrique entre signes Mobiles, Fixes et Duaux plutôt que les longitudes d'opposition planétaire.",
+      "astrology": "Couvre les conventions à 7 et 8 Chara Karakas (d'AK jusqu'à DK), la sélection de double maîtrise par Swami Bala (Saturne/Rahu en Verseau, Mars/Ketu en Scorpion), Karakamsa vs Svamsa, Arudha Padas avec décalage d'exception 1re/7e (+9 signes), obstructions Argala/Virodhargala et Dashas fondés sur les signes : Chara, Narayana, Sthira et Shoola.",
+      "preparationNotes": "Inspectez l'onglet de l'Observatoire Jaimini pour alterner entre 7 Karakas fixes et 8 Karakas Varaha/sous-degrés et comparer Chara et Narayana Dasha.",
+      "keywords": [
+        "Jaimini",
+        "Atmakaraka",
+        "Karakamsa",
+        "Svamsa",
+        "Arudha",
+        "Upapada",
+        "Argala",
+        "Rashi Drishti",
+        "Chara Dasha",
+        "Narayana Dasha"
+      ]
+    },
+    "kb://traditions/panchanga-muhurta": {
+      "title": "Panchanga (Cinq membres quotidiens) et Muhurta électif",
+      "subtitle": "Phases lunisolaires Tithi, jour depuis l'aube Vara, Nakshatra, Nitya Yoga, Karana, Choghadiya et recherche Muhurta",
+      "astronomy": "Calcule l'élongation exacte Lune−Soleil modulo 360° pour les 30 Tithis (12° chacun) et 60 Karanas (6° chacun), la somme des longitudes Soleil+Lune mod 360° pour les 27 Nitya Yogas (13°20' chacun) et les bornes topocentriques de lever/coucher du Soleil pour l'observateur afin d'établir les fenêtres octantes diurnes et nocturnes.",
+      "astrology": "Évalue le jour védique depuis le lever du soleil Vara, Rahu/Yamaganda/Gulika Kalam, Abhijit Muhurta (8e des 15 Muhurtas diurnes à midi), Panchaka dosha, Choghadiya diurne/nocturne, Hora planétaire et recherche Muhurta filtrée par activité (Voyage, Mariage, Entrée dans une maison, Affaires, Études, Soins médicaux).",
+      "preparationNotes": "Consultez les membres quotidiens ou explorez des fenêtres électives Muhurta sur plusieurs jours dans Observatoire -> Panchanga et Muhurta.",
+      "keywords": [
+        "Panchanga",
+        "Tithi",
+        "Vara",
+        "Karana",
+        "Vishti",
+        "Bhadra",
+        "Rahu Kalam",
+        "Choghadiya",
+        "Hora",
+        "Muhurta"
+      ]
+    },
+    "kb://traditions/varshaphala-tajika": {
+      "title": "Tajika Varshaphala (Révolution solaire, Panchavargiya, Sahams et Mudda)",
+      "subtitle": "Révolution solaire sidérale annuelle, progression du Muntha, gouverneur Varshesha, 16 Yogas Tajika et 36 Sahams",
+      "astronomy": "Détermine à la milliseconde près chaque année l'instant exact où le Soleil sidéral retrouve sa longitude natale radicale à une tolérance inférieure à la seconde d'arc par recherche de racine de Brent, et calcule les coordonnées annuelles du Muntha et des Sahams.",
+      "astrology": "Évalue le Muntha ((Lagna + année accomplie − 1) mod 12), Panchavargiya Bala (force sur 20 points), Varshesha (Maître de l'Année), les 16 Yogas Tajika (Ithasala applicatif dans les orbes deepta, Easarapha séparatif, Nakta, Yamaya, Manau, Kamboola), 36 Sahams tenant compte de la polarité diurne/nocturne, ainsi que les Dashas Mudda et Patyayini.",
+      "preparationNotes": "Explorez les révolutions Tajika annuelles, les candidats au Varshesha et les coordonnées des 36 Sahams dans Observatoire -> Varshaphala et KP.",
+      "keywords": [
+        "Tajika",
+        "Varshaphala",
+        "Révolution solaire",
+        "Muntha",
+        "Varshesha",
+        "Ithasala",
+        "Saham",
+        "Mudda Dasha",
+        "Patyayini"
+      ]
+    },
+    "kb://traditions/krishnamurti-paddhati": {
+      "title": "Krishnamurti Paddhati (KP) Sous-maîtres sur 4 niveaux et Prashna horaire 249",
+      "subtitle": "Subdivisions inégales Vimshottari Rashi-Nakshatra-Sub-SubSub, sous-maîtres de cuspides Placidus et significateurs ABCDE",
+      "astronomy": "Subdivise inégalement chaque Nakshatra de 13°20' selon les proportions strictes du cycle Vimshottari de 120 ans (Ke 7/120, Ve 20/120, Su 6/120, Mo 10/120, Ma 7/120, Ra 18/120, Ju 16/120, Sa 19/120, Me 17/120) de façon récursive pour obtenir 249 frontières Signe-Étoile-Sub et 2193 arcs Sub-Sub.",
+      "astrology": "Assigne à chaque planète et cuspide de maison Placidus un Maître d'Étoile (Star Lord : nature du résultat), un Sous-maître (Sub-Lord : arbitre final oui/non) et un Sous-sous-maître (Sub-Sub Lord), classant les significateurs de maison A-B-C-D, les Planètes Gouvernantes (Jour, Étoile/Signe lunaire, Étoile/Signe du Lagna) et les thèmes horaires KP Prashna numérotés 1–249.",
+      "preparationNotes": "Saisissez n'importe quel numéro horaire KP de 1 à 249 ou inspectez les Sous-maîtres (Sub-Lords) des cuspides Placidus natales dans Observatoire -> Varshaphala et KP.",
+      "keywords": [
+        "KP",
+        "Krishnamurti",
+        "Sous-maître",
+        "249",
+        "Horaire",
+        "Prashna",
+        "Significateurs",
+        "Planètes gouvernantes"
+      ]
+    },
+    "kb://traditions/hellenistic-and-medieval-methods": {
+      "title": "Dignités tropicales, triplicités, termes/bornes et directions primaires",
+      "subtitle": "Termes égyptiens/de Lilly, gouverneurs de triplicité dorothéens, Hayz/Doryphorie, arbres de maîtres et directions sphériques",
+      "astronomy": "Calcule l'ascension droite sphérique, la différence ascensionnelle sin(AD) = tan(δ)·tan(φ) et l'ascension oblique OA = RA − AD avec bornage explicite aux latitudes du cercle polaire (|lat| >= 90° − ε) avant de projeter les arcs équatoriaux en années via les clés de Naibod (0°59'08,3\"/an), Ptolémée (1°/an) ou vitesse solaire.",
+      "astrology": "Intègre les 5 Dignités essentielles classiques (Domicile +5, Exaltation +4, Triplicité +3, Terme/Borne égyptien/ptoléméen/de Lilly +2, Décan +1) avec score Pérégrin (−5), Réceptions mutuelles par signe ou degré, Secte et Hayz, Cazimi/Combustion, Affliction/Bonification, Distributions par les Termes et Directions primaires équatoriales.",
+      "preparationNotes": "Basculez les tables de termes (égyptiens / Valens / Lilly) et inspectez les graphes de maîtres ou Directions primaires dans Observatoire -> Recherche tropicale.",
+      "keywords": [
+        "Dignités",
+        "Bornes",
+        "Termes",
+        "Triplicité",
+        "Dorothée",
+        "Hayz",
+        "Pérégrin",
+        "Distributions",
+        "Directions primaires",
+        "Naibod"
+      ]
+    },
+    "kb://traditions/master-of-the-nativity": {
+      "title": "Maître de la Nativité (Oikodespotes, Kurios, Dominus Geniturae et Almuten Figuris)",
+      "subtitle": "Maître souverain classique d'un thème natal (couronne discrète ♛ sous les lentilles traditionnelles ; le Soleil n'est jamais Maître)",
+      "astronomy": "Évalue la secte (altitude solaire par rapport à l'horizon), l'angularité et le témoignage en signes entiers (regard aspectuel face à l'aversion des 2e/6e/8e/12e maisons), la proximité solaire (cazimi ≤ 17', combuste < 8,5°, sous les rayons < 15°), le Milieu du Ciel astronomique vrai, les heures planétaires inégales calées sur le lever du Soleil local et la syzygie prénatale — en retenant le luminaire au-dessus de l'horizon lors d'une Pleine Lune prénatale.",
+      "astrology": "L'astrologie traditionnelle distingue quatre offices que les résumés modernes confondent souvent : le Prédominateur (Épikratétôr), le Maître de la Nativité (Oikodespotes / Dominus Geniturae), le Seigneur de la Nativité (Kurios) et l'Almuten Figuris médiéval.\n\n• Pourquoi le Soleil ne peut jamais être Maître de la Nativité : Dans la doctrine classique, le Soleil est la Lumière souveraine et le Prédominateur diurne primordial (l'ancre vitale elle-même), jamais l'intendant subordonné du domaine (Oikodespotes). Julius Firmicus Maternus (Mathesis IV.19) affirme explicitement que ni le Soleil ni la Lune ne peuvent être Seigneur de la Géniture car, gouverneurs cosmiques du monde entier, ils déclinent la maîtrise des nativités individuelles. De plus, seules les cinq planètes errantes (Saturne, Jupiter, Mars, Vénus, Mercure) détiennent des Bornes (Termes) zodiacales — le Soleil et la Lune n'en possèdent aucune — et le Soleil ne saurait se contempler lui-même comme témoin extérieur ni accomplir des phases héliaques affranchies de ses propres rayons.\n\n• Lentille hellénistique (Porphyre ch. 30 / Antiochus, Valens, Firmicus) : Détermine d'abord le Prédominateur selon la secte, l'horizon et les maisons opérantes (1re, 10e, 7e, 11e, 9e ; secondairement les 4e/5e sous l'horizon ; en écartant les maisons obscures ou averses 12e, 8e, 6e, 2e et 3e, avec repli sur le luminaire contraire puis sur l'Ascendant). À partir du degré du Prédominateur, l'Oikodespotes est mis à l'épreuve dans un ordre strict : Maître de Domicile -> Maître de Borne (Terme) co-maître -> Exaltation -> Triplicité ordonnée par secte -> Face, en rejetant le Soleil, les planètes en aversion par signe entier vis-à-vis du Prédominateur et les planètes combustes (hors cazimi), avec le Maître de Borne à 5 planètes de Valens comme garantie universelle. PARABOLA calcule également le Dominus à 5 planètes de Firmicus Maternus (maître du prochain signe à maîtrise non luminaire dans lequel entre la Lune) et le Kurios (Capitaine) de Porphyre à l'aide du Milieu du Ciel astronomique vrai et de la visibilité planétaire.\n\n• Lentille médiévale (Ibn Ezra, Schoener et Bonatti) : Note en toute transparence les 7 astres classiques sur les 5 lieux hylégiaques (Soleil, Lune, Ascendant, Lot de Fortune inversé selon la secte et Syzygie prénatale retenant le luminaire au-dessus de l'horizon à la Pleine Lune), les maîtres du Jour (+7) et de l'Heure inégale (+6) calés sur le lever du Soleil, ainsi que la force par maison (jusqu'à +12), avec la somme de contrôle essentielle vérifiée à 101 points. Si le Soleil arrive en tête du total arithmétique brut, PARABOLA affiche ce score brut en toute transparence tout en décernant la couronne du Maître de la Nativité (♛) à la planète éligible ayant le meilleur score.\n\n• Indicateur discret de couronne (♛) : Affiché exclusivement sur les thèmes natals personnels lorsqu'une Lentille de tradition hellénistique ou médiévale est active ; omis sur les thèmes Ciel en direct, Événement, Transit ou non traditionnels, et jamais placé sur le Soleil.",
+      "preparationNotes": "Activez la Lentille de tradition hellénistique ou médiévale pour afficher la discrète couronne dorée (♛) sur un thème personnel, ou comparez Oikodespotes, le Dominus de Firmicus, Kurios et l'Almuten Figuris côte à côte dans Observatoire -> Maître de la Nativité.",
+      "keywords": [
+        "Almuten",
+        "Almuten Figuris",
+        "Dominus Geniturae",
+        "Couronne",
+        "Ibn Ezra",
+        "Oikodespotes",
+        "Kurios",
+        "Prédominateur",
+        "Firmicus",
+        "Porphyre",
+        "Maître de la Nativité",
+        "Syzygie"
+      ]
+    },
+    "kb://traditions/antiscia-contra-antiscia": {
+      "title": "Antisces et contre-antisces (Réflexions solsticiales et équinoxiales)",
+      "subtitle": "Miroirs écliptiques en ticks entiers 180° − λ et 360° − λ, réflexions corporelles en déclinaison et calques de cordes sur la roue",
+      "astronomy": "Puisque la déclinaison solaire δ obéit à sin(δ) = sin(ε)·sin(λ), les points symétriques par rapport à l'axe des solstices (90°/270° : 180° − λ, par ex. 15° Gémeaux <-> 15° Cancer) partagent une longueur d'arc diurne et une déclinaison identiques ; les points symétriques par rapport à l'axe des équinoxes (0°/180° : 360° − λ) partagent des déclinaisons égales et opposées.",
+      "astrology": "Les antisces (« projection d'ombre ») fonctionnent comme des conjonctions cachées ou harmonies secrètes, tandis que les contre-antisces agissent comme des oppositions cachées entre signes de même temps d'ascension ou de même puissance. PARABOLA gère à la fois les antisces zodiacaux stricts et les miroirs corporels corrigés de la latitude planétaire β.",
+      "preparationNotes": "Activez le calque de cordes d'Antisces directement sur toute roue de thème ou inspectez les miroirs natals et de transit serrés dans Observatoire -> Antisces.",
+      "keywords": [
+        "Antisce",
+        "Contre-antisce",
+        "Axe solsticial",
+        "Axe équinoxial",
+        "Contemplation",
+        "Déclinaison",
+        "Aspect caché"
+      ]
+    }
+  },
+  "zodiac": {
+    "signs": {
+      "kb://signs/aries": {
+        "name": "Bélier",
+        "sanskritName": "Mesha",
+        "element": "Feu",
+        "modality": "Cardinal (Chara)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Mars",
+        "overview": "Signe équinoxial initiateur de feu gouverné par Mars : action directe, élan pionnier rompant l'inertie, courage face à l'incertitude et décans ordonnés par Mars, Soleil et Vénus.",
+        "astronomyNote": "Occupe de 0° à 30° de longitude écliptique à partir du point vernal de mars en coordonnées tropiques (le Mesha sidéral s'aligne près de ζ Piscium / jonction Revati-Ashwini)."
+      },
+      "kb://signs/taurus": {
+        "name": "Taureau",
+        "sanskritName": "Vrishabha",
+        "element": "Terre",
+        "modality": "Fixe (Sthira)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Vénus",
+        "overview": "Signe fixe printanier de terre gouverné par Vénus et exaltant la Lune : intendance sensorielle, construction durable, endurance rythmique et incarnation féconde.",
+        "astronomyNote": "Occupe de 30° à 60° de longitude écliptique. Son arrière-plan stellaire comprend l'amas des Hyades, Aldébaran (α Tauri) et l'amas ouvert des Pléiades (η Tauri / Krittika)."
+      },
+      "kb://signs/gemini": {
+        "name": "Gémeaux",
+        "sanskritName": "Mithuna",
+        "element": "Air",
+        "modality": "Mutable (Dvisvabhava)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Mercure",
+        "overview": "Signe bicorporel printanier d'air gouverné par Mercure : articulation, symétrie comparative, traduction entre points de vue et vive synthèse de motifs.",
+        "astronomyNote": "Occupe de 60° à 90° de longitude écliptique jusqu'au solstice d'été boréal (90° = 0° Cancer). Abrite la région de l'anticentre galactique."
+      },
+      "kb://signs/cancer": {
+        "name": "Cancer",
+        "sanskritName": "Karka",
+        "element": "Eau",
+        "modality": "Cardinal (Chara)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Lune",
+        "overview": "Signe solsticial cardinal d'eau gouverné par la Lune et exaltant Jupiter : contenance protectrice, continuité ancestrale, accord aux marées et abri nourricier.",
+        "astronomyNote": "Débute à 90° de longitude écliptique (solstice d'été dans l'hémisphère nord) et s'étend de 90° à 120°. Renferme l'amas de la Crèche (M44 / Pushya)."
+      },
+      "kb://signs/leo": {
+        "name": "Lion",
+        "sanskritName": "Simha",
+        "element": "Feu",
+        "modality": "Fixe (Sthira)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Soleil",
+        "overview": "Signe fixe de feu du plein été gouverné par le Soleil : rayonnement central, souveraineté créative, autorité magnanime et chaleureuse authenticité de soi.",
+        "astronomyNote": "S'étend de 120° à 150° de longitude écliptique, ancré visuellement dans le ciel sidéral par l'étoile royale Régulus (α Leonis / Magha)."
+      },
+      "kb://signs/virgo": {
+        "name": "Vierge",
+        "sanskritName": "Kanya",
+        "element": "Terre",
+        "modality": "Mutable (Dvisvabhava)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Mercure",
+        "overview": "Signe bicorporel de terre de fin d'été où Mercure détient domicile et exaltation : discernement, art du diagnostic, raffinement et service méthodique.",
+        "astronomyNote": "S'étend de 150° à 180° de longitude écliptique vers l'équinoxe de septembre (180° = 0° Balance). Abrite l'étoile brillante Spica (α Virginis / Chitra)."
+      },
+      "kb://signs/libra": {
+        "name": "Balance",
+        "sanskritName": "Tula",
+        "element": "Air",
+        "modality": "Cardinal (Chara)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Vénus",
+        "overview": "Signe équinoxial cardinal d'air gouverné par Vénus et exaltant Saturne : équilibre contractuel, proportion esthétique, diplomatie et réciprocité structurée.",
+        "astronomyNote": "Débute à 180° de longitude écliptique (équinoxe de septembre en coordonnées tropiques) et s'étend de 180° à 210°."
+      },
+      "kb://signs/scorpio": {
+        "name": "Scorpion",
+        "sanskritName": "Vrishchika",
+        "element": "Eau",
+        "modality": "Fixe (Sthira)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Mars",
+        "overview": "Signe fixe automnal d'eau gouverné traditionnellement par Mars (avec Pluton comme co-maître moderne) : investigation profonde, intensité alchimique, focalisation stratégique et liens résilients.",
+        "astronomyNote": "S'étend de 210° à 240° de longitude écliptique. Traverse la Voie lactée australe près de la supergéante rouge Antarès (α Scorpii / Jyeshtha)."
+      },
+      "kb://signs/sagittarius": {
+        "name": "Sagittaire",
+        "sanskritName": "Dhanu",
+        "element": "Feu",
+        "modality": "Mutable (Dvisvabhava)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Jupiter",
+        "overview": "Signe bicorporel de feu gouverné par Jupiter : quête d'horizons cosmologiques, synthèse du droit et de la philosophie, navigation au long cours et enseignement optimiste.",
+        "astronomyNote": "S'étend de 240° à 270° de longitude écliptique vers le solstice d'hiver de décembre, balayant Sagittarius A* (Centre galactique à ~27° Sagittaire tropique)."
+      },
+      "kb://signs/capricorn": {
+        "name": "Capricorne",
+        "sanskritName": "Makara",
+        "element": "Terre",
+        "modality": "Cardinal (Chara)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Saturne",
+        "overview": "Signe solsticial cardinal de terre gouverné par Saturne et exaltant Mars : architecture institutionnelle, ascension disciplinée, austérité stratégique et maîtrise sur le long terme.",
+        "astronomyNote": "Débute à 270° de longitude écliptique (Tropique du Capricorne / solstice de décembre en coordonnées tropiques) et s'étend de 270° à 300°."
+      },
+      "kb://signs/aquarius": {
+        "name": "Verseau",
+        "sanskritName": "Kumbha",
+        "element": "Air",
+        "modality": "Fixe (Sthira)",
+        "polarity": "Masculin / Diurne",
+        "traditionalRuler": "Saturne",
+        "overview": "Signe fixe hivernal d'air gouverné traditionnellement par Saturne (avec Uranus comme co-maître moderne) : vision systémique distributive, réseaux civiques, réforme objective et biens communs partagés.",
+        "astronomyNote": "S'étend de 300° à 330° de longitude écliptique à travers une région riche en anciennes constellations aquatiques (Verseau / Shatabhisha / Dhanishtha)."
+      },
+      "kb://signs/pisces": {
+        "name": "Poissons",
+        "sanskritName": "Meena",
+        "element": "Eau",
+        "modality": "Mutable (Dvisvabhava)",
+        "polarity": "Féminin / Nocturne",
+        "traditionalRuler": "Jupiter",
+        "overview": "Signe bicorporel d'eau gouverné traditionnellement par Jupiter (Neptune moderne) et exaltant Vénus : dissolution océanique des limites, compassion poétique, synthèse et lâcher-prise avant le renouveau du Bélier.",
+        "astronomyNote": "Couvre les 30° finaux de l'écliptique (330°–360°), refermant le cercle complet jusqu'au point équinoxial vernal à 0° Bélier."
+      }
+    },
+    "houses": {
+      "kb://houses/1": {
+        "roman": "I",
+        "title": "Maison I (Première) — Tanu Bhāva • Horoskopos",
+        "angularity": "Angulaire (Kentron)",
+        "wshAspect": "Coprésente (0°)",
+        "purushartha": "Dharma",
+        "primaryKaraka": "Soleil",
+        "overview": "Signifie le corps vivant, la vitalité, la constitution physique, le tempérament, la tête, l'autodirection, la dignité et la trajectoire d'ensemble de la nativité. Parce que Bhāva 1 est simultanément un Kendra (pilier d'action) et un Trikoṇa (grâce), fortifier le Lagna et son maître soutient toutes les autres maisons (BPHS ch. 11 ; Phaladīpikā 1.11).",
+        "diurnalZone": "Horizon oriental (en Maisons en signes entiers, chevauche le degré ascendant ; en domifications par quadrants, débute à l'Ascendant mathématique et descend ~0–2 h sous l'horizon est)."
+      },
+      "kb://houses/2": {
+        "roman": "II",
+        "title": "Maison II (Deuxième) — Dhana Bhāva • Bios / Porte d'Hadès",
+        "angularity": "Succédante (Epanaphora)",
+        "wshAspect": "En aversion (+30°)",
+        "purushartha": "Artha",
+        "primaryKaraka": "Jupiter",
+        "overview": "Gouverne la richesse liquide accumulée (Dhana), la subsistance et l'alimentation, la parole (Vāk), la lignée familiale précoce (Kuṭumba), le visage/œil droit et les biens meubles. En astrologie hellénistique, son aversion (+30°) par rapport à l'Ascendant lui valut le nom de Porte d'Hadès, tout en assurant la subsistance matérielle (Bios) de la 1re.",
+        "diurnalZone": "Quadrant inférieur-est sous l'horizon oriental (~2–4 h avant le lever ; le mouvement diurne élève les astres qui s'y trouvent vers la Maison 1)."
+      },
+      "kb://houses/3": {
+        "roman": "III",
+        "title": "Maison III (Troisième) — Sahaja Bhāva • Thea (Déesse)",
+        "angularity": "Cadente (Apoklima)",
+        "wshAspect": "Sextile sénestre (+60°)",
+        "purushartha": "Kāma",
+        "primaryKaraka": "Mars",
+        "overview": "Signifie le courage (Parākrama), les cadets et sœurs/frères (Bhrātṛ), l'initiative personnelle, les courts trajets, les arts manuels, l'écriture, gorge/bras/épaules et la pratique rituelle régulière. La Lune y ayant sa joie (Valens, Firmicus) et aspectant l'Ascendant par sextile, le statut cadent s'adoucit en mouvement porteur ; en tant que maison Upacaya, les maléfiques y forgent l'endurance avec le temps.",
+        "diurnalZone": "Sphère céleste inférieure-est (~4–6 h avant le lever, entre la Porte d'Hadès et le nadir Imum Coeli)."
+      },
+      "kb://houses/4": {
+        "roman": "IV",
+        "title": "Maison IV (Quatrième) — Sukha Bhāva • Hypogeion (IC)",
+        "angularity": "Angulaire (Kentron)",
+        "wshAspect": "Carré sénestre (+90°)",
+        "purushartha": "Mokṣa",
+        "primaryKaraka": "Lune",
+        "overview": "Gouverne les racines ancestrales, les biens fonciers, le foyer (Gṛha), les véhicules (Vāhana), l'instruction formelle, la paix intérieure/le cœur (Sukha, Hṛdaya) et les conditions de fin de vie. La tradition classique souligne une véritable distinction interculturelle : les auteurs hellénistiques et médiévaux attribuent principalement la 4e au Père et au patrimoine (plaçant souvent la Mère en 10e), tandis que le Jyotisha attribue canoniquement la Mère (Mātṛ) à la 4e (BPHS 11.5 ; Phaladīpikā 1.15).",
+        "diurnalZone": "Méridien inférieur (Nadir / Fond du Ciel IC = MC + 180°, point de minuit sous la terre où les astres culminent de manière invisible avant d'amorcer leur remontée vers l'est)."
+      },
+      "kb://houses/5": {
+        "roman": "V",
+        "title": "Maison V (Cinquième) — Putra Bhāva • Agathe Tyche",
+        "angularity": "Succédante (Epanaphora)",
+        "wshAspect": "Trigone sénestre (+120°)",
+        "purushartha": "Dharma",
+        "primaryKaraka": "Jupiter",
+        "overview": "Signifie la progéniture (Putra/Suta), l'intellect discernant (Buddhi/Dhī), le mantra et le conseil sacré, l'enfantement créatif, la romance et les mérites des vies antérieures (Pūrvapuṇya). Projetant un trigone continu sur l'Ascendant et accueillant la joie nocturne de Vénus (Bonne Fortune), elle incarne l'allégresse d'une création durable.",
+        "diurnalZone": "Quadrant céleste inférieur-ouest (~2–4 h après le coucher au Descendant, s'enfonçant vers le nadir Imum Coeli)."
+      },
+      "kb://houses/6": {
+        "roman": "VI",
+        "title": "Maison VI (Sixième) — Ripu / Ari Bhāva • Kake Tyche",
+        "angularity": "Cadente (Apoklima)",
+        "wshAspect": "En aversion (+150°)",
+        "purushartha": "Artha",
+        "primaryKaraka": "Mars",
+        "overview": "Gouverne les maladies aiguës (Roga), les adversaires et procès (Ripu/Śatru), les dettes (Ṛṇa), le labeur quotidien et les subordonnés (Sevā), ainsi que les petits animaux. Cadente et en aversion (+150°) par rapport à l'Ascendant — où Mars possède sa joie nocturne —, ce Duḥsthāna est simultanément une maison Upacaya dont les épreuves forgent la maîtrise sur les ennemis et le service discipliné.",
+        "diurnalZone": "Descente occidentale sous l'horizon (~0–2 h immédiatement après le coucher sous l'horizon ouest)."
+      },
+      "kb://houses/7": {
+        "roman": "VII",
+        "title": "Maison VII (Septième) — Kalatra / Yuvati Bhāva • Dysis (DSC)",
+        "angularity": "Angulaire (Kentron)",
+        "wshAspect": "Opposition (180°)",
+        "purushartha": "Kāma",
+        "primaryKaraka": "Vénus",
+        "overview": "Signifie le mariage et les partenariats engagés (Kalatra/Jāyā), les alliances contractuelles, les rivaux publics, le commerce, les voyages ou la résidence à l'étranger et le désir physique (Kāma). Littéralement « Coucher » (Dysis / Astamana) directement opposé au Soi ascendant, ce qui en fait un pivot premier doublé d'un statut secondaire de Māraka (12e depuis la 8e).",
+        "diurnalZone": "Horizon occidental (Descendant = ASC + 180°, pivot du coucher où le mouvement diurne entraîne les astres au-dessous de l'horizon ouest)."
+      },
+      "kb://houses/8": {
+        "roman": "VIII",
+        "title": "Maison VIII (Huitième) — Randhra / Āyuḥ Bhāva • Argos (Lieu Oisif)",
+        "angularity": "Succédante (Epanaphora)",
+        "wshAspect": "En aversion (-150°)",
+        "purushartha": "Mokṣa",
+        "primaryKaraka": "Saturne",
+        "overview": "Gouverne la durée de vie et la longévité (Āyuḥ), les vulnérabilités brusques ou failles (Randhra/Chidra), la mort et le mode de décès (Nidhana), les héritages, la recherche cachée, la profondeur occulte et les ressources du conjoint (Māṅgalya / 2e depuis la 7e). Étant en aversion (-150°) au degré ascendant — déclinant vers le bord du couchant —, les textes classiques la traitent avec gravité tout en considérant Saturne en ce lieu comme protecteur de la longévité.",
+        "diurnalZone": "Arc diurne supérieur-ouest (~2–4 h avant le coucher à l'horizon occidental, descendant après la culmination)."
+      },
+      "kb://houses/9": {
+        "roman": "IX",
+        "title": "Maison IX (Neuvième) — Dharma / Bhāgya Bhāva • Theos (Dieu)",
+        "angularity": "Cadente (Apoklima)",
+        "wshAspect": "Trigone dextre (-120°)",
+        "purushartha": "Dharma",
+        "primaryKaraka": "Jupiter",
+        "overview": "Signifie la loi droite et l'éthique (Dharma), la fortune et la providence (Bhāgya), la sagesse philosophique et scripturaire, les maîtres (Guru), le père en Jyotisha (Pitṛ — noter le contraste classique avec le Père en 4e hellénistique), le pèlerinage, les longs voyages et la divination. Malgré sa position cadente depuis le MC, son trigone dextre dominant (-120°) sur l'Ascendant et la joie diurne du Soleil en font avec la 5e la maison suprême de la fortune.",
+        "diurnalZone": "Arc diurne supérieur-ouest immédiatement après culmination (~0–2 h à l'ouest du Milieu du Ciel, « tombant » / cadent depuis le zénith)."
+      },
+      "kb://houses/10": {
+        "roman": "X",
+        "title": "Maison X (Dixième) — Karma Bhāva • Mesouranema (MC)",
+        "angularity": "Angulaire (Kentron)",
+        "wshAspect": "Carré dextre (-90°)",
+        "purushartha": "Artha",
+        "primaryKaraka": "Soleil",
+        "overview": "Gouverne la vocation publique (Karma/Vṛtti), l'autorité et le rang (Rājya/Ājñā), la réputation et le renom (Kīrti/Māna) ainsi que les actes décisifs dans le monde. Dressée au zénith diurne et dominant l'Ascendant par carré dextre (-90°), son synonyme sanskrit Meṣūraṇa préserve un emprunt historique direct au grec hellénistique Mesouranema.",
+        "diurnalZone": "Méridien supérieur (Milieu du Ciel / MC, intersection diurne la plus haute de l'écliptique avec le méridien local ; varie en signe par rapport à l'Ascendant aux hautes latitudes)."
+      },
+      "kb://houses/11": {
+        "roman": "XI",
+        "title": "Maison XI (Onzième) — Lābha Bhāva • Agathos Daimon",
+        "angularity": "Succédante (Epanaphora)",
+        "wshAspect": "Sextile dextre (-60°)",
+        "purushartha": "Kāma",
+        "primaryKaraka": "Jupiter",
+        "overview": "Signifie les revenus, gains et rentes (Lābha/Āya), l'accomplissement des ambitions (Siddhi/Prāpti), les mécènes et amis fiables (Mitra) et les aînés de la fratrie (Jyeṣṭha). Accueillant la joie diurne de Jupiter (« Bon Génie ») tout en montant vers le Milieu du Ciel et en dominant l'Ascendant par sextile (-60°), elle récompense l'effort soutenu comme la plus puissante maison Upacaya.",
+        "diurnalZone": "Quadrant céleste supérieur-est (~2–4 h à l'est du Milieu du Ciel, s'élevant régulièrement vers la culmination)."
+      },
+      "kb://houses/12": {
+        "roman": "XII",
+        "title": "Maison XII (Douzième) — Vyaya Bhāva • Kakos Daimon",
+        "angularity": "Cadente (Apoklima)",
+        "wshAspect": "En aversion (-30°)",
+        "purushartha": "Mokṣa",
+        "primaryKaraka": "Saturne",
+        "overview": "Gouverne la dépense et la perte (Vyaya), le renoncement et la libération finale (Mokṣa), les lieux retirés (retraites, hôpitaux, réclusion/Bandhana), le sommeil et les plaisirs de la couche (Śayana) et l'exil lointain. Cadente et en aversion (-30°) par rapport à l'Ascendant — où Saturne a sa joie diurne —, sa désignation sanskrite classique Rihpha translittère directement le vocabulaire hellénistique.",
+        "diurnalZone": "Secteur cadent supérieur-est immédiatement au-dessus de l'horizon oriental (~0–2 h après s'être levé au-dessus de l'Ascendant)."
+      }
+    },
+    "nakshatras": {
+      "kb://nakshatras/ashwini": {
+        "name": "Ashwini",
+        "ruler": "Ketu",
+        "deity": "Ashwini Kumaras (Médecins divins)",
+        "symbolName": "Tête de cheval",
+        "gana": "Deva",
+        "shakti": "Śīghravyāpanī (Shighravyapani — Guérison prompte et initiation)",
+        "interpretation": "Première demeure lunaire au point zéro sidéral (0°00′–13°20′ Mesha) : remèdes rapides, départs spontanés, renouveau vital et action d'urgence prompte."
+      },
+      "kb://nakshatras/bharani": {
+        "name": "Bharani",
+        "ruler": "Vénus",
+        "deity": "Yama (Seigneur de la retenue et du Dharma)",
+        "symbolName": "Vaisseau / Yoni",
+        "gana": "Manushya",
+        "shakti": "Apabharani (Porter et purifier les seuils)",
+        "interpretation": "Deuxième demeure (13°20′–26°40′ Mesha) : gestation sous pression, responsabilité morale et maintien de la vie à travers des limites créatives et finies."
+      },
+      "kb://nakshatras/krittika": {
+        "name": "Krittika",
+        "ruler": "Soleil",
+        "deity": "Agni (Feu sacré)",
+        "symbolName": "Flamme / Rasoir",
+        "gana": "Rakshasa",
+        "shakti": "Dahana (Pouvoir de consumer les impuretés)",
+        "interpretation": "Astérisme solaire chevauchant Bélier–Taureau (26°40′ Mesha–10°00′ Vrishabha) : clarté tranchante, critique catalytique, austérité protectrice et chaleur purificatrice."
+      },
+      "kb://nakshatras/rohini": {
+        "name": "Rohini",
+        "ruler": "Lune",
+        "deity": "Brahma / Prajapati (Créateur)",
+        "symbolName": "Roue de char",
+        "gana": "Manushya",
+        "shakti": "Rohana (Croissance et abondance fertile)",
+        "interpretation": "Demeure fixe chérie de la Lune au cœur du Taureau (10°00′–23°20′ Vrishabha) : magnétisme artistique, fertilité agricole, culture et charme sensoriel."
+      },
+      "kb://nakshatras/mrigashira": {
+        "name": "Mrigashira",
+        "ruler": "Mars",
+        "deity": "Soma (Nectar de la Lune)",
+        "symbolName": "Cerf à ramure",
+        "gana": "Deva",
+        "shakti": "Prinana (Quête chercheuse et accomplissement)",
+        "interpretation": "Demeure passerelle du Taureau aux Gémeaux (23°20′ Vrishabha–6°40′ Mithuna) : curiosité inlassable, flair subtil de la vérité, recherche itinérante et vigilance douce."
+      },
+      "kb://nakshatras/ardra": {
+        "name": "Ardra",
+        "ruler": "Rahu",
+        "deity": "Rudra (Tempête et dissolution)",
+        "symbolName": "Larme",
+        "gana": "Manushya",
+        "shakti": "Yatna (Effort clarifiant par l'orage)",
+        "interpretation": "Demeure orageuse des Gémeaux (6°40′–20°00′ Mithuna) : catharsis émotionnelle, rupture scientifique, pluie purificatrice après une tension aride et intellect perçant."
+      },
+      "kb://nakshatras/punarvasu": {
+        "name": "Punarvasu",
+        "ruler": "Jupiter",
+        "deity": "Aditi (Mère des confins illimités)",
+        "symbolName": "Arc et flèche",
+        "gana": "Deva",
+        "shakti": "Vasutva Prapana (Restauration et retour sûr)",
+        "interpretation": "Demeure à la cuspide air–eau (20°00′ Mithuna–3°20′ Karka) : rebond résilient après les tempêtes, renouvellement cyclique, retour au foyer et abri généreux."
+      },
+      "kb://nakshatras/pushya": {
+        "name": "Pushya",
+        "ruler": "Saturne",
+        "deity": "Brihaspati (Prêtre du conseil sacré)",
+        "symbolName": "Bouton de lotus",
+        "gana": "Deva",
+        "shakti": "Brahmavarchasa (Épanouissement spirituel et nourricier)",
+        "interpretation": "Centre du Cancer sidéral (3°20′–16°40′ Karka) : sommet traditionnel de la nourriture faste, conseil ferme, mentorat patient et soin institutionnel."
+      },
+      "kb://nakshatras/ashlesha": {
+        "name": "Ashlesha",
+        "ruler": "Mercure",
+        "deity": "Nagas (Gardiens serpents)",
+        "symbolName": "Serpent enroulé",
+        "gana": "Rakshasa",
+        "shakti": "Visashleshana (Puissance de discerner et désarmer)",
+        "interpretation": "Dernière demeure du Cancer (16°40′–30°00′ Karka) : perspicacité de la kundalini lovée, stratégie psychologique, concentration hypnotique et transmutation médicinale."
+      },
+      "kb://nakshatras/magha": {
+        "name": "Magha",
+        "ruler": "Ketu",
+        "deity": "Pitris (Ancêtres)",
+        "symbolName": "Couronne royale",
+        "gana": "Rakshasa",
+        "shakti": "Tyage Kshepani (Dignité ancestrale et intendance)",
+        "interpretation": "Demeure du trône au seuil du Lion (0°00′–13°20′ Simha) : continuité lignagère, révérence cérémonielle, port royal et honneur à l'héritage."
+      },
+      "kb://nakshatras/purva-phalguni": {
+        "name": "Purva Phalguni",
+        "ruler": "Vénus",
+        "deity": "Bhaga (Seigneur du délice et de l'alliance)",
+        "symbolName": "Hamac",
+        "gana": "Manushya",
+        "shakti": "Prajanana (Procréation créatrice et célébration)",
+        "interpretation": "Demeure vénusienne du Lion médian (13°20′–26°40′ Simha) : repos réparateur, jeu artistique, union affectueuse et joyeuse fécondité créative."
+      },
+      "kb://nakshatras/uttara-phalguni": {
+        "name": "Uttara Phalguni",
+        "ruler": "Soleil",
+        "deity": "Aryaman (Patron des contrats et de l'honneur)",
+        "symbolName": "Bois de lit",
+        "gana": "Manushya",
+        "shakti": "Chayani (Prospérité par des serments fiables)",
+        "interpretation": "Demeure passerelle Lion–Vierge (26°40′ Simha–10°00′ Kanya) : amitié structurée, vœux conjugaux durables, philanthropie civique et organisation sûre."
+      },
+      "kb://nakshatras/hasta": {
+        "name": "Hasta",
+        "ruler": "Lune",
+        "deity": "Savitar (Artisan solaire stimulant)",
+        "symbolName": "Paume ouverte",
+        "gana": "Deva",
+        "shakti": "Hasta Sthapaniya Agama (Placer le savoir-faire directement en main)",
+        "interpretation": "Demeure de l'habileté manuelle en Vierge (10°00′–23°20′ Kanya) : artisanat, agilité manuelle, guérison appliquée et concrétisation tactile d'idées abstraites."
+      },
+      "kb://nakshatras/chitra": {
+        "name": "Chitra",
+        "ruler": "Mars",
+        "deity": "Tvaṣṭṛ (Tvashtar) / Vishvakarma (Architecte céleste)",
+        "symbolName": "Joyau étincelant",
+        "gana": "Rakshasa",
+        "shakti": "Punya Chayani (Accumuler le mérite par la forme)",
+        "interpretation": "Brillamment posée entre Vierge et Balance (23°20′ Kanya–6°40′ Tula, face à 0° Mesha en Chitrapaksha Lahiri) : art sculptural, symétrie lumineuse et beauté à multiples facettes."
+      },
+      "kb://nakshatras/swati": {
+        "name": "Swati",
+        "ruler": "Rahu",
+        "deity": "Vayu (Seigneur des vents et du souffle)",
+        "symbolName": "Jeune pousse oscillante",
+        "gana": "Deva",
+        "shakti": "Pradhvamsa (Souplesse portée par le vent et négoce)",
+        "interpretation": "Demeure autonome de la Balance (6°40′–20°00′ Tula) : plier sans rompre dans les vents changeants, diplomatie indépendante, commerce et aplomb solidement enraciné en soi."
+      },
+      "kb://nakshatras/vishakha": {
+        "name": "Vishakha",
+        "ruler": "Jupiter",
+        "deity": "Indragni (Double souveraineté d'orage et de feu)",
+        "symbolName": "Arc de triomphe",
+        "gana": "Rakshasa",
+        "shakti": "Vyapani (Accomplissement tendu vers un seul but et moisson)",
+        "interpretation": "Demeure seuil Balance–Scorpion (20°00′ Tula–3°20′ Vrishchika) : détermination bifurquée convergeant vers une focalisation triomphante, ambition tenace et fruit mûri."
+      },
+      "kb://nakshatras/anuradha": {
+        "name": "Anuradha",
+        "ruler": "Saturne",
+        "deity": "Mitra (Seigneur des alliances et de l'amitié)",
+        "symbolName": "Lotus à tige",
+        "gana": "Deva",
+        "shakti": "Radhana (Solidarité dévotionnelle dans l'épreuve)",
+        "interpretation": "Demeure dévotionnelle du Scorpion médian (3°20′–16°40′ Vrishchika) : loyauté durable dans les saisons adverses, trempe organisatrice cachée et floraison au-dessus des eaux profondes."
+      },
+      "kb://nakshatras/jyeshtha": {
+        "name": "Jyeshtha",
+        "ruler": "Mercure",
+        "deity": "Indra (Roi de l'ordre cosmique)",
+        "symbolName": "Ombrelle royale",
+        "gana": "Rakshasa",
+        "shakti": "Arohana (Ascension vers la primauté et protection)",
+        "interpretation": "Demeure doyenne du Scorpion (16°40′–30°00′ Vrishchika) : autorité protectrice forgée par les épreuves, acuité occulte tranchante et tutelle stratégique."
+      },
+      "kb://nakshatras/mula": {
+        "name": "Mula",
+        "ruler": "Ketu",
+        "deity": "Nirriti (Déesse du déracinement et de la vérité)",
+        "symbolName": "Racines liées",
+        "gana": "Rakshasa",
+        "shakti": "Barhana (Démonter jusqu'à l'essence radicale)",
+        "interpretation": "Demeure du cœur galactique en Sagittaire (0°00′–13°20′ Dhanu) : remonter aux causes premières, dépouiller l'ornement pour exposer le socle réel et philosophie radicale."
+      },
+      "kb://nakshatras/purva-ashadha": {
+        "name": "Purva Ashadha",
+        "ruler": "Vénus",
+        "deity": "Apah (Eaux cosmiques)",
+        "symbolName": "Van à vanner",
+        "gana": "Manushya",
+        "shakti": "Varchograhana (Conviction énergisante invincible)",
+        "interpretation": "Demeure invaincue du Sagittaire médian (13°20′–26°40′ Dhanu) : moral conquérant, séparation du bon grain et de la balle, persuasion fluide et zèle régénérateur."
+      },
+      "kb://nakshatras/uttara-ashadha": {
+        "name": "Uttara Ashadha",
+        "ruler": "Soleil",
+        "deity": "Vishvedevas (Principes universels)",
+        "symbolName": "Défense d'éléphant",
+        "gana": "Manushya",
+        "shakti": "Apradhrishya (Victoire finale inexpugnable)",
+        "interpretation": "Demeure sur la cuspide Sagittaire–Capricorne (26°40′ Dhanu–10°00′ Makara) : endurance éthique patiente fondée sur le consensus collectif menant à un accomplissement irréversible."
+      },
+      "kb://nakshatras/shravana": {
+        "name": "Shravana",
+        "ruler": "Lune",
+        "deity": "Vishnu (Préservateur arpentant les trois mondes)",
+        "symbolName": "Trois empreintes",
+        "gana": "Deva",
+        "shakti": "Samhanana (Écoute profonde et liaison des traditions)",
+        "interpretation": "Cœur du Capricorne (10°00′–23°20′ Makara) : oreille attentive, transmission orale du savoir, aplomb organisationnel et observation stratégique sereine."
+      },
+      "kb://nakshatras/dhanishta": {
+        "name": "Dhanishtha",
+        "ruler": "Mars",
+        "deity": "Ashta Vasus (Huit trésors élémentaires)",
+        "symbolName": "Tambour damru",
+        "gana": "Rakshasa",
+        "shakti": "Khyapayitri (Richesse résonante et renommée rythmique)",
+        "interpretation": "Demeure à la cuspide Capricorne–Verseau (23°20′ Makara–6°40′ Kumbha) : percussion martiale, synchronisation disciplinée au sein d'ensembles collectifs et prospérité tangible."
+      },
+      "kb://nakshatras/shatabhisha": {
+        "name": "Shatabhisha",
+        "ruler": "Rahu",
+        "deity": "Varuna (Gardien des lois cosmiques et remèdes)",
+        "symbolName": "Cercle guérisseur",
+        "gana": "Rakshasa",
+        "shakti": "Bheshaja (Cent remèdes et contention)",
+        "interpretation": "Demeure médiane du Verseau (6°40′–20°00′ Kumbha) : retrait austère, diagnostic technique de systèmes, guérison pharmacologique et confrontation aux complexités cachées."
+      },
+      "kb://nakshatras/purva-bhadrapada": {
+        "name": "Purva Bhadrapada",
+        "ruler": "Jupiter",
+        "deity": "Aja Ekapada (Être de foudre unipède)",
+        "symbolName": "Lame d'épée",
+        "gana": "Manushya",
+        "shakti": "Yajamana Udyamana (Élever le feu intérieur)",
+        "interpretation": "Demeure frontière Verseau–Poissons (20°00′ Kumbha–3°20′ Meena) : idéalisme brûlant, ascèse rigoureuse, franchise tranchante et vision à double face."
+      },
+      "kb://nakshatras/uttara-bhadrapada": {
+        "name": "Uttara Bhadrapada",
+        "ruler": "Saturne",
+        "deity": "Ahir Budhnya (Serpent des profondeurs océaniques)",
+        "symbolName": "Serpents jumeaux",
+        "gana": "Manushya",
+        "shakti": "Varshodyamana (Pluie de mousson stabilisant le sol)",
+        "interpretation": "Demeure des eaux profondes en Poissons (3°20′–16°40′ Meena) : sérénité contemplative, patience intemporelle, compassion enracinée et calme profondeur océanique."
+      },
+      "kb://nakshatras/revati": {
+        "name": "Revati",
+        "ruler": "Mercure",
+        "deity": "Pushan (Berger des traversées sûres)",
+        "symbolName": "Poissons nageant",
+        "gana": "Deva",
+        "shakti": "Kshiradyapani (Nourrir un retour sûr au port)",
+        "interpretation": "Ultime demeure lunaire bouclant le cercle de 360° (16°40′–30°00′ Meena) : guidance bienveillante aux passages frontaliers, imagination empathique, hospitalité et achèvement apaisé."
+      }
+    },
+    "planets": {
+      "Sun": "Soleil",
+      "Moon": "Lune",
+      "Mercury": "Mercure",
+      "Venus": "Vénus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturne",
+      "Uranus": "Uranus",
+      "Neptune": "Neptune",
+      "Pluto": "Pluton",
+      "North Node": "Nœud Nord (Rahu)",
+      "South Node": "Nœud Sud (Ketu)",
+      "Mean Node": "Nœud Moyen",
+      "True Node": "Nœud Vrai",
+      "Chiron": "Chiron",
+      "Ascendant": "Ascendant",
+      "Midheaven": "Milieu du Ciel (MC)"
+    },
+    "templates": {
+      "decan_title": "{sign} — Décan {decan} ({roman}) — Face de {ruler}",
+      "decan_subtitle": "Face chaldéenne : {ruler} • Drekkana D-3 : {d3Sign}",
+      "year_title": "Année de vie · Âge {age} (Profection de la Maison {house})",
+      "year_subtitle": "Activation annuelle du Maître du Temps pour l'âge {age}",
+      "sabian_title": "{degree}° {sign} — Symbole sabian ({index}/360)",
+      "sabian_subtitle": "Degré écliptique {degree}° {sign} • Polarité opposée : {polarity}"
+    }
+  }
+}

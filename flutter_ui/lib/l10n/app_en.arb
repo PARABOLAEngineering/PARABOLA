@@ -1,0 +1,246 @@
+{
+  "@@locale": "en",
+  "appTitle": "PARABOLA",
+  "appBrandHeader": "PARABOLA CASES",
+  "navDashboard": "Dashboard",
+  "navCases": "Cases",
+  "navCurrentSky": "Current Sky",
+  "navKnowledgebase": "Knowledgebase",
+  "navObservatory": "Observatory",
+  "navTools": "Explore & Tools",
+  "navSettings": "Settings",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionClose": "Close",
+  "actionDone": "Done",
+  "actionEdit": "Edit",
+  "actionDelete": "Delete",
+  "actionRetry": "Retry",
+  "actionShowAll": "Show All",
+  "actionClear": "Clear",
+  "actionBack": "Back",
+  "actionConfirm": "Confirm",
+  "actionOpen": "Open",
+  "actionPinToDashboard": "Pin to Dashboard",
+  "actionPinnedToDashboard": "Pinned to Dashboard",
+  "actionUnpinFromDashboard": "Unpin from Dashboard",
+  "actionOpenInObservatory": "OPEN IN OBSERVATORY",
+  "dashSearchTooltip": "Search All Tools & Knowledgebase",
+  "dashNotificationsTooltip": "Alerts & Client Check-Ins",
+  "dashLockVaultTooltip": "Lock Encrypted Vault",
+  "dashPinnedSectionTitle": "Pinned Observatory Tools",
+  "dashPinnedEmptyHint": "Search any Jyotish, Hellenistic, or research tool to pin it here.",
+  "dashEmptyCasesTitle": "No Cases in Vault Yet",
+  "dashEmptyCasesSubtitle": "Create a natal, event, relationship, or investigation case to begin.",
+  "dashNewCaseButton": "New Case",
+  "dashMassImportButton": "Mass Import Charts",
+  "dashLiveSkyBannerTitle": "Current Sky",
+  "dashOpenLiveSkyButton": "Open Live Chart",
+  "dashRecentCasesTitle": "Recent Cases",
+  "dashToolsObservatoryTitle": "PARABOLA Observatory",
+  "dashToolsObservatorySubtitle": "All Jyotish, Jaimini, Hellenistic, Medieval & Temporal engines",
+  "dashToolsChartDefaults": "Default Chart Settings",
+  "dashToolsAppearance": "Appearance & Accessibility",
+  "dashToolsWidgets": "Home & Desktop Widgets",
+  "dashToolsBackup": "Backup & LAN Sync",
+  "dashToolsProfile": "Investigator Profile",
+  "profileWelcomeTitle": "Welcome to PARABOLA",
+  "profileSheetTitle": "Investigator Profile",
+  "profileWelcomeSubtitle": "Set up your Investigator Profile, personal natal case & default chart calibration.",
+  "profileManageSubtitle": "Manage your linked natal case, focus tradition, languages & default chart setup.",
+  "profileNameLabel": "Your Name / Investigator Label *",
+  "profileHandleLabel": "Handle (optional)",
+  "profilePronounsLabel": "Pronouns",
+  "profileTraditionSection": "Primary Practice / Focus Tradition",
+  "profileBioLabel": "Research Notes / Bio (optional)",
+  "profileLanguageSection": "Language Preferences",
+  "profilePrimaryLanguageLabel": "Default Language",
+  "profileSecondaryLanguageLabel": "Second Quick-Toggle Language (optional)",
+  "profileSecondaryNone": "None (Single Language)",
+  "profileQuickToggleHint": "When two languages are set, a compact switch appears in the top bar for instant flipping.",
+  "profileDualToggleTooltip": "Switch UI & Knowledgebase language ({lang})",
+  "@profileDualToggleTooltip": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNatalCaseSection": "Personal Natal Case",
+  "profileCaseCreateNew": "Create My Natal Case",
+  "profileCaseLinkExisting": "Link Existing Case",
+  "profileCaseProfileOnly": "Profile Only (Add Chart Later)",
+  "caseNewTitle": "NEW CASE",
+  "caseEditTitle": "EDIT CASE",
+  "chartEditScreenTitle": "EDIT CHART",
+  "chartAddToCaseTitle": "ADD CHART TO {caseTitle}",
+  "@chartAddToCaseTitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartEditDataHeading": "EDIT CHART DATA",
+  "chartSaveChangesButton": "SAVE CHART CHANGES",
+  "chartEnterBirthDataHeading": "ENTER BIRTH DATA",
+  "chartEnterEventDataHeading": "ENTER EVENT DATA",
+  "chartEditTooltip": "Edit Chart Data",
+  "chartLabelField": "Name / Chart Label *",
+  "chartDateTimeField": "Date & Time",
+  "chartLocationField": "Location (City, Region)",
+  "chartHouseSystemLabel": "House System",
+  "chartZodiacModeLabel": "Zodiac Mode",
+  "chartTropicalLabel": "Tropical",
+  "chartSiderealLabel": "Sidereal",
+  "caseWorkspaceChartsTab": "Charts",
+  "caseWorkspaceNotesTab": "Notes",
+  "caseWorkspaceMetaTab": "Case Info",
+  "caseAddChartButton": "Add Chart",
+  "caseEditMetadataButton": "Edit Case Metadata",
+  "chartStatusWinding": "WINDING",
+  "chartStatusWound": "WOUND",
+  "chartStatusNatal": "NATAL",
+  "chartRevertToStart": "REVERT TO START",
+  "chartRevertCompact": "Revert",
+  "chartRevertTooltip": "Revert to starting time ({utc})",
+  "@chartRevertTooltip": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNowButton": "NOW",
+  "chartAddOuterRingButton": "+ OUTER RING",
+  "chartSaveTabButton": "+ SAVE TAB",
+  "chartNewTabButton": "+ NEW TAB",
+  "chartZoomInTooltip": "Zoom in",
+  "chartZoomOutTooltip": "Zoom out",
+  "chartShrinkTooltip": "Shrink chart frame",
+  "chartExpandTooltip": "Expand chart frame",
+  "chartSettingsTitle": "Chart Settings",
+  "chartOverlaysHeading": "Research Overlays (wheel & square)",
+  "chartOverlaysTraditionalHint": "Traditional overlays require the Hellenistic or Medieval Tradition Lens.",
+  "inspectorMasterCrownBadge": "Master of the Nativity",
+  "inspectorMasterWhatIsButton": "What is Master of the Nativity?",
+  "inspectorMasterBreakdownButton": "Full Breakdown",
+  "inspectorMasterCrownTooltip": "Master of the Nativity: {verdict}",
+  "@inspectorMasterCrownTooltip": {
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorBodyFactsTitle": "Astronomy & Celestial Mechanics",
+  "inspectorAspectsHeading": "Aspects",
+  "inspectorDignityHeading": "Essential Dignity",
+  "inspectorObservatoryJumps": "Observatory Tools",
+  "kbScreenTitle": "Knowledgebase & Traditions",
+  "kbTabScienceTraditions": "Science & Traditions",
+  "kbTabClassicalLibrary": "Classical Library",
+  "kbSearchHint": "Search Age 29, Profection, Firdaria, Saturn Return, Syzygy...",
+  "kbAllLensesActive": "Tradition Lenses: All Active",
+  "kbSomeLensesActive": "Tradition Lenses: {count} Active",
+  "@kbSomeLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbLensesButton": "Lenses",
+  "kbContributeButton": "Contribute",
+  "kbTraditionLensesTitle": "Tradition Lenses",
+  "kbTraditionLensesSubtitle": "Toggle which astrological & astronomical traditions surface in Knowledgebase articles, tooltips, and terminology notes. Turn on all lenses to view everything together.",
+  "kbActivateAllLensesTitle": "Activate Every Tradition Lens",
+  "kbActivateAllLensesSubtitle": "Displays all facts & terms across astronomy, ancient, Eastern, and modern systems",
+  "kbIndividualLensesHeader": "Individual Tradition Lenses",
+  "kbSectionAstronomy": "ASTRONOMICAL MECHANICS",
+  "kbSectionSymbolicImage": "SYMBOLIC IMAGE & ECLIPTIC SPAN",
+  "kbSectionAstrologyContext": "COORDINATE & HISTORICAL CONTEXT",
+  "kbSectionSabianSynthesis": "ASTROLOGICAL SYNTHESIS & POLARITY",
+  "kbSectionObsNotes": "OBSERVATION & SOFTWARE NOTES",
+  "kbSectionFactoids": "TRADITION FACTOIDS & TERMS ({visible}/{total})",
+  "@kbSectionFactoids": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kbAddFactoidButton": "Add Factoid",
+  "kbFactsTelemetryHeading": "NASA / IAU TELEMETRY & PHYSICAL METRICS",
+  "kbFactsSignHeading": "ZODIAC SIGN DIGNITIES, TRIPLICITIES & SECTOR",
+  "kbFactsHouseHeading": "HOUSE / BHĀVA DIURNAL GEOMETRY, JOYS & KĀRAKAS",
+  "kbFactsNakshatraHeading": "NAKSHATRA SPAN, YOGATĀRĀ, VIMSHOTTARI LORD & PADAS",
+  "kbFactsDecanHeading": "CHALDEAN FACE & DREKKANA (D-3) COORDINATES",
+  "kbFactsYearHeading": "PROFECTION, FIRDARIA & ORBITAL TELEMETRY",
+  "kbFactsSabianHeading": "SABIAN DEGREE COORDINATES & STRUCTURE",
+  "obsTitle": "PARABOLA Observatory",
+  "obsExposureStandard": "Standard",
+  "obsExposureAdvanced": "Advanced",
+  "obsExposureResearch": "Research",
+  "obsFilterAll": "All",
+  "obsFilterSidereal": "Sidereal",
+  "obsFilterTropical": "Tropical",
+  "obsRunQueryButton": "Run Query",
+  "obsSaveQueryButton": "Save ({count})",
+  "@obsSaveQueryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "obsExportCsvButton": "Export CSV",
+  "obsDocsButton": "Docs",
+  "searchModalHint": "Search Jyotish, Hellenistic, Dasha, Nadiamsa, KB articles...",
+  "searchNoHitsTitle": "No matching tools or articles",
+  "searchNoHitsSubtitle": "Try searching for Navamsha, Shadbala, Almuten, Muhurta, Profection, or Nadiamsa.",
+  "vargaAccordionTitle": "Vedic Vargas (D1–D150)",
+  "vargaAccordionSubtitle": "Browse all 22 divisional harmonics, expand live previews & conventions, settle or save.",
+  "vargaSearchHint": "Search D1–D150, Rashi, Navamsha, Nadiamsa...",
+  "vargaFilterAll": "All",
+  "vargaFilterShodasha": "Shodashavarga",
+  "vargaFilterHigher": "Sub & Research",
+  "vargaSettleAction": "Settle {code}",
+  "@vargaSettleAction": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "vargaSaveChartAction": "Save Chart",
+  "chartContextVaultBtn": "Vault Chart",
+  "chartContextLiveSkyBtn": "Live Sky Now",
+  "chartContextCustomBtn": "Date / City",
+  "chartContextOpenMainBtn": "Open in Main Chart",
+  "vargaOpenMainChartBtn": "Open as Main Graphical Chart",
+  "vargaSensitivityHeading": "Birth-Time Sensitivity (±Δt Rectification)",
+  "asteroidsOverlayHeading": "NASA 300-Asteroid Overlay",
+  "asteroidsShowOnChart": "Show Asteroids on Chart",
+  "casePickerHeading": "Select a Case Workspace",
+  "casePickerCreateNew": "Create New Case",
+  "casePickerSubtitle": "Choose an existing investigative case from the Vault or start a new one.",
+  "casePickerEmptyHint": "No saved Vault cases yet. Tap \"Create New Case\" to add your first chart or investigation.",
+  "vargaDivisionHeading": "VEDIC VARGA DIVISION (D1–D150)",
+  "vargaAll22AccordionBtn": "All 22 Vargas Accordion…",
+  "vargaAll22CardTitle": "All 22 Vedic Vargas (D1–D150)",
+  "vargaConventionsTitle": "Varga Lineage Conventions (7 Classical Traditions)",
+  "vargaConventionsSubtitle": "Configure D2, D3, D24, D30, D60, D108 & D150 rules",
+  "vargaUnequalD150Label": "Use Unequal Shodashavarga D-150 Boundaries",
+  "asteroidsEphemSubtitle": "NAIF DE440 + AST300 Chebyshev ephemeris",
+  "chartMenuAsteroidsShow": "Show NASA Asteroids (300)",
+  "chartMenuAsteroidsHide": "Hide NASA Asteroids on Chart",
+  "obsOpenFullDashaBtn": "Open Full Dasha Hierarchy",
+  "obsOpenFullZrBtn": "Open Full Zodiacal Releasing",
+  "zrSaveToCaseLabel": "SAVE TO CASE",
+  "zrCurrentButtonLabel": "CURRENT",
+  "navBackToDashboard": "Dashboard"
+}
