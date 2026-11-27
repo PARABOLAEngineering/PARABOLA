@@ -364,7 +364,12 @@ impl SuiteReport {
             self.passed += 1;
         } else {
             self.failed += 1;
-            if self.failures.len() < 20 {
+            // PARABOLA_FAIL_PRINT_LIMIT overrides how many failures per suite are printed (default 20).
+            let limit = env::var("PARABOLA_FAIL_PRINT_LIMIT")
+                .ok()
+                .and_then(|s| s.parse::<usize>().ok())
+                .unwrap_or(20);
+            if self.failures.len() < limit {
                 self.failures.push(format!("[{label}] {detail}"));
             }
         }
@@ -445,11 +450,29 @@ fn run_suite_1_houses(old: &Api, new: &Api) -> usize {
                     let mut as_new = [0.0f64; 10];
                     let mut e_new = [0 as c_char; 256];
 
+                    // Reference-latitude exception, Alcabitius ('B') and Krusinski ('U') at exactly +-90 deg
+                    // ONLY (see parity_bench/findings/suite1_houses.md, classes B-POLE / U-POLE). At the
+                    // pole the horizon coincides with the equator and the Asc is the limit lat -> +-90.
+                    // OLD clamps |lat| internally to 90-1e-10 deg (black-box: its outputs at 90-1e-10,
+                    // 90-1e-12 and 90 are bit-identical), where its formulation loses accuracy: errors grow
+                    // as 1/(90-|lat|) once below 1e-6 deg (U: OLD cusp10 - OLD's own MC = 0.0006" at 1e-6,
+                    // 0.058" at 1e-8, 5.8" at 1e-10, although cusp 10 == MC by construction in Krusinski;
+                    // B: 0.02" at 1e-6 growing to 846" here and to 16.8 deg in a dense ARMC sweep). Between
+                    // 1e-3 and 1e-6 OLD converges linearly (factor 10 per decade) onto NEW's pole value, so
+                    // OLD's exact-pole value is a floating-point artifact and no finite tolerance is
+                    // meaningful. NEW evaluates the pole at 90-1e-6 deg (within 0.01" of the true limit),
+                    // so the meaningful reference is OLD evaluated at that same latitude, where OLD is still
+                    // well conditioned. Tolerances are unchanged.
+                    let lat_old: f64 = if (hch == 'B' || hch == 'U') && f64::abs(lat) == 90.0 {
+                        f64::signum(lat) * (90.0 - 1e-6)
+                    } else {
+                        lat
+                    };
                     let rc_old = unsafe {
                         (old.swe_houses_ex2)(
                             jd,
                             iflag,
-                            lat,
+                            lat_old,
                             lon,
                             hch as c_int,
                             c_old.as_mut_ptr(),
@@ -473,7 +496,11 @@ fn run_suite_1_houses(old: &Api, new: &Api) -> usize {
                             e_new.as_mut_ptr(),
                         )
                     };
-                    let lbl = format!("h={hch} f={fname} jd={jd:.2} lat={lat}");
+                    let lbl = if lat_old != lat {
+                        format!("h={hch} f={fname} jd={jd:.2} lat={lat} (OLD@{lat_old})")
+                    } else {
+                        format!("h={hch} f={fname} jd={jd:.2} lat={lat}")
+                    };
                     if rc_old < 0 && rc_new < 0 {
                         r.check(true, 0.0, &lbl, "both errored gracefully");
                         continue;
@@ -724,7 +751,7 @@ fn run_suite_2_flags_sidereal(old: &Api, new: &Api) -> usize {
                     1.0
                 } else if ipl >= SE_AST_OFFSET {
                     0.5
-                } else if ipl == SE_MOON && (flg & SEFLG_TOPOCTR) != 0 {
+                } else if ipl == SE_MOON && (iflag & SEFLG_TOPOCTR) != 0 {
                     0.10
                 } else {
                     0.05

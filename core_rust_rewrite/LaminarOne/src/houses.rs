@@ -181,18 +181,39 @@ fn dec_from_ecl_d(lam: Dual, eps: Dual) -> Dual {
 }
 
 /// Ascendant formula evaluated cleanly across all `phi` (including `co_lat > pi/2` at southern latitudes).
+///
+/// No special case is needed near `|phi| = pi/2`: `tan` of any finite `f64` is finite (at most
+/// ~1.6e16 in magnitude), and `atan2` then yields the correct one-sided limit (`pi` when
+/// `tan(phi) -> +inf`, `0` when `tan(phi) -> -inf`). This matters for the auxiliary points evaluated at
+/// `co_lat = pi/2 - phi`: for a tiny *negative* `phi` the argument lies just beyond the pole and the
+/// limit is `0`, which a sign-of-`phi` shortcut would get wrong.
 #[inline]
 fn asc_raw_d(th: Dual, phi_rad: f64, eps: Dual) -> Dual {
+    asc_from_tan_phi_d(th, phi_rad.tan(), eps)
+}
+
+/// Ascendant formula parameterised directly by `tan(phi)` (see [`asc_raw_d`]).
+#[inline]
+fn asc_from_tan_phi_d(th: Dual, tan_phi: f64, eps: Dual) -> Dual {
     let (st, ct) = th.sin_cos();
     let (se, ce) = eps.sin_cos();
-    let cphi = phi_rad.cos();
-    if cphi.abs() < 1e-12 {
-        // Limit of atan2(cos(th), -(sin(th)*cos(eps) + tan(phi)*sin(eps))) as phi -> +-pi/2
-        let sgn = if phi_rad >= 0.0 { 1.0 } else { -1.0 };
-        return Dual::new(if sgn > 0.0 { PI } else { 0.0 }, 0.0);
+    ct.atan2(-(st * ce + Dual::c(tan_phi) * se))
+}
+
+/// `tan(90 deg - phi) = cot(phi)` for the auxiliary points evaluated at the co-latitude (Vertex,
+/// Munkasey co-ascendant). Computing `cot` directly decides the side of the pole by the sign of `phi`
+/// itself: `pi/2 - phi` rounds onto `pi/2` for `|phi| < ~1e-16 rad`, which would put every tiny
+/// southern latitude on the northern branch. `phi == +-0` takes the `phi -> 0+` branch (the
+/// reference behaviour for all systems except the horizontal one, which is evaluated at
+/// `-HOR_EQUATOR_SOUTH_NUDGE_RAD` instead). The cap keeps the Dual derivative finite (`x^2` may
+/// overflow to `inf`, giving the correct `0` derivative, but `x * dy` must not).
+#[inline]
+fn cot_colat(phi_rad: f64) -> f64 {
+    const CAP: f64 = 1e200;
+    if phi_rad == 0.0 {
+        return CAP;
     }
-    let tphi = Dual::c(phi_rad.tan());
-    ct.atan2(-(st * ce + tphi * se))
+    (phi_rad.cos() / phi_rad.sin()).clamp(-CAP, CAP)
 }
 
 #[inline]
@@ -225,14 +246,14 @@ fn unwrap_rad_diff(a: f64, b: f64) -> f64 {
 fn compute_ascmc(th: Dual, phi: f64, eps: Dual) -> [Dual; 8] {
     let asc = asc_raw_d(th, phi, eps);
     let mc = ecl_from_ra_d(th, eps);
-    let co_lat = FRAC_PI_2 - phi;
-    let mut vertex = asc_raw_d(th + Dual::c(PI), co_lat, eps);
+    let tan_co_lat = cot_colat(phi);
+    let mut vertex = asc_from_tan_phi_d(th + Dual::c(PI), tan_co_lat, eps);
     if unwrap_rad_diff(vertex.v, mc.v) > 0.0 {
         vertex = vertex + Dual::c(PI);
     }
     let eq_asc = asc_raw_d(th, 0.0, eps);
     let co_asc1 = asc_raw_d(th, -phi, eps);
-    let co_asc2 = asc_raw_d(th, co_lat, eps);
+    let co_asc2 = asc_from_tan_phi_d(th, tan_co_lat, eps);
     let pol_asc = asc_raw_d(th + Dual::c(PI), phi, eps);
     [asc, mc, th, vertex, eq_asc, co_asc1, co_asc2, pol_asc]
 }
@@ -480,37 +501,60 @@ fn solve_campanus(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 
     out
 }
 
+/// Latitude clamp (degrees) applied before any house construction; keeps `tan(phi)` and the
+/// horizon frame well conditioned at the exact poles.
+const HOUSE_LAT_CLAMP_DEG: f64 = 89.999_999;
+
+/// The horizontal system resolves the exact equator as the southern-side limit (`phi -> 0-`):
+/// both the cusp construction below (which picks the fictitious observer by the sign of `phi`)
+/// and the co-ascendant evaluated at `co_lat = 90 - phi` are discontinuous at `phi = 0`, and the
+/// de-facto standard output (black-box behaviour of the reference implementation, see
+/// `parity_bench/findings/suite1_houses.md`) is the `phi -> 0-` branch. `1e-15 rad` (6e-14 deg) is
+/// below any physical significance but large enough to put `pi/2 - phi` on the far side of the pole
+/// in `f64`.
+const HOR_EQUATOR_SOUTH_NUDGE_RAD: f64 = 1e-15;
+
+/// Horizontal (azimuthal) houses: the house circles are the vertical circles through zenith and
+/// nadir, 30 deg apart in azimuth, starting at the East point.
+///
+/// Geometric identity used here: these are exactly the Campanus house circles of a fictitious
+/// observer `F` whose zenith is the equator-ward meridian point of our horizon (our S point for
+/// `phi > 0`, our N point for `phi <= 0`). `F` has latitude `phi -/+ 90 deg` and the same ARMC:
+/// `F`'s meridian is ours, `F`'s horizon is our prime vertical, `F`'s prime vertical is our horizon
+/// and `F`'s north/south points are our zenith/nadir. For `|phi| < eps` the observer `F` lies inside
+/// its own polar circle and inherits the same polar-circle Asc/MC convention as every other quadrant
+/// system (Asc/MC taken 180 deg round when the raw Asc lies in the half-ecliptic preceding the MC);
+/// the result is then re-anchored by 180 deg so that cusp 10 is always our MC.
 fn solve_horizontal(th: Dual, phi: f64, eps: Dual, mc: Dual) -> [Dual; 12] {
-    let (st, ct) = th.sin_cos();
-    let (sp, cp) = phi.sin_cos();
-    let n_hor = [Dual::c(-sp) * ct, Dual::c(-sp) * st, Dual::c(cp)];
-    let e_hor = [-st, ct, Dual::c(0.0)];
-    let z_hor = [Dual::c(cp) * ct, Dual::c(cp) * st, Dual::c(sp)];
-
-    // IC azimuth sign: North (+n_hor) when phi >= dec_mc, South (-n_hor) when phi < dec_mc.
-    // Stepping direction: E->N (+1) in Northern hemisphere (phi > 0), E->S (-1) in Southern/Equatorial (phi <= 0).
-    let dec_mc = dec_from_ecl_d(mc, eps).v;
-    let ic_dir = if phi >= dec_mc { 1.0 } else { -1.0 };
-    let e_scale = Dual::c(1.0);
-    let n_scale = Dual::c(ic_dir);
-
-    let mut out = [Dual::c(0.0); 12];
-    for k in 0..12 {
-        let (sa, ca) = (30.0 * (k as f64) * DEG2RAD).sin_cos();
-        let ce_t = Dual::c(ca) * e_scale;
-        let sn_t = Dual::c(sa) * n_scale;
-        let pt = [
-            ce_t * e_hor[0] + sn_t * n_hor[0],
-            ce_t * e_hor[1] + sn_t * n_hor[1],
-            sn_t * n_hor[2],
-        ];
-        let n_plane = cross_d(pt, z_hor);
-        out[k] = intersect_great_circle_ecl_d(n_plane, pt, eps);
+    let lim = HOUSE_LAT_CLAMP_DEG * DEG2RAD;
+    let ph_f = if phi > 0.0 { phi - FRAC_PI_2 } else { phi + FRAC_PI_2 }.clamp(-lim, lim);
+    let asc_f_raw = asc_raw_d(th, ph_f, eps);
+    let polar_f = ph_f.abs() >= (FRAC_PI_2 - eps.v.abs() - 1e-12);
+    let flip = polar_f && (asc_f_raw.v - mc.v).rem_euclid(TAU) > PI;
+    let (asc_f, mc_f) = if flip {
+        (asc_f_raw + Dual::c(PI), mc + Dual::c(PI))
+    } else {
+        (asc_f_raw, mc)
+    };
+    let mut out = solve_campanus(th, ph_f, eps, asc_f, mc_f);
+    if flip {
+        for c in out.iter_mut() {
+            *c = *c + Dual::c(PI);
+        }
     }
     out
 }
 
-fn solve_krusinski(th: Dual, phi: f64, eps: Dual, asc: Dual) -> [Dual; 12] {
+/// Krusinski-Pisa-Goelzer: the great circle through Asc and zenith is divided into 30 deg steps from
+/// the Asc; each division point is projected onto the ecliptic along its hour circle.
+///
+/// Cusps 1/7 (u = 0, 180 deg: the Asc/Dsc themselves) and 10/4 (u = -270/-90 deg: zenith/nadir, whose
+/// hour circle is the meridian, so their projections are MC/IC for every `|phi| < 90 deg`) are exact
+/// by construction and are assigned directly. Evaluating them through the projection would only add
+/// rounding: near the poles the zenith's equatorial x/y components are `O(cos phi)` while
+/// `cos(-270 deg)` is not exactly zero in floating point. Division points `u` and `u - 180 deg` are
+/// antipodal, so cusps `k` and `k + 6` differ by exactly 180 deg and only four projections are needed.
+fn solve_krusinski(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 12] {
     let (st, ct) = th.sin_cos();
     let (sp, cp) = phi.sin_cos();
     let z_hor = [Dual::c(cp) * ct, Dual::c(cp) * st, Dual::c(sp)];
@@ -519,7 +563,11 @@ fn solve_krusinski(th: Dual, phi: f64, eps: Dual, asc: Dual) -> [Dual; 12] {
     let asc_eq = [ca, sa * ce, sa * se];
 
     let mut out = [Dual::c(0.0); 12];
-    for k in 0..12 {
+    out[0] = asc;
+    out[3] = mc + Dual::c(PI);
+    out[6] = asc + Dual::c(PI);
+    out[9] = mc;
+    for k in [1usize, 2, 4, 5] {
         let (su, cu) = (-30.0 * (k as f64) * DEG2RAD).sin_cos();
         let p = [
             Dual::c(cu) * asc_eq[0] + Dual::c(su) * z_hor[0],
@@ -527,7 +575,9 @@ fn solve_krusinski(th: Dual, phi: f64, eps: Dual, asc: Dual) -> [Dual; 12] {
             Dual::c(cu) * asc_eq[2] + Dual::c(su) * z_hor[2],
         ];
         let ra = p[1].atan2(p[0]);
-        out[k] = ecl_from_ra_d(ra, eps);
+        let lam = ecl_from_ra_d(ra, eps);
+        out[k] = lam;
+        out[k + 6] = lam + Dual::c(PI);
     }
     out
 }
@@ -725,20 +775,23 @@ fn compute_armc_houses(
     is_sidereal: bool,
     in_radians: bool,
 ) -> i32 {
-    let ph = geolat.clamp(-89.999_999, 89.999_999) * DEG2RAD;
-    let th = Dual::new(armc_deg * DEG2RAD, armc_speed_deg_d * DEG2RAD);
-    let eps = Dual::new(eps_deg * DEG2RAD, eps_speed_deg_d * DEG2RAD);
-
-    let mut ascmc_d = compute_ascmc(th, ph, eps);
-    let asc_raw = ascmc_d[0];
-    let mc_raw = ascmc_d[1];
-
     let raw_char = char::from_u32(hsys as u32).unwrap_or('P');
     let h_char = if raw_char == 'i' {
         'i'
     } else {
         raw_char.to_ascii_uppercase()
     };
+
+    let mut ph = geolat.clamp(-HOUSE_LAT_CLAMP_DEG, HOUSE_LAT_CLAMP_DEG) * DEG2RAD;
+    if h_char == 'H' && ph == 0.0 {
+        ph = -HOR_EQUATOR_SOUTH_NUDGE_RAD;
+    }
+    let th = Dual::new(armc_deg * DEG2RAD, armc_speed_deg_d * DEG2RAD);
+    let eps = Dual::new(eps_deg * DEG2RAD, eps_speed_deg_d * DEG2RAD);
+
+    let mut ascmc_d = compute_ascmc(th, ph, eps);
+    let asc_raw = ascmc_d[0];
+    let mc_raw = ascmc_d[1];
 
     let mut rc = 0i32;
     let mut n_cusps = 12usize;
@@ -853,7 +906,7 @@ fn compute_armc_houses(
                 c12[k] = (sr * eps.cos()).atan2(cr);
             }
         }
-        'H' => c12 = solve_horizontal(th, ph, eps, mc),
+        'H' => c12 = solve_horizontal(th, ph, eps, mc_raw),
         'T' => {
             let tp = ph.tan();
             let c11 = asc_raw_d(th - Dual::c(60.0 * DEG2RAD), (tp / 3.0).atan(), eps);
@@ -1010,7 +1063,7 @@ fn compute_armc_houses(
                 c12 = solve_porphyry(asc, mc);
             }
         }
-        'U' => c12 = solve_krusinski(th, ph, eps, asc),
+        'U' => c12 = solve_krusinski(th, ph, eps, asc, mc),
         _ => {
             if polar_circle {
                 rc = -1;
@@ -1146,11 +1199,16 @@ pub unsafe extern "C" fn swe_houses_ex2(
     };
 
     let (armc_deg, eps_deg) = eval_th_eps(tjd_ut);
+    // Central difference over +-1 min. Divide by the step actually taken: near JD 2.4e6 the f64 ulp is
+    // 4.7e-10 d, so `tjd_ut +- h` round and `(t + h) - (t - h)` differs from `2h` by up to ~1e-7
+    // relative (exact by Sterbenz); dividing by the nominal `2h` biased the ARMC rate by ~2e-5 deg/day.
     let h = 1.0 / 1440.0;
-    let (armc_p, eps_p) = eval_th_eps(tjd_ut + h);
-    let (armc_m, eps_m) = eval_th_eps(tjd_ut - h);
-    let armc_speed = unwrap_deg_diff(armc_p, armc_m) / (2.0 * h);
-    let eps_speed = (eps_p - eps_m) / (2.0 * h);
+    let (tp, tm) = (tjd_ut + h, tjd_ut - h);
+    let step = tp - tm;
+    let (armc_p, eps_p) = eval_th_eps(tp);
+    let (armc_m, eps_m) = eval_th_eps(tm);
+    let armc_speed = unwrap_deg_diff(armc_p, armc_m) / step;
+    let eps_speed = (eps_p - eps_m) / step;
 
     let is_sidereal = (iflag as u32 & SEFLG_SIDEREAL) != 0;
     let (ayan_deg, ayan_speed) = if is_sidereal {
@@ -1170,9 +1228,10 @@ pub unsafe extern "C" fn swe_houses_ex2(
             ay
         };
         let ay0 = eval_ay(tjd_ut);
-        let ayp = eval_ay(tjd_ut + 0.05);
-        let aym = eval_ay(tjd_ut - 0.05);
-        (ay0, unwrap_deg_diff(ayp, aym) / 0.1)
+        let (tp, tm) = (tjd_ut + 0.05, tjd_ut - 0.05);
+        let ayp = eval_ay(tp);
+        let aym = eval_ay(tm);
+        (ay0, unwrap_deg_diff(ayp, aym) / (tp - tm))
     } else {
         (0.0, 0.0)
     };
