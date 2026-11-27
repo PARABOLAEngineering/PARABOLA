@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Audit the nutation / sidereal-time series in `nutation_tables.rs` against the IERS originals.
+"""Audit the transcribed coefficient tables of the core against their published sources.
 
-Compares, term by term and coefficient by coefficient, the Rust tables
+Compares, term by term and coefficient by coefficient:
 
-* `IAU2000A_R06_LUNISOLAR` + `IAU2000A_R06_PLANETARY`  vs  IERS Conventions (2010) Tables 5.3a
-  (nutation in longitude) and 5.3b (nutation in obliquity), IAU 2000A_R06;
-* `IERS2010_EE_COMP`                                   vs  Table 5.2e (equation of the equinoxes
-  complementary terms),
+* `nutation_tables.rs` `IAU2000A_R06_LUNISOLAR` + `IAU2000A_R06_PLANETARY` vs IERS Conventions
+  (2010) Tables 5.3a / 5.3b (IAU 2000A_R06 nutation in longitude / obliquity);
+* `nutation_tables.rs` `IERS2010_EE_COMP` vs IERS Table 5.2e (equation of the equinoxes);
+* `nutation_tables.rs` `IAU2000B_77` and `IAU1980_106`, and `vondrak_tables.rs` (Vondrák,
+  Capitaine & Wallace 2011 long-term precession, Tables 1–2) vs the published coefficients as
+  distributed with ERFA (BSD-3; numbers only are compared, no code is used).
 
-downloaded from the IERS Conventions Centre. Needs network access, so it is not part of the
-offline `verify.sh`; run it whenever the tables are touched:
+The reference files are downloaded at run time (network access needed), so this audit is not part
+of the offline `verify.sh`; run it whenever the tables are touched:
 
-    python3 formal/scripts/audit_iers_tables.py [--tables-dir DIR]
+    python3 formal/scripts/audit_published_tables.py [--tables-dir DIR]
 """
 
 from __future__ import annotations
@@ -21,20 +23,75 @@ import re
 import sys
 import tempfile
 import urllib.request
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES_RS = ROOT / "core_rust_rewrite" / "LaminarOne" / "src" / "nutation_tables.rs"
 BASE = "https://iers-conventions.obspm.fr/content/chapter5/additional_info/"
+ERFA = "https://raw.githubusercontent.com/liberfa/erfa/master/src/"
+VONDRAK_RS = ROOT / "core_rust_rewrite" / "LaminarOne" / "src" / "vondrak_tables.rs"
+NUM = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 TOL = 1e-9  # the tables are printed to 0.01 µas; anything above rounding noise is a mismatch
 
 
-def fetch(name: str, cache: Path) -> str:
+def fetch(name: str, cache: Path, base: str = BASE) -> str:
     path = cache / name
     if not path.exists():
-        with urllib.request.urlopen(BASE + name, timeout=60) as r:
+        with urllib.request.urlopen(base + name, timeout=60) as r:
             path.write_bytes(r.read())
     return path.read_text()
+
+
+def nums(text: str) -> list[Fraction]:
+    return [Fraction(x) for x in re.findall(NUM, re.sub(r"(?<=\d)_(?=\d)", "", text))]
+
+
+def erfa_block(src: str, name: str) -> list[Fraction]:
+    """Numbers of the C initialiser `name[...] = { ... };`."""
+    i = src.index("= {", src.index(name)) + len("= {")
+    j = src.index("};", i)
+    return nums(re.sub(r"/\*.*?\*/", "", src[i:j], flags=re.S))
+
+
+def rust_block(src: str, decl: str) -> list[Fraction]:
+    i = src.index("= [", src.index(decl)) + 1
+    j = src.index("\n];", i)
+    body = re.sub(r"//[^\n]*", "", src[i:j])
+    body = re.sub(r"[A-Za-z_][A-Za-z0-9_]*\s*:", " ", body)
+    return nums(re.sub(r"Nut2000bTerm", " ", body))
+
+
+def erfa_audits(cache: Path) -> list[str]:
+    """IAU 2000B, IAU 1980 and Vondrák (2011) tables against the ERFA distribution."""
+    bad = []
+    nut = TABLES_RS.read_text()
+    vond = VONDRAK_RS.read_text()
+    for label, cfile, opener, decl, width in [
+        ("IAU 2000B", "nut00b.c", "} x[]", "pub static IAU2000B_77", 11),
+        ("IAU 1980", "nut80.c", "} x[]", "pub const IAU1980_106", 9),
+    ]:
+        c = erfa_block(fetch(cfile, cache, ERFA), opener)
+        r = rust_block(nut, decl)
+        print(f"{label}: {len(c) // width} published terms, {len(r) // width} Rust terms ->",
+              "identical" if c == r else "DIFFER")
+        if c != r:
+            bad.append(label)
+    for label, cfile, opener, decl in [
+        ("Vondrak equator polynomial", "ltpequ.c", "xypol[", "pub const VONDRAK_EQUATORIAL_XYPOL"),
+        ("Vondrak equator periodic", "ltpequ.c", "xyper[", "pub const VONDRAK_EQUATORIAL_XYPER"),
+        ("Vondrak ecliptic polynomial", "ltpecl.c", "pqpol[", "pub const VONDRAK_ECLIPTIC_PQPOL"),
+        ("Vondrak ecliptic periodic", "ltpecl.c", "pqper[", "pub const VONDRAK_ECLIPTIC_PQPER"),
+    ]:
+        c = erfa_block(fetch(cfile, cache, ERFA), opener)
+        r = rust_block(vond, decl)
+        if decl.endswith("POL") and len(c) == 8:  # Rust [[x_k, y_k]; 4] vs [[x_0..3], [y_0..3]]
+            c = [c[k // 2 + 4 * (k % 2)] for k in range(8)]
+        print(f"{label}: {len(c)} published coefficients, {len(r)} Rust ->",
+              "identical" if c == r else "DIFFER")
+        if c != r:
+            bad.append(label)
+    return bad
 
 
 def parse_iers(text: str, ncols_int: int) -> list[dict]:
@@ -129,11 +186,12 @@ def main() -> int:
     for k in extra:
         print(f"  EXTRA EE term in Rust: {k}")
 
-    if mismatches or ee_bad or extra:
-        print(f"AUDIT FAILED: {len(mismatches)} nutation and {len(ee_bad) + len(extra)} EE "
-              f"coefficient mismatch(es)", file=sys.stderr)
+    erfa_bad = erfa_audits(cache)
+    if mismatches or ee_bad or extra or erfa_bad:
+        print(f"AUDIT FAILED: {len(mismatches)} nutation, {len(ee_bad) + len(extra)} EE "
+              f"coefficient mismatch(es); differing tables: {erfa_bad}", file=sys.stderr)
         return 1
-    print("All nutation and equation-of-the-equinoxes coefficients match the IERS tables exactly.")
+    print("All audited tables match their published sources exactly.")
     return 0
 
 

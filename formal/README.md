@@ -31,6 +31,19 @@ both automatically. `verify.sh` then
 
 The same script runs in CI (`.github/workflows/ci.yml`, job `formal-proofs`).
 
+`scripts/check_data_sync.py` also pins the precession, obliquity and fundamental-argument
+polynomials of the core, coefficient by coefficient and sign by sign, to their primary sources
+(Lieske et al. 1977; Capitaine, Wallace & Chapront 2003; IERS Conventions 2010). A separate,
+network-dependent audit compares the large coefficient tables against the published originals:
+
+```sh
+python3 formal/scripts/audit_published_tables.py
+```
+
+It currently confirms that all 1320 IAU 2000A_R06 nutation arguments (8 coefficients each), the
+33 equation-of-the-equinoxes terms, the IAU 2000B and IAU 1980 series and the Vondrák (2011)
+long-term precession tables are identical to IERS Tables 5.3a/5.3b/5.2e and the published values.
+
 ## What is proven
 
 Each Lean file names the Rust functions it models; the Lean definitions transcribe the Rust
@@ -54,8 +67,8 @@ unless a hypothesis says otherwise.
 
 ## Findings
 
-Writing these proofs found three defects in the core. All are fixed and covered by Rust
-regression tests in `time.rs`:
+Writing these proofs and audits found five defects in the core. All are fixed; the first two are
+covered by Rust regression tests in `time.rs`, the rest by `check_data_sync.py`:
 
 1. **IAU 1982 GMST** (`gmst_iau1982_rad`, used with `SEMOD_SIDT_IAU_1976`) evaluated the 0h-UT
    polynomial at the current instant *and* added the time of day at the sidereal rate, counting
@@ -67,6 +80,18 @@ regression tests in `time.rs`:
 3. **IERS 2010 fundamental argument `L_E`** (Eq. 5.44) was transcribed as `1.753470369`
    instead of `1.753470314` rad in the IAU 2000A nutation and the equation-of-the-equinoxes
    complementary terms (a 5.5 × 10⁻⁸ rad phase error; numerically negligible).
+4. **IAU 2006 (P03) precession angle θ_A**: the `t⁵` coefficient was `−0.00000011274″` instead of
+   `−0.0000001274″` (Capitaine et al. 2003, eq. 40); 1.5 mas at ±1000 years.
+5. **IAU 2000 precession angle z_A**: the `t⁴` coefficient had the wrong sign (`−0.000047″`
+   instead of `+0.0000470″`, Capitaine et al. 2003, eq. 21); ~0.9″ at ±1000 years.
+
+Findings 4 and 5 were present in two independent copies of the polynomials (`frames.rs` and
+`sidereal/precession.rs`), so the existing cross-check test between the copies could not see them.
+
+Open question, not changed: the `SEMOD_PREC_IAU_2000` mean obliquity uses `ε₀ = 84381.406″`, while
+the IAU 2000 expression (Capitaine et al. 2003, eq. 14) has `ε₀ = 84381.448″` (`84381.406″` is the
+IAU 2006 value). That is a 0.042″ offset if unintended; it should be settled by black-box
+comparison against the reference before changing it.
 
 ## Trusted base and scope
 
