@@ -838,21 +838,25 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
         return Err("Julian Date must be finite".to_string());
     }
     let mut eff_flag = iflag as u32;
-    if ipl != SE_ECL_NUT {
-        if (eff_flag & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH)) == 0 {
-            eff_flag |= SEFLG_SWIEPH;
-        }
-        if (eff_flag & (SEFLG_J2000 | SEFLG_SIDEREAL)) != 0 {
-            eff_flag |= SEFLG_NONUT;
-        }
-        if (eff_flag & (SEFLG_HELCTR | SEFLG_BARYCTR | SEFLG_TRUEPOS)) != 0 {
-            eff_flag |= SEFLG_NOGDEFL | SEFLG_NOABERR;
-        }
+    // Flag normalisation (black-box verified against the reference library, also for `SE_ECL_NUT`):
+    // default ephemeris bit (except for `swe_calc(SE_ECL_NUT)`, which echoes the caller's ephemeris
+    // bits unchanged), J2000/SIDEREAL imply NONUT, HELCTR/BARYCTR/TRUEPOS imply NOGDEFL|NOABERR.
+    if (eff_flag & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH)) == 0 && (ipl != SE_ECL_NUT || is_ut) {
+        eff_flag |= SEFLG_SWIEPH;
+    }
+    if (eff_flag & (SEFLG_J2000 | SEFLG_SIDEREAL)) != 0 {
+        eff_flag |= SEFLG_NONUT;
+    }
+    if (eff_flag & (SEFLG_HELCTR | SEFLG_BARYCTR | SEFLG_TRUEPOS)) != 0 {
+        eff_flag |= SEFLG_NOGDEFL | SEFLG_NOABERR;
     }
 
     let snap = current_state_snapshot();
     let cfg_k = config_key(eff_flag, snap);
-    let key = PosKey::new(jd, is_ut, ipl, eff_flag as i32, cfg_k);
+    // `SE_ECL_NUT` results depend on the caller's raw NONUT/SIDEREAL bits (not only the normalised
+    // flag), so key that entry on the raw flag.
+    let key_flag = if ipl == SE_ECL_NUT { iflag } else { eff_flag as i32 };
+    let key = PosKey::new(jd, is_ut, ipl, key_flag, cfg_k);
     if let Some(hit) = lookup_pos(key) {
         return Ok((hit.xx, hit.ret_flag));
     }
@@ -869,23 +873,28 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
     };
 
     if ipl == SE_ECL_NUT {
-        let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
-        let scale = if (eff_flag & SEFLG_RADIANS) != 0 {
-            1.0
-        } else {
-            RAD2DEG
-        };
-        let xx = [
-            (fd.eps_mean + fd.deps) * scale,
-            fd.eps_mean * scale,
-            fd.dpsi * scale,
-            fd.deps * scale,
-            0.0,
-            0.0,
-        ];
+        // `[eps_true, eps_mean, dpsi, deps, 0, 0]`. Reference-library conventions (black-box verified):
+        // the full normalised flag is returned; `swe_calc` (TT) suppresses nutation when the *caller*
+        // passed NONUT or SIDEREAL (J2000 alone does not), `swe_calc_ut` always reports nutation;
+        // EQUATORIAL / XYZ requests yield an all-zero vector.
+        let mut xx = [0.0f64; 6];
+        if (eff_flag & (SEFLG_EQUATORIAL | SEFLG_XYZ)) == 0 {
+            let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
+            let scale = if (eff_flag & SEFLG_RADIANS) != 0 {
+                1.0
+            } else {
+                RAD2DEG
+            };
+            let suppress_nut = !is_ut && (iflag as u32 & (SEFLG_NONUT | SEFLG_SIDEREAL)) != 0;
+            let (dpsi, deps) = if suppress_nut { (0.0, 0.0) } else { (fd.dpsi, fd.deps) };
+            xx[0] = (fd.eps_mean + deps) * scale;
+            xx[1] = fd.eps_mean * scale;
+            xx[2] = dpsi * scale;
+            xx[3] = deps * scale;
+        }
         let val = PosVal {
             xx,
-            ret_flag: (eff_flag & SEFLG_RADIANS) as i32,
+            ret_flag: eff_flag as i32,
         };
         record_pos_miss_and_store(key, val);
         return Ok((val.xx, val.ret_flag));
@@ -2328,11 +2337,16 @@ pub unsafe extern "C" fn swe_get_ayanamsa_ex_ut(
         write_c_err(serr, "Invalid parameter in swe_get_ayanamsa_ex_ut");
         return -1;
     }
-    let mut flag_u = ephe_flag as u32;
-    if (flag_u & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH)) == 0 {
-        flag_u |= SEFLG_SWIEPH;
-    }
-    flag_u |= SEFLG_SIDEREAL | SEFLG_NONUT;
+    // Reference-library conventions (black-box verified): the value is the *true* ayanamsha
+    // (mean + nutation in longitude) unless SEFLG_NONUT is passed; the return flag is the caller's
+    // ephemeris bits (default SWIEPH) plus SEFLG_NONUT when requested, except for star/galactic
+    // based modes, which never echo SEFLG_NONUT. All other bits are dropped.
+    let ephe_bits = match (ephe_flag as u32) & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH) {
+        0 => SEFLG_SWIEPH,
+        b => b,
+    };
+    let want_nonut = (ephe_flag as u32 & SEFLG_NONUT) != 0;
+    let flag_u = ephe_bits | SEFLG_SIDEREAL | if want_nonut { SEFLG_NONUT } else { 0 };
     let snap = current_state_snapshot();
     let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, flag_u as i32);
     let _ = (&FRAME_HITS, &FRAME_MISSES);
@@ -2348,7 +2362,8 @@ pub unsafe extern "C" fn swe_get_ayanamsa_ex_ut(
         snap.deltat_model,
     );
     unsafe { *daya = ay };
-    (flag_u & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH | SEFLG_NONUT)) as c_int
+    let echo_nonut = want_nonut && !crate::frames::ayanamsha_is_star_based(snap.sid_mode);
+    (ephe_bits | if echo_nonut { SEFLG_NONUT } else { 0 }) as c_int
 }
 
 #[unsafe(no_mangle)]

@@ -14,10 +14,14 @@ use std::f64::consts::{PI, TAU};
 use crate::bindings::{
     SEFLG_NONUT, SEMOD_BIAS_IAU2000, SEMOD_BIAS_IAU2006, SEMOD_BIAS_NONE, SEMOD_NUT_IAU_1980,
     SEMOD_NUT_IAU_2000A, SEMOD_NUT_IAU_2000B, SEMOD_PREC_IAU_1976, SEMOD_PREC_IAU_2000,
-    SEMOD_PREC_IAU_2006, SEMOD_PREC_LASKAR_1986, SEMOD_PREC_VONDRAK_2011, SE_SIDBIT_ECL_DATE,
-    SE_SIDBIT_ECL_T0, SE_SIDBIT_NO_PREC_OFFSET, SE_SIDBIT_SSY_PLANE, SE_SIDBIT_USER_UT,
-    SE_SIDM_USER,
+    SEMOD_PREC_IAU_2006, SEMOD_PREC_LASKAR_1986, SEMOD_PREC_NEWCOMB, SEMOD_PREC_VONDRAK_2011,
+    SE_SIDBIT_ECL_DATE, SE_SIDBIT_ECL_T0, SE_SIDBIT_NO_PREC_OFFSET, SE_SIDBIT_SSY_PLANE,
+    SE_SIDBIT_USER_UT, SE_SIDM_USER,
 };
+
+/// Besselian epoch B1900.0 (JD TT) and the tropical century (days) used by Newcomb's theory.
+const JD_B1900: f64 = 2_415_020.313_52;
+const TROPICAL_CENTURY_DAYS: f64 = 36_524.219_878_2;
 use crate::nutation_tables::{
     IAU1980_106, IAU2000A_R06_LUNISOLAR, IAU2000A_R06_PLANETARY, IAU2000B_77,
 };
@@ -192,6 +196,13 @@ pub fn mean_obliquity_rad(jd_tt: f64, prec_code: i32) -> f64 {
             let s = 84_381.406 + t * (-46.840_24 + t * (-0.000_59 + t * 0.001_813));
             s * ASEC2RAD
         }
+        SEMOD_PREC_NEWCOMB => {
+            // Newcomb: eps = 23d27'08.26" - 46.845" T - 0.0059" T^2 + 0.00181" T^3,
+            // T in Julian centuries from 1900 January 0.5 (JD 2415020.0) (Expl. Suppl. 1961).
+            let tn = (jd_tt - 2_415_020.0) / DAYS_PER_JULIAN_CENTURY;
+            let s = 84_428.26 + tn * (-46.845 + tn * (-0.005_9 + tn * 0.001_81));
+            s * ASEC2RAD
+        }
         SEMOD_PREC_IAU_2006 => {
             let s = 84_381.406
                 + t * (-46.836_769
@@ -321,6 +332,19 @@ pub fn precession_j2000_to_date_matrix(jd_tt: f64, prec_code: i32) -> Mat3 {
                 + 2_004.191_747_6)
                 * t
                 * ASEC2RAD;
+            mat3_mul(&rot_z(-z), &mat3_mul(&rot_y(theta), &rot_z(-zeta)))
+        }
+        SEMOD_PREC_NEWCOMB => {
+            // Newcomb's general-epoch equatorial precession angles (Explanatory Supplement 1961;
+            // Meeus 1991, ch. 20, FK4 form): fixed epoch J2000.0 expressed as T0 tropical centuries
+            // from B1900.0, interval t in tropical centuries.
+            let t0c = (J2000 - JD_B1900) / TROPICAL_CENTURY_DAYS;
+            let tc = (jd_tt - J2000) / TROPICAL_CENTURY_DAYS;
+            let k = 2_304.250 + 1.396 * t0c;
+            let zeta = (k * tc + 0.302 * tc * tc + 0.018 * tc * tc * tc) * ASEC2RAD;
+            let z = (k * tc + 1.093 * tc * tc + 0.019 * tc * tc * tc) * ASEC2RAD;
+            let theta =
+                ((2_004.682 - 0.853 * t0c) * tc - 0.426 * tc * tc - 0.042 * tc * tc * tc) * ASEC2RAD;
             mat3_mul(&rot_z(-z), &mat3_mul(&rot_y(theta), &rot_z(-zeta)))
         }
         SEMOD_PREC_IAU_2006 => {
@@ -614,12 +638,15 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
     // Reference epochs + J2000-anchored or exact historical (t0, ayan_t0) definitions
     // calibrated across Vondrak/P03 precession models.
     match base {
-        0 => AyanSpec::FixedT0 { t0_jd: 2_433_282.423_459_05, ayan_t0_deg: 24.042_044_444 }, // Fagan/Bradley (1950.0)
-        1 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.245_560_940_242 }, // Lahiri (1956-03-21 epoch)
+        // (t0, ayan_t0) pairs below are the *un-offset* definitions: the value at t0 obtained with
+        // SE_SIDBIT_NO_PREC_OFFSET (black-box verified). Modes listed in
+        // `ayanamsha_original_precession_model` additionally receive the precession offset.
+        0 => AyanSpec::FixedT0 { t0_jd: 2_433_282.423_459_05, ayan_t0_deg: 24.042_044_444 }, // Fagan/Bradley (B1950.0)
+        1 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.245_524_743 }, // Lahiri (1956-03-21 epoch)
         2 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 27.815_752_807_481 },
-        3 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 21.013_972_222 }, // Raman (1900.0)
+        3 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 21.014_44 }, // Raman (1900.0)
         4 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.057_540_999_554 },
-        5 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 22.363_888_889 }, // Krishnamurti (1900.0)
+        5 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 22.363_889 }, // Krishnamurti (1900.0)
         6 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 28.359_678_599_555 },
         7 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.478_802_999_554 },
         8 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.762_136_999_555 },
@@ -737,9 +764,10 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         41 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 25.000_019_094_099 },
         42 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.795_609_327_510 },
         43 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 22.445_972_222 }, // Lahiri 1940 (1900.0)
-        44 => AyanSpec::FixedT0 { t0_jd: 1_825_235.11, ayan_t0_deg: 0.0 }, // Lahiri VP285 (285 CE)
+        // Lahiri VP285: mean vernal point at 0 deg sidereal in 285 CE (TT epoch black-box located).
+        44 => AyanSpec::FixedT0 { t0_jd: 1_825_235.245_87, ayan_t0_deg: 0.0 },
         45 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.780_364_956_663 },
-        46 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.245_342 }, // Lahiri ICRC (1956-03-21)
+        46 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.245_357_93 }, // Lahiri ICRC (1956-03-21)
         SE_SIDM_USER => AyanSpec::FixedT0 { t0_jd: user_t0, ayan_t0_deg: user_ayan_t0 },
         _ => spec_for_mode(0, user_t0, user_ayan_t0, prec_code),
     }
@@ -766,8 +794,66 @@ fn propagate_icrs_star_unit(
     normalize3(sph_to_cart_deg(ra_deg + dra_deg, dec_deg + ddec_deg))
 }
 
+/// Precession theory in which an ayanamsha's `(t0, ayan_t0)` definition was originally published
+/// (`0` = none, i.e. the definition is model-independent or anchored at J2000.0).
+///
+/// Black-box verified against the reference library: with this model selected as the *current*
+/// precession model the default and `SE_SIDBIT_NO_PREC_OFFSET` results coincide.
+#[inline]
+pub fn ayanamsha_original_precession_model(sid_mode: i32) -> i32 {
+    match (sid_mode as u32) & 0xFF {
+        // Fagan/Bradley, Raman, Krishnamurti, Lahiri 1940, Lahiri ICRC: Newcomb
+        0 | 3 | 5 | 43 | 46 => SEMOD_PREC_NEWCOMB as i32,
+        // Lahiri (Indian Astronomical Ephemeris): IAU 1976
+        1 => SEMOD_PREC_IAU_1976 as i32,
+        _ => 0,
+    }
+}
+
+/// `true` for ayanamshas defined by a star or by the galactic pole/equator ("true" ayanamshas).
+/// These ignore `SE_SIDBIT_ECL_T0` / `SE_SIDBIT_SSY_PLANE` / `SE_SIDBIT_NO_PREC_OFFSET`, and
+/// `swe_get_ayanamsa_ex*` never echoes `SEFLG_NONUT` for them (black-box verified).
+#[inline]
+pub fn ayanamsha_is_star_based(sid_mode: i32) -> bool {
+    matches!(
+        spec_for_mode((sid_mode as u32) & 0xFF, 0.0, 0.0, 0),
+        AyanSpec::StellarAnchor { .. } | AyanSpec::GalacticEquator { .. }
+    )
+}
+
+/// Accumulated precession of the mean equinox from `t0_tt` to J2000.0 (degrees): minus the
+/// longitude of the mean J2000.0 equinox in the mean ecliptic/equinox frame of `t0_tt`.
+fn equinox_precession_t0_to_j2000_deg(t0_tt: f64, prec_code: i32) -> f64 {
+    let p_t0 = precession_j2000_to_date_matrix(t0_tt, prec_code);
+    let v = mat3_apply(
+        &rot_x(mean_obliquity_rad(t0_tt, prec_code)),
+        mat3_apply(&p_t0, [1.0, 0.0, 0.0]),
+    );
+    -(v[1].atan2(v[0])) * RAD2DEG
+}
+
+/// "Precession offset" (degrees) of an ayanamsha published with precession theory `prec_orig`:
+/// `p_orig(t0 -> J2000) - p_cur(t0 -> J2000)`. Adding it keeps the ayanamsha at J2000.0 equal to
+/// `ayan_t0 + p_orig(t0 -> J2000)` whatever precession model is in use; it is constant in time.
+pub fn ayanamsha_precession_offset_deg(t0_tt: f64, prec_orig: i32, prec_code: i32) -> f64 {
+    if prec_orig == 0 {
+        return 0.0;
+    }
+    equinox_precession_t0_to_j2000_deg(t0_tt, prec_orig)
+        - equinox_precession_t0_to_j2000_deg(t0_tt, prec_code)
+}
+
 /// Exact rotation matrix mapping **True (or Mean) Ecliptic of Date** into **Sidereal Frame**.
 /// Also returns the scalar ayanamsha angle `(tropical_lon - sidereal_lon)` in degrees `[0, 360)`.
+///
+/// Reference-library conventions reproduced here (black-box verified):
+/// * The scalar is always the "traditional" ayanamsha (ecliptic-of-t0 projection of the equinox
+///   of date, or the `SE_SIDBIT_ECL_DATE` variant); `SE_SIDBIT_ECL_T0` / `SE_SIDBIT_SSY_PLANE`
+///   only change the planet projection (`ECL_T0` takes precedence over `SSY_PLANE`).
+/// * `SE_SIDM_J2000/J1900/B1950` always project onto the ecliptic of their epoch.
+/// * Star / galactic based modes ignore `ECL_T0`, `SSY_PLANE` and `NO_PREC_OFFSET`.
+/// * Modes with an original precession theory get the constant precession offset unless
+///   `SE_SIDBIT_NO_PREC_OFFSET` is set.
 pub fn sidereal_ecliptic_info(
     jd_tt: f64,
     iflag: i32,
@@ -812,9 +898,47 @@ fn norm360_strict(deg: f64) -> f64 {
 
     match spec {
         AyanSpec::FixedT0 { t0_jd, ayan_t0_deg } => {
-            let (ayan0, t0_eval) = (ayan_t0_deg, t0_jd);
+            let t0_eval = t0_jd;
+            // Precession offset for definitions published with an older precession theory.
+            let prec_orig = ayanamsha_original_precession_model(base as i32);
+            let ayan0 = if prec_orig != 0 && (bits & SE_SIDBIT_NO_PREC_OFFSET) == 0 {
+                ayan_t0_deg + ayanamsha_precession_offset_deg(t0_eval, prec_orig, prec_code)
+            } else {
+                ayan_t0_deg
+            };
+            // SE_SIDM_J2000 / J1900 / B1950 always refer positions to the ecliptic of their epoch.
+            let fixed_epoch_frame = matches!(base, 18 | 19 | 20);
+            let use_ecl_t0 = fixed_epoch_frame || (bits & SE_SIDBIT_ECL_T0) != 0;
+            let use_ssy = !use_ecl_t0 && (bits & SE_SIDBIT_SSY_PLANE) != 0;
+            let use_ecl_date = !fixed_epoch_frame && (bits & SE_SIDBIT_ECL_DATE) != 0;
 
-            if (bits & SE_SIDBIT_SSY_PLANE) != 0 {
+            let pb_t0 = gcrs_to_mean_equator_matrix(t0_eval, prec_code, bias_code);
+            let eps_t0 = mean_obliquity_rad(t0_eval, prec_code);
+            let r_gcrs_to_ecl_t0 = mat3_mul(&rot_x(eps_t0), &pb_t0);
+
+            // Scalar ayanamsha (projection-independent).
+            let ayan_deg = if use_ecl_date {
+                // 0 deg sidereal sits at tropical longitude +ayan0 in the ecliptic of t0;
+                // precess that fixed sky point onto the ecliptic of date.
+                let sid0_in_ecl_t0 = [(ayan0 * DEG2RAD).cos(), (ayan0 * DEG2RAD).sin(), 0.0];
+                let v_gcrs = mat3_apply(&mat3_transpose(&r_gcrs_to_ecl_t0), sid0_in_ecl_t0);
+                let v_date = mat3_apply(&r_gcrs_to_ecl_date, v_gcrs);
+                let (lon_rad, _, _) = cart_to_sph_rad(v_date);
+                norm360_strict(lon_rad * RAD2DEG)
+            } else {
+                // Traditional: equinox of date projected onto the ecliptic of t0.
+                let v_vernal_gcrs =
+                    mat3_apply(&mat3_transpose(&r_gcrs_to_ecl_date), [1.0, 0.0, 0.0]);
+                let v_vernal_in_t0 = mat3_apply(&r_gcrs_to_ecl_t0, v_vernal_gcrs);
+                let (lon_in_t0, _, _) = cart_to_sph_rad(v_vernal_in_t0);
+                norm360_strict(ayan0 - lon_in_t0 * RAD2DEG)
+            };
+
+            let r_sid = if use_ecl_t0 {
+                let r_ecl_date_to_t0 =
+                    mat3_mul(&r_gcrs_to_ecl_t0, &mat3_transpose(&r_gcrs_to_ecl_date));
+                mat3_mul(&rot_z(ayan0 * DEG2RAD), &r_ecl_date_to_t0)
+            } else if use_ssy {
                 // Souami & Souchay (2012) Solar-System Invariable Plane projection
                 let eps2000 = mean_obliquity_rad(J2000, prec_code);
                 let j2k_eq_to_inv =
@@ -828,49 +952,11 @@ fn norm360_strict(deg: f64) -> f64 {
                 let r_j2k_eq_to_sid_inv = mat3_mul(&rot_z(zero_shift), &j2k_eq_to_inv);
                 let b_gcrs_to_j2k = frame_bias_matrix(bias_code);
                 let r_gcrs_to_sid_inv = mat3_mul(&r_j2k_eq_to_sid_inv, &b_gcrs_to_j2k);
-                let r_sid = mat3_mul(&r_gcrs_to_sid_inv, &mat3_transpose(&r_gcrs_to_ecl_date));
-                let v_vernal_inv = mat3_apply(&r_sid, [1.0, 0.0, 0.0]);
-                let (vernal_sid_lon, _, _) = cart_to_sph_rad(v_vernal_inv);
-                let ayan_deg = norm360_strict(-vernal_sid_lon * RAD2DEG);
-                return (ayan_deg, r_sid);
-            }
-            if (bits & SE_SIDBIT_NO_PREC_OFFSET) != 0 {
-                let ay = norm360_strict(ayan0);
-                return (ay, rot_z(ay * DEG2RAD));
-            }
-            if (bits & SE_SIDBIT_ECL_DATE) != 0 {
-                // 0° Sidereal Aries sits at tropical longitude +ayan0 in ecliptic of t0;
-                // precess that fixed sky point onto the ecliptic of date.
-                let pb_t0 = gcrs_to_mean_equator_matrix(t0_eval, prec_code, bias_code);
-                let eps_t0 = mean_obliquity_rad(t0_eval, prec_code);
-                let r_gcrs_to_ecl_t0 = mat3_mul(&rot_x(eps_t0), &pb_t0);
-                let sid0_in_ecl_t0 = [
-                    (ayan0 * DEG2RAD).cos(),
-                    (ayan0 * DEG2RAD).sin(),
-                    0.0,
-                ];
-                let v_gcrs = mat3_apply(&mat3_transpose(&r_gcrs_to_ecl_t0), sid0_in_ecl_t0);
-                let v_date = mat3_apply(&r_gcrs_to_ecl_date, v_gcrs);
-                let (lon_rad, _, _) = cart_to_sph_rad(v_date);
-                let ayan_deg = norm360_strict(lon_rad * RAD2DEG);
-                return (ayan_deg, rot_z(ayan_deg * DEG2RAD));
-            }
-            // Traditional projection onto ecliptic of t0 for scalar ayanamsa;
-            // only return full t0-ecliptic plane rotation when SE_SIDBIT_ECL_T0 is explicitly requested.
-            let pb_t0 = gcrs_to_mean_equator_matrix(t0_eval, prec_code, bias_code);
-            let eps_t0 = mean_obliquity_rad(t0_eval, prec_code);
-            let r_gcrs_to_ecl_t0 = mat3_mul(&rot_x(eps_t0), &pb_t0);
-            let v_vernal_gcrs = mat3_apply(&mat3_transpose(&r_gcrs_to_ecl_date), [1.0, 0.0, 0.0]);
-            let v_vernal_in_t0 = mat3_apply(&r_gcrs_to_ecl_t0, v_vernal_gcrs);
-            let (lon_in_t0, _, _) = cart_to_sph_rad(v_vernal_in_t0);
-            let ayan_deg = norm360_strict(ayan0 - lon_in_t0 * RAD2DEG);
-            if (bits & SE_SIDBIT_ECL_T0) != 0 {
-                let r_ecl_date_to_t0 = mat3_mul(&r_gcrs_to_ecl_t0, &mat3_transpose(&r_gcrs_to_ecl_date));
-                let r_sid = mat3_mul(&rot_z(ayan0 * DEG2RAD), &r_ecl_date_to_t0);
-                (ayan_deg, r_sid)
+                mat3_mul(&r_gcrs_to_sid_inv, &mat3_transpose(&r_gcrs_to_ecl_date))
             } else {
-                (ayan_deg, rot_z(ayan_deg * DEG2RAD))
-            }
+                rot_z(ayan_deg * DEG2RAD)
+            };
+            (ayan_deg, r_sid)
         }
         AyanSpec::StellarAnchor {
             ra_deg,
@@ -881,49 +967,10 @@ fn norm360_strict(deg: f64) -> f64 {
             meridian_proj,
             ..
         } => {
+            // Star-anchored ("true") ayanamshas: ECL_T0 / SSY_PLANE / NO_PREC_OFFSET are ignored.
             let v_icrs =
                 propagate_icrs_star_unit(ra_deg, dec_deg, pm_ra_mas_yr, pm_dec_mas_yr, jd_tt);
             let v_app = crate::astrometry::apply_apparent_star_icrs(v_icrs, jd_tt, iflag);
-            if (bits & SE_SIDBIT_SSY_PLANE) != 0 {
-                let eps2000 = mean_obliquity_rad(J2000, prec_code);
-                let j2k_eq_to_inv =
-                    crate::sidereal::invariable::fixed_invariable_matrix_from_j2000_equator(eps2000)
-                        .elements;
-                let r_gcrs_to_inv = mat3_mul(&j2k_eq_to_inv, &frame_bias_matrix(bias_code));
-                let v_star_inv = mat3_apply(&r_gcrs_to_inv, v_app);
-                let (lon_star_inv, _, _) = cart_to_sph_rad(v_star_inv);
-                let zero_shift = lon_star_inv - target_sid_lon_deg * DEG2RAD;
-                let r_gcrs_to_sid_inv = mat3_mul(&rot_z(zero_shift), &r_gcrs_to_inv);
-                let r_sid = mat3_mul(&r_gcrs_to_sid_inv, &mat3_transpose(&r_gcrs_to_ecl_date));
-                let v_vernal_inv = mat3_apply(&r_sid, [1.0, 0.0, 0.0]);
-                let (vernal_sid_lon, _, _) = cart_to_sph_rad(v_vernal_inv);
-                let ayan_deg = norm360_strict(-vernal_sid_lon * RAD2DEG);
-                return (ayan_deg, r_sid);
-            }
-            if (bits & SE_SIDBIT_ECL_T0) != 0 {
-                let pb_t0 = gcrs_to_mean_equator_matrix(J2000, prec_code, bias_code);
-                let eps_t0 = mean_obliquity_rad(J2000, prec_code);
-                let r_gcrs_to_ecl_t0 = mat3_mul(&rot_x(eps_t0), &pb_t0);
-                let v_star_t0 = mat3_apply(&r_gcrs_to_ecl_t0, v_app);
-                let (lon_star_t0, _, _) = cart_to_sph_rad(v_star_t0);
-                let ayan0_deg = (lon_star_t0 * RAD2DEG - target_sid_lon_deg).rem_euclid(360.0);
-                let r_ecl_date_to_t0 =
-                    mat3_mul(&r_gcrs_to_ecl_t0, &mat3_transpose(&r_gcrs_to_ecl_date));
-                let v_vernal_in_t0 = mat3_apply(&r_ecl_date_to_t0, [1.0, 0.0, 0.0]);
-                let (lon_in_t0, _, _) = cart_to_sph_rad(v_vernal_in_t0);
-                let ayan_deg = norm360_strict(ayan0_deg - lon_in_t0 * RAD2DEG);
-                let r_sid = mat3_mul(&rot_z(ayan0_deg * DEG2RAD), &r_ecl_date_to_t0);
-                return (ayan_deg, r_sid);
-            }
-            if (bits & SE_SIDBIT_NO_PREC_OFFSET) != 0 {
-                let pb_j2k = gcrs_to_mean_equator_matrix(J2000, prec_code, bias_code);
-                let eps_j2k = mean_obliquity_rad(J2000, prec_code);
-                let r_gcrs_to_ecl_j2k = mat3_mul(&rot_x(eps_j2k), &pb_j2k);
-                let v_ecl = mat3_apply(&r_gcrs_to_ecl_j2k, v_app);
-                let (lon_rad, _, _) = cart_to_sph_rad(v_ecl);
-                let ayan_deg = (lon_rad * RAD2DEG - target_sid_lon_deg).rem_euclid(360.0);
-                return (ayan_deg, rot_z(ayan_deg * DEG2RAD));
-            }
             let ayan_deg = if meridian_proj {
                 let v_eq = mat3_apply(&eq_date, v_app);
                 let ra_date = v_eq[1].atan2(v_eq[0]);
