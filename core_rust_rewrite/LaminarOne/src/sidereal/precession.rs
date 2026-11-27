@@ -296,7 +296,8 @@ impl PrecessionModel {
                     * t
                     - 2.650545)
                     * ARCSEC_TO_RAD;
-                let theta = ((((-0.00000011274 * t - 0.000007089) * t - 0.04182264) * t
+                // Capitaine et al. (2003) eq. (40): theta_A t^5 coefficient is -0.0000001274"
+                let theta = ((((-0.0000001274 * t - 0.000007089) * t - 0.04182264) * t
                     - 0.4294934)
                     * t
                     + 2004.191903)
@@ -311,7 +312,8 @@ impl PrecessionModel {
                     * t
                     + 2.5976176)
                     * ARCSEC_TO_RAD;
-                let z = (((((-0.0000003 * t - 0.000047) * t + 0.0182237) * t + 1.0947790) * t
+                // Capitaine et al. (2003) eq. (21): z_A t^4 coefficient is +0.0000470"
+                let z = (((((-0.0000003 * t + 0.000047) * t + 0.0182237) * t + 1.0947790) * t
                     + 2306.0803226)
                     * t
                     - 2.5976176)
