@@ -283,8 +283,24 @@ for wf in .github/workflows/ci.yml .github/workflows/release.yml .github/workflo
   fi
 done
 
+echo "==> 9. Lean formal verification suite (formal/)"
+check_ok "formal/ Lean project is present and pinned" "formal/lakefile.toml or formal/lean-toolchain missing" \
+  test -f formal/lakefile.toml -a -f formal/lean-toolchain -a -f formal/lake-manifest.json
+if grep -rnwE 'sorry|admit' formal/ParabolaFormal formal/ParabolaFormal.lean >/dev/null; then
+  fail "formal/ contains an unfinished proof (sorry/admit)"
+else
+  pass "formal/ contains no sorry/admit"
+fi
+check_ok "Lean models are in sync with the Rust core (formal/scripts/check_data_sync.py)" \
+  "formal/scripts/check_data_sync.py reports drift between the Lean models and the Rust core" \
+  python3 formal/scripts/check_data_sync.py
+if command -v lake >/dev/null 2>&1 && [ "${PARABOLA_CHECK_PROOFS:-0}" = "1" ]; then
+  check_ok "All Lean proofs check (formal/scripts/verify.sh)" "formal/scripts/verify.sh failed" \
+    ./formal/scripts/verify.sh
+fi
+
 if [ "$WITH_PARITY" -eq 1 ]; then
-  echo "==> 9. Executing mandatory Swiss Ephemeris Parity Suite (--with-parity)"
+  echo "==> 10. Executing mandatory Swiss Ephemeris Parity Suite (--with-parity)"
   "$ROOT_DIR/scripts/run_swisseph_parity_suite.sh"
   pass "Swiss Ephemeris Parity Suite passed"
 fi

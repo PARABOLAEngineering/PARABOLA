@@ -45,3 +45,19 @@ jobs:
 
       - name: Verify release & pure-FOSS readiness
         run: ./scripts/verify_release_readiness.sh
+
+  formal-proofs:
+    name: Lean formal verification of the astronomical math
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check every proof (data sync, build, axiom audit)
+        run: ./formal/scripts/verify.sh
