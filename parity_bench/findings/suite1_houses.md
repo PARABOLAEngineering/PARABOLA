@@ -268,6 +268,24 @@ functions. **Fix.** Both entry points now follow it; the ARMC variant writes bac
 2. `SuiteReport::check`: env `PARABOLA_FAIL_PRINT_LIMIT` overrides the printed-failure cap (default 20).
 3. `run_suite_1_houses`: the B/U exact-pole reference-latitude exception documented above.
 
+## Performance
+
+No allocations were added; every change is stack-only arithmetic.
+
+`swe_houses_armc_ex2`, 200k calls, mean of two runs, baseline → new (machine shared with other jobs,
+about ±10% noise):
+
+| System | baseline | new |
+|---|---|---|
+| H | ~1.29 µs | 0.76 µs |
+| U | ~1.42 µs | 0.72 µs |
+| B | ~0.9 µs | 0.62 µs |
+| P, K, C, R, E, W | — | equal or slightly faster |
+
+`swe_houses_ex2` is about 11 µs/call either way. It is dominated by the three sidereal-time/frame
+evaluations used for the ARMC and obliquity rates. Replacing the finite difference with an analytic rate
+in `time.rs` would be a worthwhile follow-up, outside this scope.
+
 ## Tests
 
 `cargo test --release --no-fail-fast` (with `PARABOLA_EPHE_BLOB_PATH` pointing at the main checkout's
