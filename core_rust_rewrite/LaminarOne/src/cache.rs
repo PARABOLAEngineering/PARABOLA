@@ -259,8 +259,11 @@ pub struct PosKey {
 impl PosKey {
     #[inline]
     pub fn new(jd: f64, is_ut: bool, ipl: i32, iflag: i32, state_gen: u64) -> Self {
-        let meta_bits =
-            ((is_ut as u64) << 63) | (((ipl as u32) as u64) << 32) | ((iflag as u32) as u64);
+        // `ipl` is masked to 31 bits so negative ids (e.g. `SE_ECL_NUT = -1`) cannot set bit 63 and
+        // alias `swe_calc` (TT) with `swe_calc_ut` (UT) entries for the same Julian Day number.
+        let meta_bits = ((is_ut as u64) << 63)
+            | ((((ipl as u32) as u64) & 0x7FFF_FFFF) << 32)
+            | ((iflag as u32) as u64);
         Self {
             t_bits: jd.to_bits(),
             meta_bits,
