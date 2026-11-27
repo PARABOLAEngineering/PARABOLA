@@ -92,13 +92,42 @@ pub(crate) fn eval_ast300_helio_icrs(
 fn eval_ast300_ssb_icrs(
     mpc_number: u32,
     jd_tdb: f64,
+    iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
     let (hp, hv) = eval_ast300_helio_icrs(mpc_number, jd_tdb)?;
-    let (sun_p, sun_v, _) = eval_body_ssb_icrs(SE_SUN as i32, jd_tdb, SEFLG_SWIEPH as i32)?;
+    // Under SEFLG_MOSEPH the heliocentric file state is attached to the analytical Sun (consistent
+    // with the analytical Earth) and SEFLG_MOSEPH is reported, as the reference library does.
+    let src = if (iflag as u32 & SEFLG_MOSEPH) != 0 { SEFLG_MOSEPH } else { SEFLG_SWIEPH };
+    let (sun_p, sun_v, _) = eval_body_ssb_icrs(SE_SUN as i32, jd_tdb, src as i32)?;
     Ok((
         [hp[0] + sun_p[0], hp[1] + sun_p[1], hp[2] + sun_p[2]],
         [hv[0] + sun_v[0], hv[1] + sun_v[1], hv[2] + sun_v[2]],
-        SEFLG_SWIEPH,
+        src,
+    ))
+}
+
+/// Minor bodies without an analytical theory (Centaurs, main-belt "big four").
+#[inline]
+fn is_file_only_minor_body(ipl: i32) -> bool {
+    matches!(
+        ipl as u32,
+        SE_CHIRON | SE_PHOLUS | SE_CERES | SE_PALLAS | SE_JUNO | SE_VESTA
+    )
+}
+
+/// `SEFLG_MOSEPH` request for a file-only minor body: evaluate the numerical file ephemeris
+/// (heliocentric part) and attach it to the analytical Sun, so the geocentric vector is consistent
+/// with the analytical Earth; reports `SEFLG_MOSEPH` (reference-library behaviour, black-box
+/// verified: success with the requested flag rather than an error).
+fn eval_minor_body_moseph(ipl: i32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
+    ensure_auto_mounted(None);
+    let blob = mounted_blob()?;
+    let (p, v) = eval_planet_in_blob(blob, ipl, jd_tdb)?;
+    let (sp, sv) = eval_planet_in_blob(blob, SE_SUN as i32, jd_tdb)?;
+    let (mp, mv) = eval_moseph_ssb_icrs(SE_SUN as i32, jd_tdb).ok()?;
+    Some((
+        [p[0] - sp[0] + mp[0], p[1] - sp[1] + mp[1], p[2] - sp[2] + mp[2]],
+        [v[0] - sv[0] + mv[0], v[1] - sv[1] + mv[1], v[2] - sv[2] + mv[2]],
     ))
 }
 
@@ -383,10 +412,15 @@ pub(crate) fn eval_body_ssb_icrs(
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
     if ipl >= 0 && (ipl as u32) > SE_AST_OFFSET {
         let mpc = (ipl as u32) - SE_AST_OFFSET;
-        return eval_ast300_ssb_icrs(mpc, jd_tdb);
+        return eval_ast300_ssb_icrs(mpc, jd_tdb, iflag);
     }
 
     let want_moseph = (iflag as u32 & SEFLG_MOSEPH) != 0;
+    if want_moseph && is_file_only_minor_body(ipl) {
+        if let Some((p, v)) = eval_minor_body_moseph(ipl, jd_tdb) {
+            return Ok((p, v, SEFLG_MOSEPH));
+        }
+    }
     let src_flag = if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
         SEFLG_JPLEPH
     } else {
