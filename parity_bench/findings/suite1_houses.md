@@ -201,6 +201,19 @@ every slot, so NEW returned `(0 − ayanamsa) mod 360` (e.g. 335.77°) in slots 
 **Evidence.** `swe_houses_ex2` sweep, sidereal: 311/595 → 3/595 bad cases. The remaining 3 are the 2100-date
 ARMC residual at ±66.56°, 0.34" (see Residuals).
 
+## Class SUN-A9 — Sunshine `'I'`/`'i'`: `ascmc[9]` (outside the harness, which compares `ascmc[0..8]`)
+
+**OLD black-box behaviour.**
+* `swe_houses_ex2` with `'I'`/`'i'` returns the Sun's apparent declination in `ascmc[9]` in **degrees,
+  even with `SEFLG_RADIANS`**, with `ascmc_speed[9]` = 0. Every other system returns 0 there.
+* `swe_houses_armc_ex2` reads the Sun's declination from `ascmc[9]` for `'I'`/`'i'` and hands the input
+  back unchanged (e.g. 12.3 → 12.3). Other systems clear the slot.
+
+NEW cleared `ascmc[9]` in both functions, destroying the caller's input in the ARMC variant.
+
+**Classification.** (b) convention: an API contract that round-trips the declination between the two
+functions. **Fix.** Both entry points now follow it; the ARMC variant writes back the caller's exact input.
+
 ## Residuals with no code change
 
 * **W (whole sign) at exactly ±90° (outside the harness dates).** At the pole the Asc is the equinox,

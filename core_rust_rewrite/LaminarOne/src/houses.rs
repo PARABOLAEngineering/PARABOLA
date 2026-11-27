@@ -1288,6 +1288,14 @@ pub unsafe extern "C" fn swe_houses_ex2(
         is_sidereal,
         (iflag as u32 & SEFLG_RADIANS) != 0,
     );
+    if matches!(hc, 'I' | 'i') {
+        // Sunshine houses report the Sun's declination used, in degrees regardless of
+        // SEFLG_RADIANS (the slot swe_houses_armc_ex2 reads it from), with zero speed.
+        ascmc_slice[9] = dec_sun.v * RAD2DEG;
+        if let Some(acs) = acs_opt.as_deref_mut() {
+            acs[9] = 0.0;
+        }
+    }
     if rc < 0 {
         write_c_err(serr, "House system undefined near poles, using Porphyry");
     }
@@ -1356,8 +1364,9 @@ pub unsafe extern "C" fn swe_houses_armc_ex2(
     let n_cusp_buf = if hc == 'G' || hc == 'g' { 37 } else { 13 };
     let cusps_slice = unsafe { std::slice::from_raw_parts_mut(cusps, n_cusp_buf) };
     let ascmc_slice = unsafe { std::slice::from_raw_parts_mut(ascmc, 10) };
-    let dec_sun_armc = if matches!(hc, 'I' | 'i') && ascmc_slice[9].is_finite() {
-        Dual::c(ascmc_slice[9] * DEG2RAD)
+    let dec_in_deg = ascmc_slice[9];
+    let dec_sun_armc = if matches!(hc, 'I' | 'i') && dec_in_deg.is_finite() {
+        Dual::c(dec_in_deg * DEG2RAD)
     } else {
         Dual::c(0.0)
     };
@@ -1388,6 +1397,14 @@ pub unsafe extern "C" fn swe_houses_armc_ex2(
         false,
         false,
     );
+    if matches!(hc, 'I' | 'i') {
+        // The caller-supplied Sun declination is an input for Sunshine houses: hand it back unchanged
+        // (degrees) instead of clearing it.
+        ascmc_slice[9] = if dec_in_deg.is_finite() { dec_in_deg } else { 0.0 };
+        if let Some(acs) = acs_opt.as_deref_mut() {
+            acs[9] = 0.0;
+        }
+    }
     if rc < 0 {
         write_c_err(serr, "House system undefined near poles, using Porphyry");
     }
