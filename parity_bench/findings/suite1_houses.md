@@ -238,6 +238,26 @@ functions. **Fix.** Both entry points now follow it; the ARMC variant writes bac
   at 653.050 vs a true derivative of 652.892 °/day. NEW keeps OLD's behaviour for parity. Passing
   `xx[4]` (dδ☉/dt) into the Dual in `sun_declination_dual` would make the speeds exact. This is
   recommended as a follow-up decision, because it would deliberately diverge from the reference.
+* **Sunshine `'I'` at the grazing-Sun boundary (outside the grid).** Let x = tan φ · tan δ☉. OLD returns
+  rc = −1 (Porphyry) only for **northern** latitudes with x ∈ [1, 1 + ~1e-7), a band about 0.01" of
+  latitude wide. For x > 1 + 1e-7 and for all southern latitudes it clamps the semi-arc exactly like NEW
+  (rc = 0, identical cusps). The band is one-sided and hemisphere-asymmetric, so it is a floating-point
+  artifact of OLD's evaluation, not a definition. NEW's clamped construction is continuous across x = 1.
+  Classification (c), not replicated; no harness case comes near it (closest is x = 1.0004).
+  Everywhere else `'I'` matches: ARMC sweep over 16 latitudes × 7 declinations × 120 ARMCs gives 0.0".
+* **Sunshine-Makransky `'i'` (open item; `'i'` is not in the harness list).**
+  * The fallback rule matches: rc = −1 iff the Sun is circumpolar/never rises (|x| ≥ 1, agreement down
+    to |x| − 1 = 1e-13).
+  * OLD's `'i'` cusps differ from OLD's own `'I'` (and so from NEW, which shares the Treindl
+    construction) for the two cusps adjacent to the horizon in the *longer* semi-arc: cusps 2/6 when the
+    Sun's night is long, 8/12 when its day is long. This happens at high latitudes / extreme declinations,
+    e.g. 100% of ARMCs at ±60° with δ☉ = ±23.4°, and at ±70° with δ☉ = ±15°. The OLD values lie on
+    different great circles, not on the antipodal intersection.
+  * In sidereal mode OLD's `'i'` sometimes clamps instead of falling back, and then flips the MC by 180°
+    relative to tropical mode, at identical geometry.
+
+  Reproducing this needs Makransky's own published construction. It is left unchanged (NEW = Treindl
+  construction with the matching fallback rule) and flagged for a dedicated follow-up.
 * **Dates 1600/2100 (outside the harness dates).** Small differences (≤ 0.09" at mid latitudes, ≤ 0.6" at
   polar latitudes). ARMC itself differs by 0.037" at 2100 (0.002" elsewhere), which is a ΔT/sidereal-time
   model difference in `time.rs`, outside houses.
