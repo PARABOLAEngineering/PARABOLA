@@ -37,7 +37,16 @@ use crate::time::{
 
 pub const C_AUD: f64 = 173.144_632_674_240_34;
 const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
+/// G(M_earth + M_moon) of DE430/431/441 (403503.2355 km^3/s^2), AU^3/day^2.
+#[allow(dead_code)]
 const GM_EARTH_MOON_AU3_D2: f64 = 8.997_011_390_2e-10;
+/// Gravitational parameter of the *osculating lunar orbit convention* (true node distance,
+/// osculating apogee, `swe_nod_aps` Moon). Measured black-box from the reference
+/// implementation (fit residual 0.0003" rms over 24 epochs): 3.29e-8 above the DE value,
+/// i.e. GM_sun / 328900.549. The osculating apogee moves by up to 0.33" (rms 0.11") between
+/// the two values; with this one NEW and the reference agree to 0.05" rms, the remainder being
+/// DE441-vs-reference lunar-state differences (~1 m, ~0.05 mm/s; see findings, suite 3).
+const GM_EARTH_MOON_OSC_AU3_D2: f64 = 8.997_011_686_4e-10;
 const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
 const TWO_GM_JUP_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 1047.3486;
 const TWO_GM_SAT_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 3497.898;
@@ -730,14 +739,14 @@ fn compute_lunar_point(
                         } else {
                             n = scale3(n, 1.0 / n_mag);
                         }
-                        let e_vec = sub3(scale3(cross3(v_e, h), 1.0 / GM_EARTH_MOON_AU3_D2), scale3(r_e, 1.0 / rm));
-                        let p = dot3(h, h) / GM_EARTH_MOON_AU3_D2;
+                        let e_vec = sub3(scale3(cross3(v_e, h), 1.0 / GM_EARTH_MOON_OSC_AU3_D2), scale3(r_e, 1.0 / rm));
+                        let p = dot3(h, h) / GM_EARTH_MOON_OSC_AU3_D2;
                         let r_node = p / (1.0 + dot3(e_vec, n)).max(0.1);
                         scale3(n, r_node)
                     } else {
-                        let e_vec = sub3(scale3(cross3(v_e, h), 1.0 / GM_EARTH_MOON_AU3_D2), scale3(r_e, 1.0 / rm));
+                        let e_vec = sub3(scale3(cross3(v_e, h), 1.0 / GM_EARTH_MOON_OSC_AU3_D2), scale3(r_e, 1.0 / rm));
                         let e_mag = norm3(e_vec).clamp(0.0, 0.99);
-                        let p = dot3(h, h) / GM_EARTH_MOON_AU3_D2;
+                        let p = dot3(h, h) / GM_EARTH_MOON_OSC_AU3_D2;
                         let a_osc = p / (1.0 - e_mag * e_mag);
                         let dir = if e_mag > 1e-12 { scale3(e_vec, 1.0 / e_mag) } else { [1.0, 0.0, 0.0] };
                         scale3(dir, -a_osc * (1.0 + e_mag))
