@@ -76,6 +76,10 @@ def main() -> int:
           f"rust {len(rust_rows)}, lean {len(lean_rows)}")
     check("every coefficient identical", rust_rows == lean_rows)
 
+    smh = rust_fn_body(time_rs, "eval_smh2016_spline")
+    check("long-term parabola constant -499.7337208 (DeltaT.lean smh_longterm_join)",
+          "return -499.733_7208 + 32.5 * u * u;" in smh and "(-499.7337208 : ℚ)" in deltat_lean)
+
     print("==> Espenak & Meeus (2006) polynomial pieces")
     rust_em = numbers(rust_fn_body(time_rs, "eval_espenak_meeus_2006"))
     em_start = deltat_lean.index("def em :")

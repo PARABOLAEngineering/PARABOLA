@@ -134,8 +134,6 @@ pub const SEMOD_PREC_BRETAGNON_2003: u32 = 5;
 pub const SEMOD_PREC_IAU_2000: u32 = 6;
 pub const SEMOD_PREC_IAU_2006: u32 = 8;
 pub const SEMOD_PREC_VONDRAK_2011: u32 = 9;
-/// Newcomb (1895) precession / obliquity, as tabulated in the Explanatory Supplement (1961).
-/// Also the "original" precession theory of several classical ayanamsha definitions.
 pub const SEMOD_PREC_NEWCOMB: u32 = 11;
 pub const SEMOD_PREC_DEFAULT: u32 = SEMOD_PREC_VONDRAK_2011;
 

@@ -45,6 +45,7 @@ pub enum RiseTransOutcome {
 ```
 When `swe_rise_trans` returns `-2` (`|φ| ≳ 65.7°` Sun or `≳ 61°` OOB Moon), query instantaneous altitude via `swe_azalt(jd_ut, SE_EQU2HOR, ...)` (`xaz[2]` apparent, `xaz[1]` true) to classify `CircumpolarAlwaysAbove` vs `CircumpolarAlwaysBelow`.
 - **Polar House Fallback (`|φ| > 90° - ε ≈ 66.56°`):** When Placidus (`'P'`) or Koch (`'K'`) fails in `swe_houses_ex2`, accept Porphyry fallback cusps (`house_system_fallback: Some("Porphyry (polar latitude)")`) instead of aborting, and surface `asc_is_retrograde: ascmc_speed[0] < 0.0`.
+- **Whole-sign fallback at extreme latitude:** Outside populated latitudes (`|φ| ≳ 66.5°`, and in particular at exactly `±90°` where Alcabitius' semi-arc and Krusinski's zenith/meridian construction are singular — see `PROVENANCE.md`), the CLI and UI may fall back to **whole-sign houses** (`house_system_fallback: Some("Whole sign (extreme latitude)")`) rather than present a cusp set derived from a pole where no stable value exists. The core evaluates the mathematical limit at `90° − 1e-6°` and returns those regularized quadrant-house values for API/script callers; the fallback is a presentation-layer policy, not a core failure.
 - **Planetary Day / Hour Fallback:** Use `SE_CALC_MTRANSIT` (solar noon $t_{\text{noon}}$) & `SE_CALC_ITRANSIT` (solar midnight) to synthesize equal 12-hour day/night spans (`polar_hour_fallback: Some("meridian_equal_12h")`) and avoid `NaN`.
 
 ---

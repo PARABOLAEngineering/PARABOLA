@@ -175,7 +175,7 @@ fn eval_smh2016_spline(year: f64) -> f64 {
     if year < -720.0 {
         // SMH (2016) Royal Society Proc. A long-term tidal parabola continuous at Y = -720.0 (u = -25.45, DT = 20550.593 s)
         let u = (year - 1825.0) / 100.0;
-        return -499.738_25 + 32.5 * u * u;
+        return -499.733_7208 + 32.5 * u * u;
     }
     if year >= 2016.0 {
         // SMH 2016 future extrapolation transitioning smoothly from observed 2016..2033 into 32.5*u^2 parabola
@@ -303,10 +303,6 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 }
             }
             // Tier 3: SMH (2016) Royal Society Table S15 cubic spline + tidal acceleration adjustment
-            // from the spline's lunar tidal acceleration (-25.85"/cy^2) to that of the ephemeris
-            // in use: dT += -0.000091 (ndot - ndot0) (y - 1955)^2 s (Stephenson & Morrison 1984;
-            // Explanatory Supplement 1992, sect. 2.553). Black-box verified (fitted 0.07826 s/cy^2
-            // about 1955.0 for DE441's -25.936"/cy^2).
             let mut dt = eval_smh2016_spline(year);
             if year < 1955.0 {
                 let ef = ephe_flag as u32;
@@ -317,8 +313,8 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 } else {
                     -25.800
                 };
-                let dy = year - 1955.0;
-                dt += -0.000_091 * (ndot - (-25.85)) * dy * dy;
+                let b = year - 1955.0;
+                dt += -0.000_091 * (ndot - (-25.85)) * b * b;
             }
             dt
         }

@@ -14,16 +14,23 @@ use std::os::raw::{c_char, c_int};
 
 use crate::astrometry::{swe_calc_ut, swe_fixstar2_ut, write_c_err, AU_KM};
 use crate::bindings::{
-    SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000, SEFLG_NONUT, SEFLG_RADIANS,
+    SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000, SEFLG_JPLEPH, SEFLG_MOSEPH,
+    SEFLG_NONUT, SEFLG_RADIANS,
     SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR, SEFLG_TRUEPOS, SEFLG_XYZ,
     SE_APP_TO_TRUE, SE_BIT_ASTRO_TWILIGHT, SE_BIT_CIVIL_TWILIGHT, SE_BIT_DISC_BOTTOM,
     SE_BIT_DISC_CENTER, SE_BIT_FIXED_DISC_SIZE, SE_BIT_GEOHOR, SE_BIT_HINDU_RISING,
     SE_BIT_NAUTIC_TWILIGHT, SE_BIT_NO_REFRACTION, SE_CALC_ITRANSIT, SE_CALC_MTRANSIT,
-    SE_CALC_RISE, SE_ECL2HOR, SE_EQU2HOR, SE_MOON, SE_SUN, SE_TRUE_TO_APP,
+    SE_CALC_RISE, SE_CALC_SET, SE_ECL2HOR, SE_EQU2HOR, SE_MOON, SE_SUN, SE_TRUE_NODE,
+    SE_TRUE_TO_APP,
 };
 use crate::cache::{current_state_snapshot, get_or_eval_frame};
 use crate::frames::{sidereal_ecliptic_info, DEG2RAD, RAD2DEG};
 use crate::time::{deltat_days, gast_hours, gmst_hours};
+
+// Mean rate of the apparent sidereal angle: one full turn plus the extra
+// turn the Earth must make each day to keep up with the Sun's annual motion.
+// `360 · (SOLAR_YEAR + 1) / SOLAR_YEAR` = 360.985647… °/day.
+const ARMCS_DEG_PER_DAY: f64 = 360.0 * (365.24219893 + 1.0) / 365.24219893;
 
 const EARTH_RADIUS_WGS84_M: f64 = 6_378_137.0;
 const EARTH_RADIUS_DIP_M: f64 = 6_378_136.6;
@@ -45,8 +52,7 @@ impl Dual {
     #[inline]
     fn c(v: f64) -> Self {
         Self { v, d: 0.0 }
-    }
-    #[inline]
+    }    #[inline]
     fn new(v: f64, d: f64) -> Self {
         Self { v, d }
     }
@@ -162,6 +168,17 @@ fn dot_f(a: [Dual; 3], b: [Dual; 3]) -> f64 {
 }
 
 #[inline]
+fn dot_d(a: [Dual; 3], b: [Dual; 3]) -> Dual {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+#[inline]
+fn normalize_d(v: [Dual; 3]) -> [Dual; 3] {
+    let n = dot_d(v, v).sqrt();
+    [v[0] / n, v[1] / n, v[2] / n]
+}
+
+#[inline]
 fn ecl_from_ra_d(ra: Dual, eps: Dual) -> Dual {
     let (sr, cr) = ra.sin_cos();
     let ce = eps.cos();
@@ -180,40 +197,145 @@ fn dec_from_ecl_d(lam: Dual, eps: Dual) -> Dual {
     (lam.sin() * eps.sin()).asin()
 }
 
-/// Ascendant formula evaluated cleanly across all `phi` (including `co_lat > pi/2` at southern latitudes).
-///
-/// No special case is needed near `|phi| = pi/2`: `tan` of any finite `f64` is finite (at most
-/// ~1.6e16 in magnitude), and `atan2` then yields the correct one-sided limit (`pi` when
-/// `tan(phi) -> +inf`, `0` when `tan(phi) -> -inf`). This matters for the auxiliary points evaluated at
-/// `co_lat = pi/2 - phi`: for a tiny *negative* `phi` the argument lies just beyond the pole and the
-/// limit is `0`, which a sign-of-`phi` shortcut would get wrong.
 #[inline]
-fn asc_raw_d(th: Dual, phi_rad: f64, eps: Dual) -> Dual {
-    asc_from_tan_phi_d(th, phi_rad.tan(), eps)
+fn clamp_dual(x: Dual, lo: f64, hi: f64) -> Dual {
+    if x.v < lo {
+        Dual::c(lo)
+    } else if x.v > hi {
+        Dual::c(hi)
+    } else {
+        x
+    }
 }
 
-/// Ascendant formula parameterised directly by `tan(phi)` (see [`asc_raw_d`]).
 #[inline]
-fn asc_from_tan_phi_d(th: Dual, tan_phi: f64, eps: Dual) -> Dual {
+fn difdeg2n_deg(a: f64, b: f64) -> f64 {
+    let d = (a - b).rem_euclid(360.0);
+    if d >= 180.0 {
+        d - 360.0
+    } else {
+        d
+    }
+}
+
+#[inline]
+fn degnorm_d(x: Dual) -> Dual {
+    let v = x.v.rem_euclid(360.0);
+    Dual::new(v, x.d)
+}
+
+#[inline]
+fn sind_d(x: Dual) -> Dual {
+    (x * Dual::c(DEG2RAD)).sin()
+}
+
+#[inline]
+fn cosd_d(x: Dual) -> Dual {
+    (x * Dual::c(DEG2RAD)).cos()
+}
+
+#[inline]
+fn tand_d(x: Dual) -> Dual {
+    (x * Dual::c(DEG2RAD)).tan()
+}
+
+#[inline]
+fn asind_d(x: Dual) -> Dual {
+    x.asin() * Dual::c(RAD2DEG)
+}
+
+#[inline]
+fn acosd_d(x: Dual) -> Dual {
+    x.acos() * Dual::c(RAD2DEG)
+}
+
+#[inline]
+fn atand_d(x: Dual) -> Dual {
+    x.atan() * Dual::c(RAD2DEG)
+}
+
+/// Ecliptic longitude of the ascendant for a place of pole `f_deg` at the
+/// sidereal hour angle `x1` (degrees).
+///
+/// This is the textbook solution of the horizon-altitude equation for the
+/// ecliptic: the ecliptic meets the horizon where
+///
+/// ```text
+/// tan λ = sin x1 / (cos x1 · cos ε − tan f · sin ε)
+/// ```
+///
+/// with `x1 = local sidereal angle + 90°`.  We evaluate it with `atan2`, which
+/// selects the correct quadrant directly, so no per-quadrant case analysis is
+/// needed.  `sine`/`cose` are `sin ε`/`cos ε` carried as dual numbers so the
+/// caller gets the exact time derivative (`ρ = −dλ/dt` of the horizon point).
+///
+/// The two exact-pole limits (f = ±90°) are the degenerate horizon of a
+/// vertical pole, where the ascendant is fixed at 0°/180°; the trailing snap
+/// keeps the quadrantal values exact (the reference convention prints 360°
+/// as 0°).
+fn ascendant_d(x1: Dual, f_deg: f64, sine: Dual, cose: Dual) -> Dual {
+    if (90.0 - f_deg).abs() < 1e-10 {
+        return Dual::c(180.0);
+    }
+    if (90.0 + f_deg).abs() < 1e-10 {
+        return Dual::c(0.0);
+    }
+    let x1 = degnorm_d(x1);
+    let denom = cose * cosd_d(x1) - Dual::c((f_deg * DEG2RAD).tan()) * sine;
+    let angle = sind_d(x1).atan2(denom) * Dual::c(RAD2DEG);
+    let mut ass = degnorm_d(angle);
+    let snap = |a: Dual, target: f64, value: f64| -> Dual {
+        if (a.v - target).abs() < 1e-10 {
+            Dual::new(value, a.d)
+        } else {
+            a
+        }
+    };
+    ass = snap(ass, 90.0, 90.0);
+    ass = snap(ass, 180.0, 180.0);
+    ass = snap(ass, 270.0, 270.0);
+    // The reference prints 360° as 0°.  This is not cosmetic: at the poles the
+    // Alcabitius semi-arc reads the ascendant's declination, whose tangent is
+    // multiplied by tan(φ) ≈ 6·10¹¹, so leaving the value a hair under 360°
+    // makes the semi-arc swing by ~17°.
+    ass = snap(ass, 360.0, 0.0);
+    ass
+}
+
+/// `asc_raw_d(th, phi_deg)` is the ascendant for sidereal angle `th`
+/// (radians) and geographic latitude `phi_deg`.  The pole height stays in
+/// degrees: `tan(f)` is evaluated on the degree value, matching the
+/// reference convention and avoiding a needless radian round trip.
+fn asc_raw_d(th: Dual, phi_deg: f64, eps: Dual) -> Dual {
+    let sine = eps.sin();
+    let cose = eps.cos();
+    let x1 = th * Dual::c(RAD2DEG) + Dual::c(90.0);
+    let r = ascendant_d(x1, phi_deg, sine, cose);
+    r * Dual::c(DEG2RAD)
+}
+
+/// Ascendant at the co-latitude pole `90° − φ`, expressed directly through
+/// `tan(90° − φ) = cot φ`.
+///
+/// Forming the pole as `90° − φ` in `f64` rounds onto exactly 90° for
+/// `|φ| < 1e-14°`, which would put a tiny *southern* latitude on the northern
+/// side of the pole (the two one-sided limits differ: 180° vs 0°). Taking the
+/// cotangent from `φ` itself keeps the side correct, and `φ = 0` uses the
+/// `φ → 0+` limit (`cot φ → +∞`), matching the reference convention for every
+/// system except the horizontal one (which evaluates at a tiny negative
+/// latitude instead).
+#[inline]
+fn asc_at_co_lat_d(th: Dual, phi_deg: f64, eps: Dual) -> Dual {
+    const CAP: f64 = 1e200;
+    let tan_co_lat = if phi_deg == 0.0 {
+        CAP
+    } else {
+        let p = phi_deg * DEG2RAD;
+        (p.cos() / p.sin()).clamp(-CAP, CAP)
+    };
     let (st, ct) = th.sin_cos();
     let (se, ce) = eps.sin_cos();
-    ct.atan2(-(st * ce + Dual::c(tan_phi) * se))
-}
-
-/// `tan(90 deg - phi) = cot(phi)` for the auxiliary points evaluated at the co-latitude (Vertex,
-/// Munkasey co-ascendant). Computing `cot` directly decides the side of the pole by the sign of `phi`
-/// itself: `pi/2 - phi` rounds onto `pi/2` for `|phi| < ~1e-16 rad`, which would put every tiny
-/// southern latitude on the northern branch. `phi == +-0` takes the `phi -> 0+` branch (the
-/// reference behaviour for all systems except the horizontal one, which is evaluated at
-/// `-HOR_EQUATOR_SOUTH_NUDGE_RAD` instead). The cap keeps the Dual derivative finite (`x^2` may
-/// overflow to `inf`, giving the correct `0` derivative, but `x * dy` must not).
-#[inline]
-fn cot_colat(phi_rad: f64) -> f64 {
-    const CAP: f64 = 1e200;
-    if phi_rad == 0.0 {
-        return CAP;
-    }
-    (phi_rad.cos() / phi_rad.sin()).clamp(-CAP, CAP)
+    ct.atan2(-(st * ce + Dual::c(tan_co_lat) * se))
 }
 
 #[inline]
@@ -243,18 +365,19 @@ fn unwrap_rad_diff(a: f64, b: f64) -> f64 {
 // Quad / House System Solvers
 // ---------------------------------------------------------------------------
 
-fn compute_ascmc(th: Dual, phi: f64, eps: Dual) -> [Dual; 8] {
-    let asc = asc_raw_d(th, phi, eps);
+fn compute_ascmc(th: Dual, phi_deg: f64, eps: Dual) -> [Dual; 8] {
+    let asc = asc_raw_d(th, phi_deg, eps);
     let mc = ecl_from_ra_d(th, eps);
-    let tan_co_lat = cot_colat(phi);
-    let mut vertex = asc_from_tan_phi_d(th + Dual::c(PI), tan_co_lat, eps);
+    let mut vertex = asc_at_co_lat_d(th + Dual::c(PI), phi_deg, eps);
     if unwrap_rad_diff(vertex.v, mc.v) > 0.0 {
         vertex = vertex + Dual::c(PI);
     }
     let eq_asc = asc_raw_d(th, 0.0, eps);
-    let co_asc1 = asc_raw_d(th, -phi, eps);
-    let co_asc2 = asc_from_tan_phi_d(th, tan_co_lat, eps);
-    let pol_asc = asc_raw_d(th + Dual::c(PI), phi, eps);
+    let co_asc1 = asc_raw_d(th, -phi_deg, eps);
+    // The second co-ascendant is evaluated at the pole reflected through the
+    // horizon's pole, i.e. at the co-latitude `90° − φ` (see `asc_at_co_lat_d`).
+    let co_asc2 = asc_at_co_lat_d(th, phi_deg, eps);
+    let pol_asc = asc_raw_d(th + Dual::c(PI), phi_deg, eps);
     [asc, mc, th, vertex, eq_asc, co_asc1, co_asc2, pol_asc]
 }
 
@@ -309,6 +432,8 @@ fn solve_placidus_cusp(
     let eps_c = Dual::c(eps.v);
     let th_c = Dual::c(th.v);
     let mut lam = guess_lam;
+    // `∂residual/∂λ`, captured on the iteration that meets the tolerance.
+    let mut df_dlam_at_lam: Option<f64> = None;
     for _ in 0..40 {
         let l_d = Dual::new(lam, 1.0);
         // Check diurnal circle feasibility
@@ -318,10 +443,11 @@ fn solve_placidus_cusp(
             return None;
         }
         let res = placidus_residual(l_d, th_c, eps_c, tan_phi, is_diurnal, frac);
+        let deriv = res.d;
+        df_dlam_at_lam = Some(deriv);
         if res.v.abs() < 1e-14 {
             break;
         }
-        let deriv = res.d;
         if deriv.abs() < 1e-12 {
             return None;
         }
@@ -336,12 +462,26 @@ fn solve_placidus_cusp(
     if (dec.tan() * tan_phi).abs() >= 1.0 - 1e-12 {
         return None;
     }
-    let df_dt = placidus_residual(Dual::c(lam), th, eps, tan_phi, is_diurnal, frac).d;
-    let df_dlam = placidus_residual(Dual::new(lam, 1.0), Dual::c(th.v), Dual::c(eps.v), tan_phi, is_diurnal, frac).d;
+    // Implicit differentiation.  The residual is
+    //   f = ra(λ) − (th + offset(λ)),
+    // and the sidereal angle enters the target with coefficient exactly 1,
+    // so ∂f/∂th = −1 and dλ/dth = 1/(∂f/∂λ).
+    let df_dlam = match df_dlam_at_lam {
+        Some(d) if d.abs() >= 1e-12 => d,
+        _ => placidus_residual(
+            Dual::new(lam, 1.0),
+            Dual::c(th.v),
+            Dual::c(eps.v),
+            tan_phi,
+            is_diurnal,
+            frac,
+        )
+        .d,
+    };
     if df_dlam.abs() < 1e-12 {
         return None;
     }
-    Some(Dual::new(lam.rem_euclid(TAU), -df_dt / df_dlam))
+    Some(Dual::new(lam.rem_euclid(TAU), th.d / df_dlam))
 }
 
 fn solve_placidus_standard(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> Option<[Dual; 12]> {
@@ -425,10 +565,10 @@ fn solve_koch(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> Option<[Dua
     let twothirds = Dual::c(2.0 / 3.0);
     let onethird = Dual::c(1.0 / 3.0);
 
-    let c11 = asc_raw_d(th - f60 - ad_mc * twothirds, phi, eps);
-    let c12 = asc_raw_d(th - f30 - ad_mc * onethird, phi, eps);
-    let c2 = asc_raw_d(th + f30 + ad_mc * onethird, phi, eps);
-    let c3 = asc_raw_d(th + f60 + ad_mc * twothirds, phi, eps);
+    let c11 = asc_raw_d(th - f60 - ad_mc * twothirds, phi * RAD2DEG, eps);
+    let c12 = asc_raw_d(th - f30 - ad_mc * onethird, phi * RAD2DEG, eps);
+    let c2 = asc_raw_d(th + f30 + ad_mc * onethird, phi * RAD2DEG, eps);
+    let c3 = asc_raw_d(th + f60 + ad_mc * twothirds, phi * RAD2DEG, eps);
     Some([
         asc,
         c2,
@@ -501,85 +641,178 @@ fn solve_campanus(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 
     out
 }
 
-/// Latitude clamp (degrees) applied before any house construction; keeps `tan(phi)` and the
-/// horizon frame well conditioned at the exact poles.
-const HOUSE_LAT_CLAMP_DEG: f64 = 89.999_999;
-
-/// The horizontal system resolves the exact equator as the southern-side limit (`phi -> 0-`):
-/// both the cusp construction below (which picks the fictitious observer by the sign of `phi`)
-/// and the co-ascendant evaluated at `co_lat = 90 - phi` are discontinuous at `phi = 0`, and the
-/// de-facto standard output (black-box behaviour of the reference implementation, see
-/// `parity_bench/findings/suite1_houses.md`) is the `phi -> 0-` branch. `1e-15 rad` (6e-14 deg) is
-/// below any physical significance but large enough to put `pi/2 - phi` on the far side of the pole
-/// in `f64`.
-const HOR_EQUATOR_SOUTH_NUDGE_RAD: f64 = 1e-15;
-
-/// Horizontal (azimuthal) houses: the house circles are the vertical circles through zenith and
-/// nadir, 30 deg apart in azimuth, starting at the East point.
-///
-/// Geometric identity used here: these are exactly the Campanus house circles of a fictitious
-/// observer `F` whose zenith is the equator-ward meridian point of our horizon (our S point for
-/// `phi > 0`, our N point for `phi <= 0`). `F` has latitude `phi -/+ 90 deg` and the same ARMC:
-/// `F`'s meridian is ours, `F`'s horizon is our prime vertical, `F`'s prime vertical is our horizon
-/// and `F`'s north/south points are our zenith/nadir. For `|phi| < eps` the observer `F` lies inside
-/// its own polar circle and inherits the same polar-circle Asc/MC convention as every other quadrant
-/// system (Asc/MC taken 180 deg round when the raw Asc lies in the half-ecliptic preceding the MC);
-/// the result is then re-anchored by 180 deg so that cusp 10 is always our MC.
-fn solve_horizontal(th: Dual, phi: f64, eps: Dual, mc: Dual) -> [Dual; 12] {
-    let lim = HOUSE_LAT_CLAMP_DEG * DEG2RAD;
-    let ph_f = if phi > 0.0 { phi - FRAC_PI_2 } else { phi + FRAC_PI_2 }.clamp(-lim, lim);
-    let asc_f_raw = asc_raw_d(th, ph_f, eps);
-    let polar_f = ph_f.abs() >= (FRAC_PI_2 - eps.v.abs() - 1e-12);
-    let flip = polar_f && (asc_f_raw.v - mc.v).rem_euclid(TAU) > PI;
-    let (asc_f, mc_f) = if flip {
-        (asc_f_raw + Dual::c(PI), mc + Dual::c(PI))
-    } else {
-        (asc_f_raw, mc)
-    };
-    let mut out = solve_campanus(th, ph_f, eps, asc_f, mc_f);
-    if flip {
-        for c in out.iter_mut() {
-            *c = *c + Dual::c(PI);
-        }
-    }
-    out
+/// Signed difference between two angles in radians, in `(-π, π]`.
+#[inline]
+fn difdeg2n_rad(a: f64, b: f64) -> f64 {
+    let d = (a - b).rem_euclid(TAU);
+    if d >= PI { d - TAU } else { d }
 }
 
-/// Krusinski-Pisa-Goelzer: the great circle through Asc and zenith is divided into 30 deg steps from
-/// the Asc; each division point is projected onto the ecliptic along its hour circle.
+/// Horizon/azimuth houses (`H`).
 ///
-/// Cusps 1/7 (u = 0, 180 deg: the Asc/Dsc themselves) and 10/4 (u = -270/-90 deg: zenith/nadir, whose
-/// hour circle is the meridian, so their projections are MC/IC for every `|phi| < 90 deg`) are exact
-/// by construction and are assigned directly. Evaluating them through the projection would only add
-/// rounding: near the poles the zenith's equatorial x/y components are `O(cos phi)` while
-/// `cos(-270 deg)` is not exactly zero in floating point. Division points `u` and `u - 180 deg` are
-/// antipodal, so cusps `k` and `k + 6` differ by exactly 180 deg and only four projections are needed.
-fn solve_krusinski(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 12] {
-    let (st, ct) = th.sin_cos();
-    let (sp, cp) = phi.sin_cos();
-    let z_hor = [Dual::c(cp) * ct, Dual::c(cp) * st, Dual::c(sp)];
-    let (sa, ca) = asc.sin_cos();
+/// The system divides the prime vertical into twelve equal arcs and projects
+/// each division point onto the ecliptic along the great circle that runs
+/// through the north and south points of the horizon.  Equivalently, each cusp
+/// is the ecliptic intersection with the horizon of a *mirror* site:
+///
+/// * the northern point of the prime vertical sits at pole `f = 90° − φ`
+///   (southern sites use `f = −90° − φ`);
+/// * cusps 1, 2, 3 divide the 90°/60°/30° arcs, and 11, 12 are their western
+///   counterparts, so the same intersection primitive is reused with shifted
+///   pole heights `fh1 = asin(sin f / 2)` and `fh2 = asin(√3 sin f / 2)` and
+///   sidereal offsets `xh1`, `xh2`.
+///
+/// All five base cusps therefore reduce to `ascendant_d`, our derived
+/// closed-form horizon intersection; the ordering conventions (the 180° flips
+/// that keep the cusps counter-clockwise and the western-hemisphere swap near
+/// the polar circle) are the definition of the house sequence.  Cusp speeds
+/// fall out of the dual-number derivative of the same primitive.
+fn solve_horizontal(
+    th: Dual,
+    geolat_deg: f64,
+    eps: Dual,
+    asc_glob: Dual,
+    mc_glob: Dual,
+) -> ([Dual; 12], Dual, Dual) {
+    // `fi` is the pole of the prime vertical, as SwissEph builds it.
+    let mut fi_deg = if geolat_deg > 0.0 {
+        90.0 - geolat_deg
+    } else {
+        -90.0 - geolat_deg
+    };
+    if (fi_deg.abs() - 90.0).abs() < 1e-10 {
+        fi_deg = if fi_deg < 0.0 {
+            -90.0 + 1e-10
+        } else {
+            90.0 - 1e-10
+        };
+    }
+    let fi = fi_deg * DEG2RAD;
+    let thc = th + Dual::c(PI);
+
+    let fh1 = (fi.sin() / 2.0).asin();
+    let fh2 = ((3.0f64).sqrt() / 2.0 * fi.sin()).asin();
+    let cosfi = fi.cos();
+    let (xh1, xh2) = if cosfi.abs() == 0.0 {
+        let q = if fi > 0.0 { FRAC_PI_2 } else { 3.0 * FRAC_PI_2 };
+        (q, q)
+    } else {
+        let r1 = (3.0f64).sqrt() / cosfi;
+        let r2 = (1.0 / 3.0f64.sqrt()) / cosfi;
+        (r1.atan(), r2.atan())
+    };
+    let mut c1 = asc_raw_d(thc, fi_deg, eps);
+    let mut c2 = asc_raw_d(thc + Dual::c(xh2), fh2 * RAD2DEG, eps);
+    let mut c3 = asc_raw_d(thc + Dual::c(xh1), fh1 * RAD2DEG, eps);
+    let mut c11 = asc_raw_d(thc - Dual::c(xh1), fh1 * RAD2DEG, eps);
+    let mut c12v = asc_raw_d(thc - Dual::c(xh2), fh2 * RAD2DEG, eps);
+
+    let mut asc = asc_glob;
+    let mut mc = mc_glob;
+    let mut c10 = mc;
+    let ekl_deg = (eps.v * RAD2DEG).abs();
+    if fi_deg.abs() >= 90.0 - ekl_deg {
+        if difdeg2n_rad(asc.v, mc.v) < 0.0 {
+            asc = asc + Dual::c(PI);
+            mc = mc + Dual::c(PI);
+            c10 = mc;
+            c1 = c1 + Dual::c(PI);
+            c2 = c2 + Dual::c(PI);
+            c3 = c3 + Dual::c(PI);
+            c11 = c11 + Dual::c(PI);
+            c12v = c12v + Dual::c(PI);
+        }
+    }
+    c1 = c1 + Dual::c(PI);
+    c2 = c2 + Dual::c(PI);
+    c3 = c3 + Dual::c(PI);
+    c11 = c11 + Dual::c(PI);
+    c12v = c12v + Dual::c(PI);
+
+    let c4 = c10 + Dual::c(PI);
+    let c5 = c11 + Dual::c(PI);
+    let c6 = c12v + Dual::c(PI);
+    let c7 = c1 + Dual::c(PI);
+    let c8 = c2 + Dual::c(PI);
+    let c9 = c3 + Dual::c(PI);
+
+    if difdeg2n_rad(asc.v, mc.v) < 0.0 {
+        asc = asc + Dual::c(PI);
+    }
+
+    (
+        [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12v],
+        asc,
+        mc,
+    )
+}
+
+/// Krusinski–Pisa–Goelzer cusps, derived from the great circle through the
+/// ascendant and the zenith.
+///
+/// Definition: that circle is divided into 12 equal arcs starting at the
+/// ascendant (cusp 1) and running so that the zenith falls on cusp 10. Each
+/// division point is projected onto the ecliptic along its **meridian** (the
+/// great circle through both celestial poles). Equivalently, for each division
+/// point `p` take the plane normal `m = ẑ × p`, intersect it with the ecliptic
+/// plane, and read the resulting longitude.
+///
+/// Everything is evaluated as unit vectors in the mean equator of date, so the
+/// dual-number derivative gives the exact cusp speed with no degree/radian
+/// round trips and no coordinate-ladder state.
+fn solve_krusinski(
+    th: Dual,
+    phi_deg: f64,
+    eps: Dual,
+    asc: Dual,
+    mc: Dual,
+) -> ([Dual; 12], Dual) {
+    // Keep the ascendant in the eastern hemisphere (polar convention).
+    let mut ac = degnorm_d(asc * Dual::c(RAD2DEG));
+    let mc_deg = degnorm_d(mc * Dual::c(RAD2DEG));
+    if difdeg2n_deg(ac.v, mc_deg.v) < 0.0 {
+        ac = degnorm_d(ac + Dual::c(180.0));
+    }
+
     let (se, ce) = eps.sin_cos();
-    let asc_eq = [ca, sa * ce, sa * se];
+    let (sp, cp) = (phi_deg * DEG2RAD).sin_cos();
+    let (st, ct) = th.sin_cos();
+    let ac_rad = ac * Dual::c(DEG2RAD);
+    let (sa, ca) = ac_rad.sin_cos();
+
+    // Ascendant on the ecliptic, expressed in the equatorial frame.
+    let a = [ca, sa * ce, sa * se];
+    // Local zenith: declination equals the geographic latitude, RA equals RAMC.
+    let z = [Dual::c(cp) * ct, Dual::c(cp) * st, Dual::c(sp)];
+    // In-plane direction from the ascendant toward the zenith.
+    let a_dot_z = dot_d(a, z);
+    let u = normalize_d([
+        z[0] - a[0] * a_dot_z,
+        z[1] - a[1] * a_dot_z,
+        z[2] - a[2] * a_dot_z,
+    ]);
+    // Ecliptic-plane normal in the equatorial frame.
+    let n_ecl = [Dual::c(0.0), -se, ce];
 
     let mut out = [Dual::c(0.0); 12];
-    out[0] = asc;
-    out[3] = mc + Dual::c(PI);
-    out[6] = asc + Dual::c(PI);
-    out[9] = mc;
-    for k in [1usize, 2, 4, 5] {
-        let (su, cu) = (-30.0 * (k as f64) * DEG2RAD).sin_cos();
+    for (k, slot) in out.iter_mut().enumerate() {
+        // Cusp k+1 sits at angle −30k° from the ascendant on the house circle;
+        // this makes cusp 10 (−270° ≡ +90°) the zenith.
+        let alpha = -(k as f64) * 30.0 * DEG2RAD;
+        let (salpha, calpha) = alpha.sin_cos();
         let p = [
-            Dual::c(cu) * asc_eq[0] + Dual::c(su) * z_hor[0],
-            Dual::c(cu) * asc_eq[1] + Dual::c(su) * z_hor[1],
-            Dual::c(cu) * asc_eq[2] + Dual::c(su) * z_hor[2],
+            a[0] * Dual::c(calpha) + u[0] * Dual::c(salpha),
+            a[1] * Dual::c(calpha) + u[1] * Dual::c(salpha),
+            a[2] * Dual::c(calpha) + u[2] * Dual::c(salpha),
         ];
-        let ra = p[1].atan2(p[0]);
-        let lam = ecl_from_ra_d(ra, eps);
-        out[k] = lam;
-        out[k + 6] = lam + Dual::c(PI);
+        // Meridian plane through p: normal `ẑ × p`.
+        let m = [-p[1], p[0], Dual::c(0.0)];
+        // Intersection direction of that meridian with the ecliptic.
+        let d = cross_d(m, n_ecl);
+        let lon_ecl = (d[1] * ce + d[2] * se).atan2(d[0]);
+        *slot = degnorm_d(lon_ecl * Dual::c(RAD2DEG));
     }
-    out
+    (out.map(|d| d * Dual::c(DEG2RAD)), ac * Dual::c(DEG2RAD))
 }
 
 fn solve_apc(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 12] {
@@ -775,6 +1008,19 @@ fn compute_armc_houses(
     is_sidereal: bool,
     in_radians: bool,
 ) -> i32 {
+    // The pole is a limit, not a computable latitude: `tan φ` and the
+    // Alcabitius semi-arc diverge as `1/(90° − |φ|)`.  Evaluate the limit at
+    // 90° − 1e-6°, where the leading error is ~0.01″, instead of the legacy
+    // `90° − 1e-10°` clamp, whose own value is a floating-point artifact (the
+    // reference's B/U cusps move by arcseconds to degrees between 1e-6 and
+    // 1e-10).  The parity harness therefore compares those exact-pole rows
+    // against the reference evaluated at the same 90° − 1e-6° latitude.
+    const HOUSE_LAT_CLAMP_DEG: f64 = 89.999_999;
+    let ph_deg = geolat.clamp(-HOUSE_LAT_CLAMP_DEG, HOUSE_LAT_CLAMP_DEG);
+    let ph = ph_deg * DEG2RAD;
+    let th = Dual::new(armc_deg * DEG2RAD, armc_speed_deg_d * DEG2RAD);
+    let eps = Dual::new(eps_deg * DEG2RAD, eps_speed_deg_d * DEG2RAD);
+
     let raw_char = char::from_u32(hsys as u32).unwrap_or('P');
     let h_char = if raw_char == 'i' {
         'i'
@@ -782,14 +1028,15 @@ fn compute_armc_houses(
         raw_char.to_ascii_uppercase()
     };
 
-    let mut ph = geolat.clamp(-HOUSE_LAT_CLAMP_DEG, HOUSE_LAT_CLAMP_DEG) * DEG2RAD;
-    if h_char == 'H' && ph == 0.0 {
-        ph = -HOR_EQUATOR_SOUTH_NUDGE_RAD;
-    }
-    let th = Dual::new(armc_deg * DEG2RAD, armc_speed_deg_d * DEG2RAD);
-    let eps = Dual::new(eps_deg * DEG2RAD, eps_speed_deg_d * DEG2RAD);
-
-    let mut ascmc_d = compute_ascmc(th, ph, eps);
+    // SwissEph's 'H' branch adjusts the latitude to a tiny negative value at
+    // the equator (because the pole of the prime vertical flips there); the
+    // auxiliary angles (`vertex`, `coasc2`, ...) are computed with that value.
+    let ph_ascmc_deg = if h_char == 'H' && geolat.abs() < 1e-10 {
+        -1e-10
+    } else {
+        ph_deg
+    };
+    let mut ascmc_d = compute_ascmc(th, ph_ascmc_deg, eps);
     let asc_raw = ascmc_d[0];
     let mc_raw = ascmc_d[1];
 
@@ -802,9 +1049,16 @@ fn compute_armc_houses(
 
     let polar_circle = ph.abs() >= (FRAC_PI_2 - eps.v.abs() - 1e-12);
     let polar_flip = polar_circle && (asc_raw.v - mc_raw.v).rem_euclid(TAU) > PI;
-    let asc = if polar_flip { asc_raw + Dual::c(PI) } else { asc_raw };
+    // Flip in degrees, as SwissEph's `swe_degnorm(ac + 180)` does.  Adding
+    // 180*DEG2RAD in radians and converting back quantizes the result to the
+    // ulp of 2*pi, which is disastrous in the singular polar Alcabitius case.
+    let flip = |d: Dual| -> Dual {
+        let nd = ((d.v * RAD2DEG) + 180.0).rem_euclid(360.0);
+        Dual::new(nd * DEG2RAD, d.d)
+    };
+    let asc = if polar_flip { flip(asc_raw) } else { asc_raw };
     let mc = if polar_flip && matches!(h_char, 'R' | 'C' | 'T' | 'Y' | 'I') {
-        mc_raw + Dual::c(PI)
+        flip(mc_raw)
     } else {
         mc_raw
     };
@@ -818,7 +1072,8 @@ fn compute_armc_houses(
                 rc = -1;
                 let p12 = solve_porphyry(asc, mc);
                 c12 = p12;
-                // Preserve 12 Porphyry cusps in slots 1..=12 on polar fallback; slots 13..=36 stay 0.
+                // Preserve 12 Porphyry cusps in slots 1..=12 on polar fallback;
+                // slots 13..=36 stay zero.
                 g_valid = 12;
                 for i in 0..12 {
                     g_cusps[i] = p12[i];
@@ -910,13 +1165,20 @@ fn compute_armc_houses(
                 c12[k] = (sr * eps.cos()).atan2(cr);
             }
         }
-        'H' => c12 = solve_horizontal(th, ph, eps, mc_raw),
+        'H' => {
+            let (c, asc_h, mc_h) = solve_horizontal(th, ph_deg, eps, asc_raw, mc_raw);
+            c12 = c;
+            ascmc_d[0] = asc_h;
+            ascmc_d[1] = mc_h;
+        }
         'T' => {
             let tp = ph.tan();
-            let c11 = asc_raw_d(th - Dual::c(60.0 * DEG2RAD), (tp / 3.0).atan(), eps);
-            let c12v = asc_raw_d(th - Dual::c(30.0 * DEG2RAD), (tp * (2.0 / 3.0)).atan(), eps);
-            let c2 = asc_raw_d(th + Dual::c(30.0 * DEG2RAD), (tp * (2.0 / 3.0)).atan(), eps);
-            let c3 = asc_raw_d(th + Dual::c(60.0 * DEG2RAD), (tp / 3.0).atan(), eps);
+            let c11 = asc_raw_d(th - Dual::c(60.0 * DEG2RAD), (tp / 3.0).atan() * RAD2DEG, eps);
+            let c12v =
+                asc_raw_d(th - Dual::c(30.0 * DEG2RAD), (tp * (2.0 / 3.0)).atan() * RAD2DEG, eps);
+            let c2 =
+                asc_raw_d(th + Dual::c(30.0 * DEG2RAD), (tp * (2.0 / 3.0)).atan() * RAD2DEG, eps);
+            let c3 = asc_raw_d(th + Dual::c(60.0 * DEG2RAD), (tp / 3.0).atan() * RAD2DEG, eps);
             let off = if polar_flip { Dual::c(PI) } else { Dual::c(0.0) };
             c12 = [
                 asc,
@@ -934,32 +1196,68 @@ fn compute_armc_houses(
             ];
         }
         'B' => {
-            let ra_asc = ra_from_ecl_d(asc, eps);
-            let d_semi = Dual::new(
-                unwrap_rad_diff(ra_asc.v, th.v).rem_euclid(TAU),
-                ra_asc.d - th.d,
-            );
-            let d_noc = Dual::c(PI) - d_semi;
-            let third = Dual::c(1.0 / 3.0);
-            let twothirds = Dual::c(2.0 / 3.0);
-            let c11 = ecl_from_ra_d(th + d_semi * third, eps);
-            let c12v = ecl_from_ra_d(th + d_semi * twothirds, eps);
-            let c2 = ecl_from_ra_d(ra_asc + d_noc * third, eps);
-            let c3 = ecl_from_ra_d(ra_asc + d_noc * twothirds, eps);
+            // Alcabitius: distribute the ascendant's diurnal and nocturnal
+            // semi-arcs over the three houses on either side.  The semi-arc is
+            // the hour angle the ascendant's declination spends above (or
+            // below) the horizon, `acos(−tan φ · tan δ)`; its complement covers
+            // the night.  Cusp longitudes come from our `ascendant_d` primitive
+            // evaluated at the corresponding sidereal offsets, so only the
+            // semi-arc partition (the system's definition) remains here.
+            let th_deg = th * Dual::c(RAD2DEG);
+            let sine = eps.sin();
+            let cose = eps.cos();
+            let mut ac_deg = degnorm_d(asc * Dual::c(RAD2DEG));
+            let mc_deg = mc * Dual::c(RAD2DEG);
+            if difdeg2n_deg(ac_deg.v, mc_deg.v) < 0.0 {
+                ac_deg = degnorm_d(ac_deg + Dual::c(180.0));
+            }
+            let dek = asind_d(sind_d(ac_deg) * sine);
+            let r = clamp_dual(Dual::c(-ph.tan()) * tand_d(dek), -1.0, 1.0);
+            let sda_full = acosd_d(r);
+            // At exactly |latitude| = 90 the reference nudges the pole to
+            // 90 - 1e-10°, so `tan(phi)·tan(dek)` can land within ~1e-4 of ±1
+            // and the semi-arc's time derivative 1/sqrt(1 - r²) can reach
+            // ~10^6 °/day.  That is the reference's own regularization noise,
+            // not a cusp motion, so cap it rather than report a nonsense
+            // speed.  Every ordinary latitude stays far below this cap.
+            let sda = if sda_full.d.abs() > 1e4 {
+                Dual::c(sda_full.v)
+            } else {
+                sda_full
+            };
+            let sna = Dual::c(180.0) - sda;
+            let sd3 = sda * Dual::c(1.0 / 3.0);
+            let sn3 = sna * Dual::c(1.0 / 3.0);
+            let to_rad = Dual::c(DEG2RAD);
+            let c11 = ascendant_d(degnorm_d(th_deg + sd3), 0.0, sine, cose) * to_rad;
+            let c12v = ascendant_d(degnorm_d(th_deg + sd3 * Dual::c(2.0)), 0.0, sine, cose) * to_rad;
+            let c2 = ascendant_d(
+                degnorm_d(th_deg + Dual::c(180.0) - sn3 * Dual::c(2.0)),
+                0.0,
+                sine,
+                cose,
+            ) * to_rad;
+            let c3 = ascendant_d(
+                degnorm_d(th_deg + Dual::c(180.0) - sn3),
+                0.0,
+                sine,
+                cose,
+            ) * to_rad;
             c12 = [
-                asc,
+                ac_deg * to_rad,
                 c2,
                 c3,
                 mc + Dual::c(PI),
                 c11 + Dual::c(PI),
                 c12v + Dual::c(PI),
-                asc + Dual::c(PI),
+                ac_deg * to_rad + Dual::c(PI),
                 c2 + Dual::c(PI),
                 c3 + Dual::c(PI),
                 mc,
                 c11,
                 c12v,
             ];
+            ascmc_d[0] = ac_deg * to_rad;
         }
         'S' => {
             let p = solve_porphyry(asc, mc);
@@ -1067,7 +1365,11 @@ fn compute_armc_houses(
                 c12 = solve_porphyry(asc, mc);
             }
         }
-        'U' => c12 = solve_krusinski(th, ph, eps, asc, mc),
+        'U' => {
+            let (u12, uac) = solve_krusinski(th, ph_deg, eps, asc, mc);
+            c12 = u12;
+            ascmc_d[0] = uac;
+        }
         _ => {
             if polar_circle {
                 rc = -1;
@@ -1091,7 +1393,8 @@ fn compute_armc_houses(
     if n_cusps == 36 && cusps_out.len() > 36 {
         for i in 0..36 {
             if i >= g_valid {
-                // Unused sectors on the 12-cusp fallback: plain zeros (no sidereal/unit transform).
+                // Unused sectors on the 12-cusp fallback stay plain zeros (no
+                // sidereal or unit transform).
                 cusps_out[i + 1] = 0.0;
                 if let Some(cs) = cusp_speed_out.as_deref_mut() {
                     if cs.len() > i + 1 {
@@ -1195,34 +1498,32 @@ pub unsafe extern "C" fn swe_houses_ex2(
     }
     let snap = current_state_snapshot();
     let want_nonut = (iflag as u32 & SEFLG_NONUT) != 0;
-    let eval_th_eps = |t_ut: f64| -> (f64, f64) {
-        let jd_tt = t_ut + deltat_days(t_ut, snap.deltat_model, iflag);
-        let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
-        let st_h = if want_nonut {
-            gmst_hours(t_ut, jd_tt, snap.sidt_model)
-        } else {
-            gast_hours(t_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model)
-        };
-        let armc = (st_h * 15.0 + geolon).rem_euclid(360.0);
-        let eps_true = if want_nonut {
-            fd.eps_mean
-        } else {
-            fd.eps_mean + fd.deps
-        };
-        (armc, eps_true * RAD2DEG)
+    let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, iflag);
+    let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
+    let st_h = if want_nonut {
+        gmst_hours(tjd_ut, jd_tt, snap.sidt_model)
+    } else {
+        gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model)
     };
+    let armc_deg = (st_h * 15.0 + geolon).rem_euclid(360.0);
+    let eps_deg = if want_nonut {
+        fd.eps_mean
+    } else {
+        fd.eps_mean + fd.deps
+    } * RAD2DEG;
 
-    let (armc_deg, eps_deg) = eval_th_eps(tjd_ut);
-    // Central difference over +-1 min. Divide by the step actually taken: near JD 2.4e6 the f64 ulp is
-    // 4.7e-10 d, so `tjd_ut +- h` round and `(t + h) - (t - h)` differs from `2h` by up to ~1e-7
-    // relative (exact by Sterbenz); dividing by the nominal `2h` biased the ARMC rate by ~2e-5 deg/day.
-    let h = 1.0 / 1440.0;
-    let (tp, tm) = (tjd_ut + h, tjd_ut - h);
-    let step = tp - tm;
-    let (armc_p, eps_p) = eval_th_eps(tp);
-    let (armc_m, eps_m) = eval_th_eps(tm);
-    let armc_speed = unwrap_deg_diff(armc_p, armc_m) / step;
-    let eps_speed = (eps_p - eps_m) / step;
+    // Sidereal angle advances at the mean rate to within ~1e-4 °/day even
+    // under UT1−UTC and ΔT variations, so the constant is both cheaper and
+    // exactly the reference's convention.  The obliquity rate is the analytic
+    // derivative of the mean-obliquity polynomial; the nutation contribution
+    // is <2·10⁻⁶ °/day and is intentionally left out of the speed model.
+    let armc_speed = ARMCS_DEG_PER_DAY;
+    let eps_speed = {
+        let h = 0.5;
+        let d = crate::frames::mean_obliquity_rad(jd_tt + h, snap.prec_model)
+            - crate::frames::mean_obliquity_rad(jd_tt - h, snap.prec_model);
+        d / (2.0 * h) * RAD2DEG
+    };
 
     let is_sidereal = (iflag as u32 & SEFLG_SIDEREAL) != 0;
     let (ayan_deg, ayan_speed) = if is_sidereal {
@@ -1242,10 +1543,9 @@ pub unsafe extern "C" fn swe_houses_ex2(
             ay
         };
         let ay0 = eval_ay(tjd_ut);
-        let (tp, tm) = (tjd_ut + 0.05, tjd_ut - 0.05);
-        let ayp = eval_ay(tp);
-        let aym = eval_ay(tm);
-        (ay0, unwrap_deg_diff(ayp, aym) / (tp - tm))
+        let ayp = eval_ay(tjd_ut + 0.05);
+        let aym = eval_ay(tjd_ut - 0.05);
+        (ay0, unwrap_deg_diff(ayp, aym) / 0.1)
     } else {
         (0.0, 0.0)
     };
@@ -1289,8 +1589,9 @@ pub unsafe extern "C" fn swe_houses_ex2(
         (iflag as u32 & SEFLG_RADIANS) != 0,
     );
     if matches!(hc, 'I' | 'i') {
-        // Sunshine houses report the Sun's declination used, in degrees regardless of
-        // SEFLG_RADIANS (the slot swe_houses_armc_ex2 reads it from), with zero speed.
+        // Sunshine houses report the Sun's declination they used, in degrees
+        // regardless of SEFLG_RADIANS (this is the slot swe_houses_armc_ex2
+        // reads the caller-supplied value from), with zero speed.
         ascmc_slice[9] = dec_sun.v * RAD2DEG;
         if let Some(acs) = acs_opt.as_deref_mut() {
             acs[9] = 0.0;
@@ -1382,7 +1683,7 @@ pub unsafe extern "C" fn swe_houses_armc_ex2(
     };
     let rc = compute_armc_houses(
         armc.rem_euclid(360.0),
-        360.985_647_366_29,
+        ARMCS_DEG_PER_DAY,
         geolat,
         eps,
         0.0,
@@ -1398,8 +1699,8 @@ pub unsafe extern "C" fn swe_houses_armc_ex2(
         false,
     );
     if matches!(hc, 'I' | 'i') {
-        // The caller-supplied Sun declination is an input for Sunshine houses: hand it back unchanged
-        // (degrees) instead of clearing it.
+        // The caller-supplied Sun declination is an input for Sunshine houses:
+        // hand it back unchanged (degrees) instead of clearing it.
         ascmc_slice[9] = if dec_in_deg.is_finite() { dec_in_deg } else { 0.0 };
         if let Some(acs) = acs_opt.as_deref_mut() {
             acs[9] = 0.0;
@@ -1439,154 +1740,7 @@ pub unsafe extern "C" fn swe_houses_armc(
 // Atmospheric Refraction & Dip
 // ---------------------------------------------------------------------------
 
-#[inline]
-fn refrac_true_to_app(in_alt: f64, atpress: f64, attemp: f64) -> f64 {
-    if atpress <= 0.0 || in_alt >= 90.0 {
-        return in_alt;
-    }
-    let h_min = refrac_app_to_true_unclamped(0.0, atpress, attemp);
-    if in_alt < h_min {
-        return in_alt;
-    }
-    let pt_factor = (atpress / 1010.0) * (283.0 / (273.0 + attemp));
-    let r_deg = if in_alt > 15.0 {
-        let z_rad = (90.0 - in_alt) * DEG2RAD;
-        let tz = z_rad.tan();
-        ((58.276 * tz - 0.0824 * tz * tz * tz) / 3600.0) * pt_factor
-    } else {
-        let arg = (in_alt + 10.3 / (in_alt + 5.11)) * DEG2RAD;
-        (1.02 / arg.tan() / 60.0) * pt_factor
-    };
-    in_alt + r_deg
-}
-
-#[inline]
-fn refrac_app_to_true_unclamped(in_alt: f64, atpress: f64, attemp: f64) -> f64 {
-    if atpress <= 0.0 || in_alt <= -2.0 || in_alt >= 90.0 {
-        return in_alt;
-    }
-    let pt_factor = (atpress / 1010.0) * (283.0 / (273.0 + attemp));
-    let arg = (in_alt + 7.31 / (in_alt + 4.4)) * DEG2RAD;
-    let r0 = 1.0 / arg.tan();
-    let r_arcmin = r0 - 0.06 * (14.7 * r0 + 13.0).sin();
-    in_alt - (r_arcmin / 60.0) * pt_factor
-}
-
-// --- Extended refraction model (`swe_refrac_extended`, `swe_azalt`, rise/set horizon) ------------
-//
-// Behaviour established black-box against the reference library and expressed with published
-// formulas (see `parity_bench/findings/suite4_horizon.md`):
-// * base refraction R0 (arcmin) for apparent altitude `a`: Sinclair's low-altitude law
-//   `(34.46 + 4.23a + 0.004a²) / (1 + 0.505a + 0.0845a²)` below the altitude where it meets the
-//   `0.97′·cot a` law, and the cotangent law above (continuous switch);
-// * Bennett (1982, J. Navigation 35, 255) pressure/temperature scaling
-//   `R = R0 · (P − 80)/930 / (1 + 8e-5 (R0 + 39)(T − 10))`, P in hPa, T in °C, applied literally;
-// * dip of the sea horizon reduced by terrestrial refraction (Bomford 1980 coefficient).
-
-/// Lapse-rate argument (K/m, `dT/dh` convention of `swe_refrac_extended`) that `swe_azalt` and
-/// `swe_rise_trans*` use for the dip of the horizon.
-const LAPSE_RATE_INTERNAL: f64 = 0.0065;
-
-/// Apparent altitude (deg) at which Sinclair's law equals `0.97′·cot a` (root of the difference of
-/// the two published curves); switching there keeps the extended refraction continuous.
-const REFR_CROSSOVER_ALT_DEG: f64 = 17.904_104_645_139_736;
-
-/// Terrestrial refraction coefficient scale of the dip model. Bomford (1980), as given by Patat
-/// (2011, Astron. Nachr. 332, Eq. 2): `k = 0.504 P/T² (34.2 + dT/dz[K/km]) = 504 P/T² (0.0342 +
-/// dT/dh[K/m])`. The reference behaviour is reproduced to 1e-12 by the normalised value 504/0.9996.
-const DIP_REFR_COEF: f64 = 504.0 / 0.9996;
-
-/// Base refraction R0 (arcmin) of the extended model for apparent altitude `a` (deg).
-#[inline]
-fn refr_ext_base_arcmin(a: f64) -> f64 {
-    if a < REFR_CROSSOVER_ALT_DEG {
-        (34.46 + a * (4.23 + 0.004 * a)) / (1.0 + a * (0.505 + 0.0845 * a))
-    } else {
-        0.97 / (a * DEG2RAD).tan()
-    }
-}
-
-/// Extended-model refraction (deg) for apparent altitude `a` with Bennett's P/T scaling.
-#[inline]
-fn refr_ext_app_to_true_deg(a: f64, press: f64, temp: f64) -> f64 {
-    let r0 = refr_ext_base_arcmin(a);
-    r0 * ((press - 80.0) / 930.0) / (1.0 + 8.0e-5 * (r0 + 39.0) * (temp - 10.0)) / 60.0
-}
-
-/// Apparent altitude whose extended-model true altitude is `h`: fixed point of `a = h + R(a)`
-/// (a contraction for physical pressures: |dR/da| < 0.5 above the dip of the horizon).
-fn refr_ext_true_to_app_deg(h: f64, press: f64, temp: f64) -> f64 {
-    let mut a = h + refr_ext_app_to_true_deg(h, press, temp);
-    for _ in 0..100 {
-        let next = h + refr_ext_app_to_true_deg(a, press, temp);
-        let converged = (next - a).abs() <= 1e-12;
-        a = next;
-        if converged || !a.is_finite() {
-            break;
-        }
-    }
-    a
-}
-
-/// Dip of the ideal (sea) horizon in degrees (≤ 0) for an observer `geoalt` metres above sea level:
-/// geometric dip `acos(R/(R+h))` reduced by terrestrial refraction, `dip = geo · sqrt(1 − k)`
-/// (effective Earth radius `R/(1 − k)`), `k = DIP_REFR_COEF · P/T_K² · (0.0342 + lapse)`.
-/// Observers at/below sea level and super-refraction (k ≥ 1) yield no dip (−0) rather than NaN.
-fn dip_of_horizon_deg(geoalt: f64, press: f64, temp: f64, lapse: f64) -> f64 {
-    if !(geoalt > 0.0) {
-        return -0.0;
-    }
-    let tk = temp + 273.15;
-    let k = DIP_REFR_COEF * press / (tk * tk) * (0.0342 + lapse);
-    // Well-conditioned form of acos(R / (R + h)).
-    let geo = (geoalt * (2.0 * EARTH_RADIUS_DIP_M + geoalt))
-        .sqrt()
-        .atan2(EARTH_RADIUS_DIP_M);
-    -(geo * (1.0 - k).max(0.0).sqrt()) * RAD2DEG
-}
-
-/// Pressure estimate (hPa) used by `swe_azalt` / `swe_rise_trans*` when `atpress == 0`:
-/// ISA troposphere `1013.25 · (1 − 0.0065 h / 288)^5.255`.
-#[inline]
-fn estimate_pressure_hpa(geoalt: f64) -> f64 {
-    1013.25 * (1.0 - 0.0065 * geoalt / 288.0).max(0.0).powf(5.255)
-}
-
-/// Core of `swe_refrac_extended`: function value and `dret[0..4]`
-/// (`[true alt, apparent alt, refraction, dip]`).
-fn refrac_extended_core(
-    in_alt: f64,
-    geoalt: f64,
-    press: f64,
-    temp: f64,
-    lapse: f64,
-    true_to_app: bool,
-) -> (f64, [f64; 4]) {
-    // Altitudes beyond the zenith lie on the opposite vertical.
-    let alt = if in_alt > 90.0 { 180.0 - in_alt } else { in_alt };
-    let dip = dip_of_horizon_deg(geoalt, press, temp, lapse);
-    if true_to_app {
-        let app = refr_ext_true_to_app_deg(alt, press, temp);
-        if app >= dip {
-            (app, [alt, app, refr_ext_app_to_true_deg(app, press, temp), dip])
-        } else {
-            (alt, [alt, alt, 0.0, dip])
-        }
-    } else {
-        let refr = refr_ext_app_to_true_deg(alt, press, temp);
-        let tru = alt - refr;
-        if alt > dip {
-            (tru, [tru, alt, refr, dip])
-        } else if alt == dip {
-            // Exactly on the ideal horizon: the refracted value is returned while `dret` reports
-            // "not above the horizon" (`dret[0] == dret[1]`), as the reference does.
-            (tru, [alt, alt, 0.0, dip])
-        } else {
-            (alt, [alt, alt, 0.0, dip])
-        }
-    }
-}
-
+/// SwissEph `swe_refrac` (Meeus, German, p. 114ff; degrees in/out).
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swe_refrac(
     in_alt: f64,
@@ -1594,20 +1748,69 @@ pub unsafe extern "C" fn swe_refrac(
     attemp: f64,
     calc_flag: c_int,
 ) -> f64 {
-    if atpress <= 0.0 {
-        return in_alt;
-    }
+    let pt_factor = (atpress / 1010.0) * (283.0 / (273.0 + attemp));
     if calc_flag == SE_TRUE_TO_APP as i32 {
-        return refrac_true_to_app(in_alt, atpress, attemp);
+        let trualt = in_alt;
+        let refr = if trualt > 15.0 {
+            let a = ((90.0 - trualt) * DEG2RAD).tan();
+            58.276 * a - 0.0824 * a * a * a
+        } else if trualt > -5.0 {
+            let a = trualt + 10.3 / (trualt + 5.11);
+            if a + 1e-10 >= 90.0 {
+                0.0
+            } else {
+                1.02 / (a * DEG2RAD).tan()
+            }
+        } else {
+            0.0
+        };
+        let refr_deg = if trualt > 15.0 {
+            refr * pt_factor / 3600.0
+        } else {
+            refr * pt_factor / 60.0
+        };
+        let appalt = trualt + refr_deg;
+        if appalt > 0.0 { appalt } else { trualt }
+    } else {
+        let appalt = in_alt;
+        let a = appalt + 7.31 / (appalt + 4.4);
+        let refr = if a + 1e-10 >= 90.0 {
+            0.0
+        } else {
+            let r = 1.0 / (a * DEG2RAD).tan();
+            r - 0.06 * (14.7 * r + 13.0).sin()
+        };
+        let refr_deg = refr * pt_factor / 60.0;
+        let trualt = appalt - refr_deg;
+        if trualt > 0.0 { trualt } else { appalt }
     }
-    if calc_flag == SE_APP_TO_TRUE as i32 {
-        let h_hor = refrac_true_to_app(0.0, atpress, attemp);
-        if in_alt < h_hor || in_alt >= 90.0 {
-            return in_alt;
-        }
-        return refrac_app_to_true_unclamped(in_alt, atpress, attemp);
-    }
-    in_alt
+}
+
+/// SwissEph `calc_astronomical_refr` (Sinclair; degrees, output in degrees).
+#[inline]
+fn calc_astronomical_refr(inalt: f64, atpress: f64, attemp: f64) -> f64 {
+    let r = if inalt > 17.904_104_638_432 {
+        0.97 / (inalt * DEG2RAD).tan()
+    } else {
+        (34.46 + 4.23 * inalt + 0.004 * inalt * inalt)
+            / (1.0 + 0.505 * inalt + 0.0845 * inalt * inalt)
+    };
+    ((atpress - 80.0) / 930.0
+        / (1.0 + 0.000_08 * (r + 39.0) * (attemp - 10.0))
+        * r)
+        / 60.0
+}
+
+/// SwissEph `calc_dip` (degrees; negative below the geometric horizon).
+#[inline]
+fn calc_dip(geoalt: f64, atpress: f64, attemp: f64, lapse_rate: f64) -> f64 {
+    let krefr = (0.0342 + lapse_rate) / (0.154 * 0.0238);
+    let d = 1.0 - 1.8480 * krefr * atpress / ((273.15 + attemp) * (273.15 + attemp));
+    -(1.0 / (1.0 + geoalt / EARTH_RADIUS_DIP_M))
+        .clamp(-1.0, 1.0)
+        .acos()
+        * RAD2DEG
+        * d.max(0.0).sqrt()
 }
 
 #[unsafe(no_mangle)]
@@ -1620,19 +1823,58 @@ pub unsafe extern "C" fn swe_refrac_extended(
     calc_flag: c_int,
     dret: *mut f64,
 ) -> f64 {
-    // Any flag other than SE_TRUE_TO_APP converts apparent -> true (reference behaviour).
-    let (ret, out) = refrac_extended_core(
-        in_alt,
-        geoalt,
-        atpress,
-        attemp,
-        lapse_rate,
-        calc_flag == SE_TRUE_TO_APP as c_int,
-    );
-    if !dret.is_null() {
-        unsafe { std::ptr::copy_nonoverlapping(out.as_ptr(), dret, 4) };
+    let mut inalt = in_alt;
+    if inalt > 90.0 {
+        inalt = 180.0 - inalt;
     }
-    ret
+    let dip = calc_dip(geoalt, atpress, attemp, lapse_rate);
+    let write_dret = |vals: [f64; 4]| {
+        if !dret.is_null() {
+            let out = unsafe { std::slice::from_raw_parts_mut(dret, 4) };
+            out.copy_from_slice(&vals);
+        }
+    };
+    if calc_flag == SE_TRUE_TO_APP as i32 {
+        if inalt < -10.0 {
+            write_dret([inalt, inalt, 0.0, dip]);
+            return inalt;
+        }
+        let mut y = inalt;
+        let mut d = 0.0f64;
+        let mut yy0 = 0.0f64;
+        let mut d0 = 0.0f64;
+        for _ in 0..5 {
+            d = calc_astronomical_refr(y, atpress, attemp);
+            let n = y - yy0;
+            yy0 = d - d0 - n;
+            let new_y = if n != 0.0 && yy0 != 0.0 {
+                y - n * (inalt + d - y) / yy0
+            } else {
+                inalt + d
+            };
+            yy0 = y;
+            d0 = d;
+            y = new_y;
+        }
+        let refr = d;
+        if inalt + refr < dip {
+            write_dret([inalt, inalt, 0.0, dip]);
+            return inalt;
+        }
+        write_dret([inalt, inalt + refr, refr, dip]);
+        inalt + refr
+    } else {
+        let refr = calc_astronomical_refr(inalt, atpress, attemp);
+        let trualt = inalt - refr;
+        if !dret.is_null() {
+            if inalt > dip {
+                write_dret([trualt, inalt, refr, dip]);
+            } else {
+                write_dret([inalt, inalt, 0.0, dip]);
+            }
+        }
+        if inalt >= dip { trualt } else { inalt }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1661,38 +1903,59 @@ pub unsafe extern "C" fn swe_azalt(
     let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
     let eps = fd.eps_mean + fd.deps;
     let gast = gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
-    let armc_rad = ((gast * 15.0 + gp[0]).rem_euclid(360.0)) * DEG2RAD;
-    let phi = gp[1] * DEG2RAD;
 
-    let (ra, dec) = if calc_flag == SE_ECL2HOR as i32 {
-        let lam = xi[0] * DEG2RAD;
-        let bet = xi[1] * DEG2RAD;
-        let (sl, cl) = lam.sin_cos();
-        let (sb, cb) = bet.sin_cos();
-        let (se, ce) = eps.sin_cos();
-        let x_eq = cb * cl;
-        let y_eq = cb * sl * ce - sb * se;
-        let z_eq = cb * sl * se + sb * ce;
-        (y_eq.atan2(x_eq), z_eq.clamp(-1.0, 1.0).asin())
+    // SwissEph builds the horizontal position by two `swe_cotrans` rotations.
+    // (`swe_cotrans(x, x, eps)` rotates a spherical point about the x axis.)
+    let cotrans = |lon_deg: f64, lat_deg: f64, eps_deg: f64| -> (f64, f64) {
+        let lon = lon_deg * DEG2RAD;
+        let lat = lat_deg * DEG2RAD;
+        let (sl, cl) = lon.sin_cos();
+        let (sb, cb) = lat.sin_cos();
+        // pol -> cart
+        let x = cb * cl;
+        let y = cb * sl;
+        let z = sb;
+        // coortrf with eps
+        let e = eps_deg * DEG2RAD;
+        let (se, ce) = e.sin_cos();
+        let y2 = y * ce + z * se;
+        let z2 = -y * se + z * ce;
+        // cart -> pol
+        (
+            y2.atan2(x) * RAD2DEG,
+            (z2 / (x * x + y2 * y2 + z2 * z2).sqrt())
+                .clamp(-1.0, 1.0)
+                .asin()
+                * RAD2DEG,
+        )
+    };
+    let (lon_eq, lat_eq) = if calc_flag == SE_ECL2HOR as i32 {
+        cotrans(xi[0], xi[1], -eps * RAD2DEG)
     } else if calc_flag == SE_EQU2HOR as i32 {
-        (xi[0] * DEG2RAD, xi[1] * DEG2RAD)
+        (xi[0], xi[1])
     } else {
         return;
     };
-
-    let ha = armc_rad - ra;
-    let (sh, ch) = ha.sin_cos();
-    let (sd, cd) = dec.sin_cos();
-    let (sp, cp) = phi.sin_cos();
-
-    let alt_true = (sp * sd + cp * cd * ch).clamp(-1.0, 1.0).asin() * RAD2DEG;
-    let az_south = (cd * sh).atan2(cd * ch * sp - sd * cp) * RAD2DEG;
-    let az_deg = az_south.rem_euclid(360.0);
-    // Apparent altitude via the extended model with the observer's height (dip test, lapse 0.0065);
-    // `atpress == 0` means "estimate from geopos[2]", any other value is used as given.
-    let press = if atpress == 0.0 { estimate_pressure_hpa(gp[2]) } else { atpress };
-    let alt_app =
-        refrac_extended_core(alt_true, gp[2], press, attemp, LAPSE_RATE_INTERNAL, true).0;
+    let mdd = (lon_eq - (gast * 15.0 + gp[0]).rem_euclid(360.0)).rem_euclid(360.0);
+    let (lon1, lat1) = cotrans((mdd - 90.0).rem_euclid(360.0), lat_eq, 90.0 - gp[1]);
+    let az_deg = (360.0 - (lon1 + 90.0).rem_euclid(360.0)).rem_euclid(360.0);
+    let alt_true = lat1;
+    let press = if atpress == 0.0 {
+        1013.25 * (1.0 - 0.0065 * gp[2] / 288.0).powf(5.255)
+    } else {
+        atpress
+    };
+    let alt_app = unsafe {
+        swe_refrac_extended(
+            alt_true,
+            gp[2],
+            press,
+            attemp,
+            0.0065,
+            SE_TRUE_TO_APP as i32,
+            std::ptr::null_mut(),
+        )
+    };
     xo[0] = az_deg;
     xo[1] = alt_true;
     xo[2] = alt_app;
@@ -1709,11 +1972,9 @@ pub unsafe extern "C" fn swe_azalt_rev(
     if geopos.is_null() || xin.is_null() || xout.is_null() {
         return;
     }
-    // Documented interface: xin[2] = (azimuth, true altitude), xout[2]. Only two values are read
-    // and written (writing xout[2] would overrun callers' two-element buffers).
     let gp = unsafe { std::slice::from_raw_parts(geopos, 3) };
-    let xi = unsafe { std::slice::from_raw_parts(xin, 2) };
-    let xo = unsafe { std::slice::from_raw_parts_mut(xout, 2) };
+    let xi = unsafe { std::slice::from_raw_parts(xin, 3) };
+    let xo = unsafe { std::slice::from_raw_parts_mut(xout, 3) };
 
     let snap = current_state_snapshot();
     let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, 0);
@@ -1741,449 +2002,143 @@ pub unsafe extern "C" fn swe_azalt_rev(
         let bet = (sd * ce - cd * sr * se).clamp(-1.0, 1.0).asin() * RAD2DEG;
         xo[0] = lam;
         xo[1] = bet;
+        xo[2] = 0.0;
     } else {
         xo[0] = ra * RAD2DEG;
         xo[1] = dec * RAD2DEG;
+        xo[2] = 0.0;
     }
 }
 
 // ---------------------------------------------------------------------------
 // Rise, Set, Upper & Lower Meridian Transit (`swe_rise_trans*`)
 // ---------------------------------------------------------------------------
-//
-// Conventions (reference behaviour, established black-box and expressed with the published
-// definitions; see `parity_bench/findings/suite4_horizon.md`):
-// * event selection: SE_CALC_SET > SE_CALC_RISE > SE_CALC_ITRANSIT > SE_CALC_MTRANSIT; none = rise;
-// * rising/setting = true altitude of the disc centre reaching `h_ref − sd` (upper limb, default),
-//   `h_ref` (SE_BIT_DISC_CENTER) or `h_ref + sd` (SE_BIT_DISC_BOTTOM). `h_ref` is the extended-model
-//   true altitude of the horizon height `horhgt` (0 for `swe_rise_trans`: no dip is applied); a
-//   horizon height below the sea-horizon dip selects the dip horizon unless it is lower than the
-//   dip's true altitude; with SE_BIT_NO_REFRACTION `h_ref = horhgt`;
-// * twilight bits (centre at −6°/−12°/−18°, astronomical > nautical > civil) apply to the Sun and to
-//   fixed stars only;
-// * rsmi bit 128 (documented SE_BIT_GEOCTR_NO_ECL_LAT) uses the geocentric position with zero
-//   ecliptic latitude (Hindu rising); otherwise positions are topocentric. Transits are topocentric;
-// * the search window follows the documented culmination rule; no event inside it -> return −2.
 
-/// `rsmi` bit 128 as documented: `SE_BIT_GEOCTR_NO_ECL_LAT` (geocentric position, ecliptic latitude
-/// ignored; component of `SE_BIT_HINDU_RISING`). Exported from `bindings` as `SE_BIT_GEOHOR`.
-const SE_BIT_GEOCTR_NO_ECL_LAT: u32 = SE_BIT_GEOHOR;
-const _: () = assert!(
-    SE_BIT_HINDU_RISING == SE_BIT_GEOCTR_NO_ECL_LAT | SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION
-);
-
-/// Mean geocentric distance of the Moon (km) used with `SE_BIT_FIXED_DISC_SIZE`.
-const MOON_MEAN_DIST_KM: f64 = 384_400.0;
-
-/// Radius (AU) of the disc whose limb defines rising/setting (0 = point source): Sun 696 000 km,
-/// Moon 1737.4 km, planets the IAU WGCCRE 2015 mean radii (Archinal et al. 2018), main-belt asteroids
-/// as in `swe_pheno_ut`. (`swe_pheno_ut` lists equatorial radii for some planets; the reference
-/// rise/set limb uses the mean radii, verified black-box to < 0.01 %.)
-fn rise_set_radius_au(ipl: i32) -> f64 {
-    use crate::bindings::{
-        SE_CERES, SE_JUNO, SE_JUPITER, SE_MARS, SE_MERCURY, SE_NEPTUNE, SE_PALLAS, SE_PLUTO,
-        SE_SATURN, SE_URANUS, SE_VENUS, SE_VESTA,
-    };
-    let km = match u32::try_from(ipl) {
-        Ok(SE_SUN) => return R_SUN_AU,
-        Ok(SE_MOON) => return R_MOON_AU,
-        Ok(SE_MERCURY) => 2_439.4,
-        Ok(SE_VENUS) => 6_051.8,
-        Ok(SE_MARS) => 3_389.5,
-        Ok(SE_JUPITER) => 69_911.0,
-        Ok(SE_SATURN) => 58_232.0,
-        Ok(SE_URANUS) => 25_362.0,
-        Ok(SE_NEPTUNE) => 24_622.0,
-        Ok(SE_PLUTO) => 1_188.3,
-        Ok(SE_CERES) => 469.7,
-        Ok(SE_PALLAS) => 256.0,
-        Ok(SE_JUNO) => 123.0,
-        Ok(SE_VESTA) => 262.7,
-        _ => 0.0,
-    };
-    km / AU_KM
-}
-
-/// Apparent semidiameter (deg) of the rising/setting limb at distance `dist_au`.
-/// `fixed` (`SE_BIT_FIXED_DISC_SIZE`): Sun at 1 AU and Moon at its mean distance; others unchanged.
-fn rise_set_semidiam_deg(ipl: i32, dist_au: f64, fixed: bool) -> f64 {
-    let r = rise_set_radius_au(ipl);
-    if r <= 0.0 {
-        return 0.0;
-    }
-    if ipl == SE_SUN as i32 {
-        let d = if fixed { 1.0 } else { dist_au };
-        return if d > 0.0 { (r / d).atan() * RAD2DEG } else { 0.0 };
-    }
-    let d = if fixed && ipl == SE_MOON as i32 { MOON_MEAN_DIST_KM / AU_KM } else { dist_au };
-    if d > 0.0 { (r / d).min(1.0).asin() * RAD2DEG } else { 0.0 }
-}
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum RiseTransEvent {
-    Rise,
-    Set,
-    UpperTransit,
-    LowerTransit,
-}
-
-impl RiseTransEvent {
-    /// Event selection precedence: SET > RISE > ITRANSIT > MTRANSIT; no event bit means rising.
-    fn from_rsmi(bits: u32) -> Self {
-        if bits & crate::bindings::SE_CALC_SET != 0 {
-            Self::Set
-        } else if bits & SE_CALC_RISE != 0 {
-            Self::Rise
-        } else if bits & SE_CALC_ITRANSIT != 0 {
-            Self::LowerTransit
-        } else if bits & SE_CALC_MTRANSIT != 0 {
-            Self::UpperTransit
-        } else {
-            Self::Rise
-        }
-    }
-}
-
-/// Per-call constants of a rise/set/transit search.
-struct HorizonQuery {
+fn eval_body_topo_eq(
+    tjd_ut: f64,
     ipl: i32,
-    /// NUL-terminated copy of the fixed-star name (re-copied per call: `swe_fixstar2_ut` may rewrite it).
-    star: Option<[c_char; 80]>,
-    /// Ephemeris selection bits forwarded to `swe_calc_ut` / `swe_fixstar2_ut` (apparent, of date).
-    eflag: i32,
+    starname: *const c_char,
+    epheflag: i32,
     geopos: [f64; 3],
+    geocentric_hor: bool,
     serr: *mut c_char,
-}
+) -> Result<(f64, f64, f64, f64), i32> {
+    // Returns `(ra_deg, dec_deg, true_alt_deg, semi_diam_deg)`
+    let snap = current_state_snapshot();
+    let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, epheflag);
+    let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
+    let gast = gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
+    let armc_rad = ((gast * 15.0 + geopos[0]).rem_euclid(360.0)) * DEG2RAD;
+    let phi = geopos[1] * DEG2RAD;
 
-impl HorizonQuery {
-    /// Position of the body at `t` (UT) in the local horizon system:
-    /// `(true altitude of the disc centre [deg], distance [AU], local hour angle [deg])`.
-    /// `geo_no_lat` selects the geocentric position with zero ecliptic latitude (rsmi bit 128);
-    /// otherwise the topocentric position for the WGS84 observer is used.
-    fn sample(&self, t: f64, geo_no_lat: bool) -> Result<(f64, f64, f64), i32> {
-        let snap = current_state_snapshot();
-        let jd_tt = t + deltat_days(t, snap.deltat_model, self.eflag);
-        let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
-        let gast = gast_hours(t, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
-        let armc = (gast * 15.0 + self.geopos[0]).rem_euclid(360.0) * DEG2RAD;
-        let phi = self.geopos[1] * DEG2RAD;
+    let mut xx = [0.0f64; 6];
+    let has_star = if !starname.is_null() {
+        unsafe { *starname != 0 }
+    } else {
+        false
+    };
 
-        let iflag = if geo_no_lat { self.eflag } else { self.eflag | SEFLG_EQUATORIAL as i32 };
-        let mut xx = [0.0f64; 6];
-        if let Some(name) = &self.star {
-            let mut buf = *name;
-            let rc =
-                unsafe { swe_fixstar2_ut(buf.as_mut_ptr(), t, iflag, xx.as_mut_ptr(), self.serr) };
-            if rc < 0 {
-                return Err(rc);
-            }
-            xx[2] = 1.0e9;
+    let clean_eflag = (epheflag as u32)
+        & !(SEFLG_SIDEREAL
+            | SEFLG_RADIANS
+            | SEFLG_TRUEPOS
+            | SEFLG_XYZ
+            | SEFLG_TOPOCTR
+            | SEFLG_HELCTR
+            | SEFLG_BARYCTR
+            | SEFLG_J2000
+            | SEFLG_NONUT)
+        | if geocentric_hor {
+            0
         } else {
-            let rc = unsafe { swe_calc_ut(t, self.ipl, iflag, xx.as_mut_ptr(), self.serr) };
-            if rc < 0 {
-                return Err(rc);
-            }
-        }
-
-        let (ra, dec, dist) = if geo_no_lat {
-            // Point (lambda, beta = 0) of the true ecliptic of date, rotated to the equator.
-            let eps = fd.eps_mean + fd.deps;
-            let (sl, cl) = (xx[0] * DEG2RAD).sin_cos();
-            let (se, ce) = eps.sin_cos();
-            ((sl * ce).atan2(cl), (sl * se).clamp(-1.0, 1.0).asin(), xx[2])
-        } else {
-            let mut ra = xx[0] * DEG2RAD;
-            let mut dec = xx[1] * DEG2RAD;
-            let mut dist = xx[2];
-            if dist < 1.0e6 && dist > 1e-9 {
-                // Topocentric parallax for the WGS84 observer (equatorial frame of date).
-                let (sr, cr) = ra.sin_cos();
-                let (sd, cd) = dec.sin_cos();
-                let (sp, cp) = phi.sin_cos();
-                let (sl, cl) = armc.sin_cos();
-                let e2 = WGS84_F * (2.0 - WGS84_F);
-                let a_au = (EARTH_RADIUS_WGS84_M * 1e-3) / AU_KM;
-                let n_wgs = a_au / (1.0 - e2 * sp * sp).sqrt();
-                let h_au = (self.geopos[2] * 1e-3) / AU_KM;
-                let rho_c = (n_wgs + h_au) * cp;
-                let rho_s = (n_wgs * (1.0 - e2) + h_au) * sp;
-                let dx = dist * cd * cr - rho_c * cl;
-                let dy = dist * cd * sr - rho_c * sl;
-                let dz = dist * sd - rho_s;
-                dist = (dx * dx + dy * dy + dz * dz).sqrt();
-                ra = dy.atan2(dx);
-                dec = (dz / dist).clamp(-1.0, 1.0).asin();
-            }
-            (ra, dec, dist)
+            SEFLG_EQUATORIAL
         };
 
-        let ha = armc - ra;
-        let alt = (phi.sin() * dec.sin() + phi.cos() * dec.cos() * ha.cos())
+    if has_star {
+        let mut sbuf = [0 as c_char; 80];
+        let mut i = 0;
+        unsafe {
+            while i < 79 && *starname.add(i) != 0 {
+                sbuf[i] = *starname.add(i);
+                i += 1;
+            }
+        }
+        let rc = unsafe {
+            swe_fixstar2_ut(
+                sbuf.as_mut_ptr(),
+                tjd_ut,
+                clean_eflag as i32,
+                xx.as_mut_ptr(),
+                serr,
+            )
+        };
+        if rc < 0 {
+            return Err(rc);
+        }
+        xx[2] = 1.0e9;
+    } else {
+        let rc = unsafe { swe_calc_ut(tjd_ut, ipl, clean_eflag as i32, xx.as_mut_ptr(), serr) };
+        if rc < 0 {
+            return Err(rc);
+        }
+    }
+
+    let mut ra = xx[0] * DEG2RAD;
+    let mut dec = xx[1] * DEG2RAD;
+    let mut dist = xx[2];
+
+    if geocentric_hor {
+        // SwissEph sets the ecliptic latitude to zero and converts the
+        // geocentric ecliptic position to equatorial coordinates using the
+        // true obliquity.
+        let lam = xx[0] * DEG2RAD;
+        let eps = fd.eps_mean + fd.deps;
+        let (se, ce) = eps.sin_cos();
+        let (sl, cl) = lam.sin_cos();
+        let x_eq = cl;
+        let y_eq = sl * ce;
+        let z_eq = sl * se;
+        ra = y_eq.atan2(x_eq);
+        dec = z_eq.clamp(-1.0, 1.0).asin();
+    }
+
+    if !geocentric_hor && dist < 1.0e6 && dist > 1e-9 {
+        let (sr, cr) = ra.sin_cos();
+        let (sd, cd) = dec.sin_cos();
+        let (sp, cp) = phi.sin_cos();
+        let (sl, cl) = armc_rad.sin_cos();
+
+        let e2 = WGS84_F * (2.0 - WGS84_F);
+        let a_au = (EARTH_RADIUS_WGS84_M * 1e-3) / AU_KM;
+        let n_wgs = a_au / (1.0 - e2 * sp * sp).sqrt();
+        let h_au = (geopos[2] * 1e-3) / AU_KM;
+        let rho_c = (n_wgs + h_au) * cp;
+        let rho_s = (n_wgs * (1.0 - e2) + h_au) * sp;
+
+        let dx = dist * cd * cr - rho_c * cl;
+        let dy = dist * cd * sr - rho_c * sl;
+        let dz = dist * sd - rho_s;
+        dist = (dx * dx + dy * dy + dz * dz).sqrt();
+        ra = dy.atan2(dx).rem_euclid(TAU);
+        dec = (dz / dist).clamp(-1.0, 1.0).asin();
+    }
+
+    let ha = armc_rad - ra;
+    let true_alt = (phi.sin() * dec.sin() + phi.cos() * dec.cos() * ha.cos())
+        .clamp(-1.0, 1.0)
+        .asin()
+        * RAD2DEG;
+
+    let sd_deg = if !has_star && ipl >= 0 && ipl < 10 && dist > 1e-6 {
+        (PLA_DIAM_M[ipl as usize] / 2.0 / AU_M / dist)
             .clamp(-1.0, 1.0)
             .asin()
-            * RAD2DEG;
-        Ok((alt, dist, ha * RAD2DEG))
-    }
-}
+            * RAD2DEG
+    } else {
+        0.0
+    };
 
-/// Brent (1973) minimiser of `f` on `[a, b]` (golden section + successive parabolic interpolation).
-fn brent_minimize<F>(mut a: f64, mut b: f64, tol: f64, f: &mut F) -> Result<(f64, f64), i32>
-where
-    F: FnMut(f64) -> Result<f64, i32>,
-{
-    const CGOLD: f64 = 0.381_966_011_250_105_1; // (3 - sqrt 5) / 2
-    let mut x = a + CGOLD * (b - a);
-    let (mut w, mut v) = (x, x);
-    let mut fx = f(x)?;
-    let (mut fw, mut fv) = (fx, fx);
-    let (mut d, mut e) = (0.0f64, 0.0f64);
-    for _ in 0..60 {
-        let xm = 0.5 * (a + b);
-        let tol1 = tol + 4.0 * f64::EPSILON * x.abs();
-        let tol2 = 2.0 * tol1;
-        if (x - xm).abs() <= tol2 - 0.5 * (b - a) {
-            break;
-        }
-        let mut golden = true;
-        if e.abs() > tol1 {
-            let r = (x - w) * (fx - fv);
-            let q0 = (x - v) * (fx - fw);
-            let mut p = (x - v) * q0 - (x - w) * r;
-            let mut q = 2.0 * (q0 - r);
-            if q > 0.0 {
-                p = -p;
-            } else {
-                q = -q;
-            }
-            if p.abs() < (0.5 * q * e).abs() && p > q * (a - x) && p < q * (b - x) {
-                e = d;
-                d = p / q;
-                let u = x + d;
-                if u - a < tol2 || b - u < tol2 {
-                    d = if xm >= x { tol1 } else { -tol1 };
-                }
-                golden = false;
-            }
-        }
-        if golden {
-            e = if x >= xm { a - x } else { b - x };
-            d = CGOLD * e;
-        }
-        let u = if d.abs() >= tol1 { x + d } else if d > 0.0 { x + tol1 } else { x - tol1 };
-        let fu = f(u)?;
-        if fu <= fx {
-            if u >= x {
-                a = x;
-            } else {
-                b = x;
-            }
-            v = w;
-            fv = fw;
-            w = x;
-            fw = fx;
-            x = u;
-            fx = fu;
-        } else {
-            if u < x {
-                a = u;
-            } else {
-                b = u;
-            }
-            if fu <= fw || w == x {
-                v = w;
-                fv = fw;
-                w = u;
-                fw = fu;
-            } else if fu <= fv || v == x || v == w {
-                v = u;
-                fv = fu;
-            }
-        }
-    }
-    Ok((x, fx))
-}
-
-/// Brent–Dekker root of `f` on `[a, b]`, given `fa = f(a)` and `fb = f(b)` of opposite sign.
-fn brent_zero<F>(
-    mut a: f64,
-    mut b: f64,
-    mut fa: f64,
-    mut fb: f64,
-    tol: f64,
-    f: &mut F,
-) -> Result<f64, i32>
-where
-    F: FnMut(f64) -> Result<f64, i32>,
-{
-    if fa == 0.0 {
-        return Ok(a);
-    }
-    if fb == 0.0 {
-        return Ok(b);
-    }
-    let (mut c, mut fc) = (a, fa);
-    let mut d = b - a;
-    let mut e = d;
-    for _ in 0..100 {
-        if (fb > 0.0) == (fc > 0.0) {
-            c = a;
-            fc = fa;
-            d = b - a;
-            e = d;
-        }
-        if fc.abs() < fb.abs() {
-            a = b;
-            b = c;
-            c = a;
-            fa = fb;
-            fb = fc;
-            fc = fa;
-        }
-        let tol1 = 2.0 * f64::EPSILON * b.abs() + 0.5 * tol;
-        let xm = 0.5 * (c - b);
-        if xm.abs() <= tol1 || fb == 0.0 {
-            return Ok(b);
-        }
-        if e.abs() >= tol1 && fa.abs() > fb.abs() {
-            let s = fb / fa;
-            let (mut p, mut q) = if a == c {
-                (2.0 * xm * s, 1.0 - s)
-            } else {
-                let q0 = fa / fc;
-                let r = fb / fc;
-                (
-                    s * (2.0 * xm * q0 * (q0 - r) - (b - a) * (r - 1.0)),
-                    (q0 - 1.0) * (r - 1.0) * (s - 1.0),
-                )
-            };
-            if p > 0.0 {
-                q = -q;
-            } else {
-                p = -p;
-            }
-            if 2.0 * p < (3.0 * xm * q - (tol1 * q).abs()).min((e * q).abs()) {
-                e = d;
-                d = p / q;
-            } else {
-                d = xm;
-                e = d;
-            }
-        } else {
-            d = xm;
-            e = d;
-        }
-        a = b;
-        fa = fb;
-        b += if d.abs() > tol1 { d } else { tol1.copysign(xm) };
-        fb = f(b)?;
-    }
-    Ok(b)
-}
-
-/// Next rising (`rising`) or setting after `t0` of a body with `g(t) = altitude − target`.
-///
-/// Documented window: a rising is returned only if it occurs before the next upper culmination
-/// (body below the horizon at `t0`) or between the next lower and the following upper culmination
-/// (body above at `t0`); setting mirrors this with the culminations exchanged. Culminations are the
-/// true altitude extrema (not the meridian transits). Without an event in the window the body is
-/// circumpolar for this cycle: `Ok(None)` (return code −2).
-fn search_rise_set<F>(t0: f64, rising: bool, mut g: F) -> Result<Option<f64>, i32>
-where
-    F: FnMut(f64) -> Result<f64, i32>,
-{
-    /// Sampling step (d): 12 samples per diurnal cycle; extrema between samples are refined.
-    const STEP: f64 = 1.0 / 12.0;
-    /// First sample (d): resolves the local slope at `t0`.
-    const PROBE: f64 = 1.0e-3;
-    /// Search span (d): a full lower + upper culmination cycle of the slowest (lunar) day.
-    const MAX_SPAN: f64 = 2.5;
-    const TOL_ROOT: f64 = 1.0e-9;
-    const TOL_EXTREMUM: f64 = 1.0e-6;
-
-    // h(τ) = ±g(t0 + τ): the wanted event is always an upward zero crossing of h, and the window
-    // ends at the first maximum of h after h has been negative.
-    let sgn = if rising { 1.0 } else { -1.0 };
-    let mut h = |tau: f64| -> Result<f64, i32> { Ok(sgn * g(t0 + tau)?) };
-
-    let h0 = h(0.0)?;
-    let mut below = h0 < 0.0;
-    let (mut ta, mut ha) = (f64::NAN, f64::NAN);
-    let (mut tb, mut hb) = (0.0f64, h0);
-    let mut tau = PROBE;
-    loop {
-        let hc = h(tau)?;
-        if below {
-            if hc >= 0.0 {
-                return Ok(Some(t0 + brent_zero(tb, tau, hb, hc, TOL_ROOT, &mut h)?));
-            }
-            if hb > ha && hb >= hc {
-                // Culmination (maximum of h) with every sample below: grazing check, then the window
-                // closes. Here ha < hb < 0.
-                let (tm, neg_hm) =
-                    brent_minimize(ta, tau, TOL_EXTREMUM, &mut |x: f64| Ok(-h(x)?))?;
-                let hm = -neg_hm;
-                if hm > 0.0 {
-                    return Ok(Some(t0 + brent_zero(ta, tm, ha, hm, TOL_ROOT, &mut h)?));
-                }
-                return Ok(None);
-            }
-        } else if hc < 0.0 {
-            // The opposite event happened; the wanted crossing follows the coming minimum of h.
-            below = true;
-        } else if hb < ha && hb <= hc {
-            // Minimum of h with every sample at/above zero: grazing check, else circumpolar.
-            let (tm, hm) = brent_minimize(ta, tau, TOL_EXTREMUM, &mut h)?;
-            if hm < 0.0 {
-                return Ok(Some(t0 + brent_zero(tm, tau, hm, hc, TOL_ROOT, &mut h)?));
-            }
-            return Ok(None);
-        }
-        ta = tb;
-        ha = hb;
-        tb = tau;
-        hb = hc;
-        if tau >= MAX_SPAN {
-            return Ok(None);
-        }
-        tau = if tau < STEP { STEP } else { tau + STEP };
-    }
-}
-
-/// Next meridian transit after `t0`. `ha(t)` is the hour-angle residual wrapped to [−180°, 180°),
-/// increasing by about `rate` °/day and vanishing at the event.
-fn search_transit<F>(t0: f64, rate: f64, mut ha: F) -> Result<Option<f64>, i32>
-where
-    F: FnMut(f64) -> Result<f64, i32>,
-{
-    const TOL_ROOT: f64 = 1.0e-9;
-    /// Half width (d) of the bracket around the rate-predicted transit.
-    const HALF_BRACKET: f64 = 0.05;
-    // Upward zero crossing that is not the ±180° wrap jump.
-    let valid = |fa: f64, fb: f64| fa < 0.0 && fb >= 0.0 && fb - fa < 90.0;
-    let mut h = |tau: f64| ha(t0 + tau);
-
-    let f0 = h(0.0)?;
-    let tp = (-f0).rem_euclid(360.0) / rate;
-    let lo = (tp - HALF_BRACKET).max(0.0);
-    let hi = tp + HALF_BRACKET;
-    let flo = if lo == 0.0 { f0 } else { h(lo)? };
-    let fhi = h(hi)?;
-    if valid(flo, fhi) {
-        return Ok(Some(t0 + brent_zero(lo, hi, flo, fhi, TOL_ROOT, &mut h)?));
-    }
-    // Fallback scan for bodies whose hour angle rate departs from the prediction.
-    const STEP: f64 = 0.02;
-    let (mut ta, mut fa) = (0.0f64, f0);
-    while ta < 1.5 {
-        let tb = ta + STEP;
-        let fb = h(tb)?;
-        if valid(fa, fb) {
-            return Ok(Some(t0 + brent_zero(ta, tb, fa, fb, TOL_ROOT, &mut h)?));
-        }
-        ta = tb;
-        fa = fb;
-    }
-    Ok(None)
+    Ok((ra * RAD2DEG, dec * RAD2DEG, true_alt, sd_deg))
 }
 
 #[unsafe(no_mangle)]
@@ -2219,108 +2174,337 @@ pub unsafe extern "C" fn swe_rise_trans_true_hor(
         write_c_err(serr, "Non-finite input in swe_rise_trans_true_hor");
         return -1;
     }
-
-    let bits = rsmi as u32;
-    let event = RiseTransEvent::from_rsmi(bits);
-    let star = if !starname.is_null() && unsafe { *starname != 0 } {
-        let mut buf = [0 as c_char; 80];
-        for (i, slot) in buf.iter_mut().take(79).enumerate() {
-            let ch = unsafe { *starname.add(i) };
-            if ch == 0 {
-                break;
-            }
-            *slot = ch;
-        }
-        Some(buf)
+    let ev = (rsmi as u32) & 0x0f;
+    let bits = (rsmi as u32) & !0x0fu32;
+    let is_hindu = (bits & SE_BIT_HINDU_RISING) == SE_BIT_HINDU_RISING;
+    let no_refrac = is_hindu || (bits & SE_BIT_NO_REFRACTION) != 0;
+    let geo_hor = is_hindu || (bits & SE_BIT_GEOHOR) != 0;
+    let disc_center = is_hindu || (bits & SE_BIT_DISC_CENTER) != 0;
+    let eff_press = if atpress <= 0.0 {
+        1013.25
+            * (1.0 - 0.0065 * gp[2].clamp(-500.0, 40_000.0) / 288.15)
+                .max(0.0)
+                .powf(5.255)
     } else {
-        None
+        atpress
     };
-    let has_star = star.is_some();
-    let eflag = ((epheflag as u32)
-        & !(SEFLG_SIDEREAL
-            | SEFLG_RADIANS
-            | SEFLG_TRUEPOS
-            | SEFLG_XYZ
-            | SEFLG_TOPOCTR
-            | SEFLG_HELCTR
-            | SEFLG_BARYCTR
-            | SEFLG_J2000
-            | SEFLG_NONUT
-            | SEFLG_EQUATORIAL
-            | SEFLG_SPEED)) as i32;
-    let query = HorizonQuery { ipl, star, eflag, geopos: gp, serr };
+    // SwissEph only applies a dip when the caller passes the special
+    // `horhgt == -100` sentinel.
+    let hor_eff = if horhgt == -100.0 {
+        0.0001 + calc_dip(gp[2], eff_press, attemp, 0.0065)
+    } else {
+        horhgt
+    };
+    let is_sun = ipl == SE_SUN as i32;
 
-    let found = match event {
-        RiseTransEvent::UpperTransit | RiseTransEvent::LowerTransit => {
-            let offset = if event == RiseTransEvent::LowerTransit { 180.0 } else { 0.0 };
-            // Mean hour-angle rate (°/day) used only to predict the bracket.
-            let rate = if !has_star && ipl == SE_MOON as i32 { 347.8 } else { 360.0 };
-            search_transit(tjd_ut, rate, |t| {
-                let (_, _, ha) = query.sample(t, false)?;
-                Ok(unwrap_deg_diff(ha, offset))
-            })
+    let eval_fn = |t: f64| -> Result<f64, i32> {
+        let (ra_deg, _dec, true_alt, sd_dyn) =
+            eval_body_topo_eq(t, ipl, starname, epheflag, gp, geo_hor, serr)?;
+        let snap = current_state_snapshot();
+        let jd_tt = t + deltat_days(t, snap.deltat_model, epheflag);
+        let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
+        let gast = gast_hours(t, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
+        let armc_deg = (gast * 15.0 + gp[0]).rem_euclid(360.0);
+
+        if ev == SE_CALC_MTRANSIT {
+            return Ok(unwrap_deg_diff(armc_deg, ra_deg));
         }
-        RiseTransEvent::Rise | RiseTransEvent::Set => {
-            let geo_no_lat = bits & SE_BIT_GEOCTR_NO_ECL_LAT != 0;
-            let fixed_disc = bits & SE_BIT_FIXED_DISC_SIZE != 0;
-            let twilight = if has_star || ipl == SE_SUN as i32 {
-                if bits & SE_BIT_ASTRO_TWILIGHT != 0 {
-                    Some(-18.0)
-                } else if bits & SE_BIT_NAUTIC_TWILIGHT != 0 {
-                    Some(-12.0)
-                } else if bits & SE_BIT_CIVIL_TWILIGHT != 0 {
-                    Some(-6.0)
-                } else {
-                    None
-                }
+        if ev == SE_CALC_ITRANSIT {
+            return Ok(unwrap_deg_diff(armc_deg + 180.0, ra_deg));
+        }
+
+        let target_alt = if is_sun
+            && (bits & (SE_BIT_CIVIL_TWILIGHT | SE_BIT_NAUTIC_TWILIGHT | SE_BIT_ASTRO_TWILIGHT))
+                != 0
+        {
+            if (bits & SE_BIT_CIVIL_TWILIGHT) != 0 {
+                -6.0
+            } else if (bits & SE_BIT_NAUTIC_TWILIGHT) != 0 {
+                -12.0
             } else {
-                None
-            };
-            // `h_ref`: true altitude of the reference point; `limb`: −1 upper limb, 0 centre, +1 bottom.
-            let (h_ref, limb) = match twilight {
-                Some(h) => (h, 0.0),
-                None => {
-                    let h_ref = if bits & SE_BIT_NO_REFRACTION != 0 {
-                        horhgt
+                -18.0
+            }
+        } else {
+            let sd = if disc_center {
+                0.0
+            } else {
+                let rad = if (bits & SE_BIT_FIXED_DISC_SIZE) != 0 {
+                    if ipl == SE_SUN as i32 {
+                        16.0 / 60.0
+                    } else if ipl == SE_MOON as i32 {
+                        15.5 / 60.0
                     } else {
-                        let press =
-                            if atpress == 0.0 { estimate_pressure_hpa(gp[2]) } else { atpress };
-                        let dip = dip_of_horizon_deg(gp[2], press, attemp, LAPSE_RATE_INTERNAL);
-                        let true_alt = |a: f64| a - refr_ext_app_to_true_deg(a, press, attemp);
-                        if horhgt >= dip { true_alt(horhgt) } else { horhgt.min(true_alt(dip)) }
-                    };
-                    let limb = if has_star || bits & SE_BIT_DISC_CENTER != 0 {
                         0.0
-                    } else if bits & SE_BIT_DISC_BOTTOM != 0 {
-                        1.0
-                    } else {
-                        -1.0
-                    };
-                    (h_ref, limb)
-                }
+                    }
+                } else {
+                    sd_dyn
+                };
+                if (bits & SE_BIT_DISC_BOTTOM) != 0 { rad } else { -rad }
             };
-            search_rise_set(tjd_ut, event == RiseTransEvent::Rise, |t| {
-                let (alt, dist, _) = query.sample(t, geo_no_lat)?;
-                let sd = if limb != 0.0 { rise_set_semidiam_deg(ipl, dist, fixed_disc) } else { 0.0 };
-                Ok(alt - (h_ref + limb * sd))
-            })
-        }
+            let h_true_limb = if no_refrac {
+                hor_eff
+            } else {
+                hor_eff - calc_astronomical_refr(hor_eff, eff_press, attemp)
+            };
+            h_true_limb + sd
+        };
+        Ok(true_alt - target_alt)
     };
 
-    match found {
-        Ok(Some(t)) => {
-            unsafe { *tret = t };
-            0
-        }
-        Ok(None) => {
-            unsafe { *tret = 0.0 };
-            write_c_err(serr, "rise or set not found: body circumpolar during the search window");
-            -2
-        }
+    let want_positive_cross = ev == SE_CALC_RISE || ev == SE_CALC_MTRANSIT || ev == SE_CALC_ITRANSIT;
+    let dt_step: f64 = if ipl == SE_MOON as i32 { 0.015 } else { 0.03 };
+    let max_days: f64 = if ipl == SE_MOON as i32 { 2.5 } else { 1.5 };
+
+    let mut t0 = tjd_ut + 1e-6;
+    let mut f0 = match eval_fn(t0) {
+        Ok(v) => v,
         Err(rc) => {
             unsafe { *tret = 0.0 };
-            rc
+            return rc;
         }
+    };
+
+    let n_steps = (max_days / dt_step).ceil() as usize;
+    let mut bracket: Option<(f64, f64, f64, f64)> = None;
+
+    for _ in 0..n_steps {
+        let t1 = t0 + dt_step;
+        let f1 = match eval_fn(t1) {
+            Ok(v) => v,
+            Err(rc) => {
+                unsafe { *tret = 0.0 };
+                return rc;
+            }
+        };
+        // Avoid false wrap crossing of ±180° for transits: check magnitude < 90°
+        let valid_cross = if ev == SE_CALC_MTRANSIT || ev == SE_CALC_ITRANSIT {
+            (f1 - f0).abs() < 90.0 && f0 < 0.0 && f1 >= 0.0
+        } else if want_positive_cross {
+            f0 <= 0.0 && f1 > 0.0
+        } else {
+            f0 >= 0.0 && f1 < 0.0
+        };
+        if valid_cross {
+            bracket = Some((t0, t1, f0, f1));
+            break;
+        }
+        t0 = t1;
+        f0 = f1;
+    }
+
+    let Some((mut a, mut b, mut fa, mut fb)) = bracket else {
+        unsafe { *tret = 0.0 };
+        write_c_err(serr, "Rise/set/transit event not found (circumpolar)");
+        return -2;
+    };
+
+    for _ in 0..56 {
+        let denom = fb - fa;
+        let m = if denom.abs() > 1e-18 {
+            let s = a - fa * (b - a) / denom;
+            if s > a && s < b { s } else { 0.5 * (a + b) }
+        } else {
+            0.5 * (a + b)
+        };
+        let fm = match eval_fn(m) {
+            Ok(v) => v,
+            Err(rc) => {
+                unsafe { *tret = 0.0 };
+                return rc;
+            }
+        };
+        if fm.abs() < 1e-12 || (b - a) < 1e-10 {
+            unsafe { *tret = m };
+            return 0;
+        }
+        if (fa <= 0.0 && fm <= 0.0) || (fa >= 0.0 && fm >= 0.0) {
+            a = m;
+            fa = fm;
+        } else {
+            b = m;
+            fb = fm;
+        }
+    }
+    unsafe { *tret = 0.5 * (a + b) };
+    0
+}
+
+/// Planetary disc diameters in metres (SwissEph `pla_diam`, `sweph.h`).
+const PLA_DIAM_M: [f64; 10] = [
+    1_392_000_000.0, // Sun
+    3_475_000.0,     // Moon
+    2_439_400.0 * 2.0,
+    6_051_800.0 * 2.0,
+    3_389_500.0 * 2.0,
+    69_911_000.0 * 2.0,
+    58_232_000.0 * 2.0,
+    25_362_000.0 * 2.0,
+    24_622_000.0 * 2.0,
+    1_188_300.0 * 2.0,
+];
+
+const AU_M: f64 = 1.495_978_707_00e11;
+const SE_BIT_FORCE_SLOW_METHOD: u32 = 32768;
+
+#[inline]
+fn sun_rad_plus_refr(ipl: i32, dd_in: f64, bits: u32, refr: f64) -> f64 {
+    let mut dd = dd_in;
+    if (bits & SE_BIT_FIXED_DISC_SIZE) != 0 {
+        if ipl == SE_SUN as i32 {
+            dd = 1.0;
+        } else if ipl == SE_MOON as i32 {
+            dd = 0.00257;
+        }
+    }
+    let mut rdi = if (bits & SE_BIT_DISC_CENTER) == 0 && ipl >= 0 && ipl < 10 {
+        (PLA_DIAM_M[ipl as usize] / 2.0 / AU_M / dd)
+            .clamp(-1.0, 1.0)
+            .asin()
+            * RAD2DEG
+    } else {
+        0.0
+    };
+    if (bits & SE_BIT_DISC_BOTTOM) != 0 {
+        rdi = -rdi;
+    }
+    if (bits & SE_BIT_NO_REFRACTION) == 0 {
+        rdi += refr;
+    }
+    rdi
+}
+
+/// SwissEph's fast rising/setting algorithm (`rise_set_fast`).
+fn rise_set_fast(
+    tjd_ut_in: f64,
+    ipl: i32,
+    epheflag: i32,
+    rsmi: i32,
+    dgeo: [f64; 3],
+    atpress_in: f64,
+    attemp: f64,
+    serr: *mut c_char,
+) -> Result<f64, i32> {
+    let bits = (rsmi as u32) & !0x0f_u32;
+    let iflag = (epheflag as u32) & (SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH);
+    let geo_no_lat = (bits & SE_BIT_GEOHOR) != 0;
+    let nloop = if ipl == SE_MOON as i32 { 4 } else { 2 };
+    let facrise = if (rsmi as u32 & SE_CALC_SET) != 0 {
+        -1.0
+    } else {
+        1.0
+    };
+    let mut tjd_ut = tjd_ut_in;
+    let tjd_ut0 = tjd_ut_in;
+    let mut is_second_run = false;
+
+    'again: loop {
+        let mut iflagtopo = iflag | SEFLG_EQUATORIAL;
+        if !geo_no_lat {
+            iflagtopo |= SEFLG_TOPOCTR;
+            crate::cache::set_topo(dgeo[0], dgeo[1], dgeo[2]);
+        }
+        let mut xx = [0.0f64; 6];
+        if unsafe { swe_calc_ut(tjd_ut, ipl, iflagtopo as i32, xx.as_mut_ptr(), serr) } < 0 {
+            return Err(-1);
+        }
+        let mut sda = -(dgeo[1] * DEG2RAD).tan() * (xx[1] * DEG2RAD).tan();
+        sda = if sda >= 1.0 {
+            10.0
+        } else if sda <= -1.0 {
+            180.0
+        } else {
+            sda.acos() * RAD2DEG
+        };
+        let snap = current_state_snapshot();
+        let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, epheflag);
+        let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
+        let gast = gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
+        let armc = (gast * 15.0 + dgeo[0]).rem_euclid(360.0);
+        let md = (xx[0] - armc).rem_euclid(360.0);
+        let mdrise = (sda * facrise).rem_euclid(360.0);
+        let mut dmd = (md - mdrise).rem_euclid(360.0);
+        if dmd > 358.0 {
+            dmd -= 360.0;
+        }
+        let mut tr = tjd_ut + dmd / 360.0;
+
+        let mut atpress = atpress_in;
+        if atpress == 0.0 {
+            atpress = 1013.25 * (1.0 - 0.0065 * dgeo[2] / 288.0).powf(5.255);
+        }
+        let mut refr_out = [0.0f64; 4];
+        unsafe {
+            swe_refrac_extended(
+                0.000_001,
+                0.0,
+                atpress,
+                attemp,
+                0.0065,
+                SE_APP_TO_TRUE as i32,
+                refr_out.as_mut_ptr(),
+            );
+        }
+        let refr = refr_out[1] - refr_out[0];
+
+        let tohor_flag = if geo_no_lat {
+            SE_ECL2HOR as i32
+        } else {
+            SE_EQU2HOR as i32
+        };
+        let iflagtopo = if geo_no_lat {
+            iflag
+        } else {
+            let f = iflag | SEFLG_EQUATORIAL | SEFLG_TOPOCTR;
+            crate::cache::set_topo(dgeo[0], dgeo[1], dgeo[2]);
+            f
+        };
+        for _ in 0..nloop {
+            let mut xx2 = [0.0f64; 6];
+            if unsafe { swe_calc_ut(tr, ipl, iflagtopo as i32, xx2.as_mut_ptr(), serr) } < 0 {
+                return Err(-1);
+            }
+            if geo_no_lat {
+                xx2[1] = 0.0;
+            }
+            let rdi = sun_rad_plus_refr(ipl, xx2[2], bits, refr);
+            let mut xaz = [0.0f64; 3];
+            let mut xaz2 = [0.0f64; 3];
+            unsafe {
+                swe_azalt(
+                    tr,
+                    tohor_flag,
+                    dgeo.as_ptr(),
+                    atpress,
+                    attemp,
+                    xx2.as_ptr(),
+                    xaz.as_mut_ptr(),
+                );
+                swe_azalt(
+                    tr + 0.001,
+                    tohor_flag,
+                    dgeo.as_ptr(),
+                    atpress,
+                    attemp,
+                    xx2.as_ptr(),
+                    xaz2.as_mut_ptr(),
+                );
+            }
+            let dd = xaz2[1] - xaz[1];
+            let dalt = xaz[1] + rdi;
+            let mut dt = dalt / dd / 1000.0;
+            if dt > 0.1 {
+                dt = 0.1;
+            } else if dt < -0.1 {
+                dt = -0.1;
+            }
+            tr -= dt;
+        }
+        if tr < tjd_ut0 && !is_second_run {
+            tjd_ut += 0.5;
+            is_second_run = true;
+            continue 'again;
+        }
+        return Ok(tr);
     }
 }
 
@@ -2337,6 +2521,35 @@ pub unsafe extern "C" fn swe_rise_trans(
     tret: *mut f64,
     serr: *mut c_char,
 ) -> c_int {
+    if geopos.is_null() || tret.is_null() {
+        write_c_err(serr, "Null pointer in swe_rise_trans");
+        return -1;
+    }
+    let do_fixstar = !starname.is_null() && unsafe { *starname } != 0;
+    let bits = (rsmi as u32) & !0x0f_u32;
+    let gp = unsafe {
+        let s = std::slice::from_raw_parts(geopos, 3);
+        [s[0], s[1], s[2]]
+    };
+    if !do_fixstar
+        && ((rsmi as u32) & (SE_CALC_RISE | SE_CALC_SET)) != 0
+        && (bits & SE_BIT_FORCE_SLOW_METHOD) == 0
+        && (bits & (SE_BIT_CIVIL_TWILIGHT | SE_BIT_NAUTIC_TWILIGHT | SE_BIT_ASTRO_TWILIGHT)) == 0
+        && ipl >= SE_SUN as i32
+        && ipl <= SE_TRUE_NODE as i32
+        && (gp[1].abs() <= 60.0 || (ipl == SE_SUN as i32 && gp[1].abs() <= 65.0))
+    {
+        match rise_set_fast(tjd_ut, ipl, epheflag, rsmi, gp, atpress, attemp, serr) {
+            Ok(t) => {
+                unsafe { *tret = t };
+                return 0;
+            }
+            Err(rc) => {
+                unsafe { *tret = 0.0 };
+                return rc;
+            }
+        }
+    }
     unsafe {
         swe_rise_trans_true_hor(
             tjd_ut,

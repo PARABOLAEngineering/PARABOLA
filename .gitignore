@@ -51,3 +51,4 @@ flutter_ui/android/.gradle/
 .claude/
 /experimental_cleanroom_core/
 *.bin
+parity_bench/edge_case_parity_local

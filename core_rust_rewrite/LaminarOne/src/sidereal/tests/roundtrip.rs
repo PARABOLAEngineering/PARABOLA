@@ -131,6 +131,7 @@ fn frame_roundtrip_a_to_b_to_a_across_all_reference_frames() {
 
 #[test]
 fn batch_and_zero_alloc_into_match_single_calculation() {
+    let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     clear_tls_transform_cache();
     let date = JulianDate::from_f64(2458849.5);
     let cfg = SiderealConfig::from_preset(

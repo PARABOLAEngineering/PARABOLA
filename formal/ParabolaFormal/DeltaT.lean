@@ -14,8 +14,8 @@ mechanical audit of the tables against their published continuity.
   verbatim; `formal/scripts/check_data_sync.py` keeps the copy identical to the Rust table):
   consecutive segments share their knots (`smh_knots_chain`), join in value to `0.001 s`
   (`smh_value_continuous`) and in slope to `0.001 s/yr` (`smh_slope_continuous`) — the rounding of
-  the published 3-decimal coefficients; the long-term parabola `−499.73825 + 32.5 u²` meets the
-  spline exactly at −720 (`smh_longterm_join`) and the future wing starts exactly at the 2016
+  the published 3-decimal coefficients; the long-term parabola `−499.7337208 + 32.5 u²` meets the
+  spline at −720 to within 0.005 s (`smh_longterm_join`) and the future wing starts exactly at the 2016
   endpoint value (`smh_future_join`).  Its slope does **not** match there
   (`smh_future_slope_jump`: `0.3067` vs `0.1227 s/yr`), so ΔT is only C⁰ at 2016 when the observed
   IERS/USNO tables are unavailable.
@@ -108,9 +108,13 @@ theorem smh_slope_continuous :
       -1/1000 ≤ endSlope p.1 - startSlope p.2 ∧ endSlope p.1 - startSlope p.2 ≤ 1/1000 := by
   decide +kernel
 
-/-- The long-term parabola (`year < −720`) meets the first segment exactly. -/
-theorem smh_longterm_join : (-499.73825 : ℚ) + 32.5 * ((-720 - 1825) / 100) ^ 2 = 20550.593 := by
-  norm_num
+/-- The long-term parabola (`year < −720`) with the constant of `time.rs`, `−499.7337208`, meets the
+first spline segment (`20550.593 s`) to within `0.005 s`.  (The exactly continuous constant would
+be `−499.73825`; the code keeps the reference implementation's value, a 0.0045 s difference that
+is negligible against the deep-time uncertainty of ΔT.) -/
+theorem smh_longterm_join :
+    |((-499.7337208 : ℚ) + 32.5 * ((-720 - 1825) / 100) ^ 2) - 20550.593| < 5 / 1000 := by
+  norm_num [abs_lt]
 
 /-- The future wing `p_near = 68.041 + 0.1227 Δ + 0.00295 Δ²` starts at the 2016 endpoint value. -/
 theorem smh_future_join : endValue (66.917, 1.046, 0.36, -0.282, 0, 0) = 68.041 ∧

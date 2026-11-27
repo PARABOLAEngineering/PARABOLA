@@ -10,7 +10,28 @@ use std::cell::RefCell;
 use std::sync::atomic::{fence, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock, RwLock};
 
-use crate::bindings::{SEFLG_SIDEREAL, SEFLG_TOPOCTR};
+use crate::bindings::{SEFLG_SIDEREAL, SEFLG_TOPOCTR, SE_SIDBIT_ECL_T0};
+
+/// Mirrors SwissEph `normalize_sid_mode_params`:
+/// - standard-equinox modes always use the ecliptic of t0, discarding requested bits;
+/// - true-star / galactic-equator modes ignore coordinate-system bits entirely;
+/// - unknown predefined modes fall back to Fagan/Bradley.
+fn normalize_sid_mode(mode: i32) -> i32 {
+    let mut full = if mode < 0 { 0 } else { mode };
+    let base = full.rem_euclid(256);
+    if matches!(base, 18 | 19 | 20 | 34) {
+        full = base | SE_SIDBIT_ECL_T0 as i32;
+    } else if matches!(
+        base,
+        17 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 35 | 36 | 39 | 40
+    ) {
+        full = base;
+    }
+    if base >= 47 && base != 255 {
+        full = 0;
+    }
+    full
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct EngineState {
@@ -94,6 +115,7 @@ pub fn bump_state_generation() {
 }
 
 pub fn set_sid_mode(mode: i32, t0: f64, ayan_t0: f64) -> bool {
+    let mode = normalize_sid_mode(mode);
     let t0_b = t0.to_bits();
     let ay_b = ayan_t0.to_bits();
     DEFAULT_SID_MODE.store(mode, Ordering::Relaxed);

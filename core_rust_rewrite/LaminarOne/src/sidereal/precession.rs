@@ -1,9 +1,13 @@
-//! Precession models, model registry with documented epoch bounds, and pure-Rust / SwissEph
+//! Precession models, model registry with documented epoch bounds, and pure-Rust
 //! 3×3 precession rotation matrices.
+//!
+//! All standard models delegate to the clean-room implementation in
+//! [`crate::frames`]; this module adds model metadata, epoch validation, and
+//! the user-defined `Custom` polynomial.
 //!
 //! Supported models:
 //! - [`PrecessionModel::Vondrak2011`]: Long-term precession (Vondrák, Capitaine & Wallace 2011,
-//!   valid across `[-200,000, +200,000]` years from J2000.0; delegates to SwissEph 2.10.03).
+//!   valid across `[-200,000, +200,000]` years from J2000.0).
 //! - [`PrecessionModel::Iau2006`]: IAU 2006 P03 precession (Capitaine et al. 2003, pure Rust).
 //! - [`PrecessionModel::Iau2000`]: IAU 2000 precession (Mathews/Lieske, pure Rust).
 //! - [`PrecessionModel::LegacyIau1976`]: Lieske et al. (1977/1979) historical compatibility model.
@@ -273,127 +277,24 @@ impl PrecessionModel {
         }
         let t = date_tt.julian_centuries_j2000();
 
-        match self {
-            Self::Vondrak2011 => RotationMatrix3 {
-                elements: crate::frames::precession_j2000_to_date_matrix(
-                    jd,
-                    SEMOD_PREC_VONDRAK_2011 as i32,
-                ),
-            },
-            Self::Iau2006 => {
-                // Capitaine et al. (2003) P03 equatorial precession Euler angles (arcsec):
-                let zeta = (((((-0.0000003173 * t - 0.000005971) * t + 0.01801828) * t
-                    + 0.2988499)
-                    * t
-                    + 2306.083227)
-                    * t
-                    + 2.650545)
-                    * ARCSEC_TO_RAD;
-                let z = (((((-0.0000002904 * t - 0.000028596) * t + 0.01826837) * t
-                    + 1.0927348)
-                    * t
-                    + 2306.077181)
-                    * t
-                    - 2.650545)
-                    * ARCSEC_TO_RAD;
-                // Capitaine et al. (2003) eq. (40): theta_A t^5 coefficient is -0.0000001274"
-                let theta = ((((-0.0000001274 * t - 0.000007089) * t - 0.04182264) * t
-                    - 0.4294934)
-                    * t
-                    + 2004.191903)
-                    * t
-                    * ARCSEC_TO_RAD;
-                euler_z_th_z_matrix(zeta, z, theta)
-            }
-            Self::Iau2000 => {
-                let zeta = (((((-0.0000002 * t - 0.0000327) * t + 0.0179663) * t + 0.3019015)
-                    * t
-                    + 2306.0809506)
-                    * t
-                    + 2.5976176)
-                    * ARCSEC_TO_RAD;
-                // Capitaine et al. (2003) eq. (21): z_A t^4 coefficient is +0.0000470"
-                let z = (((((-0.0000003 * t + 0.000047) * t + 0.0182237) * t + 1.0947790) * t
-                    + 2306.0803226)
-                    * t
-                    - 2.5976176)
-                    * ARCSEC_TO_RAD;
-                let theta = ((((-0.0000001 * t - 0.0000601) * t - 0.0418251) * t - 0.4269353)
-                    * t
-                    + 2004.1917476)
-                    * t
-                    * ARCSEC_TO_RAD;
-                euler_z_th_z_matrix(zeta, z, theta)
-            }
-            Self::LegacyIau1976 => {
-                // Lieske et al. (1977) A&A 58, 1-16:
-                let zeta = ((0.017998 * t + 0.30188) * t + 2306.2181) * t * ARCSEC_TO_RAD;
-                let z = ((0.018203 * t + 1.09468) * t + 2306.2181) * t * ARCSEC_TO_RAD;
-                let theta = ((-0.041833 * t - 0.42665) * t + 2004.3109) * t * ARCSEC_TO_RAD;
-                euler_z_th_z_matrix(zeta, z, theta)
-            }
-            Self::Laskar1986 => {
-                // Laskar (1986) A&A 157, 59 via elementary rotations from J2000 equator to date equator:
-                // 1) Equator J2000 -> Ecliptic J2000 (eps0)
-                // 2) R_z(W) -> R_x(-incl) -> R_z(-W - pA)
-                // 3) Ecliptic of date -> Equator of date (-eps_date)
-                let u = t / 10.0;
-                const PA_COF: [f64; 10] = [
-                    50290.966,
-                    111.1971,
-                    0.07732,
-                    -0.235316,
-                    -1.8055e-3,
-                    1.7451e-4,
-                    1.3095e-5,
-                    2.424e-7,
-                    -4.759e-8,
-                    -8.66e-10,
-                ];
-                const NODE_COF: [f64; 11] = [
-                    3.052112654975,
-                    -0.042078604317,
-                    7.4394531426e-5,
-                    2.75036225e-8,
-                    -1.813065896e-7,
-                    -3.48388152e-9,
-                    6.3190131e-10,
-                    7.521313e-12,
-                    -1.547021e-12,
-                    -2.69151e-15,
-                    6.6402e-16,
-                ];
-                const INCL_COF: [f64; 11] = [
-                    0.0,
-                    0.002278495537,
-                    -1.6242797091e-5,
-                    -5.998737027e-7,
-                    1.32115526e-9,
-                    -5.4000441e-11,
-                    2.4650839e-11,
-                    2.503410e-13,
-                    -8.26287e-14,
-                    7.3759e-17,
-                    1.2147e-16,
-                ];
-                let pa = eval_poly_horner(&PA_COF, u) * ARCSEC_TO_RAD * u;
-                let w = eval_poly_horner(&NODE_COF, u);
-                let incl = eval_poly_horner(&INCL_COF, u);
-                let eps0 = self.mean_obliquity_rad(JulianDate::j2000());
-                let eps_d = self.mean_obliquity_rad(date_tt);
-
-                RotationMatrix3::rot_x(-eps_d)
-                    .mul_mat(&RotationMatrix3::rot_z(-w - pa))
-                    .mul_mat(&RotationMatrix3::rot_x(incl))
-                    .mul_mat(&RotationMatrix3::rot_z(w))
-                    .mul_mat(&RotationMatrix3::rot_x(eps0))
-            }
+        // The five standard models are evaluated once in `crate::frames`, the
+        // single source of truth for the published precession polynomials.
+        // Only the user-defined `Custom` model needs the local Euler helper.
+        let code = match self {
+            Self::Vondrak2011 => SEMOD_PREC_VONDRAK_2011,
+            Self::Iau2006 => SEMOD_PREC_IAU_2006,
+            Self::Iau2000 => SEMOD_PREC_IAU_2000,
+            Self::LegacyIau1976 => SEMOD_PREC_IAU_1976,
+            Self::Laskar1986 => SEMOD_PREC_LASKAR_1986,
             Self::Custom(c) => {
                 let zeta = eval_poly_horner(&c.zeta_arcsec_poly, t) * ARCSEC_TO_RAD;
                 let z = eval_poly_horner(&c.z_arcsec_poly, t) * ARCSEC_TO_RAD;
                 let theta = eval_poly_horner(&c.theta_arcsec_poly, t) * ARCSEC_TO_RAD;
-                euler_z_th_z_matrix(zeta, z, theta)
+                return euler_z_th_z_matrix(zeta, z, theta);
             }
+        };
+        RotationMatrix3 {
+            elements: crate::frames::precession_j2000_to_date_matrix(jd, code as i32),
         }
     }
 

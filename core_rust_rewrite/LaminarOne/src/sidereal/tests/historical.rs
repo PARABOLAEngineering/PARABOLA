@@ -95,6 +95,7 @@ fn deep_time_vondrak_and_laskar_diverge_cleanly_from_short_range_iau2006() {
 
 #[test]
 fn incompatible_configurations_fail_loudly_never_silently_fallback() {
+    let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let jd = JulianDate::j2000();
 
     // 1. IAU 2006 precession + IAU 1980 nutation -> IncompatibleModels:

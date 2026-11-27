@@ -12,6 +12,8 @@ use crate::bindings::{
     SE_PLUTO, SE_SATURN, SE_SUN, SE_URANUS, SE_VENUS, SE_VESTA,
 };
 use crate::blob::{ensure_auto_mounted, mounted_blob, EpheBlob};
+use crate::cache::{current_state_snapshot, get_or_eval_frame};
+use crate::frames::{mat3_apply, mat3_mul, mat3_transpose, rot_x};
 
 pub const DE441_MIN_JD: f64 = -3_026_605.5;
 pub const DE441_MAX_JD: f64 = 7_929_133.5;
@@ -92,42 +94,13 @@ pub(crate) fn eval_ast300_helio_icrs(
 fn eval_ast300_ssb_icrs(
     mpc_number: u32,
     jd_tdb: f64,
-    iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
     let (hp, hv) = eval_ast300_helio_icrs(mpc_number, jd_tdb)?;
-    // Under SEFLG_MOSEPH the heliocentric file state is attached to the analytical Sun (consistent
-    // with the analytical Earth) and SEFLG_MOSEPH is reported, as the reference library does.
-    let src = if (iflag as u32 & SEFLG_MOSEPH) != 0 { SEFLG_MOSEPH } else { SEFLG_SWIEPH };
-    let (sun_p, sun_v, _) = eval_body_ssb_icrs(SE_SUN as i32, jd_tdb, src as i32)?;
+    let (sun_p, sun_v, _) = eval_body_ssb_icrs(SE_SUN as i32, jd_tdb, SEFLG_SWIEPH as i32)?;
     Ok((
         [hp[0] + sun_p[0], hp[1] + sun_p[1], hp[2] + sun_p[2]],
         [hv[0] + sun_v[0], hv[1] + sun_v[1], hv[2] + sun_v[2]],
-        src,
-    ))
-}
-
-/// Minor bodies without an analytical theory (Centaurs, main-belt "big four").
-#[inline]
-fn is_file_only_minor_body(ipl: i32) -> bool {
-    matches!(
-        ipl as u32,
-        SE_CHIRON | SE_PHOLUS | SE_CERES | SE_PALLAS | SE_JUNO | SE_VESTA
-    )
-}
-
-/// `SEFLG_MOSEPH` request for a file-only minor body: evaluate the numerical file ephemeris
-/// (heliocentric part) and attach it to the analytical Sun, so the geocentric vector is consistent
-/// with the analytical Earth; reports `SEFLG_MOSEPH` (reference-library behaviour, black-box
-/// verified: success with the requested flag rather than an error).
-fn eval_minor_body_moseph(ipl: i32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
-    ensure_auto_mounted(None);
-    let blob = mounted_blob()?;
-    let (p, v) = eval_planet_in_blob(blob, ipl, jd_tdb)?;
-    let (sp, sv) = eval_planet_in_blob(blob, SE_SUN as i32, jd_tdb)?;
-    let (mp, mv) = eval_moseph_ssb_icrs(SE_SUN as i32, jd_tdb).ok()?;
-    Some((
-        [p[0] - sp[0] + mp[0], p[1] - sp[1] + mp[1], p[2] - sp[2] + mp[2]],
-        [v[0] - sv[0] + mv[0], v[1] - sv[1] + mv[1], v[2] - sv[2] + mv[2]],
+        SEFLG_SWIEPH,
     ))
 }
 
@@ -265,6 +238,33 @@ fn eval_planet_in_blob(
     None
 }
 
+/// Geocentric Moshier-lunar state (DE404 fit) in the ICRS-labelled equatorial
+/// frame used by this module, mirroring `swi_moshmoon()` (`swemmoon.c`):
+/// `ecldat_equ2000()` plus its special three-point speed formula.
+fn moseph_moon_geo_state(jd_tdb: f64) -> ([f64; 3], [f64; 3]) {
+    const MOON_SPEED_INTV: f64 = 0.00005;
+    let snap = current_state_snapshot();
+    let to_icrs = |jd: f64| -> [f64; 3] {
+        let m = crate::moshier_moon::moon_geocentric(jd);
+        let (sl, cl) = m[0].sin_cos();
+        let (sb, cb) = m[1].sin_cos();
+        let ecl = [m[2] * cb * cl, m[2] * cb * sl, m[2] * sb];
+        let fd = get_or_eval_frame(jd, snap.prec_model, snap.nut_model, snap.bias_model);
+        let m_ecl = mat3_mul(&rot_x(fd.eps_mean), &fd.pb);
+        mat3_apply(&mat3_transpose(&m_ecl), ecl)
+    };
+    let p0 = to_icrs(jd_tdb);
+    let p1 = to_icrs(jd_tdb + MOON_SPEED_INTV);
+    let p2 = to_icrs(jd_tdb - MOON_SPEED_INTV);
+    let mut vel = [0.0f64; 3];
+    for i in 0..3 {
+        let b = (p1[i] - p2[i]) / 2.0;
+        let a = (p1[i] + p2[i]) / 2.0 - p0[i];
+        vel[i] = (2.0 * a + b) / MOON_SPEED_INTV;
+    }
+    (p0, vel)
+}
+
 /// Evaluates Earth and Moon barycentric SSB states + zero-cancellation geocentric Moon vector:
 /// `(earth_pos, earth_vel, moon_ssb_pos, moon_ssb_vel, moon_geo_pos, moon_geo_vel, src_flag)`.
 pub(crate) fn eval_earth_moon_system(
@@ -330,9 +330,11 @@ pub(crate) fn eval_earth_moon_system(
     }
 
     let (ep, ev) = eval_moseph_ssb_icrs(SE_EARTH as i32, jd_tdb)?;
-    let (mp, mv) = eval_moseph_ssb_icrs(SE_MOON as i32, jd_tdb)?;
-    let geo_p = [mp[0] - ep[0], mp[1] - ep[1], mp[2] - ep[2]];
-    let geo_v = [mv[0] - ev[0], mv[1] - ev[1], mv[2] - ev[2]];
+    let (mp_geo, mv_geo) = moseph_moon_geo_state(jd_tdb);
+    let mp = [ep[0] + mp_geo[0], ep[1] + mp_geo[1], ep[2] + mp_geo[2]];
+    let mv = [ev[0] + mv_geo[0], ev[1] + mv_geo[1], ev[2] + mv_geo[2]];
+    let geo_p = mp_geo;
+    let geo_v = mv_geo;
     Ok((ep, ev, mp, mv, geo_p, geo_v, SEFLG_MOSEPH))
 }
 
@@ -395,13 +397,8 @@ pub(crate) fn eval_moon_geo_offset(
     }
 
     let t_eff = jd_tdb + dt_offset;
-    let (ep, ev) = eval_moseph_ssb_icrs(SE_EARTH as i32, t_eff)?;
-    let (mp, mv) = eval_moseph_ssb_icrs(SE_MOON as i32, t_eff)?;
-    Ok((
-        [mp[0] - ep[0], mp[1] - ep[1], mp[2] - ep[2]],
-        [mv[0] - ev[0], mv[1] - ev[1], mv[2] - ev[2]],
-        SEFLG_MOSEPH,
-    ))
+    let (geo_p, geo_v) = moseph_moon_geo_state(t_eff);
+    Ok((geo_p, geo_v, SEFLG_MOSEPH))
 }
 
 /// Evaluates Solar System Barycentric ICRS `(pos_au, vel_aud, used_source_flag)`.
@@ -410,24 +407,33 @@ pub(crate) fn eval_body_ssb_icrs(
     jd_tdb: f64,
     iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
-    if ipl >= 0 && (ipl as u32) > SE_AST_OFFSET {
-        let mpc = (ipl as u32) - SE_AST_OFFSET;
-        return eval_ast300_ssb_icrs(mpc, jd_tdb, iflag);
-    }
-
-    let want_moseph = (iflag as u32 & SEFLG_MOSEPH) != 0;
-    if want_moseph && is_file_only_minor_body(ipl) {
-        if let Some((p, v)) = eval_minor_body_moseph(ipl, jd_tdb) {
-            return Ok((p, v, SEFLG_MOSEPH));
-        }
-    }
-    let src_flag = if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
+    let req_src = if (iflag as u32 & SEFLG_MOSEPH) != 0 {
+        SEFLG_MOSEPH
+    } else if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
         SEFLG_JPLEPH
     } else {
         SEFLG_SWIEPH
     };
+    // SwissEph evaluates asteroid files regardless of SEFLG_MOSEPH; only the
+    // returned flag follows the request.  Mirror that here.
+    let is_file_asteroid = matches!(
+        ipl as u32,
+        SE_CHIRON | SE_PHOLUS | SE_CERES | SE_PALLAS | SE_JUNO | SE_VESTA
+    );
+    if ipl >= 0 && (ipl as u32) > SE_AST_OFFSET {
+        let mpc = (ipl as u32) - SE_AST_OFFSET;
+        let (p, v, _) = eval_ast300_ssb_icrs(mpc, jd_tdb)?;
+        return Ok((p, v, req_src));
+    }
 
-    if !want_moseph {
+    let want_moseph = req_src == SEFLG_MOSEPH;
+    let src_flag = if req_src == SEFLG_MOSEPH && is_file_asteroid {
+        SEFLG_MOSEPH
+    } else {
+        req_src
+    };
+
+    if !want_moseph || is_file_asteroid {
         ensure_auto_mounted(None);
         if let Some(blob) = mounted_blob() {
             if let Some((p, v)) = eval_planet_in_blob(blob, ipl, jd_tdb) {
@@ -461,6 +467,11 @@ pub(crate) fn eval_body_ssb_icrs(
         && (ipl as u32) != SE_EARTH
     {
         return Err(format!("Body {ipl} requires mounted ephemeris blob"));
+    }
+
+    if want_moseph && (ipl as u32) == SE_MOON {
+        let (_, _, mp, mv, _, _, src) = eval_earth_moon_system(jd_tdb, iflag)?;
+        return Ok((mp, mv, src));
     }
 
     let (p, v) = eval_moseph_ssb_icrs(ipl, jd_tdb)?;

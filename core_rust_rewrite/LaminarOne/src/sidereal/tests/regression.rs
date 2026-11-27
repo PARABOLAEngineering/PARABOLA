@@ -43,6 +43,7 @@ fn nakshatra_mapping_exact_boundaries() {
 
 #[test]
 fn reproducibility_fingerprint_is_deterministic_and_sensitive() {
+    let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let jd = JulianDate::new(2460000.5, 0.125);
     let cfg_a = SiderealConfig::from_preset(SiderealPreset::ModernIau2006A, Ayanamsha::Lahiri);
     let mut cfg_b = cfg_a.clone();
@@ -65,6 +66,7 @@ fn reproducibility_fingerprint_is_deterministic_and_sensitive() {
 
 #[test]
 fn compare_configs_reports_coherent_deltas() {
+    let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let jd = JulianDate::from_f64(2460000.5);
     let trop = SphericalPosition::from_degrees(240.0, 0.0, 1.0).unwrap();
     let lahiri = SiderealConfig::from_short_spec("lahiri").unwrap();
@@ -79,6 +81,12 @@ fn compare_configs_reports_coherent_deltas() {
 #[test]
 fn rayon_parallel_calls_never_leak_swed_tls_state() {
     let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    // Start from the default engine configuration: other tests may leave a sidereal mode,
+    // topocentric site or astro models set globally, which would make the main-thread baseline
+    // and the long-lived Rayon workers start from different states.
+    crate::cache::set_sid_mode(0, 0.0, 0.0);
+    crate::cache::set_topo(0.0, 0.0, 0.0);
+    crate::cache::set_astro_models([0; 8]);
     // Capture sequential baseline for standard Tropical Sun at JD 2460000.5:
     let jd = 2460000.5;
     let mut ref_xx = [0.0f64; 6];
