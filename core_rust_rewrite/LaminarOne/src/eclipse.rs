@@ -159,13 +159,18 @@ impl Cheb {
 }
 
 /// Golden-section minimum of a unimodal `f` on `[a, b]`; returns `(t, f(t))`.
+/// The iteration count is capped: at Julian-day magnitudes the float spacing (~5e-10 d)
+/// exceeds any absolute tolerance worth asking for.
 fn golden_min(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> (f64, f64) {
     const R: f64 = 0.618_033_988_749_894_9;
     let mut c = b - R * (b - a);
     let mut d = a + R * (b - a);
     let mut fc = f(c);
     let mut fd = f(d);
-    while b - a > 1e-10 {
+    for _ in 0..64 {
+        if b - a <= 1e-10 {
+            break;
+        }
         if fc < fd {
             b = d;
             d = c;
@@ -191,9 +196,9 @@ fn bisect(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> Option<f64> {
     if !(fa.is_finite() && fb.is_finite()) || (fa > 0.0) == (fb > 0.0) {
         return None;
     }
-    while b - a > 1e-11 {
+    for _ in 0..80 {
         let m = 0.5 * (a + b);
-        if m <= a || m >= b {
+        if b - a <= 1e-11 || m <= a || m >= b {
             break;
         }
         let fm = f(m);

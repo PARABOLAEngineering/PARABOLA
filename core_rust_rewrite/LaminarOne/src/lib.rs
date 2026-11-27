@@ -8,6 +8,7 @@ pub mod bindings;
 pub mod blob;
 pub mod cache;
 pub mod cz_codec;
+pub mod eclipse;
 pub mod engine;
 pub mod fnlookup;
 pub mod fnmap;
