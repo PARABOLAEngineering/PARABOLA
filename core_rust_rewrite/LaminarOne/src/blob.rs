@@ -942,6 +942,16 @@ fn parse_deltat_usno(txt: &str) -> Vec<(f64, f64)> {
     rows
 }
 
+/// Catalog errata applied on top of `fk6_stars.tsv` rows of already-built blobs:
+/// `(key, rv_kms_wrong, rv_kms_corrected)`. Rows whose value differs from `rv_kms_wrong` (e.g. a
+/// blob rebuilt with the corrected table in `pack_cleanroom_ephe.py`) are left untouched.
+///
+/// * Vega (alpha Lyr): -20.6 km/s, Pulkovo compilation of radial velocities for Hipparcos stars
+///   (Gontcharov 2006, Astron. Lett. 32, 759; the CDS/SIMBAD adopted value) instead of the older
+///   GCRV -13.9 km/s. With Vega's 130 mas parallax and 350 mas/yr proper motion the radial velocity
+///   drives ~0.42"/(km/s) of perspective acceleration over 3 kyr.
+const FK6_RV_ERRATA: [(&str, f64, f64); 1] = [("alLyr", -13.9, -20.6)];
+
 fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
     let mut list = Vec::with_capacity(400);
     let mut index = HashMap::with_capacity(900);
@@ -958,8 +968,13 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
         let pm_ra_mas_yr = cols[4].parse::<f64>().unwrap_or(0.0);
         let pm_dec_mas_yr = cols[5].parse::<f64>().unwrap_or(0.0);
         let plx_mas = cols[6].parse::<f64>().unwrap_or(0.0);
-        let rv_kms = cols[7].parse::<f64>().unwrap_or(0.0);
+        let mut rv_kms = cols[7].parse::<f64>().unwrap_or(0.0);
         let vmag = cols[8].parse::<f64>().unwrap_or(9.9);
+        for &(k, wrong, fixed) in &FK6_RV_ERRATA {
+            if cols[0].trim() == k && (rv_kms - wrong).abs() < 1e-9 {
+                rv_kms = fixed;
+            }
+        }
         let key = cols[0].trim().to_string();
         let name = cols[1].trim().to_string();
         let idx = list.len();

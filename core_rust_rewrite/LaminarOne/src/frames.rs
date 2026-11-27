@@ -609,13 +609,16 @@ pub const AYANAMSHA_NAMES: [&str; 47] = [
 #[derive(Debug, Clone, Copy)]
 enum AyanSpec {
     FixedT0 { t0_jd: f64, ayan_t0_deg: f64 },
+    /// Star-anchored ayanamsha: the star's apparent longitude (full fixed-star pipeline:
+    /// space motion, parallax, deflection, aberration) minus `target_sid_lon_deg`.
     StellarAnchor {
         ra_deg: f64,
         dec_deg: f64,
         pm_ra_mas_yr: f64,
         pm_dec_mas_yr: f64,
+        plx_mas: f64,
+        rv_kms: f64,
         target_sid_lon_deg: f64,
-        def_fram: u32,
         meridian_proj: bool,
     },
     GalacticEquator { iau1958: bool, offset_deg: f64 },
@@ -632,6 +635,14 @@ pub fn ayanamsha_name(mode: i32) -> &'static str {
         "Fagan/Bradley"
     }
 }
+
+/// Galactic Centre anchor `[ra_deg, dec_deg, pm_ra*_mas_yr, pm_dec_mas_yr]` (J2000 ICRS) of the
+/// "Gal. Center = 0 Sag" (17) and Cochrane (40) ayanamshas: the reference library's catalog
+/// convention, black-box measured (17h45m40.0345s -29d00'28.141").
+const GALCEN_ANCHOR: [f64; 4] = [266.416_810_633, -29.007_817_115, -2.7557, -5.5470];
+/// VLBA (ICRF) position of Sgr A* (17h45m40.03599s -29d00'28.1699"), used by the Gil Brand (30)
+/// and Wilhelm (36) galactic-centre ayanamshas (black-box verified) and by the `SgrA*` fixed star.
+const SGRA_VLBA: [f64; 4] = [266.416_816_625_0, -29.007_824_972_2, -2.7557, -5.5470];
 
 fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> AyanSpec {
     let _ = prec_code;
@@ -659,12 +670,13 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         15 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.247_788_131_861 },
         16 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 19.992_959_400_184 },
         17 => AyanSpec::StellarAnchor {
-            ra_deg: 266.416_816_625_0,
-            dec_deg: -29.007_824_972_2,
-            pm_ra_mas_yr: -2.7557,
-            pm_dec_mas_yr: -5.5470,
+            ra_deg: GALCEN_ANCHOR[0],
+            dec_deg: GALCEN_ANCHOR[1],
+            pm_ra_mas_yr: GALCEN_ANCHOR[2],
+            pm_dec_mas_yr: GALCEN_ANCHOR[3],
+            plx_mas: 0.0,
+            rv_kms: 0.0,
             target_sid_lon_deg: 240.0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         18 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 0.0 },
@@ -677,43 +689,47 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         25 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.103_388_394_555 },
         26 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.005_763_294_555 },
         27 => AyanSpec::StellarAnchor {
-            // Spica (Alpha Virginis) fixed at 180° (0° Libra)
+            // Spica (alpha Vir) at 180 deg; astrometry = fk6_stars.tsv 'alVir'
             ra_deg: 201.298_247_36,
             dec_deg: -11.161_319_48,
             pm_ra_mas_yr: -42.35,
             pm_dec_mas_yr: -30.67,
+            plx_mas: 13.06,
+            rv_kms: 1.0,
             target_sid_lon_deg: 180.0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         28 => AyanSpec::StellarAnchor {
-            // Zeta Piscium (Revati) fixed at 359°50'
-            ra_deg: 18.432_859_239,
-            dec_deg: 7.575_352_117,
+            // zeta Psc (Revati) at 359d50'; astrometry = fk6_stars.tsv 'zePsc' (HIP 5737)
+            ra_deg: 18.432_863_958_3,
+            dec_deg: 7.575_354_027_8,
             pm_ra_mas_yr: 145.0,
             pm_dec_mas_yr: -55.69,
+            plx_mas: 18.76,
+            rv_kms: 15.0,
             target_sid_lon_deg: 359.833_333_333_333_3,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         29 => AyanSpec::StellarAnchor {
-            // Delta Cancri (Pushya / Asellus Australis) fixed at 106°00'00"
-            ra_deg: 131.171_249_949,
-            dec_deg: 18.154_305_671,
+            // delta Cnc (Pushya) at 106 deg; astrometry = fk6_stars.tsv 'deCnc' (HIP 42911)
+            ra_deg: 131.171_246_708_3,
+            dec_deg: 18.154_306_5,
             pm_ra_mas_yr: -17.67,
             pm_dec_mas_yr: -229.26,
+            plx_mas: 24.98,
+            rv_kms: 17.14,
             target_sid_lon_deg: 106.0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         30 => AyanSpec::StellarAnchor {
-            // R. Gil Brand (Galactic Center at 244°22'37")
-            ra_deg: 266.416_816_625_0,
-            dec_deg: -29.007_824_972_2,
-            pm_ra_mas_yr: -2.7557,
-            pm_dec_mas_yr: -5.5470,
+            // R. Gil Brand: Galactic Centre (VLBA Sgr A* position) at 244d22'37"
+            ra_deg: SGRA_VLBA[0],
+            dec_deg: SGRA_VLBA[1],
+            pm_ra_mas_yr: SGRA_VLBA[2],
+            pm_dec_mas_yr: SGRA_VLBA[3],
+            plx_mas: 0.0,
+            rv_kms: 0.0,
             target_sid_lon_deg: 244.376_946_49,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         31 => AyanSpec::GalacticEquator { iau1958: true, offset_deg: 0.0 },
@@ -721,44 +737,48 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         33 => AyanSpec::GalacticEquator { iau1958: false, offset_deg: -6.666_666_666_666_7 },
         34 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 30.017_793_876_738 },
         35 => AyanSpec::StellarAnchor {
-            // Lambda Scorpii (Shaula / Mula) anchored at 240°00' (0° Sagittarius)
-            ra_deg: 263.402_167_733,
-            dec_deg: -37.103_823_220,
+            // lambda Sco (Mula) at 240 deg; astrometry = fk6_stars.tsv 'laSco' (HIP 85927)
+            ra_deg: 263.402_167_166_7,
+            dec_deg: -37.103_823_555_6,
             pm_ra_mas_yr: -8.53,
             pm_dec_mas_yr: -30.80,
+            plx_mas: 5.71,
+            rv_kms: -3.0,
             target_sid_lon_deg: 240.0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         36 => AyanSpec::StellarAnchor {
-            // Ernst Wilhelm GalCent/Mula: meridian projection of Sgr A* anchored at 246°40'
-            ra_deg: 266.416_816_625_0,
-            dec_deg: -29.007_824_972_2,
-            pm_ra_mas_yr: -2.7557,
-            pm_dec_mas_yr: -5.5470,
+            // Ernst Wilhelm: meridian projection of the Galactic Centre (VLBA Sgr A*) at 246d40'
+            ra_deg: SGRA_VLBA[0],
+            dec_deg: SGRA_VLBA[1],
+            pm_ra_mas_yr: SGRA_VLBA[2],
+            pm_dec_mas_yr: SGRA_VLBA[3],
+            plx_mas: 0.0,
+            rv_kms: 0.0,
             target_sid_lon_deg: 246.666_672_0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: true,
         },
         37 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.575_846_984_989 },
         38 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.615_752_807_481 },
         39 => AyanSpec::StellarAnchor {
-            // True Sheoran (Asellus Australis / Delta Cancri anchored at 103.49264222°)
-            ra_deg: 131.171_249_949,
-            dec_deg: 18.154_305_671,
-            pm_ra_mas_yr: -16.82,
+            // delta Cnc (True Sheoran) at 103.49264222 deg; astrometry = fk6_stars.tsv 'deCnc'
+            ra_deg: 131.171_246_708_3,
+            dec_deg: 18.154_306_5,
+            pm_ra_mas_yr: -17.67,
             pm_dec_mas_yr: -229.26,
+            plx_mas: 24.98,
+            rv_kms: 17.14,
             target_sid_lon_deg: 103.492_642_22,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         40 => AyanSpec::StellarAnchor {
-            ra_deg: 266.416_816_625_0,
-            dec_deg: -29.007_824_972_2,
-            pm_ra_mas_yr: -2.7557,
-            pm_dec_mas_yr: -5.5470,
+            ra_deg: GALCEN_ANCHOR[0],
+            dec_deg: GALCEN_ANCHOR[1],
+            pm_ra_mas_yr: GALCEN_ANCHOR[2],
+            pm_dec_mas_yr: GALCEN_ANCHOR[3],
+            plx_mas: 0.0,
+            rv_kms: 0.0,
             target_sid_lon_deg: 270.0,
-            def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
         41 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 25.000_019_094_099 },
@@ -780,19 +800,6 @@ fn sph_to_cart_deg(ra_deg: f64, dec_deg: f64) -> [f64; 3] {
     [cd * cr, cd * sr, sd]
 }
 
-fn propagate_icrs_star_unit(
-    ra_deg: f64,
-    dec_deg: f64,
-    pm_ra_mas_yr: f64,
-    pm_dec_mas_yr: f64,
-    jd_tt: f64,
-) -> [f64; 3] {
-    let dt_yr = (jd_tt - J2000) / 365.25;
-    let cosd = (dec_deg * DEG2RAD).cos().abs().max(1e-12);
-    let dra_deg = (pm_ra_mas_yr * dt_yr) / (3_600_000.0 * cosd);
-    let ddec_deg = (pm_dec_mas_yr * dt_yr) / 3_600_000.0;
-    normalize3(sph_to_cart_deg(ra_deg + dra_deg, dec_deg + ddec_deg))
-}
 
 /// Precession theory in which an ayanamsha's `(t0, ayan_t0)` definition was originally published
 /// (`0` = none, i.e. the definition is model-independent or anchored at J2000.0).
@@ -963,14 +970,29 @@ fn norm360_strict(deg: f64) -> f64 {
             dec_deg,
             pm_ra_mas_yr,
             pm_dec_mas_yr,
+            plx_mas,
+            rv_kms,
             target_sid_lon_deg,
             meridian_proj,
-            ..
         } => {
             // Star-anchored ("true") ayanamshas: ECL_T0 / SSY_PLANE / NO_PREC_OFFSET are ignored.
-            let v_icrs =
-                propagate_icrs_star_unit(ra_deg, dec_deg, pm_ra_mas_yr, pm_dec_mas_yr, jd_tt);
-            let v_app = crate::astrometry::apply_apparent_star_icrs(v_icrs, jd_tt, iflag);
+            // The anchor is reduced like a fixed star (geocentric), honouring NOGDEFL/NOABERR/TRUEPOS.
+            let st = crate::astrometry::StarAstrometry {
+                ra_deg,
+                dec_deg,
+                pm_ra_mas_yr,
+                pm_dec_mas_yr,
+                plx_mas,
+                rv_kms,
+            };
+            let anchor_flag = (iflag as u32)
+                & (crate::bindings::SEFLG_SWIEPH
+                    | crate::bindings::SEFLG_MOSEPH
+                    | crate::bindings::SEFLG_JPLEPH
+                    | crate::bindings::SEFLG_TRUEPOS
+                    | crate::bindings::SEFLG_NOGDEFL
+                    | crate::bindings::SEFLG_NOABERR);
+            let v_app = crate::astrometry::star_apparent_icrs(&st, jd_tt, anchor_flag, None);
             let ayan_deg = if meridian_proj {
                 let v_eq = mat3_apply(&eq_date, v_app);
                 let ra_date = v_eq[1].atan2(v_eq[0]);

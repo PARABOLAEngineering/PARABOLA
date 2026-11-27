@@ -301,8 +301,12 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 }
             }
             // Tier 3: SMH (2016) Royal Society Table S15 cubic spline + tidal acceleration adjustment
+            // from the spline's lunar tidal acceleration (-25.85"/cy^2) to that of the ephemeris
+            // in use: dT += -0.000091 (ndot - ndot0) (y - 1955)^2 s (Stephenson & Morrison 1984;
+            // Explanatory Supplement 1992, sect. 2.553). Black-box verified (fitted 0.07826 s/cy^2
+            // about 1955.0 for DE441's -25.936"/cy^2).
             let mut dt = eval_smh2016_spline(year);
-            if year < 1955.5 {
+            if year < 1955.0 {
                 let ef = ephe_flag as u32;
                 let ndot = if (ef & SEFLG_MOSEPH) != 0 {
                     -25.580
@@ -311,8 +315,8 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 } else {
                     -25.800
                 };
-                let t100 = (year - 1955.5) / 100.0;
-                dt += -0.910_72 * (ndot - (-25.85)) * t100 * t100;
+                let dy = year - 1955.0;
+                dt += -0.000_091 * (ndot - (-25.85)) * dy * dy;
             }
             dt
         }

@@ -1264,23 +1264,75 @@ pub unsafe extern "C" fn swe_get_planet_name(ipl: c_int, spname: *mut c_char) ->
     spname
 }
 
-/// Applies solar gravitational light deflection and annual aberration to a star's ICRS direction
-/// unless suppressed by `SEFLG_TRUEPOS` / `SEFLG_NOGDEFL` / `SEFLG_NOABERR`.
-pub(crate) fn apply_apparent_star_icrs(v_icrs: [f64; 3], jd_tt: f64, iflag: i32) -> [f64; 3] {
-    let flag_u = iflag as u32;
-    let mut u = v_icrs;
-    if (flag_u & SEFLG_TRUEPOS) == 0 {
-        let tdb = tt_to_tdb(jd_tt);
-        if let Ok((ep, ev, _)) = eval_body_ssb_icrs(SE_EARTH as i32, tdb, iflag) {
-            if (flag_u & SEFLG_NOGDEFL) == 0 {
-                if let Ok((sp, _, _)) = eval_body_ssb_icrs(SE_SUN as i32, tdb, iflag) {
-                    let e_vec = sub3(ep, sp);
-                    u = apply_deflection(u, u, e_vec, TWO_GM_SUN_OVER_C2);
-                }
+/// ICRS catalog astrometry of a star at epoch J2000.0.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct StarAstrometry {
+    pub ra_deg: f64,
+    pub dec_deg: f64,
+    /// `mu_alpha* = mu_alpha cos(dec)` (mas/yr)
+    pub pm_ra_mas_yr: f64,
+    pub pm_dec_mas_yr: f64,
+    pub plx_mas: f64,
+    pub rv_kms: f64,
+}
+
+/// Apparent ICRS unit vector of a catalog star for the observer selected by `flag_u`:
+/// rigorous linear space motion (proper motion + radial velocity, i.e. including perspective
+/// acceleration; Hipparcos Catalogue Vol. 1 sect. 1.5.5), parallax for the observer's barycentric
+/// position, solar light deflection and aberration (unless HELCTR/BARYCTR/TRUEPOS/NOGDEFL/NOABERR).
+/// `site` is the optional topocentric `(position, velocity)` offset in ICRS (AU, AU/day).
+pub(crate) fn star_apparent_icrs(
+    st: &StarAstrometry,
+    jd_tt: f64,
+    flag_u: u32,
+    site: Option<([f64; 3], [f64; 3])>,
+) -> [f64; 3] {
+    let dt_yr = (jd_tt - J2000) / 365.25;
+    let (sr, cr) = (st.ra_deg * DEG2RAD).sin_cos();
+    let (sd, cd) = (st.dec_deg * DEG2RAD).sin_cos();
+    let p0 = [cd * cr, cd * sr, sd];
+    let v_ra = st.pm_ra_mas_yr * 1e-3 * ASEC2RAD; // rad/yr
+    let v_dec = st.pm_dec_mas_yr * 1e-3 * ASEC2RAD;
+    let k_rv = if st.plx_mas > 0.0 {
+        (st.rv_kms / 4.740_470_463_533_348) * (st.plx_mas * 1e-3 * ASEC2RAD)
+    } else {
+        0.0
+    };
+    let v_unit_yr = [
+        -v_ra * sr - v_dec * sd * cr + k_rv * p0[0],
+        v_ra * cr - v_dec * sd * sr + k_rv * p0[1],
+        v_dec * cd + k_rv * p0[2],
+    ];
+    let mut u = normalize3(add3(p0, scale3(v_unit_yr, dt_yr)));
+
+    let is_helio = (flag_u & SEFLG_HELCTR) != 0;
+    let is_bary = (flag_u & SEFLG_BARYCTR) != 0;
+    let no_gdefl = is_helio || is_bary || (flag_u & (SEFLG_TRUEPOS | SEFLG_NOGDEFL)) != 0;
+    let no_aberr = is_helio || is_bary || (flag_u & (SEFLG_TRUEPOS | SEFLG_NOABERR)) != 0;
+    if is_bary {
+        return u;
+    }
+    let tdb = tt_to_tdb(jd_tt);
+    let obs_res = if is_helio {
+        eval_body_ssb_icrs(SE_SUN as i32, tdb, flag_u as i32).map(|(p, v, _)| (p, v))
+    } else {
+        eval_body_ssb_icrs(SE_EARTH as i32, tdb, flag_u as i32).map(|(ep, ev, _)| match site {
+            Some((sp, sv)) => (add3(ep, sp), add3(ev, sv)),
+            None => (ep, ev),
+        })
+    };
+    if let Ok((obs_p, obs_v)) = obs_res {
+        if st.plx_mas > 0.0 {
+            let plx_rad = st.plx_mas * 1e-3 * ASEC2RAD;
+            u = normalize3(sub3(u, scale3(obs_p, plx_rad)));
+        }
+        if !no_gdefl {
+            if let Ok((sp, _, _)) = eval_body_ssb_icrs(SE_SUN as i32, tdb, flag_u as i32) {
+                u = apply_deflection(u, u, sub3(obs_p, sp), TWO_GM_SUN_OVER_C2);
             }
-            if (flag_u & SEFLG_NOABERR) == 0 {
-                u = apply_aberration(u, ev);
-            }
+        }
+        if !no_aberr {
+            u = apply_aberration(u, obs_v);
         }
     }
     u
@@ -1322,62 +1374,17 @@ pub unsafe extern "C" fn swe_fixstar2_ut(
 
     let snap = current_state_snapshot();
     let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, flag_u as i32);
-    let dt_yr = (jd_tt - J2000) / 365.25;
-
-    let (sr, cr) = (st.ra_deg * DEG2RAD).sin_cos();
-    let (sd, cd) = (st.dec_deg * DEG2RAD).sin_cos();
-    let p0 = [cd * cr, cd * sr, sd];
-    let v_ra = (st.pm_ra_mas_yr * 1e-3 * ASEC2RAD) * 1.0; // rad/yr
-    let v_dec = st.pm_dec_mas_yr * 1e-3 * ASEC2RAD;
-    let k_rv = if st.plx_mas > 0.0 {
-        (st.rv_kms / 4.740_470_463_533_348) * (st.plx_mas * 1e-3 * ASEC2RAD)
-    } else {
-        0.0
+    let astro = StarAstrometry {
+        ra_deg: st.ra_deg,
+        dec_deg: st.dec_deg,
+        pm_ra_mas_yr: st.pm_ra_mas_yr,
+        pm_dec_mas_yr: st.pm_dec_mas_yr,
+        plx_mas: st.plx_mas,
+        rv_kms: st.rv_kms,
     };
-    let v_unit_yr = [
-        -v_ra * sr - v_dec * sd * cr + k_rv * p0[0],
-        v_ra * cr - v_dec * sd * sr + k_rv * p0[1],
-        v_dec * cd + k_rv * p0[2],
-    ];
-    let p_prop = normalize3(add3(p0, scale3(v_unit_yr, dt_yr)));
-    let mut u = p_prop;
-
-    let is_helio = (flag_u & SEFLG_HELCTR) != 0;
-    let is_bary = (flag_u & SEFLG_BARYCTR) != 0;
-    let is_topo = (flag_u & SEFLG_TOPOCTR) != 0 && !is_helio && !is_bary;
-    let no_gdefl = is_helio || is_bary || (flag_u & (SEFLG_TRUEPOS | SEFLG_NOGDEFL)) != 0;
-    let no_aberr = is_helio || is_bary || (flag_u & (SEFLG_TRUEPOS | SEFLG_NOABERR)) != 0;
-
-    if !is_bary {
-        let tdb = tt_to_tdb(jd_tt);
-        let obs_res = if is_helio {
-            eval_body_ssb_icrs(SE_SUN as i32, tdb, flag_u as i32).map(|(p, v, _)| (p, v))
-        } else {
-            eval_body_ssb_icrs(SE_EARTH as i32, tdb, flag_u as i32).map(|(ep, ev, _)| {
-                if is_topo {
-                    let (sp, sv) = site_icrs_au(tjd_ut, jd_tt, snap);
-                    (add3(ep, sp), add3(ev, sv))
-                } else {
-                    (ep, ev)
-                }
-            })
-        };
-        if let Ok((obs_p, obs_v)) = obs_res {
-            if st.plx_mas > 0.0 {
-                let plx_rad = st.plx_mas * 1e-3 * ASEC2RAD;
-                u = normalize3(sub3(u, scale3(obs_p, plx_rad)));
-            }
-            if !no_gdefl {
-                if let Ok((sp, _, _)) = eval_body_ssb_icrs(SE_SUN as i32, tdb, flag_u as i32) {
-                    let e_vec = sub3(obs_p, sp);
-                    u = apply_deflection(u, u, e_vec, TWO_GM_SUN_OVER_C2);
-                }
-            }
-            if !no_aberr {
-                u = apply_aberration(u, obs_v);
-            }
-        }
-    }
+    let is_topo = (flag_u & SEFLG_TOPOCTR) != 0 && (flag_u & (SEFLG_HELCTR | SEFLG_BARYCTR)) == 0;
+    let site = if is_topo { Some(site_icrs_au(tjd_ut, jd_tt, snap)) } else { None };
+    let u = star_apparent_icrs(&astro, jd_tt, flag_u, site);
 
     let pos_out = transform_icrs_to_requested(u, jd_tt, flag_u, snap);
     let out = unsafe { std::slice::from_raw_parts_mut(xx, 6) };
