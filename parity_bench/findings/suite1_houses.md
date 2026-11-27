@@ -189,6 +189,18 @@ The residual vs OLD is ≤ ~4e-5 °/day in the ARMC rate (≤ 1e-7 relative in c
 OLD's constant. That is (c): NEW is the exact time derivative of its positions, independently confirmed
 by exact-step differentiation of OLD's own ARMC.
 
+## Class G-SID — Gauquelin `'G'` polar fallback in sidereal mode (outside the grid; `'G'` not in the harness list)
+
+**Cause, (a) BUG in NEW.** On the Porphyry fallback (polar circle, rc = −1) only cusps 1..=12 are
+meaningful and slots 13..=36 are zero. The 36-slot output loop still applied the sidereal correction to
+every slot, so NEW returned `(0 − ayanamsa) mod 360` (e.g. 335.77°) in slots 13..=36, where OLD returns 0.
+
+**Fix.** Track the number of valid sectors (`g_valid` = 36, or 12 on fallback) and write plain zeros
+(position and speed) for the rest.
+
+**Evidence.** `swe_houses_ex2` sweep, sidereal: 311/595 → 3/595 bad cases. The remaining 3 are the 2100-date
+ARMC residual at ±66.56°, 0.34" (see Residuals).
+
 ## Residuals with no code change
 
 * **W (whole sign) at exactly ±90° (outside the harness dates).** At the pole the Asc is the equinox,

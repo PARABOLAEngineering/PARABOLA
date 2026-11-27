@@ -795,6 +795,8 @@ fn compute_armc_houses(
 
     let mut rc = 0i32;
     let mut n_cusps = 12usize;
+    // Number of meaningful Gauquelin sectors (36, or 12 on the Porphyry fallback).
+    let mut g_valid = 36usize;
     let mut g_cusps = [Dual::c(0.0); 36];
     let mut c12 = [Dual::c(0.0); 12];
 
@@ -816,7 +818,8 @@ fn compute_armc_houses(
                 rc = -1;
                 let p12 = solve_porphyry(asc, mc);
                 c12 = p12;
-                // Preserve 12 Porphyry cusps in slots 1..=12 on polar fallback
+                // Preserve 12 Porphyry cusps in slots 1..=12 on polar fallback; slots 13..=36 stay 0.
+                g_valid = 12;
                 for i in 0..12 {
                     g_cusps[i] = p12[i];
                 }
@@ -824,6 +827,7 @@ fn compute_armc_houses(
                 g_cusps = g36;
             } else {
                 rc = -1;
+                g_valid = 12;
                 let p12 = solve_porphyry(asc, mc);
                 for i in 0..12 {
                     g_cusps[i] = p12[i];
@@ -1086,6 +1090,16 @@ fn compute_armc_houses(
     }
     if n_cusps == 36 && cusps_out.len() > 36 {
         for i in 0..36 {
+            if i >= g_valid {
+                // Unused sectors on the 12-cusp fallback: plain zeros (no sidereal/unit transform).
+                cusps_out[i + 1] = 0.0;
+                if let Some(cs) = cusp_speed_out.as_deref_mut() {
+                    if cs.len() > i + 1 {
+                        cs[i + 1] = 0.0;
+                    }
+                }
+                continue;
+            }
             let (mut deg, mut spd) = g_cusps[i].to_norm_deg_pair();
             if is_sidereal {
                 deg = (deg - ay_off).rem_euclid(360.0);
