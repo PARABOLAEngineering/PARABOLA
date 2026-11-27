@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "PARABOLA Astrology Suite" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "flutter_ui" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Department of the Unseen. Licensed under AGPL-3.0-or-later." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Department of the Unseen. Licensed under Apache-2.0." "\0"
             VALUE "OriginalFilename", "flutter_ui.exe" "\0"
             VALUE "ProductName", "PARABOLA" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

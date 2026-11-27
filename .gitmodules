@@ -1,3 +1,0 @@
-[submodule "core_rust_rewrite/LaminarOne"]
-	path = core_rust_rewrite/LaminarOne
-	url = https://github.com/parabolaengineering/laminarone_multithread.git

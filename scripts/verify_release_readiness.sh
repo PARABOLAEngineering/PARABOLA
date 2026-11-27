@@ -85,11 +85,26 @@ check_no_grep -F 'signingConfigs.getByName("debug")' "build.gradle.kts refuses s
 check_no_grep -F "ADMOB_IOS_APP_ID" "iOS ParabolaRust.xcconfig omits hardcoded test ADMOB_IOS_APP_ID" "iOS ParabolaRust.xcconfig must not hardcode ADMOB_IOS_APP_ID" flutter_ui/ios/Flutter/ParabolaRust.xcconfig
 check_no_grep -F "GADApplicationIdentifier" "iOS Info.plist omits GADApplicationIdentifier in default FOSS tree" "iOS Info.plist must omit GADApplicationIdentifier by default" flutter_ui/ios/Runner/Info.plist
 
-echo "==> 3. Submodule & Git index hygiene"
-if grep -q 'path = core_rust_rewrite/LaminarOne' .gitmodules && grep -q 'https://github.com/' .gitmodules && ! grep -q 'core/LaminarOne' .gitmodules; then
-  pass ".gitmodules maps HTTPS core_rust_rewrite/LaminarOne cleanly"
+echo "==> 3. Licensing, submodule & Git index hygiene"
+if [ ! -e .gitmodules ] && [ -z "$(git ls-files -s | awk '$1=="160000"')" ]; then
+  pass "No git submodules (LaminarOne is tracked in-tree; nothing can pull in the AGPL predecessor core)"
 else
-  fail ".gitmodules is missing HTTPS core_rust_rewrite/LaminarOne or still references core/LaminarOne"
+  fail ".gitmodules or a gitlink exists; LaminarOne must stay tracked in-tree"
+fi
+if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AUDIT.md' ':!flutter_ui/assets/licenses/' ':!scripts/verify_release_readiness.sh' ':!THIRD_PARTY_NOTICES.md' ':!core_rust_rewrite/LaminarOne/pack_cleanroom_ephe.py' >/dev/null; then
+  fail "AGPL/Affero license text found outside the relicensing notes (git grep -nE 'AGPL|Affero')"
+else
+  pass "No AGPL declarations outside the relicensing notes"
+fi
+if git ls-files | grep -qiE '(^|/)(swe[a-z]*\.(c|h)|sweph\.h|sefstars\.txt|seorbel\.txt|seleapsec\.txt|[^/]*\.se1)$'; then
+  fail "Swiss Ephemeris source or data file is tracked"
+else
+  pass "No Swiss Ephemeris source or data files tracked"
+fi
+if python3 scripts/gen_third_party_licenses.py --check; then
+  pass "flutter_ui/assets/licenses/ (LICENSE, NOTICE, third-party licenses) is current"
+else
+  fail "Bundled license texts are stale; run scripts/gen_third_party_licenses.py"
 fi
 
 if git ls-files | grep -qE '^core/LaminarOne$|^PARABOLA_VAULT/|^RE_charts/|^rules\.txt$|^reed_marin_|^ty_|key\.properties$|-signing\.properties$|\.(jks|keystore|p12)$|\.cloud_credentials\.json$'; then

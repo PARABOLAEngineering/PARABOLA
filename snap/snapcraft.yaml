@@ -4,11 +4,11 @@ version: '1.0.0'
 summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library
 description: |
   PARABOLA is a free, libre, open-source astrological computation and research
-  suite engineered in Rust (Laminar One) and Flutter under AGPL-3.0-or-later.
+  suite engineered in Rust (Laminar One) and Flutter under the Apache License 2.0.
   Computes +/-13,000-year planetary, lunar, node, asteroid, and fixed-star
   ephemerides natively offline using JPL DE441 / Swiss Ephemeris with zero
   telemetry and zero cloud dependencies.
-license: AGPL-3.0-or-later
+license: Apache-2.0
 grade: stable
 confinement: strict
 icon: packaging/linux/org.deptoftheunseen.PARABOLA.png

@@ -1,7 +1,7 @@
 # PARABOLA Advanced Sidereal Engine (`laminar_one::sidereal`)
 
 **Component:** `laminar_one::sidereal` (`core_rust_rewrite/LaminarOne/src/sidereal/`)  
-**License:** `AGPL-3.0-or-later`  
+**License:** `Apache-2.0`  
 **Astronomical Kernel:** Vendored Swiss Ephemeris `2.10.03` + Embedded JPL `DE441`  
 
 ---
@@ -167,7 +167,7 @@ Measured with `cargo build --release` followed by `./target/release/parabola sid
 ## 7. Clean-Room & License Provenance
 
 - Mathematical formulations for IAU 2006/2000A, Lieske IAU 1976, Laskar 1986, Hipparcos/Murray 1989 Galactic triad, and Souami & Souchay 2012 Invariable Plane are implemented cleanly in Rust directly from published peer-reviewed astronomical literature. No external IAU SOFA C source code was copied into Laminar One.
-- Published under `AGPL-3.0-or-later`.
+- Published under `Apache-2.0`.
 
 ---
 

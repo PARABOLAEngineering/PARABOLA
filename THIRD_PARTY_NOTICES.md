@@ -6,7 +6,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 ## 1. Clean-Room Ephemeris Core (`core_rust_rewrite/LaminarOne`)
 
-`LaminarOne` in this branch is a **100% pure-Rust clean-room implementation** (`Apache-2.0`) built strictly from published peer-reviewed astronomical standards and NASA/JPL public-domain data with **zero third-party C/AGPL ephemeris source files**:
+`LaminarOne` in this branch is an **independent pure-Rust reimplementation** (`Apache-2.0`) built from published astronomical standards and NASA/JPL data. It contains **no Swiss Ephemeris source code, data files or binaries**; its `swe_*`-compatible C API exists for interoperability only. Some wrapper code is carried over from PARABOLA's earlier AGPL releases and has been relicensed to Apache-2.0 by its sole copyright holder (see `NOTICE`):
 
 - **Reference Frames & Precession-Nutation:** Pure-Rust implementations of IAU 2006 (P03, Fukushima–Williams angles), IAU 2000A_R06 / 2000B nutation, IAU 1980, IAU 1976, Laskar (1986), and Vondrák, Capitaine & Wallace (2011) + 2012 Corrigendum long-span (`±200,000` yr) ecliptic/equatorial precession.
 - **Time Scales & ΔT:** TT/TAI/TDB (`Fairhead & Bretagnon 1990`), historical ΔT (`Stephenson, Morrison & Hohenkerk 2016`), and IERS `finals2000A.all` Earth orientation parameters.
@@ -32,7 +32,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 ## 4. NASA Public-Domain Astronomical Imagery (`flutter_ui/assets/knowledge/nasa/`)
 
-Unless specifically copyrighted, NASA imagery, visualizations, and scientific reference photographs are not protected by copyright (17 U.S.C. § 105 / NASA Media Usage Guidelines) and are used with mission/instrument credit only (without implying endorsement):
+Except `jupiter.jpg` (CC BY, see table), NASA imagery, visualizations, and scientific reference photographs are not protected by copyright (17 U.S.C. § 105 / NASA Media Usage Guidelines) and are used with mission/instrument credit only (without implying endorsement):
 
 | Asset | NASA Media ID | Mission / Credit |
 | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ Unless specifically copyrighted, NASA imagery, visualizations, and scientific re
 | `venus.jpg` | `PIA00271` | NASA / JPL-Caltech / Magellan |
 | `earth.jpg` | `AS17-148-22727` | NASA / Apollo 17 Crew |
 | `mars.jpg` | `PIA00407` | NASA / JPL-Caltech / MSSS |
-| `jupiter.jpg` | `PIA22946` | NASA / JPL-Caltech / SwRI / MSSS / Kevin M. Gill |
+| `jupiter.jpg` | `PIA22946` | Enhanced image by Kevin M. Gill (**CC BY**), based on images courtesy of NASA/JPL-Caltech/SwRI/MSSS; resized for this app. *Not public domain.* |
 | `saturn.jpg` | `PIA11141` | NASA / JPL-Caltech / Space Science Institute |
 | `uranus.jpg` | `PIA18182` | NASA / JPL-Caltech / Voyager 2 |
 | `neptune.jpg` | `PIA01492` | NASA / JPL / Voyager 2 |

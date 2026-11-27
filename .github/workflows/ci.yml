@@ -10,11 +10,9 @@ jobs:
     name: Rust Core, CLI & Flutter Suite (Linux)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository with submodules
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: recursive
-          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
 
       - name: Install Linux desktop & build dependencies
         run: |

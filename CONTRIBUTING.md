@@ -38,4 +38,4 @@ cd ..
 
 ## Licensing
 
-By submitting a contribution to PARABOLA, you agree that your work will be licensed under the **GNU Affero General Public License v3.0 or later** (`AGPL-3.0-or-later`; see [`LICENSE`](LICENSE)).
+By submitting a contribution to PARABOLA, you agree that your work will be licensed under the **Apache License, Version 2.0** (`Apache-2.0`; see [`LICENSE`](LICENSE)), the same license under which PARABOLA is distributed (inbound = outbound). Please add a `Signed-off-by:` line to each commit (Developer Certificate of Origin, https://developercertificate.org/).

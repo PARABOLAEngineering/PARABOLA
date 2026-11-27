@@ -1,6 +1,6 @@
 # PARABOLA — Dependency, Reuse & Software-Freedom Audit (Phase 0)
 
-**Authority Reference:** Strict GNU Free Software Philosophy — the Four Freedoms (0: Run, 1: Study/Modify, 2: Redistribute, 3: Improve/Share), strong network copyleft (`AGPL-3.0-or-later`), zero non-free dependencies, zero SaaS/cloud/telemetry/DRM/artificial restrictions, user autonomy, deterministic offline reproducibility, and minimal bloat, using Richard Stallman's published software-freedom writings as the doctrinal benchmark.  
+**Authority Reference:** Strict GNU Free Software Philosophy — the Four Freedoms (0: Run, 1: Study/Modify, 2: Redistribute, 3: Improve/Share), permissive `Apache-2.0` licensing, zero non-free dependencies, zero SaaS/cloud/telemetry/DRM/artificial restrictions, user autonomy, deterministic offline reproducibility, and minimal bloat, using Richard Stallman's published software-freedom writings as the doctrinal benchmark.  
 **Audit Scope:** Complete read-only audit of PARABOLA's Rust workspace manifests, C/ephemeris core, Flutter/Android dependencies, data vault formats, distribution pipelines, and 4-layer reuse architecture prior to Phase 1 implementation.
 
 ---
@@ -8,7 +8,7 @@
 ## 1. Existing Architecture Reuse Doctrine (No-Rewrite Enforcement)
 
 PARABOLA is already an optimized, offline-first, deterministic four-layer system (`AGENTS.md`):
-1. **Core (`core_rust_rewrite/LaminarOne` + `src/`):** Vendored Swiss Ephemeris `2.10.03` + embedded JPL `DE441` (`105 MB`), 6-stage pure-Rust 3×3 orthogonal `laminar_one::sidereal` engine, thread-local caches, Rayon parallelism, `analysis.rs`, `dasha.rs`, `lots.rs`, `arabic_parts.rs`, `zr.rs`, `timeline.rs`, `patterns.rs`, `script.rs`, `phenomena.rs`, `fixed_stars.rs`, `lunations.rs`, `knowledge*.rs`, `cases.rs`, `ui_theme.rs`.
+1. **Core (`core_rust_rewrite/LaminarOne` + `src/`):** clean-room pure-Rust LaminarOne ephemeris engine (no Swiss Ephemeris code) + packed JPL `DE441` blob, 6-stage pure-Rust 3×3 orthogonal `laminar_one::sidereal` engine, thread-local caches, Rayon parallelism, `analysis.rs`, `dasha.rs`, `lots.rs`, `arabic_parts.rs`, `zr.rs`, `timeline.rs`, `patterns.rs`, `script.rs`, `phenomena.rs`, `fixed_stars.rs`, `lunations.rs`, `knowledge*.rs`, `cases.rs`, `ui_theme.rs`.
 2. **Daemon & Intent Bus (`apheliond` + `src/intent.rs`):** Every pure computation and vault action is exposed as a typed `Command`/`CommandResult` wrapped in `dispatch_intent_traced` with flight-recorder telemetry (`FLIGHT_RECORDER`) and Unix-socket IPC.
 3. **Standalone CLI (`src/cli.rs`, `src/*_cli.rs`):** Full 1:1 offline parity with the GUI (`--json` and human-readable outputs), serving as an automated scripting interface and desktop fallback.
 4. **Modular GUI & Frozen C-ABI FFI (`flutter_ui/` + `src/ffi.rs`):** Strict **14-symbol** C-ABI surface in `src/ffi.rs` (`free_parabola_string`, `get_body_name`, `get_default_body_ids`, `resolve_local_datetime_json`, `init_astrology_engine`, `get_chart_planets_batch`, `get_chart_houses_batch`, `get_city_coordinates`, `find_planet_ingress`, `get_zr_periods_json`, `get_zr_subperiods_json`, `get_acg_lines_json`, `get_lunations_json`, `dispatch_intent_json`). All Phase 1–8 capabilities route exclusively through `dispatch_intent_json` so the C-ABI surface remains frozen at 14 symbols and zero astrological math is duplicated in Dart.
@@ -17,17 +17,15 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 
 ## 2. Complete Dependency & Licensing Audit
 
-### 2.1 Workspace License & Copyleft Integrity
-- **Root License:** `LICENSE` is verbatim **GNU Affero General Public License v3.0 (AGPL-3.0)**.
-- **Crate Manifests:** All three workspace crates declare `edition = "2024"` and `license = "AGPL-3.0-or-later"`:
-  - `Cargo.toml` (`parabola_cli` / lib `parabola`, `v1.0.0`, `["lib", "staticlib", "cdylib"]`)
-  - `core_rust_rewrite/LaminarOne/Cargo.toml` (`laminar_one`, `v0.1.0`, `["cdylib", "staticlib", "rlib"]`)
-  - `apheliond/Cargo.toml` (`apheliond`, `v1.0.0`)
-- **Distribution Metadata:** F-Droid (`fdroid/org.deptoftheunseen.PARABOLA.yml`), Flatpak (`packaging/flatpak/org.deptoftheunseen.PARABOLA.yml`), and Snap (`snap/snapcraft.yaml`) declare `AGPL-3.0-or-later`.
+### 2.1 Workspace License
+- **Root License:** `LICENSE` is the verbatim **Apache License, Version 2.0**.
+- **Crate Manifests:** All three workspace crates declare `license = "Apache-2.0"` (`Cargo.toml`, `core_rust_rewrite/LaminarOne/Cargo.toml`, `apheliond/Cargo.toml`).
+- **Distribution Metadata:** F-Droid, Flatpak/AppStream metainfo, Snap, fastlane and the Windows version resource declare `Apache-2.0`.
+- **Relicensing:** earlier PARABOLA releases were published under AGPL-3.0-or-later; see `NOTICE` for the sole copyright holder's relicensing statement.
 
 ### 2.2 Direct Rust Workspace Dependency Inventory
 
-| Crate | Dependency | Version & Features | Upstream License | AGPL-3.0+ Compatible |
+| Crate | Dependency | Version & Features | Upstream License | Apache-2.0 Compatible |
 | :--- | :--- | :--- | :--- | :---: |
 | `parabola_cli` | `argon2` | `0.5` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `blake3` | `1.8.2` | CC0-1.0 OR Apache-2.0 OR Apache-2.0-LLVM | Yes |
@@ -38,7 +36,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 | `parabola_cli` | `flate2` | `1.0` (`default-features=false`, `rust_backend`) | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `getrandom` | `0.2` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `image` | `0.25` (`default-features=false`, `png,jpeg,webp`) | MIT OR Apache-2.0 | Yes |
-| `parabola_cli` | `laminar_one` | path `core_rust_rewrite/LaminarOne` | AGPL-3.0-or-later | Yes |
+| `parabola_cli` | `laminar_one` | path `core_rust_rewrite/LaminarOne` | Apache-2.0 | Yes |
 | `parabola_cli` | `qrcode` | `0.14` (`default-features=false`) | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `rayon` | `1.10.0` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `rqrr` | `0.8` | MIT OR Apache-2.0 | Yes |
@@ -46,14 +44,14 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 | `parabola_cli` | `serde_json` | `1.0.145` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `toml` | `0.9.8` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `zeroize` | `1.8` (`derive`) | Apache-2.0 OR MIT | Yes |
-| `laminar_one` | `rayon`, `serde` (`derive`), build `cc` (`1.2.46`) | pinned in `Cargo.lock` | MIT OR Apache-2.0 | Yes |
+| `laminar_one` | `rayon`, `serde` (`derive`) | pinned in `Cargo.lock` | MIT OR Apache-2.0 | Yes |
 | `apheliond` | `parabola_cli`, `anyhow`, `chrono`, `clap`, `env_logger`, `log`, `rmp-serde`, `serde`, `tokio` | pinned in `Cargo.lock` | MIT / MIT OR Apache-2.0 | Yes |
 
 *(Phase 0 Hygiene Applied: `THIRD_PARTY_NOTICES.md` Section 6 updated to enumerate `argon2`, `chacha20poly1305`, `getrandom`, and `zeroize` alongside the other Rust workspace crates.)*
 
 ### 2.3 Vendored C Core, Ephemeris, Geospatial, Font & Literature Assets
-- **Swiss Ephemeris `2.10.03`:** Dual-licensed AGPL / Professional; PARABOLA lawfully elects **AGPL-3.0-or-later** with verbatim notices preserved in `LICENSE.TXT` and `THIRD_PARTY_NOTICES.md`, honoring Astrodienst's non-endorsement requirement in all docs and UI strings.
-- **JPL DE441 (`ephe_blob.S`):** U.S. government / NASA-JPL public-domain scientific ephemeris (`-13,200 .. +17,191 CE`), packed deterministically via stdlib-only `pack_ephe.py`.
+- **No Swiss Ephemeris:** this branch contains no Swiss Ephemeris source, data files (`.se1`, `sefstars.txt`, `seorbel.txt`) or binaries. LaminarOne exposes a `swe_*`-compatible C ABI for interoperability only, implemented from public API documentation and black-box behavior.
+- **JPL DE441 (`ephe_blob.bin`, `PARABOLA-CZ-01` container):** NASA/JPL scientific ephemeris (`-13,200 .. +17,191 CE`), packed by `laminar_cz_pack`; provenance in `core_rust_rewrite/LaminarOne/ephe/CLEANROOM_PROVENANCE.md`.
 - **GeoNames `cities500` (`location.tsv`):** 32,854 entries, **CC BY 4.0**, rebuilt from plain-text source by root `build.rs` (`PARABOLA_REBUILD_LOCATION_SOA=1` enforced in F-Droid builds).
 - **Natural Earth Coastlines (`CC0`), DejaVu Sans & Mononoki Nerd Font (`Bitstream/SIL OFL-1.1`), 16 NASA Images, Sidney Hall Public-Domain Sabian Plates, 11 Pre-1929 Public-Domain EPUB 3 Treatises:** 100% redistributable under Free Software / Public Domain / CC-BY terms.
 
@@ -64,7 +62,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 
 ### 2.5 Formal Phase 0–8 Dependency Verdict: **ZERO (0) New Third-Party Dependencies**
 **APPROVED AT ZERO NEW DEPENDENCIES.** All Phases 1–8 requirements execute natively atop Rust `std`, Dart SDK, and existing workspace crates:
-- **Jyotish & Tropical engines:** Pure `f64` / `u64` / `u128` arithmetic, static lookup tables, `rayon`, `serde`, and Swiss Ephemeris routines already compiled in `laminar_one`.
+- **Jyotish & Tropical engines:** Pure `f64` / `u64` / `u128` arithmetic, static lookup tables, `rayon`, `serde`, and the clean-room routines in `laminar_one`.
 - **Temporal Query Engine:** Extends `src/patterns.rs` + `src/script.rs` (`pscript-v1`) + `IntervalSet` sweep-line algebra.
 - **Adaptive UI / Feature Pinning / Universal Search:** Pure Flutter Material widgets + Rust `serde_json` preferences in `src/ui_theme.rs` + local Rust registry ranking.
 - **Knowledgebase & Vault:** Static `src/knowledge*.rs` tables + atomic TOML/JSON persistence in `PARABOLA_VAULT`.
@@ -72,7 +70,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 ### 2.6 Binding Dependency Admission & Veto Rules (Phases 1–8)
 Any future proposal to add a dependency is **rejected by default** unless it passes all four gates:
 1. **Written RFC** proving Rust `std` / Dart SDK + existing workspace crates cannot implement it cleanly, with binary-size and RAM deltas.
-2. **Strict AGPL-3.0-or-Later Compatibility** across all direct and transitive dependencies, plus same-PR `THIRD_PARTY_NOTICES.md` update.
+2. **Strict Apache-2.0 Compatibility** (permissive licenses only) across all direct and transitive dependencies, plus same-PR `THIRD_PARTY_NOTICES.md` update.
 3. **Offline Deterministic Multi-Distro Reproducibility** (`cargo fetch --locked`, `PARABOLA_OFFLINE=1`, `flutter test --no-pub`, zero build-time downloads, F-Droid / Flatpak / Snap `strict` compliance).
 4. **Zero Veto Triggers** — Instant rejection of: non-free/source-available/CC-NC/proprietary blobs; telemetry/analytics/crash-reporters; cloud DBs/SaaS backends; generative AI/LLM runtimes or remote endpoints; DRM/paywalls/feature locks; embedded SQL/ORM bloat where flat open files suffice.
 

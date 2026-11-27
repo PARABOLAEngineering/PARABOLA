@@ -34,7 +34,7 @@ Pass `--unsigned` (or `-PparabolaUnsignedRelease=true`) when producing unsigned 
 
 ## 4. Submitting to F-Droid (`fdroiddata`)
 
-1. Ensure `core_rust_rewrite/LaminarOne` changes are pushed to a public HTTPS commit matching the submodule SHA in Git, and verify `Repo:`, `SourceCode:`, and `IssueTracker:` URLs in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml) match your public GitHub repository.
+1. `core_rust_rewrite/LaminarOne` is tracked directly in this repository (it is not a submodule). Verify `Repo:`, `SourceCode:`, and `IssueTracker:` URLs in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml) match your public GitHub repository.
 2. Tag the release cleanly on GitHub (e.g., `git tag -s v1.0.0 && git push origin v1.0.0`).
 3. Verify Fastlane assets under [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt) (`icon.png` 512x512 RGBA PNG, `short_description.txt` <= 80 chars, `changelogs/1.txt` <= 500 chars) are committed on the tagged commit.
 4. Copy [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml) into `metadata/org.deptoftheunseen.PARABOLA.yml` in a fork of `fdroid/fdroiddata`, run `fdroid lint org.deptoftheunseen.PARABOLA` and `fdroid build -v org.deptoftheunseen.PARABOLA`, and open an MR!

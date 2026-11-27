@@ -2,7 +2,7 @@
 """Fetch and verify NASA/JPL NAIF 300-asteroid SPICE ephemeris inputs.
 
 Copyright (C) 2026 PARABOLA Contributors
-Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+Licensed under the Apache License, Version 2.0 (Apache-2.0).
 
 Downloads:
   - codes_300ast_20100725.bsp (59 MiB, DAF/SPK Type 13, 1799-12-30 to 2199-12-13)
@@ -10,7 +10,7 @@ Downloads:
   - codes_300ast_20100725.tf  (25 KiB, NAIF frame kernel + 300 asteroid ID/name map)
 
 No non-free CSPICE library is used or linked; downstream conversion into
-PARABOLA's derived `ast300_cheb.bin` uses clean-room AGPL-3.0 Python in `pack_ephe.py`.
+PARABOLA's derived `ast300_cheb.bin` uses clean-room Apache-2.0 Python in `pack_ephe.py`.
 """
 
 from __future__ import annotations

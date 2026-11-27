@@ -2261,7 +2261,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 applicationName: 'PARABOLA',
                 applicationVersion: '1.0.0',
                 applicationLegalese:
-                    'Apache-2.0 • Laminar One (Clean-Room Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • NASA Public Domain Imagery • Pre-1929 Public Domain Classical Texts',
+                    'Apache-2.0 • Laminar One (Clean-Room Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • NASA Imagery (public domain; Jupiter image CC BY Kevin M. Gill) • Pre-1929 Public Domain Classical Texts',
               ),
             ),
           ],

@@ -1832,7 +1832,7 @@ pub fn build_license_info() -> LicenseInfoPayload {
             LicenseComponentEntry {
                 name: "LaminarOne (Clean-Room Ephemeris Engine)".to_string(),
                 license: "Apache-2.0".to_string(),
-                notice: "Pure-Rust clean-room DE441 SPK/Chebyshev & PARABOLA-CZ-01 evaluator, IAU 2006/2000A + Vondrak 2011 frames, and 300-asteroid AST300 evaluator.".to_string(),
+                notice: "Independent pure-Rust reimplementation (no Swiss Ephemeris code; swe_*-compatible API for interoperability): DE441 SPK/Chebyshev & PARABOLA-CZ-01 evaluator, IAU 2006/2000A + Vondrak 2011 frames, and 300-asteroid AST300 evaluator.".to_string(),
             },
             LicenseComponentEntry {
                 name: "GeoNames Cities Gazetteer (cities500)".to_string(),
@@ -1856,7 +1856,7 @@ pub fn build_license_info() -> LicenseInfoPayload {
             },
             LicenseComponentEntry {
                 name: "Rust & Flutter Dependencies".to_string(),
-                license: "MIT / Apache-2.0 / BSD-3-Clause / MPL-2.0".to_string(),
+                license: "MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / Zlib / Unicode-3.0 / CC0-1.0".to_string(),
                 notice: "See THIRD_PARTY_NOTICES.md and NOTICE for complete component attribution.".to_string(),
             },
         ],

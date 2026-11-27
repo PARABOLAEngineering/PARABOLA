@@ -4,7 +4,7 @@
 # - Ensure `Repo:` / `SourceCode:` / `IssueTracker:` below match your public
 #   canonical GitHub repository (if publishing under PARABOLAEngineering/parabola_ui_flutter
 #   instead of deptoftheunseen/PARABOLA, update these three URLs before submitting).
-# - Ensure tag `v1.0.0` matches `commit:` and any submodule commits in `.gitmodules`
+# - Ensure tag `v1.0.0` matches `commit:` (LaminarOne is tracked in-tree; no submodules)
 #   are pushed publicly so F-Droid's recursive clone succeeds cleanly.
 # - To publish additional ABIs (e.g. `armeabi-v7a`, `x86_64`) on F-Droid with
 #   split APKs, duplicate the `Builds:` entry per ABI with distinct `versionCode`
@@ -26,7 +26,7 @@ Summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & lib
 
 RepoType: git
 Repo: https://github.com/deptoftheunseen/PARABOLA.git
-Submodules: true
+Submodules: false
 
 Builds:
   - versionName: 1.0.0

@@ -26,6 +26,7 @@ flutter:
   assets:
     - assets/images/parabola_logo.png
     - assets/fonts/DEJAVU-LICENSE.txt
+    - assets/licenses/
     - assets/knowledge/nasa/
     - assets/knowledge/sabian/
     - assets/ebooks/

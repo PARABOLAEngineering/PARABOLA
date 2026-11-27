@@ -223,7 +223,7 @@ def fetch_raw_text(spec: BookSpec) -> str:
             print(f"Downloading {spec.book_id} from {url} ...", flush=True)
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "PARABOLA-Library-Builder/1.0 (+AGPL-3.0)"},
+                headers={"User-Agent": "PARABOLA-Library-Builder/1.0 (+Apache-2.0)"},
             )
             with urllib.request.urlopen(req, timeout=60) as resp:
                 raw_bytes = resp.read()

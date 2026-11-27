@@ -1,0 +1,74 @@
+PARABOLA Astrological Research Suite (Clean-Room Experimental Branch)
+================================================================================
+
+License: Apache License, Version 2.0 (`Apache-2.0`)
+Full License Text: see `LICENSE` in the repository root.
+Additional Third-Party Notices: see `THIRD_PARTY_NOTICES.md`.
+
+--------------------------------------------------------------------------------
+1. CORE & ARCHITECTURAL ATTRIBUTION
+--------------------------------------------------------------------------------
+- PARABOLA (Flutter UI, Rust CLI, `apheliond` Intent Bus, and `LaminarOne`
+  clean-room ephemeris core)
+  Copyright (c) PARABOLA Engineering & Contributors.
+  Licensed under the Apache License, Version 2.0 (`Apache-2.0`).
+
+- Relicensing statement
+  Portions of this work (application, CLI, daemon, GUI and core wrapper code)
+  were previously published under the GNU Affero General Public License
+  v3.0-or-later in PARABOLAEngineering/parabola_ui_flutter and
+  parabolaengineering/laminarone_multithread. Those files were authored
+  solely by the PARABOLA copyright holder (git identities "Lead Researcher
+  1029" and "swampwater", among others); there are no other human
+  contributors. The sole copyright holder hereby relicenses all such files,
+  as contained in this repository, under the Apache License, Version 2.0.
+
+- LaminarOne contains no Swiss Ephemeris (Astrodienst AG) source code, data
+  files or binaries. It is an independent pure-Rust reimplementation that
+  offers a `swe_*`-compatible C API for interoperability, implemented from
+  public API documentation, published astronomical literature, and black-box
+  behavioral comparison. "Swiss Ephemeris" is a trademark of Astrodienst AG;
+  PARABOLA is not affiliated with or endorsed by Astrodienst.
+
+--------------------------------------------------------------------------------
+2. THIRD-PARTY EPHEMERIS, ASTRONOMICAL STANDARDS & GAZETTEER COMPONENTS
+--------------------------------------------------------------------------------
+- NASA / JPL NAIF Ephemerides (DE440, DE441, SB441, and AST300 `codes_300ast_20100725.bsp`)
+  Prepared by NASA Jet Propulsion Laboratory (JPL) / Navigation and Ancillary
+  Information Facility (NAIF), including Boris V. Semenov (NAIF/JPL) and
+  Jim Baer (`CODES / BC405.2` 300-asteroid ephemeris archive), packed in
+  clean-room `PARABOLA-CZ-01` ("Laminar-CZ") / `PARABOLA-DE-01` containers.
+  U.S. Government Work — Public Domain (17 U.S.C. § 105).
+
+- Published Astronomical Standards & IERS Earth Orientation Data
+  Pure-Rust implementations in `LaminarOne` derived from published peer-reviewed
+  standards: IAU 2006/2000A precession-nutation (`Capitaine et al. 2003`,
+  `Wallace & Capitaine 2006`), long-term ecliptic/equatorial precession
+  (`Vondrak, Capitaine & Wallace 2011` + 2012 Corrigendum; `Laskar 1986`),
+  ΔT historical spline (`Stephenson, Morrison & Hohenkerk 2016`), and public
+  domain IERS `finals2000A.all` / USNO Earth orientation parameters.
+
+- GeoNames Cities Gazetteer (`cities500`, compiled into `location.soa.bin`)
+  Copyright (c) GeoNames (https://www.geonames.org).
+  Licensed under Creative Commons Attribution 4.0 International (`CC BY 4.0`).
+
+- Natural Earth Vector Coastlines (3D Astrocartography & Map Projections)
+  Made with Natural Earth. Free vector and raster map data (`CC0 1.0` Public
+  Domain).
+
+--------------------------------------------------------------------------------
+3. BUNDLED FONTS & CLASSICAL TEXTS
+--------------------------------------------------------------------------------
+- DejaVu Sans Fonts (`flutter_ui/assets/fonts/DejaVuSans*.ttf`)
+  Copyright (c) 2003 Bitstream, Inc.; Copyright (c) 2006 Tavmjong Bah.
+  Full license: `flutter_ui/assets/fonts/DEJAVU-LICENSE.txt`.
+
+- Mononoki Nerd Font (`fonts/MononokiNerdFont-Regular.ttf`)
+  Copyright (c) 2015-2023 Matthias Tellen; Nerd Fonts 3.4.0 patch set (Ryan L McIntyre).
+  Licensed under the SIL Open Font License, Version 1.1 (`OFL-1.1`).
+  Full license: `MONONOKI-OFL-LICENSE.txt`.
+
+- Classical Texts & NASA Knowledgebase Assets
+  Pre-1929 public-domain editions and U.S. federal government public-domain
+  NASA documentation; complete bibliographic provenance is maintained in
+  `THIRD_PARTY_NOTICES.md`.
