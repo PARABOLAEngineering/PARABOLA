@@ -724,7 +724,7 @@ fn run_suite_2_flags_sidereal(old: &Api, new: &Api) -> usize {
                     1.0
                 } else if ipl >= SE_AST_OFFSET {
                     0.5
-                } else if ipl == SE_MOON && (flg & SEFLG_TOPOCTR) != 0 {
+                } else if ipl == SE_MOON && (iflag & SEFLG_TOPOCTR) != 0 {
                     0.10
                 } else {
                     0.05
