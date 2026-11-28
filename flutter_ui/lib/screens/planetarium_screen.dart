@@ -772,6 +772,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                             ),
                           ),
                           IconButton(
+                            tooltip: 'Clear selection',
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
                             icon: Icon(Icons.close_rounded,

@@ -268,6 +268,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
                 ),
               ),
               IconButton(
+                tooltip: 'Close',
                 icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
                 onPressed: () => Navigator.pop(context),
               ),

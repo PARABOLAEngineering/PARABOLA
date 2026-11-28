@@ -1567,6 +1567,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     'Lookahead: ${((w['lookaheadDays'] as num?) ?? 365).toInt()} days',
                     style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
                 trailing: IconButton(
+                  tooltip: 'Delete saved watch',
                   icon: Icon(Icons.delete_outline, color: AppTheme.error),
                   onPressed: () {
                     final updated =

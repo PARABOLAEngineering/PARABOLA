@@ -462,6 +462,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close',
                     icon: const Icon(Icons.close_rounded),
                     onPressed: () => Navigator.pop(context),
                   ),

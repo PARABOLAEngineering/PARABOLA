@@ -154,6 +154,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                         ),
                         const LanguageQuickToggleButton(),
                         IconButton(
+                          tooltip: 'Close search',
                           icon: Icon(Icons.close,
                               size: 18, color: AppTheme.textMuted),
                           onPressed: () => Navigator.pop(context),

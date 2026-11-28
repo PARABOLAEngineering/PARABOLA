@@ -10,6 +10,7 @@ import '../monetization/ad_slot.dart';
 import '../monetization/edition.dart';
 import '../accessibility/astro_semantics.dart';
 import '../data/zodiac_kb_catalog.dart';
+import '../design_tokens.dart';
 import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
@@ -204,14 +205,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     super.initState();
     _tickController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 220),
+      duration: AppMotion.base,
     );
     _tickAnim =
         CurvedAnimation(parent: _tickController, curve: Curves.easeOutBack);
     _dragVisualController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 180),
-      reverseDuration: const Duration(milliseconds: 420),
+      duration: AppMotion.fast,
+      reverseDuration: AppMotion.enter,
     );
     _dragVisualController.addStatusListener((status) {
       if (status == AnimationStatus.dismissed &&
@@ -228,6 +229,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Wheel pulse and drag-settle obey the platform reduce-motion setting.
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _tickController.duration = AppMotion.respect(reduceMotion, AppMotion.base);
+    _dragVisualController.duration =
+        AppMotion.respect(reduceMotion, AppMotion.fast);
+    _dragVisualController.reverseDuration =
+        AppMotion.respect(reduceMotion, AppMotion.enter);
     if (_caseData == null) {
       final routeArgs =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
@@ -4290,7 +4298,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         borderRadius: BorderRadius.circular(8),
         onTap: onTap,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
+          duration: AppMotion.fast,
           padding: padding,
           decoration: BoxDecoration(
             color: active
@@ -4706,7 +4714,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         );
 
         final windingOverlay = AnimatedSwitcher(
-          duration: const Duration(milliseconds: 180),
+          duration: AppMotion.base,
           child: w.isDragging
               ? _WindingOverlay(controller: w)
               : const SizedBox.shrink(),

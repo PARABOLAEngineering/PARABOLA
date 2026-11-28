@@ -624,6 +624,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                   prefixIcon: const Icon(Icons.search_rounded, size: 18),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
+                          tooltip: 'Clear search',
                           icon: const Icon(Icons.clear_rounded, size: 18),
                           onPressed: () {
                             _searchCtrl.clear();
@@ -795,6 +796,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 ),
                               ),
                               IconButton(
+                                tooltip: 'Decrease harmonic number',
                                 visualDensity: VisualDensity.compact,
                                 icon: const Icon(Icons.remove_circle_outline,
                                     size: 18),
@@ -805,6 +807,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                     : null,
                               ),
                               IconButton(
+                                tooltip: 'Increase harmonic number',
                                 visualDensity: VisualDensity.compact,
                                 icon: const Icon(Icons.add_circle_outline,
                                     size: 18),

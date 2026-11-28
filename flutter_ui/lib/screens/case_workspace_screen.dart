@@ -1104,6 +1104,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ),
                             ),
                             IconButton(
+                              tooltip: 'Remove attachment',
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),

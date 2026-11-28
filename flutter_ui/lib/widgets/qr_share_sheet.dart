@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../design_tokens.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
@@ -573,6 +574,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                 ),
               ),
               IconButton(
+                tooltip: 'Close',
                 icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
                 onPressed: () => Navigator.pop(context),
               ),
@@ -637,7 +639,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                             borderRadius: BorderRadius.circular(20),
                             onTap: () => _selectTheme(t),
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 160),
+                              duration: AppMotion.fast,
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 11, vertical: 6),
                               decoration: BoxDecoration(

@@ -137,6 +137,7 @@ class _CastActiveBanner extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: 'Disconnect cast',
                 style: IconButton.styleFrom(
                   tapTargetSize: MaterialTapTargetSize.padded,
                   minimumSize: Size.square(40),
@@ -792,6 +793,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close',
                     icon: Icon(Icons.close_rounded,
                         color: AppTheme.textMuted),
                     onPressed: () => Navigator.pop(context),

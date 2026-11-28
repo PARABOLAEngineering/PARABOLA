@@ -884,6 +884,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                               )
                             else if (value.text.isNotEmpty)
                               IconButton(
+                                tooltip: 'Clear location',
                                 icon: Icon(Icons.clear,
                                     color: AppTheme.textMuted, size: 18),
                                 onPressed: () {

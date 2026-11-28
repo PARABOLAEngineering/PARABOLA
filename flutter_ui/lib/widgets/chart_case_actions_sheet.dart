@@ -469,6 +469,7 @@ class _SaveOrAttachChartSheetBodyState
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Close',
                       onPressed: _busy ? null : () => Navigator.pop(context),
                       icon: const Icon(Icons.close_rounded, size: 20),
                       visualDensity: VisualDensity.compact,

@@ -501,6 +501,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                     hintText: 'e.g. Varanasi, Athens, New York',
                     isDense: true,
                     suffixIcon: IconButton(
+                      tooltip: 'Search cities',
                       icon: const Icon(Icons.search, size: 18),
                       onPressed: () {
                         if (!ParabolaBridge.isAvailable) return;

@@ -389,8 +389,16 @@ above the pre-existing baseline (`+161 -62`, i.e. 62 already-broken tests).
   Case, Dashboard and Chart View at 360×844 with 1.6× text; the four Rows that
   overflowed (case-type chips, house-system dropdown, zodiac chips, step
   controls, KB link pills, quick-settings bar) now wrap or ellipsize.
-- Remaining: full screen-reader sweep, motion-token adoption in chrome,
-  pull-to-refresh on the remaining tabs.
+- Motion tokens: `AppMotion` (120/200/320 ms with `respect(reduceMotion, …)`)
+  replaces the ad-hoc 140–180 ms durations in wheel chrome, the winding overlay,
+  QR theme pills, varga rows and inspector steps. The wheel pulse and drag
+  settle read `MediaQuery.disableAnimations`; `test/reduce_motion_test.dart`
+  pins the contract.
+- Screen-reader sweep: all 20 icon-only `IconButton`s that had no tooltip now
+  carry one (close/dismiss, delete, copy, search, harmonic ±, disconnect cast,
+  remove attachment, clear location), so they have an accessible name on
+  talkback and desktop hover alike.
+- Remaining: pull-to-refresh on the remaining tabs.
 
 ### Screenshots
 

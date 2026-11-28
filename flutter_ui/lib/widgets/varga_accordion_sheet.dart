@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design_tokens.dart';
 import '../ffi_bridge.dart' show kSignNames;
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
@@ -192,6 +193,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                     ),
                     IconButton(
                       key: const Key('varga_accordion_close_btn'),
+                      tooltip: 'Close',
                       icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
                       onPressed: () => Navigator.pop(context),
                     ),
@@ -278,7 +280,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
 
                     return AnimatedContainer(
                       key: Key('varga_accordion_row_${m.code}'),
-                      duration: const Duration(milliseconds: 180),
+                      duration: AppMotion.base,
                       margin: const EdgeInsets.only(bottom: 8),
                       decoration: BoxDecoration(
                         color: isActive
@@ -387,7 +389,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                             ),
                           ),
                           AnimatedSize(
-                            duration: const Duration(milliseconds: 180),
+                            duration: AppMotion.base,
                             curve: Curves.easeOutCubic,
                             child: isExpanded
                                 ? _buildExpandedContent(

@@ -517,6 +517,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 ),
               ),
               IconButton(
+                tooltip: 'Close inspector',
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.close,
                     size: 16, color: AppTheme.textMuted),
@@ -1075,7 +1076,7 @@ class _StepControls extends StatelessWidget {
           return GestureDetector(
             onTap: () => onStepSelected(e.key),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 140),
+              duration: AppMotion.fast,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: selected

@@ -496,6 +496,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 title: Text((cfg['title'] ?? cid).toString()),
                 subtitle: Text('${cfg['mode']} · ${cfg['size']}'),
                 trailing: IconButton(
+                  tooltip: 'Delete saved widget',
                   icon: const Icon(Icons.delete_outline),
                   onPressed: () => _deleteSavedWidget(cid),
                 ),
@@ -880,6 +881,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           contentPadding: EdgeInsets.zero,
           title: const Text('Copy Windows 11 Adaptive Card v1.5 JSON'),
           trailing: IconButton(
+            tooltip: 'Copy Adaptive Card JSON',
             icon: const Icon(Icons.copy_rounded),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: adaptiveJson));
@@ -893,6 +895,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           contentPadding: EdgeInsets.zero,
           title: const Text('Copy Web <parabola-widget> Embed Snippet'),
           trailing: IconButton(
+            tooltip: 'Copy HTML snippet',
             icon: const Icon(Icons.copy_rounded),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: webEmbed));
