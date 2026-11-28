@@ -250,16 +250,14 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         expect(hubBtn, findsOneWidget);
         await tester.tap(hubBtn);
-        // The chart's native-loading spinner keeps a frame callback alive on
-        // a source-only checkout, so `pumpAndSettle` would never settle.
+        // The chart keeps animating, so pump the sheet in rather than settle.
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
 
         final scrubBtn = find.text('Timeline Scrubber');
         expect(scrubBtn, findsOneWidget);
         await tester.tap(scrubBtn);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pumpAndSettle();
 
         expect(find.byKey(const Key('time_scrubber_screen')), findsOneWidget);
         final applyBtn = find.byKey(const Key('timeline_apply_to_chart_btn'));
