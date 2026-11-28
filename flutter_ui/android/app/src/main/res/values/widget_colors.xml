@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_gold">#FFF3C66C</color>
+    <color name="widget_text">#FFF5F2E8</color>
+    <color name="widget_text_soft">#FFE3E1DA</color>
+    <color name="widget_muted">#FF98A0B3</color>
+    <color name="widget_good">#FF32D74B</color>
+    <color name="widget_caution">#FFFF9F0A</color>
+</resources>

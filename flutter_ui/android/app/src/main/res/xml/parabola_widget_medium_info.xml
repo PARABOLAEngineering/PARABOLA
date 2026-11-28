@@ -2,6 +2,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/parabola_widget_medium_desc"
     android:initialLayout="@layout/parabola_widget_medium"
+    android:previewLayout="@layout/parabola_widget_medium"
     android:minWidth="250dp"
     android:minHeight="110dp"
     android:resizeMode="horizontal|vertical"

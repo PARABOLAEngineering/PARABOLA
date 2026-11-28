@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
+import '../services/platform_service.dart';
 import '../theme.dart';
 
 /// Proactive Notification Bus Center & Alert Subscription Manager.
@@ -191,14 +192,62 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           ? const Center(child: CircularProgressIndicator())
           : _error != null
               ? _buildErrorState()
-              : TabBarView(
-                  controller: _tabCtrl,
+              : Column(
                   children: [
-                    _buildAlertsFeedTab(),
-                    _buildSettingsAndChartsTab(),
+                    if (NotificationBusService.instance.osNotificationsBlocked)
+                      _buildBlockedBanner(),
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabCtrl,
+                        children: [
+                          _buildAlertsFeedTab(),
+                          _buildSettingsAndChartsTab(),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
     );
+  }
+
+  /// Shown when the OS is blocking PARABOLA's notifications, so alerts are
+  /// held back. Asks again, or opens system settings once Android stops
+  /// showing the permission dialog.
+  Widget _buildBlockedBanner() {
+    return Material(
+      key: const Key('notifications_blocked_banner'),
+      color: AppTheme.error.withValues(alpha: 0.12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+        child: Row(
+          children: [
+            Icon(Icons.notifications_off_outlined, color: AppTheme.error),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'System notifications are off for PARABOLA. Alerts are kept here until you allow them.',
+                style: TextStyle(color: AppTheme.text, fontSize: 13),
+              ),
+            ),
+            TextButton(
+              onPressed: _allowNotifications,
+              child: const Text('Allow'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _allowNotifications() async {
+    final platform = ParabolaPlatformService.instance;
+    final granted = await platform.ensureNotificationPermission();
+    if (!granted) {
+      await platform.openNotificationSettings();
+      return;
+    }
+    await NotificationBusService.instance.evaluateNow();
+    if (mounted) setState(() {});
   }
 
   Widget _buildErrorState() {

@@ -26,12 +26,17 @@ class NotificationBusService extends ChangeNotifier {
   NotificationBusSnapshot? _snapshot;
   DateTime? _lastEvaluatedUtc;
   String? _lastError;
+  bool _osNotificationsBlocked = false;
 
   NotificationBusSnapshot? get snapshot => _snapshot;
   bool get evaluating => _evaluating;
   DateTime? get lastEvaluatedUtc => _lastEvaluatedUtc;
   String? get lastError => _lastError;
   bool get isStarted => _started;
+
+  /// True when the last sync found OS notifications blocked (permission
+  /// denied or turned off in system settings). Alerts stay pending meanwhile.
+  bool get osNotificationsBlocked => _osNotificationsBlocked;
 
   int get activeAlertCount =>
       _snapshot?.alerts.where((a) => !a.dismissed).length ?? 0;
@@ -124,11 +129,50 @@ class NotificationBusService extends ChangeNotifier {
     }
   }
 
+  /// Stable 31-bit notification id for an alert id. `String.hashCode` is not
+  /// guaranteed stable across app runs, and the OS keys scheduled alarms by
+  /// this number, so re-scheduling and cancelling need the same value forever.
+  @visibleForTesting
+  static int osNotificationId(String alertId) {
+    var h = 0x811c9dc5;
+    for (final unit in alertId.codeUnits) {
+      h ^= unit;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h & 0x7fffffff;
+  }
+
   Future<void> _syncOsNotifications(NotificationBusSnapshot snap) async {
+    // Alerts whose OS-scheduled notification already fired while the app was
+    // closed: record them as delivered so they are not posted a second time.
+    final firedIds =
+        (await ParabolaPlatformService.instance.consumeFiredScheduledAlertIds())
+            .toSet();
+    if (firedIds.isNotEmpty) {
+      try {
+        ParabolaBridge().markNotificationsDelivered(firedIds.toList());
+      } catch (_) {}
+    }
+
+    final hasWork = snap.dueNow.any((a) =>
+            !a.dismissed && !a.delivered && !firedIds.contains(a.id)) ||
+        snap.upcomingSchedule.any((a) => !a.dismissed && !a.delivered);
+    if (!hasWork) return;
+
+    // Android 13+ needs a runtime permission; without it every post is
+    // silently dropped. Ask (and wait) before posting, and leave alerts
+    // undelivered while notifications are blocked.
+    final allowed =
+        await ParabolaPlatformService.instance.ensureNotificationPermission();
+    _osNotificationsBlocked = !allowed;
+    if (!allowed) return;
+
     final deliveredIds = <String>[];
     for (final item in snap.dueNow) {
-      if (item.dismissed || item.delivered) continue;
-      final nid = item.id.hashCode & 0x7fffffff;
+      if (item.dismissed || item.delivered || firedIds.contains(item.id)) {
+        continue;
+      }
+      final nid = osNotificationId(item.id);
       final ok =
           await ParabolaPlatformService.instance.dispatchLocalNotification(
         title: item.title,
@@ -156,13 +200,14 @@ class NotificationBusService extends ChangeNotifier {
       if (trigger == null || !trigger.isAfter(nowUtc.add(const Duration(seconds: 5)))) {
         continue;
       }
-      final nid = item.id.hashCode & 0x7fffffff;
+      final nid = osNotificationId(item.id);
       await ParabolaPlatformService.instance.scheduleLocalNotification(
         notificationId: nid,
         title: item.title,
         body: item.body,
         triggerAtUtc: trigger,
         deepLinkUri: item.deepLinkUri,
+        alertId: item.id,
       );
       scheduledCount += 1;
     }

@@ -68,6 +68,7 @@ class MainActivity : FlutterActivity() {
         private const val CHANNEL = "org.deptoftheunseen.PARABOLA/platform"
         private const val REQ_PICK_FILES = 3001
         private const val REQ_SCAN_QR = 3002
+        private const val REQ_POST_NOTIFICATIONS = 3003
         private const val REQ_SAVE_DOCUMENT = 3004
         private const val REQ_PICK_CLOUD_TREE = 3005
         private const val REQ_LOCATION = 3006
@@ -93,7 +94,7 @@ class MainActivity : FlutterActivity() {
     private var pendingPickContactResult: MethodChannel.Result? = null
     private var pendingExportContactResult: MethodChannel.Result? = null
     private var pendingExportContactMap: Map<String, Any?>? = null
-    private val scheduledNotificationIds = mutableSetOf<Int>()
+    private var pendingNotificationPermResult: MethodChannel.Result? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var initialIncomingPayload: Map<String, Any>? = null
 
@@ -502,6 +503,7 @@ class MainActivity : FlutterActivity() {
                 val triggerAtEpochMs = call.argument<Number>("triggerAtEpochMs")?.toLong()
                     ?: (System.currentTimeMillis() + 60_000L)
                 val deepLinkUri = call.argument<String>("deepLinkUri")
+                val alertId = call.argument<String>("alertId")
                 result.success(
                     scheduleLocalAlertNotification(
                         notificationId = notificationId,
@@ -509,9 +511,18 @@ class MainActivity : FlutterActivity() {
                         body = body,
                         triggerAtEpochMs = triggerAtEpochMs,
                         deepLinkUri = deepLinkUri,
+                        alertId = alertId,
                     )
                 )
             }
+
+            "requestNotificationPermission" -> requestNotificationPermission(result)
+
+            "getNotificationPermissionStatus" -> result.success(notificationPermissionStatus())
+
+            "openNotificationSettings" -> result.success(openNotificationSettings())
+
+            "consumeFiredAlertIds" -> result.success(ParabolaAlertReceiver.consumeFiredAlertIds(this))
 
             "cancelScheduledNotification" -> {
                 val notificationId = call.argument<Int>("notificationId") ?: 2001
@@ -1121,12 +1132,8 @@ class MainActivity : FlutterActivity() {
         notificationId: Int,
     ): Boolean {
         return try {
-            if (Build.VERSION.SDK_INT >= 33) {
-                val perm = android.Manifest.permission.POST_NOTIFICATIONS
-                if (checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(arrayOf(perm), 3003)
-                }
-            }
+            // Permission is requested up front via requestNotificationPermission;
+            // posting returns false when it is missing so the alert stays undelivered.
             ParabolaAlertReceiver.postAlertNotification(
                 this,
                 title,
@@ -1383,6 +1390,12 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_POST_NOTIFICATIONS) {
+            val cb = pendingNotificationPermResult ?: return
+            pendingNotificationPermResult = null
+            cb.success(notificationPermissionStatus())
+            return
+        }
         if (requestCode == REQ_LOCATION) {
             val cb = pendingLocationResult ?: return
             pendingLocationResult = null
@@ -1756,6 +1769,8 @@ class MainActivity : FlutterActivity() {
     }
 
     // MARK: - Scheduled Notifications (AlarmManager)
+    // Arming, persistence and boot re-arming live in ParabolaAlertReceiver so
+    // ParabolaBootReceiver can restore alarms without an Activity.
 
     private fun scheduleLocalAlertNotification(
         notificationId: Int,
@@ -1763,64 +1778,58 @@ class MainActivity : FlutterActivity() {
         body: String,
         triggerAtEpochMs: Long,
         deepLinkUri: String?,
-    ): Boolean {
+        alertId: String?,
+    ): Boolean = ParabolaAlertReceiver.schedule(
+        this, notificationId, title, body, triggerAtEpochMs, deepLinkUri, alertId,
+    )
+
+    private fun cancelScheduledAlertNotification(notificationId: Int): Boolean =
+        ParabolaAlertReceiver.cancel(this, notificationId)
+
+    private fun cancelAllScheduledAlertNotifications(): Boolean =
+        ParabolaAlertReceiver.cancelAll(this)
+
+    private fun notificationPermissionStatus(): Map<String, Any> = mapOf(
+        "granted" to ParabolaAlertReceiver.canPostNotifications(this),
+        "runtimePermissionRequired" to (Build.VERSION.SDK_INT >= 33),
+    )
+
+    /**
+     * Asks for POST_NOTIFICATIONS (Android 13+) and answers once the user has
+     * responded, so the bus never posts into a missing permission.
+     */
+    private fun requestNotificationPermission(result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < 33 ||
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            result.success(notificationPermissionStatus())
+            return
+        }
+        if (pendingNotificationPermResult != null) {
+            result.success(notificationPermissionStatus())
+            return
+        }
+        pendingNotificationPermResult = result
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQ_POST_NOTIFICATIONS)
+    }
+
+    private fun openNotificationSettings(): Boolean {
         return try {
-            if (Build.VERSION.SDK_INT >= 33) {
-                val perm = android.Manifest.permission.POST_NOTIFICATIONS
-                if (checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(arrayOf(perm), 3003)
+            val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                    putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
                 }
-            }
-            val am = getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
-            val alarmIntent = Intent(this, ParabolaAlertReceiver::class.java).apply {
-                putExtra(ParabolaAlertReceiver.EXTRA_TITLE, title)
-                putExtra(ParabolaAlertReceiver.EXTRA_BODY, body)
-                putExtra(ParabolaAlertReceiver.EXTRA_NOTIFICATION_ID, notificationId)
-                if (!deepLinkUri.isNullOrBlank()) {
-                    putExtra(ParabolaAlertReceiver.EXTRA_DEEP_LINK, deepLinkUri)
-                }
-            }
-            val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
-            val pi = PendingIntent.getBroadcast(this, notificationId, alarmIntent, pendingFlags)
-            val whenMs = maxOf(triggerAtEpochMs, System.currentTimeMillis() + 2_000L)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, whenMs, pi)
             } else {
-                am.set(AlarmManager.RTC_WAKEUP, whenMs, pi)
+                Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.parse("package:$packageName")
+                }
             }
-            scheduledNotificationIds.add(notificationId)
+            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             true
         } catch (_: Throwable) {
             false
         }
-    }
-
-    private fun cancelScheduledAlertNotification(notificationId: Int): Boolean {
-        return try {
-            val am = getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
-            val alarmIntent = Intent(this, ParabolaAlertReceiver::class.java)
-            val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
-            val pi = PendingIntent.getBroadcast(this, notificationId, alarmIntent, pendingFlags)
-            am.cancel(pi)
-            scheduledNotificationIds.remove(notificationId)
-            true
-        } catch (_: Throwable) {
-            false
-        }
-    }
-
-    private fun cancelAllScheduledAlertNotifications(): Boolean {
-        val ids = scheduledNotificationIds.toList()
-        var allOk = true
-        for (id in ids) {
-            if (!cancelScheduledAlertNotification(id)) {
-                allOk = false
-            }
-        }
-        scheduledNotificationIds.clear()
-        return allOk
     }
 
     // MARK: - Android System Contacts Import & Export
