@@ -131,6 +131,24 @@ The test **skips** when no ephemeris blob is mounted, so a source-only checkout
 stays green; CI packs the full DE441 blob first and then runs
 `scripts/run_legacy_parity_suite.sh`, which includes it.
 
+### 8.1 Heliocentric light-time gate
+
+`tests/lighttime_horizons_test.rs` closes the second half of the same loop
+for the light-time reduction. Horizons VECTORS with `CENTER=500@10` (Sun
+body centre) and `VEC_CORR=LT` returns the target at emission time in the
+ICRF/J2000 equatorial heliocentric frame; Swiss `SEFLG_HELCTR` without
+`SEFLG_TRUEPOS` applies the same reduction. Comparing our core directly to
+the recorded vectors isolates the light-time code from the geocentric frame
+stack:
+
+| Body | Epoch (TDB) | Angular Δ | Position Δ |
+| :-- | :-- | --: | --: |
+| Mercury | 2016-01-01 | **0.023″** | **3.6 × 10⁻⁸ AU** |
+| Mars | 2016-01-01 | **0.021″** | **1.7 × 10⁻⁷ AU** |
+
+Bounds are 0.1″ and 1 × 10⁻⁵ AU. The vectors are independent of both our
+engine and the legacy engine, so a shared light-time mistake cannot pass.
+
 ---
 
 ## 9. FFI Error Contract
@@ -172,18 +190,33 @@ model, ephe_flag)` returns:
 | `source` | the tier that produced it |
 | `uncertainty_sec` | order-of-magnitude 1σ advisory, not a covariance |
 
-Tiers, in priority order for the default model:
+Tiers, in priority order for the default model (Stephenson–Morrison–Hohenkerk
+2020, the Swiss Ephemeris 2.10.04 default):
 
 1. **Observed IERS**: `UT1−UTC` from the EOP table plus `TAI−UTC` steps,
    1973–2027, uncertainty ~1 ms. This is why the 2026 Moon accepted class
    exists at all: the UT1 conversion is observed, not modelled.
-2. **USNO historic/predicted table**, 1955–2033.
-3. **Stephenson, Morrison & Hohenkerk (2016)** Table S15 spline with the
-   tidal-acceleration correction, plus the long-term tidal parabola outside
-   `−720…2016`; advisory uncertainty grows to seconds/centuries away from
-   the telescopic era.
-4. **Espenak & Meeus (2006)** / classical polynomials for the explicitly
-   requested override models.
+2. **USNO historic/predicted monthly table**, 1657–2033. The mounted
+   ephemeris blob prefers this higher-resolution record when present.
+3. **Astronomical Almanac annual table** (Bessel-adjusted, `SE_TIDAL_26`,
+   adjusted only before `Y < 1955.5`) as the no-blob fallback inside the
+   telescopic window, then the Addendum 2020 spline for `tjd < 1 Jan 1962`
+   with the 1000-day `+0.379071 s` bridge to the observed era.
+4. **Horizons long-term tidal parabola** before `−720` and the
+   Astronomical Almanac future cubic after the table, with the
+   ephemeris-consistent tidal constant (`SE_TIDAL_DE441 = −25.936`,
+   `STEPHENSON_2020 = −25.82`, `SE_TIDAL_26 = −26.0`).
+5. **Stephenson, Morrison & Hohenkerk (2016)**, Espenak & Meeus (2006) and
+   the older classical polynomials for explicitly requested overrides /
+   cross-checks.
+
+The 2020 model is an intentional accuracy upgrade over legacy 2.10.03:
+deep-time now follows the audited long-term parabola (15,090.58 s at the
+9999 BCE test sample) instead of drifting, while 1620–2035 matches Swiss
+2.10.04 to 0.02 s without a blob and ~0.1 s with the mounted observed
+record (the 2026 USNO UT1−UTC prediction vs the AA annual table). Pre-1962 rows deliberately differ from the legacy 2016 model, so
+the legacy parity suite classifies them as `ACCEPTED` and a recorded
+Swiss 2.10.04 vector table pins them in `time.rs`.
 
 Every `FullChartAnalysis` carries the same information as `deltatSec`,
 `deltatUncertaintySec`, `deltatSource` and `jdTT` (camelCase on the wire), so
@@ -233,7 +266,7 @@ Bounds, and why each is not tighter:
   `1e-7 deg`; the Moon row at 2026 is `~0.2 s` of ΔT apart because the legacy
   table predates the current IERS update. That is the accepted class, not an
   ephemeris error.
-* **Deep time.** `5e-4 × speed + 1e-5 deg`. The engine uses SMH2016 plus the
+* **Deep time.** `5e-4 × speed + 1e-5 deg`. The engine uses SMH2020 plus the
   ephemeris-dependent tidal term, while legacy extrapolates a LoD-based
   formula past its table. At `+16500 CE` that leaves a ~28 s offset; since a
   constant time offset moves a body by `speed × Δt`, the bound scales with
@@ -248,3 +281,57 @@ Bounds, and why each is not tighter:
 
 The independent accuracy oracle remains `tests/horizons_reference_test.rs`
 (§8), which is derived from neither engine.
+
+---
+
+## 13. Ephemeris-Source Parity and Accepted Classes
+
+The parity harness classifies every deliberate difference as
+`ACCEPTED: <detail> :: <reason>` and leaves zero hard failures. The current
+classes:
+
+* **Barycentric Sun.** Our mounted DE441 archive stores the `SSB→Sun` vector
+  directly. Checked against Horizons (command `10`, centre `500@0`, ICRF) it
+  is **0.12″** from JPL at 1985. Swiss/legacy derive the same quantity as a
+  by-product of the heliocentric solve, where the ~0.008 AU residual is the
+  cancellation of two ~1 AU vectors; that cancellation leaves a ~20″ error in
+  the barycentric direction (19.5″ in 1985, 39″ in 1884, 6.35″ in 2023). DE441
+  is the accurate side. Barycentric Moon/Earth/Mars rows differ by ~0.1″
+  because DE441 and the legacy DE431 `*.se1` data differ by km-level
+  planetary positions and the SSB lever arm is short.
+* **Asteroidal MPC numbers.** The legacy reference tree lacks per-asteroid
+  `*.se1` files and returns `-1`; our ast300/DE441 archive resolves the MPC
+  number. Accepted as a reference-data gap, not a behavioural mismatch.
+* **Tiny xyz states.** DE441 vs DE431 at the `1e-5 AU` level; our velocity is
+  the exact time derivative while the legacy analytic speed omits the
+  light-time/aberration derivative term (up to `6e-5 AU/d`).
+* **ΔT pre-1962 and deep sidereal time.** Model 6 vs legacy model 5, as
+  documented in §10; the reference vector table from Swiss 2.10.04 is the
+  pinning oracle.
+* **Polar-circle houses.** Cusps within `|lat|` 66–67° with a solstice Sun
+  may differ by up to 3″ because a 5 mas Sun-declination difference is
+  amplified by the singular `d(cusp)/d(dec)` there. Regularized cusps are
+  returned; the CLI/UI may present whole-sign houses at extreme latitude.
+
+### 13.1 Call-history independence and file boundaries
+
+Swiss 2.10.04 needed two fixes (`79d3553f`, `85eb3a5d`) because its
+per-century `sepl`/`semo` files overlap and the segment cache could leak a
+previous file into a light-time-corrected evaluation. Laminar One does not
+have that failure mode: a single packed DE441 archive is indexed per body
+and segment, every lookup is a pure function of `(body, TT epoch, offset)`,
+and the TLS ring is keyed by generation + segment so a stale superframe
+cannot be reused. `asteroid_upper_time_limit_is_sane_and_history_independent`
+also pins the related `43c9fe54` fix: at `tjd == tfend` the segment index is
+clamped to the last segment instead of running past the directory (Hygiea
+previously produced r = 38 AU).
+
+### 13.2 Not yet exported
+
+`swe_sol_eclipse_where` and the geodetic inverse of the Besselian shadow are
+listed in the intent name table but intentionally not exported yet: the
+global eclipse finder (`swe_sol_eclipse_when_glob`) already returns greatest
+eclipse and contact times, while the geographic greatest-eclipse point needs
+the full inverse solution. No GUI/CLI consumer requests it, and a partial
+implementation would be worse than an honest absent symbol. `swe_split_deg`
+is now implemented and pinned (§ Added).
