@@ -1740,7 +1740,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: 'LAN Sync & Unlimited Device Pairing',
               subtitle: LanSyncService.instance.isServerRunning
                   ? 'Serving • ${LanSyncService.instance.peers.length} paired'
-                  : 'Open on desktop & sync Vaults over local WebSocket',
+                  : 'Pair unlimited PARABOLA devices over local WebSocket',
               onTap: () => Navigator.pushNamed(context, '/lan_sync'),
             ),
           ],

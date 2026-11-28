@@ -890,7 +890,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
               ),
               subtitle: Text(
-                'Pair phones and desktops intentionally over local WebSocket for remote chart open & two-way Vault sync.',
+                'Pair any number of devices with PARABOLA installed — phones, '
+                'tablets, desktops and servers — over local WebSocket for remote '
+                'chart open and two-way Vault sync. Coming next: live '
+                'collaboration and integrated content creation across paired devices.',
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),

@@ -583,6 +583,48 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Card(
+            key: const Key('lan_collab_teaser_card'),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.auto_awesome_rounded, color: AppTheme.secondary),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'On the roadmap: live collaboration',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.text,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Paired devices already exchange sealed chart handoffs and '
+                          'Vault snapshots over this session channel. Next it grows '
+                          'into shared live charts, co-edited notes and research '
+                          'boards, and integrated content creation — your '
+                          'observatory, occupied.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.textMuted,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
