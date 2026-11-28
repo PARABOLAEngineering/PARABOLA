@@ -109,8 +109,13 @@ if [ "$MODE" = "simulator" ]; then
 
   prep_fdroid_ios_flavor
   cd "$ROOT_DIR/flutter_ui"
+  EDITION_ARGS=()
+  while IFS= read -r _edition_arg; do
+    [ -n "$_edition_arg" ] && EDITION_ARGS+=("$_edition_arg")
+  done < <(parabola_edition_flutter_args)
+
   flutter pub get
-  PARABOLA_SKIP_XCODE_RUST=1 flutter build ios --simulator --no-codesign
+  PARABOLA_SKIP_XCODE_RUST=1 flutter build ios --simulator --no-codesign ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
   SIM_APP="$ROOT_DIR/flutter_ui/build/ios/iphonesimulator/Runner.app"
   [ -f "$SIM_APP/Runner" ] || { echo "ERROR: Expected iOS Simulator executable missing at $SIM_APP/Runner" >&2; exit 1; }
   echo "==> Verified iOS Simulator app at $SIM_APP"
@@ -126,11 +131,16 @@ check_macho_ffi_symbols "$IOS_FRAMEWORKS/libparabola.a" "arm64"
 [ "$UNSIGNED_IPA" -eq 1 ] && prep_fdroid_ios_flavor
 
 cd "$ROOT_DIR/flutter_ui"
+EDITION_ARGS=()
+while IFS= read -r _edition_arg; do
+  [ -n "$_edition_arg" ] && EDITION_ARGS+=("$_edition_arg")
+done < <(parabola_edition_flutter_args)
+
 flutter pub get
 [ "$UNSIGNED_IPA" -eq 1 ] && assert_fdroid_clean_plugins "$ROOT_DIR/flutter_ui"
 
 if [ "$NO_CODESIGN" -eq 1 ]; then
-  PARABOLA_SKIP_XCODE_RUST=1 flutter build ios --release --no-codesign
+  PARABOLA_SKIP_XCODE_RUST=1 flutter build ios --release --no-codesign ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
   APP_PATH="$ROOT_DIR/flutter_ui/build/ios/iphoneos/Runner.app"
   echo "==> Auditing built Runner.app binary, frameworks & FFI exports..."
   check_macho_ffi_symbols "$APP_PATH/Runner" "arm64"

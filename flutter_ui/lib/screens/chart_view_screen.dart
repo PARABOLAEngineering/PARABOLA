@@ -4,6 +4,10 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../accessibility/accessible_chart_briefing_sheet.dart';
+
+import '../monetization/ad_banner.dart';
+import '../monetization/ad_slot.dart';
+import '../monetization/edition.dart';
 import '../accessibility/astro_semantics.dart';
 import '../data/zodiac_kb_catalog.dart';
 import '../feature_gates.dart';
@@ -4814,6 +4818,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         ...statusHeaderWidgets,
                         const SizedBox(height: 12),
                         ...navButtons,
+                        if (AppEdition.isStore)
+                          const AdBannerSlot(slot: AdSlot.chartFooter),
                         if (inspector != null) ...[
                           const SizedBox(height: 12),
                           inspector,
@@ -4857,6 +4863,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               windingOverlay,
               const SizedBox(height: 12),
               ...navButtons,
+              if (AppEdition.isStore)
+                const AdBannerSlot(slot: AdSlot.chartFooter),
               if (inspector != null) ...[
                 const SizedBox(height: 12),
                 inspector,

@@ -1,0 +1,114 @@
+# PARABOLA — Release Readiness (all platforms)
+
+Single source of truth for shipping PARABOLA. Every claim here is enforced by
+`scripts/verify_release_readiness.sh` and the workflows under `.github/workflows/`.
+
+---
+
+## 1. One version, every artifact
+
+`flutter_ui/pubspec.yaml` → `version: 1.0.0+1` is the source of truth.
+
+| Artifact | How the version is derived |
+| :--- | :--- |
+| Android APK / AAB (`versionCode`, `versionName`) | Flutter Gradle plugin reads pubspec |
+| iOS / iPadOS (`CFBundleShortVersionString`, `CFBundleVersion`) | `$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)` |
+| macOS bundle | Flutter `macos` target + pubspec |
+| Windows MSIX `VersionQuad` | `scripts/build_windows_release.ps1` derives `X.Y.Z.build` from pubspec |
+| Snap / AppStream / F-Droid metadata | checked against `EXPECTED_VERSION` by the readiness script |
+| Linux tarball | bundle contents + pubspec |
+
+Bump `pubspec.yaml` and the readiness gate tells you every manifest that still
+disagrees. Do not hand-edit derived versions.
+
+---
+
+## 2. Artifact matrix
+
+| Platform | Workflow | Script | Artifact | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Linux x64 | `release.yml` → `build-linux-x64` | `build_linux_bundle.sh` | `.tar.xz`, CLI tarball, Flatpak, Snap | Tested |
+| Android F-Droid | `build-android-fdroid` | `build_android_apk.sh --fdroid --unsigned` | split APKs | Signed by F-Droid |
+| Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-release.aab` | arm64 phones + x86_64 Chromebooks |
+| Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | CI-built, untested on hardware |
+| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | Notarized when Apple secrets exist |
+| iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | TestFlight upload when ASC API key exists |
+| ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
+| Web / PWA | not shipped | — | — | `dart:ffi` bridge makes a web build impossible until a remote core exists |
+
+---
+
+## 3. Secrets to configure
+
+| Secret | Enables | Used by |
+| :--- | :--- | :--- |
+| `PARABOLA_KEYSTORE_BASE64`, `PARABOLA_KEYSTORE_PASSWORD`, `PARABOLA_KEY_ALIAS`, `PARABOLA_KEY_PASSWORD` | Signed Android APK + Play AAB | `release.yml`, `build_android_apk.sh` |
+| `PARABOLA_WINDOWS_PFX_BASE64`, `PARABOLA_WINDOWS_PFX_PASSWORD` | Signed Microsoft Store MSIX | `windows_release.yml`, `release.yml` |
+| `IOS_BUILD_CERTIFICATE_BASE64`, `IOS_P12_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `IOS_TEAM_ID` | Signed iOS IPA | `ios_release.yml` |
+| `IOS_API_KEY_ID`, `IOS_API_ISSUER_ID`, `IOS_API_PRIVATE_KEY_BASE64` | TestFlight upload | `ios_release.yml` |
+| `PARABOLA_MACOS_SIGN_IDENTITY`, `PARABOLA_APPLE_ID`, `PARABOLA_APPLE_TEAM_ID`, `PARABOLA_APPLE_APP_PASSWORD` | Developer ID signing + notarization | `release.yml`, `build_macos_release.sh` |
+
+None of these are required for the FOSS/F-Droid path. Without them the
+workflows still produce unsigned, installable artifacts.
+
+---
+
+## 4. Pure-FOSS boundary
+
+The default checkout is F-Droid-clean:
+
+* no `google_mobile_ads` in `pubspec.yaml`, `pubspec.lock`, `lib/` or CI;
+* no `GADApplicationIdentifier`, no AdMob `APPLICATION_ID`, no GMS manifest
+  entries;
+* `scripts/verify_release_readiness.sh` fails the build if any reappear.
+
+Store editions are assembled in the working tree and reverted by
+`scripts/apply_store_edition.sh`; see `editions/store/README.md`. The Dart seam
+(`lib/monetization/`) is SDK-free in every edition and fails closed.
+
+---
+
+## 5. Pre-flight
+
+```bash
+# Static + licensing + workflow enforcement
+./scripts/verify_release_readiness.sh
+
+# Rust core parity and Flutter suite (CI does the same)
+./scripts/run_swisseph_parity_suite.sh
+cd flutter_ui && flutter analyze --no-pub --no-fatal-infos lib test && flutter test --no-pub
+
+# Per-platform smoke builds
+./scripts/build_linux_bundle.sh
+./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a
+# PowerShell, on Windows:
+#   .\scripts\build_windows_release.ps1
+./scripts/build_macos_release.sh --zip    # run on macOS
+./scripts/build_ios_release.sh --simulator
+```
+
+ChromeOS-specific checks (run against the Play AAB):
+
+```bash
+unzip -Z1 dist/play/PARABOLA-play-release.aab | grep -E 'lib/x86_64/libparabola\.so|lib/arm64-v8a/libparabola\.so'
+unzip -Z1 dist/play/PARABOLA-play-release.aab | grep -c PARABOLA_VAULT   # must be 0
+```
+
+On a Chromebook: install from Play internal testing, verify freeform/resizable
+window behaviour, keyboard shortcuts, and that the Vault defaults outside the
+removable media path.
+
+---
+
+## 6. Known gaps (do not paper over)
+
+* Windows, macOS and iOS binaries are CI-built but **not tested on physical
+  hardware**; the release notes say so.
+* Microsoft Advertising has no supported Win32/Flutter SDK, so Windows store
+  builds use the in-house supporter card (see `editions/store/README.md`).
+* macOS has no third-party in-app ad SDK; the same house card is used.
+* Play Console upload is manual: the workflow produces and audits the AAB, it
+  does not publish it. Store listing text lives in
+  `fastlane/metadata/android/en-US/`.
+* iOS signed builds require an Apple Developer account and a provisioning
+  profile; TestFlight upload is optional and secret-gated.

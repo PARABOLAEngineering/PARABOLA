@@ -52,3 +52,7 @@ flutter_ui/android/.gradle/
 /experimental_cleanroom_core/
 *.bin
 parity_bench/edge_case_parity_local
+
+# Store-edition assembly state (scripts/apply_store_edition.sh)
+editions/store/.backup/
+editions/store/.applied

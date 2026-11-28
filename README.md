@@ -170,7 +170,7 @@ Every computation and workflow in PARABOLA is designed around strict separation 
 ### Testing & Release Engineering
 - **NASA/JPL & Legacy Parity Suite ([`parity_bench/`](parity_bench/parity_bench.rs))**: Automated benchmark & regression gate verifying clean-room Laminar One against NASA JPL Horizons reference vectors (`DE441`, `SB441`, `AST300`), multi-threaded concurrency, and full workspace tests.
 - **Responsive Flutter Verification**: `150` automated Flutter unit & widget tests validating charts, overlays, themes, multi-tab workspaces, location detection, accessibility semantics, and `0`-overflow responsive layouts at both `360x800` (mobile) and `1280x800` (desktop).
-- **Pure-FOSS Supply-Chain Hygiene**: F-Droid build pipeline ([`scripts/build_android_apk.sh`](scripts/build_android_apk.sh) `--fdroid`, [`scripts/verify_release_readiness.sh`](scripts/verify_release_readiness.sh)) strips Google Mobile Ads / GMS dependencies and permissions completely, hardens `network_security_config.xml`, and enforces clean empty-Vault builds across all CI workflows.
+- **Pure-FOSS Supply-Chain Hygiene**: F-Droid build pipeline ([`scripts/build_android_apk.sh`](scripts/build_android_apk.sh) `--fdroid`, [`scripts/verify_release_readiness.sh`](scripts/verify_release_readiness.sh)) guarantees the default tree has no Google Mobile Ads / GMS dependency, hardens `network_security_config.xml`, and enforces clean empty-Vault builds across all CI workflows. Optional store editions add AdMob **only** through a build-time overlay that is applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md).
 
 ---
 
@@ -247,8 +247,9 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 | :--- | :--- | :--- |
 | **Linux x64** | `PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz` | **Tested** |
 | **Android (F-Droid Pure-FOSS)** | `org.deptoftheunseen.PARABOLA-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
-| **Windows x64** | `PARABOLA-Windows-x64-Portable.zip` | **CI-built — currently untested on physical hardware** |
-| **macOS** | `PARABOLA-macos-arm64.zip` | **CI-built — currently untested on physical hardware** |
+| **Android Play + ChromeOS** | `PARABOLA-play-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
+| **Windows x64** | `PARABOLA-Windows-x64-Portable.zip`, `PARABOLA-Windows-x64-Store.msix` | **CI-built — currently untested on physical hardware** |
+| **macOS** | `PARABOLA-macos-arm64.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
 | **iOS (Unsigned IPA)** | `PARABOLA-ios-arm64-unsigned.ipa` (AltStore / TrollStore) | **CI-built — currently untested on physical hardware** |
 
 ### 2. Linux Desktop
@@ -267,19 +268,27 @@ Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android
 # Pure-FOSS unsigned F-Droid build:
 ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a
 
+# Google Play AAB for phones and Chromebooks (arm64 + x86_64):
+./scripts/build_android_apk.sh --play --unsigned
+
 # Or choose a smaller ephemeris span:
 ./scripts/build_android_apk.sh --fdroid --profile modern
 
 # Verify GitHub & F-Droid release compliance + audit built APK:
 ./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
 ```
-F-Droid packaging metadata, release guide, and store assets live in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml), [`FDROID_RELEASE.md`](FDROID_RELEASE.md), and [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt).
+F-Droid packaging metadata, release guide, and store assets live in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml), [`FDROID_RELEASE.md`](FDROID_RELEASE.md), and [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt). The Play AAB reuses that listing for phones and Chromebooks.
 
 ### 4. iOS & macOS *(Currently Untested on Hardware)*
 GitHub Actions builds clean macOS `.zip` (`build-macos`) and unsigned iOS `.ipa` (`build-ios`) artifacts automatically on release tags, though **Windows, macOS, and iOS CI builds are currently untested on physical devices**. See [`IOS_RELEASE.md`](IOS_RELEASE.md) for Xcode Run Script wiring and App Store / sideload details:
 ```bash
 ./scripts/build_ios_release.sh --unsigned-ipa
 ./scripts/build_macos_release.sh --zip
+# Developer ID signing + Apple notary service (credentials via environment):
+PARABOLA_MACOS_SIGN_IDENTITY='Developer ID Application: …' \
+PARABOLA_APPLE_ID='…' PARABOLA_APPLE_TEAM_ID='…' \
+PARABOLA_APPLE_APP_PASSWORD='…' \
+  ./scripts/build_macos_release.sh --zip --notarize
 ```
 
 ### 5. Windows (`.exe` GUI, Portable `.zip`, & Microsoft Store `.msix`) *(Currently Untested on Hardware)*
@@ -292,7 +301,11 @@ See [`WINDOWS_RELEASE.md`](WINDOWS_RELEASE.md) for Windows 10/11 toolchain setup
 # On Windows 10/11:
 .\scripts\build_windows_release.ps1         # Ad-free portable ZIP + GUI
 .\scripts\build_windows_release.ps1 -Msix   # Signed or sideloadable .msix bundle
+# Microsoft Store submission (sign with the store certificate):
+.\scripts\build_windows_release.ps1 -Msix -CertPfxPath .\store.pfx -CertPassword '…' -VersionQuad 1.0.0.0
 ```
+
+Full artifact/version/secret matrix: [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). Optional store editions (AdMob on mobile, house placements on desktop) are applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md).
 
 ### 6. Browser Recon WebExtension ([`browser_extension/`](browser_extension/README.md))
 ```bash

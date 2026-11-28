@@ -10,7 +10,8 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 - **Reference Frames & Precession-Nutation:** Pure-Rust implementations of IAU 2006 (P03, Fukushima–Williams angles), IAU 2000A_R06 / 2000B nutation, IAU 1980, IAU 1976, Laskar (1986), and Vondrák, Capitaine & Wallace (2011) + 2012 Corrigendum long-span (`±200,000` yr) ecliptic/equatorial precession.
 - **Time Scales & ΔT:** TT/TAI/TDB (`Fairhead & Bretagnon 1990`), historical ΔT (`Stephenson, Morrison & Hohenkerk 2016`), and IERS `finals2000A.all` Earth orientation parameters.
-- **Analytical Fallback (`MOSEPH`):** Five-zone $C^2$ quintic-Hermite equinoctial + Delaunay/planetary Poisson series (`-3000..+3000`) fitted strictly from NASA/JPL DE441.
+- **Analytical Fallback (`MOSEPH`, planets):** Five-zone $C^2$ quintic-Hermite equinoctial + Delaunay/planetary Poisson series (`-3000..+3000`) fitted strictly from NASA/JPL DE441.
+- **Analytical Lunar Theory (`SEFLG_MOSEPH` Moon, `SE_INTP_APOG/PERG`, osculating/mean lunar apsides):** S. L. Moshier's truncated ELP2000-85 series (DE404 fit), used under the author's written permission (MIT-style, email of 12 Oct 2026 archived at `github.com/jayeshmepani/jpl-ephemeris/blob/main/docs/permissions/MOSHIER_PERMISSION.md`). The Rust evaluation is original; the periodic coefficient tables are Moshier's (`cmoon.c`), and the 25 secular terms are the published DE404 least-squares fit. See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 - **Packed Binary Ephemeris (`ephe_blob.bin` / `PARABOLA-CZ-01` & `PARABOLA-DE-01`):** Pure-Rust clean-room patent-free `PARABOLA-CZ-01` ("Laminar-CZ") compressed representation of NASA/JPL DE441, DE440, Chiron, Pholus, SB441 (Ceres, Pallas, Juno, Vesta), and 300-asteroid NAIF CODES archive (`AST300`).
 
 ---

@@ -91,7 +91,7 @@ if [ ! -e .gitmodules ] && [ -z "$(git ls-files -s | awk '$1=="160000"')" ]; the
 else
   fail ".gitmodules or a gitlink exists; LaminarOne must stay tracked in-tree"
 fi
-if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AUDIT.md' ':!flutter_ui/assets/licenses/' ':!scripts/verify_release_readiness.sh' ':!THIRD_PARTY_NOTICES.md' ':!core_rust_rewrite/LaminarOne/pack_cleanroom_ephe.py' >/dev/null; then
+if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AUDIT.md' ':!flutter_ui/assets/licenses/' ':!scripts/verify_release_readiness.sh' ':!THIRD_PARTY_NOTICES.md' ':!core_rust_rewrite/LaminarOne/pack_cleanroom_ephe.py' ':!docs/*_HANDOFF.md' >/dev/null; then
   fail "AGPL/Affero license text found outside the relicensing notes (git grep -nE 'AGPL|Affero')"
 else
   pass "No AGPL declarations outside the relicensing notes"
@@ -213,9 +213,19 @@ for wf in .github/workflows/ci.yml .github/workflows/release.yml; do
   check_grep -F "run_swisseph_parity_suite.sh" "$wf enforces run_swisseph_parity_suite.sh" "$wf must run scripts/run_swisseph_parity_suite.sh" "$wf"
 done
 
-for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-windows-x64 build-macos build-ios publish-github-release; do
+for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release; do
   check_grep -E "^  ${job}:" ".github/workflows/release.yml includes job $job" ".github/workflows/release.yml missing job $job" .github/workflows/release.yml
 done
+
+check_grep -F "-Msix" ".github/workflows/windows_release.yml builds a Microsoft Store MSIX" ".github/workflows/windows_release.yml must build the MSIX artifact" .github/workflows/windows_release.yml
+check_grep -F "--notarize" ".github/workflows/release.yml notarizes the macOS app when credentials exist" ".github/workflows/release.yml must wire macOS notarization" .github/workflows/release.yml
+check_grep -F "PARABOLA_WINDOWS_PFX_BASE64" ".github/workflows/release.yml signs the MSIX from a secret certificate" ".github/workflows/release.yml must sign the MSIX from a secret certificate" .github/workflows/release.yml
+check_ok "Ad overlay assembly script is present and executable" "scripts/apply_store_edition.sh missing or not executable" test -x "$ROOT_DIR/scripts/apply_store_edition.sh"
+check_ok "Store edition provider overlay exists" "editions/store/dart/ad_provider_edition.dart missing" test -f "$ROOT_DIR/editions/store/dart/ad_provider_edition.dart"
+check_no_grep -F "google_mobile_ads" "Default ad provider seam imports no advertising SDK" "lib/monetization/ad_provider_edition.dart must stay SDK-free" flutter_ui/lib/monetization/ad_provider_edition.dart
+check_grep -F "--play" "build_android_apk.sh supports a Play AAB for Chromebooks" "build_android_apk.sh must support --play" scripts/build_android_apk.sh
+check_grep -F "xcrun altool" ".github/workflows/ios_release.yml can upload to TestFlight" ".github/workflows/ios_release.yml must wire TestFlight upload" .github/workflows/ios_release.yml
+check_ok "docs/RELEASE_READINESS.md documents every platform" "docs/RELEASE_READINESS.md missing" test -f "$ROOT_DIR/docs/RELEASE_READINESS.md"
 
 if grep -qi "untested" README.md && grep -qi "Windows" README.md && grep -qi "macOS" README.md && grep -qi "iOS" README.md; then
   pass "README.md explicitly specifies untested status for Windows/macOS/iOS CI builds"

@@ -219,6 +219,93 @@ jobs:
           path: dist/android-signed/
           if-no-files-found: ignore
 
+  build-android-play:
+    name: Android Play AAB (phones + Chromebooks)
+    needs: [verify-parity-and-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 clang cmake ninja-build pkg-config curl unzip
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0 build-tools;36.1.0 ndk;27.2.12479018"
+
+      - name: Install Rust stable & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Build Play AAB (arm64 phones + x86_64 Chromebooks)
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          python3 core_rust_rewrite/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/build_android_apk.sh --play --unsigned
+
+      - name: Audit the Play bundle (ABIs, no Vault, no personal data)
+        run: |
+          AAB=dist/play/PARABOLA-play-release.aab
+          unzip -Z1 "$AAB" | grep -q '^base/lib/arm64-v8a/libparabola\.so$' || { echo "ERROR: arm64 native core missing"; exit 1; }
+          unzip -Z1 "$AAB" | grep -q '^base/lib/x86_64/libparabola\.so$' || { echo "ERROR: x86_64 Chromebook native core missing"; exit 1; }
+          if unzip -Z1 "$AAB" | grep -qi 'PARABOLA_VAULT'; then echo "ERROR: PARABOLA_VAULT leaked into AAB" >&2; exit 1; fi
+          echo "Play AAB shape OK (arm64 + x86_64, empty Vault)"
+
+      - name: Build signed Play AAB (when Android keystore secrets are configured)
+        if: >-
+          ${{
+            secrets.PARABOLA_KEYSTORE_BASE64 != '' &&
+            secrets.PARABOLA_KEYSTORE_PASSWORD != '' &&
+            secrets.PARABOLA_KEY_ALIAS != '' &&
+            secrets.PARABOLA_KEY_PASSWORD != ''
+          }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+          PARABOLA_KEYSTORE_BASE64: ${{ secrets.PARABOLA_KEYSTORE_BASE64 }}
+          PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD }}
+          PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS }}
+          PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD }}
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          KEYSTORE_FILE="$RUNNER_TEMP/parabola-release.jks"
+          printf '%s' "$PARABOLA_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          export PARABOLA_KEYSTORE_PATH="$KEYSTORE_FILE"
+          ./scripts/build_android_apk.sh --play
+          cp -f dist/play/PARABOLA-play-release.aab dist/play/PARABOLA-play-release-signed.aab
+
+      - name: Clean up ephemeral Android signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/parabola-release.jks" || true
+
+      - name: Upload Play AAB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-play-assets
+          path: dist/play/
+
   build-windows-x64:
     name: Windows x64 Portable (Untested)
     needs: [verify-parity-and-tests]
@@ -249,7 +336,13 @@ jobs:
           python core_rust_rewrite/LaminarOne/pack_ephe.py --profile $profile
           cargo test --manifest-path core_rust_rewrite/LaminarOne/Cargo.toml --quiet
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          .\scripts\build_windows_release.ps1 -EpheProfile $profile
+          $msixArgs = @("-EpheProfile", $profile)
+          if (-not [string]::IsNullOrWhiteSpace("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}")) {
+            $pfx = Join-Path $env:RUNNER_TEMP "parabola-store.pfx"
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}"))
+            $msixArgs += @("-Msix", "-CertPfxPath", $pfx, "-CertPassword", "${{ secrets.PARABOLA_WINDOWS_PFX_PASSWORD }}")
+          }
+          & .\scripts\build_windows_release.ps1 @msixArgs
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $zip = [IO.Compression.ZipFile]::OpenRead("dist/PARABOLA-Windows-x64-Portable.zip")
           try {
@@ -263,7 +356,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-release-assets
-          path: dist/PARABOLA-Windows-x64-Portable.zip
+          path: |
+            dist/PARABOLA-Windows-x64-Portable.zip
+            dist/PARABOLA-Windows-x64-Store.msix
 
   build-macos:
     name: macOS Desktop (Untested)
@@ -287,10 +382,18 @@ jobs:
       - name: Pack DE441 ephemeris, run parity suite & build macOS zip
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_MACOS_SIGN_IDENTITY: ${{ secrets.PARABOLA_MACOS_SIGN_IDENTITY }}
+          PARABOLA_APPLE_ID: ${{ secrets.PARABOLA_APPLE_ID }}
+          PARABOLA_APPLE_TEAM_ID: ${{ secrets.PARABOLA_APPLE_TEAM_ID }}
+          PARABOLA_APPLE_APP_PASSWORD: ${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}
         run: |
           python3 core_rust_rewrite/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_swisseph_parity_suite.sh
-          ./scripts/build_macos_release.sh --zip
+          NOTARIZE_FLAG=""
+          if [ -n "${{ secrets.PARABOLA_APPLE_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_TEAM_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}" ]; then
+            NOTARIZE_FLAG="--notarize"
+          fi
+          ./scripts/build_macos_release.sh --zip $NOTARIZE_FLAG
           for z in dist/PARABOLA-macos-*.zip; do
             if unzip -Z1 "$z" | grep -qi 'PARABOLA_VAULT'; then
               echo "ERROR: PARABOLA_VAULT leaked into $z" >&2
@@ -424,6 +527,7 @@ jobs:
       - verify-parity-and-tests
       - build-linux-x64
       - build-android-fdroid
+      - build-android-play
       - build-windows-x64
       - build-macos
       - build-ios
@@ -440,7 +544,7 @@ jobs:
       - name: Generate combined SHA256SUMS.txt
         run: |
           mkdir -p upload
-          find release_staging -type f \( -name '*.tar.xz' -o -name '*.apk' -o -name '*.zip' -o -name '*.ipa' -o -name '*.flatpak' -o -name '*.snap' \) -exec mv {} upload/ \;
+          find release_staging -type f \( -name '*.tar.xz' -o -name '*.apk' -o -name '*.zip' -o -name '*.ipa' -o -name '*.flatpak' -o -name '*.snap' -o -name '*.msix' -o -name '*.aab' \) -exec mv {} upload/ \;
           (cd upload && sha256sum * > SHA256SUMS.txt)
 
       - name: Create GitHub Release
@@ -458,6 +562,7 @@ jobs:
             - **Linux x64** (`PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz`, `.flatpak`, `.snap`) — **Tested**
             - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
             - **Android Pure-FOSS F-Droid Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned audit APKs (F-Droid signs with its own release key)**
-            - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`) — **CI-built, currently untested on hardware**
-            - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, currently untested on hardware**
+            - **Android Play AAB** (`PARABOLA-play-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
+            - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
+            - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, notarized when Apple credentials are configured; currently untested on hardware**
             - **iOS Unsigned IPA** (`PARABOLA-ios-arm64-unsigned.ipa`) — **CI-built, currently untested on hardware**

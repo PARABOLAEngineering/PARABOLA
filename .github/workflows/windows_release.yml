@@ -36,8 +36,29 @@ jobs:
         shell: pwsh
         run: .\scripts\build_windows_release.ps1 -EpheProfile "${{ inputs.ephe_profile || 'full' }}"
 
+      - name: Build Microsoft Store MSIX (when signing certificate is configured)
+        if: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 != '' }}
+        shell: pwsh
+        env:
+          PARABOLA_WINDOWS_PFX_BASE64: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}
+          PARABOLA_WINDOWS_PFX_PASSWORD: ${{ secrets.PARABOLA_WINDOWS_PFX_PASSWORD }}
+          EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP "parabola-store.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PARABOLA_WINDOWS_PFX_BASE64))
+          .\scripts\build_windows_release.ps1 -EpheProfile $env:EPHE_PROFILE -SkipRustBuild -Msix `
+            -CertPfxPath $pfx -CertPassword $env:PARABOLA_WINDOWS_PFX_PASSWORD
+          Remove-Item $pfx -Force
+
       - name: Upload Windows Portable Release
         uses: actions/upload-artifact@v4
         with:
           name: PARABOLA-Windows-x64-Portable
           path: dist/PARABOLA-Windows-x64-Portable.zip
+
+      - name: Upload Microsoft Store MSIX
+        if: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: PARABOLA-Windows-x64-Store
+          path: dist/PARABOLA-Windows-x64-Store.msix

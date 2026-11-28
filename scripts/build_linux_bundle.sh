@@ -91,8 +91,14 @@ done
 
 echo "==> Building Flutter Linux release bundle..."
 cd "$ROOT_DIR/flutter_ui"
+# Store-edition defines (empty for the FOSS default).
+EDITION_ARGS=()
+while IFS= read -r _edition_arg; do
+  [ -n "$_edition_arg" ] && EDITION_ARGS+=("$_edition_arg")
+done < <(parabola_edition_flutter_args)
+
 flutter pub get
-flutter build linux --release
+flutter build linux --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
 rm -rf "$BUNDLE_DIR"
 mkdir -p "$BUNDLE_DIR"

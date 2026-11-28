@@ -63,6 +63,11 @@ clean_ios_flutter_plugin_state() {
 
 assert_fdroid_clean_plugins() {
   local f="$1"
+  # Store editions are expected to carry the publisher SDK; the FOSS edition
+  # is the one that must stay clean. The assembly script marks the tree.
+  if [ "${PARABOLA_EDITION:-}" = "store" ] || [ -f "$1/../editions/store/.applied" ]; then
+    return 0
+  fi
   if [ -f "$f/pubspec.lock" ] && grep -q "google_mobile_ads" "$f/pubspec.lock"; then
     echo "ERROR: google_mobile_ads leaked into F-Droid pubspec.lock" >&2; return 1
   fi
@@ -86,6 +91,40 @@ check_macho_ffi_symbols() {
       echo "$syms" | grep -q "$sym" || { echo "ERROR: Required FFI symbol '$sym' missing from $bin" >&2; return 1; }
     done
   fi
+}
+
+# Store-edition build wiring. `PARABOLA_EDITION=store` must be exported by the
+# caller; the ad unit ids are optional and only used by the store provider.
+parabola_edition_flutter_args() {
+  if [ "${PARABOLA_EDITION:-}" != "store" ]; then
+    return 0
+  fi
+  printf '%s\n' "--dart-define=PARABOLA_EDITION=store"
+  local name value
+  for name in PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT; do
+    eval "value=\${$name:-}"
+    [ -n "$value" ] && printf '%s\n' "--dart-define=$name=$value"
+  done
+  return 0
+}
+
+# Gradle receives dart-defines as Base64-encoded entries joined by commas.
+parabola_edition_gradle_args() {
+  if [ "${PARABOLA_EDITION:-}" != "store" ]; then
+    return 0
+  fi
+  local entries="" name value b64
+  for name in PARABOLA_EDITION PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT; do
+    if [ "$name" = "PARABOLA_EDITION" ]; then
+      value="store"
+    else
+      eval "value=\${$name:-}"
+      [ -n "$value" ] || continue
+    fi
+    b64="$(printf '%s' "$name=$value" | base64 | tr -d '\n')"
+    if [ -n "$entries" ]; then entries="$entries,$b64"; else entries="$b64"; fi
+  done
+  printf '%s\n' "-Pdart-defines=$entries"
 }
 
 write_sha256_file() {

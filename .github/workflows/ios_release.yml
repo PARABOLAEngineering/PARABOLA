@@ -155,6 +155,28 @@ jobs:
 
           ./scripts/build_ios_release.sh --ipa --export-options "$EXPORT_PLIST"
 
+      - name: Upload signed IPA to TestFlight (when App Store Connect API key is configured)
+        if: >-
+          ${{
+            secrets.IOS_API_KEY_ID != '' &&
+            secrets.IOS_API_ISSUER_ID != '' &&
+            secrets.IOS_API_PRIVATE_KEY_BASE64 != ''
+          }}
+        env:
+          IOS_API_KEY_ID: ${{ secrets.IOS_API_KEY_ID }}
+          IOS_API_ISSUER_ID: ${{ secrets.IOS_API_ISSUER_ID }}
+          IOS_API_PRIVATE_KEY_BASE64: ${{ secrets.IOS_API_PRIVATE_KEY_BASE64 }}
+        run: |
+          KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEY_DIR"
+          KEY_FILE="$KEY_DIR/AuthKey_${IOS_API_KEY_ID}.p8"
+          printf '%s' "$IOS_API_PRIVATE_KEY_BASE64" | base64 --decode > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          IPA="$(ls -t dist/PARABOLA-ios-*.ipa | head -n 1)"
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$IOS_API_KEY_ID" --apiIssuer "$IOS_API_ISSUER_ID"
+          rm -f "$KEY_FILE"
+
       - name: Clean up ephemeral Apple signing credentials
         if: always()
         run: |

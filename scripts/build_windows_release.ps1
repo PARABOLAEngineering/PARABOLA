@@ -7,7 +7,7 @@ param(
     [string]$PackageName = "DeptOfTheUnseen.PARABOLA",
     [string]$Publisher = "CN=Department of the Unseen",
     [string]$PublisherDisplayName = "Department of the Unseen",
-    [string]$VersionQuad = "1.0.0.0",
+    [string]$VersionQuad = "",
     [string]$CertPfxPath = "",
     [string]$CertPassword = "",
     [string]$DonateUrl = ""
@@ -18,6 +18,22 @@ $ErrorActionPreference = "Stop"
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $env:PARABOLA_EPHE_PROFILE = $EpheProfile
 Set-Location $RootDir
+
+# MSIX version must track pubspec.yaml (`version: 1.0.0+1` -> 1.0.0.1) so the
+# Store package and the app itself never disagree.
+if ([string]::IsNullOrWhiteSpace($VersionQuad)) {
+    $PubspecLine = Select-String -Path (Join-Path $RootDir "flutter_ui\pubspec.yaml") -Pattern '^version:\s*([0-9][^\s]*)' | Select-Object -First 1
+    if ($null -eq $PubspecLine) { throw "Could not read version from flutter_ui/pubspec.yaml" }
+    $Semver = $PubspecLine.Matches[0].Groups[1].Value
+    $Core = $Semver
+    $Build = "0"
+    if ($Semver -match '^([0-9.]+)\+(\d+)$') {
+        $Core = $Matches[1]
+        $Build = $Matches[2]
+    }
+    $VersionQuad = "$Core.$Build"
+    Write-Host "==> MSIX package version derived from pubspec: $VersionQuad"
+}
 
 if (-not $SkipRustBuild) {
     Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
@@ -41,6 +57,9 @@ Copy-Item -Path $DllSource -Destination (Join-Path $PrebuiltDir "parabola.dll") 
 $DartDefines = @()
 if (-not [string]::IsNullOrWhiteSpace($DonateUrl)) {
     $DartDefines += "--dart-define=PARABOLA_DONATE_URL=$DonateUrl"
+}
+if ($env:PARABOLA_EDITION -eq "store") {
+    $DartDefines += "--dart-define=PARABOLA_EDITION=store"
 }
 
 Set-Location (Join-Path $RootDir "flutter_ui")

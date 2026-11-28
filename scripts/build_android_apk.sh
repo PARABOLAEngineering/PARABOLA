@@ -8,6 +8,7 @@ EPHE_PROFILE="${PARABOLA_EPHE_PROFILE:-full}"
 GRADLE_TASK="assembleRelease"
 TARGET_PLATFORMS="android-arm,android-arm64,android-x64"
 FDROID_MODE=0
+PLAY_MODE=0
 RUN_PUB_GET=1
 UNSIGNED_MODE=0
 OFFLINE_MODE=0
@@ -32,6 +33,7 @@ while [ $# -gt 0 ]; do
       VERSION_CODE_OVERRIDE="$1"
       ;;
     --appbundle)        GRADLE_TASK="bundleRelease" ;;
+    --play)             PLAY_MODE=1; GRADLE_TASK="bundleRelease" ;;
     --abis)
       shift
       [ $# -gt 0 ] || { echo "ERROR: --abis requires a comma-separated list (e.g. arm64-v8a,x86_64)" >&2; exit 1; }
@@ -52,7 +54,7 @@ while [ $# -gt 0 ]; do
       ;;
     *)
       echo "Unknown option: $1" >&2
-      echo "Usage: $0 [--fdroid] [--no-pub-get] [--unsigned] [--offline] [--fast] [--version-code N] [--profile full|historical|modern|satellites] [--abis armeabi-v7a,arm64-v8a,x86_64] [--appbundle]" >&2
+      echo "Usage: $0 [--fdroid] [--play] [--no-pub-get] [--unsigned] [--offline] [--fast] [--version-code N] [--profile full|historical|modern|satellites] [--abis armeabi-v7a,arm64-v8a,x86_64] [--appbundle]" >&2
       exit 1
       ;;
   esac
@@ -62,6 +64,12 @@ done
 export PARABOLA_FDROID=1
 [ "$UNSIGNED_MODE" -eq 1 ] && export PARABOLA_UNSIGNED_RELEASE=1
 [ "$OFFLINE_MODE" -eq 1 ] && export PARABOLA_OFFLINE=1
+
+if [ "$PLAY_MODE" -eq 1 ] && [ -z "${PARABOLA_ANDROID_ABIS:-}" ]; then
+  # Google Play needs 64-bit phones (arm64-v8a) and Chromebooks (x86_64).
+  export PARABOLA_ANDROID_ABIS="arm64-v8a,x86_64"
+  TARGET_PLATFORMS="android-arm64,android-x64"
+fi
 
 export PARABOLA_EPHE_PROFILE="$EPHE_PROFILE"
 echo "==> Building Android release ($GRADLE_TASK, pure-FOSS fdroid=$FDROID_MODE, unsigned=$UNSIGNED_MODE, offline=$OFFLINE_MODE) with ephemeris profile: $PARABOLA_EPHE_PROFILE"
@@ -88,6 +96,11 @@ GRADLE_EXTRA_ARGS=("-PparabolaFdroid=true")
 [ "$UNSIGNED_MODE" -eq 1 ] && GRADLE_EXTRA_ARGS+=("-PparabolaUnsignedRelease=true")
 [ "$OFFLINE_MODE" -eq 1 ] && GRADLE_EXTRA_ARGS+=("--offline")
 [ -n "$VERSION_CODE_OVERRIDE" ] && GRADLE_EXTRA_ARGS+=("-PparabolaVersionCode=$VERSION_CODE_OVERRIDE")
+
+# Store edition: forward PARABOLA_EDITION and the ad unit ids to Dart.
+while IFS= read -r _edition_arg; do
+  [ -n "$_edition_arg" ] && GRADLE_EXTRA_ARGS+=("$_edition_arg")
+done < <(parabola_edition_gradle_args)
 
 # Prevent -Xmx18g in gradle.properties from exhausting memory on low-RAM CI / F-Droid VMs.
 if [ -n "${PARABOLA_GRADLE_JVMARGS:-}" ]; then
@@ -133,7 +146,20 @@ copy_split_apks() {
   done
 }
 
-if [ "$FDROID_MODE" -eq 1 ]; then
+if [ "$PLAY_MODE" -eq 1 ]; then
+  PLAY_DIST="$ROOT_DIR/dist/play"
+  mkdir -p "$PLAY_DIST"
+  rm -f "$PLAY_DIST"/*.aab "$PLAY_DIST/SHA256SUMS.txt"
+  AAB_SRC="$(find "$ROOT_DIR/flutter_ui/build/app/outputs/bundle/release" -maxdepth 1 -name '*.aab' | head -n 1 || true)"
+  if [ -z "$AAB_SRC" ] || [ ! -f "$AAB_SRC" ]; then
+    echo "ERROR: no .aab produced by bundleRelease; cannot stage the Play artifact" >&2
+    exit 1
+  fi
+  cp -f "$AAB_SRC" "$PLAY_DIST/PARABOLA-play-release.aab"
+  (cd "$PLAY_DIST" && write_sha256_file . "SHA256SUMS.txt" ./*.aab)
+  echo "==> Play (phones + Chromebooks) AAB staged in $PLAY_DIST:"
+  ls -lh "$PLAY_DIST"/*
+elif [ "$FDROID_MODE" -eq 1 ]; then
   FDROID_DIST="$ROOT_DIR/dist/fdroid"
   mkdir -p "$FDROID_DIST"
   rm -f "$FDROID_DIST"/*.apk "$FDROID_DIST/SHA256SUMS.txt"

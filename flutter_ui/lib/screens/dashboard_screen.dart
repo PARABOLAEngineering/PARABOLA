@@ -18,6 +18,9 @@ import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../widgets/app_feedback.dart';
+import '../monetization/ad_banner.dart';
+import '../monetization/ad_slot.dart';
+import '../monetization/edition.dart';
 import '../widgets/app_skeleton.dart';
 import '../widgets/astro_primitives.dart';
 import '../widgets/liquid_glass.dart';
@@ -1479,6 +1482,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     (context, index) => _buildCaseCard(visibleCases[index]),
                     childCount: visibleCases.length,
                   ),
+                ),
+              ),
+            if (AppEdition.isStore)
+              const SliverPadding(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
+                sliver: SliverToBoxAdapter(
+                  child: AdBannerSlot(slot: AdSlot.dashboardFooter),
                 ),
               ),
           ],

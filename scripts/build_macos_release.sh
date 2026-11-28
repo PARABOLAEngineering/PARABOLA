@@ -10,13 +10,23 @@ if [ "$(uname -s)" != "Darwin" ]; then
 fi
 
 MAKE_ZIP=0
+NOTARIZE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --zip) MAKE_ZIP=1 ;;
-    *) echo "Usage: $0 [--zip]" >&2; exit 1 ;;
+    --notarize) NOTARIZE=1 ;;
+    *) echo "Usage: $0 [--zip] [--notarize]" >&2; exit 1 ;;
   esac
   shift
 done
+
+# Signing/notarization are opt-in and credential-driven; nothing here runs on
+# an unsigned local build.
+MACOS_SIGN_IDENTITY="${PARABOLA_MACOS_SIGN_IDENTITY:-}"
+MACOS_TEAM_ID="${PARABOLA_APPLE_TEAM_ID:-}"
+MACOS_APPLE_ID="${PARABOLA_APPLE_ID:-}"
+MACOS_APP_PASSWORD="${PARABOLA_APPLE_APP_PASSWORD:-}"
+MACOS_BUNDLE_ID="${PARABOLA_MACOS_BUNDLE_ID:-org.deptoftheunseen.PARABOLA}"
 
 ensure_cargo_on_path
 ARCH="$(uname -m)"
@@ -31,8 +41,14 @@ DYLIB_SRC="$ROOT_DIR/target/$RUST_TARGET/release/libparabola.dylib"
 CLI_SRC="$ROOT_DIR/target/$RUST_TARGET/release/parabola"
 DAEMON_SRC="$ROOT_DIR/target/$RUST_TARGET/release/apheliond"
 cd "$ROOT_DIR/flutter_ui"
+# Store-edition defines (empty for the FOSS default).
+EDITION_ARGS=()
+while IFS= read -r _edition_arg; do
+  [ -n "$_edition_arg" ] && EDITION_ARGS+=("$_edition_arg")
+done < <(parabola_edition_flutter_args)
+
 flutter pub get
-flutter build macos --release
+flutter build macos --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
 EPHE_SRC="${PARABOLA_EPHE_BLOB:-$ROOT_DIR/core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin}"
 APP_BUNDLE="$ROOT_DIR/flutter_ui/build/macos/Build/Products/Release/PARABOLA.app"
@@ -46,6 +62,39 @@ if [ -d "$APP_BUNDLE" ]; then
   fi
   echo "==> Built PARABOLA macOS bundle at $APP_BUNDLE"
 fi
+
+sign_app_bundle() {
+  [ -n "$MACOS_SIGN_IDENTITY" ] || return 0
+  [ -d "$APP_BUNDLE" ] || return 0
+  echo "==> Codesigning PARABOLA.app with hardened runtime ($MACOS_SIGN_IDENTITY)"
+  local nested
+  while IFS= read -r -d '' nested; do
+    codesign --force --timestamp --options runtime --sign "$MACOS_SIGN_IDENTITY" "$nested"
+  done < <(find "$APP_BUNDLE/Contents" \( -name "*.dylib" -o -name "*.framework" \) -print0)
+  codesign --force --timestamp --options runtime \
+    --entitlements "$ROOT_DIR/flutter_ui/macos/Runner/Release.entitlements" \
+    --sign "$MACOS_SIGN_IDENTITY" "$APP_BUNDLE"
+  codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
+}
+
+notarize_zip() {
+  local zip_path="$1"
+  if [ "$NOTARIZE" -eq 0 ]; then return 0; fi
+  if [ -z "$MACOS_APPLE_ID" ] || [ -z "$MACOS_TEAM_ID" ] || [ -z "$MACOS_APP_PASSWORD" ]; then
+    echo "ERROR: --notarize needs PARABOLA_APPLE_ID, PARABOLA_APPLE_TEAM_ID and PARABOLA_APPLE_APP_PASSWORD" >&2
+    exit 1
+  fi
+  echo "==> Submitting $(basename "$zip_path") to Apple notary service"
+  xcrun notarytool submit "$zip_path" \
+    --apple-id "$MACOS_APPLE_ID" \
+    --team-id "$MACOS_TEAM_ID" \
+    --password "$MACOS_APP_PASSWORD" \
+    --wait
+  xcrun stapler staple "$APP_BUNDLE"
+  xcrun stapler validate "$APP_BUNDLE"
+}
+
+sign_app_bundle
 
 if [ "$MAKE_ZIP" -eq 1 ]; then
   if [ ! -d "$APP_BUNDLE" ]; then
@@ -64,4 +113,5 @@ if [ "$MAKE_ZIP" -eq 1 ]; then
   rm -f "$ZIP_OUT"
   (cd "$STAGE_DIR" && zip -qry --symlinks "$ZIP_OUT" .)
   echo "==> Packaged macOS release archive at $ZIP_OUT"
+  notarize_zip "$ZIP_OUT"
 fi
