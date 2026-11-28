@@ -140,6 +140,11 @@ if file fastlane/metadata/android/en-US/images/icon.png | grep -q '512 x 512'; t
 else
   fail "fastlane icon.png is not 512x512 PNG"
 fi
+if file fastlane/metadata/android/en-US/images/featureGraphic.png | grep -q '1024 x 500'; then
+  pass "fastlane featureGraphic.png is 1024x500 (Play listing)"
+else
+  fail "fastlane featureGraphic.png is missing or not 1024x500"
+fi
 
 if [ -n "$APK_PATH" ]; then
   echo "==> 6. Auditing built F-Droid APK: $APK_PATH"

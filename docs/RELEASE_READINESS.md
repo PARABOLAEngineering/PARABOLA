@@ -100,7 +100,23 @@ removable media path.
 
 ---
 
-## 6. Known gaps (do not paper over)
+## 6. Store listing assets
+
+`fastlane/metadata/android/en-US/` is reused for F-Droid and Google Play:
+
+| Asset | Size | Status |
+| :--- | :--- | :--- |
+| `images/icon.png` | 512 × 512 | present |
+| `images/featureGraphic.png` | 1024 × 500 | present (brand gradient + logo) |
+| `title.txt` / `short_description.txt` / `full_description.txt` | Play limits | within limits |
+| `changelogs/1.txt` | ≤ 500 chars | within limit |
+| Phone + 10-inch + Chromebook screenshots | Play requirements | **missing** — must be captured from a real device (see `docs/screenshots/README.md`) |
+
+Play Console requires at least two phone screenshots and, for the Chromebook
+listing, 1280 × 800 screenshots. These cannot be generated in CI; capture them
+on hardware before the first production rollout.
+
+## 7. Known gaps (do not paper over)
 
 * Windows, macOS and iOS binaries are CI-built but **not tested on physical
   hardware**; the release notes say so.
