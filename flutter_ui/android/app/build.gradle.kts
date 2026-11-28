@@ -24,7 +24,9 @@ val releaseStorePath = resolveReleaseSigningValue("storeFile", "PARABOLA_KEYSTOR
 val releaseStorePassword = resolveReleaseSigningValue("storePassword", "PARABOLA_KEYSTORE_PASSWORD")
 val releaseKeyAlias = resolveReleaseSigningValue("keyAlias", "PARABOLA_KEY_ALIAS")
 val releaseKeyPassword = resolveReleaseSigningValue("keyPassword", "PARABOLA_KEY_PASSWORD")
-val resolvedReleaseStoreFile = releaseStorePath?.let { path ->
+val resolvedReleaseStoreFile = releaseStorePath?.let { raw ->
+    // Java does not expand "~", so "~/PARABOLA.keystore" would resolve inside the project.
+    val path = if (raw == "~" || raw.startsWith("~/")) System.getProperty("user.home") + raw.substring(1) else raw
     val direct = File(path)
     if (direct.isAbsolute) direct else rootProject.file(path)
 }
@@ -191,10 +193,12 @@ tasks.matching { task ->
             (n.startsWith("assemble") || n.startsWith("bundle") || n.startsWith("package")))
 }.configureEach {
     val ok = releaseSigningReady
+    val missingStore = resolvedReleaseStoreFile?.takeIf { !it.isFile }?.absolutePath
     doFirst {
         if (!ok) {
             throw GradleException(
                 "PARABOLA release build refused: no release signing keystore configured. " +
+                    (missingStore?.let { "storeFile resolves to $it, which does not exist. " } ?: "") +
                     "Provide flutter_ui/android/key.properties (or PARABOLA_KEYSTORE_* env vars) " +
                     "for signed releases, or pass --unsigned / -PparabolaUnsignedRelease=true for unsigned F-Droid builds."
             )
