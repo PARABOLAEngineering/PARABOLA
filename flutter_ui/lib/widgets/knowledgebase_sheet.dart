@@ -1401,10 +1401,11 @@ class KnowledgeFactoidCard extends StatelessWidget {
               if (onDelete != null && fid.isNotEmpty)
                 IconButton(
                   key: Key('kb_delete_factoid_$fid'),
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 26, minHeight: 26),
+                  style: IconButton.styleFrom(
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                    minimumSize: const Size.square(36),
+                    padding: EdgeInsets.zero,
+                  ),
                   icon: Icon(Icons.delete_outline_rounded,
                       size: 16, color: AppTheme.error),
                   tooltip: 'Remove Contributed Factoid',

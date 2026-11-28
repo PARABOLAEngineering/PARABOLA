@@ -10,6 +10,8 @@ import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
+import '../widgets/chart/computation_hub_sheet.dart';
+import '../widgets/liquid_glass.dart';
 import 'create_case_screen.dart';
 import '../services/case_tab_session.dart';
 import '../services/cast_session_service.dart';
@@ -2491,11 +2493,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppTheme.surface,
+      backgroundColor:
+          AppTheme.isLiquidGlass ? Colors.transparent : AppTheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
-      builder: (context) => _ChartSettingsSheet(
+      builder: (sheetContext) => _glassSheet(
+        _ChartSettingsSheet(
         catalog: _catalog,
         siderealCatalog: _siderealCatalog,
         currentJdUt: w.currentJd,
@@ -2531,6 +2537,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           _refreshPinnedTransitRings(w);
         },
       ),
+      ),
     );
   }
 
@@ -2540,6 +2547,24 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       if (item['code'] == code) return item['label'] as String;
     }
     return DefaultChartSettingsConfig.houseSystemLabel(code);
+  }
+
+  /// Wraps a modal sheet body in liquid glass when that theme is active.
+  Widget _glassSheet(Widget child) {
+    if (!AppTheme.isLiquidGlass) return child;
+    return LiquidGlassSurface(
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(AppRadius.sheet),
+      ),
+      blurSigma: 20,
+      refraction: 14,
+      band: 18,
+      specular: 0.5,
+      tint: AppTheme.surface,
+      tintAmount: 0.30,
+      shadow: AppTheme.shadowRaised,
+      child: child,
+    );
   }
 
   void _openChartExportSheet(WindingController w) {
@@ -2584,15 +2609,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }) =>
       IconButton(
         key: key,
-        visualDensity: VisualDensity.compact,
-        padding: const EdgeInsets.all(2),
-        constraints: const BoxConstraints(minWidth: 26, minHeight: 34),
         style: IconButton.styleFrom(
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          minimumSize: const Size(26, 34),
-          padding: const EdgeInsets.all(2),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          minimumSize: Size.square(AppDensity.hit(context)),
+          padding: EdgeInsets.zero,
         ),
-        icon: Icon(icon, color: color ?? AppTheme.secondary, size: 17),
+        icon: Icon(icon, color: color ?? AppTheme.secondary, size: 18),
         tooltip: tooltip,
         onPressed: onPressed,
       );
@@ -2635,35 +2657,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return [
           const LanguageQuickToggleButton(),
           if (w != null && w.isWound)
-            isCompactBar
-                ? _barIconBtn(
-                    key: const Key('chart_appbar_revert_start_btn'),
-                    icon: Icons.restore_rounded,
-                    color: AppTheme.primary,
-                    tooltip: l10n.chartRevertToStart,
-                    onPressed: () => _revertToStartingEpoch(w),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.only(right: 4),
-                    child: TextButton.icon(
-                      key: const Key('chart_appbar_revert_start_btn'),
-                      style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        foregroundColor: AppTheme.primary,
-                      ),
-                      onPressed: () => _revertToStartingEpoch(w),
-                      icon: const Icon(Icons.restore_rounded, size: 15),
-                      label: Text(
-                        l10n.chartRevertCompact,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ),
+            _barIconBtn(
+              key: const Key('chart_appbar_revert_start_btn'),
+              icon: Icons.restore_rounded,
+              color: AppTheme.primary,
+              tooltip: l10n.chartRevertToStart,
+              onPressed: () => _revertToStartingEpoch(w),
+            ),
           if (w != null)
             _barIconBtn(
               key: const Key('chart_edit_btn'),
@@ -2701,13 +2701,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 _syncCastStage();
                 showCastConnectSheet(context);
               },
-            ),
-          if (w != null && !widget.embeddedInTabHost)
-            _barIconBtn(
-              key: const Key('chart_export_send_btn'),
-              icon: Icons.ios_share_rounded,
-              tooltip: 'Export (MD / CSV / HTML / JSON) or Send to Paired Device',
-              onPressed: () => _openChartExportSheet(w),
             ),
           if (w?.isLoading == true)
             Padding(
@@ -2879,14 +2872,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               ),
             ],
             child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+              margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
               padding: EdgeInsets.symmetric(
                 horizontal: isCompactBar ? 6 : 8,
                 vertical: 3,
               ),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceHighlight.withValues(alpha: 0.72),
-                borderRadius: BorderRadius.circular(14),
+                gradient: AppTheme.cardGradient,
+                borderRadius: BorderRadius.circular(AppRadius.chip),
                 border: Border.all(color: AppTheme.border),
               ),
               child: Row(
@@ -2895,21 +2889,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   if (isCompactBar)
                     Icon(
                       Icons.auto_awesome_mosaic_rounded,
-                      size: 14,
+                      size: 18,
                       color: AppTheme.secondary,
                     )
                   else
                     Text(
                       'Techniques',
-                      style: TextStyle(
+                      style: AppText.micro(context).copyWith(
                         color: AppTheme.text,
-                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   const SizedBox(width: 2),
                   Icon(Icons.keyboard_arrow_down_rounded,
-                      size: 14, color: AppTheme.secondary),
+                      size: 15, color: AppTheme.secondary),
                 ],
               ),
             ),
@@ -2917,11 +2910,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           PopupMenuButton<String>(
             key: const Key('chart_more_menu_btn'),
             tooltip: 'Chart Style, Lenses & Options',
-            padding: const EdgeInsets.all(2),
+            padding: EdgeInsets.zero,
             style: IconButton.styleFrom(
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              minimumSize: const Size(26, 34),
-              padding: const EdgeInsets.all(2),
+              tapTargetSize: MaterialTapTargetSize.padded,
+              minimumSize: Size.square(AppDensity.hit(context)),
+              padding: EdgeInsets.zero,
             ),
             icon: Icon(Icons.more_horiz_rounded,
                 color: AppTheme.secondary, size: 19),
@@ -4041,137 +4034,232 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return const [];
   }
 
-  List<Widget> _buildActionNavButtons(WindingController w) {
+  /// The chart's single navigation entry point.
+  ///
+  /// Eight 10 pt pills used to live here, in three stacked rows, next to six
+  /// app-bar icons. They now live behind one labelled hub with icons and
+  /// one-line descriptions, per `docs/UI_DESIGN_REVIEW.md` P0-3.
+  List<Widget> _buildActionNavButtons(WindingController w) => [
+        _buildComputationHubEntry(w),
+      ];
+
+  Widget _buildComputationHubEntry(WindingController w) {
+    final radius = BorderRadius.circular(AppRadius.card);
+    return InkWell(
+      key: const Key('chart_computation_hub_btn'),
+      borderRadius: radius,
+      onTap: () => _openComputationHub(w),
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: AppTheme.cardGradient,
+          borderRadius: radius,
+          border: Border.all(color: AppTheme.border),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpace.lg),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      AppTheme.primary.withValues(alpha: 0.22),
+                      AppTheme.secondary.withValues(alpha: 0.10),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.chip),
+                ),
+                child: Icon(
+                  Icons.widgets_rounded,
+                  size: 20,
+                  color: AppTheme.secondary,
+                ),
+              ),
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Computation Hub',
+                      style: AppText.headline(context).copyWith(
+                        color: AppTheme.text,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.caption(context).copyWith(
+                        color: AppTheme.textMuted,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpace.sm),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: AppTheme.textMuted,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openComputationHub(WindingController w) {
+    return showComputationHubSheet(
+      context,
+      chartTitle: resolveChartTitle(_caseData, fallback: 'Chart'),
+      actions: _hubActions(w),
+    );
+  }
+
+  List<ComputationHubAction> _hubActions(WindingController w) {
     final prec = (_caseData?['datePrecision'] as String?) ?? '';
     final showYearEphemeris = prec == 'year_only' ||
         (_caseData?['isLiveSky'] != true &&
             _caseData?['month'] == null &&
             !w.hasHouses);
     return [
-      Row(
-        children: [
-          _ActionNavBtn(
-            'ZR',
-            () => Navigator.pushNamed(context, '/zr_view',
-                arguments: _natalNavArgs()),
-          ),
-          _ActionNavBtn(
-            'DASHAS',
-            () => _openDashaView(w),
-            key: const Key('chart_nav_dashas_btn'),
-          ),
-          if (w.hasLocation)
-            _ActionNavBtn(
-              'ACG',
-              () => Navigator.pushNamed(context, '/acg_view',
-                  arguments: _natalNavArgs()),
-            ),
-          _ActionNavBtn(
-            'LUNATIONS',
-            () => Navigator.pushNamed(context, '/lunations_view',
-                arguments: _natalNavArgs()),
-          ),
-        ],
+      ComputationHubAction(
+        icon: Icons.timeline_rounded,
+        title: 'Zodiacal Releasing',
+        subtitle: 'L1–L8 periods, loosing of the bond and peak years',
+        onTap: () => Navigator.pushNamed(context, '/zr_view',
+            arguments: _natalNavArgs()),
       ),
-      const SizedBox(height: 8),
-      Row(
-        children: [
-          _ActionNavBtn(
-            'PLANETARIUM',
-            () {
-              Navigator.pushNamed(
-                context,
-                '/planetarium',
-                arguments: {
-                  'jdUt': w.currentJd,
-                  if (w.hasLocation) 'lat': w.lat,
-                  if (w.hasLocation) 'lon': w.lon,
-                  if (_caseData?['location'] is String &&
-                      (_caseData!['location'] as String).trim().isNotEmpty)
-                    'locationName': _caseData!['location'],
-                  'label': _caseData!['label'] ?? _caseData!['name'] ?? 'Sky',
-                },
-              );
+      ComputationHubAction(
+        icon: Icons.account_tree_rounded,
+        title: 'Dashas',
+        subtitle: 'Vimshottari and other life-period timelines',
+        accent: AppTheme.gold,
+        onTap: () => _openDashaView(w),
+      ),
+      if (w.hasLocation)
+        ComputationHubAction(
+          icon: Icons.public_rounded,
+          title: 'Astrocartography',
+          subtitle: 'MC/IC/ASC/DSC lines and spherical parans',
+          accent: AppTheme.success,
+          onTap: () => Navigator.pushNamed(context, '/acg_view',
+              arguments: _natalNavArgs()),
+        ),
+      ComputationHubAction(
+        icon: Icons.brightness_2_rounded,
+        title: 'Lunations',
+        subtitle: 'New and full moons, eclipses, void-of-course windows',
+        onTap: () => Navigator.pushNamed(context, '/lunations_view',
+            arguments: _natalNavArgs()),
+      ),
+      ComputationHubAction(
+        icon: Icons.auto_awesome_rounded,
+        title: 'Planetarium',
+        subtitle: 'Local sky dome and 3D heliocentric orbit view',
+        onTap: () {
+          Navigator.pushNamed(
+            context,
+            '/planetarium',
+            arguments: {
+              'jdUt': w.currentJd,
+              if (w.hasLocation) 'lat': w.lat,
+              if (w.hasLocation) 'lon': w.lon,
+              if (_caseData?['location'] is String &&
+                  (_caseData!['location'] as String).trim().isNotEmpty)
+                'locationName': _caseData!['location'],
+              'label': _caseData?['label'] ?? _caseData?['name'] ?? 'Sky',
             },
-          ),
-          if (showYearEphemeris)
-            _ActionNavBtn(
-              'YEAR EPHEMERIS',
-              () {
-                final dt = jdToUtcDateTime(w.currentJd);
-                Navigator.pushNamed(
-                  context,
-                  '/year_ephemeris',
-                  arguments: {
-                    'year': (_caseData!['year'] as num?)?.toInt() ?? dt.year,
-                    if (w.hasLocation) 'lat': w.lat,
-                    if (w.hasLocation) 'lon': w.lon,
-                    if (w.siderealAyanamsa != null)
-                      'siderealAyanamsa': w.siderealAyanamsa,
-                    if (w.siderealConfig != null)
-                      'siderealConfig': w.siderealConfig,
-                    if (_caseData!['caseId'] != null)
-                      'caseId': _caseData!['caseId'],
-                    if (_caseData!['caseTitle'] != null)
-                      'caseTitle': _caseData!['caseTitle'],
-                  },
-                );
-              },
-            ),
-        ],
+          );
+        },
       ),
-      const SizedBox(height: 8),
-      Row(
-        children: [
-          _ActionNavBtn(
-            'PATTERN SEARCH',
-            () => Navigator.pushNamed(
+      if (showYearEphemeris)
+        ComputationHubAction(
+          icon: Icons.calendar_month_rounded,
+          title: 'Year Ephemeris',
+          subtitle: 'Twelve months of positions for this location',
+          onTap: () {
+            final dt = jdToUtcDateTime(w.currentJd);
+            Navigator.pushNamed(
               context,
-              '/pattern_search',
+              '/year_ephemeris',
               arguments: {
-                'jdUt': w.currentJd,
-                if (_caseData?['caseId'] != null) 'caseId': _caseData!['caseId'],
-                if (_caseData?['chartId'] != null)
-                  'chartId': _caseData!['chartId'],
-                if (_caseData?['caseTitle'] != null)
-                  'caseTitle': _caseData!['caseTitle'],
-                if (w.siderealAyanamsa != null)
-                  'siderealAyanamsa': w.siderealAyanamsa,
-                if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
-              },
-            ),
-          ),
-          _ActionNavBtn(
-            'TIMELINE SCRUB',
-            () => _openTimelineScrubber(
-              w,
-              arguments: {
-                'jdUt': w.currentJd,
-                'hasLocation': w.hasLocation,
-                'lat': w.lat,
-                'lon': w.lon,
-                'locationName':
-                    (_caseData?['location'] as String?) ?? 'Chart Location',
-                'hsys': w.hsys,
-                'returnJdOnApply': true,
-                if (_currentCaseId != null) 'caseId': _currentCaseId,
-                if (_currentChartId != null) 'chartId': _currentChartId,
-                if (_currentCaseTitle != null) 'caseTitle': _currentCaseTitle,
+                'year': (_caseData?['year'] as num?)?.toInt() ?? dt.year,
+                if (w.hasLocation) 'lat': w.lat,
+                if (w.hasLocation) 'lon': w.lon,
                 if (w.siderealAyanamsa != null)
                   'siderealAyanamsa': w.siderealAyanamsa,
                 if (w.siderealConfig != null)
                   'siderealConfig': w.siderealConfig,
-                if (_timeline != null && _timeline!.isPersonalTransitContext) ...{
-                  'referenceJdUt': _timeline!.spec.referenceJdUt ?? w.natalJd,
-                  'referenceCharts': _timeline!.spec.referenceCharts
-                      .map((r) => r.toWire())
-                      .toList(),
-                  'activityMode': 'transits',
-                },
+                if (_caseData?['caseId'] != null)
+                  'caseId': _caseData!['caseId'],
+                if (_caseData?['caseTitle'] != null)
+                  'caseTitle': _caseData!['caseTitle'],
               },
-            ),
-          ),
-        ],
+            );
+          },
+        ),
+      ComputationHubAction(
+        icon: Icons.manage_search_rounded,
+        title: 'Pattern Search',
+        subtitle: 'Multi-condition temporal research queries',
+        accent: AppTheme.warning,
+        onTap: () => Navigator.pushNamed(
+          context,
+          '/pattern_search',
+          arguments: {
+            'jdUt': w.currentJd,
+            if (_caseData?['caseId'] != null) 'caseId': _caseData!['caseId'],
+            if (_caseData?['chartId'] != null)
+              'chartId': _caseData!['chartId'],
+            if (_caseData?['caseTitle'] != null)
+              'caseTitle': _caseData!['caseTitle'],
+            if (w.siderealAyanamsa != null)
+              'siderealAyanamsa': w.siderealAyanamsa,
+            if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+          },
+        ),
+      ),
+      ComputationHubAction(
+        icon: Icons.linear_scale_rounded,
+        title: 'Timeline Scrubber',
+        subtitle: 'Scrub epochs and broadcast them across linked tabs',
+        onTap: () => _openTimelineScrubber(
+          w,
+          arguments: {
+            'jdUt': w.currentJd,
+            'hasLocation': w.hasLocation,
+            'lat': w.lat,
+            'lon': w.lon,
+            'locationName':
+                (_caseData?['location'] as String?) ?? 'Chart Location',
+            'hsys': w.hsys,
+            'returnJdOnApply': true,
+            if (_currentCaseId != null) 'caseId': _currentCaseId,
+            if (_currentChartId != null) 'chartId': _currentChartId,
+            if (_currentCaseTitle != null) 'caseTitle': _currentCaseTitle,
+            if (w.siderealAyanamsa != null)
+              'siderealAyanamsa': w.siderealAyanamsa,
+            if (w.siderealConfig != null)
+              'siderealConfig': w.siderealConfig,
+            if (_timeline != null && _timeline!.isPersonalTransitContext) ...{
+              'referenceJdUt': _timeline!.spec.referenceJdUt ?? w.natalJd,
+              'referenceCharts':
+                  _timeline!.spec.referenceCharts.map((r) => r.toWire()).toList(),
+              'activityMode': 'transits',
+            },
+          },
+        ),
       ),
     ];
   }
@@ -4724,6 +4812,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         ...statusHeaderWidgets,
+                        const SizedBox(height: 12),
+                        ...navButtons,
                         if (inspector != null) ...[
                           const SizedBox(height: 12),
                           inspector,
@@ -4732,8 +4822,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         _buildActiveTransitsPanel(w),
                         const SizedBox(height: 14),
                         analysisPanel,
-                        const SizedBox(height: 16),
-                        ...navButtons,
                       ],
                     ),
                   ),
@@ -4767,6 +4855,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
               const SizedBox(height: 14),
               windingOverlay,
+              const SizedBox(height: 12),
+              ...navButtons,
               if (inspector != null) ...[
                 const SizedBox(height: 12),
                 inspector,
@@ -4777,8 +4867,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               _buildActiveTransitsPanel(w),
               const SizedBox(height: 16),
               analysisPanel,
-              const SizedBox(height: 20),
-              ...navButtons,
               const SizedBox(height: 16),
             ],
           ),
@@ -4975,7 +5063,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   Widget _pill(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.16),
+          color: color.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
@@ -5243,10 +5331,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           IconButton(
                             key: const Key('chart_timeline_hide_transits_btn'),
                             tooltip: 'Hide Transits',
-                            visualDensity: VisualDensity.compact,
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(
-                                minWidth: 26, minHeight: 24),
+                            style: IconButton.styleFrom(
+                              tapTargetSize: MaterialTapTargetSize.padded,
+                              minimumSize: const Size.square(36),
+                              padding: EdgeInsets.zero,
+                            ),
                             icon: Icon(
                               Icons.visibility_off_rounded,
                               color: AppTheme.textMuted,
@@ -5259,10 +5348,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           tooltip: _timelineCollapsed
                               ? 'Expand Timeline Scrubber'
                               : 'Collapse Timeline Scrubber',
-                          visualDensity: VisualDensity.compact,
-                          padding: EdgeInsets.zero,
-                          constraints:
-                              const BoxConstraints(minWidth: 28, minHeight: 24),
+                          style: IconButton.styleFrom(
+                            tapTargetSize: MaterialTapTargetSize.padded,
+                            minimumSize: const Size.square(36),
+                            padding: EdgeInsets.zero,
+                          ),
                           icon: Icon(
                             _timelineCollapsed
                                 ? Icons.keyboard_arrow_up_rounded

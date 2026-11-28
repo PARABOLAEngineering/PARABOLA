@@ -448,7 +448,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         backgroundColor: AppTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: entry.accentColor.withOpacity(0.5)),
+          side: BorderSide(color: entry.accentColor.withValues(alpha: 0.5)),
         ),
         title: Row(
           children: [
@@ -471,9 +471,9 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: entry.accentColor.withOpacity(0.14),
+                  color: entry.accentColor.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: entry.accentColor.withOpacity(0.4)),
+                  border: Border.all(color: entry.accentColor.withValues(alpha: 0.4)),
                 ),
                 child: Text(
                   'Knowledgebase Link: ${entry.kbSlug}',
@@ -623,9 +623,11 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           if (ParabolaFeatureGates.castingEnabled)
             IconButton(
               tooltip: 'Cast 3D Globe to Wide Display',
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              style: IconButton.styleFrom(
+                tapTargetSize: MaterialTapTargetSize.padded,
+                minimumSize: Size.square(40),
+                padding: EdgeInsets.zero,
+              ),
               icon: Icon(Icons.cast_rounded,
                   color: AppTheme.secondary, size: 19),
               onPressed: () {
@@ -740,7 +742,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.public, size: 52, color: AppTheme.secondary.withOpacity(0.8)),
+            Icon(Icons.public, size: 52, color: AppTheme.secondary.withValues(alpha: 0.8)),
             const SizedBox(height: 12),
             const Text(
               'No chart selected.',
@@ -792,11 +794,11 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             color: active
-                ? AppTheme.secondary.withOpacity(0.18)
+                ? AppTheme.secondary.withValues(alpha: 0.18)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(7),
             border: active
-                ? Border.all(color: AppTheme.secondary.withOpacity(0.55))
+                ? Border.all(color: AppTheme.secondary.withValues(alpha: 0.55))
                 : null,
           ),
           child: Row(
@@ -913,10 +915,10 @@ class _ACGViewScreenState extends State<ACGViewScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(
-          color: selected ? color.withOpacity(0.22) : AppTheme.surfaceHighlight,
+          color: selected ? color.withValues(alpha: 0.22) : AppTheme.surfaceHighlight,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected ? color.withOpacity(0.85) : AppTheme.border,
+            color: selected ? color.withValues(alpha: 0.85) : AppTheme.border,
           ),
         ),
         child: Text(
@@ -1105,7 +1107,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: AppTheme.surface.withOpacity(0.84),
+                      color: AppTheme.surface.withValues(alpha: 0.84),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: AppTheme.border),
                     ),
@@ -1154,7 +1156,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppTheme.surface.withOpacity(0.90),
+        color: AppTheme.surface.withValues(alpha: 0.90),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: AppTheme.border),
       ),
@@ -1235,9 +1237,9 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: AppTheme.surface.withOpacity(0.95),
+            color: AppTheme.surface.withValues(alpha: 0.95),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: entry.accentColor.withOpacity(0.75)),
+            border: Border.all(color: entry.accentColor.withValues(alpha: 0.75)),
             boxShadow: const [
               BoxShadow(
                 color: Color(0xAA000000),
@@ -1307,7 +1309,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                       padding:
                           const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
-                        color: entry.accentColor.withOpacity(0.14),
+                        color: entry.accentColor.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -1338,13 +1340,13 @@ class _ACGViewScreenState extends State<ACGViewScreen>
 
   Widget _buildPinnedInspectorCard(AcgKnowledgeEntry entry) {
     return Material(
-      color: AppTheme.surface.withOpacity(0.95),
+      color: AppTheme.surface.withValues(alpha: 0.95),
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: entry.accentColor.withOpacity(0.65)),
+          border: Border.all(color: entry.accentColor.withValues(alpha: 0.65)),
           boxShadow: const [
             BoxShadow(color: Color(0x99000000), blurRadius: 16),
           ],
@@ -1517,10 +1519,10 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         return ListTile(
           dense: true,
           selected: isSel,
-          selectedTileColor: color.withOpacity(0.12),
+          selectedTileColor: color.withValues(alpha: 0.12),
           leading: CircleAvatar(
             radius: 13,
-            backgroundColor: color.withOpacity(0.22),
+            backgroundColor: color.withValues(alpha: 0.22),
             child: Text(
               acgSymbolForPlanet(planet),
               style: TextStyle(
@@ -1737,7 +1739,7 @@ class AcgWorldMapPainter extends CustomPainter {
 
     // 2. Graticule & Tropics
     final gridPaint = Paint()
-      ..color = Colors.white.withOpacity(0.06)
+      ..color = Colors.white.withValues(alpha: 0.06)
       ..strokeWidth = 0.65;
     for (int lon = -150; lon <= 150; lon += 30) {
       final p0 = project(lon.toDouble(), 90.0, size);
@@ -1752,7 +1754,7 @@ class AcgWorldMapPainter extends CustomPainter {
         p1,
         lat == 0
             ? (Paint()
-              ..color = AppTheme.secondary.withOpacity(0.22)
+              ..color = AppTheme.secondary.withValues(alpha: 0.22)
               ..strokeWidth = 0.9)
             : gridPaint,
       );
@@ -1803,7 +1805,7 @@ class AcgWorldMapPainter extends CustomPainter {
             highlightedParan!['planetA']?.toString() ?? 'Sun');
         final y = project(0, pLat, size).dy;
         final beltPaint = Paint()
-          ..color = col.withOpacity(0.75)
+          ..color = col.withValues(alpha: 0.75)
           ..strokeWidth = 1.5;
         for (double x = 0; x < size.width; x += 12) {
           canvas.drawLine(
@@ -1936,7 +1938,7 @@ class AcgWorldMapPainter extends CustomPainter {
       text: TextSpan(
         text: text,
         style: TextStyle(
-          color: color.withOpacity(0.95),
+          color: color.withValues(alpha: 0.95),
           fontSize: 9.0,
           fontFamily: 'AstroSymbols',
           fontWeight: FontWeight.w700,

@@ -137,8 +137,11 @@ class _CastActiveBanner extends StatelessWidget {
                 ),
               ),
               IconButton(
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                style: IconButton.styleFrom(
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  minimumSize: Size.square(40),
+                  padding: EdgeInsets.zero,
+                ),
                 padding: EdgeInsets.zero,
                 icon: Icon(Icons.close_rounded,
                     color: AppTheme.error, size: 18),
@@ -832,9 +835,11 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                           IconButton(
                             key: const Key('cast_rescan_devices_btn'),
                             tooltip: 'Scan LAN for Chromecast & AirPlay TVs',
-                            visualDensity: VisualDensity.compact,
-                            constraints: const BoxConstraints(
-                                minWidth: 28, minHeight: 28),
+                            style: IconButton.styleFrom(
+                              tapTargetSize: MaterialTapTargetSize.padded,
+                              minimumSize: Size.square(40),
+                              padding: EdgeInsets.zero,
+                            ),
                             padding: EdgeInsets.zero,
                             icon: Icon(Icons.refresh_rounded,
                                 size: 16, color: AppTheme.secondary),

@@ -17,7 +17,9 @@ import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
+import '../widgets/app_feedback.dart';
 import '../widgets/astro_primitives.dart';
+import '../widgets/liquid_glass.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/dashboard/pinned_features_strip.dart';
@@ -490,8 +492,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
           );
           await _loadCases();
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Attached "${file.name}" to case')),
+            showAppToast(
+              context,
+              'Attached "${file.name}" to case',
+              kind: AppToastKind.success,
             );
           }
         }
@@ -943,27 +947,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Could not delete case: $e')));
+      showAppToast(context, 'Could not delete case: $e',
+          kind: AppToastKind.error);
       return;
     }
     if (!mounted) return;
     _loadCases();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Moved "$caseTitle" to Recovery Bin.'),
-        action: undoTrashId == null
-            ? null
-            : SnackBarAction(
-                label: 'UNDO',
-                onPressed: () {
-                  try {
-                    ParabolaBridge().restoreTrashItem(undoTrashId!);
-                    if (mounted) _loadCases();
-                  } catch (_) {}
-                },
-              ),
-      ),
+    showAppToast(
+      context,
+      'Moved "$caseTitle" to Recovery Bin.',
+      kind: AppToastKind.success,
+      actionLabel: undoTrashId == null ? null : 'UNDO',
+      onAction: undoTrashId == null
+          ? null
+          : () {
+              try {
+                ParabolaBridge().restoreTrashItem(undoTrashId!);
+                if (mounted) _loadCases();
+              } catch (_) {}
+            },
     );
   }
 
@@ -1061,10 +1063,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     navTitles[_selectedNavTab],
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: AppText.title(context).copyWith(
                       color: AppTheme.text,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
             actions: [
@@ -1082,14 +1083,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   return Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(
+                      _dashBarBtn(
                         key: const Key('dashboard_notifications_btn'),
                         tooltip: l10n.dashNotificationsTooltip,
-                        visualDensity: VisualDensity.compact,
-                        constraints:
-                            const BoxConstraints(minWidth: 30, minHeight: 32),
-                        padding: const EdgeInsets.all(4),
-                        iconSize: 19,
+                        onPressed: () =>
+                            Navigator.pushNamed(context, '/notifications'),
                         icon: Badge(
                           isLabelVisible: alertCount > 0,
                           label: Text('$alertCount'),
@@ -1098,18 +1096,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             color: AppTheme.secondary,
                           ),
                         ),
-                        onPressed: () =>
-                            Navigator.pushNamed(context, '/notifications'),
                       ),
                       if (canLock)
-                        IconButton(
+                        _dashBarBtn(
                           key: const Key('dashboard_lock_vault_btn'),
                           tooltip: l10n.dashLockVaultTooltip,
-                          visualDensity: VisualDensity.compact,
-                          constraints:
-                              const BoxConstraints(minWidth: 30, minHeight: 32),
-                          padding: const EdgeInsets.all(4),
-                          iconSize: 19,
                           icon: Icon(
                             Icons.lock_outline_rounded,
                             color: AppTheme.warning,
@@ -1124,68 +1115,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   );
                 },
               ),
-              IconButton(
+              _dashBarBtn(
                 key: const Key('dashboard_appearance_btn'),
                 tooltip: 'Appearance, Accessibility & Advanced',
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
-                padding: const EdgeInsets.all(4),
-                iconSize: 19,
                 icon: Icon(
                   Icons.palette_outlined,
                   color: AppTheme.secondary,
                 ),
                 onPressed: () => Navigator.pushNamed(context, '/appearance'),
               ),
-              IconButton(
-                key: const Key('dashboard_donate_btn'),
-                tooltip: 'Support PARABOLA',
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
-                padding: const EdgeInsets.all(4),
-                iconSize: 19,
-                icon: Icon(
-                  Icons.volunteer_activism_rounded,
-                  color: AppTheme.secondary,
-                ),
-                onPressed: () => showSupportParabolaSheet(context),
-              ),
               if (ParabolaFeatureGates.castingEnabled)
-                IconButton(
+                _dashBarBtn(
                   key: const Key('dashboard_cast_btn'),
                   tooltip: 'Cast / Wide TV Stage',
-                  visualDensity: VisualDensity.compact,
-                  constraints:
-                      const BoxConstraints(minWidth: 30, minHeight: 32),
-                  padding: const EdgeInsets.all(4),
-                  iconSize: 19,
                   icon: Icon(
                     Icons.cast_rounded,
                     color: AppTheme.secondary,
                   ),
                   onPressed: () => showCastConnectSheet(context),
                 ),
-              IconButton(
-                tooltip: 'Scan or Import Chart / Case QR',
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
-                padding: const EdgeInsets.all(4),
-                iconSize: 19,
-                icon: Icon(
-                  Icons.qr_code_scanner_rounded,
-                  color: AppTheme.secondary,
-                ),
-                onPressed: _openQrImporter,
-              ),
               if (devEnabled)
-                IconButton(
+                _dashBarBtn(
                   key: const Key('dashboard_diagnostics_btn'),
                   tooltip: 'System Diagnostics & Intent Bus',
-                  visualDensity: VisualDensity.compact,
-                  constraints:
-                      const BoxConstraints(minWidth: 30, minHeight: 32),
-                  padding: const EdgeInsets.all(4),
-                  iconSize: 19,
                   icon: Icon(
                     Icons.terminal_rounded,
                     color:
@@ -1193,13 +1145,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   onPressed: _openSystemIntentSheet,
                 ),
-              IconButton(
+              _dashBarBtn(
                 key: const Key('dashboard_universal_search_btn'),
                 tooltip: l10n.dashSearchTooltip,
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
-                padding: const EdgeInsets.all(4),
-                iconSize: 19,
                 icon: Icon(Icons.search_rounded, color: AppTheme.secondary),
                 onPressed: () => showUniversalSearchSheet(context),
               ),
@@ -1207,7 +1155,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               PopupMenuButton<String>(
                 key: const Key('dashboard_more_menu_btn'),
                 tooltip: 'More Options & Lenses',
-                padding: const EdgeInsets.all(2),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(
+                  minWidth: 40,
+                  minHeight: 40,
+                ),
                 icon: Icon(
                   Icons.more_horiz_rounded,
                   color: AppTheme.secondary,
@@ -1220,6 +1172,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 onSelected: (value) {
                   switch (value) {
+                    case 'donate':
+                      showSupportParabolaSheet(context);
+                      break;
+                    case 'qr_import':
+                      _openQrImporter();
+                      break;
                     case 'investigator_profile':
                       _openInvestigatorProfileSheet();
                       break;
@@ -1274,6 +1232,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     icon: Icons.badge_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Investigator Profile',
+                  ),
+                  themedMenuItem(
+                    value: 'donate',
+                    icon: Icons.volunteer_activism_rounded,
+                    iconColor: AppTheme.secondary,
+                    label: 'Support PARABOLA',
+                  ),
+                  themedMenuItem(
+                    value: 'qr_import',
+                    icon: Icons.qr_code_scanner_rounded,
+                    iconColor: AppTheme.secondary,
+                    label: 'Scan or Import Chart QR',
                   ),
                   themedMenuItem(
                     value: 'chart_defaults',
@@ -1566,6 +1536,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  /// App-bar action with a >=40 pt visual box. Material's padded tap target
+  /// supplies the 48 pt hit region without inflating the row further.
+  Widget _dashBarBtn({
+    Key? key,
+    required Widget icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+  }) {
+    return IconButton(
+      key: key,
+      tooltip: tooltip,
+      style: IconButton.styleFrom(
+        tapTargetSize: MaterialTapTargetSize.padded,
+        minimumSize: const Size(40, 40),
+        padding: EdgeInsets.zero,
+        iconSize: 19,
+      ),
+      icon: icon,
+      onPressed: onPressed,
+    );
+  }
+
   Widget? _buildDashboardFab() {
     if (_selectedNavTab == 0) {
       return FloatingActionButton(
@@ -1575,8 +1567,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _loadCases();
         },
         backgroundColor: AppTheme.primary,
-        elevation: 10,
-        child: const Icon(Icons.add, size: 32, color: Colors.white),
+        elevation: AppDepth.fab,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: const Icon(Icons.add, size: 26, color: Colors.white),
       );
     }
     if (_selectedNavTab == 1 && _kbSubTab == 0) {
@@ -1585,8 +1580,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
         tooltip: 'Contribute Knowledge Entry',
         onPressed: () => showKnowledgeEntryEditorSheet(context),
         backgroundColor: AppTheme.secondary,
-        elevation: 10,
-        child: const Icon(Icons.edit_note_rounded, size: 28, color: Colors.white),
+        elevation: AppDepth.fab,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: const Icon(Icons.edit_note_rounded, size: 24, color: Colors.white),
       );
     }
     return null;
@@ -2270,6 +2268,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  Widget _heroShell({required Widget child}) {
+    final radius = BorderRadius.circular(AppRadius.card);
+    const heroKey = Key('dashboard_current_chart_hero');
+    if (AppTheme.isLiquidGlass) {
+      return LiquidGlassSurface(
+        key: heroKey,
+        borderRadius: radius,
+        blurSigma: 16,
+        refraction: 12,
+        band: 16,
+        specular: 0.45,
+        tint: AppTheme.surfaceHighlight,
+        tintAmount: 0.26,
+        animateSheen: true,
+        shadow: AppTheme.shadowRaised,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpace.lg),
+          child: child,
+        ),
+      );
+    }
+    return Container(
+      key: heroKey,
+      padding: const EdgeInsets.all(AppSpace.lg),
+      decoration: BoxDecoration(
+        gradient: AppTheme.heroGradient,
+        borderRadius: radius,
+        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.22)),
+        boxShadow: AppTheme.shadowRaised,
+      ),
+      child: child,
+    );
+  }
+
   Widget _buildCurrentSkyBanner() {
     final analysis = _skyData?['analysis'] as Map<String, dynamic>?;
     final lunCtx = _skyData?['lunationContext'] as Map<String, dynamic>?;
@@ -2311,24 +2343,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // ── Primary Hero: Current Sky Chart ───────────────────────────────
-        Container(
-          key: const Key('dashboard_current_chart_hero'),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                AppTheme.surfaceHighlight,
-                AppTheme.primary.withValues(alpha: 0.16),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppTheme.primary.withValues(alpha: 0.42),
-              width: 1.2,
-            ),
-          ),
+        _heroShell(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2911,20 +2926,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final mediaCount = (c['mediaCount'] as num?)?.toInt() ?? 0;
     final hasPrimary = c['primaryChart'] != null || c['chartData'] != null;
 
+    final radius = BorderRadius.circular(AppRadius.card);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
-      child: Material(
-        color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(16.0),
-        child: InkWell(
-          onTap: () => _openCaseWorkspace(c),
-          borderRadius: BorderRadius.circular(16.0),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.0),
-              border: Border.all(color: AppTheme.border),
-            ),
-            child: Stack(
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: AppTheme.shadowSoft,
+        ),
+        child: Material(
+          color: AppTheme.surface,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: AppTheme.cardBorderSide,
+          ),
+          child: InkWell(
+            onTap: () => _openCaseWorkspace(c),
+            borderRadius: radius,
+            child: Ink(
+              decoration: BoxDecoration(
+                gradient: AppTheme.cardGradient,
+                borderRadius: radius,
+              ),
+              child: Stack(
               clipBehavior: Clip.hardEdge,
               children: [
                 Positioned(
@@ -2935,7 +2960,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     height: 100,
                     decoration: BoxDecoration(
                       color: (isEvent ? AppTheme.secondary : AppTheme.primary)
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -2954,7 +2979,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               color: (isEvent
                                       ? AppTheme.secondary
                                       : AppTheme.primary)
-                                  .withOpacity(0.18),
+                                  .withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -3145,6 +3170,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       ),
+    ),
     );
   }
 

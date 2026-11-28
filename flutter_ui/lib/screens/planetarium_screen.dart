@@ -357,9 +357,11 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
           if (ParabolaFeatureGates.castingEnabled)
             IconButton(
               tooltip: 'Cast Planetarium to Wide Display',
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              style: IconButton.styleFrom(
+                tapTargetSize: MaterialTapTargetSize.padded,
+                minimumSize: Size.square(40),
+                padding: EdgeInsets.zero,
+              ),
               icon: Icon(Icons.cast_rounded,
                   color: AppTheme.secondary, size: 19),
               onPressed: () {
@@ -469,7 +471,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
     return Material(
       key: chipKey,
       color: selected
-          ? AppTheme.primary.withOpacity(0.24)
+          ? AppTheme.primary.withValues(alpha: 0.24)
           : AppTheme.surfaceHighlight,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -623,7 +625,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppTheme.surface.withOpacity(0.82),
+                    color: AppTheme.surface.withValues(alpha: 0.82),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: AppTheme.border),
                   ),
@@ -697,9 +699,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                     width: 220,
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppTheme.surface.withOpacity(0.95),
+                      color: AppTheme.surface.withValues(alpha: 0.95),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppTheme.secondary.withOpacity(0.6)),
+                      border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.6)),
                       boxShadow: const [
                         BoxShadow(color: Colors.black54, blurRadius: 8),
                       ],
@@ -749,9 +751,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                    color: AppTheme.surface.withOpacity(0.94),
+                    color: AppTheme.surface.withValues(alpha: 0.94),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppTheme.primary.withOpacity(0.6)),
+                    border: Border.all(color: AppTheme.primary.withValues(alpha: 0.6)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -819,7 +821,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
 
   Widget _camBtn(String label, VoidCallback onTap) {
     return Material(
-      color: AppTheme.surface.withOpacity(0.86),
+      color: AppTheme.surface.withValues(alpha: 0.86),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
         side: BorderSide(color: AppTheme.border),
@@ -975,7 +977,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
           ),
         ),
         selected: active,
-        selectedColor: AppTheme.primary.withOpacity(0.8),
+        selectedColor: AppTheme.primary.withValues(alpha: 0.8),
         backgroundColor: AppTheme.surfaceHighlight,
         side: BorderSide(color: active ? AppTheme.primary : AppTheme.border),
         onSelected: (v) {

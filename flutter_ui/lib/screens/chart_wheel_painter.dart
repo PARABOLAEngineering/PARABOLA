@@ -821,7 +821,7 @@ class ChartWheelPainter extends CustomPainter {
         center,
         geom.aspectR,
         Paint()
-          ..color = AppTheme.border.withValues(alpha: 0.34)
+          ..color = _structureInk(0.34)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.85 * s,
       );
@@ -830,7 +830,7 @@ class ChartWheelPainter extends CustomPainter {
           center,
           geom.aspectR - 2.0 * s,
           Paint()
-            ..color = AppTheme.border.withValues(alpha: 0.14)
+            ..color = _structureInk(0.14)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 0.55 * s,
         );
@@ -1042,7 +1042,7 @@ class ChartWheelPainter extends CustomPainter {
       center,
       math.max(1.0, radius - 0.6 * s),
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.55)
+        ..color = _structureInk(0.55)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9 * s,
     );
@@ -1071,7 +1071,7 @@ class ChartWheelPainter extends CustomPainter {
       center,
       outerZodiac,
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.48)
+        ..color = _structureInk(0.48)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9 * s,
     );
@@ -1091,17 +1091,17 @@ class ChartWheelPainter extends CustomPainter {
       center,
       inner,
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.52)
+        ..color = _structureInk(0.52)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.85 * s,
     );
 
     final dividerPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.48)
+      ..color = _structureInk(0.48)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.75 * s;
     final padaPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.28)
+      ..color = _structureInk(0.28)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.55 * s;
     final fillPaint = Paint()..style = PaintingStyle.fill;
@@ -1182,7 +1182,7 @@ class ChartWheelPainter extends CustomPainter {
         center,
         splitR,
         Paint()
-          ..color = AppTheme.border.withValues(alpha: 0.50)
+          ..color = _structureInk(0.50)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.8 * s,
       );
@@ -1192,7 +1192,7 @@ class ChartWheelPainter extends CustomPainter {
       center,
       outer,
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.72)
+        ..color = _structureInk(0.72)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.25 * s,
     );
@@ -1200,26 +1200,26 @@ class ChartWheelPainter extends CustomPainter {
       center,
       inner,
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.56)
+        ..color = _structureInk(0.56)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9 * s,
     );
 
     final dividerPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.52)
+      ..color = _structureInk(0.52)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85 * s;
     final decanTickPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.65)
+      ..color = _structureInk(0.65)
       ..strokeWidth = 0.95 * s;
     final decanSubTickPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.25)
+      ..color = _structureInk(0.25)
       ..strokeWidth = 0.65 * s;
     final boundTickPaint = Paint()
       ..color = AppTheme.gold.withValues(alpha: 0.72)
       ..strokeWidth = 0.9 * s;
     final degTickPaint = Paint()
-      ..color = AppTheme.border.withValues(alpha: 0.30)
+      ..color = _structureInk(0.30)
       ..strokeWidth = 0.65 * s;
     final sectorPaint = Paint()..style = PaintingStyle.fill;
 
@@ -1347,7 +1347,7 @@ class ChartWheelPainter extends CustomPainter {
         center,
         outer,
         Paint()
-          ..color = AppTheme.border.withValues(alpha: 0.35)
+          ..color = _structureInk(0.35)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.9 * s,
       );
@@ -1454,7 +1454,7 @@ class ChartWheelPainter extends CustomPainter {
         center,
         outer,
         Paint()
-          ..color = AppTheme.border.withValues(alpha: 0.22)
+          ..color = _structureInk(0.22)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.8 * s,
       );
@@ -1525,7 +1525,7 @@ class ChartWheelPainter extends CustomPainter {
       center,
       innerCore,
       Paint()
-        ..color = AppTheme.border.withValues(alpha: 0.45)
+        ..color = _structureInk(0.45)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9 * s,
     );
@@ -1548,11 +1548,11 @@ class ChartWheelPainter extends CustomPainter {
         strokeWidth = 0.95 * s;
       } else if (deg % 5 == 0) {
         len = (compact ? 3.4 : 4.4) * s;
-        tickColor = AppTheme.border.withValues(alpha: 0.48);
+        tickColor = _structureInk(0.48);
         strokeWidth = 0.75 * s;
       } else {
         len = (compact ? 1.8 : 2.4) * s;
-        tickColor = AppTheme.border.withValues(alpha: 0.22);
+        tickColor = _structureInk(0.22);
         strokeWidth = 0.5 * s;
       }
 
@@ -1772,7 +1772,7 @@ class ChartWheelPainter extends CustomPainter {
         sweepRad,
         false,
         Paint()
-          ..color = color.withOpacity(isSelected ? 0.55 : 0.30)
+          ..color = color.withValues(alpha: isSelected ? 0.55 : 0.30)
           ..style = PaintingStyle.stroke
           ..strokeWidth = isSelected ? 7.0 : 5.0
           ..strokeCap = StrokeCap.round,
@@ -1978,6 +1978,14 @@ class ChartWheelPainter extends CustomPainter {
     }
   }
 
+  /// Structural ink for rings, ticks and grids.
+  ///
+  /// `AppTheme.border` is a ~1.45:1 hairline on dark: ideal for list
+  /// separators, too faint for chart geometry. Mixing the *text* tone at a
+  /// reduced alpha keeps the chart quiet but legible (~2.2:1 on dark).
+  Color _structureInk(double alpha) =>
+      AppTheme.textMuted.withValues(alpha: (alpha * 0.62).clamp(0.0, 1.0));
+
   void _drawAspects(Canvas canvas, Offset center, double r) {
     if (r <= 10) return;
     final s = (r / 75.0).clamp(0.75, 2.25);
@@ -2007,13 +2015,13 @@ class ChartWheelPainter extends CustomPainter {
             selectedPlanetIndex! < planets.length &&
             (planets[selectedPlanetIndex!]['name'] == asp['bodyA'] ||
                 planets[selectedPlanetIndex!]['name'] == asp['bodyB']);
-        final baseAlpha = orb < 1.0 ? 0.72 : (orb < 3.0 ? 0.45 : 0.24);
+        final baseAlpha = orb < 1.0 ? 0.88 : (orb < 3.0 ? 0.52 : 0.18);
         final effAlpha = selectedPlanetIndex != null
             ? (highlighted ? 0.94 : 0.09)
             : baseAlpha;
         final baseWidth = orb < 1.0
-            ? 1.45
-            : (orb < 3.0 ? 1.05 : 0.80);
+            ? 1.80
+            : (orb < 3.0 ? 1.25 : 0.72);
         final effWidth = (highlighted
                 ? 2.0
                 : (name == 'Conjunction' ? baseWidth * 1.2 : baseWidth)) *
@@ -2163,7 +2171,7 @@ class ChartWheelPainter extends CustomPainter {
         Offset(center.dx + (markerR + 7) * math.cos(rad),
             center.dy + (markerR + 7) * math.sin(rad)),
         Paint()
-          ..color = color.withOpacity(0.35)
+          ..color = color.withValues(alpha: 0.35)
           ..strokeWidth = 0.8,
       );
       _paintText(

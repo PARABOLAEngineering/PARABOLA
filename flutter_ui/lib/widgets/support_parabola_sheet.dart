@@ -160,10 +160,11 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                 else ...[
                   IconButton(
                     tooltip: 'Copy ${opt.label} link',
-                    visualDensity: VisualDensity.compact,
-                    constraints:
-                        const BoxConstraints(minWidth: 28, minHeight: 28),
-                    padding: EdgeInsets.zero,
+                    style: IconButton.styleFrom(
+                      tapTargetSize: MaterialTapTargetSize.padded,
+                      minimumSize: const Size.square(36),
+                      padding: EdgeInsets.zero,
+                    ),
                     icon: Icon(Icons.copy_rounded,
                         size: 14, color: AppTheme.textMuted),
                     onPressed: () => _copyUrl(activeUrl),

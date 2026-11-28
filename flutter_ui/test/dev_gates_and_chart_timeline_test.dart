@@ -537,7 +537,19 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 350));
 
-        expect(find.text('YEAR EPHEMERIS'), findsOneWidget);
+        // The last-resort action lives in the single Computation Hub entry
+        // point (docs/UI_DESIGN_REVIEW.md P0-3) instead of a 10 pt pill row.
+        expect(
+          find.byKey(const Key('chart_computation_hub_btn')),
+          findsOneWidget,
+        );
+        await tester.ensureVisible(
+          find.byKey(const Key('chart_computation_hub_btn')),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(find.byKey(const Key('chart_computation_hub_btn')));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Year Ephemeris'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

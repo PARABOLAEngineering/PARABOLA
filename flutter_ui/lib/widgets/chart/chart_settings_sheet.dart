@@ -580,48 +580,6 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
 
 // ─── Nav button ───────────────────────────────────────────────────────────────
 
-class _ActionNavBtn extends StatelessWidget {
-  final String title;
-  final VoidCallback onTap;
-  const _ActionNavBtn(this.title, this.onTap, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
-            decoration: BoxDecoration(
-              color: AppTheme.surface.withValues(alpha: AppTheme.isDark ? 0.86 : 0.94),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: AppTheme.border.withValues(alpha: 0.7),
-              ),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppTheme.secondary,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.6,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _TimelineDockChip extends StatelessWidget {
   final String label;
   final bool active;

@@ -1015,9 +1015,11 @@ class _CompactIconBtn extends StatelessWidget {
       child: IconButton(
         onPressed: onPressed,
         tooltip: tooltip,
-        visualDensity: VisualDensity.compact,
-        constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
-        padding: const EdgeInsets.all(4),
+        style: IconButton.styleFrom(
+          tapTargetSize: MaterialTapTargetSize.padded,
+          minimumSize: const Size.square(36),
+          padding: EdgeInsets.zero,
+        ),
         icon: Icon(
           icon,
           size: 18,

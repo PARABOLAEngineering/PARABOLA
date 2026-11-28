@@ -198,11 +198,10 @@ class _AnalysisTabPanel extends StatelessWidget {
       IconButton(
         key: key,
         style: IconButton.styleFrom(
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          tapTargetSize: MaterialTapTargetSize.padded,
           padding: EdgeInsets.zero,
-          minimumSize: const Size(28, 28),
+          minimumSize: const Size.square(36),
         ),
-        constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
         tooltip: isPinned ? 'Unpin from wheel' : pinTooltip,
         icon: Icon(
           isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
@@ -393,10 +392,11 @@ class _AnalysisTabPanel extends StatelessWidget {
                   ),
                 IconButton(
                   tooltip: 'Vimshottari Dasha Guide',
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 28, minHeight: 28),
+                  style: IconButton.styleFrom(
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                    minimumSize: const Size.square(36),
+                    padding: EdgeInsets.zero,
+                  ),
                   icon: Icon(Icons.menu_book_rounded,
                       size: 16, color: AppTheme.secondary),
                   onPressed: () => showKnowledgebaseArticleSheet(
@@ -700,8 +700,8 @@ class _AnalysisTabPanel extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppTheme.secondary.withOpacity(0.12)
-                  : AppTheme.surface.withOpacity(0.6),
+                  ? AppTheme.secondary.withValues(alpha: 0.12)
+                  : AppTheme.surface.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                   color: isSelected ? AppTheme.secondary : AppTheme.border),
@@ -887,7 +887,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         margin: const EdgeInsets.only(left: 5),
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.18),
+          color: color.withValues(alpha: 0.18),
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
@@ -1821,7 +1821,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     color: (certain
                             ? AppTheme.success
                             : AppTheme.warning)
-                        .withOpacity(0.16),
+                        .withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
@@ -1843,7 +1843,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: (applying ? AppTheme.success : AppTheme.textMuted)
-                      .withOpacity(0.16),
+                      .withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(

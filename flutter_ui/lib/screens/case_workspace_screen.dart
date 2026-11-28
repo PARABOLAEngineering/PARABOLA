@@ -1245,9 +1245,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           if (ParabolaFeatureGates.castingEnabled)
             IconButton(
               tooltip: 'Cast Case to Wide Display',
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
+              style: IconButton.styleFrom(
+                tapTargetSize: MaterialTapTargetSize.padded,
+                minimumSize: Size.square(40),
+                padding: EdgeInsets.zero,
+              ),
               icon: Icon(Icons.cast_rounded,
                   color: AppTheme.secondary, size: 18),
               onPressed: () {
@@ -1264,9 +1266,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             ),
           IconButton(
             tooltip: 'Open in Planetarium',
-            visualDensity: VisualDensity.compact,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            style: IconButton.styleFrom(
+              tapTargetSize: MaterialTapTargetSize.padded,
+              minimumSize: Size.square(40),
+              padding: EdgeInsets.zero,
+            ),
             icon: Icon(Icons.auto_awesome_rounded,
                 color: AppTheme.secondary, size: 19),
             onPressed: _primaryChart == null && !ParabolaBridge.isAvailable
@@ -1278,9 +1282,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             IconButton(
               key: const Key('case_popout_window_btn'),
               tooltip: 'Open Case in New Window',
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              style: IconButton.styleFrom(
+                tapTargetSize: MaterialTapTargetSize.padded,
+                minimumSize: Size.square(40),
+                padding: EdgeInsets.zero,
+              ),
               icon: Icon(Icons.open_in_new_rounded,
                   color: AppTheme.secondary, size: 18),
               onPressed: () {
@@ -1454,9 +1460,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           ),
           IconButton(
             tooltip: 'Edit Case Details',
-            visualDensity: VisualDensity.compact,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            style: IconButton.styleFrom(
+              tapTargetSize: MaterialTapTargetSize.padded,
+              minimumSize: Size.square(40),
+              padding: EdgeInsets.zero,
+            ),
             icon: Icon(Icons.edit_outlined,
                 color: AppTheme.textMuted, size: 19),
             onPressed: _editMetadataDialog,
@@ -1744,9 +1752,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: AppTheme.primary.withOpacity(0.18),
+              color: AppTheme.primary.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppTheme.primary.withOpacity(0.5)),
+              border: Border.all(color: AppTheme.primary.withValues(alpha: 0.5)),
             ),
             child: Text(
               category,
@@ -2020,7 +2028,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           color: isBulkChecked
                               ? AppTheme.primary
                               : isPrimary
-                                  ? AppTheme.secondary.withOpacity(0.55)
+                                  ? AppTheme.secondary.withValues(alpha: 0.55)
                                   : AppTheme.border,
                         ),
                       ),
@@ -2110,7 +2118,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AppTheme.primary.withOpacity(0.18),
+                            color: AppTheme.primary.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -2136,7 +2144,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 7, vertical: 2),
                             decoration: BoxDecoration(
-                              color: AppTheme.warning.withOpacity(0.16),
+                              color: AppTheme.warning.withValues(alpha: 0.16),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -2869,7 +2877,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 11, vertical: 9),
                               decoration: BoxDecoration(
-                                color: AppTheme.background.withOpacity(0.55),
+                                color: AppTheme.background.withValues(alpha: 0.55),
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(color: AppTheme.border),
                               ),
@@ -2907,7 +2915,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                           color: (certain
                                                   ? AppTheme.success
                                                   : AppTheme.warning)
-                                              .withOpacity(0.16),
+                                              .withValues(alpha: 0.16),
                                           borderRadius:
                                               BorderRadius.circular(5),
                                         ),
@@ -3135,7 +3143,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: pinned
-                              ? AppTheme.secondary.withOpacity(0.55)
+                              ? AppTheme.secondary.withValues(alpha: 0.55)
                               : AppTheme.border,
                         ),
                       ),
