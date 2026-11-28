@@ -3509,9 +3509,27 @@ mod tests {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(rel)
     }
 
+    /// `RE_charts/` is local-only sample data (`.gitignore`), so a fresh
+    /// worktree or CI checkout has no corpus. These end-to-end corpus tests
+    /// skip in that case; the format parsers themselves are still covered by
+    /// the inline fixtures below.
+    fn sample_dir() -> Option<PathBuf> {
+        let dir = repo_file("RE_charts");
+        if dir.is_dir() {
+            Some(dir)
+        } else {
+            eprintln!(
+                "SKIP: local RE_charts sample corpus not present at {}",
+                dir.display()
+            );
+            None
+        }
+    }
+
     #[test]
     fn re_charts_janus_chd_parses_all_17_records_with_negated_west_lon_and_offsets() {
-        let p = repo_file("RE_charts/00 recent charts.chd");
+        let Some(dir) = sample_dir() else { return };
+        let p = dir.join("00 recent charts.chd");
         let batch = parse_import_file(p.to_str().unwrap(), None).unwrap();
         assert_eq!(batch.format_detected, "chd_binary");
         assert_eq!(batch.total_records_seen, 17);
@@ -3541,8 +3559,9 @@ mod tests {
 
     #[test]
     fn re_charts_adb_xml_and_json_parse_all_30_with_exact_jd_and_quote_recovery() {
-        let xml_p = repo_file("RE_charts/adb_export_sample.xml");
-        let json_p = repo_file("RE_charts/adb_export_sample.json");
+        let Some(dir) = sample_dir() else { return };
+        let xml_p = dir.join("adb_export_sample.xml");
+        let json_p = dir.join("adb_export_sample.json");
 
         let bx = parse_import_file(xml_p.to_str().unwrap(), None).unwrap();
         let bj = parse_import_file(json_p.to_str().unwrap(), None).unwrap();

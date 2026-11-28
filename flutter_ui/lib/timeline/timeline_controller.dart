@@ -177,6 +177,10 @@ class TimelineController extends ChangeNotifier {
       _zoomStack.clear();
     }
     _spec = nextSpec;
+    // A stale manifest describes a different span/title. Serving it through
+    // `spec` would make the dock claim a window it is not showing (the header
+    // reverted to the old title when the FFI build returned null).
+    _manifest = null;
     _isLoadingManifest = true;
     _errorMessage = null;
     notifyListeners();
@@ -207,6 +211,7 @@ class TimelineController extends ChangeNotifier {
   void loadAuto(Map<String, dynamic> request) {
     stopPlayback(notify: false);
     _zoomStack.clear();
+    _manifest = null;
     _isLoadingManifest = true;
     _errorMessage = null;
     notifyListeners();
@@ -372,6 +377,7 @@ class TimelineController extends ChangeNotifier {
     final prev = _zoomStack.removeLast();
     stopPlayback(notify: false);
     _spec = prev;
+    _manifest = null;
     _isLoadingManifest = true;
     notifyListeners();
     try {

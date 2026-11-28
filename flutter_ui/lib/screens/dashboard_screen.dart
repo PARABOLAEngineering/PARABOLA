@@ -2501,7 +2501,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ),
                             const SizedBox(height: 6),
                             if (_skyLoading)
-                              const LinearProgressIndicator(minHeight: 2)
+                              // Static placeholder: an indeterminate
+                              // progress bar keeps frames scheduled until the
+                              // sky isolate returns, which never settles under
+                              // `pumpAndSettle` in widget tests (see
+                              // `SkeletonBox`).
+                              const SkeletonBox(
+                                width: double.infinity,
+                                height: 2,
+                                radius: BorderRadius.all(
+                                  Radius.circular(1),
+                                ),
+                              )
                             else if (_skyError != null)
                               Text(
                                 _skyError!,

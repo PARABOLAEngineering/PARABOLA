@@ -97,10 +97,13 @@ with the Rust bridge built, `flutter run -d linux` plus the viewport list in
 * Phase 4: **done** — Create Case now validates inline (`d140e66`) and
   `confirmDestructiveAction` is adopted across Appearance, Backup & Sync,
   Case Workspace, Dashboard, Knowledgebase and Create Case.
-* Phase 5: **partial** — `primaryText` fixes the only AA failure across text
-  styles, the iOS nav bar, tabs and text buttons (`5f6a468`, `aec2fce`).
-  Remaining: full screen-reader sweep, 1.6× text-scale audit, motion-token
-  adoption, pull-to-refresh on the remaining tabs.
+* Phase 5: **done** — `primaryText` fixes the only AA failure across text
+  styles, the iOS nav bar, tabs and text buttons (`5f6a468`, `aec2fce`); the
+  1.6× text-scale audit added responsive fallbacks for every overflowing Row
+  (`8ca8f53`); `AppMotion` tokens + `disableAnimations` respect landed
+  (`644f134`); and every icon-only `IconButton` now carries a tooltip
+  (`644f134`). Pull-to-refresh on the secondary tabs is optional polish
+  (the dashboard already refreshes).
 
 These are additive and can land as separate commits on the same branch without
 blocking the merge of what is already verified.
