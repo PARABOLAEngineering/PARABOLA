@@ -457,6 +457,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // At large text sizes two type chips no longer fit on one line; switch the
+    // 2-up grid to an intrinsic-width Wrap so labels stay whole instead of
+    // overflowing or truncating.
+    final largeText = MediaQuery.textScalerOf(context).scale(11) > 14.0;
     final l10n = l10nOf(context);
     final screenTitle = _isEditingChart
         ? l10n.chartEditScreenTitle
@@ -505,23 +509,42 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 // Case type selector (Natal / Event / Relationship / Investigation)
                 _sectionLabel('CASE TYPE'),
                 const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _typeChip('natal', 'NATAL CHART', Icons.person_outline),
-                    const SizedBox(width: 12),
-                    _typeChip('event', 'EVENT CHART', Icons.event_note_outlined),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _typeChip('relationship', 'RELATIONSHIP',
-                        Icons.people_outline_rounded),
-                    const SizedBox(width: 12),
-                    _typeChip('investigation', 'INVESTIGATION',
-                        Icons.folder_special_outlined),
-                  ],
-                ),
+                if (largeText)
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      _typeChip('natal', 'NATAL CHART', Icons.person_outline,
+                          expand: false),
+                      _typeChip('event', 'EVENT CHART', Icons.event_note_outlined,
+                          expand: false),
+                      _typeChip('relationship', 'RELATIONSHIP',
+                          Icons.people_outline_rounded,
+                          expand: false),
+                      _typeChip('investigation', 'INVESTIGATION',
+                          Icons.folder_special_outlined,
+                          expand: false),
+                    ],
+                  )
+                else ...[
+                  Row(
+                    children: [
+                      _typeChip('natal', 'NATAL CHART', Icons.person_outline),
+                      const SizedBox(width: 12),
+                      _typeChip('event', 'EVENT CHART', Icons.event_note_outlined),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      _typeChip('relationship', 'RELATIONSHIP',
+                          Icons.people_outline_rounded),
+                      const SizedBox(width: 12),
+                      _typeChip('investigation', 'INVESTIGATION',
+                          Icons.folder_special_outlined),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 20),
               ] else ...[
                 _sectionLabel('CHART ROLE IN CASE'),
@@ -956,6 +979,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   key: const Key('create_case_hsys_dropdown'),
+                  isExpanded: true,
                   initialValue: kBuiltinHouseSystems.any((h) => h.code == _hsys)
                       ? _hsys
                       : 'W',
@@ -981,7 +1005,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 const SizedBox(height: 18),
                 _sectionLabel('ZODIAC SYSTEM'),
                 const SizedBox(height: 8),
-                Row(
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
                   children: [
                     ChoiceChip(
                       label: const Text('Tropical'),
@@ -990,7 +1016,6 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       backgroundColor: AppTheme.surface,
                       onSelected: (_) => setState(() => _sidereal = false),
                     ),
-                    const SizedBox(width: 10),
                     ChoiceChip(
                       label: const Text('Sidereal'),
                       selected: _sidereal,
@@ -1122,10 +1147,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         ),
       );
 
-  Widget _typeChip(String type, String label, IconData icon) {
+  Widget _typeChip(
+    String type,
+    String label,
+    IconData icon, {
+    bool expand = true,
+  }) {
     final selected = _caseType == type;
-    return Expanded(
-      child: Material(
+    final chip = Material(
         color: selected
             ? AppTheme.primary.withValues(alpha: 0.2)
             : AppTheme.surface,
@@ -1166,8 +1195,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
             ),
           ),
         ),
-      ),
     );
+    return expand ? Expanded(child: chip) : chip;
   }
 
   Widget _precisionChip(String code, String label) {

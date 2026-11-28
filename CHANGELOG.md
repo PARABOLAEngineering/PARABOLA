@@ -15,6 +15,7 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **LAN sync copy**: pairs an unlimited number of PARABOLA devices (phones, tablets, desktops, servers) and teases the roadmap of live collaboration and integrated content creation.
 - **Inline Create Case validation**: date and location problems render under the field and focus the input instead of raising a blocking bottom snackbar; the format hint and validator share one helper so they cannot drift.
 - **Readable accent text**: a new `primaryText` token darkens light-mode accent labels to WCAG AA (≥4.5:1) while fills, pills and icons keep the brighter accent — applied to every coloured text style, the iOS nav bar, tabs and text buttons.
+- **Large-text layouts**: Create Case, Dashboard and Chart View now lay out at 1.6× text without overflow — case-type chips wrap, the house-system dropdown expands, zodiac chips and timeline step controls wrap, KB link pills ellipsize. `test/text_scale_audit_test.dart` keeps it that way.
 
 ## [1.0.0] - 2026-11-21
 

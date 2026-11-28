@@ -825,14 +825,19 @@ class TransitTooltipCard extends StatelessWidget {
                               color: color,
                             ),
                             const SizedBox(width: 4),
-                            Text(
-                              '${link.label} ↗',
-                              style: TextStyle(
-                                color: color,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                decoration: TextDecoration.underline,
-                                decorationColor: color.withValues(alpha: 0.6),
+                            Flexible(
+                              child: Text(
+                                '${link.label} ↗',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: color,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor:
+                                      color.withValues(alpha: 0.6),
+                                ),
                               ),
                             ),
                           ],

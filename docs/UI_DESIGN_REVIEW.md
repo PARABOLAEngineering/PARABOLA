@@ -385,8 +385,12 @@ above the pre-existing baseline (`+161 -62`, i.e. 62 already-broken tests).
   labels — plus the iOS tab bar and text-button themes — now use a darkened
   text accent while fills and icons keep the brighter tone. A regression test
   checks ≥4.5:1 on every builtin light theme.
-- Remaining: full screen-reader sweep, 1.6× text-scale audit, motion-token
-  adoption in chrome.
+- 1.6× text-scale audit: `test/text_scale_audit_test.dart` lays out Create
+  Case, Dashboard and Chart View at 360×844 with 1.6× text; the four Rows that
+  overflowed (case-type chips, house-system dropdown, zodiac chips, step
+  controls, KB link pills, quick-settings bar) now wrap or ellipsize.
+- Remaining: full screen-reader sweep, motion-token adoption in chrome,
+  pull-to-refresh on the remaining tabs.
 
 ### Screenshots
 

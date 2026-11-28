@@ -1065,15 +1065,17 @@ class _StepControls extends StatelessWidget {
     final step = stepOptions[selectedStep].days;
 
     return Column(children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        runSpacing: 6,
         children: stepOptions.asMap().entries.map((e) {
           final selected = e.key == selectedStep;
           return GestureDetector(
             onTap: () => onStepSelected(e.key),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 140),
-              margin: const EdgeInsets.symmetric(horizontal: 4),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: selected

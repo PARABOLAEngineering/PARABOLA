@@ -5061,9 +5061,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 style: TextStyle(color: AppTheme.text, fontSize: 11),
               ),
             ),
-            Text(
-              '${w.bodyIds.length} bodies',
-              style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+            Flexible(
+              child: Text(
+                '${w.bodyIds.length} bodies',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+              ),
             ),
             const SizedBox(width: 4),
             Icon(Icons.keyboard_arrow_down,
