@@ -90,7 +90,7 @@ pub enum PatternSubcommand {
         /// Optional Case ID filter
         #[arg(long)]
         case: Option<String>,
-        /// Dispatch OS desktop notification (notify-send on Linux) for top alert
+        /// Dispatch a native OS notification (Linux, macOS, Windows) for the top alert
         #[arg(long)]
         notify: bool,
         /// Output raw JSON
@@ -359,9 +359,11 @@ pub fn handle_patterns_cli(args: PatternArgs) -> RecoveryResult<()> {
             CommandResult::PatternAlerts { evaluation } => {
                 if notify {
                     if let Some(first) = evaluation.alerts.first() {
-                        let _ = std::process::Command::new("notify-send")
-                            .args(["PARABOLA Pattern Alert", &format!("{}: {}", first.title, first.body)])
-                            .status();
+                        let _ = crate::os_notify::post(
+                            "PARABOLA Pattern Alert",
+                            &format!("{}: {}", first.title, first.body),
+                            Some(first.deep_link_uri.as_str()),
+                        );
                     }
                 }
                 if json {

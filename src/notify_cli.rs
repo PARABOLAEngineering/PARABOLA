@@ -28,6 +28,11 @@ pub enum NotifySubcommand {
         jd: Option<f64>,
         #[arg(long)]
         mark_delivered: bool,
+        /// Post due alerts as native OS notifications (and mark the posted
+        /// ones delivered), like the GUI does; suits cron / systemd timers /
+        /// Task Scheduler for headless use
+        #[arg(long)]
+        notify: bool,
         #[arg(long)]
         json: bool,
     },
@@ -156,14 +161,36 @@ fn print_prefs(prefs: &NotificationPreferences, json: bool) {
     }
 }
 
-fn eval_and_print(jd: Option<f64>, mark_delivered: bool, json: bool) -> RecoveryResult<()> {
+fn eval_and_print(
+    jd: Option<f64>,
+    mark_delivered: bool,
+    notify: bool,
+    json: bool,
+) -> RecoveryResult<()> {
     match dispatch_intent_traced(&Command::EvaluateNotificationBus {
         reference_jd_ut: jd,
     }) {
         CommandResult::NotificationBusSnapshot { snapshot } => {
-            if mark_delivered && !snapshot.due_now.is_empty() {
-                let ids: Vec<String> = snapshot.due_now.iter().map(|a| a.id.clone()).collect();
-                let _ = dispatch_intent_traced(&Command::MarkNotificationsDelivered { ids });
+            let mut delivered: Vec<String> = Vec::new();
+            if notify && snapshot.preferences.enabled {
+                for a in snapshot.due_now.iter().filter(|a| !a.dismissed && !a.delivered) {
+                    let link = (!a.deep_link_uri.is_empty()).then_some(a.deep_link_uri.as_str());
+                    if crate::os_notify::post(&a.title, &a.body, link) {
+                        delivered.push(a.id.clone());
+                    }
+                }
+            }
+            if mark_delivered {
+                for a in &snapshot.due_now {
+                    if !delivered.contains(&a.id) {
+                        delivered.push(a.id.clone());
+                    }
+                }
+            }
+            if !delivered.is_empty() {
+                let _ = dispatch_intent_traced(&Command::MarkNotificationsDelivered {
+                    ids: delivered,
+                });
             }
             if json {
                 println!(
@@ -226,12 +253,13 @@ fn update_investigator_opt_in(enabled: bool, json: bool) -> RecoveryResult<()> {
 
 pub fn handle_notify_cli(args: NotifyArgs) -> RecoveryResult<()> {
     match args.action {
-        NotifySubcommand::Status { jd, json } => eval_and_print(jd, false, json),
+        NotifySubcommand::Status { jd, json } => eval_and_print(jd, false, false, json),
         NotifySubcommand::Check {
             jd,
             mark_delivered,
+            notify,
             json,
-        } => eval_and_print(jd, mark_delivered, json),
+        } => eval_and_print(jd, mark_delivered, notify, json),
         NotifySubcommand::Prefs {
             enabled,
             investigator_alerts,

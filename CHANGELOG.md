@@ -2,6 +2,16 @@
 
 All notable changes to PARABOLA are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [Unreleased]
+
+### Fixed
+- **Android notifications are delivered again**: on Android 13+ the alert was posted before the notification permission was granted, dropped by the OS and still marked delivered, so it never came back. PARABOLA now asks for the permission up front and waits for the answer, leaves alerts pending while notifications are blocked (with an "Allow" banner in the notification centre), re-arms scheduled alerts after reboot and app updates, and no longer posts an alert twice after its scheduled notification fired while the app was closed.
+
+### Added
+- **Desktop notification parity (Linux, Windows, macOS)**: alerts now fire while PARABOLA is closed on every platform. Linux posts through the freedesktop D-Bus notification service (click opens the alert's deep link) and schedules future alerts as persistent systemd user timers, falling back to in-app timers inside Flatpak/Snap sandboxes; Windows registers PARABOLA's AppUserModelID and `parabola:` protocol so toasts actually appear and open their deep link, and hands future alerts to the OS toast scheduler; macOS gains the up-front permission request and notification-settings shortcut.
+- **CLI parity**: `parabola notify check --notify` posts due alerts as native OS notifications on Linux, macOS and Windows (and marks them delivered), suitable for cron, systemd timers or Task Scheduler; `parabola patterns alerts --notify` uses the same cross-platform path.
+- **Redesigned Android home-screen widgets**: night-sky cards with a gold edge, accent-tinted header and status pill (amber when the vault is locked), tone-coloured glyph tiles (3 on medium, 6 on large), progress bar, provenance/time footer, launcher-matched corner radius on Android 12+ and live picker previews.
+
 ## [1.0.0] - 2026-11-21
 
 ### Added
