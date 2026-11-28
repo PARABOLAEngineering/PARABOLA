@@ -1,0 +1,110 @@
+# PARABOLA — Release & store-edition handoff (for Claude)
+
+**Author:** OpenCode session, branch `parity/orbital-edge-cases`
+**Tip:** `5ac46c4` (see `git log --oneline f57056d..HEAD`)
+**Scope:** `.github/workflows/*`, `scripts/*` (build/release), `editions/store/`,
+`flutter_ui/lib/monetization/`, `flutter_ui/ios|macos|android` packaging files,
+`docs/RELEASE_READINESS.md`, `fastlane/metadata/android/en-US/images/featureGraphic.png`.
+
+The UI craft pass has its own handoff in `docs/UI_HANDOFF.md` (phases 1–2 done,
+3–4 partial). This document covers the release matrix and the ads boundary that
+landed after it.
+
+---
+
+## 1. What landed
+
+| Commit | Contents |
+| :-- | :-- |
+| `bea610e` | Release matrix + edition-gated ad seam: Play AAB (phones + Chromebooks), ChromeOS manifest features, Windows MSIX signing/version derivation, macOS notarization, TestFlight upload, version unification, `docs/RELEASE_READINESS.md`, SDK-free `lib/monetization/` seam, `scripts/apply_store_edition.sh`, store overlay + docs |
+| `5c187a3` | Closes the Android `<application>` tag (ChromeOS attributes) and makes the readiness gate parse the manifest |
+| `b6a7121` | Store provider compiles against AdMob 8; overlay tracks `pubspec.lock` |
+| `b4a6200` | Play feature graphic + readiness check |
+| `63f566f` | iOS/macOS `PrivacyInfo.xcprivacy` in both Xcode projects; store overlay declares AdMob tracking |
+| `c6dba67` | macOS: sign CLI/daemon/dylib, staple the ticket, re-pack the notarized zip |
+
+Earlier on the branch: `e353e8d` `239890c` `d70164f` `b712b14` `bbfcff1`
+(UI craft pass) and the core parity work below `6253861`.
+
+---
+
+## 2. FOSS/store boundary (do not merge an applied overlay)
+
+The default tree is F-Droid-clean. The store edition rewrites four/five tracked
+files *in the working tree only*:
+
+* `flutter_ui/pubspec.yaml`
+* `flutter_ui/pubspec.lock`
+* `flutter_ui/lib/monetization/ad_provider_edition.dart`
+* `flutter_ui/android/app/src/main/AndroidManifest.xml`
+* `flutter_ui/ios/Runner/Info.plist`
+* `flutter_ui/ios|macos/Runner/PrivacyInfo.xcprivacy`
+
+`scripts/apply_store_edition.sh --restore` puts all of them back from
+`editions/store/.backup/` and re-runs `pub get`. Before merging, confirm:
+
+```bash
+./scripts/apply_store_edition.sh --restore   # should say "not applied"
+git status --short                           # must be clean
+./scripts/verify_release_readiness.sh        # must be ALL GREEN
+```
+
+The Dart seam (`lib/monetization/ad_bridge.dart`, `ad_provider.dart`,
+`ad_banner.dart`) is SDK-free in every edition. In a FOSS build the provider is
+never called and settings/banners render zero pixels.
+
+---
+
+## 3. Gates as run on this tip
+
+```text
+scripts/verify_release_readiness.sh  -> ALL RELEASE READINESS CHECKS PASSED
+flutter analyze lib                  -> 0 errors, 0 warnings
+flutter test                         -> +167 -61  (pre-existing red set; +5 new tests)
+```
+
+The core parity harness was not changed by these commits; re-run
+`scripts/run_swisseph_parity_suite.sh` as a formality. The UI gate counts
+improved from `+161 -62`; the 61 failures are the pre-existing tests that need
+`libparabola.so` (absent in this worktree).
+
+Store-provider compilation is verified out-of-tree: copy `flutter_ui` to a
+scratch dir, apply the overlay, `flutter pub get --offline`, and
+`flutter analyze lib/monetization` → clean against `google_mobile_ads 8.0.0`.
+
+---
+
+## 4. Review focus
+
+1. **Workflows.** `build-android-play` audits that both `arm64-v8a` and
+   `x86_64` cores are present and the Vault is empty; it signs only when the
+   existing keystore secrets exist. MSIX signing is secret-gated; the manual
+   Windows workflow builds the unsigned package for sideloading.
+2. **macOS notarization.** Nested dylibs/frameworks, the app, and the
+   standalone CLI/daemon/dylib are signed with the hardened runtime; the zip is
+   re-created from the stapled bundle. Credentials are opt-in.
+3. **Privacy manifests.** FOSS: no tracking. Overlay: tracking declared with
+   AdMob domains and collected data. App Store submissions need the overlay's
+   version if they ship ads.
+4. **Version source of truth.** `pubspec.yaml` drives Android/iOS/macOS; the
+   MSIX quad is derived from it; the readiness gate checks Snap/AppStream/
+   F-Droid metadata.
+5. **Readiness script changes.** The AGPL grep skips `docs/*_HANDOFF.md` (they
+   legitimately describe provenance) and now validates the Android manifest as
+   XML and the Apple privacy manifests as plists.
+
+---
+
+## 5. Known gaps
+
+* Windows/macOS/iOS remain **CI-built, untested on hardware**; release notes
+  and `README.md` say so.
+* Microsoft Advertising has no Win32/Flutter SDK and macOS has no third-party
+  in-app ad SDK, so store builds on those platforms serve the in-house supporter
+  card. The Dart seam supports a future WinUI/AppKit placement.
+* Play screenshots and Chromebook 1280×800 screenshots must be captured on
+  hardware; `featureGraphic.png` and the icon are in place.
+* Play Console upload is manual by design; the workflow stages and audits the
+  AAB.
+* No phase screenshots for the UI pass (no display/Rust bridge in this
+  worktree); see `docs/UI_DESIGN_REVIEW.md` §11.
