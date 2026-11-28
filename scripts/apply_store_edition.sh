@@ -27,6 +27,8 @@ PUBSPEC="$ROOT_DIR/flutter_ui/pubspec.yaml"
 PROVIDER="$ROOT_DIR/flutter_ui/lib/monetization/ad_provider_edition.dart"
 MANIFEST="$ROOT_DIR/flutter_ui/android/app/src/main/AndroidManifest.xml"
 PLIST="$ROOT_DIR/flutter_ui/ios/Runner/Info.plist"
+PRIVACY_IOS="$ROOT_DIR/flutter_ui/ios/Runner/PrivacyInfo.xcprivacy"
+PRIVACY_MACOS="$ROOT_DIR/flutter_ui/macos/Runner/PrivacyInfo.xcprivacy"
 
 MODE="apply"
 PUB_GET=1
@@ -52,6 +54,8 @@ TRACKED=(
   flutter_ui/lib/monetization/ad_provider_edition.dart
   flutter_ui/android/app/src/main/AndroidManifest.xml
   flutter_ui/ios/Runner/Info.plist
+  flutter_ui/ios/Runner/PrivacyInfo.xcprivacy
+  flutter_ui/macos/Runner/PrivacyInfo.xcprivacy
 )
 
 run_pub_get() {
@@ -106,12 +110,14 @@ apply_overlay() {
   PARABOLA_ADMOB_IOS_APP_ID="${PARABOLA_ADMOB_IOS_APP_ID:-}" \
   PARABOLA_ADMOB_VERSION="${PARABOLA_ADMOB_VERSION:-^8.0.0}" \
   PARABOLA_STORE_HOUSE_ONLY="$HOUSE_ONLY" \
-  python3 - "$PUBSPEC" "$MANIFEST" "$PLIST" <<'PY'
+  python3 - "$PUBSPEC" "$MANIFEST" "$PLIST" "$PRIVACY_IOS" "$PRIVACY_MACOS" <<'PY'
 import os
 import pathlib
 import sys
 
-pubspec, manifest, plist = (pathlib.Path(p) for p in sys.argv[1:])
+pubspec, manifest, plist, privacy_ios, privacy_macos = (
+    pathlib.Path(p) for p in sys.argv[1:]
+)
 version = os.environ.get("PARABOLA_ADMOB_VERSION", "^8.0.0")
 android_app_id = os.environ.get("PARABOLA_ADMOB_ANDROID_APP_ID", "").strip()
 ios_app_id = os.environ.get("PARABOLA_ADMOB_IOS_APP_ID", "").strip()
@@ -167,6 +173,56 @@ if "GADApplicationIdentifier" not in text and ios_app_id:
         raise SystemExit("Info.plist shape changed")
     text = text.replace(anchor, node + anchor, 1)
     plist.write_text(text)
+
+if android_app_id or ios_app_id:
+    # AdMob performs tracking when inventory is configured. Declare it
+    # honestly in the task-based privacy manifests (App Store requirement).
+    import plistlib
+
+    ad_domains = [
+        "googleads.g.doubleclick.net",
+        "googleadservices.com",
+        "googlesyndication.com",
+        "google.com",
+    ]
+    collected = [
+        {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
+            "NSPrivacyCollectedDataTypeLinked": False,
+            "NSPrivacyCollectedDataTypeTracking": True,
+            "NSPrivacyCollectedDataTypePurposes": [
+                "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising",
+                "NSPrivacyCollectedDataTypePurposeAnalytics",
+            ],
+        },
+        {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeAdvertisingData",
+            "NSPrivacyCollectedDataTypeLinked": False,
+            "NSPrivacyCollectedDataTypeTracking": True,
+            "NSPrivacyCollectedDataTypePurposes": [
+                "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising",
+            ],
+        },
+        {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeCoarseLocation",
+            "NSPrivacyCollectedDataTypeLinked": False,
+            "NSPrivacyCollectedDataTypeTracking": True,
+            "NSPrivacyCollectedDataTypePurposes": [
+                "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising",
+            ],
+        },
+    ]
+    for manifest_path in (privacy_ios, privacy_macos):
+        if not manifest_path.is_file():
+            continue
+        with manifest_path.open("rb") as f:
+            data = plistlib.load(f)
+        data["NSPrivacyTracking"] = True
+        data["NSPrivacyTrackingDomains"] = ad_domains
+        data["NSPrivacyCollectedDataTypes"] = collected
+        with manifest_path.open("wb") as f:
+            plistlib.dump(data, f, sort_keys=False)
+    print("==> Privacy manifests declare AdMob tracking.")
 
 if not android_app_id and not house_only:
     print("WARNING: PARABOLA_ADMOB_ANDROID_APP_ID empty; mobile AdMob stays off.")

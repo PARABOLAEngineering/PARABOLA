@@ -245,6 +245,12 @@ else
 fi
 
 echo "==> 8. Multi-platform packaging (iOS, Flatpak, Snap), Info.plist XML & 14-symbol FFI parity"
+
+for privacy in flutter_ui/ios/Runner/PrivacyInfo.xcprivacy flutter_ui/macos/Runner/PrivacyInfo.xcprivacy; do
+  check_ok "$privacy parses as a plist" "$privacy is missing or invalid" python3 -c 'import plistlib,sys; plistlib.load(open(sys.argv[1],"rb"))' "$privacy"
+done
+check_grep -F "PrivacyInfo.xcprivacy in Resources" "iOS project embeds the privacy manifest" "iOS project must embed PrivacyInfo.xcprivacy" flutter_ui/ios/Runner.xcodeproj/project.pbxproj
+check_grep -F "PrivacyInfo.xcprivacy in Resources" "macOS project embeds the privacy manifest" "macOS project must embed PrivacyInfo.xcprivacy" flutter_ui/macos/Runner.xcodeproj/project.pbxproj
 check_ok "All shell scripts pass bash -n syntax check" "bash -n syntax check failed on build/packaging scripts" \
   bash -n scripts/*.sh scripts/lib/*.sh packaging/linux/parabola-launcher.sh
 
