@@ -2132,7 +2132,7 @@ fn main() {
     ];
 
     let aux_descs = [
-        ("centaurs_cheb.bin", "NASA/JPL Horizons Chiron (675-2200) & Pholus (1800-2200) Chebyshev fit"),
+        ("centaurs_cheb.bin", "NASA/JPL Horizons Chiron & Pholus (1600-2500, full Horizons small-body span) Chebyshev fit, <= 20 m vs Horizons"),
         ("codes_300ast_20100725.cmt", "NASA/JPL NAIF CODES 300 comment kernel (Boris V. Semenov / Jim Baer)"),
         ("codes_300ast_20100725.tf", "NASA/JPL NAIF CODES 300 frame kernel"),
         ("deltat_usno.tsv", "USNO historical + observed + predicted DeltaT table (1657-2033, 17 U.S.C. 105 Public Domain)"),

@@ -6,7 +6,7 @@ Sources (ALL free of Astrodienst / AGPL / CC-BY-NC contamination):
   - `ast300_cheb.bin`            : Derived from NAIF `codes_300ast_20100725.bsp` (NASA/JPL NAIF & Jim Baer CODES)
   - `codes_300ast_20100725.cmt`  : NAIF comment kernel
   - `codes_300ast_20100725.tf`   : NAIF frame kernel
-  - `centaurs_cheb.bin`          : Fitted from live NASA/JPL Horizons SSB ICRF vectors (Chiron 675-2200, Pholus 1800-2200)
+  - `centaurs_cheb.bin`          : Fitted from live NASA/JPL Horizons SSB ICRF vectors (Chiron & Pholus 1600-2500)
   - `tai-utc.dat`                : USNO leap-second table (17 U.S.C. Sec. 105 Public Domain)
   - `eop_ut1_utc.tsv`            : Daily (MJD, xp, yp, UT1-UTC) parsed from USNO `finals2000A.all`
   - `fk6_stars.tsv`              : Bright & anchor star table queried from GAVO FK6 (CC0-1.0) + USNO/IAU published anchors
@@ -211,11 +211,14 @@ def build_centaurs_blob() -> bytes:
     if cache_file.exists() and cache_file.stat().st_size > 1000:
         return cache_file.read_bytes()
 
-    # Chiron (2060; swe_id=15): 1600-01-01 (JD 2305447.5, Horizons earliest 1599-12-11) to 2200-01-01 (JD 2524704.5)
-    # Pholus (5145; swe_id=16): 1800-01-01 (JD 2378496.5) to 2200-01-01 (JD 2524704.5)
+    # Horizons serves small bodies from 1599-12-11 to 2501-01-01 TDB, so both
+    # centaurs use that full span: 1600-01-01 (JD 2305447.5) to 2500-12-01
+    # (JD 2634500.5). 16-day samples, 128-day segments, 12 coefficients: the
+    # fit residual is ~0.4 m and independent off-grid checks against Horizons
+    # agree within ~20 m (2026-11-28; Chiron solution of 2026-06-05).
     specs = [
-        (15, 2002060, "2060", 2305447.5, 2524704.5, 16, 128.0),
-        (16, 2005145, "5145", 2378496.5, 2524704.5, 16, 128.0),
+        (15, 2002060, "2060", 2305447.5, 2634500.5, 16, 128.0),
+        (16, 2005145, "5145", 2305447.5, 2634500.5, 16, 128.0),
     ]
     entries = []
     payloads = []
@@ -369,7 +372,7 @@ def main() -> None:
 
     entries = [
         ("ast300_cheb.bin", ast300_bytes, "NASA NAIF CODES 300 asteroids + Jim Baer (Clean-room derived PARABOLA-AST-01)"),
-        ("centaurs_cheb.bin", centaurs_bytes, "NASA/JPL Horizons Chiron (675-2200) & Pholus (1800-2200) Chebyshev fit"),
+        ("centaurs_cheb.bin", centaurs_bytes, "NASA/JPL Horizons Chiron & Pholus (1600-2500, full Horizons small-body span) Chebyshev fit, <= 20 m vs Horizons"),
         ("codes_300ast_20100725.cmt", cmt_bytes, "NASA/JPL NAIF CODES 300 comment kernel"),
         ("codes_300ast_20100725.tf", tf_bytes, "NASA/JPL NAIF CODES 300 frame kernel"),
         ("deltat_usno.tsv", deltat_bytes, "USNO historical + observed + predicted DeltaT table (1657-2033, 17 U.S.C. 105 Public Domain)"),
