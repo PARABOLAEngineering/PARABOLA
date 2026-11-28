@@ -36,7 +36,7 @@ impl Dispatcher {
     }
 
     pub fn dispatch(&self, command: Command) -> CommandResult {
-        info!("Executing Command: {:?}", command);
+        info!("Executing Command: {}", parabola::runtime::redact_debug(&format!("{:?}", command)));
         let start = Instant::now();
         let result = validate_command(&command).unwrap_or_else(|| self.execute_command(&command));
         let duration_us = start.elapsed().as_micros() as u64;
@@ -44,7 +44,8 @@ impl Dispatcher {
         self.metrics_store
             .total_execution_time_us
             .fetch_add(duration_us, Ordering::Relaxed);
-        info!("Duration: {} µs | Command Result: {:?}", duration_us, result);
+        info!("Duration: {} µs", duration_us);
+        log::debug!("Command Result: {}", parabola::runtime::redact_debug(&format!("{:?}", result)));
         result
     }
 
