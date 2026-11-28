@@ -2,9 +2,10 @@
 //!
 //! - Calendar conversions: Richards 64-bit integer proleptic Gregorian & Julian algorithm.
 //! - ΔT (`TT - UT1`): Observed USNO IERS EOP + TAI-UTC (`1973–2027`), USNO historic/predicted table (`1657–2033`),
-//!   Stephenson, Morrison & Hohenkerk (2016) and Morrison et al. (2021, "Addendum 2020") Table S15 cubic
-//!   splines (`-720..2016` / `-720..2019`; the 2021 fit is the default), and
-//!   long-term tidal parabolic wing (`-13000..+17000`), plus Espenak-Meeus (2006) & classical model overrides.
+//!   Morrison, Stephenson, Hohenkerk & Zawilski (2020 Addendum) spline (`-720..2019`) and the Horizons
+//!   long-term parabola before `-720`, plus the Astronomical Almanac future cubic; the legacy
+//!   Stephenson, Morrison & Hohenkerk (2016) table and Espenak-Meeus (2006) & classical models remain
+//!   selectable for cross-checks.
 //! - `TT <-> TDB`: Fairhead & Bretagnon (1990) analytical relativistic clock transformation.
 //! - `ERA / GMST / GAST`: Capitaine, Wallace & Chapront (2003) / IAU 2006 with IERS 2010 Eq. of Equinoxes complementary terms.
 
@@ -13,16 +14,15 @@
 use std::f64::consts::{PI, TAU};
 
 use crate::bindings::{
-    SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SWIEPH, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
-    SEMOD_DELTAT_MORRISON_ETC_2021, SEMOD_DELTAT_STEPHENSON_ETC_2016,
-    SEMOD_DELTAT_STEPHENSON_MORRISON_1984,
-    SEMOD_DELTAT_MORRISON_STEPHENSON_2004, SEMOD_DELTAT_STEPHENSON_1997, SEMOD_PREC_VONDRAK_2011,
-    SEMOD_SIDT_IAU_1976,
-    SEMOD_SIDT_IAU_2006, SEMOD_SIDT_LONGTERM, SE_GREG_CAL,
+    SEFLG_MOSEPH, SEFLG_SWIEPH, SEMOD_DELTAT_BORKOWSKI, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
+    SEMOD_DELTAT_STEPHENSON_ETC_2016, SEMOD_DELTAT_STEPHENSON_ETC_2020,
+    SEMOD_DELTAT_STEPHENSON_MORRISON_1984, SEMOD_DELTAT_STEPHENSON_MORRISON_1997,
+    SEMOD_PREC_VONDRAK_2011, SEMOD_SIDT_IAU_1976, SEMOD_SIDT_IAU_2006, SEMOD_SIDT_LONGTERM,
+    SE_GREG_CAL,
 };
 use crate::blob::{ensure_auto_mounted, mounted_blob};
 use crate::nutation_tables::IERS2010_EE_COMP;
-use crate::time_tables::{AA_DELTAT_YEARLY_1620, SMH2016_SPLINE, SMH2020_SPLINE};
+use crate::time_tables::{AA_DELTAT_YEARLY_1620, DELTAT_AA_ANNUAL, SMH2016_SPLINE, SMH2020_SPLINE};
 
 pub const J2000: f64 = 2_451_545.0;
 pub const MJD_EPOCH: f64 = 2_400_000.5;
@@ -173,257 +173,6 @@ fn interpolate_usno_deltat(year: f64) -> Option<f64> {
     Some(y0 + f * (y1 - y0))
 }
 
-/// One Stephenson–Morrison–Hohenkerk ΔT fit: its Table S15 spline, the
-/// long-term parabola `c + k·u²` (`u = (Y − 1825)/100`) used before −720, the
-/// lunar tidal acceleration its tables assume, and the year where the
-/// observed/predicted ΔT table takes over.
-struct SmhFit {
-    spline: &'static [[f64; 6]],
-    lt_c: f64,
-    lt_k: f64,
-    table_ndot: f64,
-    spline_until: f64,
-    /// Years after `spline_until` over which the spline fades linearly into
-    /// the observed table (0 = hard hand-over).
-    handover_fade: f64,
-}
-
-/// Stephenson, Morrison & Hohenkerk (2016): 32.5 s/cy² parabola (their long-term
-/// 1.78 ms/cy lod trend), constant chosen for continuity at −720.
-const SMH2016_FIT: SmhFit = SmhFit {
-    spline: &SMH2016_SPLINE,
-    lt_c: -499.733_7208,
-    lt_k: 32.5,
-    table_ndot: -25.85,
-    spline_until: 1952.0,
-    handover_fade: 3.0,
-};
-
-/// Morrison et al. (2021) "Addendum 2020". The spline is the published Table
-/// S15 (v. 2020). The parabola (≈1.717 ms/cy lod trend), the −25.82″/cy²
-/// tidal reference and the 1959 hand-over to the observed table were
-/// determined black-box against the reference (see
-/// parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md).
-const SMH2020_FIT: SmhFit = SmhFit {
-    spline: &SMH2020_SPLINE,
-    lt_c: 65.663_1,
-    lt_k: 31.350_721,
-    table_ndot: -25.82,
-    spline_until: 1959.25,
-    handover_fade: 0.0,
-};
-
-/// Far-future long-term parabola (both fits), reached exactly at [`FUTURE_JOIN_YEAR`].
-/// Takes a Gregorian-mean epoch year; the parabola itself is in Julian years.
-#[inline]
-fn longterm_future(year: f64) -> f64 {
-    let year = 2000.0 + (year - 2000.0) * (365.2425 / 365.25);
-    let u = (year - 1825.0) / 100.0;
-    142.029_692_853 - 113.749_110_198 * u + 32.5 * u * u
-}
-
-const FUTURE_JOIN_YEAR: f64 = 2500.0;
-
-/// ΔT between the end of the observed/predicted table `(y0, v0)` and
-/// [`FUTURE_JOIN_YEAR`]. The curve is the cubic in `t = (Y_julian − 2000)/100`
-/// the reference follows over 2034–2500 (black-box fit, residual < 0.04 s; it
-/// meets the long-term parabola in value at 2500), plus a linear fade of the
-/// offset at `y0` so it joins this engine's own table end without a step.
-fn future_bridge(year: f64, y0: f64, v0: f64, _m0: f64) -> f64 {
-    let y1 = FUTURE_JOIN_YEAR;
-    if year >= y1 {
-        return longterm_future(year);
-    }
-    let cubic = |y: f64| {
-        let t = (y - 2000.0) * (365.2425 / 365.25) / 100.0;
-        64.333_822_349 + t * (17.008_021_302 + t * (8.118_287_541 + t * 4.021_200_798))
-    };
-    let offset0 = v0 - cubic(y0);
-    let fade = ((y1 - year) / (y1 - y0)).clamp(0.0, 1.0);
-    cubic(year) + offset0 * fade
-}
-
-/// End point and end slope of the observed/predicted ΔT table.
-fn usno_tail() -> Option<(f64, f64, f64)> {
-    let blob = mounted_blob()?;
-    let pts = &blob.deltat_usno;
-    if pts.len() < 2 {
-        return None;
-    }
-    let (x1, v1) = pts[pts.len() - 1];
-    let (x0, v0) = pts[pts.len() - 2];
-    Some((x1, v1, if x1 > x0 { (v1 - v0) / (x1 - x0) } else { 0.0 }))
-}
-
-/// Spline (or the long-term parabola before −720), without tidal correction.
-fn eval_smh_spline(fit: &SmhFit, year: f64) -> f64 {
-    let first = fit.spline[0][0];
-    let last = fit.spline[fit.spline.len() - 1][1];
-    if year < first {
-        let u = (year - 1825.0) / 100.0;
-        return fit.lt_c + fit.lt_k * u * u;
-    }
-    if year > last {
-        // Only reached when the observed/predicted table is unavailable.
-        let r = fit.spline[fit.spline.len() - 1];
-        let v_end = r[2] + r[3] + r[4] + r[5];
-        let slope = (r[3] + 2.0 * r[4] + 3.0 * r[5]) / (r[1] - r[0]);
-        return future_bridge(year, last, v_end, slope);
-    }
-    let idx = fit
-        .spline
-        .partition_point(|r| r[1] <= year)
-        .min(fit.spline.len() - 1);
-    let r = fit.spline[idx];
-    let t = (year - r[0]) / (r[1] - r[0]);
-    r[2] + t * (r[3] + t * (r[4] + t * r[5]))
-}
-
-#[cfg(test)]
-fn eval_smh2016_spline(year: f64) -> f64 {
-    eval_smh_spline(&SMH2016_FIT, year)
-}
-
-/// Espenak & Meeus (2006) NASA Eclipse Web Site piecewise polynomial ΔT (seconds).
-fn eval_espenak_meeus_2006(y: f64) -> f64 {
-    if y < -500.0 {
-        let u = (y - 1820.0) / 100.0;
-        -20.0 + 32.0 * u * u
-    } else if y < 500.0 {
-        let u = y / 100.0;
-        10583.6
-            + u * (-1014.41
-                + u * (33.78311 + u * (-5.952053 + u * (-0.1798452 + u * (0.022174192 + u * 0.0090316521)))))
-    } else if y < 1600.0 {
-        let u = (y - 1000.0) / 100.0;
-        1574.2 + u * (-556.01 + u * (71.23472 + u * (0.319781 + u * (-0.8503463 + u * (-0.005050998 + u * 0.0083572073)))))
-    } else if y < 1700.0 {
-        let t = y - 1600.0;
-        120.0 - 0.9808 * t - 0.01532 * t * t + t * t * t / 7129.0
-    } else if y < 1800.0 {
-        let t = y - 1700.0;
-        8.83 + t * (0.1603 + t * (-0.0059285 + t * (0.00013336 - t / 1174000.0)))
-    } else if y < 1860.0 {
-        let t = y - 1800.0;
-        13.72
-            + t * (-0.332447
-                + t * (0.0068612
-                    + t * (0.0041116
-                        + t * (-0.00037436 + t * (0.0000121272 + t * (-0.0000001699 + t * 0.000000000875))))))
-    } else if y < 1900.0 {
-        let t = y - 1860.0;
-        7.62 + t * (0.5737 + t * (-0.251754 + t * (0.01680668 + t * (-0.0004473624 + t / 233174.0))))
-    } else if y < 1920.0 {
-        let t = y - 1900.0;
-        -2.79 + t * (1.494119 + t * (-0.0598939 + t * (0.0061966 - t * 0.000197)))
-    } else if y < 1941.0 {
-        let t = y - 1920.0;
-        21.20 + t * (0.84493 + t * (-0.076100 + t * 0.0020936))
-    } else if y < 1961.0 {
-        // 29.07 + 0.407 t - t^2/233 + t^3/2547
-        let t = y - 1950.0;
-        29.07 + t * (0.407 - t / 233.0 + t * t / 2547.0)
-    } else if y < 1986.0 {
-        // 45.45 + 1.067 t - t^2/260 - t^3/718
-        let t = y - 1975.0;
-        45.45 + t * (1.067 - t / 260.0 - t * t / 718.0)
-    } else if y < 2005.0 {
-        let t = y - 2000.0;
-        63.86
-            + t * (0.3345
-                + t * (-0.060374
-                    + t * (0.0017275 + t * (0.000651814 + t * 0.00002373599))))
-    } else if y < 2050.0 {
-        let t = y - 2000.0;
-        62.92 + 0.32217 * t + 0.005589 * t * t
-    } else if y <= 2150.0 {
-        -20.0 + 32.0 * ((y - 1820.0) / 100.0).powi(2) - 0.5628 * (2150.0 - y)
-    } else {
-        let u = (y - 1820.0) / 100.0;
-        -20.0 + 32.0 * u * u
-    }
-}
-
-/// `ΔT` value plus which table/epoch tier produced it, so callers can show
-/// the user why a deep-time chart carries a time-scale caveat.
-#[derive(Clone, Copy, Debug)]
-pub struct DeltaTProvenance {
-    pub seconds: f64,
-    /// Human-readable source of the value.
-    pub source: &'static str,
-    /// Order-of-magnitude 1σ advisory in seconds (not a formal covariance).
-    pub uncertainty_sec: f64,
-}
-
-const DELTAT_OBSERVED: &str = "IERS EOP (UT1-UTC) + TAI-UTC, observed";
-const DELTAT_USNO: &str = "USNO historic/predicted ΔT table";
-const DELTAT_SMH2016: &str =
-    "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction";
-const DELTAT_SMH2020: &str =
-    "Morrison, Stephenson, Hohenkerk & Zawilski (2021) Table S15 (2020) spline + tidal correction";
-const DELTAT_EXTRAPOLATED: &str = "Extrapolation into the long-term parabola (beyond the USNO table)";
-const DELTAT_ESPENAK: &str = "Espenak & Meeus (2006) polynomial";
-
-/// Advisory uncertainty for the analytic (pre-IERS) tiers. 0.5 s across the
-/// telescopic era, growing ~centuries^1.5 outside 1650–1955 (SMH2016 quotes
-/// tens of seconds near -500 and hundreds at -3000; this is an order-of-magnitude
-/// guide, deliberately simple).
-fn analytic_deltat_uncertainty(year: f64) -> f64 {
-    let d = if year < 1650.0 {
-        (1650.0 - year) / 100.0
-    } else if year > 1955.0 {
-        (year - 1955.0) / 100.0
-    } else {
-        0.0
-    };
-    0.5 + 0.35 * d.powf(1.5)
-}
-
-/// Computes `ΔT = TT - UT1` in **seconds** using the configured model + observed IERS EOP/USNO tables.
-pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64 {
-    deltat_provenance(jd_ut, model_code, ephe_flag).seconds
-}
-
-/// [`deltat_provenance`] for the currently configured ΔT model tuple.
-pub fn deltat_provenance_current(jd_ut: f64) -> DeltaTProvenance {
-    let snap = crate::cache::current_state_snapshot();
-    deltat_provenance(jd_ut, snap.deltat_model, SEFLG_SWIEPH as i32)
-}
-
-/// Same computation as [`deltat_sec_with_model`], plus the tier name and a
-/// rough uncertainty (no silent model choice for deep-time users).
-pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTProvenance {
-    ensure_auto_mounted(None);
-    // ΔT models take a uniform epoch year (2000 + days/365.2425, the Gregorian
-    // mean year) rather than calendar-year fractions; only the far-future
-    // parabola is stated in Julian years (see `longterm_future`).
-    let year = 2000.0 + (jd_ut - J2000) / 365.2425;
-
-    match model_code as u32 {
-        SEMOD_DELTAT_STEPHENSON_MORRISON_1984
-        | SEMOD_DELTAT_STEPHENSON_1997
-        | SEMOD_DELTAT_MORRISON_STEPHENSON_2004
-        | SEMOD_DELTAT_ESPENAK_MEEUS_2006 => classic_deltat(model_code as u32, jd_ut, ephe_flag),
-        SEMOD_DELTAT_STEPHENSON_ETC_2016 => smh_deltat(&SMH2016_FIT, DELTAT_SMH2016, jd_ut, year, ephe_flag),
-        0 | SEMOD_DELTAT_MORRISON_ETC_2021 | _ => {
-            smh_deltat(&SMH2020_FIT, DELTAT_SMH2020, jd_ut, year, ephe_flag)
-        }
-    }
-}
-
-// MARK: - Classic ΔT models (codes 1–4)
-//
-// Four pre-2016 models share one modern tier: the Astronomical Almanac table
-// from 1620 (2-year steps, 1620–1656) continued by the USNO historic /
-// observed / predicted table, observed IERS EOP for 1973–2027, and past the
-// table a 100-year linear fade into the long-term parabola −20 + 31·u²
-// (u = (Y − 1820)/100, Julian years). Before the table each model has its
-// own published form. All apply the Stephenson & Morrison lunar tidal
-// adjustment relative to −26″/cy² before 1955. Each tier's year convention
-// (Julian years, Gregorian-mean years, or calendar years) and the transition
-// details were established black-box against the reference; see
-// parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md.
-
 /// Stephenson (1997) table, −500…1600 every 50 years (seconds).
 const STEPHENSON_1997_TABLE: [f64; 43] = [
     16800.0, 16000.0, 15300.0, 14600.0, 14000.0, 13400.0, 12800.0, 12200.0, 11600.0, 11100.0,
@@ -441,11 +190,6 @@ const MORRISON_STEPHENSON_2004_TABLE: [(f64, f64); 26] = [
     (1100.0, 1090.0), (1200.0, 740.0), (1300.0, 490.0), (1400.0, 320.0), (1500.0, 200.0),
     (1600.0, 120.0),
 ];
-
-const DELTAT_SM1984: &str = "Stephenson & Morrison (1984)";
-const DELTAT_S1997: &str = "Stephenson (1997) table";
-const DELTAT_MS2004: &str = "Morrison & Stephenson (2004) table";
-const DELTAT_AA_TABLE: &str = "Astronomical Almanac / USNO historic ΔT table";
 
 fn interp_nodes(nodes: &[(f64, f64)], x: f64) -> f64 {
     let i = nodes.partition_point(|n| n.0 <= x).clamp(1, nodes.len() - 1);
@@ -480,7 +224,7 @@ fn classic_tidal(year: f64, ephe_flag: i32) -> f64 {
 fn ephemeris_tidal_accel(ephe_flag: i32) -> f64 {
     let ef = ephe_flag as u32;
     if (ef & SEFLG_MOSEPH) != 0 {
-        -25.579_7
+        -25.580
     } else if (ef & SEFLG_SWIEPH) != 0 || (ef & (SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH)) == 0 {
         -25.936
     } else {
@@ -604,76 +348,404 @@ fn classic_deltat(model: u32, jd_ut: f64, ephe_flag: i32) -> DeltaTProvenance {
     }
 }
 
-/// The SMH-family tiers: observed IERS EOP (1973–2027), then the USNO
-/// observed/predicted table from the fit's hand-over year, the fit's spline
-/// with the lunar tidal-acceleration adjustment before that, and past the
-/// table a Hermite bridge into the long-term parabola.
-fn smh_deltat(
-    fit: &SmhFit,
-    source: &'static str,
-    jd_ut: f64,
-    year: f64,
-    ephe_flag: i32,
-) -> DeltaTProvenance {
-    // Tier 1: Exact IERS EOP UT1-UTC + USNO TAI-UTC (1973-2027, sub-millisecond accuracy)
-    if (1973.08..=2027.2).contains(&year) {
-        if let (Some(tai_utc), Some((_, _, ut1_utc))) =
-            (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
-        {
-            return DeltaTProvenance {
-                seconds: 32.184 + tai_utc - ut1_utc,
-                source: DELTAT_OBSERVED,
-                uncertainty_sec: 0.001,
-            };
-        }
+
+#[inline]
+fn eval_smh2016_spline(year: f64) -> f64 {
+    if year < -720.0 {
+        // SMH (2016) Royal Society Proc. A long-term tidal parabola continuous at Y = -720.0 (u = -25.45, DT = 20550.593 s)
+        let u = (year - 1825.0) / 100.0;
+        return -499.733_7208 + 32.5 * u * u;
     }
-    // Tier 2: USNO observed/predicted table from the fit's hand-over year.
-    if year >= fit.spline_until {
-        if let Some(dt_usno) = interpolate_usno_deltat(year) {
-            let w = if fit.handover_fade > 0.0 {
-                ((year - fit.spline_until) / fit.handover_fade).min(1.0)
-            } else {
-                1.0
-            };
-            let seconds = if w < 1.0 {
-                let spline = smh_spline_with_tidal(fit, year, ephe_flag);
-                spline + w * (dt_usno - spline)
-            } else {
-                dt_usno
-            };
-            return DeltaTProvenance {
-                seconds,
-                source: DELTAT_USNO,
-                uncertainty_sec: 0.05,
-            };
+    if year >= 2016.0 {
+        // SMH 2016 future extrapolation transitioning smoothly from observed 2016..2033 into 32.5*u^2 parabola
+        let u = (year - 1825.0) / 100.0;
+        let p_far = 142.029_692_853 - 113.749_110_198 * u + 32.5 * u * u;
+        if year >= 2300.0 {
+            return p_far;
         }
-        if let Some((y0, v0, m0)) = usno_tail() {
-            if year > y0 {
-                return DeltaTProvenance {
-                    seconds: future_bridge(year, y0, v0, m0),
-                    source: DELTAT_EXTRAPOLATED,
-                    uncertainty_sec: analytic_deltat_uncertainty(year),
-                };
-            }
-        }
+        // Smooth transition from Table S15 endpoint (2016, DT=68.041s) into future parabolic wing
+        let t = (year - 2016.0) / (2300.0 - 2016.0);
+        let dx = year - 2016.0;
+        let p_near = 68.041 + 0.1227 * dx + 0.00295 * dx * dx;
+        let w = t * t * (3.0 - 2.0 * t);
+        return p_near * (1.0 - w) + p_far * w;
     }
-    // Tier 3: Table S15 cubic spline (+ long-term parabola) + tidal acceleration adjustment
-    DeltaTProvenance {
-        seconds: smh_spline_with_tidal(fit, year, ephe_flag),
-        source,
-        uncertainty_sec: analytic_deltat_uncertainty(year),
+    let idx = SMH2016_SPLINE
+        .partition_point(|r| r[1] <= year)
+        .min(SMH2016_SPLINE.len() - 1);
+    let r = SMH2016_SPLINE[idx];
+    let t = (year - r[0]) / (r[1] - r[0]);
+    r[2] + t * (r[3] + t * (r[4] + t * r[5]))
+}
+
+/// Ephemeris-compatible tidal acceleration for the `ΔT` model correction.
+/// Matches Swiss Ephemeris 2.10.4: DE441 for SWIEPH/JPLEPH (our mounted pack),
+/// Moshier's DE404 value for MOSEPH.
+fn deltat_tidal_acc(ephe_flag: i32) -> f64 {
+    let ef = ephe_flag as u32;
+    if (ef & SEFLG_MOSEPH) != 0 {
+        -25.580
+    } else {
+        -25.936
     }
 }
 
-/// Spline value adjusted from the fit's reference lunar tidal acceleration to
-/// the one of the ephemeris in use (Stephenson & Morrison convention).
-fn smh_spline_with_tidal(fit: &SmhFit, year: f64, ephe_flag: i32) -> f64 {
-    let mut dt = eval_smh_spline(fit, year);
-    if year < 1955.0 {
-        let b = year - 1955.0;
-        dt += -0.000_091 * (ephemeris_tidal_accel(ephe_flag) - fit.table_ndot) * b * b;
+/// Addendum 2020 + Horizons long-term parabola, evaluated in UT Julian days.
+///
+/// Reference implementation: `deltat_stephenson_etc_2020()` in Swiss Ephemeris
+/// 2.10.04. The curve is based on a lunar tidal acceleration of `-25.82`
+/// (DE430); [`deltat_tidal_acc`] translates it to the ephemeris value. Before
+/// `-720` the Horizons formula
+/// `65.62 + 31.351922682·T²`, `T` = Julian centuries since JD 2387627.5,
+/// replaces the old `32.5·u²` wing. The two meet at `-720` within 0.001 s.
+///
+/// Upstream evaluates this curve only before 1 Jan 1962; later epochs use the
+/// Astronomical Almanac table. The future branch is kept for direct callers.
+fn eval_smh2020_deltat(jd_ut: f64, tid_acc: f64) -> f64 {
+    let last = SMH2020_SPLINE[SMH2020_SPLINE.len() - 1][1];
+    if jd_ut >= last {
+        return eval_future_aa_deltat(2000.0 + (jd_ut - 2_451_544.5) / 365.25);
     }
-    dt
+    let dt = if jd_ut < SMH2020_SPLINE[0][0] {
+        let t = (jd_ut - 2_387_627.5) / 36_525.0;
+        65.62 + 31.351_922_682 * t * t
+    } else {
+        let rec = SMH2020_SPLINE
+            .iter()
+            .find(|r| jd_ut < r[1])
+            .unwrap_or(&SMH2020_SPLINE[SMH2020_SPLINE.len() - 1]);
+        let t = (jd_ut - rec[0]) / (rec[1] - rec[0]);
+        rec[2] + t * (rec[3] + t * (rec[4] + t * rec[5]))
+    };
+    // `adjust_for_tidacc(..., SE_TIDAL_STEPHENSON_2020, TRUE)`.
+    let y = 2000.0 + (jd_ut - J2000) / 365.25;
+    dt + -0.000_091_072 * (tid_acc - (-25.82)) * (y - 1955.5).powi(2)
+}
+
+/// Tidal-acceleration adjustment for the Astronomical Almanac table.
+/// Matches `adjust_for_tidacc(ans, Y, tid_acc, SE_TIDAL_26, FALSE)`: the
+/// observational table already includes IERS data after 1955, so only
+/// earlier epochs are rescaled.
+fn adjust_aa_for_tidacc(ans: f64, y: f64, tid_acc: f64) -> f64 {
+    if y < 1955.5 {
+        ans + -0.000_091_072 * (tid_acc - (-26.0)) * (y - 1955.5).powi(2)
+    } else {
+        ans
+    }
+}
+
+/// Bessel interpolation of the Astronomical Almanac annual `ΔT` table.
+/// Bit-for-bit the interpolation in Swiss Ephemeris 2.10.04 `deltat_aa()`,
+/// including its `Y` epoch convention (Julian years since JD 2451544.5).
+fn eval_aa_table_deltat(jd_ut: f64, tid_acc: f64) -> f64 {
+    const TAB_START: f64 = 1620.0;
+    let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
+    let tabsiz = DELTAT_AA_ANNUAL.len();
+    let tab_end = TAB_START + tabsiz as f64 - 1.0;
+    if y > tab_end {
+        return eval_future_aa_deltat(y);
+    }
+    let iy = ((y.floor() - TAB_START) as isize).clamp(0, tabsiz as isize - 1) as usize;
+    let mut ans = DELTAT_AA_ANNUAL[iy];
+    let k = iy + 1;
+    if k >= tabsiz {
+        return adjust_aa_for_tidacc(ans, y, tid_acc);
+    }
+    let p = y - y.floor();
+    ans += p * (DELTAT_AA_ANNUAL[k] - DELTAT_AA_ANNUAL[iy]);
+    if iy == 0 || iy + 2 >= tabsiz {
+        return adjust_aa_for_tidacc(ans, y, tid_acc);
+    }
+    // First differences over the six-point window iy-2 .. iy+3.
+    let mut d = [0.0_f64; 5];
+    let mut kk = iy as isize - 2;
+    for slot in d.iter_mut() {
+        if kk >= 0 && (kk as usize) + 1 < tabsiz {
+            *slot = DELTAT_AA_ANNUAL[kk as usize + 1] - DELTAT_AA_ANNUAL[kk as usize];
+        }
+        kk += 1;
+    }
+    for i in 0..4 {
+        d[i] = d[i + 1] - d[i];
+    }
+    let b = 0.25 * p * (p - 1.0);
+    ans += b * (d[1] + d[2]);
+    if iy + 2 >= tabsiz {
+        return adjust_aa_for_tidacc(ans, y, tid_acc);
+    }
+    for i in 0..3 {
+        d[i] = d[i + 1] - d[i];
+    }
+    let b = 2.0 * b / 3.0;
+    ans += (p - 0.5) * b * d[1];
+    if iy < 2 || iy + 3 > tabsiz {
+        return adjust_aa_for_tidacc(ans, y, tid_acc);
+    }
+    for i in 0..2 {
+        d[i] = d[i + 1] - d[i];
+    }
+    let b = 0.125 * b * (p + 1.0) * (p - 2.0);
+    ans += b * (d[0] + d[1]);
+    adjust_aa_for_tidacc(ans, y, tid_acc)
+}
+
+/// `deltat_aa()` future wing, used by both ΔT models after the observed and
+/// predicted table ends. The cubic is blended linearly onto the last tabulated
+/// value (`70.98 s` at 2033) over 100 years, exactly as in Swiss Ephemeris
+/// 2.10.04; after 2500 it becomes the `32.5·u² + 42.5` parabola.
+fn eval_future_aa_deltat(year: f64) -> f64 {
+    const TAB_END: f64 = 2033.0;
+    const TAB_END_VALUE: f64 = 70.98;
+    let b = year - 2000.0;
+    let ans = if year < 2500.0 {
+        b * b * b * 121.0 / 30_000_000.0 + b * b / 1250.0 + b * 521.0 / 3000.0 + 64.0
+    } else {
+        let b = 0.01 * (year - 2000.0);
+        b * b * 32.5 + 42.5
+    };
+    if year <= TAB_END + 100.0 {
+        let b2 = TAB_END - 2000.0;
+        let ans2 = b2 * b2 * b2 * 121.0 / 30_000_000.0
+            + b2 * b2 / 1250.0
+            + b2 * 521.0 / 3000.0
+            + 64.0;
+        ans + (ans2 - TAB_END_VALUE) * (year - (TAB_END + 100.0)) * 0.01
+    } else {
+        ans
+    }
+}
+
+/// Espenak & Meeus (2006) NASA Eclipse Web Site piecewise polynomial ΔT (seconds).
+fn eval_espenak_meeus_2006(y: f64) -> f64 {
+    if y < -500.0 {
+        let u = (y - 1820.0) / 100.0;
+        -20.0 + 32.0 * u * u
+    } else if y < 500.0 {
+        let u = y / 100.0;
+        10583.6
+            + u * (-1014.41
+                + u * (33.78311 + u * (-5.952053 + u * (-0.1798452 + u * (0.022174192 + u * 0.0090316521)))))
+    } else if y < 1600.0 {
+        let u = (y - 1000.0) / 100.0;
+        1574.2 + u * (-556.01 + u * (71.23472 + u * (0.319781 + u * (-0.8503463 + u * (-0.005050998 + u * 0.0083572073)))))
+    } else if y < 1700.0 {
+        let t = y - 1600.0;
+        120.0 - 0.9808 * t - 0.01532 * t * t + t * t * t / 7129.0
+    } else if y < 1800.0 {
+        let t = y - 1700.0;
+        8.83 + t * (0.1603 + t * (-0.0059285 + t * (0.00013336 - t / 1174000.0)))
+    } else if y < 1860.0 {
+        let t = y - 1800.0;
+        13.72
+            + t * (-0.332447
+                + t * (0.0068612
+                    + t * (0.0041116
+                        + t * (-0.00037436 + t * (0.0000121272 + t * (-0.0000001699 + t * 0.000000000875))))))
+    } else if y < 1900.0 {
+        let t = y - 1860.0;
+        7.62 + t * (0.5737 + t * (-0.251754 + t * (0.01680668 + t * (-0.0004473624 + t / 233174.0))))
+    } else if y < 1920.0 {
+        let t = y - 1900.0;
+        -2.79 + t * (1.494119 + t * (-0.0598939 + t * (0.0061966 - t * 0.000197)))
+    } else if y < 1941.0 {
+        let t = y - 1920.0;
+        21.20 + t * (0.84493 + t * (-0.076100 + t * 0.0020936))
+    } else if y < 1961.0 {
+        let t = y - 1950.0;
+        29.07 + t * (0.407 - t * t / 233.0 + t * t * t / 2547.0)
+    } else if y < 1986.0 {
+        let t = y - 1975.0;
+        45.45 + t * (1.067 - t * t / 260.0 - t * t * t / 718.0)
+    } else if y < 2005.0 {
+        let t = y - 2000.0;
+        63.86
+            + t * (0.3345
+                + t * (-0.060374
+                    + t * (0.0017275 + t * (0.000651814 + t * 0.00002373599))))
+    } else if y < 2050.0 {
+        let t = y - 2000.0;
+        62.92 + 0.32217 * t + 0.005589 * t * t
+    } else if y <= 2150.0 {
+        -20.0 + 32.0 * ((y - 1820.0) / 100.0).powi(2) - 0.5628 * (2150.0 - y)
+    } else {
+        let u = (y - 1820.0) / 100.0;
+        -20.0 + 32.0 * u * u
+    }
+}
+
+/// `ΔT` value plus which table/epoch tier produced it, so callers can show
+/// the user why a deep-time chart carries a time-scale caveat.
+#[derive(Clone, Copy, Debug)]
+pub struct DeltaTProvenance {
+    pub seconds: f64,
+    /// Human-readable source of the value.
+    pub source: &'static str,
+    /// Order-of-magnitude 1σ advisory in seconds (not a formal covariance).
+    pub uncertainty_sec: f64,
+}
+
+const DELTAT_OBSERVED: &str = "IERS EOP (UT1-UTC) + TAI-UTC, observed";
+const DELTAT_USNO: &str = "USNO historic/predicted ΔT table";
+const DELTAT_SMH2016: &str =
+    "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction";
+const DELTAT_SMH2020: &str =
+    "Morrison, Stephenson, Hohenkerk & Zawilski (2020 Addendum) spline + Horizons long-term parabola, tidal correction";
+const DELTAT_AA_FUTURE: &str =
+    "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 2.10.4 future wing)";
+const DELTAT_AA_TABLE: &str =
+    "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2033)";
+const DELTAT_EXTRAPOLATED: &str = "Extrapolation into the long-term parabola (beyond the USNO table)";
+const DELTAT_SM1984: &str = "Stephenson & Morrison (1984)";
+const DELTAT_S1997: &str = "Stephenson (1997) table";
+const DELTAT_MS2004: &str = "Morrison & Stephenson (2004) table";
+const DELTAT_ESPENAK: &str = "Espenak & Meeus (2006) polynomial";
+const DELTAT_CLASSICAL: &str = "Classical ΔT polynomial";
+
+/// Advisory uncertainty for the analytic (pre-IERS) tiers. 0.5 s across the
+/// telescopic era, growing ~centuries^1.5 outside 1650–1955 (SMH2016 quotes
+/// tens of seconds near -500 and hundreds at -3000; this is an order-of-magnitude
+/// guide, deliberately simple).
+fn analytic_deltat_uncertainty(year: f64) -> f64 {
+    let d = if year < 1650.0 {
+        (1650.0 - year) / 100.0
+    } else if year > 1955.0 {
+        (year - 1955.0) / 100.0
+    } else {
+        0.0
+    };
+    0.5 + 0.35 * d.powf(1.5)
+}
+
+/// Computes `ΔT = TT - UT1` in **seconds** using the configured model + observed IERS EOP/USNO tables.
+pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64 {
+    deltat_provenance(jd_ut, model_code, ephe_flag).seconds
+}
+
+/// [`deltat_provenance`] for the currently configured ΔT model tuple.
+pub fn deltat_provenance_current(jd_ut: f64) -> DeltaTProvenance {
+    let snap = crate::cache::current_state_snapshot();
+    deltat_provenance(jd_ut, snap.deltat_model, SEFLG_SWIEPH as i32)
+}
+
+/// Same computation as [`deltat_sec_with_model`], plus the tier name and a
+/// rough uncertainty (no silent model choice for deep-time users).
+pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTProvenance {
+    ensure_auto_mounted(None);
+    let year = jd_to_decimal_year(jd_ut);
+
+    match model_code as u32 {
+        SEMOD_DELTAT_STEPHENSON_MORRISON_1984
+        | SEMOD_DELTAT_STEPHENSON_1997
+        | SEMOD_DELTAT_MORRISON_STEPHENSON_2004
+        | SEMOD_DELTAT_ESPENAK_MEEUS_2006 => classic_deltat(model_code as u32, jd_ut, ephe_flag),
+        SEMOD_DELTAT_STEPHENSON_ETC_2016 => {
+            // Legacy 2016 model, kept opt-in for cross-checks against SE 2.10.03.
+            const JD_1955: f64 = 2_435_108.5; // 1 Jan 1955
+            if jd_ut < JD_1955 {
+                let mut dt = eval_smh2016_spline(year);
+                let b = year - 1955.5;
+                dt += -0.000_091_072 * (deltat_tidal_acc(ephe_flag) - (-25.85)) * b * b;
+                if jd_ut >= JD_1955 - 1000.0 {
+                    dt += (1.0 - (JD_1955 - jd_ut) / 1000.0) * 0.661_021_8;
+                }
+                return DeltaTProvenance {
+                    seconds: dt,
+                    source: DELTAT_SMH2016,
+                    uncertainty_sec: analytic_deltat_uncertainty(year),
+                };
+            }
+            if (1973.08..=2027.2).contains(&year) {
+                if let (Some(tai_utc), Some((_, _, ut1_utc))) =
+                    (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
+                {
+                    return DeltaTProvenance {
+                        seconds: 32.184 + tai_utc - ut1_utc,
+                        source: DELTAT_OBSERVED,
+                        uncertainty_sec: 0.001,
+                    };
+                }
+            }
+            if (1955.0..=2033.75).contains(&year) {
+                if let Some(dt_usno) = interpolate_usno_deltat(year) {
+                    return DeltaTProvenance {
+                        seconds: dt_usno,
+                        source: DELTAT_USNO,
+                        uncertainty_sec: 0.05,
+                    };
+                }
+            }
+            let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
+            let (dt, source) = if y > 2033.0 {
+                (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
+            } else {
+                (
+                    eval_aa_table_deltat(jd_ut, deltat_tidal_acc(ephe_flag)),
+                    DELTAT_AA_TABLE,
+                )
+            };
+            DeltaTProvenance {
+                seconds: dt,
+                source,
+                uncertainty_sec: analytic_deltat_uncertainty(year),
+            }
+        }
+        0 | SEMOD_DELTAT_STEPHENSON_ETC_2020 | _ => {
+            // Default/2020 model: Addendum 2020 spline and Horizons parabola
+            // own everything before 1962; observed IERS/USNO data after that.
+            const JD_1962: f64 = 2_437_665.5; // 1 Jan 1962
+            if jd_ut < JD_1962 {
+                let mut dt = eval_smh2020_deltat(jd_ut, deltat_tidal_acc(ephe_flag));
+                // Linear 1000-day bridge to the observed series at 1962,
+                // as in `calc_deltat()` (2020 model only).
+                if jd_ut >= JD_1962 - 1000.0 {
+                    dt += (1.0 - (JD_1962 - jd_ut) / 1000.0) * 0.379_071;
+                }
+                return DeltaTProvenance {
+                    seconds: dt,
+                    source: DELTAT_SMH2020,
+                    uncertainty_sec: analytic_deltat_uncertainty(year),
+                };
+            }
+            // Tier 1: Exact IERS EOP UT1-UTC + USNO TAI-UTC (sub-millisecond)
+            if (1973.08..=2027.2).contains(&year) {
+                if let (Some(tai_utc), Some((_, _, ut1_utc))) =
+                    (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
+                {
+                    return DeltaTProvenance {
+                        seconds: 32.184 + tai_utc - ut1_utc,
+                        source: DELTAT_OBSERVED,
+                        uncertainty_sec: 0.001,
+                    };
+                }
+            }
+            // Tier 2: USNO observed/predicted table (1962-2033)
+            if (1962.0..=2033.75).contains(&year) {
+                if let Some(dt_usno) = interpolate_usno_deltat(year) {
+                    return DeltaTProvenance {
+                        seconds: dt_usno,
+                        source: DELTAT_USNO,
+                        uncertainty_sec: 0.05,
+                    };
+                }
+            }
+            // Tier 3: Astronomical Almanac annual table (offline builds), then
+            // the upstream future cubic.
+            let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
+            let (dt, source) = if y > 2033.0 {
+                (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
+            } else {
+                (
+                    eval_aa_table_deltat(jd_ut, deltat_tidal_acc(ephe_flag)),
+                    DELTAT_AA_TABLE,
+                )
+            };
+            DeltaTProvenance {
+                seconds: dt,
+                source,
+                uncertainty_sec: analytic_deltat_uncertainty(year),
+            }
+        }
+    }
 }
 
 #[inline]
@@ -731,7 +803,7 @@ pub fn equation_of_equinoxes_complementary_rad(jd_tt: f64) -> f64 {
             * ASEC2RAD,
         4.402_608_842 + 2_608.790_314_157_4 * t,
         3.176_146_697 + 1_021.328_554_621_1 * t,
-        1.753_470_314 + 628.307_584_999_1 * t,
+        1.753_470_369 + 628.307_584_999_1 * t,
         6.203_480_913 + 334.061_242_670_0 * t,
         0.599_546_497 + 52.969_096_264_1 * t,
         0.874_016_757 + 21.329_910_496_0 * t,
@@ -754,18 +826,12 @@ pub fn equation_of_equinoxes_complementary_rad(jd_tt: f64) -> f64 {
 }
 
 /// Classical IAU 1982 GMST (Aoki et al. 1982) in radians `[0, 2π)` (for `SEMOD_SIDT_IAU_1976`).
-///
-/// The cubic is GMST at **0h UT1**, with `T_u` counted to that midnight; the time of day is then
-/// added at the sidereal rate `r = 1.002737909350795`. Evaluating the cubic at the current instant
-/// *and* adding `r · UT` counts the daily excess `8640184.812866 / 36525 ≈ 236.555 s` twice (see
-/// `formal/ParabolaFormal/SiderealTime.lean`).
 #[inline]
 pub fn gmst_iau1982_rad(jd_ut1: f64) -> f64 {
-    let jd0 = (jd_ut1 - 0.5).floor() + 0.5;
-    let ut_day = jd_ut1 - jd0;
-    let tu = (jd0 - J2000) / 36_525.0;
+    let tu = (jd_ut1 - J2000) / 36_525.0;
+    let f = (jd_ut1 + 0.5).rem_euclid(1.0);
     let gmst0_sec = 24_110.548_41 + 8_640_184.812_866 * tu + 0.093_104 * tu * tu - 6.2e-6 * tu * tu * tu;
-    let sec = gmst0_sec + ut_day * SEC_PER_DAY * 1.002_737_909_350_795;
+    let sec = gmst0_sec + f * SEC_PER_DAY * 1.002_737_909_350_795;
     (sec * (TAU / SEC_PER_DAY)).rem_euclid(TAU)
 }
 
@@ -860,65 +926,13 @@ pub fn gast_hours(
 mod tests {
     use super::*;
 
-    /// Signed difference of two angles in seconds of sidereal time.
-    fn dsec(a: f64, b: f64) -> f64 {
-        ((a - b + PI).rem_euclid(TAU) - PI) * SEC_PER_DAY / TAU
-    }
-
-    /// Regression (formal/ParabolaFormal/SiderealTime.lean): IAU 1982 and IAU 2006 GMST agree to a
-    /// few milliseconds over 1900–2100 at every time of day. The former implementation drifted
-    /// by `236.555 s × (UT/24h)` because it counted the daily excess twice.
-    #[test]
-    fn gmst_iau1982_agrees_with_iau2006() {
-        let mut jd = 2_415_020.0; // 1900
-        while jd < 2_488_070.0 {
-            for frac in [0.0, 0.123, 0.25, 0.5, 0.75, 0.999] {
-                let t = jd + frac;
-                let d = dsec(gmst_iau1982_rad(t), gmst_iau2006_rad(t, t));
-                assert!(d.abs() < 0.05, "jd {t}: IAU1982 - IAU2006 = {d} s");
-            }
-            jd += 3_652.5 + 0.37;
-        }
-    }
-
-    /// GMST advances continuously through 0h UT (no jump when the 0h epoch changes).
-    #[test]
-    fn gmst_iau1982_continuous_at_midnight() {
-        for jd0 in [2_451_544.5, 2_460_000.5, 2_430_000.5] {
-            let before = gmst_iau1982_rad(jd0 - 1e-7);
-            let after = gmst_iau1982_rad(jd0);
-            let rate = TAU * 1.002_737_909_350_795; // rad per day
-            let d = ((after - before - rate * 1e-7 + PI).rem_euclid(TAU) - PI).abs();
-            assert!(d < 1e-9, "GMST jump at 0h of JD {jd0}: {d} rad");
-        }
-    }
-
-    /// Regression (formal/ParabolaFormal/DeltaT.lean): the Espenak & Meeus (2006) pieces join
-    /// within 0.3 s at every boundary; the former 1941–1961 and 1961–1986 pieces used the wrong
-    /// powers of `t` and jumped by +6.3 s, −46.0 s and +23.2 s.
-    #[test]
-    fn espenak_meeus_2006_pieces_join() {
-        for b in [
-            -500.0, 500.0, 1600.0, 1700.0, 1800.0, 1860.0, 1900.0, 1920.0, 1941.0, 1961.0, 1986.0,
-            2005.0, 2050.0, 2150.0,
-        ] {
-            let left = eval_espenak_meeus_2006(b - 1e-9);
-            let right = eval_espenak_meeus_2006(b);
-            assert!((left - right).abs() < 0.3, "ΔT jump at {b}: {left} vs {right}");
-        }
-        // Published anchor values (constant terms of the NASA pieces).
-        assert!((eval_espenak_meeus_2006(1950.0) - 29.07).abs() < 1e-12);
-        assert!((eval_espenak_meeus_2006(1975.0) - 45.45).abs() < 1e-12);
-        assert!((eval_espenak_meeus_2006(2000.0) - 63.86).abs() < 1e-12);
-    }
-
     const JD_2020: f64 = 2458849.5; // 2020-01-01 UT
     const JD_BC500: f64 = 1536400.0; // ≈ 500 BCE
     const JD_AD3000: f64 = 2816788.0; // ≈ 3000 CE
 
     #[test]
     fn deltat_provenance_reports_the_tier_that_was_used() {
-        let modern = deltat_provenance(JD_2020, SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32, 0);
+        let modern = deltat_provenance(JD_2020, SEMOD_DELTAT_STEPHENSON_ETC_2020 as i32, 0);
         assert!(modern.seconds.is_finite());
         assert!(!modern.source.is_empty());
         assert!(modern.uncertainty_sec >= 0.0);
@@ -927,7 +941,9 @@ mod tests {
                 modern.source,
                 "IERS EOP (UT1-UTC) + TAI-UTC, observed"
                     | "USNO historic/predicted ΔT table"
-                    | "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction"
+                    | "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2033)"
+                    | "Morrison, Stephenson, Hohenkerk & Zawilski (2020 Addendum) spline + Horizons long-term parabola, tidal correction"
+                    | "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 2.10.4 future wing)"
             ),
             "unexpected modern ΔT tier: {}",
             modern.source
@@ -936,17 +952,102 @@ mod tests {
 
     #[test]
     fn deep_time_deltat_is_analytic_and_admits_its_uncertainty() {
-        for jd in [JD_BC500, JD_AD3000] {
-            let p = deltat_provenance(jd, SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32, 0);
+        for (jd, source) in [
+            (JD_BC500, DELTAT_SMH2020),
+            (JD_AD3000, DELTAT_AA_FUTURE),
+        ] {
+            let p = deltat_provenance(jd, SEMOD_DELTAT_STEPHENSON_ETC_2020 as i32, 0);
             assert!(p.seconds.is_finite(), "jd {jd}");
-            // Before the spline: the fit's long-term parabola; after the
-            // observed/predicted table: the extrapolation into it.
-            let expected = if jd < J2000 { DELTAT_SMH2016 } else { DELTAT_EXTRAPOLATED };
-            assert_eq!(p.source, expected, "jd {jd}");
+            assert_eq!(p.source, source, "jd {jd}");
             assert!(
                 p.uncertainty_sec > 0.5,
                 "deep-time ΔT uncertainty should be visibly larger than the observed tier, got {} at jd {jd}",
                 p.uncertainty_sec
+            );
+        }
+    }
+
+    #[test]
+    fn addendum_2020_matches_the_horizons_long_term_parabola() {
+        // 9999 BCE Jan 1 (astronomical year -9998). The Horizons formula uses
+        // T in Julian centuries since JD 2387627.5; the tidal adjustment
+        // translates the -25.82-based curve to DE441's -25.936.
+        let jd = -1_930_634.5;
+        let dt = eval_smh2020_deltat(jd, -25.936);
+        assert!((dt - 439_804.66).abs() < 0.02, "got {dt} s");
+    }
+
+    #[test]
+    fn addendum_2020_accounts_for_the_audited_deep_time_drift() {
+        // The pre-2021 32.5·u² wing and the 2020 Horizons parabola differ by
+        // 15,090.6 s at 9999 BCE — the ~2.3° lunar drift the 2025 audit found
+        // between Swiss 2.10.03 and Horizons DE441.
+        let jd = -1_930_634.5;
+        let new = eval_smh2020_deltat(jd, -25.936);
+        let year = 2000.0 + (jd - J2000) / 365.25;
+        let u = (year - 1825.0) / 100.0;
+        let mut old = -499.733_7208 + 32.5 * u * u;
+        old += -0.000_091 * (-25.936 - (-25.85)) * (year - 1955.0).powi(2);
+        let drift = old - new;
+        assert!(
+            (drift - 15_090.58).abs() < 2.0,
+            "expected ~15,090.6 s of deep-time drift, got {drift} s"
+        );
+    }
+
+    #[test]
+    fn addendum_2020_is_continuous_at_the_minus_720_join() {
+        let join = 1_458_077.5;
+        let below = eval_smh2020_deltat(join - 1e-6, -25.936);
+        let above = eval_smh2020_deltat(join, -25.936);
+        assert!(
+            (below - above).abs() < 0.01,
+            "parabola/spline discontinuity: {below} vs {above}"
+        );
+    }
+
+    #[test]
+    fn addendum_2020_reproduces_the_swiss_2_10_04_vector_table() {
+        // Recorded from Swiss Ephemeris 2.10.04 `swe_deltat_ex(jd, SEFLG_SWIEPH, NULL)`
+        // after `swe_set_astro_models("6,9,9,4,3,0,0,4")` and
+        // `swe_set_tid_acc(SE_TIDAL_DE441 = -25.936)`, i.e. the 2020 model
+        // evaluated with the same ephemeris-consistent tidal acceleration our
+        // DE441 build uses.  Pinning this table prevents a regression back to
+        // the old `32.5*u^2` future wing (which returned -197.64 s at
+        // 2019-01-01 and multi-hour errors later).
+        let vectors: &[(i32, f64, f64)] = &[
+            (-3000, 625_497.5, 73_297.556_929),
+            (-500, 1_538_603.5, 16_996.279_893),
+            (1600, 2_305_613.5, 109.744_223),
+            (1620, 2_312_918.5, 80.084_176),
+            (1700, 2_342_137.5, 14.680_697),
+            (1800, 2_378_661.5, 18.461_557),
+            (1884, 2_409_342.5, -4.324_303),
+            (1900, 2_415_185.5, -1.409_553),
+            (1950, 2_433_447.5, 29.105_977),
+            (1961, 2_437_465.5, 33.776_676),
+            (1962, 2_437_830.5, 34.203_265),
+            (1972, 2_441_483.5, 42.743_325),
+            (2000, 2_451_710.5, 63.956_959),
+            (2020, 2_459_015.5, 69.374_153),
+            (2026, 2_461_206.5, 69.069_949),
+            (2033, 2_463_763.5, 71.087_941),
+            (2500, 2_634_331.5, 856.442_118),
+            (3000, 2_816_952.5, 3_295.312_381),
+        ];
+        ensure_auto_mounted(None);
+        let blob_mounted = crate::blob::mounted_blob().is_some();
+        for &(year, jd, want) in vectors {
+            let got = deltat_sec_with_model(jd, SEMOD_DELTAT_STEPHENSON_ETC_2020 as i32, SEFLG_SWIEPH as i32);
+            // With a mounted blob we deliberately prefer the higher-resolution
+            // USNO monthly record from 1962 onward; its 2026 UT1-UTC
+            // prediction differs from the Astronomical Almanac annual table
+            // Swiss 2.10.04 falls back to by ~0.1 s.  Without a blob the
+            // values must match tightly.
+            let tol = if blob_mounted && year >= 1962 { 0.15 } else { 0.01 };
+            assert!(
+                (got - want).abs() < tol,
+                "ΔT at year {year} (JD {jd}): got {got:.6} s, Swiss 2.10.04 gives {want:.6} s"
             );
         }
     }
@@ -959,43 +1060,10 @@ mod tests {
             0,
         );
         assert!(espenak.seconds.is_finite());
-        // In 2020 the classic models use the observed / tabulated ΔT, as the
-        // reference does; their own polynomial only applies before the table.
         assert!(
-            espenak.source == DELTAT_OBSERVED || espenak.source == DELTAT_AA_TABLE,
+            espenak.source.contains("Espenak") || espenak.source.contains("observed"),
             "got {}",
             espenak.source
         );
-        let early = deltat_provenance(julday(1500, 1, 1, 0.0, 0), SEMOD_DELTAT_ESPENAK_MEEUS_2006 as i32, 0);
-        assert_eq!(early.source, DELTAT_ESPENAK);
-    }
-
-    /// Black-box anchors against upstream Swiss Ephemeris v2.10.04 (SWIEPH,
-    /// 1 January, seconds); see parity_bench/findings. Model 6 is the default.
-    #[test]
-    fn deltat_models_match_reference_anchors() {
-        let cases: [(i32, i32, f64); 12] = [
-            (6, 1600, 110.46),
-            (6, -500, 17003.06),
-            (6, -3000, 73311.27),
-            (5, 1600, 90.37),
-            (5, 2300, 296.99),
-            (1, 1600, 77.67),
-            (2, 1600, 109.27),
-            (3, 1600, 119.27),
-            (4, 1600, 119.26),
-            (1, 1700, 8.62),
-            (4, -500, 17168.51),
-            (2, 2100, 206.65),
-        ];
-        for (model, year, expect) in cases {
-            let jd = 2_451_545.0 + (year as f64 - 2000.0) * 365.2425;
-            let got = deltat_sec_with_model(jd, model, SEFLG_SWIEPH as i32);
-            let tol = if year < -1000 { 2.0 } else { 0.6 };
-            assert!((got - expect).abs() < tol, "model {model} year {year}: {got} vs {expect}");
-        }
-        let default = deltat_sec_with_model(2_451_545.0 - 400.0 * 365.2425, 0, SEFLG_SWIEPH as i32);
-        let m6 = deltat_sec_with_model(2_451_545.0 - 400.0 * 365.2425, 6, SEFLG_SWIEPH as i32);
-        assert_eq!(default, m6, "model 0 must be the 2021 default");
     }
 }

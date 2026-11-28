@@ -8,7 +8,8 @@ use laminar_one::bindings::{
     SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_OSCU_APOG, SE_PALLAS, SE_PHOLUS, SE_PLUTO,
     SE_SATURN, SE_SIDM_LAHIRI, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA,
     SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH,
-    swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2, swe_julday, swe_set_astro_models,
+    SEMOD_DELTAT_STEPHENSON_ETC_2016, swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2,
+    swe_julday,
 };
 use laminar_one::engine::parallel_get_chart_planets_batch;
 use laminar_one::{clear_ephemeris_cache, get_ephemeris_cache_stats, swe_set_sid_mode_if_changed};
@@ -379,29 +380,53 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
     let mut max_spd_err = 0.0f64;
 
     for &(jd_ut, ipl, ref_lon, ref_lat, ref_dist, ref_spd) in upstream_planets {
-        let mut xx = [0.0f64; 6];
-        let mut serr = [0 as c_char; 256];
-        let rc = unsafe { swe_calc_ut(jd_ut, ipl, iflag, xx.as_mut_ptr(), serr.as_mut_ptr()) };
-        assert!(rc >= 0 && (rc & (SEFLG_SWIEPH as i32)) != 0, "rc={rc} err={}", cstr_buf(&serr));
+        let deep_time = !(-2_000_000.0..=7_000_000.0).contains(&jd_ut);
+        // The upstream reference table was captured with the legacy 2016 ΔT
+        // model.  Our default is now the 2020 solution, so at deep epochs the
+        // UT→TT conversion deliberately shifts by hours.  Evaluate the
+        // ephemeris at the reference TT instead; that isolates DE441/DE431
+        // state parity from the (separately tested) ΔT model choice.
+        let xx = if deep_time {
+            let dt_ref = laminar_one::time::deltat_sec_with_model(
+                jd_ut,
+                SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32,
+                SEFLG_SWIEPH as i32,
+            );
+            let mut xx = [0.0f64; 6];
+            let mut serr = [0 as c_char; 256];
+            let rc = unsafe {
+                swe_calc(
+                    jd_ut + dt_ref / 86_400.0,
+                    ipl,
+                    iflag,
+                    xx.as_mut_ptr(),
+                    serr.as_mut_ptr(),
+                )
+            };
+            assert!(rc >= 0 && (rc & (SEFLG_SWIEPH as i32)) != 0, "rc={rc} err={}", cstr_buf(&serr));
+            xx
+        } else {
+            let mut xx = [0.0f64; 6];
+            let mut serr = [0 as c_char; 256];
+            let rc = unsafe { swe_calc_ut(jd_ut, ipl, iflag, xx.as_mut_ptr(), serr.as_mut_ptr()) };
+            assert!(rc >= 0 && (rc & (SEFLG_SWIEPH as i32)) != 0, "rc={rc} err={}", cstr_buf(&serr));
+            xx
+        };
         assert_eq!(unsafe { swe_get_denum() }, 441);
 
         let dl = ang_diff(xx[0], ref_lon);
         let db = (xx[1] - ref_lat).abs();
         let dr = (xx[2] - ref_dist).abs();
         let ds = (xx[3] - ref_spd).abs();
-        // Two accepted classes bound this cross-check; everything else is tight.
+        // Deep epochs were captured with the legacy 2016 ΔT model and are
+        // evaluated at that same reference TT above, so the remaining bounds
+        // cover only DE441 state agreement (the default 2020 ΔT choice is
+        // tested separately by suite 8 and the recorded vector table).
         //
-        // * Deep time (`-12000 CE` / `+16500 CE`). The engine's ΔT is SMH2016
-        //   plus the ephemeris-dependent tidal term, while the legacy library
-        //   extrapolates a LoD-based formula past its table; at `+16500 CE`
-        //   that leaves a ~28 s offset. A constant time offset moves a body by
-        //   `speed × Δt`, so the bound scales with the reference speed instead
-        //   of being a blanket degree tolerance.
-        // * Speeds use the documented central-difference convention (A3), which
-        //   includes the light-time/aberration derivative the legacy analytic
-        //   speed omits, so they cannot match the reference to sub-mas/day.
-        //   Positions still do.
-        let deep_time = !(-2_000_000.0..=7_000_000.0).contains(&jd_ut);
+        // Speeds use the documented central-difference convention (A3), which
+        // includes the light-time/aberration derivative the legacy analytic
+        // speed omits, so they cannot match the reference to sub-mas/day.
+        // Positions still do.
         let max_dl = if deep_time {
             // 5e-4 d ≈ 43 s of ΔT-extrapolation headroom.
             5e-4 * ref_spd.abs() + 1e-5

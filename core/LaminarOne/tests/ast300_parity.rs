@@ -256,3 +256,57 @@ fn ast300_swe_calc_ut_all_modes_retrograde_names_and_bounds() {
         assert!(!msg.is_empty(), "expected descriptive bounds error message at {yr}");
     }
 }
+
+/// Swiss 2.10.04 fixed a segment-index bug at the upper time limit of an
+/// asteroid file: at `tjd == tfend` the index ran one segment past the end
+/// and evaluated garbage coefficients (10 Hygiea produced r = 38 AU instead
+/// of 3.5 AU).  Our packed archive clamps the segment index, and this test
+/// pins the behaviour at the exact upper limit plus its independence from
+/// call history.
+#[test]
+fn asteroid_upper_time_limit_is_sane_and_history_independent() {
+    ensure_init();
+    if ast300_count() == 0 {
+        eprintln!("SKIP: ast300 catalog not mounted");
+        return;
+    }
+    let meta = ast300_entry_meta(0).expect("asteroid 0 metadata");
+    let t_end_tt = meta.t_end_jd;
+    let just_inside_tt = t_end_tt - 1e-4;
+
+    // Prime the evaluator with a distant epoch so any stale-segment bug would
+    // surface here.
+    let _ = ast300_eval_helio(meta.t_start_jd + 1.0, meta.mpc_number as i32, false);
+
+    let at_limit = ast300_eval_helio(t_end_tt, meta.mpc_number as i32, true)
+        .expect("evaluation exactly at the asteroidal upper limit");
+    let inside = ast300_eval_helio(just_inside_tt, meta.mpc_number as i32, true)
+        .expect("evaluation just inside the upper limit");
+
+    let r_limit = (at_limit[0].powi(2) + at_limit[1].powi(2) + at_limit[2].powi(2)).sqrt();
+    assert!(
+        r_limit.is_finite() && r_limit > 0.3 && r_limit < 80.0,
+        "heliocentric radius at the upper limit must be physically sane, got {r_limit} AU"
+    );
+    let dr = ((at_limit[0] - inside[0]).powi(2)
+        + (at_limit[1] - inside[1]).powi(2)
+        + (at_limit[2] - inside[2]).powi(2))
+    .sqrt();
+    assert!(
+        dr < 1e-3,
+        "upper-limit segment discontinuity: {dr} AU between t_end and t_end-1e-4 d"
+    );
+
+    // Repeat after a fresh far-away call; the result must not depend on history.
+    let _ = ast300_eval_helio(meta.t_start_jd, meta.mpc_number as i32, false);
+    let repeated = ast300_eval_helio(t_end_tt, meta.mpc_number as i32, true)
+        .expect("repeat evaluation at the upper limit");
+    for i in 0..6 {
+        assert!(
+            (repeated[i] - at_limit[i]).abs() < 1e-12,
+            "call history changed component {i}: {} vs {}",
+            repeated[i],
+            at_limit[i]
+        );
+    }
+}

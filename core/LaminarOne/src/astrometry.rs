@@ -3096,6 +3096,161 @@ pub unsafe extern "C" fn swe_set_astro_models(samod: *const c_char, iflag: c_int
     crate::cache::set_astro_models(models);
 }
 
+/// Degree splitting for presentation (`swe_split_deg`).
+///
+/// Mirrors Swiss Ephemeris `swe_split_deg()` including the 2023 rounding fix:
+/// when a round flag is active no fractional seconds are returned (`dsecfr = 0`),
+/// because the integer fields already carry the rounded value.  The nakshatra
+/// mode honours the Sheoran ayanamsha offset (0 Aries = 3°20 Ashvini) and
+/// returns the nakshatra number in `isgn`.
+const SE_SPLIT_DEG_ROUND_SEC: c_int = 1;
+const SE_SPLIT_DEG_ROUND_MIN: c_int = 2;
+const SE_SPLIT_DEG_ROUND_DEG: c_int = 4;
+const SE_SPLIT_DEG_ZODIACAL: c_int = 8;
+const SE_SPLIT_DEG_KEEP_SIGN: c_int = 16;
+const SE_SPLIT_DEG_KEEP_DEG: c_int = 32;
+const SE_SPLIT_DEG_NAKSHATRA: c_int = 1024;
+const SE_SIDM_TRUE_SHEORAN: i32 = 39;
+
+fn split_deg_nakshatra(
+    mut ddeg: f64,
+    roundflag: c_int,
+    ideg: &mut c_int,
+    imin: &mut c_int,
+    isec: &mut c_int,
+    dsecfr: &mut f64,
+    inak: &mut c_int,
+) {
+    const NAKSHATRA_SIZE: f64 = 13.333_333_333_333_33;
+    let mut dadd = 0.0;
+    let ddeghelp = ddeg % NAKSHATRA_SIZE;
+    *inak = 1;
+    if ddeg < 0.0 {
+        *inak = -1;
+        ddeg = 0.0;
+    }
+    if (crate::cache::current_state_snapshot().sid_mode & SE_SIDM_TRUE_SHEORAN)
+        == SE_SIDM_TRUE_SHEORAN
+    {
+        let adjusted = ddeg + 3.333_333_333_333_33;
+        ddeg = (adjusted % 360.0 + 360.0) % 360.0;
+    }
+    if roundflag & SE_SPLIT_DEG_ROUND_DEG != 0 {
+        dadd = 0.5;
+    } else if roundflag & SE_SPLIT_DEG_ROUND_MIN != 0 {
+        dadd = 0.5 / 60.0;
+    } else if roundflag & SE_SPLIT_DEG_ROUND_SEC != 0 {
+        dadd = 0.5 / 3600.0;
+    }
+    if roundflag & SE_SPLIT_DEG_KEEP_DEG != 0 {
+        if (ddeghelp + dadd) as c_int - ddeghelp as c_int > 0 {
+            dadd = 0.0;
+        }
+    } else if roundflag & SE_SPLIT_DEG_KEEP_SIGN != 0 {
+        if ddeghelp + dadd >= NAKSHATRA_SIZE {
+            dadd = 0.0;
+        }
+    }
+    ddeg += dadd;
+    *inak = (ddeg / NAKSHATRA_SIZE) as c_int;
+    if *inak == 27 {
+        *inak = 0;
+    }
+    ddeg %= NAKSHATRA_SIZE;
+    *ideg = ddeg as c_int;
+    ddeg -= *ideg as f64;
+    *imin = (ddeg * 60.0) as c_int;
+    ddeg -= *imin as f64 / 60.0;
+    *isec = (ddeg * 3600.0) as c_int;
+    if roundflag & (SE_SPLIT_DEG_ROUND_DEG | SE_SPLIT_DEG_ROUND_MIN | SE_SPLIT_DEG_ROUND_SEC) == 0 {
+        *dsecfr = ddeg * 3600.0 - *isec as f64;
+    } else {
+        *dsecfr = 0.0;
+    }
+    if roundflag & SE_SPLIT_DEG_ROUND_DEG != 0 {
+        *imin = 0;
+    }
+    if roundflag & (SE_SPLIT_DEG_ROUND_DEG | SE_SPLIT_DEG_ROUND_MIN) != 0 {
+        *isec = 0;
+    }
+}
+
+/// `swe_split_deg`: split a degree value into sign, degrees, minutes, seconds,
+/// fractional seconds and (in nakshatra mode) the nakshatra number.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_split_deg(
+    ddeg: f64,
+    roundflag: c_int,
+    ideg: *mut c_int,
+    imin: *mut c_int,
+    isec: *mut c_int,
+    dsecfr: *mut f64,
+    isgn: *mut c_int,
+) {
+    if ideg.is_null() || imin.is_null() || isec.is_null() || dsecfr.is_null() || isgn.is_null() {
+        return;
+    }
+    let mut ddeg = ddeg;
+    let mut dadd = 0.0;
+    let (ideg, imin, isec, dsecfr, isgn) = unsafe {
+        (
+            &mut *ideg,
+            &mut *imin,
+            &mut *isec,
+            &mut *dsecfr,
+            &mut *isgn,
+        )
+    };
+    *isgn = 1;
+    if ddeg < 0.0 {
+        *isgn = -1;
+        ddeg = -ddeg;
+    } else if roundflag & SE_SPLIT_DEG_NAKSHATRA != 0 {
+        split_deg_nakshatra(ddeg, roundflag, ideg, imin, isec, dsecfr, isgn);
+        return;
+    }
+    if roundflag & SE_SPLIT_DEG_ROUND_DEG != 0 {
+        dadd = 0.5;
+    } else if roundflag & SE_SPLIT_DEG_ROUND_MIN != 0 {
+        dadd = 0.5 / 60.0;
+    } else if roundflag & SE_SPLIT_DEG_ROUND_SEC != 0 {
+        dadd = 0.5 / 3600.0;
+    }
+    if roundflag & SE_SPLIT_DEG_KEEP_DEG != 0 {
+        if (ddeg + dadd) as c_int - ddeg as c_int > 0 {
+            dadd = 0.0;
+        }
+    } else if roundflag & SE_SPLIT_DEG_KEEP_SIGN != 0 {
+        if ddeg % 30.0 + dadd >= 30.0 {
+            dadd = 0.0;
+        }
+    }
+    ddeg += dadd;
+    if roundflag & SE_SPLIT_DEG_ZODIACAL != 0 {
+        *isgn = (ddeg / 30.0) as c_int;
+        if *isgn == 12 {
+            *isgn = 0;
+        }
+        ddeg %= 30.0;
+    }
+    *ideg = ddeg as c_int;
+    ddeg -= *ideg as f64;
+    *imin = (ddeg * 60.0) as c_int;
+    ddeg -= *imin as f64 / 60.0;
+    *isec = (ddeg * 3600.0) as c_int;
+    if roundflag & (SE_SPLIT_DEG_ROUND_DEG | SE_SPLIT_DEG_ROUND_MIN | SE_SPLIT_DEG_ROUND_SEC) == 0 {
+        *dsecfr = ddeg * 3600.0 - *isec as f64;
+    } else {
+        *dsecfr = 0.0;
+    }
+    if roundflag & SE_SPLIT_DEG_ROUND_DEG != 0 {
+        *imin = 0;
+    }
+    if roundflag & (SE_SPLIT_DEG_ROUND_DEG | SE_SPLIT_DEG_ROUND_MIN) != 0 {
+        *isec = 0;
+    }
+}
+
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swe_sidtime(tjd_ut: f64) -> f64 {
     if !tjd_ut.is_finite() {
@@ -3106,4 +3261,74 @@ pub unsafe extern "C" fn swe_sidtime(tjd_ut: f64) -> f64 {
     let fd = get_or_eval_frame(jd_tt, snap.prec_model, snap.nut_model, snap.bias_model);
     let _ = Ordering::Relaxed;
     crate::time::gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model)
+}
+
+#[cfg(test)]
+mod split_deg_tests {
+    use super::swe_split_deg;
+    use std::ffi::c_int;
+
+    fn split(ddeg: f64, roundflag: c_int) -> (c_int, c_int, c_int, f64, c_int) {
+        let mut ideg = 0;
+        let mut imin = 0;
+        let mut isec = 0;
+        let mut dsecfr = 0.0;
+        let mut isgn = 0;
+        unsafe {
+            swe_split_deg(
+                ddeg,
+                roundflag,
+                &mut ideg,
+                &mut imin,
+                &mut isec,
+                &mut dsecfr,
+                &mut isgn,
+            );
+        }
+        (ideg, imin, isec, dsecfr, isgn)
+    }
+
+    /// Vectors recorded from Swiss Ephemeris 2.10.04 `swe_split_deg`.
+    #[test]
+    fn split_deg_matches_swiss_2_10_04() {
+        let cases: &[(f64, c_int, (c_int, c_int, c_int, f64, c_int))] = &[
+            (45.5, 0, (45, 30, 0, 0.0, 1)),
+            (45.999999, 1, (46, 0, 0, 0.0, 1)),
+            (45.999999, 2, (46, 0, 0, 0.0, 1)),
+            (45.999999, 4, (46, 0, 0, 0.0, 1)),
+            (76.5, 8, (16, 30, 0, 0.0, 2)),
+            (76.999999, 9, (17, 0, 0, 0.0, 2)),
+            (359.999999, 8, (29, 59, 59, 0.9964, 11)),
+            (45.123456789, 0, (45, 7, 24, 0.444_440_4, 1)),
+            (45.123456789, 16, (45, 7, 24, 0.444_440_4, 1)),
+            (45.123456789, 32, (45, 7, 24, 0.444_440_4, 1)),
+            (45.5, 1024, (5, 30, 0, 0.0, 3)),
+            (359.9999, 1025, (0, 0, 0, 0.0, 0)),
+            (10.5, 1040, (10, 30, 0, 0.0, 0)),
+        ];
+        for &(ddeg, flag, want) in cases {
+            let got = split(ddeg, flag);
+            assert_eq!(got.0, want.0, "ideg for {ddeg} flag {flag}");
+            assert_eq!(got.1, want.1, "imin for {ddeg} flag {flag}");
+            assert_eq!(got.2, want.2, "isec for {ddeg} flag {flag}");
+            assert!(
+                (got.3 - want.3).abs() < 1e-6,
+                "dsecfr for {ddeg} flag {flag}: got {}, want {}",
+                got.3,
+                want.3
+            );
+            assert_eq!(got.4, want.4, "isgn for {ddeg} flag {flag}");
+        }
+    }
+
+    /// The 2023 fix: rounding must not leak a fractional second.
+    #[test]
+    fn split_deg_rounding_zeroes_fractional_seconds() {
+        for &flag in &[1, 2, 4] {
+            let (_, _, _, dsecfr, _) = split(12.3456789, flag);
+            assert_eq!(dsecfr, 0.0, "round flag {flag} must report dsecfr = 0");
+        }
+        let (_, _, _, dsecfr, _) = split(12.3456789, 0);
+        assert!(dsecfr.abs() > 1e-9, "unrounded split keeps its fraction");
+    }
 }
