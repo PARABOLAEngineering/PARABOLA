@@ -63,7 +63,7 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 |---|---|---|---|
 | D1 | P1 | [app] | **Custom chart points** (bodies, lots, midpoints) as first-class chart entities; must be computable via the Intent Bus and renderable in wheel + planetarium. |
 | D2 | P1 | [app] | **Multiple techniques side-by-side** on wide screens (desktop/TV/tablet). |
-| D3 | P1 | [app] | Fix **D-chart numbering** (user reports D1 placements correct in popups but house numbers wrong). Verify all vargas D1–D150 (the existing selector is the model to follow). |
+| D3 | **Fixed (inspector)** | [app] | Fix **D-chart numbering** — inspector now shows the whole-sign house the square chart draws (D1 kept the natal system's house). (user reports D1 placements correct in popups but house numbers wrong). Verify all vargas D1–D150 (the existing selector is the model to follow). |
 | D4 | P1 | [app] | **Widescreen/tablet behaviours** and a **widget revamp**: preset widgets (now-chart for a city, nakshatra, upcoming transits/timelord periods) instead of only 3 custom sizes. |
 | D5 | P1 | [app] | **Planetarium**: translucent zodiac pictograms, nakshatras, lots/custom points in the sky, optional house wheel overlay, subtle ground terrain/noise; fix fullscreen "light-blue wash". |
 | D6 | P1 | [app] | **UI makeover**: icon/menu-gated advanced features, iOS-grade minimalism, graphical D-chart switching (accordion), Vedic options only visible when the Vedic lens is on. |

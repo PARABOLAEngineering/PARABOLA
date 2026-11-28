@@ -4551,6 +4551,26 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
+  /// Square (rashi) charts place bodies whole-sign from the Lagna, but D1 keeps
+  /// the natal house system's `house`; show the house the chart actually draws.
+  Map<String, dynamic> _inspectorPlanet(
+    WindingController w,
+    Map<String, dynamic> p,
+  ) {
+    final style = _effectiveChartStyle;
+    if (!w.hasHouses || (style != 'vedic_north' && style != 'vedic_south')) {
+      return p;
+    }
+    final ascSign = ((((w.asc % 360.0) + 360.0) % 360.0) ~/ 30) % 12;
+    return {
+      ...p,
+      'house': VedicSquareChartGeometry.northIndianHouseForSign(
+        VedicSquareChartGeometry.planetSignIndex(p),
+        ascSign,
+      ),
+    };
+  }
+
   Widget _buildBody(WindingController w, double size) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -4563,7 +4583,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         final inspector = _selectedPlanetIndex != null &&
                 _selectedPlanetIndex! < w.planets.length
             ? _PlanetInspectorCard(
-                planet: w.planets[_selectedPlanetIndex!],
+                planet: _inspectorPlanet(w, w.planets[_selectedPlanetIndex!]),
                 jdUt: w.currentJd,
                 aspects: w.aspects,
                 activeDasha: showBakedDashas ? activeDasha : null,
