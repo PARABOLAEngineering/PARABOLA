@@ -290,7 +290,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
                 label: const Text('Pick QR Image'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.secondary,
-                  side: BorderSide(color: AppTheme.secondary.withOpacity(0.5)),
+                  side: BorderSide(color: AppTheme.secondary.withValues(alpha: 0.5)),
                 ),
               ),
               OutlinedButton.icon(
@@ -341,9 +341,9 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppTheme.error.withOpacity(0.12),
+                color: AppTheme.error.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppTheme.error.withOpacity(0.45)),
+                border: Border.all(color: AppTheme.error.withValues(alpha: 0.45)),
               ),
               child: Text(
                 _error!,
@@ -356,9 +356,9 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppTheme.warning.withOpacity(0.12),
+                color: AppTheme.warning.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.warning.withOpacity(0.45)),
+                border: Border.all(color: AppTheme.warning.withValues(alpha: 0.45)),
               ),
               child: Text(
                 'Multipart QR in progress (${(insp!['receivedParts'] as List?)?.length ?? 0} of ${insp['totalParts'] ?? 0} frames, hash ${insp['hash8']}). Add or scan remaining frames.',
@@ -418,7 +418,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
       decoration: BoxDecoration(
         color: AppTheme.surfaceHighlight,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.success.withOpacity(0.5)),
+        border: Border.all(color: AppTheme.success.withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +479,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
   Widget _badge(String text, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.16),
+          color: color.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(

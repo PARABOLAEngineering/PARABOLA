@@ -33,7 +33,7 @@ class _JdStatusBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
             color: isWound
-                ? AppTheme.primary.withOpacity(0.5)
+                ? AppTheme.primary.withValues(alpha: 0.5)
                 : AppTheme.border),
       ),
       child: Column(
@@ -63,7 +63,7 @@ class _JdStatusBar extends StatelessWidget {
                           : isWound
                               ? AppTheme.secondary
                               : AppTheme.success)
-                      .withOpacity(0.18),
+                      .withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -136,7 +136,7 @@ class _JdStatusBar extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: AppTheme.secondary.withOpacity(0.16),
+                    color: AppTheme.secondary.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -483,7 +483,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
       decoration: BoxDecoration(
         color: AppTheme.surfaceHighlight,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.secondary.withOpacity(0.5)),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -985,7 +985,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
         decoration: BoxDecoration(
           color: AppTheme.surface,
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: color.withOpacity(0.4)),
+          border: Border.all(color: color.withValues(alpha: 0.4)),
         ),
         child: Text(
           text,
@@ -1077,7 +1077,7 @@ class _StepControls extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: selected
-                    ? AppTheme.primary.withOpacity(0.2)
+                    ? AppTheme.primary.withValues(alpha: 0.2)
                     : AppTheme.surface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(

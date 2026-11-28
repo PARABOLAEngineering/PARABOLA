@@ -4,9 +4,11 @@ import 'dart:math' as math;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import 'design_tokens.dart';
 import 'ffi_bridge.dart';
 import 'l10n/kb_localizer.dart';
 import 'models/varga_catalog.dart';
+export 'design_tokens.dart';
 export 'models/varga_catalog.dart';
 
 const String kDefaultThemeId = 'cupertino_dark';
@@ -3037,6 +3039,109 @@ class AppTheme {
   static bool get isGlassTheme => isLiquidGlass || isHeavyFrosted;
   static bool get isHackerTheme => palette.surfaceStyle == 'hacker_terminal';
 
+  // ── Material 3 tonal surface ladder ───────────────────────────────────────
+  // Five steps derived from the active palette so every surface shares one
+  // ladder instead of inventing its own shade.
+
+  static Color get toneLowest => isDark ? background : Colors.white;
+  static Color get toneLow => isDark
+      ? Color.lerp(background, surface, 0.55)!
+      : Color.lerp(Colors.white, background, 0.34)!;
+  static Color get tone => surface;
+  static Color get toneHigh => isDark
+      ? surfaceHighlight
+      : Color.lerp(background, surfaceHighlight, 0.55)!;
+  static Color get toneHighest => isDark
+      ? Color.lerp(surfaceHighlight, Colors.white, 0.06)!
+      : surfaceHighlight;
+
+  /// Gentle top-lit surface gradient. Deliberately low-contrast: it should
+  /// read as a material, not as a decoration.
+  static LinearGradient get cardGradient => LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color.lerp(tone, toneHigh, isDark ? 0.55 : 0.9)!,
+          tone,
+        ],
+      );
+
+  static LinearGradient get panelGradient => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [toneHigh, tone],
+        stops: const [0.0, 0.9],
+      );
+
+  /// Hero gradient: a whisper of the accent over the tonal ladder.
+  static LinearGradient get heroGradient => LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color.lerp(toneHigh, primary, isDark ? 0.10 : 0.06)!,
+          Color.lerp(tone, primary, isDark ? 0.03 : 0.02)!,
+        ],
+      );
+
+  /// Soft, colour-tinted ambient shadow plus a hairline highlight — the
+  /// Material 3 "gentle depth" pair.
+  static List<BoxShadow> get shadowSoft => isDark
+      ? [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.30),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+          BoxShadow(
+            color: Colors.white.withValues(alpha: 0.035),
+            blurRadius: 1,
+            offset: const Offset(0, -1),
+          ),
+        ]
+      : [
+          BoxShadow(
+            color: primary.withValues(alpha: 0.07),
+            blurRadius: 22,
+            offset: const Offset(0, 8),
+          ),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 3,
+            offset: const Offset(0, 1),
+          ),
+        ];
+
+  static List<BoxShadow> get shadowRaised => isDark
+      ? [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.42),
+            blurRadius: 32,
+            offset: const Offset(0, 14),
+          ),
+          BoxShadow(
+            color: Colors.white.withValues(alpha: 0.05),
+            blurRadius: 1,
+            offset: const Offset(0, -1),
+          ),
+        ]
+      : [
+          BoxShadow(
+            color: primary.withValues(alpha: 0.10),
+            blurRadius: 34,
+            offset: const Offset(0, 16),
+          ),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.07),
+            blurRadius: 4,
+            offset: const Offset(0, 1),
+          ),
+        ];
+
+  static BorderSide get cardBorderSide => BorderSide(
+        color: border.withValues(alpha: isDark ? 0.55 : 0.7),
+        width: AppSpace.hairline,
+      );
+
   static Color get onPrimary =>
       ThemeData.estimateBrightnessForColor(primary) == Brightness.dark
           ? Colors.white
@@ -3083,7 +3188,14 @@ class AppTheme {
             ? p.surface.withValues(alpha: 0.72)
             : p.surface;
 
-    final scheme = ColorScheme(
+    // Material 3 scheme seeded from the palette accent, then pinned back to
+    // the palette's own brand roles. This gives every theme the full tonal
+    // ladder (surface containers, outlineVariants, inverse roles) that M3
+    // widgets and gradients rely on, without replacing the house palette.
+    // Keep the scheme ladder in sync with `AppTheme.tone*`.
+    final ladder = <Color>[toneLowest, toneLow, tone, toneHigh, toneHighest];
+    final scheme = ColorScheme.fromSeed(
+      seedColor: p.primary,
       brightness: brightness,
       primary: p.primary,
       onPrimary: onPrimary,
@@ -3095,7 +3207,14 @@ class AppTheme {
           : Colors.black,
       surface: p.surface,
       onSurface: p.text,
+      onSurfaceVariant: p.textMuted,
       outline: subtleBorder,
+      outlineVariant: p.border.withValues(alpha: p.isDark ? 0.32 : 0.46),
+      surfaceContainerLowest: ladder[0],
+      surfaceContainerLow: ladder[1],
+      surfaceContainer: ladder[2],
+      surfaceContainerHigh: ladder[3],
+      surfaceContainerHighest: ladder[4],
     );
 
     const monoFallback = [
@@ -3105,8 +3224,55 @@ class AppTheme {
       'Roboto Mono',
       'monospace',
     ];
+
+    /// Explicit compact type ramp (see `AppText.compactRamp`). Sizes are
+    /// declared here so `Theme.of(context).textTheme` — and every widget that
+    /// relies on it — stops falling back to Material defaults.
     final baseTextTheme = TextTheme(
+      displayLarge: TextStyle(
+        fontSize: 40,
+        color: p.text,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.0,
+        height: 1.1,
+      ),
+      displayMedium: TextStyle(
+        fontSize: 34,
+        color: p.text,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.8,
+        height: 1.1,
+      ),
+      displaySmall: TextStyle(
+        fontSize: 28,
+        color: p.text,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.6,
+        height: 1.12,
+      ),
+      headlineLarge: TextStyle(
+        fontSize: 24,
+        color: p.text,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
+        height: 1.18,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 22,
+        color: p.text,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
+        height: 1.2,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 20,
+        color: p.text,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+        height: 1.2,
+      ),
       titleLarge: TextStyle(
+        fontSize: 20,
         color: p.text,
         fontWeight: FontWeight.w700,
         letterSpacing: hacker ? 0.4 : -0.3,
@@ -3114,25 +3280,54 @@ class AppTheme {
         fontFamilyFallback: hacker ? monoFallback : null,
       ),
       titleMedium: TextStyle(
+        fontSize: 17,
         color: p.text,
         fontWeight: FontWeight.w600,
         letterSpacing: hacker ? 0.2 : -0.15,
         fontFamily: hacker ? 'monospace' : null,
         fontFamilyFallback: hacker ? monoFallback : null,
       ),
-      bodyLarge: TextStyle(
+      titleSmall: TextStyle(
+        fontSize: 15,
         color: p.text,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.1,
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 15,
+        color: p.text,
+        height: 1.35,
         fontFamilyFallback: hacker ? monoFallback : null,
       ),
       bodyMedium: TextStyle(
+        fontSize: 13,
         color: p.textMuted,
+        height: 1.35,
         fontFamilyFallback: hacker ? monoFallback : null,
       ),
+      bodySmall: TextStyle(
+        fontSize: 12,
+        color: p.textMuted,
+        height: 1.3,
+      ),
       labelLarge: TextStyle(
+        fontSize: 15,
         color: p.text,
         fontWeight: FontWeight.w600,
         fontFamily: hacker ? 'monospace' : null,
         fontFamilyFallback: hacker ? monoFallback : null,
+      ),
+      labelMedium: TextStyle(
+        fontSize: 12,
+        color: p.text,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.2,
+      ),
+      labelSmall: TextStyle(
+        fontSize: 11,
+        color: p.textMuted,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.3,
       ),
     );
 
@@ -3180,9 +3375,9 @@ class AppTheme {
         ),
         titleTextStyle: TextStyle(
           color: p.text,
-          fontWeight: FontWeight.w700,
-          letterSpacing: hacker ? 1.1 : 0.4,
-          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          letterSpacing: hacker ? 1.1 : -0.2,
+          fontSize: AppText.compactRamp['title'],
           fontFamily: hacker ? 'monospace' : null,
           fontFamilyFallback: hacker ? monoFallback : null,
         ),
@@ -3201,7 +3396,7 @@ class AppTheme {
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(p.cornerRadius + 2),
+          borderRadius: AppRadius.sheetBorder,
           side: cardBorderSide,
         ),
       ),
@@ -3221,11 +3416,13 @@ class AppTheme {
         hintStyle: TextStyle(color: p.textMuted, fontSize: 13),
         labelStyle: TextStyle(color: p.textMuted, fontSize: 13),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(hacker ? p.cornerRadius : 12),
+          borderRadius: BorderRadius.circular(
+              hacker ? p.cornerRadius : AppRadius.control),
           borderSide: cardBorderSide,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(hacker ? p.cornerRadius : 12),
+          borderRadius: BorderRadius.circular(
+              hacker ? p.cornerRadius : AppRadius.control),
           borderSide: BorderSide(color: p.primary, width: hacker ? 1.8 : 1.6),
         ),
       ),

@@ -670,7 +670,7 @@ class _MassImportScreenState extends State<MassImportScreen>
           if (_errorText != null)
             Container(
               width: double.infinity,
-              color: AppTheme.error.withOpacity(0.14),
+              color: AppTheme.error.withValues(alpha: 0.14),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               child: Row(
                 children: [
@@ -790,7 +790,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppTheme.surface.withOpacity(0.7),
+                color: AppTheme.surface.withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: AppTheme.border),
               ),
@@ -1109,9 +1109,9 @@ class _MassImportScreenState extends State<MassImportScreen>
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppTheme.warning.withOpacity(0.12),
+              color: AppTheme.warning.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppTheme.warning.withOpacity(0.4)),
+              border: Border.all(color: AppTheme.warning.withValues(alpha: 0.4)),
             ),
             child: Text(
               _previewWarnings.take(4).join('\n'),
@@ -1214,7 +1214,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppTheme.primary.withOpacity(0.16),
+                          color: AppTheme.primary.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(

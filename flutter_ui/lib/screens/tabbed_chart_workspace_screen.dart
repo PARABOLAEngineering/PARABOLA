@@ -325,7 +325,7 @@ class _TabbedChartWorkspaceScreenState
                     final selected = i == activeIdx;
                     return ListTile(
                       selected: selected,
-                      selectedTileColor: AppTheme.primary.withOpacity(0.12),
+                      selectedTileColor: AppTheme.primary.withValues(alpha: 0.12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -495,7 +495,7 @@ class _TabbedChartWorkspaceScreenState
                   key: const Key('case_chart_tab_strip'),
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppTheme.background.withOpacity(0.5),
+                    color: AppTheme.background.withValues(alpha: 0.5),
                     border: Border(
                       top: BorderSide(color: AppTheme.border),
                       bottom: BorderSide(color: AppTheme.border),

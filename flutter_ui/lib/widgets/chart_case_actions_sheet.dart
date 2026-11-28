@@ -511,7 +511,7 @@ class _SaveOrAttachChartSheetBodyState
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.background.withOpacity(0.55),
+                    color: AppTheme.background.withValues(alpha: 0.55),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppTheme.border),
                   ),
@@ -582,7 +582,7 @@ class _SaveOrAttachChartSheetBodyState
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.background.withOpacity(0.55),
+                      color: AppTheme.background.withValues(alpha: 0.55),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppTheme.border),
                     ),
@@ -651,7 +651,7 @@ class _SaveOrAttachChartSheetBodyState
                     onPressed: _busy ? null : _unattachFromCase,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppTheme.warning,
-                      side: BorderSide(color: AppTheme.warning.withOpacity(0.55)),
+                      side: BorderSide(color: AppTheme.warning.withValues(alpha: 0.55)),
                     ),
                     icon: const Icon(Icons.link_off_rounded, size: 17),
                     label: const Text(

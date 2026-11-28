@@ -5,6 +5,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../services/feature_route_dispatcher.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
+import '../liquid_glass.dart';
 
 Future<void> showUniversalSearchSheet(
   BuildContext context, {
@@ -19,19 +20,38 @@ Future<void> showUniversalSearchSheet(
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppTheme.surface,
+    backgroundColor:
+        AppTheme.isLiquidGlass ? Colors.transparent : AppTheme.surface,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppRadius.sheet),
+      ),
     ),
-    builder: (_) => _UniversalSearchModal(
-      jdUt: jdUt,
-      lat: lat,
-      lon: lon,
-      hsys: hsys,
-      ayanamsa: ayanamsa,
-      chartName: chartName,
-      onOpenFeature: onOpenFeature,
-    ),
+    builder: (_) {
+      final modal = _UniversalSearchModal(
+        jdUt: jdUt,
+        lat: lat,
+        lon: lon,
+        hsys: hsys,
+        ayanamsa: ayanamsa,
+        chartName: chartName,
+        onOpenFeature: onOpenFeature,
+      );
+      if (!AppTheme.isLiquidGlass) return modal;
+      return LiquidGlassSurface(
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
+        blurSigma: 20,
+        refraction: 14,
+        band: 18,
+        specular: 0.5,
+        tint: AppTheme.surface,
+        tintAmount: 0.30,
+        shadow: AppTheme.shadowRaised,
+        child: modal,
+      );
+    },
   );
 }
 

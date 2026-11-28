@@ -23,6 +23,7 @@ import 'screens/planetarium_screen.dart';
 import 'screens/wide_stage_screen.dart';
 import 'screens/year_ephemeris_screen.dart';
 import 'theme.dart';
+import 'widgets/liquid_glass.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/create_case_screen.dart';
 import 'screens/chart_view_screen.dart';
@@ -207,7 +208,9 @@ void _registerParabolaLicenses() {
 }
 
 void main([List<String> args = const []]) {
+  WidgetsFlutterBinding.ensureInitialized();
   _registerParabolaLicenses();
+  LiquidGlassSurface.warmUp();
   if (args.contains('--parabola-media-worker') ||
       Platform.environment['PARABOLA_MEDIA_WORKER'] == '1') {
     runMediaProductionWorker(args);

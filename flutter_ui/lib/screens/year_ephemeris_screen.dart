@@ -1106,7 +1106,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Material(
-                  color: AppTheme.background.withOpacity(0.55),
+                  color: AppTheme.background.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(10),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -1129,7 +1129,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: color.withOpacity(0.16),
+                                  color: color.withValues(alpha: 0.16),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(

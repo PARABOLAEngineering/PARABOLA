@@ -569,7 +569,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas,
         proj,
         Paint()
-          ..color = const Color(0xFF4DD0E1).withOpacity(0.24)
+          ..color = const Color(0xFF4DD0E1).withValues(alpha: 0.24)
           ..strokeWidth = 1.0,
         (deg) => (ra: deg, dec: 0.0),
       );
@@ -598,13 +598,13 @@ class _PlanetariumVectorPainter extends CustomPainter {
           canvas.drawCircle(
             sp.offset,
             2.4,
-            Paint()..color = AppTheme.primary.withOpacity(0.42),
+            Paint()..color = AppTheme.primary.withValues(alpha: 0.42),
           );
           _paintLabel(
             canvas,
             'H$h',
             sp.offset + const Offset(8, -8),
-            color: AppTheme.primary.withOpacity(0.75),
+            color: AppTheme.primary.withValues(alpha: 0.75),
             fontSize: 9,
           );
         }
@@ -628,7 +628,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
 
     if (options.showConstellations) {
       final conPaint = Paint()
-        ..color = const Color(0xFF8AB4FF).withOpacity(isNight ? 0.30 : 0.22)
+        ..color = const Color(0xFF8AB4FF).withValues(alpha: isNight ? 0.30 : 0.22)
         ..strokeWidth = 1.0;
       for (final seg in scene.constellations) {
         final a = starMap[seg.aId];
@@ -659,12 +659,12 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas.drawCircle(
           sp.offset,
           r * 3.0,
-          Paint()..color = color.withOpacity(belowHz ? 0.08 : 0.20),
+          Paint()..color = color.withValues(alpha: belowHz ? 0.08 : 0.20),
         );
         if (!belowHz && s.mag < 0.9) {
           final spike = r * 2.7;
           final spPaint = Paint()
-            ..color = color.withOpacity(0.32)
+            ..color = color.withValues(alpha: 0.32)
             ..strokeWidth = 0.8;
           canvas.drawLine(
             sp.offset - Offset(spike, 0),
@@ -688,14 +688,14 @@ class _PlanetariumVectorPainter extends CustomPainter {
             ..strokeWidth = 1.4,
         );
       }
-      canvas.drawCircle(sp.offset, r, Paint()..color = color.withOpacity(alpha));
+      canvas.drawCircle(sp.offset, r, Paint()..color = color.withValues(alpha: alpha));
 
       if (options.showStarLabels && (s.mag <= 1.85 || isSel)) {
         _paintLabel(
           canvas,
           s.name,
           sp.offset + Offset(r + 6, -4),
-          color: color.withOpacity(belowHz ? 0.55 : 0.88),
+          color: color.withValues(alpha: belowHz ? 0.55 : 0.88),
           fontSize: 10,
         );
       }
@@ -739,7 +739,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
       canvas.drawCircle(
         sp.offset,
         discR * 2.2,
-        Paint()..color = col.withOpacity(belowHz ? 0.10 : 0.22),
+        Paint()..color = col.withValues(alpha: belowHz ? 0.10 : 0.22),
       );
 
       if (b.name == 'Saturn') {
@@ -753,7 +753,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
             height: discR * 0.95,
           ),
           Paint()
-            ..color = col.withOpacity(belowHz ? 0.45 : 0.85)
+            ..color = col.withValues(alpha: belowHz ? 0.45 : 0.85)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.3,
         );
@@ -765,14 +765,14 @@ class _PlanetariumVectorPainter extends CustomPainter {
           canvas,
           sp.offset,
           discR,
-          col.withOpacity(belowHz ? 0.55 : 0.96),
+          col.withValues(alpha: belowHz ? 0.55 : 0.96),
           b.phaseFraction,
         );
       } else {
         canvas.drawCircle(
           sp.offset,
           discR,
-          Paint()..color = col.withOpacity(belowHz ? 0.55 : 0.97),
+          Paint()..color = col.withValues(alpha: belowHz ? 0.55 : 0.97),
         );
       }
 
@@ -781,7 +781,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas,
         '${planetGlyphFor(b.name)} ${b.name}${b.isRetrograde ? ' ℞' : ''}$underfootTag',
         sp.offset + Offset(discR + 8, -7),
-        color: col.withOpacity(belowHz ? 0.72 : 0.97),
+        color: col.withValues(alpha: belowHz ? 0.72 : 0.97),
         fontSize: 11,
         fontFamily: 'AstroSymbols',
         bold: true,
@@ -816,8 +816,8 @@ class _PlanetariumVectorPainter extends CustomPainter {
       if (sp == null) continue;
       final cloudRadius = (mw.isCore ? 56.0 : 38.0) * camera.fovScale.clamp(0.7, 1.5);
       final cloudColor = mw.isCore
-          ? const Color(0xFFFFD8A6).withOpacity(0.036)
-          : const Color(0xFF9AC0FF).withOpacity(0.030);
+          ? const Color(0xFFFFD8A6).withValues(alpha: 0.036)
+          : const Color(0xFF9AC0FF).withValues(alpha: 0.030);
       canvas.drawCircle(sp.offset, cloudRadius, Paint()..color = cloudColor);
     }
 
@@ -840,7 +840,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
       canvas.drawCircle(
         sp.offset,
         st.mag < 4.5 ? 1.15 : 0.85,
-        Paint()..color = col.withOpacity(alpha),
+        Paint()..color = col.withValues(alpha: alpha),
       );
     }
   }
@@ -862,15 +862,15 @@ class _PlanetariumVectorPainter extends CustomPainter {
 
     if (hasBeltBounds) {
       final beltFillPaint = Paint()
-        ..color = const Color(0xFFFFD670).withOpacity(0.065)
+        ..color = const Color(0xFFFFD670).withValues(alpha: 0.065)
         ..style = PaintingStyle.fill;
       final beltEdgePaint = Paint()
-        ..color = const Color(0xFFFFD670).withOpacity(0.20)
+        ..color = const Color(0xFFFFD670).withValues(alpha: 0.20)
         ..strokeWidth = 0.85
         ..style = PaintingStyle.stroke;
 
       final cuspTickPaint = Paint()
-        ..color = const Color(0xFFFFD670).withOpacity(0.22)
+        ..color = const Color(0xFFFFD670).withValues(alpha: 0.22)
         ..strokeWidth = 0.85;
       Offset? prevN;
       Offset? prevS;
@@ -913,7 +913,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
       pts.length + 1,
       (i) => projectPt(pts[i % pts.length]),
       Paint()
-        ..color = const Color(0xFFFFD54F).withOpacity(0.45)
+        ..color = const Color(0xFFFFD54F).withValues(alpha: 0.45)
         ..strokeWidth = 1.3
         ..style = PaintingStyle.stroke,
       onPoint: (i, sp) {
@@ -924,7 +924,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
             canvas,
             _kZodiacSymbols[signIdx],
             sp.offset + const Offset(0, -10),
-            color: kZodiacColors[signIdx].withOpacity(0.88),
+            color: kZodiacColors[signIdx].withValues(alpha: 0.88),
             fontSize: 11,
             fontFamily: 'AstroSymbols',
           );
@@ -997,7 +997,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     // 1. Optional subterranean altitude guides when Translucent Ground is active
     if (translucent) {
       final subRingPaint = Paint()
-        ..color = AppTheme.secondary.withOpacity(0.24)
+        ..color = AppTheme.secondary.withValues(alpha: 0.24)
         ..strokeWidth = 0.9
         ..style = PaintingStyle.stroke;
       for (final altRing in const [-30.0, -60.0]) {
@@ -1014,13 +1014,13 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas.drawCircle(
           nadir.offset,
           3.2,
-          Paint()..color = AppTheme.secondary.withOpacity(0.45),
+          Paint()..color = AppTheme.secondary.withValues(alpha: 0.45),
         );
         _paintLabel(
           canvas,
           'NADIR (-90°)',
           nadir.offset + const Offset(0, -12),
-          color: AppTheme.secondary.withOpacity(0.65),
+          color: AppTheme.secondary.withValues(alpha: 0.65),
           fontSize: 9,
           bold: true,
         );
@@ -1050,14 +1050,14 @@ class _PlanetariumVectorPainter extends CustomPainter {
     }
 
     final groundColor = isNight
-        ? const Color(0xFF03060D).withOpacity(translucent ? 0.56 : 1.0)
-        : const Color(0xFF1A2636).withOpacity(translucent ? 0.54 : 0.96);
+        ? const Color(0xFF03060D).withValues(alpha: translucent ? 0.56 : 1.0)
+        : const Color(0xFF1A2636).withValues(alpha: translucent ? 0.54 : 0.96);
     final mistColor = isNight
-        ? const Color(0xFF0C1528).withOpacity(translucent ? 0.34 : 0.82)
-        : const Color(0xFF28374E).withOpacity(translucent ? 0.32 : 0.72);
+        ? const Color(0xFF0C1528).withValues(alpha: translucent ? 0.34 : 0.82)
+        : const Color(0xFF28374E).withValues(alpha: translucent ? 0.32 : 0.72);
     final rimColor = isNight
-        ? const Color(0xFF7FA8E8).withOpacity(translucent ? 0.38 : 0.24)
-        : AppTheme.secondary.withOpacity(0.45);
+        ? const Color(0xFF7FA8E8).withValues(alpha: translucent ? 0.38 : 0.24)
+        : AppTheme.secondary.withValues(alpha: 0.45);
 
     final scenery = scene.horizonScenery;
     final ridgePts = <Offset>[];
@@ -1120,7 +1120,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
               refSp.offset.dy <= size.height) {
             shimmerPaint.color =
                 (b.name == 'Moon' ? const Color(0xFFDDE9FF) : const Color(0xFFFFE5B4))
-                    .withOpacity(0.18);
+                    .withValues(alpha: 0.18);
             for (int r = 0; r < 5; r++) {
               final dy = r * 5.0;
               final w = (24.0 - r * 3.5).clamp(6.0, 26.0);
@@ -1137,7 +1137,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
               scenery.archetype == 'alpine_metropolis' ||
               scenery.archetype == 'town_and_hills')) {
         final lightPaint = Paint()
-          ..color = const Color(0xFFFFD88A).withOpacity(0.24);
+          ..color = const Color(0xFFFFD88A).withValues(alpha: 0.24);
         for (int i = 4; i < ridgePts.length - 4; i += 7) {
           final alt = scene.horizonAltAtAzimuth(ridgeAzList[i]);
           if (alt < 1.8) continue;
@@ -1154,7 +1154,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
 
     // 3. Compass reference arc at 0° mathematical horizon & Cardinal badges
     final hzPaint = Paint()
-      ..color = AppTheme.secondary.withOpacity(translucent ? 0.55 : 0.34)
+      ..color = AppTheme.secondary.withValues(alpha: translucent ? 0.55 : 0.34)
       ..strokeWidth = 1.1;
     Offset? prev;
     for (int i = 0; i <= 72; i++) {
@@ -1190,7 +1190,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
           sp.offset,
           color: c.$2.length == 1
               ? AppTheme.secondary
-              : AppTheme.textMuted.withOpacity(0.85),
+              : AppTheme.textMuted.withValues(alpha: 0.85),
           fontSize: c.$2.length == 1 ? 12 : 9,
           bold: c.$2.length == 1,
         );
@@ -1261,7 +1261,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
       c,
       r,
       Paint()
-        ..color = litColor.withOpacity(0.5)
+        ..color = litColor.withValues(alpha: 0.5)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8,
     );
@@ -1304,7 +1304,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     // 2. Outer Tropical Zodiac reference ring at normalized radius 1.05
     const zodiacR = 1.05;
     final ringPaint = Paint()
-      ..color = AppTheme.primary.withOpacity(0.32)
+      ..color = AppTheme.primary.withValues(alpha: 0.32)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.3;
     Offset? prevRing;
@@ -1343,7 +1343,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas,
         _kZodiacSymbols[i],
         ptLbl.offset,
-        color: kZodiacColors[i].withOpacity(0.9),
+        color: kZodiacColors[i].withValues(alpha: 0.9),
         fontSize: 12,
         fontFamily: 'AstroSymbols',
       );
@@ -1355,10 +1355,10 @@ class _PlanetariumVectorPainter extends CustomPainter {
         if (!b.hasHelioOrbit || b.orbitXyz.isEmpty) continue;
         final col = _planetColor(b.name);
         final abovePaint = Paint()
-          ..color = col.withOpacity(0.45)
+          ..color = col.withValues(alpha: 0.45)
           ..strokeWidth = 1.1;
         final belowPaint = Paint()
-          ..color = col.withOpacity(0.18)
+          ..color = col.withValues(alpha: 0.18)
           ..strokeWidth = 0.8;
 
         Offset? prevPt;
@@ -1411,14 +1411,14 @@ class _PlanetariumVectorPainter extends CustomPainter {
         pEarth.offset,
         pPlanet.offset,
         Paint()
-          ..color = AppTheme.secondary.withOpacity(0.85)
+          ..color = AppTheme.secondary.withValues(alpha: 0.85)
           ..strokeWidth = 1.6,
       );
       canvas.drawLine(
         pPlanet.offset,
         pZodiac.offset,
         Paint()
-          ..color = AppTheme.secondary.withOpacity(0.45)
+          ..color = AppTheme.secondary.withValues(alpha: 0.45)
           ..strokeWidth = 1.1,
       );
       canvas.drawCircle(
@@ -1458,7 +1458,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
         canvas.drawCircle(
           pt,
           r * 2.4,
-          Paint()..color = col.withOpacity(0.22),
+          Paint()..color = col.withValues(alpha: 0.22),
         );
       }
       if (isSel) {

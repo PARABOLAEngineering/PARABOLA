@@ -357,7 +357,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
       decoration: BoxDecoration(
         color: AppTheme.surfaceHighlight,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.primary.withOpacity(0.35)),
+        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.35)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,7 +381,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: (isVoc ? AppTheme.error : AppTheme.success)
-                      .withOpacity(0.18),
+                      .withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -429,7 +429,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: isEclipse
-                          ? AppTheme.primary.withOpacity(0.6)
+                          ? AppTheme.primary.withValues(alpha: 0.6)
                           : AppTheme.border,
                     ),
                   ),
@@ -531,7 +531,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                   boxShadow: isEclipse
                       ? [
                           BoxShadow(
-                              color: AppTheme.primary.withOpacity(0.8),
+                              color: AppTheme.primary.withValues(alpha: 0.8),
                               blurRadius: 8)
                         ]
                       : null,

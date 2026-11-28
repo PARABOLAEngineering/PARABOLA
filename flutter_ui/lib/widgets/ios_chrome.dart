@@ -7,6 +7,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import 'liquid_glass.dart';
 
 class ChartWallpaperPreset {
   final String id;
@@ -395,7 +396,30 @@ class FrostedWheelFrame extends StatelessWidget {
             : (borderColor ?? (AppTheme.isDark ? Colors.white : Colors.black))
                 .withValues(alpha: AppTheme.isDark ? 0.22 : 0.12);
     final boxShape = isSquare ? BoxShape.rectangle : BoxShape.circle;
-    final boxRadius = isSquare ? BorderRadius.circular(14) : null;
+    final boxRadius =
+        isSquare ? BorderRadius.circular(AppRadius.card) : null;
+
+    // Liquid Glass: real rim refraction instead of a plain frosted slab.
+    if (liquid) {
+      return SizedBox(
+        key: const Key('chart_wheel_frosted_frame'),
+        width: wheelSize,
+        height: wheelSize,
+        child: LiquidGlassSurface(
+          borderRadius:
+              BorderRadius.circular(isSquare ? AppRadius.card : 999),
+          blurSigma: 22,
+          refraction: 16,
+          band: 20,
+          specular: 0.5,
+          tint: AppTheme.background,
+          tintAmount: 0.10,
+          edgeLight: 0.03,
+          shadow: AppTheme.shadowRaised,
+          child: child,
+        ),
+      );
+    }
 
     Widget clipShape(Widget w) => isSquare
         ? ClipRRect(
@@ -557,6 +581,131 @@ class IosFrostedNavBar extends StatelessWidget {
                 : p.border.withValues(alpha: p.isDark ? 0.55 : 0.72);
     final activeColor = p.isDark ? p.secondary : p.primary;
 
+    final touch = AppDensity.isTouch(context);
+    final barContent = SafeArea(
+      top: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints:
+              const BoxConstraints(maxWidth: AppBarMetrics.navBarMaxWidth),
+          child: ConstrainedBox(
+            // Minimum, never fixed: large text must be able to grow the bar
+            // instead of clipping.
+            constraints: BoxConstraints(
+              minHeight: touch
+                  ? AppBarMetrics.navBar
+                  : AppBarMetrics.navBar - 8,
+            ),
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Expanded(
+                    child: Semantics(
+                      label: items[i].label,
+                      selected: currentIndex == i,
+                      button: true,
+                      child: InkWell(
+                        key: items[i].key,
+                        onTap: () => onTap(i),
+                        borderRadius: BorderRadius.circular(AppRadius.chip),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              AnimatedContainer(
+                                duration: AppMotion.respect(
+                                    AppThemeController
+                                        .instance.accessibility.reduceMotion,
+                                    AppMotion.base),
+                                curve: AppMotion.curveState,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  gradient: currentIndex == i
+                                      ? LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            activeColor.withValues(alpha: 0.26),
+                                            activeColor.withValues(alpha: 0.14),
+                                          ],
+                                        )
+                                      : null,
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.chip),
+                                  boxShadow: currentIndex == i
+                                      ? [
+                                          BoxShadow(
+                                            color:
+                                                activeColor.withValues(alpha: 0.22),
+                                            blurRadius: 10,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ]
+                                      : null,
+                                ),
+                                child: Icon(
+                                  currentIndex == i
+                                      ? items[i].activeIcon
+                                      : items[i].icon,
+                                  size: touch ? 24 : 21,
+                                  color: currentIndex == i
+                                      ? activeColor
+                                      : AppTheme.textMuted,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpace.iconGap),
+                              Text(
+                                items[i].label,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.micro(context).copyWith(
+                                  color: currentIndex == i
+                                      ? activeColor
+                                      : AppTheme.textMuted,
+                                  fontWeight: currentIndex == i
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  height: 1.1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (liquid) {
+      return RepaintBoundary(
+        child: LiquidGlassSurface(
+          key: const Key('parabola_bottom_nav_glass'),
+          blurSigma: 26,
+          refraction: 18,
+          band: 22,
+          specular: 0.65,
+          tint: p.appBarSurface,
+          tintAmount: 0.30,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppRadius.sheet),
+          ),
+          shadow: const [],
+          child: barContent,
+        ),
+      );
+    }
+
     return ClipRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
@@ -570,71 +719,7 @@ class IosFrostedNavBar extends StatelessWidget {
               ),
             ),
           ),
-          child: SafeArea(
-            top: false,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: SizedBox(
-                  height: 58,
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < items.length; i++)
-                        Expanded(
-                          child: InkWell(
-                            key: items[i].key,
-                            onTap: () => onTap(i),
-                            borderRadius: BorderRadius.circular(12),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                AnimatedContainer(
-                                  duration: const Duration(milliseconds: 160),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: currentIndex == i
-                                        ? activeColor.withValues(alpha: 0.16)
-                                        : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Icon(
-                                    currentIndex == i
-                                        ? items[i].activeIcon
-                                        : items[i].icon,
-                                    size: 20,
-                                    color: currentIndex == i
-                                        ? activeColor
-                                        : AppTheme.textMuted,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  items[i].label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: currentIndex == i
-                                        ? activeColor
-                                        : AppTheme.textMuted,
-                                    fontSize: 10.5,
-                                    fontWeight: currentIndex == i
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+          child: barContent,
         ),
       ),
     );
@@ -711,33 +796,19 @@ class IosGroupedCard extends StatelessWidget {
 
     final Widget cardBody;
     if (liquid) {
-      cardBody = Container(
-        decoration: BoxDecoration(
+      cardBody = RepaintBoundary(
+        child: LiquidGlassSurface(
           borderRadius: BorderRadius.circular(p.cornerRadius),
-          boxShadow: [
-            BoxShadow(
-              color: p.primary.withValues(alpha: 0.10),
-              blurRadius: 20,
-              spreadRadius: 0.5,
-            ),
-          ],
-        ),
-        child: frostedShell(
-          sigma: 22,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(p.cornerRadius),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                p.surface.withValues(alpha: 0.58),
-                p.surfaceHighlight.withValues(alpha: 0.44),
-              ],
-            ),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.28),
-              width: 1.15,
-            ),
+          blurSigma: 22,
+          refraction: 12,
+          band: 16,
+          specular: 0.45,
+          tint: p.surface,
+          tintAmount: 0.30,
+          shadow: AppTheme.shadowRaised,
+          child: Material(
+            color: Colors.transparent,
+            child: cardColumn,
           ),
         ),
       );
@@ -774,11 +845,26 @@ class IosGroupedCard extends StatelessWidget {
         ),
       );
     } else {
-      cardBody = solidShell(
-        color: p.surface.withValues(alpha: p.isDark ? 0.94 : 0.98),
-        side: BorderSide(
-          color: p.border.withValues(alpha: p.isDark ? 0.55 : 0.72),
-          width: 0.85,
+      final radius = BorderRadius.circular(p.cornerRadius);
+      cardBody = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: AppTheme.shadowSoft,
+        ),
+        child: Material(
+          color: p.surface,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: AppTheme.cardBorderSide,
+          ),
+          child: Ink(
+            decoration: BoxDecoration(
+              gradient: p.isDark ? AppTheme.cardGradient : null,
+              borderRadius: radius,
+            ),
+            child: cardColumn,
+          ),
         ),
       );
     }

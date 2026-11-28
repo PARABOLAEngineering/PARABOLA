@@ -783,8 +783,8 @@ class AcgGlobePainter extends CustomPainter {
           proj.centerPx,
           proj.radiusPx * 1.10,
           [
-            AppTheme.secondary.withOpacity(0.14),
-            AppTheme.primary.withOpacity(0.06),
+            AppTheme.secondary.withValues(alpha: 0.14),
+            AppTheme.primary.withValues(alpha: 0.06),
             Colors.transparent,
           ],
           const [0.78, 0.90, 1.0],
@@ -856,7 +856,7 @@ class AcgGlobePainter extends CustomPainter {
           Paint()
             ..color = acgColorForPlanet(
                     highlightedParan!['planetA']?.toString() ?? 'Sun')
-                .withOpacity(0.75)
+                .withValues(alpha: 0.75)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.6,
           dashed: true,
@@ -883,7 +883,7 @@ class AcgGlobePainter extends CustomPainter {
         final strokeW = isFocused ? 3.2 : (angle == 'MC' || angle == 'ASC' ? 1.7 : 1.35);
 
         final linePaint = Paint()
-          ..color = baseColor.withOpacity(alpha)
+          ..color = baseColor.withValues(alpha: alpha)
           ..style = PaintingStyle.stroke
           ..strokeWidth = strokeW
           ..strokeCap = StrokeCap.round
@@ -891,7 +891,7 @@ class AcgGlobePainter extends CustomPainter {
 
         final glowPaint = isFocused
             ? (Paint()
-              ..color = baseColor.withOpacity(0.32)
+              ..color = baseColor.withValues(alpha: 0.32)
               ..style = PaintingStyle.stroke
               ..strokeWidth = 8.0
               ..strokeCap = StrokeCap.round)
@@ -970,7 +970,7 @@ class AcgGlobePainter extends CustomPainter {
             gp.screen,
             isZenFocus ? 8.5 : 5.5,
             Paint()
-              ..color = color.withOpacity(isZenFocus ? 0.35 : 0.16)
+              ..color = color.withValues(alpha: isZenFocus ? 0.35 : 0.16)
               ..style = PaintingStyle.fill,
           );
           canvas.drawCircle(
@@ -1022,13 +1022,13 @@ class AcgGlobePainter extends CustomPainter {
         canvas.drawCircle(
           gp.screen,
           10.5,
-          Paint()..color = col.withOpacity(0.28),
+          Paint()..color = col.withValues(alpha: 0.28),
         );
       }
       canvas.drawPath(
         dPath,
         Paint()
-          ..color = isHighlighted ? Colors.white : col.withOpacity(0.85)
+          ..color = isHighlighted ? Colors.white : col.withValues(alpha: 0.85)
           ..style = PaintingStyle.fill,
       );
       canvas.drawPath(
@@ -1063,7 +1063,7 @@ class AcgGlobePainter extends CustomPainter {
         canvas.drawCircle(
           gp.screen,
           9.5,
-          Paint()..color = color.withOpacity(0.32),
+          Paint()..color = color.withValues(alpha: 0.32),
         );
       }
       canvas.drawCircle(
@@ -1126,7 +1126,7 @@ class AcgGlobePainter extends CustomPainter {
           [
             Colors.transparent,
             Colors.transparent,
-            AppTheme.secondary.withOpacity(0.18),
+            AppTheme.secondary.withValues(alpha: 0.18),
           ],
           const [0.0, 0.86, 1.0],
         ),
@@ -1138,7 +1138,7 @@ class AcgGlobePainter extends CustomPainter {
       proj.centerPx,
       proj.radiusPx,
       Paint()
-        ..color = AppTheme.secondary.withOpacity(0.32)
+        ..color = AppTheme.secondary.withValues(alpha: 0.32)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.25,
     );
@@ -1146,15 +1146,15 @@ class AcgGlobePainter extends CustomPainter {
 
   void _paintSphericalGraticule(Canvas canvas, GlobeProjection proj) {
     final gridPaint = Paint()
-      ..color = Colors.white.withOpacity(0.07)
+      ..color = Colors.white.withValues(alpha: 0.07)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.7;
     final eqPaint = Paint()
-      ..color = AppTheme.secondary.withOpacity(0.20)
+      ..color = AppTheme.secondary.withValues(alpha: 0.20)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.9;
     final tropicPaint = Paint()
-      ..color = AppTheme.primary.withOpacity(0.16)
+      ..color = AppTheme.primary.withValues(alpha: 0.16)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.75;
 
@@ -1168,7 +1168,7 @@ class AcgGlobePainter extends CustomPainter {
     for (int lon = -180; lon < 180; lon += 30) {
       final paint = lon == 0
           ? (Paint()
-            ..color = AppTheme.secondary.withOpacity(0.16)
+            ..color = AppTheme.secondary.withValues(alpha: 0.16)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 0.85)
           : gridPaint;
@@ -1253,7 +1253,7 @@ class AcgGlobePainter extends CustomPainter {
       text: TextSpan(
         text: text,
         style: TextStyle(
-          color: color.withOpacity(0.95),
+          color: color.withValues(alpha: 0.95),
           fontSize: fontSize,
           fontFamily: 'AstroSymbols',
           fontWeight: FontWeight.w700,

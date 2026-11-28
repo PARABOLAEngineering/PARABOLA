@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
+import 'liquid_glass.dart';
 
 /// Shared compact UI primitives powering PARABOLA Observatory panels and screens.
 
@@ -26,14 +27,20 @@ class AstroSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = accent ?? AppTheme.primary;
-    return SizedBox(
-      width: double.infinity,
-      child: Material(
-        color: AppTheme.surface,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: AppTheme.border),
+    final radius = BorderRadius.circular(AppRadius.card);
+    final glass = AppTheme.isGlassTheme;
+
+    final body = Material(
+      color: glass ? Colors.transparent : AppTheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: AppTheme.cardBorderSide,
+      ),
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: glass ? null : AppTheme.cardGradient,
+          borderRadius: radius,
         ),
         child: Padding(
           padding: padding,
@@ -43,8 +50,8 @@ class AstroSectionCard extends StatelessWidget {
               Row(
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: 17, color: color),
-                    const SizedBox(width: 8),
+                    Icon(icon, size: 18, color: color),
+                    const SizedBox(width: AppSpace.sm),
                   ],
                   Expanded(
                     child: Column(
@@ -52,18 +59,17 @@ class AstroSectionCard extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: TextStyle(
+                          style: AppText.headline(context).copyWith(
                             color: AppTheme.text,
-                            fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         if (subtitle != null && subtitle!.isNotEmpty)
                           Text(
                             subtitle!,
-                            style: TextStyle(
+                            style: AppText.caption(context).copyWith(
                               color: AppTheme.textMuted,
-                              fontSize: 11,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                       ],
@@ -72,11 +78,40 @@ class AstroSectionCard extends StatelessWidget {
                   if (trailing != null) trailing!,
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpace.md),
               child,
             ],
           ),
         ),
+      ),
+    );
+
+    if (AppTheme.isLiquidGlass) {
+      return SizedBox(
+        width: double.infinity,
+        child: LiquidGlassSurface(
+          borderRadius: radius,
+          blurSigma: 16,
+          refraction: 10,
+          band: 14,
+          specular: 0.35,
+          tint: AppTheme.surface,
+          tintAmount: 0.26,
+          edgeLight: 0.03,
+          shadow: AppTheme.shadowSoft,
+          child: body,
+        ),
+      );
+    }
+
+    return SizedBox(
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: AppTheme.shadowSoft,
+        ),
+        child: body,
       ),
     );
   }

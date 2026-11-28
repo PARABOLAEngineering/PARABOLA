@@ -868,7 +868,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       color: AppTheme.surfaceHighlight,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
-                        side: BorderSide(color: AppTheme.primary.withOpacity(0.5)),
+                        side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.5)),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: SingleChildScrollView(
@@ -1030,7 +1030,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     borderRadius: BorderRadius.circular(16.0),
                   ),
                   elevation: 10,
-                  shadowColor: AppTheme.primary.withOpacity(0.3),
+                  shadowColor: AppTheme.primary.withValues(alpha: 0.3),
                 ),
                 onPressed: _saving ? null : _onCalculatePressed,
                 child: _saving
@@ -1080,7 +1080,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         ),
       ),
       selected: selected,
-      selectedColor: AppTheme.secondary.withOpacity(0.85),
+      selectedColor: AppTheme.secondary.withValues(alpha: 0.85),
       backgroundColor: AppTheme.surface,
       side: BorderSide(color: selected ? AppTheme.secondary : AppTheme.border),
       onSelected: (_) => setState(() {
@@ -1107,7 +1107,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     return Expanded(
       child: Material(
         color: selected
-            ? AppTheme.primary.withOpacity(0.2)
+            ? AppTheme.primary.withValues(alpha: 0.2)
             : AppTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),

@@ -32,6 +32,9 @@ flutter:
     - assets/ebooks/
     - assets/l10n/
 
+  shaders:
+    - shaders/liquid_glass.frag
+
   fonts:
     - family: AstroSymbols
       fonts:

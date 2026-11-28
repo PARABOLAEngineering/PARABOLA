@@ -721,7 +721,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               padding: EdgeInsets.all(depth == 0 ? 16.0 : 11.0),
               decoration: BoxDecoration(
                 color: isActive
-                    ? AppTheme.secondary.withOpacity(0.1)
+                    ? AppTheme.secondary.withValues(alpha: 0.1)
                     : depth == 0
                         ? (isLob ? const Color(0x0DFF4A6B) : AppTheme.surface)
                         : (isLob
@@ -732,7 +732,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                   color: isActive
                       ? AppTheme.secondary
                       : isLob
-                          ? AppTheme.error.withOpacity(depth == 0 ? 0.9 : 0.6)
+                          ? AppTheme.error.withValues(alpha: depth == 0 ? 0.9 : 0.6)
                           : AppTheme.border,
                   width: isActive ? 1.5 : 1,
                 ),
