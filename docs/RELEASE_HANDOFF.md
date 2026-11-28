@@ -22,6 +22,8 @@ landed after it.
 | `b4a6200` | Play feature graphic + readiness check |
 | `63f566f` | iOS/macOS `PrivacyInfo.xcprivacy` in both Xcode projects; store overlay declares AdMob tracking |
 | `c6dba67` | macOS: sign CLI/daemon/dylib, staple the ticket, re-pack the notarized zip |
+| `9be6cc1` | This handoff |
+| `b94be0b` | Optional volunteer "watch a sponsor message" button in the Support sheet: interstitial format (no reward claimed), UMP consent gate, 3-min cooldown, FOSS provider fails closed |
 
 Earlier on the branch: `e353e8d` `239890c` `d70164f` `b712b14` `bbfcff1`
 (UI craft pass) and the core parity work below `6253861`.
@@ -89,7 +91,11 @@ scratch dir, apply the overlay, `flutter pub get --offline`, and
 4. **Version source of truth.** `pubspec.yaml` drives Android/iOS/macOS; the
    MSIX quad is derived from it; the readiness gate checks Snap/AppStream/
    F-Droid metadata.
-5. **Readiness script changes.** The AGPL grep skips `docs/*_HANDOFF.md` (they
+5. **Sponsor message.** Review the policy mapping table in
+   `editions/store/README.md` before the first store submission: interstitial
+   rather than rewarded, no incentive language, UMP-gated, no gated content.
+   `AdBridge.debugSponsorOverride` is the only test seam and defaults to null.
+6. **Readiness script changes.** The AGPL grep skips `docs/*_HANDOFF.md` (they
    legitimately describe provenance) and now validates the Android manifest as
    XML and the Apple privacy manifests as plists.
 

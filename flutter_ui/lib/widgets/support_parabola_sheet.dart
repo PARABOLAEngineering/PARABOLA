@@ -308,7 +308,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — zero tracking, no paid tiers.',
+                    AppEdition.isStore
+                        ? 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — no paid tiers, no paywalls. Store builds are ad-supported; the FOSS build never is.'
+                        : 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — zero tracking, no paid tiers.',
                     style: TextStyle(
                       color: AppTheme.text,
                       fontSize: 12,
