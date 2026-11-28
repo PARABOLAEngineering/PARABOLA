@@ -13,7 +13,7 @@ use laminar_one::bindings::{
 };
 use laminar_one::engine::parallel_get_chart_planets_batch;
 use laminar_one::sidereal::{
-    JulianDate, PreparedSiderealTransform, ScopedSweStateGuard, SiderealConfig,
+    JulianDate, PreparedSiderealTransform, ScopedStateGuard, SiderealConfig,
     SiderealDiagnosticReport, calculate_planets_sidereal,
 };
 use rayon::prelude::*;
@@ -551,7 +551,7 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
     };
 
     let base_iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     let prep_opt = match query.sidereal_config.as_ref() {
         Some(cfg) => Some(
             PreparedSiderealTransform::prepare(JulianDate::from_f64(jd_ut), cfg)
@@ -1167,7 +1167,7 @@ pub fn compute_year_ephemeris_with_sidereal(
         body_ids
     };
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
     let zodiac_calc = if let Some(cfg) = sidereal_config {
         ZodiacCalculation::Sidereal {

@@ -14,7 +14,7 @@ use laminar_one::bindings::{
 use laminar_one::engine::parallel_get_chart_planets_equatorial_batch;
 use laminar_one::sidereal::{
     Ayanamsha as SiderealAyanamsha, JulianDate, NutationModel, PreparedSiderealTransform,
-    ScopedSweStateGuard, SiderealConfig, SiderealDiagnosticReport, SiderealPreset,
+    ScopedStateGuard, SiderealConfig, SiderealDiagnosticReport, SiderealPreset,
     SphericalPosition, calculate_planets_sidereal, nakshatra_from_sidereal_lon_rad,
     reproducibility_fingerprint,
 };
@@ -1205,7 +1205,7 @@ pub fn compute_full_chart_analysis_with_options(
         resolve_effective_sidereal(sidereal_ayanamsa, sidereal_config, opts);
     let eff_sidereal_cfg = sidereal_config.or(eff_sidereal_cfg_owned.as_ref());
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     if is_topocentric
         || opts.is_some_and(|o| o.parallax_moon_correction && o.coordinate_center == "geocentric")
     {
@@ -2099,7 +2099,7 @@ pub fn compute_planet_kinematics_with_sidereal(
         let mut iflag = (laminar_one::bindings::SEFLG_SWIEPH
             | laminar_one::bindings::SEFLG_SPEED) as i32;
         if let Some(aya_id) = eff_aya {
-            _swe_guard = laminar_one::sidereal::ScopedSweStateGuard::reset_on_drop();
+            _swe_guard = laminar_one::sidereal::ScopedStateGuard::reset_on_drop();
             unsafe {
                 swe_set_sid_mode_if_changed(aya_id, 0.0, 0.0);
             }
@@ -3160,7 +3160,7 @@ mod tests {
             &[],
         )
         .unwrap();
-        let _guard = ScopedSweStateGuard::reset_on_drop();
+        let _guard = ScopedStateGuard::reset_on_drop();
         for p in &a.planets {
             let (ra_ref, dec_ref, _, _) =
                 compute_planet_equatorial(jd_ut, p.id, (SEFLG_SWIEPH | SEFLG_SPEED) as i32);

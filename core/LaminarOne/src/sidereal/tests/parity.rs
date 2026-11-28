@@ -11,7 +11,7 @@ use crate::sidereal::config::{SiderealConfig, SiderealPreset};
 use crate::sidereal::models::{signed_angle_diff_rad, JulianDate, DEG_TO_RAD, RAD_TO_ARCSEC};
 use crate::sidereal::nutation::NutationModel;
 use crate::sidereal::precession::PrecessionModel;
-use crate::sidereal::reference::{ExecutionBackend, ProjectionMethod, ScopedSweStateGuard, SweModelTuple};
+use crate::sidereal::reference::{ExecutionBackend, ProjectionMethod, ScopedStateGuard, LegacyModelTuple};
 use crate::sidereal::stellar::StellarAnchor;
 use crate::sidereal::{calculate_ayanamsha, calculate_planets_sidereal};
 
@@ -69,7 +69,7 @@ fn parity_across_epochs_and_ayanamshas_vs_reference() {
             let res = calculate_planets_sidereal(JulianDate::from_f64(jd), CORPUS_BODIES, &cfg)
                 .expect("planets sidereal");
 
-            let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), ayan.preset_id(), 0.0, 0.0);
+            let _guard = ScopedStateGuard::enter(LegacyModelTuple::default(), ayan.preset_id(), 0.0, 0.0);
             let mut serr = [0 as c_char; 256];
             let iflag = (SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_SIDEREAL | SEFLG_NONUT) as i32;
 
@@ -114,8 +114,8 @@ fn native_rust_matrix_matches_reference_invariable_and_fixed_epoch_modes() {
 
         let native = calculate_planets_sidereal(jd, &CORPUS_BODIES[0..10], &native_cfg).unwrap();
 
-        let _guard = ScopedSweStateGuard::enter(
-            SweModelTuple::default(),
+        let _guard = ScopedStateGuard::enter(
+            LegacyModelTuple::default(),
             (SE_SIDM_FAGAN_BRADLEY | SE_SIDBIT_SSY_PLANE) as i32,
             0.0,
             0.0,
@@ -158,8 +158,8 @@ fn native_rust_matrix_matches_reference_invariable_and_fixed_epoch_modes() {
     let jd = JulianDate::from_f64(2460500.5);
     let native = calculate_planets_sidereal(jd, &CORPUS_BODIES[0..10], &t0_cfg).unwrap();
 
-    let _guard = ScopedSweStateGuard::enter(
-        SweModelTuple::default(),
+    let _guard = ScopedStateGuard::enter(
+        LegacyModelTuple::default(),
         (SE_SIDM_LAHIRI | SE_SIDBIT_ECL_T0) as i32,
         0.0,
         0.0,
@@ -221,7 +221,7 @@ fn calculate_ayanamsha_matches_swe_get_ayanamsa_ex_ut() {
         cfg.nutation = NutationModel::Iau2000B;
         let rust_rad = calculate_ayanamsha(jd, &cfg).unwrap();
 
-        let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), body_id, 0.0, 0.0);
+        let _guard = ScopedStateGuard::enter(LegacyModelTuple::default(), body_id, 0.0, 0.0);
         let mut aya_deg = 0.0;
         let mut serr = [0 as c_char; 256];
         unsafe {

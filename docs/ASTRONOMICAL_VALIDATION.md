@@ -1,7 +1,7 @@
 # PARABOLA — Astronomical Validation, Numerical Stability & Birth-Time Sensitivity (Phase 0)
 
 **Authority:** Agent F (Astronomy & Orbital Mechanics), Agent G (Applied Mathematics & Computational Geometry), Agent E (Sidereal Parity)  
-**Primary Core Reuse:** `core/LaminarOne` (original Rust engine with legacy-compatible `2.10.03` API, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+**Primary Core Reuse:** `core/LaminarOne` (original Rust engine with legacy-compatible `2.10.03` API, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
 
 ---
 
@@ -27,7 +27,7 @@
   1. **Apparent Geocentric of Date** (`SEFLG_SWIEPH | SEFLG_SPEED`, default): `< 0.001"` (1500–2500 CE), `< 0.05"` deep time.
   2. **Astrometric (`SEFLG_ASTROMETRIC`)**: removes annual aberration (`~20.5"`) & solar deflection (`≤ 1.75"`), `< 0.001"`.
   3. **True Geometric (`SEFLG_TRUEPOS`)**: instantaneous geometric vector (`~4'–5'` outer-planet diff), `< 0.001"`.
-  4. **Topocentric (`SEFLG_TOPOCTR` + `swe_set_topo`)**: Moon parallax up to `61.5'` (`1.025°`), `< 0.01"` via `ScopedSweStateGuard`.
+  4. **Topocentric (`SEFLG_TOPOCTR` + `swe_set_topo`)**: Moon parallax up to `61.5'` (`1.025°`), `< 0.01"` via `ScopedStateGuard`.
 - **Deep-Time $\Delta T$ Advisory:** Expose `delta_t_sec` (`swe_deltat_ex`) and `jd_tt`. When `|year - 2000| > 400`, surface an informational uncertainty note indicating Earth rotation uncertainty shifts ASC/MC (~`0.25°/min` of $\Delta T$ uncertainty) without affecting geocentric planetary longitudes.
 
 ---

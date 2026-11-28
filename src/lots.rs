@@ -201,7 +201,7 @@ pub fn compute_all_hermetic(chart: &Chart, is_day: bool) -> Vec<(HermeticLot, f6
 pub fn resolve_formula_point(chart: &Chart, point: FormulaPoint, is_day: bool) -> Option<f64> {
     match point {
         FormulaPoint::Asc => {
-            // Asc is index 0 in ascmc array from Swiss Eph (usually).
+            // Asc is index 0 in the legacy ascmc array (usually).
             // But in our Chart struct: `ascmc: Option<[f64; 10]>`.
             // Index 0 = Asc, 1 = MC, 2 = ARMC, 3 = Vertex...
             chart.ascmc.as_ref().map(|a| a[0])
@@ -532,7 +532,7 @@ fn sidereal_sun_and_asc_at_jd(
         SE_SUN, SEFLG_SIDEREAL, SEFLG_SWIEPH, swe_calc_ut, swe_get_ayanamsa_ex_ut, swe_houses_ex2,
         swe_set_sid_mode,
     };
-    let _guard = laminar_one::sidereal::ScopedSweStateGuard::reset_on_drop();
+    let _guard = laminar_one::sidereal::ScopedStateGuard::reset_on_drop();
     unsafe {
         swe_set_sid_mode(ayanamsa_id, 0.0, 0.0);
     }

@@ -1054,7 +1054,7 @@ const List<({int id, String label})> kBuiltinAyanamsas = [
 const List<({String id, String label, String subtitle})> kBuiltinSiderealPresets = [
   (
     id: 'swiss_eph_default',
-    label: 'Swiss Eph Default',
+    label: 'Reference Default',
     subtitle: 'Vondrák 2011 + IAU 2000B',
   ),
   (

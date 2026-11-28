@@ -17,7 +17,7 @@ use laminar_one::bindings::{
     SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
     SE_VENUS, swe_calc_ut, swe_revjul, swe_set_sid_mode,
 };
-use laminar_one::sidereal::{ScopedSweStateGuard, SiderealConfig, calculate_planets_sidereal};
+use laminar_one::sidereal::{ScopedStateGuard, SiderealConfig, calculate_planets_sidereal};
 use serde::{Deserialize, Serialize};
 
 use crate::analysis::{
@@ -645,7 +645,7 @@ fn sample_body_lon_speed(
         let deg = state.to_degrees();
         return Some((normalize_deg(deg[0]), deg[3]));
     }
-    let _guard = ScopedSweStateGuard::reset_on_drop();
+    let _guard = ScopedStateGuard::reset_on_drop();
     let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
     if let Some(aya) = sidereal_ayanamsa {
         unsafe {

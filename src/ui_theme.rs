@@ -2846,7 +2846,7 @@ pub(crate) fn sanitize_asteroid_id_list(ids: Vec<i32>, max_len: usize) -> Vec<i3
     let mut out = Vec::new();
     for raw in ids {
         let cid = crate::asteroids::canonical_body_id(raw);
-        if crate::asteroids::lookup_asteroid_by_swe_id(cid).is_some() && !out.contains(&cid) {
+        if crate::asteroids::lookup_asteroid_by_body_id(cid).is_some() && !out.contains(&cid) {
             out.push(cid);
             if out.len() >= max_len {
                 break;
@@ -2889,7 +2889,7 @@ pub(crate) fn set_asteroid_preferences_in_root(
     }
     for &id in add_pinned_ids {
         let cid = crate::asteroids::canonical_body_id(id);
-        if crate::asteroids::lookup_asteroid_by_swe_id(cid).is_some()
+        if crate::asteroids::lookup_asteroid_by_body_id(cid).is_some()
             && !d.pinned_asteroid_ids.contains(&cid)
         {
             d.pinned_asteroid_ids.push(cid);
@@ -2908,7 +2908,7 @@ pub(crate) fn set_asteroid_preferences_in_root(
     }
     for &id in add_promoted_ids {
         let cid = crate::asteroids::canonical_body_id(id);
-        if crate::asteroids::lookup_asteroid_by_swe_id(cid).is_some()
+        if crate::asteroids::lookup_asteroid_by_body_id(cid).is_some()
             && !d.promoted_asteroid_body_ids.contains(&cid)
         {
             d.promoted_asteroid_body_ids.push(cid);

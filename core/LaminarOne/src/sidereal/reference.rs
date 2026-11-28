@@ -1,7 +1,7 @@
 //! Ephemeris reference conventions, TimeScale conversions, and legacy ephemeris TLS state guard.
 //!
 //! All legacy ephemeris model mutations (`swe_set_astro_models`, `swe_set_sid_mode`) operate on
-//! thread-local `swed` state. [`ScopedSweStateGuard`] guarantees that any temporary precession,
+//! thread-local `swed` state. [`ScopedStateGuard`] guarantees that any temporary precession,
 //! nutation, or sidereal mode selection is restored on `Drop`, preventing cross-call contamination
 //! across Rayon worker threads.
 
@@ -84,14 +84,14 @@ impl ProjectionMethod {
 
 /// legacy ephemeris model codes passed to `swe_set_astro_models(samod, 0)` as `"D,Pl,Ps,N,B,Jh,Jha,S"`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct SweModelTuple {
+pub struct LegacyModelTuple {
     pub prec_long: u32,
     pub prec_short: u32,
     pub nut: u32,
     pub bias: u32,
 }
 
-impl Default for SweModelTuple {
+impl Default for LegacyModelTuple {
     fn default() -> Self {
         Self {
             prec_long: SEMOD_PREC_VONDRAK_2011,
@@ -103,8 +103,8 @@ impl Default for SweModelTuple {
 }
 
 /// Canonical IAU 2006 / 2000A legacy ephemeris model tuple.
-pub const fn swe_tuple_iau2006_2000a() -> SweModelTuple {
-    SweModelTuple {
+pub const fn legacy_tuple_iau2006_2000a() -> LegacyModelTuple {
+    LegacyModelTuple {
         prec_long: SEMOD_PREC_IAU_2006,
         prec_short: SEMOD_PREC_IAU_2006,
         nut: SEMOD_NUT_IAU_2000A,
@@ -113,8 +113,8 @@ pub const fn swe_tuple_iau2006_2000a() -> SweModelTuple {
 }
 
 /// Canonical IAU 2000 / 2000B tuple.
-pub const fn swe_tuple_iau2000() -> SweModelTuple {
-    SweModelTuple {
+pub const fn legacy_tuple_iau2000() -> LegacyModelTuple {
+    LegacyModelTuple {
         prec_long: SEMOD_PREC_IAU_2000,
         prec_short: SEMOD_PREC_IAU_2000,
         nut: SEMOD_NUT_IAU_2000B,
@@ -123,8 +123,8 @@ pub const fn swe_tuple_iau2000() -> SweModelTuple {
 }
 
 /// Canonical legacy IAU 1976 / 1980 tuple.
-pub const fn swe_tuple_iau1976() -> SweModelTuple {
-    SweModelTuple {
+pub const fn legacy_tuple_iau1976() -> LegacyModelTuple {
+    LegacyModelTuple {
         prec_long: SEMOD_PREC_IAU_1976,
         prec_short: SEMOD_PREC_IAU_1976,
         nut: SEMOD_NUT_IAU_1980,
@@ -133,8 +133,8 @@ pub const fn swe_tuple_iau1976() -> SweModelTuple {
 }
 
 /// Canonical Laskar 1986 tuple.
-pub const fn swe_tuple_laskar1986() -> SweModelTuple {
-    SweModelTuple {
+pub const fn legacy_tuple_laskar1986() -> LegacyModelTuple {
+    LegacyModelTuple {
         prec_long: SEMOD_PREC_LASKAR_1986,
         prec_short: SEMOD_PREC_LASKAR_1986,
         nut: SEMOD_NUT_IAU_2000B,
@@ -150,17 +150,17 @@ thread_local! {
 ///
 /// Captures the caller's full thread-local snapshot on entry and restores it on `Drop`,
 /// even across unwinding or early error returns.
-pub struct ScopedSweStateGuard {
+pub struct ScopedStateGuard {
     prev_snap: crate::cache::CachedStateSnapshot,
     prev_non_default: bool,
 }
 
-impl ScopedSweStateGuard {
-    /// Applies a custom `(SweModelTuple, sid_mode, t0, ayan_t0)` onto the current thread's `swed`
+impl ScopedStateGuard {
+    /// Applies a custom `(LegacyModelTuple, sid_mode, t0, ayan_t0)` onto the current thread's `swed`
     /// and returns an RAII guard that restores the prior snapshot on drop.
-    pub fn enter(models: SweModelTuple, sid_mode: i32, t0: f64, ayan_t0: f64) -> Self {
+    pub fn enter(models: LegacyModelTuple, sid_mode: i32, t0: f64, ayan_t0: f64) -> Self {
         let prev_snap = crate::cache::current_state_snapshot();
-        let is_default = models == SweModelTuple::default();
+        let is_default = models == LegacyModelTuple::default();
         let was_dirty = SWED_MODELS_NON_DEFAULT.with(|f| f.get());
         if !is_default {
             let samod = format!(
@@ -192,18 +192,18 @@ impl ScopedSweStateGuard {
         }
     }
 
-    /// Applies only `SweModelTuple` without disturbing a custom sidereal call or sets default sid.
-    pub fn with_models(models: SweModelTuple) -> Self {
+    /// Applies only `LegacyModelTuple` without disturbing a custom sidereal call or sets default sid.
+    pub fn with_models(models: LegacyModelTuple) -> Self {
         Self::enter(models, SE_SIDM_FAGAN_BRADLEY as i32, 0.0, 0.0)
     }
 
     /// Saves the current TLS state snapshot, resets defaults for the guarded scope, and restores on `Drop`.
     pub fn reset_on_drop() -> Self {
-        Self::with_models(SweModelTuple::default())
+        Self::with_models(LegacyModelTuple::default())
     }
 }
 
-impl Drop for ScopedSweStateGuard {
+impl Drop for ScopedStateGuard {
     fn drop(&mut self) {
         SWED_MODELS_NON_DEFAULT.with(|f| f.set(self.prev_non_default));
         crate::cache::restore_state_snapshot(self.prev_snap);

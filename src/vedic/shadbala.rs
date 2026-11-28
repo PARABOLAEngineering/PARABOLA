@@ -672,7 +672,7 @@ pub fn compute_shadbala_from_analysis(analysis: &FullChartAnalysis, cfg: &Shadba
         std::array::from_fn(|i| bm[i + 1])
     } else {
         // Compute Sripati Bhava Madhyas cleanly if chart used Whole Sign or Placidus
-        let _guard = laminar_one::sidereal::ScopedSweStateGuard::reset_on_drop();
+        let _guard = laminar_one::sidereal::ScopedStateGuard::reset_on_drop();
         let mut cusps = [0.0f64; 13];
         let mut ascmc = [0.0f64; 10];
         let mut csp = [0.0f64; 13];

@@ -21,7 +21,7 @@ use crate::sidereal::models::{
 };
 use crate::sidereal::nutation::NutationModel;
 use crate::sidereal::precession::PrecessionModel;
-use crate::sidereal::reference::{ScopedSweStateGuard, SweModelTuple};
+use crate::sidereal::reference::{ScopedStateGuard, LegacyModelTuple};
 
 /// ICRS J2000.0 6-parameter astrometric entry matching Hipparcos / `sefstars.txt` conventions.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -362,7 +362,7 @@ impl StellarAnchor {
         if nutation == NutationModel::None {
             iflag |= SEFLG_NONUT as i32;
         }
-        let _guard = ScopedSweStateGuard::with_models(SweModelTuple {
+        let _guard = ScopedStateGuard::with_models(LegacyModelTuple {
             prec_long: precession.swe_code().unwrap_or(9),
             prec_short: precession.swe_code().unwrap_or(9),
             nut: nutation.swe_code().unwrap_or(4),

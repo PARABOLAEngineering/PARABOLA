@@ -12,7 +12,7 @@ use laminar_one::bindings::{
     swe_get_ayanamsa_ex_ut, swe_houses_ex2, swe_revjul,
 };
 use laminar_one::sidereal::{
-    Ayanamsha as SiderealAyanamsha, JulianDate, PreparedSiderealTransform, ScopedSweStateGuard,
+    Ayanamsha as SiderealAyanamsha, JulianDate, PreparedSiderealTransform, ScopedStateGuard,
     SiderealConfig, SphericalPosition, calculate_planets_sidereal,
 };
 use serde::{Deserialize, Serialize};
@@ -1344,7 +1344,7 @@ pub fn resolve_sidereal_seed_lon(
     let is_fallback_lahiri = sidereal_config.is_none() && sidereal_ayanamsa.is_none();
     let eff_aya_id = sidereal_ayanamsa.unwrap_or(SE_SIDM_LAHIRI as i32);
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
 
     let compute_lagna_lon = |iflag: i32, prep: Option<&PreparedSiderealTransform>| -> Result<f64, String> {
         let (la, lo) = match (lat, lon) {
@@ -2490,7 +2490,7 @@ mod tests {
             SE_SIDM_FAGAN_BRADLEY, SE_SIDM_LAHIRI, SEFLG_NONUT, SEFLG_SWIEPH,
             swe_get_ayanamsa_ex_ut, swe_set_sid_mode_if_changed,
         };
-        let _guard = ScopedSweStateGuard::reset_on_drop();
+        let _guard = ScopedStateGuard::reset_on_drop();
         let epochs = [
             2378496.5, // ~1800
             2435553.5, // Lahiri ICRC epoch 1956

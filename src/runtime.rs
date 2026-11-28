@@ -93,7 +93,7 @@ const FLIGHT_RECORDER_CAPACITY: usize = 1024;
 /// The bounded flight recorder for the PARABOLA runtime, holding the most
 /// recent [`FLIGHT_RECORDER_CAPACITY`] journal entries. A plain `Mutex` is
 /// held only long enough to push/evict one entry, which is cheap enough not
-/// to matter next to the Swiss-Ephemeris-scale work each entry brackets.
+/// to matter next to the planetary-ephemeris-scale work each entry brackets.
 static FLIGHT_RECORDER: LazyLock<Mutex<VecDeque<JournalEntry>>> =
     LazyLock::new(|| Mutex::new(VecDeque::with_capacity(FLIGHT_RECORDER_CAPACITY)));
 

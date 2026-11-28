@@ -15,7 +15,7 @@ use laminar_one::bindings::{
     swe_julday,
 };
 use laminar_one::sidereal::{
-    JulianDate, ScopedSweStateGuard, SiderealConfig, calculate_planets_sidereal,
+    JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal,
 };
 use laminar_one::{swe_calc_ecl_eq_ut, swe_set_sid_mode_if_changed};
 use rayon::prelude::*;
@@ -1573,7 +1573,7 @@ impl SkySnapshot {
         if let Some(sc) = cfg.sidereal_config.as_ref() {
             let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
             if let Ok(map) = calculate_planets_sidereal(JulianDate::from_f64(jd_ut), &req_ids, sc) {
-                let _guard = ScopedSweStateGuard::reset_on_drop();
+                let _guard = ScopedStateGuard::reset_on_drop();
                 let mut ecl = [0.0f64; 6];
                 let mut eq = [0.0f64; 6];
                 let mut serr = [0 as c_char; 256];
@@ -1605,7 +1605,7 @@ impl SkySnapshot {
                 }
             }
         } else {
-            let _guard = ScopedSweStateGuard::reset_on_drop();
+            let _guard = ScopedStateGuard::reset_on_drop();
             let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
             if let Some(aya) = cfg.sidereal_ayanamsa {
                 unsafe {
@@ -1644,7 +1644,7 @@ impl SkySnapshot {
 
         let (asc, mc, cusps13) = if req.needs_houses {
             let hchar = cfg.houses.chars().next().unwrap_or('W') as i32;
-            let _guard = ScopedSweStateGuard::reset_on_drop();
+            let _guard = ScopedStateGuard::reset_on_drop();
             if let Some(hr) = compute_houses_at(jd_ut, lat, lon, hchar) {
                 let ay_offset = if cfg.sidereal_config.is_some() || cfg.sidereal_ayanamsa.is_some() {
                     compute_full_chart_analysis_with_sidereal(

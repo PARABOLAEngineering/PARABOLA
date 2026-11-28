@@ -11,7 +11,7 @@ use laminar_one::bindings::{
     SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE,
     SE_URANUS, SE_VENUS, swe_calc_ut,
 };
-use laminar_one::sidereal::{JulianDate, ScopedSweStateGuard, SiderealConfig, calculate_planets_sidereal};
+use laminar_one::sidereal::{JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal};
 use laminar_one::swe_set_sid_mode_if_changed;
 use serde::{Deserialize, Serialize};
 
@@ -142,7 +142,7 @@ fn single_body_lon_and_speed(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<(f64, f64), String> {
-    let _guard = ScopedSweStateGuard::reset_on_drop();
+    let _guard = ScopedStateGuard::reset_on_drop();
     single_body_lon_and_speed_raw(jd_ut, planet_id, sidereal_ayanamsa, sidereal_config)
 }
 
@@ -154,7 +154,7 @@ fn unwrapped_lon_span(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<f64, String> {
-    let _guard = ScopedSweStateGuard::reset_on_drop();
+    let _guard = ScopedStateGuard::reset_on_drop();
     let n = steps.max(1);
     let dt = (jd_b - jd_a) / n as f64;
     let (mut prev_lon, _) =
@@ -342,7 +342,7 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
         || req.planet_id == SE_TRUE_NODE as i32
     {
         if in_bounds && req.delta_lon_deg.abs() >= 1e-12 {
-            let _guard = ScopedSweStateGuard::reset_on_drop();
+            let _guard = ScopedStateGuard::reset_on_drop();
             let (start_lon, _) = single_body_lon_and_speed_raw(
                 req.start_jd_ut,
                 req.planet_id,

@@ -79,7 +79,7 @@ pub fn body_name(id: i32) -> String {
     if let Some(found) = KNOWN_BODIES.iter().find(|b| b.id == cid) {
         return found.name.to_string();
     }
-    if let Some(ast) = crate::asteroids::lookup_asteroid_by_swe_id(cid) {
+    if let Some(ast) = crate::asteroids::lookup_asteroid_by_body_id(cid) {
         return ast.name.to_string();
     }
     format!("Body{id}")

@@ -14,7 +14,7 @@ use laminar_one::bindings::{
     SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA, swe_calc_ut, swe_houses_ex2, swe_pheno_ut,
     swe_refrac, swe_set_topo,
 };
-use laminar_one::sidereal::ScopedSweStateGuard;
+use laminar_one::sidereal::ScopedStateGuard;
 use serde::{Deserialize, Serialize};
 
 use crate::bodies::{DEFAULT_BODY_IDS, body_name};
@@ -576,7 +576,7 @@ pub fn compute_planetarium_frame(
         v
     };
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     if has_observer {
         unsafe {
             swe_set_topo(obs_lon, obs_lat, 0.0);

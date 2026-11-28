@@ -21,7 +21,7 @@ use laminar_one::bindings::{
     SEFLG_SWIEPH, swe_calc_ut, swe_julday, swe_revjul,
 };
 use laminar_one::sidereal::{
-    JulianDate, ScopedSweStateGuard, SiderealConfig, calculate_planets_sidereal,
+    JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal,
 };
 use laminar_one::swe_set_sid_mode_if_changed;
 use rayon::prelude::*;
@@ -619,7 +619,7 @@ struct BodySample {
 #[derive(Clone, Copy)]
 enum EvalCoordMode<'a> {
     Tropical,
-    SweSidereal(i32),
+    LegacySidereal(i32),
     CustomSidereal(&'a SiderealConfig),
 }
 
@@ -660,12 +660,12 @@ fn body_max_speed_deg_per_day(id: i32) -> f64 {
         || id == SE_VESTA as i32
         || id == SE_PHOLUS as i32
     {
-        if let Some(ast) = crate::asteroids::lookup_asteroid_by_swe_id(id) {
+        if let Some(ast) = crate::asteroids::lookup_asteroid_by_body_id(id) {
             (ast.max_geo_speed_deg_day * 1.15).max(0.85)
         } else {
             0.95
         }
-    } else if let Some(ast) = crate::asteroids::lookup_asteroid_by_swe_id(id) {
+    } else if let Some(ast) = crate::asteroids::lookup_asteroid_by_body_id(id) {
         (ast.max_geo_speed_deg_day * 1.15).max(0.85)
     } else {
         1.25
@@ -705,9 +705,9 @@ fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<Body
                 speed_lon: st.lon_speed.to_degrees(),
             })
         }
-        EvalCoordMode::SweSidereal(_) | EvalCoordMode::Tropical => {
+        EvalCoordMode::LegacySidereal(_) | EvalCoordMode::Tropical => {
             let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
-            if let EvalCoordMode::SweSidereal(ayan_id) = mode {
+            if let EvalCoordMode::LegacySidereal(ayan_id) = mode {
                 unsafe {
                     swe_set_sid_mode_if_changed(ayan_id, 0.0, 0.0);
                 }
@@ -1097,7 +1097,7 @@ fn scan_chunk_windows(
     query: &CelestialPatternQuery,
     mode: EvalCoordMode<'_>,
 ) -> Result<(Vec<(f64, f64)>, u64), String> {
-    let _guard = ScopedSweStateGuard::reset_on_drop();
+    let _guard = ScopedStateGuard::reset_on_drop();
     let mut eval_count = 0u64;
 
     if query.clauses.is_empty() {
@@ -1571,7 +1571,7 @@ pub fn find_celestial_patterns(
     let coord_mode = if let Some(ref cfg) = query.sidereal_config {
         EvalCoordMode::CustomSidereal(cfg)
     } else if let Some(ayan_id) = query.sidereal_ayanamsa {
-        EvalCoordMode::SweSidereal(ayan_id)
+        EvalCoordMode::LegacySidereal(ayan_id)
     } else {
         EvalCoordMode::Tropical
     };
@@ -1815,11 +1815,11 @@ fn sample_bodies_with_sidereal(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<Vec<ResolvedBodyLon>, String> {
-    let _guard = ScopedSweStateGuard::reset_on_drop();
+    let _guard = ScopedStateGuard::reset_on_drop();
     let mode = if let Some(cfg) = sidereal_config {
         EvalCoordMode::CustomSidereal(cfg)
     } else if let Some(ayan) = sidereal_ayanamsa {
-        EvalCoordMode::SweSidereal(ayan)
+        EvalCoordMode::LegacySidereal(ayan)
     } else {
         EvalCoordMode::Tropical
     };

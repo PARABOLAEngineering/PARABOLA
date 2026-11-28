@@ -43,7 +43,7 @@ impl TrajectorySplineBlock {
     ) -> Result<Self, String> {
         let h_days = Self::knot_spacing_days(body_id);
         let n = (((end_jd - start_jd).max(h_days) / h_days).ceil() as usize) + 2;
-        let _guard = sidereal_aya.map(|_| laminar_one::sidereal::ScopedSweStateGuard::reset_on_drop());
+        let _guard = sidereal_aya.map(|_| laminar_one::sidereal::ScopedStateGuard::reset_on_drop());
         let iflag = if let Some(aya) = sidereal_aya {
             unsafe { laminar_one::swe_set_sid_mode_if_changed(aya, 0.0, 0.0); }
             (SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_SIDEREAL) as i32
@@ -178,7 +178,7 @@ pub fn try_eval_spline_or_de441(
             }
         }
     }
-    let _guard = sidereal_aya.map(|_| laminar_one::sidereal::ScopedSweStateGuard::reset_on_drop());
+    let _guard = sidereal_aya.map(|_| laminar_one::sidereal::ScopedStateGuard::reset_on_drop());
     let iflag = if let Some(aya) = sidereal_aya {
         unsafe { laminar_one::swe_set_sid_mode_if_changed(aya, 0.0, 0.0); }
         (SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_SIDEREAL) as i32

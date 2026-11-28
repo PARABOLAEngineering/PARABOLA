@@ -7,7 +7,7 @@ use laminar_one::bindings::{
 };
 use laminar_one::geom::{brent_root_angle_offset, signed_angle_diff_deg};
 use laminar_one::sidereal::{
-    JulianDate, ScopedSweStateGuard, SiderealConfig, calculate_planets_sidereal,
+    JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -464,7 +464,7 @@ fn planet_vector(jd: f64, ipl: i32, eph: &EphemerisConfig) -> (f64, f64, f64, f6
         }
     }
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     apply_sidereal_mode(eph);
 
     let mut iflag: int32 = (SEFLG_SWIEPH | SEFLG_SPEED) as int32;

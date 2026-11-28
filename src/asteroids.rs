@@ -9,7 +9,7 @@ use laminar_one::bindings::{
     SE_CERES, SE_JUNO, SE_PALLAS, SE_VESTA,
 };
 use laminar_one::geom::{mod_360, signed_angle_diff_deg};
-use laminar_one::sidereal::{calculate_planets_sidereal, JulianDate, ScopedSweStateGuard};
+use laminar_one::sidereal::{calculate_planets_sidereal, JulianDate, ScopedStateGuard};
 use laminar_one::swe_set_sid_mode_if_changed;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -88,7 +88,7 @@ pub const fn canonical_body_id(id: i32) -> i32 {
 }
 
 /// Converts a canonical `SE_CERES..=SE_VESTA` or `SE_AST_OFFSET + mpc` into an MPC number.
-pub const fn mpc_number_for_swe_id(body_id: i32) -> Option<u32> {
+pub const fn mpc_number_for_body_id(body_id: i32) -> Option<u32> {
     if body_id == SE_CERES as i32 {
         Some(1)
     } else if body_id == SE_PALLAS as i32 {
@@ -105,7 +105,7 @@ pub const fn mpc_number_for_swe_id(body_id: i32) -> Option<u32> {
 }
 
 /// Canonical legacy ephemeris body ID for an MPC minor planet number.
-pub const fn canonical_swe_id_for_mpc(mpc_number: u32) -> i32 {
+pub const fn canonical_body_id_for_mpc(mpc_number: u32) -> i32 {
     canonical_body_id(SE_AST_OFFSET as i32 + mpc_number as i32)
 }
 
@@ -131,8 +131,8 @@ pub fn lookup_asteroid_by_mpc(mpc_number: u32) -> Option<&'static RawAsteroidEnt
         .map(|i| &AST300_RAW_TABLE[i])
 }
 
-pub fn lookup_asteroid_by_swe_id(body_id: i32) -> Option<&'static RawAsteroidEntry> {
-    let mpc = mpc_number_for_swe_id(body_id)?;
+pub fn lookup_asteroid_by_body_id(body_id: i32) -> Option<&'static RawAsteroidEntry> {
+    let mpc = mpc_number_for_body_id(body_id)?;
     lookup_asteroid_by_mpc(mpc)
 }
 
@@ -144,12 +144,12 @@ pub fn parse_asteroid_spec(raw: &str) -> Result<i32, String> {
     }
     let stripped = trimmed.strip_prefix('#').unwrap_or(trimmed).trim();
     if let Ok(num) = stripped.parse::<i32>() {
-        if let Some(entry) = lookup_asteroid_by_swe_id(num) {
-            return Ok(canonical_swe_id_for_mpc(entry.mpc_number));
+        if let Some(entry) = lookup_asteroid_by_body_id(num) {
+            return Ok(canonical_body_id_for_mpc(entry.mpc_number));
         }
         if num > 0 {
             if let Some(entry) = lookup_asteroid_by_mpc(num as u32) {
-                return Ok(canonical_swe_id_for_mpc(entry.mpc_number));
+                return Ok(canonical_body_id_for_mpc(entry.mpc_number));
             }
         }
     }
@@ -158,7 +158,7 @@ pub fn parse_asteroid_spec(raw: &str) -> Result<i32, String> {
         .iter()
         .find(|e| e.name.to_ascii_lowercase().replace(['_', '-', ' '], "") == norm)
     {
-        return Ok(canonical_swe_id_for_mpc(found.mpc_number));
+        return Ok(canonical_body_id_for_mpc(found.mpc_number));
     }
     Err(format!(
         "Unknown NASA 300-asteroid specification '{raw}' (pass name like 'Eros', '#433', or SWE ID '10433')"
@@ -217,7 +217,7 @@ pub struct AsteroidCatalogItem {
 
 fn entry_to_catalog_item(e: &RawAsteroidEntry) -> AsteroidCatalogItem {
     AsteroidCatalogItem {
-        body_id: canonical_swe_id_for_mpc(e.mpc_number),
+        body_id: canonical_body_id_for_mpc(e.mpc_number),
         mpc_number: e.mpc_number,
         naif_id: e.naif_id,
         name: e.name.to_string(),
@@ -271,7 +271,7 @@ pub fn list_asteroid_catalog(
             if !ql.is_empty() {
                 let mpc_str = e.mpc_number.to_string();
                 let hash_mpc = format!("#{}", e.mpc_number);
-                let swe_str = canonical_swe_id_for_mpc(e.mpc_number).to_string();
+                let swe_str = canonical_body_id_for_mpc(e.mpc_number).to_string();
                 return e.name.to_ascii_lowercase().contains(&ql)
                     || mpc_str == ql
                     || hash_mpc == ql
@@ -292,7 +292,7 @@ pub fn resolve_asteroid_ids_for_selection(
     let mut out = Vec::new();
     let mut push_canon = |raw_id: i32| {
         let cid = canonical_body_id(raw_id);
-        if lookup_asteroid_by_swe_id(cid).is_some() && !out.contains(&cid) {
+        if lookup_asteroid_by_body_id(cid).is_some() && !out.contains(&cid) {
             out.push(cid);
         }
     };
@@ -308,23 +308,23 @@ pub fn resolve_asteroid_ids_for_selection(
         "off" => {}
         "goddess_4" => {
             for &m in &[1u32, 2, 3, 4] {
-                push_canon(canonical_swe_id_for_mpc(m));
+                push_canon(canonical_body_id_for_mpc(m));
             }
         }
         "classical_10" => {
             for m in 1u32..=10 {
-                push_canon(canonical_swe_id_for_mpc(m));
+                push_canon(canonical_body_id_for_mpc(m));
             }
         }
         "modern_archetypes_24" => {
             for &m in MODERN_ARCHETYPES_24_MPC {
-                push_canon(canonical_swe_id_for_mpc(m));
+                push_canon(canonical_body_id_for_mpc(m));
             }
         }
         "pinned_only" => {}
         _ => {
             for e in AST300_RAW_TABLE {
-                push_canon(canonical_swe_id_for_mpc(e.mpc_number));
+                push_canon(canonical_body_id_for_mpc(e.mpc_number));
             }
         }
     }
@@ -429,13 +429,13 @@ fn eval_single_asteroid_raw(
 
 fn detect_contacts(
     chart: &FullChartAnalysis,
-    ast_swe_id: i32,
+    ast_body_id: i32,
     ast_lon: f64,
     ast_speed: f64,
     max_orb: f64,
     aspect_mode: &str,
 ) -> Vec<AsteroidContact> {
-    let ast_canon = canonical_body_id(ast_swe_id);
+    let ast_canon = canonical_body_id(ast_body_id);
     let aspect_angles: &[(f64, &str)] = match aspect_mode {
         "hard" => &[
             (0.0, "Conjunction"),
@@ -567,7 +567,7 @@ pub fn compute_asteroids(
         resolve_effective_sidereal(sidereal_ayanamsa, sidereal_config, opts_ref);
     let eff_sidereal_cfg = sidereal_config.or(eff_sidereal_cfg_owned.as_ref());
 
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     if is_topocentric {
         let elev = opts_ref.map(|o| o.observer_elevation_m).unwrap_or(0.0);
         unsafe {
@@ -619,7 +619,7 @@ pub fn compute_asteroids(
     let mut asteroids = Vec::with_capacity(selected_ids.len());
     let mut oob_err = None;
     for &body_id in &selected_ids {
-        let Some(meta) = lookup_asteroid_by_swe_id(body_id) else {
+        let Some(meta) = lookup_asteroid_by_body_id(body_id) else {
             continue;
         };
         let (mut raw_lon, raw_lat, dist_au, mut speed_lon, xx_eq) = if let Some(ref map) = sidereal_states {

@@ -27,7 +27,7 @@ use crate::sidereal::models::{
 use crate::sidereal::nutation::NutationModel;
 use crate::sidereal::precession::PrecessionModel;
 use crate::sidereal::reference::{
-    ExecutionBackend, FrameBiasModel, ProjectionMethod, ScopedSweStateGuard, SweModelTuple,
+    ExecutionBackend, FrameBiasModel, ProjectionMethod, ScopedStateGuard, LegacyModelTuple,
 };
 use crate::sidereal::transforms::{
     cartesian_to_spherical, spherical_state_to_cartesian, spherical_to_cartesian,
@@ -582,8 +582,8 @@ pub fn calculate_planets_sidereal(
             } else {
                 (0.0, 0.0)
             };
-            let _guard = ScopedSweStateGuard::enter(
-                SweModelTuple {
+            let _guard = ScopedStateGuard::enter(
+                LegacyModelTuple {
                     prec_long: p_code,
                     prec_short: p_code,
                     nut: nut_code.unwrap_or(4),
@@ -620,7 +620,7 @@ pub fn calculate_planets_sidereal(
         | SEFLG_ICRS
         | SEFLG_EQUATORIAL
         | SEFLG_XYZ) as i32;
-    let _guard = ScopedSweStateGuard::with_models(SweModelTuple {
+    let _guard = ScopedStateGuard::with_models(LegacyModelTuple {
         prec_long: prec_code.unwrap_or(9),
         prec_short: prec_code.unwrap_or(9),
         nut: nut_code.unwrap_or(4),

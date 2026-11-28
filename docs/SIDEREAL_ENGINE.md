@@ -10,7 +10,7 @@
 
 PARABOLA exposes precession, nutation, frame bias, reference planes, projection geometry, stellar anchors, and ayanamsha zero-point definitions as independently configurable computational stages rather than monolithic flags. Every public layer in PARABOLA delegates to the same engine:
 
-1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe legacy ephemeris state isolation (`ScopedSweStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
+1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe legacy ephemeris state isolation (`ScopedStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
 2. **Engine Analysis & Ledger (`parabola` crate / Aphelion Intent Bus)**: Propagates `Option<SiderealConfig>` through planetary positions, Houses (Whole Sign & quadrant cusps), Lots, Nakshatra/Pada/Lord attribution, Zodiacal Releasing, Lunation contexts, Sparse uncertain charts, Year Ephemeris breakdowns, Case Vault TOML serialization, portable QR/bundle shares, and Cast stage broadcasts. When `sidereal_config` is `None`, existing tropical and legacy legacy ephemeris sidereal charts remain bit-for-bit unchanged.
 3. **Rust CLI (`parabola` & `parabola_cli`)**: `parabola sidereal {list, inspect, compare, models, diagnostics, benchmark}` and `parabola laminar sidereal ...` dispatch directly through the Intent Bus.
 4. **Flutter GUI (`flutter_ui`)**: Exposes a collapsible **`Advanced Sidereal Options`** dropdown inside Chart Settings and New Case creation plus the 4-tab **`Sidereal Observatory`** screen (`Compare`, `Drift`, `Diagnostics`, `Benchmarks`).
@@ -39,7 +39,7 @@ Before implementing custom components, Laminar One audited the legacy engine's d
   - Built-in sidereal plane bits (`SE_SIDBIT_ECL_T0`, `SE_SIDBIT_ECL_DATE`, `SE_SIDBIT_SSY_PLANE`, `SE_SIDBIT_USER_UT`).
 - **Thread-Safety Finding**:
   - `swe_set_astro_models` and `swe_set_sid_mode` mutate thread-local `swed` state.
-  - `ScopedSweStateGuard` guarantees deterministic teardown (`swe_set_astro_models(null)` / `swe_set_sid_mode(SE_SIDM_FAGAN_BRADLEY, 0, 0)` on `Drop`), preventing model or ayanamsha leakage across Rayon worker threads.
+  - `ScopedStateGuard` guarantees deterministic teardown (`swe_set_astro_models(null)` / `swe_set_sid_mode(SE_SIDM_FAGAN_BRADLEY, 0, 0)` on `Drop`), preventing model or ayanamsha leakage across Rayon worker threads.
 - **Native Rust Implementations in `laminar_one::sidereal`**:
   - Pure-Rust 3×3 orthogonal transformation pipeline (`IAU 2006 P03` Fukushima-Williams & equatorial triad, `IAU 2000`, `Legacy IAU 1976`, `Laskar 1986` 10th-order secular obliquity/precession, custom user polynomials, and Capitaine et al. 2005 P03 nutation adjustment undo when pairing `IAU 2000` precession with `IAU 2000A`).
   - ICRS 6-parameter 3D space-motion stellar propagation (`StellarAnchor`).

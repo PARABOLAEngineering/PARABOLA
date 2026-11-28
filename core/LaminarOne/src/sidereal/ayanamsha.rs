@@ -21,7 +21,7 @@ use crate::sidereal::frames::ReferenceFrame;
 use crate::sidereal::models::{JulianDate, SiderealError, DEG_TO_RAD, JD_B1950, JD_J1900, JD_J2000};
 use crate::sidereal::nutation::NutationModel;
 use crate::sidereal::precession::PrecessionModel;
-use crate::sidereal::reference::{ProjectionMethod, ScopedSweStateGuard, SweModelTuple};
+use crate::sidereal::reference::{ProjectionMethod, ScopedStateGuard, LegacyModelTuple};
 use crate::sidereal::stellar::StellarAnchor;
 
 /// Metadata describing an ayanamsha convention, source provenance, and reference epoch.
@@ -525,8 +525,8 @@ fn eval_swe_ayanamsa_rad(
     let prec_code = precession.swe_code().unwrap_or(9);
     let nut_code = nutation.swe_code().unwrap_or(4);
     let bias_code = precession.metadata().default_frame_bias.swe_code();
-    let _guard = ScopedSweStateGuard::enter(
-        SweModelTuple {
+    let _guard = ScopedStateGuard::enter(
+        LegacyModelTuple {
             prec_long: prec_code,
             prec_short: prec_code,
             nut: nut_code,

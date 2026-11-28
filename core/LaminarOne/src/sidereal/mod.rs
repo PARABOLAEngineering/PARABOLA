@@ -43,7 +43,7 @@ pub use nutation::{nutation_model_catalog, NutationAngles, NutationModel, Nutati
 pub use precession::{
     precession_model_catalog, CustomPrecessionModel, PrecessionModel, PrecessionModelMetadata,
 };
-pub use reference::{ExecutionBackend, FrameBiasModel, ProjectionMethod, ScopedSweStateGuard};
+pub use reference::{ExecutionBackend, FrameBiasModel, ProjectionMethod, ScopedStateGuard};
 pub use stellar::{builtin_stellar_catalog, StellarAnchor, StellarCatalogEntry};
 pub use transforms::{
     cartesian_state_to_spherical, cartesian_to_spherical, spherical_state_to_cartesian,

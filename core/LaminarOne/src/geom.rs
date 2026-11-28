@@ -10,7 +10,7 @@ use crate::bindings::{
     SE_CALC_MTRANSIT, SE_CALC_RISE, SE_CALC_SET, SE_EQU2HOR, SEFLG_EQUATORIAL, SEFLG_SWIEPH,
     SEFLG_TOPOCTR, int32, swe_azalt, swe_calc_ut, swe_rise_trans, swe_set_topo,
 };
-use crate::sidereal::ScopedSweStateGuard;
+use crate::sidereal::ScopedStateGuard;
 
 /// Canonical 40-bit integer circle modulus divisible by every classical astrological partition:
 /// `2^10 * 3^6 * 5^6 * 7 * 11 = 898_128_000_000` (~1.443 micro-arcseconds/tick).
@@ -472,7 +472,7 @@ pub fn compute_rise_set_ut(
     is_rise: bool,
     conv: RiseSetConvention,
 ) -> RiseTransOutcome {
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     let mut geopos = [geolon, geolat, elev_m];
     let mut tret = 0.0f64;
     let mut serr = [0 as c_char; 256];
@@ -551,7 +551,7 @@ pub fn compute_meridian_transit_ut(
     elev_m: f64,
     upper: bool,
 ) -> RiseTransOutcome {
-    let _swe_guard = ScopedSweStateGuard::reset_on_drop();
+    let _swe_guard = ScopedStateGuard::reset_on_drop();
     let mut geopos = [geolon, geolat, elev_m];
     let mut tret = 0.0f64;
     let mut serr = [0 as c_char; 256];
