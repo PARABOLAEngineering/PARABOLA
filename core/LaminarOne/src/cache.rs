@@ -114,6 +114,8 @@ pub fn bump_state_generation() {
     });
 }
 
+/// Sets the process-wide sidereal-mode defaults **and** this thread's snapshot.
+/// Prefer [`set_sid_mode_tls`] for a temporary, chart-scoped selection.
 pub fn set_sid_mode(mode: i32, t0: f64, ayan_t0: f64) -> bool {
     let mode = normalize_sid_mode(mode);
     let t0_b = t0.to_bits();
@@ -168,6 +170,58 @@ pub fn set_ephe_path(path: &str) {
     }
 }
 
+/// Sets the legacy astro-model tuple for the **current thread only**, leaving the
+/// process-wide defaults untouched. Used by scoped guards so a temporary model
+/// selection cannot leak into another Rayon worker or later callers.
+pub fn set_astro_models_tls(models: [i32; 8]) {
+    let next_deltat = models[0];
+    let next_prec = models[1];
+    let next_nut = models[3];
+    let next_bias = models[4];
+    let next_sidt = models[7];
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.deltat_model == next_deltat
+            && tls.snap.prec_model == next_prec
+            && tls.snap.nut_model == next_nut
+            && tls.snap.bias_model == next_bias
+            && tls.snap.sidt_model == next_sidt
+        {
+            return;
+        }
+        tls.snap.deltat_model = next_deltat;
+        tls.snap.prec_model = next_prec;
+        tls.snap.nut_model = next_nut;
+        tls.snap.bias_model = next_bias;
+        tls.snap.sidt_model = next_sidt;
+        tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+    });
+}
+
+/// Sets the sidereal mode for the **current thread only**, leaving process-wide
+/// defaults untouched. Mirrors [`set_sid_mode`] otherwise.
+pub fn set_sid_mode_tls(mode: i32, t0: f64, ayan_t0: f64) -> bool {
+    let mode = normalize_sid_mode(mode);
+    let t0_b = t0.to_bits();
+    let ay_b = ayan_t0.to_bits();
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.sid_mode == mode
+            && tls.snap.sid_t0 == t0_b
+            && tls.snap.sid_ayan_t0 == ay_b
+        {
+            return false;
+        }
+        tls.snap.sid_mode = mode;
+        tls.snap.sid_t0 = t0_b;
+        tls.snap.sid_ayan_t0 = ay_b;
+        tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+        true
+    })
+}
+
+/// Sets the process-wide legacy astro-model defaults **and** this thread's snapshot.
+/// Prefer [`set_astro_models_tls`] for a temporary, chart-scoped selection.
 pub fn set_astro_models(models: [i32; 8]) {
     let next_deltat = models[0];
     let next_prec = models[1];
@@ -274,7 +328,11 @@ pub fn config_key(eff_flag: u32, snap: CachedStateSnapshot) -> u64 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PosKey {
     pub t_bits: u64,
-    pub meta_bits: u64, // ((is_ut as u64) << 63) | ((ipl as u32 as u64) << 32) | (iflag as u32 as u64)
+    /// `((ipl as u32 as u64) << 32) | (iflag as u32 as u64)`.
+    pub meta_bits: u64,
+    /// Kept as its own bit/field: `SE_ECL_NUT` is `-1`, so its 32-bit body id
+    /// fills bit 63 and would clobber an `is_ut` flag packed into `meta_bits`.
+    pub is_ut: bool,
     pub state_gen: u64,
 }
 
@@ -289,13 +347,15 @@ impl PosKey {
         Self {
             t_bits: jd.to_bits(),
             meta_bits,
+            is_ut,
             state_gen,
         }
     }
 
     #[inline]
     fn hash(self) -> usize {
-        let mut h = self.t_bits ^ self.meta_bits.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        let mut h =
+            self.t_bits ^ self.meta_bits.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((self.is_ut as u64) << 63);
         h ^= self.state_gen.wrapping_mul(0xBF58_476D_1CE4_E5B9);
         h ^= h >> 30;
         h = h.wrapping_mul(0xBF58_476D_1CE4_E5B9);
@@ -315,6 +375,7 @@ struct SharedPosSlot {
     seq: AtomicU64,
     k_t: AtomicU64,
     k_meta: AtomicU64,
+    k_ut: AtomicU64,
     k_gen: AtomicU64,
     xx: [AtomicU64; 6],
     ret_flag: AtomicU64,
@@ -326,6 +387,7 @@ impl SharedPosSlot {
             seq: AtomicU64::new(0),
             k_t: AtomicU64::new(0),
             k_meta: AtomicU64::new(0),
+            k_ut: AtomicU64::new(0),
             k_gen: AtomicU64::new(0),
             xx: [
                 AtomicU64::new(0),
@@ -385,6 +447,7 @@ impl Default for TlsPosEntry {
             key: PosKey {
                 t_bits: 0,
                 meta_bits: 0,
+                is_ut: false,
                 state_gen: 0,
             },
             val: PosVal {
@@ -468,8 +531,13 @@ pub fn lookup_pos(key: PosKey) -> Option<PosVal> {
         if seq1 != 0 && (seq1 & 1) == 0 && (seq1 >> 32) == clr {
             let kt = slot.k_t.load(Ordering::Relaxed);
             let km = slot.k_meta.load(Ordering::Relaxed);
+            let ku = slot.k_ut.load(Ordering::Relaxed);
             let kg = slot.k_gen.load(Ordering::Relaxed);
-            if kt == key.t_bits && km == key.meta_bits && kg == key.state_gen {
+            if kt == key.t_bits
+                && km == key.meta_bits
+                && ku == key.is_ut as u64
+                && kg == key.state_gen
+            {
                 let mut xx = [0.0f64; 6];
                 for i in 0..6 {
                     xx[i] = f64::from_bits(slot.xx[i].load(Ordering::Relaxed));
@@ -525,6 +593,7 @@ pub fn record_pos_miss_and_store(key: PosKey, val: PosVal) {
         }
         if s.k_t.load(Ordering::Relaxed) == key.t_bits
             && s.k_meta.load(Ordering::Relaxed) == key.meta_bits
+            && s.k_ut.load(Ordering::Relaxed) == key.is_ut as u64
             && s.k_gen.load(Ordering::Relaxed) == key.state_gen
         {
             target_way = Some(way);
@@ -546,6 +615,7 @@ pub fn record_pos_miss_and_store(key: PosKey, val: PosVal) {
     fence(Ordering::AcqRel);
     slot.k_t.store(key.t_bits, Ordering::Relaxed);
     slot.k_meta.store(key.meta_bits, Ordering::Relaxed);
+    slot.k_ut.store(key.is_ut as u64, Ordering::Relaxed);
     slot.k_gen.store(key.state_gen, Ordering::Relaxed);
     for i in 0..6 {
         slot.xx[i].store(val.xx[i].to_bits(), Ordering::Relaxed);

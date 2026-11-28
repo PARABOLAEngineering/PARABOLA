@@ -1,7 +1,9 @@
 use rayon::prelude::*;
 use std::os::raw::c_char;
 
-use crate::bindings::{swe_calc_ut, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_SUN};
+use crate::bindings::{
+    swe_calc_ut, swe_set_astro_models, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_SUN,
+};
 use crate::sidereal::ayanamsha::Ayanamsha;
 use crate::sidereal::config::{SiderealConfig, SiderealPreset};
 use crate::sidereal::models::{
@@ -87,6 +89,7 @@ fn rayon_parallel_calls_never_leak_swed_tls_state() {
     crate::cache::set_sid_mode(0, 0.0, 0.0);
     crate::cache::set_topo(0.0, 0.0, 0.0);
     crate::cache::set_astro_models([0; 8]);
+    crate::clear_ephemeris_cache();
     // Capture sequential baseline for standard Tropical Sun at JD 2460000.5:
     let jd = 2460000.5;
     let mut ref_xx = [0.0f64; 6];
@@ -116,7 +119,7 @@ fn rayon_parallel_calls_never_leak_swed_tls_state() {
     );
 
     // Hammer the Rayon thread pool with heterogeneous configs AND raw tropical calls:
-    let errors: usize = (0..128)
+    let errors: Vec<String> = (0..128)
         .into_par_iter()
         .map(|i| {
             let j = JulianDate::from_f64(jd + (i as f64) * 0.1);
@@ -132,13 +135,81 @@ fn rayon_parallel_calls_never_leak_swed_tls_state() {
                 swe_calc_ut(jd, SE_SUN as i32, trop_flag, xx.as_mut_ptr(), s.as_mut_ptr());
             }
             if (xx[0] - ref_xx[0]).abs() > 1e-13 || (xx[1] - ref_xx[1]).abs() > 1e-13 {
-                1
+                format!(
+                    "i={i} lon={} ref={} dlon={:.3e} lat={} ref={} dlat={:.3e} serr={}",
+                    xx[0],
+                    ref_xx[0],
+                    xx[0] - ref_xx[0],
+                    xx[1],
+                    ref_xx[1],
+                    xx[1] - ref_xx[1],
+                    unsafe { std::ffi::CStr::from_ptr(s.as_ptr()) }.to_string_lossy()
+                )
             } else {
                 // Also ensure SEFLG_SIDEREAL doesn't inherit stale astro_models:
                 let _ = SEFLG_SIDEREAL;
-                0
+                String::new()
             }
         })
-        .sum();
-    assert_eq!(errors, 0, "Detected C TLS state leakage on Rayon worker thread");
+        .filter(|e| !e.is_empty())
+        .collect();
+    assert!(
+        errors.is_empty(),
+        "Detected C TLS state leakage on Rayon worker thread: {errors:#?}"
+    );
+}
+
+#[test]
+fn scoped_model_guard_never_mutates_process_defaults() {
+    let _lock = crate::engine::tests::TEST_CACHE_LOCK
+        .lock()
+        .unwrap_or_else(|e| e.into_inner());
+
+    // A fresh thread initialises its `swed` snapshot from the process-wide
+    // atomics, so it observes the real defaults rather than this thread's TLS.
+    let process_default = std::thread::spawn(crate::cache::current_state_snapshot)
+        .join()
+        .expect("snapshot thread");
+
+    let inside = {
+        let _guard = crate::sidereal::reference::ScopedStateGuard::enter(
+            crate::sidereal::reference::legacy_tuple_laskar1986(),
+            crate::bindings::SE_SIDM_LAHIRI as i32,
+            0.0,
+            0.0,
+        );
+        crate::cache::current_state_snapshot()
+    };
+    assert_ne!(
+        inside.prec_model, process_default.prec_model,
+        "the guard should apply its tuple to the current thread"
+    );
+    assert_eq!(
+        inside.sid_mode,
+        crate::bindings::SE_SIDM_LAHIRI as i32
+    );
+
+    let after = std::thread::spawn(crate::cache::current_state_snapshot)
+        .join()
+        .expect("snapshot thread");
+    assert_eq!(
+        after.deltat_model, process_default.deltat_model,
+        "scoped guard leaked a ΔT model into process defaults"
+    );
+    assert_eq!(
+        after.prec_model, process_default.prec_model,
+        "scoped guard leaked a precession model into process defaults"
+    );
+    assert_eq!(
+        after.nut_model, process_default.nut_model,
+        "scoped guard leaked a nutation model into process defaults"
+    );
+    assert_eq!(
+        after.bias_model, process_default.bias_model,
+        "scoped guard leaked a frame-bias model into process defaults"
+    );
+    assert_eq!(
+        after.sid_mode, process_default.sid_mode,
+        "scoped guard leaked a sidereal mode into process defaults"
+    );
 }

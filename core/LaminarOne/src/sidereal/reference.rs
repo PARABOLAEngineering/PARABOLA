@@ -6,13 +6,12 @@
 //! across Rayon worker threads.
 
 use serde::{Deserialize, Serialize};
-use std::os::raw::c_char;
 
 use crate::bindings::{
-    swe_set_astro_models, swe_set_sid_mode_if_changed, SEMOD_BIAS_IAU2000, SEMOD_BIAS_IAU2006,
-    SEMOD_BIAS_NONE, SEMOD_DELTAT_STEPHENSON_ETC_2016, SEMOD_NUT_IAU_1980, SEMOD_NUT_IAU_2000A,
-    SEMOD_NUT_IAU_2000B, SEMOD_PREC_IAU_1976, SEMOD_PREC_IAU_2000, SEMOD_PREC_IAU_2006,
-    SEMOD_PREC_LASKAR_1986, SEMOD_PREC_VONDRAK_2011, SEMOD_SIDT_LONGTERM, SE_SIDM_FAGAN_BRADLEY,
+    SEMOD_BIAS_IAU2000, SEMOD_BIAS_IAU2006, SEMOD_BIAS_NONE, SEMOD_DELTAT_STEPHENSON_ETC_2016,
+    SEMOD_NUT_IAU_1980, SEMOD_NUT_IAU_2000A, SEMOD_NUT_IAU_2000B, SEMOD_PREC_IAU_1976,
+    SEMOD_PREC_IAU_2000, SEMOD_PREC_IAU_2006, SEMOD_PREC_LASKAR_1986, SEMOD_PREC_VONDRAK_2011,
+    SEMOD_SIDT_LONGTERM, SE_SIDM_FAGAN_BRADLEY,
 };
 
 /// Execution backend selection for frame transformations.
@@ -142,17 +141,12 @@ pub const fn legacy_tuple_laskar1986() -> LegacyModelTuple {
     }
 }
 
-thread_local! {
-    static SWED_MODELS_NON_DEFAULT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-}
-
 /// RAII guard for thread-local legacy ephemeris configuration state (`swed`).
 ///
 /// Captures the caller's full thread-local snapshot on entry and restores it on `Drop`,
 /// even across unwinding or early error returns.
 pub struct ScopedStateGuard {
     prev_snap: crate::cache::CachedStateSnapshot,
-    prev_non_default: bool,
 }
 
 impl ScopedStateGuard {
@@ -160,36 +154,26 @@ impl ScopedStateGuard {
     /// and returns an RAII guard that restores the prior snapshot on drop.
     pub fn enter(models: LegacyModelTuple, sid_mode: i32, t0: f64, ayan_t0: f64) -> Self {
         let prev_snap = crate::cache::current_state_snapshot();
-        let is_default = models == LegacyModelTuple::default();
-        let was_dirty = SWED_MODELS_NON_DEFAULT.with(|f| f.get());
-        if !is_default {
-            let samod = format!(
-                "{},{},{},{},{},0,0,{}\0",
-                SEMOD_DELTAT_STEPHENSON_ETC_2016,
-                models.prec_long,
-                models.prec_short,
-                models.nut,
-                models.bias,
-                SEMOD_SIDT_LONGTERM
-            );
-            unsafe {
-                swe_set_astro_models(samod.as_ptr() as *mut c_char, 0);
-            }
-            SWED_MODELS_NON_DEFAULT.with(|f| f.set(true));
-        } else if was_dirty {
-            let reset = [0 as c_char; 1];
-            unsafe {
-                swe_set_astro_models(reset.as_ptr() as *mut c_char, 0);
-            }
-            SWED_MODELS_NON_DEFAULT.with(|f| f.set(false));
-        }
-        unsafe {
-            swe_set_sid_mode_if_changed(sid_mode, t0, ayan_t0);
-        }
-        Self {
-            prev_snap,
-            prev_non_default: was_dirty,
-        }
+        let next_models = if models == LegacyModelTuple::default() {
+            [0i32; 8]
+        } else {
+            [
+                SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32,
+                models.prec_long as i32,
+                models.prec_short as i32,
+                models.nut as i32,
+                models.bias as i32,
+                0,
+                0,
+                SEMOD_SIDT_LONGTERM as i32,
+            ]
+        };
+        // TLS only: the guard is thread-scoped by contract. Writing the
+        // process-wide defaults here would leak a temporary model choice into
+        // other worker threads and into every later call on this process.
+        crate::cache::set_astro_models_tls(next_models);
+        crate::cache::set_sid_mode_tls(sid_mode, t0, ayan_t0);
+        Self { prev_snap }
     }
 
     /// Applies only `LegacyModelTuple` without disturbing a custom sidereal call or sets default sid.
@@ -205,7 +189,6 @@ impl ScopedStateGuard {
 
 impl Drop for ScopedStateGuard {
     fn drop(&mut self) {
-        SWED_MODELS_NON_DEFAULT.with(|f| f.set(self.prev_non_default));
         crate::cache::restore_state_snapshot(self.prev_snap);
     }
 }

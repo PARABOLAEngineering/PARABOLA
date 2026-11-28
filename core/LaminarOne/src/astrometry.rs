@@ -702,7 +702,7 @@ fn lunar_osc_state_ecl(
     t_tt: f64,
     iflag: i32,
     snap: crate::cache::CachedStateSnapshot,
-) -> [f64; 6] {
+) -> Result<[f64; 6], String> {
     let tdb = tt_to_tdb(t_tt);
     let flag_u = iflag as u32;
     let nonut = (flag_u & SEFLG_NONUT) != 0
@@ -725,22 +725,25 @@ fn lunar_osc_state_ecl(
         ),
     );
 
+    // Errors must propagate: this runs under `swe_calc`, and a panic across
+    // the C ABI aborts the host process (deep-time calls without a numerical
+    // Moon kernel are the realistic way to hit it).
     let (geo_p, geo_v) = if (flag_u & SEFLG_MOSEPH) != 0 {
-        let (_, _, giz, gizv, gp, gv, _) = eval_earth_moon_system(tdb, iflag).unwrap();
+        let (_, _, giz, gizv, gp, gv, _) = eval_earth_moon_system(tdb, iflag)?;
         let _ = (giz, gizv);
         (gp, gv)
     } else if (flag_u & SEFLG_TRUEPOS) == 0 {
-        let (_, _, _, _, gp0, _, _) = eval_earth_moon_system(tdb, iflag).unwrap();
+        let (_, _, _, _, gp0, _, _) = eval_earth_moon_system(tdb, iflag)?;
         let dt = norm3(gp0) / C_AUD;
-        let (gp, gv, _) = eval_moon_geo_offset(tdb, -dt, iflag).unwrap();
+        let (gp, gv, _) = eval_moon_geo_offset(tdb, -dt, iflag)?;
         (gp, gv)
     } else {
-        let (_, _, _, _, gp, gv, _) = eval_earth_moon_system(tdb, iflag).unwrap();
+        let (_, _, _, _, gp, gv, _) = eval_earth_moon_system(tdb, iflag)?;
         (gp, gv)
     };
     let p = mat3_apply(&e_mat, geo_p);
     let v = mat3_apply(&e_mat, geo_v);
-    [p[0], p[1], p[2], v[0], v[1], v[2]]
+    Ok([p[0], p[1], p[2], v[0], v[1], v[2]])
 }
 
 /// Point of the instantaneous lunar orbit at the ascending node or at apogee,
@@ -807,21 +810,21 @@ fn lunar_osc_point(
     want_speed: bool,
     iflag: i32,
     snap: crate::cache::CachedStateSnapshot,
-) -> ([f64; 3], [f64; 3]) {
+) -> Result<([f64; 3], [f64; 3]), String> {
     let dt = if (iflag as u32 & SEFLG_MOSEPH) != 0 {
         0.1
     } else {
         0.000_1
     };
-    let p = osculating_ecl_point(lunar_osc_state_ecl(t_tt, iflag, snap), is_apog);
+    let p = osculating_ecl_point(lunar_osc_state_ecl(t_tt, iflag, snap)?, is_apog);
     let v = if want_speed {
-        let pm = osculating_ecl_point(lunar_osc_state_ecl(t_tt - dt, iflag, snap), is_apog);
-        let pp = osculating_ecl_point(lunar_osc_state_ecl(t_tt + dt, iflag, snap), is_apog);
+        let pm = osculating_ecl_point(lunar_osc_state_ecl(t_tt - dt, iflag, snap)?, is_apog);
+        let pp = osculating_ecl_point(lunar_osc_state_ecl(t_tt + dt, iflag, snap)?, is_apog);
         scale3(sub3(pp, pm), 0.5 / dt)
     } else {
         [0.0; 3]
     };
-    (p, v)
+    Ok((p, v))
 }
 
 /// Evaluates lunar nodes & apogees (`10=mean node, 11=true node, 12=mean apog, 13=osc apog, 21=intp apog, 22=intp perg`).
@@ -962,7 +965,7 @@ fn compute_lunar_point(
             (mat3_apply(&r, p), mat3_apply(&r, v))
         }
     } else if is_osc {
-        lunar_osc_point(jd_tt, ipl as u32 == SE_OSCU_APOG, want_speed, iflag, snap)
+        lunar_osc_point(jd_tt, ipl as u32 == SE_OSCU_APOG, want_speed, iflag, snap)?
     } else {
         let p = point_vec_ecl(jd_tt)?;
         let v = if want_speed {
@@ -1142,6 +1145,10 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
             0.0,
             0.0,
         ];
+        // SE_ECL_NUT does not evaluate an ephemeris, but the reference ABI
+        // still reports the two entry points differently: `swe_calc` echoes
+        // the caller's flags verbatim (iflag=0 -> 0), while `swe_calc_ut`
+        // returns the effective flags including the implicit SWIEPH default.
         let val = PosVal {
             xx,
             ret_flag: ecl_nut_ret_flag(iflag, eff_flag, is_ut),

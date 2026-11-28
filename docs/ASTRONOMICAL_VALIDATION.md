@@ -100,3 +100,53 @@ Ascendant speed $\dot{\lambda}_{\text{Asc}}$ varies strongly with latitude (`0.1
   - `T13`: `IntervalSet` boolean algebra identities (`∩, ∪, \, ^c`).
   - `T14`: Cubic Hermite spline `max |err| < 0.01"` across 18.6-yr Saros (100k test epochs vs DE441).
   - `T15`: Exact `u128` rational Vimshottari L1–L5 & `1/9 ns` ZR L1–L8 sum invariants.
+
+---
+
+## 8. Independent JPL Horizons Regression Gate
+
+The legacy parity harness compares PARABOLA against the legacy engine, so a
+shared mistake would pass both. `tests/horizons_reference_test.rs` closes that
+loop against **NASA/JPL Horizons** itself, using the committed corpus
+`parity_bench/horizons_truth.tsv` (fetched live by
+`parity_bench/fetch_horizons_truth.py`): 15 bodies × 12 epochs from 1850 to
+2050, in both TT and UT, with apparent geocentric RA/Dec, ICRF RA/Dec,
+distance, range-rate and observer ecliptic lon/lat.
+
+Measured on the CI profile blob (2026-11):
+
+| Half | Vectors | Worst Δlon | Worst Δlat | Worst ΔRA/ΔDec | Worst Δdist |
+| :-- | --: | --: | --: | --: | --: |
+| TT (`swe_calc`) | 180/180 | **0.43″** (Juno, 1850) | **0.07″** | **0.41″/0.20″** (Mars) | **3.4 × 10⁻¹¹ AU** |
+| UT (`swe_calc_ut`) | 180/180 | **3.04″** (Moon, 2050) | **0.22″** | **2.94″/0.95″** (Moon) | — |
+
+The UT half is dominated by the Moon and is the ΔT extrapolation at 2050, not
+an ephemeris error; the TT half (same data, no ΔT) is sub-arcsecond. Bounds are
+pinned at 1″/0.5″/1 × 10⁻⁹ AU (TT) and 10″/5″ (UT) so a real regression fails
+while the future-ΔT tail does not. Distances are compared for Sun–Mars only:
+Horizons commands for Jupiter–Pluto are their barycentres while `swe_calc`
+returns the planet centre (a few thousand km of moon-system offset).
+
+The test **skips** when no ephemeris blob is mounted, so a source-only checkout
+stays green; CI packs the full DE441 blob first and then runs
+`scripts/run_legacy_parity_suite.sh`, which includes it.
+
+---
+
+## 9. FFI Error Contract
+
+Every `swe_*` entry point is compiled `extern "C"`; a Rust panic there cannot
+unwind and calls `abort()`, killing the Flutter/CLI host with no catchable
+error. The contract is therefore **no panic across the ABI**:
+
+* Fallible internals return `Result<_, String>`; the C entry points translate
+  `Err` into `rc = -1` plus a message in `serr`.
+* Null output pointers are rejected before any dereference.
+* The deepest realistic failure is a request for the osculating lunar point
+  (`True Node`, `Osculating Apogee`, interpolated apsides) at a date with no
+  usable numerical Moon kernel. That path previously `unwrap()`ed the kernel;
+  it now surfaces
+  `"JD <t> outside analytical MOSEPH limits [-3000..+3000]"` (or the DE441
+  span message) as a normal error.
+* `tests/defensive_ffi_test.rs` pins both behaviours; the legacy harness suite
+  9 (`Defensive FFI Boundaries`) covers the remaining boundaries.
