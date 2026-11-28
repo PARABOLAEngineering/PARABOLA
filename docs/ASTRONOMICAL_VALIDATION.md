@@ -208,7 +208,15 @@ Tiers, in priority order for the default model (Stephenson–Morrison–Hohenker
    `STEPHENSON_2020 = −25.82`, `SE_TIDAL_26 = −26.0`).
 5. **Stephenson, Morrison & Hohenkerk (2016)**, Espenak & Meeus (2006) and
    the older classical polynomials for explicitly requested overrides /
-   cross-checks.
+   cross-checks. The historical codes now follow Swiss 2.10.04's own paths
+   rather than fitted stand-ins: the 1984 polynomial (which carries no tidal
+   term), Stephenson (1997) p. 508 with its 100-year blend onto `dt97`, the
+   Morrison & Stephenson (2004) parabola/blend/table transition, and the
+   shared `adjust_for_tidacc` epoch (`1955.5`, `0.000091072`). A dense sweep
+   from −3000 to 2300 agrees with `swe_deltat_ex` to ≤0.05 s for models 1–4;
+   the 2016 model's upstream 449 s discontinuity in the 0.1-day sliver just
+   below its `−720` spline knot is deliberately not reproduced (our curve
+   stays continuous there).
 
 The 2020 model is an intentional accuracy upgrade over legacy 2.10.03:
 deep-time now follows the audited long-term parabola (15,090.58 s at the

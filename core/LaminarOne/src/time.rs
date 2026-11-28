@@ -14,9 +14,10 @@
 use std::f64::consts::{PI, TAU};
 
 use crate::bindings::{
-    SEFLG_MOSEPH, SEFLG_SWIEPH, SEMOD_DELTAT_BORKOWSKI, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
+    SEFLG_MOSEPH, SEFLG_SWIEPH, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
+    SEMOD_DELTAT_MORRISON_STEPHENSON_2004, SEMOD_DELTAT_STEPHENSON_1997,
     SEMOD_DELTAT_STEPHENSON_ETC_2016, SEMOD_DELTAT_STEPHENSON_ETC_2020,
-    SEMOD_DELTAT_STEPHENSON_MORRISON_1984, SEMOD_DELTAT_STEPHENSON_MORRISON_1997,
+    SEMOD_DELTAT_STEPHENSON_MORRISON_1984,
     SEMOD_PREC_VONDRAK_2011, SEMOD_SIDT_IAU_1976, SEMOD_SIDT_IAU_2006, SEMOD_SIDT_LONGTERM,
     SE_GREG_CAL,
 };
@@ -198,119 +199,84 @@ fn interp_nodes(nodes: &[(f64, f64)], x: f64) -> f64 {
     y0 + (x - x0) / (x1 - x0) * (y1 - y0)
 }
 
-/// Calendar decimal year: Julian calendar before 1582-10-15, Gregorian after.
-fn calendar_decimal_year(jd: f64) -> f64 {
-    const GREGORIAN_START_JD: f64 = 2_299_160.5;
-    let cal = |y: i32| if julday(y, 1, 1, 0.0, 1) >= GREGORIAN_START_JD { 1 } else { 0 };
-    let greg = if jd >= GREGORIAN_START_JD { 1 } else { 0 };
-    let (y, _, _, _) = revjul(jd, greg);
-    let j0 = julday(y, 1, 1, 0.0, cal(y));
-    let j1 = julday(y + 1, 1, 1, 0.0, cal(y + 1));
-    y as f64 + (jd - j0) / (j1 - j0).max(365.0)
-}
-
 /// Tidal adjustment of a classic table (referenced to −26″/cy²) to the ephemeris in use.
 fn classic_tidal(year: f64, ephe_flag: i32) -> f64 {
-    if year >= 1955.0 {
+    if year >= 1955.5 {
         return 0.0;
     }
-    let b = year - 1955.0;
-    -0.000_091 * (ephemeris_tidal_accel(ephe_flag) + 26.0) * b * b
+    let b = year - 1955.5;
+    -0.000_091_072 * (ephemeris_tidal_accel(ephe_flag) + 26.0) * b * b
 }
 
 /// Lunar tidal acceleration (″/cy²) implied by the selected ephemeris; no
-/// ephemeris bit means the default (SWIEPH), as in `swe_calc`. The Moshier
-/// value is the reference's, measured black-box (flag-to-flag ΔT difference).
+/// ephemeris bit means the default (SWIEPH/DE441), as in `swe_calc`. Moshier
+/// carries DE404's value, and JPLEPH falls back to DE441 unless a JPL DE431
+/// file is open (which this engine does not load).
 fn ephemeris_tidal_accel(ephe_flag: i32) -> f64 {
-    let ef = ephe_flag as u32;
-    if (ef & SEFLG_MOSEPH) != 0 {
+    if (ephe_flag as u32 & SEFLG_MOSEPH) != 0 {
         -25.580
-    } else if (ef & SEFLG_SWIEPH) != 0 || (ef & (SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH)) == 0 {
-        -25.936
     } else {
-        -25.800
+        -25.936
     }
 }
-
-/// Shared 1620+ table: Astronomical Almanac yearly values to 1955, then the
-/// USNO observed/predicted table; `None` past its end.
-fn classic_table(year: f64) -> Option<f64> {
-    if year < 1955.0 {
-        let x = (year - 1620.0).max(0.0);
-        let i = (x.floor() as usize).min(AA_DELTAT_YEARLY_1620.len() - 2);
-        let f = x - i as f64;
-        return Some(AA_DELTAT_YEARLY_1620[i] + f * (AA_DELTAT_YEARLY_1620[i + 1] - AA_DELTAT_YEARLY_1620[i]));
-    }
-    interpolate_usno_deltat(year).filter(|_| year <= CLASSIC_TABLE_END)
-}
-
-/// The classic models leave the table at 2033.0 (the reference's table end).
-const CLASSIC_TABLE_END: f64 = 2033.0;
 
 fn classic_deltat(model: u32, jd_ut: f64, ephe_flag: i32) -> DeltaTProvenance {
     let y_jul = 2000.0 + (jd_ut - J2000) / 365.25;
     let y_greg = 2000.0 + (jd_ut - J2000) / 365.2425;
-    let y_cal = calendar_decimal_year(jd_ut);
     let table_start = if model == SEMOD_DELTAT_ESPENAK_MEEUS_2006 { 1633.7 } else { 1620.0 };
 
     if y_greg >= table_start {
-        if (1973.08..=2027.2).contains(&y_greg) {
-            if let (Some(tai_utc), Some((_, _, ut1_utc))) =
-                (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
-            {
-                return DeltaTProvenance {
-                    seconds: 32.184 + tai_utc - ut1_utc,
-                    source: DELTAT_OBSERVED,
-                    uncertainty_sec: 0.001,
-                };
-            }
-        }
-        if let Some(v) = classic_table(y_greg) {
-            return DeltaTProvenance {
-                seconds: v + classic_tidal(y_greg, ephe_flag),
-                source: DELTAT_AA_TABLE,
-                uncertainty_sec: if y_greg < 1955.0 { 0.5 } else { 0.05 },
-            };
-        }
-        // Past the table: fade the offset to −20 + 31·u² over 100 years.
-        let parabola = |y: f64| {
-            let u = (y - 1820.0) / 100.0;
-            -20.0 + 31.0 * u * u
-        };
-        let y0 = CLASSIC_TABLE_END;
-        let v0 = interpolate_usno_deltat(y0).unwrap_or(70.98);
-        let y0_jul = 2000.0 + (y0 - 2000.0) * (365.2425 / 365.25);
-        let fade = (1.0 - (y_jul - y0_jul) / 100.0).clamp(0.0, 1.0);
+        // The reference routes every pre-2016 model through `deltat_aa()` for
+        // the modern era: Bessel interpolation of the Astronomical Almanac /
+        // IERS annual table, then each model family's own future wing.
         return DeltaTProvenance {
-            seconds: parabola(y_jul) - (parabola(y0_jul) - v0) * fade,
-            source: DELTAT_EXTRAPOLATED,
-            uncertainty_sec: analytic_deltat_uncertainty(y_greg),
+            seconds: eval_aa_table_deltat_for(jd_ut, ephemeris_tidal_accel(ephe_flag), true),
+            source: DELTAT_AA_TABLE,
+            uncertainty_sec: if y_greg < 1955.0 { 0.5 } else { 0.05 },
         };
     }
 
     let (seconds, source) = match model {
         SEMOD_DELTAT_STEPHENSON_MORRISON_1984 => {
-            let e = (y_jul - 1800.0) / 100.0;
-            let v = if y_jul < 948.0 {
-                147.327_5 + e * (122.319_46 + e * 35.058_240)
+            // Reference polynomial (Stephenson & Morrison 1984, stated domain
+            // 948–1600, Borkowski before 948). It carries no tidal term in
+            // Swiss Ephemeris, so it is ephemeris-independent.
+            let b = 0.01 * (y_jul - 2000.0);
+            let v = if y_jul >= 948.0 {
+                (23.58 * b + 100.3) * b + 101.6
             } else {
-                -4.540_4 + e * (5.799_27 + e * 23.638_222)
+                35.0 * (b + 3.75) * (b + 3.75) + 40.0
             };
             (v, DELTAT_SM1984)
         }
         SEMOD_DELTAT_STEPHENSON_1997 => {
+            // Stephenson (1997) p. 508, −20 + 35·b² before −500 with a
+            // 100-year blend onto `dt97`; the table then runs to 1600 and
+            // blends linearly into the 1620 Astronomical Almanac value.
             let w = (y_jul - 1735.0) / 100.0;
-            let v = if y_jul < -600.0 {
-                -20.0 + 35.0 * w * w
-            } else if y_jul < -500.0 {
-                -17_017.141_4 + w * (-795.456_64 + w * 32.107_945)
+            let v = if y_jul < -500.0 {
+                let mut ans = -20.0 + 35.0 * w * w + classic_tidal(y_jul, ephe_flag);
+                if y_jul >= -600.0 {
+                    let b0 = 0.01 * (-500.0 - 1735.0);
+                    let at_table = STEPHENSON_1997_TABLE[0]
+                        + classic_tidal(-500.0, ephe_flag);
+                    let at_formula = -20.0 + 35.0 * b0 * b0
+                        + classic_tidal(y_jul, ephe_flag);
+                    let dd = at_formula - at_table;
+                    ans -= dd * 0.01 * (y_jul + 600.0);
+                }
+                ans
             } else if y_jul < 1600.0 {
                 let x = (y_jul + 500.0) / 50.0;
                 let i = (x.floor() as usize).min(STEPHENSON_1997_TABLE.len() - 2);
                 let f = x - i as f64;
-                STEPHENSON_1997_TABLE[i] + f * (STEPHENSON_1997_TABLE[i + 1] - STEPHENSON_1997_TABLE[i])
+                STEPHENSON_1997_TABLE[i]
+                    + f * (STEPHENSON_1997_TABLE[i + 1] - STEPHENSON_1997_TABLE[i])
+                    + classic_tidal(y_jul, ephe_flag)
             } else {
-                110.0 + (y_jul - 1600.0) / 20.0 * (AA_DELTAT_YEARLY_1620[0] - 110.0)
+                110.0
+                    + (y_jul - 1600.0) / 20.0 * (AA_DELTAT_YEARLY_1620[0] - 110.0)
+                    + classic_tidal(y_jul, ephe_flag)
             };
             (v, DELTAT_S1997)
         }
@@ -319,30 +285,45 @@ fn classic_deltat(model: u32, jd_ut: f64, ephe_flag: i32) -> DeltaTProvenance {
                 let u = (y - 1820.0) / 100.0;
                 -20.0 + 32.0 * u * u
             };
-            let v = if y_greg < -1100.0 {
-                parabola(y_greg)
-            } else if y_cal < -1000.0 {
-                // Black-box transition from the parabola onto the table (≤ 0.45 s).
-                let s = ((y_greg + 1100.0) / 100.0).clamp(0.0, 1.0);
-                parabola(y_greg) + (-0.064_60 + s * (-24.154_01 + s * -3.542_20))
-            } else if y_cal < 1600.0 {
-                interp_nodes(&MORRISON_STEPHENSON_2004_TABLE, y_cal)
+            // Reference `deltat_stephenson_morrison_2004_1600()`: the
+            // long-term parabola before −1000, blended over 100 years onto
+            // the table's first node (25400 s at −1000). The table itself is
+            // indexed with the reference's slightly shifted Julian years.
+            let v = if y_greg < -1000.0 {
+                let mut ans = parabola(y_greg) + classic_tidal(y_greg, ephe_flag);
+                if y_greg >= -1100.0 {
+                    let at_table = 25_400.0 + classic_tidal(-1000.0, ephe_flag);
+                    let at_formula =
+                        parabola(-1000.0) + classic_tidal(y_greg, ephe_flag);
+                    let dd = at_formula - at_table;
+                    ans -= dd * 0.01 * (y_greg + 1100.0);
+                }
+                ans
+            } else if y_greg < 1600.0 {
+                let yjul = 2000.0 + (jd_ut - 2_451_557.5) / 365.25;
+                interp_nodes(&MORRISON_STEPHENSON_2004_TABLE, yjul)
+                    + classic_tidal(y_greg, ephe_flag)
             } else {
-                120.0 + (y_cal - 1600.0) / 20.0 * (AA_DELTAT_YEARLY_1620[0] - 120.0)
+                120.0
+                    + (y_greg - 1600.0) / 20.0 * (AA_DELTAT_YEARLY_1620[0] - 120.0)
+                    + classic_tidal(y_greg, ephe_flag)
             };
             (v, DELTAT_MS2004)
         }
         _ => (eval_espenak_meeus_2006(y_greg), DELTAT_ESPENAK),
     };
-    // Stephenson & Morrison (1984) does not depend on the ephemeris in the
-    // reference: its tidal term is fixed at the default (SWIEPH) value.
-    let tidal_flag = if model == SEMOD_DELTAT_STEPHENSON_MORRISON_1984 {
-        SEFLG_SWIEPH as i32
-    } else {
-        ephe_flag
+    // 1984 has no tidal term in the reference; 1997 is evaluated in Julian
+    // years, 2004 and Espenak in Gregorian years.
+    let seconds = match model {
+        // 1984 has no tidal term; 1997/2004 are adjusted inside their
+        // branches; only Espenak & Meeus is adjusted here.
+        SEMOD_DELTAT_STEPHENSON_MORRISON_1984
+        | SEMOD_DELTAT_STEPHENSON_1997
+        | SEMOD_DELTAT_MORRISON_STEPHENSON_2004 => seconds,
+        _ => seconds + classic_tidal(y_greg, ephe_flag),
     };
     DeltaTProvenance {
-        seconds: seconds + classic_tidal(y_greg, tidal_flag),
+        seconds,
         source,
         uncertainty_sec: analytic_deltat_uncertainty(y_greg),
     }
@@ -376,18 +357,6 @@ fn eval_smh2016_spline(year: f64) -> f64 {
     let r = SMH2016_SPLINE[idx];
     let t = (year - r[0]) / (r[1] - r[0]);
     r[2] + t * (r[3] + t * (r[4] + t * r[5]))
-}
-
-/// Ephemeris-compatible tidal acceleration for the `ΔT` model correction.
-/// Matches Swiss Ephemeris 2.10.4: DE441 for SWIEPH/JPLEPH (our mounted pack),
-/// Moshier's DE404 value for MOSEPH.
-fn deltat_tidal_acc(ephe_flag: i32) -> f64 {
-    let ef = ephe_flag as u32;
-    if (ef & SEFLG_MOSEPH) != 0 {
-        -25.580
-    } else {
-        -25.936
-    }
 }
 
 /// Addendum 2020 + Horizons long-term parabola, evaluated in UT Julian days.
@@ -438,12 +407,22 @@ fn adjust_aa_for_tidacc(ans: f64, y: f64, tid_acc: f64) -> f64 {
 /// Bit-for-bit the interpolation in Swiss Ephemeris 2.10.04 `deltat_aa()`,
 /// including its `Y` epoch convention (Julian years since JD 2451544.5).
 fn eval_aa_table_deltat(jd_ut: f64, tid_acc: f64) -> f64 {
+    eval_aa_table_deltat_for(jd_ut, tid_acc, false)
+}
+
+/// As [`eval_aa_table_deltat`], but with the pre-2016 models' future wing
+/// (`-20 + 31·u²`, u = (Y − 1820)/100) instead of the 2016/2020 cubic.
+fn eval_aa_table_deltat_for(jd_ut: f64, tid_acc: f64, classic_future: bool) -> f64 {
     const TAB_START: f64 = 1620.0;
     let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
     let tabsiz = DELTAT_AA_ANNUAL.len();
     let tab_end = TAB_START + tabsiz as f64 - 1.0;
     if y > tab_end {
-        return eval_future_aa_deltat(y);
+        return if classic_future {
+            eval_classic_future_aa_deltat(y)
+        } else {
+            eval_future_aa_deltat(y)
+        };
     }
     let iy = ((y.floor() - TAB_START) as isize).clamp(0, tabsiz as isize - 1) as usize;
     let mut ans = DELTAT_AA_ANNUAL[iy];
@@ -510,6 +489,23 @@ fn eval_future_aa_deltat(year: f64) -> f64 {
             + b2 * 521.0 / 3000.0
             + 64.0;
         ans + (ans2 - TAB_END_VALUE) * (year - (TAB_END + 100.0)) * 0.01
+    } else {
+        ans
+    }
+}
+
+/// `deltat_aa()` future wing for the pre-2016 models: Stephenson's (1997)
+/// `-20 + 31·u²` parabola, blended linearly onto the last tabulated value
+/// (`70.98 s` at 2033) over 100 years, exactly as Swiss Ephemeris 2.10.04.
+fn eval_classic_future_aa_deltat(year: f64) -> f64 {
+    const TAB_END: f64 = 2033.0;
+    let b = 0.01 * (year - 1820.0);
+    let ans = -20.0 + 31.0 * b * b;
+    if year <= TAB_END + 100.0 {
+        let b2 = 0.01 * (TAB_END - 1820.0);
+        let ans2 = -20.0 + 31.0 * b2 * b2;
+        let ans3 = DELTAT_AA_ANNUAL[DELTAT_AA_ANNUAL.len() - 1];
+        ans + (ans2 - ans3) * (year - (TAB_END + 100.0)) * 0.01
     } else {
         ans
     }
@@ -594,7 +590,6 @@ const DELTAT_AA_FUTURE: &str =
     "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 2.10.4 future wing)";
 const DELTAT_AA_TABLE: &str =
     "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2033)";
-const DELTAT_EXTRAPOLATED: &str = "Extrapolation into the long-term parabola (beyond the USNO table)";
 const DELTAT_SM1984: &str = "Stephenson & Morrison (1984)";
 const DELTAT_S1997: &str = "Stephenson (1997) table";
 const DELTAT_MS2004: &str = "Morrison & Stephenson (2004) table";
@@ -642,9 +637,10 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
             // Legacy 2016 model, kept opt-in for cross-checks against SE 2.10.03.
             const JD_1955: f64 = 2_435_108.5; // 1 Jan 1955
             if jd_ut < JD_1955 {
-                let mut dt = eval_smh2016_spline(year);
-                let b = year - 1955.5;
-                dt += -0.000_091_072 * (deltat_tidal_acc(ephe_flag) - (-25.85)) * b * b;
+                let y_greg = 2000.0 + (jd_ut - J2000) / 365.2425;
+                let mut dt = eval_smh2016_spline(y_greg);
+                let b = y_greg - 1955.5;
+                dt += -0.000_091_072 * (ephemeris_tidal_accel(ephe_flag) - (-25.85)) * b * b;
                 if jd_ut >= JD_1955 - 1000.0 {
                     dt += (1.0 - (JD_1955 - jd_ut) / 1000.0) * 0.661_021_8;
                 }
@@ -679,7 +675,7 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
                 (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
             } else {
                 (
-                    eval_aa_table_deltat(jd_ut, deltat_tidal_acc(ephe_flag)),
+                    eval_aa_table_deltat(jd_ut, ephemeris_tidal_accel(ephe_flag)),
                     DELTAT_AA_TABLE,
                 )
             };
@@ -694,7 +690,7 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
             // own everything before 1962; observed IERS/USNO data after that.
             const JD_1962: f64 = 2_437_665.5; // 1 Jan 1962
             if jd_ut < JD_1962 {
-                let mut dt = eval_smh2020_deltat(jd_ut, deltat_tidal_acc(ephe_flag));
+                let mut dt = eval_smh2020_deltat(jd_ut, ephemeris_tidal_accel(ephe_flag));
                 // Linear 1000-day bridge to the observed series at 1962,
                 // as in `calc_deltat()` (2020 model only).
                 if jd_ut >= JD_1962 - 1000.0 {
@@ -735,7 +731,7 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
                 (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
             } else {
                 (
-                    eval_aa_table_deltat(jd_ut, deltat_tidal_acc(ephe_flag)),
+                    eval_aa_table_deltat(jd_ut, ephemeris_tidal_accel(ephe_flag)),
                     DELTAT_AA_TABLE,
                 )
             };
@@ -1053,17 +1049,68 @@ mod tests {
     }
 
     #[test]
+    fn classic_deltat_models_match_swiss_2_10_04_anchors() {
+        // Recorded from Swiss Ephemeris 2.10.04 `swe_deltat_ex()` for the
+        // historical model codes, with the DE441 tidal acceleration.
+        let anchors: &[(u32, f64, f64)] = &[
+            (1, 1600.0, 77.673),
+            (1, 1700.0, 8.620),
+            (1, -500.0, 15_843.924),
+            (1, -3000.0, 74_903.864),
+            (2, 1600.0, 109.269),
+            (2, 1700.0, 8.620),
+            (2, -500.0, 16_764.037),
+            (2, -3000.0, 78_304.257),
+            (3, 1600.0, 119.265),
+            (3, -500.0, 17_154.572),
+            (3, -3000.0, 74_180.547),
+            (4, 1600.0, 119.263),
+            (4, -500.0, 17_168.513),
+            (4, -3000.0, 74_180.547),
+            (5, 1600.0, 90.368),
+            (5, 1700.0, 15.094),
+            (5, -500.0, 16_843.402),
+            (5, -3000.0, 75_354.633),
+            (5, 2300.0, 296.992),
+            (6, 1600.0, 110.460),
+            (6, 1700.0, 14.789),
+            (6, -500.0, 17_003.064),
+            (6, -3000.0, 73_311.271),
+        ];
+        ensure_auto_mounted(None);
+        for &(model, year, want) in anchors {
+            let jd = J2000 + (year - 2000.0) * 365.2425;
+            let got =
+                deltat_sec_with_model(jd, model as i32, SEFLG_SWIEPH as i32);
+            assert!(
+                (got - want).abs() < 0.05,
+                "model {model} at year {year}: got {got:.3} s, reference {want:.3} s"
+            );
+        }
+    }
+
+    #[test]
     fn legacy_models_still_report_their_own_source() {
-        let espenak = deltat_provenance(
+        let ancient = deltat_provenance(
+            JD_BC500,
+            SEMOD_DELTAT_ESPENAK_MEEUS_2006 as i32,
+            0,
+        );
+        assert_eq!(ancient.source, DELTAT_ESPENAK);
+        // After 1620 every historical model is routed through the same
+        // Astronomical Almanac / IERS table, exactly as the reference.
+        let modern = deltat_provenance(
             JD_2020,
             SEMOD_DELTAT_ESPENAK_MEEUS_2006 as i32,
             0,
         );
-        assert!(espenak.seconds.is_finite());
         assert!(
-            espenak.source.contains("Espenak") || espenak.source.contains("observed"),
+            matches!(
+                modern.source,
+                DELTAT_OBSERVED | DELTAT_AA_TABLE | DELTAT_AA_FUTURE
+            ),
             "got {}",
-            espenak.source
+            modern.source
         );
     }
 }

@@ -9,7 +9,7 @@ use laminar_one::bindings::{
     SE_SATURN, SE_SIDM_LAHIRI, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA,
     SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH,
     SEMOD_DELTAT_STEPHENSON_ETC_2016, swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2,
-    swe_julday,
+    swe_julday, swe_set_astro_models,
 };
 use laminar_one::engine::parallel_get_chart_planets_batch;
 use laminar_one::{clear_ephemeris_cache, get_ephemeris_cache_stats, swe_set_sid_mode_if_changed};

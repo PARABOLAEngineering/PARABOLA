@@ -5,7 +5,7 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 ## [Unreleased]
 
 ### Changed (ΔT)
-- **ΔT model 6 is the new default**: Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" (HMNAO Table S15 v. 2020), matching upstream Swiss Ephemeris 2.10.04's default. Models 1–5 were repaired to match the reference within 0.11 s from 1600 on (models 1–4 had been placeholders; codes 2 and 3 were mislabelled). The parity suite now runs against upstream 2.10.04 (pinned, unmodified, gitignored, black-box only) and passes all 10 suites.
+- **ΔT model 6 is the new default**: Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" (HMNAO Table S15 v. 2020), matching upstream Swiss Ephemeris 2.10.04's default. Models 1–4 now follow the reference's own historical paths (1984 polynomial, Stephenson 1997 blend, Morrison–Stephenson 2004 parabola/table transition, exact `adjust_for_tidacc`) and agree with `swe_deltat_ex` to ≤0.05 s in a dense −3000…2300 sweep; model 5 is exact outside the upstream 449 s sliver at its `−720` spline knot, which we intentionally keep continuous. The parity suite now runs against upstream 2.10.04 (pinned, unmodified, gitignored, black-box only) and passes all 10 suites.
 
 ### Fixed (provenance & UI)
 - **Licensing statement corrected**: `NOTICE` no longer claims Laminar One contains no Swiss Ephemeris source code; it documents that several modules were first written by a contributor who read that source and await independent clean-room review (`docs/PROVENANCE.md`).
