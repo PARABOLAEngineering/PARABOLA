@@ -421,8 +421,10 @@ impl SuiteReport {
             self.max_metric,
             self.max_desc
         );
-        for a in &self.accepted_notes {
-            println!("  ACCEPTED: {a}");
+        if env::var_os("PARABOLA_QUIET").is_none() {
+            for a in &self.accepted_notes {
+                println!("  ACCEPTED: {a}");
+            }
         }
         for f in &self.failures {
             println!("  FAIL: {f}");
@@ -1728,6 +1730,18 @@ fn run_suite_10_mt_stress(new: Arc<Api>) -> usize {
     r.finish()
 }
 
+/// `PARABOLA_SUITE=3` or `PARABOLA_SUITE=2,4` runs only the named suites.
+/// Unset/empty runs all ten, which stays the release gate.
+fn suite_selected(n: usize) -> bool {
+    match env::var("PARABOLA_SUITE") {
+        Ok(v) if !v.trim().is_empty() => v
+            .split(',')
+            .filter_map(|s| s.trim().parse::<usize>().ok())
+            .any(|x| x == n),
+        _ => true,
+    }
+}
+
 fn main() {
     let new_so = env::var("PARABOLA_NEW_SO").unwrap_or_else(|_| DEFAULT_NEW_SO.to_string());
     let old_so = env::var("PARABOLA_OLD_SO").unwrap_or_else(|_| DEFAULT_OLD_SO.to_string());
@@ -1740,17 +1754,23 @@ fn main() {
     let new = Arc::new(Api::load(&new_so, &new_ephe));
     let old = Arc::new(Api::load(&old_so, &old_ephe));
 
+    if let Ok(filter) = env::var("PARABOLA_SUITE") {
+        if !filter.trim().is_empty() {
+            println!("PARABOLA_SUITE={filter} — running selected suites only");
+        }
+    }
+
     let mut total_fails = 0usize;
-    total_fails += run_suite_1_houses(&old, &new);
-    total_fails += run_suite_2_flags_sidereal(&old, &new);
-    total_fails += run_suite_3_lunar_nodaps(&old, &new);
-    total_fails += run_suite_4_horizon(&old, &new);
-    total_fails += run_suite_5_eclipses(&old, &new);
-    total_fails += run_suite_6_pheno(&old, &new);
-    total_fails += run_suite_7_fixstars(&old, &new);
-    total_fails += run_suite_8_calendar_deeptime(&old, &new);
-    total_fails += run_suite_9_defensive_ffi(&new);
-    total_fails += run_suite_10_mt_stress(Arc::clone(&new));
+    if suite_selected(1) { total_fails += run_suite_1_houses(&old, &new); }
+    if suite_selected(2) { total_fails += run_suite_2_flags_sidereal(&old, &new); }
+    if suite_selected(3) { total_fails += run_suite_3_lunar_nodaps(&old, &new); }
+    if suite_selected(4) { total_fails += run_suite_4_horizon(&old, &new); }
+    if suite_selected(5) { total_fails += run_suite_5_eclipses(&old, &new); }
+    if suite_selected(6) { total_fails += run_suite_6_pheno(&old, &new); }
+    if suite_selected(7) { total_fails += run_suite_7_fixstars(&old, &new); }
+    if suite_selected(8) { total_fails += run_suite_8_calendar_deeptime(&old, &new); }
+    if suite_selected(9) { total_fails += run_suite_9_defensive_ffi(&new); }
+    if suite_selected(10) { total_fails += run_suite_10_mt_stress(Arc::clone(&new)); }
 
     println!("================================================================");
     println!("TOTAL EDGE-CASE PARITY FAILURES: {total_fails}");
