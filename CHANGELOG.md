@@ -13,6 +13,8 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **Blaze-first builds**: all build/release scripts and `scripts/rust_tool.sh` use `blaze` when installed and fall back to `cargo`, with `PARABOLA_FORCE_CARGO=1` as an escape hatch.
 - **Portable Unix scripts**: bash 3.2/macOS-safe icon generation and packaging (`install_file`, `cp -R`, version-sort/`objdump`/`nproc` fallbacks), and a multi-platform `flake.nix` devShell (Linux + macOS, x86_64 + arm64).
 - **LAN sync copy**: pairs an unlimited number of PARABOLA devices (phones, tablets, desktops, servers) and teases the roadmap of live collaboration and integrated content creation.
+- **Inline Create Case validation**: date and location problems render under the field and focus the input instead of raising a blocking bottom snackbar; the format hint and validator share one helper so they cannot drift.
+- **Readable accent text**: a new `primaryText` token darkens light-mode accent labels to WCAG AA (≥4.5:1) while fills, pills and icons keep the brighter accent — applied to every coloured text style, the iOS nav bar, tabs and text buttons.
 
 ## [1.0.0] - 2026-11-21
 
