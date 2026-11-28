@@ -45,4 +45,33 @@ void main() {
     final args = out.readAsStringSync().split('\u0000')..removeLast();
     expect(args, ['-a', 'PARABOLA', '-i', 'org.deptoftheunseen.PARABOLA', '--', nasty, nasty]);
   });
+
+  test('generated Windows PowerShell scripts parse cleanly (needs pwsh)',
+      () async {
+    final which = await Process.run('sh', ['-c', 'command -v pwsh']);
+    if (which.exitCode != 0) {
+      markTestSkipped('pwsh not installed');
+      return;
+    }
+    final dir = await Directory.systemTemp.createTemp('parabola_ps_');
+    addTearDown(() => dir.delete(recursive: true));
+    final scripts = DesktopNotifier.instance.debugWindowsScripts(
+        title: nasty, body: nasty, deepLinkUri: 'parabola://v1/cases/a?x=1&y=2');
+    final files = <String>[];
+    for (var i = 0; i < scripts.length; i++) {
+      final f = File('${dir.path}/s$i.ps1')..writeAsStringSync(scripts[i]);
+      files.add(f.path);
+    }
+    final list = files.map((f) => "'$f'").join(',');
+    final r = await Process.run('pwsh', [
+      '-NoProfile',
+      '-NonInteractive',
+      '-Command',
+      'foreach (\$f in @($list)) { \$t=\$null; \$e=\$null; '
+          '[void][System.Management.Automation.Language.Parser]::ParseFile(\$f,[ref]\$t,[ref]\$e); '
+          'foreach (\$x in \$e) { Write-Output ("{0}: {1}" -f \$f, \$x.Message) } }',
+    ]);
+    expect(r.exitCode, 0, reason: r.stderr.toString());
+    expect(r.stdout.toString().trim(), isEmpty, reason: 'parse errors: ${r.stdout}');
+  });
 }

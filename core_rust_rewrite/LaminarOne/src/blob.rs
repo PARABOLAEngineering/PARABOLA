@@ -9,6 +9,7 @@
 
 use std::collections::HashMap;
 use std::ffi::CStr;
+#[cfg(unix)]
 use std::fs::File;
 use std::os::raw::{c_char, c_int};
 use std::path::{Path, PathBuf};
@@ -177,7 +178,6 @@ impl MappedRegion {
         }
         #[cfg(not(unix))]
         {
-            let _ = &File::open;
             let bytes = std::fs::read(path).map_err(|e| format!("read {}: {e}", path.display()))?;
             if bytes.len() < 56 {
                 return Err("blob file smaller than 56-byte header".to_string());

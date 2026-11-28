@@ -550,6 +550,14 @@ foreach (\$s in \$n.GetScheduledToastNotifications()) { if (\$ids -contains \$s.
   Future<void> _windowsScheduleBatch(List<_PendingSchedule> batch) async {
     if (batch.isEmpty) return;
     await _ensureWindowsIdentity();
+    if (await _runPowerShell(_windowsScheduleScript(batch))) {
+      for (final item in batch) {
+        item.ok = true;
+      }
+    }
+  }
+
+  String _windowsScheduleScript(List<_PendingSchedule> batch) {
     final buf = StringBuffer(_windowsPrelude())
       ..writeln(_windowsCancelScript(batch.map((b) => b.notificationId).toList()));
     for (final item in batch) {
@@ -562,12 +570,30 @@ foreach (\$s in \$n.GetScheduledToastNotifications()) { if (\$ids -contains \$s.
 \$n.AddToSchedule(\$s)
 ''');
     }
-    if (await _runPowerShell(buf.toString())) {
-      for (final item in batch) {
-        item.ok = true;
-      }
-    }
+    return buf.toString();
   }
+
+  /// The exact PowerShell scripts sent for one show, one scheduled alert and
+  /// one cancel, for syntax checks in tests.
+  @visibleForTesting
+  List<String> debugWindowsScripts({
+    required String title,
+    required String body,
+    String? deepLinkUri,
+  }) =>
+      [
+        _windowsPrelude() + _windowsShowScript(42, title, body, deepLinkUri),
+        _windowsScheduleScript([
+          _PendingSchedule(
+            notificationId: 42,
+            title: title,
+            body: body,
+            triggerAtUtc: DateTime.utc(2030, 1, 2, 3, 4, 5),
+            deepLinkUri: deepLinkUri,
+          ),
+        ]),
+        _windowsPrelude() + _windowsCancelScript([42, 43]),
+      ];
 
   /// Toast XML; a deep link makes the toast open it through the registered
   /// `parabola:` protocol when clicked.

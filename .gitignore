@@ -52,3 +52,6 @@ flutter_ui/android/.gradle/
 /experimental_cleanroom_core/
 *.bin
 parity_bench/edge_case_parity_local
+
+# Windows cross-build output (scripts/check_windows_build.sh)
+/target-win/
