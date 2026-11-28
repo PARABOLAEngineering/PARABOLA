@@ -150,3 +150,95 @@ error. The contract is therefore **no panic across the ABI**:
   span message) as a normal error.
 * `tests/defensive_ffi_test.rs` pins both behaviours; the legacy harness suite
   9 (`Defensive FFI Boundaries`) covers the remaining boundaries.
+
+---
+
+## 10. ΔT Provenance
+
+`ΔT = TT − UT1` is not an ephemeris quantity and cannot be measured
+astronomically from a chart date, so every value is a **model choice**. To
+avoid that choice being silent, `laminar_one::time::deltat_provenance(jd_ut,
+model, ephe_flag)` returns:
+
+| field | meaning |
+|---|---|
+| `seconds` | the ΔT used for the conversion |
+| `source` | the tier that produced it |
+| `uncertainty_sec` | order-of-magnitude 1σ advisory, not a covariance |
+
+Tiers, in priority order for the default model:
+
+1. **Observed IERS**: `UT1−UTC` from the EOP table plus `TAI−UTC` steps,
+   1973–2027, uncertainty ~1 ms. This is why the 2026 Moon accepted class
+   exists at all: the UT1 conversion is observed, not modelled.
+2. **USNO historic/predicted table**, 1955–2033.
+3. **Stephenson, Morrison & Hohenkerk (2016)** Table S15 spline with the
+   tidal-acceleration correction, plus the long-term tidal parabola outside
+   `−720…2016`; advisory uncertainty grows to seconds/centuries away from
+   the telescopic era.
+4. **Espenak & Meeus (2006)** / classical polynomials for the explicitly
+   requested override models.
+
+Every `FullChartAnalysis` carries the same information as `deltatSec`,
+`deltatUncertaintySec`, `deltatSource` and `jdTT` (camelCase on the wire), so
+the GUI, CLI and exports can label a deep-time chart with the modelled time
+scale instead of presenting it as if it were measured. `jdTT` is derived as
+`jd_ut + ΔT/86400`; the ephemeris itself always evaluates at TT.
+
+---
+
+## 11. Thread-Local Model Scoping
+
+The legacy ABI exposes process-wide setters (`swe_set_astro_models`,
+`swe_set_sid_mode`, `swe_set_topo`). PARABOLA's sidereal `LegacyCompat` path
+sometimes needs a *different* precession/nutation/bias tuple or ayanamsha for
+one chart only. That is what `ScopedStateGuard` is for, and it must be
+thread-scoped:
+
+* `ScopedStateGuard::enter` writes the tuple and sidereal mode into the
+  **current thread's** snapshot only (`cache::set_astro_models_tls`,
+  `cache::set_sid_mode_tls`) and restores the previous snapshot on `Drop`.
+* It never touches the process-wide atomics. Writing them would leak a
+  temporary model into every chart computed later — and into other Rayon
+  workers mid-calculation, which is exactly the class of cross-thread
+  contamination the parallel TLS regression test hunts for.
+* Because the atomics stay put, new threads always initialise from the
+  documented defaults; only explicit `swe_set_*` calls change them.
+* `sidereal::tests::regression::scoped_model_guard_never_mutates_process_defaults`
+  pins this by observing the defaults from a fresh thread before and after
+  a guarded scope.
+
+---
+
+## 12. Legacy Vector Test Tolerances
+
+`tests/ephemeris_cache_test.rs` cross-checks the engine against vectors
+captured from the unpatched upstream SWISSEPH 3 DE441 `.se1` library
+(2026-11-28). An earlier revision stored values produced by this engine
+itself; those went stale after the ΔT / lunar-kernel changes (the deep-time
+rows drifted by 0.018° for the Sun and 0.235° for the Moon while the two
+engines still agreed to 2e-6°). Re-capturing from legacy keeps the test an
+independent oracle rather than a golden file that has to be re-blessed after
+every model change.
+
+Bounds, and why each is not tighter:
+
+* **Positions, telescopic era.** `1e-4 deg` (0.36″). Most bodies agree near
+  `1e-7 deg`; the Moon row at 2026 is `~0.2 s` of ΔT apart because the legacy
+  table predates the current IERS update. That is the accepted class, not an
+  ephemeris error.
+* **Deep time.** `5e-4 × speed + 1e-5 deg`. The engine uses SMH2016 plus the
+  ephemeris-dependent tidal term, while legacy extrapolates a LoD-based
+  formula past its table. At `+16500 CE` that leaves a ~28 s offset; since a
+  constant time offset moves a body by `speed × Δt`, the bound scales with
+  the reference speed (Sun 3.2e-4°, Moon 4.6e-3°). At `-12000 CE` the two
+  engines agree to `2.1e-6°`; the bound there is headroom, not observed drift.
+* **Chiron.** Latitude bound `5e-5 deg` and distance `5e-6 AU`: the clean-room
+  Keplerian element set differs from legacy's asteroid ephemeris by ~0.1″.
+* **Speeds.** `1e-4 deg/day` everywhere. The central-difference convention
+  (A3) includes the light-time/aberration derivative the legacy analytic
+  speed omits, so it cannot match to sub-mas/day by construction. This is the
+  *more accurate* side of the pair.
+
+The independent accuracy oracle remains `tests/horizons_reference_test.rs`
+(§8), which is derived from neither engine.
