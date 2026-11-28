@@ -97,7 +97,7 @@ if [ ! -e .gitmodules ] && [ -z "$(git ls-files -s | awk '$1=="160000"')" ]; the
 else
   fail ".gitmodules or a gitlink exists; LaminarOne must stay tracked in-tree"
 fi
-if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AUDIT.md' ':!flutter_ui/assets/licenses/' ':!scripts/verify_release_readiness.sh' ':!THIRD_PARTY_NOTICES.md' ':!core_rust_rewrite/LaminarOne/pack_cleanroom_ephe.py' ':!docs/*_HANDOFF.md' >/dev/null; then
+if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AUDIT.md' ':!flutter_ui/assets/licenses/' ':!scripts/verify_release_readiness.sh' ':!THIRD_PARTY_NOTICES.md' ':!core/LaminarOne/pack_cleanroom_ephe.py' ':!docs/*_HANDOFF.md' >/dev/null; then
   fail "AGPL/Affero license text found outside the relicensing notes (git grep -nE 'AGPL|Affero')"
 else
   pass "No AGPL declarations outside the relicensing notes"

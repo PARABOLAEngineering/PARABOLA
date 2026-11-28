@@ -4,7 +4,7 @@
 **Base:** `f57056d` (master, via merge `60399ff`)
 **Tip at handoff:** `b712b14` — *per-body wheel semantics + static vault skeletons* (release/store work continues after it; see `docs/RELEASE_HANDOFF.md`)
 **Scope:** `flutter_ui/lib` + `flutter_ui/shaders` + `flutter_ui/pubspec.yaml` + `docs/`
-**Core:** untouched. `core_rust_rewrite/LaminarOne`, `parity_bench/`, `src/`, `apheliond/` unchanged by this branch's UI commits.
+**Core:** untouched. `core/LaminarOne`, `parity_bench/`, `src/`, `apheliond/` unchanged by this branch's UI commits.
 
 ---
 

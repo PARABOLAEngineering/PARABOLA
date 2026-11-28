@@ -3,7 +3,7 @@
 Status: **DONE — Suite 4: 120 → 0 failures (403/403 pass, max deviation 0.23 s).**
 
 Scope: `swe_refrac`, `swe_refrac_extended`, `swe_azalt`, `swe_azalt_rev`, `swe_rise_trans`,
-`swe_rise_trans_true_hor` in `core_rust_rewrite/LaminarOne/src/houses.rs` (refraction / horizon /
+`swe_rise_trans_true_hor` in `core/LaminarOne/src/houses.rs` (refraction / horizon /
 rise-set section only; the house-system code above it is untouched). Harness: only the suite-2 typo
 fix (`flg` → `iflag`); `run_suite_4_horizon` needed no change (no tolerance was loosened).
 Eclipse code (`astrometry.rs`) does not call any of these routines. `geom.rs`

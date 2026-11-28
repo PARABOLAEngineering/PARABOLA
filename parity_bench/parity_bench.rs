@@ -44,9 +44,9 @@ const RAD2DEG: f64 = 180.0 / std::f64::consts::PI;
 const DEG2RAD: f64 = std::f64::consts::PI / 180.0;
 
 const NEW_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/liblaminar_one.so";
-const NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core_rust_rewrite/LaminarOne/ephe";
+const NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core/LaminarOne/ephe";
 const OLD_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/libold_laminar.so";
-const OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core_rust_rewrite/LaminarOne/ephe";
+const OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core/LaminarOne/ephe";
 const BENCH_DIR: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench";
 const CLI_BIN: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/parabola";
 

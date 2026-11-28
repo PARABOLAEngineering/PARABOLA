@@ -76,7 +76,7 @@ jobs:
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
-          python3 core_rust_rewrite/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_swisseph_parity_suite.sh
 
       - name: Verify iOS plist, shell scripts, and Flutter F-Droid analyzer

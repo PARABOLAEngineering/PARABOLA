@@ -8,7 +8,7 @@
 ## 1. Existing Architecture Reuse Doctrine (No-Rewrite Enforcement)
 
 PARABOLA is already an optimized, offline-first, deterministic four-layer system (`AGENTS.md`):
-1. **Core (`core_rust_rewrite/LaminarOne` + `src/`):** clean-room pure-Rust LaminarOne ephemeris engine (no Swiss Ephemeris code) + packed JPL `DE441` blob, 6-stage pure-Rust 3×3 orthogonal `laminar_one::sidereal` engine, thread-local caches, Rayon parallelism, `analysis.rs`, `dasha.rs`, `lots.rs`, `arabic_parts.rs`, `zr.rs`, `timeline.rs`, `patterns.rs`, `script.rs`, `phenomena.rs`, `fixed_stars.rs`, `lunations.rs`, `knowledge*.rs`, `cases.rs`, `ui_theme.rs`.
+1. **Core (`core/LaminarOne` + `src/`):** clean-room pure-Rust LaminarOne ephemeris engine (no Swiss Ephemeris code) + packed JPL `DE441` blob, 6-stage pure-Rust 3×3 orthogonal `laminar_one::sidereal` engine, thread-local caches, Rayon parallelism, `analysis.rs`, `dasha.rs`, `lots.rs`, `arabic_parts.rs`, `zr.rs`, `timeline.rs`, `patterns.rs`, `script.rs`, `phenomena.rs`, `fixed_stars.rs`, `lunations.rs`, `knowledge*.rs`, `cases.rs`, `ui_theme.rs`.
 2. **Daemon & Intent Bus (`apheliond` + `src/intent.rs`):** Every pure computation and vault action is exposed as a typed `Command`/`CommandResult` wrapped in `dispatch_intent_traced` with flight-recorder telemetry (`FLIGHT_RECORDER`) and Unix-socket IPC.
 3. **Standalone CLI (`src/cli.rs`, `src/*_cli.rs`):** Full 1:1 offline parity with the GUI (`--json` and human-readable outputs), serving as an automated scripting interface and desktop fallback.
 4. **Modular GUI & Frozen C-ABI FFI (`flutter_ui/` + `src/ffi.rs`):** Strict **14-symbol** C-ABI surface in `src/ffi.rs` (`free_parabola_string`, `get_body_name`, `get_default_body_ids`, `resolve_local_datetime_json`, `init_astrology_engine`, `get_chart_planets_batch`, `get_chart_houses_batch`, `get_city_coordinates`, `find_planet_ingress`, `get_zr_periods_json`, `get_zr_subperiods_json`, `get_acg_lines_json`, `get_lunations_json`, `dispatch_intent_json`). All Phase 1–8 capabilities route exclusively through `dispatch_intent_json` so the C-ABI surface remains frozen at 14 symbols and zero astrological math is duplicated in Dart.
@@ -19,7 +19,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 
 ### 2.1 Workspace License
 - **Root License:** `LICENSE` is the verbatim **Apache License, Version 2.0**.
-- **Crate Manifests:** All three workspace crates declare `license = "Apache-2.0"` (`Cargo.toml`, `core_rust_rewrite/LaminarOne/Cargo.toml`, `apheliond/Cargo.toml`).
+- **Crate Manifests:** All three workspace crates declare `license = "Apache-2.0"` (`Cargo.toml`, `core/LaminarOne/Cargo.toml`, `apheliond/Cargo.toml`).
 - **Distribution Metadata:** F-Droid, Flatpak/AppStream metainfo, Snap, fastlane and the Windows version resource declare `Apache-2.0`.
 - **Relicensing:** earlier PARABOLA releases were published under AGPL-3.0-or-later; see `NOTICE` for the sole copyright holder's relicensing statement.
 
@@ -36,7 +36,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 | `parabola_cli` | `flate2` | `1.0` (`default-features=false`, `rust_backend`) | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `getrandom` | `0.2` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `image` | `0.25` (`default-features=false`, `png,jpeg,webp`) | MIT OR Apache-2.0 | Yes |
-| `parabola_cli` | `laminar_one` | path `core_rust_rewrite/LaminarOne` | Apache-2.0 | Yes |
+| `parabola_cli` | `laminar_one` | path `core/LaminarOne` | Apache-2.0 | Yes |
 | `parabola_cli` | `qrcode` | `0.14` (`default-features=false`) | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `rayon` | `1.10.0` | MIT OR Apache-2.0 | Yes |
 | `parabola_cli` | `rqrr` | `0.8` | MIT OR Apache-2.0 | Yes |
@@ -51,7 +51,7 @@ PARABOLA is already an optimized, offline-first, deterministic four-layer system
 
 ### 2.3 Vendored C Core, Ephemeris, Geospatial, Font & Literature Assets
 - **No Swiss Ephemeris:** this branch contains no Swiss Ephemeris source, data files (`.se1`, `sefstars.txt`, `seorbel.txt`) or binaries. LaminarOne exposes a `swe_*`-compatible C ABI for interoperability only, implemented from public API documentation and black-box behavior.
-- **JPL DE441 (`ephe_blob.bin`, `PARABOLA-CZ-01` container):** NASA/JPL scientific ephemeris (`-13,200 .. +17,191 CE`), packed by `laminar_cz_pack`; provenance in `core_rust_rewrite/LaminarOne/ephe/CLEANROOM_PROVENANCE.md`.
+- **JPL DE441 (`ephe_blob.bin`, `PARABOLA-CZ-01` container):** NASA/JPL scientific ephemeris (`-13,200 .. +17,191 CE`), packed by `laminar_cz_pack`; provenance in `core/LaminarOne/ephe/CLEANROOM_PROVENANCE.md`.
 - **GeoNames `cities500` (`location.tsv`):** 32,854 entries, **CC BY 4.0**, rebuilt from plain-text source by root `build.rs` (`PARABOLA_REBUILD_LOCATION_SOA=1` enforced in F-Droid builds).
 - **Natural Earth Coastlines (`CC0`), DejaVu Sans & Mononoki Nerd Font (`Bitstream/SIL OFL-1.1`), 16 NASA Images, Sidney Hall Public-Domain Sabian Plates, 11 Pre-1929 Public-Domain EPUB 3 Treatises:** 100% redistributable under Free Software / Public Domain / CC-BY terms.
 

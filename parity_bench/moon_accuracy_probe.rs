@@ -82,11 +82,11 @@ fn main() {
     let root = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core";
     let old = Lib::load(
         &format!("{root}/parity_bench/libold_laminar.so"),
-        &format!("{root}/core_rust_rewrite/LaminarOne/ephe"),
+        &format!("{root}/core/LaminarOne/ephe"),
     );
     let new = Lib::load(
         "target/release/liblaminar_one.so",
-        &format!("{root}/core_rust_rewrite/LaminarOne/ephe"),
+        &format!("{root}/core/LaminarOne/ephe"),
     );
 
     let mut n = 0usize;

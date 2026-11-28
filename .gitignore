@@ -21,13 +21,13 @@ assets/allcountries.db
 # already existing elements were commented out
 
 #/target
-core_rust_rewrite/LaminarOne/ephe/*.eph
-core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin
-core_rust_rewrite/LaminarOne/ephe/ephe_blob_embedded.bin
-core_rust_rewrite/LaminarOne/ephe/ast300_cheb.bin
-core_rust_rewrite/LaminarOne/ephe/*.bsp
-core_rust_rewrite/LaminarOne/ephe/naif_cache/
-core_rust_rewrite/LaminarOne/ephe/testpo.*
+core/LaminarOne/ephe/*.eph
+core/LaminarOne/ephe/ephe_blob.bin
+core/LaminarOne/ephe/ephe_blob_embedded.bin
+core/LaminarOne/ephe/ast300_cheb.bin
+core/LaminarOne/ephe/*.bsp
+core/LaminarOne/ephe/naif_cache/
+core/LaminarOne/ephe/testpo.*
 dist/
 *.dll
 *.exe

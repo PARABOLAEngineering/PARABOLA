@@ -1,6 +1,6 @@
 # PARABOLA Advanced Sidereal Engine (`laminar_one::sidereal`)
 
-**Component:** `laminar_one::sidereal` (`core_rust_rewrite/LaminarOne/src/sidereal/`)  
+**Component:** `laminar_one::sidereal` (`core/LaminarOne/src/sidereal/`)  
 **License:** `Apache-2.0`  
 **Astronomical Kernel:** Vendored Swiss Ephemeris `2.10.03` + Embedded JPL `DE441`  
 
@@ -30,7 +30,7 @@ The engine enforces strict boundaries between:
 
 ## 2. Audit of Vendored Swiss Ephemeris `2.10.03`
 
-Before implementing custom components, Laminar One audited the vendored C library (`core_rust_rewrite/LaminarOne/swisseph/`):
+Before implementing custom components, Laminar One audited the vendored C library (`core/LaminarOne/swisseph/`):
 
 - **Retained C Capabilities**:
   - JPL `DE441` ephemeris reader and `swe_calc_ut` planetary/lunar positions and barycentric 6-states.

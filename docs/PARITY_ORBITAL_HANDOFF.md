@@ -3,7 +3,7 @@
 **Author:** OpenCode parity session (DeepSeek Flash), branch `parity/orbital-edge-cases`  
 **Base commit:** `96c08ec` (master has since moved to `f57056d`)  
 **Key commit:** `b182ff1` — *core: close SwissEph adversarial edge-case parity (all 10 suites green)*  
-**Scope:** `core_rust_rewrite/LaminarOne` (clean-room Rust core) + `parity_bench/edge_case_parity.rs`
+**Scope:** `core/LaminarOne` (clean-room Rust core) + `parity_bench/edge_case_parity.rs`
 
 ---
 
@@ -42,15 +42,15 @@ cause; each is printed by the harness. No tolerance was silently loosened.
 ## 2. How to reproduce the proof
 
 ```bash
-cd core_rust_rewrite/LaminarOne
+cd core/LaminarOne
 cargo build --release            # ~15 s, zero warnings
 
 cd ../..
 rustc -O --edition 2021 parity_bench/edge_case_parity.rs -ldl \
       -o parity_bench/edge_case_parity
 
-PARABOLA_NEW_SO=$PWD/core_rust_rewrite/LaminarOne/target/release/liblaminar_one.so \
-PARABOLA_NEW_EPHE=$PWD/core_rust_rewrite/LaminarOne/ephe \
+PARABOLA_NEW_SO=$PWD/core/LaminarOne/target/release/liblaminar_one.so \
+PARABOLA_NEW_EPHE=$PWD/core/LaminarOne/ephe \
 ./parity_bench/edge_case_parity | tee /tmp/parity_report.txt
 ```
 
@@ -64,7 +64,7 @@ Reference (`old`) side is the prebuilt
 `parity_bench/libold_laminar.so` from the main clean-room checkout
 (`~/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/`), which
 reads the legacy `.se1` files in
-`~/dev/parabola_ui_flutter/core_rust_rewrite/LaminarOne/ephe`.
+`~/dev/parabola_ui_flutter/core/LaminarOne/ephe`.
 New side uses `de441_cheb.bin`, `sb441_c4_cheb.bin`, `ast300_cheb.bin`.
 
 ---
@@ -166,13 +166,13 @@ regression that pushes past the ceiling becomes a hard FAIL again.
    `|lat| = 90°`, B/U are compared against the reference evaluated at
    `90° − 1e-6°` (see `PROVENANCE.md`); that is a well-conditioned oracle, not
    an accepted difference.
-4. Check `git diff 96c08ec..HEAD -- core_rust_rewrite/LaminarOne/src/houses.rs`
+4. Check `git diff 96c08ec..HEAD -- core/LaminarOne/src/houses.rs`
    first (largest behavioural surface), then `astrometry.rs` by function
    (`site_icrs_au`, `osculating_ecl_point`/`lunar_osc_point`, `swe_nod_aps_ut`,
    `calc_internal`, `eval_bessel_solar`). Don't read the 1350-line astrometry
    diff top-to-bottom; diff by symbol.
 5. Confirm no debug scaffolding: `grep -rnE 'eprintln!|println!|DBG_|FIXME'
-   core_rust_rewrite/LaminarOne/src` (only legitimate CLI/FFI prints remain).
+   core/LaminarOne/src` (only legitimate CLI/FFI prints remain).
 6. Rebuild and confirm zero warnings.
 7. If you disagree with an accepted class, give the failing label — the harness
    will show the exact numbers; we can convert it back to a hard FAIL in one

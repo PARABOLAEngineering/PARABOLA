@@ -85,9 +85,9 @@ if ($null -ne $CliSource) {
     Copy-Item -Path $CliSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola-cli.exe") -Force
 }
 
-$EpheBlobSource = Join-Path $RootDir "core_rust_rewrite\LaminarOne\ephe\ephe_blob.bin"
+$EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
 if (-not (Test-Path $EpheBlobSource)) {
-    python (Join-Path $RootDir "core_rust_rewrite\LaminarOne\pack_ephe.py")
+    python (Join-Path $RootDir "core\LaminarOne\pack_ephe.py")
 }
 if (Test-Path $EpheBlobSource) {
     # External ephe_blob.bin ensures MSVC-built parabola.dll also resolves full DE441 zero-copy mmap.

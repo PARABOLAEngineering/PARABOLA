@@ -30,7 +30,7 @@ FILES = (
 )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-EPHE_DIR = ROOT_DIR / "core_rust_rewrite" / "LaminarOne" / "ephe"
+EPHE_DIR = ROOT_DIR / "core" / "LaminarOne" / "ephe"
 CACHE_DIR = EPHE_DIR / "naif_cache"
 CHECKSUMS_FILE = EPHE_DIR / "NAIF_CHECKSUMS.sha256"
 

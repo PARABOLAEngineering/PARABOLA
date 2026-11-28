@@ -1213,8 +1213,8 @@ pub(crate) fn ensure_auto_mounted(ephe_dir_hint: Option<&str>) {
             candidates.push(dir.join("../Resources/ephe_blob.bin"));
             candidates.push(dir.join("../lib/parabola/data/ephe_blob.bin"));
             candidates.push(dir.join("../share/parabola/ephe_blob.bin"));
-            candidates.push(dir.join("../../core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin"));
-            candidates.push(dir.join("../../../core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin"));
+            candidates.push(dir.join("../../core/LaminarOne/ephe/ephe_blob.bin"));
+            candidates.push(dir.join("../../../core/LaminarOne/ephe/ephe_blob.bin"));
         }
     }
     if let Some(snap_dir) = std::env::var_os("SNAP") {
@@ -1239,7 +1239,7 @@ pub(crate) fn ensure_auto_mounted(ephe_dir_hint: Option<&str>) {
         candidates.push(cwd.join("ephe_blob.bin"));
         candidates.push(cwd.join("ephe/ephe_blob.bin"));
         candidates.push(cwd.join("data/ephe_blob.bin"));
-        candidates.push(cwd.join("core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin"));
+        candidates.push(cwd.join("core/LaminarOne/ephe/ephe_blob.bin"));
     }
     for cand in candidates {
         if cand.is_file() && mount_blob_at(&cand, false).is_ok() {

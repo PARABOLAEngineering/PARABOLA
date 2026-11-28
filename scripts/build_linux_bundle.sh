@@ -37,9 +37,9 @@ if grep -qE '^\s*google_mobile_ads:' "$ROOT_DIR/flutter_ui/pubspec.yaml"; then
   exit 1
 fi
 
-if [ ! -f "$ROOT_DIR/core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin" ]; then
+if [ ! -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" ]; then
   echo "==> Packing DE441 ephemeris blob (profile: $PARABOLA_EPHE_PROFILE)..."
-  python3 "$ROOT_DIR/core_rust_rewrite/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
+  python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
 fi
 
 ver_le() {
@@ -107,7 +107,7 @@ cp -f "$RUST_OUT/libparabola.so" "$BUNDLE_DIR/lib/libparabola.so"
 cp -f "$RUST_OUT/parabola" "$BUNDLE_DIR/parabola-cli"
 cp -f "$RUST_OUT/apheliond" "$BUNDLE_DIR/apheliond"
 mkdir -p "$BUNDLE_DIR/data"
-cp -f "$ROOT_DIR/core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin" "$BUNDLE_DIR/data/ephe_blob.bin"
+cp -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" "$BUNDLE_DIR/data/ephe_blob.bin"
 chmod 644 "$BUNDLE_DIR/data/ephe_blob.bin"
 chmod 755 "$BUNDLE_DIR/flutter_ui" "$BUNDLE_DIR/lib/libparabola.so" "$BUNDLE_DIR/parabola-cli" "$BUNDLE_DIR/apheliond"
 

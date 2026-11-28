@@ -1,6 +1,6 @@
 # Suite 1 — Houses & Angles Adversarial: parity findings
 
-Scope: `core_rust_rewrite/LaminarOne/src/houses.rs` (house-system part only) and
+Scope: `core/LaminarOne/src/houses.rs` (house-system part only) and
 `run_suite_1_houses` in `parity_bench/edge_case_parity.rs`.
 NEW = clean-room LaminarOne `.so`; OLD = `parity_bench/libold_laminar.so` (reference, used strictly as a
 black box through its public C ABI).
@@ -300,7 +300,7 @@ baseline:
 ## Clean-room compliance
 
 No Swiss Ephemeris source, header or binary internals were opened, read, grepped or disassembled at any
-point. Nothing under `/home/lr1029/dev/parabola_ui_flutter/core_rust_rewrite/` was read, and no `swe*.c/.h`
+point. Nothing under `/home/lr1029/dev/parabola_ui_flutter/core/` was read, and no `swe*.c/.h`
 anywhere. `libold_laminar.so` was only `dlopen`ed and called through its public C functions. Its
 ephemeris path argument is the harness default, passed as an opaque string. All conventions were derived
 from black-box input/output behaviour and from published house-system definitions and spherical geometry.

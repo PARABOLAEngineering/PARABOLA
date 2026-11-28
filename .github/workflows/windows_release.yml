@@ -30,7 +30,7 @@ jobs:
 
       - name: Pack DE441 ephemeris blob
         shell: pwsh
-        run: python core_rust_rewrite/LaminarOne/pack_ephe.py --profile "${{ inputs.ephe_profile || 'full' }}"
+        run: python core/LaminarOne/pack_ephe.py --profile "${{ inputs.ephe_profile || 'full' }}"
 
       - name: Build Windows x64 GUI + CLI portable archive
         shell: pwsh

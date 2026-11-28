@@ -18,7 +18,7 @@ clap = { version = "4.5.52", features = ["derive"] }
 flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
 getrandom = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
-laminar_one = { path = "core_rust_rewrite/LaminarOne" }
+laminar_one = { path = "core/LaminarOne" }
 qrcode = { version = "0.14", default-features = false }
 rayon = "1.10.0"
 rqrr = "0.8"

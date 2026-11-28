@@ -4,7 +4,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 ---
 
-## 1. Clean-Room Ephemeris Core (`core_rust_rewrite/LaminarOne`)
+## 1. Clean-Room Ephemeris Core (`core/LaminarOne`)
 
 `LaminarOne` in this branch is an **independent pure-Rust reimplementation** (`Apache-2.0`) built from published astronomical standards and NASA/JPL data. It contains **no Swiss Ephemeris source code, data files or binaries**; its `swe_*`-compatible C API exists for interoperability only. Some wrapper code is carried over from PARABOLA's earlier AGPL releases and has been relicensed to Apache-2.0 by its sole copyright holder (see `NOTICE`):
 
@@ -77,6 +77,6 @@ All 11 offline EPUB 3 volumes are generated from pre-1929 expired-copyright / U.
 
 ## 6. Open-Source Rust & Flutter/Dart Dependencies
 
-All direct Rust dependencies in [Cargo.toml](Cargo.toml), [apheliond/Cargo.toml](apheliond/Cargo.toml), and [core_rust_rewrite/LaminarOne/Cargo.toml](core_rust_rewrite/LaminarOne/Cargo.toml) (`anyhow`, `argon2`, `blake3`, `chacha20poly1305`, `chrono`, `chrono-tz`, `clap`, `env_logger`, `flate2`, `getrandom`, `image`, `log`, `qrcode`, `rayon`, `rmp-serde`, `rqrr`, `serde`, `serde_json`, `tokio`, `toml`, `zeroize`) and Flutter/Dart/Android packages (`flutter`, `ffi`, `flutter_svg`, `flutter_test`, `flutter_lints`, plus Android ZXing `com.google.zxing:core`) are licensed under **Apache-2.0-compatible** permissive terms (**MIT**, **Apache-2.0**, **BSD-3-Clause**, **CC0-1.0**, and **Unlicense**), with exact transitive dependency lockfiles pinned in [Cargo.lock](Cargo.lock) and [flutter_ui/pubspec.lock](flutter_ui/pubspec.lock).
+All direct Rust dependencies in [Cargo.toml](Cargo.toml), [apheliond/Cargo.toml](apheliond/Cargo.toml), and [core/LaminarOne/Cargo.toml](core/LaminarOne/Cargo.toml) (`anyhow`, `argon2`, `blake3`, `chacha20poly1305`, `chrono`, `chrono-tz`, `clap`, `env_logger`, `flate2`, `getrandom`, `image`, `log`, `qrcode`, `rayon`, `rmp-serde`, `rqrr`, `serde`, `serde_json`, `tokio`, `toml`, `zeroize`) and Flutter/Dart/Android packages (`flutter`, `ffi`, `flutter_svg`, `flutter_test`, `flutter_lints`, plus Android ZXing `com.google.zxing:core`) are licensed under **Apache-2.0-compatible** permissive terms (**MIT**, **Apache-2.0**, **BSD-3-Clause**, **CC0-1.0**, and **Unlicense**), with exact transitive dependency lockfiles pinned in [Cargo.lock](Cargo.lock) and [flutter_ui/pubspec.lock](flutter_ui/pubspec.lock).
 
 See also [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`MONONOKI-OFL-LICENSE.txt`](MONONOKI-OFL-LICENSE.txt).

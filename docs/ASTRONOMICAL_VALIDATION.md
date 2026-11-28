@@ -1,7 +1,7 @@
 # PARABOLA — Astronomical Validation, Numerical Stability & Birth-Time Sensitivity (Phase 0)
 
 **Authority:** Agent F (Astronomy & Orbital Mechanics), Agent G (Applied Mathematics & Computational Geometry), Agent E (Sidereal Parity)  
-**Primary Core Reuse:** `core_rust_rewrite/LaminarOne` (vendored Swiss Ephemeris `2.10.03`, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+**Primary Core Reuse:** `core/LaminarOne` (vendored Swiss Ephemeris `2.10.03`, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
 
 ---
 

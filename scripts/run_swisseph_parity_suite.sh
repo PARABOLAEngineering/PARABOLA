@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 echo "==> 1/3 Running LaminarOne Swiss Ephemeris Core & Sidereal Parity Tests..."
-"$ROOT_DIR/scripts/rust_tool.sh" test --manifest-path core_rust_rewrite/LaminarOne/Cargo.toml --quiet
+"$ROOT_DIR/scripts/rust_tool.sh" test --manifest-path core/LaminarOne/Cargo.toml --quiet
 
 echo "==> 2/3 Running DE441 SE1 Reference Vectors & Multi-Threaded Cache Tests..."
 "$ROOT_DIR/scripts/rust_tool.sh" test --test ephemeris_cache_test --quiet

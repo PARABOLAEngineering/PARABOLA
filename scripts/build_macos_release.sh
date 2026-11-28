@@ -50,7 +50,7 @@ done < <(parabola_edition_flutter_args)
 flutter pub get
 flutter build macos --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
-EPHE_SRC="${PARABOLA_EPHE_BLOB:-$ROOT_DIR/core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin}"
+EPHE_SRC="${PARABOLA_EPHE_BLOB:-$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin}"
 APP_BUNDLE="$ROOT_DIR/flutter_ui/build/macos/Build/Products/Release/PARABOLA.app"
 if [ -d "$APP_BUNDLE" ]; then
   mkdir -p "$APP_BUNDLE/Contents/Frameworks" "$APP_BUNDLE/Contents/Resources"

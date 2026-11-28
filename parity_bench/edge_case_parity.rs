@@ -15,9 +15,9 @@ const DEG2RAD: f64 = std::f64::consts::PI / 180.0;
 const RAD2DEG: f64 = 180.0 / std::f64::consts::PI;
 
 const DEFAULT_NEW_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/liblaminar_one.so";
-const DEFAULT_NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core_rust_rewrite/LaminarOne/ephe";
+const DEFAULT_NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core/LaminarOne/ephe";
 const DEFAULT_OLD_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/libold_laminar.so";
-const DEFAULT_OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core_rust_rewrite/LaminarOne/ephe";
+const DEFAULT_OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core/LaminarOne/ephe";
 
 // Calendar & modes
 const SE_JUL_CAL: c_int = 0;

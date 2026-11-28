@@ -45,8 +45,8 @@ Builds:
       - location.soa.bin
       - flutter_ui/windows/prebuilt
       - flutter_ui/android/app/src/main/jniLibs
-      - core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin
-      - core_rust_rewrite/LaminarOne/ephe/list.zip
+      - core/LaminarOne/ephe/ephe_blob.bin
+      - core/LaminarOne/ephe/list.zip
     prebuild:
       - export PATH="$$flutter$$/bin:$$rustup$$/cargo/bin:$PATH"
       - rustup target add aarch64-linux-android
@@ -56,7 +56,7 @@ Builds:
       - export PARABOLA_REBUILD_LOCATION_SOA=1
       - export PARABOLA_OFFLINE=1
       # Use --profile mobile for APK store/size efficiency (~17 MiB); desktop uses --profile full.
-      - python3 ../core_rust_rewrite/LaminarOne/pack_ephe.py --profile mobile
+      - python3 ../core/LaminarOne/pack_ephe.py --profile mobile
       - ../scripts/build_android_apk.sh --fdroid --keep-fdroid-tree --no-pub-get --unsigned --abis arm64-v8a --profile mobile
 
 AutoUpdateMode: Version

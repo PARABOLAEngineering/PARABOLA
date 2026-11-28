@@ -23,7 +23,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Pack DE441 ephemeris blob
-        run: python3 core_rust_rewrite/LaminarOne/pack_ephe.py --profile full
+        run: python3 core/LaminarOne/pack_ephe.py --profile full
 
       - name: Run mandatory Swiss Ephemeris parity & workspace tests (with pure-source location.soa.bin)
         run: ./scripts/run_swisseph_parity_suite.sh

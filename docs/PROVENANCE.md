@@ -1,6 +1,6 @@
 # Provenance & clean-room status of the Rust core
 
-`core_rust_rewrite/LaminarOne` is a from-scratch Rust implementation of the
+`core/LaminarOne` is a from-scratch Rust implementation of the
 PARABOLA astrological engine. It is *not* a compiled or mechanically
 translated copy of Swiss Ephemeris. The goal is a core that PARABOLA can
 license as it chooses (currently Apache-2.0).

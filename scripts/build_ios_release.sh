@@ -62,9 +62,9 @@ prep_fdroid_ios_flavor() {
 cd "$ROOT_DIR"
 
 # Guarantee packed DE441 ephemeris blob exists before compiling LaminarOne/Rust core.
-if [ ! -f "$ROOT_DIR/core_rust_rewrite/LaminarOne/ephe/ephe_blob.bin" ]; then
+if [ ! -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" ]; then
   echo "==> Packed DE441 ephemeris missing; running pack_ephe.py --profile $EPHE_PROFILE..."
-  python3 "$ROOT_DIR/core_rust_rewrite/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
+  python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
 fi
 
 echo "==> Validating iOS Info.plist..."
