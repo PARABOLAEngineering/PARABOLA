@@ -9,17 +9,17 @@
 
 | Convention | PARABOLA `Ayanamsha` Variant | `SE_SIDM_*` | Anchor / Epoch Definition | Recommended `SiderealPreset` | JHora / Maitreya Support |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **Lahiri / Chitra Paksha** | `Ayanamsha::Lahiri` *(default)* | `1` | ICRC 1956 (`JD 2435553.5 TT`, `23.245524743°`; Spica `~180°` at 1956) | `SwissEphDefault` | JHora classic baseline; Maitreya default |
-| **Lahiri Variants** | `Lahiri1940`, `LahiriVp285`, `LahiriIcrc` | `43, 44, 46` | 1940 Darpan / 285 CE Vernal Point / 1956 ICRC | `SwissEphDefault` | Supported via ID |
-| **True Citra (Spica-locked)** | `Ayanamsha::TrueChitrapaksha` | `27` | Physical α Vir (Spica + proper motion) pinned continuously at `180°00'00"` | `StarLockedSpica` or `SwissEphDefault` (`swetest -sid27`) | JHora "True Chitrapaksha" |
-| **B.V. Raman** | `Ayanamsha::Raman` | `3` | `J1900.0` (`JD 2415020.0`), `21°00'50.30"` (`~1°27'` < Lahiri) | `SwissEphDefault` | JHora / Maitreya supported |
-| **KP Classic (Old)** | `Ayanamsha::Krishnamurti` | `5` | `J1900.0`, `22°21'44.70"` (`~6'` < Lahiri) | `SwissEphDefault` | JHora "Krishnamurti (old)" |
-| **KP New / Senthilathiban** | `Ayanamsha::KrishnamurtiVp291` | `45` | `21 Mar 291 CE 06:10:29 TT` zero-point, Vondrák 2011 | `SwissEphDefault` | JHora "KP New / Senthilathiban" |
+| **Lahiri / Chitra Paksha** | `Ayanamsha::Lahiri` *(default)* | `1` | ICRC 1956 (`JD 2435553.5 TT`, `23.245524743°`; Spica `~180°` at 1956) | `LegacyDefault` | JHora classic baseline; Maitreya default |
+| **Lahiri Variants** | `Lahiri1940`, `LahiriVp285`, `LahiriIcrc` | `43, 44, 46` | 1940 Darpan / 285 CE Vernal Point / 1956 ICRC | `LegacyDefault` | Supported via ID |
+| **True Citra (Spica-locked)** | `Ayanamsha::TrueChitrapaksha` | `27` | Physical α Vir (Spica + proper motion) pinned continuously at `180°00'00"` | `StarLockedSpica` or `LegacyDefault` (`reference preset 27`) | JHora "True Chitrapaksha" |
+| **B.V. Raman** | `Ayanamsha::Raman` | `3` | `J1900.0` (`JD 2415020.0`), `21°00'50.30"` (`~1°27'` < Lahiri) | `LegacyDefault` | JHora / Maitreya supported |
+| **KP Classic (Old)** | `Ayanamsha::Krishnamurti` | `5` | `J1900.0`, `22°21'44.70"` (`~6'` < Lahiri) | `LegacyDefault` | JHora "Krishnamurti (old)" |
+| **KP New / Senthilathiban** | `Ayanamsha::KrishnamurtiVp291` | `45` | `21 Mar 291 CE 06:10:29 TT` zero-point, Vondrák 2011 | `LegacyDefault` | JHora "KP New / Senthilathiban" |
 | **KP Straight-Line (Research)** | `Ayanamsha::Custom(...)` | `255` | Linear `50.2388475"/yr` from `291 CE` zero-epoch | Custom polynomial / user offset | JHora "KP Straight Line" |
-| **Sri Yukteshwar** | `Ayanamsha::Yukteshwar` | `7` | `499 CE` (`JD 1903396.8125`), `~1°23'` < Lahiri | `SwissEphDefault` | JHora / Maitreya supported |
-| **Fagan–Bradley** | `Ayanamsha::FaganBradley` | `0` | `B1950.0` (`SVP = 335°57'28.64"` → `24.042044444°`) | `SwissEphDefault` / `SolarSystemInvariablePlane` | JHora / Maitreya supported |
-| **Pushya Paksha** | `Ayanamsha::TruePushya` | `29` | δ Cancri (Asellus Australis) pinned at `106°00'00"` (`16° Cancer`) | `FixedStarBound` or `SwissEphDefault` | P.V.R. Narasimha Rao JHora recommended preset |
-| **Surya Siddhanta** | `Ayanamsha::Suryasiddhanta` (+ ID `22`) | `21, 22` | `499 CE` equinox with True / Mean Sun alignment | `SwissEphDefault` | JHora supported |
+| **Sri Yukteshwar** | `Ayanamsha::Yukteshwar` | `7` | `499 CE` (`JD 1903396.8125`), `~1°23'` < Lahiri | `LegacyDefault` | JHora / Maitreya supported |
+| **Fagan–Bradley** | `Ayanamsha::FaganBradley` | `0` | `B1950.0` (`SVP = 335°57'28.64"` → `24.042044444°`) | `LegacyDefault` / `SolarSystemInvariablePlane` | JHora / Maitreya supported |
+| **Pushya Paksha** | `Ayanamsha::TruePushya` | `29` | δ Cancri (Asellus Australis) pinned at `106°00'00"` (`16° Cancer`) | `FixedStarBound` or `LegacyDefault` | P.V.R. Narasimha Rao JHora recommended preset |
+| **Surya Siddhanta** | `Ayanamsha::Suryasiddhanta` (+ ID `22`) | `21, 22` | `499 CE` equinox with True / Mean Sun alignment | `LegacyDefault` | JHora supported |
 | **Custom / Star Anchor** | `Ayanamsha::Custom(CustomAyanamsha)` | `255` | Arbitrary epoch, model & offset OR `StellarAnchor` + target λ | Custom validated `SiderealConfig` | Full custom reproducibility |
 
 *(Phase 0 Hygiene Note: Add missing CLI parse aliases in `ayanamsha.rs`: `kp_new`/`senthilathiban` -> `#45`, `pushya_paksha` -> `#29`, `surya_siddhanta` -> `#21`, and reconcile the `0.66"` display-comment mismatch between `ayanamsha.rs:272` and `:306` to `23.245524743°`.)*
@@ -62,7 +62,7 @@ PARABOLA explicitly distinguishes **Western House Cusps** (0% start boundary of 
 
 Every diurnal calculation (Vara weekday boundary, Panchanga Udaya Tithi, Special Lagnas `BL/HL/GL/PP`, Gulika/Mandi, Choghadiya, Planetary Hour, Varshaphala Day/Night) must declare one explicit `RiseSetConvention`:
 
-| Variant | Astronomical Meaning | Swiss Ephemeris `rsmi` Flags | Horizon Depression $h_0$ | Mid-Lat Offset vs (A) | Primary Usage |
+| Variant | Astronomical Meaning | legacy ephemeris `rsmi` Flags | Horizon Depression $h_0$ | Mid-Lat Offset vs (A) | Primary Usage |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **`UpperLimbApparent`** *(Civil/Drik Default)* | Sun's upper limb on refracted horizon (`1013.25 hPa, 15°C`) | `SE_CALC_RISE` / `SE_CALC_SET` | `~−0°50'` | `0 s` baseline | Drik Panchang, Rashtriya Panchang, Ibn Ezra Day/Hour |
 | **`DiscCenterApparent`** | Center of Sun's disc on refracted horizon | `SE_CALC_RISE \| SE_BIT_DISC_CENTER` | `~−0°34'` | `+1m 15s .. +1m 35s` | Selected South Indian almanacs |

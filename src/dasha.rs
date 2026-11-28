@@ -1300,7 +1300,7 @@ pub fn compute_baked_chart_dasha_summary_with_options(
 }
 
 /// Returns the Lahiri Chitrapaksha ayanamsa in degrees at `jd_ut` in a
-/// thread-safe manner without mutating global Swiss Ephemeris state or
+/// thread-safe manner without mutating global legacy ephemeris state or
 /// flushing planetary ephemeris caches.
 pub fn lahiri_ayanamsa_deg_for_jd(jd_ut: f64) -> f64 {
     if !jd_ut.is_finite() {
@@ -1328,7 +1328,7 @@ pub fn lahiri_ayanamsa_deg_for_jd(jd_ut: f64) -> f64 {
     (-v.y.atan2(v.x).to_degrees() + LAHIRI_AYAN_T0_DEG).rem_euclid(360.0)
 }
 
-/// Computes sidereal seed longitude (Moon or Lagna) and ayanamsa metadata from Swiss Ephemeris / Laminar One.
+/// Computes sidereal seed longitude (Moon or Lagna) and ayanamsa metadata from legacy ephemeris / Laminar One.
 pub fn resolve_sidereal_seed_lon(
     jd_ut: f64,
     lat: Option<f64>,
@@ -1396,7 +1396,7 @@ pub fn resolve_sidereal_seed_lon(
     if let Some(cfg) = sidereal_config {
         let prep = PreparedSiderealTransform::prepare(JulianDate::from_f64(jd_ut), cfg)
             .map_err(|e| e.to_string())?;
-        let aya_id = cfg.ayanamsha.swe_id();
+        let aya_id = cfg.ayanamsha.preset_id();
         let aya_name = cfg.ayanamsha.metadata().name.to_string();
         let aya_deg = prep.ayanamsha_rad.to_degrees();
         let seed_lon = match seed {
@@ -1423,7 +1423,7 @@ pub fn resolve_sidereal_seed_lon(
     let mut aya_deg = 0.0f64;
     let mut serr = [0 as c_char; 256];
     let _ = unsafe { swe_get_ayanamsa_ex_ut(jd_ut, sid_iflag, &mut aya_deg, serr.as_mut_ptr()) };
-    let aya_name = SiderealAyanamsha::from_swe_id(eff_aya_id)
+    let aya_name = SiderealAyanamsha::from_preset_id(eff_aya_id)
         .map(|a| a.metadata().name.to_string())
         .unwrap_or_else(|_| format!("Sidereal #{eff_aya_id}"));
 
@@ -2485,7 +2485,7 @@ mod tests {
     }
 
     #[test]
-    fn lahiri_ayanamsa_deg_matches_swisseph_without_cache_churn() {
+    fn lahiri_ayanamsa_deg_matches_reference_without_cache_churn() {
         use laminar_one::bindings::{
             SE_SIDM_FAGAN_BRADLEY, SE_SIDM_LAHIRI, SEFLG_NONUT, SEFLG_SWIEPH,
             swe_get_ayanamsa_ex_ut, swe_set_sid_mode_if_changed,

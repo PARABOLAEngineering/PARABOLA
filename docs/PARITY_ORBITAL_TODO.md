@@ -21,7 +21,7 @@ Flutter + daemon · **[user]** = decision needed.
 | A4 | **P1** | [core] | **Harness suite filter** (`PARABOLA_SUITE=2`) + `--quiet`/JSON report. | One-line change verified in a single suite in <15 s; full report still default |
 | A5 | **P1** | [core] | **CI parity gate**: build core, build harness, run all suites, fail on any hard FAIL; publish accepted counts as an artifact. | GitHub Action green on `master`; report attached |
 | A6 | **P1** | [core] | **Benchmark regression gate** (planets, houses, rise/set, eclipse search) with thresholds tied to old Laminar One. | PR fails if throughput regresses >10% |
-| A7 | **P1** | [core] | **Independent reference corpus** (JPL Horizons / SOFA) beyond SwissEph parity, per `docs/ASTRONOMICAL_VALIDATION.md` §9.3. | Fixed epochs (J2000, 1900, ±1000, −3000…) checked against Horizons; deviations documented |
+| A7 | **P1** | [core] | **Independent reference corpus** (JPL Horizons / SOFA) beyond legacy engine parity, per `docs/ASTRONOMICAL_VALIDATION.md` §9.3. | Fixed epochs (J2000, 1900, ±1000, −3000…) checked against Horizons; deviations documented |
 | A8 | **P1** | [core] | **ΔT provenance & uncertainty**: expose `delta_t_sec`, `jd_tt`, model name, and uncertainty; document that ≥2023 uses observed IERS values (hence the accepted 2026 Moon class). | API field + doc entry; no silent model choice |
 | A9 | **P2** | [core] | **Ephemeris data policy**: either port the legacy `.se1` asteroid/Moon states for bit-parity tests, or keep DE441 and make the accepted classes permanent policy. **Recommendation: keep DE441** (more accurate). | Written decision in `docs/ASTRONOMICAL_VALIDATION.md` |
 | A10 | **P2** | [core] | Expose the accepted-difference report in the CLI/daemon diagnostics (so users/scripts can see "why 0.17″"). | `laminar parity report` intent |
@@ -37,7 +37,7 @@ Flutter + daemon · **[user]** = decision needed.
 | B3 | P1 | [app] | Keep the About/credits screen listing the data sources (JPL DE441, IERS/USNO, Moshier permission) even though the code expression is ours. |
 | B4 | **Done** | [core] | ~~Track each literal port and replace it module by module.~~ All queued ports were replaced; the harness was the oracle throughout. |
 
-Note: renaming SwissEph constants/functions was a branding task, not a licence
+Note: renaming legacy engine constants/functions was a branding task, not a licence
 fix; the licence fix was the expression rewrite recorded in `PROVENANCE.md`.
 
 ---
@@ -75,8 +75,8 @@ fix; the licence fix was the expression rewrite recorded in `PROVENANCE.md`.
 
 | # | Pri | Owner | Item |
 |---|---|---|---|
-| E1 | **P0** | [core] | "Full SwissEph accuracy, including edge cases" — **done on this branch** for the 10 adversarial suites. Keep it as the gate for every core PR. |
-| E2 | P1 | [core]/[app] | Compare/benchmark **new PARABOLA vs old PARABOLA** (not only base SwissEph) — wire the benchmark bin into CI (A6). |
+| E1 | **P0** | [core] | "Full legacy engine accuracy, including edge cases" — **done on this branch** for the 10 adversarial suites. Keep it as the gate for every core PR. |
+| E2 | P1 | [core]/[app] | Compare/benchmark **new PARABOLA vs old PARABOLA** (not only base legacy engine) — wire the benchmark bin into CI (A6). |
 | E3 | P1 | [app] | Run the parity suite automatically **before release builds** (store-submission gate). |
 | E4 | P2 | [core] | Add round-trip frame tests (`A→B→A`) per the sidereal spec, and extreme-epoch corpus (−5000…+5000). |
 | E5 | P2 | [core] | NASA/JPL truth files already exist in `parity_bench/horizons_*`; fold them into the CI report. |

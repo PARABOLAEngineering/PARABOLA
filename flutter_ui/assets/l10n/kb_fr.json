@@ -19,7 +19,7 @@
   "lenses": {
     "astronomy": {
       "label": "Astronomie et science",
-      "description": "Métriques physiques NASA / JPL, mécanique orbitale et télémétrie optique Swiss Ephemeris."
+      "description": "Métriques physiques NASA / JPL, mécanique orbitale et télémétrie optique Laminar One."
     },
     "hellenistic": {
       "label": "Hellénistique",
@@ -71,7 +71,7 @@
       "subtitle": "Astre rocheux en rotation synchrone • Cycle synodique de 29,53 jours et moteur des marées",
       "astronomy": "Formée il y a ~4,5 milliards d'années, probablement lors d'un impact géant d'un corps de la taille de Mars (Théia) avec la proto-Terre. Son orbite s'établit en moyenne à 384 400 km, inclinée de 5,145° sur l'écliptique avec une excentricité de 0,0549, produisant les extrêmes réguliers de périgée (~356 500–363 300 km) et d'apogée (~405 500–406 700 km) ainsi que les lunistices majeurs et mineurs de ~18,613 ans.",
       "astrology": "Parcourt ~13,2° par jour en traversant les 12 signes en 27,32 jours (sidéral) et accomplit ses huit octants de phase observationnels en 29,53 jours (synodique). Les éclipses se produisent strictement lorsque les syzygies de Nouvelle ou Pleine Lune tombent près de ses nœuds orbitaux.",
-      "preparationNotes": "PARABOLA calcule en direct les pourcentages de distance périgée/apogée de la Lune, la parallaxe horizontale (~0,90°–1,02°) et l'éclairement du terminateur directement à partir de swe_pheno_ut et swe_nod_aps_ut de Swiss Ephemeris.",
+      "preparationNotes": "PARABOLA calcule en direct les pourcentages de distance périgée/apogée de la Lune, la parallaxe horizontale (~0,90°–1,02°) et l'éclairement du terminateur directement à partir de swe_pheno_ut et swe_nod_aps_ut de Laminar One.",
       "keywords": [
         "Lune",
         "Luna",
@@ -130,7 +130,7 @@
       "subtitle": "Inclinaison axiale de 25,19° (saisons proches de la Terre) • Éclat excentrique en opposition",
       "astronomy": "Orbitant à 1,5237 UA avec une excentricité marquée (0,0934), Mars alterne entre oppositions « périhéliques » brillantes (~0,38 UA, −2,9 mag) et oppositions « aphéliques » plus faibles (~0,68 UA, −1,4 mag). Son obliquité axiale de 25,19° et son jour solaire de 24 h 39 min engendrent des retraits saisonniers nets des calottes polaires de CO₂ mesurés par la longitude solaire aréocentrique (L_s).",
       "astrology": "Rétrograde environ tous les 26 mois (période synodique de 779,94 jours) autour de l'opposition Terre-Mars, traçant de vastes boucles ou trajectoires apparentes en Z sous l'effet de l'inclinaison orbitale près de l'opposition.",
-      "preparationNotes": "PARABOLA rapporte en direct la longitude solaire L_s de Mars, la latitude subsolaire et les saisons martiennes boréale/australe via Swiss Ephemeris + vecteurs polaires IAU WGCCRE.",
+      "preparationNotes": "PARABOLA rapporte en direct la longitude solaire L_s de Mars, la latitude subsolaire et les saisons martiennes boréale/australe via Laminar One + vecteurs polaires IAU WGCCRE.",
       "keywords": [
         "Mars",
         "Hubble",
@@ -214,7 +214,7 @@
       "subtitle": "Orbite de 50,4 ans croisant les planètes entre Saturne et Uranus",
       "astronomy": "Découvert par Charles Kowal en 1977, 2060 Chiron (~218 km de large) fut le premier membre reconnu de la population des « centaures » : des planétésimaux glacés dispersés vers l'intérieur depuis la ceinture de Kuiper sur des orbites chaotiques croisant les planètes géantes. Au périhélie (~8,47 UA, à l'intérieur de l'orbite de Saturne), Chiron sublime des glaces volatiles en une chevelure cométaire active (double désignation 95P/Chiron).",
       "astrology": "En raison de sa forte excentricité (0,379), son séjour par signe varie inégalement de moins de 2 ans (Balance) à plus de 8 ans (Bélier), revenant à sa longitude natale vers 49–51 ans.",
-      "preparationNotes": "PARABOLA calcule Chiron directement depuis les éléments principaux d'astéroïdes de Swiss Ephemeris sur les plages multiséculaires DE441.",
+      "preparationNotes": "PARABOLA calcule Chiron directement depuis les éléments principaux d'astéroïdes de Laminar One sur les plages multiséculaires DE441.",
       "keywords": [
         "Chiron",
         "Centaure",
@@ -242,7 +242,7 @@
       "title": "Centre galactique (Sagittarius A* • Région IAU Sgr)",
       "subtitle": "Trou noir supermassif de 4,3 millions de M☉ • ~27°10' Sagittaire (Tropique 2026)",
       "astronomy": "Situé à 8,178 kpc (~26 670 années-lumière) en direction de la constellation du Sagittaire, le Centre galactique abrite Sagittarius A* (Sgr A*), un trou noir supermassif d'environ 4,3 millions de masses solaires directement imagé par l'Event Horizon Telescope. Son origine de coordonnées IAU 1958 se situe en J2000 AD 17h45m40,04s, Déc −29°00'28,1\" (longitude écliptique ~266°51' à J2000, précessant à +50,29\"/an jusqu'à ~27°10' Sagittaire en 2026, ~5,6° au sud de l'écliptique). Comme le Système solaire orbite autour de Sgr A* à ~220–230 km/s selon une inclinaison de ~60,2° sur le disque de la Voie lactée, le plan galactique coupe nettement le zodiaque vers 27° Sagittaire et ~27° Gémeaux.",
-      "astrology": "Sert à la fois de point de référence notable du ciel profond (~27° Sagittaire tropique) et d'ancre à 0° Sagittaire dans les systèmes sidéraux alignés sur la galaxie de Swiss Ephemeris (disponibles dans les modes sidéraux Laminar One de PARABOLA : SE_SIDM_GALCENT_0SAG et SE_SIDM_GALEQU_IAU1958).",
+      "astrology": "Sert à la fois de point de référence notable du ciel profond (~27° Sagittaire tropique) et d'ancre à 0° Sagittaire dans les systèmes sidéraux alignés sur la galaxie de Laminar One (disponibles dans les modes sidéraux Laminar One de PARABOLA : SE_SIDM_GALCENT_0SAG et SE_SIDM_GALEQU_IAU1958).",
       "preparationNotes": "Sous un ciel noir d'été boréal ou d'hiver austral, on distingue les denses nuages stellaires de la Lagune, Trifide et de la Pipe encadrant le bulbe galactique bas au-dessus de l'horizon du Sagittaire.",
       "keywords": [
         "Centre galactique",
@@ -319,7 +319,7 @@
     "kb://astronomy/planetary-phases-and-seasons": {
       "title": "Phases planétaires, diamètre apparent et cycles saisonniers (L_s)",
       "subtitle": "Physique d'éclairement optique (`swe_pheno_ut`) et saisons des pôles de rotation IAU",
-      "astronomy": "Tout corps non lumineux du Système solaire présente des phases d'éclairement solaire régies par son angle de phase Soleil–Planète–Terre : Vénus et Mercure oscillent d'une phase pleine (angle de phase de 0° près de la conjonction supérieure) à de fins croissants près de la conjonction inférieure, tandis que les planètes extérieures ne dépassent jamais de faibles angles gibbeux (Mars jusqu'à ~47°, Jupiter ≤12°, Saturne ≤6,4°). Par ailleurs, la combinaison des vecteurs équatoriaux héliocentriques J2000 de Swiss Ephemeris avec les pôles de rotation IAU/NASA WGCCRE calcule la véritable longitude solaire planétocentrique (L_s) et les saisons pour Terre (23,4°), Mars (25,2°), Saturne (26,7°), Uranus (97,8°), Neptune (28,3°) et Pluton (122,5°).",
+      "astronomy": "Tout corps non lumineux du Système solaire présente des phases d'éclairement solaire régies par son angle de phase Soleil–Planète–Terre : Vénus et Mercure oscillent d'une phase pleine (angle de phase de 0° près de la conjonction supérieure) à de fins croissants près de la conjonction inférieure, tandis que les planètes extérieures ne dépassent jamais de faibles angles gibbeux (Mars jusqu'à ~47°, Jupiter ≤12°, Saturne ≤6,4°). Par ailleurs, la combinaison des vecteurs équatoriaux héliocentriques J2000 de Laminar One avec les pôles de rotation IAU/NASA WGCCRE calcule la véritable longitude solaire planétocentrique (L_s) et les saisons pour Terre (23,4°), Mars (25,2°), Saturne (26,7°), Uranus (97,8°), Neptune (28,3°) et Pluton (122,5°).",
       "astrology": "Permet d'examiner les phases de visibilité héliaque (Étoile du Matin vs Étoile du Soir, Combuste, Cazimi, Dichotomie) et la saison solaire hémisphérique propre à chaque planète parallèlement aux longitudes traditionnelles du thème.",
       "preparationNotes": "Ouvrez n'importe quelle planète dans Vue Thème -> Inspecteur de Planètes ou exécutez `parabola kb phenomena` pour lire en direct le pourcentage d'illumination, le diamètre apparent en secondes d'arc, la magnitude et le L_s saisonnier.",
       "keywords": [
@@ -880,7 +880,7 @@
       "subtitle": "Décalage angulaire (Δλ ≈ 24° en 2026) entre l'équinoxe vernal et les origines stellaires fixes",
       "astronomy": "La précession axiale lunisolaire fait reculer le point vernal terrestre le long de l'écliptique à raison de ~50,29″ par an (1° tous les ~71,6 ans). L'Ayanamsa est la différence instantanée de longitude écliptique entre 0° Bélier tropique et un point zéro stellaire choisi.",
       "astrology": "Le Jyotisha védique et les systèmes occidentaux sidéraux ancrent 0° Mesha/Bélier par rapport à des étoiles de référence telles que Spica à 180° (Chitrapaksha / True Citra), Aldébaran à 15° Taureau (Fagan–Bradley) ou Zeta Piscium (Revati).",
-      "preparationNotes": "Laminar One prend en charge nativement plus de 40 modèles d'Ayanamsa Swiss Ephemeris ainsi que des points zéro d'époque personnalisés.",
+      "preparationNotes": "Laminar One prend en charge nativement plus de 40 modèles d'Ayanamsa Laminar One ainsi que des points zéro d'époque personnalisés.",
       "keywords": [
         "Ayanamsa",
         "Sidéral",

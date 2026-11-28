@@ -12,7 +12,7 @@ use std::sync::{Mutex, OnceLock, RwLock};
 
 use crate::bindings::{SEFLG_SIDEREAL, SEFLG_TOPOCTR, SE_SIDBIT_ECL_T0};
 
-/// Mirrors SwissEph `normalize_sid_mode_params`:
+/// Mirrors legacy engine `normalize_sid_mode_params`:
 /// - standard-equinox modes always use the ecliptic of t0, discarding requested bits;
 /// - true-star / galactic-equator modes ignore coordinate-system bits entirely;
 /// - unknown predefined modes fall back to Fagan/Bradley.

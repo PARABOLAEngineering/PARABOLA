@@ -4,7 +4,7 @@
 
 PARABOLA is designed as a **100% offline-capable research application**:
 
-- All ephemeris calculations (JPL DE441 / Swiss Ephemeris), city coordinate/timezone lookups (`location.tsv`), chart generation, Zodiacal Releasing, Astrocartography, Knowledgebase browsing, and EPUB library books run locally with **zero network calls**.
+- All ephemeris calculations (JPL DE441 / legacy ephemeris), city coordinate/timezone lookups (`location.tsv`), chart generation, Zodiacal Releasing, Astrocartography, Knowledgebase browsing, and EPUB library books run locally with **zero network calls**.
 - **No analytics, telemetry, crash reporting SDKs, or behavioral profiling** exist anywhere in the codebase.
 - F-Droid (`--fdroid`), Linux, macOS, CLI, portable Windows, and sideloaded builds exclude all ad SDKs and Google Play Services libraries entirely. Official app-store builds never initialize measurement automatically (`DELAY_APP_MEASUREMENT_INIT = true`) and use strictly non-personalized requests unless opted out (1-tap free toggle).
 - Android `network_security_config.xml` enforces HTTPS (`cleartextTrafficPermitted="false"`) globally and limits cleartext HTTP strictly to loopback (`localhost` / `127.0.0.1`) for local PKCE OAuth / stage diagnostics when enabled.

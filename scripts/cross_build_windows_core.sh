@@ -116,7 +116,7 @@ PARABOLA Windows x64 Native Core (Cross-Compiled via Rust + zig)
 ================================================================
 
 Contents:
-  - parabola.dll     Laminar One Swiss Ephemeris + Aphelion Intent Bus + Case Vault FFI library
+  - parabola.dll     Laminar One legacy ephemeris + Aphelion Intent Bus + Case Vault FFI library
   - parabola-cli.exe Standalone Windows CLI (with embedded DE441 ephemeris blob)
 
 Next Steps for Full Windows GUI (.exe / Portable .zip / Microsoft Store .msix):

@@ -1708,7 +1708,7 @@ pub fn handle_asteroids_cli(args: AsteroidArgs) -> RecoveryResult<()> {
                         for a in &asteroids {
                             println!(
                                 " #{:<4} {:<16} {:<3} [{:<16}] a={:.3}AU e={:.3} vmax={:.2}°/d swe={}",
-                                a.mpc_number, a.name, a.glyph, a.orbit_class, a.semi_major_au, a.eccentricity, a.max_geo_speed_deg_day, a.swe_id
+                                a.mpc_number, a.name, a.glyph, a.orbit_class, a.semi_major_au, a.eccentricity, a.max_geo_speed_deg_day, a.body_id
                             );
                         }
                     }

@@ -299,7 +299,7 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
     laminar_one::ensure_ephe_blob_mounted();
     clear_ephemeris_cache();
 
-    // Unpatched upstream aloistr/swisseph (43c9fe54fc, SWISSEPH 3 DE441 .se1) reference vectors
+    // Unpatched upstream legacy library (43c9fe54fc, SWISSEPH 3 DE441 .se1) reference vectors
     // captured via swe_calc_ut(jd_ut, ipl, SEFLG_SWIEPH | SEFLG_SPEED) across -12000..+16500:
     // (jd_ut, ipl, lon_deg, lat_deg, dist_au, speed_lon_deg_per_day)
     // Clean-room DE441 SPK + Vondrak 2011 (+ 2012 Corrigendum) + SMH2016 / IERS EOP reference vectors.

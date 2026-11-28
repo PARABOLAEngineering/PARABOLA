@@ -30,7 +30,7 @@ pub struct StellarCatalogEntry {
     pub key: String,
     pub common_name: String,
     pub bayer_designation: String,
-    /// Swiss Ephemeris star identifier (e.g. `",alVir"` for Spica) if present in `sefstars.txt`.
+    /// legacy ephemeris star identifier (e.g. `",alVir"` for Spica) if present in `sefstars.txt`.
     pub swe_lookup_key: Option<String>,
     /// ICRS Right Ascension at J2000.0 (radians).
     pub ra_j2000_rad: f64,
@@ -334,7 +334,7 @@ impl StellarAnchor {
     }
 
     /// Cross-checks this star's true (geometric, aberration/deflection-free) ecliptic position
-    /// via Swiss Ephemeris `swe_fixstar2_ut` when `sefstars.txt` is available in `ephe_blob.bin`.
+    /// via legacy ephemeris `swe_fixstar2_ut` when `sefstars.txt` is available in `ephe_blob.bin`.
     pub fn swe_reference_ecliptic_position(
         &self,
         jd_ut: JulianDate,
@@ -344,7 +344,7 @@ impl StellarAnchor {
         let entry = self.catalog_entry();
         let lookup = entry.swe_lookup_key.ok_or_else(|| {
             SiderealError::MissingStellarReference(format!(
-                "No SwissEph star lookup key configured for '{}'",
+                "No legacy star lookup key configured for '{}'",
                 entry.common_name
             ))
         })?;

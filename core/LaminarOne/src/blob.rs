@@ -265,7 +265,7 @@ pub(crate) struct ParAst300Archive {
 
 #[derive(Debug, Clone)]
 pub(crate) struct CentaurEntry {
-    pub swe_id: u32,
+    pub body_id: u32,
     pub naif_id: u32,
     pub t0_jd: f64,
     pub t1_jd: f64,
@@ -660,7 +660,7 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
     let mut entries = Vec::with_capacity(count);
     for i in 0..count {
         let o = 32 + i * 48;
-        let swe_id = le_u32(b, o);
+        let body_id = le_u32(b, o);
         let naif_id = le_u32(b, o + 4);
         let t0_jd = le_f64(b, o + 8);
         let t1_jd = le_f64(b, o + 16);
@@ -669,10 +669,10 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
         let ncf = le_u32(b, o + 36) as usize;
         let data_off = le_u64(b, o + 40) as usize;
         if ncf == 0 || ncf > 24 || data_off + nrec * ncf * 24 > b.len() {
-            return Err(format!("PARABOLA-CTR-01 body {swe_id} bounds invalid"));
+            return Err(format!("PARABOLA-CTR-01 body {body_id} bounds invalid"));
         }
         entries.push(CentaurEntry {
-            swe_id,
+            body_id,
             naif_id,
             t0_jd,
             t1_jd,
@@ -686,8 +686,8 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
 }
 
 impl ParCentaursArchive {
-    pub fn eval_ssb_icrs(&self, root: &[u8], swe_id: u32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
-        let e = self.entries.iter().find(|c| c.swe_id == swe_id)?;
+    pub fn eval_ssb_icrs(&self, root: &[u8], body_id: u32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
+        let e = self.entries.iter().find(|c| c.body_id == body_id)?;
         if !jd_tdb.is_finite() || jd_tdb < e.t0_jd || jd_tdb > e.t1_jd || e.nrec == 0 {
             return None;
         }
@@ -1013,7 +1013,7 @@ impl EpheBlob {
                 return Some(&self.stars_list[i]);
             }
         }
-        // Handle SwissEph-style comma search "Name,Bayer" or ",alVir"
+        // Handle legacy-style comma search "Name,Bayer" or ",alVir"
         for part in low.split(',') {
             let p = part.trim();
             if !p.is_empty() {

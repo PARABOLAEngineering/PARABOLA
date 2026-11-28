@@ -19,7 +19,7 @@
   "lenses": {
     "astronomy": {
       "label": "천문학 및 과학",
-      "description": "NASA / JPL 물리 지표, 궤도 역학 및 스위스 에페메리스(Swiss Ephemeris) 광학 텔레메트리."
+      "description": "NASA / JPL 물리 지표, 궤도 역학 및 스위스 에페메리스(Laminar One) 광학 텔레메트리."
     },
     "hellenistic": {
       "label": "헬레니즘",

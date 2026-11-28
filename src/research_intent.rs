@@ -524,7 +524,7 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
             let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, "W", aya)?;
             let report = compute_ashtakavarga_from_analysis(&analysis, config)?;
             let kakshya_transit = transit_body_id.and_then(|bid| {
-                let g = Graha::ALL.into_iter().find(|g| g.swe_id() == bid)?;
+                let g = Graha::ALL.into_iter().find(|g| g.body_id() == bid)?;
                 let tlon = transit_lon_deg.or_else(|| analysis.planets.iter().find(|p| p.id == bid).map(|p| p.lon))?;
                 Some(eval_kakshya_transit(&report, g, tlon))
             });

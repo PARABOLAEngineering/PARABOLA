@@ -1,7 +1,7 @@
 //! All-Time Celestial Aspect Pattern Search, Moon-Phase Separation, Similarity
 //! Discovery & Lifecycle Return Push Alerts.
 //!
-//! Powered by Laminar One / Swiss Ephemeris DE441 (`[-3_026_600.0, +7_929_100.0]`
+//! Powered by Laminar One / legacy ephemeris DE441 (`[-3_026_600.0, +7_929_100.0]`
 //! Julian Days, ~13,199 BCE to ~17,191 CE) using a Rayon-parallelized Lipschitz-safe
 //! hierarchical sieve with sub-hour bisection, golden-section exactness refinement,
 //! multi-pass retrograde tracking, and octant Moon-phase splitting.
@@ -109,7 +109,7 @@ pub fn current_utc_jd() -> f64 {
     crate::ops::utc_now_jd()
 }
 
-/// Resolves a planet/body name, `#MPC`, or integer ID string into a canonical Swiss Ephemeris ID.
+/// Resolves a planet/body name, `#MPC`, or integer ID string into a canonical legacy ephemeris ID.
 pub fn parse_body_id_loose(raw: &str) -> Result<i32, String> {
     crate::bodies::parse_body_spec(raw)
 }

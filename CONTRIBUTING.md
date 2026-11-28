@@ -6,7 +6,7 @@ Thank you for contributing to PARABOLA! Before opening a pull request, please re
 
 PARABOLA strictly follows a four-layer modular architecture:
 
-1. **Layer 1 — Core (`core/LaminarOne`)**: Vectorized Swiss Ephemeris C core + Rust parallel computation with embedded JPL DE441 ephemeris data.
+1. **Layer 1 — Core (`core/LaminarOne`)**: Vectorized legacy ephemeris C core + Rust parallel computation with embedded JPL DE441 ephemeris data.
 2. **Layer 2 — Aphelion Daemon & Intent Bus (`apheliond`, `src/intent.rs`)**: Every application function—from ephemeris queries to Vault mutations and Knowledgebase contributions—must register a clean command on the Aphelion Intent Bus so the GUI, CLI, scripts, and state restoration share a single execution path.
 3. **Layer 3 — Standalone & Fallback CLI (`src/cli.rs`, `src/bin/`)**: Must maintain feature parity with the GUI.
 4. **Layer 4 — Modular Flutter GUI (`flutter_ui/`)**: Invokes the Rust FFI bridge / intent bus while maintaining accessibility, high performance, and offline reliability.

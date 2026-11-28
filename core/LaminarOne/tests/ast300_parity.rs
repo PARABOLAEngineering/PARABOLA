@@ -58,13 +58,13 @@ fn ast300_catalog_integrity_and_ceres_pallas_juno_vesta_cross_validation() {
         let jd_tt = jd_ut + dt;
 
         for mpc in 1..=4i32 {
-            let swe_id = SE_CERES as i32 + (mpc - 1);
+            let body_id = SE_CERES as i32 + (mpc - 1);
             let mut xx_swe = [0.0f64; 6];
             let mut serr2 = [0 as c_char; 256];
             let rc = unsafe {
                 swe_calc(
                     jd_tt,
-                    swe_id,
+                    body_id,
                     iflag_helio_icrs,
                     xx_swe.as_mut_ptr(),
                     serr2.as_mut_ptr(),
@@ -92,7 +92,7 @@ fn ast300_catalog_integrity_and_ceres_pallas_juno_vesta_cross_validation() {
                 xx_ast[0], xx_ast[1], xx_ast[2], xx_swe[0], xx_swe[1], xx_swe[2]
             );
 
-            // Compare NASA 2010 CODES/DE405 fit vs SwissEph DE441:
+            // Compare NASA 2010 CODES/DE405 fit vs legacy engine DE441:
             // Compare closely; Pallas (i=34.8 deg) had post-2010 Dawn/radar orbit refinements up to ~0.7".
             let limit_pos = if (2000..=2030).contains(&yr) {
                 0.75
@@ -133,7 +133,7 @@ fn ast300_swe_calc_ut_all_modes_retrograde_names_and_bounds() {
 
     // Evaluate ALL 300 entries through full swe_calc_ut (light-time, deflection, aberration, precession, nutation)
     let mut cfg_fixed = SiderealConfig::from_preset(
-        SiderealPreset::SwissEphDefault,
+        SiderealPreset::LegacyDefault,
         Ayanamsha::TrueChitrapaksha,
     );
     cfg_fixed.frame = ReferenceFrame::J2000;

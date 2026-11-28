@@ -130,7 +130,7 @@ pub enum KnowledgeSubcommand {
         #[arg(long)]
         json: bool,
     },
-    /// Query live Swiss Ephemeris phase, elongation, magnitude, apsides & planetary seasons
+    /// Query live legacy ephemeris phase, elongation, magnitude, apsides & planetary seasons
     Phenomena {
         #[arg(long, allow_hyphen_values = true, default_value = "now")]
         jd: String,
@@ -537,7 +537,7 @@ pub fn handle_knowledge_cli(args: KnowledgeArgs) -> RecoveryResult<()> {
                 },
                 CommandResult::PlanetaryPhenomenaResult { items, .. } => {
                     crate::error::print_json_or(json, &items, |list| {
-                        println!("=== Swiss Ephemeris Physical & Seasonal Telemetry (JD {:.4}) ===", jd_ut);
+                        println!("=== Laminar One Physical & Seasonal Telemetry (JD {:.4}) ===", jd_ut);
                         for p in list {
                             println!(
                                 "  {:<9} | mag {:>5.2} | illum {:>5.1}% | {} | {}",

@@ -15,7 +15,7 @@ class _CompareCandidate {
 }
 
 const List<_CompareCandidate> _kDefaultCandidates = [
-  _CompareCandidate('lahiri', 'Lahiri (SwissEph Default)', Color(0xFF7CE0F4)),
+  _CompareCandidate('lahiri', 'Lahiri (reference default)', Color(0xFF7CE0F4)),
   _CompareCandidate('modern', 'Modern IAU 2006 / 2000A', Color(0xFF5E8BFF)),
   _CompareCandidate('fagan', 'Fagan/Bradley SVP', Color(0xFFF3C969)),
   _CompareCandidate('true_citra', 'True Chitrapaksha (Spica)', Color(0xFF3DDC97)),
@@ -105,7 +105,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
       'precession': {'kind': 'iau2006'},
       'nutation': 'iau2000A',
       'frameBias': 'iau2006',
-      'ayanamsha': buildAyanamshaJsonFromSweId(widget.ayanamshaId),
+      'ayanamsha': buildAyanamshaJsonFromPresetId(widget.ayanamshaId),
       'frame': {'kind': 'eclipticOfDate'},
       'projection': 'eclipticOfDateConsistent',
       'timeScale': 'ut',
@@ -319,7 +319,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
   Map<String, dynamic> _buildOfflineDiagnosticsPreview(
       Map<String, dynamic> cfg) {
     return {
-      'ephemeris': 'Swiss Ephemeris',
+      'ephemeris': 'Laminar One',
       'ephemerisVersion': '2.10.03',
       'deFileIdentifier': 'DE441 embedded blob (Offline Test Preview)',
       'deEpochRange': '-13200 .. 17191 CE',

@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   verify-parity-and-tests:
-    name: Swiss Ephemeris Parity & Release Gate
+    name: legacy ephemeris Parity & Release Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -43,12 +43,12 @@ jobs:
             exit 1
           fi
 
-      - name: Pack DE441 ephemeris & run mandatory Swiss Ephemeris parity suite
+      - name: Pack DE441 ephemeris & run mandatory legacy ephemeris parity suite
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
-          ./scripts/run_swisseph_parity_suite.sh
+          ./scripts/run_legacy_parity_suite.sh
 
       - name: Run Flutter analyzer & full widget/unit suite
         working-directory: flutter_ui
@@ -88,7 +88,7 @@ jobs:
           PARABOLA_REBUILD_LOCATION_SOA: "1"
         run: |
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
-          ./scripts/run_swisseph_parity_suite.sh
+          ./scripts/run_legacy_parity_suite.sh
           NO_NATIVE=1 cargo build --release --workspace
 
       - name: Build Flutter Linux release bundle
@@ -388,7 +388,7 @@ jobs:
           PARABOLA_APPLE_APP_PASSWORD: ${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}
         run: |
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
-          ./scripts/run_swisseph_parity_suite.sh
+          ./scripts/run_legacy_parity_suite.sh
           NOTARIZE_FLAG=""
           if [ -n "${{ secrets.PARABOLA_APPLE_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_TEAM_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}" ]; then
             NOTARIZE_FLAG="--notarize"
@@ -442,12 +442,12 @@ jobs:
       - name: Verify Flutter iOS doctor
         run: flutter doctor -v
 
-      - name: Pack DE441 ephemeris & verify Swiss Ephemeris parity on macOS
+      - name: Pack DE441 ephemeris & verify legacy ephemeris parity on macOS
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
-          ./scripts/run_swisseph_parity_suite.sh
+          ./scripts/run_legacy_parity_suite.sh
 
       - name: Build & audit unsigned iOS arm64 IPA
         env:
@@ -555,7 +555,7 @@ jobs:
           body: |
             ### PARABOLA Release Highlights
             - **Clean Empty Vault on First Run**: Every packaged build starts with a clean user-owned Vault (`$XDG_DATA_HOME/PARABOLA_VAULT` on Linux, `~/Library/Application Support/PARABOLA_VAULT` on macOS, `%LOCALAPPDATA%\PARABOLA_VAULT` on Windows, app documents on mobile).
-            - **Swiss Ephemeris DE441 Parity Verified**: Built only after `scripts/run_swisseph_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, SE1 reference vectors, and multi-threaded cache checks.
+            - **legacy ephemeris DE441 Parity Verified**: Built only after `scripts/run_legacy_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, SE1 reference vectors, and multi-threaded cache checks.
             - **Chart Data Safety & Recovery Bin**: Atomic crash-safe writes, confirmation prompts before destructive actions, soft-delete Undo, automatic pre-overwrite chart revisions, and in-app Recovery Bin (`Backup & Sync -> Recovery Bin`).
 
             ### Platform Verification Status

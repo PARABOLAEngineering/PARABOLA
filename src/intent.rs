@@ -1841,7 +1841,7 @@ pub fn build_license_info() -> LicenseInfoPayload {
             LicenseComponentEntry {
                 name: "LaminarOne (Clean-Room Ephemeris Engine)".to_string(),
                 license: "Apache-2.0".to_string(),
-                notice: "Independent pure-Rust reimplementation (no Swiss Ephemeris code; swe_*-compatible API for interoperability): DE441 SPK/Chebyshev & PARABOLA-CZ-01 evaluator, IAU 2006/2000A + Vondrak 2011 frames, and 300-asteroid AST300 evaluator.".to_string(),
+                notice: "Independent pure-Rust implementation (no third-party ephemeris code; legacy-compatible API for interoperability): DE441 SPK/Chebyshev & PARABOLA-CZ-01 evaluator, IAU 2006/2000A + Vondrak 2011 frames, and 300-asteroid AST300 evaluator.".to_string(),
             },
             LicenseComponentEntry {
                 name: "GeoNames Cities Gazetteer (cities500)".to_string(),
@@ -8158,7 +8158,7 @@ mod tests {
         }
 
         // 5. Out-of-bounds epoch without allow_extrapolated_epochs fails explicitly
-        let mut laskar = SiderealConfig::from_preset(SiderealPreset::SwissEphDefault, Ayanamsha::Lahiri);
+        let mut laskar = SiderealConfig::from_preset(SiderealPreset::LegacyDefault, Ayanamsha::Lahiri);
         laskar.precession = PrecessionModel::Laskar1986;
         laskar.frame = ReferenceFrame::EclipticOfDate;
         match execute_command_core(&Command::GetSiderealDiagnostics {

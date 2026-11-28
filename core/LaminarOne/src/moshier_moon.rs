@@ -11,7 +11,7 @@
 //! `SECULAR` array is the numeric output of a least-squares fit to JPL
 //! DE404 (public-domain ephemeris data) and carries no borrowed expression.
 //! The evaluation code below is an original Rust design and is not derived
-//! from Astrodienst/Swiss-Ephemeris source.
+//! from legacy vendor/Swiss-Ephemeris source.
 //!
 //! Output frame: geocentric longitude, latitude and distance in the mean
 //! ecliptic and equinox of date.  Consumed by `SEFLG_MOSEPH` and by the

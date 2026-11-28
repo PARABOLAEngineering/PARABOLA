@@ -414,7 +414,7 @@ pub(crate) fn eval_body_ssb_icrs(
     } else {
         SEFLG_SWIEPH
     };
-    // SwissEph evaluates asteroid files regardless of SEFLG_MOSEPH; only the
+    // legacy engine evaluates asteroid files regardless of SEFLG_MOSEPH; only the
     // returned flag follows the request.  Mirror that here.
     let is_file_asteroid = matches!(
         ipl as u32,

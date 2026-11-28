@@ -63,7 +63,7 @@ fn resolve_body_id(raw: &str) -> Result<i32, String> {
         return Ok(10);
     }
     Err(format!(
-        "Unknown celestial body '{raw}'. Pass a numeric Swiss Ephemeris ID or name (e.g. sun, moon, mars, jupiter, saturn, pluto)."
+        "Unknown celestial body '{raw}'. Pass a numeric body ID or name (e.g. sun, moon, mars, jupiter, saturn, pluto)."
     ))
 }
 

@@ -92,13 +92,13 @@ impl Default for HouseSystem {
 }
 
 macro_rules! define_ayanamsas {
-    ($( $variant:ident => ($swe_id:expr, $label:expr) ),+ $(,)?) => {
+    ($( $variant:ident => ($body_id:expr, $label:expr) ),+ $(,)?) => {
         #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
         pub enum Ayanamsa { $( $variant, )+ }
 
         impl Ayanamsa {
             pub fn code(self) -> i32 {
-                match self { $( Self::$variant => $swe_id as i32, )+ }
+                match self { $( Self::$variant => $body_id as i32, )+ }
             }
 
             pub fn label(&self) -> &'static str {
@@ -207,7 +207,7 @@ pub fn utc_now_jd() -> f64 {
     unsafe { swe_julday(now.year(), now.month() as i32, now.day() as i32, h_f, SE_GREG_CAL as i32) }
 }
 
-/// Ecliptic longitudes (degrees) of `body_ids` (Swiss Ephemeris IDs; any
+/// Ecliptic longitudes (degrees) of `body_ids` (legacy ephemeris IDs; any
 /// length — see `crate::bodies`) at `jd_ut`. A thin façade over
 /// `laminar_one::engine` so non-CLI consumers (e.g. the daemon) don't need
 /// to depend on the core crate directly.
@@ -261,7 +261,7 @@ pub struct PlanetLonLatDist {
     pub dist: f64,
 }
 
-/// Ecliptic lon/lat/distance of `body_ids` (Swiss Ephemeris IDs; any
+/// Ecliptic lon/lat/distance of `body_ids` (legacy ephemeris IDs; any
 /// length — see `crate::bodies`) at `jd_ut`.
 pub fn compute_planet_positions(jd_ut: f64, body_ids: &[i32]) -> Vec<PlanetLonLatDist> {
     use laminar_one::engine::parallel_get_chart_planets_batch;
@@ -629,7 +629,7 @@ pub struct Chart {
     pub planets: Vec<PlanetPosition>,
     /// cusps[1..=12] contain house cusps; index 0 is unused (0.0)
     pub houses: Option<[f64; 13]>,
-    /// ascmc array from Swiss Ephemeris (ASC, MC, etc.)
+    /// ascmc array from legacy ephemeris (ASC, MC, etc.)
     pub ascmc: Option<[f64; 10]>,
     pub options: ChartOptions,
 }
@@ -894,7 +894,7 @@ pub fn compute_chart_from_birth(
 
 
 // ─────────────────────────────────────────────────────────────
-// INTERNAL: JD & SWISS EPHEMERIS HELPERS
+// INTERNAL: JD & EPHEMERIS HELPERS
 // ─────────────────────────────────────────────────────────────
 
 /// Resolves a naive local calendar date/time + `Location` into UTC date/time

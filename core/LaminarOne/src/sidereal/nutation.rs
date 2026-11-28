@@ -4,9 +4,9 @@
 //! - [`NutationModel::Iau2000A`]: Full MHB2000 series (~1,365 terms, microarcsecond class),
 //!   including Capitaine et al. (2005) P03 secular J2 consistency terms when paired with IAU 2006.
 //! - [`NutationModel::Iau2000B`]: Fast 77-term lunisolar series (milliarcsecond precision,
-//!   Swiss Ephemeris default).
+//!   legacy ephemeris default).
 //! - [`NutationModel::Iau1980`]: Wahr (1981) / Seidelmann (1982) 106-term FK5 nutation series
-//!   (pure Rust + SwissEph parity).
+//!   (pure Rust + legacy engine parity).
 //! - [`NutationModel::None`]: Zero nutation (`Δψ = 0, Δε = 0`) yielding mean equator/ecliptic.
 
 use serde::{Deserialize, Serialize};
@@ -24,7 +24,7 @@ use crate::sidereal::precession::PrecessionModel;
 pub enum NutationModel {
     /// Full IAU 2000A nutation series (microarcsecond class, P03-consistent when paired with IAU 2006).
     Iau2000A,
-    /// Fast IAU 2000B 77-term lunisolar series (milliarcsecond accuracy; SwissEph default).
+    /// Fast IAU 2000B 77-term lunisolar series (milliarcsecond accuracy; legacy engine default).
     #[default]
     Iau2000B,
     /// Legacy IAU 1980 theory (paired with Legacy IAU 1976 precession).
@@ -86,7 +86,7 @@ impl NutationModel {
                     "Laskar1986".to_string(),
                     "LegacyIau1976".to_string(),
                 ],
-                notes: "Fast 77-term lunisolar series matching Swiss Ephemeris default to ~1 mas.".to_string(),
+                notes: "Fast 77-term lunisolar series matching the legacy default to ~1 mas.".to_string(),
             },
             Self::Iau1980 => NutationModelMetadata {
                 id: "Iau1980".to_string(),
@@ -123,7 +123,7 @@ impl NutationModel {
         }
     }
 
-    /// Swiss Ephemeris `SEMOD_NUT_*` code when applicable (`None` => default disabled via `SEFLG_NONUT`).
+    /// legacy ephemeris `SEMOD_NUT_*` code when applicable (`None` => default disabled via `SEFLG_NONUT`).
     pub fn swe_code(self) -> Option<u32> {
         match self {
             Self::Iau2000A => Some(SEMOD_NUT_IAU_2000A),
@@ -155,7 +155,7 @@ impl NutationModel {
     /// Evaluates `(delta_psi_rad, delta_eps_rad)` in **radians** at `date_tt`.
     ///
     /// Note that when `PrecessionModel::Iau2000` is paired with `NutationModel::Iau2000A`
-    /// without P03, we subtract SwissEph's hard-coded Capitaine (2005) P03 terms so
+    /// without P03, we subtract the legacy engine's hard-coded Capitaine (2005) P03 terms so
     /// pure IAU 2000A matches the unadjusted 2000A model, whereas `Iau2006` / `Vondrak2011`
     /// retains the full P03-consistent nutation!
     pub fn evaluate(self, date_tt: JulianDate, prec: &PrecessionModel) -> NutationAngles {
@@ -177,7 +177,7 @@ impl NutationModel {
         ) && self == Self::Iau2000A;
 
         if self == Self::Iau2000A && !wants_p03 {
-            // Undo the Capitaine et al. (2005) P03 correction embedded in SwissEph's IAU 2000A
+            // Undo the Capitaine et al. (2005) P03 correction embedded in the legacy engine's IAU 2000A
             // when the caller explicitly asks for pre-P03 IAU 2000 precession.
             let t = date_tt.julian_centuries_j2000();
             let (p03_dpsi, p03_deps) = p03_nutation_adjustment_rad(t);

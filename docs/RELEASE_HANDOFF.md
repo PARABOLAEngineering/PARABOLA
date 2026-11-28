@@ -66,7 +66,7 @@ flutter test                         -> +167 -61  (pre-existing red set; +5 new 
 ```
 
 The core parity harness was not changed by these commits; re-run
-`scripts/run_swisseph_parity_suite.sh` as a formality. The UI gate counts
+`scripts/run_legacy_parity_suite.sh` as a formality. The UI gate counts
 improved from `+161 -62`; the 61 failures are the pre-existing tests that need
 `libparabola.so` (absent in this worktree).
 

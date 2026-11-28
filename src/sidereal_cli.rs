@@ -78,7 +78,7 @@ pub enum SiderealSubcommand {
         /// Use current UTC clock epoch
         #[arg(long)]
         now: bool,
-        /// Comma-separated Swiss Ephemeris body IDs (defaults to Parabola standard planets)
+        /// Comma-separated legacy ephemeris body IDs (defaults to Parabola standard planets)
         #[arg(long)]
         bodies: Option<String>,
         /// Optional drift sweep START_YEAR:END_YEAR[:STEPS] (e.g. -1000:2500:36)
@@ -335,7 +335,7 @@ pub fn handle_sidereal_cli(args: SiderealArgs) -> RecoveryResult<()> {
                         println!(
                             "  [{:<22}] #{}  {:<28} {}",
                             a.key,
-                            a.swe_id.map(|v| format!("{v:02}")).unwrap_or_else(|| "--".into()),
+                            a.preset_id.map(|v| format!("{v:02}")).unwrap_or_else(|| "--".into()),
                             a.name,
                             a.description
                         );

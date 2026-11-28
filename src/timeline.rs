@@ -1,6 +1,6 @@
 //! Reusable Deep-Time Interactive Timeline Scrubber Engine.
 //!
-//! Computes parallel DE441/Swiss Ephemeris timeline manifests (keyframes,
+//! Computes parallel DE441/legacy ephemeris timeline manifests (keyframes,
 //! scale-appropriate chapter markers, and optional bi-wheel reference charts),
 //! evaluates arbitrary instant frames (both General Sky houseless dials and
 //! location-specific charts with houses/angles/lots), and provides automatic

@@ -561,9 +561,9 @@ pub fn calculate_planets_sidereal(
     let prec_code = config.precession.swe_code();
     let nut_code = config.nutation.swe_code();
 
-    if config.backend == ExecutionBackend::SwissEphCompat {
+    if config.backend == ExecutionBackend::LegacyCompat {
         if let Some(p_code) = prec_code {
-            let mut sid_mode = config.ayanamsha.swe_id();
+            let mut sid_mode = config.ayanamsha.preset_id();
             match config.projection {
                 ProjectionMethod::EclipticOfDateConsistent => {
                     sid_mode |= SE_SIDBIT_ECL_DATE as i32

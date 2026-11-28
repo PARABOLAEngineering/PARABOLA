@@ -372,7 +372,7 @@ fn eval_predicate(
             let aya = spec.sidereal_ayanamsa.unwrap_or(SE_SIDM_LAHIRI as i32);
             let natal = compute_full_chart_analysis_with_sidereal(spec.birth_jd_ut, spec.birth_lat, spec.birth_lon, "W", Some(aya), None, &[])?;
             let av = compute_ashtakavarga_from_analysis(&natal, &AshtakavargaConfig::default())?;
-            let graha = Graha::from_swe_id(*body_id).unwrap_or(Graha::Saturn);
+            let graha = Graha::from_preset_id(*body_id).unwrap_or(Graha::Saturn);
             let step = if *body_id == SE_MOON as i32 { 0.125 } else { 0.5 };
             scan_spline_windows(domain, *body_id, Some(aya), step, &pred.label(), |_, lon| {
                 eval_kakshya_transit(&av, graha, lon).benefic_in_kakshya

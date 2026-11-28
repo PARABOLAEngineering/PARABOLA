@@ -674,7 +674,7 @@ fn solve_horizontal(
     asc_glob: Dual,
     mc_glob: Dual,
 ) -> ([Dual; 12], Dual, Dual) {
-    // `fi` is the pole of the prime vertical, as SwissEph builds it.
+    // `fi` is the pole of the prime vertical, as legacy engine builds it.
     let mut fi_deg = if geolat_deg > 0.0 {
         90.0 - geolat_deg
     } else {
@@ -1028,7 +1028,7 @@ fn compute_armc_houses(
         raw_char.to_ascii_uppercase()
     };
 
-    // SwissEph's 'H' branch adjusts the latitude to a tiny negative value at
+    // the legacy engine's 'H' branch adjusts the latitude to a tiny negative value at
     // the equator (because the pole of the prime vertical flips there); the
     // auxiliary angles (`vertex`, `coasc2`, ...) are computed with that value.
     let ph_ascmc_deg = if h_char == 'H' && geolat.abs() < 1e-10 {
@@ -1049,7 +1049,7 @@ fn compute_armc_houses(
 
     let polar_circle = ph.abs() >= (FRAC_PI_2 - eps.v.abs() - 1e-12);
     let polar_flip = polar_circle && (asc_raw.v - mc_raw.v).rem_euclid(TAU) > PI;
-    // Flip in degrees, as SwissEph's `swe_degnorm(ac + 180)` does.  Adding
+    // Flip in degrees, as the legacy engine's `swe_degnorm(ac + 180)` does.  Adding
     // 180*DEG2RAD in radians and converting back quantizes the result to the
     // ulp of 2*pi, which is disastrous in the singular polar Alcabitius case.
     let flip = |d: Dual| -> Dual {
@@ -1740,7 +1740,7 @@ pub unsafe extern "C" fn swe_houses_armc(
 // Atmospheric Refraction & Dip
 // ---------------------------------------------------------------------------
 
-/// SwissEph `swe_refrac` (Meeus, German, p. 114ff; degrees in/out).
+/// legacy engine `swe_refrac` (Meeus, German, p. 114ff; degrees in/out).
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swe_refrac(
     in_alt: f64,
@@ -1786,7 +1786,7 @@ pub unsafe extern "C" fn swe_refrac(
     }
 }
 
-/// SwissEph `calc_astronomical_refr` (Sinclair; degrees, output in degrees).
+/// legacy engine `calc_astronomical_refr` (Sinclair; degrees, output in degrees).
 #[inline]
 fn calc_astronomical_refr(inalt: f64, atpress: f64, attemp: f64) -> f64 {
     let r = if inalt > 17.904_104_638_432 {
@@ -1801,7 +1801,7 @@ fn calc_astronomical_refr(inalt: f64, atpress: f64, attemp: f64) -> f64 {
         / 60.0
 }
 
-/// SwissEph `calc_dip` (degrees; negative below the geometric horizon).
+/// legacy engine `calc_dip` (degrees; negative below the geometric horizon).
 #[inline]
 fn calc_dip(geoalt: f64, atpress: f64, attemp: f64, lapse_rate: f64) -> f64 {
     let krefr = (0.0342 + lapse_rate) / (0.154 * 0.0238);
@@ -1904,7 +1904,7 @@ pub unsafe extern "C" fn swe_azalt(
     let eps = fd.eps_mean + fd.deps;
     let gast = gast_hours(tjd_ut, jd_tt, fd.dpsi, fd.eps_mean, snap.sidt_model);
 
-    // SwissEph builds the horizontal position by two `swe_cotrans` rotations.
+    // legacy engine builds the horizontal position by two `swe_cotrans` rotations.
     // (`swe_cotrans(x, x, eps)` rotates a spherical point about the x axis.)
     let cotrans = |lon_deg: f64, lat_deg: f64, eps_deg: f64| -> (f64, f64) {
         let lon = lon_deg * DEG2RAD;
@@ -2088,7 +2088,7 @@ fn eval_body_topo_eq(
     let mut dist = xx[2];
 
     if geocentric_hor {
-        // SwissEph sets the ecliptic latitude to zero and converts the
+        // legacy engine sets the ecliptic latitude to zero and converts the
         // geocentric ecliptic position to equatorial coordinates using the
         // true obliquity.
         let lam = xx[0] * DEG2RAD;
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn swe_rise_trans_true_hor(
     } else {
         atpress
     };
-    // SwissEph only applies a dip when the caller passes the special
+    // legacy engine only applies a dip when the caller passes the special
     // `horhgt == -100` sentinel.
     let hor_eff = if horhgt == -100.0 {
         0.0001 + calc_dip(gp[2], eff_press, attemp, 0.0065)
@@ -2329,7 +2329,7 @@ pub unsafe extern "C" fn swe_rise_trans_true_hor(
     0
 }
 
-/// Planetary disc diameters in metres (SwissEph `pla_diam`, `sweph.h`).
+/// Planetary disc diameters in metres (legacy engine `pla_diam`, `sweph.h`).
 const PLA_DIAM_M: [f64; 10] = [
     1_392_000_000.0, // Sun
     3_475_000.0,     // Moon
@@ -2373,7 +2373,7 @@ fn sun_rad_plus_refr(ipl: i32, dd_in: f64, bits: u32, refr: f64) -> f64 {
     rdi
 }
 
-/// SwissEph's fast rising/setting algorithm (`rise_set_fast`).
+/// the legacy engine's fast rising/setting algorithm (`rise_set_fast`).
 fn rise_set_fast(
     tjd_ut_in: f64,
     ipl: i32,

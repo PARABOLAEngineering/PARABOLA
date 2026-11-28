@@ -79,7 +79,7 @@ pub struct LunationContext {
 3. How to Detect Lunations
 3.1. Inputs required
 
-Swiss Ephemeris vector calls for:
+legacy ephemeris vector calls for:
 
 Sun longitude
 
@@ -221,7 +221,7 @@ Footnotes:
 
 This value varies slightly but fixed constant is acceptable.
 
-Codex must use Swiss Ephemeris declination output (vectorized).
+Codex must use legacy ephemeris declination output (vectorized).
 
 API Suggestion
 pub fn is_out_of_bounds(planet: PlanetId, jd: f64) -> bool {
@@ -314,7 +314,7 @@ is_moon_void_of_course(jd)
 
 Expected dependencies:
 
-Vectorized Swiss Ephemeris calls (your patched swe_vec)
+Vectorized legacy ephemeris calls (your patched swe_vec)
 
 Degree normalization utilities
 

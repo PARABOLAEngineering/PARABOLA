@@ -1,4 +1,4 @@
-//! Clean-Room LaminarOne vs Old Laminar/SwissEph & NASA JPL Horizons Parity + Benchmark Suite
+//! Clean-Room LaminarOne vs Old Laminar/legacy engine & NASA JPL Horizons Parity + Benchmark Suite
 //! Build: rustc -O --edition 2021 parity_bench.rs -ldl -o parity_bench
 
 use std::collections::BTreeMap;
@@ -288,7 +288,7 @@ fn read_vm_hwm_kib() -> u64 {
 struct HorizonsRow {
     kind: String,
     time_type: String,
-    swe_id: c_int,
+    body_id: c_int,
     name: String,
     jd: f64,
     site: String,
@@ -315,7 +315,7 @@ fn load_horizons_main() -> Vec<HorizonsRow> {
         out.push(HorizonsRow {
             kind: "GEO".into(),
             time_type: c[0].into(),
-            swe_id: c[1].parse().unwrap(),
+            body_id: c[1].parse().unwrap(),
             name: c[2].into(),
             jd: c[3].parse().unwrap(),
             site: "Geocenter".into(),
@@ -345,7 +345,7 @@ fn load_horizons_edge() -> Vec<HorizonsRow> {
         out.push(HorizonsRow {
             kind: c[0].into(),
             time_type: c[1].into(),
-            swe_id: c[2].parse().unwrap(),
+            body_id: c[2].parse().unwrap(),
             name: c[3].into(),
             jd: c[4].parse().unwrap(),
             site: c[5].into(),
@@ -387,7 +387,7 @@ fn eval_horizons_suite(api: &EpheApi, rows: &[HorizonsRow], is_topo: bool) -> (S
 
         let f_icrf = SEFLG_SWIEPH | SEFLG_EQUATORIAL | SEFLG_ASTROMETRIC | SEFLG_J2000 | SEFLG_ICRS | topo_bit;
         if r.ra_icrf.is_finite() && r.dec_icrf.is_finite() {
-            match calc_pos(api, r.jd, is_ut, r.swe_id, f_icrf) {
+            match calc_pos(api, r.jd, is_ut, r.body_id, f_icrf) {
                 Ok(xx) => {
                     let sep = sph_sep_arcsec(xx[0], xx[1], r.ra_icrf, r.dec_icrf);
                     icrf_eq.push((sep, tag.clone()));
@@ -398,7 +398,7 @@ fn eval_horizons_suite(api: &EpheApi, rows: &[HorizonsRow], is_topo: bool) -> (S
 
         let f_app_eq = SEFLG_SWIEPH | SEFLG_EQUATORIAL | topo_bit;
         if r.ra_app.is_finite() && r.dec_app.is_finite() {
-            match calc_pos(api, r.jd, is_ut, r.swe_id, f_app_eq) {
+            match calc_pos(api, r.jd, is_ut, r.body_id, f_app_eq) {
                 Ok(xx) => {
                     let sep = sph_sep_arcsec(xx[0], xx[1], r.ra_app, r.dec_app);
                     app_eq.push((sep, tag.clone()));
@@ -408,11 +408,11 @@ fn eval_horizons_suite(api: &EpheApi, rows: &[HorizonsRow], is_topo: bool) -> (S
         }
 
         let f_ec = SEFLG_SWIEPH | topo_bit;
-        match calc_pos(api, r.jd, is_ut, r.swe_id, f_ec) {
+        match calc_pos(api, r.jd, is_ut, r.body_id, f_ec) {
             Ok(xx) => {
                 let sep = sph_sep_arcsec(xx[0], xx[1], r.obs_ec_lon, r.obs_ec_lat);
                 app_ec.push((sep, tag.clone()));
-                by_body.entry(format!("{}:{}", r.swe_id, r.name)).or_default().push((sep, tag.clone()));
+                by_body.entry(format!("{}:{}", r.body_id, r.name)).or_default().push((sep, tag.clone()));
                 if r.dist_au.is_finite() {
                     dist_au.push(((xx[2] - r.dist_au).abs(), tag));
                 }

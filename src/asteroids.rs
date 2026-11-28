@@ -88,23 +88,23 @@ pub const fn canonical_body_id(id: i32) -> i32 {
 }
 
 /// Converts a canonical `SE_CERES..=SE_VESTA` or `SE_AST_OFFSET + mpc` into an MPC number.
-pub const fn mpc_number_for_swe_id(swe_id: i32) -> Option<u32> {
-    if swe_id == SE_CERES as i32 {
+pub const fn mpc_number_for_swe_id(body_id: i32) -> Option<u32> {
+    if body_id == SE_CERES as i32 {
         Some(1)
-    } else if swe_id == SE_PALLAS as i32 {
+    } else if body_id == SE_PALLAS as i32 {
         Some(2)
-    } else if swe_id == SE_JUNO as i32 {
+    } else if body_id == SE_JUNO as i32 {
         Some(3)
-    } else if swe_id == SE_VESTA as i32 {
+    } else if body_id == SE_VESTA as i32 {
         Some(4)
-    } else if swe_id > SE_AST_OFFSET as i32 {
-        Some((swe_id - SE_AST_OFFSET as i32) as u32)
+    } else if body_id > SE_AST_OFFSET as i32 {
+        Some((body_id - SE_AST_OFFSET as i32) as u32)
     } else {
         None
     }
 }
 
-/// Canonical Swiss Ephemeris body ID for an MPC minor planet number.
+/// Canonical legacy ephemeris body ID for an MPC minor planet number.
 pub const fn canonical_swe_id_for_mpc(mpc_number: u32) -> i32 {
     canonical_body_id(SE_AST_OFFSET as i32 + mpc_number as i32)
 }
@@ -131,8 +131,8 @@ pub fn lookup_asteroid_by_mpc(mpc_number: u32) -> Option<&'static RawAsteroidEnt
         .map(|i| &AST300_RAW_TABLE[i])
 }
 
-pub fn lookup_asteroid_by_swe_id(swe_id: i32) -> Option<&'static RawAsteroidEntry> {
-    let mpc = mpc_number_for_swe_id(swe_id)?;
+pub fn lookup_asteroid_by_swe_id(body_id: i32) -> Option<&'static RawAsteroidEntry> {
+    let mpc = mpc_number_for_swe_id(body_id)?;
     lookup_asteroid_by_mpc(mpc)
 }
 
@@ -201,7 +201,7 @@ pub fn tiers_for_mpc(mpc: u32) -> Vec<String> {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AsteroidCatalogItem {
-    pub swe_id: i32,
+    pub body_id: i32,
     pub mpc_number: u32,
     pub naif_id: i32,
     pub name: String,
@@ -217,7 +217,7 @@ pub struct AsteroidCatalogItem {
 
 fn entry_to_catalog_item(e: &RawAsteroidEntry) -> AsteroidCatalogItem {
     AsteroidCatalogItem {
-        swe_id: canonical_swe_id_for_mpc(e.mpc_number),
+        body_id: canonical_swe_id_for_mpc(e.mpc_number),
         mpc_number: e.mpc_number,
         naif_id: e.naif_id,
         name: e.name.to_string(),
@@ -351,7 +351,7 @@ pub struct AsteroidContact {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AnalyzedAsteroid {
-    pub swe_id: i32,
+    pub body_id: i32,
     pub mpc_number: u32,
     pub naif_id: i32,
     pub name: String,
@@ -392,7 +392,7 @@ pub struct AsteroidAnalysisResult {
 
 fn eval_single_asteroid_raw(
     jd_ut: f64,
-    swe_id: i32,
+    body_id: i32,
     planet_iflag: i32,
     eq_iflag: i32,
 ) -> Result<([f64; 6], [f64; 6]), String> {
@@ -402,7 +402,7 @@ fn eval_single_asteroid_raw(
     let rc_ecl = unsafe {
         swe_calc_ut(
             jd_ut,
-            swe_id,
+            body_id,
             planet_iflag,
             xx_ecl.as_mut_ptr(),
             serr.as_mut_ptr(),
@@ -418,7 +418,7 @@ fn eval_single_asteroid_raw(
     let _ = unsafe {
         swe_calc_ut(
             jd_ut,
-            swe_id,
+            body_id,
             eq_iflag,
             xx_eq.as_mut_ptr(),
             serr_eq.as_mut_ptr(),
@@ -618,20 +618,20 @@ pub fn compute_asteroids(
 
     let mut asteroids = Vec::with_capacity(selected_ids.len());
     let mut oob_err = None;
-    for &swe_id in &selected_ids {
-        let Some(meta) = lookup_asteroid_by_swe_id(swe_id) else {
+    for &body_id in &selected_ids {
+        let Some(meta) = lookup_asteroid_by_swe_id(body_id) else {
             continue;
         };
         let (mut raw_lon, raw_lat, dist_au, mut speed_lon, xx_eq) = if let Some(ref map) = sidereal_states {
-            let Some(&(l, b, r, v)) = map.get(&swe_id) else {
+            let Some(&(l, b, r, v)) = map.get(&body_id) else {
                 continue;
             };
             let mut xx_eq = [0.0f64; 6];
             let mut serr_eq = [0 as c_char; 256];
-            let _ = unsafe { swe_calc_ut(jd_ut, swe_id, eq_iflag, xx_eq.as_mut_ptr(), serr_eq.as_mut_ptr()) };
+            let _ = unsafe { swe_calc_ut(jd_ut, body_id, eq_iflag, xx_eq.as_mut_ptr(), serr_eq.as_mut_ptr()) };
             (l, b, r, v, xx_eq)
         } else {
-            match eval_single_asteroid_raw(jd_ut, swe_id, planet_iflag, eq_iflag) {
+            match eval_single_asteroid_raw(jd_ut, body_id, planet_iflag, eq_iflag) {
                 Ok((xx_ecl, xx_eq)) => (xx_ecl[0], xx_ecl[1], xx_ecl[2], xx_ecl[3], xx_eq),
                 Err(e) => {
                     if oob_err.is_none() {
@@ -650,7 +650,7 @@ pub fn compute_asteroids(
         let z = ZodiacPosition::from_lon(raw_lon);
         let h = house_for_longitude(raw_lon, hsys_char, chart.asc, &cusps13);
         let contacts = if include_contacts {
-            detect_contacts(&chart, swe_id, raw_lon, speed_lon, max_orb, aspect_mode)
+            detect_contacts(&chart, body_id, raw_lon, speed_lon, max_orb, aspect_mode)
         } else {
             Vec::new()
         };
@@ -658,7 +658,7 @@ pub fn compute_asteroids(
         let sign_idx = z.sign as usize;
         let sabian = sabian_for_longitude(raw_lon);
         asteroids.push(AnalyzedAsteroid {
-            swe_id,
+            body_id,
             mpc_number: meta.mpc_number,
             naif_id: meta.naif_id,
             name: meta.name.to_string(),
@@ -710,7 +710,7 @@ pub fn compute_asteroids(
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ScannedAsteroidHit {
-    pub swe_id: i32,
+    pub body_id: i32,
     pub mpc_number: u32,
     pub name: String,
     pub glyph: String,
@@ -787,7 +787,7 @@ pub fn scan_chart_asteroids(
                 continue;
             }
             hits.push(ScannedAsteroidHit {
-                swe_id: a.swe_id,
+                body_id: a.body_id,
                 mpc_number: a.mpc_number,
                 name: a.name.clone(),
                 glyph: a.glyph.clone(),

@@ -1072,7 +1072,7 @@ void showHouseTooltipPopover(BuildContext context, int house1to12) {
   );
 }
 
-/// Interactive scientific tooltip pill that shows quick NASA / Swiss Ephemeris context
+/// Interactive scientific tooltip pill that shows quick NASA / Laminar One context
 /// on hover or tap and provides a direct hyperlink into PARABOLA's Knowledgebase sheet.
 class AstroInfoTooltipBadge extends StatelessWidget {
   final String label;

@@ -1171,7 +1171,7 @@ pub fn compute_year_ephemeris_with_sidereal(
     let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
     let zodiac_calc = if let Some(cfg) = sidereal_config {
         ZodiacCalculation::Sidereal {
-            ayanamsa: ayanamsa_from_swe_code(cfg.ayanamsha.swe_id()),
+            ayanamsa: ayanamsa_from_swe_code(cfg.ayanamsha.preset_id()),
         }
     } else if let Some(code) = sidereal_ayanamsa {
         unsafe {

@@ -2178,7 +2178,7 @@ fn main() {
             format!(
                 "- Coverage: DE441 `{start_year}..{end_year} CE` (PARABOLA-CZ-01 <= 0.05 mas) + SB441 Ceres/Pallas/Juno/Vesta + AST300 (NAIF / Jim Baer) + analytical fallback outside spans"
             ),
-            "- Forbidden SwissEph/Astrodienst `.se1` / `.txt` files present: **0**".to_string(),
+            "- Forbidden third-party/vendor `.se1` / `.txt` files present: **0**".to_string(),
             "- Forbidden ESA `CC BY-NC` datasets present: **0**".to_string(),
             String::new(),
             "| Entry | Size (bytes) | SHA-256 | Provenance / License |".to_string(),

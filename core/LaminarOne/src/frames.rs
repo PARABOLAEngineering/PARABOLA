@@ -597,7 +597,7 @@ pub fn nutation_matrix(mean_eps_rad: f64, dpsi_rad: f64, deps_rad: f64) -> Mat3 
     )
 }
 
-/// All 47 standard Swiss Ephemeris `SE_SIDM_*` names (`0..=46`).
+/// All 47 standard legacy ephemeris `SE_SIDM_*` names (`0..=46`).
 pub const AYANAMSHA_NAMES: [&str; 47] = [
     "Fagan/Bradley",
     "Lahiri",

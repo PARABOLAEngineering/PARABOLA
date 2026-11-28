@@ -42,7 +42,7 @@ impl Graha {
     }
 
     #[inline]
-    pub const fn swe_id(self) -> i32 {
+    pub const fn body_id(self) -> i32 {
         match self {
             Graha::Sun => SE_SUN as i32,
             Graha::Moon => SE_MOON as i32,
@@ -54,8 +54,8 @@ impl Graha {
         }
     }
 
-    pub fn from_swe_id(id: i32) -> Option<Self> {
-        Self::ALL.into_iter().find(|g| g.swe_id() == id)
+    pub fn from_preset_id(id: i32) -> Option<Self> {
+        Self::ALL.into_iter().find(|g| g.body_id() == id)
     }
 
     pub const fn name(self) -> &'static str {

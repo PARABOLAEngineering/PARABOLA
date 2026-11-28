@@ -104,7 +104,7 @@ fn rayon_parallel_calls_never_leak_swed_tls_state() {
         frame: crate::sidereal::ReferenceFrame::B1950,
         projection: crate::sidereal::ProjectionMethod::ReferenceEpochProjection,
         time_scale: crate::sidereal::TimeScale::Ut,
-        backend: crate::sidereal::ExecutionBackend::SwissEphCompat,
+        backend: crate::sidereal::ExecutionBackend::LegacyCompat,
         allow_extrapolated_epochs: true,
         preset_name: None,
     };

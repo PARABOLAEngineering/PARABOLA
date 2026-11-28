@@ -54,7 +54,7 @@ pub enum PatternSubcommand {
         /// Maximum windows to return
         #[arg(long, default_value_t = 64)]
         max_results: usize,
-        /// Optional Swiss Ephemeris sidereal ayanamsha code
+        /// Optional legacy ephemeris sidereal ayanamsha code
         #[arg(long)]
         sidereal: Option<i32>,
         /// Output raw JSON

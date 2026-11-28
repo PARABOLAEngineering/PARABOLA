@@ -392,7 +392,7 @@ const ARTICLES: &[ArticleDef] = &[
         symbol: "☽",
         astronomy: "Formed ~4.5 billion years ago likely via a giant Mars-sized impact (Theia) with proto-Earth. Its orbit averages 384,400 km away, tilted 5.145° to the ecliptic with eccentricity 0.0549—producing regular perigee (~356,500–363,300 km) and apogee (~405,500–406,700 km) distance extremes plus ~18.613-year Major/Minor Lunar Standstills.",
         astrology: "Moves ~13.2° per day across all 12 signs in 27.32 days (sidereal) and completes its eight observational phase octants in 29.53 days (synodic). Eclipses occur strictly when New or Full Moon syzygies fall close to its orbital nodes.",
-        preparation_notes: "PARABOLA computes live Moon perigee/apogee distance percentages, horizontal parallax (~0.90°–1.02°), and terminator illumination directly from Swiss Ephemeris swe_pheno_ut and swe_nod_aps_ut.",
+        preparation_notes: "PARABOLA computes live Moon perigee/apogee distance percentages, horizontal parallax (~0.90°–1.02°), and terminator illumination directly from Laminar One.",
         keywords: &["Moon", "Luna", "LRO", "Perigee", "Apogee", "Lunar Standstill"],
         related_slugs: &["kb://astronomy/perigee-apogee-apsides", "kb://astronomy/syzygy", "kb://bodies/lunar-nodes"],
         preset_query_key: None,
@@ -497,7 +497,7 @@ const ARTICLES: &[ArticleDef] = &[
         ],
         sources: &[
             "NASA Earth Facts — https://science.nasa.gov/earth/",
-            "IAU SOFA / Swiss Ephemeris Precession Model",
+            "IAU SOFA Precession Model",
         ],
     },
     ArticleDef {
@@ -508,7 +508,7 @@ const ARTICLES: &[ArticleDef] = &[
         symbol: "♂",
         astronomy: "Orbiting at 1.5237 AU with marked eccentricity (0.0934), Mars alternates between bright 'perihelic' oppositions (~0.38 AU, −2.9 mag) and dimmer 'aphelic' oppositions (~0.68 AU, −1.4 mag). Its 25.19° axial obliquity and 24h 39m solar day create unmistakable spring, summer, autumn, and winter polar CO₂ ice-cap retreats tracked via Areocentric Solar Longitude (L_s).",
         astrology: "Retrogrades roughly every 26 months (synodic period 779.94 days) centered at Earth-Mars opposition, tracing wide z-shaped or looped apparent sky tracks due to changing orbital inclination near opposition.",
-        preparation_notes: "PARABOLA reports Mars's live L_s solar longitude, subsolar latitude, and Northern/Southern Martian seasons via Swiss Ephemeris + IAU WGCCRE pole vectors.",
+        preparation_notes: "PARABOLA reports Mars's live L_s solar longitude, subsolar latitude, and Northern/Southern Martian seasons via Laminar One + IAU WGCCRE pole vectors.",
         keywords: &["Mars", "Hubble", "Areocentric Ls", "Opposition", "Retrograde"],
         related_slugs: &["kb://astronomy/planetary-phases-and-seasons", "kb://astronomy/retrograde-and-synodic-cycles"],
         preset_query_key: None,
@@ -584,7 +584,7 @@ const ARTICLES: &[ArticleDef] = &[
         ],
         sources: &[
             "NASA Saturn Science — https://science.nasa.gov/saturn/",
-            "Swiss Ephemeris Ring Magnitude Model (Mallama & Hilton 2018)",
+            "Ring Magnitude Model (Mallama & Hilton 2018)",
         ],
     },
     ArticleDef {
@@ -682,7 +682,7 @@ const ARTICLES: &[ArticleDef] = &[
         symbol: "⚷",
         astronomy: "Discovered by Charles Kowal in 1977, 2060 Chiron (~218 km wide) was the first recognized member of the 'Centaur' population—icy planetesimals scattered inward from the Kuiper Belt into dynamically chaotic, planet-crossing orbits between the giant planets. At perihelion (~8.47 AU inside Saturn's orbit), Chiron sublimes volatile ices into an active cometary coma (dual-designated 95P/Chiron).",
         astrology: "Due to high eccentricity (0.379), sign residence ranges unevenly from under 2 years (Libra) to over 8 years (Aries), returning to its natal longitude around ages 49–51.",
-        preparation_notes: "PARABOLA computes Chiron directly from Swiss Ephemeris main asteroid elements across multi-century DE441 ranges.",
+        preparation_notes: "PARABOLA computes Chiron directly from Laminar One main asteroid elements across multi-century DE441 ranges.",
         keywords: &["Chiron", "Centaur", "2060 Chiron", "95P", "Planetesimal"],
         related_slugs: &["kb://transits/chiron-return", "kb://bodies/saturn", "kb://bodies/uranus"],
         preset_query_key: None,
@@ -741,7 +741,7 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "4.3 million M☉ supermassive black hole • ~27°10' Sagittarius (2026 Tropical)",
         symbol: "✦G",
         astronomy: "Located 8.178 kpc (~26,670 light-years) away toward the constellation Sagittarius, the Galactic Center hosts Sagittarius A* (Sgr A*), a ~4.3-million-solar-mass supermassive black hole directly imaged by the Event Horizon Telescope. Its IAU 1958 coordinate origin lies at J2000 RA 17h45m40.04s, Dec −29°00'28.1\" (ecliptic longitude ~266°51' at J2000, precessing +50.29\"/yr to ~27°10' Sagittarius in 2026, ~5.6° south of the ecliptic). Because the Solar System orbits Sgr A* at ~220–230 km/s tilted ~60.2° to the Milky Way disk, the plane of our galaxy cuts sharply across the zodiac near ~27° Sagittarius and ~27° Gemini.",
-        astrology: "Serves both as a prominent fixed deep-sky reference point (~27° Sagittarius Tropical) and as the 0° Sagittarius anchor in Swiss Ephemeris galactic-aligned sidereal systems (available in PARABOLA's Laminar One Sidereal modes: SE_SIDM_GALCENT_0SAG and SE_SIDM_GALEQU_IAU1958).",
+        astrology: "Serves both as a prominent fixed deep-sky reference point (~27° Sagittarius Tropical) and as the 0° Sagittarius anchor in galactic-aligned sidereal systems (available in PARABOLA's Laminar One Sidereal modes: SE_SIDM_GALCENT_0SAG and SE_SIDM_GALEQU_IAU1958).",
         preparation_notes: "Dark-sky observers in Northern summer or Southern winter can spot the dense Lagoon, Trifid, and Pipe star clouds framing the Galactic Bulge low above the Sagittarius horizon.",
         keywords: &["Galactic Center", "Sagittarius A*", "Milky Way", "Chandra", "Spitzer", "27 Sagittarius"],
         related_slugs: &["kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/fixed-stars-and-proper-motion"],
@@ -818,7 +818,7 @@ const ARTICLES: &[ArticleDef] = &[
         ],
         sources: &[
             "NASA Supermoon & Lunar Orbit Overview — https://science.nasa.gov/moon/supermoons/",
-            "Swiss Ephemeris `swe_nod_aps_ut` Apsidal Computation",
+            "Laminar One Apsidal Computation",
         ],
     },
     ArticleDef {
@@ -884,7 +884,7 @@ const ARTICLES: &[ArticleDef] = &[
         title: "Planetary Phases, Disk Size & Seasonal Cycles (L_s)",
         subtitle: "Optical illumination physics (`swe_pheno_ut`) & IAU spin-pole seasons",
         symbol: "◐",
-        astronomy: "Every non-luminous Solar System body exhibits sunlight illumination phases governed by its Sun–Planet–Earth phase angle: Venus and Mercury swing from full (0% phase angle near superior conjunction) down to razor-thin crescents near inferior conjunction, while outer planets never exceed small gibbous phase angles (Mars up to ~47°, Jupiter ≤12°, Saturn ≤6.4°). Meanwhile, combining Swiss Ephemeris heliocentric J2000 equatorial vectors with IAU/NASA WGCCRE spin poles computes true planetocentric solar longitude (L_s) and seasons for Earth (23.4°), Mars (25.2°), Saturn (26.7°), Uranus (97.8°), Neptune (28.3°), and Pluto (122.5°).",
+        astronomy: "Every non-luminous Solar System body exhibits sunlight illumination phases governed by its Sun–Planet–Earth phase angle: Venus and Mercury swing from full (0% phase angle near superior conjunction) down to razor-thin crescents near inferior conjunction, while outer planets never exceed small gibbous phase angles (Mars up to ~47°, Jupiter ≤12°, Saturn ≤6.4°). Meanwhile, combining Laminar One heliocentric J2000 equatorial vectors with IAU/NASA WGCCRE spin poles computes true planetocentric solar longitude (L_s) and seasons for Earth (23.4°), Mars (25.2°), Saturn (26.7°), Uranus (97.8°), Neptune (28.3°), and Pluto (122.5°).",
         astrology: "Enables examining heliacal visibility phases (Morning Star vs Evening Star, Combust, Cazimi, Dichotomy) and each planet's own hemispheric solar season alongside traditional chart longitudes.",
         preparation_notes: "Open any planet in Chart View -> Planet Inspector or run `parabola kb phenomena` to read live phase illumination %, apparent arcsecond diameter, magnitude, and seasonal L_s.",
         keywords: &["Planetary Phase", "Mars Seasons", "Saturn Rings", "Solar Longitude", "swe_pheno_ut"],
@@ -903,7 +903,7 @@ const ARTICLES: &[ArticleDef] = &[
         ],
         sources: &[
             "NASA / IAU WGCCRE 2015 Cartographic Coordinates Report",
-            "Swiss Ephemeris `swe_pheno_ut` (Mallama & Hilton 2018)",
+            "Laminar One (Mallama & Hilton 2018)",
         ],
     },
     ArticleDef {
@@ -1692,7 +1692,7 @@ const ARTICLES: &[ArticleDef] = &[
         symbol: "Υ⋆",
         astronomy: "Lunisolar axial precession moves the Earth's vernal equinox point retrograde along the ecliptic at ~50.29″ per year (1° per ~71.6 years). The Ayanamsa is the instantaneous ecliptic longitude difference between 0° Tropical Aries and a chosen stellar zero-point.",
         astrology: "Vedic Jyotisha and Sidereal Western systems anchor 0° Mesha/Aries relative to reference stars like Spica at 180° (Chitrapaksha / True Citra), Aldebaran at 15° Taurus (Fagan–Bradley), or Zeta Piscium (Revati).",
-        preparation_notes: "Laminar One natively supports 40+ Swiss Ephemeris Ayanamsa models plus custom epoch zero-points.",
+        preparation_notes: "Laminar One natively supports 40+ ayanamsha models plus custom epoch zero-points.",
         keywords: &["Ayanamsa", "Sidereal", "Precession", "Lahiri", "Fagan-Bradley", "Spica", "Vedic"],
         related_slugs: &["kb://astronomy/equinoxes-solstices-precession", "kb://astronomy/fixed-stars-and-proper-motion"],
         preset_query_key: None,
@@ -1704,7 +1704,7 @@ const ARTICLES: &[ArticleDef] = &[
             FactPair("Precession Rate", "~50.29″ / Julian Year (~25,772 yr circle)"),
             FactPair("2026 Spica Anchor", "~24°13′ Lahiri Chitrapaksha"),
         ],
-        sources: &["Swiss Ephemeris Sidereal Reference Tables", "IAU P03 Precession Model"],
+        sources: &["Sidereal Reference Tables", "IAU P03 Precession Model"],
     },
     ArticleDef {
         slug: "kb://traditions/uranian-midpoints-90-dial",
@@ -2304,7 +2304,7 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         id: "astronomy",
         label: "Astronomy & Science",
         symbol: "🔭",
-        description: "NASA / JPL physical metrics, orbital mechanics, and Swiss Ephemeris optical telemetry.",
+        description: "NASA / JPL physical metrics, orbital mechanics, and Laminar One optical telemetry.",
     },
     BuiltinLensDef {
         id: "hellenistic",
@@ -2475,7 +2475,7 @@ fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, 
             if s.contains("syzygy") || s.contains("perigee") || s.contains("retrograde") {
                 traditions.extend(["hellenistic", "medieval", "vedic"].into_iter().map(str::to_string));
             }
-            factoids.push(bf("astronomy", "astro", "IAU / JPL Geometry", "Grounded in Swiss Ephemeris / DE441 spherical astronomy and physical telemetry."));
+            factoids.push(bf("astronomy", "astro", "IAU / JPL Geometry", "Grounded in Laminar One / DE441 spherical astronomy and physical telemetry."));
         }
         s if s.starts_with("transits/") => {
             if s.contains("uranus") || s.contains("chiron") {

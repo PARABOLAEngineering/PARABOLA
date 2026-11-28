@@ -147,7 +147,7 @@ pub fn compute_varshaphala(
     let mut v_spds = [0.0f64; 7];
     let mut v_signs = [0usize; 7];
     for g in Graha::ALL {
-        let p = varsha.planets.iter().find(|b| b.id == g.swe_id()).ok_or("Missing Graha")?;
+        let p = varsha.planets.iter().find(|b| b.id == g.body_id()).ok_or("Missing Graha")?;
         v_lons[g.idx()] = mod_360(p.lon);
         v_spds[g.idx()] = p.speed_lon;
         v_signs[g.idx()] = (p.sign_index as usize) % 12;

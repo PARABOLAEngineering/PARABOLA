@@ -17,8 +17,9 @@ use crate::sidereal::stellar::StellarAnchor;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SiderealPreset {
-    /// Swiss Ephemeris 2.10.03 default: Vondrák 2011 + IAU 2000B + Traditional Subtraction.
-    SwissEphDefault,
+    /// legacy ephemeris 2.10.03 default: Vondrák 2011 + IAU 2000B + Traditional Subtraction.
+    #[serde(alias = "swissEphDefault")]
+    LegacyDefault,
     /// Modern astronomical standard: IAU 2006 + IAU 2000A (P03 adjusted) + Consistent Ecliptic of Date.
     ModernIau2006A,
     /// Long-term deep-time model: Vondrák 2011 + IAU 2000A across ±200 millennia.
@@ -56,7 +57,7 @@ pub struct SiderealConfig {
     /// Interpretation of input [`JulianDate`] (default `UT`).
     #[serde(default)]
     pub time_scale: TimeScale,
-    /// Execution backend (`Auto`, `NativeRustMatrix`, or `SwissEphCompat`).
+    /// Execution backend (`Auto`, `NativeRustMatrix`, or `LegacyCompat`).
     #[serde(default)]
     pub backend: ExecutionBackend,
     /// When `false` (default), epochs outside a model's documented bounds return
@@ -89,7 +90,7 @@ impl SiderealConfig {
     /// Builds a validated configuration from a [`SiderealPreset`] and [`Ayanamsha`].
     pub fn from_preset(preset: SiderealPreset, ayanamsha: Ayanamsha) -> Self {
         match preset {
-            SiderealPreset::SwissEphDefault => Self {
+            SiderealPreset::LegacyDefault => Self {
                 precession: PrecessionModel::Vondrak2011,
                 nutation: NutationModel::Iau2000B,
                 frame_bias: FrameBiasModel::Iau2006,
@@ -99,7 +100,7 @@ impl SiderealConfig {
                 time_scale: TimeScale::Ut,
                 backend: ExecutionBackend::Auto,
                 allow_extrapolated_epochs: false,
-                preset_name: Some("Swiss Ephemeris Standard".to_string()),
+                preset_name: Some("Reference Standard".to_string()),
             },
             SiderealPreset::ModernIau2006A => Self {
                 precession: PrecessionModel::Iau2006,
@@ -192,7 +193,7 @@ impl SiderealConfig {
                         source: Some("Reid & Brunthaler / ICRS".to_string()),
                         reference_epoch: Some(JulianDate::j2000()),
                         reference_offset_deg: Some(0.0),
-                        swe_id: None,
+                        preset_id: None,
                         stellar_anchor: Some("Galactic Center (Sgr A*)".to_string()),
                         valid_from: None,
                         valid_until: None,
@@ -268,9 +269,9 @@ impl SiderealConfig {
                 | Ayanamsha::TruePushya
                 | Ayanamsha::TrueMula => Self {
                     projection: ProjectionMethod::FixedStarBound,
-                    ..Self::from_preset(SiderealPreset::SwissEphDefault, ayan)
+                    ..Self::from_preset(SiderealPreset::LegacyDefault, ayan)
                 },
-                other => Self::from_preset(SiderealPreset::SwissEphDefault, other),
+                other => Self::from_preset(SiderealPreset::LegacyDefault, other),
             });
         }
 
@@ -462,7 +463,7 @@ impl SiderealConfig {
             FrameBiasModel::None => 2,
         }]);
         push_str(sink, &self.ayanamsha.canonical_key());
-        sink(&self.ayanamsha.swe_id().to_le_bytes());
+        sink(&self.ayanamsha.preset_id().to_le_bytes());
         if let Ayanamsha::Custom(c) = &self.ayanamsha {
             push_jd(sink, c.reference_epoch);
             sink(&[u8::from(c.epoch_is_ut)]);
@@ -502,7 +503,7 @@ impl SiderealConfig {
         sink(&[match self.backend {
             ExecutionBackend::Auto => 0,
             ExecutionBackend::NativeRustMatrix => 1,
-            ExecutionBackend::SwissEphCompat => 2,
+            ExecutionBackend::LegacyCompat => 2,
         }]);
         sink(&[u8::from(self.allow_extrapolated_epochs)]);
     }
@@ -541,9 +542,9 @@ pub fn builtin_sidereal_presets(ayanamsha: Ayanamsha) -> Vec<SiderealPresetEntry
     vec![
         SiderealPresetEntry {
             id: "swiss_eph_default".to_string(),
-            label: "Swiss Ephemeris Standard".to_string(),
+            label: "Reference Standard".to_string(),
             summary: "Vondrák 2011 · IAU 2000B · Traditional Ecliptic of Date".to_string(),
-            config: SiderealConfig::from_preset(SiderealPreset::SwissEphDefault, ayanamsha.clone()),
+            config: SiderealConfig::from_preset(SiderealPreset::LegacyDefault, ayanamsha.clone()),
         },
         SiderealPresetEntry {
             id: "modern_iau2006a".to_string(),

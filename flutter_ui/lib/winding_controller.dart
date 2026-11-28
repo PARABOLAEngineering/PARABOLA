@@ -349,7 +349,7 @@ class WindingController extends ChangeNotifier {
   }
 
   /// Synchronously winds the chart by [unwrappedDeltaDeg] relative to
-  /// [dragStartPlanetLon], using Rust Swiss Ephemeris kinematics (`windChartByAngle`)
+  /// [dragStartPlanetLon], using Laminar One kinematics (`windChartByAngle`)
   /// with cached secular rate and exact finger lock for monotonic luminaries/nodes.
   void updateDragDelta(double unwrappedDeltaDeg) {
     final idx = dragPlanetIndex;

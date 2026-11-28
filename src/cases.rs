@@ -1503,7 +1503,7 @@ fn parse_clock_hours_hms(raw: &str) -> Option<f64> {
 fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseChartRecord, String> {
     let sidereal_ayanamsa = input
         .sidereal_ayanamsa
-        .or_else(|| input.sidereal_config.as_ref().map(|c| c.ayanamsha.swe_id()));
+        .or_else(|| input.sidereal_config.as_ref().map(|c| c.ayanamsha.preset_id()));
     let q = SparseChartQuery {
         year: input.year,
         month: input.month,
@@ -2572,7 +2572,7 @@ pub(crate) fn attach_outgoing_chart_settings(input: &mut CaseChartInput, default
             snap.sidereal_ayanamsa = Some(ay);
         } else if let Some(ref sc) = input.sidereal_config {
             snap.zodiac_mode = "sidereal".to_string();
-            snap.sidereal_ayanamsa = Some(sc.ayanamsha.swe_id());
+            snap.sidereal_ayanamsa = Some(sc.ayanamsha.preset_id());
         }
         input.received_settings = Some(snap);
     }

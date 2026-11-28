@@ -1,4 +1,4 @@
-//! Adversarial Edge-Case Parity Harness: Clean-Room LaminarOne vs Old Laminar / SwissEph
+//! Adversarial Edge-Case Parity Harness: Clean-Room LaminarOne vs Old Laminar / legacy engine
 //! Build: rustc -O --edition 2021 edge_case_parity.rs -ldl -o edge_case_parity
 
 use std::env;

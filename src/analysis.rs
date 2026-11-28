@@ -427,7 +427,7 @@ pub(crate) fn ephemeris_source_from_rc(rc: i32) -> String {
     }
 }
 
-/// Probes the active Swiss Ephemeris backend for diagnostics reporting.
+/// Probes the active legacy ephemeris backend for diagnostics reporting.
 pub fn detect_ephemeris_source() -> String {
     laminar_one::ensure_ephe_blob_mounted();
     let mut xx = [0.0f64; 6];
@@ -448,7 +448,7 @@ pub fn detect_ephemeris_source() -> String {
     }
 }
 
-/// Returns the Swiss Ephemeris library version string.
+/// Returns the legacy ephemeris library version string.
 pub fn swe_version_string() -> String {
     let mut buf = [0 as c_char; 256];
     unsafe {
@@ -804,8 +804,8 @@ pub(crate) fn sidereal_summary_fields(
         let sid_iflag = iflag | (SEFLG_SIDEREAL as i32);
         let rc_aya = unsafe { swe_get_ayanamsa_ex_ut(jd_ut, sid_iflag, &mut aya, serr.as_mut_ptr()) };
         let ayanamsa_deg = if rc_aya >= 0 { aya } else { 0.0 };
-        let fp = SiderealAyanamsha::from_swe_id(code).ok().map(|ay| {
-            let cfg = SiderealConfig::from_preset(SiderealPreset::SwissEphDefault, ay);
+        let fp = SiderealAyanamsha::from_preset_id(code).ok().map(|ay| {
+            let cfg = SiderealConfig::from_preset(SiderealPreset::LegacyDefault, ay);
             reproducibility_fingerprint(JulianDate::from_f64(jd_ut), sid_iflag, &cfg)
         });
         return (
@@ -934,7 +934,7 @@ pub(crate) fn resolve_effective_sidereal(
         && o.sidereal_preset != "swiss_eph_default"
     {
         let ay_id = o.sidereal_ayanamsa.unwrap_or(1);
-        let ay = SiderealAyanamsha::from_swe_id(ay_id).unwrap_or(SiderealAyanamsha::Lahiri);
+        let ay = SiderealAyanamsha::from_preset_id(ay_id).unwrap_or(SiderealAyanamsha::Lahiri);
         let preset = match o.sidereal_preset.as_str() {
             "modern_iau_2006a" | "true_3d" => SiderealPreset::ModernIau2006A,
             "deep_time_vondrak_2011" | "mean_equinox" => SiderealPreset::DeepTimeVondrak2011,
@@ -947,7 +947,7 @@ pub(crate) fn resolve_effective_sidereal(
             "star_locked_galactic_center" | "icrs_galactic" => {
                 SiderealPreset::StarLockedGalacticCenter
             }
-            _ => SiderealPreset::SwissEphDefault,
+            _ => SiderealPreset::LegacyDefault,
         };
         Some(SiderealConfig::from_preset(preset, ay))
     } else {
@@ -1242,7 +1242,7 @@ pub fn compute_full_chart_analysis_with_options(
     let mut serr = [0 as c_char; 256];
     let true_obliquity_deg = true_obliquity_deg(jd_ut);
 
-    // 2. Houses & Angles (tropical for Advanced Sidereal transform, legacy SwissEph otherwise)
+    // 2. Houses & Angles (tropical for Advanced Sidereal transform, legacy legacy engine otherwise)
     let mut eff_hsys_char = hsys_char;
     let mut house_system_fallback: Option<String> = None;
     let mut cusps = [0.0f64; 13];
@@ -1962,12 +1962,12 @@ pub fn compute_full_chart_analysis_with_options(
         moon_sid_lon.map(|mlon| {
             let (aya_id, aya_name) = if let Some(cfg) = eff_sidereal_cfg {
                 (
-                    cfg.ayanamsha.swe_id(),
+                    cfg.ayanamsha.preset_id(),
                     cfg.ayanamsha.metadata().name.to_string(),
                 )
             } else {
                 let code = eff_sidereal_ayanamsa.unwrap_or(1);
-                let name = SiderealAyanamsha::from_swe_id(code)
+                let name = SiderealAyanamsha::from_preset_id(code)
                     .map(|a| a.metadata().name.to_string())
                     .unwrap_or_else(|_| ayanamsa_label(code));
                 (code, name)
@@ -2853,7 +2853,7 @@ pub fn compute_lunation_context_out_with_sidereal(
     }
     let zodiac = if let Some(cfg) = sidereal_config {
         ZodiacCalculation::Sidereal {
-            ayanamsa: ayanamsa_from_swe_code(cfg.ayanamsha.swe_id()),
+            ayanamsa: ayanamsa_from_swe_code(cfg.ayanamsha.preset_id()),
         }
     } else if let Some(code) = sidereal_ayanamsa {
         ZodiacCalculation::Sidereal {
@@ -3290,7 +3290,7 @@ mod tests {
 
     #[test]
     fn out_of_range_chiron_gracefully_disappears_in_antiquity_while_main_planets_remain() {
-        // Year 500 CE is before Chiron's Swiss Ephemeris lower bound (675-01-01 CE / JD 1967601.5),
+        // Year 500 CE is before Chiron's legacy ephemeris lower bound (675-01-01 CE / JD 1967601.5),
         // while DE441 still covers Sun through Pluto accurately.
         let jd_500ce = unsafe { swe_julday(500, 6, 15, 12.0, SE_GREG_CAL as i32) };
         let bodies = [

@@ -100,7 +100,7 @@ Policy rationale and the rule-by-rule mapping live in
 ./scripts/verify_release_readiness.sh
 
 # Rust core parity and Flutter suite (CI does the same)
-./scripts/run_swisseph_parity_suite.sh
+./scripts/run_legacy_parity_suite.sh
 cd flutter_ui && flutter analyze --no-pub --no-fatal-infos lib test && flutter test --no-pub
 
 # Per-platform smoke builds

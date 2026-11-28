@@ -1,7 +1,7 @@
 //! Single source of truth for "which celestial bodies does PARABOLA know
 //! about, and what are they called" — so that tracking more bodies (extra
 //! asteroids, nodes, etc.) or fewer (a lean scripted query over just Sun +
-//! Moon) is a matter of passing a different `&[i32]` of Swiss Ephemeris body
+//! Moon) is a matter of passing a different `&[i32]` of legacy ephemeris body
 //! IDs, not editing fixed-size arrays scattered across the codebase.
 //!
 //! Every per-body computation in `ops.rs` takes a `body_ids: &[i32]` slice
@@ -21,7 +21,7 @@ use laminar_one::bindings::{
 /// Synthetic body ID representing the opposite Lunar Node (`North Node + 180°`).
 pub const SOUTH_NODE_ID: i32 = -101;
 
-/// A known body: its Swiss Ephemeris ID (or synthetic negative ID) and a display name.
+/// A known body: its legacy ephemeris ID (or synthetic negative ID) and a display name.
 #[derive(Debug, Clone, Copy)]
 pub struct BodyDef {
     pub id: i32,

@@ -1,7 +1,7 @@
 # PARABOLA — Astronomical Validation, Numerical Stability & Birth-Time Sensitivity (Phase 0)
 
 **Authority:** Agent F (Astronomy & Orbital Mechanics), Agent G (Applied Mathematics & Computational Geometry), Agent E (Sidereal Parity)  
-**Primary Core Reuse:** `core/LaminarOne` (vendored Swiss Ephemeris `2.10.03`, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+**Primary Core Reuse:** `core/LaminarOne` (original Rust engine with legacy-compatible `2.10.03` API, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedSweStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
 
 ---
 
@@ -83,7 +83,7 @@ Ascendant speed $\dot{\lambda}_{\text{Asc}}$ varies strongly with latitude (`0.1
 
 ## 7. Cross-Software Parity Gates & Mandatory Test Vectors (`T1–T15`)
 
-- **Software Parity Targets (vs. SwissEph `2.10.03`, JHora, Maitreya):** Ayanamsa `< 0.01"`; planetary longitude `< 0.5"` (same DE441/nutation) or `< 1.0"` (cross-nutation); cusps `< 1.0"`; Solar Return `< 1.0 s`; 100% discrete label match whenever `>= 1"` from boundary.
+- **Software Parity Targets (vs. legacy engine `2.10.03`, JHora, Maitreya):** Ayanamsa `< 0.01"`; planetary longitude `< 0.5"` (same DE441/nutation) or `< 1.0"` (cross-nutation); cusps `< 1.0"`; Solar Return `< 1.0 s`; 100% discrete label match whenever `>= 1"` from boundary.
 - **Mandatory Edge-Case Vector Suite (`T1–T15`):**
   - `T1`: `mod_360` (`{-0.0, -1e-17, 360.0, 359.99999999999994}`) → `+0.0`, `sign = 0`.
   - `T2`: `29.999999999999996°` (`sign=1`) vs `29.9999°` (`sign=0, DMS=29°59'59"`).

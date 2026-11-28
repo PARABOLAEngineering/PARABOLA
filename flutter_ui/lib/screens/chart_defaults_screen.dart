@@ -302,7 +302,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
   ) async {
     final chosen = await _pickSearchableSheet<({String code, String label}), String>(
       context: context,
-      hintText: 'Filter 22 Swiss Ephemeris house systems...',
+      hintText: 'Filter 22 house systems...',
       source: kBuiltinHouseSystems,
       matchesQuery: (h, q) =>
           h.label.toLowerCase().contains(q) || h.code.toLowerCase().contains(q),
@@ -651,7 +651,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       key: const Key('chart_defaults_hsys_row'),
                       icon: Icons.pie_chart_outline_rounded,
                       iconBgColor: AppTheme.primary,
-                      title: 'House System (22 Swiss Ephemeris Systems)',
+                      title: 'House System (22 Systems)',
                       subtitle:
                           '${defs.houseSystem} — ${DefaultChartSettingsConfig.houseSystemLabel(defs.houseSystem)}',
                       onTap: () => _pickHouseSystem(context, defs),

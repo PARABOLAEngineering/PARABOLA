@@ -42,7 +42,7 @@ unsafe fn resolve_body_ids(ptr: *const i32, n: usize) -> Vec<i32> {
     }
 }
 
-/// Display name for a Swiss Ephemeris body ID (e.g. 0 -> "Sun"). Falls back
+/// Display name for a legacy ephemeris body ID (e.g. 0 -> "Sun"). Falls back
 /// to `"Body<id>"` for anything not in the known registry, so an
 /// unrecognized-but-valid ID (e.g. a raw asteroid number) still gets a
 /// usable label. Free the result with [`free_parabola_string`].
@@ -53,7 +53,7 @@ pub extern "C" fn get_body_name(body_id: i32) -> *mut c_char {
         .unwrap_or(std::ptr::null_mut())
 }
 
-/// Writes the default tracked body set (Swiss Ephemeris IDs, in display
+/// Writes the default tracked body set (legacy ephemeris IDs, in display
 /// order) into `out_ids` (up to `max_len` entries) and returns how many were
 /// written. This is the *only* place "which bodies does the GUI show by
 /// default" is defined — callers should fetch it rather than hardcoding
@@ -124,7 +124,7 @@ pub extern "C" fn init_astrology_engine(data_dir: *const c_char) -> bool {
 /// Calculates a batch of Julian Dates simultaneously using massive
 /// parallelization and groups the results by body.
 ///
-/// `body_ids`/`n_bodies`: which bodies to compute (Swiss Ephemeris IDs, any
+/// `body_ids`/`n_bodies`: which bodies to compute (legacy ephemeris IDs, any
 /// length) — pass null/0 to fall back to [`get_default_body_ids`]'s set.
 /// Output buffers must each be sized `n_jds * (n_bodies, or the default
 /// count if n_bodies is 0)`; use [`get_default_body_ids`] first if you need
@@ -293,7 +293,7 @@ pub extern "C" fn get_zr_subperiods_json(
 }
 
 /// Computes astrocartography crossings for the chart at `jd_ut`: for each of
-/// `body_ids` (Swiss Ephemeris IDs, any length; null/0 for the default set)
+/// `body_ids` (legacy ephemeris IDs, any length; null/0 for the default set)
 /// × 4 angles (MC/IC/ASC/DSC), the single closest city (by angular orb)
 /// within `max_orb_deg` (falls back to 5.0 if <= 0).
 ///

@@ -1,4 +1,4 @@
-//! Ayanamsha zero-point definitions, metadata catalog, and Swiss Ephemeris parity calculation.
+//! Ayanamsha zero-point definitions, metadata catalog, and legacy ephemeris parity calculation.
 //!
 //! Separates the **sidereal zero-point definition** (`t0`, initial offset, or stellar anchor)
 //! from the **coordinate frame projection** ([`ReferenceFrame`] / [`ProjectionMethod`]).
@@ -34,7 +34,8 @@ pub struct AyanamshaMetadata {
     pub source: Option<String>,
     pub reference_epoch: Option<JulianDate>,
     pub reference_offset_deg: Option<f64>,
-    pub swe_id: Option<i32>,
+    #[serde(alias = "sweId", alias = "swe_id")]
+    pub preset_id: Option<i32>,
     pub stellar_anchor: Option<String>,
     pub valid_from: Option<JulianDate>,
     pub valid_until: Option<JulianDate>,
@@ -123,15 +124,16 @@ pub enum Ayanamsha {
     J2000,
     /// Standard equinox B1950.0.
     B1950,
-    /// Any predefined Swiss Ephemeris sidereal mode ID (`0..=46`).
-    SwissEphId(u8),
+    /// Any predefined sidereal mode ID in the interoperability numbering (`0..=46`).
+    #[serde(alias = "swissEphId", alias = "sweId")]
+    PresetId(u8),
     /// User-defined epoch-offset or star-locked ayanamsha.
     Custom(Box<CustomAyanamsha>),
 }
 
 impl Ayanamsha {
-    /// Returns the Swiss Ephemeris `SE_SIDM_*` integer ID when backed by a predefined SWISSEPH mode.
-    pub fn swe_id(&self) -> i32 {
+    /// Returns the `SE_SIDM_*` interoperability ID when backed by a predefined mode.
+    pub fn preset_id(&self) -> i32 {
         match self {
             Self::FaganBradley => SE_SIDM_FAGAN_BRADLEY as i32,
             Self::Lahiri => SE_SIDM_LAHIRI as i32,
@@ -159,16 +161,16 @@ impl Ayanamsha {
             Self::LahiriIcrc => SE_SIDM_LAHIRI_ICRC as i32,
             Self::J2000 => SE_SIDM_J2000 as i32,
             Self::B1950 => SE_SIDM_B1950 as i32,
-            Self::SwissEphId(id) => *id as i32,
+            Self::PresetId(id) => *id as i32,
             Self::Custom(_) => SE_SIDM_USER as i32,
         }
     }
 
-    /// Reconstructs an [`Ayanamsha`] from a Swiss Ephemeris `SE_SIDM_*` code.
-    pub fn from_swe_id(id: i32) -> Result<Self, SiderealError> {
+    /// Reconstructs an [`Ayanamsha`] from a legacy `SE_SIDM_*` interoperability code.
+    pub fn from_preset_id(id: i32) -> Result<Self, SiderealError> {
         if !(0..=46).contains(&id) {
             return Err(SiderealError::InvalidConfiguration(format!(
-                "Unsupported SwissEph sidereal mode ID {id} (valid 0..=46)"
+                "Unsupported sidereal mode ID {id} (valid 0..=46)"
             )));
         }
         Ok(match id as u32 {
@@ -198,7 +200,7 @@ impl Ayanamsha {
             SE_SIDM_LAHIRI_ICRC => Self::LahiriIcrc,
             SE_SIDM_J2000 => Self::J2000,
             SE_SIDM_B1950 => Self::B1950,
-            other => Self::SwissEphId(other as u8),
+            other => Self::PresetId(other as u8),
         })
     }
 
@@ -206,7 +208,7 @@ impl Ayanamsha {
     pub fn parse_key(raw: &str) -> Option<Self> {
         let k = raw.trim().to_ascii_lowercase().replace(['-', ' ', '/'], "_");
         if let Ok(num) = k.parse::<i32>() {
-            return Self::from_swe_id(num).ok();
+            return Self::from_preset_id(num).ok();
         }
         match k.as_str() {
             "lahiri" | "chitrapaksha" => Some(Self::Lahiri),
@@ -289,8 +291,8 @@ impl Ayanamsha {
         if let Self::Custom(c) = self {
             return c.metadata.clone();
         }
-        let id = self.swe_id();
-        let swe_name = unsafe {
+        let id = self.preset_id();
+        let preset_name = unsafe {
             let ptr = swe_get_ayanamsa_name(id);
             if ptr.is_null() {
                 format!("Sidereal Mode {id}")
@@ -302,98 +304,98 @@ impl Ayanamsha {
         let (description, source, ref_epoch, ref_off, star) = match self {
             Self::Lahiri => (
                 "Official Indian Calendar Reform Committee reference (Spica ~180° at 1956 equinox epoch).",
-                Some("Indian Astronomical Ephemeris / SwissEph #1"),
+                Some("Indian Astronomical Ephemeris / preset #1"),
                 Some(JulianDate::from_f64(2435553.5)),
                 Some(23.245524743),
                 None,
             ),
             Self::FaganBradley => (
                 "Western sidereal Synetic Vernal Point (SVP = 335°57'28.64\" at 1950.0).",
-                Some("Cyril Fagan & Donald Bradley / SwissEph #0"),
+                Some("Cyril Fagan & Donald Bradley / preset #0"),
                 Some(JulianDate::from_f64(2433282.42345905)),
                 Some(24.042044444),
                 None,
             ),
             Self::Raman => (
                 "B.V. Raman sidereal ayanamsha (epoch 1900.0).",
-                Some("B.V. Raman / SwissEph #3"),
+                Some("B.V. Raman / preset #3"),
                 Some(JulianDate::j1900()),
                 Some(21.013972),
                 None,
             ),
             Self::Krishnamurti => (
                 "Krishnamurti Paddhati (KP) ayanamsha referenced to 1900.0.",
-                Some("K.S. Krishnamurti / SwissEph #5"),
+                Some("K.S. Krishnamurti / preset #5"),
                 Some(JulianDate::j1900()),
                 Some(22.363889),
                 None,
             ),
             Self::TrueChitrapaksha => (
                 "True physical star-anchored Chitrapaksha: α Vir (Spica) fixed at 0° Libra (180°).",
-                Some("Hipparcos / ICRS J2000 Space Motion / SwissEph #27"),
+                Some("Hipparcos / ICRS J2000 Space Motion / preset #27"),
                 None,
                 Some(0.0),
                 Some("Spica (α Vir)"),
             ),
             Self::TrueRevati => (
                 "True star-anchored Revati: ζ Psc fixed at 29°50' Pisces (359.8333°).",
-                Some("Hipparcos / ICRS J2000 Space Motion / SwissEph #28"),
+                Some("Hipparcos / ICRS J2000 Space Motion / preset #28"),
                 None,
                 None,
                 Some("Revati (ζ Psc)"),
             ),
             Self::TruePushya => (
                 "True star-anchored Pushya: δ Cnc fixed at 16° Cancer (106°).",
-                Some("Hipparcos / ICRS J2000 Space Motion / SwissEph #29"),
+                Some("Hipparcos / ICRS J2000 Space Motion / preset #29"),
                 None,
                 None,
                 Some("Pushya (δ Cnc)"),
             ),
             Self::TrueMula => (
                 "True star-anchored Mula: λ Sco fixed at 0° Sagittarius (240°).",
-                Some("Hipparcos / ICRS J2000 Space Motion / SwissEph #35"),
+                Some("Hipparcos / ICRS J2000 Space Motion / preset #35"),
                 None,
                 None,
                 Some("Shaula (λ Sco)"),
             ),
             Self::GalacticCenter0Sag => (
                 "Galactic Center (Sgr A*) anchored at 0° Sagittarius (240°).",
-                Some("VLBI / ICRS Sgr A* / SwissEph #17"),
+                Some("VLBI / ICRS Sgr A* / preset #17"),
                 None,
                 None,
                 Some("Galactic Center (Sgr A*)"),
             ),
             Self::GalacticCenterBrand => (
                 "Galactic Center calibrated by golden ratio in Sagittarius (R. Gilbrand).",
-                Some("SwissEph #30"),
+                Some("preset #30"),
                 None,
                 None,
                 Some("Galactic Center (Sgr A*)"),
             ),
             Self::Cochrane => (
                 "Galactic Center (Sgr A*) anchored at 0° Capricorn (270°) — Cochrane.",
-                Some("David Cochrane / SwissEph #40"),
+                Some("David Cochrane / preset #40"),
                 None,
                 None,
                 Some("Galactic Center (Sgr A*)"),
             ),
             Self::J2000 => (
                 "Standard IAU/DE441 J2000.0 fixed-equinox ecliptic frame.",
-                Some("SwissEph #18"),
+                Some("preset #18"),
                 Some(JulianDate::j2000()),
                 Some(0.0),
                 None,
             ),
             Self::B1950 => (
                 "Standard Besselian B1950.0 fixed-equinox ecliptic frame.",
-                Some("SwissEph #20"),
+                Some("preset #20"),
                 Some(JulianDate::b1950()),
                 Some(0.0),
                 None,
             ),
             _ => (
-                "Swiss Ephemeris predefined sidereal zero-point convention.",
-                Some("Swiss Ephemeris 2.10.03"),
+                "Predefined sidereal zero-point convention (legacy interoperability numbering).",
+                None,
                 None,
                 None,
                 None,
@@ -401,12 +403,12 @@ impl Ayanamsha {
         };
         AyanamshaMetadata {
             key,
-            name: swe_name,
+            name: preset_name,
             description: description.to_string(),
             source: source.map(str::to_string),
             reference_epoch: ref_epoch,
             reference_offset_deg: ref_off,
-            swe_id: Some(id),
+            preset_id: Some(id),
             stellar_anchor: star.map(str::to_string),
             valid_from: None,
             valid_until: None,
@@ -441,12 +443,12 @@ impl Ayanamsha {
             Self::LahiriIcrc => "lahiri_icrc".to_string(),
             Self::J2000 => "j2000".to_string(),
             Self::B1950 => "b1950".to_string(),
-            Self::SwissEphId(id) => format!("swe_{id}"),
+            Self::PresetId(id) => format!("preset_{id}"),
             Self::Custom(c) => format!("custom_{}", c.metadata.key),
         }
     }
 
-    /// Evaluates the scalar ayanamsha angle in **radians** via Swiss Ephemeris compatibility
+    /// Evaluates the scalar ayanamsha angle in **radians** via legacy ephemeris compatibility
     /// or native star propagation when custom/pure-Rust models are selected.
     pub fn evaluate_rad(
         &self,
@@ -478,8 +480,8 @@ impl Ayanamsha {
             return eval_swe_ayanamsa_rad(date_ut, mode, t0, ayan_deg, precession, nutation);
         }
 
-        // Standard predefined Swiss Ephemeris mode:
-        let mut mode = self.swe_id();
+        // Standard predefined interoperability mode:
+        let mut mode = self.preset_id();
         match projection {
             ProjectionMethod::EclipticOfDateConsistent => mode |= SE_SIDBIT_ECL_DATE as i32,
             ProjectionMethod::ReferenceEpochProjection => mode |= SE_SIDBIT_ECL_T0 as i32,
@@ -487,7 +489,7 @@ impl Ayanamsha {
             _ => {}
         }
 
-        // For non-SwissEph custom precession models, fall back to native star or matrix offset:
+        // For non-legacy engine custom precession models, fall back to native star or matrix offset:
         if precession.swe_code().is_none() {
             if let Some((star, target_lon)) = self.stellar_anchor_spec() {
                 return star.star_locked_ayanamsha_rad(

@@ -173,7 +173,7 @@ fn parallel_calc_batch(
 }
 
 /// Ecliptic lon/lat/distance for an arbitrary, caller-supplied set of bodies
-/// (Swiss Ephemeris IDs) across a batch of JDs. `body_ids` may be any
+/// (legacy ephemeris IDs) across a batch of JDs. `body_ids` may be any
 /// length — one body or a hundred — so callers aren't limited to a fixed
 /// "the 11 planets" set; see `parabola::bodies` for ID/name helpers and a
 /// sensible default list.

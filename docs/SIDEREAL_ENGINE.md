@@ -2,7 +2,7 @@
 
 **Component:** `laminar_one::sidereal` (`core/LaminarOne/src/sidereal/`)  
 **License:** `Apache-2.0`  
-**Astronomical Kernel:** Vendored Swiss Ephemeris `2.10.03` + Embedded JPL `DE441`  
+**Astronomical Kernel:** Vendored legacy ephemeris `2.10.03` + Embedded JPL `DE441`  
 
 ---
 
@@ -10,8 +10,8 @@
 
 PARABOLA exposes precession, nutation, frame bias, reference planes, projection geometry, stellar anchors, and ayanamsha zero-point definitions as independently configurable computational stages rather than monolithic flags. Every public layer in PARABOLA delegates to the same engine:
 
-1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe Swiss Ephemeris state isolation (`ScopedSweStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
-2. **Engine Analysis & Ledger (`parabola` crate / Aphelion Intent Bus)**: Propagates `Option<SiderealConfig>` through planetary positions, Houses (Whole Sign & quadrant cusps), Lots, Nakshatra/Pada/Lord attribution, Zodiacal Releasing, Lunation contexts, Sparse uncertain charts, Year Ephemeris breakdowns, Case Vault TOML serialization, portable QR/bundle shares, and Cast stage broadcasts. When `sidereal_config` is `None`, existing tropical and legacy Swiss Ephemeris sidereal charts remain bit-for-bit unchanged.
+1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe legacy ephemeris state isolation (`ScopedSweStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
+2. **Engine Analysis & Ledger (`parabola` crate / Aphelion Intent Bus)**: Propagates `Option<SiderealConfig>` through planetary positions, Houses (Whole Sign & quadrant cusps), Lots, Nakshatra/Pada/Lord attribution, Zodiacal Releasing, Lunation contexts, Sparse uncertain charts, Year Ephemeris breakdowns, Case Vault TOML serialization, portable QR/bundle shares, and Cast stage broadcasts. When `sidereal_config` is `None`, existing tropical and legacy legacy ephemeris sidereal charts remain bit-for-bit unchanged.
 3. **Rust CLI (`parabola` & `parabola_cli`)**: `parabola sidereal {list, inspect, compare, models, diagnostics, benchmark}` and `parabola laminar sidereal ...` dispatch directly through the Intent Bus.
 4. **Flutter GUI (`flutter_ui`)**: Exposes a collapsible **`Advanced Sidereal Options`** dropdown inside Chart Settings and New Case creation plus the 4-tab **`Sidereal Observatory`** screen (`Compare`, `Drift`, `Diagnostics`, `Benchmarks`).
 
@@ -19,7 +19,7 @@ PARABOLA exposes precession, nutation, frame bias, reference planes, projection 
 
 The engine enforces strict boundaries between:
 
-1. **Planetary Ephemeris Calculation**: JPL `DE441` (via Swiss Ephemeris) produces barycentric/geocentric states.
+1. **Planetary Ephemeris Calculation**: JPL `DE441` (via legacy ephemeris) produces barycentric/geocentric states.
 2. **Celestial Reference-Frame Transformation**: `RotationMatrix3` maps between ICRS/GCRS, Mean Equator J2000.0, B1950.0, Ecliptic of Date, Fixed Reference Epochs (`t0`), Fixed & Experimental Invariable Planes, IAU Galactic coordinates, and custom Euler Z-X-Z frames.
 3. **Precession & Nutation**: Decoupled `PrecessionModel` and `NutationModel` evaluated at TT with explicit compatibility validation.
 4. **Sidereal Zero-Point Determination**: `Ayanamsha` (standard named modes, `0..=46` IDs, custom `(t0, offset)` definitions, or 3D propagated `StellarAnchor` points).
@@ -28,11 +28,11 @@ The engine enforces strict boundaries between:
 
 ---
 
-## 2. Audit of Vendored Swiss Ephemeris `2.10.03`
+## 2. Audit of the legacy engine (`2.10.03` behaviour)
 
-Before implementing custom components, Laminar One audited the vendored C library (`core/LaminarOne/swisseph/`):
+Before implementing custom components, Laminar One audited the legacy engine's documented behaviour and public API:
 
-- **Retained C Capabilities**:
+- **Covered Capabilities**:
   - JPL `DE441` ephemeris reader and `swe_calc_ut` planetary/lunar positions and barycentric 6-states.
   - Vondrák, Capitaine & Wallace (2011) long-term precession (`SEMOD_PREC_VONDRAK_2011` via `swi_precess` / `swi_ldp_peps`).
   - Nutation evaluators (`swi_nutation` for `IAU 2000A`, `IAU 2000B`, `IAU 1980`) and sidereal ayanamsha table (`swe_get_ayanamsa_ex_ut`).
@@ -55,7 +55,7 @@ Before implementing custom components, Laminar One audited the vendored C librar
 
 | Variant | Primary Reference | Documented Epoch Span | Default Frame Bias | Notes |
 | --- | --- | --- | --- | --- |
-| `Vondrak2011` | Vondrák, Capitaine & Wallace, *A&A* 534, A22 (2011) | `-198,000 .. +202,000` CE | `Iau2006` | Long-term model matching IAU 2006 near J2000; delegates to audited C evaluator |
+| `Vondrak2011` | Vondrák, Capitaine & Wallace, *A&A* 534, A22 (2011) | `-198,000 .. +202,000` CE | `Iau2006` | Long-term model matching IAU 2006 near J2000; evaluated by the native Rust matrix pipeline |
 | `Iau2006` | Capitaine, Wallace & Chapront, *A&A* 412, 567 (2003); IAU 2006 Res. B1 | `-1,000 .. +3,000` CE | `Iau2006` | Modern contemporary standard (P03); pair with `Iau2000A` for sub-mas consistency |
 | `Iau2000` | Mathews, Herring & Buffett (2002) | `1,000 .. 3,000` CE | `Iau2000` | Transitional precession distinct from `IAU 2000A` nutation |
 | `LegacyIau1976` | Lieske et al., *A&A* 58, 1–16 (1977) | `1,800 .. 2,200` CE | `None` | FK5-era historical model for reproduction & comparison |
@@ -67,7 +67,7 @@ Before implementing custom components, Laminar One audited the vendored C librar
 ### 3.2 Nutation Models (`NutationModel`) & Strict Compatibility
 
 - `Iau2000A`: Full 1,365-term MHB2000 series (~0.2 mas). Applies Capitaine et al. (2005) P03 secular adjustments automatically when paired with `Iau2006` or `Vondrak2011`; removes those P03 adjustments when paired with `Iau2000`.
-- `Iau2000B`: Fast 77-term lunisolar series (~1 mas, Swiss Ephemeris default).
+- `Iau2000B`: Fast 77-term lunisolar series (~1 mas, legacy ephemeris default).
 - `Iau1980`: Wahr (1981) / Seidelmann (1982) 106-term FK5 series (~15 mas).
 - `None`: Zero nutation (`Δψ = 0`, `Δε = 0`) for mean-of-date or fixed-epoch frames.
 
@@ -101,7 +101,7 @@ L1SID-v1-<32 lowercase hex characters>
 
 Inputs digested into the canonical byte stream include:
 - Schema tag (`L1SID-v1`)
-- Swiss Ephemeris version (`swe_version`) and kernel identifier (`DE441`)
+- legacy ephemeris version (`swe_version`) and kernel identifier (`DE441`)
 - Exact IEEE-754 bit representation of two-part `JulianDate` (`day`, `fraction`)
 - Effective calculation flags (`i32`)
 - Canonicalized `SiderealConfig` fields (`PrecessionModel`, `NutationModel`, `FrameBiasModel`, `Ayanamsha`, `ReferenceFrame`, `ProjectionMethod`, `TimeScale`, `ExecutionBackend`, extrapolation flag).

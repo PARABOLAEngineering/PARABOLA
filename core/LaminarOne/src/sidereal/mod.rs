@@ -2,7 +2,7 @@
 //!
 //! Exposes precession, nutation, reference frames, projection methods, fixed-star anchors,
 //! solar-system invariable plane calculations, matrix-cached batch execution, diagnostics,
-//! and reproducibility fingerprinting without breaking existing Swiss Ephemeris outputs.
+//! and reproducibility fingerprinting without breaking existing legacy ephemeris outputs.
 //!
 //! All angular APIs inside this module accept and return **radians** unless explicitly
 //! suffixed with `_deg` or `_arcsec`, and use two-part [`JulianDate`] epochs.
@@ -192,7 +192,7 @@ pub fn diagnose_sidereal_config(
 ) -> Result<SiderealDiagnosticReport, SiderealError> {
     let prep = PreparedSiderealTransform::prepare(date, config)?;
     let flags = match config.backend {
-        ExecutionBackend::SwissEphCompat => crate::bindings::SEFLG_SWIEPH as i32,
+        ExecutionBackend::LegacyCompat => crate::bindings::SEFLG_SWIEPH as i32,
         _ => (crate::bindings::SEFLG_SWIEPH | crate::bindings::SEFLG_SPEED) as i32,
     };
     Ok(prep.diagnostic_report(flags))

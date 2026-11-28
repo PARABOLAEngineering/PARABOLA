@@ -154,7 +154,7 @@ impl PrecessionModel {
         }
     }
 
-    /// Swiss Ephemeris `SEMOD_PREC_*` constant when mapped, or `None` for custom pure-Rust models.
+    /// legacy ephemeris `SEMOD_PREC_*` constant when mapped, or `None` for custom pure-Rust models.
     pub fn swe_code(&self) -> Option<u32> {
         match self {
             Self::Vondrak2011 => Some(SEMOD_PREC_VONDRAK_2011),

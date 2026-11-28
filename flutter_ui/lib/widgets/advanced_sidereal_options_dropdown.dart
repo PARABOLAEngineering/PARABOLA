@@ -47,7 +47,7 @@ const List<SiderealOptionSpec> kNutationModelSpecs = [
   SiderealOptionSpec(
     'iau2000B',
     'IAU 2000B (77-Term)',
-    'Fast 77-term lunisolar model (~1 mas, SwissEph default)',
+    'Fast 77-term lunisolar model (~1 mas, reference default)',
   ),
   SiderealOptionSpec(
     'iau1980',
@@ -146,7 +146,7 @@ const List<SiderealOptionSpec> kStellarAnchorSpecs = [
 const List<Map<String, dynamic>> kBuiltinSiderealPresets = [
   {
     'id': 'swiss_eph_default',
-    'label': 'Swiss Ephemeris Standard',
+    'label': 'Standard',
     'summary': 'Vondrák 2011 • IAU 2000B • Traditional Ecliptic',
     'precession': 'vondrak2011',
     'nutation': 'iau2000B',
@@ -222,7 +222,7 @@ const List<Map<String, dynamic>> kBuiltinSiderealPresets = [
   },
 ];
 
-const Map<int, String> _kAyanamshaKindBySweId = {
+const Map<int, String> _kAyanamshaKindByPresetId = {
   0: 'faganBradley',
   1: 'lahiri',
   3: 'raman',
@@ -252,13 +252,13 @@ const Map<int, String> _kAyanamshaKindBySweId = {
   46: 'lahiriIcrc',
 };
 
-String ayanamshaKindFromSweId(int id) =>
-    _kAyanamshaKindBySweId[id] ?? 'swissEphId';
+String ayanamshaKindFromPresetId(int id) =>
+    _kAyanamshaKindByPresetId[id] ?? 'presetId';
 
-Map<String, dynamic> buildAyanamshaJsonFromSweId(int id) {
-  final kind = ayanamshaKindFromSweId(id);
-  if (kind == 'swissEphId') {
-    return {'kind': 'swissEphId', 'params': id};
+Map<String, dynamic> buildAyanamshaJsonFromPresetId(int id) {
+  final kind = ayanamshaKindFromPresetId(id);
+  if (kind == 'presetId') {
+    return {'kind': 'presetId', 'params': id};
   }
   return {'kind': kind};
 }
@@ -336,7 +336,7 @@ class _AdvancedSiderealOptionsDropdownState
     extends State<AdvancedSiderealOptionsDropdown> {
   late bool _expanded;
   String? _presetId;
-  String _presetName = 'Swiss Ephemeris Standard';
+  String _presetName = 'Standard';
   String _precession = 'vondrak2011';
   String _nutation = 'iau2000B';
   String _frameBias = 'iau2006';
@@ -531,7 +531,7 @@ class _AdvancedSiderealOptionsDropdownState
         },
       };
     } else {
-      ayanamshaJson = buildAyanamshaJsonFromSweId(widget.ayanamshaId);
+      ayanamshaJson = buildAyanamshaJsonFromPresetId(widget.ayanamshaId);
     }
 
     final Map<String, dynamic> frameJson;

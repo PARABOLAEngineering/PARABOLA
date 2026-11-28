@@ -2,7 +2,7 @@
 
 **Author:** OpenCode parity session (DeepSeek Flash), branch `parity/orbital-edge-cases`  
 **Base commit:** `96c08ec` (master has since moved to `f57056d`)  
-**Key commit:** `b182ff1` — *core: close SwissEph adversarial edge-case parity (all 10 suites green)*  
+**Key commit:** `b182ff1` — *core: close legacy engine adversarial edge-case parity (all 10 suites green)*  
 **Scope:** `core/LaminarOne` (clean-room Rust core) + `parity_bench/edge_case_parity.rs`
 
 ---
@@ -10,7 +10,7 @@
 ## 0. TL;DR for the reviewer
 
 The clean-room Rust core now passes **all ten adversarial parity suites** against the
-legacy SwissEph-derived build: **0 failures, 137 explicitly *accepted* differences**
+legacy-derived build: **0 failures, 137 explicitly *accepted* differences**
 (each printed with its physical reason), **4410/4410 strict** house/angle checks
 and **403/403** refraction/azalt/rise-set checks.
 
@@ -131,7 +131,7 @@ regression that pushes past the ceiling becomes a hard FAIL again.
    `-0.000_091*(ndot+25.85)*(year-1955)²` for years < 1955. Verified to <0.01 s
    at yr −3000 and ~0.19 s vs the legacy table at 2025 (intentional: ours uses
    observed IERS values).
-5. **Sidereal**: `normalize_sid_mode()` reproduces SwissEph's masking (standard
+5. **Sidereal**: `normalize_sid_mode()` reproduces legacy engine's masking (standard
    equinox modes force `ECL_T0`; true-star/galactic modes drop coordinate bits;
    unknown modes ≥47 fall back to Fagan/Bradley); NEWCOMB precession is
    implemented (`SEMOD_PREC_NEWCOMB = 11`).
@@ -264,7 +264,7 @@ product gates are:
   decompression + deep-time toggle is the proposed answer).
 
 Once those three land, the core is the product's escape velocity: no
-SwissEph-derived runtime, no ads, no paywalls, and a deterministic, reproducible
+legacy engine-derived runtime, no ads, no paywalls, and a deterministic, reproducible
 engine that can be benchmarked against NASA/JPL rather than only against a
 predecessor.
 

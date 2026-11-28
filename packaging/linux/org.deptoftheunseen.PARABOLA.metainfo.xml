@@ -11,7 +11,7 @@
   <description>
     <p>PARABOLA is a free, libre, open-source astrological computation and research suite engineered in Rust (Laminar One) and Flutter under the Apache License 2.0.</p>
     <ul>
-      <li>Offline JPL DE441 + Swiss Ephemeris core with +/-13,000-year planetary, lunar, node, asteroid, and fixed-star precision and zero cloud lookups or telemetry.</li>
+      <li>Offline JPL DE441 + Laminar One core with +/-13,000-year planetary, lunar, node, asteroid, and fixed-star precision and zero cloud lookups or telemetry.</li>
       <li>Full Case Vault organizing natal, event, mundane, and horary charts alongside Markdown field notes and media attachments.</li>
       <li>Interactive Chart Winding, Seven-Lot Zodiacal Releasing, Vedic Square Charts &amp; Dashas, Astrocartography 3D Globe, Sky Planetarium, and Sabian/Classical Library.</li>
       <li>Companion Rust CLI (parabola-cli) and intent bus daemon (apheliond).</li>
@@ -29,7 +29,7 @@
   <releases>
     <release version="1.0.0" date="2026-11-23">
       <description>
-        <p>Initial 1.0.0 release with Swiss Ephemeris DE441 parity, pure-FOSS packaging, Sabian symbols, Vedic charts &amp; Dashas, and encrypted Vault support.</p>
+        <p>Initial 1.0.0 release with Laminar One DE441 parity, pure-FOSS packaging, Sabian symbols, Vedic charts &amp; Dashas, and encrypted Vault support.</p>
       </description>
     </release>
   </releases>

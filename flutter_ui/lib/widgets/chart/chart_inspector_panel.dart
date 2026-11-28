@@ -704,7 +704,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   compact: true,
                   label: phaseLabel,
                   summary:
-                      'Swiss Ephemeris optical phase & illumination (`swe_pheno_ut`).',
+                      'Laminar One optical phase & illumination.',
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   bulletFacts: [
                     if (visState != null) visState,
@@ -733,7 +733,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   compact: true,
                   label: seasonSummary,
                   summary:
-                      'Computed live from Swiss Ephemeris J2000 equatorial vectors + IAU/NASA spin-pole orientation.',
+                      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.',
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   accentColor: AppTheme.gold,
                   icon: Icons.wb_sunny_outlined,

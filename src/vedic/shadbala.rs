@@ -658,7 +658,7 @@ pub fn compute_shadbala_from_analysis(analysis: &FullChartAnalysis, cfg: &Shadba
         let p = analysis
             .planets
             .iter()
-            .find(|pl| pl.id == g.swe_id())
+            .find(|pl| pl.id == g.body_id())
             .ok_or_else(|| format!("Shadbala requires classical planet {}", g.name()))?;
         lons[g.idx()] = p.lon;
         decs[g.idx()] = p.dec;

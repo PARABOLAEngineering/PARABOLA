@@ -393,7 +393,7 @@ pub fn evaluate_yogas_from_analysis(analysis: &FullChartAnalysis) -> Result<Yoga
         let p = analysis
             .planets
             .iter()
-            .find(|b| b.id == g.swe_id())
+            .find(|b| b.id == g.body_id())
             .ok_or_else(|| format!("Missing {} for Yogas", g.name()))?;
         lons[g.idx()] = mod_360(p.lon);
         retro[g.idx()] = p.is_retrograde;

@@ -439,7 +439,7 @@ def main() -> None:
         f"- Profile: `{args.profile}` (`{start_year}..{end_year}`)",
         f"- Container SHA-256: `{blob_sha}`",
         f"- Coverage: {cov_desc}",
-        "- Forbidden SwissEph/Astrodienst `.se1` / `.txt` files present: **0**",
+        "- Forbidden vendor `.se1` / `.txt` files present: **0**",
         "- Forbidden ESA `CC BY-NC` datasets present: **0**",
         "",
         "| Entry | Size (bytes) | SHA-256 | Provenance / License |",

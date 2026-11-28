@@ -41,7 +41,7 @@ use crate::time::{
 pub const C_AUD: f64 = 173.144_632_674_240_34;
 const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
 const GM_EARTH_MOON_AU3_D2: f64 = 8.997_011_390_2e-10;
-/// SwissEph `EARTH_MOON_MRAT` (AA 2006, K7).
+/// legacy engine `EARTH_MOON_MRAT` (AA 2006, K7).
 const EARTH_MOON_MRAT: f64 = 1.0 / 0.012_300_038_3;
 const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
 const TWO_GM_JUP_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 1047.3486;
@@ -605,7 +605,7 @@ fn eval_lunar_intp_apsis(
 }
 
 /// Moshier mean lunar elements (`swemmoon.c` `mean_elements`, the DE404 fit used by
-/// SwissEph for the mean node and mean apogee), referred to the mean ecliptic and
+/// legacy engine for the mean node and mean apogee), referred to the mean ecliptic and
 /// equinox of date. Returns `(mean_node_deg, mean_perigee_deg)`.
 fn lunar_mean_arguments(t_c: f64) -> (f64, f64) {
     #[inline]
@@ -691,7 +691,7 @@ fn lunar_intp_apsis(
     (pos, vel)
 }
 
-/// SwissEph `GEOGCONST * (1 + 1/EARTH_MOON_MRAT)` in AU³/day²
+/// legacy engine `GEOGCONST * (1 + 1/EARTH_MOON_MRAT)` in AU³/day²
 /// (`swecl.c`/`sweph.c` osculating-lunar-element constant).
 const GM_EARTH_MOON_OSC: f64 = 8.997_011_686_185_512e-10;
 
@@ -2065,7 +2065,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         write_c_err(serr, "Julian Date must be finite in swe_nod_aps_ut");
         return -1;
     }
-    // SwissEph treats asteroid 134340 as Pluto.
+    // legacy engine treats asteroid 134340 as Pluto.
     let mut ipl = ipl;
     if ipl == (SE_AST_OFFSET as i32) + 134340 {
         ipl = SE_PLUTO as i32;
@@ -2095,7 +2095,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         && (((ipl as u32) >= SE_SUN && (ipl as u32) <= SE_NEPTUNE)
             || (ipl as u32) == SE_EARTH);
 
-    // SwissEph rejects lunar points, fictitious bodies, and the Uranian bodies.
+    // legacy engine rejects lunar points, fictitious bodies, and the Uranian bodies.
     if matches!(
         ipl as u32,
         SE_MEAN_NODE | SE_TRUE_NODE | SE_MEAN_APOG | SE_OSCU_APOG
@@ -2149,7 +2149,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         bias_orbit
     };
 
-    // Earth/Sun barycentric equatorial J2000 states (SwissEph save area).
+    // Earth/Sun barycentric equatorial J2000 states (legacy engine save area).
     let tdb = tt_to_tdb(jd_tt);
     let (earth_p, earth_v, _moon_p, _moon_v, moon_geo_p, moon_geo_v, _src) =
         match eval_earth_moon_system(tdb, flag_u as i32) {
@@ -2181,7 +2181,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     };
     let use_bar = is_bar && !is_moon && helio_dist > 6.0;
 
-    // Observer position (SwissEph `swi_get_observer` / save area).
+    // Observer position (legacy engine `swi_get_observer` / save area).
     let topo_site = if (flag_u & SEFLG_TOPOCTR) != 0 {
         site_icrs_au(tjd_ut, jd_tt, snap)
     } else {
@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     }
 
     if want_sid {
-        // SwissEph's `swi_get_ayanamsa_ex` forces SEFLG_NONUT internally; the
+        // the legacy engine's `swi_get_ayanamsa_ex` forces SEFLG_NONUT internally; the
         // wrapper leaves the caller's flag untouched.  Match that here: the
         // ayanamsha (and therefore the sidereal rotation) must be computed on
         // the mean ecliptic, or it differs by dpsi (~5.4").
@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         }
     }
 
-    // Velocities (finite differences) only when requested; SwissEph zeroes
+    // Velocities (finite differences) only when requested; legacy engine zeroes
     // them otherwise.  No parity suite exercises nod_aps speeds.
     let mut vels = [[0.0f64; 3]; 4];
     if want_speed {
@@ -2519,7 +2519,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
             continue;
         }
         let s = unsafe { std::slice::from_raw_parts_mut(ptr_out, 6) };
-        // SwissEph returns no nodes for the Earth (and therefore the geocentric Sun).
+        // legacy engine returns no nodes for the Earth (and therefore the geocentric Sun).
         if idx <= 1 && (ipli as u32) == SE_EARTH {
             s[0..6].copy_from_slice(&[0.0; 6]);
             continue;
@@ -2891,7 +2891,7 @@ pub unsafe extern "C" fn swe_get_ayanamsa_ex_ut(
     let snap = current_state_snapshot();
     let jd_tt = tjd_ut + deltat_days(tjd_ut, snap.deltat_model, flag_u as i32);
     let _ = (&FRAME_HITS, &FRAME_MISSES);
-    // SwissEph computes the ayanamsha on the mean ecliptic (no nutation) and then
+    // legacy engine computes the ayanamsha on the mean ecliptic (no nutation) and then
     // adds nutation in longitude afterwards unless the caller asked for NONUT.
     // `swi_get_ayanamsa_ex` ignores the frame bits: only SE_SIDBIT_ECL_DATE
     // switches away from the traditional vernal-point projection, so SSY_PLANE

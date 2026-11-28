@@ -418,7 +418,7 @@ pub fn compute_ashtakavarga_from_analysis(
         let p = analysis
             .planets
             .iter()
-            .find(|b| b.id == g.swe_id())
+            .find(|b| b.id == g.body_id())
             .ok_or_else(|| format!("Missing {} for Ashtakavarga", g.name()))?;
         signs[g.idx()] = (p.sign_index as usize) % 12;
     }

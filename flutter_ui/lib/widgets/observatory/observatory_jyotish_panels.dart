@@ -76,7 +76,7 @@ Widget _buildShadbalaCard(Map<String, dynamic> rep) {
     icon: Icons.balance_rounded,
     child: grahas.isEmpty
         ? const Text(
-            'Compute with native SwissEph core for exact 6-fold planetary Virupas.',
+            'Compute with the native Laminar One core for exact 6-fold planetary Virupas.',
             style: TextStyle(fontSize: 12),
           )
         : AstroScrollableDataTable(

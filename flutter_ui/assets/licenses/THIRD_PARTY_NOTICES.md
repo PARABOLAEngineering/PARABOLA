@@ -6,7 +6,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 ## 1. Clean-Room Ephemeris Core (`core/LaminarOne`)
 
-`LaminarOne` in this branch is an **independent pure-Rust reimplementation** (`Apache-2.0`) built from published astronomical standards and NASA/JPL data. It contains **no Swiss Ephemeris source code, data files or binaries**; its `swe_*`-compatible C API exists for interoperability only. Some wrapper code is carried over from PARABOLA's earlier AGPL releases and has been relicensed to Apache-2.0 by its sole copyright holder (see `NOTICE`):
+`LaminarOne` in this branch is an **independent pure-Rust reimplementation** (`Apache-2.0`) built from published astronomical standards and NASA/JPL data. It contains **no third-party ephemeris source code, data files or binaries**; its `swe_*`-compatible C API exists for interoperability only. Some wrapper code is carried over from PARABOLA's earlier AGPL releases and has been relicensed to Apache-2.0 by its sole copyright holder (see `NOTICE`):
 
 - **Reference Frames & Precession-Nutation:** Pure-Rust implementations of IAU 2006 (P03, Fukushima–Williams angles), IAU 2000A_R06 / 2000B nutation, IAU 1980, IAU 1976, Laskar (1986), and Vondrák, Capitaine & Wallace (2011) + 2012 Corrigendum long-span (`±200,000` yr) ecliptic/equatorial precession.
 - **Time Scales & ΔT:** TT/TAI/TDB (`Fairhead & Bretagnon 1990`), historical ΔT (`Stephenson, Morrison & Hohenkerk 2016`), and IERS `finals2000A.all` Earth orientation parameters.

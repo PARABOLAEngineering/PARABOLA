@@ -663,7 +663,7 @@ pub fn compute_varga_suite(
     }
 }
 
-/// Evaluates `±Δt` birth-time sensitivity across Vargas (`Ascendant` via Swiss Ephemeris + planetary speeds).
+/// Evaluates `±Δt` birth-time sensitivity across Vargas (`Ascendant` via legacy ephemeris + planetary speeds).
 pub fn compute_birth_time_sensitivity(
     analysis: &FullChartAnalysis,
     divisions: &[VargaDivision],

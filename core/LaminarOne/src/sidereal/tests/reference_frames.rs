@@ -42,7 +42,7 @@ fn iau2006_fukushima_williams_and_obliquity_match_p03_and_swe_c() {
         }
     }
 
-    // Check agreement against Swiss Ephemeris C `swi_precess` for IAU2006, IAU1976, Laskar1986:
+    // Check agreement against legacy ephemeris C `swi_precess` for IAU2006, IAU1976, Laskar1986:
     let test_epochs = [1900.0, 1950.0, 2007.26, 2050.0, 2100.0];
     for model in [
         PrecessionModel::Iau2006,

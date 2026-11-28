@@ -46,7 +46,7 @@ const CORPUS_BODIES: &[i32] = &[
 ];
 
 #[test]
-fn parity_across_epochs_and_ayanamshas_vs_swiss_ephemeris() {
+fn parity_across_epochs_and_ayanamshas_vs_reference() {
     let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let modes = [
         Ayanamsha::Lahiri,
@@ -60,16 +60,16 @@ fn parity_across_epochs_and_ayanamshas_vs_swiss_ephemeris() {
     ];
 
     for ayan in &modes {
-        let mut cfg = SiderealConfig::from_preset(SiderealPreset::SwissEphDefault, ayan.clone());
-        cfg.backend = ExecutionBackend::SwissEphCompat;
-        // SwissEph sidereal planet calculations inherently set SEFLG_NONUT:
-        // verify calculate_planets_sidereal in SwissEphCompat mode matches direct swe_calc_ut to 0.
+        let mut cfg = SiderealConfig::from_preset(SiderealPreset::LegacyDefault, ayan.clone());
+        cfg.backend = ExecutionBackend::LegacyCompat;
+        // legacy engine sidereal planet calculations inherently set SEFLG_NONUT:
+        // verify calculate_planets_sidereal in LegacyCompat mode matches direct swe_calc_ut to 0.
         for &(label, jd) in PARITY_EPOCHS {
             // Note: 5000 BCE with TrueChitrapaksha may require Vondrak (-200k..200k OK):
             let res = calculate_planets_sidereal(JulianDate::from_f64(jd), CORPUS_BODIES, &cfg)
                 .expect("planets sidereal");
 
-            let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), ayan.swe_id(), 0.0, 0.0);
+            let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), ayan.preset_id(), 0.0, 0.0);
             let mut serr = [0 as c_char; 256];
             let iflag = (SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_SIDEREAL | SEFLG_NONUT) as i32;
 
@@ -99,7 +99,7 @@ fn parity_across_epochs_and_ayanamshas_vs_swiss_ephemeris() {
 }
 
 #[test]
-fn native_rust_matrix_matches_swisseph_invariable_and_fixed_epoch_modes() {
+fn native_rust_matrix_matches_reference_invariable_and_fixed_epoch_modes() {
     let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let epochs = [1950.0, 2000.0, 2026.5, 2050.0, 1000.0];
 
@@ -216,12 +216,12 @@ fn native_stellar_propagation_matches_swe_fixstar2_ut() {
 fn calculate_ayanamsha_matches_swe_get_ayanamsa_ex_ut() {
     let _lock = crate::engine::tests::TEST_CACHE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let jd = JulianDate::from_f64(2460100.5);
-    for (key, swe_id) in [("lahiri", 1), ("fagan", 0), ("raman", 3), ("krishnamurti", 5)] {
+    for (key, body_id) in [("lahiri", 1), ("fagan", 0), ("raman", 3), ("krishnamurti", 5)] {
         let mut cfg = SiderealConfig::from_short_spec(key).unwrap();
         cfg.nutation = NutationModel::Iau2000B;
         let rust_rad = calculate_ayanamsha(jd, &cfg).unwrap();
 
-        let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), swe_id, 0.0, 0.0);
+        let _guard = ScopedSweStateGuard::enter(SweModelTuple::default(), body_id, 0.0, 0.0);
         let mut aya_deg = 0.0;
         let mut serr = [0 as c_char; 256];
         unsafe {

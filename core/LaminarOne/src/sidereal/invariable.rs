@@ -218,6 +218,6 @@ pub fn fixed_invariable_orientation(
         inclination_e2000_deg: INVARIABLE_INCL_E2000_RAD * RAD_TO_DEG,
         zero_point_on_plane_rad: zero_shift,
         bodies_included: vec!["Fixed Souami & Souchay (2012) Solution".to_string()],
-        notes: "Standard fixed Solar-System Invariable Plane compatible with Swiss Ephemeris SE_SIDBIT_SSY_PLANE.".to_string(),
+        notes: "Standard fixed Solar-System Invariable Plane compatible with the legacy `SE_SIDBIT_SSY_PLANE` bit.".to_string(),
     }
 }

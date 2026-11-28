@@ -103,9 +103,9 @@ else
   pass "No AGPL declarations outside the relicensing notes"
 fi
 if git ls-files | grep -qiE '(^|/)(swe[a-z]*\.(c|h)|sweph\.h|sefstars\.txt|seorbel\.txt|seleapsec\.txt|[^/]*\.se1)$'; then
-  fail "Swiss Ephemeris source or data file is tracked"
+  fail "legacy ephemeris source or data file is tracked"
 else
-  pass "No Swiss Ephemeris source or data files tracked"
+  pass "No legacy ephemeris source or data files tracked"
 fi
 if python3 scripts/gen_third_party_licenses.py --check; then
   pass "flutter_ui/assets/licenses/ (LICENSE, NOTICE, third-party licenses) is current"
@@ -217,11 +217,11 @@ PY
   fi
 fi
 
-echo "==> 7. Swiss Ephemeris parity CI enforcement, multi-platform workflows & documentation"
-check_ok "scripts/run_swisseph_parity_suite.sh is present and executable" "scripts/run_swisseph_parity_suite.sh missing or not executable" test -x "$ROOT_DIR/scripts/run_swisseph_parity_suite.sh"
+echo "==> 7. legacy ephemeris parity CI enforcement, multi-platform workflows & documentation"
+check_ok "scripts/run_legacy_parity_suite.sh is present and executable" "scripts/run_legacy_parity_suite.sh missing or not executable" test -x "$ROOT_DIR/scripts/run_legacy_parity_suite.sh"
 
 for wf in .github/workflows/ci.yml .github/workflows/release.yml; do
-  check_grep -F "run_swisseph_parity_suite.sh" "$wf enforces run_swisseph_parity_suite.sh" "$wf must run scripts/run_swisseph_parity_suite.sh" "$wf"
+  check_grep -F "run_legacy_parity_suite.sh" "$wf enforces run_legacy_parity_suite.sh" "$wf must run scripts/run_legacy_parity_suite.sh" "$wf"
 done
 
 for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release; do
@@ -332,9 +332,9 @@ if command -v lake >/dev/null 2>&1 && [ "${PARABOLA_CHECK_PROOFS:-0}" = "1" ]; t
 fi
 
 if [ "$WITH_PARITY" -eq 1 ]; then
-  echo "==> 10. Executing mandatory Swiss Ephemeris Parity Suite (--with-parity)"
-  "$ROOT_DIR/scripts/run_swisseph_parity_suite.sh"
-  pass "Swiss Ephemeris Parity Suite passed"
+  echo "==> 10. Executing mandatory legacy ephemeris Parity Suite (--with-parity)"
+  "$ROOT_DIR/scripts/run_legacy_parity_suite.sh"
+  pass "legacy ephemeris Parity Suite passed"
 fi
 
 echo

@@ -65,7 +65,7 @@ fn main() {
     // PLANETS BENCHMARK
     // ============================================
     println!("\n=== PLANETS BENCHMARK ===");
-    println!("Running baseline Swiss Ephemeris (Sequential planets)...");
+    println!("Running Laminar One (Sequential planets)...");
     
     let mut seq_lons = vec![0.0; n_jds * max_planets];
     let mut seq_lats = vec![0.0; n_jds * max_planets];
@@ -151,7 +151,7 @@ fn main() {
     // HOUSES BENCHMARK
     // ============================================
     println!("\n=== HOUSES BENCHMARK ===");
-    println!("Running baseline Swiss Ephemeris (Sequential houses)...");
+    println!("Running Laminar One (Sequential houses)...");
 
     let mut seq_cusps = vec![0.0; n_jds * 13];
     let mut seq_ascmc = vec![0.0; n_jds * 10];

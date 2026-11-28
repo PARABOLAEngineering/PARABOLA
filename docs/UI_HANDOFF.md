@@ -32,7 +32,7 @@ git merge --no-ff parity/orbital-edge-cases
 
 * **No FFI, intent, or calculation changes.** Every core file is byte-identical
   to master. The parity harness is unaffected; re-run it anyway as a formality
-  (`scripts/run_swisseph_parity_suite.sh`).
+  (`scripts/run_legacy_parity_suite.sh`).
 * **No new runtime dependencies.** The shader is an asset, not a package.
 * **No feature removals.** Every destination that existed still exists; the
   eight chart pills and six app-bar duplicates now live in one hub sheet with

@@ -1,5 +1,5 @@
 //! Shared integer-scaled circle geometry, exact astronomical root-finding,
-//! and safe Swiss Ephemeris rise/set wrappers for PARABOLA & Laminar One.
+//! and safe legacy ephemeris rise/set wrappers for PARABOLA & Laminar One.
 
 use std::os::raw::c_char;
 
@@ -461,7 +461,7 @@ pub enum RiseTransOutcome {
     Unavailable { reason: String },
 }
 
-/// Safely computes the next rise or set time after `jd_start_ut` using Swiss Ephemeris `swe_rise_trans`,
+/// Safely computes the next rise or set time after `jd_start_ut` using legacy ephemeris `swe_rise_trans`,
 /// falling back cleanly to `swe_azalt` altitude classification at polar latitudes (`|phi| > ~65.7°`).
 pub fn compute_rise_set_ut(
     jd_start_ut: f64,
@@ -495,7 +495,7 @@ pub fn compute_rise_set_ut(
     }
 
     if rc == -2 {
-        // Circumpolar regime in SwissEph: query topocentric equatorial position -> SE_EQU2HOR
+        // Circumpolar regime in legacy engine: query topocentric equatorial position -> SE_EQU2HOR
         let mut xx = [0.0f64; 6];
         let mut serr_c = [0 as c_char; 256];
         let rc_pos = unsafe {
@@ -542,7 +542,7 @@ pub fn compute_rise_set_ut(
 }
 
 /// Computes the next upper (`SE_CALC_MTRANSIT`) or lower (`SE_CALC_ITRANSIT`) meridian
-/// culmination after `jd_start_ut` via Swiss Ephemeris `swe_rise_trans`.
+/// culmination after `jd_start_ut` via legacy ephemeris `swe_rise_trans`.
 pub fn compute_meridian_transit_ut(
     jd_start_ut: f64,
     ipl: i32,

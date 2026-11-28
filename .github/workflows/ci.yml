@@ -25,8 +25,8 @@ jobs:
       - name: Pack DE441 ephemeris blob
         run: python3 core/LaminarOne/pack_ephe.py --profile full
 
-      - name: Run mandatory Swiss Ephemeris parity & workspace tests (with pure-source location.soa.bin)
-        run: ./scripts/run_swisseph_parity_suite.sh
+      - name: Run mandatory legacy ephemeris parity & workspace tests (with pure-source location.soa.bin)
+        run: ./scripts/run_legacy_parity_suite.sh
 
       - name: Build release native core & CLI
         run: cargo build --release

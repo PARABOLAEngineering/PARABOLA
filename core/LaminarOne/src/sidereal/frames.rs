@@ -185,7 +185,7 @@ pub enum ReferenceFrame {
     B1950,
     /// Fixed reference epoch ecliptic & equinox `t0` (ideal for precession-corrected transits).
     FixedEpoch(JulianDate),
-    /// Fixed Solar-System Invariable Plane (Souami & Souchay 2012 / SwissEph `SE_SIDBIT_SSY_PLANE`).
+    /// Fixed Solar-System Invariable Plane (Souami & Souchay 2012 / legacy engine `SE_SIDBIT_SSY_PLANE`).
     SolarSystemInvariable,
     /// Experimental instantaneous solar-system angular-momentum plane computed dynamically from DE441
     /// barycentric planetary masses, positions, and velocities (`L = ∑ m_i (r_i × v_i)`).

@@ -6,7 +6,7 @@ description: |
   PARABOLA is a free, libre, open-source astrological computation and research
   suite engineered in Rust (Laminar One) and Flutter under the Apache License 2.0.
   Computes +/-13,000-year planetary, lunar, node, asteroid, and fixed-star
-  ephemerides natively offline using JPL DE441 / Swiss Ephemeris with zero
+  ephemerides natively offline using JPL DE441 / legacy ephemeris with zero
   telemetry and zero cloud dependencies.
 license: Apache-2.0
 grade: stable

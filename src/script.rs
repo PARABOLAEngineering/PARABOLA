@@ -1,7 +1,7 @@
 //! PARABOLA Script (`pscript-v1`): High-Speed Multi-Century Astrological Query,
 //! Cross-Time Chart Comparison & Custom `.pcalc.json` Calculation Engine.
 //!
-//! Powered by Laminar One / Swiss Ephemeris DE441 (`swe_calc_ecl_eq_ut` + Rayon).
+//! Powered by Laminar One / legacy ephemeris DE441 (`swe_calc_ecl_eq_ut` + Rayon).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::os::raw::c_char;

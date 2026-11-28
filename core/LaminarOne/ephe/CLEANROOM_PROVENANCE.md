@@ -5,7 +5,7 @@
 - Profile: `full` (`-13000..17000`)
 - Container SHA-256: `d57c197a0ac5f7aed6470f496e9d6a72a6686f40969642be6b766e2ee8002d29`
 - Coverage: DE441 `-13000..17000 CE` (PARABOLA-CZ-01 <= 0.05 mas) + SB441 Ceres/Pallas/Juno/Vesta + AST300 (NAIF / Jim Baer) + analytical fallback outside spans
-- Forbidden SwissEph/Astrodienst `.se1` / `.txt` files present: **0**
+- Forbidden vendor `.se1` / `.txt` files present: **0**
 - Forbidden ESA `CC BY-NC` datasets present: **0**
 
 | Entry | Size (bytes) | SHA-256 | Provenance / License |

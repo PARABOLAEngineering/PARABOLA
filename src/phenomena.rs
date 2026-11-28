@@ -1,6 +1,6 @@
-//! Swiss Ephemeris physical & seasonal planetary telemetry.
+//! legacy ephemeris physical & seasonal planetary telemetry.
 //!
-//! Combines native Swiss Ephemeris C routines (`swe_pheno_ut`, `swe_nod_aps_ut`,
+//! Combines native legacy ephemeris C routines (`swe_pheno_ut`, `swe_nod_aps_ut`,
 //! `swe_calc_ut` in J2000 ICRF equatorial heliocentric XYZ + velocity) with
 //! IAU / NASA WGCCRE 2015 planetary north-pole vectors to compute:
 //! - Illuminated phase fraction, phase angle, phase name & elongation
@@ -197,7 +197,7 @@ fn compute_planetary_seasons(jd_ut: f64, body_id: i32) -> SeasonMetrics {
     };
 
     // Earth's own seasons (exposed on Sun/Earth) use the exact of-date tropical Sun longitude
-    // and true obliquity from Swiss Ephemeris, matching astronomical equinoxes/solstices to arcseconds.
+    // and true obliquity from legacy ephemeris, matching astronomical equinoxes/solstices to arcseconds.
     if helio_id as u32 == SE_EARTH {
         let mut serr = [0 as c_char; 256];
         let mut sun_xx = [0.0f64; 6];
@@ -458,7 +458,7 @@ pub fn compute_body_phenomena(jd_ut: f64, body_id: i32) -> Result<PlanetaryPheno
     let signed_elong = crate::analysis::signed_lon_diff(geo_lon, sun_lon);
     let abs_elong = signed_elong.abs();
 
-    // Physical phenomena from Swiss Ephemeris (`swe_pheno_ut`)
+    // Physical phenomena from legacy ephemeris (`swe_pheno_ut`)
     let mut pheno_attr = [0.0f64; 20];
     let supports_pheno = !matches!(body_id as u32, SE_EARTH | SE_MEAN_NODE | SE_TRUE_NODE);
     let rc_p = if supports_pheno {
@@ -492,7 +492,7 @@ pub fn compute_body_phenomena(jd_ut: f64, body_id: i32) -> Result<PlanetaryPheno
             (0.0, 1.0, abs_elong, 0.0, 0.0, None)
         };
 
-    // Nodes & Apsides from Swiss Ephemeris (`swe_nod_aps_ut`)
+    // Nodes & Apsides from legacy ephemeris (`swe_nod_aps_ut`)
     let mut xnasc = [0.0f64; 6];
     let mut xndsc = [0.0f64; 6];
     let mut xperi = [0.0f64; 6];
@@ -636,7 +636,7 @@ mod tests {
     }
 
     #[test]
-    fn computes_lunar_perigee_apogee_and_venus_phase_from_swisseph() {
+    fn computes_lunar_perigee_apogee_and_venus_phase_from_reference() {
         let jd = 2461041.5; // 2026-01-01 00:00 UTC
         let moon = compute_body_phenomena(jd, SE_MOON as i32).unwrap();
         assert!(moon.illuminated_fraction >= 0.0 && moon.illuminated_fraction <= 1.0);

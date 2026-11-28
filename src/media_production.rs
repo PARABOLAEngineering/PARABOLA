@@ -3,7 +3,7 @@
 //! Reuses PARABOLA's native Flutter UI painters (`ChartWheelPainter`,
 //! `AcgGlobePainter`, `AcgWorldMapPainter`, vector overlays) under an
 //! externally driven deterministic [`VirtualMediaClock`], backed by
-//! [`EphemerisTimelineCache`] (precomputed DE441 / Swiss Ephemeris anchors)
+//! [`EphemerisTimelineCache`] (precomputed DE441 / legacy ephemeris anchors)
 //! and bounded zero-bloat streaming into `ffmpeg`.
 
 use std::collections::HashMap;
@@ -832,7 +832,7 @@ struct WireFrameCommand<'a> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Precomputed astronomical anchor timeline so the visual renderer never calls
-/// Swiss Ephemeris C APIs inside the frame rendering loop.
+/// legacy ephemeris C APIs inside the frame rendering loop.
 #[derive(Debug, Clone)]
 pub struct EphemerisTimelineCache {
     pub jd_start_ut: f64,
@@ -908,7 +908,7 @@ impl EphemerisTimelineCache {
     }
 
     /// Evaluates interpolated planetary positions at normalized timeline ratio `progress in [0, 1]`
-    /// without invoking Swiss Ephemeris.
+    /// without invoking legacy ephemeris.
     pub fn evaluate_at_progress(&self, progress: f64) -> (f64, Vec<AnalyzedPlanet>, Vec<AnalyzedAspect>) {
         let p = progress.clamp(0.0, 1.0);
         let jd = self.jd_start_ut + self.jd_span_days * p;

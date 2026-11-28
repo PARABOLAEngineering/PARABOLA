@@ -5,7 +5,7 @@
 //! - Janus `.chd` binary recent/chart databases (61,159-byte fixed-stride records)
 //! - AstroDataBank XML (`adb_export_*.xsd`) & JSON exports (tolerant of unescaped quotes)
 //! - Astrolog / Quick*Chart fixed-width `.qck` & Astrolog `.as` command files
-//! - Astrodienst / Astroplus / Sarastro / PlanetDance / Kairon / Morinus `.aaf`
+//! - legacy vendor / Astroplus / Sarastro / PlanetDance / Kairon / Morinus `.aaf`
 //! - ZET 9 `.zbs` / `.zbf` semicolon records
 //! - Solar Fire / Astro Gold text/share exports & `.sfcht` printable record extraction
 //! - Astro-Seek & Astro.com chart URLs / copy-paste blocks
@@ -1795,7 +1795,7 @@ fn parse_qck(text: &str, source_name: &str) -> Result<ParsedImportBatch, String>
     })
 }
 
-// ── 5. Astrodienst / Sarastro / Astroplus (.aaf) Parser ──────────────────────
+// ── 5. legacy vendor / Sarastro / Astroplus (.aaf) Parser ──────────────────────
 
 fn parse_aaf(text: &str, source_name: &str) -> Result<ParsedImportBatch, String> {
     let mut entries = Vec::new();

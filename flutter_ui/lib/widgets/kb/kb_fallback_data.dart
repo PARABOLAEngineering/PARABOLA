@@ -41,7 +41,7 @@ const List<Map<String, dynamic>> _kFallbackArticles = [
         'Orbiting Earth at a mean 384,400 km tilted 5.145° to the ecliptic (e = 0.0549), the Moon cycles between perigee (~356,500–363,300 km) and apogee (~405,500–406,700 km) while regressing its orbital nodes every 18.613 years.',
     'astrology': '',
     'preparationNotes':
-        'PARABOLA computes live lunar perigee/apogee distance %, parallax, and illumination via Swiss Ephemeris.',
+        'PARABOLA computes live lunar perigee/apogee distance %, parallax, and illumination via Laminar One.',
     'keywords': ['Moon', 'Luna', 'LRO', 'Perigee', 'Apogee', 'Tides'],
     'relatedSlugs': [
       'kb://astronomy/perigee-apogee-apsides',
@@ -100,7 +100,7 @@ const List<Map<String, dynamic>> _kFallbackArticles = [
         'Orbiting at 9.58 AU every 29.457 years with a bulk density lower than water (0.687 g/cm³), Saturn’s 26.73° axial tilt drives 7.4-year seasons that tip its 282,000-km water-ice rings edge-on twice per orbit (2009, 2025).',
     'astrology': '',
     'preparationNotes':
-        'Ring-plane tilt modulation of Saturn’s visual brightness is modeled natively via Swiss Ephemeris swe_pheno_ut.',
+        'Ring-plane tilt modulation of Saturn’s visual brightness is modeled natively in Laminar One.',
     'keywords': ['Saturn', 'Cassini', 'Rings', 'Ring Equinox', '29.46 Years'],
     'relatedSlugs': [
       'kb://transits/saturn-return',
@@ -185,7 +185,7 @@ const List<Map<String, dynamic>> _kFallbackArticles = [
         'Every elliptical orbit has a closest point (Perigee/Perihelion, fastest angular speed) and farthest point (Apogee/Aphelion, slowest speed). At lunar perigee, the Moon spans ~14% wider diameter and +30% brightness than at apogee.',
     'astrology': '',
     'preparationNotes':
-        'Live perigee/apogee & perihelion/aphelion telemetry is computed via Swiss Ephemeris swe_nod_aps_ut.',
+        'Live perigee/apogee & perihelion/aphelion telemetry is computed via Laminar One.',
     'keywords': ['Perigee', 'Apogee', 'Perihelion', 'Apsides', 'Supermoon'],
     'relatedSlugs': ['kb://bodies/moon', 'kb://astronomy/syzygy'],
     'imageAsset': 'assets/knowledge/nasa/lunar_eclipse.jpg',
@@ -222,7 +222,7 @@ const List<Map<String, dynamic>> _kFallbackArticles = [
       {'label': 'Mars Lit Min', 'value': '~87% (~47° phase angle)'},
       {'label': 'Uranus Season', 'value': '~21 Earth yrs per season'},
     ],
-    'sources': ['IAU WGCCRE / Swiss Ephemeris swe_pheno_ut'],
+    'sources': ['IAU WGCCRE / Laminar One'],
     'deepLinkUri':
         'parabola://v1/knowledge/astronomy/planetary-phases-and-seasons',
   },
@@ -988,7 +988,7 @@ List<Map<String, dynamic>> _builtinFactoidsForFallback(String slug) {
       'id': 'builtin_astronomy_$tail',
       'tradition': 'astronomy',
       'term': 'NASA / IAU Physical Baseline',
-      'text': 'Computed continuously using Swiss Ephemeris DE441 planetary ephemerides.',
+      'text': 'Computed continuously using Laminar One DE441 planetary ephemerides.',
       'isUserContributed': false,
     },
   ];

@@ -662,7 +662,7 @@ class TimelineFrameModel {
         displayUtc: (j['displayUtc'] as String?) ?? '',
         zodiacMode: (j['zodiacMode'] as String?) ?? 'Tropical',
         ayanamsaDeg: (j['ayanamsaDeg'] as num?)?.toDouble() ?? 0.0,
-        ephemerisSource: (j['ephemerisSource'] as String?) ?? 'Swiss Ephemeris',
+        ephemerisSource: (j['ephemerisSource'] as String?) ?? 'Laminar One',
         hasLocation: j['hasLocation'] != false,
         hasHouses: j['hasHouses'] == true,
         locationName: (j['locationName'] as String?) ?? 'Geocentric Sky',

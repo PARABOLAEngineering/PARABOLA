@@ -37,7 +37,7 @@ pub enum DashaSubcommand {
         /// Seed point: moon | lagna
         #[arg(long, default_value = "moon")]
         seed: String,
-        /// Swiss Ephemeris ayanamsa ID (defaults to 1 = Lahiri)
+        /// legacy ephemeris ayanamsa ID (defaults to 1 = Lahiri)
         #[arg(long, default_value_t = 1)]
         ayanamsa: i32,
         /// Reference Julian Date (UT) for marking active period (defaults to UTC now)
@@ -67,7 +67,7 @@ pub enum DashaSubcommand {
         /// Square layout style: north | south
         #[arg(long, default_value = "north")]
         style: String,
-        /// Swiss Ephemeris ayanamsa ID (defaults to 1 = Lahiri)
+        /// legacy ephemeris ayanamsa ID (defaults to 1 = Lahiri)
         #[arg(long, default_value_t = 1)]
         ayanamsa: i32,
         /// House system code (defaults to 'W')

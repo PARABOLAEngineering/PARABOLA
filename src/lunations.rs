@@ -381,7 +381,7 @@ fn refine_lunation(
     let sign = ((lon / 30.0).floor() as u8).min(11);
     let node_orb = moon_lat(mid, eph).abs();
 
-    // Verify eclipses natively using vendored Swiss Ephemeris Besselian eclipse routines
+    // Verify eclipses natively using vendored legacy ephemeris Besselian eclipse routines
     let mut tret = [0.0f64; 10];
     let mut serr_ecl = [0 as std::os::raw::c_char; 256];
     let native_eclipse = unsafe {

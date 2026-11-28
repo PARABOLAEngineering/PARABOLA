@@ -1,6 +1,6 @@
-//! Ephemeris reference conventions, TimeScale conversions, and Swiss Ephemeris TLS state guard.
+//! Ephemeris reference conventions, TimeScale conversions, and legacy ephemeris TLS state guard.
 //!
-//! All Swiss Ephemeris model mutations (`swe_set_astro_models`, `swe_set_sid_mode`) operate on
+//! All legacy ephemeris model mutations (`swe_set_astro_models`, `swe_set_sid_mode`) operate on
 //! thread-local `swed` state. [`ScopedSweStateGuard`] guarantees that any temporary precession,
 //! nutation, or sidereal mode selection is restored on `Drop`, preventing cross-call contamination
 //! across Rayon worker threads.
@@ -20,20 +20,21 @@ use crate::bindings::{
 #[serde(rename_all = "camelCase")]
 pub enum ExecutionBackend {
     /// Automatically uses validated pure-Rust 3×3 matrix transformations when independent models
-    /// are selected, and delegates to cached Swiss Ephemeris when legacy/Vondrák parity is requested.
+    /// are selected, and delegates to cached legacy ephemeris when legacy/Vondrák parity is requested.
     #[default]
     Auto,
     /// Forces pure-Rust 3×3 rotation matrix transformations on DE441 GCRS/ICRS or Ecliptic vectors.
     NativeRustMatrix,
-    /// Forces full Swiss Ephemeris compatibility path (guarded TLS state + `swe_calc_ut`).
-    SwissEphCompat,
+    /// Forces full legacy ephemeris compatibility path (guarded TLS state + `swe_calc_ut`).
+    #[serde(alias = "swissEphCompat")]
+    LegacyCompat,
 }
 
 /// Frame bias model between ICRS/GCRS and Mean J2000.0 Equator.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub enum FrameBiasModel {
-    /// IAU 2006 frame bias (SwissEph 2.10.03 default).
+    /// IAU 2006 frame bias (legacy engine 2.10.03 default).
     #[default]
     Iau2006,
     /// IAU 2000 frame bias.
@@ -81,7 +82,7 @@ impl ProjectionMethod {
     }
 }
 
-/// Swiss Ephemeris model codes passed to `swe_set_astro_models(samod, 0)` as `"D,Pl,Ps,N,B,Jh,Jha,S"`.
+/// legacy ephemeris model codes passed to `swe_set_astro_models(samod, 0)` as `"D,Pl,Ps,N,B,Jh,Jha,S"`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SweModelTuple {
     pub prec_long: u32,
@@ -101,7 +102,7 @@ impl Default for SweModelTuple {
     }
 }
 
-/// Canonical IAU 2006 / 2000A Swiss Ephemeris model tuple.
+/// Canonical IAU 2006 / 2000A legacy ephemeris model tuple.
 pub const fn swe_tuple_iau2006_2000a() -> SweModelTuple {
     SweModelTuple {
         prec_long: SEMOD_PREC_IAU_2006,
@@ -145,7 +146,7 @@ thread_local! {
     static SWED_MODELS_NON_DEFAULT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// RAII guard for thread-local Swiss Ephemeris configuration state (`swed`).
+/// RAII guard for thread-local legacy ephemeris configuration state (`swed`).
 ///
 /// Captures the caller's full thread-local snapshot on entry and restores it on `Drop`,
 /// even across unwinding or early error returns.

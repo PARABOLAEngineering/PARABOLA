@@ -979,7 +979,7 @@ const List<Map<String, dynamic>> kBuiltinTraditionLensesFallback = [
     'id': 'astronomy',
     'label': 'Astronomy & Science',
     'symbol': '🔭',
-    'description': 'NASA / JPL physical metrics & Swiss Ephemeris telemetry.',
+    'description': 'NASA / JPL physical metrics & Laminar One telemetry.',
     'isBuiltin': true,
     'articleCount': 50,
     'factoidCount': 12,

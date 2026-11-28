@@ -72,12 +72,12 @@ jobs:
           channel: "stable"
           cache: true
 
-      - name: Pack DE441 ephemeris & verify Swiss Ephemeris parity
+      - name: Pack DE441 ephemeris & verify legacy ephemeris parity
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
-          ./scripts/run_swisseph_parity_suite.sh
+          ./scripts/run_legacy_parity_suite.sh
 
       - name: Verify iOS plist, shell scripts, and Flutter F-Droid analyzer
         run: |

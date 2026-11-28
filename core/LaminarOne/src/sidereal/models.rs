@@ -172,7 +172,7 @@ impl JulianDate {
         Self::new(JD_J2000, delta_days)
     }
 
-    /// Evaluates Swiss Ephemeris Delta-T (`TT - UT`) in days at this epoch.
+    /// Evaluates legacy ephemeris Delta-T (`TT - UT`) in days at this epoch.
     pub fn delta_t_days(self) -> f64 {
         let mut serr = [0 as c_char; 256];
         unsafe { swe_deltat_ex(self.to_f64(), SEFLG_SWIEPH as i32, serr.as_mut_ptr()) }
