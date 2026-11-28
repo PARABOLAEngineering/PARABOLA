@@ -10,11 +10,37 @@ ensure_cargo_on_path() {
   export PATH
 }
 
+# Runs the Rust build tool: blaze when installed (much faster incremental and
+# clean builds), cargo otherwise. Both accept the same build/test/check flags.
+# Set PARABOLA_FORCE_CARGO=1 to bypass blaze explicitly.
+parabola_rust() {
+  if [ "${PARABOLA_FORCE_CARGO:-0}" != "1" ] && command -v blaze >/dev/null 2>&1; then
+    blaze "$@"
+  else
+    cargo "$@"
+  fi
+}
+
 ensure_rust_target() {
   local target="$1"
   if ! rustup target list --installed | grep -qx "$target"; then
     echo "==> Installing Rust target $target..."
     rustup target add "$target"
+  fi
+}
+
+# Portable alternatives for GNU-only coreutils flags (macOS/BSD).
+install_file() {
+  local mode="$1" src="$2" dst="$3"
+  mkdir -p "$(dirname "$dst")"
+  install -m "$mode" "$src" "$dst"
+}
+
+sort_versions() {
+  if sort -V </dev/null >/dev/null 2>&1; then
+    sort -V
+  else
+    sort -t. -k1,1n -k2,2n -k3,3n
   fi
 }
 

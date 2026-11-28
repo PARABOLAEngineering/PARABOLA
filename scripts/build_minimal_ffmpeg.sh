@@ -20,7 +20,7 @@ PREFIX="${1:-$PWD/target/release}"
 FFMPEG_VERSION="${FFMPEG_VERSION:-7.1.1}"
 ENABLE_WEBM="${PARABOLA_FFMPEG_ENABLE_WEBM:-0}"
 STATIC_LINK="${PARABOLA_FFMPEG_STATIC:-0}"
-JOBS="$(nproc 2>/dev/null || echo 4)"
+JOBS="${PARABOLA_JOBS:-$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}"
 
 WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/parabola_ffmpeg_build.XXXXXX")"
 trap 'rm -rf "$WORKDIR"' EXIT

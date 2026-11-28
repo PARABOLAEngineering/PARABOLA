@@ -8,6 +8,12 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **Planet Glyph Customisation & Emoji Pack**: Per-body symbol, emoji, imported PNG/SVG artwork and colour, with phase-aware Moon and horizon-aware Sun glyphs (sunrise, sunset, noon, late afternoon, night). Ships exactly two text-based packs — Classic Symbols and Emoji (Sun ☀️ 🌅 🌄 🏜️ 🌇, Moon 🌙 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘, Mercury 🦜, Venus 💜, Mars 🔪, Jupiter 🙏, Saturn 🪐, Rahu 🐲, Ketu 🐍) — readable by the intent bus, CLI (`theme glyphs`) and Vault backups. No bundled icon packs.
 - **Kawaii Blossom Theme**: Light Material 3 palette with gentle pink surfaces, soft plum type, 24 px rounded cards and sakura borders, passing the same WCAG AA audit as the other built-in themes.
 
+### Changed
+- **Laminar One stands alone**: the Rust core now lives in `core/LaminarOne` (formerly `core_rust_rewrite`), internal identifiers and user-facing copy no longer carry a vendor name (`LegacyDefault`, `LegacyCompat`, `PresetId`, `body_id`/`preset_id`), and the parity runner is `scripts/run_legacy_parity_suite.sh`. Saved settings, chunks and chart defaults still deserialize through serde aliases. Legal non-affiliation and "no third-party source" statements remain in `NOTICE` and `docs/PROVENANCE.md`.
+- **Blaze-first builds**: all build/release scripts and `scripts/rust_tool.sh` use `blaze` when installed and fall back to `cargo`, with `PARABOLA_FORCE_CARGO=1` as an escape hatch.
+- **Portable Unix scripts**: bash 3.2/macOS-safe icon generation and packaging (`install_file`, `cp -R`, version-sort/`objdump`/`nproc` fallbacks), and a multi-platform `flake.nix` devShell (Linux + macOS, x86_64 + arm64).
+- **LAN sync copy**: pairs an unlimited number of PARABOLA devices (phones, tablets, desktops, servers) and teases the roadmap of live collaboration and integrated content creation.
+
 ## [1.0.0] - 2026-11-21
 
 ### Added

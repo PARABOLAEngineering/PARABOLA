@@ -81,7 +81,7 @@ else
     -e PARABOLA_EPHE_PROFILE="$PARABOLA_EPHE_PROFILE" \
     -e PARABOLA_EMBED_EPHE="$PARABOLA_EMBED_EPHE" \
     docker.io/library/rust:1-bookworm \
-    bash -c 'mkdir -p /tmp/cargo-home && cargo build --release --workspace --target-dir target/linux-portable'
+    bash -c 'mkdir -p /tmp/cargo-home && if command -v blaze >/dev/null 2>&1; then blaze build --release --workspace --target-dir target/linux-portable; else cargo build --release --workspace --target-dir target/linux-portable; fi'
   RUST_OUT="$ROOT_DIR/target/linux-portable/release"
 fi
 
@@ -102,7 +102,7 @@ flutter build linux --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
 rm -rf "$BUNDLE_DIR"
 mkdir -p "$BUNDLE_DIR"
-cp -a "$ROOT_DIR/flutter_ui/build/linux/x64/release/bundle/." "$BUNDLE_DIR/"
+cp -R "$ROOT_DIR/flutter_ui/build/linux/x64/release/bundle/." "$BUNDLE_DIR/"
 cp -f "$RUST_OUT/libparabola.so" "$BUNDLE_DIR/lib/libparabola.so"
 cp -f "$RUST_OUT/parabola" "$BUNDLE_DIR/parabola-cli"
 cp -f "$RUST_OUT/apheliond" "$BUNDLE_DIR/apheliond"
@@ -118,7 +118,14 @@ fi
 
 echo "==> Auditing Linux bundle ELF GLIBC ceilings (<= $MAX_GLIBC)..."
 for elf in "$BUNDLE_DIR/flutter_ui" "$BUNDLE_DIR/lib/libflutter_linux_gtk.so" "$BUNDLE_DIR/lib/libparabola.so" "$BUNDLE_DIR/parabola-cli" "$BUNDLE_DIR/apheliond"; do
-  max_sym="$(objdump -T "$elf" 2>/dev/null | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/^GLIBC_//' | sort -V | tail -n 1 || true)"
+  if command -v objdump >/dev/null 2>&1; then
+    syms="$(objdump -T "$elf" 2>/dev/null || true)"
+  elif command -v readelf >/dev/null 2>&1; then
+    syms="$(readelf -sW "$elf" 2>/dev/null || true)"
+  else
+    syms="$(nm -D "$elf" 2>/dev/null || true)"
+  fi
+  max_sym="$(printf '%s\n' "$syms" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/^GLIBC_//' | sort_versions | tail -n 1 || true)"
   max_sym="${max_sym:-0.0}"
   echo "    $(basename "$elf"): max GLIBC_$max_sym"
   if ! ver_le "$max_sym" "$MAX_GLIBC"; then

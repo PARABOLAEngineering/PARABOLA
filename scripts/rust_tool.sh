@@ -33,13 +33,13 @@ else
 fi
 
 attempt_blaze_codegen() {
-  if [ "${PARABOLA_BLAZE_CODEGEN:-0}" = "1" ]; then
+  if [ "${PARABOLA_BLAZE_CODEGEN:-1}" = "1" ]; then
     return 0
   fi
   local blaze_ver blaze_date
   blaze_ver="$(blaze --version 2>/dev/null | head -n 1 || true)"
   blaze_date="$(printf '%s\n' "$blaze_ver" | sed -n 's/^blaze [0-9][0-9]*\.\([0-9]\{8\}\)\..*/\1/p')"
-  if [ -n "$blaze_date" ] && [ "$blaze_date" -gt 20261027 ] 2>/dev/null; then
+  if [ -n "$blaze_date" ] && [ "$blaze_date" -ge 20261027 ] 2>/dev/null; then
     return 0
   fi
   return 1
@@ -47,8 +47,27 @@ attempt_blaze_codegen() {
 
 case "$subcmd" in
   check)
-    if [ "$use_blaze" -eq 1 ]; then
-      exec blaze check "$@"
+    if [ "$use_blaze" -eq 1 ] && attempt_blaze_codegen; then
+      tmp_log="$(mktemp)"
+      trap 'rm -f "$tmp_log"' EXIT
+      set +e
+      blaze check "$@" 2>&1 | tee "$tmp_log"
+      rc=${PIPESTATUS[0]}
+      set -e
+      if [ "$rc" -eq 0 ]; then
+        rm -f "$tmp_log"
+        trap - EXIT
+        exit 0
+      fi
+      if grep -Eq 'does not link the .staticlib\.|#262|reaches .*functions blaze could not compile|writable static|is not the nightly-' "$tmp_log"; then
+        echo "==> blaze cannot check this target yet; falling back to cargo..." >&2
+        rm -f "$tmp_log"
+        trap - EXIT
+        exec cargo check "$@"
+      fi
+      rm -f "$tmp_log"
+      trap - EXIT
+      exit "$rc"
     fi
     exec cargo check "$@"
     ;;

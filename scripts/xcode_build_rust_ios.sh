@@ -15,8 +15,8 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="$ROOT_DIR/flutter_ui/ios/Frameworks"
 mkdir -p "$OUT_DIR"
 
-if ! command -v cargo >/dev/null 2>&1; then
-  echo "error: cargo not found on PATH ($PATH). Install Rust via https://rustup.rs" >&2
+if ! command -v cargo >/dev/null 2>&1 && ! command -v blaze >/dev/null 2>&1; then
+  echo "error: neither cargo nor blaze found on PATH ($PATH). Install Rust via https://rustup.rs" >&2
   exit 1
 fi
 if ! command -v rustup >/dev/null 2>&1; then
@@ -56,7 +56,7 @@ for rust_target in "${targets_for_build[@]}"; do
     rustup target add "$rust_target"
   fi
   echo "==> Building libparabola.a for $rust_target..."
-  cargo build --release -p parabola_cli --lib --target "$rust_target"
+  "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target "$rust_target"
   BUILT_LIBS+=("$ROOT_DIR/target/$rust_target/release/libparabola.a")
 done
 

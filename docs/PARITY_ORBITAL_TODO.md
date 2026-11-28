@@ -37,8 +37,11 @@ Flutter + daemon · **[user]** = decision needed.
 | B3 | P1 | [app] | Keep the About/credits screen listing the data sources (JPL DE441, IERS/USNO, Moshier permission) even though the code expression is ours. |
 | B4 | **Done** | [core] | ~~Track each literal port and replace it module by module.~~ All queued ports were replaced; the harness was the oracle throughout. |
 
-Note: renaming legacy engine constants/functions was a branding task, not a licence
-fix; the licence fix was the expression rewrite recorded in `PROVENANCE.md`.
+Note: the legacy-compatible constant/function names (`swe_*`, `SE_*`) are retained
+deliberately as the interoperability ABI that the parity harness dlsyms; every
+PARABOLA-owned identifier and every user-facing string now uses Laminar One
+naming (see `de246a4`). The licence fix was the expression rewrite recorded in
+`PROVENANCE.md`.
 
 ---
 

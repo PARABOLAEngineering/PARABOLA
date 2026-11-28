@@ -223,15 +223,17 @@ To keep the `v1.0.0` GitHub and F-Droid release strictly rock-solid and F-Droid 
 - **Rust** toolchain (`1.85+` for Edition 2024 crates)
 - **Flutter SDK** (`3.19+`) with target platform toolchains
 - **Clang / C++ linker toolchain** (for Flutter desktop/Android NDK packaging; `LaminarOne` itself is pure Rust)
+- **Rust build tool** — `cargo`, or `blaze` for faster incremental/clean builds. Every script and `scripts/rust_tool.sh` prefers `blaze` when it is on `PATH` and falls back to `cargo` automatically (force cargo with `PARABOLA_FORCE_CARGO=1`).
+- **Nix (optional)** — `nix develop` provides the Rust, C/FFI, Python and asset toolchain on Linux and macOS
 
 ### 1. Clean-Room Parity Verification & Standalone CLI
 Run the workspace test suite and `parity_bench` verification against NASA JPL Horizons reference vectors, multi-threaded DE441 cache concurrency, and CLI workflows:
 ```bash
 # Run full pure-Rust clean-room workspace tests
-PARABOLA_EMBED_EPHE=0 cargo test --workspace
+PARABOLA_EMBED_EPHE=0 ./scripts/rust_tool.sh test --workspace
 
 # Build release native core, CLI, and Aphelion daemon
-cargo build --release --workspace
+./scripts/rust_tool.sh build --release --workspace
 
 # Launch interactive CLI or execute intents directly
 cargo run --release --bin parabola -- intent 'GetSupportLinks'
@@ -254,7 +256,7 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 
 ### 2. Linux Desktop
 ```bash
-cargo build --release
+./scripts/rust_tool.sh build --release
 cd flutter_ui && flutter test --no-pub && flutter build linux --release
 ./build/linux/x64/release/bundle/flutter_ui
 ```

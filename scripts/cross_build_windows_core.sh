@@ -82,8 +82,8 @@ export "CARGO_TARGET_${TARGET_UPPER}_RUSTFLAGS=-C link-self-contained=no"
 
 echo "==> Cross-compiling Windows x64 core ($RUST_TARGET) with ephemeris profile: $PARABOLA_EPHE_PROFILE..."
 cd "$ROOT_DIR"
-cargo build --release -p parabola_cli --lib --target "$RUST_TARGET"
-cargo build --release -p parabola_cli --bin parabola --target "$RUST_TARGET"
+"$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target "$RUST_TARGET"
+"$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --bin parabola --target "$RUST_TARGET"
 
 TARGET_RELEASE_DIR="$ROOT_DIR/target/$RUST_TARGET/release"
 DLL_SRC="$TARGET_RELEASE_DIR/parabola.dll"

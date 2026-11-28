@@ -49,13 +49,13 @@ else
     "$APP_STAGE/files/share/applications" "$APP_STAGE/files/share/metainfo" \
     "$APP_STAGE/files/share/icons/hicolor/512x512/apps"
 
-  cp -a "$ROOT_DIR/dist/linux-bundle/." "$APP_STAGE/files/lib/parabola/"
-  install -Dm755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$APP_STAGE/files/bin/parabola"
+  cp -R "$ROOT_DIR/dist/linux-bundle/." "$APP_STAGE/files/lib/parabola/"
+  install_file 0755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$APP_STAGE/files/bin/parabola"
   ln -sf ../lib/parabola/parabola-cli "$APP_STAGE/files/bin/parabola-cli"
   ln -sf ../lib/parabola/apheliond "$APP_STAGE/files/bin/apheliond"
-  install -Dm644 "$ROOT_DIR/packaging/linux/${APP_ID}.desktop" "$APP_STAGE/files/share/applications/${APP_ID}.desktop"
-  install -Dm644 "$ROOT_DIR/packaging/linux/${APP_ID}.metainfo.xml" "$APP_STAGE/files/share/metainfo/${APP_ID}.metainfo.xml"
-  install -Dm644 "$ROOT_DIR/packaging/linux/${APP_ID}.png" "$APP_STAGE/files/share/icons/hicolor/512x512/apps/${APP_ID}.png"
+  install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.desktop" "$APP_STAGE/files/share/applications/${APP_ID}.desktop"
+  install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.metainfo.xml" "$APP_STAGE/files/share/metainfo/${APP_ID}.metainfo.xml"
+  install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.png" "$APP_STAGE/files/share/icons/hicolor/512x512/apps/${APP_ID}.png"
 
   cat > "$APP_STAGE/metadata" <<EOF
 [Application]

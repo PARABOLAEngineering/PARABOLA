@@ -37,8 +37,10 @@ if ([string]::IsNullOrWhiteSpace($VersionQuad)) {
 
 if (-not $SkipRustBuild) {
     Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
-    cargo build --release -p parabola_cli --lib
-    cargo build --release -p parabola_cli --bin parabola
+    # blaze first when installed; cargo otherwise. Both accept the same flags.
+    $RustTool = if (Get-Command blaze -ErrorAction SilentlyContinue) { "blaze" } else { "cargo" }
+    & $RustTool build --release -p parabola_cli --lib
+    & $RustTool build --release -p parabola_cli --bin parabola
 }
 
 $DllCandidates = @(

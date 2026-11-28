@@ -35,7 +35,7 @@ if [ "$ARCH" = "arm64" ]; then RUST_TARGET="aarch64-apple-darwin"; else RUST_TAR
 cd "$ROOT_DIR"
 ensure_rust_target "$RUST_TARGET"
 echo "==> Building Rust core libparabola.dylib, CLI & apheliond for $RUST_TARGET..."
-PARABOLA_REBUILD_LOCATION_SOA=1 cargo build --release --workspace --target "$RUST_TARGET"
+PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release --workspace --target "$RUST_TARGET"
 
 DYLIB_SRC="$ROOT_DIR/target/$RUST_TARGET/release/libparabola.dylib"
 CLI_SRC="$ROOT_DIR/target/$RUST_TARGET/release/parabola"

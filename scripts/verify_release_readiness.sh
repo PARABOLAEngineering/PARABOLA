@@ -154,7 +154,8 @@ if [ -n "$APK_PATH" ]; then
     AAPT2_BIN="$(command -v aapt2 || true)"
     if [ -z "$AAPT2_BIN" ]; then
       SDK_GUESS="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-${HOME:-/tmp}/Android/Sdk}}"
-      AAPT2_BIN="$(find "$SDK_GUESS/build-tools" -maxdepth 2 -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
+      if sort -V </dev/null >/dev/null 2>&1; then SORT_VER=sort; else SORT_VER="sort -t. -k1,1n -k2,2n -k3,3n"; fi
+      AAPT2_BIN="$(find "$SDK_GUESS/build-tools" -maxdepth 2 -name aapt2 2>/dev/null | $SORT_VER | tail -n 1 || true)"
     fi
 
     if [ -n "$AAPT2_BIN" ] && [ -x "$AAPT2_BIN" ]; then

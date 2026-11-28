@@ -35,8 +35,8 @@ else
   PRIME="$TMP_DIR/prime"
 
   install -d "$PRIME/lib/parabola" "$PRIME/bin" "$PRIME/meta/gui"
-  cp -a "$ROOT_DIR/dist/linux-bundle/." "$PRIME/lib/parabola/"
-  install -Dm755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$PRIME/bin/parabola"
+  cp -R "$ROOT_DIR/dist/linux-bundle/." "$PRIME/lib/parabola/"
+  install_file 0755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$PRIME/bin/parabola"
   cp -f "$PRIME/lib/parabola/parabola-cli" "$PRIME/bin/parabola-cli"
   cp -f "$PRIME/lib/parabola/apheliond" "$PRIME/bin/apheliond"
   chmod 755 "$PRIME/bin/parabola" "$PRIME/bin/parabola-cli" "$PRIME/bin/apheliond"
@@ -56,8 +56,8 @@ exec "$SNAP/bin/parabola" "$@"
 EOF
   chmod 755 "$PRIME/bin/parabola-snap-launch"
 
-  install -Dm644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/icon.png"
-  install -Dm644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/parabola.png"
+  install_file 0644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/icon.png"
+  install_file 0644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/parabola.png"
   sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/parabola.png|' \
     "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.desktop" \
     > "$PRIME/meta/gui/parabola.desktop"

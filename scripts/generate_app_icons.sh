@@ -70,13 +70,13 @@ magick -size 1024x1024 xc:white "$TMP_DIR/mono_alpha.png" \
   "$TMP_DIR/adaptive_monochrome.png"
 
 echo "==> Generating Android launcher icons..."
-declare -A LEGACY_SIZES=( [mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192 )
-declare -A ADAPTIVE_SIZES=( [mdpi]=108 [hdpi]=162 [xhdpi]=216 [xxhdpi]=324 [xxxhdpi]=432 )
-
-for dpi in "${!LEGACY_SIZES[@]}"; do
+# Plain string tables keep this script compatible with bash 3.2 (macOS).
+for _pair in "mdpi 48 108" "hdpi 72 162" "xhdpi 96 216" "xxhdpi 144 324" "xxxhdpi 192 432"; do
+  dpi="${_pair%% *}"
+  _rest="${_pair#* }"
+  lsz="${_rest%% *}"
+  asz="${_rest##* }"
   mkdir -p "$RES_DIR/mipmap-$dpi"
-  lsz="${LEGACY_SIZES[$dpi]}"
-  asz="${ADAPTIVE_SIZES[$dpi]}"
   magick "$TMP_DIR/master_squircle.png" -resize "${lsz}x${lsz}" "$RES_DIR/mipmap-$dpi/ic_launcher.png"
   magick "$TMP_DIR/master_round.png" -resize "${lsz}x${lsz}" "$RES_DIR/mipmap-$dpi/ic_launcher_round.png"
   magick "$TMP_DIR/adaptive_foreground.png" -resize "${asz}x${asz}" "$RES_DIR/mipmap-$dpi/ic_launcher_foreground.png"
@@ -98,25 +98,15 @@ magick "$TMP_DIR/master_fullbleed.png" -resize 512x512 "$FLUTTER_DIR/web/icons/I
 echo "==> Generating iOS & macOS icons..."
 IOS_DIR="$FLUTTER_DIR/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 if [ -d "$IOS_DIR" ]; then
-  declare -A IOS_MAP=(
-    ["Icon-App-20x20@1x.png"]=20
-    ["Icon-App-20x20@2x.png"]=40
-    ["Icon-App-20x20@3x.png"]=60
-    ["Icon-App-29x29@1x.png"]=29
-    ["Icon-App-29x29@2x.png"]=58
-    ["Icon-App-29x29@3x.png"]=87
-    ["Icon-App-40x40@1x.png"]=40
-    ["Icon-App-40x40@2x.png"]=80
-    ["Icon-App-40x40@3x.png"]=120
-    ["Icon-App-60x60@2x.png"]=120
-    ["Icon-App-60x60@3x.png"]=180
-    ["Icon-App-76x76@1x.png"]=76
-    ["Icon-App-76x76@2x.png"]=152
-    ["Icon-App-83.5x83.5@2x.png"]=167
-    ["Icon-App-1024x1024@1x.png"]=1024
-  )
-  for fname in "${!IOS_MAP[@]}"; do
-    sz="${IOS_MAP[$fname]}"
+  for _pair in \
+    "Icon-App-20x20@1x.png 20" "Icon-App-20x20@2x.png 40" "Icon-App-20x20@3x.png 60" \
+    "Icon-App-29x29@1x.png 29" "Icon-App-29x29@2x.png 58" "Icon-App-29x29@3x.png 87" \
+    "Icon-App-40x40@1x.png 40" "Icon-App-40x40@2x.png 80" "Icon-App-40x40@3x.png 120" \
+    "Icon-App-60x60@2x.png 120" "Icon-App-60x60@3x.png 180" \
+    "Icon-App-76x76@1x.png 76" "Icon-App-76x76@2x.png 152" \
+    "Icon-App-83.5x83.5@2x.png 167" "Icon-App-1024x1024@1x.png 1024"; do
+    fname="${_pair% *}"
+    sz="${_pair##* }"
     magick "$TMP_DIR/master_fullbleed.png" -resize "${sz}x${sz}" -alpha off "$IOS_DIR/$fname"
   done
 fi
