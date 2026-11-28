@@ -304,3 +304,81 @@ Guardrails: no FFI/intent changes; no new dependencies; keep the parity harness 
 - Chart mathematics, house systems, ayanamsa: untouched.
 - Claude's active checkout: no writes there; all work lands as commits on this branch, mergeable by review.
 - Feature additions or removals: this is a craft pass, not a feature pass. Every destination that exists today still exists afterwards.
+
+## 11. Implementation log (branch `parity/orbital-edge-cases`)
+
+Landing incrementally so each phase is reviewable on its own. Gates after every
+commit: `flutter analyze lib` = 0 errors / 0 warnings; `flutter test` at or
+above the pre-existing baseline (`+161 -62`, i.e. 62 already-broken tests).
+
+### Phase 1 — tokens and theme — **done** (`e353e8d`)
+
+- `lib/design_tokens.dart`: 8 type roles (display/title/headline/body/caption/
+  micro/data/mono), 4 pt spacing grid, 4 radii by role + pill, `AppDepth`,
+  `AppBarMetrics`, `AppMotion`, `AppDensity` (44 pt touch / 36 pt pointer).
+- `lib/theme.dart`: `ColorScheme.fromSeed` pinned to the house brand roles, a
+  full tonal ladder (`toneLowest…toneHighest`), explicit compact `TextTheme`
+  (body 13, title 17), `cardGradient` / `panelGradient` / `heroGradient`,
+  `shadowSoft` / `shadowRaised`, `cardBorderSide`.
+- Dialogs use `AppRadius.sheetBorder`, inputs use `AppRadius.control`.
+
+### Liquid Glass — **done** (`e353e8d`)
+
+- `shaders/liquid_glass.frag`: SDF rounded-rect refraction with chromatic
+  dispersion, tint, specular sweep, diagonal sheen and a bottom inner shadow.
+- `lib/widgets/liquid_glass.dart`: `LiquidGlassSurface` with a program cache,
+  `ImageFilter.compose(blur, shader)` on Impeller, painted-rim fallback on
+  Skia / widget tests, `animateSheen` gated by reduce-motion, and a startup
+  `warmUp()` so the first glass frame is not un-refracted.
+- Applied to the bottom nav bar, wheel frame, `AstroSectionCard`, grouped
+  cards, the search sheet, the dashboard hero and the chart settings sheet.
+- Verified compiling: `flutter build bundle` emits
+  `build/flutter_assets/shaders/liquid_glass.frag`.
+
+### Phase 2 — chrome — **done** (`239890c`)
+
+- Eight 10 pt chart pills + duplicate app-bar actions → one `Computation Hub`
+  card (`chart_computation_hub_btn`) opening a sheet with icons, one-line
+  descriptions and two columns above 560 pt. It sits directly below the wheel.
+- Dashboard app bar: 10 buttons at 30×32 → six 40 pt actions with 48 pt padded
+  hit regions; Donate and QR moved into the existing overflow menu.
+- Chart app bar: revert-start is an icon at every width (it used to be a
+  `TextButton` eating ~90 pt); Techniques and More are 40 pt; `_barIconBtn`
+  meets the 44 pt target.
+- Every remaining app-bar `IconButton` in ACG, Case Workspace, Planetarium and
+  the cast sheet now uses `MaterialTapTargetSize.padded`; dense inline actions
+  (timeline dock, analysis panel, KB factoids, support sheet) moved from
+  26–32 pt to 36 pt.
+- Bottom nav: `AppBarMetrics.navBar` minimum height (grows with large text),
+  gradient/specular active pill, selected-state semantics.
+
+### Phase 3 — chart craft — **partial**
+
+- Structural ink (`_structureInk`) replaces `AppTheme.border` for rings, ticks
+  and grids: ~2.2:1 instead of ~1.45:1 on dark, so geometry reads without
+  shouting.
+- Aspect chords now have a wider three-tier ramp (0.88/0.52/0.18 alpha,
+  1.8/1.25/0.72 pt) instead of 0.72/0.45/0.24 and 1.45/1.05/0.80.
+- Remaining: rim tiering by hierarchy, per-body label semantics.
+
+### Phase 4 — feedback — **partial**
+
+- `widgets/app_feedback.dart`: top-anchored toast (success/warning/error/info),
+  swipe-up dismiss, optional action, reduce-motion aware. The dashboard's
+  attach/delete/undo messages now use it.
+- `widgets/app_skeleton.dart`: static skeleton cards replace the full-screen
+  spinner while the vault is read (static on purpose — a shimmer ticker would
+  schedule frames for the whole read and hang `pumpAndSettle` in tests).
+- Remaining: inline field validation on Create Case, destructive-confirm
+  adoption in the last four screens.
+
+### Phase 5 — a11y & polish — **not started**
+
+### Screenshots
+
+The review asked for a 390×844 / 1280×800 capture per phase. This worktree
+cannot capture them: `libparabola.so` lives only in Claude's checkout, there is
+no `Xvfb`/auth-cookie X server available, and a web build is impossible because
+`lib/ffi_bridge.dart` imports `dart:ffi`. The phase record is therefore the
+commit messages plus the widget tests above; run `flutter run -d linux` from a
+checkout with the Rust bridge built and the same shot list applies.
