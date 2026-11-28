@@ -27,12 +27,12 @@ disagrees. Do not hand-edit derived versions.
 
 | Platform | Workflow | Script | Artifact | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Linux x64 | `release.yml` → `build-linux-x64` | `build_linux_bundle.sh` | `.tar.xz`, CLI tarball, Flatpak, Snap | Tested |
+| Linux x64 | `release.yml` → `build-linux-x64` | `build_linux_bundle.sh` | `.tar.xz`, CLI tarball, Flatpak, Snap | Tarball floor: glibc 2.35 (built on Ubuntu 22.04); Flatpak/Snap carry their own runtime |
 | Android F-Droid | `build-android-fdroid` | `build_android_apk.sh --fdroid --unsigned` | split APKs | Signed by F-Droid |
-| Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-release.aab` | arm64 phones + x86_64 Chromebooks |
-| Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | CI-built, untested on hardware |
-| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | Signed with hardened runtime, notarized and stapled; the archive is re-packed after stapling |
-| iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | TestFlight upload when ASC API key exists |
+| Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-release.aab` | arm64 + armeabi-v7a phones + x86_64 Chromebooks; Play splits per ABI |
+| Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | Windows 10 1809+; CI-built, untested on hardware |
+| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | macOS 12+ universal (Apple Silicon + Intel); signed with hardened runtime, notarized and stapled |
+| iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | iOS/iPadOS 15+; TestFlight upload when ASC API key exists |
 | ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
 | Web / PWA | not shipped | — | — | `dart:ffi` bridge makes a web build impossible until a remote core exists |
 
@@ -153,3 +153,24 @@ on hardware before the first production rollout.
   `fastlane/metadata/android/en-US/`.
 * iOS signed builds require an Apple Developer account and a provisioning
   profile; TestFlight upload is optional and secret-gated.
+
+---
+
+## 6. Platform floors
+
+The authoritative matrix is [`docs/PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md).
+In short:
+
+| Platform | Floor | Enforced in |
+| :--- | :--- | :--- |
+| Android | API 24 (Android 7.0), arm64-v8a + armeabi-v7a + x86_64 | `android/app/build.gradle.kts`, `scripts/build_android_jni.sh` |
+| iOS / iPadOS | 15.0 | `ios/Runner.xcodeproj` |
+| macOS | 12.0 | `macos/Runner.xcodeproj` |
+| Windows | 10.0.17763 (1809) | `windows/packaging/AppxManifest.xml.template` |
+| Linux tarball | glibc 2.35 | `scripts/audit_linux_glibc.sh` + `build-linux-x64` job |
+| Web / PWA | unsupported until a remote/WASM core exists | — |
+
+Feature gates for camera, notifications, biometrics, widgets, shaders, and TV
+mode are listed there with their fallbacks. The Linux release job deliberately
+runs on Ubuntu 22.04 so the portable tarball does not inherit a newer runner's
+glibc; Flatpak and Snap are self-contained.

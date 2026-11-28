@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
     --play)             PLAY_MODE=1; GRADLE_TASK="bundleRelease" ;;
     --abis)
       shift
-      [ $# -gt 0 ] || { echo "ERROR: --abis requires a comma-separated list (e.g. arm64-v8a,x86_64)" >&2; exit 1; }
+      [ $# -gt 0 ] || { echo "ERROR: --abis requires a comma-separated list (e.g. arm64-v8a,armeabi-v7a,x86_64)" >&2; exit 1; }
       export PARABOLA_ANDROID_ABIS="$1"
       mapped_platforms=""
       IFS=',' read -r -a _abis <<< "$1"
@@ -66,9 +66,11 @@ export PARABOLA_FDROID=1
 [ "$OFFLINE_MODE" -eq 1 ] && export PARABOLA_OFFLINE=1
 
 if [ "$PLAY_MODE" -eq 1 ] && [ -z "${PARABOLA_ANDROID_ABIS:-}" ]; then
-  # Google Play needs 64-bit phones (arm64-v8a) and Chromebooks (x86_64).
-  export PARABOLA_ANDROID_ABIS="arm64-v8a,x86_64"
-  TARGET_PLATFORMS="android-arm64,android-x64"
+  # Google Play splits per ABI, so including 32-bit ARM costs 64-bit devices
+  # nothing while keeping older/budget phones (armeabi-v7a) installable.
+  # arm64-v8a covers modern phones, x86_64 covers Chromebooks.
+  export PARABOLA_ANDROID_ABIS="arm64-v8a,armeabi-v7a,x86_64"
+  TARGET_PLATFORMS="android-arm64,android-arm,android-x64"
 fi
 
 export PARABOLA_EPHE_PROFILE="$EPHE_PROFILE"

@@ -312,6 +312,46 @@ class PlatformSecurityCapabilities {
   }
 }
 
+/// Hardware and OS facts that gate features which cannot work everywhere.
+/// Defaults are permissive for mobile so an early build does not flash UI
+/// away; a real Android/iOS shell replaces them with measured values.
+class PlatformCapabilities {
+  final String platform;
+  final int? sdkInt;
+  final bool hasCamera;
+  final bool hasTouchscreen;
+  final bool isTelevision;
+  final bool isLowRamDevice;
+  final List<String> supportedAbis;
+
+  const PlatformCapabilities({
+    this.platform = 'unknown',
+    this.sdkInt,
+    this.hasCamera = true,
+    this.hasTouchscreen = true,
+    this.isTelevision = false,
+    this.isLowRamDevice = false,
+    this.supportedAbis = const <String>[],
+  });
+
+  factory PlatformCapabilities.fromDynamic(dynamic raw) {
+    if (raw is! Map) return const PlatformCapabilities();
+    return PlatformCapabilities(
+      platform: ((raw['platform'] as String?) ?? 'unknown').trim(),
+      sdkInt: raw['sdkInt'] is num ? (raw['sdkInt'] as num).toInt() : null,
+      hasCamera: raw['hasCamera'] != false,
+      hasTouchscreen: raw['hasTouchscreen'] != false,
+      isTelevision: raw['isTelevision'] == true,
+      isLowRamDevice: raw['isLowRamDevice'] == true,
+      supportedAbis: (raw['supportedAbis'] as List?)
+              ?.map((e) => e.toString())
+              .where((s) => s.isNotEmpty)
+              .toList() ??
+          const <String>[],
+    );
+  }
+}
+
 class ContactsCapabilities {
   final bool supported;
   final bool canImport;
@@ -550,6 +590,12 @@ class ParabolaPlatformService {
       platformSecurityCapabilitiesOverrideForTest;
 
   @visibleForTesting
+  Future<PlatformCapabilities> Function()?
+      platformCapabilitiesOverrideForTest;
+
+  PlatformCapabilities? _platformCapabilities;
+
+  @visibleForTesting
   Future<String?> Function({required String keyId, required String reason})?
       authenticatePlatformKeyOverrideForTest;
 
@@ -638,6 +684,8 @@ class ParabolaPlatformService {
     nearbyShareLabelOverrideForTest = null;
     detectCurrentLocationOverrideForTest = null;
     platformSecurityCapabilitiesOverrideForTest = null;
+    platformCapabilitiesOverrideForTest = null;
+    _platformCapabilities = null;
     authenticatePlatformKeyOverrideForTest = null;
     deletePlatformKeyOverrideForTest = null;
     scheduleNotificationOverrideForTest = null;
@@ -800,7 +848,16 @@ class ParabolaPlatformService {
   bool get _supportsNativeChannel =>
       isMobileNative || (!kIsWeb && (Platform.isMacOS || Platform.isWindows));
 
-  bool get supportsLiveCameraScanner => isMobileNative || scanQrOverride != null;
+  bool get supportsLiveCameraScanner =>
+      scanQrOverride != null ||
+      (isMobileNative && (_platformCapabilities?.hasCamera ?? true));
+
+  /// TV / set-top boxes have no touchscreen and often no camera; feature entry
+  /// points can hide themselves instead of opening an unusable surface.
+  bool get isTelevision => _platformCapabilities?.isTelevision ?? false;
+  bool get hasTouchscreen => _platformCapabilities?.hasTouchscreen ?? true;
+  bool get isLowRamDevice => _platformCapabilities?.isLowRamDevice ?? false;
+  PlatformCapabilities? get platformCapabilities => _platformCapabilities;
 
   bool get supportsNativeFilePicker =>
       isMobileNative ||
@@ -2022,6 +2079,28 @@ end if
       } catch (_) {}
     }
     return const PlatformSecurityCapabilities();
+  }
+
+  /// Reads the native capability map once; safe on every platform and in
+  /// tests (a missing channel handler leaves the permissive defaults).
+  Future<PlatformCapabilities> refreshPlatformCapabilities() async {
+    if (platformCapabilitiesOverrideForTest != null) {
+      _platformCapabilities = await platformCapabilitiesOverrideForTest!();
+      return _platformCapabilities!;
+    }
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') {
+      _platformCapabilities ??= const PlatformCapabilities();
+      return _platformCapabilities!;
+    }
+    if (_supportsNativeChannel) {
+      try {
+        final raw =
+            await _channel.invokeMethod<dynamic>('getPlatformCapabilities');
+        _platformCapabilities = PlatformCapabilities.fromDynamic(raw);
+      } catch (_) {}
+    }
+    _platformCapabilities ??= const PlatformCapabilities();
+    return _platformCapabilities!;
   }
 
   Future<String?> authenticateAndGetPlatformKey({

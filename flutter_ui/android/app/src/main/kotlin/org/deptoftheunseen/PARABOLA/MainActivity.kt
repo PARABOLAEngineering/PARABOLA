@@ -547,6 +547,8 @@ class MainActivity : FlutterActivity() {
                 exportToSystemContacts(contactMap, result)
             }
 
+            "getPlatformCapabilities" -> result.success(platformCapabilities())
+
             "getWidgetCapabilities" -> {
                 result.success(
                     mapOf(
@@ -1556,6 +1558,31 @@ class MainActivity : FlutterActivity() {
             mainHandler.removeCallbacks(timeoutRunnable)
             finish(mapOf("timezone" to tz))
         }
+    }
+
+    // MARK: - Device capability gates (platform adoption)
+
+    /**
+     * Hardware/OS facts the Dart layer uses to hide features that cannot work
+     * on this device (for example live camera QR scanning on a camera-less
+     * Android TV box). Unknown fields are treated conservatively by Dart.
+     */
+    private fun platformCapabilities(): Map<String, Any> {
+        val am = getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        val uiMode = getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager
+        val isTelevision =
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+                packageManager.hasSystemFeature(PackageManager.FEATURE_TELEVISION) ||
+                uiMode?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
+        return mapOf(
+            "platform" to "android",
+            "sdkInt" to Build.VERSION.SDK_INT,
+            "hasCamera" to packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY),
+            "hasTouchscreen" to packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN),
+            "isTelevision" to isTelevision,
+            "isLowRamDevice" to (am?.isLowRamDevice == true),
+            "supportedAbis" to Build.SUPPORTED_ABIS.toList(),
+        )
     }
 
     // MARK: - FOSS Platform Security (AndroidKeyStore + BiometricPrompt / Keyguard)

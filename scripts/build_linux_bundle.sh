@@ -7,7 +7,7 @@ ensure_cargo_on_path
 
 EPHE_PROFILE="${PARABOLA_EPHE_PROFILE:-full}"
 REUSE_BUNDLE=0
-MAX_GLIBC="2.39"
+MAX_GLIBC="${PARABOLA_MAX_GLIBC:-2.39}"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -42,10 +42,6 @@ if [ ! -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" ]; then
   python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
 fi
 
-ver_le() {
-  python3 -c "import sys; a=tuple(int(x) for x in sys.argv[1].split('.')); b=tuple(int(x) for x in sys.argv[2].split('.')); sys.exit(0 if a<=b else 1)" "$1" "$2"
-}
-
 HOST_GLIBC="$(python3 -c 'import re,subprocess; s=subprocess.run(["ldd","--version"],capture_output=True,text=True); txt=(s.stdout+s.stderr).splitlines(); m=re.search(r"(\d+\.\d+)", txt[0] if txt else ""); print(m.group(1) if m else "9.99")')"
 echo "==> Host glibc detected: $HOST_GLIBC (portable target max: $MAX_GLIBC)"
 
@@ -63,7 +59,7 @@ else
     echo "ERROR: Host glibc is $HOST_GLIBC (> $MAX_GLIBC) and neither podman nor docker is available to compile portable glibc<=$MAX_GLIBC Rust binaries." >&2
     exit 1
   fi
-  echo "==> Building portable Rust workspace (glibc<=2.36) inside $CONTAINER_CMD rust:1-bookworm..."
+  echo "==> Building portable Rust workspace (glibc<=2.31) inside $CONTAINER_CMD rust:1-bullseye..."
   CARGO_ARGS=()
   [ "$CONTAINER_CMD" = "podman" ] && CARGO_ARGS+=(--userns=keep-id)
   mkdir -p "$ROOT_DIR/target/linux-portable"
@@ -80,7 +76,7 @@ else
     -e PARABOLA_REBUILD_LOCATION_SOA=1 \
     -e PARABOLA_EPHE_PROFILE="$PARABOLA_EPHE_PROFILE" \
     -e PARABOLA_EMBED_EPHE="$PARABOLA_EMBED_EPHE" \
-    docker.io/library/rust:1-bookworm \
+    docker.io/library/rust:1-bullseye \
     bash -c 'mkdir -p /tmp/cargo-home && if command -v blaze >/dev/null 2>&1; then blaze build --release --workspace --target-dir target/linux-portable; else cargo build --release --workspace --target-dir target/linux-portable; fi'
   RUST_OUT="$ROOT_DIR/target/linux-portable/release"
 fi
@@ -117,21 +113,11 @@ if find "$BUNDLE_DIR" -iname '*PARABOLA_VAULT*' | grep -q .; then
 fi
 
 echo "==> Auditing Linux bundle ELF GLIBC ceilings (<= $MAX_GLIBC)..."
-for elf in "$BUNDLE_DIR/flutter_ui" "$BUNDLE_DIR/lib/libflutter_linux_gtk.so" "$BUNDLE_DIR/lib/libparabola.so" "$BUNDLE_DIR/parabola-cli" "$BUNDLE_DIR/apheliond"; do
-  if command -v objdump >/dev/null 2>&1; then
-    syms="$(objdump -T "$elf" 2>/dev/null || true)"
-  elif command -v readelf >/dev/null 2>&1; then
-    syms="$(readelf -sW "$elf" 2>/dev/null || true)"
-  else
-    syms="$(nm -D "$elf" 2>/dev/null || true)"
-  fi
-  max_sym="$(printf '%s\n' "$syms" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/^GLIBC_//' | sort_versions | tail -n 1 || true)"
-  max_sym="${max_sym:-0.0}"
-  echo "    $(basename "$elf"): max GLIBC_$max_sym"
-  if ! ver_le "$max_sym" "$MAX_GLIBC"; then
-    echo "ERROR: $(basename "$elf") requires GLIBC_$max_sym (> $MAX_GLIBC) and will fail on Snap core24 / older distros" >&2
-    exit 1
-  fi
-done
+"$ROOT_DIR/scripts/audit_linux_glibc.sh" --max "$MAX_GLIBC" \
+  "$BUNDLE_DIR/flutter_ui" \
+  "$BUNDLE_DIR/lib/libflutter_linux_gtk.so" \
+  "$BUNDLE_DIR/lib/libparabola.so" \
+  "$BUNDLE_DIR/parabola-cli" \
+  "$BUNDLE_DIR/apheliond"
 
 echo "==> Portable Linux bundle ready at $BUNDLE_DIR"
