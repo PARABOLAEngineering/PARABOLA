@@ -377,6 +377,19 @@ pub struct FullChartAnalysis {
     pub lahiri_ayanamsa_deg: f64,
     pub true_obliquity_deg: f64,
     pub ephemeris_source: String,
+    /// `ΔT = TT - UT1` used for this chart, seconds.
+    #[serde(default)]
+    pub deltat_sec: f64,
+    /// Order-of-magnitude 1σ advisory for `ΔT`, seconds (not a covariance).
+    #[serde(default)]
+    pub deltat_uncertainty_sec: f64,
+    /// Which ΔT tier produced the value (observed IERS, USNO table,
+    /// Stephenson/Morrison/Hohenkerk 2016, or a polynomial).
+    #[serde(default)]
+    pub deltat_source: String,
+    /// Terrestrial Time JD derived from `jd_ut + ΔT`.
+    #[serde(default)]
+    pub jd_tt: f64,
     pub is_day_chart: bool,
     pub asc: f64,
     pub mc: f64,
@@ -2002,6 +2015,7 @@ pub fn compute_full_chart_analysis_with_options(
         crate::dasha::lahiri_ayanamsa_deg_for_jd(jd_ut)
     };
 
+    let deltat = laminar_one::time::deltat_provenance_current(jd_ut);
     let base = FullChartAnalysis {
         jd_ut,
         utc_datetime,
@@ -2013,6 +2027,10 @@ pub fn compute_full_chart_analysis_with_options(
         lahiri_ayanamsa_deg,
         true_obliquity_deg,
         ephemeris_source: ephemeris_source.unwrap_or_else(|| "Laminar One (Clean-Room DE441)".to_string()),
+        deltat_sec: deltat.seconds,
+        deltat_uncertainty_sec: deltat.uncertainty_sec,
+        deltat_source: deltat.source.to_string(),
+        jd_tt: jd_ut + deltat.seconds / 86_400.0,
         is_day_chart,
         asc,
         mc,

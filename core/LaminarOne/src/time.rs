@@ -259,8 +259,53 @@ fn eval_espenak_meeus_2006(y: f64) -> f64 {
     }
 }
 
+/// `ΔT` value plus which table/epoch tier produced it, so callers can show
+/// the user why a deep-time chart carries a time-scale caveat.
+#[derive(Clone, Copy, Debug)]
+pub struct DeltaTProvenance {
+    pub seconds: f64,
+    /// Human-readable source of the value.
+    pub source: &'static str,
+    /// Order-of-magnitude 1σ advisory in seconds (not a formal covariance).
+    pub uncertainty_sec: f64,
+}
+
+const DELTAT_OBSERVED: &str = "IERS EOP (UT1-UTC) + TAI-UTC, observed";
+const DELTAT_USNO: &str = "USNO historic/predicted ΔT table";
+const DELTAT_SMH2016: &str =
+    "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction";
+const DELTAT_ESPENAK: &str = "Espenak & Meeus (2006) polynomial";
+const DELTAT_CLASSICAL: &str = "Classical ΔT polynomial";
+
+/// Advisory uncertainty for the analytic (pre-IERS) tiers. 0.5 s across the
+/// telescopic era, growing ~centuries^1.5 outside 1650–1955 (SMH2016 quotes
+/// tens of seconds near -500 and hundreds at -3000; this is an order-of-magnitude
+/// guide, deliberately simple).
+fn analytic_deltat_uncertainty(year: f64) -> f64 {
+    let d = if year < 1650.0 {
+        (1650.0 - year) / 100.0
+    } else if year > 1955.0 {
+        (year - 1955.0) / 100.0
+    } else {
+        0.0
+    };
+    0.5 + 0.35 * d.powf(1.5)
+}
+
 /// Computes `ΔT = TT - UT1` in **seconds** using the configured model + observed IERS EOP/USNO tables.
 pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64 {
+    deltat_provenance(jd_ut, model_code, ephe_flag).seconds
+}
+
+/// [`deltat_provenance`] for the currently configured ΔT model tuple.
+pub fn deltat_provenance_current(jd_ut: f64) -> DeltaTProvenance {
+    let snap = crate::cache::current_state_snapshot();
+    deltat_provenance(jd_ut, snap.deltat_model, SEFLG_SWIEPH as i32)
+}
+
+/// Same computation as [`deltat_sec_with_model`], plus the tier name and a
+/// rough uncertainty (no silent model choice for deep-time users).
+pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTProvenance {
     ensure_auto_mounted(None);
     let year = jd_to_decimal_year(jd_ut);
 
@@ -274,7 +319,11 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 if let (Some(tai_utc), Some((_, _, ut1_utc))) =
                     (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
                 {
-                    return 32.184 + tai_utc - ut1_utc;
+                    return DeltaTProvenance {
+                        seconds: 32.184 + tai_utc - ut1_utc,
+                        source: DELTAT_OBSERVED,
+                        uncertainty_sec: 0.001,
+                    };
                 }
             }
             if model_code as u32 == SEMOD_DELTAT_STEPHENSON_MORRISON_1984
@@ -282,10 +331,18 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
             {
                 let u = (year - 1825.0) / 100.0;
                 if year < -500.0 || year > 2050.0 {
-                    return -440.0 + 31.0 * u * u;
+                    return DeltaTProvenance {
+                        seconds: -440.0 + 31.0 * u * u,
+                        source: DELTAT_CLASSICAL,
+                        uncertainty_sec: analytic_deltat_uncertainty(year),
+                    };
                 }
             }
-            eval_espenak_meeus_2006(year)
+            DeltaTProvenance {
+                seconds: eval_espenak_meeus_2006(year),
+                source: DELTAT_ESPENAK,
+                uncertainty_sec: analytic_deltat_uncertainty(year),
+            }
         }
         0 | SEMOD_DELTAT_STEPHENSON_ETC_2016 | _ => {
             // Tier 1: Exact IERS EOP UT1-UTC + USNO TAI-UTC (1973-2027, sub-millisecond accuracy)
@@ -293,13 +350,21 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 if let (Some(tai_utc), Some((_, _, ut1_utc))) =
                     (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
                 {
-                    return 32.184 + tai_utc - ut1_utc;
+                    return DeltaTProvenance {
+                        seconds: 32.184 + tai_utc - ut1_utc,
+                        source: DELTAT_OBSERVED,
+                        uncertainty_sec: 0.001,
+                    };
                 }
             }
             // Tier 2: USNO table (restricted to >= 1955.0 so SMH2016 spline + tidal adj owns < 1955.0)
             if (1955.0..=2033.75).contains(&year) {
                 if let Some(dt_usno) = interpolate_usno_deltat(year) {
-                    return dt_usno;
+                    return DeltaTProvenance {
+                        seconds: dt_usno,
+                        source: DELTAT_USNO,
+                        uncertainty_sec: 0.05,
+                    };
                 }
             }
             // Tier 3: SMH (2016) Royal Society Table S15 cubic spline + tidal acceleration adjustment
@@ -316,7 +381,11 @@ pub fn deltat_sec_with_model(jd_ut: f64, model_code: i32, ephe_flag: i32) -> f64
                 let b = year - 1955.0;
                 dt += -0.000_091 * (ndot - (-25.85)) * b * b;
             }
-            dt
+            DeltaTProvenance {
+                seconds: dt,
+                source: DELTAT_SMH2016,
+                uncertainty_sec: analytic_deltat_uncertainty(year),
+            }
         }
     }
 }
@@ -555,5 +624,60 @@ mod tests {
         assert!((eval_espenak_meeus_2006(1950.0) - 29.07).abs() < 1e-12);
         assert!((eval_espenak_meeus_2006(1975.0) - 45.45).abs() < 1e-12);
         assert!((eval_espenak_meeus_2006(2000.0) - 63.86).abs() < 1e-12);
+    }
+
+    const JD_2020: f64 = 2458849.5; // 2020-01-01 UT
+    const JD_BC500: f64 = 1536400.0; // ≈ 500 BCE
+    const JD_AD3000: f64 = 2816788.0; // ≈ 3000 CE
+
+    #[test]
+    fn deltat_provenance_reports_the_tier_that_was_used() {
+        let modern = deltat_provenance(JD_2020, SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32, 0);
+        assert!(modern.seconds.is_finite());
+        assert!(!modern.source.is_empty());
+        assert!(modern.uncertainty_sec >= 0.0);
+        assert!(
+            matches!(
+                modern.source,
+                "IERS EOP (UT1-UTC) + TAI-UTC, observed"
+                    | "USNO historic/predicted ΔT table"
+                    | "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction"
+            ),
+            "unexpected modern ΔT tier: {}",
+            modern.source
+        );
+    }
+
+    #[test]
+    fn deep_time_deltat_is_analytic_and_admits_its_uncertainty() {
+        for jd in [JD_BC500, JD_AD3000] {
+            let p = deltat_provenance(jd, SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32, 0);
+            assert!(p.seconds.is_finite(), "jd {jd}");
+            assert_eq!(
+                p.source,
+                "Stephenson, Morrison & Hohenkerk (2016) Table S15 spline + tidal correction",
+                "jd {jd}"
+            );
+            assert!(
+                p.uncertainty_sec > 0.5,
+                "deep-time ΔT uncertainty should be visibly larger than the observed tier, got {} at jd {jd}",
+                p.uncertainty_sec
+            );
+        }
+    }
+
+    #[test]
+    fn legacy_models_still_report_their_own_source() {
+        let espenak = deltat_provenance(
+            JD_2020,
+            SEMOD_DELTAT_ESPENAK_MEEUS_2006 as i32,
+            0,
+        );
+        assert!(espenak.seconds.is_finite());
+        assert!(
+            espenak.source.contains("Espenak") || espenak.source.contains("observed"),
+            "got {}",
+            espenak.source
+        );
     }
 }
