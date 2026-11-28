@@ -555,7 +555,7 @@ class _TabbedChartWorkspaceScreenState
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             color: selected
-                                                ? AppTheme.primary
+                                                ? AppTheme.primaryText
                                                 : AppTheme.text,
                                             fontSize: 12,
                                             fontWeight: selected

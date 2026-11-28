@@ -3044,7 +3044,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                         child: Text(
                                           kHouseKbCatalog[tileHouseIdx].roman,
                                           style: TextStyle(
-                                            color: AppTheme.primary,
+                                            color: AppTheme.primaryText,
                                             fontSize: 13,
                                             fontWeight: FontWeight.w800,
                                           ),

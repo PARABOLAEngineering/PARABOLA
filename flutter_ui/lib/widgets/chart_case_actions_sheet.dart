@@ -521,7 +521,7 @@ class _SaveOrAttachChartSheetBodyState
                       Text(
                         'CREATE & ATTACH TO NEW CASE',
                         style: TextStyle(
-                          color: AppTheme.primary,
+                          color: AppTheme.primaryText,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.7,

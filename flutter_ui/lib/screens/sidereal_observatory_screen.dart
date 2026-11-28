@@ -416,7 +416,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                   child: Text(
                     'COMPARED CONFIGURATIONS',
                     style: TextStyle(
-                      color: AppTheme.primary,
+                      color: AppTheme.primaryText,
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1,
@@ -654,7 +654,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                 Text(
                   'EPOCH SWEEP HORIZON',
                   style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1,

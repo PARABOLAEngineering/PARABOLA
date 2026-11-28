@@ -345,7 +345,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             Text(
               'BAKED ${((d['system'] as String?) ?? 'vimshottari').toUpperCase()} DASHA',
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10.5,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.8,
@@ -548,7 +548,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   Text(
                     glyph,
                     style: TextStyle(
-                      color: isActive ? AppTheme.secondary : AppTheme.primary,
+                      color: isActive ? AppTheme.secondary : AppTheme.primaryText,
                       fontSize: 15,
                       fontFamily: 'AstroSymbols',
                     ),
@@ -714,7 +714,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   child: Text(
                     p['glyph'] as String,
                     style: TextStyle(
-                      color: AppTheme.primary,
+                      color: AppTheme.primaryText,
                       fontSize: 16,
                       fontFamily: 'AstroSymbols',
                     ),
@@ -962,7 +962,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         Text(
           'CARDINAL ANGLES',
           style: TextStyle(
-              color: AppTheme.primary,
+              color: AppTheme.primaryText,
               fontSize: 10,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.2),
@@ -1026,7 +1026,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               key: const Key('houses_mc_sabian_chip'),
               visualDensity: VisualDensity.compact,
               avatar: Text('◎',
-                  style: TextStyle(color: AppTheme.primary, fontSize: 12)),
+                  style: TextStyle(color: AppTheme.primaryText, fontSize: 12)),
               label: Text(
                 'MC ${resolveSabianSummaryForLon(controller.mc)['label']}',
                 style: const TextStyle(fontSize: 11),
@@ -1043,7 +1043,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           Text(
             'HOUSE CUSPS',
             style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2),
@@ -1069,7 +1069,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                           fontSize: 12,
                           decoration: TextDecoration.underline,
                           decorationColor:
-                              AppTheme.primary.withValues(alpha: 0.45),
+                              AppTheme.primaryText.withValues(alpha: 0.45),
                         ),
                       ),
                     ),

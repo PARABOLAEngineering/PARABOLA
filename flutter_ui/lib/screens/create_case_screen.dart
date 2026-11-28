@@ -1095,7 +1095,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   Widget _sectionLabel(String label) => Text(
         label,
         style: TextStyle(
-          color: AppTheme.primary,
+          color: AppTheme.primaryText,
           fontSize: 11,
           fontWeight: FontWeight.w700,
           letterSpacing: 1,

@@ -764,7 +764,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                 const SizedBox(height: 10),
                 Text(
                   'Selected: ${_pickedFiles.map((f) => f.name).join(", ")}',
-                  style: TextStyle(color: AppTheme.primary, fontSize: 12),
+                  style: TextStyle(color: AppTheme.primaryText, fontSize: 12),
                 ),
               ],
             ],
@@ -808,7 +808,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                   if (apps.isNotEmpty)
                     Text(
                       apps,
-                      style: TextStyle(color: AppTheme.primary, fontSize: 11),
+                      style: TextStyle(color: AppTheme.primaryText, fontSize: 11),
                     ),
                   const SizedBox(height: 3),
                   Text(
@@ -967,7 +967,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               Text(
                 'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)',
                 style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                 ),
@@ -1087,7 +1087,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               child: Text(
                 '${_previewEntries.length} chart(s) • ${_previewFormatDetected ?? "detected"}',
                 style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                 ),
@@ -1220,7 +1220,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                         child: Text(
                           'Rodden $rodden',
                           style: TextStyle(
-                            color: AppTheme.primary,
+                            color: AppTheme.primaryText,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                           ),

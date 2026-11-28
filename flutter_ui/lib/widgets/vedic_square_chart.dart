@@ -1627,7 +1627,7 @@ class VedicSquareChartPainter extends CustomPainter {
         _CenterTextLine(
           activeDashaLabel!.trim(),
           TextStyle(
-            color: AppTheme.primary,
+            color: AppTheme.primaryText,
             fontSize: (side * 0.027).clamp(6.5, 10.5),
             fontWeight: FontWeight.w700,
           ),

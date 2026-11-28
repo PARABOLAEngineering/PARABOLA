@@ -697,7 +697,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: AppTheme.primary,
+                      color: AppTheme.primaryText,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -3625,7 +3625,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     child: Text(
                       'Hide Live',
                       style: TextStyle(
-                        color: AppTheme.primary,
+                        color: AppTheme.primaryText,
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                       ),
@@ -5333,7 +5333,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               _currentCaseId != null ? '+ Save Moment' : '+ Tab',
                               softWrap: false,
                               style: TextStyle(
-                                color: AppTheme.primary,
+                                color: AppTheme.primaryText,
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w800,
                               ),

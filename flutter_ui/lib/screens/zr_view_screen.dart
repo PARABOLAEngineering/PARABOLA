@@ -564,7 +564,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                 l10nOf(context).zrSaveToCaseLabel,
                 softWrap: false,
                 style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.8,
@@ -674,7 +674,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
             child: Text(
               'LOT OF ${kLotNames[_lotIndex].toUpperCase()} • TAP TO DRILL DOWN TO L$kMaxZrLevel',
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.5,
@@ -748,7 +748,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                 color: isActive
                                     ? AppTheme.secondary
                                     : depth == 0
-                                        ? AppTheme.primary
+                                        ? AppTheme.primaryText
                                         : AppTheme.secondary,
                                 fontSize: depth == 0 ? 22 : 14,
                                 fontFamily: 'AstroSymbols')),

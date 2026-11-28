@@ -859,7 +859,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                       child: Text(
                         preset.code,
                         style: TextStyle(
-                          color: active ? AppTheme.primary : AppTheme.text,
+                          color: active ? AppTheme.primaryText : AppTheme.text,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                         ),
@@ -952,7 +952,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                         style: TextStyle(
                           color: spec.hasLocation
                               ? AppTheme.secondary
-                              : AppTheme.primary,
+                              : AppTheme.primaryText,
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,
@@ -1189,7 +1189,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 Text(
                   'ASC ${_fmtDeg(frame.asc)}  •  MC ${_fmtDeg(frame.mc)}',
                   style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1276,7 +1276,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                     child: Text(
                       (p['glyph'] as String?) ?? '?',
                       style: TextStyle(
-                        color: rx ? AppTheme.warning : AppTheme.primary,
+                        color: rx ? AppTheme.warning : AppTheme.primaryText,
                         fontSize: 14,
                       ),
                     ),

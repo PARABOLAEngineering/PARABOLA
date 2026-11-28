@@ -123,7 +123,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
                       '${sec['title']}',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: AppTheme.primary,
+                        color: AppTheme.primaryText,
                       ),
                     ),
                     const SizedBox(height: 4),

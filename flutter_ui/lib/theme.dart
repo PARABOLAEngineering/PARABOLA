@@ -89,6 +89,25 @@ class ParabolaThemePalette extends ThemeExtension<ParabolaThemePalette> {
     required this.aspectQuincunx,
   });
 
+  /// Accent colour for *text*, as opposed to fills and icons.
+  ///
+  /// Light-mode accents (e.g. Cupertino `#007AFF`) clear the 3:1 non-text
+  /// rule but not WCAG AA 4.5:1 when used as body/label text. This darkens the
+  /// accent just enough to pass against [surface] while keeping the brighter
+  /// [primary] for bars, pills and iconography — the same split Apple uses
+  /// between `systemBlue` fills and darker link text.
+  Color get primaryText {
+    if (isDark) return primary;
+    var candidate = primary;
+    for (var step = 0; step < 24; step++) {
+      if (ThemeContrastSummary.contrastRatio(candidate, surface) >= 4.5) {
+        break;
+      }
+      candidate = Color.lerp(candidate, Colors.black, 0.08)!;
+    }
+    return candidate;
+  }
+
   List<Color> get zodiacElementColors => [
         fireElement,
         earthElement,
@@ -3187,6 +3206,10 @@ class AppTheme {
   static Color get surface => palette.surface;
   static Color get surfaceHighlight => palette.surfaceHighlight;
   static Color get primary => palette.primary;
+
+  /// Accent for coloured *text*; equals [primary] in dark themes. Use this
+  /// instead of [primary] inside `TextStyle`/`foregroundColor` on labels.
+  static Color get primaryText => palette.primaryText;
   static Color get secondary => palette.secondary;
   static Color get text => palette.text;
   static Color get textMuted => palette.textMuted;

@@ -75,7 +75,7 @@ class _JdStatusBar extends StatelessWidget {
                   softWrap: false,
                   style: TextStyle(
                     color: controller.isDragging
-                        ? AppTheme.primary
+                        ? AppTheme.primaryText
                         : isWound
                             ? AppTheme.secondary
                             : AppTheme.success,
@@ -117,7 +117,7 @@ class _JdStatusBar extends StatelessWidget {
                             l10n.chartRevertToStart,
                             softWrap: false,
                             style: TextStyle(
-                              color: AppTheme.primary,
+                              color: AppTheme.primaryText,
                               fontSize: 9,
                               fontWeight: FontWeight.w800,
                             ),
@@ -299,14 +299,14 @@ class _WindingOverlay extends StatelessWidget {
         children: [
           Row(children: [
             Text('⟳ ',
-                style: TextStyle(color: AppTheme.primary, fontSize: 14)),
+                style: TextStyle(color: AppTheme.primaryText, fontSize: 14)),
             Expanded(
               child: Text(
                 'WINDING $planetName (${controller.dragForward ? "FORWARD" : "BACKWARD"} • $signPrefix${deltaDeg.toStringAsFixed(1)}°)',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.2,
@@ -903,7 +903,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
             Text(
               'ASPECTS TO BODY',
               style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1),
@@ -1088,7 +1088,7 @@ class _StepControls extends StatelessWidget {
               child: Text(
                 e.value.label,
                 style: TextStyle(
-                  color: selected ? AppTheme.primary : AppTheme.textMuted,
+                  color: selected ? AppTheme.primaryText : AppTheme.textMuted,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1,

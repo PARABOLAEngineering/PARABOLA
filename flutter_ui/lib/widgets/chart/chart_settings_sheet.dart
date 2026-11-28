@@ -160,7 +160,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
 
             Text('HOUSE SYSTEM',
                 style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1)),
@@ -188,7 +188,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
 
             Text('ZODIAC SYSTEM',
                 style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1)),
@@ -295,7 +295,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
 
             Text('TRACKED BODIES',
                 style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1)),
@@ -485,7 +485,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             const SizedBox(height: 18),
             Text(l10nOf(context).chartOverlaysHeading.toUpperCase(),
                 style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1)),

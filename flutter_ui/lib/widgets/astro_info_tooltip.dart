@@ -49,7 +49,7 @@ Widget _buildTooltipFactoidSection(
               child: Text(
                 'Customize Lenses',
                 style: TextStyle(
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1056,7 +1056,7 @@ void showHouseTooltipPopover(BuildContext context, int house1to12) {
       child: Text(
         m.roman,
         style: TextStyle(
-          color: AppTheme.primary,
+          color: AppTheme.primaryText,
           fontSize: 11,
           fontWeight: FontWeight.w800,
         ),

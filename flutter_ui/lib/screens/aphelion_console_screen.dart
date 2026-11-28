@@ -439,7 +439,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: _fromDaemon ? AppTheme.success : AppTheme.primary,
+                  color: _fromDaemon ? AppTheme.success : AppTheme.primaryText,
                 ),
               ),
             ),

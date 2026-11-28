@@ -401,7 +401,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
             Text(
               'LUNATION CONTEXT LINKS',
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
@@ -443,7 +443,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                               '${_kLinkLabels[linkKind] ?? linkKind} • ${_kKindLabels[lKind] ?? lKind}',
                               style: TextStyle(
                                 color: isEclipse
-                                    ? AppTheme.primary
+                                    ? AppTheme.primaryText
                                     : AppTheme.text,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,

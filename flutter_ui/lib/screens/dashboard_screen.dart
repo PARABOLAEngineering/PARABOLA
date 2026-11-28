@@ -1841,7 +1841,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Text(
                   initials.isEmpty ? 'I' : initials,
                   style: TextStyle(
-                    color: AppTheme.primary,
+                    color: AppTheme.primaryText,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),
@@ -2996,7 +2996,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: TextStyle(
                                 color: isEvent
                                     ? AppTheme.secondary
-                                    : AppTheme.primary,
+                                    : AppTheme.primaryText,
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1,

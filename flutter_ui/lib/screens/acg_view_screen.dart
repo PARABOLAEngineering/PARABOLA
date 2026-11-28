@@ -512,7 +512,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.primary,
+                  color: AppTheme.primaryText,
                 ),
               ),
               const SizedBox(height: 3),

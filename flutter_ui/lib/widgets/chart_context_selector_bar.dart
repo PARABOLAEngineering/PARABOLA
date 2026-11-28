@@ -670,7 +670,7 @@ class ChartContextSelectorBar extends StatelessWidget {
             child: Text(
               sourceBadge,
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.6,

@@ -1759,7 +1759,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             child: Text(
               category,
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1,
@@ -2124,7 +2124,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           child: Text(
                             role,
                             style: TextStyle(
-                              color: AppTheme.primary,
+                              color: AppTheme.primaryText,
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                             ),
@@ -2586,7 +2586,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     label: Text(
                       selected ? '${idx + 1}. $clabel' : clabel,
                       style: TextStyle(
-                        color: selected ? AppTheme.primary : AppTheme.text,
+                        color: selected ? AppTheme.primaryText : AppTheme.text,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),

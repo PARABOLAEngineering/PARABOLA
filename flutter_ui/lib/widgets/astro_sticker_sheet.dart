@@ -508,7 +508,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                     Text(
                       'Screen-Reader Caption & Alt Text',
                       style: TextStyle(
-                        color: AppTheme.primary,
+                        color: AppTheme.primaryText,
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),

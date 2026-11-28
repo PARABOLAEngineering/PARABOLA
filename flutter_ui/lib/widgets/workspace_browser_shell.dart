@@ -325,7 +325,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                           tab.groupLabel!,
                           style: TextStyle(
                             color: _parseHexColor(tab.groupColorHex) ??
-                                AppTheme.primary,
+                                AppTheme.primaryText,
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -540,7 +540,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                       t.groupLabel!,
                                       style: TextStyle(
                                         fontSize: 9.5,
-                                        color: groupCol ?? AppTheme.primary,
+                                        color: groupCol ?? AppTheme.primaryText,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -762,7 +762,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: isActive
-                                      ? AppTheme.primary
+                                      ? AppTheme.primaryText
                                       : AppTheme.text,
                                   fontSize: 11.5,
                                   fontWeight: isActive

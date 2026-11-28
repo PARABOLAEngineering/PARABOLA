@@ -802,7 +802,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                         Text(
                           _selectedHit!.kbSlug,
                           style: TextStyle(
-                            color: AppTheme.primary,
+                            color: AppTheme.primaryText,
                             fontSize: 10,
                             fontFamily: 'monospace',
                           ),

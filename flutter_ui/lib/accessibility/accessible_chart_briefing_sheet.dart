@@ -251,7 +251,7 @@ class _BriefingSectionCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('• ',
-                        style: TextStyle(color: AppTheme.primary, fontSize: 13)),
+                        style: TextStyle(color: AppTheme.primaryText, fontSize: 13)),
                     Expanded(
                       child: Text(
                         line,

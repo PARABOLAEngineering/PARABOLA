@@ -380,7 +380,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: AppTheme.primary,
+                              color: AppTheme.primaryText,
                               letterSpacing: 1.4,
                             ),
                           ),

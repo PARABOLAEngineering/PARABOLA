@@ -1067,7 +1067,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: AppTheme.primary,
+                color: AppTheme.primaryText,
                 fontSize: 10.5,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.0,
@@ -1156,7 +1156,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                       glyph,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: isActive ? AppTheme.secondary : AppTheme.primary,
+                        color: isActive ? AppTheme.secondary : AppTheme.primaryText,
                         fontSize: depth == 0 ? 19 : 14,
                         fontFamily: 'AstroSymbols',
                       ),

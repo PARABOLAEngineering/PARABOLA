@@ -1222,7 +1222,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 else if (detected.isNotEmpty)
                   Text(
                     'Detected: ${detected.map((d) => d['path']).join(', ')}',
-                    style: TextStyle(color: AppTheme.primary, fontSize: 12),
+                    style: TextStyle(color: AppTheme.primaryText, fontSize: 12),
                   ),
                 const SizedBox(height: 10),
                 Wrap(
