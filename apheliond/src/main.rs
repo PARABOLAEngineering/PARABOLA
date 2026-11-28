@@ -5,6 +5,7 @@ use anyhow::Result;
 
 use apheliond::state;
 use apheliond::dispatcher;
+#[cfg(unix)]
 use apheliond::ipc;
 use apheliond::now_engine;
 use apheliond::scheduler;
@@ -67,11 +68,16 @@ async fn main() -> Result<()> {
 
     // 5. Start IPC Server
 
-    let socket_path = "/tmp/parabola.sock";
-    let server = ipc::IpcServer::new(socket_path, dispatcher.clone());
+    #[cfg(unix)]
+    {
+        let socket_path = "/tmp/parabola.sock";
+        let server = ipc::IpcServer::new(socket_path, dispatcher.clone());
 
-    info!("Daemon initialized successfully.");
-    server.start().await?;
+        info!("Daemon initialized successfully.");
+        server.start().await?;
+    }
+    #[cfg(not(unix))]
+    anyhow::bail!("apheliond serves a Unix-domain socket and is not available on this OS; the app runs the core in-process");
 
     Ok(())
 }

@@ -89,8 +89,13 @@ endif()
 
 # Bundle prebuilt or freshly compiled Rust core DLL (parabola.dll) alongside the app executable
 set(PARABOLA_CORE_DLL "")
+# prebuilt/<x64|arm64>, matching Flutter's windows-<arch> target platform.
+string(REPLACE "windows-" "" PARABOLA_ARCH "${FLUTTER_TARGET_PLATFORM}")
+if(NOT PARABOLA_ARCH)
+  set(PARABOLA_ARCH "x64")
+endif()
 foreach(_parabola_dll_cand
-  "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/x64/parabola.dll"
+  "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/${PARABOLA_ARCH}/parabola.dll"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../target/release/parabola.dll"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../target/x86_64-pc-windows-gnullvm/release/parabola.dll"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../target/x86_64-pc-windows-gnu/release/parabola.dll"
@@ -105,8 +110,8 @@ if(PARABOLA_CORE_DLL)
     COMPONENT Runtime)
 endif()
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/x64/ephe_blob.bin")
-  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/x64/ephe_blob.bin"
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/${PARABOLA_ARCH}/ephe_blob.bin")
+  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/${PARABOLA_ARCH}/ephe_blob.bin"
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
     COMPONENT Runtime)
 endif()

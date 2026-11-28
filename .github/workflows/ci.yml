@@ -55,6 +55,29 @@ jobs:
       - name: Verify release & pure-FOSS readiness
         run: ./scripts/verify_release_readiness.sh
 
+  # The NEON Chebyshev kernel once shipped with a sign error that only an aarch64 run
+  # could see, and the on-disk blob is little-endian, so test other CPUs for real.
+  core-portability:
+    name: Core portability (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "aarch64 tests", os: ubuntu-24.04-arm, toolchain: stable, run: "cargo test --release -p laminar_one --lib" }
+          - { name: "s390x big-endian tests", os: ubuntu-latest, toolchain: stable, run: "cargo install cross --locked && cross test --release -p laminar_one --lib --target s390x-unknown-linux-gnu" }
+          - { name: "MSRV 1.88 check", os: ubuntu-latest, toolchain: "1.88", run: "cargo check --workspace --all-targets" }
+          - { name: "Windows x64 check", os: windows-latest, toolchain: stable, run: "cargo check --workspace --lib --bins" }
+          - { name: "Windows ARM64 check", os: windows-11-arm, toolchain: stable, run: "cargo check --workspace --lib --bins" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - name: ${{ matrix.name }}
+        shell: bash
+        run: ${{ matrix.run }}
+
   formal-proofs:
     name: Lean formal verification of the astronomical math
     runs-on: ubuntu-latest

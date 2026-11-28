@@ -1,3 +1,16 @@
+// Talks to apheliond over its Unix-domain socket, so it only exists on Unix.
+#[cfg(not(unix))]
+fn main() {
+    eprintln!("test_client needs Unix-domain sockets");
+}
+
+#[cfg(unix)]
+fn main() -> anyhow::Result<()> {
+    client::main()
+}
+
+#[cfg(unix)]
+mod client {
 use tokio::net::UnixStream;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use parabola::intent::{Intent, IntentResult, Command, CommandResult};
@@ -45,7 +58,7 @@ async fn send_command(command: Command) -> Result<IntentResult> {
 }
 
 #[tokio::main]
-async fn main() -> Result<()> {
+pub async fn main() -> Result<()> {
     env_logger::init();
 
     info!("Connecting to {}", SOCKET_PATH);
@@ -246,4 +259,5 @@ async fn main() -> Result<()> {
     }
 
     Ok(())
+}
 }

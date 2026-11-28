@@ -8,6 +8,7 @@ REUSE_BUNDLE=0
 USE_BUILDER=0
 APP_ID="org.deptoftheunseen.PARABOLA"
 VERSION="1.0.0"
+FLATPAK_ARCH="$(uname -m)"  # x86_64 or aarch64: the bundle is built natively
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -26,7 +27,7 @@ BUNDLE_ARGS=()
 "$ROOT_DIR/scripts/build_linux_bundle.sh" ${BUNDLE_ARGS[@]+"${BUNDLE_ARGS[@]}"}
 
 OUT_DIR="$ROOT_DIR/dist/flatpak"
-OUT_BUNDLE="PARABOLA-${VERSION}-x86_64.flatpak"
+OUT_BUNDLE="PARABOLA-${VERSION}-${FLATPAK_ARCH}.flatpak"
 mkdir -p "$OUT_DIR"
 
 if [ "$USE_BUILDER" -eq 1 ] && command -v flatpak-builder >/dev/null 2>&1; then
@@ -60,8 +61,8 @@ else
   cat > "$APP_STAGE/metadata" <<EOF
 [Application]
 name=${APP_ID}
-runtime=org.gnome.Platform/x86_64/49
-sdk=org.gnome.Sdk/x86_64/49
+runtime=org.gnome.Platform/${FLATPAK_ARCH}/49
+sdk=org.gnome.Sdk/${FLATPAK_ARCH}/49
 EOF
 
   flatpak build-finish \
@@ -76,11 +77,11 @@ EOF
     "$APP_STAGE"
 
   flatpak build-export "$REPO_DIR" "$APP_STAGE" stable
-  if ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/x86_64/stable" | grep -qi 'PARABOLA_VAULT'; then
+  if ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -qi 'PARABOLA_VAULT'; then
     echo "ERROR: Personal PARABOLA_VAULT leaked into Flatpak OSTree export!" >&2
     exit 1
   fi
-  if ! ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/x86_64/stable" | grep -qF 'files/lib/parabola/data/ephe_blob.bin'; then
+  if ! ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -qF 'files/lib/parabola/data/ephe_blob.bin'; then
     echo "ERROR: Missing shared files/lib/parabola/data/ephe_blob.bin inside Flatpak OSTree export!" >&2
     exit 1
   fi

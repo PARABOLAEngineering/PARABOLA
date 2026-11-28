@@ -98,7 +98,9 @@ flutter build linux --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
 rm -rf "$BUNDLE_DIR"
 mkdir -p "$BUNDLE_DIR"
-cp -R "$ROOT_DIR/flutter_ui/build/linux/x64/release/bundle/." "$BUNDLE_DIR/"
+# Flutter names its Linux output dir after the host CPU (x64 or arm64).
+FLUTTER_ARCH="x64"; [ "$(uname -m)" = "aarch64" ] && FLUTTER_ARCH="arm64"
+cp -R "$ROOT_DIR/flutter_ui/build/linux/$FLUTTER_ARCH/release/bundle/." "$BUNDLE_DIR/"
 cp -f "$RUST_OUT/libparabola.so" "$BUNDLE_DIR/lib/libparabola.so"
 cp -f "$RUST_OUT/parabola" "$BUNDLE_DIR/parabola-cli"
 cp -f "$RUST_OUT/apheliond" "$BUNDLE_DIR/apheliond"

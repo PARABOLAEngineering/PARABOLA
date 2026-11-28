@@ -6,7 +6,7 @@ and extension `Info.plist` wired to the shared App Group `group.org.deptoftheuns
 ## Attaching the Extension Target in Xcode (iOS Build)
 
 1. Open `flutter_ui/ios/Runner.xcworkspace` in Xcode.
-2. Choose **File > New > Target > iMessage Extension**, name it `ParabolaMessagesExtension`, and replace its generated `MessagesViewController.swift` and `Info.plist` with the files in this directory.
+2. Choose **File > New > Target > iMessage Extension**, name it `ParabolaMessagesExtension`, and replace its generated `MessagesViewController.swift` and `Info.plist` with the files in this directory. Set its **iOS Deployment Target to 15.0** (Xcode defaults new targets to the newest iOS, which would hide the extension on every older device).
 3. Under **Signing & Capabilities** on both **Runner** and **ParabolaMessagesExtension**:
    - Add the **App Groups** capability and enable `group.org.deptoftheunseen.PARABOLA`.
 4. Ensure **Embed App Extensions** in the **Runner** target includes `ParabolaMessagesExtension.appex`.

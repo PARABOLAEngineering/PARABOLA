@@ -16,6 +16,8 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+# Native build: cargo and Flutter both target the host CPU (x64 or ARM64).
+$Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
 $env:PARABOLA_EPHE_PROFILE = $EpheProfile
 Set-Location $RootDir
 
@@ -45,14 +47,14 @@ if (-not $SkipRustBuild) {
 
 $DllCandidates = @(
     (Join-Path $RootDir "target\release\parabola.dll"),
-    (Join-Path $RootDir "flutter_ui\windows\prebuilt\x64\parabola.dll")
+    (Join-Path $RootDir "flutter_ui\windows\prebuilt\$Arch\parabola.dll")
 )
 $DllSource = $DllCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($null -eq $DllSource) {
     throw "Expected parabola.dll not found. Run cargo build --release -p parabola_cli --lib or ./scripts/cross_build_windows_core.sh first."
 }
 
-$PrebuiltDir = Join-Path $RootDir "flutter_ui\windows\prebuilt\x64"
+$PrebuiltDir = Join-Path $RootDir "flutter_ui\windows\prebuilt\$Arch"
 New-Item -ItemType Directory -Path $PrebuiltDir -Force | Out-Null
 Copy-Item -Path $DllSource -Destination (Join-Path $PrebuiltDir "parabola.dll") -Force
 
@@ -100,7 +102,7 @@ if (Test-Path $EpheBlobSource) {
 $DistDir = Join-Path $RootDir "dist"
 New-Item -ItemType Directory -Path $DistDir -Force | Out-Null
 
-$ZipOut = Join-Path $DistDir "PARABOLA-Windows-x64-Portable.zip"
+$ZipOut = Join-Path $DistDir "PARABOLA-Windows-$Arch-Portable.zip"
 if (Test-Path $ZipOut) { Remove-Item $ZipOut -Force }
 Compress-Archive -Path (Join-Path $RunnerReleaseDir.FullName "*") -DestinationPath $ZipOut
 Write-Host "==> Portable ad-free ZIP ready: $ZipOut"
@@ -133,7 +135,8 @@ if ($Msix) {
         -replace "__PUBLISHER__", $Publisher `
         -replace "__PUBLISHER_DISPLAY_NAME__", $PublisherDisplayName `
         -replace "__VERSION_QUAD__", $VersionQuad `
-        -replace "__EXECUTABLE_NAME__", $ExeItem.Name
+        -replace "__EXECUTABLE_NAME__", $ExeItem.Name `
+        -replace "__PROCESSOR_ARCH__", $Arch
     Set-Content -Path (Join-Path $MsixStage "AppxManifest.xml") -Value $ManifestContent -Encoding UTF8
 
     $MakeAppx = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
@@ -144,7 +147,7 @@ if ($Msix) {
         throw "Windows 10/11 SDK makeappx.exe not found under Program Files (x86)\Windows Kits\10\bin."
     }
 
-    $MsixOut = Join-Path $DistDir "PARABOLA-Windows-x64-Store.msix"
+    $MsixOut = Join-Path $DistDir "PARABOLA-Windows-$Arch-Store.msix"
     if (Test-Path $MsixOut) { Remove-Item $MsixOut -Force }
     & $MakeAppx.FullName pack /d $MsixStage /p $MsixOut /o
     if ($LASTEXITCODE -ne 0) {

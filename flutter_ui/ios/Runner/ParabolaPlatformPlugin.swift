@@ -217,6 +217,20 @@ final class ParabolaPlatformManager: NSObject,
         case "scanQrCode":
             presentQrScanner(result: result)
 
+        case "getPlatformCapabilities":
+            // Same keys as Android; Dart gates camera-only UI and keeps permissive defaults otherwise.
+            let os = ProcessInfo.processInfo.operatingSystemVersion
+            result([
+                "platform": "ios",
+                "sdkInt": os.majorVersion,
+                "osVersion": "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
+                "hasCamera": UIImagePickerController.isSourceTypeAvailable(.camera),
+                "hasTouchscreen": true,
+                "isTelevision": false,
+                "isLowRamDevice": ProcessInfo.processInfo.physicalMemory < 3 * 1024 * 1024 * 1024,
+                "supportedAbis": ["arm64"],
+            ])
+
         case "shareText":
             let text = (args?["text"] as? String) ?? ""
             let subject = (args?["subject"] as? String) ?? "PARABOLA Chart Share"
@@ -411,7 +425,9 @@ final class ParabolaPlatformManager: NSObject,
                 "supported": true,
                 "canPinWidgets": false,
                 "platformKind": "ios",
-                "supportsLockScreen": true,
+                // Lock Screen (accessory) widgets arrived in iOS 16.
+                "supportsLockScreen": ProcessInfo.processInfo.isOperatingSystemAtLeast(
+                    OperatingSystemVersion(majorVersion: 16, minorVersion: 0, patchVersion: 0)),
                 "setupSummary": hasAppGroup
                     ? "App Group linked. Long-press iOS Home/Lock Screen -> '+' -> PARABOLA."
                     : "Staged in local App Support; link App Group group.org.deptoftheunseen.PARABOLA for Home/Lock Screen WidgetKit.",

@@ -7,6 +7,7 @@ source "$ROOT_DIR/scripts/lib/build_common.sh"
 REUSE_BUNDLE=0
 PACK_DIRECT=0
 VERSION="1.0.0"
+SNAP_ARCH="amd64"; [ "$(uname -m)" = "aarch64" ] && SNAP_ARCH="arm64"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -22,7 +23,7 @@ BUNDLE_ARGS=()
 "$ROOT_DIR/scripts/build_linux_bundle.sh" ${BUNDLE_ARGS[@]+"${BUNDLE_ARGS[@]}"}
 
 OUT_DIR="$ROOT_DIR/dist/snap"
-SNAP_NAME="parabola_${VERSION}_amd64.snap"
+SNAP_NAME="parabola_${VERSION}_${SNAP_ARCH}.snap"
 mkdir -p "$OUT_DIR"
 
 if [ "$PACK_DIRECT" -eq 0 ] && command -v snapcraft >/dev/null 2>&1; then
@@ -70,7 +71,7 @@ description: |
   PARABOLA is a free, libre, open-source astrological computation and research
   suite engineered in Rust (Laminar One) and Flutter under Apache-2.0.
 architectures:
-  - amd64
+  - ${SNAP_ARCH}
 base: core24
 license: Apache-2.0
 grade: stable

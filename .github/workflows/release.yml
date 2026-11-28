@@ -61,11 +61,20 @@ jobs:
         run: ./scripts/verify_release_readiness.sh
 
   build-linux-x64:
-    name: Linux x64 GUI, CLI & Daemon
+    name: Linux ${{ matrix.arch }} GUI, CLI & Daemon
     needs: [verify-parity-and-tests]
     # Build on the oldest supported runner so the portable tarball needs
     # glibc 2.35 (Ubuntu 22.04) rather than the newest runner's glibc.
-    runs-on: ubuntu-22.04
+    # arm64 covers Raspberry Pi 4/5, ARM laptops and ARM servers.
+    runs-on: ${{ matrix.os }}
+    # arm64 is new and unverified on hardware: never let it block a release.
+    continue-on-error: ${{ matrix.arch == 'arm64' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, os: ubuntu-22.04 }
+          - { arch: arm64, os: ubuntu-22.04-arm }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -104,30 +113,30 @@ jobs:
           PARABOLA_MAX_GLIBC: "2.35"
         run: |
           scripts/audit_linux_glibc.sh --max "$PARABOLA_MAX_GLIBC" \
-            flutter_ui/build/linux/x64/release/bundle/flutter_ui \
-            flutter_ui/build/linux/x64/release/bundle/lib/libflutter_linux_gtk.so \
+            flutter_ui/build/linux/${{ matrix.arch }}/release/bundle/flutter_ui \
+            flutter_ui/build/linux/${{ matrix.arch }}/release/bundle/lib/libflutter_linux_gtk.so \
             target/release/libparabola.so \
             target/release/parabola \
             target/release/apheliond
 
-      - name: Stage Linux x64 tarballs, Flatpak & Snap (empty Vault guaranteed)
+      - name: Stage Linux ${{ matrix.arch }} tarballs, Flatpak & Snap (empty Vault guaranteed)
         run: |
           mkdir -p dist/release dist/linux-bundle
-          BUNDLE_DIR="flutter_ui/build/linux/x64/release/bundle"
+          BUNDLE_DIR="flutter_ui/build/linux/${{ matrix.arch }}/release/bundle"
           cp target/release/libparabola.so "$BUNDLE_DIR/lib/"
           cp target/release/parabola "$BUNDLE_DIR/parabola-cli"
           cp target/release/apheliond "$BUNDLE_DIR/"
           cp -a "$BUNDLE_DIR/." dist/linux-bundle/
-          tar -C "$BUNDLE_DIR" -cJf dist/release/PARABOLA-linux-x64.tar.xz .
+          tar -C "$BUNDLE_DIR" -cJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz .
           python3 scripts/gen_third_party_licenses.py --check
           mkdir -p dist/cli-staging
           cp target/release/parabola target/release/apheliond target/release/libparabola.so dist/cli-staging/
           cp flutter_ui/assets/licenses/* dist/cli-staging/
-          tar -C dist/cli-staging -cJf dist/release/PARABOLA-cli-linux-x64.tar.xz .
+          tar -C dist/cli-staging -cJf dist/release/PARABOLA-cli-linux-${{ matrix.arch }}.tar.xz .
           ./scripts/build_flatpak.sh --reuse-bundle
           ./scripts/build_snap.sh --reuse-bundle --pack-direct
           cp -f dist/flatpak/*.flatpak dist/snap/*.snap dist/release/
-          if tar -tJf dist/release/PARABOLA-linux-x64.tar.xz | grep -qi 'PARABOLA_VAULT'; then
+          if tar -tJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz | grep -qi 'PARABOLA_VAULT'; then
             echo "ERROR: PARABOLA_VAULT must never be inside Linux release archive!" >&2
             exit 1
           fi
@@ -135,7 +144,7 @@ jobs:
       - name: Upload Linux release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: linux-release-assets
+          name: linux-release-assets-${{ matrix.arch }}
           path: dist/release/
 
   build-android-fdroid:
@@ -321,9 +330,16 @@ jobs:
           path: dist/play/
 
   build-windows-x64:
-    name: Windows x64 Portable (Untested)
+    name: Windows ${{ matrix.arch }} Portable (Untested)
     needs: [verify-parity-and-tests]
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.arch == 'arm64' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, os: windows-latest }
+          - { arch: arm64, os: windows-11-arm }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -358,7 +374,7 @@ jobs:
           }
           & .\scripts\build_windows_release.ps1 @msixArgs
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip = [IO.Compression.ZipFile]::OpenRead("dist/PARABOLA-Windows-x64-Portable.zip")
+          $zip = [IO.Compression.ZipFile]::OpenRead("dist/PARABOLA-Windows-${{ matrix.arch }}-Portable.zip")
           try {
             $vaultHits = $zip.Entries | Where-Object { $_.FullName -match 'PARABOLA_VAULT' }
             if ($vaultHits) { throw "PARABOLA_VAULT leaked into Windows release zip!" }
@@ -369,10 +385,10 @@ jobs:
       - name: Upload Windows release artifact
         uses: actions/upload-artifact@v4
         with:
-          name: windows-release-assets
+          name: windows-release-assets-${{ matrix.arch }}
           path: |
-            dist/PARABOLA-Windows-x64-Portable.zip
-            dist/PARABOLA-Windows-x64-Store.msix
+            dist/PARABOLA-Windows-${{ matrix.arch }}-Portable.zip
+            dist/PARABOLA-Windows-${{ matrix.arch }}-Store.msix
 
   build-macos:
     name: macOS Desktop (Untested)
@@ -574,9 +590,11 @@ jobs:
 
             ### Platform Verification Status
             - **Linux x64** (`PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz`, `.flatpak`, `.snap`) — **Tested**
+            - **Linux arm64** (`PARABOLA-linux-arm64.tar.xz`, `PARABOLA-cli-linux-arm64.tar.xz`, `aarch64` `.flatpak`, `arm64` `.snap`; Raspberry Pi 4/5 and ARM laptops) — **CI-built, currently untested on hardware**
             - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
             - **Android Pure-FOSS F-Droid Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned audit APKs (F-Droid signs with its own release key)**
             - **Android Play AAB** (`PARABOLA-play-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
             - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
+            - **Windows ARM64** (`PARABOLA-Windows-arm64-Portable.zip`, `.msix`; Snapdragon and other ARM laptops) — **CI-built, currently untested on hardware**
             - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, notarized when Apple credentials are configured; currently untested on hardware**
             - **iOS Unsigned IPA** (`PARABOLA-ios-arm64-unsigned.ipa`) — **CI-built, currently untested on hardware**

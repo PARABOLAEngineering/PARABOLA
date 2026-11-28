@@ -86,6 +86,17 @@ struct ParabolaWidgetView: View {
     var entry: ParabolaWidgetTimelineEntry
 
     var body: some View {
+        if #available(iOSApplicationExtension 16.0, *) {
+            accessoryOrHome
+        } else {
+            home
+        }
+    }
+
+    // Accessory families are iOS 16+, so they may only be named behind this gate.
+    @available(iOSApplicationExtension 16.0, *)
+    @ViewBuilder
+    private var accessoryOrHome: some View {
         switch family {
         case .accessoryInline:
             Text(entry.lockInlineText)
@@ -101,6 +112,11 @@ struct ParabolaWidgetView: View {
                 Text(entry.secondaryLine).font(.caption2).lineLimit(1)
             }
         default:
+            home
+        }
+    }
+
+    private var home: some View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text(entry.title).font(.caption).bold().foregroundStyle(Color(red: 0.95, green: 0.78, blue: 0.42))
@@ -122,7 +138,6 @@ struct ParabolaWidgetView: View {
             }
             .padding(12)
             .widgetURL(URL(string: entry.deepLinkUri))
-        }
     }
 }
 
@@ -135,10 +150,16 @@ struct ParabolaAstroWidget: Widget {
         }
         .configurationDisplayName("PARABOLA Ephemeris")
         .description("Live Vedic Panchanga, Rahu Kaal, Tropical Sky, Time Lords & Custom Slots.")
-        .supportedFamilies([
-            .systemSmall, .systemMedium, .systemLarge,
-            .accessoryInline, .accessoryCircular, .accessoryRectangular
-        ])
+        .supportedFamilies(Self.families)
+    }
+
+    // Home Screen sizes from iOS 14; Lock Screen accessory sizes only from iOS 16.
+    static var families: [WidgetFamily] {
+        let home: [WidgetFamily] = [.systemSmall, .systemMedium, .systemLarge]
+        if #available(iOSApplicationExtension 16.0, *) {
+            return home + [.accessoryInline, .accessoryCircular, .accessoryRectangular]
+        }
+        return home
     }
 }
 
