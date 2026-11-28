@@ -8,11 +8,21 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONArray
 import org.json.JSONObject
+
+/** One label/value tile on a widget (a `WidgetRow` from the core's widget snapshot). */
+data class WidgetTile(
+    val glyph: String,
+    val label: String,
+    val value: String,
+    val tone: String,
+)
 
 data class WidgetSnapshotDisplay(
     val widgetId: String,
@@ -23,12 +33,12 @@ data class WidgetSnapshotDisplay(
     val tertiaryLine: String,
     val statusBadge: String,
     val deepLinkUri: String,
-    val row1Label: String,
-    val row1Value: String,
-    val row2Label: String,
-    val row2Value: String,
-    val row3Label: String,
-    val row3Value: String,
+    val tiles: List<WidgetTile>,
+    val progressFraction: Double?,
+    val accentColor: Int?,
+    val cautionStatus: Boolean,
+    val footer: String,
+    val timeLabel: String,
 )
 
 object ParabolaWidgetStore {
@@ -105,46 +115,93 @@ object ParabolaWidgetStore {
                     bestObj = cand
                 }
             }
-            val rows = bestObj.optJSONArray("rows") ?: JSONArray()
-            val r1 = rows.optJSONObject(0)
-            val r2 = rows.optJSONObject(1)
-            val r3 = rows.optJSONObject(2)
-            WidgetSnapshotDisplay(
-                widgetId = bestObj.optString("widgetId", "daily_sky_pulse"),
-                title = bestObj.optString("title", "PARABOLA"),
-                subtitle = bestObj.optString("subtitle", "Offline Ephemeris"),
-                headline = bestObj.optString("headline", "Open PARABOLA"),
-                secondaryLine = bestObj.optString("secondaryLine", ""),
-                tertiaryLine = bestObj.optString("tertiaryLine", ""),
-                statusBadge = bestObj.optString("statusBadge", "Live"),
-                deepLinkUri = bestObj.optString("deepLinkUri", "parabola://v1/widget/daily_sky_pulse"),
-                row1Label = r1?.optString("label", "") ?: "",
-                row1Value = r1?.optString("value", "") ?: "",
-                row2Label = r2?.optString("label", "") ?: "",
-                row2Value = r2?.optString("value", "") ?: "",
-                row3Label = r3?.optString("label", "") ?: "",
-                row3Value = r3?.optString("value", "") ?: "",
-            )
+            displayFromSnapshot(bestObj)
         } catch (_: Throwable) {
             defaultDisplay()
+        }
+    }
+
+    private fun displayFromSnapshot(o: JSONObject): WidgetSnapshotDisplay {
+        val rows = o.optJSONArray("rows") ?: JSONArray()
+        val tiles = (0 until minOf(rows.length(), 6)).mapNotNull { i ->
+            val r = rows.optJSONObject(i) ?: return@mapNotNull null
+            val label = r.optString("label", "")
+            val value = r.optString("value", "")
+            if (label.isBlank() && value.isBlank()) return@mapNotNull null
+            WidgetTile(
+                glyph = r.optString("glyph", ""),
+                label = label,
+                value = value,
+                tone = r.optString("tone", "neutral"),
+            )
+        }
+        val progress = if (o.has("progressFraction") && !o.isNull("progressFraction")) {
+            o.optDouble("progressFraction").takeIf { !it.isNaN() }?.coerceIn(0.0, 1.0)
+        } else {
+            null
+        }
+        val prov = o.optJSONObject("provenance")
+        val footer = if (prov != null && prov.has("zodiac")) {
+            listOf(
+                prov.optString("zodiac"),
+                prov.optString("houseSystem", ""),
+                prov.optString("sect", ""),
+            ).filter { it.isNotBlank() }.joinToString(" · ")
+        } else {
+            ""
+        }
+        return WidgetSnapshotDisplay(
+            widgetId = o.optString("widgetId", "daily_sky_pulse"),
+            title = o.optString("title", "PARABOLA"),
+            subtitle = o.optString("subtitle", ""),
+            headline = o.optString("headline", "Open PARABOLA"),
+            secondaryLine = o.optString("secondaryLine", ""),
+            tertiaryLine = o.optString("tertiaryLine", ""),
+            statusBadge = o.optString("statusBadge", "Live"),
+            deepLinkUri = o.optString("deepLinkUri", "parabola://v1/widget/daily_sky_pulse"),
+            tiles = tiles,
+            progressFraction = progress,
+            accentColor = parseHex(o.optString("accentHex", "")),
+            cautionStatus = o.optBoolean("vaultLockedRedacted", false) ||
+                o.optBoolean("requiresLocationHint", false),
+            footer = footer,
+            timeLabel = o.optString("localTimeLabel", ""),
+        )
+    }
+
+    /** Parses `#RRGGBB` / `#AARRGGBB`; null when absent or malformed. */
+    private fun parseHex(raw: String): Int? {
+        val s = raw.trim().removePrefix("#")
+        return try {
+            when (s.length) {
+                6 -> Color.parseColor("#FF$s")
+                8 -> Color.parseColor("#$s")
+                else -> null
+            }
+        } catch (_: Throwable) {
+            null
         }
     }
 
     private fun defaultDisplay() = WidgetSnapshotDisplay(
         widgetId = "daily_sky_pulse",
         title = "PARABOLA Sky",
-        subtitle = "FOSS Observatory · Offline",
-        headline = "Open PARABOLA Widget Studio",
-        secondaryLine = "Sync Daily Panchanga, Muhurta, Time Lords & Custom Slots",
+        subtitle = "Offline ephemeris · private vault",
+        headline = "Open PARABOLA to light up this sky",
+        secondaryLine = "Panchanga, muhurta, time lords & custom slots",
         tertiaryLine = "",
         statusBadge = "Ready",
         deepLinkUri = "parabola://v1/widget/daily_sky_pulse",
-        row1Label = "Panchanga",
-        row1Value = "Open to sync",
-        row2Label = "Sky",
-        row2Value = "Tap to load",
-        row3Label = "Privacy",
-        row3Value = "FOSS Local Vault",
+        tiles = listOf(
+            WidgetTile("☉", "Sun", "Tap to sync", "gold"),
+            WidgetTile("☽", "Moon", "Tap to sync", "accent"),
+            WidgetTile("◐", "Panchanga", "Tap to sync", "neutral"),
+        ),
+        progressFraction = null,
+        accentColor = null,
+        cautionStatus = false,
+        footer = "FOSS · computed on device",
+        timeLabel = "",
     )
 
     fun launchPendingIntent(context: Context, deepLinkUri: String): PendingIntent {
@@ -169,7 +226,35 @@ class ParabolaWidgetAlarmReceiver : BroadcastReceiver() {
     }
 }
 
-open class BaseParabolaWidgetProvider(private val layoutResId: Int) : AppWidgetProvider() {
+/** Palette shared with res/values/widget_colors.xml (kept as ints: Context colour lookup needs API 23). */
+private object WidgetPalette {
+    const val GOLD = 0xFFF3C66C.toInt()
+    const val MUTED = 0xFF98A0B3.toInt()
+    const val GOOD = 0xFF32D74B.toInt()
+    const val CAUTION = 0xFFFF9F0A.toInt()
+}
+
+private val TILE_IDS = intArrayOf(
+    R.id.widget_tile1, R.id.widget_tile2, R.id.widget_tile3,
+    R.id.widget_tile4, R.id.widget_tile5, R.id.widget_tile6,
+)
+private val TILE_LABEL_IDS = intArrayOf(
+    R.id.widget_tile1_label, R.id.widget_tile2_label, R.id.widget_tile3_label,
+    R.id.widget_tile4_label, R.id.widget_tile5_label, R.id.widget_tile6_label,
+)
+private val TILE_VALUE_IDS = intArrayOf(
+    R.id.widget_tile1_value, R.id.widget_tile2_value, R.id.widget_tile3_value,
+    R.id.widget_tile4_value, R.id.widget_tile5_value, R.id.widget_tile6_value,
+)
+
+/** Widget size family; decides which optional views a layout has. */
+enum class WidgetFamily(val layoutResId: Int, val maxTiles: Int) {
+    SMALL(R.layout.parabola_widget_small, 0),
+    MEDIUM(R.layout.parabola_widget_medium, 3),
+    LARGE(R.layout.parabola_widget_large, 6),
+}
+
+open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWidgetProvider() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -178,34 +263,99 @@ open class BaseParabolaWidgetProvider(private val layoutResId: Int) : AppWidgetP
         val d = ParabolaWidgetStore.resolveDisplay(context)
         val pi = ParabolaWidgetStore.launchPendingIntent(context, d.deepLinkUri)
         for (appWidgetId in appWidgetIds) {
-            val rv = RemoteViews(context.packageName, layoutResId)
-            rv.setOnClickPendingIntent(R.id.widget_root, pi)
-            rv.setTextViewText(R.id.widget_title, d.title)
-            rv.setTextViewText(R.id.widget_badge, d.statusBadge)
-            rv.setTextViewText(R.id.widget_headline, d.headline)
-            rv.setTextViewText(R.id.widget_secondary, d.secondaryLine)
-            if (layoutResId != R.layout.parabola_widget_small) {
-                rv.setTextViewText(R.id.widget_subtitle, d.subtitle)
-                rv.setTextViewText(
-                    R.id.widget_row1,
-                    if (d.row1Label.isNotEmpty()) "${d.row1Label}: ${d.row1Value}" else "",
-                )
-                rv.setTextViewText(
-                    R.id.widget_row2,
-                    if (d.row2Label.isNotEmpty()) "${d.row2Label}: ${d.row2Value}" else "",
-                )
-            }
-            if (layoutResId == R.layout.parabola_widget_large) {
-                rv.setTextViewText(
-                    R.id.widget_row3,
-                    if (d.row3Label.isNotEmpty()) "${d.row3Label}: ${d.row3Value}" else "",
-                )
-            }
-            appWidgetManager.updateAppWidget(appWidgetId, rv)
+            appWidgetManager.updateAppWidget(appWidgetId, render(context, d, pi))
         }
     }
+
+    private fun render(context: Context, d: WidgetSnapshotDisplay, pi: PendingIntent): RemoteViews {
+        val rv = RemoteViews(context.packageName, family.layoutResId)
+        val accent = d.accentColor ?: WidgetPalette.GOLD
+
+        rv.setOnClickPendingIntent(android.R.id.background, pi)
+        rv.setTextViewText(R.id.widget_title, d.title)
+        rv.setTextColor(R.id.widget_title, accent)
+        rv.setInt(R.id.widget_mark, "setColorFilter", accent)
+
+        rv.setTextViewText(R.id.widget_badge, d.statusBadge)
+        rv.setViewVisibility(R.id.widget_badge, visibleIf(d.statusBadge.isNotBlank()))
+        if (d.cautionStatus) {
+            rv.setInt(R.id.widget_badge, "setBackgroundResource", R.drawable.widget_pill_caution)
+            rv.setTextColor(R.id.widget_badge, WidgetPalette.CAUTION)
+        } else {
+            rv.setInt(R.id.widget_badge, "setBackgroundResource", R.drawable.widget_pill_good)
+            rv.setTextColor(R.id.widget_badge, WidgetPalette.GOOD)
+        }
+
+        rv.setTextViewText(R.id.widget_headline, d.headline)
+        setOptionalText(rv, R.id.widget_secondary, d.secondaryLine)
+        if (family != WidgetFamily.SMALL) {
+            rv.setTextColor(R.id.widget_secondary, accent)
+            setOptionalText(rv, R.id.widget_subtitle, d.subtitle)
+        }
+        if (family == WidgetFamily.LARGE) {
+            setOptionalText(rv, R.id.widget_tertiary, d.tertiaryLine)
+            setOptionalText(rv, R.id.widget_footer, d.footer)
+            setOptionalText(rv, R.id.widget_time, d.timeLabel)
+        }
+
+        val p = d.progressFraction
+        if (p != null) {
+            rv.setProgressBar(R.id.widget_progress, 1000, (p * 1000).toInt(), false)
+            rv.setViewVisibility(R.id.widget_progress, View.VISIBLE)
+        } else {
+            rv.setViewVisibility(R.id.widget_progress, View.GONE)
+        }
+
+        if (family.maxTiles > 0) {
+            renderTiles(rv, d.tiles.take(family.maxTiles), accent)
+        }
+        return rv
+    }
+
+    private fun renderTiles(
+        rv: RemoteViews,
+        tiles: List<WidgetTile>,
+        accent: Int,
+    ) {
+        for (i in 0 until family.maxTiles) {
+            val tileId = TILE_IDS[i]
+            val tile = tiles.getOrNull(i)
+            if (tile == null) {
+                // Keep the grid even: an empty slot stays in place but invisible.
+                rv.setViewVisibility(tileId, View.INVISIBLE)
+                continue
+            }
+            rv.setViewVisibility(tileId, View.VISIBLE)
+            val labelId = TILE_LABEL_IDS[i]
+            val valueId = TILE_VALUE_IDS[i]
+            val label = if (tile.glyph.isNotBlank()) "${tile.glyph}  ${tile.label}" else tile.label
+            rv.setTextViewText(labelId, label)
+            rv.setTextColor(labelId, toneColor(tile.tone, accent))
+            rv.setTextViewText(valueId, tile.value)
+        }
+        // Hide whole rows that have no content at all.
+        rv.setViewVisibility(R.id.widget_tiles_a, visibleIf(tiles.isNotEmpty()))
+        if (family == WidgetFamily.LARGE) {
+            rv.setViewVisibility(R.id.widget_tiles_b, visibleIf(tiles.size > 3))
+        }
+    }
+
+    private fun toneColor(tone: String, accent: Int): Int = when (tone) {
+        "gold" -> WidgetPalette.GOLD
+        "good" -> WidgetPalette.GOOD
+        "caution" -> WidgetPalette.CAUTION
+        "accent" -> accent
+        else -> WidgetPalette.MUTED
+    }
+
+    private fun setOptionalText(rv: RemoteViews, id: Int, text: String) {
+        rv.setTextViewText(id, text)
+        rv.setViewVisibility(id, visibleIf(text.isNotBlank()))
+    }
+
+    private fun visibleIf(cond: Boolean) = if (cond) View.VISIBLE else View.GONE
 }
 
-class ParabolaSmallWidgetProvider : BaseParabolaWidgetProvider(R.layout.parabola_widget_small)
-class ParabolaMediumWidgetProvider : BaseParabolaWidgetProvider(R.layout.parabola_widget_medium)
-class ParabolaLargeWidgetProvider : BaseParabolaWidgetProvider(R.layout.parabola_widget_large)
+class ParabolaSmallWidgetProvider : BaseParabolaWidgetProvider(WidgetFamily.SMALL)
+class ParabolaMediumWidgetProvider : BaseParabolaWidgetProvider(WidgetFamily.MEDIUM)
+class ParabolaLargeWidgetProvider : BaseParabolaWidgetProvider(WidgetFamily.LARGE)

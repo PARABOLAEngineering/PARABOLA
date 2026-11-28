@@ -4,12 +4,19 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Changed (ΔT)
+- **ΔT model 6 is the new default**: Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" (HMNAO Table S15 v. 2020), matching upstream Swiss Ephemeris 2.10.04's default. Models 1–5 were repaired to match the reference within 0.11 s from 1600 on (models 1–4 had been placeholders; codes 2 and 3 were mislabelled). The parity suite now runs against upstream 2.10.04 (pinned, unmodified, gitignored, black-box only) and passes all 10 suites.
+
+### Fixed (provenance & UI)
+- **Licensing statement corrected**: `NOTICE` no longer claims Laminar One contains no Swiss Ephemeris source code; it documents that several modules were first written by a contributor who read that source and await independent clean-room review (`docs/PROVENANCE.md`).
+- **Casting no longer crashes on tooltips**: the cast shell is mounted above the Navigator's Overlay; it now has its own.
+
 ### Added
 - **Planet Glyph Customisation & Emoji Pack**: Per-body symbol, emoji, imported PNG/SVG artwork and colour, with phase-aware Moon and horizon-aware Sun glyphs (sunrise, sunset, noon, late afternoon, night). Ships exactly two text-based packs — Classic Symbols and Emoji (Sun ☀️ 🌅 🌄 🏜️ 🌇, Moon 🌙 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘, Mercury 🦜, Venus 💜, Mars 🔪, Jupiter 🙏, Saturn 🪐, Rahu 🐲, Ketu 🐍) — readable by the intent bus, CLI (`theme glyphs`) and Vault backups. No bundled icon packs.
 - **Kawaii Blossom Theme**: Light Material 3 palette with gentle pink surfaces, soft plum type, 24 px rounded cards and sakura borders, passing the same WCAG AA audit as the other built-in themes.
 
 ### Changed
-- **Laminar One stands alone**: the Rust core now lives in `core/LaminarOne` (formerly `core_rust_rewrite`), internal identifiers and user-facing copy no longer carry a vendor name (`LegacyDefault`, `LegacyCompat`, `PresetId`, `body_id`/`preset_id`), and the parity runner is `scripts/run_legacy_parity_suite.sh`. Saved settings, chunks and chart defaults still deserialize through serde aliases. Legal non-affiliation and "no third-party source" statements remain in `NOTICE` and `docs/PROVENANCE.md`.
+- **Laminar One stands alone**: the Rust core now lives in `core/LaminarOne` (formerly `core_rust_rewrite`), internal identifiers and user-facing copy no longer carry a vendor name (`LegacyDefault`, `LegacyCompat`, `PresetId`, `body_id`/`preset_id`), and the parity runner is `scripts/run_legacy_parity_suite.sh`. Saved settings, chunks and chart defaults still deserialize through serde aliases. The non-affiliation statement remains in `NOTICE`; see the provenance correction under Fixed.
 - **Blaze-first builds**: all build/release scripts and `scripts/rust_tool.sh` use `blaze` when installed and fall back to `cargo`, with `PARABOLA_FORCE_CARGO=1` as an escape hatch.
 - **Portable Unix scripts**: bash 3.2/macOS-safe icon generation and packaging (`install_file`, `cp -R`, version-sort/`objdump`/`nproc` fallbacks), and a multi-platform `flake.nix` devShell (Linux + macOS, x86_64 + arm64).
 - **LAN sync copy**: pairs an unlimited number of PARABOLA devices (phones, tablets, desktops, servers) and teases the roadmap of live collaboration and integrated content creation.
@@ -31,6 +38,13 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 - **The dashboard sky placeholder no longer schedules frames**: the indeterminate `LinearProgressIndicator` kept frames coming while the sky isolate ran, which made every `pumpAndSettle` on the dashboard wait forever. It is now the static `SkeletonBox`, matching the vault skeletons and the reduce-motion contract.
 - **FFI panics can no longer abort the app**: the osculating lunar point (`True Node`, `Osculating Apogee`, interpolated apsides) unwrapped the Moon kernel, so a deep-time request without a usable numerical Moon panicked *inside* `swe_calc` — and a panic across the C ABI kills the host process. It now returns a clean error (`rc = -1` plus message) and `tests/defensive_ffi_test.rs` pin it, together with null-output rejection.
 - **Centaur apsides no longer abort**: `swe_nod_aps_ut` built its osculating GM from a 15-entry Sun..Earth element table for every body, so an id above 14 (Chiron/Pholus/belt asteroids) indexed past the array and panicked across the C ABI. That surface is reached by the dashboard's planetary-phenomena card once a pack with centaurs is mounted. The mass term now applies only to the planets it describes; centaurs use the Sun's GM and return finite node/apsis vectors (covered by `centaur_apsides_never_abort_the_process`).
+### Fixed
+- **Android notifications are delivered again**: on Android 13+ the alert was posted before the notification permission was granted, dropped by the OS and still marked delivered, so it never came back. PARABOLA now asks for the permission up front and waits for the answer, leaves alerts pending while notifications are blocked (with an "Allow" banner in the notification centre), re-arms scheduled alerts after reboot and app updates, and no longer posts an alert twice after its scheduled notification fired while the app was closed.
+
+### Added
+- **Desktop notification parity (Linux, Windows, macOS)**: alerts now fire while PARABOLA is closed on every platform. Linux posts through the freedesktop D-Bus notification service (click opens the alert's deep link) and schedules future alerts as persistent systemd user timers, falling back to in-app timers inside Flatpak/Snap sandboxes; Windows registers PARABOLA's AppUserModelID and `parabola:` protocol so toasts actually appear and open their deep link, and hands future alerts to the OS toast scheduler; macOS gains the up-front permission request and notification-settings shortcut.
+- **CLI parity**: `parabola notify check --notify` posts due alerts as native OS notifications on Linux, macOS and Windows (and marks them delivered), suitable for cron, systemd timers or Task Scheduler; `parabola patterns alerts --notify` uses the same cross-platform path.
+- **Redesigned Android home-screen widgets**: night-sky cards with a gold edge, accent-tinted header and status pill (amber when the vault is locked), tone-coloured glyph tiles (3 on medium, 6 on large), progress bar, provenance/time footer, launcher-matched corner radius on Android 12+ and live picker previews.
 
 ## [1.0.0] - 2026-11-21
 

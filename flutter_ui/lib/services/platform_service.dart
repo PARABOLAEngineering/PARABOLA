@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'desktop_notifier.dart';
+
 import '../ffi_bridge.dart';
 
 class PickedMediaFile {
@@ -453,6 +455,16 @@ class ParabolaPlatformService {
 
   ParabolaPlatformService._internal() {
     _ensureChannelHandler();
+    // Clicked Linux notifications arrive like any other incoming deep link.
+    DesktopNotifier.instance.onDeepLinkActivated = (link) => _incomingController
+        .add(IncomingPlatformPayload(type: 'share_payload', shareText: link));
+    DesktopNotifier.instance.resolveWindowsAumid = () async {
+      try {
+        return await _channel.invokeMethod<String>('getNotificationIdentity');
+      } catch (_) {
+        return null;
+      }
+    };
   }
 
   void _ensureChannelHandler() {
@@ -564,6 +576,12 @@ class ParabolaPlatformService {
   Future<bool> Function()? cancelAllScheduledNotificationsOverrideForTest;
 
   @visibleForTesting
+  Future<bool> Function()? ensureNotificationPermissionOverrideForTest;
+
+  @visibleForTesting
+  Future<List<String>> Function()? consumeFiredScheduledAlertIdsOverrideForTest;
+
+  @visibleForTesting
   Future<ContactsCapabilities> Function()? contactsCapabilitiesOverrideForTest;
 
   @visibleForTesting
@@ -625,6 +643,8 @@ class ParabolaPlatformService {
     scheduleNotificationOverrideForTest = null;
     cancelScheduledNotificationOverrideForTest = null;
     cancelAllScheduledNotificationsOverrideForTest = null;
+    ensureNotificationPermissionOverrideForTest = null;
+    consumeFiredScheduledAlertIdsOverrideForTest = null;
     contactsCapabilitiesOverrideForTest = null;
     pickSystemContactOverrideForTest = null;
     exportSystemContactOverrideForTest = null;
@@ -1586,48 +1606,13 @@ end if
         return false;
       }
     }
-    if (Platform.isLinux) {
-      try {
-        final fullBody = deepLinkUri != null && deepLinkUri.isNotEmpty
-            ? '$body\n$deepLinkUri'
-            : body;
-        final res = await Process.run('notify-send', [title, fullBody]);
-        return res.exitCode == 0;
-      } catch (_) {
-        return false;
-      }
-    }
-    if (Platform.isMacOS) {
-      try {
-        final escTitle = title.replaceAll('"', '\\"');
-        final escBody = body.replaceAll('"', '\\"');
-        final res = await Process.run('osascript', [
-          '-e',
-          'display notification "$escBody" with title "$escTitle"',
-        ]);
-        return res.exitCode == 0;
-      } catch (_) {
-        return false;
-      }
-    }
-    if (Platform.isWindows) {
-      try {
-        final escTitle = title.replaceAll("'", "''");
-        final escBody = body.replaceAll("'", "''");
-        final script =
-            "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > \$null;"
-            "\$xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);"
-            "\$texts = \$xml.GetElementsByTagName('text');"
-            "\$texts[0].AppendChild(\$xml.CreateTextNode('$escTitle')) > \$null;"
-            "\$texts[1].AppendChild(\$xml.CreateTextNode('$escBody')) > \$null;"
-            "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('org.deptoftheunseen.PARABOLA').Show([Windows.UI.Notifications.ToastNotification]::new(\$xml));";
-        final res = await Process.run('powershell', ['-NoProfile', '-Command', script]);
-        return res.exitCode == 0;
-      } catch (_) {
-        return false;
-      }
-    }
-    return false;
+    // Linux and Windows (and macOS when its native plugin is missing).
+    return DesktopNotifier.instance.show(
+      notificationId: notificationId,
+      title: title,
+      body: body,
+      deepLinkUri: deepLinkUri,
+    );
   }
 
   Future<void> safeDeleteTempFile(PickedMediaFile file) async {
@@ -2158,6 +2143,7 @@ end if
     required String body,
     required DateTime triggerAtUtc,
     String? deepLinkUri,
+    String? alertId,
   }) async {
     if (scheduleNotificationOverrideForTest != null) {
       return scheduleNotificationOverrideForTest!(
@@ -2182,12 +2168,35 @@ end if
             'triggerAtEpochMs': triggerAtUtc.toUtc().millisecondsSinceEpoch,
             if (deepLinkUri != null && deepLinkUri.isNotEmpty)
               'deepLinkUri': deepLinkUri,
+            if (alertId != null && alertId.isNotEmpty) 'alertId': alertId,
           },
         );
+        if (ok == true && Platform.isMacOS) {
+          // UNUserNotificationCenter keeps it after quit; remember it so the
+          // bus can mark it delivered instead of posting it twice.
+          await DesktopNotifier.instance.recordNativeSchedule(
+            notificationId: notificationId,
+            triggerAtUtc: triggerAtUtc,
+            alertId: alertId,
+          );
+        }
         return ok == true;
       } catch (_) {}
     }
-    // Linux / Windows fallback: in-process Timer firing local notification while open
+    // Linux / Windows: hand it to the OS scheduler (systemd user timers /
+    // Windows scheduled toasts) so it fires even when PARABOLA is closed.
+    _desktopScheduledNotifications.remove(notificationId)?.cancel();
+    if (await DesktopNotifier.instance.schedule(
+      notificationId: notificationId,
+      title: title,
+      body: body,
+      triggerAtUtc: triggerAtUtc,
+      deepLinkUri: deepLinkUri,
+      alertId: alertId,
+    )) {
+      return true;
+    }
+    // Fallback (sandboxed or non-systemd Linux): in-process Timer firing while open
     _desktopScheduledNotifications.remove(notificationId)?.cancel();
     var delay = triggerAtUtc.toUtc().difference(DateTime.now().toUtc());
     if (delay.isNegative || delay < const Duration(seconds: 2)) {
@@ -2221,13 +2230,15 @@ end if
     if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') {
       return true;
     }
+    final desktop = DesktopNotifier.instance.cancel(notificationId);
     if (isMobileNative || Platform.isMacOS) {
+      await desktop;
       return _invokeBool(
         'cancelScheduledNotification',
         {'notificationId': notificationId},
       );
     }
-    return true;
+    return desktop;
   }
 
   Future<bool> cancelAllScheduledNotifications() async {
@@ -2241,10 +2252,85 @@ end if
     if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') {
       return true;
     }
+    final desktop = DesktopNotifier.instance.cancelAll();
     if (isMobileNative || Platform.isMacOS) {
+      await desktop;
       return _invokeBool('cancelAllScheduledNotifications');
     }
-    return true;
+    return desktop;
+  }
+
+  /// Makes sure the OS will show PARABOLA's notifications, asking for the
+  /// Android 13+ POST_NOTIFICATIONS permission when needed, and waits for the
+  /// user's answer. Returns false when notifications are blocked, so callers
+  /// can keep alerts undelivered instead of posting into the void.
+  Future<bool> ensureNotificationPermission() async {
+    if (ensureNotificationPermissionOverrideForTest != null) {
+      return ensureNotificationPermissionOverrideForTest!();
+    }
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') return true;
+    // Linux and Windows have no per-app runtime prompt; posting reports
+    // failure itself. Android and macOS ask the user and wait.
+    if (!isAndroid && !Platform.isMacOS) return true;
+    try {
+      final res = await _channel
+          .invokeMapMethod<String, dynamic>('requestNotificationPermission');
+      return res?['granted'] == true;
+    } on MissingPluginException {
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the OS notification settings for PARABOLA (Android), for when the
+  /// user has blocked notifications and the permission dialog no longer shows.
+  Future<bool> openNotificationSettings() async {
+    if (kIsWeb) return false;
+    if (isAndroid || Platform.isMacOS) {
+      return _invokeBool('openNotificationSettings');
+    }
+    try {
+      if (Platform.isWindows) {
+        await Process.start('explorer.exe', ['ms-settings:notifications']);
+        return true;
+      }
+      if (Platform.isLinux) {
+        // GNOME / Cinnamon / Budgie, then KDE Plasma.
+        for (final cmd in const [
+          ['gnome-control-center', 'notifications'],
+          ['systemsettings', 'kcm_notifications'],
+          ['kcmshell6', 'kcm_notifications'],
+          ['kcmshell5', 'kcm_notifications'],
+        ]) {
+          try {
+            await Process.start(cmd.first, cmd.sublist(1),
+                mode: ProcessStartMode.detached);
+            return true;
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  /// Alert ids whose OS-scheduled notification has already been shown while
+  /// the app was closed. Reading them clears them.
+  Future<List<String>> consumeFiredScheduledAlertIds() async {
+    if (consumeFiredScheduledAlertIdsOverrideForTest != null) {
+      return consumeFiredScheduledAlertIdsOverrideForTest!();
+    }
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') {
+      return const [];
+    }
+    if (!isAndroid) return DesktopNotifier.instance.consumeFiredAlertIds();
+    try {
+      final ids =
+          await _channel.invokeListMethod<String>('consumeFiredAlertIds');
+      return ids ?? const [];
+    } catch (_) {
+      return const [];
+    }
   }
 
   // MARK: - OS Contacts Integration

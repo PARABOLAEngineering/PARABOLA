@@ -332,6 +332,14 @@ class _ParabolaAppState extends State<ParabolaApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final sec = VaultSecurityController.instance.status;
+    // Coming back from system settings (or after a long background stint):
+    // re-check, so newly allowed notifications and alerts that came due while
+    // the app was away are posted now rather than at the next hourly tick.
+    if (state == AppLifecycleState.resumed &&
+        NotificationBusService.instance.isStarted &&
+        (!sec.vaultEncrypted || sec.unlocked)) {
+      unawaited(NotificationBusService.instance.evaluateNow());
+    }
     if (!sec.vaultEncrypted) return;
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {

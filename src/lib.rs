@@ -65,6 +65,7 @@ pub mod dasha_cli;
 pub mod fixed_stars;
 pub mod notifications;
 pub mod notify_cli;
+pub mod os_notify;
 pub mod panchanga;
 pub mod planetarium;
 pub mod share;

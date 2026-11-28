@@ -59,3 +59,5 @@ editions/store/.applied
 
 # Upstream Swiss Ephemeris reference checkout for black-box parity (never committed)
 parity_bench/reference/
+# Windows cross-build output (scripts/check_windows_build.sh)
+/target-win/

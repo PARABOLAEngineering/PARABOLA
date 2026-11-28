@@ -296,6 +296,30 @@ final class ParabolaMacPlatformPlugin: NSObject,
             UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
             result(true)
 
+        case "requestNotificationPermission":
+            // Ask up front (and wait) so the bus never posts into a denied
+            // permission; answers with the current state if already decided.
+            let center = UNUserNotificationCenter.current()
+            center.getNotificationSettings { settings in
+                if settings.authorizationStatus == .notDetermined {
+                    center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+                        DispatchQueue.main.async {
+                            result(["granted": granted, "runtimePermissionRequired": true])
+                        }
+                    }
+                } else {
+                    let ok = settings.authorizationStatus == .authorized
+                        || settings.authorizationStatus == .provisional
+                    DispatchQueue.main.async {
+                        result(["granted": ok, "runtimePermissionRequired": true])
+                    }
+                }
+            }
+
+        case "openNotificationSettings":
+            let url = URL(string: "x-apple.systempreferences:com.apple.preference.notifications")
+            result(url.map { NSWorkspace.shared.open($0) } ?? false)
+
         case "getContactsCapabilities":
             let status = CNContactStore.authorizationStatus(for: .contacts)
             result([

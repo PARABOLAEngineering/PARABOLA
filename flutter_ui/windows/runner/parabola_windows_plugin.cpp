@@ -1,4 +1,5 @@
 #include "parabola_windows_plugin.h"
+#include "parabola_notifications_win.h"
 
 #include <appmodel.h>
 #include <dpapi.h>
@@ -373,6 +374,7 @@ ParabolaWindowsPlugin::ParabolaWindowsPlugin(
       HWND_MESSAGE, nullptr, GetModuleHandleW(nullptr), nullptr);
 
   ConfigureVaultDirectory();
+  parabola::EnsureToastIdentity();
   channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
       engine->messenger(), kChannelName,
       &flutter::StandardMethodCodec::GetInstance());
@@ -438,6 +440,11 @@ void ParabolaWindowsPlugin::HandleMethodCall(
     std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
   const auto* args = std::get_if<flutter::EncodableMap>(call.arguments());
   const std::string& method = call.method_name();
+
+  if (method == "getNotificationIdentity") {
+    result->Success(flutter::EncodableValue(parabola::ToastAppUserModelId()));
+    return;
+  }
 
   if (method == "pickFiles") {
     result->Success(PickFiles(args));
