@@ -49,10 +49,10 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 
 | # | Pri | Owner | Item |
 |---|---|---|---|
-| C1 | **P0** | [core] | **Windowed decompression**: ship a compressed blob, decompress a ±3,000-year window around "now" at startup, keep it hot; deep-time (−13000…+17000) becomes an explicit toggle that pulls the rest. Target: a few MB resident, no runtime overhead for normal charts. |
+| C1 | **Met (2026-11-28)** | [core] | ~~**Windowed decompression**~~ — the CZ-01 blob is mmapped and superframes decode on demand, so only touched pages are resident: `parabola intent sky` peaks at 25 MB RSS (binary included). Windowing at pack time already exists (`laminar_cz_pack --profile full\|historical\|mobile`). |
 | C2 | P1 | [core] | Format support: keep `de441_cheb.bin` + `sb441_c4_cheb.bin` + `ast300_cheb.bin` mountable from the windowed store; no second parsing path. |
 | C3 | P1 | [app] | Settings UX for "Enable deep-time research" (−13000…+17000), with a size/latency note and a progress state. |
-| C4 | **P0** | [core] | Blob size budget check for mobile: user reports the current blob >1 GB and ~180 MB compressed is acceptable to app stores; confirm final numbers and add a CI size check. |
+| C4 | **P0** | [core] | Blob size budget check for mobile: user reports the current blob >1 GB and ~180 MB compressed is acceptable to app stores; confirm final numbers and add a CI size check. **Measured 2026-11-28:** `full` blob = 191 MB; Android builds default to `full`, which with the app exceeds Play's 200 MB base download. Needs a [user] call: ship `historical`/`mobile` on Play (deep time via download or Play Asset Delivery) or keep `full`. |
 | C5 | P2 | [app] | Do **not** regress startup time when the window is warm; measure cold/warm start. |
 
 ---
@@ -68,7 +68,7 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 | D5 | P1 | [app] | **Planetarium**: translucent zodiac pictograms, nakshatras, lots/custom points in the sky, optional house wheel overlay, subtle ground terrain/noise; fix fullscreen "light-blue wash". |
 | D6 | P1 | [app] | **UI makeover**: icon/menu-gated advanced features, iOS-grade minimalism, graphical D-chart switching (accordion), Vedic options only visible when the Vedic lens is on. |
 | D7 | P1 | [app] | **Lenses**: default modern + Hellenistic; add **evolutionary** and **Arabic** (Sufi / Abu Ma'shar) lenses with knowledgebase entries. Do not dumb down the KB. |
-| D8 | P2 | [app] | Translation coverage + connect stubbed advanced pages; fix dead links (e.g. Zodiacal Releasing outside a case). |
+| D8 | P2 | [app] | Translation coverage + connect stubbed advanced pages; fix dead links (e.g. Zodiacal Releasing outside a case — already fixed by `resolveSmartChartFallback` in `zr_view_screen.dart`, 2026-11-26). |
 | D9 | P2 | [app] | Ads: latest directive asks ads back on all platforms **except Linux, GitHub builds, F-Droid**, AdMob banners top/bottom + donations page, plus "support me by watching more ads"; donations link `buymeacoffee.com/0xreedmarij`. This conflicts with the earlier "remove ads" directive — confirm latest wins. |
 | D10 | P2 | [user] | "Modern planets can be Master of the Nativity" as an individual setting (trads find it controversial). |
 
