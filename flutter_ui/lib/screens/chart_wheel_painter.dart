@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'dart:math' as math;
 import '../accessibility/astro_semantics.dart';
+import '../chart/glyph_assets.dart';
+import '../chart/glyph_emoji_pack.dart';
+import '../chart/glyph_style.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart' show kSignGlyphs;
 import '../models/varga_catalog.dart' show normalizeVargaCode, vargaMetaForCode;
@@ -657,6 +660,11 @@ class ChartWheelPainter extends CustomPainter {
   final ChartOverlayPreferencesConfig chartOverlays;
   final String? masterOfNativityPlanetName;
   final bool traditionalLensActive;
+  final GlyphStyleConfig glyphStyle;
+  final double chartLat;
+  final double? chartArmc;
+  final double chartObliquity;
+  final bool isDayChart;
   final int themeToken;
 
   ChartWheelPainter(
@@ -702,12 +710,18 @@ class ChartWheelPainter extends CustomPainter {
     ChartOverlayPreferencesConfig? chartOverlays,
     this.masterOfNativityPlanetName,
     bool? traditionalLensActive,
+    GlyphStyleConfig? glyphStyle,
+    this.chartLat = 0.0,
+    this.chartArmc,
+    this.chartObliquity = 23.4393,
+    this.isDayChart = true,
   })  : vargaDivision = normalizeVargaCode(vargaDivision),
         paletteId = paletteId ?? AppTheme.palette.id,
         chartOverlays = chartOverlays ??
             AppThemeController.instance.defaultChartSettings.chartOverlays,
         traditionalLensActive = traditionalLensActive ??
             AppThemeController.instance.isTraditionalLensActive,
+        glyphStyle = glyphStyle ?? AppThemeController.instance.chartAppearance.glyphs,
         dashAspects = dashAspects ?? AppTheme.useAspectDashPatterns,
         wheelOrientation = wheelOrientation ??
             AppThemeController.instance.defaultChartSettings.wheelOrientation,
@@ -742,7 +756,8 @@ class ChartWheelPainter extends CustomPainter {
           AppTheme.isDark,
           AppTheme.surface,
           AppTheme.primary,
-        );
+        ),
+        super(repaint: GlyphAssetCache.instance.revision);
 
   double get _ascLon =>
       ascOverride ?? (cusps.length > 1 ? cusps[1] : 0.0);
@@ -1875,7 +1890,7 @@ class ChartWheelPainter extends CustomPainter {
         canvas.drawCircle(dotPt, 1.8 * s, Paint()..color = ring.color);
         _paintText(
           canvas,
-          p['glyph'] as String? ?? '•',
+          _displayGlyphText(p),
           glyphPt,
           color: ring.color,
           fontSize: 11.0 * s,
@@ -1951,7 +1966,7 @@ class ChartWheelPainter extends CustomPainter {
       canvas.drawCircle(dotPt, 2.3 * s, Paint()..color = AppTheme.secondary);
       _paintText(
         canvas,
-        p['glyph'] as String? ?? '•',
+        _displayGlyphText(p),
         glyphPt,
         color: AppTheme.secondary,
         fontSize: (radius < 140.0 ? 11.0 : 12.8) * s,
@@ -2598,17 +2613,16 @@ class ChartWheelPainter extends CustomPainter {
           center.dx + glyphR * math.cos(visualRad),
           center.dy + glyphR * math.sin(visualRad),
         );
-        final rxSuffix =
-            (showRetrogradeBadge && p['isRetrograde'] == true) ? '℞' : '';
-        final oobSuffix =
-            (showOobBadge && p['isOutOfBounds'] == true) ? '⁺' : '';
-        _paintText(
+        final glyphColor = isSelected
+            ? AppTheme.secondary
+            : (glyphStyle.overrideFor(_bodyKey(p))?.colorValue ??
+                AppTheme.text);
+        _drawBodyGlyph(
           canvas,
-          '${p['glyph'] ?? '?'}$rxSuffix$oobSuffix',
+          p,
           glyphCenter,
-          color: isSelected ? AppTheme.secondary : AppTheme.text,
-          fontSize: (radius < 140.0 ? 11.5 : 13.5) * s,
-          bold: true,
+          (radius < 140.0 ? 11.5 : 13.5) * s,
+          glyphColor,
         );
         final pName = ((p['name'] as String?) ?? '').trim().toLowerCase();
         final masterName = masterOfNativityPlanetName?.trim().toLowerCase();
@@ -2734,6 +2748,421 @@ class ChartWheelPainter extends CustomPainter {
           ..strokeWidth = borderWidth,
       );
     }
+  }
+
+  // ── Planet glyph customisation ─────────────────────────────────────────────
+
+  static double _norm360(double deg) {
+    final v = deg % 360.0;
+    return v < 0.0 ? v + 360.0 : v;
+  }
+
+  static double _norm180(double deg) {
+    final v = _norm360(deg);
+    return v > 180.0 ? v - 360.0 : v;
+  }
+
+  static String _bodyKey(Map<String, dynamic> p) =>
+      normalizeGlyphBody((p['name'] as String?) ?? '');
+
+  String _displayGlyphText(Map<String, dynamic> p) {
+    final custom = glyphStyle.overrideFor(_bodyKey(p))?.text;
+    if (custom != null && custom.isNotEmpty) return custom;
+    if (glyphStyle.pack == GlyphPack.emoji) {
+      final emoji = emojiPackGlyph(_bodyKey(p));
+      if (emoji != null) return emoji;
+    }
+    return (p['glyph'] as String?) ?? '•';
+  }
+
+  /// Sun altitude and hour angle at the chart moment. Uses the chart's ARMC
+  /// and true obliquity, so it needs no extra ephemeris round-trip.
+  (double, double)? _sunHorizon() {
+    final armc = chartArmc;
+    if (armc == null || !armc.isFinite) return null;
+    Map<String, dynamic>? sun;
+    for (final p in planets) {
+      if (_bodyKey(p) == 'sun') {
+        sun = p;
+        break;
+      }
+    }
+    final lon = (sun?['lon'] as num?)?.toDouble();
+    if (sun == null || lon == null || !lon.isFinite) return null;
+
+    final lat = chartLat * math.pi / 180.0;
+    final obl = chartObliquity * math.pi / 180.0;
+    final lam = lon * math.pi / 180.0;
+    final ra = math.atan2(math.sin(lam) * math.cos(obl), math.cos(lam));
+    final dec = math.asin(math.sin(obl) * math.sin(lam));
+    final haDeg = _norm180(armc - ra * 180.0 / math.pi);
+    final ha = haDeg * math.pi / 180.0;
+    final alt = math.asin(
+      math.sin(lat) * math.sin(dec) +
+          math.cos(lat) * math.cos(dec) * math.cos(ha),
+    );
+    return (alt * 180.0 / math.pi, haDeg);
+  }
+
+  SunGlyphPhase _sunPhase() {
+    final horizon = _sunHorizon();
+    if (horizon == null) {
+      return isDayChart ? SunGlyphPhase.day : SunGlyphPhase.night;
+    }
+    final alt = horizon.$1;
+    final ha = horizon.$2;
+    if (alt <= -6.0) return SunGlyphPhase.night;
+    if (alt < 6.0) {
+      // Twilight: east of the meridian the Sun is still rising.
+      return ha < 0.0 ? SunGlyphPhase.sunrise : SunGlyphPhase.sunset;
+    }
+    final absHa = ha.abs();
+    if (absHa <= 25.0) return SunGlyphPhase.noon;
+    if (ha > 0.0) return SunGlyphPhase.afternoon;
+    return SunGlyphPhase.day;
+  }
+
+  double _moonElongationDeg() {
+    double? sun;
+    double? moon;
+    for (final p in planets) {
+      final key = _bodyKey(p);
+      final lon = (p['lon'] as num?)?.toDouble();
+      if (lon == null || !lon.isFinite) continue;
+      if (key == 'sun') sun = lon;
+      if (key == 'moon') moon = lon;
+    }
+    if (sun == null || moon == null) return 0.0;
+    return _norm360(moon - sun);
+  }
+
+  String _suffixFor(Map<String, dynamic> p) {
+    final rx = (showRetrogradeBadge && p['isRetrograde'] == true) ? '℞' : '';
+    final oob = (showOobBadge && p['isOutOfBounds'] == true) ? '⁺' : '';
+    return '$rx$oob';
+  }
+
+  void _paintSuffix(
+    Canvas canvas,
+    String suffix,
+    Offset center,
+    double fontSize,
+    Color color,
+  ) {
+    if (suffix.isEmpty) return;
+    _paintText(
+      canvas,
+      suffix,
+      Offset(center.dx + fontSize * 0.66, center.dy - fontSize * 0.58),
+      color: color.withValues(alpha: 0.92),
+      fontSize: (fontSize * 0.66).clamp(5.5, 12.0),
+      bold: true,
+    );
+  }
+
+  void _paintUserText(
+    Canvas canvas,
+    String text,
+    Offset center, {
+    required Color color,
+    required double fontSize,
+  }) {
+    final glyphCount = text.runes.length;
+    final size = glyphCount <= 2
+        ? fontSize
+        : (fontSize * (1.45 / glyphCount)).clamp(fontSize * 0.55, fontSize);
+    final tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          color: color,
+          fontSize: size,
+          fontWeight: FontWeight.w700,
+          fontFamilyFallback: const [
+            'Apple Color Emoji',
+            'Noto Color Emoji',
+            'Segoe UI Emoji',
+            'DejaVu Sans',
+          ],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(
+      canvas,
+      Offset(center.dx - tp.width / 2, center.dy - tp.height / 2),
+    );
+  }
+
+  void _paintArtwork(
+    Canvas canvas,
+    GlyphArtwork art,
+    Offset center,
+    double box, {
+    required Color color,
+    required bool tint,
+  }) {
+    final w = art.size.width;
+    final h = art.size.height;
+    if (w <= 0.0 || h <= 0.0) return;
+    final scale = box / math.max(w, h);
+    final outW = w * scale;
+    final outH = h * scale;
+    final left = center.dx - outW / 2.0;
+    final top = center.dy - outH / 2.0;
+    final filter = tint ? ColorFilter.mode(color, BlendMode.srcIn) : null;
+    final image = art.image;
+    if (image != null) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0.0, 0.0, w, h),
+        Rect.fromLTWH(left, top, outW, outH),
+        Paint()
+          ..filterQuality = FilterQuality.high
+          ..colorFilter = filter,
+      );
+      return;
+    }
+    final picture = art.picture;
+    if (picture == null) return;
+    canvas.save();
+    canvas.translate(left, top);
+    canvas.scale(scale);
+    if (filter != null) {
+      canvas.saveLayer(Rect.fromLTWH(0.0, 0.0, w, h), Paint()..colorFilter = filter);
+    }
+    canvas.drawPicture(picture);
+    if (filter != null) canvas.restore();
+    canvas.restore();
+  }
+
+  void _paintSunVector(
+    Canvas canvas,
+    Offset center,
+    double fontSize,
+    Color color, {
+    required bool night,
+  }) {
+    final r = fontSize * 0.31;
+    if (night) {
+      canvas.drawCircle(
+        center,
+        r,
+        Paint()
+          ..color = color.withValues(alpha: 0.42)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (fontSize * 0.085).clamp(0.8, 2.2),
+      );
+      canvas.drawCircle(
+        center,
+        r * 0.28,
+        Paint()..color = color.withValues(alpha: 0.30),
+      );
+      return;
+    }
+    canvas.drawCircle(center, r, Paint()..color = color);
+    final rayPaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (fontSize * 0.072).clamp(0.7, 1.8)
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4.0;
+      final inner = Offset(
+        center.dx + r * 1.32 * math.cos(a),
+        center.dy + r * 1.32 * math.sin(a),
+      );
+      final outer = Offset(
+        center.dx + r * 1.78 * math.cos(a),
+        center.dy + r * 1.78 * math.sin(a),
+      );
+      canvas.drawLine(inner, outer, rayPaint);
+    }
+  }
+
+  Path _moonLitPath(Offset center, double r, double elongationRad) {
+    final theta = elongationRad % (2 * math.pi);
+    final waxing = theta < math.pi;
+    final rx = math.max(0.01, r * math.cos(theta).abs());
+    final circle = Rect.fromCircle(center: center, radius: r);
+    final ellipse = Rect.fromCenter(
+      center: center,
+      width: rx * 2.0,
+      height: r * 2.0,
+    );
+    final path = Path()..moveTo(center.dx, center.dy - r);
+    if (waxing) {
+      // Top -> right limb -> bottom.
+      path.arcTo(circle, -math.pi / 2.0, math.pi, false);
+      if (theta <= math.pi / 2.0) {
+        // Crescent: terminator bulges right, subtracting from the lit half.
+        path.arcTo(ellipse, math.pi / 2.0, -math.pi, false);
+      } else {
+        // Gibbous: terminator bulges left, adding to the lit half.
+        path.arcTo(ellipse, math.pi / 2.0, math.pi, false);
+      }
+    } else {
+      // Top -> left limb -> bottom.
+      path.arcTo(circle, -math.pi / 2.0, -math.pi, false);
+      if (theta <= 3.0 * math.pi / 2.0) {
+        // Gibbous: mirror terminator bulge on the right.
+        path.arcTo(ellipse, math.pi / 2.0, -math.pi, false);
+      } else {
+        // Crescent: terminator bulges left, subtracting from the lit half.
+        path.arcTo(ellipse, math.pi / 2.0, math.pi, false);
+      }
+    }
+    return path..close();
+  }
+
+  void _paintMoonVector(
+    Canvas canvas,
+    Offset center,
+    double fontSize,
+    Color color,
+  ) {
+    final elongation = _moonElongationDeg();
+    final theta = elongation * math.pi / 180.0;
+    final illum = (1.0 - math.cos(theta)) / 2.0;
+    final r = fontSize * 0.51;
+
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()..color = color.withValues(alpha: 0.20),
+    );
+    if (illum >= 0.04) {
+      canvas.save();
+      if (chartLat < 0.0) {
+        canvas.translate(center.dx, center.dy);
+        canvas.scale(-1.0, 1.0);
+        canvas.translate(-center.dx, -center.dy);
+      }
+      canvas.drawPath(
+        _moonLitPath(center, r, theta),
+        Paint()..color = color,
+      );
+      canvas.restore();
+    }
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()
+        ..color = color.withValues(alpha: 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = (fontSize * 0.075).clamp(0.7, 1.8),
+    );
+  }
+
+  void _drawBodyGlyph(
+    Canvas canvas,
+    Map<String, dynamic> p,
+    Offset center,
+    double fontSize,
+    Color color,
+  ) {
+    final body = _bodyKey(p);
+    final override = glyphStyle.overrideFor(body);
+    final suffix = _suffixFor(p);
+
+    final asset = override?.asset;
+    if (asset != null && asset.isNotEmpty) {
+      final art = GlyphAssetCache.instance.resolve(asset);
+      if (art != null && art.isReady) {
+        _paintArtwork(
+          canvas,
+          art,
+          center,
+          fontSize * 1.55,
+          color: color,
+          tint: !GlyphAssetCache.instance.isBundledColored(asset),
+        );
+        _paintSuffix(canvas, suffix, center, fontSize, color);
+        return;
+      }
+    }
+
+    final customText = override?.text;
+    if (customText != null && customText.isNotEmpty) {
+      _paintUserText(
+        canvas,
+        '$customText$suffix',
+        center,
+        color: color,
+        fontSize: fontSize,
+      );
+      return;
+    }
+
+    if (glyphStyle.pack == GlyphPack.emoji) {
+      var emoji = emojiPackGlyph(body);
+      if (emoji != null) {
+        if (glyphStyle.dynamicSunMoon && body == 'sun') {
+          emoji = emojiSunGlyph(_sunPhase());
+        } else if (glyphStyle.dynamicSunMoon && body == 'moon') {
+          emoji = emojiMoonGlyph(_moonElongationDeg());
+        }
+        _paintUserText(
+          canvas,
+          emoji,
+          center,
+          color: color,
+          fontSize: fontSize * 1.05,
+        );
+        _paintSuffix(canvas, suffix, center, fontSize, color);
+        return;
+      }
+    }
+
+    if (glyphStyle.pack == GlyphPack.classic &&
+        glyphStyle.dynamicSunMoon &&
+        body == 'sun') {
+      final phase = _sunPhase();
+      if (phase == SunGlyphPhase.sunrise || phase == SunGlyphPhase.sunset) {
+        final icon = phase == SunGlyphPhase.sunrise
+            ? 'assets/glyphs/icons8_sunrise.png'
+            : 'assets/glyphs/icons8_sunset.png';
+        final art = GlyphAssetCache.instance.resolve(icon);
+        if (art != null && art.isReady) {
+          _paintArtwork(
+            canvas,
+            art,
+            center,
+            fontSize * 1.62,
+            color: color,
+            tint: false,
+          );
+          _paintSuffix(canvas, suffix, center, fontSize, color);
+          return;
+        }
+      }
+      _paintSunVector(
+        canvas,
+        center,
+        fontSize,
+        color,
+        night: phase == SunGlyphPhase.night,
+      );
+      _paintSuffix(canvas, suffix, center, fontSize, color);
+      return;
+    }
+
+    if (glyphStyle.pack == GlyphPack.classic &&
+        glyphStyle.dynamicSunMoon &&
+        body == 'moon') {
+      _paintMoonVector(canvas, center, fontSize, color);
+      _paintSuffix(canvas, suffix, center, fontSize, color);
+      return;
+    }
+
+    _paintText(
+      canvas,
+      '${p['glyph'] ?? '?'}$suffix',
+      center,
+      color: color,
+      fontSize: fontSize,
+      bold: true,
+    );
   }
 
   void _paintText(
@@ -2882,5 +3311,10 @@ class ChartWheelPainter extends CustomPainter {
       old.chartOverlays != chartOverlays ||
       old.masterOfNativityPlanetName != masterOfNativityPlanetName ||
       old.traditionalLensActive != traditionalLensActive ||
+      old.glyphStyle != glyphStyle ||
+      old.chartLat != chartLat ||
+      old.chartArmc != chartArmc ||
+      old.chartObliquity != chartObliquity ||
+      old.isDayChart != isDayChart ||
       old.themeToken != themeToken;
 }

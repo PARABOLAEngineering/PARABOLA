@@ -5,6 +5,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'design_tokens.dart';
+import 'chart/glyph_assets.dart';
+import 'chart/glyph_style.dart';
 import 'ffi_bridge.dart';
 import 'l10n/kb_localizer.dart';
 import 'models/varga_catalog.dart';
@@ -615,6 +617,43 @@ const ParabolaThemePalette kNeonHackerPalette = ParabolaThemePalette(
   aspectQuincunx: Color(0xFFB967FF),
 );
 
+
+const ParabolaThemePalette kKawaiiBlossomPalette = ParabolaThemePalette(
+  id: 'kawaii_blossom',
+  name: 'Kawaii Blossom',
+  subtitle:
+      'Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents',
+  isBuiltin: true,
+  isDark: false,
+  isColorblindSafe: false,
+  surfaceStyle: 'apple_frosted',
+  cornerRadius: 24.0,
+  useAspectDashPatterns: false,
+  background: Color(0xFFFFF1F6),
+  appBarSurface: Color(0xFFFFE8F1),
+  surface: Color(0xFFFFFFFF),
+  surfaceHighlight: Color(0xFFFFE0EC),
+  primary: Color(0xFFD81B60),
+  secondary: Color(0xFF8E24AA),
+  text: Color(0xFF3B1E2B),
+  textMuted: Color(0xFF6E4C5D),
+  gold: Color(0xFFA15C00),
+  warning: Color(0xFFA84A00),
+  error: Color(0xFFC62828),
+  success: Color(0xFF1B7A43),
+  border: Color(0xFFF2BDD2),
+  fireElement: Color(0xFFD81B60),
+  earthElement: Color(0xFF1B7A43),
+  airElement: Color(0xFFA15C00),
+  waterElement: Color(0xFF0277BD),
+  aspectConjunction: Color(0xFFA15C00),
+  aspectOpposition: Color(0xFFC62828),
+  aspectTrine: Color(0xFF1B7A43),
+  aspectSquare: Color(0xFFC2410C),
+  aspectSextile: Color(0xFF0277BD),
+  aspectQuincunx: Color(0xFF8E24AA),
+);
+
 const List<ParabolaThemePalette> kBuiltinThemes = [
   kCupertinoMidnightPalette,
   kCupertinoDaylightPalette,
@@ -624,6 +663,7 @@ const List<ParabolaThemePalette> kBuiltinThemes = [
   kLiquidGlassPalette,
   kFrostedGlassPalette,
   kNeonHackerPalette,
+  kKawaiiBlossomPalette,
 ];
 
 class AccessibilityConfig {
@@ -840,6 +880,7 @@ class ChartAppearanceConfig {
   final bool wheelFrostedGlass;
   final double wheelBlurSigma;
   final double wheelGlassOpacity;
+  final GlyphStyleConfig glyphs;
 
   const ChartAppearanceConfig({
     this.wallpaperKind = 'none',
@@ -849,6 +890,7 @@ class ChartAppearanceConfig {
     this.wheelFrostedGlass = false,
     this.wheelBlurSigma = 14.0,
     this.wheelGlassOpacity = 0.62,
+    this.glyphs = const GlyphStyleConfig(),
   });
 
   bool get hasWallpaper =>
@@ -890,6 +932,7 @@ class ChartAppearanceConfig {
         wheelGlassOpacity:
             ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.62)
                 .clamp(0.25, 0.96),
+        glyphs: GlyphStyleConfig.fromWire(j['glyphs']),
       );
 
   Map<String, dynamic> toWire() => {
@@ -901,6 +944,7 @@ class ChartAppearanceConfig {
         'wheelFrostedGlass': wheelFrostedGlass,
         'wheelBlurSigma': wheelBlurSigma,
         'wheelGlassOpacity': wheelGlassOpacity,
+        'glyphs': glyphs.toWire(),
       };
 
   ChartAppearanceConfig copyWith({
@@ -912,6 +956,7 @@ class ChartAppearanceConfig {
     bool? wheelFrostedGlass,
     double? wheelBlurSigma,
     double? wheelGlassOpacity,
+    GlyphStyleConfig? glyphs,
   }) =>
       ChartAppearanceConfig(
         wallpaperKind: wallpaperKind ?? this.wallpaperKind,
@@ -923,6 +968,7 @@ class ChartAppearanceConfig {
         wheelFrostedGlass: wheelFrostedGlass ?? this.wheelFrostedGlass,
         wheelBlurSigma: wheelBlurSigma ?? this.wheelBlurSigma,
         wheelGlassOpacity: wheelGlassOpacity ?? this.wheelGlassOpacity,
+        glyphs: glyphs ?? this.glyphs,
       );
 }
 
@@ -2640,7 +2686,9 @@ class AppThemeController extends ChangeNotifier {
       wheelFrostedGlass: next.wheelFrostedGlass,
       wheelBlurSigma: next.wheelBlurSigma.clamp(0.0, 28.0),
       wheelGlassOpacity: next.wheelGlassOpacity.clamp(0.25, 0.96),
+      glyphs: next.glyphs,
     );
+    GlyphAssetCache.instance.warmAll(_chartAppearance.glyphs);
     _persistPrefs(
       () => ParabolaBridge().setChartAppearance(_chartAppearance.toWire()),
       persistToRust: persistToRust,
@@ -2689,6 +2737,121 @@ class AppThemeController extends ChangeNotifier {
       ParabolaBridge.isAvailable &&
       (!Platform.environment.containsKey('FLUTTER_TEST') ||
           Platform.environment.containsKey('PARABOLA_VAULT_DIR'));
+
+  // ── Planet glyph customisation ────────────────────────────────────────────
+
+  void setGlyphStyle(GlyphStyleConfig glyphs, {bool persistToRust = true}) {
+    updateChartAppearance(
+      _chartAppearance.copyWith(glyphs: glyphs),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void setGlyphPack(GlyphPack pack, {bool persistToRust = true}) {
+    setGlyphStyle(
+      _chartAppearance.glyphs.copyWith(pack: pack),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void setDynamicSunMoon(bool enabled, {bool persistToRust = true}) {
+    setGlyphStyle(
+      _chartAppearance.glyphs.copyWith(dynamicSunMoon: enabled),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void setGlyphText(
+    String body,
+    String? text, {
+    bool persistToRust = true,
+  }) {
+    final current = _chartAppearance.glyphs.overrideFor(body);
+    final clean = (text ?? '').trim();
+    final next = (current ?? GlyphOverrideStyle(body: normalizeGlyphBody(body)))
+        .copyWith(
+      text: clean.isEmpty ? null : clean,
+      clearText: clean.isEmpty,
+    );
+    setGlyphStyle(
+      _chartAppearance.glyphs.withOverride(next),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void setGlyphColor(
+    String body,
+    Color? color, {
+    bool persistToRust = true,
+  }) {
+    final current = _chartAppearance.glyphs.overrideFor(body);
+    final next = (current ?? GlyphOverrideStyle(body: normalizeGlyphBody(body)))
+        .copyWith(
+      color: color == null ? null : glyphColorToHex(color),
+      clearColor: color == null,
+    );
+    setGlyphStyle(
+      _chartAppearance.glyphs.withOverride(next),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void clearGlyphOverride(String body, {bool persistToRust = true}) {
+    setGlyphStyle(
+      _chartAppearance.glyphs.withoutOverride(body),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void resetGlyphOverrides({bool persistToRust = true}) {
+    setGlyphStyle(
+      _chartAppearance.glyphs.copyWith(overrides: const []),
+      persistToRust: persistToRust,
+    );
+  }
+
+  /// Copies a user image (PNG/JPG/WebP/SVG) into the Vault and points the
+  /// body at it. The Rust side normalises raster framing and alpha so every
+  /// uploaded glyph tints and optically scales consistently. When the native
+  /// bridge is unavailable (widget tests, web preview) the absolute path is
+  /// stored directly and decoded from disk instead.
+  void importGlyphImage(
+    String sourcePath,
+    String body, {
+    String? label,
+    bool persistToRust = true,
+  }) {
+    final trimmed = sourcePath.trim();
+    if (trimmed.isEmpty) return;
+    final bodyKey = normalizeGlyphBody(body);
+    if (bodyKey.isEmpty) return;
+    if (persistToRust && _canPersistToRust) {
+      try {
+        final raw = ParabolaBridge().importGlyphImage(
+          sourcePath: trimmed,
+          body: bodyKey,
+          label: label,
+        );
+        if (raw != null) {
+          _applyRustPayload(raw);
+          GlyphAssetCache.instance.warmAll(_chartAppearance.glyphs);
+          notifyListeners();
+          return;
+        }
+      } catch (_) {}
+    }
+    final current = _chartAppearance.glyphs.overrideFor(bodyKey);
+    final next =
+        (current ?? GlyphOverrideStyle(body: bodyKey)).copyWith(
+      asset: trimmed,
+      clearText: true,
+    );
+    setGlyphStyle(
+      _chartAppearance.glyphs.withOverride(next),
+      persistToRust: persistToRust,
+    );
+    GlyphAssetCache.instance.warm(trimmed);
+  }
 
   void updateDefaultChartSettings(
     DefaultChartSettingsConfig next, {

@@ -347,6 +347,15 @@ class _AppearanceAndAccessibilityScreenState
                   : '${activePreset.title} • Blur ${appearance.wheelBlurSigma.round()}',
               onTap: () => showChartWallpaperSheet(context),
             ),
+            IosGroupedRow(
+              icon: Icons.palette_rounded,
+              iconBgColor: const Color(0xFFBF5AF2),
+              title: 'Planet Glyphs & Colors',
+              subtitle: appearance.glyphs.overrides.isEmpty
+                  ? 'Theme symbols • Dynamic Sun & Moon on'
+                  : '${appearance.glyphs.overrides.length} customised • Dynamic Sun & Moon ${appearance.glyphs.dynamicSunMoon ? 'on' : 'off'}',
+              onTap: () => showChartGlyphSheet(context),
+            ),
           ],
         ),
         const SizedBox(height: 16),

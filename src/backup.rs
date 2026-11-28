@@ -528,6 +528,7 @@ pub fn is_safe_backup_rel_path(rel: &str) -> bool {
     VAULT_ROOT_CONFIG_FILES.contains(&rel)
         || (parts[0] == "cases" && parts.len() >= 2)
         || (parts[0] == "wallpapers" && parts.len() == 2)
+        || (parts[0] == "glyphs" && parts.len() == 2)
 }
 
 fn collect_vault_files_recursive(
@@ -575,6 +576,7 @@ fn is_media_rel_path(rel: &str) -> bool {
     let parts: Vec<&str> = rel.split('/').collect();
     (parts.len() >= 3 && parts[0] == "cases" && parts[2] == "media")
         || (parts.len() == 2 && parts[0] == "wallpapers")
+        || (parts.len() == 2 && parts[0] == "glyphs")
 }
 
 fn extract_toml_title(raw_bytes: &[u8]) -> Option<String> {
@@ -730,6 +732,13 @@ fn collect_vault_paths_in_root(
             vault_root,
             &vault_root.join("wallpapers"),
             "wallpapers",
+            true,
+            &mut paths,
+        )?;
+        collect_vault_files_recursive(
+            vault_root,
+            &vault_root.join("glyphs"),
+            "glyphs",
             true,
             &mut paths,
         )?;
@@ -1624,6 +1633,10 @@ pub fn restore_vault_backup_with_auth_in_root(
             || (vault_root.join("wallpapers").exists()
                 && fs::read_dir(vault_root.join("wallpapers"))
                     .map(|mut it| it.next().is_some())
+                    .unwrap_or(false))
+            || (vault_root.join("glyphs").exists()
+                && fs::read_dir(vault_root.join("glyphs"))
+                    .map(|mut it| it.next().is_some())
                     .unwrap_or(false));
         if has_existing_data {
             let stamp = Utc::now().format("%Y%m%d_%H%M%S_%3f");
@@ -1648,6 +1661,11 @@ pub fn restore_vault_backup_with_auth_in_root(
         if wallpapers_root.exists() {
             fs::remove_dir_all(&wallpapers_root)
                 .map_err(|e| format!("Failed clearing existing wallpapers before replace restore: {e}"))?;
+        }
+        let glyphs_root = vault_root.join("glyphs");
+        if glyphs_root.exists() {
+            fs::remove_dir_all(&glyphs_root)
+                .map_err(|e| format!("Failed clearing existing glyphs before replace restore: {e}"))?;
         }
         fs::create_dir_all(&cases_root)
             .map_err(|e| format!("Failed recreating cases directory: {e}"))?;
@@ -1789,7 +1807,7 @@ pub fn restore_vault_backup_with_auth_in_root(
         }
 
         let parts: Vec<&str> = rel.split('/').collect();
-        if parts.len() == 2 && parts[0] == "wallpapers" {
+        if parts.len() == 2 && (parts[0] == "wallpapers" || parts[0] == "glyphs") {
             let dest = vault_root.join(rel);
             if let Some(parent) = dest.parent() {
                 fs::create_dir_all(parent)
@@ -1797,7 +1815,7 @@ pub fn restore_vault_backup_with_auth_in_root(
             }
             if !dest.exists() {
                 crate::vault_crypto::write_vault_file_bytes(vault_root, &dest, data)
-                    .map_err(|e| format!("Failed writing wallpaper '{}': {e}", dest.display()))?;
+                    .map_err(|e| format!("Failed writing media asset '{}': {e}", dest.display()))?;
             }
             continue;
         }
@@ -2140,6 +2158,13 @@ pub fn get_backup_system_status_in_root(vault_root: &Path) -> BackupSystemStatus
         vault_root,
         &vault_root.join("wallpapers"),
         "wallpapers",
+        true,
+        &mut paths,
+    );
+    let _ = collect_vault_files_recursive(
+        vault_root,
+        &vault_root.join("glyphs"),
+        "glyphs",
         true,
         &mut paths,
     );

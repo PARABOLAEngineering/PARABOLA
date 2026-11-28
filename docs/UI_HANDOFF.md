@@ -99,3 +99,13 @@ with the Rust bridge built, `flutter run -d linux` plus the viewport list in
 
 These are additive and can land as separate commits on the same branch without
 blocking the merge of what is already verified.
+
+---
+
+## 5. Planet glyphs (landed after this handoff)
+
+`docs/GLYPH_CUSTOMIZATION.md` documents the per-body symbol/artwork/colour model
+and the dynamic Sun/Moon rendering. The only new dependency is `flutter_svg`,
+used lazily for user-imported vector glyphs. Wheel hit-testing is unchanged:
+glyphs are substituted at the same centre, and decoded artwork repaints through
+a `ValueNotifier` rather than rebuilding the gesture layer. No icon packs ship.

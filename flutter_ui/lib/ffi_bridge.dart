@@ -2979,6 +2979,22 @@ class ParabolaBridge {
   Map<String, dynamic>? setChartAppearance(Map<String, dynamic> appearance) =>
       _dispatchUiPrefs({'SetChartAppearance': {'appearance': appearance}});
 
+  Map<String, dynamic>? setGlyphPreferences(Map<String, dynamic> glyphs) =>
+      _dispatchUiPrefs({'SetGlyphPreferences': {'glyphs': glyphs}});
+
+  Map<String, dynamic>? importGlyphImage({
+    required String sourcePath,
+    required String body,
+    String? label,
+  }) =>
+      _dispatchUiPrefs({
+        'ImportGlyphImage': {
+          'source_path': sourcePath,
+          'body': body,
+          if (label != null) 'label': label,
+        },
+      });
+
   Map<String, dynamic>? importChartWallpaper({
     required String sourcePath,
     String? label,

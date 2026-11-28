@@ -265,6 +265,8 @@ pub struct ChartAppearancePreferences {
     pub wheel_blur_sigma: f64,
     #[serde(default = "default_wheel_glass_opacity")]
     pub wheel_glass_opacity: f64,
+    #[serde(default)]
+    pub glyphs: GlyphPreferences,
 }
 
 impl Default for ChartAppearancePreferences {
@@ -277,6 +279,7 @@ impl Default for ChartAppearancePreferences {
             wheel_frosted_glass: false,
             wheel_blur_sigma: default_wheel_blur_sigma(),
             wheel_glass_opacity: default_wheel_glass_opacity(),
+            glyphs: GlyphPreferences::default(),
         }
     }
 }
@@ -311,6 +314,173 @@ impl ChartAppearancePreferences {
         self.wallpaper_dim = self.wallpaper_dim.clamp(0.0, 0.85);
         self.wheel_blur_sigma = self.wheel_blur_sigma.clamp(0.0, 28.0);
         self.wheel_glass_opacity = self.wheel_glass_opacity.clamp(0.25, 0.96);
+        self.glyphs = std::mem::take(&mut self.glyphs).sanitized();
+        self
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Planet glyph customization
+// ---------------------------------------------------------------------------
+
+/// One body's deviation from the active glyph pack.
+///
+/// Resolution order is `asset` -> `text` -> pack glyph. `color` is independent
+/// and applies to whichever glyph wins. Empty/absent fields mean "inherit".
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct GlyphOverride {
+    #[serde(default)]
+    pub body: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// Vault-relative path, e.g. `glyphs/sun_ab12cd34.png` or `.svg`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset: Option<String>,
+    /// `#RRGGBB`. Absent means the theme's glyph colour.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+}
+
+impl GlyphOverride {
+    fn is_empty(&self) -> bool {
+        self.text.is_none() && self.asset.is_none() && self.color.is_none()
+    }
+}
+
+fn default_glyph_pack() -> String {
+    "classic".to_string()
+}
+
+/// The two glyph packs PARABOLA ships: the classic Unicode symbols and the
+/// emoji pack. Anything unrecognised falls back to classic.
+pub const GLYPH_PACKS: &[&str] = &["classic", "emoji"];
+
+pub fn normalize_glyph_pack(raw: &str) -> String {
+    let clean = raw.trim().to_ascii_lowercase().replace('-', "_");
+    match clean.as_str() {
+        "emoji" | "emojis" | "emoji_pack" => "emoji".to_string(),
+        _ => "classic".to_string(),
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GlyphPreferences {
+    /// Active glyph pack: `classic` (Unicode) or `emoji`.
+    #[serde(default = "default_glyph_pack")]
+    pub pack: String,
+    /// Draw the Sun across its daily states and the Moon as its current phase
+    /// instead of one static symbol. Applies to both packs.
+    #[serde(default = "default_true_flag")]
+    pub dynamic_sun_moon: bool,
+    #[serde(default)]
+    pub overrides: Vec<GlyphOverride>,
+}
+
+impl Default for GlyphPreferences {
+    fn default() -> Self {
+        Self {
+            pack: default_glyph_pack(),
+            dynamic_sun_moon: true,
+            overrides: Vec::new(),
+        }
+    }
+}
+
+/// Canonical body key used in overrides: lowercase, single spaces.
+fn normalize_glyph_body(raw: &str) -> Option<String> {
+    let body = raw
+        .trim()
+        .to_ascii_lowercase()
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    if body.is_empty() || body.len() > 32 {
+        return None;
+    }
+    if !body
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == ' ' || c == '-' || c == '_')
+    {
+        return None;
+    }
+    Some(body)
+}
+
+/// Accepts `#RRGGBB`, `RRGGBB`, `#RGB`, `#RRGGBBAA` (alpha dropped).
+fn normalize_glyph_color(raw: &str) -> Option<String> {
+    let hex = raw.trim().trim_start_matches('#');
+    let upper = hex.to_ascii_uppercase();
+    if !upper.chars().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    match upper.len() {
+        3 => {
+            let mut expanded = String::with_capacity(6);
+            for c in upper.chars() {
+                expanded.push(c);
+                expanded.push(c);
+            }
+            Some(format!("#{expanded}"))
+        }
+        6 => Some(format!("#{upper}")),
+        8 => Some(format!("#{}", &upper[..6])),
+        _ => None,
+    }
+}
+
+/// Vault-relative glyph asset: exactly one file in `glyphs/`, png or svg.
+fn normalize_glyph_asset(raw: &str) -> Option<String> {
+    let path = raw.trim().replace('\\', "/");
+    let rest = path.strip_prefix("glyphs/")?;
+    if rest.is_empty() || rest.len() > 96 || rest.contains('/') || rest.contains("..") {
+        return None;
+    }
+    let ext = rest.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase())?;
+    if !matches!(ext.as_str(), "png" | "svg") {
+        return None;
+    }
+    let stem_ok = rest
+        .rsplit_once('.')
+        .map(|(s, _)| {
+            !s.is_empty()
+                && s.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        })
+        .unwrap_or(false);
+    if !stem_ok {
+        return None;
+    }
+    Some(format!("glyphs/{rest}"))
+}
+
+impl GlyphPreferences {
+    pub fn sanitized(mut self) -> Self {
+        self.pack = normalize_glyph_pack(&self.pack);
+        let mut clean: Vec<GlyphOverride> = Vec::new();
+        for mut ov in std::mem::take(&mut self.overrides) {
+            let Some(body) = normalize_glyph_body(&ov.body) else {
+                continue;
+            };
+            ov.body = body;
+            ov.text = ov
+                .text
+                .map(|t| t.trim().to_string())
+                .filter(|t| !t.is_empty() && t.chars().count() <= 8);
+            ov.asset = ov.asset.as_deref().and_then(normalize_glyph_asset);
+            ov.color = ov.color.as_deref().and_then(normalize_glyph_color);
+            if ov.is_empty() {
+                continue;
+            }
+            // Last override for a body wins; keeps the list deterministic.
+            if let Some(existing) = clean.iter_mut().find(|e| e.body == ov.body) {
+                *existing = ov;
+            } else if clean.len() < 40 {
+                clean.push(ov);
+            }
+        }
+        self.overrides = clean;
         self
     }
 }
@@ -1817,6 +1987,42 @@ pub fn builtin_themes() -> Vec<ThemePalette> {
             aspect_sextile: "#00F0FF".to_string(),
             aspect_quincunx: "#B967FF".to_string(),
         },
+        ThemePalette {
+            id: "kawaii_blossom".to_string(),
+            name: "Kawaii Blossom".to_string(),
+            subtitle:
+                "Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents"
+                    .to_string(),
+            is_builtin: true,
+            is_dark: false,
+            is_colorblind_safe: false,
+            surface_style: "apple_frosted".to_string(),
+            corner_radius: 24.0,
+            use_aspect_dash_patterns: false,
+            background: "#FFF1F6".to_string(),
+            app_bar_surface: "#FFE8F1".to_string(),
+            surface: "#FFFFFF".to_string(),
+            surface_highlight: "#FFE0EC".to_string(),
+            primary: "#D81B60".to_string(),
+            secondary: "#8E24AA".to_string(),
+            text: "#3B1E2B".to_string(),
+            text_muted: "#6E4C5D".to_string(),
+            gold: "#A15C00".to_string(),
+            warning: "#A84A00".to_string(),
+            error: "#C62828".to_string(),
+            success: "#1B7A43".to_string(),
+            border: "#F2BDD2".to_string(),
+            fire_element: "#D81B60".to_string(),
+            earth_element: "#1B7A43".to_string(),
+            air_element: "#A15C00".to_string(),
+            water_element: "#0277BD".to_string(),
+            aspect_conjunction: "#A15C00".to_string(),
+            aspect_opposition: "#C62828".to_string(),
+            aspect_trine: "#1B7A43".to_string(),
+            aspect_square: "#C2410C".to_string(),
+            aspect_sextile: "#0277BD".to_string(),
+            aspect_quincunx: "#8E24AA".to_string(),
+        },
     ]
 }
 
@@ -2366,6 +2572,260 @@ pub fn import_chart_wallpaper(
     import_chart_wallpaper_in_root(&resolve_vault_root_dir(), source_path, label)
 }
 
+// ---------------------------------------------------------------------------
+// Glyph preferences + artwork import
+// ---------------------------------------------------------------------------
+
+pub(crate) fn set_glyph_preferences_in_root(
+    vault_root: &Path,
+    glyphs: GlyphPreferences,
+) -> Result<UiPreferencesPayload, String> {
+    let mut store = load_store_file_in_root(vault_root);
+    store.chart_appearance.glyphs = glyphs.sanitized();
+    save_store_file_in_root(vault_root, &store)?;
+    Ok(materialize_payload(&store))
+}
+
+pub fn set_glyph_preferences(glyphs: GlyphPreferences) -> Result<UiPreferencesPayload, String> {
+    set_glyph_preferences_in_root(&resolve_vault_root_dir(), glyphs)
+}
+
+const GLYPH_MAX_BYTES: u64 = 4 * 1024 * 1024;
+const GLYPH_CANVAS_PX: u32 = 256;
+const GLYPH_ART_PX: u32 = 240;
+
+/// Converts any raster glyph into a square, tint-ready RGBA PNG.
+///
+/// * Artwork on a solid white/black background is converted to alpha coverage,
+///   so screenshots and flat PNGs tint correctly instead of painting a block.
+/// * Transparent artwork keeps its own alpha, so multi-colour SVGs/PNGs survive.
+/// * The visible marks are cropped, padded and centred so every body renders at
+///   a consistent optical size regardless of the source framing.
+fn normalize_glyph_raster(bytes: &[u8]) -> Result<Vec<u8>, String> {
+    use image::ImageEncoder;
+    use image::RgbaImage;
+
+    let decoded = image::load_from_memory(bytes)
+        .map_err(|e| format!("Unsupported or corrupt glyph image: {e}"))?;
+    let rgba = decoded.to_rgba8();
+    let (width, height) = rgba.dimensions();
+    if width == 0 || height == 0 {
+        return Err("Glyph image has no pixels".to_string());
+    }
+
+    let corners = [
+        (0, 0),
+        (width - 1, 0),
+        (0, height - 1),
+        (width - 1, height - 1),
+    ];
+    let opaque_corners = corners
+        .iter()
+        .all(|&(x, y)| rgba.get_pixel(x, y)[3] >= 250);
+    // `Some(255)` = white paper, `Some(0)` = black paper, `None` = real alpha.
+    let mut paper: Option<u8> = None;
+    if opaque_corners {
+        let mut luma_sum = 0.0f64;
+        for &(x, y) in &corners {
+            let px = rgba.get_pixel(x, y);
+            luma_sum += 0.299 * f64::from(px[0])
+                + 0.587 * f64::from(px[1])
+                + 0.114 * f64::from(px[2]);
+        }
+        let avg = luma_sum / corners.len() as f64;
+        if avg >= 200.0 {
+            paper = Some(255);
+        } else if avg <= 60.0 {
+            paper = Some(0);
+        }
+    }
+
+    let mut ink = RgbaImage::new(width, height);
+    let mut min_x = width;
+    let mut min_y = height;
+    let mut max_x = 0u32;
+    let mut max_y = 0u32;
+    let mut found = false;
+    for y in 0..height {
+        for x in 0..width {
+            let px = rgba.get_pixel(x, y);
+            let coverage = match paper {
+                Some(backdrop) => {
+                    let luma = 0.299 * f64::from(px[0])
+                        + 0.587 * f64::from(px[1])
+                        + 0.114 * f64::from(px[2]);
+                    let raw = if backdrop == 255 {
+                        255.0 - luma
+                    } else {
+                        luma
+                    };
+                    raw.clamp(0.0, 255.0) as u8
+                }
+                None => px[3],
+            };
+            if coverage >= 24 {
+                found = true;
+                min_x = min_x.min(x);
+                min_y = min_y.min(y);
+                max_x = max_x.max(x);
+                max_y = max_y.max(y);
+            }
+            ink.put_pixel(x, y, image::Rgba([255, 255, 255, coverage]));
+        }
+    }
+    if !found {
+        return Err("Glyph image has no visible marks (all transparent)".to_string());
+    }
+
+    let pad = 2u32;
+    let bx = min_x.saturating_sub(pad);
+    let by = min_y.saturating_sub(pad);
+    let bw = (max_x - min_x + 1 + pad * 2).min(width - bx);
+    let bh = (max_y - min_y + 1 + pad * 2).min(height - by);
+    let cropped = image::imageops::crop_imm(&ink, bx, by, bw, bh).to_image();
+
+    let scale = (GLYPH_ART_PX as f64 / bw as f64).min(GLYPH_ART_PX as f64 / bh as f64);
+    let tw = ((bw as f64 * scale).round() as u32).clamp(1, GLYPH_ART_PX);
+    let th = ((bh as f64 * scale).round() as u32).clamp(1, GLYPH_ART_PX);
+    let resized = image::imageops::resize(&cropped, tw, th, image::imageops::FilterType::Lanczos3);
+
+    let mut canvas = RgbaImage::new(GLYPH_CANVAS_PX, GLYPH_CANVAS_PX);
+    let ox = (GLYPH_CANVAS_PX - tw) / 2;
+    let oy = (GLYPH_CANVAS_PX - th) / 2;
+    image::imageops::overlay(&mut canvas, &resized, i64::from(ox), i64::from(oy));
+
+    let mut out = Vec::new();
+    image::codecs::png::PngEncoder::new(&mut out)
+        .write_image(
+            canvas.as_raw(),
+            GLYPH_CANVAS_PX,
+            GLYPH_CANVAS_PX,
+            image::ExtendedColorType::Rgba8,
+        )
+        .map_err(|e| format!("Failed encoding glyph PNG: {e}"))?;
+    Ok(out)
+}
+
+fn svg_is_safe(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    lower.contains("<svg")
+        && !lower.contains("<script")
+        && !lower.contains("<!entity")
+        && !lower.contains("href=\"http")
+        && !lower.contains("href='http")
+        && !lower.contains("javascript:")
+}
+
+pub(crate) fn import_glyph_image_in_root(
+    vault_root: &Path,
+    source_path: &str,
+    body: &str,
+    label: Option<&str>,
+) -> Result<UiPreferencesPayload, String> {
+    let body_key = normalize_glyph_body(body)
+        .ok_or_else(|| format!("Invalid glyph body name '{body}'"))?;
+    let src = Path::new(source_path.trim());
+    if !src.is_file() {
+        return Err(format!("Glyph image not found at '{}'", src.display()));
+    }
+    let meta = fs::metadata(src)
+        .map_err(|e| format!("Failed reading glyph image '{}': {e}", src.display()))?;
+    if meta.len() == 0 {
+        return Err("Glyph image file is empty".to_string());
+    }
+    if meta.len() > GLYPH_MAX_BYTES {
+        return Err("Glyph image exceeds 4 MiB limit".to_string());
+    }
+
+    let ext = src
+        .extension()
+        .and_then(|s| s.to_str())
+        .map(|s| s.trim().to_ascii_lowercase())
+        .unwrap_or_default();
+    let bytes = fs::read(src)
+        .map_err(|e| format!("Failed reading glyph bytes '{}': {e}", src.display()))?;
+    let hash8 = &blake3::hash(&bytes).to_hex().to_string()[..8];
+
+    let raw_stem = label
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| src.file_stem().and_then(|s| s.to_str()))
+        .unwrap_or("glyph");
+    let safe_stem: String = raw_stem
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                c.to_ascii_lowercase()
+            } else {
+                '_'
+            }
+        })
+        .collect::<String>()
+        .trim_matches('_')
+        .chars()
+        .take(36)
+        .collect();
+
+    let (payload, out_ext) = match ext.as_str() {
+        "svg" => {
+            let text = String::from_utf8_lossy(&bytes);
+            if !svg_is_safe(&text) {
+                return Err(
+                    "SVG glyph rejected: expected a plain <svg> without scripts, entities or remote references"
+                        .to_string(),
+                );
+            }
+            (bytes, "svg")
+        }
+        "png" | "jpg" | "jpeg" | "webp" => (normalize_glyph_raster(&bytes)?, "png"),
+        other => {
+            return Err(format!(
+                "Unsupported glyph format '.{other}' (expected png, jpg, webp or svg)"
+            ))
+        }
+    };
+
+    let glyphs_dir = vault_root.join("glyphs");
+    fs::create_dir_all(&glyphs_dir)
+        .map_err(|e| format!("Failed creating glyphs directory: {e}"))?;
+    let stem = if safe_stem.is_empty() {
+        "glyph".to_string()
+    } else {
+        safe_stem
+    };
+    let filename = format!("{stem}_{body_key}_{hash8}.{out_ext}")
+        .replace(' ', "_");
+    let dest = glyphs_dir.join(&filename);
+    crate::cases::write_atomic(&dest, &payload)
+        .map_err(|e| format!("Failed writing glyph into Vault: {e}"))?;
+
+    let mut store = load_store_file_in_root(vault_root);
+    let asset = format!("glyphs/{filename}");
+    let mut glyphs = store.chart_appearance.glyphs.clone();
+    if let Some(existing) = glyphs.overrides.iter_mut().find(|o| o.body == body_key) {
+        existing.asset = Some(asset);
+        existing.text = None;
+    } else {
+        glyphs.overrides.push(GlyphOverride {
+            body: body_key,
+            text: None,
+            asset: Some(asset),
+            color: None,
+        });
+    }
+    store.chart_appearance.glyphs = glyphs.sanitized();
+    save_store_file_in_root(vault_root, &store)?;
+    Ok(materialize_payload(&store))
+}
+
+pub fn import_glyph_image(
+    source_path: &str,
+    body: &str,
+    label: Option<&str>,
+) -> Result<UiPreferencesPayload, String> {
+    import_glyph_image_in_root(&resolve_vault_root_dir(), source_path, body, label)
+}
+
 pub(crate) fn set_default_chart_settings_in_root(
     vault_root: &Path,
     settings: DefaultChartSettings,
@@ -2862,7 +3322,7 @@ mod tests {
     #[test]
     fn builtin_themes_pass_wcag_aa_and_include_apple_and_colorblind() {
         let builtins = builtin_themes();
-        assert_eq!(builtins.len(), 8);
+        assert_eq!(builtins.len(), 9);
         assert_eq!(builtins[0].id, "cupertino_dark");
 
         for theme in &builtins {
@@ -2880,6 +3340,11 @@ mod tests {
         assert_eq!(fg.surface_style, "heavy_frosted");
         let nh = builtins.iter().find(|t| t.id == "neon_hacker").unwrap();
         assert_eq!(nh.surface_style, "hacker_terminal");
+
+        let kw = builtins.iter().find(|t| t.id == "kawaii_blossom").unwrap();
+        assert!(!kw.is_dark);
+        assert_eq!(kw.surface_style, "apple_frosted");
+        assert_eq!(kw.corner_radius, 24.0);
 
         let cb = builtins
             .iter()
@@ -3446,4 +3911,111 @@ mod tests {
 
         let _ = fs::remove_dir_all(&tmp);
     }
+    #[test]
+    fn glyph_colors_accept_common_hex_forms() {
+        assert_eq!(normalize_glyph_color("#abc").as_deref(), Some("#AABBCC"));
+        assert_eq!(normalize_glyph_color("ff8800").as_deref(), Some("#FF8800"));
+        assert_eq!(normalize_glyph_color("#FF880080").as_deref(), Some("#FF8800"));
+        assert_eq!(normalize_glyph_color("#12").as_deref(), None);
+        assert_eq!(normalize_glyph_color("nope").as_deref(), None);
+    }
+
+    #[test]
+    fn glyph_assets_are_vault_relative_and_extension_limited() {
+        assert_eq!(
+            normalize_glyph_asset("glyphs/sun_a1b2c3d4.png").as_deref(),
+            Some("glyphs/sun_a1b2c3d4.png")
+        );
+        assert_eq!(
+            normalize_glyph_asset("glyphs\\moon_a1.svg").as_deref(),
+            Some("glyphs/moon_a1.svg")
+        );
+        assert_eq!(normalize_glyph_asset("glyphs/../secret.png"), None);
+        assert_eq!(normalize_glyph_asset("/abs/path.png"), None);
+        assert_eq!(normalize_glyph_asset("glyphs/file.gif"), None);
+        assert_eq!(normalize_glyph_asset("glyphs/noext"), None);
+    }
+
+    #[test]
+    fn glyph_preferences_sanitize_duplicates_and_bad_entries() {
+        let prefs = GlyphPreferences {
+            pack: "emoji".to_string(),
+            dynamic_sun_moon: true,
+            overrides: vec![
+                GlyphOverride {
+                    body: " Sun ".to_string(),
+                    text: Some("☀".to_string()),
+                    asset: None,
+                    color: Some("#abc".to_string()),
+                },
+                GlyphOverride {
+                    body: "sun".to_string(),
+                    text: Some("SOL".to_string()),
+                    asset: None,
+                    color: Some("#FF8800".to_string()),
+                },
+                GlyphOverride {
+                    body: "Moon".to_string(),
+                    text: Some("too-long-text".to_string()),
+                    asset: None,
+                    color: None,
+                },
+                GlyphOverride {
+                    body: "bad body!".to_string(),
+                    text: Some("X".to_string()),
+                    asset: None,
+                    color: None,
+                },
+                GlyphOverride {
+                    body: "Mars".to_string(),
+                    text: None,
+                    asset: Some("glyphs/mars.png".to_string()),
+                    color: None,
+                },
+            ],
+        };
+        let clean = prefs.sanitized();
+        assert_eq!(clean.pack, "emoji");
+        assert_eq!(clean.overrides.len(), 2);
+        let sun = clean.overrides.iter().find(|o| o.body == "sun").unwrap();
+        assert_eq!(sun.text.as_deref(), Some("SOL"));
+        assert_eq!(sun.color.as_deref(), Some("#FF8800"));
+        let mars = clean.overrides.iter().find(|o| o.body == "mars").unwrap();
+        assert_eq!(mars.asset.as_deref(), Some("glyphs/mars.png"));
+        assert!(clean.overrides.iter().all(|o| o.body != "moon"));
+        assert!(clean.overrides.iter().all(|o| o.body != "bad body!"));
+    }
+
+    #[test]
+    fn glyph_pack_names_normalize_to_the_two_shipped_packs() {
+        assert_eq!(normalize_glyph_pack("Emoji"), "emoji");
+        assert_eq!(normalize_glyph_pack("emoji-pack"), "emoji");
+        assert_eq!(normalize_glyph_pack("emoji_pack"), "emoji");
+        assert_eq!(normalize_glyph_pack("classic"), "classic");
+        assert_eq!(normalize_glyph_pack("unicode"), "classic");
+        assert_eq!(normalize_glyph_pack("  "), "classic");
+        assert_eq!(GLYPH_PACKS.len(), 2);
+    }
+
+    #[test]
+    fn glyph_preferences_round_trip_through_wire_names() {
+        let prefs = GlyphPreferences {
+            pack: "classic".to_string(),
+            dynamic_sun_moon: false,
+            overrides: vec![GlyphOverride {
+                body: "jupiter".to_string(),
+                text: Some("J".to_string()),
+                asset: None,
+                color: Some("#FFD60A".to_string()),
+            }],
+        };
+        let json = serde_json::to_string(&prefs).unwrap();
+        assert!(json.contains("\"pack\":\"classic\""));
+        assert!(json.contains("\"dynamicSunMoon\":false"));
+        assert!(json.contains("\"body\":\"jupiter\""));
+        let back: GlyphPreferences = serde_json::from_str(&json).unwrap();
+        assert!(!back.dynamic_sun_moon);
+        assert_eq!(back.overrides[0].text.as_deref(), Some("J"));
+    }
+
 }

@@ -75,6 +75,32 @@ pub enum ThemeSubcommand {
         #[arg(long)]
         json: bool,
     },
+    /// Customise planet glyphs, colours and dynamic Sun/Moon rendering
+    Glyphs {
+        /// Glyph pack: classic (Unicode) or emoji
+        #[arg(long)]
+        pack: Option<String>,
+        /// Enable/disable phase-aware Moon and horizon-aware Sun glyphs
+        #[arg(long)]
+        dynamic: Option<bool>,
+        /// Body name to edit (Sun, Moon, Mercury, Chiron, ...)
+        #[arg(long)]
+        body: Option<String>,
+        /// Custom Unicode/emoji glyph text (empty string clears)
+        #[arg(long)]
+        text: Option<String>,
+        /// Hex colour (#RRGGBB); "theme"/"none" restores the theme colour
+        #[arg(long)]
+        color: Option<String>,
+        /// Import PNG/JPG/WebP/SVG artwork for --body
+        #[arg(long)]
+        image: Option<String>,
+        /// Remove every override for --body
+        #[arg(long)]
+        reset: bool,
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 #[derive(Args)]
@@ -344,6 +370,123 @@ pub fn handle_theme_cli(args: ThemeArgs) -> RecoveryResult<()> {
                 },
                 "Unexpected response saving chart wallpaper settings"
             )
+        }
+        ThemeSubcommand::Glyphs {
+            pack,
+            dynamic,
+            body,
+            text,
+            color,
+            image,
+            reset,
+            json,
+        } => {
+            let CommandResult::UiPreferences { mut preferences } =
+                dispatch_intent_traced(&Command::GetUiPreferences)
+            else {
+                return cli_err("Unexpected response loading UI preferences");
+            };
+            let body_key = body
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(|s| s.to_ascii_lowercase());
+
+            if let Some(src_path) = image {
+                let Some(body) = body_key.clone() else {
+                    return cli_err("--image requires --body (e.g. --body Sun)");
+                };
+                match dispatch_intent_traced(&Command::ImportGlyphImage {
+                    source_path: src_path,
+                    body,
+                    label: None,
+                }) {
+                    CommandResult::UiPreferences { preferences: p } => preferences = p,
+                    CommandResult::Error { reason } => return cli_err(reason),
+                    _ => return cli_err("Unexpected glyph import result"),
+                }
+            } else {
+                let mut glyphs = preferences.chart_appearance.glyphs.clone();
+                if let Some(p) = pack {
+                    glyphs.pack = crate::ui_theme::normalize_glyph_pack(&p);
+                }
+                if let Some(v) = dynamic {
+                    glyphs.dynamic_sun_moon = v;
+                }
+                if reset {
+                    match body_key.as_deref() {
+                        Some(b) => glyphs
+                            .overrides
+                            .retain(|o| !o.body.eq_ignore_ascii_case(b)),
+                        None => glyphs.overrides.clear(),
+                    }
+                } else if let Some(b) = body_key.as_deref() {
+                    if text.is_some() || color.is_some() {
+                        let mut ov = glyphs
+                            .overrides
+                            .iter()
+                            .find(|o| o.body.eq_ignore_ascii_case(b))
+                            .cloned()
+                            .unwrap_or_default();
+                        ov.body = b.to_string();
+                        if let Some(t) = &text {
+                            ov.text = if t.trim().is_empty() {
+                                None
+                            } else {
+                                Some(t.trim().to_string())
+                            };
+                        }
+                        if let Some(c) = &color {
+                            let norm = c.trim().to_ascii_lowercase();
+                            ov.color = if matches!(norm.as_str(), "theme" | "none" | "clear")
+                            {
+                                None
+                            } else {
+                                Some(c.trim().to_string())
+                            };
+                        }
+                        if let Some(existing) =
+                            glyphs.overrides.iter_mut().find(|o| o.body.eq_ignore_ascii_case(b))
+                        {
+                            *existing = ov;
+                        } else {
+                            glyphs.overrides.push(ov);
+                        }
+                    } else if !reset {
+                        return cli_err(
+                            "--body requires --text, --color, --image or --reset",
+                        );
+                    }
+                }
+
+                match dispatch_intent_traced(&Command::SetGlyphPreferences {
+                    glyphs: glyphs.sanitized(),
+                }) {
+                    CommandResult::UiPreferences { preferences: p } => preferences = p,
+                    CommandResult::Error { reason } => return cli_err(reason),
+                    _ => return cli_err("Unexpected glyph preference result"),
+                }
+            }
+
+            let glyphs = &preferences.chart_appearance.glyphs;
+            print_json_or(json, glyphs, |g| {
+                println!(
+                    "Planet glyphs: pack={}, dynamic_sun_moon={}, overrides={}",
+                    g.pack,
+                    g.dynamic_sun_moon,
+                    g.overrides.len()
+                );
+                for ov in &g.overrides {
+                    println!(
+                        "  {:<12} text={} asset={} color={}",
+                        ov.body,
+                        ov.text.as_deref().unwrap_or("-"),
+                        ov.asset.as_deref().unwrap_or("-"),
+                        ov.color.as_deref().unwrap_or("theme"),
+                    );
+                }
+            });
+            RecoveryResult::Success(())
         }
     }
 }

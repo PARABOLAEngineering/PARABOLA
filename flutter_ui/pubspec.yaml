@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
   intl: any
   ffi: ^2.2.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -26,6 +27,7 @@ flutter:
   assets:
     - assets/images/parabola_logo.png
     - assets/fonts/DEJAVU-LICENSE.txt
+    - assets/glyphs/
     - assets/licenses/
     - assets/knowledge/nasa/
     - assets/knowledge/sabian/

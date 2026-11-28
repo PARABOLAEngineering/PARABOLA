@@ -2,7 +2,10 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../chart/glyph_emoji_pack.dart';
+import '../chart/glyph_style.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
@@ -1675,6 +1678,503 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
             ];
           },
     );
+
+// ── Planet Glyphs, Colors & Dynamic Sun/Moon Sheet ───────────────────────────
+
+const List<({String body, String glyph})> _kGlyphBodies = [
+  (body: 'Sun', glyph: '☉'),
+  (body: 'Moon', glyph: '☽'),
+  (body: 'Mercury', glyph: '☿'),
+  (body: 'Venus', glyph: '♀'),
+  (body: 'Mars', glyph: '♂'),
+  (body: 'Jupiter', glyph: '♃'),
+  (body: 'Saturn', glyph: '♄'),
+  (body: 'Uranus', glyph: '♅'),
+  (body: 'Neptune', glyph: '♆'),
+  (body: 'Pluto', glyph: '♇'),
+  (body: 'Chiron', glyph: '⚷'),
+  (body: 'Mean Node', glyph: '☊'),
+  (body: 'South Node', glyph: '☋'),
+];
+
+const List<Color> _kGlyphSwatches = [
+  Color(0xFFFFFFFF),
+  Color(0xFFF2F2F7),
+  Color(0xFFA1A1AA),
+  Color(0xFF5C5C62),
+  Color(0xFF1D1D1F),
+  Color(0xFF0A84FF),
+  Color(0xFF64D2FF),
+  Color(0xFF5E5CE6),
+  Color(0xFFBF5AF2),
+  Color(0xFFCC79A7),
+  Color(0xFFFF375F),
+  Color(0xFFFF453A),
+  Color(0xFFFF9F0A),
+  Color(0xFFFFD60A),
+  Color(0xFFF0E442),
+  Color(0xFF30D158),
+  Color(0xFF56B4E9),
+  Color(0xFFE69F00),
+  Color(0xFFD55E00),
+  Color(0xFF00C7BE),
+];
+
+class _GlyphColorChoice {
+  final Color? color;
+  const _GlyphColorChoice(this.color);
+}
+
+Widget _glyphPackRow(
+  BuildContext ctx,
+  AppThemeController ctrl,
+  String title,
+  String subtitle,
+  GlyphPack pack,
+  Key key,
+) {
+  final selected = ctrl.chartAppearance.glyphs.pack == pack;
+  return IosGroupedRow(
+    key: key,
+    icon: pack == GlyphPack.emoji ? Icons.emoji_emotions_rounded : Icons.text_fields_rounded,
+    iconBgColor: pack == GlyphPack.emoji
+        ? const Color(0xFFFF9F0A)
+        : AppTheme.secondary,
+    title: title,
+    subtitle: subtitle,
+    trailing: Icon(
+      selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+      size: 19,
+      color: selected ? AppTheme.secondary : AppTheme.textMuted,
+    ),
+    onTap: selected ? null : () => ctrl.setGlyphPack(pack),
+  );
+}
+
+Future<void> showChartGlyphSheet(BuildContext context) =>
+    _showIosDraggableSheet(
+      context: context,
+      sheetKey: const Key('chart_glyph_sheet'),
+      minChildSize: 0.55,
+      icon: Icons.palette_rounded,
+      title: 'Planet Glyphs & Colors',
+      trailingBuilder: (_, ctrl) {
+        if (ctrl.chartAppearance.glyphs.overrides.isEmpty) return null;
+        return TextButton(
+          key: const Key('glyph_reset_all_btn'),
+          onPressed: () => ctrl.resetGlyphOverrides(),
+          child: const Text('Reset all'),
+        );
+      },
+      childrenBuilder: (ctx, ctrl) {
+        final style = ctrl.chartAppearance.glyphs;
+        return [
+          Text(
+            'Keep the classic symbols, type any Unicode or emoji character, or '
+            'import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and '
+            'sunrise/sunset stay live on the wheel; glyph hit targets never move.',
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: 12,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
+          IosGroupedCard(
+            header: 'GLYPH PACK',
+            children: [
+              _glyphPackRow(
+                ctx,
+                ctrl,
+                'Classic Symbols',
+                'Unicode planets, aspects and nodes',
+                GlyphPack.classic,
+                const Key('glyph_pack_classic_btn'),
+              ),
+              _glyphPackRow(
+                ctx,
+                ctrl,
+                'Emoji Pack',
+                '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu',
+                GlyphPack.emoji,
+                const Key('glyph_pack_emoji_btn'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          IosGroupedCard(
+            header: 'DYNAMIC SUN & MOON',
+            children: [
+              SwitchListTile.adaptive(
+                key: const Key('glyph_dynamic_sun_moon_switch'),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                title: Text(
+                  'Phase-aware Moon · horizon-aware Sun',
+                  style: TextStyle(
+                    color: AppTheme.text,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: Text(
+                  'Moon waxes and wanes from the true Sun–Moon angle. The Sun '
+                  'shows sunrise/sunset glyphs within ±6° of the horizon.',
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                ),
+                value: style.dynamicSunMoon,
+                onChanged: (v) => ctrl.setDynamicSunMoon(v),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          IosGroupedCard(
+            header: 'CELESTIAL BODY GLYPHS',
+            children: [
+              for (final entry in _kGlyphBodies)
+                _glyphBodyRow(ctx, ctrl, entry.body, entry.glyph),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the '
+            'Icons8 free licence with attribution in Open Source Licenses.',
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: 10.5,
+              height: 1.4,
+            ),
+          ),
+        ];
+      },
+    );
+
+Widget _glyphBodyRow(
+  BuildContext ctx,
+  AppThemeController ctrl,
+  String body,
+  String fallbackGlyph,
+) {
+  final key = body.toLowerCase().replaceAll(' ', '_');
+  final style = ctrl.chartAppearance.glyphs;
+  final override = style.overrideFor(body);
+  final previewColor = override?.colorValue ?? AppTheme.text;
+  final asset = override?.asset;
+  final file = asset == null ? null : resolveWallpaperFile(asset);
+  final packGlyph =
+      style.pack == GlyphPack.emoji
+          ? (emojiPackGlyph(body) ?? fallbackGlyph)
+          : fallbackGlyph;
+  final subtitleParts = <String>[];
+  if (override?.text != null) subtitleParts.add('Symbol ${override!.text}');
+  if (asset != null) subtitleParts.add('Custom artwork');
+  if (override?.color != null) subtitleParts.add('Custom colour');
+
+  Widget preview() {
+    if (file != null) {
+      final lower = file.path.toLowerCase();
+      if (lower.endsWith('.svg')) {
+        return SvgPicture(
+          SvgFileLoader(file),
+          width: 26,
+          height: 26,
+          colorFilter: ColorFilter.mode(previewColor, BlendMode.srcIn),
+        );
+      }
+      return Image.file(
+        file,
+        width: 26,
+        height: 26,
+        color: previewColor,
+        colorBlendMode: BlendMode.srcIn,
+        errorBuilder: (_, _, _) => Text(
+          fallbackGlyph,
+          style: TextStyle(color: previewColor, fontSize: 20),
+        ),
+      );
+    }
+    final text = override?.text ?? packGlyph;
+    return Text(
+      text,
+      style: TextStyle(
+        color: previewColor,
+        fontSize: text.runes.length <= 2 ? 20 : 13,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+  }
+
+  return Padding(
+    key: Key('glyph_row_$key'),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+    child: Row(
+      children: [
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: AppTheme.surface.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(color: AppTheme.border.withValues(alpha: 0.7)),
+          ),
+          alignment: Alignment.center,
+          child: preview(),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                body,
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                subtitleParts.isEmpty
+                    ? (style.pack == GlyphPack.emoji
+                        ? 'Emoji pack'
+                        : 'Classic glyph')
+                    : subtitleParts.join(' • '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
+              ),
+            ],
+          ),
+        ),
+        _glyphIconButton(
+          key: Key('glyph_color_btn_$key'),
+          icon: Icons.palette_outlined,
+          tooltip: 'Custom colour',
+          onPressed: () async {
+            final choice = await _showGlyphColorDialog(ctx, previewColor);
+            if (choice != null) ctrl.setGlyphColor(body, choice.color);
+          },
+        ),
+        _glyphIconButton(
+          key: Key('glyph_text_btn_$key'),
+          icon: Icons.text_fields_rounded,
+          tooltip: 'Type a symbol or emoji',
+          onPressed: () async {
+            final text = await _showGlyphTextDialog(ctx, override?.text);
+            if (text != null) ctrl.setGlyphText(body, text);
+          },
+        ),
+        _glyphIconButton(
+          key: Key('glyph_image_btn_$key'),
+          icon: Icons.add_photo_alternate_outlined,
+          tooltip: 'Import PNG or SVG',
+          onPressed: () => _pickGlyphArtwork(ctx, ctrl, body),
+        ),
+        _glyphIconButton(
+          key: Key('glyph_clear_btn_$key'),
+          icon: Icons.undo_rounded,
+          tooltip: 'Reset this body',
+          onPressed: override == null ? null : () => ctrl.clearGlyphOverride(body),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _glyphIconButton({
+  required Key key,
+  required IconData icon,
+  required String tooltip,
+  required VoidCallback? onPressed,
+}) {
+  return IconButton(
+    key: key,
+    icon: Icon(icon, size: 17),
+    color: AppTheme.secondary,
+    tooltip: tooltip,
+    visualDensity: VisualDensity.compact,
+    constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+    padding: EdgeInsets.zero,
+    onPressed: onPressed,
+  );
+}
+
+Future<_GlyphColorChoice?> _showGlyphColorDialog(
+  BuildContext context,
+  Color current,
+) {
+  return showDialog<_GlyphColorChoice>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: AppTheme.surface,
+      title: const Text('Glyph Colour'),
+      content: SizedBox(
+        width: 300,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final color in _kGlyphSwatches)
+                    InkWell(
+                      key: Key(
+                        'glyph_color_swatch_${glyphColorToHex(color).substring(1)}',
+                      ),
+                      onTap: () =>
+                          Navigator.pop(ctx, _GlyphColorChoice(color)),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: color.toARGB32() == current.toARGB32()
+                                ? AppTheme.secondary
+                                : AppTheme.border,
+                            width: color.toARGB32() == current.toARGB32()
+                                ? 2.0
+                                : 1.0,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              TextButton.icon(
+                key: const Key('glyph_color_theme_btn'),
+                onPressed: () =>
+                    Navigator.pop(ctx, const _GlyphColorChoice(null)),
+                icon: const Icon(Icons.format_color_reset_rounded, size: 17),
+                label: const Text('Use theme colour'),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Cancel'),
+        ),
+      ],
+    ),
+  );
+}
+
+Future<String?> _showGlyphTextDialog(BuildContext context, String? current) {
+  final controller = TextEditingController(text: current ?? '');
+  return showDialog<String>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: AppTheme.surface,
+      title: const Text('Glyph Symbol'),
+      content: TextField(
+        key: const Key('glyph_text_field'),
+        controller: controller,
+        autofocus: true,
+        maxLength: 8,
+        decoration: const InputDecoration(
+          labelText: 'Unicode character, emoji or short text',
+          hintText: 'e.g. ☉  🌞  SUN',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          key: const Key('glyph_text_clear_btn'),
+          onPressed: () => Navigator.pop(ctx, ''),
+          child: const Text('Clear'),
+        ),
+        ElevatedButton(
+          key: const Key('glyph_text_apply_btn'),
+          onPressed: () => Navigator.pop(ctx, controller.text),
+          child: const Text('Apply'),
+        ),
+      ],
+    ),
+  );
+}
+
+Future<void> _pickGlyphArtwork(
+  BuildContext ctx,
+  AppThemeController ctrl,
+  String body,
+) async {
+  String? path;
+  try {
+    final files = await ParabolaPlatformService.instance.pickMediaFiles(
+      allowMultiple: false,
+      mimeTypes: const [
+        'image/png',
+        'image/jpeg',
+        'image/webp',
+        'image/svg+xml',
+        'image/*',
+      ],
+    );
+    if (files.isNotEmpty) path = files.first.path;
+  } catch (_) {}
+  if (path == null && ctx.mounted) {
+    path = await showDialog<String>(
+      context: ctx,
+      builder: (_) => const _ManualGlyphPathDialog(),
+    );
+  }
+  if (path == null || path.trim().isEmpty) return;
+  ctrl.importGlyphImage(path, body, label: body);
+}
+
+class _ManualGlyphPathDialog extends StatefulWidget {
+  const _ManualGlyphPathDialog();
+
+  @override
+  State<_ManualGlyphPathDialog> createState() => _ManualGlyphPathDialogState();
+}
+
+class _ManualGlyphPathDialogState extends State<_ManualGlyphPathDialog> {
+  final TextEditingController _pathCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _pathCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppTheme.surface,
+      title: const Text('Glyph Artwork Path'),
+      content: TextField(
+        key: const Key('glyph_manual_path_field'),
+        controller: _pathCtrl,
+        decoration: const InputDecoration(
+          labelText: 'Path to .png / .jpg / .webp / .svg artwork',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        ElevatedButton(
+          key: const Key('glyph_manual_path_apply_btn'),
+          onPressed: () => Navigator.pop(context, _pathCtrl.text.trim()),
+          child: const Text('Use Artwork'),
+        ),
+      ],
+    );
+  }
+}
 
 Widget _sliderRow(
   String label,

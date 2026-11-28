@@ -273,8 +273,8 @@ void main() {
   });
 
   group('3. Liquid Glass, Frosted Glass & Neon Terminal Themes', () {
-    test('All 8 builtin themes pass WCAG AA contrast audit', () {
-      expect(kBuiltinThemes.length, 8);
+    test('All 9 builtin themes pass WCAG AA contrast audit', () {
+      expect(kBuiltinThemes.length, 9);
       for (final t in kBuiltinThemes) {
         final summary = ThemeContrastSummary.computeLocal(t);
         expect(
@@ -288,6 +288,9 @@ void main() {
       expect(kNeonHackerPalette.surfaceStyle, 'hacker_terminal');
       expect(kNeonHackerPalette.cornerRadius, 6.0);
       expect(kNeonHackerPalette.primary, const Color(0xFF00FF66));
+      expect(kKawaiiBlossomPalette.isDark, isFalse);
+      expect(kKawaiiBlossomPalette.cornerRadius, 24.0);
+      expect(kKawaiiBlossomPalette.primary, const Color(0xFFD81B60));
     });
 
     testWidgets(

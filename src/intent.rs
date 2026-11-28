@@ -720,6 +720,15 @@ pub enum Command {
         #[serde(default)]
         label: Option<String>,
     },
+    SetGlyphPreferences {
+        glyphs: crate::ui_theme::GlyphPreferences,
+    },
+    ImportGlyphImage {
+        source_path: String,
+        body: String,
+        #[serde(default)]
+        label: Option<String>,
+    },
     GetDefaultChartSettings,
     SetDefaultChartSettings {
         settings: crate::ui_theme::DefaultChartSettings,
@@ -3710,6 +3719,14 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ui_prefs!(crate::ui_theme::import_chart_wallpaper(source_path, label.as_deref()))
         }
 
+        Command::SetGlyphPreferences { glyphs } => {
+            ui_prefs!(crate::ui_theme::set_glyph_preferences(glyphs.clone()))
+        }
+
+        Command::ImportGlyphImage { source_path, body, label } => {
+            ui_prefs!(crate::ui_theme::import_glyph_image(source_path, body, label.as_deref()))
+        }
+
         Command::GetDefaultChartSettings => {
             let prefs = crate::ui_theme::get_ui_preferences();
             CommandResult::DefaultChartSettingsResult {
@@ -6636,6 +6653,19 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             label: d.opt_str(1, &["label"]),
         }),
 
+        "setglyphpreferences" | "glyphpreferences" | "glyphsettings" | "glyphs" => {
+            match d.json_first::<crate::ui_theme::GlyphPreferences>("GlyphPreferences") {
+                Some(res) => Ok(Command::SetGlyphPreferences { glyphs: res? }),
+                None => Err("SetGlyphPreferences requires a JSON object as the first argument".to_string()),
+            }
+        }
+
+        "importglyphimage" | "glyphimage" | "glyphimport" => Ok(Command::ImportGlyphImage {
+            source_path: d.req_str(0, &["source_path", "path"], "ImportGlyphImage requires source_path")?,
+            body: d.req_str(1, &["body", "planet"], "ImportGlyphImage requires body")?,
+            label: d.opt_str(2, &["label"]),
+        }),
+
         "getplanetaryphenomena" | "planetaryphenomena" | "phenomena" => Ok(Command::GetPlanetaryPhenomena {
             jd_ut: d.opt_date(0, &["jd_ut", "jd"])?.unwrap_or_else(crate::ops::utc_now_jd),
             body_id: d.opt_num(1, &["body_id", "body"], "integer", "body_id")?,
@@ -7643,6 +7673,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              ReadLibraryBook, ExportLibraryBook, GetUiPreferences, SetActiveTheme, \
              SaveCustomTheme, DeleteCustomTheme, ImportThemeJson, AuditThemeContrast, \
              SetAccessibilityPreferences, SetDeveloperOptions, SetChartAppearance, ImportChartWallpaper, \
+             SetGlyphPreferences, ImportGlyphImage, \
              GetDefaultChartSettings, SetDefaultChartSettings, ApplyChartSettingsPreset, ResetDefaultChartSettings, \
              GetInvestigatorProfile, SetInvestigatorProfile, CreateInvestigatorCase, DismissInvestigatorPrompt, SetActiveLanguage, ToggleSecondaryLanguage, \
              GetWorkspacePreferences, SetWorkspacePreferences, ToggleMultiTab, ToggleMultiWindow, SaveWorkspaceSession, OpenWorkspaceWindow, \

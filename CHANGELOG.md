@@ -2,6 +2,12 @@
 
 All notable changes to PARABOLA are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- **Planet Glyph Customisation & Emoji Pack**: Per-body symbol, emoji, imported PNG/SVG artwork and colour, with phase-aware Moon and horizon-aware Sun glyphs (sunrise, sunset, noon, late afternoon, night). Ships exactly two text-based packs — Classic Symbols and Emoji (Sun ☀️ 🌅 🌄 🏜️ 🌇, Moon 🌙 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘, Mercury 🦜, Venus 💜, Mars 🔪, Jupiter 🙏, Saturn 🪐, Rahu 🐲, Ketu 🐍) — readable by the intent bus, CLI (`theme glyphs`) and Vault backups. No bundled icon packs.
+- **Kawaii Blossom Theme**: Light Material 3 palette with gentle pink surfaces, soft plum type, 24 px rounded cards and sakura borders, passing the same WCAG AA audit as the other built-in themes.
+
 ## [1.0.0] - 2026-11-21
 
 ### Added

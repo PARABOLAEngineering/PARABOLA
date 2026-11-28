@@ -3901,6 +3901,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                 vargaDivision: w.vargaDivision,
                                 masterOfNativityPlanetName: masterPlanetName,
                                 traditionalLensActive: tradLensActive,
+                                glyphStyle: AppThemeController
+                                    .instance.chartAppearance.glyphs,
+                                chartLat: w.lat,
+                                chartArmc: w.armc,
+                                chartObliquity: w.trueObliquityDeg,
+                                isDayChart: w.isDayChart,
                               ),
                             ),
                           ),
