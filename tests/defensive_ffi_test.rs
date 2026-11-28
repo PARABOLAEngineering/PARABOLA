@@ -9,8 +9,8 @@ use std::os::raw::c_char;
 use std::sync::Mutex;
 
 use laminar_one::bindings::{
-    swe_calc, swe_calc_ut, SEFLG_SPEED, SEFLG_SWIEPH, SE_INTP_APOG, SE_INTP_PERG, SE_OSCU_APOG,
-    SE_SUN, SE_TRUE_NODE,
+    SE_CHIRON, SE_INTP_APOG, SE_INTP_PERG, SE_NODBIT_OSCU, SE_OSCU_APOG, SE_SUN, SE_TRUE_NODE,
+    SEFLG_HELCTR, SEFLG_SPEED, SEFLG_SWIEPH, swe_calc, swe_calc_ut, swe_nod_aps_ut,
 };
 
 static TEST_SERIAL_LOCK: Mutex<()> = Mutex::new(());
@@ -69,6 +69,65 @@ fn null_output_buffer_returns_a_clean_error() {
         .to_string_lossy()
         .into_owned();
     assert!(msg.contains("Null output buffer"), "got: {msg}");
+}
+
+#[test]
+fn centaur_apsides_never_abort_the_process() {
+    let _guard = TEST_SERIAL_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+
+    // Chiron (id 15) is evaluated with osculating elements, and its mass term
+    // is the Sun's. The planetary-element table only covers Sun..Earth; an
+    // unconditional index used to panic (and abort) for id 15.
+    laminar_one::ensure_ephe_blob_mounted();
+    let info = laminar_one::get_ephemeris_blob_info();
+    if !info.loaded {
+        eprintln!("ACCEPTED: centaur apsides skipped — no ephemeris blob mounted");
+        return;
+    }
+
+    let flags = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
+    let mut xx = [0.0f64; 6];
+    let mut serr = [0 as c_char; 256];
+    let rc = unsafe {
+        swe_calc_ut(
+            2461213.0,
+            SE_CHIRON as i32,
+            flags,
+            xx.as_mut_ptr(),
+            serr.as_mut_ptr(),
+        )
+    };
+    if rc < 0 {
+        eprintln!("ACCEPTED: centaur apsides skipped — geocentric Chiron unavailable");
+        return;
+    }
+
+    let mut xnasc = [0.0f64; 6];
+    let mut xndsc = [0.0f64; 6];
+    let mut xperi = [0.0f64; 6];
+    let mut xaphe = [0.0f64; 6];
+    let rc_aps = unsafe {
+        swe_nod_aps_ut(
+            2461213.0,
+            SE_CHIRON as i32,
+            (SEFLG_SWIEPH | SEFLG_HELCTR) as i32,
+            SE_NODBIT_OSCU as i32,
+            xnasc.as_mut_ptr(),
+            xndsc.as_mut_ptr(),
+            xperi.as_mut_ptr(),
+            xaphe.as_mut_ptr(),
+            serr.as_mut_ptr(),
+        )
+    };
+    assert!(rc_aps >= 0, "swe_nod_aps_ut(Chiron) returned {rc_aps}");
+    assert!(
+        xnasc.iter().all(|v| v.is_finite())
+            && xperi.iter().all(|v| v.is_finite())
+            && xaphe.iter().all(|v| v.is_finite()),
+        "non-finite centaur apsides: {xnasc:?} {xperi:?} {xaphe:?}"
+    );
 }
 
 #[test]

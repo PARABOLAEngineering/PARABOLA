@@ -2353,14 +2353,18 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         let gm = if is_moon {
             GM_EARTH_MOON_OSC
         } else {
-            let idx = if ipli >= 0 {
-                NODAPS_IPL_TO_ELEM[ipli as usize]
-            } else {
-                0
-            };
+            // `NODAPS_IPL_TO_ELEM` covers the Sun..Earth range only; Chiron,
+            // Pholus and the main-belt asteroids are evaluated osculating too
+            // (they have no mean-element polynomial), and their mass in the
+            // two-body GM is simply the Sun's.
             let plm = if ((ipli as u32) >= SE_MERCURY && (ipli as u32) <= SE_PLUTO)
                 || (ipli as u32) == SE_EARTH
             {
+                let idx = if ipli >= 0 {
+                    NODAPS_IPL_TO_ELEM[ipli as usize]
+                } else {
+                    0
+                };
                 1.0 / NODAPS_PLMASS[idx]
             } else {
                 0.0

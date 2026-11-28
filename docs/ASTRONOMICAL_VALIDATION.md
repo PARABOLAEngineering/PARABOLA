@@ -148,8 +148,14 @@ error. The contract is therefore **no panic across the ABI**:
   it now surfaces
   `"JD <t> outside analytical MOSEPH limits [-3000..+3000]"` (or the DE441
   span message) as a normal error.
-* `tests/defensive_ffi_test.rs` pins both behaviours; the legacy harness suite
-  9 (`Defensive FFI Boundaries`) covers the remaining boundaries.
+* `swe_nod_aps_ut` evaluates every non-mean body from its osculating ICRS
+  state. The mass term in its two-body GM is built from a Sun..Earth element
+  table, so an unconditional lookup panicked for ids above 14 (Chiron,
+  Pholus, the belt asteroids) — reachable through the planetary-phenomena
+  card once a pack with centaurs is mounted. The lookup is now confined to
+  the planets it describes, and centaurs use the Sun's GM.
+* `tests/defensive_ffi_test.rs` pins these behaviours; the legacy harness
+  suite 9 (`Defensive FFI Boundaries`) covers the remaining boundaries.
 
 ---
 
