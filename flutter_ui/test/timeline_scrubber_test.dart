@@ -244,11 +244,18 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 350));
 
-        final scrubBtn = find.text('TIMELINE SCRUB');
-        await tester.ensureVisible(scrubBtn);
+        // The scrubber lives in the Computation Hub since the UI craft pass.
+        final hubBtn = find.byKey(const Key('chart_computation_hub_btn'));
+        await tester.ensureVisible(hubBtn);
         await tester.pump(const Duration(milliseconds: 100));
-        expect(scrubBtn, findsOneWidget);
+        expect(hubBtn, findsOneWidget);
+        await tester.tap(hubBtn);
+        // The chart keeps animating, so pump the sheet in rather than settle.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
 
+        final scrubBtn = find.text('Timeline Scrubber');
+        expect(scrubBtn, findsOneWidget);
         await tester.tap(scrubBtn);
         await tester.pumpAndSettle();
 

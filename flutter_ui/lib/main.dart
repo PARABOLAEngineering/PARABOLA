@@ -405,7 +405,11 @@ class _ParabolaAppState extends State<ParabolaApp>
           ],
           builder: (context, child) {
             final base = child ?? const SizedBox.shrink();
-            Widget wrapped = vaultLocked ? base : ParabolaCastShell(child: base);
+            // MaterialApp.builder sits above the Navigator's Overlay, so the
+            // cast shell (whose remote controls carry tooltips) gets its own.
+            Widget wrapped = vaultLocked
+                ? base
+                : Overlay.wrap(child: ParabolaCastShell(child: base));
             if ((a11y.largeTextScale - 1.0).abs() > 0.01) {
               wrapped = MediaQuery(
                 data: MediaQuery.of(context).copyWith(
