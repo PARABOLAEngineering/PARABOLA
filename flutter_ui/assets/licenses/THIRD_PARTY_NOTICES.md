@@ -21,6 +21,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 - **JPL Development Ephemerides DE440, DE441 & Small-Body SPK Ephemerides (AST300 `codes_300ast_20100725.bsp`, Chiron, Pholus, Ceres, Pallas, Juno, Vesta)** — Jet Propulsion Laboratory / California Institute of Technology (Park et al. 2021, *AJ* 161, 105; NAIF SPICE kernels by Boris V. Semenov & CODES/BC405.2 asteroid integration by Jim Baer). U.S. Government Work — Public Domain (17 U.S.C. § 105).
 - **GeoNames `cities500`** — Geographical gazetteer & IANA timezone lookup data ([geonames.org](https://www.geonames.org/)), licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 - **Natural Earth Vector Coastlines** — Simplified continent/coastline polygons bundled in Flutter pure-Dart assets, **Public Domain (CC0)**.
+- **Icons8 Sunrise & Sunset Glyphs** (`flutter_ui/assets/glyphs/icons8_sunrise.png`, `icons8_sunset.png`) — from [icons8.com](https://icons8.com), used under the **Icons8 Free License** with attribution. Full notice: [flutter_ui/assets/licenses/icons8.txt](flutter_ui/assets/licenses/icons8.txt).
 
 ---
 
@@ -76,6 +77,6 @@ All 11 offline EPUB 3 volumes are generated from pre-1929 expired-copyright / U.
 
 ## 6. Open-Source Rust & Flutter/Dart Dependencies
 
-All direct Rust dependencies in [Cargo.toml](Cargo.toml), [apheliond/Cargo.toml](apheliond/Cargo.toml), and [core/LaminarOne/Cargo.toml](core/LaminarOne/Cargo.toml) (`anyhow`, `argon2`, `blake3`, `chacha20poly1305`, `chrono`, `chrono-tz`, `clap`, `env_logger`, `flate2`, `getrandom`, `image`, `log`, `qrcode`, `rayon`, `rmp-serde`, `rqrr`, `serde`, `serde_json`, `tokio`, `toml`, `zeroize`) and Flutter/Dart/Android packages (`flutter`, `ffi`, `flutter_test`, `flutter_lints`, plus Android ZXing `com.google.zxing:core`) are licensed under **Apache-2.0-compatible** permissive terms (**MIT**, **Apache-2.0**, **BSD-3-Clause**, **CC0-1.0**, and **Unlicense**), with exact transitive dependency lockfiles pinned in [Cargo.lock](Cargo.lock) and [flutter_ui/pubspec.lock](flutter_ui/pubspec.lock).
+All direct Rust dependencies in [Cargo.toml](Cargo.toml), [apheliond/Cargo.toml](apheliond/Cargo.toml), and [core/LaminarOne/Cargo.toml](core/LaminarOne/Cargo.toml) (`anyhow`, `argon2`, `blake3`, `chacha20poly1305`, `chrono`, `chrono-tz`, `clap`, `env_logger`, `flate2`, `getrandom`, `image`, `log`, `qrcode`, `rayon`, `rmp-serde`, `rqrr`, `serde`, `serde_json`, `tokio`, `toml`, `zeroize`) and Flutter/Dart/Android packages (`flutter`, `ffi`, `flutter_svg`, `flutter_test`, `flutter_lints`, plus Android ZXing `com.google.zxing:core`) are licensed under **Apache-2.0-compatible** permissive terms (**MIT**, **Apache-2.0**, **BSD-3-Clause**, **CC0-1.0**, and **Unlicense**), with exact transitive dependency lockfiles pinned in [Cargo.lock](Cargo.lock) and [flutter_ui/pubspec.lock](flutter_ui/pubspec.lock).
 
 See also [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`MONONOKI-OFL-LICENSE.txt`](MONONOKI-OFL-LICENSE.txt).
