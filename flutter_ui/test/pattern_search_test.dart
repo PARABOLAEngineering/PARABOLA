@@ -164,6 +164,19 @@ void main() {
       (WidgetTester tester) async {
         if (!ParabolaBridge.isAvailable) return;
 
+        // Natal-return scanning samples Chiron, which is resolved from the
+        // mounted ephemeris pack. Probe it directly: an unmounted pack yields
+        // NaN and the scan correctly skips every case.
+        final chironProbe = ParabolaBridge()
+            .getChartPlanetsBatch(const [2461213.0], bodyIds: const [15]);
+        final chironLon = (chironProbe['Chiron']?.first['lon'] as num?)?.toDouble();
+        if (chironLon == null || !chironLon.isFinite) {
+          // ignore: avoid_print
+          print('ACCEPTED: Saturn Return alert test skipped — '
+              'no centaur ephemeris mounted');
+          return;
+        }
+
         tester.view.physicalSize = const Size(800, 900);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() {
