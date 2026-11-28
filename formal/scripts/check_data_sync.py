@@ -63,9 +63,12 @@ def main() -> int:
     lattice_lean = (LEAN / "Lattice.lean").read_text()
 
     print("==> SMH (2016) spline table")
+    # Scope to the 2016 table: the 2020 Addendum table uses the same row shape and
+    # must not be counted here (it has its own provenance test in time.rs).
+    smh2016_block = tables_rs[tables_rs.index("pub const SMH2016_SPLINE") : tables_rs.index("pub const SMH2020_SPLINE")]
     rust_rows = [
         [frac(v) for v in row.split(",")]
-        for row in re.findall(r"\[(-?[\d.]+(?:,\s*-?[\d.]+){5})\]", tables_rs)
+        for row in re.findall(r"\[(-?[\d.]+(?:,\s*-?[\d.]+){5})\]", smh2016_block)
     ]
     lean_block = deltat_lean[deltat_lean.index("def smh2016") : deltat_lean.index("def knot0")]
     lean_rows = [

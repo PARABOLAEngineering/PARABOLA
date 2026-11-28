@@ -547,11 +547,13 @@ fn eval_espenak_meeus_2006(y: f64) -> f64 {
         let t = y - 1920.0;
         21.20 + t * (0.84493 + t * (-0.076100 + t * 0.0020936))
     } else if y < 1961.0 {
+        // 29.07 + 0.407 t - t^2/233 + t^3/2547
         let t = y - 1950.0;
-        29.07 + t * (0.407 - t * t / 233.0 + t * t * t / 2547.0)
+        29.07 + t * (0.407 - t / 233.0 + t * t / 2547.0)
     } else if y < 1986.0 {
+        // 45.45 + 1.067 t - t^2/260 - t^3/718
         let t = y - 1975.0;
-        45.45 + t * (1.067 - t * t / 260.0 - t * t * t / 718.0)
+        45.45 + t * (1.067 - t / 260.0 - t * t / 718.0)
     } else if y < 2005.0 {
         let t = y - 2000.0;
         63.86
@@ -799,7 +801,7 @@ pub fn equation_of_equinoxes_complementary_rad(jd_tt: f64) -> f64 {
             * ASEC2RAD,
         4.402_608_842 + 2_608.790_314_157_4 * t,
         3.176_146_697 + 1_021.328_554_621_1 * t,
-        1.753_470_369 + 628.307_584_999_1 * t,
+        1.753_470_314 + 628.307_584_999_1 * t,
         6.203_480_913 + 334.061_242_670_0 * t,
         0.599_546_497 + 52.969_096_264_1 * t,
         0.874_016_757 + 21.329_910_496_0 * t,
@@ -822,12 +824,18 @@ pub fn equation_of_equinoxes_complementary_rad(jd_tt: f64) -> f64 {
 }
 
 /// Classical IAU 1982 GMST (Aoki et al. 1982) in radians `[0, 2π)` (for `SEMOD_SIDT_IAU_1976`).
+///
+/// The cubic is GMST at **0h UT1**, with `T_u` counted to that midnight; the time of day is then
+/// added at the sidereal rate `r = 1.002737909350795`. Evaluating the cubic at the current instant
+/// *and* adding `r · UT` counts the daily excess `8640184.812866 / 36525 ≈ 236.555 s` twice (see
+/// `formal/ParabolaFormal/SiderealTime.lean`).
 #[inline]
 pub fn gmst_iau1982_rad(jd_ut1: f64) -> f64 {
-    let tu = (jd_ut1 - J2000) / 36_525.0;
-    let f = (jd_ut1 + 0.5).rem_euclid(1.0);
+    let jd0 = (jd_ut1 - 0.5).floor() + 0.5;
+    let ut_day = jd_ut1 - jd0;
+    let tu = (jd0 - J2000) / 36_525.0;
     let gmst0_sec = 24_110.548_41 + 8_640_184.812_866 * tu + 0.093_104 * tu * tu - 6.2e-6 * tu * tu * tu;
-    let sec = gmst0_sec + f * SEC_PER_DAY * 1.002_737_909_350_795;
+    let sec = gmst0_sec + ut_day * SEC_PER_DAY * 1.002_737_909_350_795;
     (sec * (TAU / SEC_PER_DAY)).rem_euclid(TAU)
 }
 
@@ -921,6 +929,59 @@ pub fn gast_hours(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Signed difference of two angles in seconds of sidereal time.
+    fn dsec(a: f64, b: f64) -> f64 {
+        ((a - b + PI).rem_euclid(TAU) - PI) * SEC_PER_DAY / TAU
+    }
+
+    /// Regression (formal/ParabolaFormal/SiderealTime.lean): IAU 1982 and IAU 2006 GMST agree to a
+    /// few milliseconds over 1900–2100 at every time of day. An implementation that evaluates the
+    /// 0h cubic at the current instant *and* adds the sidereal time of day drifts by
+    /// `236.555 s × (UT/24h)`.
+    #[test]
+    fn gmst_iau1982_agrees_with_iau2006() {
+        let mut jd = 2_415_020.0; // 1900
+        while jd < 2_488_070.0 {
+            for frac in [0.0, 0.123, 0.25, 0.5, 0.75, 0.999] {
+                let t = jd + frac;
+                let d = dsec(gmst_iau1982_rad(t), gmst_iau2006_rad(t, t));
+                assert!(d.abs() < 0.05, "jd {t}: IAU1982 - IAU2006 = {d} s");
+            }
+            jd += 3_652.5 + 0.37;
+        }
+    }
+
+    /// GMST advances continuously through 0h UT (no jump when the 0h epoch changes).
+    #[test]
+    fn gmst_iau1982_continuous_at_midnight() {
+        for jd0 in [2_451_544.5, 2_460_000.5, 2_430_000.5] {
+            let before = gmst_iau1982_rad(jd0 - 1e-7);
+            let after = gmst_iau1982_rad(jd0);
+            let rate = TAU * 1.002_737_909_350_795; // rad per day
+            let d = ((after - before - rate * 1e-7 + PI).rem_euclid(TAU) - PI).abs();
+            assert!(d < 1e-9, "GMST jump at 0h of JD {jd0}: {d} rad");
+        }
+    }
+
+    /// Regression (formal/ParabolaFormal/DeltaT.lean): the Espenak & Meeus (2006) pieces join
+    /// within 0.3 s at every boundary; the former 1941–1961 and 1961–1986 pieces used the wrong
+    /// powers of `t` and jumped by +6.3 s, −46.0 s and +23.2 s.
+    #[test]
+    fn espenak_meeus_2006_pieces_join() {
+        for b in [
+            -500.0, 500.0, 1600.0, 1700.0, 1800.0, 1860.0, 1900.0, 1920.0, 1941.0, 1961.0, 1986.0,
+            2005.0, 2050.0, 2150.0,
+        ] {
+            let left = eval_espenak_meeus_2006(b - 1e-9);
+            let right = eval_espenak_meeus_2006(b);
+            assert!((left - right).abs() < 0.3, "ΔT jump at {b}: {left} vs {right}");
+        }
+        // Published anchor values (constant terms of the NASA pieces).
+        assert!((eval_espenak_meeus_2006(1950.0) - 29.07).abs() < 1e-12);
+        assert!((eval_espenak_meeus_2006(1975.0) - 45.45).abs() < 1e-12);
+        assert!((eval_espenak_meeus_2006(2000.0) - 63.86).abs() < 1e-12);
+    }
 
     const JD_2020: f64 = 2458849.5; // 2020-01-01 UT
     const JD_BC500: f64 = 1536400.0; // ≈ 500 BCE
