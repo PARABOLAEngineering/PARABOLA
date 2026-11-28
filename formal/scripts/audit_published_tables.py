@@ -27,10 +27,10 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TABLES_RS = ROOT / "core_rust_rewrite" / "LaminarOne" / "src" / "nutation_tables.rs"
+TABLES_RS = ROOT / "core" / "LaminarOne" / "src" / "nutation_tables.rs"
 BASE = "https://iers-conventions.obspm.fr/content/chapter5/additional_info/"
 ERFA = "https://raw.githubusercontent.com/liberfa/erfa/master/src/"
-VONDRAK_RS = ROOT / "core_rust_rewrite" / "LaminarOne" / "src" / "vondrak_tables.rs"
+VONDRAK_RS = ROOT / "core" / "LaminarOne" / "src" / "vondrak_tables.rs"
 NUM = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 TOL = 1e-9  # the tables are printed to 0.01 µas; anything above rounding noise is a mismatch
 

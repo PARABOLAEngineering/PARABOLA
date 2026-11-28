@@ -17,7 +17,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CORE = ROOT / "core_rust_rewrite" / "LaminarOne" / "src"
+CORE = ROOT / "core" / "LaminarOne" / "src"
 LEAN = ROOT / "formal" / "ParabolaFormal"
 
 NUM = re.compile(r"(?<![\w.])(\d[\d_]*(?:\.\d[\d_]*)?(?:e-?\d+)?)")

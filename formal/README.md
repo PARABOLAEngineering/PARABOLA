@@ -1,7 +1,7 @@
 # PARABOLA formal verification (Lean 4)
 
 Machine-checked proofs about the mathematics of PARABOLA's astronomical core,
-`core_rust_rewrite/LaminarOne` (Laminar One). Every theorem is checked by the Lean 4 kernel, so
+`core/LaminarOne` (Laminar One). Every theorem is checked by the Lean 4 kernel, so
 anyone can re-verify the results on their own machine without trusting us.
 
 > **Status (work in progress):** `Lattice` and `Calendar` are complete and kernel-checked (core

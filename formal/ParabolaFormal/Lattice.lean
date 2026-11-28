@@ -6,7 +6,7 @@ Copyright (c) 2026 PARABOLA. Licensed under the Apache License, Version 2.0.
 /-!
 # The exact integer circle lattice (`geom.rs`)
 
-Rust: `core_rust_rewrite/LaminarOne/src/geom.rs` — `CIRCLE_TICKS`, the `TICKS_PER_*` constants,
+Rust: `core/LaminarOne/src/geom.rs` — `CIRCLE_TICKS`, the `TICKS_PER_*` constants,
 `CircleTicks::partition_exact`, `CircleTicks::boundary_proximity`, `AngleDeg::sign_index`,
 `AngleDeg::dms`, `AngleDeg::nakshatra_pada` and the exact-division path of `varga_longitude`.
 
