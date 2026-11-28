@@ -78,9 +78,11 @@ android {
 
     defaultConfig {
         applicationId = "org.deptoftheunseen.PARABOLA"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Android 7.0 (API 24) is the oldest platform Flutter 3.50 supports.
+        // Keep this explicit so a future Flutter default can never silently
+        // raise the floor without a documented compatibility review; if the
+        // Flutter default is higher, follow it (the engine requires it).
+        minSdk = maxOf(24, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         val overrideVersionCode =
             (project.findProperty("parabolaVersionCode") as? String)?.trim()?.toIntOrNull()

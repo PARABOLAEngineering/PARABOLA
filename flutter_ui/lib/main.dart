@@ -227,6 +227,7 @@ void main([List<String> args = const []]) {
     return;
   }
   ParabolaPlatformService.instance.ingestStartupCliArgs(args);
+  unawaited(ParabolaPlatformService.instance.refreshPlatformCapabilities());
   runApp(const ParabolaApp());
 }
 

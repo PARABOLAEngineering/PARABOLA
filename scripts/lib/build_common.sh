@@ -36,6 +36,11 @@ install_file() {
   install -m "$mode" "$src" "$dst"
 }
 
+# Version comparison for dotted numeric strings (avoids GNU-only sort -V).
+ver_le() {
+  python3 -c "import sys; a=tuple(int(x) for x in sys.argv[1].split('.')); b=tuple(int(x) for x in sys.argv[2].split('.')); sys.exit(0 if a<=b else 1)" "$1" "$2"
+}
+
 sort_versions() {
   if sort -V </dev/null >/dev/null 2>&1; then
     sort -V

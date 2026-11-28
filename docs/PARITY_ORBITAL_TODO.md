@@ -113,3 +113,38 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 6. **D1–D7** app surface, with **D3** (D-chart numbering) first because it is a
    correctness bug users can see.
 7. **D8–D10** polish, translations, monetisation per the latest directive.
+8. **H1/H2/H3** Android TV small package + ambient channels, sharing one
+   renderer; H4 audio and H5 TV packaging after the shared core is stable.
+
+---
+
+## H. Platform reach, Android TV, and ambient channels (new, 2026-11-28)
+
+The user asked for the widest safe device support, a much smaller Android TV
+package, and an ambient/screensaver feature that can be reused as a TV
+"channel". The compatibility audit and package metadata changes are in
+`docs/PLATFORM_COMPATIBILITY.md`; the product handoff is
+`docs/PLATFORM_REACH_HANDOFF.md`; the product work below is not yet built.
+
+| # | Pri | Owner | Item | Definition of done |
+|---|---|---|---|---|
+| H1 | **P1** | [app]/[core] | **Android TV package.** Separate product flavor/edition with a leanback launcher intent, TV banner, D-pad focus traversal, overscan-safe layout, no touch-only affordances, and a **small ephemeris profile** (current-era/analytical fallback around the selected epoch instead of the full DE441 blob). Target install size well below the phone AAB. | TV emulator/device run: install, launch from the TV launcher, cast/open a chart with D-pad only, no camera/contact affordances, blob/profile size recorded in CI. |
+| H2 | **P1** | [app] | **Desktop ambient/screensaver mode.** Full-screen, idle-triggered scene showing current astrological stats (planetary hour, Moon phase, Sun/Moon rise-set, local time/elevation, active transits), rendered with the existing glass/theme system and respecting reduce-motion. Multi-monitor and per-display scenes; OLED burn-in drift; explicit exit gesture. | Idle timer + manual menu entry; Linux/Windows/macOS smoke test; no frame-time regression on the chart screen while ambient is idle. |
+| H3 | **P1** | [app] | **Ambient channel system.** Selectable channels (scene themes/imagery) whose palette, motion, and information emphasis change with planetary hour/day; smooth cross-fades instead of hard cuts. Shared `AmbientChannelSpec` model + renderer so the desktop screensaver and the TV app use one implementation. | Same renderer drives at least two channels on desktop and one TV channel; settings persist per device; reduced-motion and 1.6× text contracts hold. |
+| H4 | **P1** | [app] | **Relaxing audio bed (CC/PD only).** Optional background music for ambient/TV with per-channel attribution, volume/mute, and no track that requires a restrictive licence. No ads inside ambient mode. | Licence audit for every shipped track; audio can be disabled entirely; no playback starts without user opt-in. |
+| H5 | P2 | [app] | **TV "channel" packaging.** Reuse the desktop ambient renderer in a TV app/channel shell (Android TV first), with daypart scheduling and a low-power idle policy. | TV build runs unattended for 24 h without leaks; battery/thermal notes recorded. |
+
+Implementation notes:
+
+* The capability map already exposes `isTelevision`, `hasTouchscreen`, and
+  `hasCamera` (`ParabolaPlatformService.refreshPlatformCapabilities()`), so H1
+  can hide phone-only surfaces without a second platform-detection path.
+* The existing `wide_stage_screen.dart` / external-display presentation is the
+  closest current host for a TV stage; the ambient renderer should be a new
+  shared widget tree, not another screen-specific copy.
+* Keep the ambient renderer free of new runtime packages until a concrete need
+  appears; the glass, theme, and chart-stat plumbing already exist.
+* H1's small blob must not silently degrade accuracy: label the edition and
+  range in the app, and keep the full blob available as an explicit download.
+
+---

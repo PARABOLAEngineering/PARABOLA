@@ -4,6 +4,14 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed (core regressions restored)
+- **Three formal-audit fixes lost in the ΔT rewrite are restored**: IAU 1982 GMST evaluates the 0h-UT1 cubic at the correct midnight and no longer counts the daily excess twice (up to ~1° ARMC under `SEMOD_SIDT_IAU_1976`); the Espenak & Meeus (2006) 1941–1986 pieces use `t/233, t²/2547` / `t/260, t²/718` again (the reverted form jumped +6.3 s at 1941); and the IERS 2010 `L_E` fundamental argument is `1.753470314`. Their regression tests are reinstated, and `formal/scripts/check_data_sync.py` scopes the SMH-2016 table check so the new SMH-2020 table is not read as drift.
+
+### Changed (platform reach)
+- **Supported-device audit and wider install base**: `docs/PLATFORM_COMPATIBILITY.md` records the real floor for every target and the release gates that enforce it. The Play AAB now carries 32-bit `armeabi-v7a` alongside `arm64-v8a` and `x86_64` (Play splits per ABI, so modern phones pay nothing), Android's API 24 floor is explicit, and the macOS deployment target was corrected from 11.0 to Flutter 3.50's 12.0.
+- **Portable Linux tarball floor lowered to glibc 2.35**: official Linux bundles build on Ubuntu 22.04, and `scripts/audit_linux_glibc.sh` fails the release if any shipped ELF needs a newer glibc. The Rust fallback container is Debian bullseye (glibc 2.31); Flatpak and Snap remain self-contained.
+- **Capability-gated phone-only features**: Android now reports camera, touchscreen, TV mode, low-RAM state, SDK level and ABIs; the live camera QR entry hides on a camera-less TV box while QR image import, paste and `.parabola` import stay available. Unknown shells default to the permissive mobile behaviour, so the gate can never remove a working feature.
+
 ### Changed (ΔT)
 - **ΔT model 6 is the new default**: Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" (HMNAO Table S15 v. 2020), matching upstream Swiss Ephemeris 2.10.04's default. Models 1–5 were repaired to match the reference within 0.11 s from 1600 on (models 1–4 had been placeholders; codes 2 and 3 were mislabelled). The parity suite now runs against upstream 2.10.04 (pinned, unmodified, gitignored, black-box only) and passes all 10 suites.
 
