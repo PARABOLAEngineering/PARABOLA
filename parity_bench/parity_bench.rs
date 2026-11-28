@@ -45,8 +45,10 @@ const DEG2RAD: f64 = std::f64::consts::PI / 180.0;
 
 const NEW_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/liblaminar_one.so";
 const NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core/LaminarOne/ephe";
-const OLD_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/libold_laminar.so";
-const OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core/LaminarOne/ephe";
+// OLD = upstream Swiss Ephemeris, fetched and built unmodified by
+// scripts/fetch_reference_swisseph.sh (gitignored; black-box swe_* ABI only).
+const OLD_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/reference/libswe_reference.so";
+const OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/reference/swisseph/ephe";
 const BENCH_DIR: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench";
 const CLI_BIN: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/parabola";
 
@@ -122,6 +124,28 @@ unsafe fn load_sym<T: Copy>(handle: *mut c_void, name: &str) -> T {
     unsafe { std::mem::transmute_copy::<*mut c_void, T>(&ptr) }
 }
 
+/// Like [`load_sym`] but tolerates a missing export (Laminar-only helpers).
+unsafe fn load_sym_or<T: Copy>(handle: *mut c_void, name: &str, fallback: T) -> T {
+    let cname = CString::new(name).unwrap();
+    let ptr = unsafe { dlsym(handle, cname.as_ptr()) };
+    if ptr.is_null() {
+        return fallback;
+    }
+    assert_eq!(std::mem::size_of::<T>(), std::mem::size_of::<*mut c_void>());
+    unsafe { std::mem::transmute_copy::<*mut c_void, T>(&ptr) }
+}
+
+unsafe extern "C" fn no_cache_clear() {}
+unsafe extern "C" fn no_ast300_count() -> u32 {
+    0
+}
+unsafe extern "C" fn no_ast300_meta(
+    _: u32, _: *mut u32, _: *mut u32, _: *mut f64, _: *mut f64, _: *mut u16, _: *mut u8,
+    _: *mut c_char, _: usize,
+) -> c_int {
+    -1
+}
+
 impl EpheApi {
     fn load(label: &'static str, so_path: &str, ephe_path: &str) -> Self {
         let c_so = CString::new(so_path).unwrap();
@@ -154,9 +178,9 @@ impl EpheApi {
                 swe_rise_trans: load_sym(handle, "swe_rise_trans"),
                 swe_azalt: load_sym(handle, "swe_azalt"),
                 swe_get_ayanamsa_ex_ut: load_sym(handle, "swe_get_ayanamsa_ex_ut"),
-                swi_ast300_count: load_sym(handle, "swi_ast300_count"),
-                swi_ast300_entry_meta: load_sym(handle, "swi_ast300_entry_meta"),
-                swe_cache_clear: load_sym(handle, "swe_cache_clear"),
+                swi_ast300_count: load_sym_or(handle, "swi_ast300_count", no_ast300_count as FnAst300Count),
+                swi_ast300_entry_meta: load_sym_or(handle, "swi_ast300_entry_meta", no_ast300_meta as FnAst300Meta),
+                swe_cache_clear: load_sym_or(handle, "swe_cache_clear", no_cache_clear as FnCacheClear),
             };
             let c_ephe = CString::new(ephe_path).unwrap();
             (api.swe_set_ephe_path)(c_ephe.as_ptr());
@@ -1129,7 +1153,9 @@ fn run_matrix_c(old: Arc<EpheApi>, new: Arc<EpheApi>) -> (String, String) {
     let new_so_bytes = file_size(NEW_SO);
     let old_so_bytes = file_size(OLD_SO);
     let new_ephe_bytes = file_size(&format!("{NEW_EPHE}/ephe_blob.bin"));
-    let old_ephe_bytes = file_size(&format!("{OLD_EPHE}/ephe_blob.bin"));
+    let old_ephe_bytes: u64 = fs::read_dir(OLD_EPHE)
+        .map(|rd| rd.flatten().filter_map(|e| e.metadata().ok()).filter(|m| m.is_file()).map(|m| m.len()).sum())
+        .unwrap_or(0);
     let cli_bytes = file_size(CLI_BIN);
     let libparabola_bytes = file_size("/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/libparabola.so");
     let apheliond_bytes = file_size("/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/apheliond");

@@ -285,3 +285,13 @@ Geocentric accuracy against Horizons is identical for both candidates
 (apparent ecliptic max 0.431″, RMS 0.147″). Result after integration: 0 harness
 failures (137 + 2 accepted), all `cargo test` suites green.
 
+
+## Parity reference library (2026-11-28)
+
+The parity suite compares Laminar One against the **upstream Swiss Ephemeris**
+(pinned `v2.10.04`), fetched and compiled unmodified by
+`scripts/fetch_reference_swisseph.sh` into `parity_bench/reference/`, which is
+gitignored. It is a black box: the harness only `dlopen`s it and calls its
+public `swe_*` ABI. Its source (AGPL-3.0 / commercial) is not committed, not
+redistributed and not read by anyone working on Laminar One. Findings:
+`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`.

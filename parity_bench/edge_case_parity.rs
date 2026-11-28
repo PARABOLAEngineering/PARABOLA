@@ -16,8 +16,20 @@ const RAD2DEG: f64 = 180.0 / std::f64::consts::PI;
 
 const DEFAULT_NEW_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/target/release/liblaminar_one.so";
 const DEFAULT_NEW_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/core/LaminarOne/ephe";
-const DEFAULT_OLD_SO: &str = "/home/lr1029/dev/parabola_ui_flutter/experimental_cleanroom_core/parity_bench/libold_laminar.so";
-const DEFAULT_OLD_EPHE: &str = "/home/lr1029/dev/parabola_ui_flutter/core/LaminarOne/ephe";
+// OLD = the reference: upstream Swiss Ephemeris built unmodified by
+// scripts/fetch_reference_swisseph.sh into parity_bench/reference/ (gitignored,
+// called only through its swe_* ABI). Paths are relative to this binary's
+// directory; PARABOLA_OLD_SO / PARABOLA_OLD_EPHE override them (e.g. to compare
+// against the archived libold_laminar.so build).
+const DEFAULT_OLD_SO_REL: &str = "reference/libswe_reference.so";
+const DEFAULT_OLD_EPHE_REL: &str = "reference/swisseph/ephe";
+
+fn bench_dir() -> std::path::PathBuf {
+    std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| std::path::PathBuf::from("parity_bench"))
+}
 
 // Calendar & modes
 const SE_JUL_CAL: c_int = 0;
@@ -254,6 +266,20 @@ unsafe fn sym<T: Copy>(h: *mut c_void, name: &str) -> T {
     std::mem::transmute_copy::<*mut c_void, T>(&p)
 }
 
+/// Like [`sym`] but tolerates a missing export (Laminar-only helpers such as
+/// `swe_cache_clear` do not exist in upstream Swiss Ephemeris).
+unsafe fn sym_or<T: Copy>(h: *mut c_void, name: &str, fallback: T) -> T {
+    let cn = CString::new(name).unwrap();
+    let p = dlsym(h, cn.as_ptr());
+    if p.is_null() {
+        return fallback;
+    }
+    assert_eq!(std::mem::size_of::<T>(), std::mem::size_of::<*mut c_void>());
+    std::mem::transmute_copy::<*mut c_void, T>(&p)
+}
+
+unsafe extern "C" fn no_cache_clear() {}
+
 impl Api {
     fn load(so_path: &str, ephe_path: &str) -> Self {
         let cs = CString::new(so_path).unwrap();
@@ -293,7 +319,7 @@ impl Api {
                 swe_azalt_rev: sym(h, "swe_azalt_rev"),
                 swe_rise_trans: sym(h, "swe_rise_trans"),
                 swe_rise_trans_true_hor: sym(h, "swe_rise_trans_true_hor"),
-                swe_cache_clear: sym(h, "swe_cache_clear"),
+                swe_cache_clear: sym_or(h, "swe_cache_clear", no_cache_clear as FnCacheClear),
             };
             let ce = CString::new(ephe_path).unwrap();
             (api.swe_set_ephe_path)(ce.as_ptr());
@@ -337,6 +363,10 @@ struct SuiteReport {
     /// They are counted separately so the suite can still gate on regressions.
     accepted: usize,
     accepted_notes: Vec<String>,
+    /// Cases the reference itself could not compute (e.g. a data file the
+    /// upstream distribution does not ship). Not counted as checks.
+    skipped: usize,
+    skipped_notes: Vec<String>,
     max_desc: String,
     max_metric: f64,
     failures: Vec<String>,
@@ -351,6 +381,8 @@ impl SuiteReport {
             failed: 0,
             accepted: 0,
             accepted_notes: Vec::new(),
+            skipped: 0,
+            skipped_notes: Vec::new(),
             max_desc: String::new(),
             max_metric: 0.0,
             failures: Vec::new(),
@@ -408,22 +440,37 @@ impl SuiteReport {
         self.check(ok, metric, label, detail);
     }
 
+    /// Records a case the reference cannot evaluate; visible but not a check.
+    fn skip(&mut self, label: &str, reason: &str) {
+        self.skipped += 1;
+        if self.skipped_notes.len() < 5 {
+            self.skipped_notes.push(format!("[{label}] {reason}"));
+        }
+    }
+
     fn finish(self) -> usize {
         let status = if self.failed == 0 { "PASS" } else { "FAIL" };
         println!(
-            "=== Suite: {} => {} ({}/{} passed, {} accepted, {} failed; max={:.6} @ {}) ===",
+            "=== Suite: {} => {} ({}/{} passed, {} accepted, {} failed, {} skipped; max={:.6} @ {}) ===",
             self.name,
             status,
             self.total - self.failed - self.accepted,
             self.total,
             self.accepted,
             self.failed,
+            self.skipped,
             self.max_metric,
             self.max_desc
         );
         if env::var_os("PARABOLA_QUIET").is_none() {
             for a in &self.accepted_notes {
                 println!("  ACCEPTED: {a}");
+            }
+        }
+        if self.skipped > 0 {
+            println!("  SKIPPED ({} total, reference cannot evaluate):", self.skipped);
+            for n in &self.skipped_notes {
+                println!("    {n}");
             }
         }
         for f in &self.failures {
@@ -816,6 +863,12 @@ fn run_suite_2_flags_sidereal(old: &Api, new: &Api) -> usize {
 
                 if rco < 0 && rcn < 0 {
                     r.check(true, 0.0, &lbl, "both error");
+                    continue;
+                }
+                if rco < 0 && rcn >= 0 && cstr_err(&eo).contains("not found in PATH") {
+                    // Upstream ships no file for this body (e.g. individual
+                    // asteroid se*.se1 files); there is nothing to compare.
+                    r.skip(&lbl, &format!("reference data missing: {}", cstr_err(&eo)));
                     continue;
                 }
                 if (rco < 0) != (rcn < 0) {
@@ -1579,6 +1632,33 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
         );
     }
 
+    // Every ΔT model selected explicitly (swe_set_astro_models slot 0), not just
+    // the default, so a model that silently aliases another cannot hide.
+    for model in 1..=6 {
+        let spec = CString::new(format!("{model},0,0,0,0,0,0,0")).unwrap();
+        unsafe {
+            (old.swe_set_astro_models)(spec.as_ptr(), 0);
+            (new.swe_set_astro_models)(spec.as_ptr(), 0);
+        }
+        for &yr in &[-500, 1000, 1600, 1800, 1950] {
+            let jd = julday_both(old, yr, 6, 15, 0.0);
+            let dto = unsafe { (old.swe_deltat_ex)(jd, SEFLG_SWIEPH, eo.as_mut_ptr()) } * 86400.0;
+            let dtn = unsafe { (new.swe_deltat_ex)(jd, SEFLG_SWIEPH, en.as_mut_ptr()) } * 86400.0;
+            let d = (dtn - dto).abs();
+            r.check(
+                d < 0.5,
+                d,
+                &format!("deltat model={model} yr={yr}"),
+                &format!("old={dto:.3}s new={dtn:.3}s d={d:.3}s"),
+            );
+        }
+    }
+    let empty_models = CString::new("").unwrap();
+    unsafe {
+        (old.swe_set_astro_models)(empty_models.as_ptr(), 0);
+        (new.swe_set_astro_models)(empty_models.as_ptr(), 0);
+    }
+
     // Station / slow speed + 360 boundary checks
     let station_jds = [
         ("mercury_station", julday_both(old, 2026, 3, 15, 0.0), SE_MERCURY),
@@ -1744,9 +1824,13 @@ fn suite_selected(n: usize) -> bool {
 
 fn main() {
     let new_so = env::var("PARABOLA_NEW_SO").unwrap_or_else(|_| DEFAULT_NEW_SO.to_string());
-    let old_so = env::var("PARABOLA_OLD_SO").unwrap_or_else(|_| DEFAULT_OLD_SO.to_string());
+    let old_so = env::var("PARABOLA_OLD_SO").unwrap_or_else(|_| {
+        bench_dir().join(DEFAULT_OLD_SO_REL).to_string_lossy().into_owned()
+    });
     let new_ephe = env::var("PARABOLA_NEW_EPHE").unwrap_or_else(|_| DEFAULT_NEW_EPHE.to_string());
-    let old_ephe = env::var("PARABOLA_OLD_EPHE").unwrap_or_else(|_| DEFAULT_OLD_EPHE.to_string());
+    let old_ephe = env::var("PARABOLA_OLD_EPHE").unwrap_or_else(|_| {
+        bench_dir().join(DEFAULT_OLD_EPHE_REL).to_string_lossy().into_owned()
+    });
 
     println!("Loading NEW: {new_so} (ephe={new_ephe})");
     println!("Loading OLD: {old_so} (ephe={old_ephe})");

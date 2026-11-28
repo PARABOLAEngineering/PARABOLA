@@ -56,3 +56,6 @@ parity_bench/edge_case_parity_local
 # Store-edition assembly state (scripts/apply_store_edition.sh)
 editions/store/.backup/
 editions/store/.applied
+
+# Upstream Swiss Ephemeris reference checkout for black-box parity (never committed)
+parity_bench/reference/
