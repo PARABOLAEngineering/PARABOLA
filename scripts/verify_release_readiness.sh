@@ -72,6 +72,12 @@ done
 
 check_grep -F "CHANGE_WIFI_MULTICAST_STATE" "AndroidManifest.xml preserves CHANGE_WIFI_MULTICAST_STATE" "AndroidManifest.xml is missing CHANGE_WIFI_MULTICAST_STATE" "$LIVE_MANIFEST"
 
+if python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$LIVE_MANIFEST"; then
+  pass "AndroidManifest.xml is well-formed XML"
+else
+  fail "AndroidManifest.xml is not well-formed XML"
+fi
+
 for forbidden in "com.google.android.gms" "admobAppId" "com.google.android.apps.messaging" "SHARE_NEARBY"; do
   check_no_grep -F "$forbidden" "Default Android tree excludes $forbidden" "Default Android files contain forbidden proprietary reference: $forbidden" "$LIVE_MANIFEST"
 done

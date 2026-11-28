@@ -132,7 +132,7 @@ if "google_mobile_ads" not in text:
 
 text = manifest.read_text()
 if "com.google.android.gms.ads.APPLICATION_ID" not in text and android_app_id:
-    anchor = 'android:resizeableActivity="true">'
+    anchor = 'android:supportsRtl="true">'
     if anchor not in text:
         raise SystemExit("AndroidManifest.xml application tag shape changed")
     meta = (
