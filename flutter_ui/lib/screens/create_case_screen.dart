@@ -142,6 +142,11 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   Map<String, dynamic>? _selectedCity;
   bool _suppressCitySearch = false;
 
+  // Inline validation: errors render under the field (not in a snackbar), so
+  // the user sees exactly what to fix while the form stays on screen.
+  String? _dateError;
+  String? _locationError;
+
   bool get _isEditing =>
       _editFolderName != null || _editChartId != null || _editAdHoc;
   bool get _isEditingChart => _editChartId != null || _editAdHoc;
@@ -334,6 +339,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     }
     _userEditedLocation = true;
     _selectedCity = null;
+    if (_locationError != null) {
+      setState(() => _locationError = null);
+    }
     _cityDebounce?.cancel();
     final trimmed = value.trim();
     if (trimmed.length < 2) {
@@ -365,6 +373,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     setState(() {
       _selectedCity = city;
       _citySuggestions = const [];
+      _locationError = null;
     });
   }
 
@@ -389,7 +398,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       _dateController.text =
           '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
     }
-    setState(() {});
+    setState(() => _dateError = _validateDateText(_dateController.text));
   }
 
   Future<void> _pickTime() async {
@@ -399,7 +408,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       initialTime: TimeOfDay(hour: prev.hour, minute: prev.minute),
     );
     if (picked == null || !mounted) return;
-    setState(() => _timeType = 'EXACT');
+    setState(() {
+      _timeType = 'EXACT';
+      _dateError = null;
+    });
     final y = prev.year.toString().padLeft(4, '0');
     final m = prev.month.toString().padLeft(2, '0');
     final d = prev.day.toString().padLeft(2, '0');
@@ -766,6 +778,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         focusNode: _dateFocus,
                         controller: _dateController,
                         style: TextStyle(color: AppTheme.text, fontSize: 16),
+                        onChanged: (value) => setState(() {
+                          _dateError = _validateDateText(value);
+                        }),
                         decoration: _inputDecoration(
                           _datePrecision == 'year_only'
                               ? 'YYYY (e.g. 1995)'
@@ -774,6 +789,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                   : (_timeType == 'EXACT'
                                       ? 'YYYY-MM-DD HH:MM[:SS]'
                                       : 'YYYY-MM-DD')),
+                          errorText: _dateError,
                         ),
                       ),
                     ),
@@ -808,7 +824,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       onChanged: _onLocationChanged,
                       style: TextStyle(color: AppTheme.text, fontSize: 16),
                       decoration: _inputDecoration(
-                              'City, State, Country (or leave blank)')
+                              'City, State, Country (or leave blank)',
+                              errorText: _locationError)
                           .copyWith(
                         suffixIcon: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -832,6 +849,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                   _selectedCity = loc.toCityMap();
                                   _locationController.text = loc.locationName;
                                   _citySuggestions = const [];
+                                  _locationError = null;
                                 });
                               },
                             ),
@@ -851,6 +869,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                   setState(() {
                                     _selectedCity = null;
                                     _citySuggestions = const [];
+                                    _locationError = null;
                                   });
                                 },
                               ),
@@ -1088,6 +1107,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         if (code != 'exact_date') {
           _timeType = 'UNKNOWN';
         }
+        _dateError = _validateDateText(_dateController.text);
       }),
     );
   }
@@ -1162,7 +1182,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       selectedColor: AppTheme.primary,
       backgroundColor: AppTheme.surface,
       side: BorderSide(color: selected ? AppTheme.primary : AppTheme.border),
-      onSelected: (_) => setState(() => _timeType = code),
+      onSelected: (_) => setState(() {
+        _timeType = code;
+        _dateError = _validateDateText(_dateController.text);
+      }),
     );
   }
 
@@ -1192,6 +1215,29 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         ),
       ),
     );
+  }
+
+  /// Human format for the current date precision, shared by the hint text,
+  /// the inline validator and the save path so they can never disagree.
+  String _dateFormatHint() {
+    switch (_datePrecision) {
+      case 'year_only':
+        return 'YYYY';
+      case 'year_month':
+        return 'YYYY-MM';
+      default:
+        return _timeType == 'EXACT' ? 'YYYY-MM-DD HH:MM' : 'YYYY-MM-DD';
+    }
+  }
+
+  /// Returns the inline error for [input], or null when it parses cleanly.
+  /// Empty input stays neutral until the user tries to save.
+  String? _validateDateText(String input) {
+    final trimmed = input.trim();
+    if (trimmed.isEmpty) return null;
+    return _parseFlexibleDate(trimmed) == null
+        ? 'Use ${_dateFormatHint()}'
+        : null;
   }
 
   /// Parses "YYYY-MM-DD HH:MM[:SS]" (falling back to "YYYY-MM-DD" at 12:00)
@@ -1322,14 +1368,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
     final parsed = _parseFlexibleDate(_dateController.text);
     if (parsed == null) {
-      final fmtHint = _datePrecision == 'year_only'
-          ? 'YYYY'
-          : (_datePrecision == 'year_month'
-              ? 'YYYY-MM'
-              : 'YYYY-MM-DD HH:MM');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Enter the date & time as $fmtHint')),
-      );
+      setState(() => _dateError = 'Enter the date & time as ${_dateFormatHint()}');
+      _dateFocus.requestFocus();
       return;
     }
 
@@ -1362,13 +1402,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
             lon = (_selectedCity!['lon'] as num).toDouble();
             timezone = (_selectedCity!['timezone'] as String?) ?? 'UTC';
           } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  'Could not find "$rawLocation" — select from city suggestions',
-                ),
-              ),
-            );
+            setState(() => _locationError =
+                'Could not find "$rawLocation" — select from city suggestions');
+            _locationFocus.requestFocus();
             return;
           }
         } else {
@@ -1384,26 +1420,18 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       } else if (ParabolaBridge.isAvailable) {
         final hits = ParabolaBridge().searchCities(rawLocation, limit: 1);
         if (hits.isEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'Could not find "$rawLocation" — select from city suggestions or leave blank',
-              ),
-            ),
-          );
+          setState(() => _locationError =
+              'Could not find "$rawLocation" — select from city suggestions or leave blank');
+          _locationFocus.requestFocus();
           return;
         }
         lat = (hits.first['lat'] as num).toDouble();
         lon = (hits.first['lon'] as num).toDouble();
         timezone = (hits.first['timezone'] as String?) ?? 'UTC';
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Could not find "$rawLocation" — select from city suggestions',
-            ),
-          ),
-        );
+        setState(() => _locationError =
+            'Could not find "$rawLocation" — select from city suggestions');
+        _locationFocus.requestFocus();
         return;
       }
     }
@@ -1681,9 +1709,12 @@ lon = $lon
     return candidate;
   }
 
-  InputDecoration _inputDecoration(String placeholder) => InputDecoration(
+  InputDecoration _inputDecoration(String placeholder, {String? errorText}) =>
+      InputDecoration(
         hintText: placeholder,
         hintStyle: TextStyle(color: AppTheme.textMuted),
+        errorText: errorText,
+        errorStyle: TextStyle(color: AppTheme.error, fontSize: 12),
         filled: true,
         fillColor: AppTheme.surface,
         contentPadding: const EdgeInsets.all(16),
