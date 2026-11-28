@@ -464,7 +464,8 @@ unsafe fn eval_cheb3_aos_neon(
         let ck_xy = unsafe { vld1q_f64(c_aos[k].as_ptr()) };
         let ck_z = c_aos[k][2];
         let b_xy = vfmaq_f64(vsubq_f64(ck_xy, b2_xy), two_xv, b1_xy);
-        let v_xy = vfmaq_f64(vfmsq_f64(v2_xy, two, b1_xy), two_xv, v1_xy);
+        // 2*b1 - v2 (vfmsq would give v2 - 2*b1): bit-identical to the scalar mul_add(2, b1, -v2).
+        let v_xy = vfmaq_f64(vfmaq_f64(vnegq_f64(v2_xy), two, b1_xy), two_xv, v1_xy);
         let b_z = two_x.mul_add(b1_z, ck_z - b2_z);
         let v_z = two_x.mul_add(v1_z, 2.0f64.mul_add(b1_z, -v2_z));
         b2_xy = b1_xy;
