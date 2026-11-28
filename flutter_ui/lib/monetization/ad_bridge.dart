@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import 'ad_provider.dart';
 import 'ad_provider_edition.dart';
 import 'ad_slot.dart';
 import 'edition.dart';
@@ -34,8 +35,10 @@ class AdBridge {
     try {
       final render = await adProvider
           .load(slot)
-          .timeout(const Duration(seconds: 3));
-      _cache[slot.id] = render;
+          .timeout(const Duration(seconds: 20));
+      // Never cache a `none`: the consent flow or a slow network may resolve
+      // after the first attempt, and a later mount should be able to retry.
+      if (!render.isEmpty) _cache[slot.id] = render;
       return render;
     } on TimeoutException {
       return AdRender.none;
@@ -60,8 +63,74 @@ class AdBridge {
     }
   }
 
+  // ---------------------------------------------------------------------
+  // Voluntary sponsor message
+  // ---------------------------------------------------------------------
+
+  static bool _sponsorInFlight = false;
+  static DateTime? _lastSponsorAt;
+
+  /// Test seam: pretends the provider can (or cannot) present a sponsor
+  /// message, and returns [result] instead of touching a platform view.
+  @visibleForTesting
+  static SponsorMessageResult? debugSponsorOverride;
+
+  /// Whether this build and platform can offer the volunteer sponsor message.
+  ///
+  /// False in every FOSS build, on desktop, and whenever no interstitial unit
+  /// is configured — in which case no button should be drawn at all.
+  static bool get supportsSponsorMessage =>
+      debugSponsorOverride != null ||
+      (AdEditionPolicy.adsAllowed && adProvider.supportsSponsorMessage);
+
+  /// True while an earlier volunteer message is still settling.
+  static bool get sponsorMessageCooldownActive {
+    final last = _lastSponsorAt;
+    if (last == null) return false;
+    return DateTime.now().difference(last) <
+        AdEditionPolicy.sponsorMessageCooldown;
+  }
+
+  /// Shows a single, user-initiated sponsor message. Never throws.
+  ///
+  /// The caller must explain the trade first: a full-screen sponsor message,
+  /// no unlock, nothing gated, and dismissal at any time.
+  static Future<SponsorMessageResult> showSponsorMessage(
+    BuildContext context,
+  ) async {
+    final forced = debugSponsorOverride;
+    if (forced != null) return forced;
+
+    if (!supportsSponsorMessage) return SponsorMessageResult.unavailable;
+    if (_sponsorInFlight || sponsorMessageCooldownActive) {
+      return SponsorMessageResult.unavailable;
+    }
+
+    _sponsorInFlight = true;
+    try {
+      final result = await adProvider
+          .showSponsorMessage(context)
+          .timeout(const Duration(minutes: 4));
+      if (result.status == SponsorStatus.completed) {
+        _lastSponsorAt = DateTime.now();
+      }
+      return result;
+    } catch (_) {
+      return SponsorMessageResult.failed;
+    } finally {
+      _sponsorInFlight = false;
+    }
+  }
+
   @visibleForTesting
   static void clearCache() => _cache.clear();
+
+  @visibleForTesting
+  static void resetSponsorMessageState() {
+    _sponsorInFlight = false;
+    _lastSponsorAt = null;
+    debugSponsorOverride = null;
+  }
 }
 
 /// One place that answers "may this build show an ad at all?".
@@ -73,4 +142,8 @@ class AdEditionPolicy {
 
   /// Minimum time between two interstitial-style placements.
   static const Duration placementCooldown = Duration(minutes: 10);
+
+  /// Median time between voluntary sponsor messages, matching the ad network's
+  /// own interstitial frequency guidance.
+  static const Duration sponsorMessageCooldown = Duration(minutes: 3);
 }

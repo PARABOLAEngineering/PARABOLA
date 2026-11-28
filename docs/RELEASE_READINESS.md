@@ -73,6 +73,24 @@ Store editions are assembled in the working tree and reverted by
 `scripts/apply_store_edition.sh`; see `editions/store/README.md`. The Dart seam
 (`lib/monetization/`) is SDK-free in every edition and fails closed.
 
+### Voluntary sponsor message (store builds only)
+
+The Support sheet can offer one opt-in, user-initiated sponsor message
+(interstitial format — no reward is promised, so no rewarded inventory is
+used). Nothing is gated, nothing is purchased, and the trade is stated before
+the tap.
+
+| Control | Effect |
+| :--- | :--- |
+| `PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT` / `…_IOS_INTERSTITIAL_UNIT` | Adds the button on that platform; unset hides it. |
+| `AdEditionPolicy.adsAllowed` | False in FOSS → no button, no SDK. |
+| `AdBridge.supportsSponsorMessage` | True only when the platform + unit + edition allow it. |
+| UMP consent | Must settle to `canRequestAds()` before any banner or sponsor message; otherwise house cards only. |
+| `sponsorMessageCooldown` | 3 minutes, one message in flight, so taps cannot stack. |
+
+Policy rationale and the rule-by-rule mapping live in
+`editions/store/README.md`.
+
 ---
 
 ## 5. Pre-flight

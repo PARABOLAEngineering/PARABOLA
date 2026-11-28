@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../monetization/ad_bridge.dart';
+import '../monetization/ad_provider.dart';
+import '../monetization/edition.dart';
 import '../services/platform_service.dart';
 import '../services/support_service.dart';
 import '../theme.dart';
+import 'app_feedback.dart';
 
 /// Opens the pure-FOSS Support PARABOLA & Voluntary Sponsorship bottom sheet.
 Future<void> showSupportParabolaSheet(BuildContext context) {
@@ -28,11 +32,43 @@ class _SupportParabolaSheet extends StatefulWidget {
 class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
   late final List<SupportLinkOption> _supportLinks;
   bool _openingDonate = false;
+  bool _showingSponsor = false;
 
   @override
   void initState() {
     super.initState();
     _supportLinks = SupportService.currentSupportLinks();
+  }
+
+  /// Voluntary sponsor message: the user asks for it, nothing is gated, and a
+  /// failure costs nothing. Only reachable in a store build with mobile
+  /// inventory; the FOSS edition never draws the control.
+  Future<void> _watchSponsorMessage() async {
+    if (_showingSponsor) return;
+    setState(() => _showingSponsor = true);
+    final result = await AdBridge.showSponsorMessage(context);
+    if (!mounted) return;
+    setState(() => _showingSponsor = false);
+    switch (result.status) {
+      case SponsorStatus.completed:
+        showAppToast(
+          context,
+          'Thank you — that message just funded a few million orbit solves.',
+          kind: AppToastKind.success,
+        );
+      case SponsorStatus.unavailable:
+        showAppToast(
+          context,
+          'No sponsor message available right now. Nothing lost — thanks for '
+          'the thought.',
+        );
+      case SponsorStatus.failed:
+        showAppToast(
+          context,
+          'The sponsor message could not load. Nothing was charged.',
+          kind: AppToastKind.warning,
+        );
+    }
   }
 
   Future<void> _openUrl(String url, {String? label}) async {
@@ -231,7 +267,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                         ),
                       ),
                       Text(
-                        'Free & Open-Source Astrology • Zero Paywalls',
+                        AppEdition.isStore
+                            ? 'Free & Open-Source Astrology • Ad-supported, never paywalled'
+                            : 'Free & Open-Source Astrology • Zero Paywalls',
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 11,
@@ -324,6 +362,80 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  if (AdBridge.supportsSponsorMessage) ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: AppTheme.border.withValues(alpha: 0.8),
+                            height: 1,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            'OR',
+                            style: TextStyle(
+                              color: AppTheme.textMuted,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: AppTheme.border.withValues(alpha: 0.8),
+                            height: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      key: const Key('sponsor_message_btn'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.secondary,
+                        side: BorderSide(
+                          color: AppTheme.secondary.withValues(alpha: 0.45),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 11,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      icon: _showingSponsor
+                          ? const SizedBox(
+                              width: 15,
+                              height: 15,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.play_circle_outline_rounded,
+                              size: 17),
+                      label: Text(
+                        _showingSponsor
+                            ? 'Loading sponsor message…'
+                            : 'Watch a sponsor message',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      onPressed: _showingSponsor ? null : _watchSponsorMessage,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Optional · a full-screen sponsor message (about 30 s) pays '
+                      'us a few cents. No unlock, no paywall, nothing gated — '
+                      'close it whenever you like.',
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10.5,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   Text(
                     'SPONSORSHIP OPTIONS',

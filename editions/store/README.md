@@ -33,10 +33,11 @@ been granted inventory yet.
 
 | File | Change |
 | :--- | :--- |
-| `flutter_ui/pubspec.yaml` | adds `google_mobile_ads` (version pin via `PARABOLA_ADMOB_VERSION`) |
+| `flutter_ui/pubspec.yaml` + `pubspec.lock` | adds `google_mobile_ads` (version pin via `PARABOLA_ADMOB_VERSION`) and resolves it |
 | `flutter_ui/lib/monetization/ad_provider_edition.dart` | replaced by `editions/store/dart/ad_provider_edition.dart` |
 | `flutter_ui/android/app/src/main/AndroidManifest.xml` | adds the AdMob `APPLICATION_ID` metadata |
 | `flutter_ui/ios/Runner/Info.plist` | adds `GADApplicationIdentifier`, `NSUserTrackingUsageDescription`, Google/Meta `SKAdNetworkItems` |
+| `flutter_ui/ios/Runner/PrivacyInfo.xcprivacy`, `flutter_ui/macos/Runner/PrivacyInfo.xcprivacy` | declares tracking, AdMob tracking domains and collected data |
 
 `editions/store/.backup/` and `.applied` are git-ignored. The default Dart seam
 (`lib/monetization/ad_provider.dart` + `ad_bridge.dart` + `ad_banner.dart`)
@@ -70,12 +71,60 @@ Mac App Store builds may not host third-party ad SDKs that fingerprint the
 device; the house card is compliant. A future Apple Search Ads attribution
 integration belongs in the App Store build metadata, not in this slot.
 
+## Voluntary sponsor message (donation-style ad)
+
+The Support sheet can offer a single, user-initiated sponsor message. It is
+**not** a reward and never gates anything:
+
+* The control only exists when the provider can actually present inventory:
+  store edition + Android/iOS + an interstitial unit configured. The FOSS
+  build draws no button at all.
+* Format is an **interstitial**, not rewarded. Google's rewarded contract
+  requires a delivered in-app reward; this placement promises none, so
+  borrowing rewarded inventory would misrepresent it. A user-initiated
+  interstitial is the honest match for "watch this so the network pays us".
+* Copy states the trade plainly: *Optional · a full-screen sponsor message
+  (about 30 s) pays us a few cents. No unlock, no paywall, nothing gated —
+  close it whenever you like.*
+* Three-minute cooldown (`AdEditionPolicy.sponsorMessageCooldown`) and one
+  in-flight message at a time, so a double tap cannot stack placements.
+* Any failure or no-fill returns `SponsorStatus.unavailable`/`failed` and the
+  sheet shows a neutral toast. Nothing is charged, nothing is locked.
+
+### Configure
+
+```bash
+export PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT='ca-app-pub-…/…'
+export PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT='ca-app-pub-…/…'
+```
+
+Leave either unset and that platform hides the button (banners and house
+cards still work). The unit IDs are compile-time `--dart-define`s emitted by
+`parabola_edition_flutter_args` / `parabola_edition_gradle_args`.
+
+### Why this is policy-safe
+
+| Rule | How it is satisfied |
+| :--- | :--- |
+| AdMob: no incentivized *clicks* | The copy asks nobody to click or install; the CTA is an explicit "watch a message" opt-in. |
+| AdMob: interstitials must not block or surprise | Presented only after a deliberate tap in the Support sheet, never on launch, never between chart actions. |
+| AdMob: rewarded inventory needs a reward | Not using rewarded inventory. |
+| Google Play ads policy | Clearly labelled, optional, dismissible, no impersonation of app UI. |
+| App Store 3.2.2 | No incentivized installs or reviews; user-initiated ad is allowed. |
+| GDPR/ePrivacy + ATT | UMP consent runs before the first request on both banners and the sponsor message; if `canRequestAds()` is false the app serves house cards and hides the button. |
+| Families / child-directed | Units stay non-child-directed; the listings are 13+/17+. |
+| F-Droid | Not in the default tree at all. |
+
+Advertising revenue is not a charitable donation: there is no receipt and
+nothing is tax-deductible. The copy says "pays us a few cents", not "donate".
+
 ## Policy requirements (do not ship without them)
 
-* **Consent**: Google's UMP/GDPR consent flow must run before the first
-  `AdRequest` in EEA/UK/CH. Add `google_mobile_ads`' `ConsentInformation`
-  request in the store provider before `initialize()` when shipping to those
-  regions.
+* **Consent**: the store provider runs Google's UMP flow
+  (`ConsentInformation` + `ConsentForm.loadAndShowConsentFormIfRequired`)
+  before the first `AdRequest` and before the first sponsor message. If
+  `canRequestAds()` is false, banners fall back to house cards and the
+  sponsor message reports `unavailable`.
 * **ATT**: iOS shows `NSUserTrackingUsageDescription`; without an ATT prompt
   the SDK serves non-personalised ads, which is acceptable.
 * **Children**: leave the ad unit at “non-child-directed” unless the store

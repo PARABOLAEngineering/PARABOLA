@@ -16,7 +16,13 @@
 #   PARABOLA_ADMOB_VERSION          pub constraint (default ^8.0.0)
 #
 # Build-time defines (exported by the platform scripts when PARABOLA_EDITION=store):
-#   PARABOLA_EDITION, PARABOLA_ADMOB_ANDROID_UNIT, PARABOLA_ADMOB_IOS_UNIT
+#   PARABOLA_EDITION, PARABOLA_ADMOB_ANDROID_UNIT, PARABOLA_ADMOB_IOS_UNIT,
+#   PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT,
+#   PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT
+#
+# Interstitial units power the voluntary "watch a sponsor message" donation
+# button in the Support sheet. Leave them unset to hide that button; banners
+# and house cards still work.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

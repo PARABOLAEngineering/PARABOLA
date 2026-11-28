@@ -17,4 +17,11 @@ class _NoAdProvider extends AdProvider {
 
   @override
   Widget? buildBanner(BuildContext context, AdSlot slot) => null;
+
+  @override
+  bool get supportsSponsorMessage => false;
+
+  @override
+  Future<SponsorMessageResult> showSponsorMessage(BuildContext context) async =>
+      SponsorMessageResult.unavailable;
 }

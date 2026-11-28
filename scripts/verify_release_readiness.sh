@@ -235,6 +235,10 @@ check_grep -F "PARABOLA_WINDOWS_PFX_BASE64" ".github/workflows/release.yml signs
 check_ok "Ad overlay assembly script is present and executable" "scripts/apply_store_edition.sh missing or not executable" test -x "$ROOT_DIR/scripts/apply_store_edition.sh"
 check_ok "Store edition provider overlay exists" "editions/store/dart/ad_provider_edition.dart missing" test -f "$ROOT_DIR/editions/store/dart/ad_provider_edition.dart"
 check_no_grep -F "google_mobile_ads" "Default ad provider seam imports no advertising SDK" "lib/monetization/ad_provider_edition.dart must stay SDK-free" flutter_ui/lib/monetization/ad_provider_edition.dart
+check_grep -F "supportsSponsorMessage => false" "FOSS provider never offers a sponsor message" "the FOSS provider must fail closed for the volunteer sponsor message" flutter_ui/lib/monetization/ad_provider_edition.dart
+check_grep -F "PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT" "Build scripts wire the sponsor-message unit ids" "build_common.sh must emit the interstitial unit defines" scripts/lib/build_common.sh
+check_grep -F "ConsentForm.loadAndShowConsentFormIfRequired" "Store provider runs UMP consent before requesting inventory" "store provider must gate inventory on UMP consent" editions/store/dart/ad_provider_edition.dart
+check_grep -F "AdRender.house" "Store provider keeps the house-card fallback" "store provider must keep the house-card fallback" editions/store/dart/ad_provider_edition.dart
 check_grep -F "--play" "build_android_apk.sh supports a Play AAB for Chromebooks" "build_android_apk.sh must support --play" scripts/build_android_apk.sh
 check_grep -F "xcrun altool" ".github/workflows/ios_release.yml can upload to TestFlight" ".github/workflows/ios_release.yml must wire TestFlight upload" .github/workflows/ios_release.yml
 check_ok "docs/RELEASE_READINESS.md documents every platform" "docs/RELEASE_READINESS.md missing" test -f "$ROOT_DIR/docs/RELEASE_READINESS.md"
