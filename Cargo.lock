@@ -739,6 +739,7 @@ dependencies = [
 name = "laminar_one"
 version = "0.1.0"
 dependencies = [
+ "libc",
  "rayon",
  "serde",
 ]

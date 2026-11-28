@@ -28,6 +28,15 @@ jobs:
       - name: Run mandatory legacy ephemeris parity & workspace tests (with pure-source location.soa.bin)
         run: ./scripts/run_legacy_parity_suite.sh
 
+      # 32-bit guard for armeabi-v7a and other old devices: a wrong mmap signature once
+      # made the blob silently fail to mount on 32-bit (Moshier fallback, no asteroids).
+      - name: Core tests as a 32-bit process
+        run: |
+          sudo apt-get install -y gcc-multilib
+          rustup target add i686-unknown-linux-musl
+          PARABOLA_EPHE_BLOB_PATH="$PWD/core/LaminarOne/ephe/ephe_blob.bin" \
+            cargo test --release -p laminar_one --target i686-unknown-linux-musl
+
       - name: Build release native core & CLI
         run: cargo build --release
 

@@ -111,14 +111,6 @@ impl MappedRegion {
             const MAX_HEAP_FALLBACK_BYTES: usize = 32 * 1024 * 1024;
             unsafe extern "C" {
                 fn getpagesize() -> c_int;
-                fn mmap(
-                    addr: *mut std::ffi::c_void,
-                    len: usize,
-                    prot: c_int,
-                    flags: c_int,
-                    fd: c_int,
-                    offset: isize,
-                ) -> *mut std::ffi::c_void;
                 fn madvise(addr: *mut std::ffi::c_void, len: usize, advice: c_int) -> c_int;
             }
             let page_size = unsafe { getpagesize() }.max(4096) as u64;
@@ -127,9 +119,11 @@ impl MappedRegion {
             let map_len = delta
                 .checked_add(len)
                 .ok_or_else(|| "mmap length overflow".to_string())?;
-            let mmap_off = isize::try_from(page_off).map_err(|_| "mmap offset overflow".to_string())?;
+            // libc::off_t is 64-bit on musl/LFS and 32-bit on bionic armv7; a hand-written
+            // signature got that wrong on 32-bit, so mmap failed and the blob never loaded.
+            let mmap_off = libc::off_t::try_from(page_off).map_err(|_| "mmap offset overflow".to_string())?;
             let addr = unsafe {
-                mmap(
+                libc::mmap(
                     ptr::null_mut(),
                     map_len,
                     PROT_READ,

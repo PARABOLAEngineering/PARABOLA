@@ -29,17 +29,29 @@ MACOS_APP_PASSWORD="${PARABOLA_APPLE_APP_PASSWORD:-}"
 MACOS_BUNDLE_ID="${PARABOLA_MACOS_BUNDLE_ID:-org.deptoftheunseen.PARABOLA}"
 
 ensure_cargo_on_path
-ARCH="$(uname -m)"
-if [ "$ARCH" = "arm64" ]; then RUST_TARGET="aarch64-apple-darwin"; else RUST_TARGET="x86_64-apple-darwin"; fi
+# The Flutter app is universal, so the Rust core must be too: a host-only build shipped an
+# arm64-only libparabola.dylib that Intel Macs (all pre-2020 hardware) cannot load.
+RUST_TARGETS="${PARABOLA_MACOS_RUST_TARGETS:-aarch64-apple-darwin x86_64-apple-darwin}"
 
 cd "$ROOT_DIR"
-ensure_rust_target "$RUST_TARGET"
-echo "==> Building Rust core libparabola.dylib, CLI & apheliond for $RUST_TARGET..."
-PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release --workspace --target "$RUST_TARGET"
+for RUST_TARGET in $RUST_TARGETS; do
+  ensure_rust_target "$RUST_TARGET"
+  echo "==> Building Rust core libparabola.dylib, CLI & apheliond for $RUST_TARGET..."
+  PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release --workspace --target "$RUST_TARGET"
+done
 
-DYLIB_SRC="$ROOT_DIR/target/$RUST_TARGET/release/libparabola.dylib"
-CLI_SRC="$ROOT_DIR/target/$RUST_TARGET/release/parabola"
-DAEMON_SRC="$ROOT_DIR/target/$RUST_TARGET/release/apheliond"
+UNIVERSAL_DIR="$ROOT_DIR/target/universal-apple-darwin/release"
+mkdir -p "$UNIVERSAL_DIR"
+for bin in libparabola.dylib parabola apheliond; do
+  inputs=()
+  for RUST_TARGET in $RUST_TARGETS; do inputs+=("$ROOT_DIR/target/$RUST_TARGET/release/$bin"); done
+  lipo -create "${inputs[@]}" -output "$UNIVERSAL_DIR/$bin"
+  echo "==> $bin: $(lipo -archs "$UNIVERSAL_DIR/$bin")"
+done
+
+DYLIB_SRC="$UNIVERSAL_DIR/libparabola.dylib"
+CLI_SRC="$UNIVERSAL_DIR/parabola"
+DAEMON_SRC="$UNIVERSAL_DIR/apheliond"
 cd "$ROOT_DIR/flutter_ui"
 # Store-edition defines (empty for the FOSS default).
 EDITION_ARGS=()
