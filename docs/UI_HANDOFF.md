@@ -91,11 +91,16 @@ with the Rust bridge built, `flutter run -d linux` plus the viewport list in
 
 ## 4. What is left in the craft pass
 
-* Phase 3: rim tiering by hierarchy; per-body glyph weight tiers.
-* Phase 4: inline validation on Create Case; destructive-confirm adoption in
-  the last four screens; pull-to-refresh on the other tabs.
-* Phase 5: tab-bar semantics, 1.6× text-scale audit, Hero / `AnimatedSwitcher`
-  for route continuity.
+* Phase 3: **done** — rim hierarchy is explicit (0.72/0.56/0.30 alpha bands)
+  and per-body spoken semantics + master-of-nativity highlight landed in
+  `b712b14`. Per-body glyph weight tiers remain optional polish.
+* Phase 4: **done** — Create Case now validates inline (`d140e66`) and
+  `confirmDestructiveAction` is adopted across Appearance, Backup & Sync,
+  Case Workspace, Dashboard, Knowledgebase and Create Case.
+* Phase 5: **partial** — `primaryText` fixes the only AA failure across text
+  styles, the iOS nav bar, tabs and text buttons (`5f6a468`, `aec2fce`).
+  Remaining: full screen-reader sweep, 1.6× text-scale audit, motion-token
+  adoption, pull-to-refresh on the remaining tabs.
 
 These are additive and can land as separate commits on the same branch without
 blocking the merge of what is already verified.
