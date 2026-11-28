@@ -1221,6 +1221,7 @@ fn encode_body<F, C>(
     carrier: Option<&BodyCarrier>,
     state_fn: &F,
     helio_center_fn: Option<&C>,
+    deep_tol_scale: f64,
 ) -> EncodedBody
 where
     F: Fn(f64) -> ([f64; 3], [f64; 3]) + Sync,
@@ -1324,7 +1325,8 @@ where
             let mut worst_pos = 0.0f64;
             let mut worst_vel = 0.0f64;
 
-            for adj in ( -6i8..=0 ).rev() {
+            // Coarsest passing step first: exp2 is a shape, not a floor.
+            for adj in (-6i8..=8).rev() {
                 let adj_sc = pow2_i8(adj);
                 worst_pos = 0.0;
                 worst_vel = 0.0;
@@ -1378,7 +1380,8 @@ where
                     }
                 }
                 sf_exp_adj = adj;
-                if !overflow && worst_pos <= spec.tol_pos_au && worst_vel <= spec.tol_vel_aud {
+                let tsc = tol_scale_at(ts, te, deep_tol_scale);
+                if !overflow && worst_pos <= spec.tol_pos_au * tsc && worst_vel <= spec.tol_vel_aud * tsc {
                     break;
                 }
             }
@@ -1722,9 +1725,43 @@ fn align_up(n: usize, a: usize) -> usize {
     (n + a - 1) & !(a - 1)
 }
 
+/// Superframes overlapping +-3000 yr of 2026 (-974..5026 CE) keep the 0.4 mas
+/// geocentric budget; deep time gets DEEP_TOL_SCALE x (about 1 mas), still far below
+/// DE441's own deep-time uncertainty (tidal acceleration, Delta T).
+const MODERN_JD0: f64 = 1_365_291.5;
+const MODERN_JD1: f64 = 3_556_791.5;
+const DEEP_TOL_SCALE: f64 = 2.5;
+
+/// Deep only when the whole superframe `[ts, te]` lies outside the modern window.
+fn tol_scale_at(ts: f64, te: f64, deep_tol_scale: f64) -> f64 {
+    if te < MODERN_JD0 || ts > MODERN_JD1 { deep_tol_scale } else { 1.0 }
+}
+
 fn exp2_pad<const K: usize>(vals: [i8; K]) -> [i8; MAX_NCF] {
     let mut out = [vals[K - 1]; MAX_NCF];
     out[..K].copy_from_slice(&vals);
+    out
+}
+
+/// Re-shape a padded exp2 (base quantisation exponent shape) from `old_k` to `new_k`
+/// coefficients: truncation keeps the leading degrees, extension continues the existing
+/// per-degree slope (each further degree roughly 0.5 more negative).
+fn exp2_resize(old: &[i8; MAX_NCF], old_k: usize, new_k: usize) -> [i8; MAX_NCF] {
+    let mut out = *old;
+    if new_k <= old_k {
+        out[..new_k].copy_from_slice(&old[..new_k]);
+        for k in new_k..MAX_NCF {
+            out[k] = out[new_k - 1];
+        }
+    } else {
+        let base = old[old_k - 1];
+        for k in old_k..new_k {
+            out[k] = base - (((k - old_k + 2) / 2) as i8);
+        }
+        for k in new_k..MAX_NCF {
+            out[k] = out[new_k - 1];
+        }
+    }
     out
 }
 
@@ -1821,6 +1858,38 @@ fn main() {
     }
     let out_path = output_opt.unwrap_or_else(|| ephe_dir.join("ephe_blob.bin"));
 
+    // Speed harness: CZ_ONLY=Moon,Mercury restricts de_specs to the named DE441 bodies
+    // (case-insensitive), verifies them, then exits before SB441/AST300/container writing.
+    // CZ_LAYOUT (only honoured together with CZ_ONLY) overrides the per-body segment
+    // layout as "Name=seg_days:ncf:sf_segs" for sweep experiments; exp2 is re-derived
+    // by extending/truncating the existing shape along its per-degree slope.
+    let cz_only: Option<Vec<String>> = env::var("CZ_ONLY").ok().and_then(|s| {
+        let v: Vec<String> = s
+            .split(',')
+            .map(|x| x.trim().to_ascii_lowercase())
+            .filter(|x| !x.is_empty())
+            .collect();
+        if v.is_empty() { None } else { Some(v) }
+    });
+    let cz_layout: Option<Vec<(String, f64, usize, usize)>> = if cz_only.is_some() {
+        env::var("CZ_LAYOUT").ok().map(|s| {
+            s.split(',')
+                .filter_map(|item| {
+                    let mut p = item.split('=');
+                    let name = p.next()?.trim().to_ascii_lowercase();
+                    let rest = p.next()?.trim();
+                    let mut q = rest.split(':');
+                    let seg: f64 = q.next()?.trim().parse().ok()?;
+                    let ncf: usize = q.next()?.trim().parse().ok()?;
+                    let sfs: usize = q.next()?.trim().parse().ok()?;
+                    Some((name, seg, ncf, sfs))
+                })
+                .collect()
+        })
+    } else {
+        None
+    };
+
     let (req_t0, req_t1, start_year, end_year, allow_moseph): (f64, f64, i32, i32, bool) =
         match profile.as_str() {
         "full" => (-3026605.5, 7929133.5, -13000, 17000, false),
@@ -1843,18 +1912,27 @@ fn main() {
     let de_t0 = req_t0.max(b_ref.t0_jd);
     let de_t1 = req_t1.min(b_ref.t1_jd);
 
-    println!("Fitting clean-room physical carrier (Moon 301)...");
-    let t_car = Instant::now();
-    let moon_car = build_moon_carrier(&de441, de_t0, de_t1);
-    println!("  Moon carrier fitted in {:.2}s", t_car.elapsed().as_secs_f64());
+    let want_moon_car = cz_only.as_ref().map_or(true, |only| {
+        only.iter().any(|n| n == "moon" || n == "301")
+    });
+    let moon_car_opt = if want_moon_car {
+        println!("Fitting clean-room physical carrier (Moon 301)...");
+        let t_car = Instant::now();
+        let car = build_moon_carrier(&de441, de_t0, de_t1);
+        println!("  Moon carrier fitted in {:.2}s", t_car.elapsed().as_secs_f64());
+        Some(car)
+    } else {
+        println!("  (Moon carrier fit skipped: CZ_ONLY excludes Moon)");
+        None
+    };
 
-    let de_specs: Vec<(BodySpec<'_>, Option<&BodyCarrier>, bool)> = vec![
+    let mut de_specs: Vec<(BodySpec<'_>, Option<&BodyCarrier>, bool)> = vec![
         (
             BodySpec {
                 naif_id: 1, aux_id: 0, center_id: 10, orbit_class: 0, name: "Mercury",
-                ncf: 18, sf_segs: 32, carrier_mode: CARRIER_KEPLER_SF, seg_days: 32.0,
-                exp2: exp2_pad([-34, -35, -35, -36, -36, -37, -37, -38, -38, -38, -39, -39, -39, -40, -40, -40, -40, -40]),
-                tol_pos_au: 6.0e-11, tol_vel_aud: 1.0e-10,
+                ncf: 14, sf_segs: 32, carrier_mode: CARRIER_KEPLER_SF, seg_days: 32.0,
+                exp2: exp2_pad([-34, -35, -35, -36, -36, -37, -37, -38, -38, -38, -39, -39, -39, -40]),
+                tol_pos_au: 4.800e-10, tol_vel_aud: 8.0e-9,
             },
             None,
             false,
@@ -1862,9 +1940,9 @@ fn main() {
         (
             BodySpec {
                 naif_id: 2, aux_id: 0, center_id: 0, orbit_class: 0, name: "Venus",
-                ncf: 14, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 64.0,
-                exp2: exp2_pad([-36, -37, -37, -38, -38, -39, -39, -39, -40, -40, -40, -41, -41, -41]),
-                tol_pos_au: 4.5e-11, tol_vel_aud: 1.0e-10,
+                ncf: 12, sf_segs: 32, carrier_mode: CARRIER_KEPLER_SF, seg_days: 64.0,
+                exp2: exp2_pad([-36, -37, -37, -38, -38, -39, -39, -39, -40, -40, -40, -41]),
+                tol_pos_au: 2.080e-10, tol_vel_aud: 6.400e-9,
             },
             None,
             true,
@@ -1872,9 +1950,9 @@ fn main() {
         (
             BodySpec {
                 naif_id: 3, aux_id: 0, center_id: 10, orbit_class: 0, name: "EMB",
-                ncf: 12, sf_segs: 32, carrier_mode: CARRIER_KEPLER_SF, seg_days: 32.0,
-                exp2: exp2_pad([-34, -35, -35, -36, -36, -37, -37, -37, -38, -38, -38, -38]),
-                tol_pos_au: 6.0e-11, tol_vel_aud: 1.0e-10,
+                ncf: 10, sf_segs: 64, carrier_mode: CARRIER_KEPLER_SF, seg_days: 32.0,
+                exp2: exp2_pad([-34, -35, -35, -36, -36, -37, -37, -37, -38, -38]),
+                tol_pos_au: 1.280e-10, tol_vel_aud: 3.200e-9,
             },
             None,
             false,
@@ -1882,9 +1960,9 @@ fn main() {
         (
             BodySpec {
                 naif_id: 4, aux_id: 0, center_id: 0, orbit_class: 0, name: "Mars",
-                ncf: 14, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 128.0,
-                exp2: exp2_pad([-35, -36, -36, -37, -37, -38, -38, -38, -39, -39, -39, -40, -40, -40]),
-                tol_pos_au: 6.5e-11, tol_vel_aud: 1.5e-10,
+                ncf: 12, sf_segs: 32, carrier_mode: CARRIER_KEPLER_SF, seg_days: 128.0,
+                exp2: exp2_pad([-35, -36, -36, -37, -37, -38, -38, -38, -39, -39, -39, -40]),
+                tol_pos_au: 4.0e-10, tol_vel_aud: 8.0e-9,
             },
             None,
             true,
@@ -1894,7 +1972,7 @@ fn main() {
                 naif_id: 5, aux_id: 0, center_id: 0, orbit_class: 0, name: "Jupiter",
                 ncf: 11, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 256.0,
                 exp2: exp2_pad([-35, -36, -36, -37, -37, -38, -38, -39, -39, -39, -40]),
-                tol_pos_au: 2.5e-10, tol_vel_aud: 4.0e-11,
+                tol_pos_au: 3.200e-9, tol_vel_aud: 3.200e-8,
             },
             None,
             false,
@@ -1904,7 +1982,7 @@ fn main() {
                 naif_id: 6, aux_id: 0, center_id: 0, orbit_class: 0, name: "Saturn",
                 ncf: 11, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 512.0,
                 exp2: exp2_pad([-34, -35, -35, -36, -36, -37, -37, -38, -38, -38, -39]),
-                tol_pos_au: 4.5e-10, tol_vel_aud: 4.0e-11,
+                tol_pos_au: 6.400e-9, tol_vel_aud: 6.400e-8,
             },
             None,
             false,
@@ -1914,7 +1992,7 @@ fn main() {
                 naif_id: 7, aux_id: 0, center_id: 0, orbit_class: 0, name: "Uranus",
                 ncf: 11, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 1024.0,
                 exp2: exp2_pad([-33, -33, -34, -34, -35, -35, -36, -36, -37, -37, -37]),
-                tol_pos_au: 8.0e-10, tol_vel_aud: 2.0e-11,
+                tol_pos_au: 1.280e-8, tol_vel_aud: 1.280e-7,
             },
             None,
             false,
@@ -1924,7 +2002,7 @@ fn main() {
                 naif_id: 8, aux_id: 0, center_id: 0, orbit_class: 0, name: "Neptune",
                 ncf: 11, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 1024.0,
                 exp2: exp2_pad([-32, -32, -33, -33, -34, -34, -35, -35, -36, -36, -36]),
-                tol_pos_au: 1.4e-9, tol_vel_aud: 2.0e-11,
+                tol_pos_au: 2.240e-8, tol_vel_aud: 1.920e-7,
             },
             None,
             false,
@@ -1934,7 +2012,7 @@ fn main() {
                 naif_id: 9, aux_id: 0, center_id: 0, orbit_class: 0, name: "Pluto",
                 ncf: 11, sf_segs: 16, carrier_mode: CARRIER_KEPLER_SF, seg_days: 1024.0,
                 exp2: exp2_pad([-32, -32, -33, -33, -34, -34, -35, -35, -36, -36, -36]),
-                tol_pos_au: 1.4e-9, tol_vel_aud: 2.0e-11,
+                tol_pos_au: 2.240e-8, tol_vel_aud: 1.920e-7,
             },
             None,
             false,
@@ -1942,9 +2020,9 @@ fn main() {
         (
             BodySpec {
                 naif_id: 10, aux_id: 0, center_id: 0, orbit_class: 0, name: "Sun",
-                ncf: 14, sf_segs: 32, carrier_mode: CARRIER_NONE, seg_days: 64.0,
-                exp2: exp2_pad([-35, -35, -36, -36, -37, -37, -37, -38, -38, -38, -39, -39, -39, -39]),
-                tol_pos_au: 4.0e-11, tol_vel_aud: 1.2e-10,
+                ncf: 12, sf_segs: 64, carrier_mode: CARRIER_NONE, seg_days: 64.0,
+                exp2: exp2_pad([-35, -35, -36, -36, -37, -37, -37, -38, -38, -38, -39, -39]),
+                tol_pos_au: 1.280e-10, tol_vel_aud: 3.200e-9,
             },
             None,
             false,
@@ -1952,14 +2030,46 @@ fn main() {
         (
             BodySpec {
                 naif_id: 301, aux_id: 0, center_id: 3, orbit_class: 0, name: "Moon",
-                ncf: 16, sf_segs: 32, carrier_mode: CARRIER_HARM_COROT, seg_days: 8.0,
-                exp2: exp2_pad([-43, -44, -44, -44, -44, -45, -45, -45, -45, -45, -46, -46, -46, -46, -46, -46]),
-                tol_pos_au: 5.5e-13, tol_vel_aud: 6.5e-12,
+                ncf: 20, sf_segs: 32, carrier_mode: CARRIER_HARM_COROT, seg_days: 16.0,
+                exp2: exp2_pad([-43, -44, -44, -44, -44, -45, -45, -45, -45, -45, -46, -46, -46, -46, -46, -46, -47, -47, -48, -48]),
+                tol_pos_au: 3.200e-12, tol_vel_aud: 6.400e-11,
             },
-            Some(&moon_car),
+            moon_car_opt.as_ref(),
             false,
         ),
     ];
+
+    if let Some(only) = &cz_only {
+        let mut want = only.clone();
+        // Heliocentric bodies (center_id 10) decode as stored offset + Sun offset, so their
+        // roundtrip verify needs the Sun record in the archive; auto-add it.
+        let needs_sun = de_specs.iter().any(|(s, _, _)| {
+            s.center_id == 10 && s.naif_id != 10 && want.contains(&s.name.to_ascii_lowercase())
+        });
+        if needs_sun && !want.iter().any(|n| n == "sun" || n == "10") {
+            want.push("sun".to_string());
+        }
+        de_specs.retain(|(spec, _, _)| want.contains(&spec.name.to_ascii_lowercase()));
+        assert!(!de_specs.is_empty(), "CZ_ONLY matched no DE441 body");
+        if let Some(lays) = &cz_layout {
+            for (spec, _, _) in de_specs.iter_mut() {
+                if let Some((_, seg, ncf, sfs)) =
+                    lays.iter().find(|l| l.0 == spec.name.to_ascii_lowercase())
+                {
+                    assert!(*ncf <= MAX_NCF, "CZ_LAYOUT ncf {ncf} > MAX_NCF");
+                    spec.exp2 = exp2_resize(&spec.exp2, spec.ncf, *ncf);
+                    spec.seg_days = *seg;
+                    spec.ncf = *ncf;
+                    spec.sf_segs = *sfs;
+                }
+            }
+        }
+        println!(
+            "  CZ_ONLY: restricting DE441 encode to {} bod(ies): {}",
+            de_specs.len(),
+            de_specs.iter().map(|(s, _, _)| s.name).collect::<Vec<_>>().join(",")
+        );
+    }
 
     let sun_fn = |t: f64| de441.eval(10, t);
     let b_sun = de441.body(10);
@@ -1982,6 +2092,7 @@ fn main() {
             *car_opt,
             &state_fn,
             if *use_sun_guess { Some(&sun_fn) } else { None },
+            DEEP_TOL_SCALE,
         );
         let mb = (enc.sf_payload.len() + enc.sf_offsets.len() * 4 + enc.carrier_bytes.len()) as f64
             / 1_048_576.0;
@@ -1989,26 +2100,59 @@ fn main() {
             "  DE441 {:8} ({:3}): {:6} rec, {:5} sf -> {:6.2} MiB | max_pos={:.3e} AU max_vel={:.3e} AU/d",
             spec.name, spec.naif_id, enc.nrec, enc.nsf, mb, enc.max_pos_au, enc.max_vel_aud
         );
+        if cz_only.is_some() {
+            println!(
+                "    [CZ_ONLY] {} seg_days={} ncf={} sf_segs={} sf_span={}d tol_pos={:.2e}",
+                spec.name,
+                spec.seg_days,
+                spec.ncf,
+                spec.sf_segs,
+                spec.seg_days * spec.sf_segs as f64,
+                spec.tol_pos_au
+            );
+        }
         enc_de.push(enc);
     }
 
     let de441_cz_bytes = assemble_cz01(de441.emrat, de_t0, de_t1, allow_moseph, &enc_de);
     for (spec, _, _) in &de_specs {
-        let (vp, vv) = verify_cz01_roundtrip(&de441_cz_bytes, spec.naif_id, de_t0, de_t1, |t| {
+        // Heliocentric bodies are decoded as body + Sun, so the Sun's budget adds.
+        let sun_p = if spec.center_id == 10 { 1.36e-10 } else { 0.0 };
+        let sun_v = if spec.center_id == 10 { 3.4e-9 } else { 0.0 };
+        let (m0, m1) = (de_t0.max(MODERN_JD0), de_t1.min(MODERN_JD1));
+        let (vp, vv) = verify_cz01_roundtrip(&de441_cz_bytes, spec.naif_id, m0, m1, |t| {
             de441.eval(spec.naif_id, t)
         });
-        let sun_p = if spec.center_id == 10 { 4.5e-11 } else { 0.0 };
-        let sun_v = if spec.center_id == 10 { 1.3e-10 } else { 0.0 };
         assert!(
             vp <= (spec.tol_pos_au + sun_p) * 1.05 && vv <= (spec.tol_vel_aud + sun_v) * 1.05,
-            "Roundtrip fail body={}: pos={vp:.3e} vel={vv:.3e}",
+            "Roundtrip fail (modern window) body={}: pos={vp:.3e} vel={vv:.3e}",
             spec.naif_id
         );
+        let (dp, dv) = verify_cz01_roundtrip(&de441_cz_bytes, spec.naif_id, de_t0, de_t1, |t| {
+            de441.eval(spec.naif_id, t)
+        });
+        assert!(
+            dp <= (spec.tol_pos_au + sun_p) * DEEP_TOL_SCALE * 1.05
+                && dv <= (spec.tol_vel_aud + sun_v) * DEEP_TOL_SCALE * 1.05,
+            "Roundtrip fail (full span) body={}: pos={dp:.3e} vel={dv:.3e}",
+            spec.naif_id
+        );
+        if cz_only.is_some() {
+            println!(
+                "    [CZ_ONLY] verify {} max_pos={:.3e} (tol {:.2e}) max_vel={:.3e} (tol {:.2e})",
+                spec.name, vp, spec.tol_pos_au, vv, spec.tol_vel_aud
+            );
+        }
     }
     println!(
         "  -> de441_cz.bin: {:.2} MiB (verified 250 random+interior points/body)",
         de441_cz_bytes.len() as f64 / 1_048_576.0
     );
+
+    if cz_only.is_some() {
+        println!("  -> CZ_ONLY: done; skipping SB441/AST300/container writing");
+        return;
+    }
 
     // Encode SB441 Big-4 (heliocentric)
     let sb_first = &sb441.bodies[0];
@@ -2033,7 +2177,7 @@ fn main() {
             tol_vel_aud: 2.0e-10,
         };
         let state_fn = |t: f64| sb441.eval_body(b, t);
-        let enc = encode_body(&spec, sb_t0, sb_t1, None, &state_fn, None::<&fn(f64)->([f64;3],[f64;3])>);
+        let enc = encode_body(&spec, sb_t0, sb_t1, None, &state_fn, None::<&fn(f64)->([f64;3],[f64;3])>, 1.0);
         println!(
             "  SB441 {:8} ({}): {:6} rec -> {:5.2} MiB | max_pos={:.3e} AU",
             sname, sid, enc.nrec, enc.sf_payload.len() as f64 / 1_048_576.0, enc.max_pos_au
@@ -2093,6 +2237,7 @@ fn main() {
                 None,
                 &state_fn,
                 None::<&fn(f64) -> ([f64; 3], [f64; 3])>,
+                1.0,
             )
         })
         .collect();
@@ -2121,7 +2266,7 @@ fn main() {
             "de441_cz.bin".into(),
             de441_cz_bytes,
             format!(
-                "NASA/JPL DE441 compressed PARABOLA-CZ-01 ({start_year}..{end_year} CE, <= 0.05 mas)"
+                "NASA/JPL DE441 compressed PARABOLA-CZ-01 ({start_year}..{end_year} CE, <= 0.4 mas geocentric within 3000 yr of 2026, <= 1 mas beyond)"
             ),
         ),
         (
@@ -2176,7 +2321,7 @@ fn main() {
             format!("- Profile: `{profile}` (`{start_year}..{end_year}`)"),
             format!("- Container SHA-256: `{blob_sha}`"),
             format!(
-                "- Coverage: DE441 `{start_year}..{end_year} CE` (PARABOLA-CZ-01 <= 0.05 mas) + SB441 Ceres/Pallas/Juno/Vesta + AST300 (NAIF / Jim Baer) + analytical fallback outside spans"
+                "- Coverage: DE441 `{start_year}..{end_year} CE` (PARABOLA-CZ-01 <= 0.4 mas geocentric within 3000 yr of 2026, <= 1 mas beyond) + SB441 Ceres/Pallas/Juno/Vesta + AST300 (NAIF / Jim Baer) + analytical fallback outside spans"
             ),
             "- Forbidden third-party/vendor `.se1` / `.txt` files present: **0**".to_string(),
             "- Forbidden ESA `CC BY-NC` datasets present: **0**".to_string(),
