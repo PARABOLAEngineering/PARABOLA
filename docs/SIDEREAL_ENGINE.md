@@ -2,7 +2,7 @@
 
 **Component:** `laminar_one::sidereal` (`core/LaminarOne/src/sidereal/`)  
 **License:** `Apache-2.0`  
-**Astronomical Kernel:** Vendored legacy ephemeris `2.10.03` + Embedded JPL `DE441`  
+**Astronomical Kernel:** Laminar One with the legacy-compatible `2.10.03` API + embedded JPL `DE441`  
 
 ---
 
@@ -10,8 +10,8 @@
 
 PARABOLA exposes precession, nutation, frame bias, reference planes, projection geometry, stellar anchors, and ayanamsha zero-point definitions as independently configurable computational stages rather than monolithic flags. Every public layer in PARABOLA delegates to the same engine:
 
-1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe legacy ephemeris state isolation (`ScopedStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
-2. **Engine Analysis & Ledger (`parabola` crate / Aphelion Intent Bus)**: Propagates `Option<SiderealConfig>` through planetary positions, Houses (Whole Sign & quadrant cusps), Lots, Nakshatra/Pada/Lord attribution, Zodiacal Releasing, Lunation contexts, Sparse uncertain charts, Year Ephemeris breakdowns, Case Vault TOML serialization, portable QR/bundle shares, and Cast stage broadcasts. When `sidereal_config` is `None`, existing tropical and legacy legacy ephemeris sidereal charts remain bit-for-bit unchanged.
+1. **Core (`laminar_one::sidereal`)**: Pure-Rust 3×3 orthogonal frame matrices (`RotationMatrix3`), two-part `JulianDate` (`day + fraction`), internal radian geometry (`f64`), thread-safe legacy state isolation (`ScopedStateGuard`), ICRS stellar propagation, invariable-plane calculations, diagnostics, and Rayon parallel batch transforms.
+2. **Engine Analysis & Ledger (`parabola` crate / Aphelion Intent Bus)**: Propagates `Option<SiderealConfig>` through planetary positions, Houses (Whole Sign & quadrant cusps), Lots, Nakshatra/Pada/Lord attribution, Zodiacal Releasing, Lunation contexts, Sparse uncertain charts, Year Ephemeris breakdowns, Case Vault TOML serialization, portable QR/bundle shares, and Cast stage broadcasts. When `sidereal_config` is `None`, existing tropical and legacy sidereal charts remain bit-for-bit unchanged.
 3. **Rust CLI (`parabola` & `parabola_cli`)**: `parabola sidereal {list, inspect, compare, models, diagnostics, benchmark}` and `parabola laminar sidereal ...` dispatch directly through the Intent Bus.
 4. **Flutter GUI (`flutter_ui`)**: Exposes a collapsible **`Advanced Sidereal Options`** dropdown inside Chart Settings and New Case creation plus the 4-tab **`Sidereal Observatory`** screen (`Compare`, `Drift`, `Diagnostics`, `Benchmarks`).
 
@@ -101,7 +101,7 @@ L1SID-v1-<32 lowercase hex characters>
 
 Inputs digested into the canonical byte stream include:
 - Schema tag (`L1SID-v1`)
-- legacy ephemeris version (`swe_version`) and kernel identifier (`DE441`)
+- kernel version (`swe_version`) and ephemeris identifier (`DE441`)
 - Exact IEEE-754 bit representation of two-part `JulianDate` (`day`, `fraction`)
 - Effective calculation flags (`i32`)
 - Canonicalized `SiderealConfig` fields (`PrecessionModel`, `NutationModel`, `FrameBiasModel`, `Ayanamsha`, `ReferenceFrame`, `ProjectionMethod`, `TimeScale`, `ExecutionBackend`, extrapolation flag).

@@ -62,7 +62,7 @@ PARABOLA explicitly distinguishes **Western House Cusps** (0% start boundary of 
 
 Every diurnal calculation (Vara weekday boundary, Panchanga Udaya Tithi, Special Lagnas `BL/HL/GL/PP`, Gulika/Mandi, Choghadiya, Planetary Hour, Varshaphala Day/Night) must declare one explicit `RiseSetConvention`:
 
-| Variant | Astronomical Meaning | legacy ephemeris `rsmi` Flags | Horizon Depression $h_0$ | Mid-Lat Offset vs (A) | Primary Usage |
+| Variant | Astronomical Meaning | legacy `rsmi` flags | Horizon Depression $h_0$ | Mid-Lat Offset vs (A) | Primary Usage |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **`UpperLimbApparent`** *(Civil/Drik Default)* | Sun's upper limb on refracted horizon (`1013.25 hPa, 15°C`) | `SE_CALC_RISE` / `SE_CALC_SET` | `~−0°50'` | `0 s` baseline | Drik Panchang, Rashtriya Panchang, Ibn Ezra Day/Hour |
 | **`DiscCenterApparent`** | Center of Sun's disc on refracted horizon | `SE_CALC_RISE \| SE_BIT_DISC_CENTER` | `~−0°34'` | `+1m 15s .. +1m 35s` | Selected South Indian almanacs |

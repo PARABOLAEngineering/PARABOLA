@@ -555,7 +555,7 @@ jobs:
           body: |
             ### PARABOLA Release Highlights
             - **Clean Empty Vault on First Run**: Every packaged build starts with a clean user-owned Vault (`$XDG_DATA_HOME/PARABOLA_VAULT` on Linux, `~/Library/Application Support/PARABOLA_VAULT` on macOS, `%LOCALAPPDATA%\PARABOLA_VAULT` on Windows, app documents on mobile).
-            - **legacy ephemeris DE441 Parity Verified**: Built only after `scripts/run_legacy_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, SE1 reference vectors, and multi-threaded cache checks.
+            - **Laminar One DE441 Parity Verified**: Built only after `scripts/run_legacy_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, DE441 reference vectors, and multi-threaded cache checks.
             - **Chart Data Safety & Recovery Bin**: Atomic crash-safe writes, confirmation prompts before destructive actions, soft-delete Undo, automatic pre-overwrite chart revisions, and in-app Recovery Bin (`Backup & Sync -> Recovery Bin`).
 
             ### Platform Verification Status

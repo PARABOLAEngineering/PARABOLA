@@ -12,7 +12,7 @@
 **Verdict: Confirmed.** Reusing PARABOLA's existing pure-Flutter `CustomPainter` renderers (`ChartWheelPainter`, `AcgGlobePainter`, `AcgWorldMapPainter`) inside a dedicated offscreen Flutter rendering pipeline controlled by Rust and the Aphelion Intent Bus produces deterministic, full-alpha, audio-muxed video at **real-time or faster-than-real-time speeds at 1280x720@30fps and 1920x1080@30fps on GPU (`InvisibleWindow`)**, while also supporting **zero-display (`HeadlessOffscreen`) execution** with `DISPLAY` and `WAYLAND_DISPLAY` unset.
 
 ### Headline Measured Results
-- **Priority Stress Scene (`TestD_AcgGlobe`, 400+ vector polygons + live legacy ephemeris astrocartography curves):**
+- **Priority Stress Scene (`TestD_AcgGlobe`, 400+ vector polygons + live Laminar One astrocartography curves):**
   - `1280x720 @ 30fps` (`InvisibleWindow`, `SceneSync`, 30 frames): **`33.20 fps` (`1.11x` real-time)**, `18.64 ms/frame` avg (`5.25 ms` layout/paint, **`0.11 ms` GPU raster**, `8.66 ms` RGBA readback), `261.7 MB` RSS, `0` frame drops, `0` sync stalls.
   - `1920x1080 @ 30fps` (`acg_globe_1080p.mp4`, 90 frames / `3.0 s` + 432 Hz pure-Rust WAV -> AAC audio): **`33.24 fps` (`1.11x` real-time)**, `25.75 ms/frame` avg (`6.71 ms` layout/paint, **`0.22 ms` GPU raster**, `11.41 ms` RGBA readback), `20.90 ms` upfront ephemeris precompute, `460.83 ms` encode time, `318.9 MB` peak RSS.
   - Displayless `HeadlessOffscreen` (`env -u DISPLAY -u WAYLAND_DISPLAY`, `1280x720 @ 30fps`, `acg_displayless_offscreen.mp4`, 60 frames): **`13.33 fps` (`0.44x` real-time)**, `72.99 ms/frame` avg (`13.48 ms` layout/paint, **`46.30 ms` CPU Skia raster** — 210x–502x slower raster than Impeller GPU).
@@ -32,7 +32,7 @@
          v
   Rust Media Controller (src/media_production.rs)
     |-- VirtualMediaClock (MediaTime integer us + rational FrameRate num/den)
-    |-- EphemerisTimelineCache (Laminar One / legacy ephemeris DE441 precompute once, 0 C calls/frame)
+    |-- EphemerisTimelineCache (Laminar One DE441 precompute once, 0 FFI calls/frame)
     |-- Session Registry (Start/Step/Seek/PlaybackState/UpsertOverlay/RemoveOverlay/UpdateScene/Stop)
          |  Length-prefixed JSON frame commands over Unix domain socket
          v
@@ -107,7 +107,7 @@ All production controls are wired as strongly typed intents:
 
 ### 4.1 `VirtualMediaClock` & `EphemerisTimelineCache`
 - **`VirtualMediaClock`** (`src/media_production.rs`): Implements `MediaClock` using integer microsecond `MediaTime` and rational `FrameRate { num, den }` (`30/1`, `60/1`, etc.), supporting arbitrary timestamps, frame stepping (`step_frames`), seeking (`seek_frame`, `seek_time`), pause/resume, dynamic FPS switching (`set_frame_rate` preserving `MediaTime`), deterministic replay, and repeated identical timestamp evaluation.
-- **`EphemerisTimelineCache`**: Evaluates DE441 / legacy ephemeris once before rendering (`0.28–26.37 ms` total across the full clip span), stores evenly spaced ephemeris anchors, and performs **per-frame shortest-arc longitude interpolation** (`359° -> 1°` across `0°` Aries verified by unit test) with **zero C FFI calls during frame rendering**.
+- **`EphemerisTimelineCache`**: Evaluates DE441 once before rendering (`0.28–26.37 ms` total across the full clip span), stores evenly spaced ephemeris anchors, and performs **per-frame shortest-arc longitude interpolation** (`359° -> 1°` across `0°` Aries verified by unit test) with **zero FFI calls during frame rendering**.
 
 ### 4.2 Interactive Wall-Clock / Timer Dependency Audit
 The following interactive Flutter timers were identified and kept untouched for live GUI responsiveness, while deterministic video rendering bypasses all of them inside `ProductionStageHost` via explicit command fields (`timeSec`, `frameIndex`, `totalFrames`, `globeLonDeg`, `globeLatDeg`, `globeZoom`):

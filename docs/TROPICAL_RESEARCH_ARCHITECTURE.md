@@ -11,7 +11,7 @@
 1. **`src/analysis.rs:543–548` (`traditional_dignity`):** Currently omits Mercury's **Exaltation** in Virgo (`15° ♍`), **Detriment** in Sagittarius (`8`), and **Fall** in Pisces (`15° ♓`). Replace single `Option<String>` logic internally with structured `EssentialDignityProfile` (while keeping existing `dignity: Option<String>` intact for backward compatibility).
 2. **`chart_wheel_painter.dart:51–64` (`_kEgyptianBounds`):** Promote Egyptian Bounds out of Dart UI into Rust core as the single canonical source of truth across Dignities, Almuten Figuris, Distributions, and Chart Wheel rendering.
 3. **`src/lunations.rs:234–239, 424` (`is_out_of_bounds`):** Fix tuple index bug reading hardcoded `0.0` instead of `dec`, and compare against `true_obliquity_deg(jd)` rather than `23.439°`.
-4. **`src/lunations.rs:306–357`:** Fix `crosses()` wraparound bug and replace the `|β| < 1.5°` eclipse proxy with native legacy ephemeris Besselian routines (`swe_sol_eclipse_when_glob` / `swe_lun_eclipse_when`).
+4. **`src/lunations.rs:306–357`:** Fix `crosses()` wraparound bug and replace the `|β| < 1.5°` eclipse proxy with native Laminar One Besselian routines (`swe_sol_eclipse_when_glob` / `swe_lun_eclipse_when`).
 5. **`src/analysis.rs:1236–1238` (Harmonic Houses):** Stop multiplying non-Whole-Sign quadrant house cusps by harmonic `n`; render harmonics on houseless dials or Whole Sign / Equal from `(n * ASC) mod 360°`.
 6. **Firdaria & Profection Extraction (`src/knowledge.rs:2469–2594` & `src/timeline.rs:2326`):** Extract Firdaria (both Abu Ma'shar and Bonatti night rules) and Annual/Monthly/Daily Profections out of `knowledge.rs` helpers into shared first-class calculation functions.
 
