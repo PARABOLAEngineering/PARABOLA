@@ -352,16 +352,19 @@ above the pre-existing baseline (`+161 -62`, i.e. 62 already-broken tests).
 - Bottom nav: `AppBarMetrics.navBar` minimum height (grows with large text),
   gradient/specular active pill, selected-state semantics.
 
-### Phase 3 — chart craft — **partial**
+### Phase 3 — chart craft — **done**
 
 - Structural ink (`_structureInk`) replaces `AppTheme.border` for rings, ticks
   and grids: ~2.2:1 instead of ~1.45:1 on dark, so geometry reads without
   shouting.
 - Aspect chords now have a wider three-tier ramp (0.88/0.52/0.18 alpha,
   1.8/1.25/0.72 pt) instead of 0.72/0.45/0.24 and 1.45/1.05/0.80.
-- Remaining: rim tiering by hierarchy, per-body label semantics.
+- Rim hierarchy is explicit: outer zodiac boundary 0.72 alpha / 1.25 pt,
+  band separators 0.56/0.9, division ticks 0.30–0.65/0.65–0.95, detail arcs
+  0.14–0.34. Per-body spoken semantics + master-of-nativity highlight landed in
+  `b712b14`.
 
-### Phase 4 — feedback — **partial**
+### Phase 4 — feedback — **done**
 
 - `widgets/app_feedback.dart`: top-anchored toast (success/warning/error/info),
   swipe-up dismiss, optional action, reduce-motion aware. The dashboard's
@@ -369,10 +372,21 @@ above the pre-existing baseline (`+161 -62`, i.e. 62 already-broken tests).
 - `widgets/app_skeleton.dart`: static skeleton cards replace the full-screen
   spinner while the vault is read (static on purpose — a shimmer ticker would
   schedule frames for the whole read and hang `pumpAndSettle` in tests).
-- Remaining: inline field validation on Create Case, destructive-confirm
-  adoption in the last four screens.
+- `confirmDestructiveAction` is adopted across Appearance, Backup & Sync,
+  Case Workspace, Dashboard, the Knowledgebase sheet and Create Case.
+- Create Case validates inline (`d140e66`): the date field validates as you
+  type, the location field reports unresolved places under the input, and the
+  save path focuses the offending field instead of firing a bottom snackbar.
 
-### Phase 5 — a11y & polish — **not started**
+### Phase 5 — a11y & polish — **partial**
+
+- `primaryText` (`5f6a468`) resolves the only AA failure: light accents clear
+  the 3:1 non-text rule but not 4.5:1 as text, so all 62 coloured `TextStyle`
+  labels — plus the iOS tab bar and text-button themes — now use a darkened
+  text accent while fills and icons keep the brighter tone. A regression test
+  checks ≥4.5:1 on every builtin light theme.
+- Remaining: full screen-reader sweep, 1.6× text-scale audit, motion-token
+  adoption in chrome.
 
 ### Screenshots
 

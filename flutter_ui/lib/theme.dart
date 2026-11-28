@@ -3588,7 +3588,7 @@ class AppTheme {
       ),
       tabBarTheme: TabBarThemeData(
         indicatorColor: p.primary,
-        labelColor: p.isDark ? p.secondary : p.primary,
+        labelColor: p.isDark ? p.secondary : p.primaryText,
         unselectedLabelColor: p.textMuted,
         dividerColor: subtleBorder,
       ),
@@ -3633,7 +3633,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: p.isDark ? p.secondary : p.primary,
+          foregroundColor: p.isDark ? p.secondary : p.primaryText,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),

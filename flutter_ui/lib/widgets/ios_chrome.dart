@@ -582,7 +582,7 @@ class IosFrostedNavBar extends StatelessWidget {
             : hacker
                 ? p.primary.withValues(alpha: 0.45)
                 : p.border.withValues(alpha: p.isDark ? 0.55 : 0.72);
-    final activeColor = p.isDark ? p.secondary : p.primary;
+    final activeColor = p.isDark ? p.secondary : p.primaryText;
 
     final touch = AppDensity.isTouch(context);
     final barContent = SafeArea(
