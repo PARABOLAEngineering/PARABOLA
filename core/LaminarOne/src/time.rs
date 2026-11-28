@@ -707,7 +707,31 @@ pub fn gmst_iau2006_rad(jd_ut1: f64, jd_tt: f64) -> f64 {
 }
 
 /// IERS 2010 Table 5.2e complementary equation of the equinoxes terms `EE_CT` (radians).
+///
+/// The 33-term series costs about as much as the rest of a house calculation, and chart
+/// work revisits the same few dates, so results are memoised per thread (16 sets x 2 ways,
+/// keyed on the exact `jd_tt` bits; the value is unchanged).
 pub fn equation_of_equinoxes_complementary_rad(jd_tt: f64) -> f64 {
+    thread_local! {
+        static EE_CACHE: std::cell::Cell<[(u64, f64); 32]> =
+            const { std::cell::Cell::new([(u64::MAX, 0.0); 32]) };
+    }
+    let k = jd_tt.to_bits();
+    let base = ((k.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 60) as usize) * 2;
+    let mut c = EE_CACHE.get();
+    for w in 0..2 {
+        if c[base + w].0 == k {
+            return c[base + w].1;
+        }
+    }
+    let v = equation_of_equinoxes_complementary_uncached(jd_tt);
+    c[base + 1] = c[base];
+    c[base] = (k, v);
+    EE_CACHE.set(c);
+    v
+}
+
+fn equation_of_equinoxes_complementary_uncached(jd_tt: f64) -> f64 {
     let t = (jd_tt - J2000) / 36_525.0;
     let t2 = t * t;
     let t3 = t2 * t;
@@ -863,6 +887,20 @@ mod tests {
     /// Signed difference of two angles in seconds of sidereal time.
     fn dsec(a: f64, b: f64) -> f64 {
         ((a - b + PI).rem_euclid(TAU) - PI) * SEC_PER_DAY / TAU
+    }
+
+    /// The per-thread memo must return exactly the series value, also across set collisions.
+    #[test]
+    fn ee_complementary_memo_is_exact() {
+        let dates: Vec<f64> = (0..200).map(|i| 2_300_000.5 + i as f64 * 913.37).collect();
+        for _ in 0..2 {
+            for &d in &dates {
+                assert_eq!(
+                    equation_of_equinoxes_complementary_rad(d).to_bits(),
+                    equation_of_equinoxes_complementary_uncached(d).to_bits()
+                );
+            }
+        }
     }
 
     /// Regression (formal/ParabolaFormal/SiderealTime.lean): IAU 1982 and IAU 2006 GMST agree to a

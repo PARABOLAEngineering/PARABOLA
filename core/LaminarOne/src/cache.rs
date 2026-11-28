@@ -458,6 +458,7 @@ impl Default for TlsPosEntry {
     }
 }
 
+#[derive(Clone, Copy)]
 struct TlsFrameEntry {
     clear_gen: u64,
     key_t: u64,
@@ -490,7 +491,8 @@ struct TlsState {
     stripe: usize,
     snap: CachedStateSnapshot,
     pos: Box<[TlsPosEntry]>,
-    frames: [TlsFrameEntry; 64],
+    // 64 sets x 2 ways (MRU first): a direct-mapped table thrashed on colliding chart dates.
+    frames: [TlsFrameEntry; 128],
 }
 
 thread_local! {
@@ -648,13 +650,15 @@ pub fn get_or_eval_frame(
     let kmod = (((prec_model as u16) as u64) << 32)
         | (((nut_model as u16) as u64) << 16)
         | ((bias_model as u16) as u64);
-    let slot_idx = ((kt ^ kmod.wrapping_mul(0x9E37_79B9_7F4A_7C15)) as usize) & 63;
+    // Top bits of a multiplicative hash: the low mantissa bits of nearby dates mix poorly.
+    let set_base = (((kt ^ kmod).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 58) as usize) * 2;
 
     let hit = TLS.with(|cell| {
         let tls = cell.borrow();
-        let e = &tls.frames[slot_idx];
-        if e.clear_gen == clr && e.key_t == kt && e.key_models == kmod {
-            Some(CachedFrameData {
+        tls.frames[set_base..set_base + 2]
+            .iter()
+            .find(|e| e.clear_gen == clr && e.key_t == kt && e.key_models == kmod)
+            .map(|e| CachedFrameData {
                 jd_tt: e.jd_tt,
                 eps_mean: e.eps_mean,
                 dpsi: e.dpsi,
@@ -662,9 +666,6 @@ pub fn get_or_eval_frame(
                 pb: e.pb,
                 nut: e.nut,
             })
-        } else {
-            None
-        }
     });
     if let Some(d) = hit {
         FRAME_HITS.fetch_add(1, Ordering::Relaxed);
@@ -686,7 +687,8 @@ pub fn get_or_eval_frame(
     };
     TLS.with(|cell| {
         let mut tls = cell.borrow_mut();
-        tls.frames[slot_idx] = TlsFrameEntry {
+        tls.frames[set_base + 1] = tls.frames[set_base];
+        tls.frames[set_base] = TlsFrameEntry {
             clear_gen: clr,
             key_t: kt,
             key_models: kmod,
