@@ -17,7 +17,7 @@ Flutter + daemon · **[user]** = decision needed.
 |---|---|---|---|---|
 | A1 | **Done** | [core] | ~~Reconcile with master~~ — merged in `60399ff`; kept this branch's clean-room houses/refraction, ported master's co-latitude auxiliary-point fix, Gauquelin polar zeros, Sunshine `ascmc[9]` round-trip, and the ARMC speed constant. | Merge done **and** full harness re-run shows 0 failures, 0 warnings |
 | A2 | **P0** | [core] | **Restore the speed bar** — *measured closed on this branch*: planets 15–17× faster than old Laminar One on rotating epochs, houses at parity (Krusinski faster, Placidus/APC 5–10% slower). Remaining headroom: Placidus Newton solve. | Committed: `parity_bench/findings/2026-11-27-speed.md` + `parity_bench/speed_probe.rs`; no regression against old |
-| A3 | **P0** | [core] | **Analytic apparent velocity** to replace the `dt=0.01 d` finite difference. Removes the whole XYZ-speed accepted class and shortens the hot path. | XYZ speed matches the derivative to <1e-9 AU/d; 9 accepted entries disappear; harness still green |
+| A3 | **Decided** | [core] | **Analytic apparent velocity — reclassified as optimisation-only, not accuracy.** The `dt=0.01 d` central difference is *more* accurate than the legacy analytic speed, which omits a light–time/aberration derivative term (up to ~6e-5 AU/d, growing with heliocentric distance; see `PROVENANCE.md` §"Accepted differences" and `PARITY_ORBITAL_HANDOFF.md` §4 entry 9). An exact derivative therefore cannot make the 9 UTC/XYZ-speed comparisons against the legacy build disappear — the difference is the legacy convention, not ours. Replacing the FD would only shorten the `SEFLG_SPEED` hot path (2 extra evaluations ≈ 3× on speed-requesting calls); it was evaluated and deferred because the current code is already at 15–17× the old engine on rotating epochs. Revisit only if the speed path becomes the profile bottleneck. | Documented decision + no regression; **no code change** |
 | A4 | **P1** | [core] | **Harness suite filter** (`PARABOLA_SUITE=2`) + `--quiet`/JSON report. | One-line change verified in a single suite in <15 s; full report still default |
 | A5 | **P1** | [core] | **CI parity gate**: build core, build harness, run all suites, fail on any hard FAIL; publish accepted counts as an artifact. | GitHub Action green on `master`; report attached |
 | A6 | **P1** | [core] | **Benchmark regression gate** (planets, houses, rise/set, eclipse search) with thresholds tied to old Laminar One. | PR fails if throughput regresses >10% |
@@ -108,7 +108,8 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 3. ~~**A2** performance recovery.~~ Measured closed; keep the regression gate (A6).
    Remaining headroom: Placidus Newton solve.
 4. **C1/C3** windowed blob → mobile shipping gate.
-5. **A3/A4/A5/A6** analytics: analytic speed, suite filter, CI parity + benchmark.
+5. **A4/A5/A6** analytics: suite filter, CI parity + benchmark (A3 reclassified
+   as optimisation-only; the finite difference is already the more accurate side).
 6. **D1–D7** app surface, with **D3** (D-chart numbering) first because it is a
    correctness bug users can see.
 7. **D8–D10** polish, translations, monetisation per the latest directive.
