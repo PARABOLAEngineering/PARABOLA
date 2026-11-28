@@ -2809,6 +2809,32 @@ class ChartWheelPainter extends CustomPainter {
             );
           }
         }
+        // One focusable node per body: touch exploration lands on the glyph
+        // and announces a full spoken sentence, not a raw symbol. The rect is
+        // approximate by design (glyphs are spread for legibility), but it is
+        // always inside the wheel so a screen reader can find it.
+        final ascLon = ascOverride ?? (cusps.length > 1 ? cusps[1] : null);
+        for (final p in planets) {
+          final lon = (p['lon'] as num?)?.toDouble();
+          if (lon == null) continue;
+          final rad = _lonToRad(lon);
+          final ringR = radius * 0.62;
+          final cx = (radius + ringR * math.cos(rad)).clamp(24.0, size.width - 24.0);
+          final cy = (radius + ringR * math.sin(rad)).clamp(20.0, size.height - 20.0);
+          nodes.add(
+            CustomPainterSemantics(
+              rect: Rect.fromCenter(
+                center: Offset(cx, cy),
+                width: 48,
+                height: 40,
+              ),
+              properties: SemanticsProperties(
+                label: formatSpokenPlanet(p, ascAnchorLon: ascLon),
+                textDirection: TextDirection.ltr,
+              ),
+            ),
+          );
+        }
         return nodes;
       };
 

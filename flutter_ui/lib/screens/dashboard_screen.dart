@@ -18,6 +18,7 @@ import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../widgets/app_feedback.dart';
+import '../widgets/app_skeleton.dart';
 import '../widgets/astro_primitives.dart';
 import '../widgets/liquid_glass.dart';
 import '../widgets/cast_remote_sheet.dart';
@@ -1469,9 +1470,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
             if (_loading)
-              const SliverFillRemaining(
-                child: Center(child: CircularProgressIndicator()),
-              )
+              const SliverToBoxAdapter(child: SkeletonCaseList())
             else if (visibleCases.isNotEmpty)
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
