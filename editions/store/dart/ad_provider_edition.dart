@@ -33,7 +33,7 @@ class _StoreAdProvider extends AdProvider {
   final Map<String, BannerAd> _banners = {};
   Future<void>? _mobileAdsInit;
 
-  static const AdRender _house = AdRender.house(
+  static final AdRender _house = AdRender.house(
     title: 'Support PARABOLA',
     body:
         'Store builds keep the ephemeris open and unencumbered. '
@@ -62,7 +62,7 @@ class _StoreAdProvider extends AdProvider {
           onAdLoaded: (_) {
             if (!loaded.isCompleted) loaded.complete(true);
           },
-          onAdFailedToLoad: (_, __) {
+          onAdFailedToLoad: (_, _) {
             if (!loaded.isCompleted) loaded.complete(false);
           },
         ),

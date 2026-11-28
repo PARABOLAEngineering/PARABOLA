@@ -13,7 +13,7 @@
 # Environment:
 #   PARABOLA_ADMOB_ANDROID_APP_ID   ca-app-pub-…~…   manifest metadata
 #   PARABOLA_ADMOB_IOS_APP_ID       ca-app-pub-…~…   Info.plist key
-#   PARABOLA_ADMOB_VERSION          pub constraint (default ^5.3.0)
+#   PARABOLA_ADMOB_VERSION          pub constraint (default ^8.0.0)
 #
 # Build-time defines (exported by the platform scripts when PARABOLA_EDITION=store):
 #   PARABOLA_EDITION, PARABOLA_ADMOB_ANDROID_UNIT, PARABOLA_ADMOB_IOS_UNIT
@@ -48,6 +48,7 @@ done
 
 TRACKED=(
   flutter_ui/pubspec.yaml
+  flutter_ui/pubspec.lock
   flutter_ui/lib/monetization/ad_provider_edition.dart
   flutter_ui/android/app/src/main/AndroidManifest.xml
   flutter_ui/ios/Runner/Info.plist
@@ -103,7 +104,7 @@ apply_overlay() {
 
   PARABOLA_ADMOB_ANDROID_APP_ID="${PARABOLA_ADMOB_ANDROID_APP_ID:-}" \
   PARABOLA_ADMOB_IOS_APP_ID="${PARABOLA_ADMOB_IOS_APP_ID:-}" \
-  PARABOLA_ADMOB_VERSION="${PARABOLA_ADMOB_VERSION:-^5.3.0}" \
+  PARABOLA_ADMOB_VERSION="${PARABOLA_ADMOB_VERSION:-^8.0.0}" \
   PARABOLA_STORE_HOUSE_ONLY="$HOUSE_ONLY" \
   python3 - "$PUBSPEC" "$MANIFEST" "$PLIST" <<'PY'
 import os
@@ -111,7 +112,7 @@ import pathlib
 import sys
 
 pubspec, manifest, plist = (pathlib.Path(p) for p in sys.argv[1:])
-version = os.environ.get("PARABOLA_ADMOB_VERSION", "^5.3.0")
+version = os.environ.get("PARABOLA_ADMOB_VERSION", "^8.0.0")
 android_app_id = os.environ.get("PARABOLA_ADMOB_ANDROID_APP_ID", "").strip()
 ios_app_id = os.environ.get("PARABOLA_ADMOB_IOS_APP_ID", "").strip()
 house_only = os.environ.get("PARABOLA_STORE_HOUSE_ONLY") == "1"
