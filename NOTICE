@@ -23,12 +23,27 @@ Additional Third-Party Notices: see `THIRD_PARTY_NOTICES.md`.
   contributors. The sole copyright holder hereby relicenses all such files,
   as contained in this repository, under the Apache License, Version 2.0.
 
-- LaminarOne contains no Swiss Ephemeris (Astrodienst AG) source code, data
-  files or binaries. It is an independent pure-Rust reimplementation that
-  offers a `swe_*`-compatible C API for interoperability, implemented from
-  public API documentation, published astronomical literature, and black-box
-  behavioral comparison. "Swiss Ephemeris" is a trademark of Astrodienst AG;
-  PARABOLA is not affiliated with or endorsed by Astrodienst.
+- LaminarOne is a pure-Rust ephemeris core that offers a `swe_*`-compatible
+  C API for interoperability. It ships no Swiss Ephemeris (Astrodienst AG)
+  data files or binaries.
+
+  Provenance is mixed, and is tracked per module in `docs/PROVENANCE.md`:
+  * Parts were written clean-room, from published astronomical literature,
+    public API documentation and black-box behavioural comparison only.
+  * Other parts -- notably in `houses.rs`, `astrometry.rs`, `frames.rs`,
+    `cache.rs`, `spk.rs` and `moshier_moon.rs` -- were first developed by a
+    contributor who worked with Swiss Ephemeris source code and initially
+    ported some of its algorithms literally. Those modules have since been
+    rewritten, but the rewrites have not yet been independently reviewed
+    under clean-room conditions.
+
+  Until that review is complete, PARABOLA does not claim that those modules
+  are free of expression derived from Swiss Ephemeris, whose source code is
+  licensed under the GNU Affero General Public License v3.0 or a commercial
+  licence from Astrodienst AG.
+
+  "Swiss Ephemeris" is a trademark of Astrodienst AG; PARABOLA is not
+  affiliated with or endorsed by Astrodienst.
 
 --------------------------------------------------------------------------------
 2. THIRD-PARTY EPHEMERIS, ASTRONOMICAL STANDARDS & GAZETTEER COMPONENTS
@@ -45,7 +60,11 @@ Additional Third-Party Notices: see `THIRD_PARTY_NOTICES.md`.
   standards: IAU 2006/2000A precession-nutation (`Capitaine et al. 2003`,
   `Wallace & Capitaine 2006`), long-term ecliptic/equatorial precession
   (`Vondrak, Capitaine & Wallace 2011` + 2012 Corrigendum; `Laskar 1986`),
-  ΔT historical spline (`Stephenson, Morrison & Hohenkerk 2016`), and public
+  ΔT historical splines (`Stephenson, Morrison & Hohenkerk 2016`;
+  `Morrison, Stephenson, Hohenkerk & Zawilski 2021`, HMNAO Table S15 v. 2020),
+  classic ΔT tables (`Stephenson & Morrison 1984`, `Stephenson 1997`,
+  `Morrison & Stephenson 2004`, `Espenak & Meeus 2006`, Astronomical Almanac
+  1620-1955), and public
   domain IERS `finals2000A.all` / USNO Earth orientation parameters.
 
 - GeoNames Cities Gazetteer (`cities500`, compiled into `location.soa.bin`)

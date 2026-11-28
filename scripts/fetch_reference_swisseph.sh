@@ -4,7 +4,7 @@
 #
 # Clean-room and licensing rules (see docs/PROVENANCE.md):
 #   * The checkout lives in parity_bench/reference/ which is gitignored: no
-#     Swiss Ephemeris source (AGPL-3.0 / commercial) ever enters this
+#     Swiss Ephemeris source (copyleft / commercial licence) ever enters this
 #     Apache-2.0 repository or its history.
 #   * It is built unmodified with its own build files and only ever called
 #     through its public swe_* C ABI by the harness (dlopen). Nobody working

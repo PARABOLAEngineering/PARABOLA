@@ -13,15 +13,25 @@ It is the authoritative companion to `THIRD_PARTY_NOTICES.md` and `NOTICE`.
 
 | Module | Algorithm / data | Source of algorithm & data | Expression | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `moshier_moon.rs` | Truncated ELP2000-85 lunar theory, DE404 fit | S. L. Moshier, `cmoon.c` (1991-1995); used with written permission | Original table-driven Rust | **Rewritten (clean)** |
+| `moshier_moon.rs` | Truncated ELP2000-85 lunar theory, DE404 fit | S. L. Moshier, `cmoon.c` (1991-1995); used with written permission | Original table-driven Rust | **Rewritten — independent clean-room review pending** (comments cite the reference's `swemmoon.c`) |
 | `spk.rs`, `blob.rs`, `cz_codec.rs`, `engine.rs` | Numerical ephemeris evaluation, Chebyshev/CZ codec | NASA/JPL DE441, NAIF/Jim Baer CODES, public-domain data | Original Rust | Clean |
-| `time.rs` | ΔT, calendar | USNO/IERS tables (public domain), SMH-2016 | Original Rust | Clean |
-| `frames.rs` | Precession/nutation/frame bias/ayanamsha modes | IAU 2006/2000 theory, Newcomb (1895), public literature; Vondrák/IAU coefficient tables are published data | Precession assembly, Newcomb angles, ecliptic-frame and ayanamsha helpers re-expressed as matrix operations | **Rewritten (clean)** |
+| `time.rs` | ΔT models 1–6, calendar | USNO/IERS tables (public domain); SMH 2016 and Morrison et al. 2021 Table S15 splines; Stephenson & Morrison 1984, Stephenson 1997, Morrison & Stephenson 2004, Espenak & Meeus 2006, Astronomical Almanac 1620–1955; tier conventions and transitions measured black-box (`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`) | Original Rust | Clean |
+| `frames.rs` | Precession/nutation/frame bias/ayanamsha modes | IAU 2006/2000 theory, Newcomb (1895), public literature; Vondrák/IAU coefficient tables are published data | Precession assembly, Newcomb angles, ecliptic-frame and ayanamsha helpers re-expressed as matrix operations | **Rewritten — independent clean-room review pending** |
 | `sidereal/` | Model registry, transforms, stellar anchors, batch API | Wraps `frames.rs`; all standard precession models delegate to it | Original Rust | **Clean (delegates)** |
-| `houses.rs` | Ascendant/co-ascendant/azimuth house formulas | Classical spherical astronomy (public literature) | Every system now routes through the derived `ascendant_d` primitive, the Newton-solved Placidus residual, or the great-circle/ecliptic intersection; only ordering conventions remain | **Rewritten (clean)** |
-| `astrometry.rs` | Light-time/aberration/deflection, osculating elements, apsis interpolation, Besselian eclipses | Classical astrometry (public literature) | Osculating node/apogee, intp-apsides, topocentric site vector and Besselian helpers are all original vector/geometry constructions | **Rewritten (clean)** |
+| `houses.rs` | Ascendant/co-ascendant/azimuth house formulas | Classical spherical astronomy (public literature) | Every system now routes through the derived `ascendant_d` primitive, the Newton-solved Placidus residual, or the great-circle/ecliptic intersection; only ordering conventions remain | **Rewritten — independent clean-room review pending** |
+| `astrometry.rs` | Light-time/aberration/deflection, osculating elements, apsis interpolation, Besselian eclipses | Classical astrometry (public literature) | Osculating node/apogee, intp-apsides, topocentric site vector and Besselian helpers are all original vector/geometry constructions | **Rewritten — independent clean-room review pending** |
 | `eclipse.rs` | Global solar/lunar eclipse search (`swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`) | Shadow-cone geometry from published eclipse theory; developed black-box against the reference (`parity_bench/findings/suite5_eclipses.md`) | Original Rust (Claude clean-room branch) | **Clean** |
 | `geom.rs`, `cache.rs`, `bindings.rs` | FFI surface, caching, constants | API compatibility only | Original Rust | Clean |
+
+**Review status (2026-11-28).** The rows marked "review pending" were first
+written by a contributor who read Swiss Ephemeris source, and several began as
+literal ports (see `docs/PARITY_ORBITAL_HANDOFF.md` §1). They have been
+rewritten since, and some comments still name the reference's internal
+functions they mirror (`swi_get_observer`, `calc_dip`,
+`calc_astronomical_refr`, `normalize_sid_mode_params`, `swemmoon.c`). Nobody has
+yet confirmed under clean-room conditions that the rewrites carry no derived
+expression, so they must not be described as clean until someone who has never
+read Swiss Ephemeris source has reviewed them against the literature.
 
 Acceptance rule: no module is marked clean until its *expression* is original,
 even when its *data* is public-domain or MIT-licensed. Numeric constants and
@@ -292,6 +302,6 @@ The parity suite compares Laminar One against the **upstream Swiss Ephemeris**
 (pinned `v2.10.04`), fetched and compiled unmodified by
 `scripts/fetch_reference_swisseph.sh` into `parity_bench/reference/`, which is
 gitignored. It is a black box: the harness only `dlopen`s it and calls its
-public `swe_*` ABI. Its source (AGPL-3.0 / commercial) is not committed, not
+public `swe_*` ABI. Its source (copyleft or commercial licence from Astrodienst) is not committed, not
 redistributed and not read by anyone working on Laminar One. Findings:
 `parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`.

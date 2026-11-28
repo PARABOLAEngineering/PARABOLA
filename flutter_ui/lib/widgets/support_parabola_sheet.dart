@@ -475,7 +475,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                           applicationName: 'PARABOLA',
                           applicationVersion: '1.0.0',
                           applicationLegalese:
-                              'Apache-2.0 • Laminar One (Clean-Room Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • DejaVu • Mononoki OFL-1.1',
+                              'Apache-2.0 • Laminar One (Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • DejaVu • Mononoki OFL-1.1',
                         );
                       },
                     ),

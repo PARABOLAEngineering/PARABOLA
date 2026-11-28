@@ -151,12 +151,13 @@ void _registerParabolaLicenses() {
       'Full notices are in repository root LICENSE, NOTICE, and THIRD_PARTY_NOTICES.md.',
     );
     yield const LicenseEntryWithLineBreaks(
-      <String>['Laminar One (Clean-Room Ephemeris Engine)'],
+      <String>['Laminar One (Ephemeris Engine)'],
       'Laminar One Astrological Computation Kernel\n'
-      'Pure-Rust clean-room astronomical and astrological engine using published IAU standards,\n'
+      'Pure-Rust astronomical and astrological engine using published IAU standards,\n'
       'patent-free PARABOLA-CZ-01 ("Laminar-CZ") ephemeris compression, NASA/JPL DE441/SB441\n'
       'ephemerides, and NASA/JPL NAIF CODES AST300 asteroid ephemerides.\n'
-      'Licensed under Apache License, Version 2.0 (Apache-2.0).',
+      'Licensed under Apache License, Version 2.0 (Apache-2.0). Per-module provenance,\n'
+      'including modules awaiting independent clean-room review, is listed in NOTICE.',
     );
     yield const LicenseEntryWithLineBreaks(
       <String>['NASA / JPL NAIF Ephemerides (DE440, DE441, SB441, AST300)'],
