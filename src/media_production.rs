@@ -9,7 +9,17 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io::{BufReader, Read, Write};
+#[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
+
+/// Transport to the Flutter render worker. The worker protocol runs over a
+/// Unix domain socket; other platforms do not have the worker yet (see
+/// `FlutterRenderWorker::spawn`), but keep the same stream API so the rest of
+/// the pipeline builds everywhere.
+#[cfg(unix)]
+type WorkerStream = UnixStream;
+#[cfg(not(unix))]
+type WorkerStream = std::net::TcpStream;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -1411,13 +1421,27 @@ struct CapturedFrameHeader {
 struct FlutterRenderWorker {
     surface: RenderSurfaceMode,
     sock_path: PathBuf,
-    stream: UnixStream,
+    stream: WorkerStream,
     child: Child,
     child_pid: u32,
 }
 
 impl FlutterRenderWorker {
     fn spawn(surface: RenderSurfaceMode) -> Result<Self, String> {
+        #[cfg(unix)]
+        {
+            Self::spawn_unix(surface)
+        }
+        #[cfg(not(unix))]
+        {
+            Err(format!(
+                "{surface:?}: the Flutter media render worker is only available on Linux and macOS so far"
+            ))
+        }
+    }
+
+    #[cfg(unix)]
+    fn spawn_unix(surface: RenderSurfaceMode) -> Result<Self, String> {
         let root = workspace_root();
         let flutter_ui = root.join("flutter_ui");
         let seq = NEXT_SOCK_SEQ.fetch_add(1, Ordering::Relaxed);
