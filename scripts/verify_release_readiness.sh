@@ -230,6 +230,7 @@ done
 
 check_grep -F "-Msix" ".github/workflows/windows_release.yml builds a Microsoft Store MSIX" ".github/workflows/windows_release.yml must build the MSIX artifact" .github/workflows/windows_release.yml
 check_grep -F "--notarize" ".github/workflows/release.yml notarizes the macOS app when credentials exist" ".github/workflows/release.yml must wire macOS notarization" .github/workflows/release.yml
+check_grep -F "Re-packaged notarized archive" "macOS build re-packs after stapling the ticket" "macOS build must re-pack the zip after stapling" scripts/build_macos_release.sh
 check_grep -F "PARABOLA_WINDOWS_PFX_BASE64" ".github/workflows/release.yml signs the MSIX from a secret certificate" ".github/workflows/release.yml must sign the MSIX from a secret certificate" .github/workflows/release.yml
 check_ok "Ad overlay assembly script is present and executable" "scripts/apply_store_edition.sh missing or not executable" test -x "$ROOT_DIR/scripts/apply_store_edition.sh"
 check_ok "Store edition provider overlay exists" "editions/store/dart/ad_provider_edition.dart missing" test -f "$ROOT_DIR/editions/store/dart/ad_provider_edition.dart"

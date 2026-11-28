@@ -31,7 +31,7 @@ disagrees. Do not hand-edit derived versions.
 | Android F-Droid | `build-android-fdroid` | `build_android_apk.sh --fdroid --unsigned` | split APKs | Signed by F-Droid |
 | Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-release.aab` | arm64 phones + x86_64 Chromebooks |
 | Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | CI-built, untested on hardware |
-| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | Notarized when Apple secrets exist |
+| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | Signed with hardened runtime, notarized and stapled; the archive is re-packed after stapling |
 | iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | TestFlight upload when ASC API key exists |
 | ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
 | Web / PWA | not shipped | — | — | `dart:ffi` bridge makes a web build impossible until a remote core exists |
@@ -52,6 +52,13 @@ None of these are required for the FOSS/F-Droid path. Without them the
 workflows still produce unsigned, installable artifacts.
 
 ---
+
+### Privacy manifests
+
+Both Apple targets ship `PrivacyInfo.xcprivacy` with no tracking and required-
+reason declarations. The store overlay rewrites them to declare AdMob tracking,
+tracking domains and collected data; that is required before any App Store
+submission that includes the ads edition.
 
 ## 4. Pure-FOSS boundary
 

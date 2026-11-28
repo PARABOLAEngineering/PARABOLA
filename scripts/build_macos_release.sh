@@ -75,6 +75,13 @@ sign_app_bundle() {
     --entitlements "$ROOT_DIR/flutter_ui/macos/Runner/Release.entitlements" \
     --sign "$MACOS_SIGN_IDENTITY" "$APP_BUNDLE"
   codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
+  # The archive also ships standalone CLI/daemon/dylib binaries; the notary
+  # service rejects unsigned executable code, so sign them too.
+  local extra
+  for extra in "$CLI_SRC" "$DAEMON_SRC" "$DYLIB_SRC"; do
+    [ -f "$extra" ] || continue
+    codesign --force --timestamp --options runtime --sign "$MACOS_SIGN_IDENTITY" "$extra"
+  done
 }
 
 notarize_zip() {
@@ -114,4 +121,12 @@ if [ "$MAKE_ZIP" -eq 1 ]; then
   (cd "$STAGE_DIR" && zip -qry --symlinks "$ZIP_OUT" .)
   echo "==> Packaged macOS release archive at $ZIP_OUT"
   notarize_zip "$ZIP_OUT"
+  if [ "$NOTARIZE" -eq 1 ]; then
+    # Re-pack after stapling so the notarization ticket travels with the app.
+    rm -rf "$STAGE_DIR/PARABOLA.app"
+    ditto "$APP_BUNDLE" "$STAGE_DIR/PARABOLA.app"
+    rm -f "$ZIP_OUT"
+    (cd "$STAGE_DIR" && zip -qry --symlinks "$ZIP_OUT" .)
+    echo "==> Re-packaged notarized archive at $ZIP_OUT"
+  fi
 fi
