@@ -8,7 +8,7 @@ use laminar_one::bindings::{
     SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_OSCU_APOG, SE_PALLAS, SE_PHOLUS, SE_PLUTO,
     SE_SATURN, SE_SIDM_LAHIRI, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA,
     SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH,
-    swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2, swe_julday,
+    swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2, swe_julday, swe_set_astro_models,
 };
 use laminar_one::engine::parallel_get_chart_planets_batch;
 use laminar_one::{clear_ephemeris_cache, get_ephemeris_cache_stats, swe_set_sid_mode_if_changed};
@@ -297,6 +297,18 @@ fn test_de441_auto_routing_and_range_bounds() {
 fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
     let _guard = TEST_SERIAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     laminar_one::ensure_ephe_blob_mounted();
+    // The vectors below were captured with the legacy library's default ΔT,
+    // SMH 2016 (model 5). The engine's default is now the 2021 model 6, which
+    // differs by ~2×10⁴ s at −12000, so pin model 5 for the comparison.
+    struct ResetModels;
+    impl Drop for ResetModels {
+        fn drop(&mut self) {
+            unsafe { swe_set_astro_models(std::ptr::null(), 0) };
+            clear_ephemeris_cache();
+        }
+    }
+    let _reset = ResetModels;
+    unsafe { swe_set_astro_models(c"5,0,0,0,0,0,0,0".as_ptr(), 0) };
     clear_ephemeris_cache();
 
     // Vectors captured from the unpatched upstream legacy library

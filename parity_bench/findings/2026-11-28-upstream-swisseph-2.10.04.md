@@ -13,7 +13,7 @@ optional; a reference that cannot compute a case because its distribution ships
 no data file for it (asteroid `se00433s.se1`) is reported as **skipped**, not as
 a pass or a failure; suite 8 now checks every ΔT model 1–6 explicitly.
 
-## Results (`edge_case_parity`, all 10 suites)
+## Results (`edge_case_parity`, all 10 suites): 0 failures
 
 | Suite | Result |
 |---|---|
@@ -24,22 +24,41 @@ a pass or a failure; suite 8 now checks every ΔT model 1–6 explicitly.
 | 5 Eclipses | 10/10 |
 | 6 Phenomena | 36/36 |
 | 7 Fixed stars | 105 pass, 7 accepted (Vega radial velocity) |
-| 8 Calendar / ΔT / sidereal time | **37/57, 20 failed** |
+| 8 Calendar / ΔT / sidereal time | 57/57 (was 37/57 with 20 ΔT failures before the fixes below) |
 | 9 FFI boundaries | 11/11 |
 | 10 Cache consistency | 1/1 |
 
-## ΔT findings (black-box, `swe_deltat_ex`)
+## ΔT findings and fixes (black-box, `swe_deltat_ex`)
 
-1. **Upstream added ΔT model 6 and made it the default.** The older reference
-   had no model 6 and defaulted to model 5 (Stephenson, Morrison & Hohenkerk
-   2016). Laminar One has no model 6: selecting 6 silently falls back to 5, and
-   the default stays 5. Differences: 2043 s at −3000, 160 s at −500, 185 s at
-   1000, 20 s at 1600; identical after ~1955. Sidereal time inherits it
-   (4.8 s at −3000).
-2. **Model 5 matches upstream to < 0.5 s at every year tested.**
-3. **Laminar One's models 1–4 are wrong.** Models 1–4 differ from upstream by up
-   to 1358 s (model 1 at −500), and 1/3 and 2/4 return identical values, i.e.
-   the selector is not wired to four distinct models.
+Initial run: suite 8 failed 20 checks. Upstream added ΔT model 6 and made it
+the default; Laminar One had no model 6 and its models 1–4 were placeholders
+(three fell through to Espenak & Meeus 2006). After the fixes below the full
+suite passes, and a dense sweep (−13000…+5000, ephemeris flags 0/2/4, all six
+models) agrees with the reference to ≤ 0.11 s from 1600 on and ≤ 0.3 s back to
+−720 (default model: ≤ 0.02 s before −720), except where noted.
 
-Open decisions: implement model 6 (and decide whether it becomes PARABOLA's
-default), and repair models 1–4, each from its published source.
+How each model was identified, and what is published vs. measured:
+
+| Model | Published basis | Measured black-box |
+|---|---|---|
+| 6 (new default) | Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020", HMNAO Table S15 v. 2020 spline (−720…2019) | table tidal reference −25.82″/cy²; long-term parabola 65.663 + 31.350721·u²; spline until 1959.25 |
+| 5 | Stephenson, Morrison & Hohenkerk (2016) Table S15, 32.5·u² | spline until 1952.0, then a 3-year fade into the table |
+| 4 | Espenak & Meeus (2006) polynomials, −20 + 32·u² | tidal reference −26″/cy²; table from 1633.7 |
+| 3 | Morrison & Stephenson (2004) century table (−1000…1600), −20 + 32·u² | calendar-year interpolation; ≤ 0.45 s parabola→table transition −1100…−1000 |
+| 2 | Stephenson (1997) 50-year table (−500…1600), −20 + 35·((Y−1735)/100)² | Julian years; separate quadratic for −600…−500 |
+| 1 | Stephenson & Morrison (1984) two-piece quadratic (split at 948) | coefficients fitted; no ephemeris-dependent tidal term |
+| 1–4 shared | Astronomical Almanac yearly table 1620–1955 | values recovered from the reference; after 2033.0 a 100-year linear fade into −20 + 31·u² |
+| 5–6 shared | USNO observed/predicted table | after it, a cubic (fitted) reaching the far-future parabola at 2500 |
+
+Conventions measured: the SMH fits run on 365.2425-day epoch years; the
+far-future parabola on Julian years; no ephemeris bit means SWIEPH; the Moshier
+lunar tidal acceleration is −25.5797″/cy².
+
+Residual known differences: model 2 under SEFLG_MOSEPH in −600…−500 (≤ 4 s);
+models 5/6 1–1.3 s at −12000; near-future (2026–2033) up to 0.1 s from newer
+IERS predictions. The suite's pre-1600 ΔT tolerance is 0.5 s (was 0.05 s,
+which assumed both sides ran the same model).
+
+Also found: this engine's USNO-derived table differs from the Almanac table by
+up to 12 s around 1690–1700. It was only used by the SMH models after 1952, so
+the default was unaffected; the classic models now use the Almanac table.

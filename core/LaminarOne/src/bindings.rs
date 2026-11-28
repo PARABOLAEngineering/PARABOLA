@@ -122,11 +122,18 @@ pub const SEFLG_JPLHOR_APPROX: u32 = 1_048_576;
 // ---------------------------------------------------------------------------
 
 pub const SEMOD_DELTAT_STEPHENSON_MORRISON_1984: u32 = 1;
-pub const SEMOD_DELTAT_BORKOWSKI: u32 = 2;
-pub const SEMOD_DELTAT_STEPHENSON_MORRISON_1997: u32 = 3;
+/// Stephenson (1997), *Historical Eclipses and Earth's Rotation* (50-year table).
+pub const SEMOD_DELTAT_STEPHENSON_1997: u32 = 2;
+/// Morrison & Stephenson (2004), J. Hist. Astron. 35, 327 (century table).
+pub const SEMOD_DELTAT_MORRISON_STEPHENSON_2004: u32 = 3;
 pub const SEMOD_DELTAT_ESPENAK_MEEUS_2006: u32 = 4;
+/// Former (mis)labels of codes 2 and 3, kept for source compatibility.
+pub const SEMOD_DELTAT_BORKOWSKI: u32 = SEMOD_DELTAT_STEPHENSON_1997;
+pub const SEMOD_DELTAT_STEPHENSON_MORRISON_1997: u32 = SEMOD_DELTAT_MORRISON_STEPHENSON_2004;
 pub const SEMOD_DELTAT_STEPHENSON_ETC_2016: u32 = 5;
-pub const SEMOD_DELTAT_DEFAULT: u32 = SEMOD_DELTAT_STEPHENSON_ETC_2016;
+/// Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" spline.
+pub const SEMOD_DELTAT_MORRISON_ETC_2021: u32 = 6;
+pub const SEMOD_DELTAT_DEFAULT: u32 = SEMOD_DELTAT_MORRISON_ETC_2021;
 
 pub const SEMOD_PREC_IAU_1976: u32 = 1;
 pub const SEMOD_PREC_LASKAR_1986: u32 = 2;

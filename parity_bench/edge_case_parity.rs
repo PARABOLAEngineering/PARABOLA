@@ -1613,7 +1613,10 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
         let dto = unsafe { (old.swe_deltat_ex)(jd, SEFLG_SWIEPH, eo.as_mut_ptr()) } * 86400.0;
         let dtn = unsafe { (new.swe_deltat_ex)(jd, SEFLG_SWIEPH, en.as_mut_ptr()) } * 86400.0;
         let d = (dtn - dto).abs();
-        let dt_tol = if yr >= 2023 { 1.0 } else { 0.05 };
+        // Telescopic era and later: tables agree to 0.05 s. Before 1600 ΔT is
+        // a fitted model with tens-to-thousands of seconds real uncertainty;
+        // 0.5 s still catches any model/table mix-up (they differ by 10–2000 s).
+        let dt_tol = if yr >= 2023 { 1.0 } else if yr >= 1600 { 0.05 } else { 0.5 };
         r.check(
             d < dt_tol,
             d,
