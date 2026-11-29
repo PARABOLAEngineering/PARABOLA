@@ -1572,7 +1572,6 @@ class MainActivity : FlutterActivity() {
         val uiMode = getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager
         val isTelevision =
             packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
-                packageManager.hasSystemFeature(PackageManager.FEATURE_TELEVISION) ||
                 uiMode?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
         return mapOf(
             "platform" to "android",

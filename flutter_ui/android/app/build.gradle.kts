@@ -4,8 +4,7 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Kotlin comes from AGP 9's built-in Kotlin. The Flutter Gradle Plugin must follow AGP.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
