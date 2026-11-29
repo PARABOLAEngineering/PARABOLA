@@ -296,8 +296,9 @@ fn max_speed_deg_per_day(planet_id: i32) -> f64 {
     }
 }
 
-/// Finds the first epoch after (finger moved prograde) or before (retrograde) `prev_jd`
-/// at which the body's real, unwrapped longitude has advanced by exactly the finger's
+/// Finds the first epoch on the side of `prev_jd` where the body's mean motion
+/// (`mean_rate`'s sign) carries it toward the finger (later for a prograde body dragged
+/// forward; earlier for the retrograde nodes dragged forward), at which the body's real, unwrapped longitude has advanced by exactly the finger's
 /// shortest offset from the body. The body therefore stays under the finger through
 /// stations and retrograde loops, and time stays monotonic in the drag direction.
 /// Returns `None` if the crossing is not found within ~3.3 years (then the caller keeps
@@ -306,6 +307,7 @@ fn track_finger_jd(
     prev_jd: f64,
     target_lon: f64,
     planet_id: i32,
+    mean_rate: f64,
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
     min_jd: f64,
@@ -318,7 +320,7 @@ fn track_finger_jd(
         return Ok(Some(prev_jd));
     }
     let dir = want.signum();
-    let h = dir * (1.0 / max_speed_deg_per_day(planet_id));
+    let h = dir * mean_rate.signum() / max_speed_deg_per_day(planet_id);
     // Unwrapped advance relative to `lon0`; reaching `want` means the finger is hit.
     let reached = |u: f64| dir * (u - want) >= 0.0;
     let (mut t_lo, mut u_lo, mut lon_lo) = (prev_jd, 0.0f64, lon0);
@@ -447,6 +449,7 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
             prev,
             target,
             req.planet_id,
+            rate,
             req.sidereal_ayanamsa,
             req.sidereal_config.as_ref(),
             min_jd,
@@ -455,8 +458,10 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
             jd = t;
             exact_finger_locked = true;
         }
-    } else if matches!(req.planet_id, SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG)
-        || req.planet_id == SE_TRUE_NODE as i32
+    }
+    if !exact_finger_locked
+        && (matches!(req.planet_id, SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG)
+            || req.planet_id == SE_TRUE_NODE as i32)
     {
         if in_bounds && req.delta_lon_deg.abs() >= 1e-12 {
             let _guard = ScopedStateGuard::reset_on_drop();
@@ -742,7 +747,14 @@ mod tests {
     #[test]
     fn tracked_drag_keeps_retrograde_bodies_under_the_finger() {
         let start_jd = 2461008.0;
-        for &pid in &[SE_MERCURY as i32, SE_MARS as i32, SE_JUPITER as i32, SE_PLUTO as i32] {
+        for &pid in &[
+            SE_MERCURY as i32,
+            SE_MARS as i32,
+            SE_JUPITER as i32,
+            SE_PLUTO as i32,
+            SE_TRUE_NODE as i32,
+            SE_MEAN_NODE as i32,
+        ] {
             let mut req = WindChartRequest {
                 start_jd_ut: start_jd,
                 planet_id: pid,
@@ -753,12 +765,14 @@ mod tests {
                 hsys: "P".to_string(),
                 sidereal_ayanamsa: None,
                 sidereal_config: None,
-                body_ids: vec![],
+                body_ids: vec![SE_SUN as i32, SE_MOON as i32, pid],
                 cached_rate_deg_per_day: None,
                 prev_jd_ut: None,
                 chart_options: None,
             };
-            let start_lon = find_body_lon(&wind_chart_by_angle(&req).unwrap(), pid);
+            let base = wind_chart_by_angle(&req).unwrap();
+            let start_lon = find_body_lon(&base, pid);
+            let sense = base.effective_rate_deg_per_day.signum();
             let mut prev = start_jd;
             // Forward a full turn, then back half a turn.
             let deltas = (1..=180).map(|k| k as f64 * 2.0).chain((0..90).rev().map(|k| 180.0 + k as f64 * 2.0));
@@ -771,7 +785,10 @@ mod tests {
                 let err = signed_angle_diff((start_lon + d).rem_euclid(360.0), find_body_lon(&r, pid));
                 assert!(err.abs() < 1e-5, "body {pid} delta {d}: finger error {err} deg");
                 assert!(r.exact_finger_locked);
-                assert!((jd - prev) * (d - last_d) >= 0.0, "body {pid}: time ran against the drag");
+                assert!(
+                    (jd - prev) * (d - last_d) * sense >= 0.0,
+                    "body {pid}: time ran against the body's motion"
+                );
                 prev = jd;
                 last_d = d;
             }

@@ -5740,8 +5740,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final glyphResolver = ChartWheelPainter(
       planets,
       const [],
+      chartLat: w0?.lat ?? 0.0,
       chartArmc: w0?.armc,
       chartObliquity: w0?.trueObliquityDeg ?? 23.4393,
+      isDayChart: w0?.isDayChart ?? true,
       showRetrogradeBadge: false,
       showOobBadge: false,
     );
