@@ -2274,7 +2274,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           );
         }
       }
-      setState(() {});
+      if (w != null && w.isDragging) {
+        _dragFrame.value++;
+      } else {
+        setState(() {});
+      }
       if (ParabolaFeatureGates.castingEnabled &&
           (w == null ||
               !w.isDragging ||
@@ -2294,6 +2298,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     _winding?.dispose();
     _tickController.dispose();
     _dragVisualController.dispose();
+    _dragFrame.dispose();
     super.dispose();
   }
 
@@ -2413,6 +2418,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   bool _dragFlushScheduled = false;
+
+  // During a planet drag only the wheel and the live readouts change, so they
+  // listen to this tick instead of the whole screen rebuilding (and re-laying
+  // out and re-describing for accessibility) every frame. Release rebuilds all.
+  final ValueNotifier<int> _dragFrame = ValueNotifier<int>(0);
+
+  Widget _live(Widget Function() build) =>
+      ListenableBuilder(listenable: _dragFrame, builder: (_, __) => build());
 
   void _flushPlanetDrag() {
     if (!_dragFlushScheduled) return;
@@ -4597,7 +4610,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         final activeDasha =
             (effectiveDasha?['active'] as Map?)?.cast<String, dynamic>();
         final navButtons = _buildActionNavButtons(w);
-        final inspector = _selectedPlanetIndex != null &&
+        Widget buildInspector() => _selectedPlanetIndex != null &&
                 _selectedPlanetIndex! < w.planets.length
             ? _PlanetInspectorCard(
                 planet: _inspectorPlanet(w, w.planets[_selectedPlanetIndex!]),
@@ -4611,6 +4624,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 masterPlanetName: _masterOfNativityPlanetName(w),
                 onClose: () => setState(() => _selectedPlanetIndex = null),
               )
+            : const SizedBox.shrink();
+        final inspector = _selectedPlanetIndex != null &&
+                _selectedPlanetIndex! < w.planets.length
+            ? _live(buildInspector)
             : null;
         final stepControls = _StepControls(
           controller: w,
@@ -4750,16 +4767,16 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ),
         );
 
-        final windingOverlay = AnimatedSwitcher(
-          duration: AppMotion.base,
-          child: w.isDragging
-              ? _WindingOverlay(controller: w)
-              : const SizedBox.shrink(),
-        );
+        final windingOverlay = _live(() => AnimatedSwitcher(
+              duration: AppMotion.base,
+              child: w.isDragging
+                  ? _WindingOverlay(controller: w)
+                  : const SizedBox.shrink(),
+            ));
         final statusHeaderWidgets = <Widget>[
           _buildSaveOrCaseStrip(w),
           const SizedBox(height: 8),
-          _JdStatusBar(
+          _live(() => _JdStatusBar(
             controller: w,
             isInCase: _currentCaseId != null,
             onRevertToStart: () => _revertToStartingEpoch(w),
@@ -4771,7 +4788,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               sourceFormat: 'parabola_derived_wound',
             ),
             onAddWoundAsOuterRing: () => _addWoundChartAsOuterTransitRing(w),
-          ),
+          )),
           const SizedBox(height: 10),
           _buildQuickSettingsRow(w),
           if (showUncertainty) ...[
@@ -4821,7 +4838,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             interactionLocked:
                                 w.isDragging || _draggingPlanetIndex != null,
                             builder: (effectiveSize) =>
-                                _buildWheelView(w, effectiveSize),
+                                _live(() => _buildWheelView(w, effectiveSize)),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -4908,7 +4925,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               maxSize: (constraints.maxWidth - 24.0).clamp(220.0, 560.0),
               interactionLocked:
                   w.isDragging || _draggingPlanetIndex != null,
-              builder: (effectiveSize) => _buildWheelView(w, effectiveSize),
+              builder: (effectiveSize) =>
+                  _live(() => _buildWheelView(w, effectiveSize)),
             ),
               const SizedBox(height: 14),
               windingOverlay,

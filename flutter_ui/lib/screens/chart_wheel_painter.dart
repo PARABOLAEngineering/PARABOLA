@@ -1013,10 +1013,7 @@ class ChartWheelPainter extends CustomPainter {
     String text, {
     required TextStyle style,
   }) =>
-      TextPainter(
-        text: TextSpan(text: text, style: style),
-        textDirection: TextDirection.ltr,
-      )..layout();
+      _laidOut(('style', text, style), () => TextSpan(text: text, style: style));
 
   void _drawBackground(Canvas canvas, Offset center, double radius) {
     final s = (radius / 160.0).clamp(0.75, 2.25);
@@ -2870,8 +2867,9 @@ class ChartWheelPainter extends CustomPainter {
     final size = glyphCount <= 2
         ? fontSize
         : (fontSize * (1.45 / glyphCount)).clamp(fontSize * 0.55, fontSize);
-    final tp = TextPainter(
-      text: TextSpan(
+    final tp = _laidOut(
+      ('user', text, color, size),
+      () => TextSpan(
         text: text,
         style: TextStyle(
           color: color,
@@ -2885,8 +2883,7 @@ class ChartWheelPainter extends CustomPainter {
           ],
         ),
       ),
-      textDirection: TextDirection.ltr,
-    )..layout();
+    );
     tp.paint(
       canvas,
       Offset(center.dx - tp.width / 2, center.dy - tp.height / 2),
@@ -3185,6 +3182,19 @@ class ChartWheelPainter extends CustomPainter {
     );
   }
 
+  // The wheel repaints the same few hundred labels every frame (signs, degrees,
+  // glyphs) and text layout dominates a paint, so laid-out painters are reused.
+  // Keys hold every style input; the cache is bounded and simply reset when full.
+  static final Map<Object, TextPainter> _textCache = {};
+
+  static TextPainter _laidOut(Object key, TextSpan Function() span) {
+    final hit = _textCache[key];
+    if (hit != null) return hit;
+    if (_textCache.length >= 800) _textCache.clear();
+    return _textCache[key] =
+        TextPainter(text: span(), textDirection: TextDirection.ltr)..layout();
+  }
+
   void _paintText(
     Canvas canvas,
     String text,
@@ -3195,20 +3205,20 @@ class ChartWheelPainter extends CustomPainter {
     bool tabular = false,
     List<Shadow>? shadows,
   }) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          color: color,
-          fontSize: fontSize,
-          fontFamily: 'AstroSymbols',
-          fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-          fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
-          shadows: shadows,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
+    TextSpan span() => TextSpan(
+          text: text,
+          style: TextStyle(
+            color: color,
+            fontSize: fontSize,
+            fontFamily: 'AstroSymbols',
+            fontWeight: bold ? FontWeight.bold : FontWeight.normal,
+            fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
+            shadows: shadows,
+          ),
+        );
+    final tp = shadows == null
+        ? _laidOut(('text', text, color, fontSize, bold, tabular), span)
+        : (TextPainter(text: span(), textDirection: TextDirection.ltr)..layout());
     tp.paint(canvas, Offset(center.dx - tp.width / 2, center.dy - tp.height / 2));
   }
 
