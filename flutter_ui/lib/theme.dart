@@ -673,6 +673,41 @@ const ParabolaThemePalette kKawaiiBlossomPalette = ParabolaThemePalette(
   aspectQuincunx: Color(0xFF8E24AA),
 );
 
+const ParabolaThemePalette kGentleVioletPalette = ParabolaThemePalette(
+  id: 'gentle_violet',
+  name: 'Gentle Violet',
+  subtitle: 'Soft lavender dusk, low-glare violet surfaces & warm moonlit accents',
+  isBuiltin: true,
+  isDark: true,
+  isColorblindSafe: false,
+  surfaceStyle: 'apple_frosted',
+  cornerRadius: 20.0,
+  useAspectDashPatterns: false,
+  background: Color(0xFF16121F),
+  appBarSurface: Color(0xFF1C1727),
+  surface: Color(0xFF211B2E),
+  surfaceHighlight: Color(0xFF2C2440),
+  primary: Color(0xFFB9A2FF),
+  secondary: Color(0xFFE3B5F5),
+  text: Color(0xFFF4EFFC),
+  textMuted: Color(0xFFBDB2D1),
+  gold: Color(0xFFF0D08A),
+  warning: Color(0xFFF3B16C),
+  error: Color(0xFFFF8FA3),
+  success: Color(0xFF94D9AE),
+  border: Color(0xFF3E3456),
+  fireElement: Color(0xFFFF9E8A),
+  earthElement: Color(0xFF94D9AE),
+  airElement: Color(0xFFF0D08A),
+  waterElement: Color(0xFF9CC8FF),
+  aspectConjunction: Color(0xFFF0D08A),
+  aspectOpposition: Color(0xFFFF8FA3),
+  aspectTrine: Color(0xFF94D9AE),
+  aspectSquare: Color(0xFFFF9E8A),
+  aspectSextile: Color(0xFF9CC8FF),
+  aspectQuincunx: Color(0xFFD7A6FF),
+);
+
 const List<ParabolaThemePalette> kBuiltinThemes = [
   kCupertinoMidnightPalette,
   kCupertinoDaylightPalette,
@@ -683,6 +718,7 @@ const List<ParabolaThemePalette> kBuiltinThemes = [
   kFrostedGlassPalette,
   kNeonHackerPalette,
   kKawaiiBlossomPalette,
+  kGentleVioletPalette,
 ];
 
 class AccessibilityConfig {

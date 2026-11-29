@@ -127,9 +127,10 @@ class GlyphOverrideStyle {
   int get hashCode => Object.hash(body, text, asset, color);
 }
 
-/// The two glyph packs PARABOLA ships: classic Unicode symbols, or the emoji
-/// pack. Users can still type their own symbol or import artwork per body.
-enum GlyphPack { classic, emoji }
+/// The glyph packs PARABOLA ships: classic Unicode symbols, the emoji pack, or
+/// both together (classic symbols tinted to their emoji's colour, emoji beside
+/// them). Users can still type their own symbol or import artwork per body.
+enum GlyphPack { classic, emoji, emojiPaired }
 
 GlyphPack normalizeGlyphPack(String? raw) {
   switch ((raw ?? '').trim().toLowerCase().replaceAll('-', '_')) {
@@ -137,12 +138,18 @@ GlyphPack normalizeGlyphPack(String? raw) {
     case 'emojis':
     case 'emoji_pack':
       return GlyphPack.emoji;
+    case 'emoji_paired':
+    case 'emojipaired':
+    case 'paired':
+    case 'emoji_glyph':
+      return GlyphPack.emojiPaired;
     default:
       return GlyphPack.classic;
   }
 }
 
-String glyphPackWire(GlyphPack pack) => pack.name;
+String glyphPackWire(GlyphPack pack) =>
+    pack == GlyphPack.emojiPaired ? 'emoji_paired' : pack.name;
 
 /// Chart-wide glyph customisation: the active pack, dynamic Sun/Moon and
 /// per-body overrides.

@@ -273,8 +273,8 @@ void main() {
   });
 
   group('3. Liquid Glass, Frosted Glass & Neon Terminal Themes', () {
-    test('All 9 builtin themes pass WCAG AA contrast audit', () {
-      expect(kBuiltinThemes.length, 9);
+    test('All builtin themes pass WCAG AA contrast audit', () {
+      expect(kBuiltinThemes.length, 10);
       for (final t in kBuiltinThemes) {
         final summary = ThemeContrastSummary.computeLocal(t);
         expect(

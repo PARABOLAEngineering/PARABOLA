@@ -3071,6 +3071,15 @@ class ChartWheelPainter extends CustomPainter {
         (glyphStyle.dynamicSunMoon && (body == 'sun' || body == 'moon'));
   }
 
+  /// The pack emoji for [body], with the live Sun/Moon variant when enabled.
+  String? _packEmoji(String body) {
+    final emoji = emojiPackGlyph(body);
+    if (emoji == null || !glyphStyle.dynamicSunMoon) return emoji;
+    if (body == 'sun') return emojiSunGlyph(_sunPhase());
+    if (body == 'moon') return emojiMoonGlyph(_moonElongationDeg());
+    return emoji;
+  }
+
   void _drawBodyGlyph(
     Canvas canvas,
     Map<String, dynamic> p,
@@ -3111,14 +3120,27 @@ class ChartWheelPainter extends CustomPainter {
       return;
     }
 
-    if (glyphStyle.pack == GlyphPack.emoji) {
-      var emoji = emojiPackGlyph(body);
+    if (glyphStyle.pack == GlyphPack.emojiPaired) {
+      final emoji = _packEmoji(body);
       if (emoji != null) {
-        if (glyphStyle.dynamicSunMoon && body == 'sun') {
-          emoji = emojiSunGlyph(_sunPhase());
-        } else if (glyphStyle.dynamicSunMoon && body == 'moon') {
-          emoji = emojiMoonGlyph(_moonElongationDeg());
+        // The classic glyph below takes the emoji's colour (kept readable on
+        // this background) unless the user picked one; the emoji sits beside it.
+        if (override?.colorValue == null) {
+          color = readableTint(kEmojiGlyphColors[emoji] ?? color, AppTheme.background);
         }
+        _paintUserText(
+          canvas,
+          emoji,
+          center.translate(-fontSize * 0.8, -fontSize * 0.62),
+          color: color,
+          fontSize: fontSize * 0.62,
+        );
+      }
+    }
+
+    if (glyphStyle.pack == GlyphPack.emoji) {
+      final emoji = _packEmoji(body);
+      if (emoji != null) {
         _paintUserText(
           canvas,
           emoji,
@@ -3131,7 +3153,7 @@ class ChartWheelPainter extends CustomPainter {
       }
     }
 
-    if (glyphStyle.pack == GlyphPack.classic &&
+    if (glyphStyle.pack != GlyphPack.emoji &&
         glyphStyle.dynamicSunMoon &&
         body == 'sun') {
       final phase = _sunPhase();
@@ -3164,7 +3186,7 @@ class ChartWheelPainter extends CustomPainter {
       return;
     }
 
-    if (glyphStyle.pack == GlyphPack.classic &&
+    if (glyphStyle.pack != GlyphPack.emoji &&
         glyphStyle.dynamicSunMoon &&
         body == 'moon') {
       _paintMoonVector(canvas, center, fontSize, color);

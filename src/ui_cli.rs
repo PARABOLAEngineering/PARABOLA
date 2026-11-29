@@ -77,7 +77,7 @@ pub enum ThemeSubcommand {
     },
     /// Customise planet glyphs, colours and dynamic Sun/Moon rendering
     Glyphs {
-        /// Glyph pack: classic (Unicode) or emoji
+        /// Glyph pack: classic (Unicode), emoji, or emoji_paired (tinted classic + emoji)
         #[arg(long)]
         pack: Option<String>,
         /// Enable/disable phase-aware Moon and horizon-aware Sun glyphs

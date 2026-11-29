@@ -1,3 +1,5 @@
+import 'package:flutter/painting.dart';
+import 'package:flutter_ui/chart/glyph_style.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_ui/chart/glyph_emoji_pack.dart';
 
@@ -46,5 +48,33 @@ void main() {
     expect(emojiMoonGlyph(160.0), '🌕');
     expect(emojiMoonGlyph(-90.0), '🌗');
     expect(emojiMoonGlyph(450.0), '🌓');
+  });
+
+  group('emoji + glyphs pack', () {
+    test('wire round-trip', () {
+      expect(normalizeGlyphPack('emoji_paired'), GlyphPack.emojiPaired);
+      expect(glyphPackWire(GlyphPack.emojiPaired), 'emoji_paired');
+      expect(normalizeGlyphPack(glyphPackWire(GlyphPack.emojiPaired)),
+          GlyphPack.emojiPaired);
+    });
+
+    test('every pack emoji has a tint colour', () {
+      for (final e in kEmojiGlyphPack.values) {
+        expect(kEmojiGlyphColors.containsKey(e), isTrue, reason: e);
+      }
+    });
+
+    test('tints stay readable on light and dark backgrounds', () {
+      double ratio(Color a, Color b) {
+        final la = a.computeLuminance(), lb = b.computeLuminance();
+        return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+      }
+
+      for (final bg in const [Color(0xFFFFFFFF), Color(0xFF0B0C0F)]) {
+        for (final c in kEmojiGlyphColors.values) {
+          expect(ratio(readableTint(c, bg), bg), greaterThanOrEqualTo(3.0));
+        }
+      }
+    });
   });
 }

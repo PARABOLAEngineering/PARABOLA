@@ -412,14 +412,16 @@ fn default_glyph_pack() -> String {
     "classic".to_string()
 }
 
-/// The two glyph packs PARABOLA ships: the classic Unicode symbols and the
-/// emoji pack. Anything unrecognised falls back to classic.
-pub const GLYPH_PACKS: &[&str] = &["classic", "emoji"];
+/// The glyph packs PARABOLA ships: classic Unicode symbols, the emoji pack, and
+/// emoji_paired (classic symbols tinted to their emoji's colour, emoji beside
+/// them). Anything unrecognised falls back to classic.
+pub const GLYPH_PACKS: &[&str] = &["classic", "emoji", "emoji_paired"];
 
 pub fn normalize_glyph_pack(raw: &str) -> String {
     let clean = raw.trim().to_ascii_lowercase().replace('-', "_");
     match clean.as_str() {
         "emoji" | "emojis" | "emoji_pack" => "emoji".to_string(),
+        "emoji_paired" | "emojipaired" | "paired" | "emoji_glyph" => "emoji_paired".to_string(),
         _ => "classic".to_string(),
     }
 }
@@ -2083,6 +2085,40 @@ pub fn builtin_themes() -> Vec<ThemePalette> {
             aspect_sextile: "#0277BD".to_string(),
             aspect_quincunx: "#8E24AA".to_string(),
         },
+        ThemePalette {
+            id: "gentle_violet".to_string(),
+            name: "Gentle Violet".to_string(),
+            subtitle: "Soft lavender dusk, low-glare violet surfaces & warm moonlit accents".to_string(),
+            is_builtin: true,
+            is_dark: true,
+            is_colorblind_safe: false,
+            surface_style: "apple_frosted".to_string(),
+            corner_radius: 20.0,
+            use_aspect_dash_patterns: false,
+            background: "#16121F".to_string(),
+            app_bar_surface: "#1C1727".to_string(),
+            surface: "#211B2E".to_string(),
+            surface_highlight: "#2C2440".to_string(),
+            primary: "#B9A2FF".to_string(),
+            secondary: "#E3B5F5".to_string(),
+            text: "#F4EFFC".to_string(),
+            text_muted: "#BDB2D1".to_string(),
+            gold: "#F0D08A".to_string(),
+            warning: "#F3B16C".to_string(),
+            error: "#FF8FA3".to_string(),
+            success: "#94D9AE".to_string(),
+            border: "#3E3456".to_string(),
+            fire_element: "#FF9E8A".to_string(),
+            earth_element: "#94D9AE".to_string(),
+            air_element: "#F0D08A".to_string(),
+            water_element: "#9CC8FF".to_string(),
+            aspect_conjunction: "#F0D08A".to_string(),
+            aspect_opposition: "#FF8FA3".to_string(),
+            aspect_trine: "#94D9AE".to_string(),
+            aspect_square: "#FF9E8A".to_string(),
+            aspect_sextile: "#9CC8FF".to_string(),
+            aspect_quincunx: "#D7A6FF".to_string(),
+        },
     ]
 }
 
@@ -3454,7 +3490,7 @@ mod tests {
     #[test]
     fn builtin_themes_pass_wcag_aa_and_include_apple_and_colorblind() {
         let builtins = builtin_themes();
-        assert_eq!(builtins.len(), 9);
+        assert_eq!(builtins.len(), 10);
         assert_eq!(builtins[0].id, "cupertino_dark");
 
         for theme in &builtins {
@@ -3630,6 +3666,14 @@ mod tests {
         assert_eq!(reloaded.timeline_lenses.enabled_lenses, saved_tl.timeline_lenses.enabled_lenses);
 
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn emoji_paired_pack_and_gentle_violet_theme_exist() {
+        assert_eq!(normalize_glyph_pack("emoji_paired"), "emoji_paired");
+        assert_eq!(normalize_glyph_pack("Emoji-Paired"), "emoji_paired");
+        assert_eq!(normalize_glyph_pack("nonsense"), "classic");
+        assert!(builtin_themes().iter().any(|t| t.id == "gentle_violet" && t.is_dark));
     }
 
     #[test]
@@ -4246,14 +4290,14 @@ mod tests {
     }
 
     #[test]
-    fn glyph_pack_names_normalize_to_the_two_shipped_packs() {
+    fn glyph_pack_names_normalize_to_the_shipped_packs() {
         assert_eq!(normalize_glyph_pack("Emoji"), "emoji");
         assert_eq!(normalize_glyph_pack("emoji-pack"), "emoji");
         assert_eq!(normalize_glyph_pack("emoji_pack"), "emoji");
         assert_eq!(normalize_glyph_pack("classic"), "classic");
         assert_eq!(normalize_glyph_pack("unicode"), "classic");
         assert_eq!(normalize_glyph_pack("  "), "classic");
-        assert_eq!(GLYPH_PACKS.len(), 2);
+        assert_eq!(GLYPH_PACKS.len(), 3);
     }
 
     #[test]

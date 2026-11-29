@@ -36,6 +36,32 @@ void main() {
     expect(override.hasStyledGlyph(planets[2]), isFalse);
   });
 
+  testWidgets('emoji + glyphs pack paints the wheel', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 340,
+          height: 340,
+          child: CustomPaint(
+            painter: ChartWheelPainter(
+              planets,
+              cusps,
+              drawInnerPlanetGlyphs: true,
+              glyphStyle: const GlyphStyleConfig(pack: GlyphPack.emojiPaired),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      ChartWheelPainter(planets, cusps,
+              glyphStyle: const GlyphStyleConfig(pack: GlyphPack.emojiPaired))
+          .hasStyledGlyph(planets[0]),
+      isTrue,
+    );
+  });
+
   testWidgets('custom glyphs paint without disturbing the wheel layer',
       (tester) async {
     final glyphs = const GlyphStyleConfig(

@@ -1774,10 +1774,14 @@ Widget _glyphPackRow(
   final selected = ctrl.chartAppearance.glyphs.pack == pack;
   return IosGroupedRow(
     key: key,
-    icon: pack == GlyphPack.emoji ? Icons.emoji_emotions_rounded : Icons.text_fields_rounded,
-    iconBgColor: pack == GlyphPack.emoji
-        ? const Color(0xFFFF9F0A)
-        : AppTheme.secondary,
+    icon: switch (pack) {
+      GlyphPack.classic => Icons.text_fields_rounded,
+      GlyphPack.emoji => Icons.emoji_emotions_rounded,
+      GlyphPack.emojiPaired => Icons.palette_rounded,
+    },
+    iconBgColor: pack == GlyphPack.classic
+        ? AppTheme.secondary
+        : const Color(0xFFFF9F0A),
     title: title,
     subtitle: subtitle,
     trailing: Icon(
@@ -1837,6 +1841,14 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
                 GlyphPack.emoji,
                 const Key('glyph_pack_emoji_btn'),
               ),
+              _glyphPackRow(
+                ctx,
+                ctrl,
+                'Emoji + Glyphs',
+                'Classic symbols in their emoji\'s colour, emoji beside them',
+                GlyphPack.emojiPaired,
+                const Key('glyph_pack_emoji_paired_btn'),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -1895,7 +1907,13 @@ Widget _glyphBodyRow(
   final key = body.toLowerCase().replaceAll(' ', '_');
   final style = ctrl.chartAppearance.glyphs;
   final override = style.overrideFor(body);
-  final previewColor = override?.colorValue ?? AppTheme.text;
+  final pairedEmoji =
+      style.pack == GlyphPack.emojiPaired ? emojiPackGlyph(body) : null;
+  final previewColor = override?.colorValue ??
+      (pairedEmoji != null
+          ? readableTint(kEmojiGlyphColors[pairedEmoji] ?? AppTheme.text,
+              AppTheme.surface)
+          : AppTheme.text);
   final asset = override?.asset;
   final file = asset == null ? null : resolveWallpaperFile(asset);
   final packGlyph =
@@ -1972,9 +1990,11 @@ Widget _glyphBodyRow(
               ),
               Text(
                 subtitleParts.isEmpty
-                    ? (style.pack == GlyphPack.emoji
-                        ? 'Emoji pack'
-                        : 'Classic glyph')
+                    ? switch (style.pack) {
+                        GlyphPack.classic => 'Classic glyph',
+                        GlyphPack.emoji => 'Emoji pack',
+                        GlyphPack.emojiPaired => 'Glyph + emoji',
+                      }
                     : subtitleParts.join(' • '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
