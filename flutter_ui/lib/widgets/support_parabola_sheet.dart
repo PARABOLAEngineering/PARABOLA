@@ -325,7 +325,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                           key: const Key('donate_launch_btn'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.primary,
-                            foregroundColor: Colors.white,
+                            foregroundColor: AppTheme.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 11),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),

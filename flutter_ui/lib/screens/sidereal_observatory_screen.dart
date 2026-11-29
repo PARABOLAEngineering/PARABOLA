@@ -968,11 +968,11 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
         ElevatedButton.icon(
           onPressed: _runningBench ? null : _runBenchmark,
           icon: _runningBench
-              ? const SizedBox(
+              ? SizedBox(
                   width: 15,
                   height: 15,
                   child: CircularProgressIndicator(
-                      strokeWidth: 2, color: Colors.white),
+                      strokeWidth: 2, color: AppTheme.onPrimary),
                 )
               : const Icon(Icons.speed_rounded),
           label: Text(
@@ -982,7 +982,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppTheme.primary,
-            foregroundColor: Colors.white,
+            foregroundColor: AppTheme.onPrimary,
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
         ),

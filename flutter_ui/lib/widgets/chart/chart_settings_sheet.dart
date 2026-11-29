@@ -150,9 +150,9 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                     }
                     Navigator.pop(context);
                   },
-                  child: const Text('APPLY',
+                  child: Text('APPLY',
                       style: TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.bold)),
+                          color: AppTheme.onPrimary, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),

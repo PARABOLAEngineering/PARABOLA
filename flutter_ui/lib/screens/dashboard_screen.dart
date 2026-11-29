@@ -1581,7 +1581,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
-        child: const Icon(Icons.add, size: 26, color: Colors.white),
+        child: Icon(Icons.add, size: 26, color: AppTheme.onPrimary),
       );
     }
     if (_selectedNavTab == 1 && _kbSubTab == 0) {
@@ -1594,7 +1594,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
-        child: const Icon(Icons.edit_note_rounded, size: 24, color: Colors.white),
+        child: Icon(Icons.edit_note_rounded, size: 24, color: AppTheme.onSecondary),
       );
     }
     return null;

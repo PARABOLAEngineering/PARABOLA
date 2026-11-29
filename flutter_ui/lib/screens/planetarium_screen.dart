@@ -875,7 +875,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                     label: Text(_playing ? 'Pause' : 'Animate'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppTheme.onPrimary,
                       visualDensity: VisualDensity.compact,
                     ),
                   ),

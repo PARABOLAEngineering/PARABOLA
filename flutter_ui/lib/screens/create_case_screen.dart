@@ -1079,12 +1079,12 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 ),
                 onPressed: _saving ? null : _onCalculatePressed,
                 child: _saving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 18,
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppTheme.onPrimary,
                         ),
                       )
                     : Text(
@@ -1097,8 +1097,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                     : (_isEditing
                                         ? 'SAVE CHANGES'
                                         : 'CALCULATE CHART'))),
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: AppTheme.onPrimary,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 2,
                           fontSize: 14,
