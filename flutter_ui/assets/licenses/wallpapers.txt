@@ -1,0 +1,64 @@
+PARABOLA bundled night-sky wallpapers (flutter_ui/assets/wallpapers/)
+
+All eight are works of U.S. federal employees (National Park Service; U.S. Fish &
+Wildlife Service) and are in the public domain in the United States (17 U.S.C. 105).
+Each was re-encoded to JPEG (longest side <= 2048 px, metadata stripped).
+Licence statements below are as recorded on the Wikimedia Commons file page
+on 2026-11-28.
+
+aurora_moon_glacier_bay.jpg
+  Title:    Glacier Bay Entrance Night Sky with Aurora and Moon (53943226099)
+  Author:   National Park Service
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon_(53943226099).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/4/47/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon_%2853943226099%29.jpg
+
+desert_joshua_tree.jpg
+  Title:    Milky Way, Jupiter, and night sky over Queen Valley (50836084491)
+  Author:   Joshua Tree National Park (NPS / Emily Hassell)
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Milky_Way,_Jupiter,_and_night_sky_over_Queen_Valley_(50836084491).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/a/a6/Milky_Way%2C_Jupiter%2C_and_night_sky_over_Queen_Valley_%2850836084491%29.jpg
+
+canyon_grand_canyon.jpg
+  Title:    Milky Way Over Grand Canyon National Park (26699128610)
+  Author:   NPS/Jeremy M. White
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Milky_Way_Over_Grand_Canyon_National_Park_(26699128610).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/0/0b/Milky_Way_Over_Grand_Canyon_National_Park_%2826699128610%29.jpg
+
+prairie_glacier.jpg
+  Title:    Milky Way over Big Prairie (16611194397)
+  Author:   GlacierNPS
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Milky_Way_over_Big_Prairie_(16611194397).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/5/5c/Milky_Way_over_Big_Prairie_%2816611194397%29.jpg
+
+moonset_yellowstone.jpg
+  Title:    Moonset over Terrace Mountain (51164206761)
+  Author:   YellowstoneNPS (NPS / Jacob W. Frank)
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Moonset_over_Terrace_Mountain_(51164206761).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/3/3f/Moonset_over_Terrace_Mountain_%2851164206761%29.jpg
+
+lake_mcdonald.jpg
+  Title:    Night Sky over Lake McDonald (48920131698)
+  Author:   GlacierNPS
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Night_Sky_over_Lake_McDonald_(48920131698).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/b/b8/Night_Sky_over_Lake_McDonald_%2848920131698%29.jpg
+
+star_trails_arches.jpg
+  Title:    Turret Arch with Star Trails (8405369443)
+  Author:   Arches National Park (NPS Photo by Jacob W. Frank)
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Turret_Arch_with_Star_Trails_(8405369443).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/d/d0/Turret_Arch_with_Star_Trails_%288405369443%29.jpg
+
+aurora_boreal_forest.jpg
+  Title:    Koyukuk Refuge Northern Lights (50368695116)
+  Author:   USFWSAlaska (Credit: Keith Ramos/USFWS)
+  Licence:  Public domain (work of the U.S. federal government)
+  Source:   https://commons.wikimedia.org/wiki/File:Koyukuk_Refuge_Northern_Lights_(50368695116).jpg
+  Original: https://upload.wikimedia.org/wikipedia/commons/4/47/Koyukuk_Refuge_Northern_Lights_%2850368695116%29.jpg
+

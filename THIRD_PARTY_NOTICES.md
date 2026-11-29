@@ -57,6 +57,13 @@ Except `jupiter.jpg` (CC BY, see table), NASA imagery, visualizations, and scien
 
 ---
 
+## 4a. Night-Sky Chart Wallpapers (`flutter_ui/assets/wallpapers/`)
+
+Eight night-sky photographs taken in U.S. national parks and wildlife refuges by
+National Park Service and U.S. Fish & Wildlife Service staff. As works of the U.S.
+federal government they are in the public domain (17 U.S.C. 105). Per-file titles,
+credits and source pages: `flutter_ui/assets/licenses/wallpapers.txt`.
+
 ## 5. Bundled Pre-1929 Public-Domain Classical & Jyotish Library (`flutter_ui/assets/ebooks/`)
 
 All 11 offline EPUB 3 volumes are generated from pre-1929 expired-copyright / U.S. Public Domain English editions via [scripts/build_public_domain_epubs.py](scripts/build_public_domain_epubs.py) with restricted scans excluded:

@@ -891,6 +891,137 @@ const List<String> kAllTimelineActivityLenses = <String>[
 
 const List<String> kDefaultTimelineActivityLenses = <String>['transits'];
 
+class ChartWallpaperPreset {
+  final String id;
+  final String title;
+  final String subtitle;
+  final String? assetPath;
+  final List<Color> gradientColors;
+
+  const ChartWallpaperPreset({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    this.assetPath,
+    required this.gradientColors,
+  });
+}
+
+const List<ChartWallpaperPreset> kChartWallpaperPresets = [
+  ChartWallpaperPreset(
+    id: 'none',
+    title: 'Clean Canvas',
+    subtitle: 'Theme background',
+    gradientColors: [Color(0xFF1C1C1E), Color(0xFF0B0C0F)],
+  ),
+  ChartWallpaperPreset(
+    id: 'deep_sky',
+    title: 'Deep Sky',
+    subtitle: 'NASA JWST field',
+    assetPath: 'assets/knowledge/nasa/deep_sky.jpg',
+    gradientColors: [Color(0xFF0B1021), Color(0xFF1E294D)],
+  ),
+  ChartWallpaperPreset(
+    id: 'galactic_center',
+    title: 'Galactic Core',
+    subtitle: 'Sagittarius A*',
+    assetPath: 'assets/knowledge/nasa/galactic_center.jpg',
+    gradientColors: [Color(0xFF1F122B), Color(0xFF0F2038)],
+  ),
+  ChartWallpaperPreset(
+    id: 'lunar_eclipse',
+    title: 'Blood Moon',
+    subtitle: 'NASA Lunar Umbra',
+    assetPath: 'assets/knowledge/nasa/lunar_eclipse.jpg',
+    gradientColors: [Color(0xFF2B1012), Color(0xFF12101A)],
+  ),
+  ChartWallpaperPreset(
+    id: 'solar_eclipse',
+    title: 'Solar Corona',
+    subtitle: 'Totality corona',
+    assetPath: 'assets/knowledge/nasa/solar_eclipse.jpg',
+    gradientColors: [Color(0xFF0D1422), Color(0xFF23304A)],
+  ),
+  ChartWallpaperPreset(
+    id: 'saturn',
+    title: 'Saturn Rings',
+    subtitle: 'Cassini backlit',
+    assetPath: 'assets/knowledge/nasa/saturn.jpg',
+    gradientColors: [Color(0xFF261E14), Color(0xFF121418)],
+  ),
+  ChartWallpaperPreset(
+    id: 'earth_orbit',
+    title: 'Earth Orbit',
+    subtitle: 'DSCOVR EPIC',
+    assetPath: 'assets/knowledge/nasa/earth.jpg',
+    gradientColors: [Color(0xFF0D253F), Color(0xFF0B101B)],
+  ),
+  // Night skies seen from Earth: U.S. federal (NPS/USFWS) public-domain photos.
+  // Provenance: assets/licenses/wallpapers.txt.
+  ChartWallpaperPreset(
+    id: 'desert_joshua_tree',
+    title: 'Desert Milky Way',
+    subtitle: 'Joshua Tree NP',
+    assetPath: 'assets/wallpapers/desert_joshua_tree.jpg',
+    gradientColors: [Color(0xFF0A0D16), Color(0xFF1B2133)],
+  ),
+  ChartWallpaperPreset(
+    id: 'canyon_grand_canyon',
+    title: 'Canyon Rim',
+    subtitle: 'Grand Canyon NP',
+    assetPath: 'assets/wallpapers/canyon_grand_canyon.jpg',
+    gradientColors: [Color(0xFF151520), Color(0xFF2A2630)],
+  ),
+  ChartWallpaperPreset(
+    id: 'star_trails_arches',
+    title: 'Star Trails',
+    subtitle: 'Arches NP',
+    assetPath: 'assets/wallpapers/star_trails_arches.jpg',
+    gradientColors: [Color(0xFF111827), Color(0xFF3A1E14)],
+  ),
+  ChartWallpaperPreset(
+    id: 'lake_mcdonald',
+    title: 'Lake Night',
+    subtitle: 'Glacier NP',
+    assetPath: 'assets/wallpapers/lake_mcdonald.jpg',
+    gradientColors: [Color(0xFF070B18), Color(0xFF16213A)],
+  ),
+  ChartWallpaperPreset(
+    id: 'prairie_glacier',
+    title: 'Prairie Galaxy',
+    subtitle: 'Big Prairie, Glacier NP',
+    assetPath: 'assets/wallpapers/prairie_glacier.jpg',
+    gradientColors: [Color(0xFF0C1014), Color(0xFF1F2A22)],
+  ),
+  ChartWallpaperPreset(
+    id: 'moonset_yellowstone',
+    title: 'Moonset',
+    subtitle: 'Yellowstone NP',
+    assetPath: 'assets/wallpapers/moonset_yellowstone.jpg',
+    gradientColors: [Color(0xFF16324A), Color(0xFF2B3A22)],
+  ),
+  ChartWallpaperPreset(
+    id: 'aurora_moon_glacier_bay',
+    title: 'Aurora & Moon',
+    subtitle: 'Glacier Bay NP',
+    assetPath: 'assets/wallpapers/aurora_moon_glacier_bay.jpg',
+    gradientColors: [Color(0xFF07160F), Color(0xFF1C3A26)],
+  ),
+  ChartWallpaperPreset(
+    id: 'aurora_boreal_forest',
+    title: 'Boreal Aurora',
+    subtitle: 'Koyukuk NWR, Alaska',
+    assetPath: 'assets/wallpapers/aurora_boreal_forest.jpg',
+    gradientColors: [Color(0xFF0A1A14), Color(0xFF2A1030)],
+  ),
+  ChartWallpaperPreset(
+    id: 'midnight_aurora',
+    title: 'Cupertino Twilight',
+    subtitle: 'Ambient gradient',
+    gradientColors: [Color(0xFF0B1528), Color(0xFF183654), Color(0xFF261C47)],
+  ),
+];
+
 class ChartAppearanceConfig {
   final String wallpaperKind; // "none" | "preset" | "custom_file"
   final String wallpaperPresetId; // "none" | "deep_sky" | ...
@@ -920,23 +1051,12 @@ class ChartAppearanceConfig {
 
   String? get resolvedPresetAsset {
     if (wallpaperKind != 'preset') return null;
-    switch (wallpaperPresetId) {
-      case 'deep_sky':
-        return 'assets/knowledge/nasa/deep_sky.jpg';
-      case 'galactic_center':
-        return 'assets/knowledge/nasa/galactic_center.jpg';
-      case 'lunar_eclipse':
-        return 'assets/knowledge/nasa/lunar_eclipse.jpg';
-      case 'solar_eclipse':
-        return 'assets/knowledge/nasa/solar_eclipse.jpg';
-      case 'saturn':
-        return 'assets/knowledge/nasa/saturn.jpg';
-      case 'earth_orbit':
-        return 'assets/knowledge/nasa/earth.jpg';
-      default:
-        return null;
+    for (final p in kChartWallpaperPresets) {
+      if (p.id == wallpaperPresetId) return p.assetPath;
     }
+    return null;
   }
+
 
   factory ChartAppearanceConfig.fromWire(Map<String, dynamic> j) =>
       ChartAppearanceConfig(
