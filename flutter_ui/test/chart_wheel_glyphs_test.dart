@@ -16,6 +16,26 @@ void main() {
     195.0, 225.0, 255.0, 285.0, 315.0, 345.0,
   ];
 
+  // The draggable chips on the chart screen draw through paintBodyGlyph, so
+  // choosing the emoji pack must mark every mapped body as styled.
+  test('emoji pack and overrides route chip glyphs through the wheel resolver', () {
+    final classic = ChartWheelPainter(planets, cusps,
+        glyphStyle: const GlyphStyleConfig(dynamicSunMoon: false));
+    expect(planets.any(classic.hasStyledGlyph), isFalse);
+
+    final emoji = ChartWheelPainter(planets, cusps,
+        glyphStyle: const GlyphStyleConfig(pack: GlyphPack.emoji));
+    expect(planets.every(emoji.hasStyledGlyph), isTrue);
+
+    final override = ChartWheelPainter(planets, cusps,
+        glyphStyle: const GlyphStyleConfig(
+          dynamicSunMoon: false,
+          overrides: [GlyphOverrideStyle(body: 'mars', text: 'M')],
+        ));
+    expect(override.hasStyledGlyph(planets[4]), isTrue);
+    expect(override.hasStyledGlyph(planets[2]), isFalse);
+  });
+
   testWidgets('custom glyphs paint without disturbing the wheel layer',
       (tester) async {
     final glyphs = const GlyphStyleConfig(

@@ -89,6 +89,7 @@ pub fn handle_wind_cli(args: WindArgs) -> RecoveryResult<()> {
         sidereal_config: None,
         body_ids: Vec::new(),
         cached_rate_deg_per_day: None,
+        prev_jd_ut: None,
         chart_options: None,
     };
 

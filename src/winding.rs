@@ -56,6 +56,11 @@ pub struct WindChartRequest {
     pub body_ids: Vec<i32>,
     #[serde(default, alias = "cached_rate_deg_per_day")]
     pub cached_rate_deg_per_day: Option<f64>,
+    /// The chart's current epoch during a live drag. When given, every body is held
+    /// exactly under the finger by tracking its real motion from this epoch (see
+    /// [`track_finger_jd`]); without it, non-luminaries use the mean-rate mapping.
+    #[serde(default, alias = "prev_jd_ut")]
+    pub prev_jd_ut: Option<f64>,
     #[serde(default, alias = "chart_options")]
     pub chart_options: Option<DefaultChartSettings>,
 }
@@ -271,6 +276,96 @@ pub fn compute_winding_rate_deg_per_day(
     }
 }
 
+/// Largest daily motion (deg/day, with margin) per body, used to size the tracking scan
+/// so one step never moves the body more than ~1 degree.
+fn max_speed_deg_per_day(planet_id: i32) -> f64 {
+    match planet_id {
+        x if x == SE_MOON as i32 => 16.0,
+        x if x == SE_MERCURY as i32 => 2.3,
+        x if x == SE_VENUS as i32 => 1.35,
+        x if x == SE_SUN as i32 => 1.05,
+        x if x == SE_MARS as i32 => 0.85,
+        x if x == SE_JUPITER as i32 => 0.26,
+        x if x == SE_TRUE_NODE as i32 || x == SOUTH_NODE_ID => 0.25,
+        x if x == SE_CHIRON as i32 || x == SE_SATURN as i32 => 0.16,
+        x if x == SE_MEAN_APOG as i32 => 0.12,
+        x if x == SE_URANUS as i32 => 0.07,
+        x if x == SE_MEAN_NODE as i32 => 0.06,
+        x if x == SE_NEPTUNE as i32 || x == SE_PLUTO as i32 => 0.045,
+        _ => 0.3,
+    }
+}
+
+/// Finds the first epoch after (finger moved prograde) or before (retrograde) `prev_jd`
+/// at which the body's real, unwrapped longitude has advanced by exactly the finger's
+/// shortest offset from the body. The body therefore stays under the finger through
+/// stations and retrograde loops, and time stays monotonic in the drag direction.
+/// Returns `None` if the crossing is not found within ~3.3 years (then the caller keeps
+/// the mean-rate mapping).
+fn track_finger_jd(
+    prev_jd: f64,
+    target_lon: f64,
+    planet_id: i32,
+    sidereal_ayanamsa: Option<i32>,
+    sidereal_config: Option<&SiderealConfig>,
+    min_jd: f64,
+    max_jd: f64,
+) -> Result<Option<f64>, String> {
+    let eval = |jd: f64| single_body_lon_and_speed_raw(jd, planet_id, sidereal_ayanamsa, sidereal_config);
+    let (lon0, _) = eval(prev_jd)?;
+    let want = signed_angle_diff(lon0, target_lon);
+    if want.abs() < 1e-9 {
+        return Ok(Some(prev_jd));
+    }
+    let dir = want.signum();
+    let h = dir * (1.0 / max_speed_deg_per_day(planet_id));
+    // Unwrapped advance relative to `lon0`; reaching `want` means the finger is hit.
+    let reached = |u: f64| dir * (u - want) >= 0.0;
+    let (mut t_lo, mut u_lo, mut lon_lo) = (prev_jd, 0.0f64, lon0);
+    let max_steps = (1200.0 / h.abs()).ceil() as usize;
+    for _ in 0..max_steps {
+        let t_hi = (t_lo + h).clamp(min_jd, max_jd);
+        if t_hi == t_lo {
+            return Ok(None);
+        }
+        let (lon_hi, _) = eval(t_hi)?;
+        let u_hi = u_lo + signed_angle_diff(lon_lo, lon_hi);
+        if reached(u_hi) {
+            // Illinois false position on the bracketing step (motion < ~1 deg across it):
+            // converges in a handful of evaluations, to 1e-8 deg of the finger.
+            // `ua`/`la` are the true unwrapped advance and longitude at `a`; `fa`/`fb` are the
+            // (Illinois-weighted) interpolation values only.
+            let (mut a, mut ua, mut la, mut fa) = (t_lo, u_lo, lon_lo, u_lo - want);
+            let (mut b, mut fb) = (t_hi, u_hi - want);
+            let mut side = 0i8;
+            for _ in 0..40 {
+                let m = if fb != fa { b - fb * (b - a) / (fb - fa) } else { 0.5 * (a + b) };
+                let (lm, _) = eval(m)?;
+                let um = ua + signed_angle_diff(la, lm);
+                let fm = um - want;
+                if fm.abs() < 1e-8 {
+                    return Ok(Some(m));
+                }
+                if reached(um) {
+                    (b, fb) = (m, fm);
+                    if side == -1 { fa *= 0.5; }
+                    side = -1;
+                } else {
+                    (a, ua, la, fa) = (m, um, lm, fm);
+                    if side == 1 { fb *= 0.5; }
+                    side = 1;
+                }
+                if (b - a).abs() < 1e-10 {
+                    break;
+                }
+            }
+            return Ok(Some(b));
+        }
+        (t_lo, u_lo, lon_lo) = (t_hi, u_hi, lon_hi);
+    }
+    Ok(None)
+}
+
 /// Evaluates a wound chart at `start_jd_ut` shifted smoothly by `delta_lon_deg`
 /// of `planet_id`.
 fn evaluate_winding_analysis(
@@ -338,7 +433,29 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
     const MEAN_APOG: i32 = SE_MEAN_APOG as i32;
 
     let mut exact_finger_locked = false;
-    if matches!(req.planet_id, SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG)
+    let prev_hint = req.prev_jd_ut.filter(|p| p.is_finite() && (min_jd..=max_jd).contains(p));
+    if let Some(prev) = prev_hint.filter(|_| in_bounds && req.delta_lon_deg.abs() >= 1e-12) {
+        let _guard = ScopedStateGuard::reset_on_drop();
+        let (start_lon, _) = single_body_lon_and_speed_raw(
+            req.start_jd_ut,
+            req.planet_id,
+            req.sidereal_ayanamsa,
+            req.sidereal_config.as_ref(),
+        )?;
+        let target = (start_lon + req.delta_lon_deg).rem_euclid(360.0);
+        if let Some(t) = track_finger_jd(
+            prev,
+            target,
+            req.planet_id,
+            req.sidereal_ayanamsa,
+            req.sidereal_config.as_ref(),
+            min_jd,
+            max_jd,
+        )? {
+            jd = t;
+            exact_finger_locked = true;
+        }
+    } else if matches!(req.planet_id, SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG)
         || req.planet_id == SE_TRUE_NODE as i32
     {
         if in_bounds && req.delta_lon_deg.abs() >= 1e-12 {
@@ -620,6 +737,47 @@ mod tests {
             .lon
     }
 
+    /// With the live-drag hint every body stays exactly under the finger, through
+    /// retrograde loops, and time never runs against the drag direction.
+    #[test]
+    fn tracked_drag_keeps_retrograde_bodies_under_the_finger() {
+        let start_jd = 2461008.0;
+        for &pid in &[SE_MERCURY as i32, SE_MARS as i32, SE_JUPITER as i32, SE_PLUTO as i32] {
+            let mut req = WindChartRequest {
+                start_jd_ut: start_jd,
+                planet_id: pid,
+                delta_lon_deg: 0.0,
+                has_location: true,
+                lat: 40.7128,
+                lon: -74.006,
+                hsys: "P".to_string(),
+                sidereal_ayanamsa: None,
+                sidereal_config: None,
+                body_ids: vec![],
+                cached_rate_deg_per_day: None,
+                prev_jd_ut: None,
+                chart_options: None,
+            };
+            let start_lon = find_body_lon(&wind_chart_by_angle(&req).unwrap(), pid);
+            let mut prev = start_jd;
+            // Forward a full turn, then back half a turn.
+            let deltas = (1..=180).map(|k| k as f64 * 2.0).chain((0..90).rev().map(|k| 180.0 + k as f64 * 2.0));
+            let mut last_d = 0.0;
+            for d in deltas {
+                req.delta_lon_deg = d;
+                req.prev_jd_ut = Some(prev);
+                let r = wind_chart_by_angle(&req).unwrap();
+                let jd = r.analysis.jd_ut;
+                let err = signed_angle_diff((start_lon + d).rem_euclid(360.0), find_body_lon(&r, pid));
+                assert!(err.abs() < 1e-5, "body {pid} delta {d}: finger error {err} deg");
+                assert!(r.exact_finger_locked);
+                assert!((jd - prev) * (d - last_d) >= 0.0, "body {pid}: time ran against the drag");
+                prev = jd;
+                last_d = d;
+            }
+        }
+    }
+
     #[test]
     fn sun_and_moon_multi_rev_exact_finger_lock_and_monotonicity() {
         for &pid in &[SE_SUN as i32, SE_MOON as i32] {
@@ -636,6 +794,7 @@ mod tests {
                 sidereal_config: None,
                 body_ids: vec![],
                 cached_rate_deg_per_day: None,
+                prev_jd_ut: None,
                 chart_options: None,
             })
             .unwrap();
@@ -658,6 +817,7 @@ mod tests {
                     sidereal_config: None,
                     body_ids: vec![],
                     cached_rate_deg_per_day: Some(rate),
+                    prev_jd_ut: None,
                     chart_options: None,
                 })
                 .unwrap();
@@ -695,6 +855,7 @@ mod tests {
                 sidereal_config: None,
                 body_ids: vec![],
                 cached_rate_deg_per_day: Some(rate),
+                prev_jd_ut: None,
                 chart_options: None,
             })
             .unwrap();
@@ -729,6 +890,7 @@ mod tests {
                     sidereal_config: None,
                     body_ids: vec![],
                     cached_rate_deg_per_day: Some(rate),
+                    prev_jd_ut: None,
                     chart_options: None,
                 })
                 .unwrap();
@@ -772,6 +934,7 @@ mod tests {
             sidereal_config: None,
             body_ids: vec![SE_SUN as i32, SE_MOON as i32, SE_MEAN_NODE as i32],
             cached_rate_deg_per_day: None,
+            prev_jd_ut: None,
             chart_options: None,
         })
         .unwrap();
@@ -794,6 +957,7 @@ mod tests {
             sidereal_config: None,
             body_ids: vec![SE_SUN as i32, SE_MOON as i32, SE_MEAN_NODE as i32],
             cached_rate_deg_per_day: None,
+            prev_jd_ut: None,
             chart_options: None,
         })
         .unwrap();
@@ -822,6 +986,7 @@ mod tests {
             sidereal_config: None,
             body_ids: vec![],
             cached_rate_deg_per_day: None,
+            prev_jd_ut: None,
             chart_options: None,
         })
         .unwrap();

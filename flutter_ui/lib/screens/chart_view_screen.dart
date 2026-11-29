@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import '../accessibility/accessible_chart_briefing_sheet.dart';
 
 import '../monetization/ad_banner.dart';
@@ -43,6 +44,7 @@ import '../widgets/qr_share_sheet.dart';
 import '../widgets/varga_accordion_sheet.dart';
 import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
+import '../chart/glyph_style.dart';
 import 'dasha_view_screen.dart'
     show
         DashaTimelineArgs,
@@ -2403,11 +2405,27 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     _prevPointerLon = pointerLon;
     _unwrappedDragDeltaDeg += delta;
 
+    // Touch screens deliver 120-240 pointer events per second; winding once per
+    // frame with the latest angle keeps every frame to a single chart solve.
+    if (_dragFlushScheduled) return;
+    _dragFlushScheduled = true;
+    SchedulerBinding.instance.scheduleFrameCallback((_) => _flushPlanetDrag());
+    SchedulerBinding.instance.ensureVisualUpdate();
+  }
+
+  bool _dragFlushScheduled = false;
+
+  void _flushPlanetDrag() {
+    if (!_dragFlushScheduled) return;
+    _dragFlushScheduled = false;
+    final w = _winding;
+    if (_draggingPlanetIndex == null || w == null) return;
     w.updateDragDelta(_unwrappedDragDeltaDeg);
   }
 
   void _onPlanetDragEnd(DragEndDetails details) {
     if (!mounted) return;
+    _flushPlanetDrag(); // land exactly where the finger was released
     final w = _winding;
     if (w == null && _draggingPlanetIndex == null) return;
     final currentAnchor = _frozenWheelAnchorLon ??
@@ -5716,6 +5734,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final s = (radius / 160.0).clamp(0.82, 1.75);
     final boxW = 44.0 * s;
     final boxH = 36.0 * s;
+    // Resolves glyph packs, overrides and the dynamic Sun/Moon exactly as the
+    // wheel does; the chips draw their own retrograde/out-of-bounds badges.
+    final w0 = _winding;
+    final glyphResolver = ChartWheelPainter(
+      planets,
+      const [],
+      chartArmc: w0?.armc,
+      chartObliquity: w0?.trueObliquityDeg ?? 23.4393,
+      showRetrogradeBadge: false,
+      showOobBadge: false,
+    );
     final defs = _effectiveBaseSettings;
     final rawLons = planets.map((p) => (p['lon'] as num).toDouble()).toList();
     final spreadLons = computeBlendedSpreadLongitudes(
@@ -5844,6 +5873,27 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          if (glyphResolver.hasStyledGlyph(p))
+                            SizedBox.square(
+                              dimension: (isDragging ? 22.0 : 19.0) *
+                                  math.min(s, 1.45),
+                              child: CustomPaint(
+                                painter: _BodyGlyphChipPainter(
+                                  resolver: glyphResolver,
+                                  body: p,
+                                  color: (isDragging || isSelected)
+                                      ? AppTheme.secondary
+                                      : (glyphResolver.glyphStyle
+                                              .overrideFor(normalizeGlyphBody(
+                                                  (p['name'] as String?) ?? ''))
+                                              ?.colorValue ??
+                                          AppTheme.text),
+                                  fontSize: (isDragging ? 20.0 : 17.0) *
+                                      math.min(s, 1.45),
+                                ),
+                              ),
+                            )
+                          else
                           Text(
                             p['glyph'] as String,
                             style: TextStyle(
@@ -6070,3 +6120,34 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 }
 
+/// Draws one planet chip's glyph through the wheel's own glyph resolution.
+class _BodyGlyphChipPainter extends CustomPainter {
+  final ChartWheelPainter resolver;
+  final Map<String, dynamic> body;
+  final Color color;
+  final double fontSize;
+
+  const _BodyGlyphChipPainter({
+    required this.resolver,
+    required this.body,
+    required this.color,
+    required this.fontSize,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) => resolver.paintBodyGlyph(
+        canvas,
+        body,
+        size.center(Offset.zero),
+        fontSize,
+        color,
+      );
+
+  @override
+  bool shouldRepaint(_BodyGlyphChipPainter old) =>
+      old.body != body ||
+      old.color != color ||
+      old.fontSize != fontSize ||
+      old.resolver.glyphStyle != resolver.glyphStyle ||
+      old.resolver.chartArmc != resolver.chartArmc;
+}

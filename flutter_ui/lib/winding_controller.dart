@@ -394,6 +394,9 @@ class WindingController extends ChangeNotifier {
           'chartOptions': effectiveChartOptions(),
           if (cachedDragRateDegPerDay != null)
             'cachedRateDegPerDay': cachedDragRateDegPerDay,
+          // Lets the core keep the dragged body exactly under the finger
+          // (through stations and retrograde loops) by tracking from here.
+          if (prevJd.isFinite) 'prevJdUt': prevJd,
         };
         final res = ParabolaBridge().windChartByAngle(req);
         if (res != null && isDragging) {

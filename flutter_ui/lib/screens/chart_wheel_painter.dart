@@ -3054,6 +3054,27 @@ class ChartWheelPainter extends CustomPainter {
     );
   }
 
+  /// Paints one body's glyph the way the wheel resolves it: artwork and text
+  /// overrides, the active pack (emoji or classic) and the dynamic Sun/Moon.
+  /// Used by widgets drawn over the wheel, such as the draggable planet chips.
+  void paintBodyGlyph(
+    Canvas canvas,
+    Map<String, dynamic> p,
+    Offset center,
+    double fontSize,
+    Color color,
+  ) =>
+      _drawBodyGlyph(canvas, p, center, fontSize, color);
+
+  /// Whether [paintBodyGlyph] would draw anything other than the plain classic
+  /// symbol for this body.
+  bool hasStyledGlyph(Map<String, dynamic> p) {
+    final body = _bodyKey(p);
+    return glyphStyle.pack != GlyphPack.classic ||
+        glyphStyle.overrideFor(body) != null ||
+        (glyphStyle.dynamicSunMoon && (body == 'sun' || body == 'moon'));
+  }
+
   void _drawBodyGlyph(
     Canvas canvas,
     Map<String, dynamic> p,

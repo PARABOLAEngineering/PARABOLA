@@ -7060,6 +7060,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
                     sidereal_config: None,
                     body_ids: Vec::new(),
                     cached_rate_deg_per_day: None,
+                    prev_jd_ut: None,
                     chart_options: None,
                 },
             })
