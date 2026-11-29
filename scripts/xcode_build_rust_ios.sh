@@ -2,6 +2,19 @@
 # Invoked automatically by Xcode's "Build Rust Core" phase in Runner.xcodeproj.
 set -euo pipefail
 
+# Bundle the DE441 ephemeris as the app resource ParabolaPlatformPlugin mounts
+# (Bundle.main "ephe_blob.bin"). Runs for every build, including archives.
+EPHE_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/core/LaminarOne/ephe/ephe_blob.bin"
+if [ -n "${TARGET_BUILD_DIR:-}" ] && [ -n "${UNLOCALIZED_RESOURCES_FOLDER_PATH:-}" ]; then
+  if [ -f "$EPHE_SRC" ]; then
+    mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+    cp -f "$EPHE_SRC" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/ephe_blob.bin"
+  elif [ "${CONFIGURATION:-}" = "Release" ]; then
+    echo "error: ephemeris blob missing at $EPHE_SRC; run core/LaminarOne/pack_ephe.py --profile full" >&2
+    exit 1
+  fi
+fi
+
 if [ "${PARABOLA_SKIP_XCODE_RUST:-0}" = "1" ]; then
   echo "==> PARABOLA_SKIP_XCODE_RUST=1; using prebuilt libparabola.a"
   exit 0

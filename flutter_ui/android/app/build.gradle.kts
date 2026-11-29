@@ -184,6 +184,47 @@ tasks.named { it == "preBuild" }.configureEach {
     dependsOn(buildRustAndroidJni)
 }
 
+// The DE441 ephemeris ships as an uncompressed APK asset that MainActivity
+// memory-maps in place (assets.openFd("ephe_blob.ephe")); without it the core
+// silently falls back to the analytic theory with no asteroids.
+abstract class StageEphemerisAsset : DefaultTask() {
+    @get:Internal
+    abstract val blob: RegularFileProperty
+
+    @get:Input
+    abstract val required: Property<Boolean>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun stage() {
+        val src = blob.get().asFile
+        val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
+        if (!src.isFile) {
+            val msg = "Ephemeris blob missing at ${src.absolutePath}. " +
+                "Run: python3 core/LaminarOne/pack_ephe.py --profile full"
+            if (required.get()) throw GradleException(msg)
+            logger.warn("WARNING: $msg (debug build continues without it)")
+            return
+        }
+        src.copyTo(File(out, "ephe_blob.ephe"), overwrite = true)
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val name = variant.name.replaceFirstChar { it.uppercase() }
+        val stage = tasks.register<StageEphemerisAsset>("stage${name}EphemerisAsset") {
+            blob.set(rootProject.file("../../core/LaminarOne/ephe/ephe_blob.bin"))
+            required.set(variant.buildType == "release")
+            // Re-stage whenever the packed blob changes.
+            inputs.file(blob).optional()
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(stage, StageEphemerisAsset::outputDir)
+    }
+}
+
 val releaseSigningReady = unsignedRelease || hasReleaseKeystore
 tasks.matching { task ->
     val n = task.name

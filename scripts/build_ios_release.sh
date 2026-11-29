@@ -149,6 +149,10 @@ if [ "$NO_CODESIGN" -eq 1 ]; then
     echo "ERROR: Runner.app missing Flutter.framework or App.framework" >&2
     exit 1
   fi
+  if [ ! -f "$APP_PATH/ephe_blob.bin" ]; then
+    echo "ERROR: Runner.app is missing ephe_blob.bin (DE441 ephemeris)" >&2
+    exit 1
+  fi
   if find "$APP_PATH" -iname '*PARABOLA_VAULT*' | grep -q .; then
     echo "ERROR: Personal PARABOLA_VAULT leaked into Runner.app!" >&2
     exit 1

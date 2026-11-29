@@ -128,6 +128,14 @@ rm -f "$ROOT_DIR"/flutter_ui/build/app/outputs/flutter-apk/app-*-release*.apk \
   -Pflutter.installedNdkVersions="$NDK_REV" \
   ${GRADLE_EXTRA_ARGS[@]+"${GRADLE_EXTRA_ARGS[@]}"}
 
+# A release without the DE441 blob silently falls back to the analytic theory.
+require_ephemeris() {
+  if ! unzip -l "$1" 2>/dev/null | grep -qE '(assets|base/assets)/ephe_blob\.ephe$'; then
+    echo "ERROR: $1 does not contain assets/ephe_blob.ephe (DE441 ephemeris)" >&2
+    exit 1
+  fi
+}
+
 copy_split_apks() {
   local out_dir="$1" prefix="$2" suffix="$3"
   local csv="${PARABOLA_ANDROID_ABIS:-armeabi-v7a,arm64-v8a,x86_64}" _raw abi cand
@@ -141,6 +149,7 @@ copy_split_apks() {
       "$ROOT_DIR/flutter_ui/build/app/outputs/flutter-apk/app-${abi}-release-unsigned.apk" \
       "$ROOT_DIR/flutter_ui/build/app/outputs/flutter-apk/app-${abi}-release.apk"; do
       if [ -f "$cand" ]; then
+        require_ephemeris "$cand"
         cp -f "$cand" "$out_dir/${prefix}${abi}${suffix}.apk"
         break
       fi
@@ -157,6 +166,7 @@ if [ "$PLAY_MODE" -eq 1 ]; then
     echo "ERROR: no .aab produced by bundleRelease; cannot stage the Play artifact" >&2
     exit 1
   fi
+  require_ephemeris "$AAB_SRC"
   cp -f "$AAB_SRC" "$PLAY_DIST/PARABOLA-play-release.aab"
   (cd "$PLAY_DIST" && write_sha256_file . "SHA256SUMS.txt" ./*.aab)
   echo "==> Play (phones + Chromebooks) AAB staged in $PLAY_DIST:"
