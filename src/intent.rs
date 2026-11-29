@@ -720,6 +720,9 @@ pub enum Command {
         #[serde(default)]
         label: Option<String>,
     },
+    RemoveChartWallpaper {
+        id: String,
+    },
     SetGlyphPreferences {
         glyphs: crate::ui_theme::GlyphPreferences,
     },
@@ -3719,6 +3722,10 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ui_prefs!(crate::ui_theme::import_chart_wallpaper(source_path, label.as_deref()))
         }
 
+        Command::RemoveChartWallpaper { id } => {
+            ui_prefs!(crate::ui_theme::remove_chart_wallpaper(id))
+        }
+
         Command::SetGlyphPreferences { glyphs } => {
             ui_prefs!(crate::ui_theme::set_glyph_preferences(glyphs.clone()))
         }
@@ -6653,6 +6660,10 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             label: d.opt_str(1, &["label"]),
         }),
 
+        "removechartwallpaper" => Ok(Command::RemoveChartWallpaper {
+            id: d.req_str(0, &["id", "wallpaper_id"], "RemoveChartWallpaper requires id")?,
+        }),
+
         "setglyphpreferences" | "glyphpreferences" | "glyphsettings" | "glyphs" => {
             match d.json_first::<crate::ui_theme::GlyphPreferences>("GlyphPreferences") {
                 Some(res) => Ok(Command::SetGlyphPreferences { glyphs: res? }),
@@ -7674,6 +7685,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              ReadLibraryBook, ExportLibraryBook, GetUiPreferences, SetActiveTheme, \
              SaveCustomTheme, DeleteCustomTheme, ImportThemeJson, AuditThemeContrast, \
              SetAccessibilityPreferences, SetDeveloperOptions, SetChartAppearance, ImportChartWallpaper, \
+             RemoveChartWallpaper, \
              SetGlyphPreferences, ImportGlyphImage, \
              GetDefaultChartSettings, SetDefaultChartSettings, ApplyChartSettingsPreset, ResetDefaultChartSettings, \
              GetInvestigatorProfile, SetInvestigatorProfile, CreateInvestigatorCase, DismissInvestigatorPrompt, SetActiveLanguage, ToggleSecondaryLanguage, \

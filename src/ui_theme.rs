@@ -240,12 +240,63 @@ fn default_wallpaper_dim() -> f64 {
     0.35
 }
 
+/// Deterministic, dependency-free wallpaper id derived from its vault path.
+fn wallpaper_id_for_path(path: &str) -> String {
+    let hex = blake3::hash(path.as_bytes()).to_hex().to_string();
+    format!("wp_{}", &hex[..12])
+}
+
+/// Trim/dedupe the wallpaper library, migrate the legacy single active
+/// wallpaper into it, and cap the total at 24 entries.
+fn sanitize_custom_wallpapers(
+    items: Vec<CustomWallpaper>,
+    active_path: Option<&str>,
+) -> Vec<CustomWallpaper> {
+    let mut library: Vec<CustomWallpaper> = Vec::new();
+    for mut item in items {
+        item.path = item.path.trim().to_string();
+        if item.path.is_empty() || library.iter().any(|existing| existing.path == item.path) {
+            continue;
+        }
+        item.id = item.id.trim().to_string();
+        if item.id.is_empty() || library.iter().any(|existing| existing.id == item.id) {
+            item.id = wallpaper_id_for_path(&item.path);
+        }
+        item.label = item
+            .label
+            .map(|l| l.trim().to_string())
+            .filter(|l| !l.is_empty());
+        library.push(item);
+    }
+    if let Some(active) = active_path
+        && !library.iter().any(|item| item.path == active)
+    {
+        library.push(CustomWallpaper {
+            id: wallpaper_id_for_path(active),
+            path: active.to_string(),
+            label: None,
+        });
+    }
+    library.truncate(24);
+    library
+}
+
 fn default_wheel_blur_sigma() -> f64 {
     14.0
 }
 
 fn default_wheel_glass_opacity() -> f64 {
     0.62
+}
+
+/// One imported custom chart wallpaper kept in the vault library.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomWallpaper {
+    pub id: String,
+    pub path: String,
+    #[serde(default)]
+    pub label: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -257,6 +308,8 @@ pub struct ChartAppearancePreferences {
     pub wallpaper_preset_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_wallpaper_path: Option<String>,
+    #[serde(default)]
+    pub custom_wallpapers: Vec<CustomWallpaper>,
     #[serde(default = "default_wallpaper_dim")]
     pub wallpaper_dim: f64,
     #[serde(default)]
@@ -275,6 +328,7 @@ impl Default for ChartAppearancePreferences {
             wallpaper_kind: default_wallpaper_kind(),
             wallpaper_preset_id: default_wallpaper_preset(),
             custom_wallpaper_path: None,
+            custom_wallpapers: Vec::new(),
             wallpaper_dim: default_wallpaper_dim(),
             wheel_frosted_glass: false,
             wheel_blur_sigma: default_wheel_blur_sigma(),
@@ -294,13 +348,19 @@ impl ChartAppearancePreferences {
         let preset_norm = self.wallpaper_preset_id.trim().to_ascii_lowercase();
         self.wallpaper_preset_id = match preset_norm.as_str() {
             "deep_sky" | "galactic_center" | "lunar_eclipse" | "solar_eclipse" | "saturn"
-            | "earth_orbit" | "midnight_aurora" => preset_norm,
+            | "earth_orbit" | "midnight_aurora" | "desert_joshua_tree" | "canyon_grand_canyon"
+            | "moonset_yellowstone" | "lake_mcdonald" | "aurora_moon_glacier_bay"
+            | "star_trails_arches" | "prairie_glacier" | "aurora_boreal_forest" => preset_norm,
             _ => "none".to_string(),
         };
         self.custom_wallpaper_path = self
             .custom_wallpaper_path
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty());
+        self.custom_wallpapers = sanitize_custom_wallpapers(
+            std::mem::take(&mut self.custom_wallpapers),
+            self.custom_wallpaper_path.as_deref(),
+        );
         if self.wallpaper_kind == "custom_file" && self.custom_wallpaper_path.is_none() {
             self.wallpaper_kind = if self.wallpaper_preset_id != "none" {
                 "preset".to_string()
@@ -2557,9 +2617,24 @@ pub(crate) fn import_chart_wallpaper_in_root(
     crate::cases::write_atomic(&dest, &bytes)
         .map_err(|e| format!("Failed copying wallpaper into Vault: {e}"))?;
 
+    let rel_path = format!("wallpapers/{filename}");
     let mut store = load_store_file_in_root(vault_root);
+    if let Some(existing) = store
+        .chart_appearance
+        .custom_wallpapers
+        .iter_mut()
+        .find(|item| item.path == rel_path)
+    {
+        existing.label = Some(stem.clone());
+    } else {
+        store.chart_appearance.custom_wallpapers.push(CustomWallpaper {
+            id: wallpaper_id_for_path(&rel_path),
+            path: rel_path.clone(),
+            label: Some(stem.clone()),
+        });
+    }
     store.chart_appearance.wallpaper_kind = "custom_file".to_string();
-    store.chart_appearance.custom_wallpaper_path = Some(format!("wallpapers/{filename}"));
+    store.chart_appearance.custom_wallpaper_path = Some(rel_path);
     store.chart_appearance = store.chart_appearance.sanitized();
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
@@ -2570,6 +2645,63 @@ pub fn import_chart_wallpaper(
     label: Option<&str>,
 ) -> Result<UiPreferencesPayload, String> {
     import_chart_wallpaper_in_root(&resolve_vault_root_dir(), source_path, label)
+}
+
+/// Absolute path of a wallpaper file, only when `rel` points into the
+/// vault-owned `wallpapers/` directory used by imports.
+fn vault_wallpaper_file_path(vault_root: &Path, rel: &str) -> Option<PathBuf> {
+    let mut comps = Path::new(rel).components();
+    match (comps.next(), comps.next(), comps.next()) {
+        (
+            Some(std::path::Component::Normal(dir)),
+            Some(std::path::Component::Normal(file)),
+            None,
+        ) if dir == std::ffi::OsStr::new("wallpapers") => {
+            Some(vault_root.join("wallpapers").join(file))
+        }
+        _ => None,
+    }
+}
+
+pub(crate) fn remove_chart_wallpaper_in_root(
+    vault_root: &Path,
+    id: &str,
+) -> Result<UiPreferencesPayload, String> {
+    let key = id.trim();
+    if key.is_empty() {
+        return Err("RemoveChartWallpaper requires a wallpaper id".to_string());
+    }
+    let mut store = load_store_file_in_root(vault_root);
+    let removed = {
+        let library = &mut store.chart_appearance.custom_wallpapers;
+        let idx = library
+            .iter()
+            .position(|item| item.id == key)
+            .ok_or_else(|| format!("No custom wallpaper with id '{key}'"))?;
+        library.remove(idx)
+    };
+
+    if let Some(file) = vault_wallpaper_file_path(vault_root, &removed.path) {
+        let _ = fs::remove_file(file);
+    }
+
+    let mut appearance = std::mem::take(&mut store.chart_appearance);
+    if appearance.custom_wallpaper_path.as_deref() == Some(removed.path.as_str()) {
+        if let Some(next) = appearance.custom_wallpapers.first() {
+            appearance.custom_wallpaper_path = Some(next.path.clone());
+            appearance.wallpaper_kind = "custom_file".to_string();
+        } else {
+            appearance.custom_wallpaper_path = None;
+            appearance.wallpaper_kind = "none".to_string();
+        }
+    }
+    store.chart_appearance = appearance.sanitized();
+    save_store_file_in_root(vault_root, &store)?;
+    Ok(materialize_payload(&store))
+}
+
+pub fn remove_chart_wallpaper(id: &str) -> Result<UiPreferencesPayload, String> {
+    remove_chart_wallpaper_in_root(&resolve_vault_root_dir(), id)
 }
 
 // ---------------------------------------------------------------------------
@@ -3496,6 +3628,133 @@ mod tests {
         );
         let reloaded = get_ui_preferences_in_root(&tmp);
         assert_eq!(reloaded.timeline_lenses.enabled_lenses, saved_tl.timeline_lenses.enabled_lenses);
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn new_night_sky_wallpaper_presets_survive_sanitized() {
+        let mut app = ChartAppearancePreferences {
+            wallpaper_kind: "preset".to_string(),
+            wallpaper_preset_id: "lake_mcdonald".to_string(),
+            ..ChartAppearancePreferences::default()
+        };
+        let sanitized = app.clone().sanitized();
+        assert_eq!(sanitized.wallpaper_preset_id, "lake_mcdonald");
+        app.wallpaper_preset_id = "unknown_crater".to_string();
+        assert_eq!(app.sanitized().wallpaper_preset_id, "none");
+    }
+
+    #[test]
+    fn legacy_single_custom_wallpaper_migrates_into_library() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_wallpaper_legacy_test_{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = fs::create_dir_all(&tmp);
+        fs::write(
+            tmp.join("ui_preferences.json"),
+            r#"{"chartAppearance":{"wallpaperKind":"custom_file","customWallpaperPath":"wallpapers/legacy_shot.png"}}"#,
+        )
+        .unwrap();
+
+        let prefs = get_ui_preferences_in_root(&tmp);
+        let app = &prefs.chart_appearance;
+        assert_eq!(app.wallpaper_kind, "custom_file");
+        assert_eq!(app.custom_wallpaper_path.as_deref(), Some("wallpapers/legacy_shot.png"));
+        assert_eq!(app.custom_wallpapers.len(), 1);
+        assert_eq!(app.custom_wallpapers[0].path, "wallpapers/legacy_shot.png");
+        assert!(!app.custom_wallpapers[0].id.is_empty());
+
+        let ids = app.custom_wallpapers.iter().map(|w| w.id.clone()).collect::<Vec<_>>();
+        let second_load = get_ui_preferences_in_root(&tmp);
+        assert_eq!(
+            ids,
+            second_load.chart_appearance.custom_wallpapers.iter().map(|w| w.id.clone()).collect::<Vec<_>>()
+        );
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn wallpaper_library_appends_imports_and_removes_safely() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_wallpaper_library_test_{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = fs::create_dir_all(&tmp);
+
+        let img_a = tmp.join("alpha.png");
+        fs::write(&img_a, b"\x89PNG\r\n\x1a\nalpha_bytes").unwrap();
+        let first = import_chart_wallpaper_in_root(&tmp, img_a.to_str().unwrap(), Some("Alpha"))
+            .unwrap();
+        let first_path = first.chart_appearance.custom_wallpaper_path.clone().unwrap();
+        let first_id = first
+            .chart_appearance
+            .custom_wallpapers
+            .iter()
+            .find(|w| w.path == first_path)
+            .unwrap()
+            .id
+            .clone();
+        assert_eq!(first.chart_appearance.custom_wallpapers.len(), 1);
+
+        let img_b = tmp.join("beta.png");
+        fs::write(&img_b, b"\x89PNG\r\n\x1a\nbeta_bytes").unwrap();
+        let second = import_chart_wallpaper_in_root(&tmp, img_b.to_str().unwrap(), Some("Beta"))
+            .unwrap();
+        let second_path = second.chart_appearance.custom_wallpaper_path.clone().unwrap();
+        let second_id = second
+            .chart_appearance
+            .custom_wallpapers
+            .iter()
+            .find(|w| w.path == second_path)
+            .unwrap()
+            .id
+            .clone();
+
+        assert_ne!(first_path, second_path);
+        assert_eq!(second.chart_appearance.custom_wallpapers.len(), 2);
+        assert_eq!(second.chart_appearance.wallpaper_kind, "custom_file");
+        assert_eq!(second.chart_appearance.custom_wallpaper_path.as_deref(), Some(second_path.as_str()));
+        assert!(second.chart_appearance.custom_wallpapers.iter().any(|w| w.path == first_path && w.id == first_id));
+        assert!(tmp.join(&first_path).is_file());
+        assert!(tmp.join(&second_path).is_file());
+
+        // Removing the active wallpaper activates the remaining one and deletes
+        // only the vault-owned file it referenced.
+        let removed_second = remove_chart_wallpaper_in_root(&tmp, &second_id).unwrap();
+        assert_eq!(removed_second.chart_appearance.custom_wallpapers.len(), 1);
+        assert_eq!(removed_second.chart_appearance.wallpaper_kind, "custom_file");
+        assert_eq!(
+            removed_second.chart_appearance.custom_wallpaper_path.as_deref(),
+            Some(first_path.as_str())
+        );
+        assert!(!tmp.join(&second_path).exists());
+        assert!(tmp.join(&first_path).is_file());
+
+        // A library entry outside the vault wallpaper directory keeps its file.
+        let outside = tmp.join("outside_shot.png");
+        fs::write(&outside, b"\x89PNG\r\n\x1a\noutside").unwrap();
+        let mut app = removed_second.chart_appearance.clone();
+        app.custom_wallpapers.push(CustomWallpaper {
+            id: "outside_one".to_string(),
+            path: "outside_shot.png".to_string(),
+            label: None,
+        });
+        let outside_saved = set_chart_appearance_in_root(&tmp, app).unwrap();
+        assert_eq!(outside_saved.chart_appearance.custom_wallpapers.len(), 2);
+        let after_outside = remove_chart_wallpaper_in_root(&tmp, "outside_one").unwrap();
+        assert_eq!(after_outside.chart_appearance.custom_wallpapers.len(), 1);
+        assert!(outside.is_file());
+
+        // Removing the last wallpaper clears the active selection.
+        let first_id_after = after_outside.chart_appearance.custom_wallpapers[0].id.clone();
+        let empty = remove_chart_wallpaper_in_root(&tmp, &first_id_after).unwrap();
+        assert!(empty.chart_appearance.custom_wallpapers.is_empty());
+        assert_eq!(empty.chart_appearance.wallpaper_kind, "none");
+        assert_eq!(empty.chart_appearance.custom_wallpaper_path, None);
+        assert!(!tmp.join(&first_path).exists());
 
         let _ = fs::remove_dir_all(&tmp);
     }
