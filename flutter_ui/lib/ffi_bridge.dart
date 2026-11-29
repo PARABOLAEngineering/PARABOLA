@@ -3004,6 +3004,11 @@ class ParabolaBridge {
         },
       });
 
+  Map<String, dynamic>? removeChartWallpaper(String id) =>
+      _dispatchUiPrefs({
+        'RemoveChartWallpaper': {'id': id},
+      });
+
   Map<String, dynamic>? narrateChart({
     required double jdUt,
     double lat = 51.4779,

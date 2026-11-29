@@ -1022,10 +1022,49 @@ const List<ChartWallpaperPreset> kChartWallpaperPresets = [
   ),
 ];
 
+class ChartWallpaperItem {
+  final String id;
+  final String path;
+  final String? label;
+
+  const ChartWallpaperItem({required this.id, required this.path, this.label});
+
+  static ChartWallpaperItem? tryFromWire(Object? raw) {
+    if (raw is! Map) return null;
+    final id = raw['id'];
+    final path = raw['path'];
+    if (id is! String || id.trim().isEmpty) return null;
+    if (path is! String || path.trim().isEmpty) return null;
+    final label = raw['label'];
+    return ChartWallpaperItem(
+      id: id,
+      path: path,
+      label: label is String ? label : null,
+    );
+  }
+
+  Map<String, dynamic> toWire() => {
+        'id': id,
+        'path': path,
+        if (label != null) 'label': label,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChartWallpaperItem &&
+      other.id == id &&
+      other.path == path &&
+      other.label == label;
+
+  @override
+  int get hashCode => Object.hash(id, path, label);
+}
+
 class ChartAppearanceConfig {
   final String wallpaperKind; // "none" | "preset" | "custom_file"
   final String wallpaperPresetId; // "none" | "deep_sky" | ...
   final String? customWallpaperPath;
+  final List<ChartWallpaperItem> customWallpapers;
   final double wallpaperDim;
   final bool wheelFrostedGlass;
   final double wheelBlurSigma;
@@ -1036,6 +1075,7 @@ class ChartAppearanceConfig {
     this.wallpaperKind = 'none',
     this.wallpaperPresetId = 'none',
     this.customWallpaperPath,
+    this.customWallpapers = const [],
     this.wallpaperDim = 0.35,
     this.wheelFrostedGlass = false,
     this.wheelBlurSigma = 14.0,
@@ -1058,27 +1098,37 @@ class ChartAppearanceConfig {
   }
 
 
-  factory ChartAppearanceConfig.fromWire(Map<String, dynamic> j) =>
-      ChartAppearanceConfig(
-        wallpaperKind: (j['wallpaperKind'] as String?) ?? 'none',
-        wallpaperPresetId: (j['wallpaperPresetId'] as String?) ?? 'none',
-        customWallpaperPath: j['customWallpaperPath'] as String?,
-        wallpaperDim:
-            ((j['wallpaperDim'] as num?)?.toDouble() ?? 0.35).clamp(0.0, 0.85),
-        wheelFrostedGlass: j['wheelFrostedGlass'] == true,
-        wheelBlurSigma:
-            ((j['wheelBlurSigma'] as num?)?.toDouble() ?? 14.0).clamp(0.0, 28.0),
-        wheelGlassOpacity:
-            ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.62)
-                .clamp(0.25, 0.96),
-        glyphs: GlyphStyleConfig.fromWire(j['glyphs']),
-      );
+  factory ChartAppearanceConfig.fromWire(Map<String, dynamic> j) {
+    final rawWallpapers = j['customWallpapers'];
+    final wallpapers = rawWallpapers is List
+        ? rawWallpapers
+            .map(ChartWallpaperItem.tryFromWire)
+            .whereType<ChartWallpaperItem>()
+            .toList(growable: false)
+        : const <ChartWallpaperItem>[];
+    return ChartAppearanceConfig(
+      wallpaperKind: (j['wallpaperKind'] as String?) ?? 'none',
+      wallpaperPresetId: (j['wallpaperPresetId'] as String?) ?? 'none',
+      customWallpaperPath: j['customWallpaperPath'] as String?,
+      customWallpapers: wallpapers,
+      wallpaperDim:
+          ((j['wallpaperDim'] as num?)?.toDouble() ?? 0.35).clamp(0.0, 0.85),
+      wheelFrostedGlass: j['wheelFrostedGlass'] == true,
+      wheelBlurSigma:
+          ((j['wheelBlurSigma'] as num?)?.toDouble() ?? 14.0).clamp(0.0, 28.0),
+      wheelGlassOpacity: ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.62)
+          .clamp(0.25, 0.96),
+      glyphs: GlyphStyleConfig.fromWire(j['glyphs']),
+    );
+  }
 
   Map<String, dynamic> toWire() => {
         'wallpaperKind': wallpaperKind,
         'wallpaperPresetId': wallpaperPresetId,
         if (customWallpaperPath != null)
           'customWallpaperPath': customWallpaperPath,
+        'customWallpapers':
+            customWallpapers.map((w) => w.toWire()).toList(growable: false),
         'wallpaperDim': wallpaperDim,
         'wheelFrostedGlass': wheelFrostedGlass,
         'wheelBlurSigma': wheelBlurSigma,
@@ -1091,6 +1141,7 @@ class ChartAppearanceConfig {
     String? wallpaperPresetId,
     String? customWallpaperPath,
     bool clearCustomWallpaper = false,
+    List<ChartWallpaperItem>? customWallpapers,
     double? wallpaperDim,
     bool? wheelFrostedGlass,
     double? wheelBlurSigma,
@@ -1103,6 +1154,7 @@ class ChartAppearanceConfig {
         customWallpaperPath: clearCustomWallpaper
             ? null
             : (customWallpaperPath ?? this.customWallpaperPath),
+        customWallpapers: customWallpapers ?? this.customWallpapers,
         wallpaperDim: wallpaperDim ?? this.wallpaperDim,
         wheelFrostedGlass: wheelFrostedGlass ?? this.wheelFrostedGlass,
         wheelBlurSigma: wheelBlurSigma ?? this.wheelBlurSigma,
@@ -2821,6 +2873,7 @@ class AppThemeController extends ChangeNotifier {
       wallpaperKind: next.wallpaperKind,
       wallpaperPresetId: next.wallpaperPresetId,
       customWallpaperPath: next.customWallpaperPath,
+      customWallpapers: next.customWallpapers,
       wallpaperDim: next.wallpaperDim.clamp(0.0, 0.85),
       wheelFrostedGlass: next.wheelFrostedGlass,
       wheelBlurSigma: next.wheelBlurSigma.clamp(0.0, 28.0),
@@ -2870,6 +2923,58 @@ class AppThemeController extends ChangeNotifier {
           enableFrostedOnFirstWallpaper ? true : _chartAppearance.wheelFrostedGlass,
     );
     notifyListeners();
+  }
+
+  void selectCustomWallpaper(String path) {
+    final trimmed = path.trim();
+    if (trimmed.isEmpty) return;
+    updateChartAppearance(
+      _chartAppearance.copyWith(
+        wallpaperKind: 'custom_file',
+        customWallpaperPath: trimmed,
+      ),
+    );
+  }
+
+  void removeChartWallpaper(String id) {
+    final trimmed = id.trim();
+    if (trimmed.isEmpty) return;
+    if (_canPersistToRust) {
+      try {
+        final raw = ParabolaBridge().removeChartWallpaper(trimmed);
+        if (raw != null) {
+          _applyRustPayload(raw);
+          notifyListeners();
+          return;
+        }
+      } catch (_) {}
+    }
+    final current = _chartAppearance;
+    final removedPaths = current.customWallpapers
+        .where((w) => w.id == trimmed)
+        .map((w) => w.path)
+        .toList(growable: false);
+    final remaining = current.customWallpapers
+        .where((w) => w.id != trimmed)
+        .toList(growable: false);
+    var next = current.copyWith(customWallpapers: remaining);
+    final wasActive = current.wallpaperKind == 'custom_file' &&
+        removedPaths.contains(current.customWallpaperPath);
+    if (wasActive) {
+      if (remaining.isNotEmpty) {
+        next = next.copyWith(
+          wallpaperKind: 'custom_file',
+          customWallpaperPath: remaining.first.path,
+        );
+      } else {
+        next = next.copyWith(
+          wallpaperKind: 'none',
+          wallpaperPresetId: 'none',
+          clearCustomWallpaper: true,
+        );
+      }
+    }
+    updateChartAppearance(next, persistToRust: false);
   }
 
   bool get _canPersistToRust =>

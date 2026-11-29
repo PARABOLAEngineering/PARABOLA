@@ -1527,17 +1527,128 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                   );
                 }).toList(),
               ),
+              if (app.customWallpapers.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  'YOUR WALLPAPERS',
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: app.customWallpapers.map((w) {
+                    final selected = app.wallpaperKind == 'custom_file' &&
+                        app.customWallpaperPath == w.path;
+                    final name = (w.label?.trim().isNotEmpty ?? false)
+                        ? w.label!
+                        : w.path.split('/').last;
+                    final file = resolveWallpaperFile(w.path);
+                    final thumbFallback = Center(
+                      child: Icon(
+                        Icons.image_not_supported_rounded,
+                        size: 20,
+                        color: AppTheme.textMuted,
+                      ),
+                    );
+                    return InkWell(
+                      key: Key('custom_wallpaper_${w.id}'),
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => ctrl.selectCustomWallpaper(w.path),
+                      child: Container(
+                        width: 96,
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: AppTheme.surfaceHighlight,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color:
+                                selected ? AppTheme.primary : AppTheme.border,
+                            width: selected ? 2.0 : 1.0,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Stack(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: SizedBox(
+                                    width: 82,
+                                    height: 52,
+                                    child: file != null
+                                        ? Image.file(
+                                            file,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, _, _) =>
+                                                thumbFallback,
+                                          )
+                                        : thumbFallback,
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 0,
+                                  right: 0,
+                                  child: GestureDetector(
+                                    key: Key('custom_wallpaper_remove_${w.id}'),
+                                    onTap: () async {
+                                      final ok = await confirmDestructiveAction(
+                                        ctx,
+                                        title: 'Remove wallpaper',
+                                        message:
+                                            'Remove "$name" from your wallpaper library?',
+                                        confirmLabel: 'Remove',
+                                        isPermanent: true,
+                                      );
+                                      if (ok) ctrl.removeChartWallpaper(w.id);
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(2),
+                                      decoration: const BoxDecoration(
+                                        color: Colors.black54,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      // White over the dark scrim reads on every theme.
+                                      child: const Icon(
+                                        Icons.close_rounded,
+                                        size: 14,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color:
+                                    selected ? AppTheme.secondary : AppTheme.text,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 key: const Key('wallpaper_pick_custom_btn'),
                 onPressed: pickCustomPhoto,
                 icon: const Icon(Icons.add_photo_alternate_rounded, size: 18),
-                label: Text(
-                  app.wallpaperKind == 'custom_file' &&
-                          app.customWallpaperPath != null
-                      ? 'Custom Photo (${app.customWallpaperPath!.split('/').last})'
-                      : 'Choose Custom Photo from Device...',
-                ),
+                label: const Text('Add wallpaper'),
               ),
               const SizedBox(height: 14),
               IosGroupedCard(
