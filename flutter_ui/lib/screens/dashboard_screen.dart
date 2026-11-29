@@ -65,10 +65,10 @@ class DashboardScreen extends StatefulWidget {
   final bool forceFirstRunPrompt;
 
   const DashboardScreen({
-    Key? key,
+    super.key,
     this.debugEmptyVault = false,
     this.forceFirstRunPrompt = false,
-  }) : super(key: key);
+  });
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -344,6 +344,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           '.htm',
         ];
         if (rivalExts.any(lowerName.endsWith)) {
+          if (!mounted) return;
           await Navigator.pushNamed(
             context,
             '/mass_import',
@@ -858,7 +859,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       arguments: {
         'caseId': c['id'],
         'caseTitle': c['label'],
-        if (recentLoc != null) 'caseRecentLocation': recentLoc,
+        'caseRecentLocation': ?recentLoc,
       },
     );
     _loadCases();
@@ -3134,8 +3135,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               fallbackTitle: c['label'] as String? ?? 'Case',
                               stickerContext: (pc != null || cd != null)
                                   ? {
-                                      if (cd != null) ...cd,
-                                      if (pc != null) ...pc,
+                                      ...?cd,
+                                      ...?pc,
                                       'title': pc?['label'] ?? c['label'] ?? 'Case',
                                       'hasLocation': pc?['locationKnown'] ??
                                           c['hasLocation'] ??

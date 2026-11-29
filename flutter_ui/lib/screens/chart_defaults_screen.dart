@@ -226,7 +226,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               ),
           ],
         ),
-        if (footer != null) footer,
+        ?footer,
       ],
     );
     return padding == null ? col : Padding(padding: padding, child: col);

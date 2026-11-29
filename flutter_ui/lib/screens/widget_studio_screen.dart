@@ -867,14 +867,18 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: ['small', 'medium', 'large'].map((sz) {
-            return OutlinedButton.icon(
-              key: Key('android_pin_$sz'),
-              icon: const Icon(Icons.push_pin_outlined, size: 17),
-              label: Text('Pin Android ${sz.toUpperCase()}'),
-              onPressed: () => _pinAndroidWidget(sz),
-            );
-          }).toList(),
+          children: [
+            for (final sz in const ['small', 'medium', 'large'])
+              OutlinedButton.icon(
+                key: Key('android_pin_$sz'),
+                // One pin marks the group; the sizes speak for themselves.
+                icon: sz == 'small'
+                    ? const Icon(Icons.push_pin_outlined, size: 17)
+                    : null,
+                label: Text(sz == 'small' ? 'Pin Android Small' : sz[0].toUpperCase() + sz.substring(1)),
+                onPressed: () => _pinAndroidWidget(sz),
+              ),
+          ],
         ),
         const SizedBox(height: 16),
         ListTile(

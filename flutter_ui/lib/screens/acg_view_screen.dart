@@ -39,7 +39,7 @@ export '../data/acg_knowledge.dart'
 }
 
 class ACGViewScreen extends StatefulWidget {
-  const ACGViewScreen({Key? key}) : super(key: key);
+  const ACGViewScreen({super.key});
 
   @override
   State<ACGViewScreen> createState() => _ACGViewScreenState();

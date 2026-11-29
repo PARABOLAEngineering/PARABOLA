@@ -1095,8 +1095,8 @@ class ParabolaBridge {
             'hsys': hsys,
             'sidereal_ayanamsa': siderealAyanamsa,
             'body_ids': bodyIds ?? const <int>[],
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
           },
         },
         'ChartAnalysis',
@@ -1125,8 +1125,8 @@ class ParabolaBridge {
             'hsys': hsys,
             'sidereal_ayanamsa': siderealAyanamsa,
             'body_ids': bodyIds ?? const <int>[],
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
             'division': division.toUpperCase(),
             if (conventions != null && conventions.isNotEmpty)
               'conventions': conventions,
@@ -1146,11 +1146,11 @@ class ParabolaBridge {
     final m = _dispatchMap(
       {
         'GetAsteroidCatalog': {
-          if (tier != null) 'tier': tier,
+          'tier': ?tier,
           if (query != null && query.trim().isNotEmpty) 'query': query.trim(),
           if (orbitClass != null && orbitClass.trim().isNotEmpty)
             'orbit_class': orbitClass.trim(),
-          if (limit != null) 'limit': limit,
+          'limit': ?limit,
         },
       },
       'AsteroidCatalogResult',
@@ -1185,16 +1185,15 @@ class ParabolaBridge {
             'lon': lon,
             'hsys': hsys,
             'sidereal_ayanamsa': siderealAyanamsa,
-            if (tier != null) 'tier': tier,
+            'tier': ?tier,
             'asteroid_ids': asteroidIds ?? const <int>[],
-            if (orbDeg != null) 'orb_deg': orbDeg,
-            if (conjunctionsOnly != null)
-              'conjunctions_only': conjunctionsOnly,
+            'orb_deg': ?orbDeg,
+            'conjunctions_only': ?conjunctionsOnly,
             'pinned_ids': pinnedIds ?? const <int>[],
             'body_ids': bodyIds ?? const <int>[],
             'include_contacts': includeContacts,
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
           },
         },
         'AsteroidPositionsResult',
@@ -1221,11 +1220,11 @@ class ParabolaBridge {
             'lon': lon,
             'hsys': hsys,
             'sidereal_ayanamsa': siderealAyanamsa,
-            if (maxOrbDeg != null) 'max_orb_deg': maxOrbDeg,
-            if (aspectMode != null) 'aspect_mode': aspectMode,
-            if (topN != null) 'top_n': topN,
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'max_orb_deg': ?maxOrbDeg,
+            'aspect_mode': ?aspectMode,
+            'top_n': ?topN,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
           },
         },
         'AsteroidScanResult',
@@ -1247,13 +1246,12 @@ class ParabolaBridge {
       _dispatchMap(
         {
           'SetAsteroidPreferences': {
-            if (showOverlay != null) 'show_overlay': showOverlay,
-            if (tier != null) 'tier': tier,
-            if (orbDeg != null) 'orb_deg': orbDeg,
-            if (conjunctionsOnly != null)
-              'conjunctions_only': conjunctionsOnly,
-            if (pinnedIds != null) 'pinned_ids': pinnedIds,
-            if (promotedBodyIds != null) 'promoted_body_ids': promotedBodyIds,
+            'show_overlay': ?showOverlay,
+            'tier': ?tier,
+            'orb_deg': ?orbDeg,
+            'conjunctions_only': ?conjunctionsOnly,
+            'pinned_ids': ?pinnedIds,
+            'promoted_body_ids': ?promotedBodyIds,
             if (addPinnedIds.isNotEmpty) 'add_pinned_ids': addPinnedIds,
             if (removePinnedIds.isNotEmpty)
               'remove_pinned_ids': removePinnedIds,
@@ -1312,8 +1310,8 @@ class ParabolaBridge {
             'lot_polarity_mode': lotPolarityMode,
             'include_ids': includeIds ?? const <String>[],
             'body_ids': bodyIds ?? const <int>[],
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
           },
         },
         'ArabicPartsResult',
@@ -1356,8 +1354,8 @@ class ParabolaBridge {
             'max_magnitude': maxMagnitude,
             'pinned_ids': pinnedIds ?? const <String>[],
             'body_ids': bodyIds ?? const <int>[],
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
-            if (chartOptions != null) 'options': chartOptions,
+            'sidereal_config': ?siderealConfig,
+            'options': ?chartOptions,
           },
         },
         'FixedStarsResult',
@@ -1538,8 +1536,8 @@ class ParabolaBridge {
           'use_spirit': resolvedLot == 1,
           'lot_index': resolvedLot,
           'body_ids': bodyIds ?? const <int>[],
-          if (siderealAyanamsa != null) 'sidereal_ayanamsa': siderealAyanamsa,
-          if (siderealConfig != null) 'sidereal_config': siderealConfig,
+          'sidereal_ayanamsa': ?siderealAyanamsa,
+          'sidereal_config': ?siderealConfig,
         },
       });
       if (res is Map && res['ZrPeriods'] is Map) {
@@ -1675,8 +1673,8 @@ class ParabolaBridge {
             'jd_event': jdEvent,
             'days_before': daysBefore,
             'days_after': daysAfter,
-            if (siderealAyanamsa != null) 'sidereal_ayanamsa': siderealAyanamsa,
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
+            'sidereal_ayanamsa': ?siderealAyanamsa,
+            'sidereal_config': ?siderealConfig,
           },
         },
         'LunationContext',
@@ -1927,7 +1925,7 @@ class ParabolaBridge {
             'lat': ?lat,
             'lon': ?lon,
             'sidereal_ayanamsa': ?siderealAyanamsa,
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
+            'sidereal_config': ?siderealConfig,
             'body_ids': bodyIds ?? const <int>[],
           },
         },
@@ -1941,7 +1939,7 @@ class ParabolaBridge {
   Map<String, dynamic>? getSiderealCatalog({String? ayanamsha}) =>
       _dispatchMap(
         {
-          'GetSiderealCatalog': {if (ayanamsha != null) 'ayanamsha': ayanamsha},
+          'GetSiderealCatalog': {'ayanamsha': ?ayanamsha},
         },
         'SiderealCatalog',
         null,
@@ -1957,8 +1955,8 @@ class ParabolaBridge {
         {
           'InspectSiderealAyanamsha': {
             'key': key,
-            if (jdUt != null) 'jd_ut': jdUt,
-            if (config != null) 'config': config,
+            'jd_ut': ?jdUt,
+            'config': ?config,
           },
         },
         'SiderealAyanamshaInspection',
@@ -1980,9 +1978,9 @@ class ParabolaBridge {
             'configs': configs,
             'specs': specs,
             'body_ids': bodyIds,
-            if (sweepStartYear != null) 'sweep_start_year': sweepStartYear,
-            if (sweepEndYear != null) 'sweep_end_year': sweepEndYear,
-            if (sweepSteps != null) 'sweep_steps': sweepSteps,
+            'sweep_start_year': ?sweepStartYear,
+            'sweep_end_year': ?sweepEndYear,
+            'sweep_steps': ?sweepSteps,
           },
         },
         'SiderealComparison',
@@ -2590,8 +2588,8 @@ class ParabolaBridge {
           'ListKnowledgeArticles': {
             'category': ?category,
             'search': ?search,
-            if (lenses != null) 'lenses': lenses,
-            if (tag != null) 'tag': tag,
+            'lenses': ?lenses,
+            'tag': ?tag,
             if (lang != null && lang.isNotEmpty) 'lang': lang,
           },
         },
@@ -2669,7 +2667,7 @@ class ParabolaBridge {
             'lon': lon,
             'hsys': hsys,
             'sidereal_ayanamsa': ?siderealAyanamsa,
-            if (bodyIds != null) 'body_ids': bodyIds,
+            'body_ids': ?bodyIds,
           },
         },
         'ChartSabianSymbolsResult',
@@ -2707,7 +2705,7 @@ class ParabolaBridge {
             'span_years': ?spanYears,
             'reference_jd_ut': ?referenceJdUt,
             'sidereal_ayanamsa': ?siderealAyanamsa,
-            if (siderealConfig != null) 'sidereal_config': siderealConfig,
+            'sidereal_config': ?siderealConfig,
           },
         },
         'DashaTimeline',
@@ -2919,12 +2917,12 @@ class ParabolaBridge {
       _dispatchMap(
         {
           'OpenWorkspaceWindow': {
-            if (route != null) 'route': route,
-            if (caseId != null) 'case_id': caseId,
-            if (chartId != null) 'chart_id': chartId,
-            if (deepLink != null) 'deep_link': deepLink,
-            if (title != null) 'title': title,
-            if (argsJson != null) 'args_json': argsJson,
+            'route': ?route,
+            'case_id': ?caseId,
+            'chart_id': ?chartId,
+            'deep_link': ?deepLink,
+            'title': ?title,
+            'args_json': ?argsJson,
           },
         },
         'GuiLaunched',
@@ -2941,8 +2939,8 @@ class ParabolaBridge {
       _dispatchMap(
         {
           'DetectUserLocation': {
-            if (lat != null) 'lat': lat,
-            if (lon != null) 'lon': lon,
+            'lat': ?lat,
+            'lon': ?lon,
             if (timezoneHint != null && timezoneHint.trim().isNotEmpty)
               'timezone_hint': timezoneHint.trim(),
             if (source != null && source.trim().isNotEmpty)
@@ -2991,7 +2989,7 @@ class ParabolaBridge {
         'ImportGlyphImage': {
           'source_path': sourcePath,
           'body': body,
-          if (label != null) 'label': label,
+          'label': ?label,
         },
       });
 
@@ -3002,7 +3000,7 @@ class ParabolaBridge {
       _dispatchUiPrefs({
         'ImportChartWallpaper': {
           'source_path': sourcePath,
-          if (label != null) 'label': label,
+          'label': ?label,
         },
       });
 
@@ -3363,7 +3361,7 @@ class ParabolaBridge {
         {
           'GetPlanetaryPhenomena': {
             'jd_ut': jdUt,
-            if (bodyId != null) 'body_id': bodyId,
+            'body_id': ?bodyId,
             if (bodyIds.isNotEmpty) 'body_ids': bodyIds,
           },
         },
@@ -4019,8 +4017,7 @@ class ParabolaBridge {
             'case_id': caseId,
             'chart_id': chartId,
             'varga_division': vargaDivision.toUpperCase(),
-            if (vargaConventions != null)
-              'varga_conventions': vargaConventions,
+            'varga_conventions': ?vargaConventions,
           },
         },
         'CaseDetail',
@@ -4079,8 +4076,8 @@ class ParabolaBridge {
         {
           'RunParabolaScript': {
             'script': script,
-            if (maxSteps != null) 'max_steps': maxSteps,
-            if (maxHits != null) 'max_hits': maxHits,
+            'max_steps': ?maxSteps,
+            'max_hits': ?maxHits,
           },
         },
         'ParabolaScriptExecuted',
@@ -4132,8 +4129,8 @@ class ParabolaBridge {
             if (calcTitle != null && calcTitle.isNotEmpty)
               'calc_title': calcTitle,
             if (notes != null && notes.isNotEmpty) 'notes': notes,
-            if (maxSteps != null) 'max_steps': maxSteps,
-            if (maxHits != null) 'max_hits': maxHits,
+            'max_steps': ?maxSteps,
+            'max_hits': ?maxHits,
           },
         },
         'ScriptSavedToCase',
@@ -4210,18 +4207,18 @@ class ParabolaBridge {
           'ExportDocument': {
             'artifact_kind': artifactKind,
             'format': format,
-            if (caseId != null) 'case_id': caseId,
-            if (itemId != null) 'item_id': itemId,
-            if (jdUt != null) 'jd_ut': jdUt,
-            if (lat != null) 'lat': lat,
-            if (lon != null) 'lon': lon,
-            if (hsys != null) 'hsys': hsys,
-            if (siderealAyanamsa != null) 'sidereal_ayanamsa': siderealAyanamsa,
-            if (title != null) 'title': title,
-            if (year != null) 'year': year,
-            if (lotIndex != null) 'lot_index': lotIndex,
-            if (vargaDivision != null) 'varga_division': vargaDivision,
-            if (outputPath != null) 'output_path': outputPath,
+            'case_id': ?caseId,
+            'item_id': ?itemId,
+            'jd_ut': ?jdUt,
+            'lat': ?lat,
+            'lon': ?lon,
+            'hsys': ?hsys,
+            'sidereal_ayanamsa': ?siderealAyanamsa,
+            'title': ?title,
+            'year': ?year,
+            'lot_index': ?lotIndex,
+            'varga_division': ?vargaDivision,
+            'output_path': ?outputPath,
           },
         },
         'DocumentExported',
@@ -4242,10 +4239,9 @@ class ParabolaBridge {
       _dispatchMap(
         {
           'LanSetDeviceConfig': {
-            if (deviceName != null) 'device_name': deviceName,
-            if (listenPort != null) 'listen_port': listenPort,
-            if (autoStartOnDesktop != null)
-              'auto_start_on_desktop': autoStartOnDesktop,
+            'device_name': ?deviceName,
+            'listen_port': ?listenPort,
+            'auto_start_on_desktop': ?autoStartOnDesktop,
           },
         },
         'LanStatus',
@@ -4326,11 +4322,10 @@ class ParabolaBridge {
         {
           'LanUpdatePeerPermissions': {
             'peer_id': peerId,
-            if (allowOpenRemote != null) 'allow_open_remote': allowOpenRemote,
-            if (allowReceiveDocuments != null)
-              'allow_receive_documents': allowReceiveDocuments,
-            if (allowVaultSync != null) 'allow_vault_sync': allowVaultSync,
-            if (wsUrl != null) 'ws_url': wsUrl,
+            'allow_open_remote': ?allowOpenRemote,
+            'allow_receive_documents': ?allowReceiveDocuments,
+            'allow_vault_sync': ?allowVaultSync,
+            'ws_url': ?wsUrl,
           },
         },
         'LanPeerUpdated',
@@ -4545,7 +4540,7 @@ class ParabolaBridge {
           {
             'EvaluateWidget': {
               'widget_id': ?widgetId,
-              if (config != null) 'config': config,
+              'config': ?config,
               'jd_ut': ?jdUt,
             },
           },
@@ -4576,7 +4571,7 @@ class ParabolaBridge {
           {
             'ComputeWidgetTimeline': {
               'widget_id': ?widgetId,
-              if (config != null) 'config': config,
+              'config': ?config,
               'start_jd_ut': ?startJdUt,
               'hours': hours,
             },
@@ -4611,7 +4606,7 @@ class ParabolaBridge {
           {
             'ExportWidgetAdaptiveCard': {
               'widget_id': ?widgetId,
-              if (config != null) 'config': config,
+              'config': ?config,
               'jd_ut': ?jdUt,
             },
           },
@@ -4662,7 +4657,7 @@ class ParabolaBridge {
           {
             'RenderWidgetShareCard': {
               'widget_id': ?widgetId,
-              if (config != null) 'config': config,
+              'config': ?config,
               'aspect': aspect,
               'jd_ut': ?jdUt,
               'output_path': ?outputPath,

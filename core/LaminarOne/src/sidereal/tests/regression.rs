@@ -2,7 +2,7 @@ use rayon::prelude::*;
 use std::os::raw::c_char;
 
 use crate::bindings::{
-    swe_calc_ut, swe_set_astro_models, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_SUN,
+    swe_calc_ut, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_SUN,
 };
 use crate::sidereal::ayanamsha::Ayanamsha;
 use crate::sidereal::config::{SiderealConfig, SiderealPreset};

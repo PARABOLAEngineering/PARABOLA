@@ -362,7 +362,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
               child: ListView.separated(
                 shrinkWrap: true,
                 itemCount: charts.length,
-                separatorBuilder: (_, __) =>
+                separatorBuilder: (_, _) =>
                     Divider(height: 1, color: AppTheme.border.withValues(alpha: 0.4)),
                 itemBuilder: (_, idx) {
                   final item = charts[idx];

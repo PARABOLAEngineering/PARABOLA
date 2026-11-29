@@ -141,16 +141,6 @@ fn single_body_lon_and_speed_raw(
     Ok((lon, xx[3]))
 }
 
-fn single_body_lon_and_speed(
-    jd_ut: f64,
-    planet_id: i32,
-    sidereal_ayanamsa: Option<i32>,
-    sidereal_config: Option<&SiderealConfig>,
-) -> Result<(f64, f64), String> {
-    let _guard = ScopedStateGuard::reset_on_drop();
-    single_body_lon_and_speed_raw(jd_ut, planet_id, sidereal_ayanamsa, sidereal_config)
-}
-
 fn unwrapped_lon_span(
     jd_a: f64,
     jd_b: f64,
@@ -583,14 +573,6 @@ pub struct TransitRingResult {
     pub transit_analysis: FullChartAnalysis,
     pub cross_aspects: Vec<AnalyzedAspect>,
     pub transit_in_base_houses: Vec<TransitHousePlacement>,
-}
-
-fn angular_orb_to_exact(lon_a: f64, lon_b: f64, exact_angle: f64) -> f64 {
-    let mut diff = (lon_a - lon_b).abs() % 360.0;
-    if diff > 180.0 {
-        diff = 360.0 - diff;
-    }
-    (diff - exact_angle).abs()
 }
 
 /// Evaluates the base/natal chart and a wound/target outer transit ring epoch,

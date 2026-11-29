@@ -50,7 +50,7 @@ Map<String, dynamic>? _lunationCtxIsolateEntry(_LunationsCtxArgs args) {
 }
 
 class LunationsViewScreen extends StatefulWidget {
-  const LunationsViewScreen({Key? key}) : super(key: key);
+  const LunationsViewScreen({super.key});
 
   @override
   State<LunationsViewScreen> createState() => _LunationsViewScreenState();

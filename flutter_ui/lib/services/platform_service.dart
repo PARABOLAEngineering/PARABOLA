@@ -1066,9 +1066,9 @@ class ParabolaPlatformService {
       return null;
     }
     return {
-      if (lat != null) 'lat': lat,
-      if (lon != null) 'lon': lon,
-      if (tz != null) 'timezone': tz,
+      'lat': ?lat,
+      'lon': ?lon,
+      'timezone': ?tz,
       'source': source,
     };
   }
@@ -1364,7 +1364,7 @@ end if
           'path': path,
           'mimeType': mimeType ?? inferMimeTypeFromPath(path),
           'title': title ?? 'Share File',
-          if (text != null) 'text': text,
+          'text': ?text,
         });
         return ok ?? false;
       } catch (_) {
@@ -1393,7 +1393,7 @@ end if
           'path': path,
           'mimeType': resolvedMime,
           'title': title ?? 'Share via $nearbyShareLabel',
-          if (text != null) 'text': text,
+          'text': ?text,
         });
         if (ok == true) return true;
       } on MissingPluginException {
@@ -1566,7 +1566,7 @@ end if
     _ensureExternalStageChannelHandler();
     return _invokeBool(
       'onRemoteAction',
-      {'action': action, if (payload != null) ...payload},
+      {'action': action, ...?payload},
       _externalStageChannel,
     );
   }

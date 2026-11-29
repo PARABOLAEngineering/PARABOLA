@@ -15,7 +15,7 @@ import 'chart_wheel_painter.dart';
 class YearEphemerisScreen extends StatefulWidget {
   final Map<String, dynamic>? initialData;
 
-  const YearEphemerisScreen({Key? key, this.initialData}) : super(key: key);
+  const YearEphemerisScreen({super.key, this.initialData});
 
   @override
   State<YearEphemerisScreen> createState() => _YearEphemerisScreenState();

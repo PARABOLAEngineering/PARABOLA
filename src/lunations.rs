@@ -426,14 +426,6 @@ fn refine_lunation(
     })
 }
 
-fn shortest_delta(angle: f64, target: f64) -> f64 {
-    let mut d = normalize_deg(angle - target);
-    if d > 180.0 {
-        d -= 360.0;
-    }
-    d
-}
-
 fn planet_vector(jd: f64, ipl: i32, eph: &EphemerisConfig) -> (f64, f64, f64, f64, f64, f64) {
     let mut ra = [0f64; 1];
     let mut dec = [0f64; 1];

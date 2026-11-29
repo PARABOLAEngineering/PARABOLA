@@ -245,10 +245,10 @@ class ParabolaApp extends StatefulWidget {
   final bool skipInitialVaultRefreshForTest;
 
   const ParabolaApp({
-    Key? key,
+    super.key,
     this.vaultUnlockOverrideForTest,
     this.skipInitialVaultRefreshForTest = false,
-  }) : super(key: key);
+  });
 
   @override
   State<ParabolaApp> createState() => _ParabolaAppState();
@@ -451,7 +451,7 @@ class _ParabolaAppState extends State<ParabolaApp>
                     ),
                   );
                   return [
-                    if (initialRoute != null) initialRoute,
+                    ?initialRoute,
                   ];
                 }
               : null,

@@ -176,13 +176,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         (_status?['settings'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{};
     final next = <String, dynamic>{
       ...cur,
-      if (preferredProvider != null) 'preferredProvider': preferredProvider,
-      if (autoBackupEnabled != null) 'autoBackupEnabled': autoBackupEnabled,
-      if (includeMedia != null) 'includeMedia': includeMedia,
-      if (cloudFolderPath != null) 'cloudFolderPath': cloudFolderPath,
-      if (googleDriveClientId != null) 'googleDriveClientId': googleDriveClientId,
-      if (googleDriveUseAppData != null)
-        'googleDriveUseAppData': googleDriveUseAppData,
+      'preferredProvider': ?preferredProvider,
+      'autoBackupEnabled': ?autoBackupEnabled,
+      'includeMedia': ?includeMedia,
+      'cloudFolderPath': ?cloudFolderPath,
+      'googleDriveClientId': ?googleDriveClientId,
+      'googleDriveUseAppData': ?googleDriveUseAppData,
     };
     try {
       final updated = CloudBackupService.instance.updateSettings(next);

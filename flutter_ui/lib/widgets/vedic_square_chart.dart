@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 import '../ffi_bridge.dart' show bodyGlyph, kSignGlyphs, kSignShortNames;
-import '../models/varga_catalog.dart' show normalizeVargaCode, vargaMetaForCode;
 import '../screens/chart_wheel_painter.dart' show SubtleCrownMark;
 import '../theme.dart';
 import 'astro_info_tooltip.dart';

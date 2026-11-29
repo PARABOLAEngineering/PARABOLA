@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import '../data/zodiac_kb_catalog.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
-import '../l10n/kb_localizer.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/platform_service.dart';
@@ -629,7 +628,7 @@ List<({String headline, String badge, String? relatedSlug, bool majorMilestone})
       final birthdaySync = const {15, 17, 32, 47, 64, 79, 96, 111}.contains(age);
       hits.add((
         headline: birthdaySync
-            ? '${_ordinalEn(k)} Mars Orbital Return + ~${age}-Year Synodic-Solar Alignment (~${target.toStringAsFixed(1)}y)'
+            ? '${_ordinalEn(k)} Mars Orbital Return + ~$age-Year Synodic-Solar Alignment (~${target.toStringAsFixed(1)}y)'
             : '${_ordinalEn(k)} Mars Orbital Return (~${target.toStringAsFixed(1)}y)',
         badge: birthdaySync ? 'Mars Synodic Return' : 'Mars Return',
         relatedSlug: 'kb://transits/mars-return',

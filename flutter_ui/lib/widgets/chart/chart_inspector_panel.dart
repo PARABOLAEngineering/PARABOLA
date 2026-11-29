@@ -708,7 +708,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                       'Laminar One optical phase & illumination.',
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   bulletFacts: [
-                    if (visState != null) visState,
+                    ?visState,
                     if (visualMag != null) 'Apparent mag: ${visualMag.toStringAsFixed(2)}',
                     if (geoDistAu != null) 'Geocentric dist: ${geoDistAu.toStringAsFixed(4)} AU',
                   ],
@@ -825,8 +825,6 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   for (final j in jumps)
                     ActionChip(
                       key: Key('inspector_jump_${j.$1.substring(12)}'),
-                      avatar: Icon(Icons.auto_awesome_mosaic_rounded,
-                          size: 13, color: AppTheme.primary),
                       label: Text(j.$2, style: const TextStyle(fontSize: 10.5)),
                       visualDensity: VisualDensity.compact,
                       onPressed: () => FeatureRouteDispatcher.dispatch(

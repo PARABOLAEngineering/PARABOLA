@@ -101,7 +101,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Moon - Sun',
     nightText: 'ASC + Sun - Moon',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(1), c.body(0)) : _tri(c.asc, c.body(0), c.body(1)),
   ),
   _FallbackPartDef(
@@ -111,7 +111,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Sun - Moon',
     nightText: 'ASC + Moon - Sun',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(0), c.body(1)) : _tri(c.asc, c.body(1), c.body(0)),
   ),
   _FallbackPartDef(
@@ -120,7 +120,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Hermetic',
     dayText: 'ASC + Venus - Spirit',
     traditional: true,
-    compute: (c, _, __, sp) => _tri(c.asc, c.body(3), sp),
+    compute: (c, _, _, sp) => _tri(c.asc, c.body(3), sp),
   ),
   _FallbackPartDef(
     id: 'victory_hermetic',
@@ -128,7 +128,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Hermetic',
     dayText: 'ASC + Jupiter - Spirit',
     traditional: true,
-    compute: (c, _, __, sp) => _tri(c.asc, c.body(5), sp),
+    compute: (c, _, _, sp) => _tri(c.asc, c.body(5), sp),
   ),
   _FallbackPartDef(
     id: 'necessity_hermetic',
@@ -136,7 +136,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Hermetic',
     dayText: 'ASC + Mercury - Spirit',
     traditional: true,
-    compute: (c, _, __, sp) => _tri(c.asc, c.body(2), sp),
+    compute: (c, _, _, sp) => _tri(c.asc, c.body(2), sp),
   ),
   _FallbackPartDef(
     id: 'courage_hermetic',
@@ -144,7 +144,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Hermetic',
     dayText: 'ASC + Mars - Spirit',
     traditional: true,
-    compute: (c, _, __, sp) => _tri(c.asc, c.body(4), sp),
+    compute: (c, _, _, sp) => _tri(c.asc, c.body(4), sp),
   ),
   _FallbackPartDef(
     id: 'nemesis_hermetic',
@@ -152,7 +152,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Hermetic',
     dayText: 'ASC + Saturn - Spirit',
     traditional: true,
-    compute: (c, _, __, sp) => _tri(c.asc, c.body(6), sp),
+    compute: (c, _, _, sp) => _tri(c.asc, c.body(6), sp),
   ),
   _FallbackPartDef(
     id: 'ability',
@@ -160,7 +160,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Mind & Spirit',
     dayText: 'ASC + Mars - Ruler of ASC',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(4), c.rulerOfHouse(1)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(4), c.rulerOfHouse(1)),
   ),
   _FallbackPartDef(
     id: 'astrology',
@@ -168,7 +168,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Mind & Spirit',
     dayText: 'ASC + Uranus - Mercury',
     traditional: false,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(7), c.body(2)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(7), c.body(2)),
   ),
   _FallbackPartDef(
     id: 'love',
@@ -176,7 +176,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Venus - Sun',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(3), c.body(0)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(3), c.body(0)),
   ),
   _FallbackPartDef(
     id: 'marriage',
@@ -184,7 +184,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Cusp 7th - Venus',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.cusp(7), c.body(3)),
+    compute: (c, _, _, _) => _tri(c.asc, c.cusp(7), c.body(3)),
   ),
   _FallbackPartDef(
     id: 'marriage_of_man_1',
@@ -192,7 +192,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Venus - Saturn',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(3), c.body(6)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(3), c.body(6)),
   ),
   _FallbackPartDef(
     id: 'marriage_of_woman_1',
@@ -200,7 +200,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Saturn - Venus',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(6), c.body(3)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(6), c.body(3)),
   ),
   _FallbackPartDef(
     id: 'children',
@@ -209,7 +209,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Saturn - Jupiter',
     nightText: 'ASC + Jupiter - Saturn',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(6), c.body(5)) : _tri(c.asc, c.body(5), c.body(6)),
   ),
   _FallbackPartDef(
@@ -219,7 +219,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Sun - Saturn',
     nightText: 'ASC + Saturn - Sun',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(0), c.body(6)) : _tri(c.asc, c.body(6), c.body(0)),
   ),
   _FallbackPartDef(
@@ -228,7 +228,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Moon - Venus',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(1), c.body(3)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(1), c.body(3)),
   ),
   _FallbackPartDef(
     id: 'friends_1',
@@ -236,7 +236,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Love & Family',
     dayText: 'ASC + Moon - Venus',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(1), c.body(3)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(1), c.body(3)),
   ),
   _FallbackPartDef(
     id: 'vocation',
@@ -244,7 +244,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'MC + Moon - Sun',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.mc, c.body(1), c.body(0)),
+    compute: (c, _, _, _) => _tri(c.mc, c.body(1), c.body(0)),
   ),
   _FallbackPartDef(
     id: 'fame',
@@ -253,7 +253,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Jupiter - Sun',
     nightText: 'ASC + Sun - Jupiter',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(5), c.body(0)) : _tri(c.asc, c.body(0), c.body(5)),
   ),
   _FallbackPartDef(
@@ -262,7 +262,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'ASC + 19° Aries - Sun',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, 19.0, c.body(0)),
+    compute: (c, _, _, _) => _tri(c.asc, 19.0, c.body(0)),
   ),
   _FallbackPartDef(
     id: 'possessions',
@@ -270,7 +270,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'ASC + Cusp 2nd - Ruler 2nd',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.cusp(2), c.rulerOfHouse(2)),
+    compute: (c, _, _, _) => _tri(c.asc, c.cusp(2), c.rulerOfHouse(2)),
   ),
   _FallbackPartDef(
     id: 'commerce_1',
@@ -278,7 +278,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'ASC + Mercury - Sun',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(2), c.body(0)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(2), c.body(0)),
   ),
   _FallbackPartDef(
     id: 'inheritance_1',
@@ -286,7 +286,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'ASC + Moon - Saturn',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(1), c.body(6)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(1), c.body(6)),
   ),
   _FallbackPartDef(
     id: 'increase',
@@ -294,7 +294,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Career & Wealth',
     dayText: 'ASC + Jupiter - Sun',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(5), c.body(0)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(5), c.body(0)),
   ),
   _FallbackPartDef(
     id: 'knowledge',
@@ -303,7 +303,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + Moon - Mercury',
     nightText: 'ASC + Mercury - Moon',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, c.body(1), c.body(2)) : _tri(c.asc, c.body(2), c.body(1)),
   ),
   _FallbackPartDef(
@@ -312,7 +312,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Mind & Spirit',
     dayText: 'ASC + Mars - Mercury',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(4), c.body(2)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(4), c.body(2)),
   ),
   _FallbackPartDef(
     id: 'genius',
@@ -320,7 +320,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Mind & Spirit',
     dayText: 'ASC + Sun - Neptune',
     traditional: false,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(0), c.body(8)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(0), c.body(8)),
   ),
   _FallbackPartDef(
     id: 'death_delay',
@@ -328,7 +328,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Health & Crisis',
     dayText: 'ASC + Cusp 8th - Moon',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.cusp(8), c.body(1)),
+    compute: (c, _, _, _) => _tri(c.asc, c.cusp(8), c.body(1)),
   ),
   _FallbackPartDef(
     id: 'sickness',
@@ -336,7 +336,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Health & Crisis',
     dayText: 'ASC + Mars - Saturn',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(4), c.body(6)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(4), c.body(6)),
   ),
   _FallbackPartDef(
     id: 'secret_enemies_1',
@@ -344,7 +344,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Health & Crisis',
     dayText: 'ASC + Cusp 12th - Ruler 12th',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.cusp(12), c.rulerOfHouse(12)),
+    compute: (c, _, _, _) => _tri(c.asc, c.cusp(12), c.rulerOfHouse(12)),
   ),
   _FallbackPartDef(
     id: 'journeys_land',
@@ -352,7 +352,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Travel & Destiny',
     dayText: 'ASC + Cusp 9th - Ruler 9th',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.cusp(9), c.rulerOfHouse(9)),
+    compute: (c, _, _, _) => _tri(c.asc, c.cusp(9), c.rulerOfHouse(9)),
   ),
   _FallbackPartDef(
     id: 'journeys_water',
@@ -361,7 +361,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'ASC + 15° Cancer - Saturn',
     nightText: 'ASC + Saturn - 15° Cancer',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.asc, 105.0, c.body(6)) : _tri(c.asc, c.body(6), 105.0),
   ),
   _FallbackPartDef(
@@ -371,7 +371,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     dayText: 'MC + Sun - Moon',
     nightText: 'MC + Moon - Sun',
     traditional: true,
-    compute: (c, day, _, __) =>
+    compute: (c, day, _, _) =>
         day ? _tri(c.mc, c.body(0), c.body(1)) : _tri(c.mc, c.body(1), c.body(0)),
   ),
   _FallbackPartDef(
@@ -380,7 +380,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Travel & Destiny',
     dayText: 'ASC + Moon - Jupiter',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.asc, c.body(1), c.body(5)),
+    compute: (c, _, _, _) => _tri(c.asc, c.body(1), c.body(5)),
   ),
   _FallbackPartDef(
     id: 'sudden_advancement',
@@ -388,7 +388,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'Travel & Destiny',
     dayText: 'ASC + Fortune - Saturn',
     traditional: true,
-    compute: (c, _, fort, __) => _tri(c.asc, fort, c.body(6)),
+    compute: (c, _, fort, _) => _tri(c.asc, fort, c.body(6)),
   ),
   _FallbackPartDef(
     id: 'legal_affairs',
@@ -396,7 +396,7 @@ final List<_FallbackPartDef> _kFallbackParts = [
     category: 'General',
     dayText: 'Cusp 9th + Cusp 3rd - Venus',
     traditional: true,
-    compute: (c, _, __, ___) => _tri(c.cusp(9), c.cusp(3), c.body(3)),
+    compute: (c, _, _, _) => _tri(c.cusp(9), c.cusp(3), c.body(3)),
   ),
 ];
 

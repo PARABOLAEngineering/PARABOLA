@@ -37,10 +37,10 @@ class CaseWorkspaceScreen extends StatefulWidget {
   final Map<String, dynamic>? initialComparison;
 
   const CaseWorkspaceScreen({
-    Key? key,
+    super.key,
     this.initialCase,
     this.initialComparison,
-  }) : super(key: key);
+  });
 
   @override
   State<CaseWorkspaceScreen> createState() => _CaseWorkspaceScreenState();
@@ -65,7 +65,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
   Map<String, dynamic>? _comparison;
   bool _comparing = false;
   TimelineController? _compareTimeline;
-  double _compareLifeYears = kDefaultLifeSpanYears;
+  final double _compareLifeYears = kDefaultLifeSpanYears;
   String _compareSpanCode = '10Y';
   bool _compareTimelineScrubbed = false;
   bool _bulkSortMode = false;
@@ -351,7 +351,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     final pickedIds = _compareSelectedIds.isNotEmpty
         ? _compareSelectedIds
         : [
-            if (_compareIdA != null) _compareIdA!,
+            ?_compareIdA,
             if (_compareIdB != null && _compareIdB != _liveSkyCompareId)
               _compareIdB!,
           ];
@@ -525,7 +525,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       if (hasLoc) 'lon': (ch['lon'] as num).toDouble(),
       if (ch['timezone'] != null) 'timezone': ch['timezone'],
       'hsys': effHsys,
-      if (effAy != null) 'siderealAyanamsa': effAy,
+      'siderealAyanamsa': ?effAy,
       'bodyIds': List<int>.from(kPlanetIds),
     };
   }
@@ -767,7 +767,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       arguments: {
         'caseId': _caseId,
         'caseTitle': _caseData?['title'] ?? 'Case',
-        if (recentLoc != null) 'caseRecentLocation': recentLoc,
+        'caseRecentLocation': ?recentLoc,
       },
     );
     if (res != null) {
@@ -1548,7 +1548,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 5),
                             itemCount: openTabs.length,
-                            separatorBuilder: (_, __) =>
+                            separatorBuilder: (_, _) =>
                                 const SizedBox(width: 6),
                             itemBuilder: (_, idx) {
                               final t = openTabs[idx];
@@ -1672,7 +1672,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       )
                     : ListView.separated(
                         itemCount: cases.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
                         itemBuilder: (_, idx) {
                           final c = cases[idx];
                           final id = (c['id'] as String?) ?? '';

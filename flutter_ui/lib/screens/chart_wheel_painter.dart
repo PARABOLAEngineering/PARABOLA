@@ -7,7 +7,6 @@ import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart' show kSignGlyphs;
-import '../models/varga_catalog.dart' show normalizeVargaCode, vargaMetaForCode;
 import '../widgets/nakshatra_pictograms.dart';
 
 const List<String> kZodiacGlyphs = kSignGlyphs;

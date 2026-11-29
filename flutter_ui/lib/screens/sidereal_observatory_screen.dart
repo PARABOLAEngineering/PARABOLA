@@ -59,7 +59,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
 
   double _sweepStartYear = -1000.0;
   double _sweepEndYear = 2500.0;
-  int _sweepSteps = 49;
+  final int _sweepSteps = 49;
   int? _scrubIndex;
 
   bool _loadingCompare = false;

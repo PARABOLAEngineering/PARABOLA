@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
@@ -615,32 +614,30 @@ class CastSessionService extends ChangeNotifier {
     }
 
     final patch = <String, dynamic>{
-      if (viewMode != null) 'viewMode': viewMode,
-      if (caseId != null) 'caseId': caseId,
-      if (chartId != null) 'chartId': chartId,
-      if (title != null) 'title': title,
-      if (subtitle != null) 'subtitle': subtitle,
-      if (jdUt != null) 'jdUt': jdUt,
-      if (natalJdUt != null) 'natalJdUt': natalJdUt,
-      if (lat != null) 'lat': lat,
-      if (lon != null) 'lon': lon,
-      if (hasLocation != null) 'hasLocation': hasLocation,
-      if (hsys != null) 'hsys': hsys,
-      if (siderealAyanamsa != null) 'siderealAyanamsa': siderealAyanamsa,
-      if (siderealConfig != null) 'siderealConfig': siderealConfig,
-      if (reproducibilityFingerprint != null)
-        'reproducibilityFingerprint': reproducibilityFingerprint,
-      if (globeLat != null) 'globeLat': globeLat,
-      if (globeLon != null) 'globeLon': globeLon,
-      if (globeZoom != null) 'globeZoom': globeZoom,
-      if (acg2dMode != null) 'acg2dMode': acg2dMode,
-      if (skyAzimuthDeg != null) 'skyAzimuthDeg': skyAzimuthDeg,
-      if (skyAltitudeDeg != null) 'skyAltitudeDeg': skyAltitudeDeg,
-      if (skyFovScale != null) 'skyFovScale': skyFovScale,
-      if (selectedPlanetIndex != null)
-        'selectedPlanetIndex': selectedPlanetIndex,
-      if (showAspects != null) 'showAspects': showAspects,
-      if (showLots != null) 'showLots': showLots,
+      'viewMode': ?viewMode,
+      'caseId': ?caseId,
+      'chartId': ?chartId,
+      'title': ?title,
+      'subtitle': ?subtitle,
+      'jdUt': ?jdUt,
+      'natalJdUt': ?natalJdUt,
+      'lat': ?lat,
+      'lon': ?lon,
+      'hasLocation': ?hasLocation,
+      'hsys': ?hsys,
+      'siderealAyanamsa': ?siderealAyanamsa,
+      'siderealConfig': ?siderealConfig,
+      'reproducibilityFingerprint': ?reproducibilityFingerprint,
+      'globeLat': ?globeLat,
+      'globeLon': ?globeLon,
+      'globeZoom': ?globeZoom,
+      'acg2dMode': ?acg2dMode,
+      'skyAzimuthDeg': ?skyAzimuthDeg,
+      'skyAltitudeDeg': ?skyAltitudeDeg,
+      'skyFovScale': ?skyFovScale,
+      'selectedPlanetIndex': ?selectedPlanetIndex,
+      'showAspects': ?showAspects,
+      'showLots': ?showLots,
     };
 
     _state = _state.copyWith(
@@ -657,7 +654,7 @@ class CastSessionService extends ChangeNotifier {
       hasLocation: hasLocation,
       hsys: hsys,
       siderealAyanamsa:
-          siderealAyanamsa != null ? siderealAyanamsa : _unset,
+          siderealAyanamsa ?? _unset,
       siderealConfig: siderealConfig ?? _unset,
       reproducibilityFingerprint: reproducibilityFingerprint ?? _unset,
       globeLat: globeLat,
@@ -668,7 +665,7 @@ class CastSessionService extends ChangeNotifier {
       skyAltitudeDeg: skyAltitudeDeg,
       skyFovScale: skyFovScale,
       selectedPlanetIndex:
-          selectedPlanetIndex != null ? selectedPlanetIndex : _unset,
+          selectedPlanetIndex ?? _unset,
       showAspects: showAspects,
       showLots: showLots,
       planets: planets,
@@ -860,12 +857,12 @@ class CastSessionService extends ChangeNotifier {
         _remoteClientWs!.add(jsonEncode({
           'type': 'remote_action',
           'action': action,
-          if (deltaDays != null) 'deltaDays': deltaDays,
-          if (deltaX != null) 'deltaX': deltaX,
-          if (deltaY != null) 'deltaY': deltaY,
-          if (zoomFactor != null) 'zoomFactor': zoomFactor,
-          if (viewMode != null) 'viewMode': viewMode,
-          if (planetIndex != null) 'planetIndex': planetIndex,
+          'deltaDays': ?deltaDays,
+          'deltaX': ?deltaX,
+          'deltaY': ?deltaY,
+          'zoomFactor': ?zoomFactor,
+          'viewMode': ?viewMode,
+          'planetIndex': ?planetIndex,
         }));
       } catch (_) {}
     }

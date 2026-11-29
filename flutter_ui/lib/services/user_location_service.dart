@@ -246,8 +246,8 @@ class UserLocationService extends ChangeNotifier {
         created: parsedCreated,
         loc: {
           'name': displayName,
-          if (lat != null) 'lat': lat,
-          if (lon != null) 'lon': lon,
+          'lat': ?lat,
+          'lon': ?lon,
           'timezone': tz.isNotEmpty ? tz : 'UTC',
         },
       ));

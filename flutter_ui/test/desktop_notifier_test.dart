@@ -36,7 +36,7 @@ void main() {
     final bin = Directory('${dir.path}/bin')..createSync();
     final out = File('${dir.path}/args');
     File('${bin.path}/notify-send')
-      ..writeAsStringSync(
+      .writeAsStringSync(
           '#!/bin/sh\n[ "\$1" = --help ] && exit 0\nfor a in "\$@"; do printf "%s\\0" "\$a"; done > ${out.path}\n');
     await Process.run('chmod', ['+x', '${bin.path}/notify-send']);
     final run = await Process.run('sh', [script.path],

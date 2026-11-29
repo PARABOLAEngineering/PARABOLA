@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../design_tokens.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';

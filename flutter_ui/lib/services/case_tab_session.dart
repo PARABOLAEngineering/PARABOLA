@@ -380,8 +380,8 @@ class CaseTabSessionManager extends ChangeNotifier {
       if (hasLocation) 'lat': resolvedLat,
       if (hasLocation) 'lon': resolvedLon,
       'hsys': hsys,
-      if (siderealAyanamsa != null) 'siderealAyanamsa': siderealAyanamsa,
-      if (siderealConfig != null) 'siderealConfig': siderealConfig,
+      'siderealAyanamsa': ?siderealAyanamsa,
+      'siderealConfig': ?siderealConfig,
       'jdUtOverride': jdUt,
       'utcOffsetHours': 0.0,
       'sourceFormat': sourceFormat,
@@ -399,8 +399,8 @@ class CaseTabSessionManager extends ChangeNotifier {
       'hasLocation': hasLocation,
       if (hasLocation && cleanLoc != null) 'location': cleanLoc,
       if (caseTitle != null && caseTitle.isNotEmpty) 'caseTitle': caseTitle,
-      if (siderealAyanamsa != null) 'siderealAyanamsa': siderealAyanamsa,
-      if (siderealConfig != null) 'siderealConfig': siderealConfig,
+      'siderealAyanamsa': ?siderealAyanamsa,
+      'siderealConfig': ?siderealConfig,
       if (sourceChartId != null && sourceChartId.isNotEmpty)
         'derivedFromChartId': sourceChartId,
       'sourceFormat': sourceFormat,
@@ -410,10 +410,10 @@ class CaseTabSessionManager extends ChangeNotifier {
         if (hasLocation) 'lon': lon,
         'hsys': hsys,
         'location': cleanLoc ?? 'No Location',
-        if (siderealAyanamsa != null) 'siderealAyanamsa': siderealAyanamsa,
-        if (siderealConfig != null) 'siderealConfig': siderealConfig,
+        'siderealAyanamsa': ?siderealAyanamsa,
+        'siderealConfig': ?siderealConfig,
       },
-      if (extraChartArgs != null) ...extraChartArgs,
+      ...?extraChartArgs,
     };
 
     if (onPersistDerivedChartOverride != null) {
@@ -495,8 +495,8 @@ class CaseTabSessionManager extends ChangeNotifier {
         context,
         '/tabbed_charts',
         arguments: {
-          if (cleanCaseId != null) 'caseId': cleanCaseId,
-          if (effectiveCaseTitle != null) 'caseTitle': effectiveCaseTitle,
+          'caseId': ?cleanCaseId,
+          'caseTitle': ?effectiveCaseTitle,
           'focusTabId': entry.tabId,
         },
       );

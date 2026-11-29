@@ -571,7 +571,7 @@ Widget _buildMuhurtaCard(
                 .take(12)
                 .map((c) => [
                       '${c['startUtc'] ?? ''}',
-                      '${((c['score'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)}',
+                      (((c['score'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)),
                       '${c['tithiName'] ?? ''}',
                       '${c['nakshatraName'] ?? ''}',
                     ])
@@ -669,7 +669,7 @@ Widget _buildVarshaphalaKpCard(
                 rows: pv
                     .map((p) => [
                           '${p['graha'] ?? ''}',
-                          '${((p['total'] as num?)?.toDouble() ?? 0).toStringAsFixed(2)}',
+                          (((p['total'] as num?)?.toDouble() ?? 0).toStringAsFixed(2)),
                           '${p['grade'] ?? ''}',
                         ])
                     .toList(),

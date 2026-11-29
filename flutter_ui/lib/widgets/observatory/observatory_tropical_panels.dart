@@ -247,7 +247,7 @@ Widget _buildTropicalDignitiesPanel(
                       '${p['signName'] ?? ''}',
                       'H${p['house'] ?? ''}',
                       '${p['score'] ?? 0}',
-                      '${p['peregrine'] == true ? 'Yes' : 'No'}',
+                      (p['peregrine'] == true ? 'Yes' : 'No'),
                     ])
                 .toList(),
           )
@@ -676,7 +676,7 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
                 rows: harmonics
                     .map((h) => [
                           'H${h['harmonic'] ?? ''}',
-                          '${((h['strength'] as num?)?.toDouble() ?? 0).toStringAsFixed(3)}',
+                          (((h['strength'] as num?)?.toDouble() ?? 0).toStringAsFixed(3)),
                         ])
                     .toList(),
               ),

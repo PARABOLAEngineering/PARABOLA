@@ -384,9 +384,9 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     final s = _controller.spec;
     return {
       'kind': kind,
-      if (centerJdUt != null) 'centerJdUt': centerJdUt,
-      if (caseId != null) 'caseId': caseId,
-      if (spanYears != null) 'spanYears': spanYears,
+      'centerJdUt': ?centerJdUt,
+      'caseId': ?caseId,
+      'spanYears': ?spanYears,
       'hasLocation': s.hasLocation,
       'lat': s.lat,
       'lon': s.lon,
@@ -1119,7 +1119,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: chips.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 6),
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
         itemBuilder: (_, i) => chips[i],
       ),
     );

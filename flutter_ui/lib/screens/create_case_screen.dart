@@ -46,7 +46,7 @@ Map<String, dynamic> buildEditChartRouteArgs({
   final role = ((chartRecord['role'] as String?) ?? 'natal').toLowerCase();
   return <String, dynamic>{
     'caseId': caseId,
-    if (caseTitle != null) 'caseTitle': caseTitle,
+    'caseTitle': ?caseTitle,
     if (chartRecord['id'] != null) 'chartId': chartRecord['id'],
     if (chartRecord['label'] != null) 'label': chartRecord['label'],
     'role': role,
@@ -86,7 +86,7 @@ Map<String, dynamic> buildEditChartRouteArgs({
 }
 
 class CreateCaseScreen extends StatefulWidget {
-  const CreateCaseScreen({Key? key}) : super(key: key);
+  const CreateCaseScreen({super.key});
 
   @override
   State<CreateCaseScreen> createState() => _CreateCaseScreenState();
@@ -1483,8 +1483,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         'timeStr': parsed.timeStr,
       if (hasLocation) 'locationName': rawLocation,
       if (hasLocation) 'timezone': timezone,
-      if (lat != null) 'lat': lat,
-      if (lon != null) 'lon': lon,
+      'lat': ?lat,
+      'lon': ?lon,
       'hsys': _hsys,
       if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
       if (_sidereal && _siderealConfig != null)
@@ -1877,8 +1877,7 @@ lon = $lon
 
 class KeyboardAvoidingWrapper extends StatelessWidget {
   final Widget child;
-  const KeyboardAvoidingWrapper({Key? key, required this.child})
-      : super(key: key);
+  const KeyboardAvoidingWrapper({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {

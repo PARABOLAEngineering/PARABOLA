@@ -458,7 +458,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _intentCompletions.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
+              separatorBuilder: (_, _) => const SizedBox(width: 6),
               itemBuilder: (_, idx) {
                 final item = _intentCompletions[idx];
                 return ActionChip(
@@ -624,7 +624,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: _mobileSyntaxChips.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 6),
+            separatorBuilder: (_, _) => const SizedBox(width: 6),
             itemBuilder: (_, idx) {
               final tok = _mobileSyntaxChips[idx];
               return ActionChip(
@@ -650,7 +650,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _scriptCompletions.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
+              separatorBuilder: (_, _) => const SizedBox(width: 6),
               itemBuilder: (_, idx) {
                 final item = _scriptCompletions[idx];
                 return ActionChip(

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
-import '../l10n/kb_localizer.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
@@ -249,11 +248,11 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
         'month': month,
         'day': day,
         'timeType': _timeType,
-        if (timeStr != null) 'timeStr': timeStr,
+        'timeStr': ?timeStr,
         if (rawLoc.isNotEmpty) 'locationName': rawLoc,
-        if (tz != null) 'timezone': tz,
-        if (lat != null) 'lat': lat,
-        if (lon != null) 'lon': lon,
+        'timezone': ?tz,
+        'lat': ?lat,
+        'lon': ?lon,
         'hsys': _hsys,
         if (_zodiacMode == 'sidereal') 'siderealAyanamsa': _ayanamsaId,
       };

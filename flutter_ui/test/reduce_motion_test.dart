@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_ui/design_tokens.dart';
 import 'package:flutter_ui/screens/chart_view_screen.dart';
 import 'package:flutter_ui/theme.dart';
 

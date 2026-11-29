@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../design_tokens.dart';
 import '../ffi_bridge.dart' show kSignNames;
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';

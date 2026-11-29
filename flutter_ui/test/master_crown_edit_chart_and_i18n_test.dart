@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_ui/l10n/generated/app_localizations.dart';
-import 'package:flutter_ui/l10n/kb_localizer.dart';
 import 'package:flutter_ui/l10n/parabola_l10n.dart';
 import 'package:flutter_ui/main.dart';
 import 'package:flutter_ui/screens/chart_view_screen.dart';

@@ -400,8 +400,8 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'lon': lon,
         'ayanamsa': ayanamsa,
         if (config.isNotEmpty) 'config': config,
-        if (transitBodyId != null) 'transit_body_id': transitBodyId,
-        if (transitLonDeg != null) 'transit_lon_deg': transitLonDeg,
+        'transit_body_id': ?transitBodyId,
+        'transit_lon_deg': ?transitLonDeg,
       });
 
   Future<Map<String, dynamic>> getYogas({
@@ -447,7 +447,7 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'lat': lat,
         'lon': lon,
         'ayanamsa': ayanamsa,
-        if (moonSiderealLon != null) 'moon_sidereal_lon': moonSiderealLon,
+        'moon_sidereal_lon': ?moonSiderealLon,
       });
 
   Future<Map<String, dynamic>> getNakshatraAdv({
@@ -458,7 +458,7 @@ extension ParabolaResearchBridge on ParabolaBridge {
       dispatchResearchAsync({
         'op': 'nakshatra_adv',
         'natal_moon_lon_sid': natalMoonLonSid,
-        if (transitMoonLonSid != null) 'transit_moon_lon_sid': transitMoonLonSid,
+        'transit_moon_lon_sid': ?transitMoonLonSid,
         if (otherTransitSigns.isNotEmpty) 'other_transit_signs': otherTransitSigns,
       });
 
@@ -501,7 +501,7 @@ extension ParabolaResearchBridge on ParabolaBridge {
       'lat': lat,
       'lon': lon,
       'activity': activity,
-      if (natalMoonLonSid != null) 'natal_moon_lon_sid': natalMoonLonSid,
+      'natal_moon_lon_sid': ?natalMoonLonSid,
     });
     return asMapList(res['candidates']);
   }
@@ -532,8 +532,8 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'jd_ut': jdUt,
         'lat': lat,
         'lon': lon,
-        if (horaryNumber != null) 'horary_number': horaryNumber,
-        if (ayanamsaId != null) 'ayanamsa_id': ayanamsaId,
+        'horary_number': ?horaryNumber,
+        'ayanamsa_id': ?ayanamsaId,
       });
 
   Future<Map<String, dynamic>> getTropicalDignity({
@@ -680,9 +680,9 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'lat': lat,
         'lon': lon,
         'hsys': hsys,
-        if (siderealAyanamsa != null) 'sidereal_ayanamsa': siderealAyanamsa,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
         'profile': profile,
-        if (customOrb != null) 'custom_orb': customOrb,
+        'custom_orb': ?customOrb,
       });
 
   Future<Map<String, dynamic>> getProfections({
@@ -949,8 +949,8 @@ extension ParabolaResearchBridge on ParabolaBridge {
       try {
         final res = dispatchResearch({
           'op': 'get_feature_catalog',
-          if (tradition != null) 'tradition': tradition,
-          if (exposureLevel != null) 'exposure_level': exposureLevel,
+          'tradition': ?tradition,
+          'exposure_level': ?exposureLevel,
         });
         return asMapList(res['entries']);
       } catch (_) {}
@@ -982,7 +982,7 @@ extension ParabolaResearchBridge on ParabolaBridge {
         final res = dispatchResearch({
           'op': 'search_universal',
           'query': query,
-          if (categoryFilter != null) 'category_filter': categoryFilter,
+          'category_filter': ?categoryFilter,
           'include_kb': includeKb,
           'include_cases': includeCases,
           'include_saved_queries': includeSavedQueries,
@@ -1057,7 +1057,7 @@ extension ParabolaResearchBridge on ParabolaBridge {
           'jd_ut': jdUt,
           'lat': lat,
           'lon': lon,
-          if (siderealAyanamsa != null) 'sidereal_ayanamsa': siderealAyanamsa,
+          'sidereal_ayanamsa': ?siderealAyanamsa,
         });
         return asMapList(res['items']);
       } catch (_) {}

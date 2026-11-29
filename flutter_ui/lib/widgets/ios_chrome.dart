@@ -1276,7 +1276,7 @@ Future<void> _showIosDraggableSheet({
                       ),
                     ),
                   ),
-                  if (trailing != null) trailing,
+                  ?trailing,
                 ],
               ),
               ...childrenBuilder(ctx, ctrl),

@@ -17,7 +17,7 @@ import '../widgets/cast_remote_sheet.dart';
 class PlanetariumScreen extends StatefulWidget {
   final PlanetariumScene? initialScene;
 
-  const PlanetariumScreen({Key? key, this.initialScene}) : super(key: key);
+  const PlanetariumScreen({super.key, this.initialScene});
 
   @override
   State<PlanetariumScreen> createState() => _PlanetariumScreenState();

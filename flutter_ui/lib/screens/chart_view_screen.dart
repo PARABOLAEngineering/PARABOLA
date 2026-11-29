@@ -11,7 +11,6 @@ import '../monetization/ad_slot.dart';
 import '../monetization/edition.dart';
 import '../accessibility/astro_semantics.dart';
 import '../data/zodiac_kb_catalog.dart';
-import '../design_tokens.dart';
 import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
@@ -402,7 +401,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final sq = (data['sparseQuery'] as Map?)?.cast<String, dynamic>();
     final dt = jdToUtcDateTime(w.natalJd);
     final synth = <String, dynamic>{
-      if (chartId != null) 'id': chartId,
+      'id': ?chartId,
       'label': resolveChartTitle(data, fallback: 'Natal Chart'),
       'role': (data['role'] as String?) ??
           ((data['type'] as String?) == 'event' ? 'event' : 'natal'),
@@ -1326,10 +1325,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final stickerCtx = <String, dynamic>{
       'jdUt': jd,
       'hasLocation': hasLoc,
-      if (lat != null) 'lat': lat,
-      if (lon != null) 'lon': lon,
+      'lat': ?lat,
+      'lon': ?lon,
       'hsys': hsys,
-      if (ay != null) 'siderealAyanamsa': ay,
+      'siderealAyanamsa': ?ay,
       if (w?.siderealConfig != null || data['siderealConfig'] != null)
         'siderealConfig': w?.siderealConfig ?? data['siderealConfig'],
       'title': w?.isWound == true ? '$label (Wound)' : label,
@@ -1367,11 +1366,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}:${dt.second.toString().padLeft(2, '0')}',
         if (locKnown) 'locationName': locRaw,
         'timezone': 'UTC',
-        if (lat != null) 'lat': lat,
-        if (lon != null) 'lon': lon,
+        'lat': ?lat,
+        'lon': ?lon,
         'hasLocation': hasLoc,
         'hsys': hsys,
-        if (ay != null) 'siderealAyanamsa': ay,
+        'siderealAyanamsa': ?ay,
         if (w?.siderealConfig != null) 'siderealConfig': w!.siderealConfig,
       },
     );

@@ -72,10 +72,10 @@ Map<String, dynamic> buildCaseChartInputFromArgs(
     if (hasLoc && locName != null && locName.trim().isNotEmpty)
       'locationName': locName.trim(),
     'timezone': (chartArgs['timezone'] as String?) ?? 'UTC',
-    if (lat != null) 'lat': lat,
-    if (lon != null) 'lon': lon,
+    'lat': ?lat,
+    'lon': ?lon,
     'hsys': hsys,
-    if (ayanamsa != null) 'siderealAyanamsa': ayanamsa,
+    'siderealAyanamsa': ?ayanamsa,
     if (sidCfg is Map) 'siderealConfig': sidCfg,
     'jdUtOverride': jd,
     'utcOffsetHours': (chartArgs['utcOffsetHours'] as num?)?.toDouble() ?? 0.0,

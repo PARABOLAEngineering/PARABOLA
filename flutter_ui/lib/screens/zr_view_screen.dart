@@ -79,7 +79,7 @@ List<Map<String, dynamic>> _zrSubperiodsIsolateEntry(_ZrSubArgs args) {
 }
 
 class ZRViewScreen extends StatefulWidget {
-  const ZRViewScreen({Key? key}) : super(key: key);
+  const ZRViewScreen({super.key});
 
   @override
   State<ZRViewScreen> createState() => _ZRViewScreenState();

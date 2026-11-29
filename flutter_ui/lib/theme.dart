@@ -2978,8 +2978,8 @@ class AppThemeController extends ChangeNotifier {
         'focus_tradition': focusTradition.trim(),
         'bio': bio.trim(),
         'primary_language': normPrimary,
-        if (normSec != null) 'secondary_language': normSec,
-        if (chart != null) 'chart': chart,
+        'secondary_language': ?normSec,
+        'chart': ?chart,
         if (chartSettings != null) 'chart_settings': chartSettings.toWire(),
       });
       if (saved != null) {
