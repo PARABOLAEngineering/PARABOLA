@@ -272,9 +272,37 @@ pub fn load_notification_preferences_in_root(vault_root: &Path) -> NotificationP
     let Ok(raw) = String::from_utf8(bytes) else {
         return NotificationPreferences::default();
     };
-    serde_json::from_str::<NotificationPreferences>(&raw)
+    let mut prefs = serde_json::from_str::<NotificationPreferences>(&raw)
         .map(NotificationPreferences::sanitized)
-        .unwrap_or_default()
+        .unwrap_or_default();
+    follow_synced_chart_flags(vault_root, &mut prefs);
+    prefs
+}
+
+/// Chart files sync between paired devices; this per-device file does not (a LAN or
+/// backup merge keeps the local copy). So each chart's synced `alertsOptIn` flag decides
+/// its on/off on every device, and the local override only keeps device-local tuning
+/// (lead days, categories). Without this, enabling a chart's alerts on one device never
+/// reached a device that had toggled that chart before.
+fn follow_synced_chart_flags(vault_root: &Path, prefs: &mut NotificationPreferences) {
+    let cases_root = vault_root.join("cases");
+    if !cases_root.is_dir() {
+        return;
+    }
+    for summary in list_cases_in_dir(&cases_root) {
+        let Some(case) = get_case_in_dir(&cases_root, &summary.id) else {
+            continue;
+        };
+        for ch in &case.charts {
+            if let Some(flag) = ch.alerts_opt_in {
+                prefs
+                    .per_chart_overrides
+                    .entry(chart_key(&case.id, &ch.id))
+                    .or_default()
+                    .enabled = Some(flag);
+            }
+        }
+    }
 }
 
 pub fn save_notification_preferences(
@@ -1887,6 +1915,33 @@ mod tests {
                 .is_some_and(|a| a.dismissed)
         );
 
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    /// Alerts enabled on one synced device must win over another device's stale local
+    /// override: only the chart file travels between devices.
+    #[test]
+    fn synced_chart_flag_overrides_stale_local_alert_override() {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp = std::env::temp_dir().join(format!("parabola_notify_sync_{nanos}"));
+        fs::create_dir_all(&tmp).unwrap();
+        let (_, _, client_cid, client_chid) = make_self_and_client_vault(&tmp);
+
+        // Device B once switched this chart off: its local file says "off".
+        set_chart_alert_subscription_in_root(&tmp, &client_cid, &client_chid, false, None).unwrap();
+        // Device A switches it on; only the chart file arrives here via sync.
+        update_chart_metadata_in_dir(&tmp.join("cases"), &client_cid, &client_chid, None, Some(Some(true)), None, None)
+            .unwrap();
+
+        let key = chart_key(&client_cid, &client_chid);
+        let prefs = load_notification_preferences_in_root(&tmp);
+        assert_eq!(prefs.per_chart_overrides.get(&key).and_then(|o| o.enabled), Some(true));
+        let snap = evaluate_notification_bus_in_root(&tmp, None).unwrap();
+        let mon = snap.monitored_charts.iter().find(|m| m.chart_id == client_chid).unwrap();
+        assert!(mon.alerts_enabled, "chart enabled on another device must be monitored here");
         let _ = fs::remove_dir_all(&tmp);
     }
 
