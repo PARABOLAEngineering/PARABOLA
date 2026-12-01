@@ -7,6 +7,7 @@ import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens PARABOLA's Astrological Sticker & Rich Messaging Studio modal sheet.
 ///
@@ -363,7 +364,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
               ),
               Row(
                 children: [
-                  Icon(Icons.auto_awesome_rounded,
+                  Icon(PIcons.auto_awesome_rounded,
                       color: AppTheme.gold, size: 20),
                   const SizedBox(width: 8),
                   Expanded(
@@ -381,7 +382,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                   IconButton(
                     tooltip: 'Close',
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(PIcons.close_rounded),
                   ),
                 ],
               ),
@@ -474,7 +475,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Icon(
-                                    Icons.style_rounded,
+                                    PIcons.style_rounded,
                                     size: 48,
                                     color: AppTheme.gold,
                                   ),
@@ -560,7 +561,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                     onPressed: _sharing
                         ? null
                         : () => _sendSticker(preferGoogleMessages: false),
-                    icon: const Icon(Icons.send_rounded, size: 16),
+                    icon: const Icon(PIcons.send_rounded, size: 16),
                     label: Text(_sharing ? 'Sending...' : 'Send Sticker'),
                   ),
                   if (showGoogleMessages)
@@ -569,7 +570,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                       onPressed: _sharing
                           ? null
                           : () => _sendSticker(preferGoogleMessages: true),
-                      icon: const Icon(Icons.chat_bubble_outline_rounded,
+                      icon: const Icon(PIcons.chat_bubble_outline_rounded,
                           size: 16),
                       label: const Text('Google Messages'),
                       style: OutlinedButton.styleFrom(
@@ -582,7 +583,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                   OutlinedButton.icon(
                     key: const Key('sync_sticker_pack_btn'),
                     onPressed: _syncingPack ? null : _syncStickerPack,
-                    icon: const Icon(Icons.collections_bookmark_outlined,
+                    icon: const Icon(PIcons.collections_bookmark_outlined,
                         size: 16),
                     label: Text(
                       _syncingPack
@@ -599,7 +600,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                   OutlinedButton.icon(
                     key: const Key('copy_sticker_link_btn'),
                     onPressed: _copyDeepLink,
-                    icon: const Icon(Icons.link_rounded, size: 16),
+                    icon: const Icon(PIcons.link_rounded, size: 16),
                     label: const Text('Copy Deep Link'),
                   ),
                 ],

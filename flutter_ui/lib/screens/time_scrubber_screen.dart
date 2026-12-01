@@ -13,6 +13,7 @@ import '../timeline/timeline_controller.dart';
 import '../timeline/timeline_models.dart';
 import '../widgets/astro_info_tooltip.dart';
 import 'chart_wheel_painter.dart';
+import '../icons/parabola_icons.dart';
 
 /// Tactile YouTube-style chart timeline scrubber & deep-time winding studio.
 ///
@@ -185,7 +186,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                     controller: searchCtrl,
                     decoration: const InputDecoration(
                       labelText: 'Search city',
-                      prefixIcon: Icon(Icons.search_rounded),
+                      prefixIcon: Icon(PIcons.search_rounded),
                     ),
                     onChanged: (q) {
                       if (q.trim().length < 2) return;
@@ -409,7 +410,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
       })> _kAutoPresets = [
     (
       key: 'timeline_auto_current_year',
-      icon: Icons.calendar_today_rounded,
+      icon: PIcons.calendar_today_rounded,
       title: 'Current Year Overview',
       subtitle: 'All solar ingresses, stations, and Full/New Moons',
       kind: 'current_year',
@@ -418,7 +419,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_lunation_window',
-      icon: Icons.brightness_3_rounded,
+      icon: PIcons.brightness_3_rounded,
       title: 'Lunation Window (32 Days)',
       subtitle: 'Full synodic lunar cycle around scrubbed date',
       kind: 'lunation_window',
@@ -427,7 +428,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_decade',
-      icon: Icons.timelapse_rounded,
+      icon: PIcons.timelapse_rounded,
       title: 'Decade Overview (10 Years)',
       subtitle: 'Outer planet ingresses and major conjunctions',
       kind: 'decade',
@@ -436,7 +437,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_century',
-      icon: Icons.public_rounded,
+      icon: PIcons.public_rounded,
       title: 'Century Sweeper (100 Years)',
       subtitle: 'Long-wave secular Jupiter-Saturn-Pluto cycles',
       kind: 'century',
@@ -445,7 +446,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_saturn_return',
-      icon: Icons.track_changes_rounded,
+      icon: PIcons.track_changes_rounded,
       title: 'Saturn Return Window',
       subtitle:
           'Biwheel reference at {anchor} across ~29.5y cycle',
@@ -455,7 +456,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_rolling_transits',
-      icon: Icons.date_range_rounded,
+      icon: PIcons.date_range_rounded,
       title: 'Transit Horizon (±5Y Centered)',
       subtitle:
           'Symmetric orbital window around current sky without countdown framing',
@@ -465,7 +466,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     ),
     (
       key: 'timeline_auto_full_ephemeris',
-      icon: Icons.all_inclusive_rounded,
+      icon: PIcons.all_inclusive_rounded,
       title: 'Full DE441 Ephemeris (~30,000 Years)',
       subtitle: 'Explore the entire JPL DE441 deep-time horizon',
       kind: 'full_ephemeris',
@@ -550,7 +551,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                     final cid = (c['id'] as String?) ?? '';
                     final ctitle = (c['title'] as String?) ?? 'Case';
                     return _AutoPresetTile(
-                      icon: Icons.folder_shared_rounded,
+                      icon: PIcons.folder_shared_rounded,
                       title: '$ctitle — 120Y Orbital Cycle Map',
                       subtitle: 'Scrub with case chart pinned on outer wheel',
                       onTap: () {
@@ -626,7 +627,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   foregroundColor: AppTheme.background,
                   visualDensity: VisualDensity.compact,
                 ),
-                icon: const Icon(Icons.check_rounded, size: 16),
+                icon: const Icon(PIcons.check_rounded, size: 16),
                 label: const Text(
                   'APPLY',
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
@@ -636,7 +637,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
           IconButton(
             key: const Key('timeline_open_chart_btn'),
             tooltip: 'Open full chart at scrubbed time',
-            icon: const Icon(Icons.open_in_new_rounded),
+            icon: const Icon(PIcons.open_in_new_rounded),
             onPressed: _openChartAtScrubbedTime,
           ),
         ],
@@ -742,7 +743,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   key: const Key('timeline_mode_general_chip'),
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(
-                    Icons.public_rounded,
+                    PIcons.public_rounded,
                     size: 15,
                     color: !spec.hasLocation
                         ? AppTheme.primary
@@ -757,7 +758,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   key: const Key('timeline_mode_location_chip'),
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(
-                    Icons.location_on_rounded,
+                    PIcons.location_on_rounded,
                     size: 15,
                     color: spec.hasLocation
                         ? AppTheme.secondary
@@ -774,7 +775,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 ActionChip(
                   key: const Key('timeline_pick_location_btn'),
                   visualDensity: VisualDensity.compact,
-                  avatar: const Icon(Icons.edit_location_alt_rounded, size: 15),
+                  avatar: const Icon(PIcons.edit_location_alt_rounded, size: 15),
                   label: const Text('City', style: TextStyle(fontSize: 12)),
                   onPressed: _pickCity,
                 ),
@@ -809,7 +810,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 ActionChip(
                   key: const Key('timeline_custom_span_btn'),
                   visualDensity: VisualDensity.compact,
-                  avatar: const Icon(Icons.date_range_rounded, size: 15),
+                  avatar: const Icon(PIcons.date_range_rounded, size: 15),
                   label: const Text('Custom Span', style: TextStyle(fontSize: 12)),
                   onPressed: _openCustomSpanDialog,
                 ),
@@ -817,7 +818,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 ActionChip(
                   key: const Key('timeline_auto_preset_btn'),
                   visualDensity: VisualDensity.compact,
-                  avatar: const Icon(Icons.auto_awesome_rounded, size: 15),
+                  avatar: const Icon(PIcons.auto_awesome_rounded, size: 15),
                   label: const Text('Auto', style: TextStyle(fontSize: 12)),
                   onPressed: _openAutoPresets,
                 ),

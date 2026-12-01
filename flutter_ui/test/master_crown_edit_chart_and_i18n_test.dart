@@ -11,6 +11,7 @@ import 'package:flutter_ui/theme.dart';
 import 'package:flutter_ui/widgets/investigator_profile_sheet.dart';
 import 'package:flutter_ui/widgets/knowledgebase_sheet.dart';
 import 'package:flutter_ui/widgets/vedic_square_chart.dart';
+import 'package:flutter_ui/icons/parabola_icons.dart';
 
 void main() {
   setUp(() {
@@ -310,7 +311,7 @@ void main() {
       expect(find.byKey(const Key('chart_appbar_revert_start_btn')), findsNothing);
 
       // Step forward by 1 step -> chart becomes wound
-      final stepFwd = find.byIcon(Icons.fast_forward_rounded);
+      final stepFwd = find.byIcon(PIcons.fast_forward_rounded);
       await tester.ensureVisible(stepFwd);
       await tester.tap(stepFwd);
       await pumpChartFrames(tester);

@@ -7,6 +7,7 @@ import '../theme.dart';
 import 'ios_chrome.dart';
 import 'knowledgebase_sheet.dart';
 import 'nakshatra_pictograms.dart';
+import '../icons/parabola_icons.dart';
 
 List<Map<String, dynamic>> _extractActiveLensFactoids(
     Map<String, dynamic>? article) {
@@ -164,7 +165,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Saturn Return',
     slug: 'kb://transits/saturn-return',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'saturn',
@@ -174,7 +175,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Saturn Opposition',
     slug: 'kb://transits/saturn-opposition',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'saturn',
@@ -184,7 +185,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Saturn Square',
     slug: 'kb://transits/saturn-square',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'jupiter',
@@ -194,7 +195,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Jupiter Return',
     slug: 'kb://transits/jupiter-return',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'uranus',
@@ -204,7 +205,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Uranus Opposition',
     slug: 'kb://transits/uranus-opposition',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'chiron',
@@ -214,7 +215,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Chiron Return',
     slug: 'kb://transits/chiron-return',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'mars',
@@ -224,7 +225,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Mars Return',
     slug: 'kb://transits/mars-return',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
   (
     pairA: 'sun',
@@ -234,7 +235,7 @@ const List<_TransitKbRule> _kPreNodeTransitRules = [
     catEq: null,
     label: 'Solar Return',
     slug: 'kb://transits/solar-return',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
 ];
 
@@ -247,7 +248,7 @@ const List<_TransitKbRule> _kCycleTransitRules = [
     catEq: null,
     label: 'Great Conjunction',
     slug: 'kb://cycles/great-conjunction',
-    icon: Icons.auto_awesome_motion_rounded,
+    icon: PIcons.auto_awesome_motion_rounded,
   ),
   (
     pairA: 'saturn',
@@ -257,7 +258,7 @@ const List<_TransitKbRule> _kCycleTransitRules = [
     catEq: null,
     label: 'Saturn-Pluto Cycle',
     slug: 'kb://cycles/saturn-pluto',
-    icon: Icons.auto_awesome_motion_rounded,
+    icon: PIcons.auto_awesome_motion_rounded,
   ),
   (
     pairA: 'uranus',
@@ -267,7 +268,7 @@ const List<_TransitKbRule> _kCycleTransitRules = [
     catEq: null,
     label: 'Uranus-Pluto Cycle',
     slug: 'kb://cycles/uranus-pluto',
-    icon: Icons.auto_awesome_motion_rounded,
+    icon: PIcons.auto_awesome_motion_rounded,
   ),
   (
     pairA: null,
@@ -277,7 +278,7 @@ const List<_TransitKbRule> _kCycleTransitRules = [
     catEq: null,
     label: 'Outer Triple Cycle',
     slug: 'kb://cycles/outer-triple',
-    icon: Icons.auto_awesome_motion_rounded,
+    icon: PIcons.auto_awesome_motion_rounded,
   ),
   (
     pairA: null,
@@ -287,7 +288,7 @@ const List<_TransitKbRule> _kCycleTransitRules = [
     catEq: 'station',
     label: 'Retrograde Cycles',
     slug: 'kb://astronomy/retrograde-and-synodic-cycles',
-    icon: Icons.replay_rounded,
+    icon: PIcons.replay_rounded,
   ),
 ];
 
@@ -300,7 +301,7 @@ const List<_TransitKbRule> _kPostLunationTransitRules = [
     catEq: 'ingress',
     label: 'Equinoxes & Precession',
     slug: 'kb://astronomy/equinoxes-solstices-precession',
-    icon: Icons.public_rounded,
+    icon: PIcons.public_rounded,
   ),
   (
     pairA: null,
@@ -310,7 +311,7 @@ const List<_TransitKbRule> _kPostLunationTransitRules = [
     catEq: null,
     label: 'Perigee & Apsides',
     slug: 'kb://astronomy/perigee-apogee-apsides',
-    icon: Icons.track_changes_rounded,
+    icon: PIcons.track_changes_rounded,
   ),
 ];
 
@@ -360,25 +361,25 @@ List<({String label, String slug, IconData icon})>
   if ((aLow.contains('node') && bLow.contains('node') && aspLow.contains('oppos')) ||
       headLow.contains('nodal reversal')) {
     addLink('Nodal Reversal', 'kb://transits/nodal-reversal',
-        Icons.track_changes_rounded);
+        PIcons.track_changes_rounded);
   } else if ((aLow.contains('node') && bLow.contains('node')) ||
       headLow.contains('nodal return')) {
     addLink('Nodal Return', 'kb://transits/nodal-return',
-        Icons.track_changes_rounded);
+        PIcons.track_changes_rounded);
   }
   applyRules(_kCycleTransitRules);
   if (catLow == 'lunation' ||
       ['eclipse', 'full moon', 'new moon', 'syzygy'].any(headLow.contains)) {
     if (headLow.contains('eclipse')) {
-      addLink('Eclipses', 'kb://lunations/eclipses', Icons.brightness_2_rounded);
+      addLink('Eclipses', 'kb://lunations/eclipses', PIcons.brightness_2_rounded);
     } else if (headLow.contains('full moon')) {
       addLink('Full Moon', 'kb://lunations/full-moon',
-          Icons.brightness_3_rounded);
+          PIcons.brightness_3_rounded);
     } else if (headLow.contains('new moon')) {
       addLink(
-          'New Moon', 'kb://lunations/new-moon', Icons.brightness_1_outlined);
+          'New Moon', 'kb://lunations/new-moon', PIcons.brightness_1_outlined);
     } else {
-      addLink('Syzygy Mechanics', 'kb://astronomy/syzygy', Icons.toll_rounded);
+      addLink('Syzygy Mechanics', 'kb://astronomy/syzygy', PIcons.toll_rounded);
     }
   }
   applyRules(_kPostLunationTransitRules);
@@ -387,28 +388,28 @@ List<({String label, String slug, IconData icon})>
     addLink(
       aspectName.trim(),
       knowledgeSlugForAspectName(aspectName),
-      Icons.hub_rounded,
+      PIcons.hub_rounded,
     );
   }
   if (cleanA.isNotEmpty) {
     addLink(
       cleanA,
       knowledgeSlugForBodyName(cleanA),
-      Icons.auto_awesome_rounded,
+      PIcons.auto_awesome_rounded,
     );
   }
   if (cleanB.isNotEmpty && cleanB.toLowerCase() != aLow) {
     addLink(
       cleanB,
       knowledgeSlugForBodyName(cleanB),
-      Icons.brightness_5_rounded,
+      PIcons.brightness_5_rounded,
     );
   }
   if (out.isEmpty) {
     addLink(
       'Planetary Cycles',
       'kb://astronomy/planetary-phases-and-seasons',
-      Icons.menu_book_rounded,
+      PIcons.menu_book_rounded,
     );
   }
   return out;
@@ -490,7 +491,7 @@ Future<void> _showKbTooltipDialog({
           TextButton.icon(
             onPressed: () =>
                 ParabolaPlatformService.instance.openExternalUrl(nasaUrl),
-            icon: const Icon(Icons.open_in_new_rounded, size: 15),
+            icon: const Icon(PIcons.open_in_new_rounded, size: 15),
             label: const Text('NASA'),
           ),
         TextButton(
@@ -503,7 +504,7 @@ Future<void> _showKbTooltipDialog({
             Navigator.pop(ctx);
             showKnowledgebaseArticleSheet(context, slug: openSlug);
           },
-          icon: const Icon(Icons.menu_book_rounded, size: 15),
+          icon: const Icon(PIcons.menu_book_rounded, size: 15),
           label: const Text('Open Article'),
         ),
       ],
@@ -820,7 +821,7 @@ class TransitTooltipCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.menu_book_rounded,
+                              PIcons.menu_book_rounded,
                               size: 12,
                               color: color,
                             ),
@@ -921,7 +922,7 @@ void _showRichKbTooltipPopover({
                 Navigator.pop(ctx);
                 showKnowledgebaseArticleSheet(context, slug: secondaryLink.slug);
               },
-              icon: const Icon(Icons.explore_outlined, size: 15),
+              icon: const Icon(PIcons.explore_outlined, size: 15),
               label: Text(secondaryLink.label),
             ),
   );
@@ -983,7 +984,7 @@ void showDecanTooltipPopover(
         'Chaldean Face #${d.globalIndex + 1}/36 ruled by ${d.chaldeanRuler}, paired harmonically with ${d.d3Sign.name} (${d.d3Sign.traditionalRuler}) in Vedic Drekkana (D-3) & Triplicity decanates.',
     kbSlug: d.slugUri,
     accentColor: color,
-    leadingIcon: Icon(Icons.pie_chart_outline_rounded, size: 19, color: color),
+    leadingIcon: Icon(PIcons.pie_chart_outline_rounded, size: 19, color: color),
     bulletFacts: [
       'Span in ${s.name}: ${d.startDeg}°–${d.endDeg}° (Abs: ${d.absStartDeg}°–${d.absEndDeg}°)',
       'Chaldean Face Ruler: ${d.chaldeanRuler}',
@@ -1095,7 +1096,7 @@ class AstroInfoTooltipBadge extends StatelessWidget {
     required this.summary,
     required this.kbSlug,
     this.bulletFacts = const [],
-    this.icon = Icons.info_outline_rounded,
+    this.icon = PIcons.info_outline_rounded,
     this.customIcon,
     this.accentColor,
     this.compact = false,

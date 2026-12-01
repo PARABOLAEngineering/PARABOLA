@@ -8,6 +8,7 @@ import '../services/platform_service.dart';
 import '../services/support_service.dart';
 import '../theme.dart';
 import 'app_feedback.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens the pure-FOSS Support PARABOLA & Voluntary Sponsorship bottom sheet.
 Future<void> showSupportParabolaSheet(BuildContext context) {
@@ -104,19 +105,19 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
   IconData _iconForSupportId(String id) {
     switch (id) {
       case 'patreon':
-        return Icons.workspace_premium_rounded;
+        return PIcons.workspace_premium_rounded;
       case 'kofi':
-        return Icons.coffee_rounded;
+        return PIcons.coffee_rounded;
       case 'strike':
-        return Icons.bolt_rounded;
+        return PIcons.bolt_rounded;
       case 'cashapp':
-        return Icons.attach_money_rounded;
+        return PIcons.attach_money_rounded;
       case 'github_sponsors':
-        return Icons.code_rounded;
+        return PIcons.code_rounded;
       case 'x_social':
-        return Icons.alternate_email_rounded;
+        return PIcons.alternate_email_rounded;
       default:
-        return Icons.favorite_rounded;
+        return PIcons.favorite_rounded;
     }
   }
 
@@ -201,12 +202,12 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                       minimumSize: const Size.square(36),
                       padding: EdgeInsets.zero,
                     ),
-                    icon: Icon(Icons.copy_rounded,
+                    icon: Icon(PIcons.copy_rounded,
                         size: 14, color: AppTheme.textMuted),
                     onPressed: () => _copyUrl(activeUrl),
                   ),
                   Icon(
-                    Icons.open_in_new_rounded,
+                    PIcons.open_in_new_rounded,
                     size: 14,
                     color: AppTheme.secondary,
                   ),
@@ -247,7 +248,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
-                    Icons.volunteer_activism_rounded,
+                    PIcons.volunteer_activism_rounded,
                     color: AppTheme.secondary,
                     size: 20,
                   ),
@@ -280,7 +281,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                 ),
                 IconButton(
                   tooltip: 'Close',
-                  icon: Icon(Icons.close, color: AppTheme.textMuted),
+                  icon: Icon(PIcons.close, color: AppTheme.textMuted),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -331,7 +332,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          icon: const Icon(Icons.favorite_rounded, size: 17),
+                          icon: const Icon(PIcons.favorite_rounded, size: 17),
                           label: Text(
                             _openingDonate ? 'Opening...' : 'Sponsor on Patreon',
                             style: const TextStyle(fontWeight: FontWeight.w700),
@@ -358,7 +359,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        icon: const Icon(PIcons.copy_rounded, size: 16),
                         label: const Text('Copy'),
                         onPressed: () => _copyUrl(primaryDonateUrl),
                       ),
@@ -416,7 +417,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                               height: 15,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.play_circle_outline_rounded,
+                          : const Icon(PIcons.play_circle_outline_rounded,
                               size: 17),
                       label: Text(
                         _showingSponsor
@@ -467,7 +468,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                     alignment: Alignment.centerLeft,
                     child: OutlinedButton.icon(
                       key: const Key('support_open_source_licenses_btn'),
-                      icon: const Icon(Icons.gavel_rounded, size: 16),
+                      icon: const Icon(PIcons.gavel_rounded, size: 16),
                       label: const Text('Open-Source Licenses & Attributions'),
                       onPressed: () {
                         showLicensePage(

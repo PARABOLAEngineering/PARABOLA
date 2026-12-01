@@ -11,6 +11,7 @@ import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
 import 'liquid_glass.dart';
+import '../icons/parabola_icons.dart';
 
 Directory resolveLocalVaultRoot() {
   final custom = Platform.environment['PARABOLA_VAULT_DIR']?.trim() ?? '';
@@ -887,7 +888,7 @@ class IosGroupedRow extends StatelessWidget {
               ),
               trailing ??
                   Icon(
-                    Icons.chevron_right_rounded,
+                    PIcons.chevron_right_rounded,
                     size: 18,
                     color: AppTheme.textMuted,
                   ),
@@ -1098,7 +1099,7 @@ class TraditionLensChipBar extends StatelessWidget {
                 ),
               if (onOpenSheet != null)
                 ActionChip(
-                  avatar: Icon(Icons.tune_rounded,
+                  avatar: Icon(PIcons.tune_rounded,
                       size: 14, color: AppTheme.secondary),
                   label: const Text('Customize', style: TextStyle(fontSize: 11)),
                   visualDensity: VisualDensity.compact,
@@ -1221,7 +1222,7 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
       context: context,
       sheetKey: const Key('tradition_lenses_sheet'),
       minChildSize: 0.45,
-      icon: Icons.filter_alt_rounded,
+      icon: PIcons.filter_alt_rounded,
       title: initL10n.kbTraditionLensesTitle,
       trailingBuilder: (tCtx, ctrl) {
         final l10n = l10nOf(tCtx);
@@ -1389,7 +1390,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
       context: context,
       sheetKey: const Key('chart_wallpaper_sheet'),
       minChildSize: 0.48,
-      icon: Icons.wallpaper_rounded,
+      icon: PIcons.wallpaper_rounded,
       title: 'Chart Wallpaper & Frosted Glass',
       trailingBuilder: (_, ctrl) {
         final app = ctrl.chartAppearance;
@@ -1504,7 +1505,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                                         ),
                                       ),
                                       child: p.id == 'none'
-                                          ? Icon(Icons.layers_clear_rounded,
+                                          ? Icon(PIcons.layers_clear_rounded,
                                               size: 20, color: AppTheme.textMuted)
                                           : null,
                                     ),
@@ -1551,7 +1552,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                     final file = resolveWallpaperFile(w.path);
                     final thumbFallback = Center(
                       child: Icon(
-                        Icons.image_not_supported_rounded,
+                        PIcons.image_not_supported_rounded,
                         size: 20,
                         color: AppTheme.textMuted,
                       ),
@@ -1615,7 +1616,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                                       ),
                                       // White over the dark scrim reads on every theme.
                                       child: const Icon(
-                                        Icons.close_rounded,
+                                        PIcons.close_rounded,
                                         size: 14,
                                         color: Colors.white,
                                       ),
@@ -1647,7 +1648,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
               OutlinedButton.icon(
                 key: const Key('wallpaper_pick_custom_btn'),
                 onPressed: pickCustomPhoto,
-                icon: const Icon(Icons.add_photo_alternate_rounded, size: 18),
+                icon: const Icon(PIcons.add_photo_alternate_rounded, size: 18),
                 label: const Text('Add wallpaper'),
               ),
               const SizedBox(height: 14),
@@ -1775,9 +1776,9 @@ Widget _glyphPackRow(
   return IosGroupedRow(
     key: key,
     icon: switch (pack) {
-      GlyphPack.classic => Icons.text_fields_rounded,
-      GlyphPack.emoji => Icons.emoji_emotions_rounded,
-      GlyphPack.emojiPaired => Icons.palette_rounded,
+      GlyphPack.classic => PIcons.text_fields_rounded,
+      GlyphPack.emoji => PIcons.emoji_emotions_rounded,
+      GlyphPack.emojiPaired => PIcons.palette_rounded,
     },
     iconBgColor: pack == GlyphPack.classic
         ? AppTheme.secondary
@@ -1785,7 +1786,7 @@ Widget _glyphPackRow(
     title: title,
     subtitle: subtitle,
     trailing: Icon(
-      selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+      selected ? PIcons.check_circle_rounded : PIcons.circle_outlined,
       size: 19,
       color: selected ? AppTheme.secondary : AppTheme.textMuted,
     ),
@@ -1798,7 +1799,7 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
       context: context,
       sheetKey: const Key('chart_glyph_sheet'),
       minChildSize: 0.55,
-      icon: Icons.palette_rounded,
+      icon: PIcons.palette_rounded,
       title: 'Planet Glyphs & Colors',
       trailingBuilder: (_, ctrl) {
         if (ctrl.chartAppearance.glyphs.overrides.isEmpty) return null;
@@ -1949,6 +1950,14 @@ Widget _glyphBodyRow(
       );
     }
     final text = override?.text ?? packGlyph;
+    if (override?.text == null && style.pack == GlyphPack.emoji && emojiPackGlyph(body) != null) {
+      return SvgPicture.asset(
+        twemojiAsset(packGlyph),
+        width: 24,
+        height: 24,
+        errorBuilder: (_, _, _) => Text(text, style: const TextStyle(fontSize: 20)),
+      );
+    }
     return Text(
       text,
       style: TextStyle(
@@ -2005,7 +2014,7 @@ Widget _glyphBodyRow(
         ),
         _glyphIconButton(
           key: Key('glyph_color_btn_$key'),
-          icon: Icons.palette_outlined,
+          icon: PIcons.palette_outlined,
           tooltip: 'Custom colour',
           onPressed: () async {
             final choice = await _showGlyphColorDialog(ctx, previewColor);
@@ -2014,7 +2023,7 @@ Widget _glyphBodyRow(
         ),
         _glyphIconButton(
           key: Key('glyph_text_btn_$key'),
-          icon: Icons.text_fields_rounded,
+          icon: PIcons.text_fields_rounded,
           tooltip: 'Type a symbol or emoji',
           onPressed: () async {
             final text = await _showGlyphTextDialog(ctx, override?.text);
@@ -2023,13 +2032,13 @@ Widget _glyphBodyRow(
         ),
         _glyphIconButton(
           key: Key('glyph_image_btn_$key'),
-          icon: Icons.add_photo_alternate_outlined,
+          icon: PIcons.add_photo_alternate_outlined,
           tooltip: 'Import PNG or SVG',
           onPressed: () => _pickGlyphArtwork(ctx, ctrl, body),
         ),
         _glyphIconButton(
           key: Key('glyph_clear_btn_$key'),
-          icon: Icons.undo_rounded,
+          icon: PIcons.undo_rounded,
           tooltip: 'Reset this body',
           onPressed: override == null ? null : () => ctrl.clearGlyphOverride(body),
         ),
@@ -2108,7 +2117,7 @@ Future<_GlyphColorChoice?> _showGlyphColorDialog(
                 key: const Key('glyph_color_theme_btn'),
                 onPressed: () =>
                     Navigator.pop(ctx, const _GlyphColorChoice(null)),
-                icon: const Icon(Icons.format_color_reset_rounded, size: 17),
+                icon: const Icon(PIcons.format_color_reset_rounded, size: 17),
                 label: const Text('Use theme colour'),
               ),
             ],
@@ -2338,8 +2347,8 @@ Future<bool> confirmDestructiveAction(
         children: [
           Icon(
             isPermanent
-                ? Icons.warning_amber_rounded
-                : Icons.delete_outline_rounded,
+                ? PIcons.warning_amber_rounded
+                : PIcons.delete_outline_rounded,
             color: AppTheme.error,
             size: 22,
           ),

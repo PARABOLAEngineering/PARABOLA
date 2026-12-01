@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme.dart';
 import '../liquid_glass.dart';
+import '../../icons/parabola_icons.dart';
 
 /// One destination in the Computation Hub.
 class ComputationHubAction {
@@ -249,7 +250,7 @@ class _HubTile extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpace.sm),
                   Icon(
-                    Icons.chevron_right_rounded,
+                    PIcons.chevron_right_rounded,
                     size: 20,
                     color: AppTheme.textMuted,
                   ),

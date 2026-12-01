@@ -12,6 +12,7 @@ import '../theme.dart';
 import 'acg_globe_painter.dart';
 import 'acg_view_screen.dart' show AcgWorldMapPainter;
 import 'chart_wheel_painter.dart';
+import '../icons/parabola_icons.dart';
 
 double _bodyLonDeg(Map<String, dynamic> m) =>
     ((m['lon'] ?? m['longitude'] ?? 0) as num).toDouble();
@@ -203,7 +204,7 @@ class _StageHeaderBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.cast_connected_rounded,
+                Icon(PIcons.cast_connected_rounded,
                     color: AppTheme.secondary, size: 15),
                 const SizedBox(width: 6),
                 Text(
@@ -277,7 +278,7 @@ class _StageHeaderBar extends StatelessWidget {
             const SizedBox(width: 10),
             IconButton(
               tooltip: 'Close Preview',
-              icon: Icon(Icons.close_rounded, color: AppTheme.text),
+              icon: Icon(PIcons.close_rounded, color: AppTheme.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],

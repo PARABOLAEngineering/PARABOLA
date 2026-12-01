@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Searchable PARABOLA Script (`pscript-v1`) Language Reference & Recipe Catalog,
 /// gated behind Developer Options.
@@ -94,7 +95,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
             key: const Key('script_guide_search_field'),
             controller: _searchController,
             decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search_rounded),
+              prefixIcon: Icon(PIcons.search_rounded),
               hintText: 'Search syntax, predicates, or recipes...',
               isDense: true,
               border: OutlineInputBorder(),
@@ -241,7 +242,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
                             );
                           }
                         },
-                        icon: const Icon(Icons.code_rounded, size: 16),
+                        icon: const Icon(PIcons.code_rounded, size: 16),
                         label: const Text('Load in Scripting Studio'),
                       ),
                     ),

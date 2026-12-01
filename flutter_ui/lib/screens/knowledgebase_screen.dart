@@ -5,6 +5,7 @@ import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../icons/parabola_icons.dart';
 
 /// Dedicated full-screen Knowledgebase destination (`/knowledgebase`),
 /// presenting NASA Full-HD scientific entries, tradition lenses, and user contributions.
@@ -31,13 +32,13 @@ class KnowledgebaseScreen extends StatelessWidget {
       IconButton(
         key: const Key('kb_screen_lenses_btn'),
         tooltip: l10n.kbTraditionLensesTitle,
-        icon: Icon(Icons.filter_alt_outlined, color: AppTheme.secondary),
+        icon: Icon(PIcons.filter_alt_outlined, color: AppTheme.secondary),
         onPressed: () => showTraditionLensesSheet(context),
       ),
       IconButton(
         key: const Key('kb_screen_contribute_btn'),
         tooltip: l10n.kbContributeButton,
-        icon: Icon(Icons.add_circle_outline_rounded, color: AppTheme.primary),
+        icon: Icon(PIcons.add_circle_outline_rounded, color: AppTheme.primary),
         onPressed: () => showKnowledgeEntryEditorSheet(context),
       ),
     ];
@@ -72,12 +73,12 @@ class KnowledgebaseScreen extends StatelessWidget {
             tabs: [
               Tab(
                 key: const Key('kb_tab_articles'),
-                icon: const Icon(Icons.public_rounded, size: 18),
+                icon: const Icon(PIcons.public_rounded, size: 18),
                 text: l10n.kbTabScienceTraditions,
               ),
               Tab(
                 key: const Key('kb_tab_library'),
-                icon: const Icon(Icons.menu_book_rounded, size: 18),
+                icon: const Icon(PIcons.menu_book_rounded, size: 18),
                 text: l10n.kbTabClassicalLibrary,
               ),
             ],

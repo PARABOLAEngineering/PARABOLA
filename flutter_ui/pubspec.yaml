@@ -14,6 +14,8 @@ dependencies:
   intl: any
   ffi: ^2.2.0
   flutter_svg: ^2.5.1
+  # Framework7's Apple-style icon font (MIT); PARABOLA's icon set, see lib/icons.
+  cupertino_icons: ^1.0.9
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +34,7 @@ flutter:
     - assets/images/parabola_logo.png
     - assets/fonts/DEJAVU-LICENSE.txt
     - assets/glyphs/
+    - assets/twemoji/
     - assets/licenses/
     - assets/knowledge/nasa/
     - assets/wallpapers/

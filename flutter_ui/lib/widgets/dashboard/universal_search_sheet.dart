@@ -6,6 +6,7 @@ import '../../services/feature_route_dispatcher.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../liquid_glass.dart';
+import '../../icons/parabola_icons.dart';
 
 Future<void> showUniversalSearchSheet(
   BuildContext context, {
@@ -139,7 +140,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        Icon(Icons.travel_explore_rounded,
+                        Icon(PIcons.travel_explore_rounded,
                             color: AppTheme.primary, size: 20),
                         const SizedBox(width: 8),
                         Expanded(
@@ -155,7 +156,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                         const LanguageQuickToggleButton(),
                         IconButton(
                           tooltip: 'Close search',
-                          icon: Icon(Icons.close,
+                          icon: Icon(PIcons.close,
                               size: 18, color: AppTheme.textMuted),
                           onPressed: () => Navigator.pop(context),
                         ),
@@ -169,7 +170,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
                         hintText: l10nOf(context).searchModalHint,
-                        prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                        prefixIcon: const Icon(PIcons.search_rounded, size: 18),
                         isDense: true,
                         filled: true,
                         fillColor: AppTheme.surfaceHighlight,
@@ -205,7 +206,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
               Expanded(
                 child: hits.isEmpty
                     ? const AstroEmptyState(
-                        icon: Icons.search_off_rounded,
+                        icon: PIcons.search_off_rounded,
                         title: 'No matching tools or entries',
                         subtitle:
                             'Try terms like Nadiamsa, Ashtakavarga, Almuten, Jaimini, or KP.',
@@ -260,8 +261,8 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                                           : 'Pin to Dashboard',
                                       icon: Icon(
                                         pinned
-                                            ? Icons.push_pin_rounded
-                                            : Icons.push_pin_outlined,
+                                            ? PIcons.push_pin_rounded
+                                            : PIcons.push_pin_outlined,
                                         size: 18,
                                         color: pinned
                                             ? AppTheme.gold
@@ -277,7 +278,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                                         );
                                       },
                                     )
-                                  : Icon(Icons.chevron_right_rounded,
+                                  : Icon(PIcons.chevron_right_rounded,
                                       color: AppTheme.textMuted),
                               onTap: () {
                                 Navigator.pop(context);

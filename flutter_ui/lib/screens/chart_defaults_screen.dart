@@ -8,6 +8,7 @@ import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
+import '../icons/parabola_icons.dart';
 
 final List<Map<String, dynamic>> _kDefaultsPreviewPlanets = [
   {
@@ -132,7 +133,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     child: TextField(
                       decoration: InputDecoration(
                         hintText: hintText,
-                        prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                        prefixIcon: const Icon(PIcons.search_rounded, size: 18),
                         filled: true,
                         fillColor: AppTheme.surfaceHighlight,
                         border: OutlineInputBorder(
@@ -168,7 +169,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               badgeFor(item),
                               if (selected) ...[
                                 const SizedBox(width: 8),
-                                Icon(Icons.check_rounded,
+                                Icon(PIcons.check_rounded,
                                     color: AppTheme.primary, size: 18),
                               ],
                             ],
@@ -464,7 +465,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               const LanguageQuickToggleButton(),
               TextButton.icon(
                 onPressed: () => ctrl.resetDefaultChartSettings(),
-                icon: Icon(Icons.restart_alt_rounded,
+                icon: Icon(PIcons.restart_alt_rounded,
                     size: 16, color: AppTheme.secondary),
                 label: Text('Reset',
                     style: TextStyle(color: AppTheme.secondary, fontSize: 12)),
@@ -585,7 +586,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         child: ActionChip(
                           key: Key('chart_defaults_preset_${preset.id}'),
                           avatar: Icon(
-                            Icons.auto_awesome_rounded,
+                            PIcons.auto_awesome_rounded,
                             size: 14,
                             color: defs.houseSystem == preset.settings.houseSystem &&
                                     defs.zodiacMode ==
@@ -621,11 +622,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                 decoration: InputDecoration(
                   hintText:
                       'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...',
-                  prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                  prefixIcon: const Icon(PIcons.search_rounded, size: 18),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
                           tooltip: 'Clear search',
-                          icon: const Icon(Icons.clear_rounded, size: 18),
+                          icon: const Icon(PIcons.clear_rounded, size: 18),
                           onPressed: () {
                             _searchCtrl.clear();
                             setState(() => _query = '');
@@ -650,7 +651,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                   children: [
                     IosGroupedRow(
                       key: const Key('chart_defaults_hsys_row'),
-                      icon: Icons.pie_chart_outline_rounded,
+                      icon: PIcons.pie_chart_outline_rounded,
                       iconBgColor: AppTheme.primary,
                       title: 'House System (22 Systems)',
                       subtitle:
@@ -676,7 +677,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     if (defs.zodiacMode == 'sidereal') ...[
                       IosGroupedRow(
                         key: const Key('chart_defaults_ayanamsa_row'),
-                        icon: Icons.stars_rounded,
+                        icon: PIcons.stars_rounded,
                         iconBgColor: AppTheme.secondary,
                         title: 'Ayanamsa (47 Built-in Choices)',
                         subtitle: kBuiltinAyanamsas
@@ -798,7 +799,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               IconButton(
                                 tooltip: 'Decrease harmonic number',
                                 visualDensity: VisualDensity.compact,
-                                icon: const Icon(Icons.remove_circle_outline,
+                                icon: const Icon(PIcons.remove_circle_outline,
                                     size: 18),
                                 onPressed: defs.harmonicNumber > 1
                                     ? () => _update(defs.copyWith(
@@ -809,7 +810,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               IconButton(
                                 tooltip: 'Increase harmonic number',
                                 visualDensity: VisualDensity.compact,
-                                icon: const Icon(Icons.add_circle_outline,
+                                icon: const Icon(PIcons.add_circle_outline,
                                     size: 18),
                                 onPressed: defs.harmonicNumber < 360
                                     ? () => _update(defs.copyWith(
@@ -1265,7 +1266,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 context,
                                 slug: 'kb://traditions/vimshottari-dasha',
                               ),
-                              icon: Icon(Icons.menu_book_rounded,
+                              icon: Icon(PIcons.menu_book_rounded,
                                   size: 14, color: AppTheme.secondary),
                               label: Text(
                                 'Read Knowledgebase: Vimshottari & Yogini Dashas',
@@ -1339,7 +1340,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 context,
                                 slug: 'kb://traditions/vedic-square-charts',
                               ),
-                              icon: Icon(Icons.menu_book_rounded,
+                              icon: Icon(PIcons.menu_book_rounded,
                                   size: 14, color: AppTheme.secondary),
                               label: Text(
                                 'Read Knowledgebase: North & South Indian Square Charts',
@@ -1419,7 +1420,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                   context,
                                   slug: 'kb://traditions/decans-faces',
                                 ),
-                                icon: const Icon(Icons.menu_book_outlined,
+                                icon: const Icon(PIcons.menu_book_outlined,
                                     size: 15),
                                 label: const Text('What are Decans?'),
                               ),
@@ -1617,7 +1618,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       ),
                     ),
                     IosGroupedRow(
-                      icon: Icons.badge_outlined,
+                      icon: PIcons.badge_outlined,
                       iconBgColor: const Color(0xFF5E5CE6),
                       title: prof.hasProfile
                           ? 'Investigator: ${prof.displayName}'
@@ -1635,7 +1636,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       child: OutlinedButton.icon(
                         key: const Key('chart_defaults_reset_btn'),
                         onPressed: () => ctrl.resetDefaultChartSettings(),
-                        icon: const Icon(Icons.restore_rounded, size: 18),
+                        icon: const Icon(PIcons.restore_rounded, size: 18),
                         label: const Text('Reset All Chart Defaults to Standard'),
                       ),
                     ),

@@ -5,6 +5,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
+import '../../icons/parabola_icons.dart';
 
 /// Modular Tropical, Hellenistic, Medieval & Uranian panels for
 /// `AdvancedAnalysisHubScreen`.
@@ -80,7 +81,7 @@ Widget _buildOverviewPanel(
     key: const Key('obs_panel_overview'),
     title: 'Unified Epoch Brief',
     subtitle: 'Sidereal Panchanga + Cross-System Anchors',
-    icon: Icons.auto_awesome_mosaic_rounded,
+    icon: PIcons.auto_awesome_mosaic_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -111,7 +112,7 @@ Widget _buildOverviewPanel(
           runSpacing: 8,
           children: [
             ActionChip(
-              avatar: const Icon(Icons.open_in_new_rounded, size: 15),
+              avatar: const Icon(PIcons.open_in_new_rounded, size: 15),
               label: const Text('Main Graphical Chart', style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
@@ -120,7 +121,7 @@ Widget _buildOverviewPanel(
               ),
             ),
             ActionChip(
-              avatar: const Icon(Icons.timeline_rounded, size: 15),
+              avatar: const Icon(PIcons.timeline_rounded, size: 15),
               label: const Text('Dasha Timeline', style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
@@ -129,7 +130,7 @@ Widget _buildOverviewPanel(
               ),
             ),
             ActionChip(
-              avatar: const Icon(Icons.timelapse_rounded, size: 15),
+              avatar: const Icon(PIcons.timelapse_rounded, size: 15),
               label: const Text('Zodiacal Releasing', style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
@@ -151,7 +152,7 @@ Widget _buildOverlaysControlPanel() {
     key: const Key('chart_overlays_control_card'),
     title: 'Live Chart Wheel & Vedic Square Overlays',
     subtitle: 'Persisted cleanly inside Default Chart Settings',
-    icon: Icons.layers_rounded,
+    icon: PIcons.layers_rounded,
     child: Column(
       children: [
         SwitchListTile.adaptive(
@@ -222,7 +223,7 @@ Widget _buildTropicalDignitiesPanel(
   return AstroSectionCard(
     key: const Key('obs_panel_dignities'),
     title: 'Essential Dignities, Bounds & Sect',
-    icon: Icons.shield_outlined,
+    icon: PIcons.shield_outlined,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -279,7 +280,7 @@ Widget _buildMasterOfNativityPanel(
     subtitle: modernActive
         ? 'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master'
         : 'Classical steward selection — Sun is never Master of the Nativity',
-    icon: Icons.workspace_premium_rounded,
+    icon: PIcons.workspace_premium_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -430,7 +431,7 @@ Widget _buildAntisciaPanel(Map<String, dynamic> rep) {
         title: 'Antiscia (180° − λ) & Contra-Antiscia (360° − λ)',
         subtitle: rep['frameNote']?.toString() ??
             'Solstice axis mirrors & declinational parallels',
-        icon: Icons.flip_rounded,
+        icon: PIcons.flip_rounded,
         child: points.isEmpty
             ? Text(
                 'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.',
@@ -452,7 +453,7 @@ Widget _buildAntisciaPanel(Map<String, dynamic> rep) {
         const SizedBox(height: 10),
         AstroSectionCard(
           title: 'Active Mirror Contacts (${contacts.length})',
-          icon: Icons.compare_arrows_rounded,
+          icon: PIcons.compare_arrows_rounded,
           child: AstroScrollableDataTable(
             columns: const ['Body A', 'Kind', 'Body B', 'Orb'],
             rows: contacts
@@ -483,7 +484,7 @@ Widget _buildZrBridgePanel(
     key: const Key('obs_panel_zr_bridge'),
     title: 'Zodiacal Releasing (Hellenistic Time-Lords)',
     subtitle: 'Lot of ${lots[lotIndex.clamp(0, lots.length - 1)]}',
-    icon: Icons.timelapse_rounded,
+    icon: PIcons.timelapse_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -494,7 +495,7 @@ Widget _buildZrBridgePanel(
             args['initialLotIndex'] = lotIndex;
             Navigator.pushNamed(context, '/zr_view', arguments: args);
           },
-          icon: const Icon(Icons.timelapse_rounded, size: 16),
+          icon: const Icon(PIcons.timelapse_rounded, size: 16),
           label: Text(l10nOf(context).obsOpenFullZrBtn),
         ),
         const SizedBox(height: 10),
@@ -541,7 +542,7 @@ Widget _buildProfectionsFirdariaPanel(Map<String, dynamic> p) {
   return AstroSectionCard(
     key: const Key('obs_panel_profections'),
     title: 'Annual Profections & Persian Firdaria',
-    icon: Icons.rotate_right_rounded,
+    icon: PIcons.rotate_right_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -601,7 +602,7 @@ Widget _buildPrimaryDirectionsPanel(Map<String, dynamic> root) {
       AstroSectionCard(
         key: const Key('obs_panel_primary_directions'),
         title: 'Primary Directions & Distributions Through Bounds',
-        icon: Icons.explore_rounded,
+        icon: PIcons.explore_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -610,7 +611,7 @@ Widget _buildPrimaryDirectionsPanel(Map<String, dynamic> root) {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: AstroStatusPill(
                   label: pd['statusNote']?.toString() ?? 'Polar Circle Guard Active',
-                  icon: Icons.warning_amber_rounded,
+                  icon: PIcons.warning_amber_rounded,
                 ),
               ),
             if (hits.isNotEmpty)
@@ -665,7 +666,7 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
       AstroSectionCard(
         key: const Key('obs_panel_tropical_charts'),
         title: 'Addey Harmonics, Local Space Azimuths & 90° Dial',
-        icon: Icons.donut_large_rounded,
+        icon: PIcons.donut_large_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

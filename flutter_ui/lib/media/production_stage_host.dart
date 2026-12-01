@@ -10,6 +10,7 @@ import '../screens/acg_view_screen.dart' show AcgWorldMapPainter;
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';
 import 'production_models.dart';
+import '../icons/parabola_icons.dart';
 
 /// Deterministic production host reusing PARABOLA's actual ChartWheelPainter,
 /// AcgGlobePainter, AcgWorldMapPainter, and vector overlays driven strictly by
@@ -572,7 +573,7 @@ class _AcgGlobeStageLayout extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    use2dMap ? Icons.map_outlined : Icons.public,
+                    use2dMap ? PIcons.map_outlined : PIcons.public,
                     size: 16,
                     color: accent,
                   ),

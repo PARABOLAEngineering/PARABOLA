@@ -2905,6 +2905,17 @@ class ChartWheelPainter extends CustomPainter {
     );
   }
 
+  /// Bundled Twemoji when decoded, the system emoji font otherwise.
+  void _paintEmoji(
+      Canvas canvas, String emoji, Offset center, double fontSize, Color color) {
+    final art = GlyphAssetCache.instance.resolve(twemojiAsset(emoji));
+    if (art != null && art.isReady) {
+      _paintArtwork(canvas, art, center, fontSize, color: color, tint: false);
+      return;
+    }
+    _paintUserText(canvas, emoji, center, color: color, fontSize: fontSize);
+  }
+
   void _paintArtwork(
     Canvas canvas,
     GlyphArtwork art,
@@ -3143,12 +3154,12 @@ class ChartWheelPainter extends CustomPainter {
         if (override?.colorValue == null) {
           color = readableTint(kEmojiGlyphColors[emoji] ?? color, AppTheme.background);
         }
-        _paintUserText(
+        _paintEmoji(
           canvas,
           emoji,
           center.translate(-fontSize * 0.8, -fontSize * 0.62),
-          color: color,
-          fontSize: fontSize * 0.62,
+          fontSize * 0.62,
+          color,
         );
       }
     }
@@ -3156,13 +3167,7 @@ class ChartWheelPainter extends CustomPainter {
     if (glyphStyle.pack == GlyphPack.emoji) {
       final emoji = _packEmoji(body);
       if (emoji != null) {
-        _paintUserText(
-          canvas,
-          emoji,
-          center,
-          color: color,
-          fontSize: fontSize * 1.05,
-        );
+        _paintEmoji(canvas, emoji, center, fontSize * 1.05, color);
         _paintSuffix(canvas, suffix, center, fontSize, color);
         return;
       }

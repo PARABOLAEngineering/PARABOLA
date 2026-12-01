@@ -10,6 +10,7 @@ import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../icons/parabola_icons.dart';
 
 Map<String, dynamic>? _runPatternSearchIsolate(Map<String, dynamic> query) {
   return ParabolaBridge().findCelestialPatterns(query);
@@ -654,7 +655,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           .map(
             (kl) => ActionChip(
               avatar: bookIcon
-                  ? Icon(Icons.menu_book_rounded,
+                  ? Icon(PIcons.menu_book_rounded,
                       size: showSlug ? 14 : 13, color: AppTheme.secondary)
                   : Text((kl['symbol'] as String?) ?? '◈',
                       style: const TextStyle(fontSize: 12)),
@@ -755,7 +756,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                         ),
                       if (hasChartContext)
                         ActionChip(
-                          avatar: Icon(Icons.auto_graph_rounded,
+                          avatar: Icon(PIcons.auto_graph_rounded,
                               size: 16, color: AppTheme.secondary),
                           label: const Text('Match Chart\'s Sky Pattern',
                               style: TextStyle(fontSize: 11)),
@@ -822,7 +823,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                               bodyA: 4, bodyB: 6, angleDeg: 90.0, orbDeg: 3.0));
                         });
                       },
-                      icon: const Icon(Icons.add_circle_outline, size: 16),
+                      icon: const Icon(PIcons.add_circle_outline, size: 16),
                       label: const Text('Add Clause'),
                     ),
                   ],
@@ -996,7 +997,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                               height: 14,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.saved_search_rounded, size: 18),
+                          : const Icon(PIcons.saved_search_rounded, size: 18),
                       label: Text(_searching
                           ? 'SCANNING DE441...'
                           : 'SEARCH ACROSS TIME'),
@@ -1004,7 +1005,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     OutlinedButton.icon(
                       key: const Key('save_pattern_watch_btn'),
                       onPressed: _saveCurrentAsWatch,
-                      icon: const Icon(Icons.notifications_active_outlined,
+                      icon: const Icon(PIcons.notifications_active_outlined,
                           size: 16),
                       label: const Text('Save Alert Watch'),
                     ),
@@ -1104,7 +1105,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   trailing: kl != null
                       ? IconButton(
                           tooltip: 'Read ${grp['label']} Knowledgebase Guide',
-                          icon: Icon(Icons.menu_book_rounded,
+                          icon: Icon(PIcons.menu_book_rounded,
                               color: AppTheme.secondary, size: 18),
                           onPressed: () => _openKb((kl['slug'] as String?) ?? ''),
                         )
@@ -1255,7 +1256,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               if (_clauses.length > 1)
                 IconButton(
                   tooltip: 'Remove clause',
-                  icon: Icon(Icons.close, size: 16, color: AppTheme.error),
+                  icon: Icon(PIcons.close, size: 16, color: AppTheme.error),
                   onPressed: () => setState(() => _clauses.removeAt(idx)),
                 ),
             ],
@@ -1365,7 +1366,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             children: [
               OutlinedButton.icon(
                 onPressed: () => _openMatchInChart(m),
-                icon: const Icon(Icons.track_changes, size: 14),
+                icon: const Icon(PIcons.track_changes, size: 14),
                 label: const Text('Open Chart', style: TextStyle(fontSize: 11)),
               ),
               ..._kbActionChips(kLinks, limit: 3),
@@ -1433,7 +1434,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     ElevatedButton.icon(
                       key: const Key('refresh_alerts_btn'),
                       onPressed: _loadingAlerts ? null : _evaluateAlerts,
-                      icon: const Icon(Icons.refresh, size: 16),
+                      icon: const Icon(PIcons.refresh, size: 16),
                       label: const Text('Scan Alerts'),
                     ),
                   ],
@@ -1534,7 +1535,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                               ? const Key('dispatch_alert_push_btn')
                               : Key('dispatch_alert_push_btn_$idx'),
                           onPressed: () => _dispatchAlertNotification(a),
-                          icon: const Icon(Icons.notifications_active_rounded,
+                          icon: const Icon(PIcons.notifications_active_rounded,
                               size: 16),
                           label: const Text('Send Push Notification'),
                         ),
@@ -1568,7 +1569,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
                 trailing: IconButton(
                   tooltip: 'Delete saved watch',
-                  icon: Icon(Icons.delete_outline, color: AppTheme.error),
+                  icon: Icon(PIcons.delete_outline, color: AppTheme.error),
                   onPressed: () {
                     final updated =
                         ParabolaBridge().deletePatternWatch((w['id'] as String?) ?? '');

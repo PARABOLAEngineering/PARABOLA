@@ -5,6 +5,7 @@ import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../winding_controller.dart';
 import 'vedic_square_chart.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens the scrollable Varga D1–D150 accordion popup allowing the user to
 /// browse all 22 Vedic divisions, expand inline live previews and lineage
@@ -166,7 +167,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
                 child: Row(
                   children: [
-                    Icon(Icons.grid_view_rounded, color: AppTheme.gold, size: 20),
+                    Icon(PIcons.grid_view_rounded, color: AppTheme.gold, size: 20),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(
@@ -193,7 +194,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                     IconButton(
                       key: const Key('varga_accordion_close_btn'),
                       tooltip: 'Close',
-                      icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
+                      icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],
@@ -211,7 +212,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                         decoration: InputDecoration(
                           isDense: true,
                           hintText: l10n.vargaSearchHint,
-                          prefixIcon: Icon(Icons.search_rounded,
+                          prefixIcon: Icon(PIcons.search_rounded,
                               size: 16, color: AppTheme.textMuted),
                           filled: true,
                           fillColor: AppTheme.surfaceHighlight,
@@ -372,15 +373,15 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                                     Padding(
                                       padding: const EdgeInsets.only(right: 4),
                                       child: Icon(
-                                        Icons.check_circle_rounded,
+                                        PIcons.check_circle_rounded,
                                         size: 16,
                                         color: AppTheme.primary,
                                       ),
                                     ),
                                   Icon(
                                     isExpanded
-                                        ? Icons.expand_less_rounded
-                                        : Icons.expand_more_rounded,
+                                        ? PIcons.expand_less_rounded
+                                        : PIcons.expand_more_rounded,
                                     color: AppTheme.textMuted,
                                   ),
                                 ],
@@ -552,7 +553,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                   Navigator.pop(context);
                   await widget.onSettleDivision(m.code, _conventions);
                 },
-                icon: const Icon(Icons.check_rounded, size: 16),
+                icon: const Icon(PIcons.check_rounded, size: 16),
                 label: Text(l10n.vargaSettleAction(m.code)),
               ),
               if (widget.onSaveDivisionAsChart != null)
@@ -562,7 +563,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                     Navigator.pop(context);
                     await widget.onSaveDivisionAsChart!(m.code, _conventions);
                   },
-                  icon: const Icon(Icons.bookmark_add_outlined, size: 16),
+                  icon: const Icon(PIcons.bookmark_add_outlined, size: 16),
                   label: Text(l10n.vargaSaveChartAction),
                 ),
             ],

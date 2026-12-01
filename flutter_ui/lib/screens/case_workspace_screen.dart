@@ -31,6 +31,7 @@ import '../widgets/qr_share_sheet.dart';
 import '../widgets/vault_lock_gate.dart';
 import '../widgets/vault_security_dialogs.dart';
 import 'chart_wheel_painter.dart';
+import '../icons/parabola_icons.dart';
 
 class CaseWorkspaceScreen extends StatefulWidget {
   final Map<String, dynamic>? initialCase;
@@ -718,8 +719,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         tooltip: isEncrypted ? manageTooltip : encryptTooltip,
         icon: Icon(
           isEncrypted
-              ? Icons.enhanced_encryption_rounded
-              : Icons.lock_outline_rounded,
+              ? PIcons.enhanced_encryption_rounded
+              : PIcons.lock_outline_rounded,
           color: iconColor ?? (isEncrypted ? AppTheme.success : AppTheme.textMuted),
           size: size,
         ),
@@ -1066,7 +1067,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         }
                       });
                     },
-                    icon: const Icon(Icons.folder_open_rounded, size: 18),
+                    icon: const Icon(PIcons.folder_open_rounded, size: 18),
                     label: const Text('Choose Files from Device'),
                   ),
                   if (pickedFiles.isNotEmpty) ...[
@@ -1083,7 +1084,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.insert_drive_file_outlined,
+                            Icon(PIcons.insert_drive_file_outlined,
                                 size: 16, color: AppTheme.secondary),
                             const SizedBox(width: 8),
                             Expanded(
@@ -1112,7 +1113,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),
-                              icon: Icon(Icons.close_rounded,
+                              icon: Icon(PIcons.close_rounded,
                                   size: 16, color: AppTheme.textMuted),
                               onPressed: () {
                                 setDialogState(() => pickedFiles.remove(f));
@@ -1255,7 +1256,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 minimumSize: Size.square(40),
                 padding: EdgeInsets.zero,
               ),
-              icon: Icon(Icons.cast_rounded,
+              icon: Icon(PIcons.cast_rounded,
                   color: AppTheme.secondary, size: 18),
               onPressed: () {
                 final primary = _primaryChart;
@@ -1276,7 +1277,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               minimumSize: Size.square(40),
               padding: EdgeInsets.zero,
             ),
-            icon: Icon(Icons.auto_awesome_rounded,
+            icon: Icon(PIcons.auto_awesome_rounded,
                 color: AppTheme.secondary, size: 19),
             onPressed: _primaryChart == null && !ParabolaBridge.isAvailable
                 ? null
@@ -1292,7 +1293,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 minimumSize: Size.square(40),
                 padding: EdgeInsets.zero,
               ),
-              icon: Icon(Icons.open_in_new_rounded,
+              icon: Icon(PIcons.open_in_new_rounded,
                   color: AppTheme.secondary, size: 18),
               onPressed: () {
                 ParabolaPlatformService.instance.openNewDesktopWindow(
@@ -1313,7 +1314,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               borderRadius: BorderRadius.circular(14),
               side: BorderSide(color: AppTheme.border),
             ),
-            icon: Icon(Icons.qr_code_2_rounded,
+            icon: Icon(PIcons.qr_code_2_rounded,
                 color: AppTheme.secondary, size: 20),
             onSelected: (v) async {
               if (v == 'share_case' && _caseId != null) {
@@ -1394,7 +1395,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 child: ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.auto_awesome_rounded,
+                  leading: Icon(PIcons.auto_awesome_rounded,
                       color: AppTheme.primary),
                   title: Text('Mass Import Rival Charts',
                       style: TextStyle(color: AppTheme.text)),
@@ -1408,7 +1409,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading:
-                      Icon(Icons.wallpaper_rounded, color: AppTheme.primary),
+                      Icon(PIcons.wallpaper_rounded, color: AppTheme.primary),
                   title: Text('Wallpaper & Glass',
                       style: TextStyle(color: AppTheme.text)),
                 ),
@@ -1419,7 +1420,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 child: ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.filter_alt_outlined,
+                  leading: Icon(PIcons.filter_alt_outlined,
                       color: AppTheme.secondary),
                   title: Text('Tradition Lenses',
                       style: TextStyle(color: AppTheme.text)),
@@ -1432,7 +1433,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 child: ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.contacts_outlined, color: AppTheme.primary),
+                  leading: Icon(PIcons.contacts_outlined, color: AppTheme.primary),
                   title: Text('Import Contact / .vcf Card',
                       style: TextStyle(color: AppTheme.text)),
                 ),
@@ -1445,8 +1446,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(
                     _caseData?['isEncrypted'] == true
-                        ? Icons.enhanced_encryption_rounded
-                        : Icons.lock_outline_rounded,
+                        ? PIcons.enhanced_encryption_rounded
+                        : PIcons.lock_outline_rounded,
                     color: _caseData?['isLocked'] == true
                         ? AppTheme.warning
                         : AppTheme.secondary,
@@ -1470,7 +1471,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               minimumSize: Size.square(40),
               padding: EdgeInsets.zero,
             ),
-            icon: Icon(Icons.edit_outlined,
+            icon: Icon(PIcons.edit_outlined,
                 color: AppTheme.textMuted, size: 19),
             onPressed: _editMetadataDialog,
           ),
@@ -1482,7 +1483,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               ),
               onPressed: _addChartToCase,
-              icon: Icon(Icons.add_circle_outline_rounded,
+              icon: Icon(PIcons.add_circle_outline_rounded,
                   size: 16, color: AppTheme.secondary),
               label: Text(
                 'ADD CHART',
@@ -1560,7 +1561,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 visualDensity: VisualDensity.compact,
                                 materialTapTargetSize:
                                     MaterialTapTargetSize.shrinkWrap,
-                                avatar: Icon(Icons.tab_rounded,
+                                avatar: Icon(PIcons.tab_rounded,
                                     size: 13, color: AppTheme.primary),
                                 label: ConstrainedBox(
                                   constraints:
@@ -1633,7 +1634,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             children: [
               Row(
                 children: [
-                  Icon(Icons.folder_open_rounded,
+                  Icon(PIcons.folder_open_rounded,
                       color: AppTheme.primary, size: 22),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1653,7 +1654,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         if (mounted) setState(() {});
                       });
                     },
-                    icon: const Icon(Icons.add, size: 16),
+                    icon: const Icon(PIcons.add, size: 16),
                     label: Text(l10nOf(context).casePickerCreateNew),
                   ),
                 ],
@@ -1697,7 +1698,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               leading: CircleAvatar(
                                 backgroundColor:
                                     AppTheme.primary.withValues(alpha: 0.16),
-                                child: Icon(Icons.work_outline_rounded,
+                                child: Icon(PIcons.work_outline_rounded,
                                     color: AppTheme.primary, size: 18),
                               ),
                               title: Text(
@@ -1712,7 +1713,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 style: TextStyle(
                                     color: AppTheme.textMuted, fontSize: 11.5),
                               ),
-                              trailing: const Icon(Icons.chevron_right_rounded),
+                              trailing: const Icon(PIcons.chevron_right_rounded),
                               onTap: id.isEmpty
                                   ? null
                                   : () {
@@ -1808,8 +1809,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               visualDensity: VisualDensity.compact,
               avatar: Icon(
                 _caseData?['isLocked'] == true
-                    ? Icons.lock_rounded
-                    : Icons.enhanced_encryption_rounded,
+                    ? PIcons.lock_rounded
+                    : PIcons.enhanced_encryption_rounded,
                 size: 14,
                 color: _caseData?['isLocked'] == true
                     ? AppTheme.warning
@@ -1856,7 +1857,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.folder_open_rounded,
+              Icon(PIcons.folder_open_rounded,
                   color: AppTheme.textMuted, size: 42),
               const SizedBox(height: 12),
               Text(
@@ -1871,7 +1872,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: _addChartToCase,
-                icon: const Icon(Icons.add_rounded, size: 18),
+                icon: const Icon(PIcons.add_rounded, size: 18),
                 label: const Text('Add First Chart'),
               ),
             ],
@@ -1929,7 +1930,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 6),
                   ),
-                  icon: const Icon(Icons.drive_file_move_rounded, size: 15),
+                  icon: const Icon(PIcons.drive_file_move_rounded, size: 15),
                   label: Text('Move (${_bulkSelectedChartIds.length})'),
                 ),
                 const SizedBox(width: 6),
@@ -1951,8 +1952,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
                 icon: Icon(
                   _bulkSortMode
-                      ? Icons.check_rounded
-                      : Icons.checklist_rounded,
+                      ? PIcons.check_rounded
+                      : PIcons.checklist_rounded,
                   size: 15,
                 ),
                 label: Text(_bulkSortMode ? 'Done' : 'Bulk Sort'),
@@ -2002,7 +2003,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   title: label,
                   subtitle:
                       'Encrypted chart — unlock to view chart wheel or details.',
-                  buttonIcon: Icons.lock_open_rounded,
+                  buttonIcon: PIcons.lock_open_rounded,
                   margin: const EdgeInsets.only(bottom: 12),
                 );
               }
@@ -2066,8 +2067,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           constraints: const BoxConstraints(),
                           icon: Icon(
                             isPrimary
-                                ? Icons.star_rounded
-                                : Icons.star_border_rounded,
+                                ? PIcons.star_rounded
+                                : PIcons.star_border_rounded,
                             color: isPrimary
                                 ? AppTheme.gold
                                 : AppTheme.textMuted,
@@ -2138,7 +2139,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         if (isChartEncrypted) ...[
                           const SizedBox(width: 6),
                           Icon(
-                            Icons.enhanced_encryption_rounded,
+                            PIcons.enhanced_encryption_rounded,
                             size: 14,
                             color: AppTheme.success,
                           ),
@@ -2200,7 +2201,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.contact_mail_outlined,
+                            Icon(PIcons.contact_mail_outlined,
                                 size: 14, color: AppTheme.secondary),
                             const SizedBox(width: 6),
                             Expanded(
@@ -2230,14 +2231,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       runSpacing: 6,
                       children: [
                         _chartActionButton(
-                          icon: Icons.donut_large_rounded,
+                          icon: PIcons.donut_large_rounded,
                           label: 'Chart Wheel',
                           onPressed: () => _openTabbedCharts(ch),
                         ),
                         if (AppThemeController.instance.multiTabEnabled)
                           _chartActionButton(
                             key: Key('case_chart_browser_tab_$cid'),
-                            icon: Icons.tab_rounded,
+                            icon: PIcons.tab_rounded,
                             label: 'In Tab',
                             foregroundColor: AppTheme.primary,
                             borderColor:
@@ -2254,7 +2255,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         if (precision == 'year_only' || ch['month'] == null)
                           _chartActionButton(
                             key: Key('case_chart_year_ephem_$cid'),
-                            icon: Icons.calendar_month_rounded,
+                            icon: PIcons.calendar_month_rounded,
                             label: 'Year Ephemeris',
                             foregroundColor: AppTheme.secondary,
                             borderColor:
@@ -2262,7 +2263,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             onPressed: () => _openYearBreakdown(ch),
                           ),
                         _chartActionButton(
-                          icon: Icons.timeline_rounded,
+                          icon: PIcons.timeline_rounded,
                           label: 'ZR',
                           foregroundColor: AppTheme.primary,
                           borderColor: AppTheme.primary.withValues(alpha: 0.4),
@@ -2287,7 +2288,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         ),
                         if (hasLoc)
                           _chartActionButton(
-                            icon: Icons.public_rounded,
+                            icon: PIcons.public_rounded,
                             label: 'ACG',
                             onPressed: () {
                               final title = _displayChartTitle(ch);
@@ -2308,13 +2309,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             },
                           ),
                         _chartActionButton(
-                          icon: Icons.auto_awesome_rounded,
+                          icon: PIcons.auto_awesome_rounded,
                           label: 'Sky',
                           foregroundColor: AppTheme.secondary,
                           onPressed: () => _openPlanetarium(ch),
                         ),
                         _chartActionButton(
-                          icon: Icons.saved_search_rounded,
+                          icon: PIcons.saved_search_rounded,
                           label: 'Pattern Search & Returns',
                           foregroundColor: AppTheme.secondary,
                           borderColor:
@@ -2335,7 +2336,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           ),
                         ),
                         _chartActionButton(
-                          icon: Icons.qr_code_2_rounded,
+                          icon: PIcons.qr_code_2_rounded,
                           label: 'QR',
                           foregroundColor: AppTheme.primary,
                           onPressed: _caseId == null
@@ -2357,7 +2358,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         ),
                         _chartActionButton(
                           key: Key('case_chart_move_$cid'),
-                          icon: Icons.drive_file_move_outlined,
+                          icon: PIcons.drive_file_move_outlined,
                           label: 'Move / New Case',
                           foregroundColor: AppTheme.primary,
                           onPressed: () {
@@ -2376,8 +2377,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         _chartActionButton(
                           key: Key('case_chart_designation_btn_$cid'),
                           icon: alertsOptIn
-                              ? Icons.notifications_active_outlined
-                              : Icons.badge_outlined,
+                              ? PIcons.notifications_active_outlined
+                              : PIcons.badge_outlined,
                           label: desig == 'client'
                               ? (alertsOptIn ? 'Client • Alerts ON' : 'Client')
                               : (alertsOptIn
@@ -2393,7 +2394,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         if (desig != 'event')
                           _chartActionButton(
                             key: Key('case_chart_contact_btn_$cid'),
-                            icon: Icons.contacts_outlined,
+                            icon: PIcons.contacts_outlined,
                             label: contactInfo != null && !contactInfo.isEmpty
                                 ? 'Contact'
                                 : 'Add Contact',
@@ -2404,8 +2405,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         _chartActionButton(
                           key: Key('case_chart_security_btn_$cid'),
                           icon: isChartEncrypted
-                              ? Icons.enhanced_encryption_rounded
-                              : Icons.lock_outline_rounded,
+                              ? PIcons.enhanced_encryption_rounded
+                              : PIcons.lock_outline_rounded,
                           label: isChartEncrypted ? 'Lock / Decrypt' : 'Encrypt',
                           foregroundColor: isChartEncrypted
                               ? AppTheme.success
@@ -2425,14 +2426,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           IconButton(
                             key: Key('edit_chart_$cid'),
                             tooltip: l10nOf(context).chartEditTooltip,
-                            icon: Icon(Icons.edit_outlined,
+                            icon: Icon(PIcons.edit_outlined,
                                 color: AppTheme.secondary, size: 19),
                             onPressed: () => _editChartInCase(ch),
                           ),
                         IconButton(
                           key: Key('delete_chart_$cid'),
                           tooltip: 'Delete Chart',
-                          icon: Icon(Icons.delete_outline_rounded,
+                          icon: Icon(PIcons.delete_outline_rounded,
                               color: AppTheme.error, size: 19),
                           onPressed: () => _confirmAndSoftDelete(
                             kind: 'chart',
@@ -2476,7 +2477,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             const SizedBox(height: 12),
             ElevatedButton.icon(
               onPressed: _addChartToCase,
-              icon: const Icon(Icons.add_rounded, size: 18),
+              icon: const Icon(PIcons.add_rounded, size: 18),
               label: const Text('Add Chart'),
             ),
           ],
@@ -2676,7 +2677,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   ),
                   ElevatedButton.icon(
                     onPressed: _comparing ? null : _runComparison,
-                    icon: const Icon(Icons.compare_arrows_rounded, size: 17),
+                    icon: const Icon(PIcons.compare_arrows_rounded, size: 17),
                     label: Text(_comparing ? 'Comparing...' : 'Compare'),
                   ),
                 ],
@@ -3107,7 +3108,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               ),
               ElevatedButton.icon(
                 onPressed: () => _openNoteDialog(),
-                icon: const Icon(Icons.note_add_rounded, size: 16),
+                icon: const Icon(PIcons.note_add_rounded, size: 16),
                 label: const Text('New Note'),
               ),
             ],
@@ -3160,7 +3161,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               if (pinned)
                                 Padding(
                                   padding: EdgeInsets.only(right: 6),
-                                  child: Icon(Icons.push_pin_rounded,
+                                  child: Icon(PIcons.push_pin_rounded,
                                       size: 16, color: AppTheme.secondary),
                                 ),
                               Expanded(
@@ -3186,13 +3187,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ),
                               IconButton(
                                 tooltip: 'Edit Note',
-                                icon: Icon(Icons.edit_outlined,
+                                icon: Icon(PIcons.edit_outlined,
                                     size: 18, color: AppTheme.textMuted),
                                 onPressed: () => _openNoteDialog(n),
                               ),
                               IconButton(
                                 tooltip: 'Delete Note',
-                                icon: Icon(Icons.delete_outline_rounded,
+                                icon: Icon(PIcons.delete_outline_rounded,
                                     size: 18, color: AppTheme.error),
                                 onPressed: () {
                                   final noteId = n['id'] as String;
@@ -3295,7 +3296,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: AppTheme.border),
               ),
-              leading: Icon(Icons.timeline_rounded,
+              leading: Icon(PIcons.timeline_rounded,
                   color: AppTheme.secondary),
               title: Text(
                 zp['title'] as String? ?? 'Saved ZR Page',
@@ -3345,7 +3346,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   ),
                   IconButton(
                     tooltip: 'Delete ZR Page',
-                    icon: Icon(Icons.delete_outline_rounded,
+                    icon: Icon(PIcons.delete_outline_rounded,
                         color: AppTheme.error),
                     onPressed: () {
                       final zrId = zp['id'] as String;
@@ -3428,7 +3429,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
                 ElevatedButton.icon(
                   onPressed: _attachMediaDialog,
-                  icon: const Icon(Icons.attach_file_rounded, size: 16),
+                  icon: const Icon(PIcons.attach_file_rounded, size: 16),
                   label: const Text('Attach File'),
                 ),
               ],
@@ -3499,7 +3500,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                           height: 48,
                                           fit: BoxFit.cover,
                                           errorBuilder: (_, _, _) => Icon(
-                                            Icons.broken_image_outlined,
+                                            PIcons.broken_image_outlined,
                                             color: AppTheme.textMuted,
                                           ),
                                         )
@@ -3509,17 +3510,17 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                           height: 48,
                                           fit: BoxFit.cover,
                                           errorBuilder: (_, _, _) => Icon(
-                                            Icons.broken_image_outlined,
+                                            PIcons.broken_image_outlined,
                                             color: AppTheme.textMuted,
                                           ),
                                         ),
                                 )
                               : Icon(
                                   isMediaEncrypted
-                                      ? Icons.enhanced_encryption_rounded
+                                      ? PIcons.enhanced_encryption_rounded
                                       : kind == 'document'
-                                          ? Icons.description_outlined
-                                          : Icons.insert_drive_file_outlined,
+                                          ? PIcons.description_outlined
+                                          : PIcons.insert_drive_file_outlined,
                                   color: isMediaEncrypted
                                       ? AppTheme.success
                                       : AppTheme.primary,
@@ -3582,7 +3583,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                                       _shareMediaItem(
                                                           m, absPath, filename, caption),
                                                   icon: const Icon(
-                                                      Icons.share_rounded,
+                                                      PIcons.share_rounded,
                                                       size: 16),
                                                   label: const Text('Share'),
                                                 ),
@@ -3591,7 +3592,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                                       _openMediaItemExternal(
                                                           m, absPath, filename),
                                                   icon: const Icon(
-                                                      Icons.open_in_new_rounded,
+                                                      PIcons.open_in_new_rounded,
                                                       size: 16),
                                                   label: const Text('Open'),
                                                 ),
@@ -3628,7 +3629,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 IconButton(
                                   visualDensity: VisualDensity.compact,
                                   tooltip: 'Share File',
-                                  icon: Icon(Icons.share_rounded,
+                                  icon: Icon(PIcons.share_rounded,
                                       color: AppTheme.secondary, size: 19),
                                   onPressed: () => _shareMediaItem(
                                       m, absPath, filename, caption),
@@ -3636,7 +3637,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               IconButton(
                                 visualDensity: VisualDensity.compact,
                                 tooltip: 'Remove Media',
-                                icon: Icon(Icons.delete_outline_rounded,
+                                icon: Icon(PIcons.delete_outline_rounded,
                                     color: AppTheme.error, size: 20),
                                 onPressed: () {
                                   final mediaId = m['id'] as String;
@@ -3765,7 +3766,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       ),
       child: Row(
         children: [
-          Icon(Icons.lock_rounded, color: AppTheme.warning),
+          Icon(PIcons.lock_rounded, color: AppTheme.warning),
           SizedBox(width: subtitle != null ? 12 : 10),
           Expanded(
             child: subtitle == null
@@ -3833,7 +3834,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.lock_outline_rounded,
+                Icon(PIcons.lock_outline_rounded,
                     size: 42, color: AppTheme.warning),
                 const SizedBox(height: 12),
                 Text(
@@ -3862,7 +3863,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     isEncrypted: true,
                     isLocked: true,
                   ),
-                  icon: const Icon(Icons.lock_open_rounded),
+                  icon: const Icon(PIcons.lock_open_rounded),
                   label: const Text('Unlock Item'),
                 ),
               ],
@@ -4213,7 +4214,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               setDlg(() =>
                                   formCtrl.populateFromSystemContact(picked));
                             },
-                            icon: const Icon(Icons.contacts_outlined, size: 15),
+                            icon: const Icon(PIcons.contacts_outlined, size: 15),
                             label: const Text('Import OS Contact'),
                           ),
                         if (_contactsCaps.canExport)
@@ -4238,7 +4239,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 );
                               }
                             },
-                            icon: const Icon(Icons.person_add_alt_1_outlined,
+                            icon: const Icon(PIcons.person_add_alt_1_outlined,
                                 size: 15),
                             label: const Text('Export to Contacts'),
                           ),
@@ -4246,7 +4247,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           key: const Key('contact_export_vcf_btn'),
                           onPressed: () => Navigator.pop(ctx, 'export_vcf'),
                           icon:
-                              const Icon(Icons.contact_page_outlined, size: 15),
+                              const Icon(PIcons.contact_page_outlined, size: 15),
                           label: const Text('Export .vcf'),
                         ),
                       ],
@@ -4394,7 +4395,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       if (mounted) _loadCase();
                     });
                   },
-                  icon: const Icon(Icons.code_rounded, size: 16),
+                  icon: const Icon(PIcons.code_rounded, size: 16),
                   label: const Text('New Calculation'),
                 ),
             ],
@@ -4430,7 +4431,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         key: Key('calc_card_$calcId'),
                         child: ListTile(
                           leading:
-                              Icon(Icons.lock_rounded, color: AppTheme.warning),
+                              Icon(PIcons.lock_rounded, color: AppTheme.warning),
                           title: Text('${calc['title']}'),
                           subtitle: const Text(
                             'Encrypted `.pcalc.json` item is locked.',
@@ -4467,7 +4468,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           children: [
                             Row(
                               children: [
-                                Icon(Icons.calculate_outlined,
+                                Icon(PIcons.calculate_outlined,
                                     color: AppTheme.primary),
                                 const SizedBox(width: 8),
                                 Expanded(
@@ -4507,7 +4508,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 ),
                                 IconButton(
                                   tooltip: 'Export / Send Calculation',
-                                  icon: Icon(Icons.ios_share_rounded,
+                                  icon: Icon(PIcons.ios_share_rounded,
                                       size: 18, color: AppTheme.primary),
                                   onPressed: () => showExportAndSendSheet(
                                     context,
@@ -4520,7 +4521,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 ),
                                 IconButton(
                                   tooltip: 'Move Calculation to Recovery Bin',
-                                  icon: Icon(Icons.delete_outline,
+                                  icon: Icon(PIcons.delete_outline,
                                       size: 18, color: AppTheme.error),
                                   onPressed: () {
                                     final updated = ParabolaBridge()
@@ -4611,7 +4612,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                       if (mounted) _loadCase();
                                     });
                                   },
-                                  icon: const Icon(Icons.edit_note_rounded,
+                                  icon: const Icon(PIcons.edit_note_rounded,
                                       size: 16),
                                   label: const Text('Re-run in Scripting Studio'),
                                 ),

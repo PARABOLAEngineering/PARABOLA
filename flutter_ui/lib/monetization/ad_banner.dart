@@ -5,6 +5,7 @@ import '../theme.dart';
 import 'ad_bridge.dart';
 import 'ad_slot.dart';
 import 'edition.dart';
+import '../icons/parabola_icons.dart';
 
 /// A placement that renders nothing at all in the FOSS edition.
 ///
@@ -112,7 +113,7 @@ class _HouseCard extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  Icons.favorite_rounded,
+                  PIcons.favorite_rounded,
                   size: 18,
                   color: AppTheme.secondary.withValues(alpha: 0.85),
                 ),
@@ -164,7 +165,7 @@ class _HouseCard extends StatelessWidget {
                       padding: EdgeInsets.zero,
                     ),
                     icon: Icon(
-                      Icons.close_rounded,
+                      PIcons.close_rounded,
                       color: AppTheme.textMuted,
                     ),
                     onPressed: onDismiss,

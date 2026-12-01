@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import 'liquid_glass.dart';
+import '../icons/parabola_icons.dart';
 
 /// Shared compact UI primitives powering PARABOLA Observatory panels and screens.
 
@@ -368,8 +369,8 @@ class _AstroCollapsiblePanelState extends State<AstroCollapsiblePanel> {
                   ),
                   Icon(
                     _expanded
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
+                        ? PIcons.keyboard_arrow_up_rounded
+                        : PIcons.keyboard_arrow_down_rounded,
                     color: AppTheme.textMuted,
                     size: 18,
                   ),

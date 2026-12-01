@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 enum AppToastKind { info, success, warning, error }
 
@@ -135,13 +136,13 @@ class _AppToastState extends State<_AppToast>
   IconData get _icon {
     switch (widget.kind) {
       case AppToastKind.success:
-        return Icons.check_circle_rounded;
+        return PIcons.check_circle_rounded;
       case AppToastKind.warning:
-        return Icons.warning_amber_rounded;
+        return PIcons.warning_amber_rounded;
       case AppToastKind.error:
-        return Icons.error_rounded;
+        return PIcons.error_rounded;
       case AppToastKind.info:
-        return Icons.info_outline_rounded;
+        return PIcons.info_outline_rounded;
     }
   }
 
@@ -245,7 +246,7 @@ class _AppToastState extends State<_AppToast>
                                       minimumSize: const Size(32, 32),
                                     ),
                                     icon: Icon(
-                                      Icons.close_rounded,
+                                      PIcons.close_rounded,
                                       color: AppTheme.textMuted,
                                     ),
                                     onPressed: _close,

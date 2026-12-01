@@ -6,6 +6,7 @@ import '../services/feature_route_dispatcher.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Normalized chart context used across standalone analytical views
 /// (`/zr_view`, `/dasha_view`, `/acg_view`, `/lunations_view`, `/observatory`)
@@ -326,7 +327,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
             child: Row(
               children: [
-                Icon(Icons.folder_special_rounded,
+                Icon(PIcons.folder_special_rounded,
                     color: AppTheme.primary, size: 18),
                 const SizedBox(width: 8),
                 const Expanded(
@@ -340,7 +341,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
                     Navigator.pop(ctx);
                     Navigator.pushNamed(context, '/create_case');
                   },
-                  icon: const Icon(Icons.add, size: 16),
+                  icon: const Icon(PIcons.add, size: 16),
                   label: const Text('New Case'),
                 ),
               ],
@@ -368,7 +369,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
                   final item = charts[idx];
                   return ListTile(
                     dense: true,
-                    leading: Icon(Icons.auto_graph_rounded,
+                    leading: Icon(PIcons.auto_graph_rounded,
                         color: AppTheme.secondary, size: 18),
                     title: Text(
                       item.displayTitle,
@@ -435,7 +436,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
-                        icon: const Icon(Icons.calendar_today, size: 15),
+                        icon: const Icon(PIcons.calendar_today, size: 15),
                         label: Text(
                           '${selectedDt.year}-${selectedDt.month.toString().padLeft(2, '0')}-${selectedDt.day.toString().padLeft(2, '0')}',
                           style: const TextStyle(fontSize: 12),
@@ -464,7 +465,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                     const SizedBox(width: 8),
                     Expanded(
                       child: OutlinedButton.icon(
-                        icon: const Icon(Icons.access_time, size: 15),
+                        icon: const Icon(PIcons.access_time, size: 15),
                         label: Text(
                           '${selectedDt.hour.toString().padLeft(2, '0')}:${selectedDt.minute.toString().padLeft(2, '0')} UTC',
                           style: const TextStyle(fontSize: 12),
@@ -502,7 +503,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                     isDense: true,
                     suffixIcon: IconButton(
                       tooltip: 'Search cities',
-                      icon: const Icon(Icons.search, size: 18),
+                      icon: const Icon(PIcons.search, size: 18),
                       onPressed: () {
                         if (!ParabolaBridge.isAvailable) return;
                         final hits = ParabolaBridge().searchCities(
@@ -708,7 +709,7 @@ class ChartContextSelectorBar extends StatelessWidget {
             key: const Key('chart_context_vault_btn'),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            avatar: Icon(Icons.folder_open_rounded,
+            avatar: Icon(PIcons.folder_open_rounded,
                 size: 14, color: AppTheme.primary),
             label: Text(l10n.chartContextVaultBtn,
                 style: const TextStyle(fontSize: 11)),
@@ -721,7 +722,7 @@ class ChartContextSelectorBar extends StatelessWidget {
             key: const Key('chart_context_live_btn'),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            avatar: Icon(Icons.public_rounded,
+            avatar: Icon(PIcons.public_rounded,
                 size: 14, color: AppTheme.secondary),
             label: Text(l10n.chartContextLiveSkyBtn,
                 style: const TextStyle(fontSize: 11)),
@@ -731,7 +732,7 @@ class ChartContextSelectorBar extends StatelessWidget {
             key: const Key('chart_context_custom_btn'),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            avatar: Icon(Icons.edit_calendar_rounded,
+            avatar: Icon(PIcons.edit_calendar_rounded,
                 size: 14, color: AppTheme.gold),
             label: Text(l10n.chartContextCustomBtn,
                 style: const TextStyle(fontSize: 11)),
@@ -746,7 +747,7 @@ class ChartContextSelectorBar extends StatelessWidget {
               key: const Key('chart_context_open_main_btn'),
               visualDensity: VisualDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              avatar: Icon(Icons.open_in_new_rounded,
+              avatar: Icon(PIcons.open_in_new_rounded,
                   size: 14, color: AppTheme.text),
               label: Text(l10n.chartContextOpenMainBtn,
                   style: const TextStyle(fontSize: 11)),

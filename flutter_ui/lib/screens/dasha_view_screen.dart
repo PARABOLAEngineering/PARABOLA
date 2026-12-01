@@ -10,6 +10,7 @@ import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
+import '../icons/parabola_icons.dart';
 
 const int kMaxDashaLevel = 5;
 
@@ -552,7 +553,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                       child: CircularProgressIndicator(
                           strokeWidth: 1.5, color: AppTheme.secondary),
                     )
-                  : Icon(Icons.my_location_rounded,
+                  : Icon(PIcons.my_location_rounded,
                       size: 18, color: AppTheme.secondary),
             ),
           IconButton(
@@ -564,8 +565,8 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
             onPressed: _togglingAlerts ? null : _toggleDashaAlerts,
             icon: Icon(
               _dashaSubscribed
-                  ? Icons.notifications_active_rounded
-                  : Icons.notifications_none_rounded,
+                  ? PIcons.notifications_active_rounded
+                  : PIcons.notifications_none_rounded,
               size: 18,
               color: _dashaSubscribed ? AppTheme.gold : AppTheme.textMuted,
             ),
@@ -597,7 +598,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                   },
                 );
               },
-              icon: Icon(Icons.ios_share_rounded,
+              icon: Icon(PIcons.ios_share_rounded,
                   size: 18, color: AppTheme.secondary),
             ),
           const SizedBox(width: 4),
@@ -780,7 +781,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.menu_book_rounded,
+                      Icon(PIcons.menu_book_rounded,
                           size: 16, color: AppTheme.secondary),
                       const SizedBox(width: 5),
                       Text(
@@ -869,7 +870,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                                       color: AppTheme.gold,
                                     )
                                   else
-                                    Icon(Icons.brightness_3_rounded,
+                                    Icon(PIcons.brightness_3_rounded,
                                         size: 16, color: AppTheme.gold),
                                   const SizedBox(width: 6),
                                   Expanded(
@@ -928,7 +929,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                             'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.',
                         kbSlug: 'kb://traditions/vimshottari-dasha',
                         accentColor: AppTheme.gold,
-                        icon: Icons.info_outline_rounded,
+                        icon: PIcons.info_outline_rounded,
                       ),
                   ],
                 ),
@@ -1214,8 +1215,8 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                     else
                       Icon(
                         expanded
-                            ? Icons.expand_less_rounded
-                            : Icons.expand_more_rounded,
+                            ? PIcons.expand_less_rounded
+                            : PIcons.expand_more_rounded,
                         size: 18,
                         color: AppTheme.textMuted,
                       ),

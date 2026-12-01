@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Shared controller tracking Vault encryption/lock status so the global
 /// lock gate, Dashboard quick-lock button, and Backup & Security screen
@@ -202,7 +203,7 @@ class _VaultLockGateState extends State<VaultLockGate> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Icon(
-                      Icons.lock_outline_rounded,
+                      PIcons.lock_outline_rounded,
                       size: 48,
                       color: AppTheme.primary,
                     ),
@@ -231,7 +232,7 @@ class _VaultLockGateState extends State<VaultLockGate> {
                       ElevatedButton.icon(
                         key: const Key('vault_gate_platform_unlock_btn'),
                         onPressed: _busy ? null : _unlockWithPlatform,
-                        icon: const Icon(Icons.fingerprint_rounded),
+                        icon: const Icon(PIcons.fingerprint_rounded),
                         label: const Text('Unlock with Biometrics / Screen Lock'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.primary,
@@ -268,7 +269,7 @@ class _VaultLockGateState extends State<VaultLockGate> {
                               ? null
                               : () =>
                                   _unlockWithPlatform(legacyLinuxLookup: true),
-                          icon: const Icon(Icons.vpn_key_outlined, size: 18),
+                          icon: const Icon(PIcons.vpn_key_outlined, size: 18),
                           label: const Text(
                             'Try Legacy Linux Keyring Unlock',
                           ),
@@ -285,14 +286,14 @@ class _VaultLockGateState extends State<VaultLockGate> {
                         decoration: InputDecoration(
                           labelText: 'Vault Passphrase',
                           labelStyle: TextStyle(color: AppTheme.textMuted),
-                          prefixIcon: const Icon(Icons.key_rounded),
+                          prefixIcon: const Icon(PIcons.key_rounded),
                           suffixIcon: IconButton(
                             tooltip:
                                 _obscure ? 'Show passphrase' : 'Hide passphrase',
                             icon: Icon(
                               _obscure
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
+                                  ? PIcons.visibility_outlined
+                                  : PIcons.visibility_off_outlined,
                             ),
                             onPressed: () =>
                                 setState(() => _obscure = !_obscure),
@@ -308,7 +309,7 @@ class _VaultLockGateState extends State<VaultLockGate> {
                       ElevatedButton.icon(
                         key: const Key('vault_gate_passphrase_unlock_btn'),
                         onPressed: _busy ? null : _unlockWithPassphrase,
-                        icon: const Icon(Icons.lock_open_rounded),
+                        icon: const Icon(PIcons.lock_open_rounded),
                         label: _busy
                             ? const Text('Decrypting Vault...')
                             : const Text('Unlock Vault'),

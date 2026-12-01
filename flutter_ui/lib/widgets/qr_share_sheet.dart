@@ -10,6 +10,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import 'astro_sticker_sheet.dart';
 import 'qr_themes.dart';
+import '../icons/parabola_icons.dart';
 
 export 'qr_themes.dart';
 
@@ -544,7 +545,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
           const SizedBox(height: 14),
           Row(
             children: [
-              Icon(Icons.qr_code_2_rounded,
+              Icon(PIcons.qr_code_2_rounded,
                   color: _selectedTheme.cardAccent, size: 22),
               const SizedBox(width: 10),
               Expanded(
@@ -574,7 +575,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
               ),
               IconButton(
                 tooltip: 'Close',
-                icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
+                icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -739,7 +740,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           tooltip: 'Previous Frame',
-                          icon: Icon(Icons.chevron_left_rounded,
+                          icon: Icon(PIcons.chevron_left_rounded,
                               color: AppTheme.text),
                           onPressed: () {
                             setState(() {
@@ -756,8 +757,8 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                               _playing ? 'Pause Animation' : 'Play Animation',
                           icon: Icon(
                             _playing
-                                ? Icons.pause_circle_outline_rounded
-                                : Icons.play_circle_outline_rounded,
+                                ? PIcons.pause_circle_outline_rounded
+                                : PIcons.play_circle_outline_rounded,
                             color: AppTheme.secondary,
                           ),
                           onPressed: _togglePlay,
@@ -765,7 +766,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           tooltip: 'Next Frame',
-                          icon: Icon(Icons.chevron_right_rounded,
+                          icon: Icon(PIcons.chevron_right_rounded,
                               color: AppTheme.text),
                           onPressed: () {
                             setState(() {
@@ -826,7 +827,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
               children: [
                 ElevatedButton.icon(
                   onPressed: _exportingPng ? null : _sharePng,
-                  icon: const Icon(Icons.image_outlined, size: 17),
+                  icon: const Icon(PIcons.image_outlined, size: 17),
                   label: Text(
                     _exportingPng
                         ? 'Rendering...'
@@ -836,7 +837,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                 OutlinedButton.icon(
                   key: const Key('nearby_share_bundle_btn'),
                   onPressed: _exportingBundle ? null : _shareNearby,
-                  icon: const Icon(Icons.near_me_rounded, size: 17),
+                  icon: const Icon(PIcons.near_me_rounded, size: 17),
                   label: Text(
                     _exportingBundle
                         ? 'Bundling...'
@@ -851,7 +852,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                 ),
                 OutlinedButton.icon(
                   onPressed: _shareLink,
-                  icon: const Icon(Icons.share_rounded, size: 16),
+                  icon: const Icon(PIcons.share_rounded, size: 16),
                   label: const Text('Share Link'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppTheme.secondary,
@@ -862,7 +863,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                 ),
                 OutlinedButton.icon(
                   onPressed: _copyCode,
-                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  icon: const Icon(PIcons.copy_rounded, size: 16),
                   label: const Text('Copy Code'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppTheme.text,
@@ -893,7 +894,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                         siderealConfig: resolved.siderealConfig,
                       );
                     },
-                    icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                    icon: const Icon(PIcons.auto_awesome_rounded, size: 16),
                     label: const Text('Stickers & Messages'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppTheme.gold,

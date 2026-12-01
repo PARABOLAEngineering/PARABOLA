@@ -108,7 +108,7 @@ class _JdStatusBar extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.restore_rounded,
+                            PIcons.restore_rounded,
                             size: 11,
                             color: AppTheme.primary,
                           ),
@@ -198,7 +198,7 @@ class _JdStatusBar extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.donut_large_rounded,
+                            PIcons.donut_large_rounded,
                             size: 11,
                             color: AppTheme.secondary,
                           ),
@@ -519,7 +519,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               IconButton(
                 tooltip: 'Close inspector',
                 visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.close,
+                icon: Icon(PIcons.close,
                     size: 16, color: AppTheme.textMuted),
                 onPressed: onClose,
               ),
@@ -624,7 +624,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                             context,
                             slug: 'kb://traditions/master-of-the-nativity',
                           ),
-                          icon: const Icon(Icons.menu_book_outlined, size: 13),
+                          icon: const Icon(PIcons.menu_book_outlined, size: 13),
                           label: Text(
                             l10n.inspectorMasterWhatIsButton,
                             style: const TextStyle(
@@ -645,7 +645,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                             jdUt: widget.jdUt,
                           ),
                           icon: const Icon(
-                              Icons.auto_awesome_mosaic_rounded,
+                              PIcons.auto_awesome_mosaic_rounded,
                               size: 13),
                           label: Text(
                             l10n.inspectorMasterBreakdownButton,
@@ -681,7 +681,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                       'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).',
                   kbSlug: 'kb://astronomy/retrograde-and-synodic-cycles',
                   accentColor: AppTheme.error,
-                  icon: Icons.replay_rounded,
+                  icon: PIcons.replay_rounded,
                 ),
               if (isOob)
                 AstroInfoTooltipBadge(
@@ -691,7 +691,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                       'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.',
                   kbSlug: 'kb://astronomy/ecliptic-declination-out-of-bounds',
                   accentColor: AppTheme.gold,
-                  icon: Icons.height_rounded,
+                  icon: PIcons.height_rounded,
                 ),
               if (dignity != null) _chip(dignity.toUpperCase(), AppTheme.success),
               if (isMdLord)
@@ -713,7 +713,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     if (geoDistAu != null) 'Geocentric dist: ${geoDistAu.toStringAsFixed(4)} AU',
                   ],
                   accentColor: AppTheme.secondary,
-                  icon: Icons.brightness_6_rounded,
+                  icon: PIcons.brightness_6_rounded,
                 ),
               if (apsisStatus != null &&
                   apsisStatus.isNotEmpty &&
@@ -725,7 +725,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                       'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).',
                   kbSlug: 'kb://astronomy/perigee-apogee-apsides',
                   accentColor: AppTheme.primary,
-                  icon: Icons.track_changes_rounded,
+                  icon: PIcons.track_changes_rounded,
                 ),
               if (seasonSummary != null &&
                   seasonSummary.isNotEmpty &&
@@ -737,7 +737,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                       'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.',
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   accentColor: AppTheme.gold,
-                  icon: Icons.wb_sunny_outlined,
+                  icon: PIcons.wb_sunny_outlined,
                 ),
               AstroInfoTooltipBadge(
                 key: const Key('planet_inspector_kb_link'),
@@ -747,7 +747,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     'View Full-HD NASA imagery, physical orbital stats, and reference links for $name.',
                 kbSlug: bodyKbSlug,
                 accentColor: AppTheme.secondary,
-                icon: Icons.menu_book_rounded,
+                icon: PIcons.menu_book_rounded,
               ),
               if (lon != null) ...[
                 _kbPill(
@@ -762,7 +762,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   tooltip: decanHoverSummary(signMeta.index, decan1to3),
                   label: 'Decan ${decanInfo.roman} (${decanInfo.chaldeanRuler})',
                   color: AppTheme.primary,
-                  leading: Icon(Icons.pie_chart_outline_rounded,
+                  leading: Icon(PIcons.pie_chart_outline_rounded,
                       size: 11, color: AppTheme.primary),
                   onTap: () => showDecanTooltipPopover(
                     context,
@@ -794,7 +794,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   label: 'H$houseNum • ${kHouseKbCatalog[houseNum - 1].sanskritShort}',
                   color: AppTheme.primary,
                   leading: Icon(
-                    Icons.home_work_outlined,
+                    PIcons.home_work_outlined,
                     size: 11,
                     color: AppTheme.primary,
                   ),
@@ -888,7 +888,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     ),
                     const SizedBox(width: 8),
                     Icon(
-                      Icons.chevron_right_rounded,
+                      PIcons.chevron_right_rounded,
                       size: 18,
                       color: AppTheme.secondary,
                     ),
@@ -950,7 +950,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.menu_book_rounded, size: 13, color: col),
+                        Icon(PIcons.menu_book_rounded, size: 13, color: col),
                         const SizedBox(width: 5),
                         Flexible(
                           child: Text(
@@ -1102,7 +1102,7 @@ class _StepControls extends StatelessWidget {
       const SizedBox(height: 10),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         _WindButton(
-          icon: Icons.fast_rewind_rounded,
+          icon: PIcons.fast_rewind_rounded,
           semanticLabel: 'Step chart backward',
           onTap: () {
             controller.stepBack(days: step);
@@ -1117,7 +1117,7 @@ class _StepControls extends StatelessWidget {
         ),
         const SizedBox(width: 24),
         _WindButton(
-          icon: Icons.fast_forward_rounded,
+          icon: PIcons.fast_forward_rounded,
           semanticLabel: 'Step chart forward',
           onTap: () {
             controller.stepForward(days: step);

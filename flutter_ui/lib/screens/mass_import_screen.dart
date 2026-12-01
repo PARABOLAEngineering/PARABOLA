@@ -10,6 +10,7 @@ import '../services/assistant_extract_service.dart';
 import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Universal Rival Chart Mass Importer & AI/Webpage Birth Data Extractor.
 /// Supports:
@@ -674,7 +675,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               child: Row(
                 children: [
-                  Icon(Icons.error_outline_rounded,
+                  Icon(PIcons.error_outline_rounded,
                       size: 16, color: AppTheme.error),
                   const SizedBox(width: 8),
                   Expanded(
@@ -735,7 +736,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               ElevatedButton.icon(
                 key: const Key('mass_import_pick_files_btn'),
                 onPressed: _busy ? null : _pickFiles,
-                icon: const Icon(Icons.upload_file_rounded, size: 18),
+                icon: const Icon(PIcons.upload_file_rounded, size: 18),
                 label: const Text('Pick Rival Files or Exports'),
               ),
               const SizedBox(height: 12),
@@ -905,7 +906,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         ElevatedButton.icon(
           key: const Key('mass_import_parse_paste_btn'),
           onPressed: _busy ? null : () => _previewText(_pasteCtrl.text),
-          icon: const Icon(Icons.manage_search_rounded, size: 18),
+          icon: const Icon(PIcons.manage_search_rounded, size: 18),
           label: const Text('Parse & Preview'),
         ),
       ],
@@ -953,7 +954,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               OutlinedButton.icon(
                 key: const Key('assistant_fetch_url_btn'),
                 onPressed: _busy ? null : () => _fetchUrlAndExtract(),
-                icon: const Icon(Icons.travel_explore_rounded, size: 17),
+                icon: const Icon(PIcons.travel_explore_rounded, size: 17),
                 label: const Text('Fetch URL & Extract Offline'),
               ),
             ],
@@ -981,7 +982,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               ElevatedButton.icon(
                 key: const Key('assistant_copy_prompt_btn'),
                 onPressed: _copyAssistantPrompt,
-                icon: const Icon(Icons.copy_all_rounded, size: 17),
+                icon: const Icon(PIcons.copy_all_rounded, size: 17),
                 label: const Text('Copy Task Prompt for Assistant'),
               ),
             ],
@@ -1043,7 +1044,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                   OutlinedButton.icon(
                     key: const Key('assistant_pick_screenshot_btn'),
                     onPressed: _busy ? null : _pickScreenshotForGemini,
-                    icon: const Icon(Icons.image_search_rounded, size: 17),
+                    icon: const Icon(PIcons.image_search_rounded, size: 17),
                     label: Text(
                       _pickedScreenshot != null
                           ? _pickedScreenshot!.name
@@ -1054,7 +1055,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                   ElevatedButton.icon(
                     key: const Key('assistant_gemini_extract_btn'),
                     onPressed: _busy ? null : _runGeminiExtraction,
-                    icon: const Icon(Icons.auto_awesome_rounded, size: 17),
+                    icon: const Icon(PIcons.auto_awesome_rounded, size: 17),
                     label: const Text('Extract with Gemini'),
                   ),
                 ],
@@ -1076,7 +1077,7 @@ class _MassImportScreenState extends State<MassImportScreen>
             OutlinedButton.icon(
               key: const Key('mass_import_back_to_input_btn'),
               onPressed: () => setState(() => _showingPreview = false),
-              icon: const Icon(Icons.arrow_back_rounded, size: 16),
+              icon: const Icon(PIcons.arrow_back_rounded, size: 16),
               label: const Text('Edit Source'),
               style: OutlinedButton.styleFrom(
                 visualDensity: VisualDensity.compact,
@@ -1164,8 +1165,8 @@ class _MassImportScreenState extends State<MassImportScreen>
           onPressed: (_busy || _previewEntries.isEmpty) ? null : _commitImport,
           icon: Icon(
             (isSingle && _commitMode == 'smart')
-                ? Icons.open_in_new_rounded
-                : Icons.save_alt_rounded,
+                ? PIcons.open_in_new_rounded
+                : PIcons.save_alt_rounded,
             size: 18,
           ),
           label: Text(

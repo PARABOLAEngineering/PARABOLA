@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
 import '../widgets/contact_info_form.dart';
 import '../widgets/ios_chrome.dart';
+import '../icons/parabola_icons.dart';
 
 /// Formats an existing [CaseChartRecord] map into `/create_case` route arguments
 /// so charts can be edited non-destructively from Case Workspace, Dashboard, or Chart View.
@@ -514,34 +515,34 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     spacing: 12,
                     runSpacing: 8,
                     children: [
-                      _typeChip('natal', 'NATAL CHART', Icons.person_outline,
+                      _typeChip('natal', 'NATAL CHART', PIcons.person_outline,
                           expand: false),
-                      _typeChip('event', 'EVENT CHART', Icons.event_note_outlined,
+                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined,
                           expand: false),
                       _typeChip('relationship', 'RELATIONSHIP',
-                          Icons.people_outline_rounded,
+                          PIcons.people_outline_rounded,
                           expand: false),
                       _typeChip('investigation', 'INVESTIGATION',
-                          Icons.folder_special_outlined,
+                          PIcons.folder_special_outlined,
                           expand: false),
                     ],
                   )
                 else ...[
                   Row(
                     children: [
-                      _typeChip('natal', 'NATAL CHART', Icons.person_outline),
+                      _typeChip('natal', 'NATAL CHART', PIcons.person_outline),
                       const SizedBox(width: 12),
-                      _typeChip('event', 'EVENT CHART', Icons.event_note_outlined),
+                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       _typeChip('relationship', 'RELATIONSHIP',
-                          Icons.people_outline_rounded),
+                          PIcons.people_outline_rounded),
                       const SizedBox(width: 12),
                       _typeChip('investigation', 'INVESTIGATION',
-                          Icons.folder_special_outlined),
+                          PIcons.folder_special_outlined),
                     ],
                   ),
                 ],
@@ -700,14 +701,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                               OutlinedButton.icon(
                                 key: const Key('create_import_os_contact_btn'),
                                 onPressed: _importFromSystemContacts,
-                                icon: const Icon(Icons.contacts_outlined,
+                                icon: const Icon(PIcons.contacts_outlined,
                                     size: 16),
                                 label: const Text('Import from OS Contacts'),
                               ),
                             OutlinedButton.icon(
                               key: const Key('create_import_vcf_btn'),
                               onPressed: _importFromVCardFile,
-                              icon: const Icon(Icons.contact_page_outlined,
+                              icon: const Icon(PIcons.contact_page_outlined,
                                   size: 16),
                               label: const Text('Import .vcf Card'),
                             ),
@@ -819,13 +820,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     if (_datePrecision == 'exact_date') ...[
                       const SizedBox(width: 8),
                       _pickerButton(
-                        icon: Icons.calendar_today_rounded,
+                        icon: PIcons.calendar_today_rounded,
                         tooltip: 'Pick Date',
                         onTap: _pickDate,
                       ),
                       const SizedBox(width: 6),
                       _pickerButton(
-                        icon: Icons.access_time_rounded,
+                        icon: PIcons.access_time_rounded,
                         tooltip: 'Pick Time',
                         onTap: _pickTime,
                       ),
@@ -856,7 +857,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                             IconButton(
                               key: const Key('create_case_detect_location_btn'),
                               tooltip: 'Use Current Detected Location',
-                              icon: Icon(Icons.my_location_rounded,
+                              icon: Icon(PIcons.my_location_rounded,
                                   color: AppTheme.secondary, size: 17),
                               onPressed: () async {
                                 final loc = await UserLocationService.instance
@@ -879,13 +880,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                             if (_selectedCity != null)
                               Padding(
                                 padding: const EdgeInsets.only(right: 6),
-                                child: Icon(Icons.check_circle,
+                                child: Icon(PIcons.check_circle,
                                     color: AppTheme.success, size: 18),
                               )
                             else if (value.text.isNotEmpty)
                               IconButton(
                                 tooltip: 'Clear location',
-                                icon: Icon(Icons.clear,
+                                icon: Icon(PIcons.clear,
                                     color: AppTheme.textMuted, size: 18),
                                 onPressed: () {
                                   _userEditedLocation = true;

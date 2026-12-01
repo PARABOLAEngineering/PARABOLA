@@ -15,6 +15,7 @@ import 'package:flutter_ui/services/platform_service.dart';
 import 'package:flutter_ui/theme.dart';
 import 'package:flutter_ui/widgets/vault_lock_gate.dart';
 import 'package:flutter_ui/widgets/vault_security_dialogs.dart';
+import 'package:flutter_ui/icons/parabola_icons.dart';
 
 void main() {
   group('Vault Encryption, Notification Bus, Client Alerts & Contacts', () {
@@ -573,7 +574,7 @@ END:VCARD
             findsNothing);
 
         // Hover & tap visibility toggle Tooltip -> must never crash with No Overlay
-        final eyeIcon = find.byIcon(Icons.visibility_outlined);
+        final eyeIcon = find.byIcon(PIcons.visibility_outlined);
         expect(eyeIcon, findsOneWidget);
         final mouse = await tester.createGesture(
           kind: PointerDeviceKind.mouse,

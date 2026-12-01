@@ -8,6 +8,7 @@ import '../services/cloud_backup_service.dart';
 import '../services/lan_sync_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens the unified Multi-Format Export, Google Drive Upload & Paired LAN
 /// Device Handoff sheet for any chart, Case, calculation, ZR, ACG, ephemeris,
@@ -435,7 +436,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.ios_share_rounded, color: AppTheme.primary),
+                  Icon(PIcons.ios_share_rounded, color: AppTheme.primary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -463,7 +464,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                   ),
                   IconButton(
                     tooltip: 'Close',
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(PIcons.close_rounded),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -569,14 +570,14 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                   ElevatedButton.icon(
                     key: const Key('export_save_local_btn'),
                     onPressed: _busyAction || doc == null ? null : _saveLocally,
-                    icon: const Icon(Icons.save_alt_rounded, size: 17),
+                    icon: const Icon(PIcons.save_alt_rounded, size: 17),
                     label: const Text('Save Locally'),
                   ),
                   ElevatedButton.icon(
                     key: const Key('export_google_drive_btn'),
                     onPressed:
                         _busyAction || doc == null ? null : _exportToGoogleDrive,
-                    icon: const Icon(Icons.add_to_drive_rounded, size: 17),
+                    icon: const Icon(PIcons.add_to_drive_rounded, size: 17),
                     label: Text(
                       CloudBackupService.instance.googleDrive.isSignedIn
                           ? 'Export to Google Drive'
@@ -587,7 +588,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     key: const Key('export_share_file_btn'),
                     onPressed:
                         _busyAction || doc == null ? null : () => _shareFile(),
-                    icon: const Icon(Icons.share_rounded, size: 17),
+                    icon: const Icon(PIcons.share_rounded, size: 17),
                     label: const Text('Share'),
                   ),
                 ],
@@ -597,7 +598,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Icon(Icons.devices_rounded, size: 18, color: AppTheme.primary),
+                  Icon(PIcons.devices_rounded, size: 18, color: AppTheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -660,7 +661,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                         _busyAction || doc == null || _selectedPeerId == null
                             ? null
                             : _sendToPairedLanPeer,
-                    icon: const Icon(Icons.cast_connected_rounded, size: 17),
+                    icon: const Icon(PIcons.cast_connected_rounded, size: 17),
                     label: Text(
                       _openImmediately
                           ? 'Open on Paired Device Now'

@@ -487,7 +487,7 @@ class _KnowledgeEntryEditorSheetState
                       });
                       Navigator.pop(context, result);
                     },
-                    icon: const Icon(Icons.check_rounded, size: 18),
+                    icon: const Icon(PIcons.check_rounded, size: 18),
                     label: Text(
                         isEditing ? 'Update Entry' : 'Save Contribution'),
                   ),
@@ -900,7 +900,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.menu_book_rounded,
+                    Icon(PIcons.menu_book_rounded,
                         color: AppTheme.gold, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
@@ -1090,8 +1090,8 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                             )
                           : Icon(
                               bundled
-                                  ? Icons.open_in_new_rounded
-                                  : Icons.public_rounded,
+                                  ? PIcons.open_in_new_rounded
+                                  : PIcons.public_rounded,
                               size: 16,
                             ),
                       label: Text(bundled ? 'Open in Viewer' : 'Open Archive'),
@@ -1100,13 +1100,13 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                       OutlinedButton.icon(
                         onPressed: () =>
                             ParabolaPlatformService.instance.openExternalUrl(srcUrl),
-                        icon: const Icon(Icons.archive_outlined, size: 15),
+                        icon: const Icon(PIcons.archive_outlined, size: 15),
                         label: const Text('Archive'),
                       ),
                     PopupMenuButton<String>(
                       key: Key('book_menu_$bid'),
                       tooltip: 'Viewer Format & Share Options',
-                      icon: Icon(Icons.more_horiz_rounded,
+                      icon: Icon(PIcons.more_horiz_rounded,
                           color: AppTheme.secondary),
                       color: AppTheme.surface,
                       shape: RoundedRectangleBorder(

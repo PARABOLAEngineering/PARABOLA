@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Wraps any PARABOLA chart view (Circular Wheel, Biwheel, North Indian Diamond,
 /// South Indian 4x4) with non-intrusive pinch/button/Ctrl+scroll zoom (`1.0x..4.0x`),
@@ -159,7 +160,7 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
             children: [
               _miniBtn(
                 key: const Key('chart_zoom_out_btn'),
-                icon: Icons.zoom_out_rounded,
+                icon: PIcons.zoom_out_rounded,
                 tooltip: 'Zoom out',
                 onPressed: _zoomScale > 1.02 ? () => _setZoom(_zoomScale - 0.35) : null,
               ),
@@ -192,20 +193,20 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
               ),
               _miniBtn(
                 key: const Key('chart_zoom_in_btn'),
-                icon: Icons.zoom_in_rounded,
+                icon: PIcons.zoom_in_rounded,
                 tooltip: 'Zoom in',
                 onPressed: _zoomScale < 3.95 ? () => _setZoom(_zoomScale + 0.35) : null,
               ),
               const SizedBox(width: 6),
               _miniBtn(
                 key: const Key('chart_size_smaller_btn'),
-                icon: Icons.unfold_less_rounded,
+                icon: PIcons.unfold_less_rounded,
                 tooltip: 'Shrink chart frame',
                 onPressed: () => _adjustSizeByFactor(-32.0),
               ),
               _miniBtn(
                 key: const Key('chart_size_larger_btn'),
-                icon: Icons.unfold_more_rounded,
+                icon: PIcons.unfold_more_rounded,
                 tooltip: 'Expand chart frame',
                 onPressed: () => _adjustSizeByFactor(32.0),
               ),

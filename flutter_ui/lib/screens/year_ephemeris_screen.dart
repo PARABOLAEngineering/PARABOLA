@@ -11,6 +11,7 @@ import '../timeline/timeline_controller.dart';
 import '../timeline/timeline_models.dart';
 import '../widgets/export_and_send_sheet.dart';
 import 'chart_wheel_painter.dart';
+import '../icons/parabola_icons.dart';
 
 class YearEphemerisScreen extends StatefulWidget {
   final Map<String, dynamic>? initialData;
@@ -340,7 +341,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           IconButton(
             tooltip: 'Previous Year',
             visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.chevron_left_rounded, color: AppTheme.text),
+            icon: Icon(PIcons.chevron_left_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year - 1),
           ),
           TextButton(
@@ -362,14 +363,14 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           IconButton(
             tooltip: 'Next Year',
             visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.chevron_right_rounded, color: AppTheme.text),
+            icon: Icon(PIcons.chevron_right_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year + 1),
           ),
           IconButton(
             key: const Key('ephemeris_export_send_btn'),
             tooltip: 'Export Year Ephemeris',
             visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.ios_share_rounded, color: AppTheme.secondary, size: 18),
+            icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 18),
             onPressed: () {
               showExportAndSendSheet(
                 context,
@@ -388,7 +389,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 : 'Switch to Tropical',
             visualDensity: VisualDensity.compact,
             icon: Icon(
-              Icons.brightness_5_rounded,
+              PIcons.brightness_5_rounded,
               color: _siderealAyanamsa == null
                   ? AppTheme.textMuted
                   : AppTheme.secondary,
@@ -420,7 +421,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_awesome_outlined,
+            Icon(PIcons.auto_awesome_outlined,
                 color: AppTheme.textMuted, size: 42),
             const SizedBox(height: 12),
             Text(
@@ -431,7 +432,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: _loadYear,
-              icon: const Icon(Icons.refresh_rounded, size: 18),
+              icon: const Icon(PIcons.refresh_rounded, size: 18),
               label: const Text('Retry'),
             ),
           ],
@@ -498,7 +499,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
                 child: Row(
                   children: [
-                    Icon(Icons.show_chart_rounded,
+                    Icon(PIcons.show_chart_rounded,
                         size: 16, color: AppTheme.secondary),
                     const SizedBox(width: 6),
                     Expanded(
@@ -625,7 +626,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           Row(
             children: [
               Icon(
-                hasLoc ? Icons.public_rounded : Icons.blur_on_rounded,
+                hasLoc ? PIcons.public_rounded : PIcons.blur_on_rounded,
                 color: AppTheme.secondary,
                 size: 16,
               ),
@@ -659,7 +660,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             children: [
               _bannerActionButton(
                 label: 'YEAR CHART WHEEL',
-                icon: Icons.donut_large_rounded,
+                icon: PIcons.donut_large_rounded,
                 color: AppTheme.primary,
                 onPressed: () =>
                     _openMomentInChart(jan1Jd, '$_year Sparse Profile'),
@@ -667,7 +668,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
               if (_yearTimeline != null)
                 _bannerActionButton(
                   label: 'OPEN SCRUBBED MOMENT',
-                  icon: Icons.play_circle_outline_rounded,
+                  icon: PIcons.play_circle_outline_rounded,
                   color: AppTheme.gold,
                   onPressed: () => _openMomentInChart(
                     _yearTimeline!.currentJd,
@@ -676,7 +677,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 ),
               _bannerActionButton(
                 label: 'PLANETARIUM',
-                icon: Icons.auto_awesome_rounded,
+                icon: PIcons.auto_awesome_rounded,
                 color: AppTheme.secondary,
                 onPressed: () =>
                     _openMomentInPlanetarium(jan1Jd, '$_year Sky'),
@@ -1012,7 +1013,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                   if (_caseId != null)
                     TextButton.icon(
                       onPressed: () => _addMonthToCase(month, monthName),
-                      icon: const Icon(Icons.add_circle_outline_rounded, size: 15),
+                      icon: const Icon(PIcons.add_circle_outline_rounded, size: 15),
                       label: const Text('Add Month Chart', softWrap: false),
                       style: TextButton.styleFrom(
                         foregroundColor: AppTheme.secondary,
@@ -1050,7 +1051,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                         },
                       );
                     },
-                    icon: const Icon(Icons.donut_small_rounded, size: 15),
+                    icon: const Icon(PIcons.donut_small_rounded, size: 15),
                     label: const Text('Sparse Wheel', softWrap: false),
                     style: TextButton.styleFrom(
                       foregroundColor: AppTheme.primary,

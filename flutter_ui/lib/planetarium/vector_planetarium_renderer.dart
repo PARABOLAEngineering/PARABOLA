@@ -9,6 +9,8 @@ import '../theme.dart';
 import 'planetarium_renderer.dart';
 import 'planetarium_scene.dart';
 import 'sky_math.dart' as sky;
+import '../chart/glyph_assets.dart';
+import '../chart/glyph_emoji_pack.dart';
 
 final List<({double raDeg, double decDeg, double mag, bool warm})>
     _kDeepSkyFieldStars = List.generate(220, (i) {
@@ -499,7 +501,8 @@ class _PlanetariumVectorPainter extends CustomPainter {
           AppTheme.isDark,
           AppTheme.surface,
           AppTheme.primary,
-        );
+        ),
+        super(repaint: GlyphAssetCache.instance.revision);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1343,7 +1346,18 @@ class _PlanetariumVectorPainter extends CustomPainter {
         Rect.fromCircle(center: sp.offset, radius: px * 1.8),
         Paint()..color = Color.fromRGBO(255, 255, 255, alpha),
       );
-      _paintLabel(canvas, emoji, sp.offset, fontSize: px);
+      final art = GlyphAssetCache.instance.resolve(twemojiAsset(emoji));
+      if (art != null && art.isReady && art.picture != null) {
+        final scale = px / math.max(art.size.width, art.size.height);
+        canvas.save();
+        canvas.translate(sp.offset.dx - art.size.width * scale / 2,
+            sp.offset.dy - art.size.height * scale / 2);
+        canvas.scale(scale);
+        canvas.drawPicture(art.picture!);
+        canvas.restore();
+      } else {
+        _paintLabel(canvas, emoji, sp.offset, fontSize: px);
+      }
       _paintLabel(canvas, name, sp.offset + Offset(0, px * 0.78),
           color: AppTheme.text, fontSize: 9);
       canvas.restore();

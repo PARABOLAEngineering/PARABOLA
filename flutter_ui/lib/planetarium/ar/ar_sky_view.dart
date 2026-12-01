@@ -10,6 +10,7 @@ import '../planetarium_scene.dart';
 import '../vector_planetarium_renderer.dart';
 import 'ar_sky_bridge.dart';
 import 'planetarium_body_facts.dart';
+import '../../icons/parabola_icons.dart';
 
 class _ArTargetCandidate {
   final String id;
@@ -331,8 +332,8 @@ class _PlanetariumArSkyViewState extends State<PlanetariumArSkyView> {
                         children: [
                           Icon(
                             _session.hasCamera
-                                ? Icons.videocam_rounded
-                                : Icons.view_in_ar_rounded,
+                                ? PIcons.videocam_rounded
+                                : PIcons.view_in_ar_rounded,
                             color: AppTheme.secondary,
                             size: 14,
                           ),
@@ -511,7 +512,7 @@ class _PlanetariumArSkyViewState extends State<PlanetariumArSkyView> {
                                       key: const Key('ar_facts_kb_btn'),
                                       tooltip:
                                           'Open ${facts.name} NASA Science & Knowledgebase',
-                                      icon: Icon(Icons.menu_book_rounded,
+                                      icon: Icon(PIcons.menu_book_rounded,
                                           color: AppTheme.secondary, size: 19),
                                       onPressed: () =>
                                           showKnowledgebaseArticleSheet(
@@ -560,7 +561,7 @@ class _PlanetariumArSkyViewState extends State<PlanetariumArSkyView> {
                                 ActionChip(
                                   key: const Key('ar_locked_kb_hyperlink'),
                                   visualDensity: VisualDensity.compact,
-                                  avatar: Icon(Icons.public_rounded,
+                                  avatar: Icon(PIcons.public_rounded,
                                       size: 13, color: AppTheme.secondary),
                                   label: const Text(
                                     'NASA Science & Knowledgebase →',

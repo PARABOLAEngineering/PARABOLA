@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Full-featured Developer Console gated behind Developer Options:
 /// - Tab 0: `Intent Bus & Debug` (Diagnostics, Flight Recorder, upgraded Intent Console + Autocomplete)
@@ -349,7 +350,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.lock_outline_rounded,
+                Icon(PIcons.lock_outline_rounded,
                     size: 48, color: AppTheme.textMuted),
                 const SizedBox(height: 12),
                 Text(
@@ -397,7 +398,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 });
               }
             },
-            icon: const Icon(Icons.menu_book_rounded, size: 17),
+            icon: const Icon(PIcons.menu_book_rounded, size: 17),
             label: const Text('Language Guide'),
           ),
         ],
@@ -406,12 +407,12 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           tabs: const [
             Tab(
               key: Key('console_tab_debug'),
-              icon: Icon(Icons.bug_report_outlined, size: 17),
+              icon: Icon(PIcons.bug_report_outlined, size: 17),
               text: 'Intent Bus & Debug',
             ),
             Tab(
               key: Key('console_tab_scripting'),
-              icon: Icon(Icons.code_rounded, size: 17),
+              icon: Icon(PIcons.code_rounded, size: 17),
               text: 'Scripting Studio',
             ),
           ],
@@ -447,7 +448,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             IconButton(
               tooltip: 'Refresh Diagnostics',
               onPressed: _refreshDiagnostics,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(PIcons.refresh_rounded),
             ),
           ],
         ),
@@ -490,7 +491,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
               child: ElevatedButton.icon(
                 key: const Key('intent_console_run_btn'),
                 onPressed: _executeRawIntent,
-                icon: const Icon(Icons.play_arrow_rounded),
+                icon: const Icon(PIcons.play_arrow_rounded),
                 label: const Text('Execute Intent'),
               ),
             ),
@@ -655,7 +656,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 final item = _scriptCompletions[idx];
                 return ActionChip(
                   key: Key('script_autocomplete_${item['label']}'),
-                  avatar: Icon(Icons.auto_awesome,
+                  avatar: Icon(PIcons.auto_awesome,
                       size: 14, color: AppTheme.secondary),
                   label: Text('${item['label']}',
                       style: const TextStyle(fontSize: 11)),
@@ -772,7 +773,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
               child: OutlinedButton.icon(
                 key: const Key('script_dry_run_btn'),
                 onPressed: _runningScript ? null : _dryRunScript,
-                icon: const Icon(Icons.preview_rounded, size: 17),
+                icon: const Icon(PIcons.preview_rounded, size: 17),
                 label: const Text('Dry Run Preview'),
               ),
             ),
@@ -782,7 +783,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
               child: FilledButton.icon(
                 key: const Key('script_run_and_open_case_btn'),
                 onPressed: _runningScript ? null : _runAndOpenInCase,
-                icon: const Icon(Icons.play_circle_fill_rounded, size: 18),
+                icon: const Icon(PIcons.play_circle_fill_rounded, size: 18),
                 label: Text(_runningScript
                     ? 'Calculating...'
                     : 'Run & Open in Case'),

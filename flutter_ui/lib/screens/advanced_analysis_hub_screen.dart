@@ -12,6 +12,7 @@ import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/observatory/observatory_jyotish_panels.dart';
 import '../widgets/observatory/observatory_tropical_panels.dart';
 import '../widgets/observatory/observatory_varga_panel.dart';
+import '../icons/parabola_icons.dart';
 
 class _ObservatorySectionDef {
   final String id;
@@ -32,31 +33,31 @@ class _ObservatorySectionDef {
 }
 
 const List<_ObservatorySectionDef> _kObservatorySections = [
-  _ObservatorySectionDef(id: 'observatory_overview', title: 'Overview', tradition: 'both', minExposure: 'standard', icon: Icons.dashboard_customize_rounded),
+  _ObservatorySectionDef(id: 'observatory_overview', title: 'Overview', tradition: 'both', minExposure: 'standard', icon: PIcons.dashboard_customize_rounded),
   // Sidereal (12)
-  _ObservatorySectionDef(id: 'varga_explorer', title: 'Varga Explorer (D1–D150)', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.grid_view_rounded, kbSlug: 'kb://traditions/shodashavarga'),
-  _ObservatorySectionDef(id: 'varga_d9', title: 'Navamsha (D-9)', tradition: 'jyotish', minExposure: 'standard', icon: Icons.grid_on_rounded, kbSlug: 'kb://traditions/shodashavarga'),
-  _ObservatorySectionDef(id: 'varga_d150', title: 'Nadiamsa (D-150)', tradition: 'jyotish', minExposure: 'research', icon: Icons.grain_rounded, kbSlug: 'kb://traditions/d150-nadiamsa'),
-  _ObservatorySectionDef(id: 'shadbala', title: 'Shadbala & Avasthas', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.balance_rounded, kbSlug: 'kb://traditions/shadbala-and-avasthas'),
-  _ObservatorySectionDef(id: 'ashtakavarga', title: 'Ashtakavarga & Kakshyas', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.table_chart_rounded, kbSlug: 'kb://traditions/ashtakavarga'),
-  _ObservatorySectionDef(id: 'yogas_explorer', title: 'Classical Yogas', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.auto_awesome_rounded, kbSlug: 'kb://traditions/shadbala-and-avasthas'),
-  _ObservatorySectionDef(id: 'overlay_special_lagnas', title: 'Special Lagnas & Upagrahas', tradition: 'jyotish', minExposure: 'standard', icon: Icons.adjust_rounded, kbSlug: 'kb://traditions/jaimini-sutras'),
-  _ObservatorySectionDef(id: 'dasha_explorer', title: 'Dasha Explorer', tradition: 'jyotish', minExposure: 'standard', icon: Icons.hourglass_bottom_rounded, kbSlug: 'kb://traditions/dasha-systems'),
-  _ObservatorySectionDef(id: 'jaimini', title: 'Jaimini Sutras', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.hub_rounded, kbSlug: 'kb://traditions/jaimini-sutras'),
-  _ObservatorySectionDef(id: 'nakshatra_explorer', title: 'Nakshatra & Ashtakoota', tradition: 'jyotish', minExposure: 'standard', icon: Icons.brightness_3_rounded, kbSlug: 'kb://traditions/nakshatras-lunar-mansions'),
-  _ObservatorySectionDef(id: 'panchanga', title: 'Daily Panchanga', tradition: 'jyotish', minExposure: 'standard', icon: Icons.wb_sunny_outlined, kbSlug: 'kb://traditions/panchanga-muhurta'),
-  _ObservatorySectionDef(id: 'muhurta', title: 'Electional Muhurta', tradition: 'jyotish', minExposure: 'advanced', icon: Icons.event_available_rounded, kbSlug: 'kb://traditions/panchanga-muhurta'),
-  _ObservatorySectionDef(id: 'varshaphala_kp', title: 'Varshaphala & KP 249', tradition: 'jyotish', minExposure: 'research', icon: Icons.track_changes_rounded, kbSlug: 'kb://traditions/varshaphala-tajika'),
+  _ObservatorySectionDef(id: 'varga_explorer', title: 'Varga Explorer (D1–D150)', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.grid_view_rounded, kbSlug: 'kb://traditions/shodashavarga'),
+  _ObservatorySectionDef(id: 'varga_d9', title: 'Navamsha (D-9)', tradition: 'jyotish', minExposure: 'standard', icon: PIcons.grid_on_rounded, kbSlug: 'kb://traditions/shodashavarga'),
+  _ObservatorySectionDef(id: 'varga_d150', title: 'Nadiamsa (D-150)', tradition: 'jyotish', minExposure: 'research', icon: PIcons.grain_rounded, kbSlug: 'kb://traditions/d150-nadiamsa'),
+  _ObservatorySectionDef(id: 'shadbala', title: 'Shadbala & Avasthas', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.balance_rounded, kbSlug: 'kb://traditions/shadbala-and-avasthas'),
+  _ObservatorySectionDef(id: 'ashtakavarga', title: 'Ashtakavarga & Kakshyas', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.table_chart_rounded, kbSlug: 'kb://traditions/ashtakavarga'),
+  _ObservatorySectionDef(id: 'yogas_explorer', title: 'Classical Yogas', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.auto_awesome_rounded, kbSlug: 'kb://traditions/shadbala-and-avasthas'),
+  _ObservatorySectionDef(id: 'overlay_special_lagnas', title: 'Special Lagnas & Upagrahas', tradition: 'jyotish', minExposure: 'standard', icon: PIcons.adjust_rounded, kbSlug: 'kb://traditions/jaimini-sutras'),
+  _ObservatorySectionDef(id: 'dasha_explorer', title: 'Dasha Explorer', tradition: 'jyotish', minExposure: 'standard', icon: PIcons.hourglass_bottom_rounded, kbSlug: 'kb://traditions/dasha-systems'),
+  _ObservatorySectionDef(id: 'jaimini', title: 'Jaimini Sutras', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.hub_rounded, kbSlug: 'kb://traditions/jaimini-sutras'),
+  _ObservatorySectionDef(id: 'nakshatra_explorer', title: 'Nakshatra & Ashtakoota', tradition: 'jyotish', minExposure: 'standard', icon: PIcons.brightness_3_rounded, kbSlug: 'kb://traditions/nakshatras-lunar-mansions'),
+  _ObservatorySectionDef(id: 'panchanga', title: 'Daily Panchanga', tradition: 'jyotish', minExposure: 'standard', icon: PIcons.wb_sunny_outlined, kbSlug: 'kb://traditions/panchanga-muhurta'),
+  _ObservatorySectionDef(id: 'muhurta', title: 'Electional Muhurta', tradition: 'jyotish', minExposure: 'advanced', icon: PIcons.event_available_rounded, kbSlug: 'kb://traditions/panchanga-muhurta'),
+  _ObservatorySectionDef(id: 'varshaphala_kp', title: 'Varshaphala & KP 249', tradition: 'jyotish', minExposure: 'research', icon: PIcons.track_changes_rounded, kbSlug: 'kb://traditions/varshaphala-tajika'),
   // Tropical (11 incl. overlays & Temporal Lab)
-  _ObservatorySectionDef(id: 'tropical_dignities', title: 'Dignities & Bounds', tradition: 'tropical', minExposure: 'advanced', icon: Icons.shield_outlined, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
-  _ObservatorySectionDef(id: 'master_of_nativity', title: 'Master of the Nativity', tradition: 'tropical', minExposure: 'advanced', icon: Icons.workspace_premium_rounded, kbSlug: 'kb://traditions/master-of-the-nativity'),
-  _ObservatorySectionDef(id: 'antiscia', title: 'Antiscia & Mirrors', tradition: 'tropical', minExposure: 'advanced', icon: Icons.flip_rounded, kbSlug: 'kb://traditions/antiscia-contra-antiscia'),
-  _ObservatorySectionDef(id: 'overlay_antiscia', title: 'Chart Overlays Control', tradition: 'both', minExposure: 'standard', icon: Icons.layers_rounded, kbSlug: 'kb://traditions/antiscia-contra-antiscia'),
-  _ObservatorySectionDef(id: 'zr_explorer', title: 'Zodiacal Releasing Bridge', tradition: 'tropical', minExposure: 'standard', icon: Icons.timelapse_rounded, kbSlug: 'kb://traditions/zodiacal-releasing'),
-  _ObservatorySectionDef(id: 'profections_firdaria', title: 'Profections & Firdaria', tradition: 'tropical', minExposure: 'standard', icon: Icons.rotate_right_rounded, kbSlug: 'kb://traditions/annual-profections'),
-  _ObservatorySectionDef(id: 'primary_directions', title: 'Distributions & Directions', tradition: 'tropical', minExposure: 'research', icon: Icons.explore_rounded, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
-  _ObservatorySectionDef(id: 'tropical_charts', title: 'Returns, Harmonics & 90° Dial', tradition: 'tropical', minExposure: 'research', icon: Icons.donut_large_rounded, kbSlug: 'kb://traditions/uranian-midpoints-90-dial'),
-  _ObservatorySectionDef(id: 'temporal_research_lab', title: 'Temporal Query Lab', tradition: 'both', minExposure: 'research', icon: Icons.query_stats_rounded),
+  _ObservatorySectionDef(id: 'tropical_dignities', title: 'Dignities & Bounds', tradition: 'tropical', minExposure: 'advanced', icon: PIcons.shield_outlined, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
+  _ObservatorySectionDef(id: 'master_of_nativity', title: 'Master of the Nativity', tradition: 'tropical', minExposure: 'advanced', icon: PIcons.workspace_premium_rounded, kbSlug: 'kb://traditions/master-of-the-nativity'),
+  _ObservatorySectionDef(id: 'antiscia', title: 'Antiscia & Mirrors', tradition: 'tropical', minExposure: 'advanced', icon: PIcons.flip_rounded, kbSlug: 'kb://traditions/antiscia-contra-antiscia'),
+  _ObservatorySectionDef(id: 'overlay_antiscia', title: 'Chart Overlays Control', tradition: 'both', minExposure: 'standard', icon: PIcons.layers_rounded, kbSlug: 'kb://traditions/antiscia-contra-antiscia'),
+  _ObservatorySectionDef(id: 'zr_explorer', title: 'Zodiacal Releasing Bridge', tradition: 'tropical', minExposure: 'standard', icon: PIcons.timelapse_rounded, kbSlug: 'kb://traditions/zodiacal-releasing'),
+  _ObservatorySectionDef(id: 'profections_firdaria', title: 'Profections & Firdaria', tradition: 'tropical', minExposure: 'standard', icon: PIcons.rotate_right_rounded, kbSlug: 'kb://traditions/annual-profections'),
+  _ObservatorySectionDef(id: 'primary_directions', title: 'Distributions & Directions', tradition: 'tropical', minExposure: 'research', icon: PIcons.explore_rounded, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
+  _ObservatorySectionDef(id: 'tropical_charts', title: 'Returns, Harmonics & 90° Dial', tradition: 'tropical', minExposure: 'research', icon: PIcons.donut_large_rounded, kbSlug: 'kb://traditions/uranian-midpoints-90-dial'),
+  _ObservatorySectionDef(id: 'temporal_research_lab', title: 'Temporal Query Lab', tradition: 'both', minExposure: 'research', icon: PIcons.query_stats_rounded),
 ];
 
 int _expRank(String exp) {
@@ -481,7 +482,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
               IconButton(
                 key: const Key('observatory_search_btn'),
                 tooltip: l10n.dashSearchTooltip,
-                icon: Icon(Icons.search_rounded, color: AppTheme.secondary),
+                icon: Icon(PIcons.search_rounded, color: AppTheme.secondary),
                 onPressed: () => showUniversalSearchSheet(
                   context,
                   jdUt: _jdUt,
@@ -499,7 +500,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                     ? l10n.actionUnpinFromDashboard
                     : l10n.actionPinToDashboard,
                 icon: Icon(
-                  isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
+                  isPinned ? PIcons.push_pin_rounded : PIcons.push_pin_outlined,
                   color: isPinned ? AppTheme.gold : AppTheme.textMuted,
                 ),
                 onPressed: () => ctrl.togglePinnedFeature(
@@ -695,7 +696,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                     context,
                     slug: meta.kbSlug!,
                   ),
-                  icon: const Icon(Icons.menu_book_rounded, size: 15),
+                  icon: const Icon(PIcons.menu_book_rounded, size: 15),
                   label: const Text('Docs', style: TextStyle(fontSize: 11)),
                 )
               : null,
@@ -726,7 +727,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           )
         else if (_error != null)
           AstroEmptyState(
-            icon: Icons.warning_amber_rounded,
+            icon: PIcons.warning_amber_rounded,
             title: 'Computation Notice',
             subtitle: _error!,
             action: OutlinedButton(
@@ -902,7 +903,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         AstroSectionCard(
           title: 'Smith-Rule Temporal Query Builder',
           subtitle: 'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits',
-          icon: Icons.query_stats_rounded,
+          icon: PIcons.query_stats_rounded,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -926,7 +927,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                   ElevatedButton.icon(
                     key: const Key('temporal_run_query_btn'),
                     onPressed: _loadActiveFeature,
-                    icon: const Icon(Icons.play_arrow_rounded, size: 17),
+                    icon: const Icon(PIcons.play_arrow_rounded, size: 17),
                     label: Text(l10nOf(context).obsRunQueryButton),
                   ),
                   OutlinedButton.icon(
@@ -947,7 +948,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                       _savedQueries = await ParabolaBridge().listTemporalQueries();
                       if (mounted) setState(() {});
                     },
-                    icon: const Icon(Icons.bookmark_add_outlined, size: 16),
+                    icon: const Icon(PIcons.bookmark_add_outlined, size: 16),
                     label: Text(
                       l10nOf(context).obsSaveQueryButton(_savedQueries.length),
                     ),
@@ -969,7 +970,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         if (trace.isNotEmpty)
           AstroSectionCard(
             title: 'Query Execution Trace (Smith-Rule Cost Pushdown)',
-            icon: Icons.speed_rounded,
+            icon: PIcons.speed_rounded,
             child: AstroScrollableDataTable(
               columns: const ['Predicate', 'Smith Cost', 'Input (d)', 'Out (d)', 'Intervals'],
               rows: trace.map((t) => [
@@ -984,7 +985,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         const SizedBox(height: 10),
         AstroSectionCard(
           title: 'Matching Time Intervals (${matches.length})',
-          icon: Icons.date_range_rounded,
+          icon: PIcons.date_range_rounded,
           child: matches.isEmpty
               ? const Text('Tap "Run Query" to compute matching intervals.', style: TextStyle(fontSize: 12))
               : Column(

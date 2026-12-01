@@ -14,6 +14,7 @@ import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
 import 'acg_globe_painter.dart';
+import '../icons/parabola_icons.dart';
 
 export '../data/acg_knowledge.dart'
     show kAcgPlanetColors, kAcgPlanetSymbols, acgColorForPlanet, acgSymbolForPlanet;
@@ -452,7 +453,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         ),
         title: Row(
           children: [
-            Icon(Icons.menu_book_rounded, color: entry.accentColor, size: 20),
+            Icon(PIcons.menu_book_rounded, color: entry.accentColor, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -628,7 +629,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 minimumSize: Size.square(40),
                 padding: EdgeInsets.zero,
               ),
-              icon: Icon(Icons.cast_rounded,
+              icon: Icon(PIcons.cast_rounded,
                   color: AppTheme.secondary, size: 19),
               onPressed: () {
                 CastSessionService.instance.syncContext(
@@ -655,7 +656,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           if (_jdUt != null)
             IconButton(
               key: const Key('acg_export_send_btn'),
-              icon: Icon(Icons.ios_share_rounded, color: AppTheme.secondary, size: 19),
+              icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 19),
               tooltip: 'Export ACG Report',
               onPressed: () {
                 showExportAndSendSheet(
@@ -668,7 +669,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
             ),
           if (_jdUt != null)
             IconButton(
-              icon: const Icon(Icons.refresh, size: 20),
+              icon: const Icon(PIcons.refresh, size: 20),
               tooltip: 'Recompute Lines & Parans',
               onPressed: _fetchAcgData,
             ),
@@ -742,7 +743,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.public, size: 52, color: AppTheme.secondary.withValues(alpha: 0.8)),
+            Icon(PIcons.public, size: 52, color: AppTheme.secondary.withValues(alpha: 0.8)),
             const SizedBox(height: 12),
             const Text(
               'No chart selected.',
@@ -770,8 +771,8 @@ class _ACGViewScreenState extends State<ACGViewScreen>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _modePill('3D GLOBE', Icons.public, true, 'GLOBE3D'),
-          _modePill('2D MAP', Icons.map_outlined, false, 'FLAT2D'),
+          _modePill('3D GLOBE', PIcons.public, true, 'GLOBE3D'),
+          _modePill('2D MAP', PIcons.map_outlined, false, 'FLAT2D'),
         ],
       ),
     );
@@ -1164,23 +1165,23 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         mainAxisSize: MainAxisSize.min,
         children: [
           _ctrlButton(
-            icon: Icons.add,
+            icon: PIcons.add,
             tooltip: 'Zoom In (or mouse wheel / pinch)',
             onTap: () => setState(() => _zoom = (_zoom * 1.25).clamp(1.0, 8.0)),
           ),
           _ctrlButton(
-            icon: Icons.remove,
+            icon: PIcons.remove,
             tooltip: 'Zoom Out',
             onTap: () => setState(() => _zoom = (_zoom * 0.8).clamp(1.0, 8.0)),
           ),
           if (_birthLat != null && _birthLon != null)
             _ctrlButton(
-              icon: Icons.my_location,
+              icon: PIcons.my_location,
               tooltip: 'Center Globe on Birth Location',
               onTap: () => _flyTo(_birthLon!, _birthLat!, targetZoom: 1.5),
             ),
           _ctrlButton(
-            icon: _autoSpin ? Icons.pause_circle_outline : Icons.rotate_right,
+            icon: _autoSpin ? PIcons.pause_circle_outline : PIcons.rotate_right,
             tooltip: _autoSpin ? 'Pause Auto-Spin' : 'Auto-Spin Earth Globe',
             active: _autoSpin,
             onTap: () => _setAutoSpin(!_autoSpin),
@@ -1375,7 +1376,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                     _pinnedKnowledge = null;
                     _highlightedParan = null;
                   }),
-                  child: Icon(Icons.close,
+                  child: Icon(PIcons.close,
                       size: 16, color: AppTheme.textMuted),
                 ),
               ],
@@ -1412,7 +1413,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 if (entry.lat != null && entry.lon != null && _isGlobeMode)
                   ActionChip(
                     visualDensity: VisualDensity.compact,
-                    avatar: Icon(Icons.flight_takeoff,
+                    avatar: Icon(PIcons.flight_takeoff,
                         size: 13, color: AppTheme.secondary),
                     label: const Text('Center Globe',
                         style: TextStyle(fontSize: 10.5)),
@@ -1421,7 +1422,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   ),
                 ActionChip(
                   visualDensity: VisualDensity.compact,
-                  avatar: Icon(Icons.menu_book_rounded,
+                  avatar: Icon(PIcons.menu_book_rounded,
                       size: 13, color: entry.accentColor),
                   label: Text(
                     entry.kbSlug,
@@ -1455,7 +1456,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 hintText: 'Filter cities, lines, or latitude bands...',
                 hintStyle:
                     TextStyle(fontSize: 12, color: AppTheme.textMuted),
-                prefixIcon: const Icon(Icons.search, size: 17),
+                prefixIcon: const Icon(PIcons.search, size: 17),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 filled: true,
@@ -1585,7 +1586,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           },
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.diamond_outlined, color: col, size: 17),
+            leading: Icon(PIcons.diamond_outlined, color: col, size: 17),
             title: Text(
               '${acgSymbolForPlanet(pa)} $pa $aa × ${acgSymbolForPlanet(pb)} $pb $ab',
               style: const TextStyle(

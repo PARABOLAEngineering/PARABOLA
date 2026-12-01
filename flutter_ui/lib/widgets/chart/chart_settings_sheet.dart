@@ -221,7 +221,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   hintText: 'Filter ${ayanamsas.length} ayanamsas...',
                   hintStyle: TextStyle(
                       color: AppTheme.textMuted, fontSize: 12),
-                  prefixIcon: Icon(Icons.search,
+                  prefixIcon: Icon(PIcons.search,
                       size: 16, color: AppTheme.textMuted),
                   filled: true,
                   fillColor: AppTheme.background,
@@ -259,7 +259,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                                   ? FontWeight.w700
                                   : FontWeight.normal)),
                       trailing: selected
-                          ? Icon(Icons.check,
+                          ? Icon(PIcons.check,
                               size: 16, color: AppTheme.secondary)
                           : null,
                       onTap: () => setState(() => _ayanamsaId = id),
@@ -388,7 +388,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                 if (widget.onOpenVargaAccordion != null)
                   ActionChip(
                     key: const Key('settings_varga_all22_btn'),
-                    avatar: Icon(Icons.expand_circle_down_outlined,
+                    avatar: Icon(PIcons.expand_circle_down_outlined,
                         size: 16, color: AppTheme.secondary),
                     label: Text(
                       l10nOf(context).vargaAll22AccordionBtn,

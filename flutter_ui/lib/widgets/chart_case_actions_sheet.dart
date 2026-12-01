@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../services/case_tab_session.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 bool get _canPersistVault =>
     ParabolaBridge.isAvailable &&
@@ -449,8 +450,8 @@ class _SaveOrAttachChartSheetBodyState
                   children: [
                     Icon(
                       _hasSourceCase
-                          ? Icons.folder_shared_rounded
-                          : Icons.bookmark_add_rounded,
+                          ? PIcons.folder_shared_rounded
+                          : PIcons.bookmark_add_rounded,
                       color: AppTheme.primary,
                       size: 20,
                     ),
@@ -471,7 +472,7 @@ class _SaveOrAttachChartSheetBodyState
                     IconButton(
                       tooltip: 'Close',
                       onPressed: _busy ? null : () => Navigator.pop(context),
-                      icon: const Icon(Icons.close_rounded, size: 20),
+                      icon: const Icon(PIcons.close_rounded, size: 20),
                       visualDensity: VisualDensity.compact,
                     ),
                   ],
@@ -565,7 +566,7 @@ class _SaveOrAttachChartSheetBodyState
                       ElevatedButton.icon(
                         key: const Key('confirm_attach_new_case_btn'),
                         onPressed: _busy ? null : _attachToNewCase,
-                        icon: const Icon(Icons.create_new_folder_rounded, size: 17),
+                        icon: const Icon(PIcons.create_new_folder_rounded, size: 17),
                         label: Text(
                           _hasSourceCase
                               ? (_removeFromSource
@@ -631,7 +632,7 @@ class _SaveOrAttachChartSheetBodyState
                         OutlinedButton.icon(
                           key: const Key('confirm_attach_existing_case_btn'),
                           onPressed: _busy ? null : _saveToExistingCase,
-                          icon: const Icon(Icons.drive_file_move_rounded, size: 17),
+                          icon: const Icon(PIcons.drive_file_move_rounded, size: 17),
                           label: Text(
                             _hasSourceCase
                                 ? (_removeFromSource
@@ -654,7 +655,7 @@ class _SaveOrAttachChartSheetBodyState
                       foregroundColor: AppTheme.warning,
                       side: BorderSide(color: AppTheme.warning.withValues(alpha: 0.55)),
                     ),
-                    icon: const Icon(Icons.link_off_rounded, size: 17),
+                    icon: const Icon(PIcons.link_off_rounded, size: 17),
                     label: const Text(
                       'Unattach from Case (Keep Open Unsaved)',
                       overflow: TextOverflow.ellipsis,
@@ -851,7 +852,7 @@ class _BulkSortChartsSheetBodyState extends State<_BulkSortChartsSheetBody> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.drive_file_move_rounded, color: AppTheme.primary),
+                  Icon(PIcons.drive_file_move_rounded, color: AppTheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -889,7 +890,7 @@ class _BulkSortChartsSheetBodyState extends State<_BulkSortChartsSheetBody> {
               ElevatedButton.icon(
                 key: const Key('bulk_sort_create_new_case_btn'),
                 onPressed: _busy ? null : _moveToNewCase,
-                icon: const Icon(Icons.create_new_folder_rounded, size: 17),
+                icon: const Icon(PIcons.create_new_folder_rounded, size: 17),
                 label: Text(
                   _copyInstead
                       ? 'Copy All to New Case'
@@ -927,7 +928,7 @@ class _BulkSortChartsSheetBodyState extends State<_BulkSortChartsSheetBody> {
                 OutlinedButton.icon(
                   key: const Key('bulk_sort_move_existing_btn'),
                   onPressed: _busy ? null : _moveToExisting,
-                  icon: const Icon(Icons.folder_open_rounded, size: 17),
+                  icon: const Icon(PIcons.folder_open_rounded, size: 17),
                   label: Text(
                     _copyInstead
                         ? 'Copy All to Selected Case'

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 class EnableVaultEncryptionResult {
   final String mode; // 'platform' | 'passphrase' | 'both'
@@ -194,7 +195,7 @@ InputDecoration _secretInputDecoration({
     suffixIcon: IconButton(
       tooltip: obscure ? 'Show passphrase' : 'Hide passphrase',
       icon: Icon(
-        obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+        obscure ? PIcons.visibility_outlined : PIcons.visibility_off_outlined,
         size: 18,
       ),
       onPressed: onToggleObscure,
@@ -803,7 +804,7 @@ class _PassphrasePromptDialogState extends State<_PassphrasePromptDialog> {
               context,
               const PassphrasePromptResult(usePlatform: true),
             ),
-            icon: const Icon(Icons.fingerprint_rounded),
+            icon: const Icon(PIcons.fingerprint_rounded),
             label: Text(
               'Unlock with ${widget.platformLabel ?? "Device Lock"}',
             ),

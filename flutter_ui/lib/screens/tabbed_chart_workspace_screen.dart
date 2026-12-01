@@ -7,6 +7,7 @@ import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/chart_case_actions_sheet.dart';
 import 'chart_view_screen.dart';
+import '../icons/parabola_icons.dart';
 
 /// Multi-tabbed Chart Workspace used on both mobile and desktop.
 /// Hosts 1..N open charts inside a Case (or a scratch unattached session),
@@ -137,7 +138,7 @@ class _TabbedChartWorkspaceScreenState
                   const SizedBox(height: 10),
                   ListTile(
                     key: const Key('tab_add_now_sky_btn'),
-                    leading: Icon(Icons.public_rounded, color: AppTheme.primary),
+                    leading: Icon(PIcons.public_rounded, color: AppTheme.primary),
                     title: const Text('Current Sky (Now)'),
                     subtitle: Text(
                       _sessionCaseId != null
@@ -175,7 +176,7 @@ class _TabbedChartWorkspaceScreenState
                   ),
                   ListTile(
                     key: const Key('tab_add_mass_import_btn'),
-                    leading: Icon(Icons.auto_awesome_rounded,
+                    leading: Icon(PIcons.auto_awesome_rounded,
                         color: AppTheme.secondary),
                     title: const Text('Mass Import / Paste / AI Extract'),
                     subtitle: Text(
@@ -218,7 +219,7 @@ class _TabbedChartWorkspaceScreenState
                           ch['lon'] != null;
                       return ListTile(
                         dense: true,
-                        leading: Icon(Icons.album_outlined,
+                        leading: Icon(PIcons.album_outlined,
                             size: 18, color: AppTheme.primary),
                         title: Text(title, overflow: TextOverflow.ellipsis),
                         subtitle: Text(
@@ -301,7 +302,7 @@ class _TabbedChartWorkspaceScreenState
             children: [
               Row(
                 children: [
-                  Icon(Icons.tab_rounded, color: AppTheme.primary, size: 20),
+                  Icon(PIcons.tab_rounded, color: AppTheme.primary, size: 20),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -331,8 +332,8 @@ class _TabbedChartWorkspaceScreenState
                       ),
                       leading: Icon(
                         t.isSaved
-                            ? Icons.bookmark_rounded
-                            : Icons.bookmark_border_rounded,
+                            ? PIcons.bookmark_rounded
+                            : PIcons.bookmark_border_rounded,
                         color: t.isSaved ? AppTheme.primary : AppTheme.warning,
                         size: 19,
                       ),
@@ -347,7 +348,7 @@ class _TabbedChartWorkspaceScreenState
                       ),
                       trailing: IconButton(
                         tooltip: 'Close tab',
-                        icon: const Icon(Icons.close_rounded, size: 18),
+                        icon: const Icon(PIcons.close_rounded, size: 18),
                         onPressed: () {
                           _session.closeTab(_sessionCaseId, t.tabId);
                           Navigator.pop(ctx);
@@ -412,8 +413,8 @@ class _TabbedChartWorkspaceScreenState
                   : 'Save Chart to Case',
               icon: Icon(
                 activeTab.isSaved
-                    ? Icons.folder_shared_rounded
-                    : Icons.bookmark_add_rounded,
+                    ? PIcons.folder_shared_rounded
+                    : PIcons.bookmark_add_rounded,
                 color: activeTab.isSaved ? AppTheme.primary : AppTheme.warning,
               ),
               onPressed: () async {
@@ -453,7 +454,7 @@ class _TabbedChartWorkspaceScreenState
             icon: Stack(
               clipBehavior: Clip.none,
               children: [
-                const Icon(Icons.layers_rounded),
+                const Icon(PIcons.layers_rounded),
                 Positioned(
                   right: -5,
                   top: -4,
@@ -483,7 +484,7 @@ class _TabbedChartWorkspaceScreenState
           IconButton(
             key: const Key('case_chart_add_tab_btn'),
             tooltip: 'Open new chart tab',
-            icon: const Icon(Icons.add_box_outlined),
+            icon: const Icon(PIcons.add_box_outlined),
             onPressed: _showAddTabSheet,
           ),
         ],
@@ -581,7 +582,7 @@ class _TabbedChartWorkspaceScreenState
                                         child: Padding(
                                           padding: const EdgeInsets.all(4),
                                           child: Icon(
-                                            Icons.close_rounded,
+                                            PIcons.close_rounded,
                                             size: 14,
                                             color: AppTheme.textMuted,
                                           ),
@@ -605,7 +606,7 @@ class _TabbedChartWorkspaceScreenState
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.tab_unselected_rounded,
+                  Icon(PIcons.tab_unselected_rounded,
                       size: 42, color: AppTheme.textMuted),
                   const SizedBox(height: 10),
                   Text(
@@ -615,7 +616,7 @@ class _TabbedChartWorkspaceScreenState
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
                     onPressed: _showAddTabSheet,
-                    icon: const Icon(Icons.add_rounded, size: 18),
+                    icon: const Icon(PIcons.add_rounded, size: 18),
                     label: const Text('Open Chart Tab'),
                   ),
                 ],

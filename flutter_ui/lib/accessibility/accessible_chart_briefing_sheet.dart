@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../theme.dart';
 import 'astro_semantics.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens a structured, screen-reader-first chart reading view presenting spoken
 /// planet placements, 12-hour clock-face wheel orientation, tightest aspects,
@@ -74,7 +75,7 @@ class _AccessibleChartBriefingSheet extends StatelessWidget {
               header: true,
               child: Row(
                 children: [
-                  Icon(Icons.record_voice_over_rounded,
+                  Icon(PIcons.record_voice_over_rounded,
                       color: AppTheme.primary, size: 22),
                   const SizedBox(width: 10),
                   Expanded(
@@ -103,7 +104,7 @@ class _AccessibleChartBriefingSheet extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: 'Close Spoken Chart Briefing',
-                    icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
+                    icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
                     onPressed: () => Navigator.pop(ctx),
                   ),
                 ],
@@ -122,7 +123,7 @@ class _AccessibleChartBriefingSheet extends StatelessWidget {
                       '$headline $bigThree',
                     );
                   },
-                  icon: const Icon(Icons.volume_up_rounded, size: 17),
+                  icon: const Icon(PIcons.volume_up_rounded, size: 17),
                   label: const Text('Announce Summary'),
                 ),
                 OutlinedButton.icon(
@@ -141,7 +142,7 @@ class _AccessibleChartBriefingSheet extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  icon: const Icon(PIcons.copy_rounded, size: 16),
                   label: const Text('Copy Transcript'),
                 ),
               ],

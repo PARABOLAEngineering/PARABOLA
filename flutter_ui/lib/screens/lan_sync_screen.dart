@@ -8,6 +8,7 @@ import '../services/lan_sync_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
 import '../widgets/qr_themes.dart';
+import '../icons/parabola_icons.dart';
 
 /// Manage Desktop LAN WebSocket server, intentional short-TTL pairing QR/URIs,
 /// unlimited paired PARABOLA instances with per-peer permissions, and encrypted
@@ -197,7 +198,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
           const LanguageQuickToggleButton(),
           IconButton(
             tooltip: 'Refresh LAN Status',
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(PIcons.refresh_rounded),
             onPressed: _refresh,
           ),
         ],
@@ -239,7 +240,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.wifi_tethering_rounded, color: AppTheme.primary),
+                      Icon(PIcons.wifi_tethering_rounded, color: AppTheme.primary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -325,7 +326,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.verified_user_outlined, color: AppTheme.secondary),
+                      Icon(PIcons.verified_user_outlined, color: AppTheme.secondary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -351,7 +352,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       child: ElevatedButton.icon(
                         key: const Key('lan_open_pairing_btn'),
                         onPressed: _busy ? null : _openPairingSession,
-                        icon: const Icon(Icons.qr_code_2_rounded),
+                        icon: const Icon(PIcons.qr_code_2_rounded),
                         label: const Text('Pair New Device (Open Temporary Window)'),
                       ),
                     )
@@ -403,7 +404,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                               );
                               setState(() => _statusMessage = 'Copied pairing URI');
                             },
-                            icon: const Icon(Icons.copy_rounded, size: 16),
+                            icon: const Icon(PIcons.copy_rounded, size: 16),
                             label: const Text('Copy URI'),
                           ),
                         ),
@@ -414,7 +415,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                               _ttlTimer?.cancel();
                               lan.cancelPairingWindow();
                             },
-                            icon: const Icon(Icons.close_rounded, size: 16),
+                            icon: const Icon(PIcons.close_rounded, size: 16),
                             label: const Text('Close Window'),
                           ),
                         ),
@@ -449,7 +450,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       const SizedBox(width: 6),
                       IconButton(
                         tooltip: 'Scan Host QR',
-                        icon: const Icon(Icons.qr_code_scanner_rounded),
+                        icon: const Icon(PIcons.qr_code_scanner_rounded),
                         onPressed: _scanPairingQr,
                       ),
                       ElevatedButton(
@@ -472,7 +473,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.devices_other_rounded, color: AppTheme.primary),
+                      Icon(PIcons.devices_other_rounded, color: AppTheme.primary),
                       const SizedBox(width: 8),
                       Text(
                         'Paired PARABOLA Instances (${peers.length})',
@@ -540,7 +541,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                 IconButton(
                                   key: Key('lan_revoke_$pid'),
                                   tooltip: 'Revoke Device',
-                                  icon: Icon(Icons.link_off_rounded, color: AppTheme.error),
+                                  icon: Icon(PIcons.link_off_rounded, color: AppTheme.error),
                                   onPressed: () => lan.revokePeer(pid),
                                 ),
                               ],
@@ -571,7 +572,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                 child: FilledButton.icon(
                                   key: Key('lan_sync_now_$pid'),
                                   onPressed: _busy ? null : () => _twoWaySync(pid, name),
-                                  icon: const Icon(Icons.sync_rounded, size: 16),
+                                  icon: const Icon(PIcons.sync_rounded, size: 16),
                                   label: const Text('2-Way Vault Sync'),
                                 ),
                               ),
@@ -591,7 +592,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.auto_awesome_rounded, color: AppTheme.secondary),
+                  Icon(PIcons.auto_awesome_rounded, color: AppTheme.secondary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(

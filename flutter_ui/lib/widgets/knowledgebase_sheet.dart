@@ -13,6 +13,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import 'ios_chrome.dart';
 import 'nakshatra_pictograms.dart';
+import '../icons/parabola_icons.dart';
 
 
 part 'kb/kb_fallback_data.dart';
@@ -1405,7 +1406,7 @@ class KnowledgeFactoidCard extends StatelessWidget {
                     minimumSize: const Size.square(36),
                     padding: EdgeInsets.zero,
                   ),
-                  icon: Icon(Icons.delete_outline_rounded,
+                  icon: Icon(PIcons.delete_outline_rounded,
                       size: 16, color: AppTheme.error),
                   tooltip: 'Remove Contributed Factoid',
                   onPressed: onDelete,
@@ -1535,7 +1536,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   assetPath,
                   fit: BoxFit.contain,
                   errorBuilder: (_, _, _) => Center(
-                    child: Icon(Icons.public_rounded,
+                    child: Icon(PIcons.public_rounded,
                         size: 72, color: AppTheme.secondary),
                   ),
                 ),
@@ -1589,7 +1590,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       backgroundColor: Colors.black.withValues(alpha: 0.72),
                       child: IconButton(
                         tooltip: 'Close Fullscreen',
-                        icon: const Icon(Icons.close, color: Colors.white),
+                        icon: const Icon(PIcons.close, color: Colors.white),
                         onPressed: () => Navigator.pop(ctx),
                       ),
                     ),
@@ -1705,7 +1706,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                             : 'Public Domain illustration: ${art['title']} (${nasaId ?? 'Archive'})',
                         errorBuilder: (_, _, _) => Center(
                           child: Icon(
-                            Icons.public_rounded,
+                            PIcons.public_rounded,
                             size: 56,
                             color: AppTheme.secondary.withValues(alpha: 0.7),
                           ),
@@ -1742,7 +1743,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                                 ),
                               ),
                               const Icon(
-                                Icons.zoom_in_rounded,
+                                PIcons.zoom_in_rounded,
                                 color: Colors.white70,
                                 size: 16,
                               ),
@@ -1823,7 +1824,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                 IconButton(
                   key: const Key('kb_edit_user_article_btn'),
                   tooltip: 'Edit Entry',
-                  icon: Icon(Icons.edit_outlined,
+                  icon: Icon(PIcons.edit_outlined,
                       size: 19, color: AppTheme.primary),
                   onPressed: () async {
                     final edited = await showKnowledgeEntryEditorSheet(
@@ -1838,7 +1839,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                 IconButton(
                   key: const Key('kb_delete_user_article_btn'),
                   tooltip: 'Delete Entry',
-                  icon: Icon(Icons.delete_outline_rounded,
+                  icon: Icon(PIcons.delete_outline_rounded,
                       size: 19, color: AppTheme.error),
                   onPressed: () async {
                     final confirmed = await confirmDestructiveAction(
@@ -1877,7 +1878,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               if (nasaUrl != null && nasaUrl.isNotEmpty)
                 ActionChip(
                   key: const Key('kb_nasa_external_link_btn'),
-                  avatar: Icon(Icons.open_in_new_rounded,
+                  avatar: Icon(PIcons.open_in_new_rounded,
                       size: 13, color: AppTheme.primary),
                   label: Text(
                     isNasaImage ? 'NASA Portal' : 'Source Plate',
@@ -2160,10 +2161,10 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                         ? l10n.kbSectionSymbolicImage
                         : l10n.kbSectionAstronomy),
                 icon: isUser
-                    ? Icons.edit_note_rounded
+                    ? PIcons.edit_note_rounded
                     : (isSabianArticle
-                        ? Icons.auto_stories_rounded
-                        : Icons.public_rounded),
+                        ? PIcons.auto_stories_rounded
+                        : PIcons.public_rounded),
                 body: (art['astronomy'] as String?) ?? '',
               );
             },
@@ -2177,7 +2178,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   title: isSabianArticle
                       ? l10n.kbSectionSabianSynthesis
                       : l10n.kbSectionAstrologyContext,
-                  icon: Icons.auto_awesome_rounded,
+                  icon: PIcons.auto_awesome_rounded,
                   body: astrologyText,
                 );
               },
@@ -2194,7 +2195,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       : (isSabianArticle
                           ? 'CHART APPLICATION & STUDY NOTES'
                           : l10n.kbSectionObsNotes),
-                  icon: Icons.visibility_outlined,
+                  icon: PIcons.visibility_outlined,
                   body: prepNotes,
                 );
               },
@@ -2227,7 +2228,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                           horizontal: 8, vertical: 2),
                     ),
                     onPressed: () => showTraditionLensesSheet(context),
-                    icon: const Icon(Icons.filter_alt_outlined, size: 14),
+                    icon: const Icon(PIcons.filter_alt_outlined, size: 14),
                     label: Text(
                       lensCfg.showAllLenses &&
                               AppThemeController.instance.activeLanguageCode ==
@@ -2252,7 +2253,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     setState(() => _article = updated);
                   }
                 },
-                icon: const Icon(Icons.add_rounded, size: 15),
+                icon: const Icon(PIcons.add_rounded, size: 15),
                 label:
                     Text(l10n.kbAddFactoidButton, style: const TextStyle(fontSize: 11)),
               ),
@@ -2345,7 +2346,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                         title: art['title'] as String?,
                       );
                     },
-                    icon: const Icon(Icons.auto_awesome_mosaic_rounded, size: 17),
+                    icon: const Icon(PIcons.auto_awesome_mosaic_rounded, size: 17),
                     label: const Text('OPEN IN OBSERVATORY'),
                   ),
                   Builder(
@@ -2365,8 +2366,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                         ),
                         icon: Icon(
                           pinned
-                              ? Icons.push_pin_rounded
-                              : Icons.push_pin_outlined,
+                              ? PIcons.push_pin_rounded
+                              : PIcons.push_pin_outlined,
                           size: 16,
                         ),
                         label: Text(
@@ -2390,7 +2391,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     );
                   }
                 },
-                icon: const Icon(Icons.saved_search_rounded, size: 18),
+                icon: const Icon(PIcons.saved_search_rounded, size: 18),
                 label: const Text('RUN THIS PATTERN ACROSS ALL OF TIME'),
               ),
           ],
@@ -2412,7 +2413,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               children: related
                   .map(
                     (s) => ActionChip(
-                      avatar: Icon(Icons.menu_book_rounded,
+                      avatar: Icon(PIcons.menu_book_rounded,
                           size: 14, color: AppTheme.secondary),
                       label: Text(s, style: const TextStyle(fontSize: 11)),
                       onPressed: () => _openRelated(s),
@@ -2647,7 +2648,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                   TextField(
                     key: const Key('kb_search_field'),
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search, size: 18),
+                      prefixIcon: const Icon(PIcons.search, size: 18),
                       hintText: l10n.kbSearchHint,
                     ),
                     onChanged: (v) => setState(() => _search = v),
@@ -2680,7 +2681,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                               horizontal: 10, vertical: 6),
                         ),
                         onPressed: () => showTraditionLensesSheet(context),
-                        icon: const Icon(Icons.filter_alt_outlined, size: 15),
+                        icon: const Icon(PIcons.filter_alt_outlined, size: 15),
                         label: Text(l10n.kbLensesButton,
                             style: const TextStyle(fontSize: 11.5)),
                       ),
@@ -2704,7 +2705,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                             );
                           }
                         },
-                        icon: const Icon(Icons.add_rounded, size: 15),
+                        icon: const Icon(PIcons.add_rounded, size: 15),
                         label: Text(l10n.kbContributeButton,
                             style: const TextStyle(fontSize: 11.5)),
                       ),
@@ -2939,7 +2940,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.menu_book_outlined,
+                            Icon(PIcons.menu_book_outlined,
                                 size: 40, color: AppTheme.textMuted),
                             const SizedBox(height: 10),
                             Text(
@@ -2965,14 +2966,14 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     AppThemeController.instance
                                         .enableAllKnowledgeLenses();
                                   },
-                                  icon: const Icon(Icons.auto_awesome_rounded,
+                                  icon: const Icon(PIcons.auto_awesome_rounded,
                                       size: 16),
                                   label: const Text('Activate All Lenses'),
                                 ),
                                 OutlinedButton.icon(
                                   onPressed: () =>
                                       showKnowledgeEntryEditorSheet(context),
-                                  icon: const Icon(Icons.add_rounded, size: 16),
+                                  icon: const Icon(PIcons.add_rounded, size: 16),
                                   label: const Text('Add Custom Entry'),
                                 ),
                               ],
@@ -3192,7 +3193,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                 ],
                               ],
                             ),
-                            trailing: Icon(Icons.chevron_right_rounded,
+                            trailing: Icon(PIcons.chevron_right_rounded,
                                 color: AppTheme.textMuted),
                             onTap: () => showKnowledgebaseArticleSheet(
                               context,

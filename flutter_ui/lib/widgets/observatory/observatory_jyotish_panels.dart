@@ -5,6 +5,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
+import '../../icons/parabola_icons.dart';
 
 /// Modular Jyotish & Panchanga panels for `AdvancedAnalysisHubScreen`.
 /// Covers Shadbala, Ashtakavarga, Classical Yogas, Special Lagnas/Upagrahas,
@@ -73,7 +74,7 @@ Widget _buildShadbalaCard(Map<String, dynamic> rep) {
     title: 'Six-Fold Shadbala Virupas',
     subtitle:
         'Strongest: ${rep['strongestGraha'] ?? '—'} • Weakest: ${rep['weakestGraha'] ?? '—'}',
-    icon: Icons.balance_rounded,
+    icon: PIcons.balance_rounded,
     child: grahas.isEmpty
         ? const Text(
             'Compute with the native Laminar One core for exact 6-fold planetary Virupas.',
@@ -116,7 +117,7 @@ Widget _buildAshtakavargaCard(Map<String, dynamic> rep) {
         title: 'Sarvashtakavarga (SAV) — 12 Rashi Bindus',
         subtitle:
             'SAV Total: ${rep['savTotal'] ?? 337}${chancha != null ? ' • Sarva Chancha (with Lagna): $chancha' : ''}',
-        icon: Icons.table_chart_rounded,
+        icon: PIcons.table_chart_rounded,
         child: sav.length < 12
             ? Text(
                 'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).',
@@ -135,7 +136,7 @@ Widget _buildAshtakavargaCard(Map<String, dynamic> rep) {
         const SizedBox(height: 10),
         AstroSectionCard(
           title: 'Bhinnashtakavarga & Shodhana Pinda',
-          icon: Icons.grid_on_rounded,
+          icon: PIcons.grid_on_rounded,
           child: AstroScrollableDataTable(
             columns: const ['Graha', 'Total', 'Rashi Pinda', 'Graha Pinda', 'Shodhya Pinda'],
             highlightColumn: 4,
@@ -163,7 +164,7 @@ Widget _buildYogasCard(Map<String, dynamic> rep) {
     key: const Key('obs_panel_yogas'),
     title: 'Classical Parashari & Nabhasa Yogas',
     subtitle: 'Active Yogas detected: ${rep['activeCount'] ?? active.length}',
-    icon: Icons.auto_awesome_rounded,
+    icon: PIcons.auto_awesome_rounded,
     child: list.isEmpty
         ? Text(
             'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.',
@@ -213,7 +214,7 @@ Widget _buildSpecialLagnasCard(Map<String, dynamic> rep) {
   return AstroSectionCard(
     key: const Key('obs_panel_special_lagnas'),
     title: 'Special Lagnas, Upagrahas & Arudha Padas',
-    icon: Icons.adjust_rounded,
+    icon: PIcons.adjust_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -276,7 +277,7 @@ Widget _buildKalachakraCard(
     subtitle: rep['nakshatraName'] != null
         ? '${rep['nakshatraName']} (Pada ${rep['pada'] ?? 1}) • ${rep['group'] ?? ''}'
         : 'Rashi-based Kalachakra & 5-level Vimshottari / Yogini',
-    icon: Icons.hourglass_bottom_rounded,
+    icon: PIcons.hourglass_bottom_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -291,7 +292,7 @@ Widget _buildKalachakraCard(
                 '/dasha_view',
                 arguments: chartContext.toChartArgs(),
               ),
-              icon: const Icon(Icons.timeline_rounded, size: 16),
+              icon: const Icon(PIcons.timeline_rounded, size: 16),
               label: Text(l10nOf(context).obsOpenFullDashaBtn),
             ),
           ],
@@ -350,7 +351,7 @@ Widget _buildJaiminiCard(Map<String, dynamic> rep) {
         subtitle: km != null
             ? 'Karakamsha: ${km['karakamsaSignName'] ?? ''} • Svamsa: ${km['svamsaSignName'] ?? ''}'
             : 'Chara Karakas, Arudha Padas & Rashi Dashas',
-        icon: Icons.hub_rounded,
+        icon: PIcons.hub_rounded,
         child: karakas.isEmpty
             ? Text(
                 'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.',
@@ -425,7 +426,7 @@ Widget _buildNakshatraAshtakootaCard(
     title: 'Nakshatra Micro-Metrics & 36-Point Ashtakoota',
     subtitle:
         'Active Moon: ${activeMoonLonSid.toStringAsFixed(2)}° • Partner/Target Moon: ${partnerMoonLonSid.toStringAsFixed(2)}°',
-    icon: Icons.brightness_3_rounded,
+    icon: PIcons.brightness_3_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -470,7 +471,7 @@ Widget _buildNakshatraAshtakootaCard(
             if (vaultChoices.isNotEmpty)
               PopupMenuButton<double>(
                 tooltip: 'Compare with Vault Chart Moon',
-                icon: Icon(Icons.folder_open_rounded,
+                icon: Icon(PIcons.folder_open_rounded,
                     size: 18, color: AppTheme.primary),
                 itemBuilder: (_) => [
                   for (final v in vaultChoices)
@@ -508,7 +509,7 @@ Widget _buildPanchangaCard(Map<String, dynamic> rep) {
     key: const Key('obs_panel_panchanga'),
     title: 'Daily Panchanga & Limbs',
     subtitle: 'Traditional 5-Limb Sidereal Ephemeris',
-    icon: Icons.wb_sunny_outlined,
+    icon: PIcons.wb_sunny_outlined,
     child: Wrap(
       spacing: 10,
       runSpacing: 10,
@@ -547,7 +548,7 @@ Widget _buildMuhurtaCard(
   return AstroSectionCard(
     key: const Key('obs_panel_muhurta'),
     title: 'Electional Muhurta Scanner (7-Day Window)',
-    icon: Icons.event_available_rounded,
+    icon: PIcons.event_available_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -603,7 +604,7 @@ Widget _buildVarshaphalaKpCard(
       AstroSectionCard(
         key: const Key('obs_panel_varshaphala_kp'),
         title: 'KP 249 Sub-Lords & Tajika Varshaphala',
-        icon: Icons.track_changes_rounded,
+        icon: PIcons.track_changes_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

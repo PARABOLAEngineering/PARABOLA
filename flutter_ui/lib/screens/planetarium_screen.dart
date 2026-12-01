@@ -16,6 +16,7 @@ import '../planetarium/sky_math.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
 import '../widgets/cast_remote_sheet.dart';
+import '../icons/parabola_icons.dart';
 
 class PlanetariumScreen extends StatefulWidget {
   final PlanetariumScene? initialScene;
@@ -493,7 +494,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   controller: ctrl,
                   decoration: const InputDecoration(
                     labelText: 'Search city (changes elevation & skyline)',
-                    prefixIcon: Icon(Icons.search_rounded),
+                    prefixIcon: Icon(PIcons.search_rounded),
                   ),
                   onChanged: (q) {
                     if (ParabolaBridge.isAvailable && q.trim().isNotEmpty) {
@@ -635,7 +636,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 minimumSize: Size.square(40),
                 padding: EdgeInsets.zero,
               ),
-              icon: Icon(Icons.cast_rounded,
+              icon: Icon(PIcons.cast_rounded,
                   color: AppTheme.secondary, size: 19),
               onPressed: () {
                 CastSessionService.instance.syncContext(
@@ -662,14 +663,14 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
               key: const Key('planetarium_case_charts_btn'),
               tooltip: 'Charts in this case',
               visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.collections_bookmark_rounded,
+              icon: Icon(PIcons.collections_bookmark_rounded,
                   color: AppTheme.secondary),
               onPressed: _showCaseChartsSheet,
             ),
           IconButton(
             tooltip: 'Reset Camera View',
             visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.center_focus_strong_rounded,
+            icon: Icon(PIcons.center_focus_strong_rounded,
                 color: AppTheme.text),
             onPressed: () {
               setState(() {
@@ -711,13 +712,13 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         children: [
           _modeChip(
             label: 'NIGHT SKY',
-            icon: Icons.nights_stay_rounded,
+            icon: PIcons.nights_stay_rounded,
             selected: _mode == PlanetariumMode.nightSky,
             onTap: () => setState(() => _mode = PlanetariumMode.nightSky),
           ),
           _modeChip(
             label: 'SOLAR SYSTEM',
-            icon: Icons.public_rounded,
+            icon: PIcons.public_rounded,
             selected: _mode == PlanetariumMode.solarSystem,
             onTap: () => setState(() => _mode = PlanetariumMode.solarSystem),
           ),
@@ -725,7 +726,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             _modeChip(
               chipKey: const Key('planetarium_ar_mode_btn'),
               label: 'AR CAMERA',
-              icon: Icons.view_in_ar_rounded,
+              icon: PIcons.view_in_ar_rounded,
               selected: _mode == PlanetariumMode.arSky,
               onTap: () => setState(() => _mode = PlanetariumMode.arSky),
             ),
@@ -1059,7 +1060,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                             tooltip: 'Clear selection',
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
-                            icon: Icon(Icons.close_rounded,
+                            icon: Icon(PIcons.close_rounded,
                                 size: 17, color: AppTheme.textMuted),
                             onPressed: () =>
                                 setState(() => _selectedHit = null),
@@ -1149,7 +1150,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 if (_caseCharts.length > 1)
                   _iconBtn(
                     key: const Key('planetarium_prev_chart_btn'),
-                    icon: Icons.fast_rewind_rounded,
+                    icon: PIcons.fast_rewind_rounded,
                     tooltip: _caseIndex > 0
                         ? 'Wind back to ${_caseCharts[_caseIndex - 1].label}'
                         : 'No earlier chart in this case',
@@ -1163,7 +1164,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 if (_mode != PlanetariumMode.solarSystem)
                   _iconBtn(
                     key: const Key('planetarium_wind_back_btn'),
-                    icon: _windDir < 0 ? Icons.pause_rounded : Icons.replay_rounded,
+                    icon: _windDir < 0 ? PIcons.pause_rounded : PIcons.replay_rounded,
                     tooltip: 'Wind the sky backward',
                     onTap: _hop == null ? () => _wind(-1) : null,
                     active: _windDir < 0,
@@ -1175,8 +1176,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     onPressed: _hop == null ? _togglePlayback : null,
                     icon: Icon(
                       (_mode == PlanetariumMode.solarSystem ? _playing : _windDir > 0)
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
+                          ? PIcons.pause_rounded
+                          : PIcons.play_arrow_rounded,
                       size: 16,
                     ),
                     label: Text(
@@ -1204,7 +1205,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 if (_caseCharts.length > 1)
                   _iconBtn(
                     key: const Key('planetarium_next_chart_btn'),
-                    icon: Icons.fast_forward_rounded,
+                    icon: PIcons.fast_forward_rounded,
                     tooltip: _caseIndex < _caseCharts.length - 1
                         ? 'Wind forward to ${_caseCharts[_caseIndex + 1].label}'
                         : 'No later chart in this case',
@@ -1367,7 +1368,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
               ListTile(
                 selected: i == _caseIndex,
                 leading: Icon(
-                  i == _caseIndex ? Icons.visibility_rounded : Icons.public_rounded,
+                  i == _caseIndex ? PIcons.visibility_rounded : PIcons.public_rounded,
                   color: i == _caseIndex ? AppTheme.secondary : AppTheme.textMuted,
                 ),
                 title: Text(_caseCharts[i].label,
@@ -1379,8 +1380,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 trailing: IconButton(
                   tooltip: 'Superimpose this chart on the sky',
                   isSelected: i == _overlayIndex && _options.showChartOverlay,
-                  icon: const Icon(Icons.layers_outlined),
-                  selectedIcon: Icon(Icons.layers_rounded, color: AppTheme.success),
+                  icon: const Icon(PIcons.layers_outlined),
+                  selectedIcon: Icon(PIcons.layers_rounded, color: AppTheme.success),
                   onPressed: () {
                     Navigator.pop(ctx);
                     _setOverlay(i);

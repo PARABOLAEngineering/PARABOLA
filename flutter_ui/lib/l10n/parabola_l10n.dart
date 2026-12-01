@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme.dart';
 import 'generated/app_localizations.dart';
 import 'kb_localizer.dart';
+import '../icons/parabola_icons.dart';
 
 export 'generated/app_localizations.dart';
 export 'kb_localizer.dart';
@@ -73,7 +74,7 @@ class LanguageQuickToggleButton extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
                       child: Icon(
-                        Icons.swap_horiz_rounded,
+                        PIcons.swap_horiz_rounded,
                         size: 12,
                         color: AppTheme.textMuted,
                       ),

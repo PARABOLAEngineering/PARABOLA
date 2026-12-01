@@ -34,6 +34,7 @@ import 'package:flutter_ui/screens/planetarium_screen.dart';
 import 'package:flutter_ui/planetarium/planetarium_renderer.dart';
 import 'package:flutter_ui/planetarium/planetarium_scene.dart';
 import 'package:flutter_ui/planetarium/vector_planetarium_renderer.dart';
+import 'package:flutter_ui/icons/parabola_icons.dart';
 
 void main() {
   group('Pure-Dart astro & date helpers', () {
@@ -222,8 +223,8 @@ lon = -85.18383
       expect(find.text('PARABOLA CASES'), findsOneWidget);
       expect(find.text('CURRENT SKY'), findsOneWidget);
       expect(find.text('LIVE SKY CHART'), findsOneWidget);
-      expect(find.byIcon(Icons.add), findsOneWidget);
-      expect(find.byIcon(Icons.terminal_rounded), findsNothing);
+      expect(find.byIcon(PIcons.add), findsOneWidget);
+      expect(find.byIcon(PIcons.terminal_rounded), findsNothing);
     });
 
     testWidgets('CreateCaseScreen shows case type, precision, and pickers',
@@ -235,8 +236,8 @@ lon = -85.18383
       expect(find.text('EVENT CHART'), findsOneWidget);
       expect(find.text('Exact Time'), findsOneWidget);
       expect(find.text('Sunrise'), findsOneWidget);
-      expect(find.byIcon(Icons.calendar_today_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
+      expect(find.byIcon(PIcons.calendar_today_rounded), findsOneWidget);
+      expect(find.byIcon(PIcons.access_time_rounded), findsOneWidget);
     });
 
     testWidgets(
@@ -1465,7 +1466,7 @@ lon = -85.18383
         find.text('Animated Multipart QR • Frame 1 / 2'),
         findsOneWidget,
       );
-      await tester.tap(find.byIcon(Icons.chevron_right_rounded));
+      await tester.tap(find.byIcon(PIcons.chevron_right_rounded));
       await tester.pump();
       expect(
         find.text('Animated Multipart QR • Frame 2 / 2'),
@@ -1473,7 +1474,7 @@ lon = -85.18383
       );
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byIcon(Icons.close_rounded));
+      await tester.tap(find.byIcon(PIcons.close_rounded));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
 

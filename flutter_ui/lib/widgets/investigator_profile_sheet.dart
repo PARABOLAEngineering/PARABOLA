@@ -6,6 +6,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 Future<Map<String, dynamic>?> showInvestigatorProfileSheet(
   BuildContext context, {
@@ -376,7 +377,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
                     color: AppTheme.primary.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(11),
                   ),
-                  child: Icon(Icons.badge_rounded,
+                  child: Icon(PIcons.badge_rounded,
                       color: AppTheme.primary, size: 22),
                 ),
                 const SizedBox(width: 12),
@@ -716,7 +717,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
                     key: const Key('investigator_detect_location_btn'),
                     tooltip: 'Use Current Location',
                     icon: Icon(
-                      Icons.my_location_rounded,
+                      PIcons.my_location_rounded,
                       color: AppTheme.secondary,
                       size: 18,
                     ),
@@ -951,7 +952,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
             FilledButton.icon(
               key: const Key('investigator_create_save_btn'),
               onPressed: _save,
-              icon: const Icon(Icons.check_rounded, size: 18),
+              icon: const Icon(PIcons.check_rounded, size: 18),
               label: Text(
                 _caseMode == 'create_new'
                     ? 'Save & Create My Case'

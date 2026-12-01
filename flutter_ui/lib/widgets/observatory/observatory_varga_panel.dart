@@ -6,6 +6,7 @@ import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
 import '../vedic_square_chart.dart';
+import '../../icons/parabola_icons.dart';
 
 /// Full interactive Vedic Shodashavarga + Higher Harmonics (`D1`–`D150`) panel
 /// for the Observatory Hub. Renders a live graphical North/South Indian
@@ -125,7 +126,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
         AstroSectionCard(
           title: l10n.vargaAll22CardTitle,
           subtitle: '${meta.displayLabel} — ${meta.domain}',
-          icon: Icons.grid_view_rounded,
+          icon: PIcons.grid_view_rounded,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -143,7 +144,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
                       Navigator.pushNamed(context, '/chart_view',
                           arguments: args);
                     },
-                    icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                    icon: const Icon(PIcons.open_in_new_rounded, size: 15),
                     label: Text(
                       l10n.vargaOpenMainChartBtn,
                       style: const TextStyle(fontSize: 11.5),
@@ -242,7 +243,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
         AstroSectionCard(
           title: l10n.vargaConventionsTitle,
           subtitle: l10n.vargaConventionsSubtitle,
-          icon: Icons.tune_rounded,
+          icon: PIcons.tune_rounded,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -310,7 +311,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
           subtitle: flips.isEmpty
               ? 'Detects sign boundary flips in fast Vargas (D60–D150)'
               : '${flips.length} cusp/planet flips across ${sensitiveVargas.join(", ")}',
-          icon: Icons.timer_outlined,
+          icon: PIcons.timer_outlined,
           child: flips.isEmpty
               ? Text(
                   'No ±Δt sensitivity flips detected yet for the active offsets.',
@@ -334,7 +335,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
           const SizedBox(height: 10),
           AstroSectionCard(
             title: '22-Varga Lagna & Domain Matrix (${suiteCharts.length})',
-            icon: Icons.table_rows_rounded,
+            icon: PIcons.table_rows_rounded,
             child: AstroScrollableDataTable(
               columns: const ['Varga', 'Sanskrit / Domain', 'Lagna Sign', 'Deg in Sign'],
               rows: suiteCharts.map((c) {

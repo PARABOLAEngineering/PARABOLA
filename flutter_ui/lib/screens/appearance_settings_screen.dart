@@ -10,6 +10,7 @@ import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 import 'chart_wheel_painter.dart';
 import 'dashboard_screen.dart';
+import '../icons/parabola_icons.dart';
 
 const List<Color> _kCuratedSwatches = [
   Color(0xFF0B0C0F),
@@ -276,7 +277,7 @@ class _AppearanceAndAccessibilityScreenState
                               ),
                               alignment: Alignment.center,
                               child: Icon(
-                                Icons.auto_awesome_rounded,
+                                PIcons.auto_awesome_rounded,
                                 color: AppTheme.secondary,
                                 size: 28,
                               ),
@@ -339,7 +340,7 @@ class _AppearanceAndAccessibilityScreenState
               ),
             ),
             IosGroupedRow(
-              icon: Icons.wallpaper_rounded,
+              icon: PIcons.wallpaper_rounded,
               iconBgColor: AppTheme.primary,
               title: 'Wallpaper, Photo & Blur Controls',
               subtitle: appearance.wallpaperKind == 'custom_file'
@@ -348,7 +349,7 @@ class _AppearanceAndAccessibilityScreenState
               onTap: () => showChartWallpaperSheet(context),
             ),
             IosGroupedRow(
-              icon: Icons.palette_rounded,
+              icon: PIcons.palette_rounded,
               iconBgColor: const Color(0xFFBF5AF2),
               title: 'Planet Glyphs & Colors',
               subtitle: appearance.glyphs.overrides.isEmpty
@@ -363,7 +364,7 @@ class _AppearanceAndAccessibilityScreenState
           header: 'KNOWLEDGEBASE TRADITION LENSES',
           children: [
             IosGroupedRow(
-              icon: Icons.filter_alt_outlined,
+              icon: PIcons.filter_alt_outlined,
               iconBgColor: const Color(0xFF5E5CE6),
               title: 'Active Tradition Lenses',
               subtitle: lenses.showAllLenses
@@ -615,7 +616,7 @@ class _AppearanceAndAccessibilityScreenState
                       if (!t.isBuiltin)
                         IconButton(
                           tooltip: 'Delete custom theme ${t.name}',
-                          icon: Icon(Icons.delete_outline_rounded,
+                          icon: Icon(PIcons.delete_outline_rounded,
                               color: AppTheme.error),
                           onPressed: () async {
                             final confirmed = await confirmDestructiveAction(
@@ -633,8 +634,8 @@ class _AppearanceAndAccessibilityScreenState
                         ),
                       Icon(
                         selected
-                            ? Icons.check_circle_rounded
-                            : Icons.radio_button_unchecked_rounded,
+                            ? PIcons.check_circle_rounded
+                            : PIcons.radio_button_unchecked_rounded,
                         color: selected ? AppTheme.primary : AppTheme.textMuted,
                       ),
                     ],
@@ -651,14 +652,14 @@ class _AppearanceAndAccessibilityScreenState
             setState(() => _resetDraftFrom(active));
             _tabCtrl.animateTo(1);
           },
-          icon: const Icon(Icons.palette_outlined, size: 18),
+          icon: const Icon(PIcons.palette_outlined, size: 18),
           label: const Text('Duplicate Active Theme Into Custom Studio'),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           key: const Key('open_backup_sync_btn'),
           onPressed: () => Navigator.pushNamed(context, '/backup'),
-          icon: const Icon(Icons.backup_rounded, size: 18),
+          icon: const Icon(PIcons.backup_rounded, size: 18),
           label: const Text('Backup & Cloud Sync (Manual File / iCloud / Drive)'),
         ),
         const SizedBox(height: 16),
@@ -874,7 +875,7 @@ class _AppearanceAndAccessibilityScreenState
                   SnackBar(content: Text('Saved & activated "${toSave.name}"')),
                 );
               },
-              icon: const Icon(Icons.save_rounded, size: 17),
+              icon: const Icon(PIcons.save_rounded, size: 17),
               label: const Text('Save & Activate Custom Theme'),
             ),
             OutlinedButton.icon(
@@ -887,7 +888,7 @@ class _AppearanceAndAccessibilityScreenState
                   const SnackBar(content: Text('Copied custom theme JSON')),
                 );
               },
-              icon: const Icon(Icons.copy_rounded, size: 16),
+              icon: const Icon(PIcons.copy_rounded, size: 16),
               label: const Text('Export JSON'),
             ),
           ],
@@ -1013,7 +1014,7 @@ class _AppearanceAndAccessibilityScreenState
               const SnackBar(content: Text('Sent test screen-reader announcement')),
             );
           },
-          icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+          icon: const Icon(PIcons.record_voice_over_rounded, size: 18),
           label: const Text('Test Screen Reader Announcement'),
         ),
       ],
@@ -1067,7 +1068,7 @@ class _AppearanceAndAccessibilityScreenState
           ElevatedButton.icon(
             key: const Key('dev_open_diagnostics_btn'),
             onPressed: () => showSystemDiagnosticsSheet(context),
-            icon: const Icon(Icons.terminal_rounded, size: 18),
+            icon: const Icon(PIcons.terminal_rounded, size: 18),
             label: const Text('Open System Diagnostics & Intent Bus'),
           ),
           const SizedBox(height: 10),
@@ -1078,14 +1079,14 @@ class _AppearanceAndAccessibilityScreenState
               '/developer_console',
               arguments: const {'initialTab': 1},
             ),
-            icon: const Icon(Icons.code_rounded, size: 18),
+            icon: const Icon(PIcons.code_rounded, size: 18),
             label: const Text('Open PARABOLA Scripting Studio'),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             key: const Key('dev_open_script_guide_btn'),
             onPressed: () => Navigator.pushNamed(context, '/script_guide'),
-            icon: const Icon(Icons.menu_book_rounded, size: 18),
+            icon: const Icon(PIcons.menu_book_rounded, size: 18),
             label: const Text('Open PARABOLA Scripting Language Guide'),
           ),
           const SizedBox(height: 10),
@@ -1093,7 +1094,7 @@ class _AppearanceAndAccessibilityScreenState
             key: const Key('dev_open_sidereal_obs_btn'),
             onPressed: () =>
                 Navigator.pushNamed(context, '/sidereal_observatory'),
-            icon: const Icon(Icons.analytics_outlined, size: 18),
+            icon: const Icon(PIcons.analytics_outlined, size: 18),
             label: const Text('Open Sidereal Diagnostics & Benchmarks'),
           ),
         ],

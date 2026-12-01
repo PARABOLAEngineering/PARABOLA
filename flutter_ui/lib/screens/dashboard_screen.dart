@@ -35,6 +35,7 @@ import '../widgets/qr_import_sheet.dart';
 import '../widgets/qr_share_sheet.dart';
 import '../widgets/support_parabola_sheet.dart';
 import '../widgets/vault_lock_gate.dart';
+import '../icons/parabola_icons.dart';
 
 Map<String, dynamic> _computeCurrentSkyIsolate(Map<String, dynamic> req) {
   final jdNow = (req['jdNow'] as num).toDouble();
@@ -1049,7 +1050,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     height: 26,
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => Icon(
-                      Icons.auto_awesome,
+                      PIcons.auto_awesome,
                       size: 20,
                       color: AppTheme.secondary,
                     ),
@@ -1097,7 +1098,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           isLabelVisible: alertCount > 0,
                           label: Text('$alertCount'),
                           child: Icon(
-                            Icons.notifications_outlined,
+                            PIcons.notifications_outlined,
                             color: AppTheme.secondary,
                           ),
                         ),
@@ -1107,7 +1108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           key: const Key('dashboard_lock_vault_btn'),
                           tooltip: l10n.dashLockVaultTooltip,
                           icon: Icon(
-                            Icons.lock_outline_rounded,
+                            PIcons.lock_outline_rounded,
                             color: AppTheme.warning,
                           ),
                           onPressed: () {
@@ -1124,7 +1125,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 key: const Key('dashboard_appearance_btn'),
                 tooltip: 'Appearance, Accessibility & Advanced',
                 icon: Icon(
-                  Icons.palette_outlined,
+                  PIcons.palette_outlined,
                   color: AppTheme.secondary,
                 ),
                 onPressed: () => Navigator.pushNamed(context, '/appearance'),
@@ -1134,7 +1135,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   key: const Key('dashboard_cast_btn'),
                   tooltip: 'Cast / Wide TV Stage',
                   icon: Icon(
-                    Icons.cast_rounded,
+                    PIcons.cast_rounded,
                     color: AppTheme.secondary,
                   ),
                   onPressed: () => showCastConnectSheet(context),
@@ -1144,7 +1145,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   key: const Key('dashboard_diagnostics_btn'),
                   tooltip: 'System Diagnostics & Intent Bus',
                   icon: Icon(
-                    Icons.terminal_rounded,
+                    PIcons.terminal_rounded,
                     color:
                         _daemonConnected ? AppTheme.success : AppTheme.secondary,
                   ),
@@ -1153,7 +1154,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _dashBarBtn(
                 key: const Key('dashboard_universal_search_btn'),
                 tooltip: l10n.dashSearchTooltip,
-                icon: Icon(Icons.search_rounded, color: AppTheme.secondary),
+                icon: Icon(PIcons.search_rounded, color: AppTheme.secondary),
                 onPressed: () => showUniversalSearchSheet(context),
               ),
               const SizedBox(width: 2),
@@ -1166,7 +1167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   minHeight: 40,
                 ),
                 icon: Icon(
-                  Icons.more_horiz_rounded,
+                  PIcons.more_horiz_rounded,
                   color: AppTheme.secondary,
                   size: 19,
                 ),
@@ -1234,63 +1235,63 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 itemBuilder: (context) => [
                   themedMenuItem(
                     value: 'investigator_profile',
-                    icon: Icons.badge_outlined,
+                    icon: PIcons.badge_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Investigator Profile',
                   ),
                   themedMenuItem(
                     value: 'donate',
-                    icon: Icons.volunteer_activism_rounded,
+                    icon: PIcons.volunteer_activism_rounded,
                     iconColor: AppTheme.secondary,
                     label: 'Support PARABOLA',
                   ),
                   themedMenuItem(
                     value: 'qr_import',
-                    icon: Icons.qr_code_scanner_rounded,
+                    icon: PIcons.qr_code_scanner_rounded,
                     iconColor: AppTheme.secondary,
                     label: 'Scan or Import Chart QR',
                   ),
                   themedMenuItem(
                     value: 'chart_defaults',
-                    icon: Icons.tune_rounded,
+                    icon: PIcons.tune_rounded,
                     iconColor: AppTheme.primary,
                     label: 'Default Chart Settings',
                   ),
                   const PopupMenuDivider(),
                   themedMenuItem(
                     value: 'lenses',
-                    icon: Icons.filter_alt_outlined,
+                    icon: PIcons.filter_alt_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Tradition Lenses',
                   ),
                   themedMenuItem(
                     value: 'wallpaper',
-                    icon: Icons.wallpaper_rounded,
+                    icon: PIcons.wallpaper_rounded,
                     iconColor: AppTheme.primary,
                     label: 'Chart Wallpaper & Glass',
                   ),
                   themedMenuItem(
                     value: 'contribute',
-                    icon: Icons.edit_note_rounded,
+                    icon: PIcons.edit_note_rounded,
                     iconColor: AppTheme.secondary,
                     label: 'Contribute to KB',
                   ),
                   const PopupMenuDivider(),
                   themedMenuItem(
                     value: 'backup',
-                    icon: Icons.cloud_done_outlined,
+                    icon: PIcons.cloud_done_outlined,
                     iconColor: AppTheme.text,
                     label: 'Vault Backup & Sync',
                   ),
                   themedMenuItem(
                     value: 'recovery_bin',
-                    icon: Icons.restore_from_trash_outlined,
+                    icon: PIcons.restore_from_trash_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Recovery Bin',
                   ),
                   themedMenuItem(
                     value: 'appearance',
-                    icon: Icons.palette_outlined,
+                    icon: PIcons.palette_outlined,
                     iconColor: AppTheme.text,
                     label: 'Themes & Accessibility',
                   ),
@@ -1298,8 +1299,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     key: const Key('dashboard_menu_toggle_multi_tab'),
                     value: 'toggle_multi_tab',
                     icon: AppThemeController.instance.multiTabEnabled
-                        ? Icons.tab_rounded
-                        : Icons.tab_unselected_rounded,
+                        ? PIcons.tab_rounded
+                        : PIcons.tab_unselected_rounded,
                     iconColor: AppThemeController.instance.multiTabEnabled
                         ? AppTheme.secondary
                         : AppTheme.textMuted,
@@ -1312,14 +1313,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     themedMenuItem(
                       key: const Key('dashboard_menu_new_window'),
                       value: 'new_window',
-                      icon: Icons.open_in_new_rounded,
+                      icon: PIcons.open_in_new_rounded,
                       iconColor: AppTheme.secondary,
                       label: 'New Desktop Window',
                     ),
                   if (devEnabled)
                     themedMenuItem(
                       value: 'intent',
-                      icon: Icons.terminal_rounded,
+                      icon: PIcons.terminal_rounded,
                       iconColor: AppTheme.textMuted,
                       label: 'Aphelion Intent Bus',
                     ),
@@ -1371,7 +1372,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(
-                                          Icons.folder_open_rounded,
+                                          PIcons.folder_open_rounded,
                                           color: AppTheme.secondary,
                                           size: 40,
                                         ),
@@ -1411,7 +1412,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                   if (mounted) _loadCases();
                                                 });
                                               },
-                                              icon: const Icon(Icons.add_rounded),
+                                              icon: const Icon(PIcons.add_rounded),
                                               label: const Text('Create First Chart'),
                                             ),
                                             OutlinedButton.icon(
@@ -1430,7 +1431,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 });
                                               },
                                               icon: const Icon(
-                                                  Icons.restore_page_outlined),
+                                                  PIcons.restore_page_outlined),
                                               label: const Text('Restore Backup'),
                                             ),
                                             OutlinedButton.icon(
@@ -1438,7 +1439,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                   'empty_vault_investigator_btn'),
                                               onPressed: () =>
                                                   _openInvestigatorProfileSheet(),
-                                              icon: const Icon(Icons.badge_outlined),
+                                              icon: const Icon(PIcons.badge_outlined),
                                               label: const Text(
                                                   'Set Up Investigator Profile'),
                                             ),
@@ -1452,7 +1453,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 if (mounted) _loadCases();
                                               }),
                                               icon: const Icon(
-                                                  Icons.upload_file_rounded),
+                                                  PIcons.upload_file_rounded),
                                               label:
                                                   const Text('Import Rival Charts'),
                                             ),
@@ -1511,30 +1512,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
             items: [
               IosNavItem(
                 key: const Key('nav_tab_cases'),
-                icon: Icons.auto_awesome_mosaic_outlined,
-                activeIcon: Icons.auto_awesome_mosaic_rounded,
+                icon: PIcons.auto_awesome_mosaic_outlined,
+                activeIcon: PIcons.auto_awesome_mosaic_rounded,
                 label: l10n.navCases,
               ),
               IosNavItem(
                 key: const Key('nav_tab_knowledge'),
-                icon: Icons.menu_book_outlined,
-                activeIcon: Icons.menu_book_rounded,
+                icon: PIcons.menu_book_outlined,
+                activeIcon: PIcons.menu_book_rounded,
                 label: AppThemeController.instance.activeLanguageCode == 'en'
                     ? 'Knowledge'
                     : l10n.navKnowledgebase,
               ),
               IosNavItem(
                 key: const Key('nav_tab_tools'),
-                icon: Icons.explore_outlined,
-                activeIcon: Icons.explore_rounded,
+                icon: PIcons.explore_outlined,
+                activeIcon: PIcons.explore_rounded,
                 label: AppThemeController.instance.activeLanguageCode == 'en'
                     ? 'Tools'
                     : l10n.navTools,
               ),
               IosNavItem(
                 key: const Key('nav_tab_settings'),
-                icon: Icons.tune_outlined,
-                activeIcon: Icons.tune_rounded,
+                icon: PIcons.tune_outlined,
+                activeIcon: PIcons.tune_rounded,
                 label: l10n.navSettings,
               ),
             ],
@@ -1581,7 +1582,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
-        child: Icon(Icons.add, size: 26, color: AppTheme.onPrimary),
+        child: Icon(PIcons.add, size: 26, color: AppTheme.onPrimary),
       );
     }
     if (_selectedNavTab == 1 && _kbSubTab == 0) {
@@ -1594,7 +1595,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
-        child: Icon(Icons.edit_note_rounded, size: 24, color: AppTheme.onSecondary),
+        child: Icon(PIcons.edit_note_rounded, size: 24, color: AppTheme.onSecondary),
       );
     }
     return null;
@@ -1669,35 +1670,35 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'EPHEMERIS & SKY TOOLS',
           children: [
             IosGroupedRow(
-              icon: Icons.public_rounded,
+              icon: PIcons.public_rounded,
               iconBgColor: AppTheme.secondary,
               title: 'Here & Now Sky Chart',
               subtitle: 'Open real-time sky ephemeris with Timeline Scrubber',
               onTap: _openLiveSkyChart,
             ),
             IosGroupedRow(
-              icon: Icons.travel_explore_rounded,
+              icon: PIcons.travel_explore_rounded,
               iconBgColor: AppTheme.primary,
               title: 'Live Planetarium',
               subtitle: 'Sky positions, altitude/azimuth & NASA body cards',
               onTap: _openPlanetariumNow,
             ),
             IosGroupedRow(
-              icon: Icons.linear_scale_rounded,
+              icon: PIcons.linear_scale_rounded,
               iconBgColor: const Color(0xFF0A84FF),
               title: 'Timeline Scrubber',
               subtitle: 'Scrub arbitrary time spans with transit activity spikes',
               onTap: () => Navigator.pushNamed(context, '/timeline'),
             ),
             IosGroupedRow(
-              icon: Icons.manage_search_rounded,
+              icon: PIcons.manage_search_rounded,
               iconBgColor: const Color(0xFF30D158),
               title: 'Aspect & Pattern Search',
               subtitle: 'Find exact synods, retrogrades & harmonic aspects',
               onTap: () => Navigator.pushNamed(context, '/pattern_search'),
             ),
             IosGroupedRow(
-              icon: Icons.auto_awesome_rounded,
+              icon: PIcons.auto_awesome_rounded,
               iconBgColor: const Color(0xFFBF5AF2),
               title: 'Sidereal Observatory',
               subtitle: 'Precession, ayanamsha models & fixed star alignment',
@@ -1705,7 +1706,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('tools_observatory_hub_row'),
-              icon: Icons.auto_awesome_mosaic_rounded,
+              icon: PIcons.auto_awesome_mosaic_rounded,
               iconBgColor: const Color(0xFF5E5CE6),
               title: 'Advanced Observatory Hub (Jyotish & Tropical)',
               subtitle:
@@ -1721,14 +1722,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('tools_widget_studio_row'),
-              icon: Icons.widgets_rounded,
+              icon: PIcons.widgets_rounded,
               iconBgColor: const Color(0xFFFF9F0A),
               title: 'OS Widgets & Custom Studio',
               subtitle: 'Vedic & Tropical widgets, custom slots, pscript & PNG cards',
               onTap: () => Navigator.pushNamed(context, '/widget_studio'),
             ),
             IosGroupedRow(
-              icon: Icons.calendar_month_outlined,
+              icon: PIcons.calendar_month_outlined,
               iconBgColor: const Color(0xFFFF9F0A),
               title: 'Year Ephemeris (Last Resort)',
               subtitle: 'Fallback table when exact birth time is unavailable',
@@ -1736,7 +1737,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('tools_lan_sync_row'),
-              icon: Icons.devices_rounded,
+              icon: PIcons.devices_rounded,
               iconBgColor: const Color(0xFF0A84FF),
               title: 'LAN Sync & Unlimited Device Pairing',
               subtitle: LanSyncService.instance.isServerRunning
@@ -1751,21 +1752,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'KNOWLEDGE & PERSONALIZATION',
           children: [
             IosGroupedRow(
-              icon: Icons.filter_alt_outlined,
+              icon: PIcons.filter_alt_outlined,
               iconBgColor: const Color(0xFF5E5CE6),
               title: 'Tradition Lenses',
               subtitle: lensSummary,
               onTap: () => showTraditionLensesSheet(context),
             ),
             IosGroupedRow(
-              icon: Icons.edit_note_rounded,
+              icon: PIcons.edit_note_rounded,
               iconBgColor: const Color(0xFFFF375F),
               title: 'Contribute Knowledge Entry',
               subtitle: 'Add custom articles & tradition-tagged notes to Vault',
               onTap: () => showKnowledgeEntryEditorSheet(context),
             ),
             IosGroupedRow(
-              icon: Icons.wallpaper_rounded,
+              icon: PIcons.wallpaper_rounded,
               iconBgColor: const Color(0xFF64D2FF),
               title: 'Chart Wallpaper & Frosted Glass',
               subtitle: appearance.wheelFrostedGlass
@@ -1775,7 +1776,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             if (devEnabled)
               IosGroupedRow(
-                icon: Icons.input_rounded,
+                icon: PIcons.input_rounded,
                 iconBgColor: const Color(0xFF8E8E93),
                 title: 'Aphelion System Intent Bus',
                 subtitle: 'Execute CLI / daemon intent commands directly',
@@ -1784,7 +1785,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (devEnabled)
               IosGroupedRow(
                 key: const Key('tools_scripting_studio_row'),
-                icon: Icons.code_rounded,
+                icon: PIcons.code_rounded,
                 iconBgColor: const Color(0xFF5E5CE6),
                 title: 'PARABOLA Scripting Studio',
                 subtitle: 'Run multi-century queries & save `.pcalc.json` into Cases',
@@ -1793,7 +1794,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (devEnabled)
               IosGroupedRow(
                 key: const Key('tools_script_guide_row'),
-                icon: Icons.menu_book_rounded,
+                icon: PIcons.menu_book_rounded,
                 iconBgColor: const Color(0xFF30D158),
                 title: 'PARABOLA Scripting Guide',
                 subtitle: 'Syntax reference, predicates & example recipes',
@@ -1933,7 +1934,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       if (mounted) _loadCases();
                     });
                   },
-                  icon: const Icon(Icons.auto_graph_rounded, size: 15),
+                  icon: const Icon(PIcons.auto_graph_rounded, size: 15),
                   label: const Text('My Case', style: TextStyle(fontSize: 12)),
                   style: FilledButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -1944,7 +1945,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               OutlinedButton.icon(
                 onPressed: () =>
                     Navigator.pushNamed(context, '/chart_defaults'),
-                icon: const Icon(Icons.tune_rounded, size: 15),
+                icon: const Icon(PIcons.tune_rounded, size: 15),
                 label: const Text('Chart Defaults',
                     style: TextStyle(fontSize: 12)),
                 style: OutlinedButton.styleFrom(
@@ -1956,7 +1957,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               OutlinedButton.icon(
                 key: const Key('dashboard_investigator_edit_btn'),
                 onPressed: () => _openInvestigatorProfileSheet(),
-                icon: const Icon(Icons.edit_outlined, size: 15),
+                icon: const Icon(PIcons.edit_outlined, size: 15),
                 label: const Text('Edit Profile',
                     style: TextStyle(fontSize: 12)),
                 style: OutlinedButton.styleFrom(
@@ -1994,14 +1995,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'APPEARANCE & CHART GLASS',
           children: [
             IosGroupedRow(
-              icon: Icons.palette_outlined,
+              icon: PIcons.palette_outlined,
               iconBgColor: AppTheme.primary,
               title: 'Themes, Accessibility & Screen Reader',
               subtitle: 'Palettes, custom colors, high contrast & spoken wheel',
               onTap: () => Navigator.pushNamed(context, '/appearance'),
             ),
             IosGroupedRow(
-              icon: Icons.wallpaper_rounded,
+              icon: PIcons.wallpaper_rounded,
               iconBgColor: const Color(0xFF0A84FF),
               title: 'Chart Wallpaper & Frosted Glass',
               subtitle: appearance.wheelFrostedGlass
@@ -2016,7 +2017,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'KNOWLEDGE & VAULT BACKUP',
           children: [
             IosGroupedRow(
-              icon: Icons.filter_alt_outlined,
+              icon: PIcons.filter_alt_outlined,
               iconBgColor: const Color(0xFF5E5CE6),
               title: 'Tradition Lenses',
               subtitle: lenses.showAllLenses
@@ -2025,7 +2026,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => showTraditionLensesSheet(context),
             ),
             IosGroupedRow(
-              icon: Icons.menu_book_outlined,
+              icon: PIcons.menu_book_outlined,
               iconBgColor: const Color(0xFF30D158),
               title: 'Open Knowledgebase Screen',
               subtitle: 'Browse NASA reference, traditions & custom articles',
@@ -2033,7 +2034,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('settings_notifications_row'),
-              icon: Icons.notifications_active_outlined,
+              icon: PIcons.notifications_active_outlined,
               iconBgColor: const Color(0xFFFF453A),
               title: 'Notification Bus & Client Alerts',
               subtitle:
@@ -2041,7 +2042,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => Navigator.pushNamed(context, '/notifications'),
             ),
             IosGroupedRow(
-              icon: Icons.cloud_done_outlined,
+              icon: PIcons.cloud_done_outlined,
               iconBgColor: const Color(0xFF64D2FF),
               title: 'Vault Backup, Encryption & Sync',
               subtitle:
@@ -2051,7 +2052,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('settings_recovery_bin_row'),
-              icon: Icons.restore_from_trash_outlined,
+              icon: PIcons.restore_from_trash_outlined,
               iconBgColor: const Color(0xFFFF9F0A),
               title: 'Recovery Bin',
               subtitle:
@@ -2070,7 +2071,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'DEVELOPER & DIAGNOSTICS',
           children: [
             IosGroupedRow(
-              icon: Icons.developer_mode_rounded,
+              icon: PIcons.developer_mode_rounded,
               iconBgColor: const Color(0xFF8E8E93),
               title: 'Developer Options',
               subtitle: 'Show daemon & ephemeris diagnostic controls',
@@ -2083,7 +2084,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             if (devEnabled)
               IosGroupedRow(
-                icon: Icons.terminal_rounded,
+                icon: PIcons.terminal_rounded,
                 iconBgColor: const Color(0xFFFF9F0A),
                 title: 'Aphelion Intent Bus Console',
                 subtitle: 'Run raw daemon intent commands',
@@ -2092,7 +2093,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (devEnabled)
               IosGroupedRow(
                 key: const Key('settings_scripting_studio_row'),
-                icon: Icons.code_rounded,
+                icon: PIcons.code_rounded,
                 iconBgColor: const Color(0xFF5E5CE6),
                 title: 'PARABOLA Scripting Studio & Guide',
                 subtitle: 'Complex cross-time queries & `.pcalc.json` Case scripts',
@@ -2106,7 +2107,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             IosGroupedRow(
               key: const Key('settings_investigator_profile_row'),
-              icon: Icons.badge_outlined,
+              icon: PIcons.badge_outlined,
               iconBgColor: const Color(0xFFFF9F0A),
               title: 'Investigator Profile',
               subtitle: prof.hasProfile
@@ -2116,7 +2117,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('settings_chart_defaults_row'),
-              icon: Icons.tune_rounded,
+              icon: PIcons.tune_rounded,
               iconBgColor: const Color(0xFFBF5AF2),
               title: 'Default Chart Settings',
               subtitle: ctrl.defaultChartSettings.summaryLabel(),
@@ -2127,7 +2128,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 final userLoc = UserLocationService.instance.currentLocation;
                 return IosGroupedRow(
                   key: const Key('settings_user_location_row'),
-                  icon: Icons.my_location_rounded,
+                  icon: PIcons.my_location_rounded,
                   iconBgColor: const Color(0xFF0A84FF),
                   title: 'Here & Now Location',
                   subtitle: '${userLoc.locationName} (${userLoc.source})',
@@ -2145,7 +2146,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           header: 'WORKSPACE, TABS & WINDOWS',
           children: [
             IosGroupedRow(
-              icon: Icons.tab_rounded,
+              icon: PIcons.tab_rounded,
               iconBgColor: AppTheme.primary,
               title: 'Multi-Tab Browser Mode',
               subtitle: 'Open charts, cases, and tools in parallel tabs & Split View',
@@ -2157,7 +2158,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => ctrl.setMultiTabEnabled(!ctrl.multiTabEnabled),
             ),
             IosGroupedRow(
-              icon: Icons.open_in_new_rounded,
+              icon: PIcons.open_in_new_rounded,
               iconBgColor: const Color(0xFF30D158),
               title: 'Multiple Desktop Windows',
               subtitle: 'Pop charts & cases into independent OS windows on desktop',
@@ -2169,7 +2170,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => ctrl.setMultiWindowEnabled(!ctrl.multiWindowEnabled),
             ),
             IosGroupedRow(
-              icon: Icons.restore_rounded,
+              icon: PIcons.restore_rounded,
               iconBgColor: const Color(0xFF64D2FF),
               title: 'Reopen Tabs on Startup',
               subtitle: 'Restore saved workspace tabs between sessions',
@@ -2193,7 +2194,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Row(
                   children: [
-                    Icon(Icons.view_stream_rounded,
+                    Icon(PIcons.view_stream_rounded,
                         size: 18, color: AppTheme.textMuted),
                     const SizedBox(width: 10),
                     Expanded(
@@ -2234,7 +2235,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ctrl.multiWindowEnabled)
               IosGroupedRow(
                 key: const Key('settings_open_new_window_btn'),
-                icon: Icons.add_to_queue_rounded,
+                icon: PIcons.add_to_queue_rounded,
                 iconBgColor: const Color(0xFFFF9F0A),
                 title: 'Open New Desktop Window',
                 subtitle: 'Launch an independent PARABOLA workspace window',
@@ -2252,7 +2253,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             IosGroupedRow(
               key: const Key('settings_support_row'),
-              icon: Icons.volunteer_activism_rounded,
+              icon: PIcons.volunteer_activism_rounded,
               iconBgColor: const Color(0xFFFF375F),
               title: 'Support PARABOLA',
               subtitle: 'Voluntary sponsorships & community links',
@@ -2260,7 +2261,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             IosGroupedRow(
               key: const Key('settings_licenses_row'),
-              icon: Icons.gavel_rounded,
+              icon: PIcons.gavel_rounded,
               iconBgColor: const Color(0xFF5E5CE6),
               title: 'Open-Source Licenses & Attributions',
               subtitle: 'Apache-2.0 • Laminar One (JPL DE441 & NASA AST300) • NASA • Texts',
@@ -2359,7 +2360,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.track_changes, color: AppTheme.secondary, size: 17),
+                  Icon(PIcons.track_changes, color: AppTheme.secondary, size: 17),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Row(
@@ -2402,7 +2403,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    icon: Icon(Icons.refresh, size: 16, color: AppTheme.textMuted),
+                    icon: Icon(PIcons.refresh, size: 16, color: AppTheme.textMuted),
                     tooltip: 'Refresh Current Sky',
                     onPressed: _loadCurrentSky,
                   ),
@@ -2465,7 +2466,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(
-                                          Icons.donut_large_rounded,
+                                          PIcons.donut_large_rounded,
                                           size: wide ? 36 : 28,
                                           color: AppTheme.secondary,
                                         ),
@@ -2592,7 +2593,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                 ),
                                 onPressed: _openLiveSkyChart,
-                                icon: const Icon(Icons.track_changes, size: 16),
+                                icon: const Icon(PIcons.track_changes, size: 16),
                                 label: Text(
                                   AppThemeController.instance.activeLanguageCode == 'en'
                                       ? 'LIVE SKY CHART'
@@ -2632,7 +2633,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Row(
             children: [
               Icon(
-                Icons.auto_awesome_rounded,
+                PIcons.auto_awesome_rounded,
                 color: AppTheme.secondary.withValues(alpha: 0.85),
                 size: 15,
               ),
@@ -2701,7 +2702,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         subtitle: ParabolaFeatureGates.knowledgeLibraryEnabled
             ? 'NASA science & books'
             : 'NASA science & concepts',
-        icon: Icons.menu_book_rounded,
+        icon: PIcons.menu_book_rounded,
         color: AppTheme.gold,
         onTap: () => Navigator.pushNamed(context, '/knowledgebase'),
       ),
@@ -2709,7 +2710,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: const Key('dashboard_timeline_pill_btn'),
         title: 'Time Scrubber',
         subtitle: 'Deep-time dial',
-        icon: Icons.linear_scale_rounded,
+        icon: PIcons.linear_scale_rounded,
         color: AppTheme.primary,
         onTap: () => Navigator.pushNamed(context, '/timeline'),
       ),
@@ -2717,7 +2718,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: const Key('dashboard_aspect_search_btn'),
         title: 'Aspect Search',
         subtitle: 'All-time patterns',
-        icon: Icons.saved_search_rounded,
+        icon: PIcons.saved_search_rounded,
         color: AppTheme.secondary,
         onTap: () => Navigator.pushNamed(context, '/pattern_search'),
       ),
@@ -2725,7 +2726,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: const Key('dashboard_backup_pill_btn'),
         title: 'Backup & Sync',
         subtitle: 'Cloud & vault',
-        icon: Icons.cloud_done_rounded,
+        icon: PIcons.cloud_done_rounded,
         color: AppTheme.success,
         onTap: () => Navigator.pushNamed(context, '/backup').then((_) {
           if (mounted) _loadCases();
@@ -2735,7 +2736,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: const Key('dashboard_appearance_pill_btn'),
         title: 'Appearance',
         subtitle: 'Themes & accessibility',
-        icon: Icons.tune_rounded,
+        icon: PIcons.tune_rounded,
         color: AppTheme.warning,
         onTap: () => Navigator.pushNamed(context, '/appearance'),
       ),
@@ -2743,7 +2744,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: const Key('dashboard_mass_import_btn'),
         title: 'Mass Import',
         subtitle: 'Rival files & AI',
-        icon: Icons.auto_awesome_rounded,
+        icon: PIcons.auto_awesome_rounded,
         color: AppTheme.primary,
         onTap: () => Navigator.pushNamed(context, '/mass_import').then((_) {
           if (mounted) _loadCases();
@@ -2861,7 +2862,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
               Icon(
-                Icons.chevron_right_rounded,
+                PIcons.chevron_right_rounded,
                 size: 16,
                 color: AppTheme.textMuted,
               ),
@@ -2881,7 +2882,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           decoration: InputDecoration(
             hintText: 'Search cases by name, city, or date...',
             hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 13),
-            prefixIcon: Icon(Icons.search, color: AppTheme.textMuted, size: 18),
+            prefixIcon: Icon(PIcons.search, color: AppTheme.textMuted, size: 18),
             filled: true,
             fillColor: AppTheme.surface,
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -3042,8 +3043,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             const SizedBox(width: 6),
                             Icon(
                               c['isLocked'] == true
-                                  ? Icons.lock_rounded
-                                  : Icons.lock_open_rounded,
+                                  ? PIcons.lock_rounded
+                                  : PIcons.lock_open_rounded,
                               size: 14,
                               color: c['isLocked'] == true
                                   ? AppTheme.warning
@@ -3101,12 +3102,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       if (hasPrimary)
                         IconButton(
                           tooltip: 'Open Primary Chart Wheel',
-                          icon: Icon(Icons.donut_large_rounded,
+                          icon: Icon(PIcons.donut_large_rounded,
                               color: AppTheme.secondary, size: 19),
                           onPressed: () => _openPrimaryChartDirect(c),
                         ),
                       PopupMenuButton<String>(
-                        icon: Icon(Icons.more_vert,
+                        icon: Icon(PIcons.more_vert,
                             color: AppTheme.textMuted),
                         color: AppTheme.surface,
                         onSelected: (value) {

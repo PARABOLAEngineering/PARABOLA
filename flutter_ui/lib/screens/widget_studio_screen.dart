@@ -11,6 +11,7 @@ import '../services/widget_sync_service.dart';
 import '../theme.dart';
 import '../widgets/astro_widget_card.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../icons/parabola_icons.dart';
 
 class WidgetStudioScreen extends StatefulWidget {
   final String? initialWidgetId;
@@ -279,7 +280,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             IconButton(
               key: const Key('widget_studio_sync_all_btn'),
               tooltip: 'Sync all timelines to OS',
-              icon: const Icon(Icons.sync_rounded),
+              icon: const Icon(PIcons.sync_rounded),
               onPressed: () async {
                 final ok = await WidgetSyncService.instance.syncAllActiveWidgets();
                 if (!context.mounted) return;
@@ -395,7 +396,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                       runSpacing: 4,
                       children: [
                         TextButton.icon(
-                          icon: const Icon(Icons.bookmark_add_outlined, size: 17),
+                          icon: const Icon(PIcons.bookmark_add_outlined, size: 17),
                           label: const Text('Save & Sync'),
                           onPressed: () {
                             final cfg = {
@@ -416,7 +417,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                           },
                         ),
                         TextButton.icon(
-                          icon: const Icon(Icons.ios_share_rounded, size: 17),
+                          icon: const Icon(PIcons.ios_share_rounded, size: 17),
                           label: const Text('Card'),
                           onPressed: () {
                             setState(() => _shareTargetId = pid);
@@ -445,7 +446,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.widgets_outlined, size: 48, color: AppTheme.gold),
+              Icon(PIcons.widgets_outlined, size: 48, color: AppTheme.gold),
               const SizedBox(height: 12),
               Text(
                 'No Saved Widgets Yet',
@@ -487,7 +488,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 ),
                 trailingAction: IconButton(
                   tooltip: 'Delete widget',
-                  icon: Icon(Icons.delete_outline, size: 18, color: AppTheme.error),
+                  icon: Icon(PIcons.delete_outline, size: 18, color: AppTheme.error),
                   onPressed: () => _deleteSavedWidget(cid),
                 ),
               )
@@ -497,7 +498,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 subtitle: Text('${cfg['mode']} · ${cfg['size']}'),
                 trailing: IconButton(
                   tooltip: 'Delete saved widget',
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const Icon(PIcons.delete_outline),
                   onPressed: () => _deleteSavedWidget(cid),
                 ),
               ),
@@ -692,7 +693,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             child: ElevatedButton.icon(
               key: const Key('custom_eval_script_btn'),
               onPressed: _evaluateCustomPreview,
-              icon: const Icon(Icons.play_arrow_rounded),
+              icon: const Icon(PIcons.play_arrow_rounded),
               label: const Text('Evaluate Formula'),
             ),
           ),
@@ -736,7 +737,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
         FilledButton.icon(
           key: const Key('custom_save_widget_btn'),
           onPressed: _saveCustomBuilder,
-          icon: const Icon(Icons.save_alt_rounded),
+          icon: const Icon(PIcons.save_alt_rounded),
           label: const Text('Save Custom Widget & Sync OS'),
         ),
         ],
@@ -824,12 +825,12 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             ElevatedButton.icon(
               key: const Key('share_render_png_btn'),
               onPressed: _renderShareCardNow,
-              icon: const Icon(Icons.image_outlined),
+              icon: const Icon(PIcons.image_outlined),
               label: const Text('Render Card PNG'),
             ),
             OutlinedButton.icon(
               onPressed: _saveOrShareRenderedCard,
-              icon: const Icon(Icons.share_rounded),
+              icon: const Icon(PIcons.share_rounded),
               label: const Text('Share / Save PNG'),
             ),
           ],
@@ -873,7 +874,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 key: Key('android_pin_$sz'),
                 // One pin marks the group; the sizes speak for themselves.
                 icon: sz == 'small'
-                    ? const Icon(Icons.push_pin_outlined, size: 17)
+                    ? const Icon(PIcons.push_pin_outlined, size: 17)
                     : null,
                 label: Text(sz == 'small' ? 'Pin Android Small' : sz[0].toUpperCase() + sz.substring(1)),
                 onPressed: () => _pinAndroidWidget(sz),
@@ -886,7 +887,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           title: const Text('Copy Windows 11 Adaptive Card v1.5 JSON'),
           trailing: IconButton(
             tooltip: 'Copy Adaptive Card JSON',
-            icon: const Icon(Icons.copy_rounded),
+            icon: const Icon(PIcons.copy_rounded),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: adaptiveJson));
               ScaffoldMessenger.of(context).showSnackBar(
@@ -900,7 +901,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           title: const Text('Copy Web <parabola-widget> Embed Snippet'),
           trailing: IconButton(
             tooltip: 'Copy HTML snippet',
-            icon: const Icon(Icons.copy_rounded),
+            icon: const Icon(PIcons.copy_rounded),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: webEmbed));
               ScaffoldMessenger.of(context).showSnackBar(

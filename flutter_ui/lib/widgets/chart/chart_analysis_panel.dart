@@ -179,7 +179,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           isDense: true,
           hintText: hintText,
           hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 12),
-          prefixIcon: Icon(Icons.search_rounded, size: 16, color: AppTheme.textMuted),
+          prefixIcon: Icon(PIcons.search_rounded, size: 16, color: AppTheme.textMuted),
           filled: true,
           fillColor: AppTheme.surfaceHighlight,
           border: OutlineInputBorder(
@@ -204,7 +204,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         ),
         tooltip: isPinned ? 'Unpin from wheel' : pinTooltip,
         icon: Icon(
-          isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
+          isPinned ? PIcons.push_pin_rounded : PIcons.push_pin_outlined,
           size: 16,
           color: isPinned ? AppTheme.gold : AppTheme.textMuted,
         ),
@@ -310,7 +310,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           OutlinedButton.icon(
             key: const Key('chart_dasha_open_explorer_btn'),
             onPressed: dashas.onOpenFull,
-            icon: Icon(Icons.auto_graph_rounded, size: 16, color: AppTheme.gold),
+            icon: Icon(PIcons.auto_graph_rounded, size: 16, color: AppTheme.gold),
             label: Text(
               'Open Dasha Explorer (L1–L5)',
               style: TextStyle(color: AppTheme.secondary, fontSize: 12),
@@ -371,8 +371,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                     onPressed: dashas.onToggleSubscribe,
                     icon: Icon(
                       dashas.subscribed
-                          ? Icons.notifications_active_rounded
-                          : Icons.notifications_none_rounded,
+                          ? PIcons.notifications_active_rounded
+                          : PIcons.notifications_none_rounded,
                       size: 14,
                       color:
                           dashas.subscribed ? AppTheme.gold : AppTheme.secondary,
@@ -397,7 +397,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     minimumSize: const Size.square(36),
                     padding: EdgeInsets.zero,
                   ),
-                  icon: Icon(Icons.menu_book_rounded,
+                  icon: Icon(PIcons.menu_book_rounded,
                       size: 16, color: AppTheme.secondary),
                   onPressed: () => showKnowledgebaseArticleSheet(
                     context,
@@ -496,7 +496,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         OutlinedButton.icon(
           key: const Key('chart_dasha_open_explorer_btn'),
           onPressed: dashas.onOpenFull,
-          icon: Icon(Icons.open_in_new_rounded,
+          icon: Icon(PIcons.open_in_new_rounded,
               size: 15, color: AppTheme.secondary),
           label: Text(
             'Open Full Dasha Explorer (L1–L5)',
@@ -601,8 +601,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                   if (subs.isNotEmpty)
                     Icon(
                       expanded
-                          ? Icons.expand_less_rounded
-                          : Icons.expand_more_rounded,
+                          ? PIcons.expand_less_rounded
+                          : PIcons.expand_more_rounded,
                       size: 16,
                       color: AppTheme.textMuted,
                     ),
@@ -1099,7 +1099,7 @@ class _AnalysisTabPanel extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.verified_outlined, size: 15, color: AppTheme.secondary),
+          Icon(PIcons.verified_outlined, size: 15, color: AppTheme.secondary),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -1797,7 +1797,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.menu_book_rounded,
+                            Icon(PIcons.menu_book_rounded,
                                 size: 12, color: color),
                             const SizedBox(width: 3),
                             Text(

@@ -6,6 +6,7 @@ import '../ffi_bridge.dart';
 import '../services/case_tab_session.dart';
 import '../services/user_location_service.dart';
 import '../widgets/chart_context_selector_bar.dart';
+import '../icons/parabola_icons.dart';
 
 const Map<String, String> _kKindLabels = {
   'New': 'New Moon',
@@ -364,7 +365,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.nightlight_round,
+              Icon(PIcons.nightlight_round,
                   color: AppTheme.secondary, size: 18),
               const SizedBox(width: 8),
               Expanded(
@@ -590,7 +591,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                 ],
               ),
               const SizedBox(width: 6),
-              Icon(Icons.chevron_right,
+              Icon(PIcons.chevron_right,
                   size: 18, color: AppTheme.textMuted),
             ],
           ),

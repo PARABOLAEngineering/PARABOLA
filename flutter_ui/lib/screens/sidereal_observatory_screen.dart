@@ -6,6 +6,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
+import '../icons/parabola_icons.dart';
 
 class _CompareCandidate {
   final String spec;
@@ -372,7 +373,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
             const LanguageQuickToggleButton(),
             IconButton(
               tooltip: 'Reload',
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(PIcons.refresh_rounded),
               onPressed: () {
                 _loadComparison();
                 _loadDiagnostics();
@@ -855,7 +856,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.copy_rounded, size: 17),
+                      icon: const Icon(PIcons.copy_rounded, size: 17),
                       tooltip: 'Copy Fingerprint',
                       onPressed: fp.isEmpty
                           ? null
@@ -974,7 +975,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                   child: CircularProgressIndicator(
                       strokeWidth: 2, color: AppTheme.onPrimary),
                 )
-              : const Icon(Icons.speed_rounded),
+              : const Icon(PIcons.speed_rounded),
           label: Text(
             _runningBench
                 ? 'RUNNING 7-WORKLOAD SUITE...'

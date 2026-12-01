@@ -10,6 +10,7 @@ import '../widgets/astro_info_tooltip.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import 'timeline_controller.dart';
 import 'timeline_models.dart';
+import '../icons/parabola_icons.dart';
 
 Color _timelineCategoryColor(
   String category, {
@@ -240,7 +241,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.menu_book_rounded,
+                                  PIcons.menu_book_rounded,
                                   size: 11,
                                   color: activeHeaderColor,
                                 ),
@@ -663,7 +664,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    Icons.menu_book_rounded,
+                    PIcons.menu_book_rounded,
                     size: 11.5,
                     color: AppTheme.secondary,
                   ),
@@ -777,7 +778,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
       children: [
         _CompactIconBtn(
           key: const Key('timeline_prev_chapter_btn'),
-          icon: Icons.skip_previous_rounded,
+          icon: PIcons.skip_previous_rounded,
           tooltip: transitButtons.isNotEmpty
               ? 'Previous key transit'
               : 'Step back',
@@ -800,8 +801,8 @@ class ChartTimelineScrubberBar extends StatelessWidget {
             ),
             icon: Icon(
               controller.isPlaying
-                  ? Icons.pause_rounded
-                  : Icons.play_arrow_rounded,
+                  ? PIcons.pause_rounded
+                  : PIcons.play_arrow_rounded,
               size: 16,
             ),
             label: Text(
@@ -817,7 +818,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
         const SizedBox(width: 4),
         _CompactIconBtn(
           key: const Key('timeline_next_chapter_btn'),
-          icon: Icons.skip_next_rounded,
+          icon: PIcons.skip_next_rounded,
           tooltip: transitButtons.isNotEmpty
               ? 'Next key transit'
               : 'Step forward',
@@ -850,13 +851,13 @@ class ChartTimelineScrubberBar extends StatelessWidget {
         const SizedBox(width: 6),
         _CompactIconBtn(
           key: const Key('timeline_zoom_in_btn'),
-          icon: Icons.zoom_in_rounded,
+          icon: PIcons.zoom_in_rounded,
           tooltip: 'Zoom into current span (5x closer)',
           onPressed: () => controller.zoomInAroundCurrent(),
         ),
         _CompactIconBtn(
           key: const Key('timeline_zoom_out_btn'),
-          icon: Icons.zoom_out_rounded,
+          icon: PIcons.zoom_out_rounded,
           tooltip: 'Zoom back out',
           onPressed: controller.canZoomOut ? controller.zoomOut : null,
         ),

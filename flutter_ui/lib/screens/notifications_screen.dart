@@ -5,6 +5,7 @@ import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Proactive Notification Bus Center & Alert Subscription Manager.
 ///
@@ -173,7 +174,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           IconButton(
             key: const Key('notifications_refresh_btn'),
             tooltip: 'Evaluate Transits & Alerts Now',
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(PIcons.refresh_rounded),
             onPressed: () => _loadData(forceEvaluate: true),
           ),
         ],
@@ -221,7 +222,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
         child: Row(
           children: [
-            Icon(Icons.notifications_off_outlined, color: AppTheme.error),
+            Icon(PIcons.notifications_off_outlined, color: AppTheme.error),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -257,7 +258,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.notifications_off_outlined,
+            Icon(PIcons.notifications_off_outlined,
                 size: 42, color: AppTheme.error),
             const SizedBox(height: 12),
             Text(
@@ -268,7 +269,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: () => _loadData(forceEvaluate: true),
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(PIcons.refresh_rounded),
               label: const Text('Retry'),
             ),
           ],
@@ -290,7 +291,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.notifications_none_rounded,
+                PIcons.notifications_none_rounded,
                 size: 48,
                 color: AppTheme.textMuted,
               ),
@@ -388,14 +389,14 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       bordered: true,
                       borderAlpha: 0.45,
                       fontWeight: FontWeight.w800,
-                      icon: Icons.auto_graph_rounded,
+                      icon: PIcons.auto_graph_rounded,
                     ),
                   ),
                 ],
                 const Spacer(),
                 PopupMenuButton<String>(
                   tooltip: 'Alert actions',
-                  icon: Icon(Icons.more_horiz, color: AppTheme.textMuted),
+                  icon: Icon(PIcons.more_horiz, color: AppTheme.textMuted),
                   onSelected: (value) async {
                     if (value == 'dismiss') {
                       await NotificationBusService.instance.dismiss(item.id);
@@ -441,7 +442,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             const SizedBox(height: 10),
             Row(
               children: [
-                Icon(Icons.person_outline, size: 14, color: AppTheme.textMuted),
+                Icon(PIcons.person_outline, size: 14, color: AppTheme.textMuted),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
@@ -456,7 +457,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 ),
                 TextButton.icon(
                   onPressed: () => NotificationBusService.instance.dismiss(item.id),
-                  icon: const Icon(Icons.check_rounded, size: 16),
+                  icon: const Icon(PIcons.check_rounded, size: 16),
                   label: const Text('Dismiss'),
                   style: TextButton.styleFrom(
                     foregroundColor: AppTheme.textMuted,

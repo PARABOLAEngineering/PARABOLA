@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/vault_lock_gate.dart';
 import '../widgets/vault_security_dialogs.dart';
+import '../icons/parabola_icons.dart';
 
 /// Unified Apple HIG Backup & Cloud Sync Studio supporting:
 /// 1. Manual offline `.parabola-backup` file export/import & local snapshot rotation
@@ -375,7 +376,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
           backgroundColor: AppTheme.surface,
           title: Row(
             children: [
-              Icon(Icons.verified_user_rounded, color: AppTheme.success, size: 20),
+              Icon(PIcons.verified_user_rounded, color: AppTheme.success, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -480,7 +481,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             ElevatedButton.icon(
               key: const Key('backup_confirm_restore_btn'),
               onPressed: () => Navigator.pop(ctx, selectedMode),
-              icon: const Icon(Icons.restore_rounded, size: 17),
+              icon: const Icon(PIcons.restore_rounded, size: 17),
               label: const Text('Restore Vault'),
             ),
           ],
@@ -848,25 +849,25 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                       ElevatedButton.icon(
                         key: const Key('manual_export_file_btn'),
                         onPressed: _busy ? null : _exportManualBackupFile,
-                        icon: const Icon(Icons.save_alt_rounded, size: 18),
+                        icon: const Icon(PIcons.save_alt_rounded, size: 18),
                         label: const Text('Export Backup to File'),
                       ),
                       OutlinedButton.icon(
                         key: const Key('manual_import_file_btn'),
                         onPressed: _busy ? null : _pickAndRestoreManualFile,
-                        icon: const Icon(Icons.restore_page_rounded, size: 18),
+                        icon: const Icon(PIcons.restore_page_rounded, size: 18),
                         label: const Text('Restore from File'),
                       ),
                       OutlinedButton.icon(
                         key: const Key('manual_share_file_btn'),
                         onPressed: _busy ? null : () => _shareBackupArchiveFile(),
-                        icon: const Icon(Icons.ios_share_rounded, size: 18),
+                        icon: const Icon(PIcons.ios_share_rounded, size: 18),
                         label: Text(ParabolaPlatformService.instance.nearbyShareLabel),
                       ),
                       OutlinedButton.icon(
                         key: const Key('local_snapshot_create_btn'),
                         onPressed: _busy ? null : _createLocalSnapshot,
-                        icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                        icon: const Icon(PIcons.inventory_2_outlined, size: 18),
                         label: const Text('Quick Local Snapshot'),
                       ),
                     ],
@@ -883,7 +884,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
           Card(
             child: ListTile(
               key: const Key('backup_open_lan_sync_card'),
-              leading: Icon(Icons.devices_rounded, color: AppTheme.primary),
+              leading: Icon(PIcons.devices_rounded, color: AppTheme.primary),
               title: Text(
                 'LAN Sync & Unlimited Device Pairing',
                 style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
@@ -895,7 +896,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 'collaboration and integrated content creation across paired devices.',
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded),
+              trailing: const Icon(PIcons.chevron_right_rounded),
               onTap: () => Navigator.pushNamed(context, '/lan_sync'),
             ),
           ),
@@ -939,7 +940,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.archive_rounded, color: AppTheme.primary, size: 18),
+                        Icon(PIcons.archive_rounded, color: AppTheme.primary, size: 18),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -967,12 +968,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                       children: [
                         OutlinedButton.icon(
                           onPressed: _busy ? null : () => _previewAndRestoreFile(path),
-                          icon: const Icon(Icons.restore_rounded, size: 15),
+                          icon: const Icon(PIcons.restore_rounded, size: 15),
                           label: const Text('Restore'),
                         ),
                         OutlinedButton.icon(
                           onPressed: _busy ? null : () => _shareBackupArchiveFile(path),
-                          icon: const Icon(Icons.share_rounded, size: 15),
+                          icon: const Icon(PIcons.share_rounded, size: 15),
                           label: const Text('Share'),
                         ),
                         TextButton.icon(
@@ -994,7 +995,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                   ParabolaBridge().deleteLocalBackup(path);
                                   await _refreshAll();
                                 },
-                          icon: Icon(Icons.delete_outline, color: AppTheme.error, size: 16),
+                          icon: Icon(PIcons.delete_outline, color: AppTheme.error, size: 16),
                           label: Text('Delete', style: TextStyle(color: AppTheme.error)),
                         ),
                       ],
@@ -1026,7 +1027,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               children: [
                 Row(
                   children: [
-                    Icon(Icons.cloud_done_rounded, color: AppTheme.secondary, size: 22),
+                    Icon(PIcons.cloud_done_rounded, color: AppTheme.secondary, size: 22),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -1079,7 +1080,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 ElevatedButton.icon(
                   key: const Key('icloud_backup_now_btn'),
                   onPressed: _busy ? null : _runICloudBackup,
-                  icon: const Icon(Icons.cloud_upload_rounded, size: 18),
+                  icon: const Icon(PIcons.cloud_upload_rounded, size: 18),
                   label: const Text('Back Up Vault to iCloud Now'),
                 ),
               ],
@@ -1117,7 +1118,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             return Card(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: Icon(Icons.cloud_rounded, color: AppTheme.primary),
+                leading: Icon(PIcons.cloud_rounded, color: AppTheme.primary),
                 title: Text(
                   item.name,
                   style: TextStyle(
@@ -1136,13 +1137,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     IconButton(
                       key: Key('icloud_restore_$i'),
                       tooltip: 'Download & Restore',
-                      icon: Icon(Icons.restore_rounded, color: AppTheme.success),
+                      icon: Icon(PIcons.restore_rounded, color: AppTheme.success),
                       onPressed: _busy ? null : () => _restoreICloudItem(item),
                     ),
                     IconButton(
                       key: Key('icloud_delete_$i'),
                       tooltip: 'Delete iCloud Archive',
-                      icon: Icon(Icons.delete_outline, color: AppTheme.error),
+                      icon: Icon(PIcons.delete_outline, color: AppTheme.error),
                       onPressed: _busy
                           ? null
                           : () async {
@@ -1231,13 +1232,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     OutlinedButton.icon(
                       key: const Key('gdrive_pick_folder_btn'),
                       onPressed: _busy ? null : _pickDriveSyncFolder,
-                      icon: const Icon(Icons.folder_open_rounded, size: 17),
+                      icon: const Icon(PIcons.folder_open_rounded, size: 17),
                       label: const Text('Choose Drive / Sync Folder'),
                     ),
                     ElevatedButton.icon(
                       key: const Key('gdrive_folder_backup_btn'),
                       onPressed: _busy ? null : _syncToDriveFolder,
-                      icon: const Icon(Icons.sync_rounded, size: 17),
+                      icon: const Icon(PIcons.sync_rounded, size: 17),
                       label: const Text('Sync to Folder Now'),
                     ),
                   ],
@@ -1290,7 +1291,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.add_to_drive_rounded,
+                      Icon(PIcons.add_to_drive_rounded,
                           color: AppTheme.primary, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1350,14 +1351,14 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         ElevatedButton.icon(
                           key: const Key('gdrive_oauth_connect_btn'),
                           onPressed: _busy ? null : _connectGoogleDriveOAuth,
-                          icon: const Icon(Icons.login_rounded, size: 17),
+                          icon: const Icon(PIcons.login_rounded, size: 17),
                           label: const Text('Connect Google Drive'),
                         ),
                         OutlinedButton.icon(
                           key: const Key('gdrive_manual_token_btn'),
                           onPressed:
                               _busy ? null : _connectGoogleDriveManualToken,
-                          icon: const Icon(Icons.key_rounded, size: 17),
+                          icon: const Icon(PIcons.key_rounded, size: 17),
                           label: const Text('Paste OAuth Token'),
                         ),
                       ],
@@ -1371,12 +1372,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                           key: const Key('gdrive_api_upload_btn'),
                           onPressed: _busy ? null : _uploadToGoogleDriveApi,
                           icon:
-                              const Icon(Icons.cloud_upload_rounded, size: 17),
+                              const Icon(PIcons.cloud_upload_rounded, size: 17),
                           label: const Text('Upload Vault to Google Drive'),
                         ),
                         OutlinedButton.icon(
                           onPressed: _busy ? null : _refreshAll,
-                          icon: const Icon(Icons.refresh_rounded, size: 17),
+                          icon: const Icon(PIcons.refresh_rounded, size: 17),
                           label: const Text('Refresh List'),
                         ),
                         TextButton(
@@ -1417,7 +1418,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         return ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          leading: Icon(Icons.cloud_queue_rounded,
+                          leading: Icon(PIcons.cloud_queue_rounded,
                               color: AppTheme.primary),
                           title: Text(
                             item.name,
@@ -1438,7 +1439,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                               IconButton(
                                 key: Key('gdrive_restore_${item.id}'),
                                 tooltip: 'Download & Restore',
-                                icon: Icon(Icons.restore_rounded,
+                                icon: Icon(PIcons.restore_rounded,
                                     color: AppTheme.success),
                                 onPressed: _busy
                                     ? null
@@ -1447,7 +1448,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                               IconButton(
                                 key: Key('gdrive_delete_${item.id}'),
                                 tooltip: 'Delete Remote Backup',
-                                icon: Icon(Icons.delete_outline,
+                                icon: Icon(PIcons.delete_outline,
                                     color: AppTheme.error),
                                 onPressed: _busy
                                     ? null
@@ -1622,7 +1623,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 Row(
                   children: [
                     Icon(
-                      Icons.restore_from_trash_outlined,
+                      PIcons.restore_from_trash_outlined,
                       color: AppTheme.secondary,
                       size: 20,
                     ),
@@ -1642,7 +1643,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                       onPressed:
                           (_busy || _trashItems.isEmpty) ? null : _emptyAllTrash,
                       icon: Icon(
-                        Icons.delete_forever_outlined,
+                        PIcons.delete_forever_outlined,
                         size: 16,
                         color: _trashItems.isEmpty
                             ? AppTheme.textMuted
@@ -1681,7 +1682,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               child: Column(
                 children: [
                   Icon(
-                    Icons.verified_user_outlined,
+                    PIcons.verified_user_outlined,
                     color: AppTheme.secondary,
                     size: 36,
                   ),
@@ -1779,7 +1780,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                           onPressed:
                               _busy ? null : () => _restoreFromTrash(item),
                           icon: Icon(
-                            Icons.restore_rounded,
+                            PIcons.restore_rounded,
                             size: 16,
                             color: AppTheme.success,
                           ),
@@ -1789,7 +1790,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                           key: Key('trash_purge_$i'),
                           onPressed: _busy ? null : () => _purgeFromTrash(item),
                           icon: Icon(
-                            Icons.delete_outline,
+                            PIcons.delete_outline,
                             size: 16,
                             color: AppTheme.error,
                           ),
@@ -1895,8 +1896,8 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               children: [
                 Icon(
                   encrypted
-                      ? Icons.enhanced_encryption_rounded
-                      : Icons.no_encryption_gmailerrorred_outlined,
+                      ? PIcons.enhanced_encryption_rounded
+                      : PIcons.no_encryption_gmailerrorred_outlined,
                   color: encrypted ? AppTheme.success : AppTheme.warning,
                   size: 18,
                 ),
@@ -1939,7 +1940,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   ElevatedButton.icon(
                     key: const Key('enable_vault_encryption_btn'),
                     onPressed: _busy ? null : _showEnableVaultEncryptionDialog,
-                    icon: const Icon(Icons.lock_outline_rounded, size: 17),
+                    icon: const Icon(PIcons.lock_outline_rounded, size: 17),
                     label: const Text('Enable Vault Encryption'),
                   )
                 else ...[
@@ -1954,19 +1955,19 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                 VaultSecurityController.instance.lockVaultNow();
                             if (mounted) setState(() => _secStatus = locked);
                           },
-                    icon: const Icon(Icons.lock_clock_outlined, size: 17),
+                    icon: const Icon(PIcons.lock_clock_outlined, size: 17),
                     label: const Text('Lock Vault Now'),
                   ),
                   OutlinedButton.icon(
                     key: const Key('change_vault_passphrase_btn'),
                     onPressed: _busy ? null : _showChangePassphraseDialog,
-                    icon: const Icon(Icons.key_rounded, size: 17),
+                    icon: const Icon(PIcons.key_rounded, size: 17),
                     label: const Text('Change Passphrase / Mode'),
                   ),
                   OutlinedButton.icon(
                     key: const Key('disable_vault_encryption_btn'),
                     onPressed: _busy ? null : _showDisableVaultEncryptionDialog,
-                    icon: Icon(Icons.lock_open_rounded,
+                    icon: Icon(PIcons.lock_open_rounded,
                         size: 17, color: AppTheme.error),
                     label: Text(
                       'Disable Encryption',
@@ -1992,7 +1993,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(
-                    item.unlocked ? Icons.lock_open : Icons.lock_rounded,
+                    item.unlocked ? PIcons.lock_open : PIcons.lock_rounded,
                     size: 18,
                     color: item.unlocked ? AppTheme.success : AppTheme.warning,
                   ),

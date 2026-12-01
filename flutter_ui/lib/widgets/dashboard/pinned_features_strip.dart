@@ -5,6 +5,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../services/feature_route_dispatcher.dart';
 import '../../theme.dart';
 import 'universal_search_sheet.dart';
+import '../../icons/parabola_icons.dart';
 
 class PinnedFeaturesStrip extends StatelessWidget {
   final double? jdUt;
@@ -47,7 +48,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
               children: [
                 ActionChip(
                   key: const Key('open_universal_search_btn'),
-                  avatar: Icon(Icons.search_rounded,
+                  avatar: Icon(PIcons.search_rounded,
                       size: 15, color: AppTheme.primary),
                   label: const Text('Find & Pin Tools',
                       style: TextStyle(fontSize: 11.5)),
@@ -64,7 +65,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                 ),
                 ActionChip(
                   key: const Key('open_observatory_hub_btn'),
-                  avatar: Icon(Icons.auto_awesome_mosaic_rounded,
+                  avatar: Icon(PIcons.auto_awesome_mosaic_rounded,
                       size: 15, color: AppTheme.secondary),
                   label: Text(
                     'Observatory (${ctrl.exposureLevel})',
@@ -131,7 +132,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                       ayanamsa: resolvedAya,
                       chartName: chartName,
                     ),
-                    icon: const Icon(Icons.add_rounded, size: 15),
+                    icon: const Icon(PIcons.add_rounded, size: 15),
                     label: const Text('Pin / Find',
                         style: TextStyle(fontSize: 11)),
                   ),
@@ -199,7 +200,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                                     onTap: () => ctrl.togglePinnedFeature(
                                       PinnedFeatureRefConfig(id: id),
                                     ),
-                                    child: Icon(Icons.close,
+                                    child: Icon(PIcons.close,
                                         size: 14, color: AppTheme.textMuted),
                                   ),
                                 ],

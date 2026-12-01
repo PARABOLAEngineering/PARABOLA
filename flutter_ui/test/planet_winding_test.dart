@@ -7,6 +7,7 @@ import 'package:flutter_ui/screens/chart_wheel_painter.dart';
 import 'package:flutter_ui/services/case_tab_session.dart';
 import 'package:flutter_ui/theme.dart';
 import 'package:flutter_ui/winding_controller.dart';
+import 'package:flutter_ui/icons/parabola_icons.dart';
 
 void main() {
   group('Smooth Watch-Hand Planet Winding & House Normalization', () {
@@ -564,7 +565,7 @@ void main() {
           await tester.ensureVisible(step1Y);
           await tester.tap(step1Y);
           await tester.pump();
-          final stepFwd = find.byIcon(Icons.fast_forward_rounded);
+          final stepFwd = find.byIcon(PIcons.fast_forward_rounded);
           await tester.ensureVisible(stepFwd);
           await tester.tap(stepFwd);
           await pumpWindingIdle(tester);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Validated option descriptors shared across the dropdown & Observatory UI.
 class SiderealOptionSpec {
@@ -704,7 +705,7 @@ class _AdvancedSiderealOptionsDropdownState
               child: Row(
                 children: [
                   Icon(
-                    Icons.auto_awesome_rounded,
+                    PIcons.auto_awesome_rounded,
                     size: 17,
                     color: AppTheme.secondary,
                   ),
@@ -737,8 +738,8 @@ class _AdvancedSiderealOptionsDropdownState
                   ),
                   Icon(
                     _expanded
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
+                        ? PIcons.keyboard_arrow_up_rounded
+                        : PIcons.keyboard_arrow_down_rounded,
                     color: AppTheme.secondary,
                     size: 20,
                   ),
@@ -767,7 +768,7 @@ class _AdvancedSiderealOptionsDropdownState
                       const Spacer(),
                       TextButton.icon(
                         onPressed: _promptSavePreset,
-                        icon: const Icon(Icons.bookmark_add_outlined, size: 14),
+                        icon: const Icon(PIcons.bookmark_add_outlined, size: 14),
                         label: const Text('Save', style: TextStyle(fontSize: 11)),
                         style: TextButton.styleFrom(
                           foregroundColor: AppTheme.secondary,
@@ -1120,7 +1121,7 @@ class _AdvancedSiderealOptionsDropdownState
                   OutlinedButton.icon(
                     key: const Key('open_sidereal_observatory_btn'),
                     onPressed: _openObservatory,
-                    icon: const Icon(Icons.explore_outlined, size: 16),
+                    icon: const Icon(PIcons.explore_outlined, size: 16),
                     label: const Text(
                       'OPEN SIDEREAL OBSERVATORY',
                       style: TextStyle(

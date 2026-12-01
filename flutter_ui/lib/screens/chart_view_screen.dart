@@ -44,6 +44,7 @@ import '../widgets/varga_accordion_sheet.dart';
 import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
 import '../chart/glyph_style.dart';
+import '../icons/parabola_icons.dart';
 import 'dasha_view_screen.dart'
     show
         DashaTimelineArgs,
@@ -692,8 +693,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         children: [
           Icon(
             saved
-                ? Icons.folder_special_rounded
-                : Icons.bookmark_border_rounded,
+                ? PIcons.folder_special_rounded
+                : PIcons.bookmark_border_rounded,
             size: 16,
             color: saved ? AppTheme.primary : AppTheme.warning,
           ),
@@ -734,7 +735,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
-              icon: const Icon(Icons.bookmark_add_rounded, size: 15),
+              icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
               label: const Text(
                 'Save to Case',
                 softWrap: false,
@@ -752,7 +753,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
-              icon: const Icon(Icons.drive_file_move_outlined, size: 15),
+              icon: const Icon(PIcons.drive_file_move_outlined, size: 15),
               label: const Text(
                 'Move / Unattach',
                 softWrap: false,
@@ -2702,7 +2703,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           if (w != null && w.isWound)
             _barIconBtn(
               key: const Key('chart_appbar_revert_start_btn'),
-              icon: Icons.restore_rounded,
+              icon: PIcons.restore_rounded,
               color: AppTheme.primary,
               tooltip: l10n.chartRevertToStart,
               onPressed: () => _revertToStartingEpoch(w),
@@ -2710,14 +2711,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           if (w != null)
             _barIconBtn(
               key: const Key('chart_edit_btn'),
-              icon: Icons.edit_outlined,
+              icon: PIcons.edit_outlined,
               tooltip: l10n.chartEditTooltip,
               onPressed: () => _editCurrentChart(w),
             ),
           if (canPopOut && w != null)
             _barIconBtn(
               key: const Key('chart_popout_window_btn'),
-              icon: Icons.open_in_new_rounded,
+              icon: PIcons.open_in_new_rounded,
               tooltip: 'Open in New Desktop Window',
               onPressed: () {
                 ParabolaPlatformService.instance.openNewDesktopWindow(
@@ -2731,14 +2732,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
           _barIconBtn(
             key: const Key('chart_a11y_briefing_btn'),
-            icon: Icons.record_voice_over_rounded,
+            icon: PIcons.record_voice_over_rounded,
             tooltip: 'Spoken Chart Briefing & Clock-Face Wheel',
             onPressed: _openSpokenChartBriefing,
           ),
           if (ParabolaFeatureGates.castingEnabled)
             _barIconBtn(
               key: const Key('chart_cast_btn'),
-              icon: Icons.cast_rounded,
+              icon: PIcons.cast_rounded,
               tooltip: 'Cast / Wide TV Stage',
               onPressed: () {
                 _syncCastStage();
@@ -2845,49 +2846,49 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               themedMenuItem(
                 key: const Key('chart_tech_zr'),
                 value: 'zr',
-                icon: Icons.timelapse_rounded,
+                icon: PIcons.timelapse_rounded,
                 iconColor: AppTheme.primary,
                 label: 'Zodiacal Releasing',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_dashas'),
                 value: 'dashas',
-                icon: Icons.auto_graph_rounded,
+                icon: PIcons.auto_graph_rounded,
                 iconColor: AppTheme.gold,
                 label: 'Vedic Dashas (Vimshottari)',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_acg'),
                 value: 'acg',
-                icon: Icons.public_rounded,
+                icon: PIcons.public_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Astrocartography',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_lunations'),
                 value: 'lunations',
-                icon: Icons.brightness_3_rounded,
+                icon: PIcons.brightness_3_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Lunations & Eclipses',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_planetarium'),
                 value: 'planetarium',
-                icon: Icons.travel_explore_rounded,
+                icon: PIcons.travel_explore_rounded,
                 iconColor: AppTheme.primary,
                 label: 'Live Planetarium',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_patterns'),
                 value: 'patterns',
-                icon: Icons.manage_search_rounded,
+                icon: PIcons.manage_search_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Pattern & Aspect Search',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_timeline'),
                 value: 'timeline',
-                icon: Icons.linear_scale_rounded,
+                icon: PIcons.linear_scale_rounded,
                 iconColor: AppTheme.primary,
                 label: 'Full Timeline Scrubber',
               ),
@@ -2895,21 +2896,21 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               themedMenuItem(
                 key: const Key('chart_tech_sidereal'),
                 value: 'sidereal',
-                icon: Icons.auto_awesome_rounded,
+                icon: PIcons.auto_awesome_rounded,
                 iconColor: AppTheme.textMuted,
                 label: 'Sidereal Observatory',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_year'),
                 value: 'year_ephemeris',
-                icon: Icons.calendar_month_outlined,
+                icon: PIcons.calendar_month_outlined,
                 iconColor: AppTheme.textMuted,
                 label: 'Year Ephemeris (Last Resort)',
               ),
               themedMenuItem(
                 key: const Key('chart_tech_export_send'),
                 value: 'export_send',
-                icon: Icons.ios_share_rounded,
+                icon: PIcons.ios_share_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Export / Send to Drive or LAN',
               ),
@@ -2931,7 +2932,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 children: [
                   if (isCompactBar)
                     Icon(
-                      Icons.auto_awesome_mosaic_rounded,
+                      PIcons.auto_awesome_mosaic_rounded,
                       size: 18,
                       color: AppTheme.secondary,
                     )
@@ -2944,7 +2945,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ),
                     ),
                   const SizedBox(width: 2),
-                  Icon(Icons.keyboard_arrow_down_rounded,
+                  Icon(PIcons.keyboard_arrow_down_rounded,
                       size: 15, color: AppTheme.secondary),
                 ],
               ),
@@ -2959,7 +2960,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               minimumSize: Size.square(AppDensity.hit(context)),
               padding: EdgeInsets.zero,
             ),
-            icon: Icon(Icons.more_horiz_rounded,
+            icon: Icon(PIcons.more_horiz_rounded,
                 color: AppTheme.secondary, size: 19),
             color: AppTheme.surface,
             shape: RoundedRectangleBorder(
@@ -3073,21 +3074,21 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               themedMenuItem(
                 key: const Key('chart_menu_wallpaper'),
                 value: 'wallpaper',
-                icon: Icons.wallpaper_rounded,
+                icon: PIcons.wallpaper_rounded,
                 iconColor: AppTheme.primary,
                 label: 'Wallpaper & Frosted Glass',
               ),
               themedMenuItem(
                 key: const Key('chart_menu_lenses'),
                 value: 'lenses',
-                icon: Icons.filter_alt_outlined,
+                icon: PIcons.filter_alt_outlined,
                 iconColor: AppTheme.secondary,
                 label: 'Tradition Lenses',
               ),
               themedMenuItem(
                 key: const Key('chart_menu_contribute'),
                 value: 'contribute',
-                icon: Icons.edit_note_rounded,
+                icon: PIcons.edit_note_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Contribute to KB',
               ),
@@ -3096,8 +3097,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 key: const Key('chart_menu_lots'),
                 value: 'lots',
                 icon: _showLots
-                    ? Icons.brightness_7
-                    : Icons.brightness_7_outlined,
+                    ? PIcons.brightness_7
+                    : PIcons.brightness_7_outlined,
                 iconColor: _showLots ? AppTheme.gold : AppTheme.textMuted,
                 label: _showLots
                     ? 'Hide Lots (Fortune/Spirit)'
@@ -3107,8 +3108,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 key: const Key('chart_menu_arabic_parts'),
                 value: 'arabic_parts',
                 icon: _arabicPartsEnabled
-                    ? Icons.diamond_rounded
-                    : Icons.diamond_outlined,
+                    ? PIcons.diamond_rounded
+                    : PIcons.diamond_outlined,
                 iconColor:
                     _arabicPartsEnabled ? AppTheme.gold : AppTheme.textMuted,
                 label: _arabicPartsEnabled
@@ -3119,8 +3120,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 key: const Key('chart_menu_fixed_stars'),
                 value: 'fixed_stars',
                 icon: _showFixedStarsOnWheel
-                    ? Icons.auto_awesome_rounded
-                    : Icons.auto_awesome_outlined,
+                    ? PIcons.auto_awesome_rounded
+                    : PIcons.auto_awesome_outlined,
                 iconColor:
                     _showFixedStarsOnWheel ? AppTheme.gold : AppTheme.textMuted,
                 label: _showFixedStarsOnWheel
@@ -3131,8 +3132,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 key: const Key('chart_menu_asteroids'),
                 value: 'asteroids',
                 icon: _showAsteroidsOnWheel
-                    ? Icons.scatter_plot_rounded
-                    : Icons.scatter_plot_outlined,
+                    ? PIcons.scatter_plot_rounded
+                    : PIcons.scatter_plot_outlined,
                 iconColor: _showAsteroidsOnWheel
                     ? AppTheme.secondary
                     : AppTheme.textMuted,
@@ -3143,7 +3144,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               themedMenuItem(
                 key: const Key('chart_menu_aspects'),
                 value: 'aspects',
-                icon: _showAspects ? Icons.hub_rounded : Icons.hub_outlined,
+                icon: _showAspects ? PIcons.hub_rounded : PIcons.hub_outlined,
                 iconColor:
                     _showAspects ? AppTheme.secondary : AppTheme.textMuted,
                 label: _showAspects ? 'Hide Aspect Lines' : 'Show Aspect Lines',
@@ -3153,8 +3154,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   key: const Key('chart_menu_transits'),
                   value: 'transits',
                   icon: _showTransitsOverlay
-                      ? Icons.track_changes_rounded
-                      : Icons.visibility_outlined,
+                      ? PIcons.track_changes_rounded
+                      : PIcons.visibility_outlined,
                   iconColor: _showTransitsOverlay
                       ? AppTheme.secondary
                       : AppTheme.textMuted,
@@ -3165,14 +3166,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 themedMenuItem(
                   key: const Key('chart_menu_add_wound_outer_ring'),
                   value: 'add_wound_outer_ring',
-                  icon: Icons.donut_large_rounded,
+                  icon: PIcons.donut_large_rounded,
                   iconColor: AppTheme.secondary,
                   label: 'Add Wound as Outer Transit Ring',
                 ),
                 themedMenuItem(
                   key: const Key('chart_menu_save_wound_chart'),
                   value: 'save_wound_chart',
-                  icon: Icons.bookmark_add_rounded,
+                  icon: PIcons.bookmark_add_rounded,
                   iconColor: AppTheme.gold,
                   label: 'Save Wound Chart to Case / Tab',
                 ),
@@ -3180,14 +3181,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               themedMenuItem(
                 key: const Key('chart_menu_qr'),
                 value: 'qr',
-                icon: Icons.qr_code_2_rounded,
+                icon: PIcons.qr_code_2_rounded,
                 iconColor: AppTheme.text,
                 label: 'Share via QR',
               ),
               themedMenuItem(
                 key: const Key('chart_menu_settings'),
                 value: 'settings',
-                icon: Icons.tune_rounded,
+                icon: PIcons.tune_rounded,
                 iconColor: AppTheme.text,
                 label: 'House & Zodiac Settings',
               ),
@@ -3195,14 +3196,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 themedMenuItem(
                   key: const Key('chart_menu_duplicate_tab'),
                   value: 'duplicate_tab',
-                  icon: Icons.tab_rounded,
+                  icon: PIcons.tab_rounded,
                   iconColor: AppTheme.primary,
                   label: 'Open in New Tab',
                 ),
               themedMenuItem(
                 key: const Key('chart_menu_chart_defaults'),
                 value: 'chart_defaults',
-                icon: Icons.settings_suggest_rounded,
+                icon: PIcons.settings_suggest_rounded,
                 iconColor: AppTheme.secondary,
                 label: 'Default Chart Settings (35+)',
               ),
@@ -3210,7 +3211,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 themedMenuItem(
                   key: const Key('chart_menu_client_alerts'),
                   value: 'client_alerts',
-                  icon: Icons.notifications_active_outlined,
+                  icon: PIcons.notifications_active_outlined,
                   iconColor: AppTheme.gold,
                   label: 'Alerts, Client Role & Contact',
                 ),
@@ -3360,7 +3361,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.blur_on_rounded, color: AppTheme.warning, size: 18),
+          Icon(PIcons.blur_on_rounded, color: AppTheme.warning, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -3409,7 +3410,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       child: Row(
         children: [
-          Icon(Icons.donut_large_rounded, size: 15, color: AppTheme.secondary),
+          Icon(PIcons.donut_large_rounded, size: 15, color: AppTheme.secondary),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -3430,7 +3431,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               visualDensity: VisualDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             ),
-            icon: const Icon(Icons.swap_horiz_rounded, size: 15),
+            icon: const Icon(PIcons.swap_horiz_rounded, size: 15),
             label: const Text('Swap', style: TextStyle(fontSize: 11)),
           ),
           TextButton(
@@ -3476,7 +3477,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         children: [
           Row(
             children: [
-              Icon(Icons.donut_large_rounded,
+              Icon(PIcons.donut_large_rounded,
                   size: 15, color: AppTheme.secondary),
               const SizedBox(width: 6),
               Expanded(
@@ -3575,8 +3576,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           children: [
                             Icon(
                               ring.isSaved
-                                  ? Icons.check_rounded
-                                  : Icons.bookmark_add_outlined,
+                                  ? PIcons.check_rounded
+                                  : PIcons.bookmark_add_outlined,
                               size: 11,
                               color: ring.isSaved
                                   ? AppTheme.success
@@ -3607,7 +3608,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Icon(
-                            Icons.open_in_new_rounded,
+                            PIcons.open_in_new_rounded,
                             size: 14,
                             color: AppTheme.secondary,
                           ),
@@ -3623,7 +3624,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Icon(
-                            Icons.close_rounded,
+                            PIcons.close_rounded,
                             size: 14,
                             color: AppTheme.textMuted,
                           ),
@@ -3639,7 +3640,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             const SizedBox(height: 5),
             Row(
               children: [
-                Icon(Icons.track_changes_rounded,
+                Icon(PIcons.track_changes_rounded,
                     size: 12, color: AppTheme.primary),
                 const SizedBox(width: 5),
                 Expanded(
@@ -4124,7 +4125,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   borderRadius: BorderRadius.circular(AppRadius.chip),
                 ),
                 child: Icon(
-                  Icons.widgets_rounded,
+                  PIcons.widgets_rounded,
                   size: 20,
                   color: AppTheme.secondary,
                 ),
@@ -4157,7 +4158,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               ),
               const SizedBox(width: AppSpace.sm),
               Icon(
-                Icons.chevron_right_rounded,
+                PIcons.chevron_right_rounded,
                 size: 20,
                 color: AppTheme.textMuted,
               ),
@@ -4184,14 +4185,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             !w.hasHouses);
     return [
       ComputationHubAction(
-        icon: Icons.timeline_rounded,
+        icon: PIcons.timeline_rounded,
         title: 'Zodiacal Releasing',
         subtitle: 'L1–L8 periods, loosing of the bond and peak years',
         onTap: () => Navigator.pushNamed(context, '/zr_view',
             arguments: _natalNavArgs()),
       ),
       ComputationHubAction(
-        icon: Icons.account_tree_rounded,
+        icon: PIcons.account_tree_rounded,
         title: 'Dashas',
         subtitle: 'Vimshottari and other life-period timelines',
         accent: AppTheme.gold,
@@ -4199,7 +4200,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       if (w.hasLocation)
         ComputationHubAction(
-          icon: Icons.public_rounded,
+          icon: PIcons.public_rounded,
           title: 'Astrocartography',
           subtitle: 'MC/IC/ASC/DSC lines and spherical parans',
           accent: AppTheme.success,
@@ -4207,14 +4208,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               arguments: _natalNavArgs()),
         ),
       ComputationHubAction(
-        icon: Icons.brightness_2_rounded,
+        icon: PIcons.brightness_2_rounded,
         title: 'Lunations',
         subtitle: 'New and full moons, eclipses, void-of-course windows',
         onTap: () => Navigator.pushNamed(context, '/lunations_view',
             arguments: _natalNavArgs()),
       ),
       ComputationHubAction(
-        icon: Icons.auto_awesome_rounded,
+        icon: PIcons.auto_awesome_rounded,
         title: 'Planetarium',
         subtitle: 'Local sky dome and 3D heliocentric orbit view',
         onTap: () {
@@ -4235,7 +4236,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       if (showYearEphemeris)
         ComputationHubAction(
-          icon: Icons.calendar_month_rounded,
+          icon: PIcons.calendar_month_rounded,
           title: 'Year Ephemeris',
           subtitle: 'Twelve months of positions for this location',
           onTap: () {
@@ -4260,7 +4261,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           },
         ),
       ComputationHubAction(
-        icon: Icons.manage_search_rounded,
+        icon: PIcons.manage_search_rounded,
         title: 'Pattern Search',
         subtitle: 'Multi-condition temporal research queries',
         accent: AppTheme.warning,
@@ -4281,7 +4282,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         ),
       ),
       ComputationHubAction(
-        icon: Icons.linear_scale_rounded,
+        icon: PIcons.linear_scale_rounded,
         title: 'Timeline Scrubber',
         subtitle: 'Scrub epochs and broadcast them across linked tabs',
         onTap: () => _openTimelineScrubber(
@@ -4382,9 +4383,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in const [
-            ('western_wheel', 'Wheel', Icons.adjust_rounded),
-            ('vedic_north', 'North Sq', Icons.grid_view_rounded),
-            ('vedic_south', 'South Sq', Icons.apps_rounded),
+            ('western_wheel', 'Wheel', PIcons.adjust_rounded),
+            ('vedic_north', 'North Sq', PIcons.grid_view_rounded),
+            ('vedic_south', 'South Sq', PIcons.apps_rounded),
           ])
             _switcherPill(
               key: Key('chart_style_${opt.$1}'),
@@ -4457,7 +4458,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       activeColor: AppTheme.gold,
       inactiveBorderColor: AppTheme.border.withValues(alpha: 0.55),
       leading: Icon(
-        Icons.expand_circle_down_outlined,
+        PIcons.expand_circle_down_outlined,
         size: 13,
         color: isDivisional ? AppTheme.gold : AppTheme.textMuted,
       ),
@@ -4515,7 +4516,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               ),
             )
           else
-            Icon(Icons.auto_graph_rounded, size: 16, color: AppTheme.gold),
+            Icon(PIcons.auto_graph_rounded, size: 16, color: AppTheme.gold),
           const SizedBox(width: 6),
           Expanded(
             child: Tooltip(
@@ -5020,8 +5021,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               children: [
                 Icon(
                   usingReceived
-                      ? Icons.download_done_rounded
-                      : Icons.tune_rounded,
+                      ? PIcons.download_done_rounded
+                      : PIcons.tune_rounded,
                   size: 14,
                   color: color,
                 ),
@@ -5070,7 +5071,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.track_changes_rounded,
+                  PIcons.track_changes_rounded,
                   size: 14,
                   color: active ? AppTheme.secondary : AppTheme.textMuted,
                 ),
@@ -5135,7 +5136,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               ),
             ),
             const SizedBox(width: 4),
-            Icon(Icons.keyboard_arrow_down,
+            Icon(PIcons.keyboard_arrow_down,
                 size: 16, color: AppTheme.textMuted),
           ],
         ),
@@ -5220,7 +5221,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           Row(
             children: [
               Icon(
-                Icons.menu_book_rounded,
+                PIcons.menu_book_rounded,
                 size: 15,
                 color: AppTheme.secondary,
               ),
@@ -5358,7 +5359,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     child: Row(
                       children: [
                         Icon(
-                          Icons.timeline_rounded,
+                          PIcons.timeline_rounded,
                           size: 14,
                           color: AppTheme.secondary,
                         ),
@@ -5420,7 +5421,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               padding: EdgeInsets.zero,
                             ),
                             icon: Icon(
-                              Icons.visibility_off_rounded,
+                              PIcons.visibility_off_rounded,
                               color: AppTheme.textMuted,
                               size: 16,
                             ),
@@ -5438,8 +5439,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           ),
                           icon: Icon(
                             _timelineCollapsed
-                                ? Icons.keyboard_arrow_up_rounded
-                                : Icons.keyboard_arrow_down_rounded,
+                                ? PIcons.keyboard_arrow_up_rounded
+                                : PIcons.keyboard_arrow_down_rounded,
                             color: AppTheme.textMuted,
                             size: 18,
                           ),

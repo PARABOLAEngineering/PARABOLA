@@ -32,6 +32,13 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 ---
 
+## 3a. Emoji Artwork & Interface Icons
+
+- **Twemoji graphics v15.1.0 (`flutter_ui/assets/twemoji/`)**: Copyright 2019 Twitter, Inc and other contributors; Copyright 2024 jdecked and contributors. Licensed under **Creative Commons Attribution 4.0 International (CC-BY 4.0)**, https://creativecommons.org/licenses/by/4.0/ (licence text: `flutter_ui/assets/twemoji/LICENSE-GRAPHICS.txt`). Source: https://github.com/jdecked/twemoji, the set listed at allsvgicons.com/pack/twemoji. Used unmodified; `scripts/fetch_twemoji.py` reproduces the download.
+- **Framework7 Icons, via the `cupertino_icons` package**: Copyright (c) 2016 Vladimir Kharlampidi. **MIT License**. PARABOLA's interface icon set (`flutter_ui/lib/icons/parabola_icons.dart`); the package's licence ships with the app's Flutter licence notices.
+
+---
+
 ## 4. NASA Public-Domain Astronomical Imagery (`flutter_ui/assets/knowledge/nasa/`)
 
 Except `jupiter.jpg` (CC BY, see table), NASA imagery, visualizations, and scientific reference photographs are not protected by copyright (17 U.S.C. § 105 / NASA Media Usage Guidelines) and are used with mission/instrument credit only (without implying endorsement):

@@ -11,6 +11,7 @@ import '../services/cast_session_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
 import 'qr_themes.dart';
+import '../icons/parabola_icons.dart';
 
 /// Wraps the application navigator inside `MaterialApp.builder`. When casting to
 /// a wide TV / External Display on a compact phone screen (`width < 900`), the
@@ -99,7 +100,7 @@ class _CastActiveBanner extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.cast_connected_rounded,
+              Icon(PIcons.cast_connected_rounded,
                   color: AppTheme.secondary, size: 16),
               const SizedBox(width: 8),
               Expanded(
@@ -144,7 +145,7 @@ class _CastActiveBanner extends StatelessWidget {
                   padding: EdgeInsets.zero,
                 ),
                 padding: EdgeInsets.zero,
-                icon: Icon(Icons.close_rounded,
+                icon: Icon(PIcons.close_rounded,
                     color: AppTheme.error, size: 18),
                 onPressed: () => service.disconnect(),
               ),
@@ -236,7 +237,7 @@ class _ParabolaRemoteControlViewState
               color: AppTheme.secondary.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.tv_rounded,
+            child: Icon(PIcons.tv_rounded,
                 color: AppTheme.secondary, size: 22),
           ),
           const SizedBox(width: 12),
@@ -290,14 +291,14 @@ class _ParabolaRemoteControlViewState
         OutlinedButton.icon(
           key: const Key('cast_peek_phone_btn'),
           onPressed: () => service.setPeekPhoneUi(true),
-          icon: const Icon(Icons.smartphone_rounded, size: 16),
+          icon: const Icon(PIcons.smartphone_rounded, size: 16),
           label: const Text('Peek Phone UI'),
         ),
         OutlinedButton.icon(
           key: const Key('cast_freeze_btn'),
           onPressed: () => service.toggleFreeze(),
           icon: Icon(
-            st.frozen ? Icons.play_arrow_rounded : Icons.pause_rounded,
+            st.frozen ? PIcons.play_arrow_rounded : PIcons.pause_rounded,
             size: 16,
             color: st.frozen ? AppTheme.warning : AppTheme.text,
           ),
@@ -306,7 +307,7 @@ class _ParabolaRemoteControlViewState
         if (_vaultCases.isNotEmpty)
           OutlinedButton.icon(
             onPressed: () => setState(() => _showVaultDeck = !_showVaultDeck),
-            icon: const Icon(Icons.folder_open_rounded, size: 16),
+            icon: const Icon(PIcons.folder_open_rounded, size: 16),
             label: Text(_showVaultDeck ? 'Hide Cases' : 'Load Case'),
           ),
         OutlinedButton.icon(
@@ -316,7 +317,7 @@ class _ParabolaRemoteControlViewState
             foregroundColor: AppTheme.error,
             side: BorderSide(color: AppTheme.error.withValues(alpha: 0.45)),
           ),
-          icon: const Icon(Icons.cast_rounded, size: 16),
+          icon: const Icon(PIcons.cast_rounded, size: 16),
           label: const Text('Disconnect'),
         ),
       ],
@@ -373,11 +374,11 @@ class _ParabolaRemoteControlViewState
 
   Widget _buildModeSelector(CastStageSnapshot st, CastSessionService service) {
     final modes = <(String id, String label, IconData icon, Key key)>[
-      ('chart', 'Chart', Icons.donut_large_rounded, const Key('cast_mode_chart')),
-      ('acg_globe', '3D Globe', Icons.public_rounded, const Key('cast_mode_globe')),
-      ('planetarium_sky', 'Night Sky', Icons.nights_stay_rounded, const Key('cast_mode_sky')),
-      ('planetarium_solar', 'Orrery', Icons.wb_sunny_outlined, const Key('cast_mode_solar')),
-      ('zr', 'ZR', Icons.timeline_rounded, const Key('cast_mode_zr')),
+      ('chart', 'Chart', PIcons.donut_large_rounded, const Key('cast_mode_chart')),
+      ('acg_globe', '3D Globe', PIcons.public_rounded, const Key('cast_mode_globe')),
+      ('planetarium_sky', 'Night Sky', PIcons.nights_stay_rounded, const Key('cast_mode_sky')),
+      ('planetarium_solar', 'Orrery', PIcons.wb_sunny_outlined, const Key('cast_mode_solar')),
+      ('zr', 'ZR', PIcons.timeline_rounded, const Key('cast_mode_zr')),
     ];
     return _deckCard(
       child: Column(
@@ -492,7 +493,7 @@ class _ParabolaRemoteControlViewState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.touch_app_rounded,
+                    Icon(PIcons.touch_app_rounded,
                         color: AppTheme.secondary, size: 28),
                     SizedBox(height: 6),
                     Text(
@@ -510,7 +511,7 @@ class _ParabolaRemoteControlViewState
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () => service.zoomViewport(0.85),
-                  icon: const Icon(Icons.zoom_out_rounded, size: 18),
+                  icon: const Icon(PIcons.zoom_out_rounded, size: 18),
                   label: const Text('Zoom Out'),
                 ),
               ),
@@ -518,7 +519,7 @@ class _ParabolaRemoteControlViewState
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () => service.zoomViewport(1.18),
-                  icon: const Icon(Icons.zoom_in_rounded, size: 18),
+                  icon: const Icon(PIcons.zoom_in_rounded, size: 18),
                   label: const Text('Zoom In'),
                 ),
               ),
@@ -769,7 +770,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.cast_connected_rounded,
+                  Icon(PIcons.cast_connected_rounded,
                       color: AppTheme.secondary, size: 22),
                   const SizedBox(width: 10),
                   Expanded(
@@ -794,7 +795,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                   ),
                   IconButton(
                     tooltip: 'Close',
-                    icon: Icon(Icons.close_rounded,
+                    icon: Icon(PIcons.close_rounded,
                         color: AppTheme.textMuted),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -803,7 +804,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
               const SizedBox(height: 14),
               ElevatedButton.icon(
                 onPressed: _busy ? null : _openNativeCastPicker,
-                icon: const Icon(Icons.airplay_rounded, size: 18),
+                icon: const Icon(PIcons.airplay_rounded, size: 18),
                 label: const Text('Chromecast / AirPlay / System Display'),
               ),
               const SizedBox(height: 10),
@@ -843,7 +844,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                               padding: EdgeInsets.zero,
                             ),
                             padding: EdgeInsets.zero,
-                            icon: Icon(Icons.refresh_rounded,
+                            icon: Icon(PIcons.refresh_rounded,
                                 size: 16, color: AppTheme.secondary),
                             onPressed: () => service.scanForCastDevices(),
                           ),
@@ -870,8 +871,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                             children: [
                               Icon(
                                 dev.protocol == 'airplay'
-                                    ? Icons.airplay_rounded
-                                    : Icons.cast_rounded,
+                                    ? PIcons.airplay_rounded
+                                    : PIcons.cast_rounded,
                                 size: 17,
                                 color: AppTheme.secondary,
                               ),
@@ -948,8 +949,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                 onPressed: _busy ? null : _toggleLanReceiver,
                 icon: Icon(
                   service.lanServerRunning
-                      ? Icons.stop_circle_outlined
-                      : Icons.wifi_tethering_rounded,
+                      ? PIcons.stop_circle_outlined
+                      : PIcons.wifi_tethering_rounded,
                   size: 18,
                 ),
                 label: Text(
@@ -1006,7 +1007,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                       visualDensity: VisualDensity.compact,
                                       padding: EdgeInsets.zero,
                                     ),
-                                    icon: const Icon(Icons.copy_rounded,
+                                    icon: const Icon(PIcons.copy_rounded,
                                         size: 15),
                                     label: const Text('Copy URL',
                                         style: TextStyle(fontSize: 11.5)),
@@ -1038,7 +1039,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                         Navigator.pop(context);
                         service.startSimulatedCast();
                       },
-                      icon: const Icon(Icons.developer_board_rounded, size: 17),
+                      icon: const Icon(PIcons.developer_board_rounded, size: 17),
                       label: Text(
                         service.isCasting
                             ? 'Remote Mode'
@@ -1058,7 +1059,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.tv_rounded, size: 17),
+                      icon: const Icon(PIcons.tv_rounded, size: 17),
                       label: const Text('Preview TV Stage'),
                     ),
                   ),
@@ -1072,7 +1073,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                     await service.disconnect();
                     if (mounted && nav.canPop()) nav.pop();
                   },
-                  icon: Icon(Icons.close_rounded,
+                  icon: Icon(PIcons.close_rounded,
                       color: AppTheme.error, size: 17),
                   label: Text(
                     'Disconnect Active Stage',

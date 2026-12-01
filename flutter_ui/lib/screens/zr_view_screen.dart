@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../ffi_bridge.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
+import '../icons/parabola_icons.dart';
 
 const int kMaxZrLevel = 8;
 
@@ -235,7 +236,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                       Navigator.pop(ctx, false);
                       Navigator.pushNamed(context, '/create_case');
                     },
-                    icon: const Icon(Icons.add, size: 16),
+                    icon: const Icon(PIcons.add, size: 16),
                     label: const Text('Create Case First'),
                   ),
                 const SizedBox(height: 10),
@@ -537,7 +538,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                       child: CircularProgressIndicator(
                           strokeWidth: 1.5, color: AppTheme.secondary),
                     )
-                  : Icon(Icons.my_location_rounded,
+                  : Icon(PIcons.my_location_rounded,
                       size: 16, color: AppTheme.secondary),
               label: Text(
                 l10nOf(context).zrCurrentButtonLabel,
@@ -558,7 +559,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               ),
               onPressed: _saveToCaseDialog,
-              icon: Icon(Icons.bookmark_add_outlined,
+              icon: Icon(PIcons.bookmark_add_outlined,
                   size: 16, color: AppTheme.primary),
               label: Text(
                 l10nOf(context).zrSaveToCaseLabel,
@@ -576,7 +577,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               key: const Key('zr_export_send_btn'),
               tooltip: 'Export ZR Report',
               visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.ios_share_rounded, color: AppTheme.secondary, size: 18),
+              icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 18),
               onPressed: () {
                 showExportAndSendSheet(
                   context,
@@ -823,8 +824,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                           padding: const EdgeInsets.only(left: 4),
                           child: Icon(
                             expanded
-                                ? Icons.expand_less_rounded
-                                : Icons.expand_more_rounded,
+                                ? PIcons.expand_less_rounded
+                                : PIcons.expand_more_rounded,
                             color: AppTheme.textMuted,
                             size: 18,
                           ),

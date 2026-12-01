@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Opens the QR / Share Code importer sheet. Returns the imported/updated
 /// `InvestigationCase` map when confirmed, or `null` if cancelled.
@@ -242,7 +243,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
           const SizedBox(height: 14),
           Row(
             children: [
-              Icon(Icons.qr_code_scanner_rounded,
+              Icon(PIcons.qr_code_scanner_rounded,
                   color: AppTheme.secondary, size: 22),
               const SizedBox(width: 10),
               Expanded(
@@ -269,7 +270,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
               ),
               IconButton(
                 tooltip: 'Close',
-                icon: Icon(Icons.close_rounded, color: AppTheme.textMuted),
+                icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -282,12 +283,12 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
               if (ParabolaPlatformService.instance.supportsLiveCameraScanner)
                 ElevatedButton.icon(
                   onPressed: _busy ? null : _scanWithCamera,
-                  icon: const Icon(Icons.photo_camera_outlined, size: 17),
+                  icon: const Icon(PIcons.photo_camera_outlined, size: 17),
                   label: const Text('Scan Camera QR'),
                 ),
               OutlinedButton.icon(
                 onPressed: _busy ? null : _pickQrImage,
-                icon: const Icon(Icons.image_search_outlined, size: 17),
+                icon: const Icon(PIcons.image_search_outlined, size: 17),
                 label: const Text('Pick QR Image'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.secondary,
@@ -297,7 +298,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
               OutlinedButton.icon(
                 key: const Key('import_pick_bundle_btn'),
                 onPressed: _busy ? null : _pickBundleFile,
-                icon: const Icon(Icons.folder_open_rounded, size: 17),
+                icon: const Icon(PIcons.folder_open_rounded, size: 17),
                 label: const Text('Open .parabola File'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.gold,
@@ -306,7 +307,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
               ),
               OutlinedButton.icon(
                 onPressed: _busy ? null : _pasteClipboard,
-                icon: const Icon(Icons.content_paste_rounded, size: 16),
+                icon: const Icon(PIcons.content_paste_rounded, size: 16),
                 label: const Text('Paste'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.text,
@@ -331,7 +332,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
               hintText: 'parabola://v1/s/...',
               suffixIcon: IconButton(
                 tooltip: 'Verify Payload',
-                icon: Icon(Icons.verified_outlined,
+                icon: Icon(PIcons.verified_outlined,
                     color: AppTheme.secondary, size: 19),
                 onPressed: _inspectTextField,
               ),
@@ -387,7 +388,7 @@ class _QrImportSheetContentState extends State<_QrImportSheetContent> {
                 ),
                 ElevatedButton.icon(
                   onPressed: isReady ? _importNow : null,
-                  icon: const Icon(Icons.download_done_rounded, size: 18),
+                  icon: const Icon(PIcons.download_done_rounded, size: 18),
                   label: Text(
                     canImportIntoTarget
                         ? 'ADD CHART TO CASE'

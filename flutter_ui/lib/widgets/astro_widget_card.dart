@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
+import '../icons/parabola_icons.dart';
 
 /// Size-aware preview and interactive widget card supporting all 6 OS widget families:
 /// `lock_inline`, `lock_circular`, `lock_rect`, `small`, `medium`, and `large`.
@@ -84,7 +85,7 @@ class AstroWidgetCard extends StatelessWidget {
         cardBody = Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_awesome_rounded, size: 15, color: accent),
+            Icon(PIcons.auto_awesome_rounded, size: 15, color: accent),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
