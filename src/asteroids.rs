@@ -494,6 +494,11 @@ fn detect_contacts(
     }
     check_point("Ascendant", "angle", chart.asc, 0.0, &mut contacts);
     check_point("MC", "angle", chart.mc, 0.0, &mut contacts);
+    // With oppositions in the aspect set these would only repeat the ASC/MC contacts.
+    if !aspect_angles.iter().any(|&(deg, _)| deg == 180.0) {
+        check_point("Descendant", "angle", chart.dsc, 0.0, &mut contacts);
+        check_point("IC", "angle", chart.ic, 0.0, &mut contacts);
+    }
     check_point("Vertex", "angle", chart.vertex, 0.0, &mut contacts);
     contacts.sort_by(|a, b| a.orb_deg.total_cmp(&b.orb_deg));
     contacts
@@ -832,6 +837,25 @@ mod tests {
         assert_eq!(parse_asteroid_spec("Ceres").unwrap(), SE_CERES as i32);
         assert_eq!(list_asteroid_catalog(Some("goddess_4"), None, None, None).len(), 4);
         assert_eq!(list_asteroid_catalog(Some("all_300"), None, None, None).len(), 300);
+    }
+
+    #[test]
+    fn descendant_and_ic_contacts_only_when_oppositions_are_off() {
+        let chart = crate::analysis::compute_full_chart_analysis_with_options(
+            2451545.0, 40.7128, -74.006, "W", None, None, &[0, 1], None,
+        )
+        .expect("chart");
+        let names = |mode: &str| -> Vec<(String, String)> {
+            detect_contacts(&chart, 17, chart.dsc, 0.0, 1.0, mode)
+                .into_iter()
+                .map(|c| (c.target_name, c.aspect_name))
+                .collect()
+        };
+        let conj = names("conjunction");
+        assert!(conj.iter().any(|(t, _)| t == "Descendant"), "{conj:?}");
+        let hard = names("hard");
+        assert!(!hard.iter().any(|(t, _)| t == "Descendant"), "{hard:?}");
+        assert!(hard.iter().any(|(t, a)| t == "Ascendant" && a == "Opposition"), "{hard:?}");
     }
 
     #[test]

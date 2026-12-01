@@ -819,6 +819,24 @@ pub fn compute_chart_from_birth(
         ));
 
         soa_planets.push(body_state_from_ecliptic_with_ayanamsa(
+            "Descendant",
+            (asc + 180.0).rem_euclid(360.0),
+            0.0,
+            0.0,
+            obliquity_deg,
+            sidereal_aya_deg,
+        ));
+
+        soa_planets.push(body_state_from_ecliptic_with_ayanamsa(
+            "IC",
+            (mc + 180.0).rem_euclid(360.0),
+            0.0,
+            0.0,
+            obliquity_deg,
+            sidereal_aya_deg,
+        ));
+
+        soa_planets.push(body_state_from_ecliptic_with_ayanamsa(
             "Vertex",
             angles[3],
             0.0,

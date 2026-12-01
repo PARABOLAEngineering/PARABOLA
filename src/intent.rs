@@ -2553,7 +2553,9 @@ fn execute_get_chart_sabian_symbols(
         && !hsys.trim().eq_ignore_ascii_case("none");
     if has_houses {
         placements.push(crate::sabian::chart_placement("Ascendant", analysis.asc));
+        placements.push(crate::sabian::chart_placement("Descendant", analysis.dsc));
         placements.push(crate::sabian::chart_placement("Midheaven", analysis.mc));
+        placements.push(crate::sabian::chart_placement("IC", analysis.ic));
         placements.push(crate::sabian::chart_placement("Vertex", analysis.vertex));
         if let Some(fortune) = analysis.lots.iter().find(|l| l.name == "Fortune") {
             placements.push(crate::sabian::chart_placement("Lot of Fortune", fortune.lon));
@@ -8272,7 +8274,9 @@ mod tests {
                 assert!(placements.iter().any(|p| p.point_name == "Sun"));
                 assert!(placements.iter().any(|p| p.point_name == "Ascendant"));
                 assert!(placements.iter().any(|p| p.point_name == "Midheaven"));
-                assert!(placements.iter().any(|p| p.point_name == "Vertex"));
+                for angle in ["Descendant", "IC", "Vertex"] {
+                    assert!(placements.iter().any(|p| p.point_name == angle), "missing {angle}");
+                }
                 assert!(placements.iter().any(|p| p.point_name == "Lot of Fortune"));
             }
             other => panic!("Expected ChartSabianSymbolsResult, got {other:?}"),
