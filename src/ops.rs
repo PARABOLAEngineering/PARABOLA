@@ -817,6 +817,15 @@ pub fn compute_chart_from_birth(
             obliquity_deg,
             sidereal_aya_deg,
         ));
+
+        soa_planets.push(body_state_from_ecliptic_with_ayanamsa(
+            "Vertex",
+            angles[3],
+            0.0,
+            0.0,
+            obliquity_deg,
+            sidereal_aya_deg,
+        ));
     }
 
     let mut soa_lots = Vec::new();

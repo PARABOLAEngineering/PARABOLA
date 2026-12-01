@@ -626,6 +626,8 @@ class ChartWheelPainter extends CustomPainter {
   final List<Map<String, dynamic>> crossAspects;
   final double? ascOverride;
   final double? mcOverride;
+  /// Vertex longitude; drawn as an angle when given (charts with a location).
+  final double? vertexDeg;
   final double? wheelAnchorLon;
   final double houseOpacity;
   final double spreadFactor;
@@ -676,6 +678,7 @@ class ChartWheelPainter extends CustomPainter {
     this.crossAspects = const [],
     this.ascOverride,
     this.mcOverride,
+    this.vertexDeg,
     this.wheelAnchorLon,
     this.houseOpacity = 1.0,
     this.spreadFactor = 1.0,
@@ -1521,6 +1524,18 @@ class ChartWheelPainter extends CustomPainter {
       'IC',
       AppTheme.primary,
     );
+    if (vertexDeg != null) {
+      _drawAxisLabel(
+        canvas,
+        center,
+        vertexDeg!,
+        geom.innerCore,
+        badgeR,
+        radius,
+        'Vx',
+        AppTheme.textMuted,
+      );
+    }
   }
 
   void _drawInnerDegreeScale(
@@ -3330,6 +3345,7 @@ class ChartWheelPainter extends CustomPainter {
       old.crossAspects != crossAspects ||
       old.ascOverride != ascOverride ||
       old.mcOverride != mcOverride ||
+      old.vertexDeg != vertexDeg ||
       old.wheelAnchorLon != wheelAnchorLon ||
       old.houseOpacity != houseOpacity ||
       old.spreadFactor != spreadFactor ||

@@ -2443,6 +2443,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         aspects: aspects,
                                         ascOverride: cusps.length > 1 ? asc : 0.0,
                                         mcOverride: cusps.length > 1 ? mc : 270.0,
+                                        vertexDeg: cusps.length > 1
+                                            ? (analysis?['vertex'] as num?)?.toDouble()
+                                            : null,
                                         drawInnerPlanetGlyphs: true,
                                         showAspects: true,
                                         showLots: false,

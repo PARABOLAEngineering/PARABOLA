@@ -642,7 +642,7 @@ fn test_12_thread_cache_concurrency_and_determinism() {
         // Verify BodyState.speed is non-zero and matches swe_calc_ut xx_ecl[3]
         let mut trop_chart_lon = Vec::new();
         for body_state in &soa_trop.planets {
-            if body_state.name == "Ascendant" || body_state.name == "Midheaven" {
+            if matches!(body_state.name.as_str(), "Ascendant" | "Midheaven" | "Vertex") {
                 continue;
             }
             assert!(
@@ -673,7 +673,7 @@ fn test_12_thread_cache_concurrency_and_determinism() {
 
         let mut sid_chart_lon = Vec::new();
         for body_state in &soa_sid.planets {
-            if body_state.name == "Ascendant" || body_state.name == "Midheaven" {
+            if matches!(body_state.name.as_str(), "Ascendant" | "Midheaven" | "Vertex") {
                 continue;
             }
             assert!(
@@ -862,7 +862,7 @@ fn test_12_thread_cache_concurrency_and_determinism() {
                         let trop_bodies: Vec<_> = soa_trop
                             .planets
                             .iter()
-                            .filter(|p| p.name != "Ascendant" && p.name != "Midheaven")
+                            .filter(|p| !matches!(p.name.as_str(), "Ascendant" | "Midheaven" | "Vertex"))
                             .collect();
                         assert_eq!(trop_bodies.len(), r.trop_chart_lon.len());
                         for (idx, bs) in trop_bodies.iter().enumerate() {
@@ -881,7 +881,7 @@ fn test_12_thread_cache_concurrency_and_determinism() {
                         let sid_bodies: Vec<_> = soa_sid
                             .planets
                             .iter()
-                            .filter(|p| p.name != "Ascendant" && p.name != "Midheaven")
+                            .filter(|p| !matches!(p.name.as_str(), "Ascendant" | "Midheaven" | "Vertex"))
                             .collect();
                         assert_eq!(sid_bodies.len(), r.sid_chart_lon.len());
                         for (idx, bs) in sid_bodies.iter().enumerate() {

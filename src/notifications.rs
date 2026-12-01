@@ -1373,6 +1373,7 @@ pub fn evaluate_notification_bus_in_root(
                     if ch.has_houses {
                         natal_pts.push(("Ascendant".to_string(), analysis.asc));
                         natal_pts.push(("Midheaven".to_string(), analysis.mc));
+                        natal_pts.push(("Vertex".to_string(), analysis.vertex));
                     }
 
                     let aspects = [

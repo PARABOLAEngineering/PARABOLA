@@ -392,8 +392,8 @@ pub fn compute_fixed_stars(
         .unwrap_or('W')
         .to_ascii_uppercase();
 
-    // Targets for conjunctions: active planets + 4 angles.
-    let mut targets: Vec<(String, &'static str, f64, f64)> = Vec::with_capacity(analysis.planets.len() + 4);
+    // Targets for conjunctions: active planets + 4 angles + Vertex.
+    let mut targets: Vec<(String, &'static str, f64, f64)> = Vec::with_capacity(analysis.planets.len() + 5);
     for p in &analysis.planets {
         targets.push((p.name.clone(), "planet", p.lon, p.speed_lon));
     }
@@ -401,6 +401,7 @@ pub fn compute_fixed_stars(
     targets.push(("Midheaven".to_string(), "angle", analysis.mc, 0.0));
     targets.push(("Descendant".to_string(), "angle", analysis.dsc, 0.0));
     targets.push(("IC".to_string(), "angle", analysis.ic, 0.0));
+    targets.push(("Vertex".to_string(), "angle", analysis.vertex, 0.0));
 
     let is_pinned = |def: &FixedStarDef| -> bool {
         pinned_ids

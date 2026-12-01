@@ -696,6 +696,7 @@ Map<String, dynamic> fallbackComputeFixedStars({
   required String hsys,
   required List<Map<String, dynamic>> planets,
   required List<double> cusps,
+  double? vertex,
   double ayanamsaDeg = 0.0,
   String catalog = 'behenian_15',
   double orbDeg = 1.5,
@@ -748,6 +749,8 @@ Map<String, dynamic> fallbackComputeFixedStars({
     (name: 'MC', kind: 'angle', lon: mc, speed: 0.0),
     (name: 'DSC', kind: 'angle', lon: _norm360(asc + 180.0), speed: 0.0),
     (name: 'IC', kind: 'angle', lon: _norm360(mc + 180.0), speed: 0.0),
+    if (vertex != null)
+      (name: 'Vertex', kind: 'angle', lon: _norm360(vertex), speed: 0.0),
   ]);
 
   final starsOut = <Map<String, dynamic>>[];
