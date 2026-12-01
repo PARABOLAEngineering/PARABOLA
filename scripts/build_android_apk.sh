@@ -117,6 +117,12 @@ elif [ -r /proc/meminfo ]; then
   fi
 fi
 
+# Gradle alone reuses whatever GeneratedPluginRegistrant the last `pub get`/debug run wrote, which
+# registers dev-only plugins (integration_test) that release builds exclude, so javac fails.
+FLUTTER_CONFIG_ARGS=(--config-only --release)
+{ [ "$OFFLINE_MODE" -eq 1 ] || [ "$RUN_PUB_GET" -eq 0 ]; } && FLUTTER_CONFIG_ARGS+=(--no-pub)
+(cd "$ROOT_DIR/flutter_ui" && flutter build apk "${FLUTTER_CONFIG_ARGS[@]}")
+
 cd "$ROOT_DIR/flutter_ui/android"
 rm -f "$ROOT_DIR"/flutter_ui/build/app/outputs/flutter-apk/app-*-release*.apk \
       "$ROOT_DIR"/flutter_ui/build/app/outputs/apk/release/app-*-release*.apk
@@ -130,7 +136,8 @@ rm -f "$ROOT_DIR"/flutter_ui/build/app/outputs/flutter-apk/app-*-release*.apk \
 
 # A release without the DE441 blob silently falls back to the analytic theory.
 require_ephemeris() {
-  if ! unzip -l "$1" 2>/dev/null | grep -qE '(assets|base/assets)/ephe_blob\.ephe$'; then
+  # No grep -q: an early exit SIGPIPEs unzip, and pipefail turns a match into a failure.
+  if ! unzip -l "$1" 2>/dev/null | grep -E '(assets|base/assets)/ephe_blob\.ephe$' >/dev/null; then
     echo "ERROR: $1 does not contain assets/ephe_blob.ephe (DE441 ephemeris)" >&2
     exit 1
   fi
