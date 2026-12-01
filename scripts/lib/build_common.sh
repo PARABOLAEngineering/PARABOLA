@@ -23,7 +23,7 @@ parabola_rust() {
 
 ensure_rust_target() {
   local target="$1"
-  if ! rustup target list --installed | grep -qx "$target"; then
+  if ! rustup target list --installed | grep -x "$target" >/dev/null; then
     echo "==> Installing Rust target $target..."
     rustup target add "$target"
   fi
@@ -114,12 +114,12 @@ check_macho_ffi_symbols() {
   if [ -n "$arch" ] && command -v lipo >/dev/null 2>&1; then
     info="$(lipo -info "$bin")"
     echo "    lipo -info: $info"
-    echo "$info" | grep -q "$arch" || { echo "ERROR: Expected arch '$arch' in $bin, got: $info" >&2; return 1; }
+    echo "$info" | grep "$arch" >/dev/null || { echo "ERROR: Expected arch '$arch' in $bin, got: $info" >&2; return 1; }
   fi
   if command -v nm >/dev/null 2>&1; then
     syms="$(nm -gU "$bin" 2>/dev/null || true)"
     for sym in _dispatch_intent_json _init_astrology_engine _free_parabola_string; do
-      echo "$syms" | grep -q "$sym" || { echo "ERROR: Required FFI symbol '$sym' missing from $bin" >&2; return 1; }
+      echo "$syms" | grep "$sym" >/dev/null || { echo "ERROR: Required FFI symbol '$sym' missing from $bin" >&2; return 1; }
     done
   fi
 }

@@ -77,11 +77,11 @@ EOF
     "$APP_STAGE"
 
   flatpak build-export "$REPO_DIR" "$APP_STAGE" stable
-  if ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -qi 'PARABOLA_VAULT'; then
+  if ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -i 'PARABOLA_VAULT' >/dev/null; then
     echo "ERROR: Personal PARABOLA_VAULT leaked into Flatpak OSTree export!" >&2
     exit 1
   fi
-  if ! ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -qF 'files/lib/parabola/data/ephe_blob.bin'; then
+  if ! ostree --repo="$REPO_DIR" ls -R "app/${APP_ID}/${FLATPAK_ARCH}/stable" | grep -F 'files/lib/parabola/data/ephe_blob.bin' >/dev/null; then
     echo "ERROR: Missing shared files/lib/parabola/data/ephe_blob.bin inside Flatpak OSTree export!" >&2
     exit 1
   fi

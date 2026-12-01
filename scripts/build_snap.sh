@@ -138,12 +138,12 @@ fi
 
 if command -v unsquashfs >/dev/null 2>&1; then
   SNAP_LIST="$(unsquashfs -l "$OUT_DIR/$SNAP_NAME")"
-  if echo "$SNAP_LIST" | grep -qi 'PARABOLA_VAULT'; then
+  if echo "$SNAP_LIST" | grep -i 'PARABOLA_VAULT' >/dev/null; then
     echo "ERROR: Personal PARABOLA_VAULT leaked into $OUT_DIR/$SNAP_NAME!" >&2
     exit 1
   fi
   for req in "meta/snap.yaml" "bin/parabola" "bin/parabola-cli" "bin/apheliond" "lib/parabola/lib/libparabola.so" "lib/parabola/data/ephe_blob.bin"; do
-    echo "$SNAP_LIST" | grep -qF "$req" || { echo "ERROR: Missing '$req' inside $SNAP_NAME" >&2; exit 1; }
+    echo "$SNAP_LIST" | grep -F "$req" >/dev/null || { echo "ERROR: Missing '$req' inside $SNAP_NAME" >&2; exit 1; }
   done
 fi
 

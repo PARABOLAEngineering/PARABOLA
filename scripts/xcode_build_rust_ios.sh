@@ -64,7 +64,7 @@ cd "$ROOT_DIR"
 
 BUILT_LIBS=()
 for rust_target in "${targets_for_build[@]}"; do
-  if ! rustup target list --installed | grep -qx "$rust_target"; then
+  if ! rustup target list --installed | grep -x "$rust_target" >/dev/null; then
     echo "==> Installing Rust target $rust_target..."
     rustup target add "$rust_target"
   fi

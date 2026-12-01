@@ -54,7 +54,7 @@ fi
 
 if [ "$MODE" != "--runner-only" ]; then
   echo "==> Rust CLI + core (x86_64-pc-windows-msvc)"
-  rustup target list --installed | grep -q x86_64-pc-windows-msvc ||
+  rustup target list --installed | grep x86_64-pc-windows-msvc >/dev/null ||
     rustup target add x86_64-pc-windows-msvc
   CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=link \
   CC_x86_64_pc_windows_msvc=cl CXX_x86_64_pc_windows_msvc=cl AR_x86_64_pc_windows_msvc=lib \

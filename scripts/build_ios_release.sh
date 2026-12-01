@@ -153,7 +153,7 @@ if [ "$NO_CODESIGN" -eq 1 ]; then
     echo "ERROR: Runner.app is missing ephe_blob.bin (DE441 ephemeris)" >&2
     exit 1
   fi
-  if find "$APP_PATH" -iname '*PARABOLA_VAULT*' | grep -q .; then
+  if find "$APP_PATH" -iname '*PARABOLA_VAULT*' | grep . >/dev/null; then
     echo "ERROR: Personal PARABOLA_VAULT leaked into Runner.app!" >&2
     exit 1
   fi
@@ -169,7 +169,7 @@ if [ "$NO_CODESIGN" -eq 1 ]; then
     IPA_OUT="$ROOT_DIR/dist/$IPA_NAME"
     rm -f "$IPA_OUT"
     (cd "$STAGE_DIR" && zip -qry --symlinks "$IPA_OUT" Payload)
-    if unzip -Z1 "$IPA_OUT" | grep -qi 'PARABOLA_VAULT'; then
+    if unzip -Z1 "$IPA_OUT" | grep -i 'PARABOLA_VAULT' >/dev/null; then
       echo "ERROR: PARABOLA_VAULT leaked into $IPA_OUT" >&2
       exit 1
     fi

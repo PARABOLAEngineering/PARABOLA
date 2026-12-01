@@ -16,7 +16,7 @@ EPHE_PROFILE="${PARABOLA_EPHE_PROFILE:-full}"
 export PARABOLA_EPHE_PROFILE="$EPHE_PROFILE"
 
 INSTALLED_TARGETS="$(rustup target list --installed)"
-if ! printf '%s\n' "$INSTALLED_TARGETS" | grep -qx "$RUST_TARGET"; then
+if ! printf '%s\n' "$INSTALLED_TARGETS" | grep -x "$RUST_TARGET" >/dev/null; then
   echo "==> Installing Rust target $RUST_TARGET..."
   rustup target add "$RUST_TARGET"
 fi

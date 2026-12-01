@@ -109,7 +109,7 @@ cp -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" "$BUNDLE_DIR/data/ephe_blob
 chmod 644 "$BUNDLE_DIR/data/ephe_blob.bin"
 chmod 755 "$BUNDLE_DIR/flutter_ui" "$BUNDLE_DIR/lib/libparabola.so" "$BUNDLE_DIR/parabola-cli" "$BUNDLE_DIR/apheliond"
 
-if find "$BUNDLE_DIR" -iname '*PARABOLA_VAULT*' | grep -q .; then
+if find "$BUNDLE_DIR" -iname '*PARABOLA_VAULT*' | grep . >/dev/null; then
   echo "ERROR: Personal PARABOLA_VAULT leaked into $BUNDLE_DIR!" >&2
   exit 1
 fi

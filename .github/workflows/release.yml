@@ -37,7 +37,7 @@ jobs:
 
       - name: Verify personal Vault is excluded from repository
         run: |
-          if git ls-files | grep -qi '^PARABOLA_VAULT/'; then
+          if git ls-files | grep -i '^PARABOLA_VAULT/' >/dev/null; then
             echo "ERROR: Personal PARABOLA_VAULT files must never be tracked or shipped in releases." >&2
             exit 1
           fi
@@ -134,7 +134,7 @@ jobs:
           ./scripts/build_flatpak.sh --reuse-bundle
           ./scripts/build_snap.sh --reuse-bundle --pack-direct
           cp -f dist/flatpak/*.flatpak dist/snap/*.snap dist/release/
-          if tar -tJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz | grep -qi 'PARABOLA_VAULT'; then
+          if tar -tJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz | grep -i 'PARABOLA_VAULT' >/dev/null; then
             echo "ERROR: PARABOLA_VAULT must never be inside Linux release archive!" >&2
             exit 1
           fi
@@ -285,10 +285,10 @@ jobs:
       - name: Audit the Play bundle (ABIs, no Vault, no personal data)
         run: |
           AAB=dist/play/PARABOLA-play-release.aab
-          unzip -Z1 "$AAB" | grep -q '^base/lib/arm64-v8a/libparabola\.so$' || { echo "ERROR: arm64 native core missing"; exit 1; }
-          unzip -Z1 "$AAB" | grep -q '^base/lib/armeabi-v7a/libparabola\.so$' || { echo "ERROR: 32-bit ARM native core missing"; exit 1; }
-          unzip -Z1 "$AAB" | grep -q '^base/lib/x86_64/libparabola\.so$' || { echo "ERROR: x86_64 Chromebook native core missing"; exit 1; }
-          if unzip -Z1 "$AAB" | grep -qi 'PARABOLA_VAULT'; then echo "ERROR: PARABOLA_VAULT leaked into AAB" >&2; exit 1; fi
+          unzip -Z1 "$AAB" | grep '^base/lib/arm64-v8a/libparabola\.so$' >/dev/null || { echo "ERROR: arm64 native core missing"; exit 1; }
+          unzip -Z1 "$AAB" | grep '^base/lib/armeabi-v7a/libparabola\.so$' >/dev/null || { echo "ERROR: 32-bit ARM native core missing"; exit 1; }
+          unzip -Z1 "$AAB" | grep '^base/lib/x86_64/libparabola\.so$' >/dev/null || { echo "ERROR: x86_64 Chromebook native core missing"; exit 1; }
+          if unzip -Z1 "$AAB" | grep -i 'PARABOLA_VAULT' >/dev/null; then echo "ERROR: PARABOLA_VAULT leaked into AAB" >&2; exit 1; fi
           echo "Play AAB shape OK (arm64 + armeabi-v7a + x86_64, empty Vault)"
 
       - name: Build signed Play AAB (when Android keystore secrets are configured)
@@ -419,7 +419,7 @@ jobs:
           fi
           ./scripts/build_macos_release.sh --zip $NOTARIZE_FLAG
           for z in dist/PARABOLA-macos-*.zip; do
-            if unzip -Z1 "$z" | grep -qi 'PARABOLA_VAULT'; then
+            if unzip -Z1 "$z" | grep -i 'PARABOLA_VAULT' >/dev/null; then
               echo "ERROR: PARABOLA_VAULT leaked into $z" >&2
               exit 1
             fi

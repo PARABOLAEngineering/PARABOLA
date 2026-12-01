@@ -102,7 +102,7 @@ if git grep -nIE 'AGPL|Affero' -- . ':!NOTICE' ':!docs/DEPENDENCY_AND_FREEDOM_AU
 else
   pass "No AGPL declarations outside the relicensing notes"
 fi
-if git ls-files | grep -qiE '(^|/)(swe[a-z]*\.(c|h)|sweph\.h|sefstars\.txt|seorbel\.txt|seleapsec\.txt|[^/]*\.se1)$'; then
+if git ls-files | grep -iE '(^|/)(swe[a-z]*\.(c|h)|sweph\.h|sefstars\.txt|seorbel\.txt|seleapsec\.txt|[^/]*\.se1)$' >/dev/null; then
   fail "legacy ephemeris source or data file is tracked"
 else
   pass "No legacy ephemeris source or data files tracked"
@@ -113,7 +113,7 @@ else
   fail "Bundled license texts are stale; run scripts/gen_third_party_licenses.py"
 fi
 
-if git ls-files | grep -qE '^core/LaminarOne$|^PARABOLA_VAULT/|^RE_charts/|^rules\.txt$|^reed_marin_|^ty_|key\.properties$|-signing\.properties$|\.(jks|keystore|p12)$|\.cloud_credentials\.json$'; then
+if git ls-files | grep -E '^core/LaminarOne$|^PARABOLA_VAULT/|^RE_charts/|^rules\.txt$|^reed_marin_|^ty_|key\.properties$|-signing\.properties$|\.(jks|keystore|p12)$|\.cloud_credentials\.json$' >/dev/null; then
   fail "git ls-files still tracks personal Vault, scratch, or keystore files!"
 else
   pass "git ls-files contains zero personal Vault, scratch, or keystore files"
@@ -135,12 +135,12 @@ SHORT_DESC_LEN="$(wc -m < fastlane/metadata/android/en-US/short_description.txt)
 CHANGELOG_LEN="$(wc -m < fastlane/metadata/android/en-US/changelogs/1.txt)"
 check_ok "fastlane short_description.txt length OK ($SHORT_DESC_LEN <= 80 chars)" "fastlane short_description.txt length out of bounds ($SHORT_DESC_LEN)" test "$SHORT_DESC_LEN" -le 80 -a "$SHORT_DESC_LEN" -gt 10
 check_ok "fastlane changelogs/1.txt length OK ($CHANGELOG_LEN <= 500 chars)" "fastlane changelogs/1.txt length exceeds 500 chars ($CHANGELOG_LEN)" test "$CHANGELOG_LEN" -le 500 -a "$CHANGELOG_LEN" -gt 10
-if file fastlane/metadata/android/en-US/images/icon.png | grep -q '512 x 512'; then
+if file fastlane/metadata/android/en-US/images/icon.png | grep '512 x 512' >/dev/null; then
   pass "fastlane icon.png is 512x512 PNG"
 else
   fail "fastlane icon.png is not 512x512 PNG"
 fi
-if file fastlane/metadata/android/en-US/images/featureGraphic.png | grep -q '1024 x 500'; then
+if file fastlane/metadata/android/en-US/images/featureGraphic.png | grep '1024 x 500' >/dev/null; then
   pass "fastlane featureGraphic.png is 1024x500 (Play listing)"
 else
   fail "fastlane featureGraphic.png is missing or not 1024x500"
@@ -160,15 +160,15 @@ if [ -n "$APK_PATH" ]; then
 
     if [ -n "$AAPT2_BIN" ] && [ -x "$AAPT2_BIN" ]; then
       BADGING="$("$AAPT2_BIN" dump badging "$APK_PATH")"
-      if echo "$BADGING" | grep -q "package: name='org.deptoftheunseen.PARABOLA'" && \
-         echo "$BADGING" | grep -q "versionName='$EXPECTED_VERSION'"; then
+      if echo "$BADGING" | grep "package: name='org.deptoftheunseen.PARABOLA'" >/dev/null && \
+         echo "$BADGING" | grep "versionName='$EXPECTED_VERSION'" >/dev/null; then
         pass "aapt2 badging confirms org.deptoftheunseen.PARABOLA v$EXPECTED_VERSION"
       else
         fail "aapt2 badging mismatch in $APK_PATH"
       fi
 
       MANIFEST_XML="$("$AAPT2_BIN" dump xmltree --file AndroidManifest.xml "$APK_PATH")"
-      if echo "$MANIFEST_XML" | grep -qE 'com\.google\.android\.gms|google_mobile_ads|admob|com\.google\.android\.apps\.messaging'; then
+      if echo "$MANIFEST_XML" | grep -E 'com\.google\.android\.gms|google_mobile_ads|admob|com\.google\.android\.apps\.messaging' >/dev/null; then
         fail "APK AndroidManifest.xml still references Google Play / AdMob / Google Messages!"
       else
         pass "APK AndroidManifest.xml is 100% free of GMS/AdMob/Google Messages"
@@ -178,12 +178,12 @@ if [ -n "$APK_PATH" ]; then
     fi
 
     APK_CONTENTS="$(unzip -Z1 "$APK_PATH")"
-    if echo "$APK_CONTENTS" | grep -qE '^lib/(arm64-v8a|armeabi-v7a|x86_64)/libparabola\.so$'; then
+    if echo "$APK_CONTENTS" | grep -E '^lib/(arm64-v8a|armeabi-v7a|x86_64)/libparabola\.so$' >/dev/null; then
       pass "APK bundles native libparabola.so"
     else
       fail "APK missing native libparabola.so"
     fi
-    if echo "$APK_CONTENTS" | grep -qi 'PARABOLA_VAULT'; then
+    if echo "$APK_CONTENTS" | grep -i 'PARABOLA_VAULT' >/dev/null; then
       fail "APK contains PARABOLA_VAULT personal files!"
     else
       pass "APK contains zero PARABOLA_VAULT files (clean empty Vault on first run)"
@@ -291,7 +291,7 @@ else
   fail "iOS Info.plist validation or 14-symbol FFI header/xcconfig parity check failed"
 fi
 
-if git ls-files flutter_ui/ios/Runner/GeneratedPluginRegistrant.m flutter_ui/ios/Runner/GeneratedPluginRegistrant.h | grep -q .; then
+if git ls-files flutter_ui/ios/Runner/GeneratedPluginRegistrant.m flutter_ui/ios/Runner/GeneratedPluginRegistrant.h | grep . >/dev/null; then
   fail "GeneratedPluginRegistrant.* must stay untracked/gitignored in Git"
 else
   pass "GeneratedPluginRegistrant.* is untracked/gitignored"
