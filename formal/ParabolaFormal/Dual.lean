@@ -76,14 +76,14 @@ theorem rep_mul (ha : Represents f t a) (hb : Represents g t b) :
   refine ⟨by simp [mul, ha.1, hb.1], ?_⟩
   have := ha.2.mul hb.2
   rw [ha.1, hb.1] at this
-  simpa [mul, add_comm, mul_comm] using this
+  convert this using 1; simp only [mul]; ring
 
 theorem rep_div (ha : Represents f t a) (hb : Represents g t b) (hb0 : b.v ≠ 0) :
     Represents (fun τ => f τ / g τ) t (div a b) := by
   refine ⟨by simp [div, ha.1, hb.1], ?_⟩
   have := ha.2.div hb.2 (by rw [hb.1]; exact hb0)
   rw [ha.1, hb.1] at this
-  simpa [div, sq] using this
+  convert this using 1; simp only [div]; ring
 
 theorem rep_neg (ha : Represents f t a) : Represents (fun τ => -f τ) t (neg a) :=
   ⟨by simp [neg, ha.1], ha.2.neg⟩
@@ -98,15 +98,44 @@ theorem rep_cos (ha : Represents f t a) : Represents (fun τ => Real.cos (f τ))
 
 theorem rep_tan (ha : Represents f t a) (hc : Real.cos a.v ≠ 0) :
     Represents (fun τ => Real.tan (f τ)) t (tan a) := by
-  sorry
+  refine ⟨by simp [tan, ha.1], ?_⟩
+  have := (Real.hasDerivAt_tan (x := f t) (by rw [ha.1]; exact hc)).comp t ha.2
+  rw [ha.1] at this
+  refine this.congr_deriv ?_
+  show 1 / Real.cos a.v ^ 2 * a.d = (1 + Real.tan a.v * Real.tan a.v) * a.d
+  rw [Real.tan_eq_sin_div_cos]
+  field_simp
+  linear_combination -a.d * Real.sin_sq_add_cos_sq a.v
 
 theorem rep_asin (ha : Represents f t a) (h : 1e-30 ≤ 1 - a.v * a.v) :
     Represents (fun τ => Real.arcsin (f τ)) t (asin a) := by
-  sorry
+  have hlt : a.v * a.v < 1 := by linarith [show (0:ℝ) < 1e-30 by norm_num]
+  have h1 : -1 < a.v := by nlinarith
+  have h2 : a.v < 1 := by nlinarith
+  have hcl : max (-1) (min a.v 1) = a.v := by
+    rw [min_eq_left h2.le, max_eq_right h1.le]
+  have hmax : max (1 - a.v * a.v) 1e-30 = 1 - a.v ^ 2 := by rw [max_eq_left h, sq]
+  refine ⟨by simp only [asin, hcl, ha.1], ?_⟩
+  have := (Real.hasDerivAt_arcsin (x := f t) (by rw [ha.1]; exact h1.ne') (by rw [ha.1]; exact h2.ne)).comp t ha.2
+  rw [ha.1] at this
+  refine this.congr_deriv ?_
+  show _ = a.d / √(max (1 - max (-1) (min a.v 1) * max (-1) (min a.v 1)) 1e-30)
+  rw [hcl, hmax]; ring
 
 theorem rep_acos (ha : Represents f t a) (h : 1e-30 ≤ 1 - a.v * a.v) :
     Represents (fun τ => Real.arccos (f τ)) t (acos a) := by
-  sorry
+  have hlt : a.v * a.v < 1 := by linarith [show (0:ℝ) < 1e-30 by norm_num]
+  have h1 : -1 < a.v := by nlinarith
+  have h2 : a.v < 1 := by nlinarith
+  have hcl : max (-1) (min a.v 1) = a.v := by
+    rw [min_eq_left h2.le, max_eq_right h1.le]
+  have hmax : max (1 - a.v * a.v) 1e-30 = 1 - a.v ^ 2 := by rw [max_eq_left h, sq]
+  refine ⟨by simp only [acos, hcl, ha.1], ?_⟩
+  have := (Real.hasDerivAt_arccos (x := f t) (by rw [ha.1]; exact h1.ne') (by rw [ha.1]; exact h2.ne)).comp t ha.2
+  rw [ha.1] at this
+  refine this.congr_deriv ?_
+  show _ = -a.d / √(max (1 - max (-1) (min a.v 1) * max (-1) (min a.v 1)) 1e-30)
+  rw [hcl, hmax]; ring
 
 theorem rep_atan (ha : Represents f t a) : Represents (fun τ => Real.arctan (f τ)) t (atan a) := by
   refine ⟨by simp [atan, ha.1], ?_⟩
@@ -117,11 +146,37 @@ derivative `(x dy − y dx)/(x² + y²)` is exact. -/
 theorem rep_atan2 {fy fx : ℝ → ℝ} {y x : D} (hy : Represents fy t y) (hx : Represents fx t x)
     (hcut : 0 < x.v ∨ y.v ≠ 0) (hr : 1e-36 < y.v * y.v + x.v * x.v) :
     Represents (fun τ => Spherical.atan2 (fy τ) (fx τ)) t (atan2 y x) := by
-  sorry
+  refine ⟨by simp [atan2, hy.1, hx.1], ?_⟩
+  -- atan2 y x = Im (log (x + i y)), differentiable off the slit
+  let z : ℝ → ℂ := fun τ => (fx τ : ℂ) + (fy τ : ℂ) * Complex.I
+  have hz : HasDerivAt z ((x.d : ℂ) + (y.d : ℂ) * Complex.I) t :=
+    hx.2.ofReal_comp.add (hy.2.ofReal_comp.mul_const Complex.I)
+  have hzt : z t = ⟨x.v, y.v⟩ := by apply Complex.ext <;> simp [z, hx.1, hy.1]
+  have hslit : z t ∈ Complex.slitPlane := by rw [hzt, Complex.mem_slitPlane_iff]; exact hcut
+  have him := Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hz.clog_real hslit)
+  have hfun : (fun τ => Spherical.atan2 (fy τ) (fx τ))
+      = ⇑Complex.imCLM ∘ fun τ => Complex.log (z τ) := by
+    funext τ
+    simp only [Function.comp, Complex.imCLM_apply, Complex.log_im, Spherical.atan2]
+    congr 1; apply Complex.ext <;> simp [z]
+  rw [hfun]
+  convert him using 1
+  have hr0 : y.v * y.v + x.v * x.v ≠ 0 := by
+    have : (0:ℝ) < 1e-36 := by norm_num
+    linarith
+  simp only [atan2, hr, ↓reduceIte, hzt, Complex.imCLM_apply, Complex.div_im, Complex.normSq_mk]
+  simp
+  field_simp
+  ring
 
 theorem rep_sqrt (ha : Represents f t a) (h : (1e-30 : ℝ) < √a.v) (hpos : 0 < a.v) :
     Represents (fun τ => √(f τ)) t (sqrt a) := by
-  sorry
+  have hs : √(max a.v 0) = √a.v := by rw [max_eq_left hpos.le]
+  refine ⟨by simp only [sqrt, hs, ha.1], ?_⟩
+  have := ha.2.sqrt (by rw [ha.1]; exact hpos.ne')
+  rw [ha.1] at this
+  convert this using 1
+  simp only [sqrt, hs, h, ↓reduceIte]; ring
 
 /-- Implicit differentiation as in `solve_placidus_cusp`: if `F(λ(t), t) = 0` near `t₀` and `F`
 is differentiable with partial derivatives `F_λ ≠ 0`, `F_t`, then `λ'(t₀) = −F_t / F_λ`. -/
@@ -131,7 +186,7 @@ theorem implicit_speed (F : ℝ × ℝ → ℝ) (lam : ℝ → ℝ) (t0 lam' Fl 
     (hlam : HasDerivAt lam lam' t0) (hzero : ∀ τ, F (lam τ, τ) = 0) (hFl : Fl ≠ 0) :
     lam' = -Ft / Fl := by
   have hpath : HasDerivAt (fun τ => (lam τ, τ)) (lam', 1) t0 := hlam.prodMk (hasDerivAt_id t0)
-  have hcomp := hF.comp_hasDerivAt t0 hpath
+  have hcomp := HasFDerivAt.comp_hasDerivAt (f := fun τ => (lam τ, τ)) t0 hF hpath
   have hconst : HasDerivAt (fun τ => F (lam τ, τ)) 0 t0 := by
     simp only [hzero]; exact hasDerivAt_const t0 0
   have huniq := hcomp.unique hconst
