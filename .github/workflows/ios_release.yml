@@ -48,7 +48,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Verify Xcode & macOS SDK toolchain
         run: |

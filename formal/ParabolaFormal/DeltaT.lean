@@ -117,11 +117,11 @@ theorem smh_longterm_join :
   norm_num [abs_lt]
 
 /-- The future wing `p_near = 68.041 + 0.1227 Δ + 0.00295 Δ²` starts at the 2016 endpoint value. -/
-theorem smh_future_join : endValue (66.917, 1.046, 0.36, -0.282, 0, 0) = 68.041 ∧
+theorem smh_future_join : endValue (2013, 2016, 66.917, 1.046, 0.36, -0.282) = 68.041 ∧
     smh2016.getLast? = some (2013, 2016, 66.917, 1.046, 0.36, -0.282) := by
   constructor
   · norm_num [endValue]
-  · decide
+  · rfl
 
 /-- …but not with the endpoint slope: the spline ends with `0.92/3 ≈ 0.3067 s/yr`, the future
 wing starts with `0.1227 s/yr`. -/

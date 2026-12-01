@@ -63,9 +63,12 @@ def main() -> int:
     lattice_lean = (LEAN / "Lattice.lean").read_text()
 
     print("==> SMH (2016) spline table")
+    # time_tables.rs also carries the 2020 spline (ΔT model 6); the Lean model is the 2016 one
+    # (model 5), so compare that table only.
+    smh2016_rs = tables_rs[tables_rs.index("pub const SMH2016_SPLINE") : tables_rs.index("pub const SMH2020_SPLINE")]
     rust_rows = [
         [frac(v) for v in row.split(",")]
-        for row in re.findall(r"\[(-?[\d.]+(?:,\s*-?[\d.]+){5})\]", tables_rs)
+        for row in re.findall(r"\[(-?[\d.]+(?:,\s*-?[\d.]+){5})\]", smh2016_rs)
     ]
     lean_block = deltat_lean[deltat_lean.index("def smh2016") : deltat_lean.index("def knot0")]
     lean_rows = [
@@ -76,9 +79,14 @@ def main() -> int:
           f"rust {len(rust_rows)}, lean {len(lean_rows)}")
     check("every coefficient identical", rust_rows == lean_rows)
 
-    smh = rust_fn_body(time_rs, "eval_smh2016_spline")
+    # The SMH fits share one evaluator (`fit.lt_c + fit.lt_k * u * u`); the 2016 constants live
+    # in SMH2016_FIT.
+    fit = time_rs[time_rs.index("const SMH2016_FIT") : time_rs.index("};", time_rs.index("const SMH2016_FIT"))]
+    evaluator = rust_fn_body(time_rs, "eval_smh_spline")
     check("long-term parabola constant -499.7337208 (DeltaT.lean smh_longterm_join)",
-          "return -499.733_7208 + 32.5 * u * u;" in smh and "(-499.7337208 : ℚ)" in deltat_lean)
+          "lt_c: -499.733_7208," in fit and "lt_k: 32.5," in fit
+          and "return fit.lt_c + fit.lt_k * u * u;" in evaluator
+          and "(-499.7337208 : ℚ)" in deltat_lean)
 
     print("==> Espenak & Meeus (2006) polynomial pieces")
     rust_em = numbers(rust_fn_body(time_rs, "eval_espenak_meeus_2006"))

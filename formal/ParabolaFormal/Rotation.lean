@@ -88,9 +88,7 @@ private theorem mem_SO3_of {M : Matrix (Fin 3) (Fin 3) ℝ} (h : M * Mᵀ = 1) (
   rw [Matrix.mem_specialOrthogonalGroup_iff]
   refine ⟨?_, hd⟩
   rw [Matrix.mem_orthogonalGroup_iff]
-  have : star M = Mᵀ := by
-    rw [Matrix.star_eq_conjTranspose]; exact Matrix.conjTranspose_eq_transpose_of_trivial M
-  rw [this, h]
+  exact h
 
 theorem rotX_SO3 (a : ℝ) : rotX a ∈ SO3 := by
   refine mem_SO3_of ?_ ?_
@@ -115,10 +113,10 @@ theorem SO3_preserves_dot {M : Matrix (Fin 3) (Fin 3) ℝ} (hM : M ∈ SO3) (v w
   have hs : star M = Mᵀ := by
     rw [Matrix.star_eq_conjTranspose]; exact Matrix.conjTranspose_eq_transpose_of_trivial M
   rw [hs] at h1
-  rw [Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec, ← Matrix.mulVec_transpose,
-    Matrix.transpose_transpose] at *
-  rw [Matrix.dotProduct_mulVec, ← Matrix.vecMul_transpose, Matrix.vecMul_vecMul]
-  rw [h1, Matrix.vecMul_one]
+  calc (M *ᵥ v) ⬝ᵥ (M *ᵥ w)
+      = ((M *ᵥ v) ᵥ* M) ⬝ᵥ w := by rw [Matrix.dotProduct_mulVec]
+    _ = (v ᵥ* (Mᵀ * M)) ⬝ᵥ w := by rw [Matrix.vecMul_mulVec]
+    _ = v ⬝ᵥ w := by rw [h1, Matrix.vecMul_one]
 
 /-! ## The frame matrices of the core
 
@@ -184,8 +182,8 @@ noncomputable def normalize (v : Fin 3 → ℝ) : Fin 3 → ℝ := (√(v ⬝ᵥ
 
 theorem normalize_dot_self {v : Fin 3 → ℝ} (hv : v ⬝ᵥ v ≠ 0) :
     normalize v ⬝ᵥ normalize v = 1 := by
-  have hpos : 0 < v ⬝ᵥ v := lt_of_le_of_ne (Matrix.dotProduct_self_star_nonneg v) (Ne.symm hv)
-  simp only [normalize, Matrix.smul_dotProduct, Matrix.dotProduct_smul, smul_eq_mul]
+  have hpos : 0 < v ⬝ᵥ v := lt_of_le_of_ne (dotProduct_self_star_nonneg v) (Ne.symm hv)
+  simp only [normalize, smul_dotProduct, dotProduct_smul, smul_eq_mul]
   rw [← mul_assoc, ← mul_inv, ← sq, Real.sq_sqrt hpos.le, inv_mul_cancel₀ hv]
 
 /-- The Vondrák frame is a proper rotation whenever `p_equ` is a unit vector not parallel to
@@ -198,14 +196,34 @@ theorem vondrak_frame_SO3 (pequ pecl : Fin 3 → ℝ) (hz : pequ ⬝ᵥ pequ = 1
   intro x y
   have hxx : x ⬝ᵥ x = 1 := normalize_dot_self hpar
   have hxz : pequ ⬝ᵥ x = 0 := by
-    simp only [x, normalize, Matrix.dotProduct_smul, dot_self_cross, smul_zero]
+    simp only [x, normalize, dotProduct_smul, dot_self_cross, smul_zero]
   -- |z × x|² = |z|²|x|² − (z·x)² = 1
   have hyy : crossProduct pequ x ⬝ᵥ crossProduct pequ x = 1 := by
-    rw [cross_dot_cross, hz, hxx, hxz]; simp [Matrix.dotProduct_comm]
+    rw [cross_dot_cross, hz, hxx, hxz]; simp [dotProduct_comm]
   have hy : y = crossProduct pequ x := by
     simp only [y, normalize, hyy, Real.sqrt_one, inv_one, one_smul]
   refine ⟨hy, ?_⟩
-  sorry
+  -- orthonormality of the rows
+  have hxy : x ⬝ᵥ crossProduct pequ x = 0 := dot_cross_self pequ x
+  have hzy : pequ ⬝ᵥ crossProduct pequ x = 0 := dot_self_cross pequ x
+  have hMM : rowsMatrix x y pequ * (rowsMatrix x y pequ)ᵀ = 1 := by
+    have hEq : rowsMatrix x y pequ * (rowsMatrix x y pequ)ᵀ =
+        !![x ⬝ᵥ x, x ⬝ᵥ y, x ⬝ᵥ pequ;
+           y ⬝ᵥ x, y ⬝ᵥ y, y ⬝ᵥ pequ;
+           pequ ⬝ᵥ x, pequ ⬝ᵥ y, pequ ⬝ᵥ pequ] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [rowsMatrix, Matrix.mul_apply, Matrix.transpose_apply, dotProduct, Fin.sum_univ_three]
+    rw [hEq, hy]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [hxx, hyy, hz, hxy, hzy, hxz, dotProduct_comm]
+  have hdet : (rowsMatrix x y pequ).det = 1 := by
+    have hyz : y ⨯₃ pequ = x := by
+      rw [hy, cross_cross_eq_smul_sub_smul, hz]
+      simp [hxz, dotProduct_comm]
+    rw [show rowsMatrix x y pequ = ![x, y, pequ] from rfl, ← triple_product_eq_det, hyz, hxx]
+  exact mem_SO3_of hMM hdet
 
 /-- The ecliptic pole of `vondrak_ecliptic_and_equator_poles`,
 `(P, −Q cos ε₀ − W sin ε₀, −Q sin ε₀ + W cos ε₀)` with `W = √(1 − P² − Q²)`, is a unit vector

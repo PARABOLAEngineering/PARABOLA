@@ -5,6 +5,9 @@ defaultTargets = ["ParabolaFormal"]
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+# The kernel-checked Calendar/Lattice proofs do exact integer date arithmetic and
+# need a larger heartbeat budget than Mathlib's default to elaborate without timing out.
+maxHeartbeats = 1000000
 
 [[require]]
 name = "mathlib"

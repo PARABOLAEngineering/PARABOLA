@@ -12,7 +12,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install Linux desktop & build dependencies
         run: |

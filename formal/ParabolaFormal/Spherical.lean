@@ -103,8 +103,8 @@ theorem cart_sph_cart (x y z : ℝ) :
   obtain ⟨h3, h4⟩ := atan2_polar x y
   rw [hr]
   refine ⟨?_, ?_, h2⟩
-  · rw [h1, ← hρ]; exact h3
-  · rw [h1, ← hρ]; exact h4
+  · rw [h1, hρ]; exact h3
+  · rw [h1, hρ]; exact h4
 
 /-! ## Ecliptic ↔ equatorial (`swe_azalt`, `SE_ECL2HOR`; `swe_azalt_rev`) -/
 
@@ -127,7 +127,9 @@ noncomputable def equToEcl (ε ra dec : ℝ) : ℝ × ℝ :=
 theorem eclToEquVec_unit (ε l b : ℝ) :
     (eclToEquVec ε l b).1 ^ 2 + (eclToEquVec ε l b).2.1 ^ 2 + (eclToEquVec ε l b).2.2 ^ 2 = 1 := by
   simp only [eclToEquVec]
-  nlinarith [sin_sq_add_cos_sq l, sin_sq_add_cos_sq b, sin_sq_add_cos_sq ε]
+  linear_combination (cos b) ^ 2 * sin_sq_add_cos_sq l
+    + ((cos b) ^ 2 * (sin l) ^ 2 + (sin b) ^ 2) * sin_sq_add_cos_sq ε
+    + sin_sq_add_cos_sq b
 
 /-- Unit-sphere lemma: for a unit vector `(x, y, z)`, `asin z` and `atan2 y x` are its
 latitude/longitude: `cos(asin z) cos(atan2 y x) = x` etc. -/
@@ -155,12 +157,14 @@ theorem ecl_equ_round_trip (ε l b : ℝ) (hb1 : -(π / 2) ≤ b) (hb2 : b ≤ �
   -- the inverse rotation applied to the recovered components
   have hY : cos (arcsin v.2.2) * sin (atan2 v.2.1 v.1) * cos ε + sin (arcsin v.2.2) * sin ε
       = cos b * sin l := by
-    rw [hy, hz, hv]; simp only [eclToEquVec]; nlinarith
+    rw [hy, hz, hv]; simp only [eclToEquVec]
+    linear_combination (cos b * sin l) * hscε
   have hX : cos (arcsin v.2.2) * cos (atan2 v.2.1 v.1) = cos b * cos l := by
     rw [hx, hv]; simp only [eclToEquVec]
   have hZ : sin (arcsin v.2.2) * cos ε - cos (arcsin v.2.2) * sin (atan2 v.2.1 v.1) * sin ε
       = sin b := by
-    rw [hy, hz, hv]; simp only [eclToEquVec]; nlinarith
+    rw [hy, hz, hv]; simp only [eclToEquVec]
+    linear_combination (sin b) * hscε
   rw [hY, hX, hZ, atan2_smul hcb, Real.arcsin_sin hb1 hb2]
   exact ⟨rfl, (cos_sin_atan2_sin_cos l).1, (cos_sin_atan2_sin_cos l).2⟩
 
@@ -189,20 +193,24 @@ theorem azalt_round_trip (φ H δ : ℝ) (hd1 : -(π / 2) ≤ δ) (hd2 : δ ≤ 
   -- the horizontal unit vector
   have hunit : (cos δ * cos H * sin φ - sin δ * cos φ) ^ 2 + (cos δ * sin H) ^ 2
       + (sin φ * sin δ + cos φ * cos δ * cos H) ^ 2 = 1 := by
-    nlinarith [sin_sq_add_cos_sq φ, sin_sq_add_cos_sq H, sin_sq_add_cos_sq δ]
+    linear_combination ((cos δ) ^ 2 * (cos H) ^ 2 + (sin δ) ^ 2) * sin_sq_add_cos_sq φ
+      + (cos δ) ^ 2 * sin_sq_add_cos_sq H + sin_sq_add_cos_sq δ
   obtain ⟨hx, hy, hz⟩ := unit_lat_lon hunit
   simp only [r, a, azalt, azaltRev]
-  have hscφ := sin_sq_add_cos_sq φ
   have hD : sin φ * sin (arcsin (sin φ * sin δ + cos φ * cos δ * cos H))
-      - cos φ * (cos (arcsin (sin φ * sin δ + cos φ * cos δ * cos H))
-        * cos (atan2 (cos δ * sin H) (cos δ * cos H * sin φ - sin δ * cos φ))) = sin δ := by
-    rw [hx, hz]; nlinarith
-  have hE : sin φ * (cos (arcsin (sin φ * sin δ + cos φ * cos δ * cos H))
-        * cos (atan2 (cos δ * sin H) (cos δ * cos H * sin φ - sin δ * cos φ)))
+      - (cos φ * cos (arcsin (sin φ * sin δ + cos φ * cos δ * cos H)))
+        * cos (atan2 (cos δ * sin H) (cos δ * cos H * sin φ - sin δ * cos φ)) = sin δ := by
+    linear_combination (sin φ) * hz - (cos φ) * hx + (sin δ) * sin_sq_add_cos_sq φ
+  have hE : (sin φ * cos (arcsin (sin φ * sin δ + cos φ * cos δ * cos H)))
+        * cos (atan2 (cos δ * sin H) (cos δ * cos H * sin φ - sin δ * cos φ))
       + cos φ * sin (arcsin (sin φ * sin δ + cos φ * cos δ * cos H)) = cos δ * cos H := by
-    rw [hx, hz]; nlinarith
-  rw [show ∀ p q : ℝ, sin φ * p * q = sin φ * (p * q) from fun p q => by ring,
-    show ∀ p q r : ℝ, cos φ * p * q = cos φ * (p * q) from fun p q r => by ring] at *
-  sorry
+    linear_combination (sin φ) * hx + (cos φ) * hz + (cos δ * cos H) * sin_sq_add_cos_sq φ
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hD]
+    exact Real.arcsin_sin hd1 hd2
+  · rw [hy, hE, atan2_smul (x := cos H) (y := sin H) hcd]
+    exact (cos_sin_atan2_sin_cos H).1
+  · rw [hy, hE, atan2_smul (x := cos H) (y := sin H) hcd]
+    exact (cos_sin_atan2_sin_cos H).2
 
 end ParabolaFormal.Spherical

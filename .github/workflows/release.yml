@@ -21,7 +21,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install Linux test dependencies
         run: |
@@ -78,7 +77,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install Linux build dependencies
         run: |
@@ -154,7 +152,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install build dependencies
         run: |
@@ -248,7 +245,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install build dependencies
         run: |
@@ -343,7 +339,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -397,7 +392,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Install Rust stable & Apple targets
         uses: dtolnay/rust-toolchain@stable
@@ -445,7 +439,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
 
       - name: Verify Xcode & macOS iOS toolchain
         run: |

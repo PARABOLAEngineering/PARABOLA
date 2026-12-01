@@ -53,8 +53,8 @@ theorem chebT_succ (n : ℕ) (x : ℝ) : chebT (n + 1) x = x * chebU n x - chebU
     | n + 2, ih =>
       have h1 := ih (n + 1) (by omega)
       have h0 := ih n (by omega)
-      simp only [chebT, chebU, chebUprev] at *
-      rw [show n + 2 + 1 = (n + 1) + 2 from rfl, chebT, h1, h0]
+      rw [show n + 2 + 1 = (n + 1) + 2 by omega, chebT]
+      rw [h1, h0]
       cases n with
       | zero => simp [chebT, chebU, chebUprev]; ring
       | succ m => simp only [chebU, chebUprev] at *; ring
@@ -149,7 +149,7 @@ theorem clenshaw_eq_sum (x : ℝ) (c : List ℝ) : clenshaw x c = chebSum c 0 x 
     have : uPrevSum cs 0 x = uSum cs.tail 0 x := by
       cases cs with
       | nil => simp [uPrevSum, uSum]
-      | cons d ds => simp only [uPrevSum, chebUprev, zero_mul, zero_add, List.tail_cons,
+      | cons d ds => simp only [uPrevSum, chebUprev, mul_zero, zero_add, List.tail_cons,
           uPrevSum_succ]
     rw [this]; ring
 
@@ -180,7 +180,7 @@ theorem dLoop_hasDerivAt (cs : List ℝ) (x : ℝ) :
     HasDerivAt (fun y => (dLoop y cs).1) (dLoop x cs).2.2.1 x ∧
       HasDerivAt (fun y => (dLoop y cs).2.1) (dLoop x cs).2.2.2 x := by
   induction cs with
-  | nil => simp [dLoop]; exact ⟨hasDerivAt_const _ _, hasDerivAt_const _ _⟩
+  | nil => simp only [dLoop, List.foldr_nil]; exact ⟨hasDerivAt_const _ _, hasDerivAt_const _ _⟩
   | cons c cs ih =>
     obtain ⟨h1, h2⟩ := ih
     simp only [dLoop, List.foldr_cons] at *
@@ -206,7 +206,8 @@ theorem clenshaw_hasDerivAt (c : List ℝ) (x : ℝ) :
     simp only [clenshaw, clenshawDeriv, hb1, hb2]
     have := (((hasDerivAt_id x).mul h1).sub h2).add_const c0
     convert this using 1
-    simp; ring
+    · rfl
+    · simp only [id_eq]; ring
 
 /-- `eval_cheb_pos_vel`: with normalised time `x(t) = s·(t − t_mid)`, the returned
 `d_dx * scale_vel` is the derivative with respect to `t`. -/

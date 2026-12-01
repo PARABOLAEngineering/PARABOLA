@@ -47,7 +47,9 @@ theorem kepler_hasDerivAt (h k F : ℝ) :
     HasDerivAt (kepler h k) (1 - h * sin F - k * cos F) F := by
   have := ((hasDerivAt_id F).add ((hasDerivAt_cos F).const_mul h)).sub
     ((hasDerivAt_sin F).const_mul k)
-  convert this using 1 <;> simp [kepler]; ring
+  convert this using 1
+  · funext s; simp [kepler]
+  · ring
 
 theorem kepler_strictMono {h k : ℝ} (he : k ^ 2 + h ^ 2 < 1) : StrictMono (kepler h k) := by
   apply strictMono_of_deriv_pos

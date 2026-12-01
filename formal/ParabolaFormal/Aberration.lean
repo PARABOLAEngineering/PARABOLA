@@ -63,7 +63,72 @@ theorem aberrate_unit {u β : V} (hu : u ⬝ᵥ u = 1) (hβ : β ⬝ᵥ β < 1) 
 /-- The relativistic aberration is invertible: boosting back with `−β` recovers `u`. -/
 theorem aberrate_inverse {u β : V} (hu : u ⬝ᵥ u = 1) (hβ : β ⬝ᵥ β < 1) :
     aberrate (aberrate u β) (-β) = u := by
-  sorry
+  set s := √(1 - β ⬝ᵥ β) with hs
+  have hs2 : s ^ 2 = 1 - β ⬝ᵥ β := Real.sq_sqrt (by linarith)
+  have hspos : 0 < s := Real.sqrt_pos.mpr (by linarith)
+  have hspos1 : 0 < 1 + s := by positivity
+  set p := u ⬝ᵥ β with hpdef
+  have hp : 0 < 1 + p := one_add_dot_pos hu hβ
+  have hb : β ⬝ᵥ β = 1 - s ^ 2 := by linarith
+  have hAB : aberrate u β = (1 + p)⁻¹ • (s • u + (1 + p / (1 + s)) • β) := by
+    simp only [aberrate, ← hs, ← hpdef]
+  have hdot : aberrate u β ⬝ᵥ β = (1 + p - s ^ 2) / (1 + p) := by
+    rw [hAB]
+    simp only [smul_dotProduct, add_dotProduct, smul_eq_mul, ← hpdef, hb]
+    field_simp
+    ring
+  have hq : aberrate u β ⬝ᵥ (-β) = -((1 + p - s ^ 2) / (1 + p)) := by
+    rw [dotProduct_neg, hdot]
+  have h1q : 1 + (-((1 + p - s ^ 2) / (1 + p))) = s ^ 2 / (1 + p) := by
+    field_simp
+    ring
+  have h1qne : (1 + (-((1 + p - s ^ 2) / (1 + p)))) ≠ 0 := by
+    rw [h1q]
+    exact ne_of_gt (div_pos (pow_pos hspos 2) hp)
+  have hinner : s • ((1 + p)⁻¹ • (s • u + (1 + p / (1 + s)) • β))
+      + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β)
+      = (1 + (-((1 + p - s ^ 2) / (1 + p)))) • u := by
+    have hcoef : s * (1 + p)⁻¹ * s = 1 + (-((1 + p - s ^ 2) / (1 + p))) := by
+      field_simp
+      ring
+    have hcoef2 : s * (1 + p)⁻¹ * (1 + p / (1 + s))
+        - (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) = 0 := by
+      field_simp
+      ring
+    have hbeta : ((s * (1 + p)⁻¹) * (1 + p / (1 + s))) • β
+        + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β)
+        = (((s * (1 + p)⁻¹) * (1 + p / (1 + s)))
+            - (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s))) • β := by
+      rw [smul_neg, ← sub_eq_add_neg, ← sub_smul]
+    calc
+      s • ((1 + p)⁻¹ • (s • u + (1 + p / (1 + s)) • β))
+          + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β)
+        = (s * (1 + p)⁻¹) • (s • u + (1 + p / (1 + s)) • β)
+            + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β) := by
+            rw [smul_smul]
+      _ = ((s * (1 + p)⁻¹) • (s • u) + (s * (1 + p)⁻¹) • ((1 + p / (1 + s)) • β))
+            + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β) := by
+            rw [smul_add]
+      _ = ((s * (1 + p)⁻¹) * s) • u + ((s * (1 + p)⁻¹) * (1 + p / (1 + s))) • β
+            + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β) := by
+            rw [smul_smul, smul_smul]
+      _ = ((s * (1 + p)⁻¹) * s) • u
+            + (((s * (1 + p)⁻¹) * (1 + p / (1 + s))) • β
+              + (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s)) • (-β)) := by
+            rw [add_assoc]
+      _ = ((s * (1 + p)⁻¹) * s) • u
+            + ((((s * (1 + p)⁻¹) * (1 + p / (1 + s)))
+              - (1 + (-((1 + p - s ^ 2) / (1 + p))) / (1 + s))) • β) := by
+            rw [hbeta]
+      _ = (1 + (-((1 + p - s ^ 2) / (1 + p)))) • u := by
+            rw [hcoef, hcoef2, zero_smul, add_zero]
+  have houter : aberrate (aberrate u β) (-β)
+      = (1 + (aberrate u β ⬝ᵥ (-β)))⁻¹ •
+          (√(1 - (-β) ⬝ᵥ (-β)) • aberrate u β
+            + (1 + (aberrate u β ⬝ᵥ (-β)) / (1 + √(1 - (-β) ⬝ᵥ (-β)))) • (-β)) := rfl
+  rw [houter, hq, show √(1 - (-β) ⬝ᵥ (-β)) = s from by
+    simp only [neg_dotProduct, dotProduct_neg, neg_neg]
+    exact hs.symm, hAB, hinner, smul_smul, inv_mul_cancel₀ h1qne, one_smul]
 
 /-- `apply_deflection`: the correction `e (u·q) − q (u·e)` is orthogonal to `u`. -/
 theorem deflection_orthogonal (u q e : V) :
