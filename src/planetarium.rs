@@ -120,6 +120,10 @@ pub struct PlanetariumFrame {
     pub sun_altitude_deg: f64,
     pub asc: Option<f64>,
     pub mc: Option<f64>,
+    pub armc: Option<f64>,
+    pub vertex: Option<f64>,
+    /// Lahiri ayanamsa (deg) for placing the sidereal sign and nakshatra pictograms.
+    pub ayanamsa_deg: f64,
     pub cusps: Vec<f64>,
     pub bodies: Vec<PlanetariumBody>,
     pub stars: Vec<PlanetariumStar>,
@@ -513,7 +517,7 @@ pub fn compute_planetarium_frame(
 
     // Optional Houses if observer coordinates are known
     let hsys_char = hsys.trim().chars().next().unwrap_or('W');
-    let (asc, mc, cusps) = if has_observer {
+    let (asc, mc, armc, vertex, cusps) = if has_observer {
         let mut c = [0.0f64; 13];
         let mut a = [0.0f64; 10];
         let mut cs = [0.0f64; 13];
@@ -536,13 +540,15 @@ pub fn compute_planetarium_frame(
             (
                 Some(a[0].rem_euclid(360.0)),
                 Some(a[1].rem_euclid(360.0)),
+                Some(a[2].rem_euclid(360.0)),
+                Some(a[3].rem_euclid(360.0)),
                 c.to_vec(),
             )
         } else {
-            (None, None, Vec::new())
+            (None, None, None, None, Vec::new())
         }
     } else {
-        (None, None, Vec::new())
+        (None, None, None, None, Vec::new())
     };
 
     // Earth heliocentric vector for Solar System view & Moon offset
@@ -802,6 +808,9 @@ pub fn compute_planetarium_frame(
         sun_altitude_deg: sun_alt,
         asc,
         mc,
+        armc,
+        vertex,
+        ayanamsa_deg: crate::dasha::lahiri_ayanamsa_deg_for_jd(jd_ut),
         cusps,
         bodies,
         stars,
@@ -1221,6 +1230,8 @@ mod tests {
         let frame = compute_planetarium_frame(2451545.0, Some(38.84622), Some(-77.30637), "W", &[]);
         assert!(frame.has_observer);
         assert!(frame.asc.is_some());
+        assert!(frame.vertex.is_some());
+        assert!((frame.ayanamsa_deg - 23.85).abs() < 0.1);
         assert_eq!(frame.ecliptic_points.len(), 72);
         assert_eq!(frame.ecliptic_north_points.len(), 72);
         assert_eq!(frame.ecliptic_south_points.len(), 72);

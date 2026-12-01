@@ -754,6 +754,10 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         'label': c != null
             ? '${_caseData?['title'] ?? 'Case'} — ${c['label']}'
             : (_caseData?['title'] as String?) ?? 'Sky View',
+        // Lets the planetarium switch and wind between this case's charts.
+        'caseCharts': _charts,
+        if (c?['id'] != null) 'chartId': c!['id'],
+        if (_caseData?['title'] != null) 'caseTitle': _caseData!['title'],
       },
     );
   }

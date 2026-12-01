@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
@@ -10,6 +12,7 @@ import '../l10n/parabola_l10n.dart';
 import '../planetarium/ar/ar_sky_view.dart';
 import '../planetarium/planetarium_renderer.dart';
 import '../planetarium/planetarium_scene.dart';
+import '../planetarium/sky_math.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
 import '../widgets/cast_remote_sheet.dart';
@@ -23,7 +26,73 @@ class PlanetariumScreen extends StatefulWidget {
   State<PlanetariumScreen> createState() => _PlanetariumScreenState();
 }
 
-class _PlanetariumScreenState extends State<PlanetariumScreen> {
+/// One chart of the open case, as the planetarium needs it.
+class _CaseChart {
+  final String id;
+  final String label;
+  final double jdUt;
+  final double? lat;
+  final double? lon;
+  final String? locationName;
+
+  const _CaseChart(this.id, this.label, this.jdUt, this.lat, this.lon, this.locationName);
+
+  static _CaseChart? fromMap(Map<String, dynamic> c) {
+    final jd = c['jdUt'];
+    // Locked chart items come back without a moment; they cannot be shown.
+    if (jd is! num) return null;
+    final hasLoc = c['locationKnown'] != false && c['lat'] is num && c['lon'] is num;
+    return _CaseChart(
+      (c['id'] ?? '').toString(),
+      (c['label'] as String?) ?? 'Chart',
+      jd.toDouble(),
+      hasLoc ? (c['lat'] as num).toDouble() : null,
+      hasLoc ? (c['lon'] as num).toDouble() : null,
+      hasLoc ? c['locationName'] as String? : null,
+    );
+  }
+}
+
+/// Animated passage from one chart's sky to another's.
+class _SkyHop {
+  final double fromJd;
+  final double toJd;
+  final double? fromLat, fromLon, toLat, toLon;
+  final int targetIndex;
+  final Duration duration;
+  Duration? start;
+
+  _SkyHop({
+    required this.fromJd,
+    required this.toJd,
+    required this.fromLat,
+    required this.fromLon,
+    required this.toLat,
+    required this.toLon,
+    required this.targetIndex,
+  }) : duration = Duration(
+          milliseconds: (1000 *
+                  (2.5 + 1.5 * math.log((toJd - fromJd).abs() + 1) / math.ln10)
+                      .clamp(2.5, 9.0))
+              .round(),
+        );
+
+  double jdAt(double s) => strobeJd(fromJd, toJd, s);
+
+  ({double? lat, double? lon}) placeAt(double s) {
+    if (fromLat == null || fromLon == null || toLat == null || toLon == null) {
+      return s < 1.0 ? (lat: fromLat, lon: fromLon) : (lat: toLat, lon: toLon);
+    }
+    final dLon = ((toLon! - fromLon! + 540.0) % 360.0) - 180.0;
+    return (
+      lat: fromLat! + (toLat! - fromLat!) * s,
+      lon: ((fromLon! + dLon * s + 540.0) % 360.0) - 180.0,
+    );
+  }
+}
+
+class _PlanetariumScreenState extends State<PlanetariumScreen>
+    with SingleTickerProviderStateMixin {
   double _natalJd = 2451545.0;
   double _jdUt = 2451545.0;
   double? _lat;
@@ -42,6 +111,27 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
   Timer? _playTimer;
   bool _initializedArgs = false;
 
+  // Winding: the sky turns smoothly inside a one-day window around _anchorJd,
+  // rotated client-side between native keyframes.
+  late final Ticker _ticker = createTicker(_onTick);
+  Duration? _lastTick;
+  DiurnalSky? _sky;
+  double _anchorJd = 2451545.0;
+  int _windDir = 0;
+  int _windRateIdx = 1;
+  static const double _windowHalfDays = 0.5;
+  static const List<double> _windRatesHoursPerSec = [0.25, 1.0, 2.0];
+  static const double _keyframeEveryDays = 15.0 / 1440.0;
+
+  // Charts of the open case, oldest first.
+  List<_CaseChart> _caseCharts = const [];
+  int _caseIndex = -1;
+  int _overlayIndex = -1;
+  ChartSkyOverlay? _overlay;
+  _SkyHop? _hop;
+  int _lastHopFetchUs = 0;
+  String? _caseTitle;
+
   // Pointer & selection state
   Size _viewportSize = Size.zero;
   double _gestureStartScale = 1.0;
@@ -52,6 +142,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
 
   @override
   void dispose() {
+    _ticker.dispose();
     _playTimer?.cancel();
     super.dispose();
   }
@@ -74,89 +165,271 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
       if (args['initialMode'] == 'solarSystem') {
         _mode = PlanetariumMode.solarSystem;
       }
+      _loadCaseCharts(args);
     } else {
       _natalJd = nowUtcJd();
       _jdUt = _natalJd;
     }
 
+    _anchorJd = _natalJd;
     if (widget.initialScene != null) {
-      _scene = widget.initialScene;
-      _jdUt = _scene!.jdUt;
-      _natalJd = _scene!.jdUt;
+      _jdUt = widget.initialScene!.jdUt;
+      _natalJd = _jdUt;
+      _anchorJd = _jdUt;
+      _sky = DiurnalSky(widget.initialScene!);
+      _overlay = ChartSkyOverlay.fromScene(widget.initialScene!, _currentLabel);
+      _scene = widget.initialScene!.withOverlay(_overlay);
     } else {
       _loadFrame();
+      final key = _sky?.key;
+      if (key != null && _overlay == null) {
+        _overlay = ChartSkyOverlay.fromScene(key, _currentLabel);
+        _scene = _scene?.withOverlay(_overlay);
+      }
     }
+  }
+
+  void _loadCaseCharts(Map<String, dynamic> args) {
+    List<dynamic>? raw = args['caseCharts'] as List?;
+    final caseId = args['caseId'] as String?;
+    if (raw == null && caseId != null && ParabolaBridge.isAvailable) {
+      raw = ParabolaBridge().getCase(caseId)?['charts'] as List?;
+    }
+    if (raw == null) return;
+    final charts = raw
+        .whereType<Map>()
+        .map((m) => _CaseChart.fromMap(m.cast<String, dynamic>()))
+        .whereType<_CaseChart>()
+        .toList()
+      ..sort((a, b) => a.jdUt.compareTo(b.jdUt));
+    if (charts.length < 2) return;
+    _caseTitle = args['caseTitle'] as String?;
+    final chartId = args['chartId'] as String?;
+    var idx = charts.indexWhere((c) => c.id == chartId);
+    if (idx < 0) {
+      // No id: pick the chart whose moment the view opened on.
+      var best = double.infinity;
+      for (var i = 0; i < charts.length; i++) {
+        final d = (charts[i].jdUt - _natalJd).abs();
+        if (d < best) {
+          best = d;
+          idx = i;
+        }
+      }
+    }
+    _caseCharts = charts;
+    _caseIndex = idx;
+    _overlayIndex = idx;
+  }
+
+  String get _currentLabel => _caseIndex >= 0 && _caseIndex < _caseCharts.length
+      ? _caseCharts[_caseIndex].label
+      : _chartLabel;
+
+  String get _titleLabel => _caseIndex >= 0 && _caseIndex < _caseCharts.length
+      ? '${_caseTitle ?? 'Case'} — ${_caseCharts[_caseIndex].label}'
+      : _chartLabel;
+
+  bool get _canFetch => widget.initialScene == null && ParabolaBridge.isAvailable;
+
+  PlanetariumScene? _fetchKey(double jd, double? lat, double? lon) {
+    if (!_canFetch) {
+      if (widget.initialScene != null) return null;
+      return PlanetariumScene.demoFallback(
+        jdUt: jd,
+        hasObserver: lat != null && lon != null,
+        lat: lat ?? 0.0,
+        lon: lon ?? 0.0,
+      );
+    }
+    final raw = ParabolaBridge().getPlanetariumFrame(jdUt: jd, lat: lat, lon: lon);
+    return raw == null ? null : PlanetariumScene.fromJson(raw);
+  }
+
+  /// Shows the sky at [jd], rotating the current keyframe when it is close
+  /// enough and fetching a new one from the core otherwise.
+  void _showAt(double jd, {bool forceKey = false}) {
+    final key = _sky?.key;
+    final sameKey = key != null &&
+        !forceKey &&
+        (key.hasObserver == (_lat != null && _lon != null)) &&
+        (_lat == null || (key.lat - _lat!).abs() < 1e-9) &&
+        (_lon == null || (key.lon - _lon!).abs() < 1e-9) &&
+        ((jd - key.jdUt).abs() < _keyframeEveryDays || !_canFetch);
+    if (!sameKey) {
+      final next = _fetchKey(jd, _lat, _lon);
+      if (next != null) _sky = DiurnalSky(next);
+    }
+    final sky = _sky;
+    _jdUt = jd;
+    if (sky != null) _scene = sky.at(jd).withOverlay(_overlay);
   }
 
   Future<void> _loadFrame() async {
-    if (widget.initialScene != null) {
-      return;
-    }
-    if (!ParabolaBridge.isAvailable) {
-      setState(() {
-        _scene = PlanetariumScene.demoFallback(
-          jdUt: _jdUt,
-          hasObserver: _lat != null && _lon != null,
-          lat: _lat ?? 0.0,
-          lon: _lon ?? 0.0,
-        );
-        _loading = false;
-      });
-      return;
-    }
-
-    setState(() => _loading = true);
-    final raw = ParabolaBridge().getPlanetariumFrame(
-      jdUt: _jdUt,
-      lat: _lat,
-      lon: _lon,
-    );
-    if (!mounted) return;
-    if (raw != null) {
-      setState(() {
-        _scene = PlanetariumScene.fromJson(raw);
-        _loading = false;
-      });
-    } else {
-      setState(() {
-        _scene ??= PlanetariumScene.demoFallback(
-          jdUt: _jdUt,
-          hasObserver: _lat != null && _lon != null,
-          lat: _lat ?? 0.0,
-          lon: _lon ?? 0.0,
-        );
-        _loading = false;
-      });
-    }
+    setState(() {
+      _showAt(_jdUt, forceKey: true);
+      _loading = false;
+    });
   }
 
-  void _stepTime(double deltaDays) {
+  /// Jumps (no animation) and makes the new moment the centre of the winding window.
+  void _jumpTo(double jd) {
+    _stopWinding();
     setState(() {
-      _jdUt += deltaDays;
-      if (widget.initialScene != null) {
-        _scene = PlanetariumScene.demoFallback(
-          jdUt: _jdUt,
-          hasObserver: _scene!.hasObserver,
-          lat: _scene!.lat,
-          lon: _scene!.lon,
-        );
-      }
+      _anchorJd = jd;
+      _showAt(jd);
     });
-    _loadFrame();
+  }
+
+  void _stepTime(double deltaDays) => _jumpTo(_jdUt + deltaDays);
+
+  // ── Winding ────────────────────────────────────────────────────────────────
+
+  void _wind(int dir) {
+    if (_hop != null) return;
+    if (_windDir == dir) {
+      _stopWinding();
+      return;
+    }
+    // Starting at the edge of the window re-centres it so play always has room.
+    final edge = _anchorJd + dir * _windowHalfDays;
+    if ((edge - _jdUt) * dir <= 1e-9) _anchorJd = _jdUt;
+    setState(() => _windDir = dir);
+    _startTicker();
+  }
+
+  void _stopWinding() {
+    if (_windDir == 0) return;
+    setState(() => _windDir = 0);
+  }
+
+  void _startTicker() {
+    _lastTick = null;
+    if (!_ticker.isActive) _ticker.start();
+  }
+
+  void _onTick(Duration elapsed) {
+    final dt = _lastTick == null ? 0.0 : (elapsed - _lastTick!).inMicroseconds / 1e6;
+    _lastTick = elapsed;
+    final hop = _hop;
+    if (hop != null) {
+      _advanceHop(hop, elapsed);
+      return;
+    }
+    if (_windDir == 0) {
+      _ticker.stop();
+      return;
+    }
+    final rateDays = _windRatesHoursPerSec[_windRateIdx] / 24.0;
+    final lo = _anchorJd - _windowHalfDays, hi = _anchorJd + _windowHalfDays;
+    var jd = _jdUt + _windDir * rateDays * dt;
+    final atEdge = jd <= lo || jd >= hi;
+    jd = jd.clamp(lo, hi);
+    setState(() {
+      _showAt(jd);
+      if (atEdge) _windDir = 0;
+    });
   }
 
   void _togglePlayback() {
+    if (_mode != PlanetariumMode.solarSystem) {
+      _wind(1);
+      return;
+    }
+    // The orrery spans months, so it keeps whole-day steps.
     setState(() => _playing = !_playing);
     _playTimer?.cancel();
     if (_playing) {
       _playTimer = Timer.periodic(const Duration(milliseconds: 140), (_) {
         if (!mounted || !_playing) return;
-        final step = _mode == PlanetariumMode.nightSky
-            ? (15.0 / 1440.0) // +15 min per tick in sky dome
-            : 1.0; // +1 day per tick in 3D orrery
-        _stepTime(step);
+        setState(() => _showAt(_jdUt + 1.0));
       });
     }
+  }
+
+  // ── Case charts ──────────────────────────────────────────────────────────
+
+  /// Builds the overlay for chart [i] from its own sky at its own moment.
+  void _setOverlay(int i) {
+    final c = _caseCharts[i];
+    final key = _fetchKey(c.jdUt, c.lat, c.lon);
+    if (key == null) return;
+    setState(() {
+      _overlayIndex = i;
+      _overlay = ChartSkyOverlay.fromScene(key, c.label);
+      _options = _options.copyWith(showChartOverlay: true);
+      _scene = _scene?.withOverlay(_overlay);
+    });
+    announceForAccessibility(context, '${c.label} superimposed on the sky.');
+  }
+
+  void _arriveAt(int i) {
+    final c = _caseCharts[i];
+    _stopWinding();
+    setState(() {
+      _hop = null;
+      _caseIndex = i;
+      _natalJd = c.jdUt;
+      _anchorJd = c.jdUt;
+      _lat = c.lat;
+      _lon = c.lon;
+      _locationName = c.locationName;
+      _showAt(c.jdUt, forceKey: true);
+    });
+    announceForAccessibility(context, 'Sky of ${c.label}, ${formatJdUtc(c.jdUt)}.');
+  }
+
+  void _hopTo(int i) {
+    if (i < 0 || i >= _caseCharts.length || i == _caseIndex) return;
+    if (_hop != null) {
+      _cancelHop();
+      return;
+    }
+    final c = _caseCharts[i];
+    _stopWinding();
+    _playing = false;
+    _playTimer?.cancel();
+    setState(() {
+      _hop = _SkyHop(
+        fromJd: _jdUt,
+        toJd: c.jdUt,
+        fromLat: _lat,
+        fromLon: _lon,
+        toLat: c.lat,
+        toLon: c.lon,
+        targetIndex: i,
+      );
+    });
+    _startTicker();
+  }
+
+  /// Stops where the passage is; that moment becomes the new winding centre.
+  void _cancelHop() {
+    setState(() {
+      _hop = null;
+      _anchorJd = _jdUt;
+    });
+  }
+
+  void _advanceHop(_SkyHop hop, Duration elapsed) {
+    hop.start ??= elapsed;
+    final t = ((elapsed - hop.start!).inMicroseconds / hop.duration.inMicroseconds)
+        .clamp(0.0, 1.0);
+    if (t >= 1.0) {
+      _arriveAt(hop.targetIndex);
+      return;
+    }
+    // Each sample is a native frame; ~14 fps keeps the UI thread free.
+    final nowUs = elapsed.inMicroseconds;
+    if (nowUs - _lastHopFetchUs < 70000) return;
+    _lastHopFetchUs = nowUs;
+    final s = Curves.easeInOutCubic.transform(t);
+    final place = hop.placeAt(s);
+    setState(() {
+      _lat = place.lat;
+      _lon = place.lon;
+      _showAt(hop.jdAt(s));
+    });
   }
 
   PlanetariumRenderStrategy get _activeStrategy =>
@@ -302,7 +575,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'PLANETARIUM • $_chartLabel',
+              'PLANETARIUM • $_titleLabel',
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppTheme.text,
@@ -369,7 +642,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                   viewMode: _mode == PlanetariumMode.solarSystem
                       ? 'planetarium_solar'
                       : 'planetarium_sky',
-                  title: 'PLANETARIUM • $_chartLabel',
+                  title: 'PLANETARIUM • $_titleLabel',
                   subtitle: _locationName ?? 'Geocentric Ephemeris',
                   jdUt: _jdUt,
                   natalJdUt: _natalJd,
@@ -383,6 +656,15 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                 );
                 showCastConnectSheet(context);
               },
+            ),
+          if (_caseCharts.length > 1)
+            IconButton(
+              key: const Key('planetarium_case_charts_btn'),
+              tooltip: 'Charts in this case',
+              visualDensity: VisualDensity.compact,
+              icon: Icon(Icons.collections_bookmark_rounded,
+                  color: AppTheme.secondary),
+              onPressed: _showCaseChartsSheet,
             ),
           IconButton(
             tooltip: 'Reset Camera View',
@@ -630,7 +912,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                     border: Border.all(color: AppTheme.border),
                   ),
                   child: Text(
-                    _mode == PlanetariumMode.nightSky
+                    _hop != null
+                        ? 'Winding to ${_caseCharts[_hop!.targetIndex].label} • ${formatJdUtc(_jdUt)}'
+                        : _mode == PlanetariumMode.nightSky
                         ? (scene.hasObserver
                             ? 'Az ${_camera.azimuthDeg.toStringAsFixed(0)}° • Alt ${_camera.altitudeDeg.toStringAsFixed(0)}° • LST ${scene.lstDeg.toStringAsFixed(1)}° • ${scene.horizonScenery.archetypeLabel}${_options.translucentGround ? ' • Translucent Ground' : ''}'
                             : 'RA/Dec Dome • Equator Horizontal')
@@ -862,17 +1146,43 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
+                if (_caseCharts.length > 1)
+                  _iconBtn(
+                    key: const Key('planetarium_prev_chart_btn'),
+                    icon: Icons.fast_rewind_rounded,
+                    tooltip: _caseIndex > 0
+                        ? 'Wind back to ${_caseCharts[_caseIndex - 1].label}'
+                        : 'No earlier chart in this case',
+                    onTap: _caseIndex > 0 && (_hop == null || _hop!.targetIndex < _caseIndex)
+                        ? () => _hopTo(_caseIndex - 1)
+                        : null,
+                    active: _hop != null && _hop!.targetIndex < _caseIndex,
+                  ),
                 _timeBtn('-1d', () => _stepTime(-1.0)),
                 _timeBtn('-1h', () => _stepTime(-1.0 / 24.0)),
+                if (_mode != PlanetariumMode.solarSystem)
+                  _iconBtn(
+                    key: const Key('planetarium_wind_back_btn'),
+                    icon: _windDir < 0 ? Icons.pause_rounded : Icons.replay_rounded,
+                    tooltip: 'Wind the sky backward',
+                    onTap: _hop == null ? () => _wind(-1) : null,
+                    active: _windDir < 0,
+                  ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ElevatedButton.icon(
-                    onPressed: _togglePlayback,
+                    key: const Key('planetarium_wind_fwd_btn'),
+                    onPressed: _hop == null ? _togglePlayback : null,
                     icon: Icon(
-                      _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                      (_mode == PlanetariumMode.solarSystem ? _playing : _windDir > 0)
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
                       size: 16,
                     ),
-                    label: Text(_playing ? 'Pause' : 'Animate'),
+                    label: Text(
+                        (_mode == PlanetariumMode.solarSystem ? _playing : _windDir > 0)
+                            ? 'Pause'
+                            : (_mode == PlanetariumMode.solarSystem ? 'Animate' : 'Wind')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary,
                       foregroundColor: AppTheme.onPrimary,
@@ -880,20 +1190,35 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                     ),
                   ),
                 ),
+                if (_mode != PlanetariumMode.solarSystem)
+                  _timeBtn(
+                    _windRateLabel(_windRatesHoursPerSec[_windRateIdx]),
+                    () => setState(() => _windRateIdx =
+                        (_windRateIdx + 1) % _windRatesHoursPerSec.length),
+                  ),
                 _timeBtn('+1h', () => _stepTime(1.0 / 24.0)),
                 _timeBtn('+1d', () => _stepTime(1.0)),
                 _timeBtn('+30d', () => _stepTime(30.0)),
-                _timeBtn('Now', () {
-                  setState(() => _jdUt = nowUtcJd());
-                  _loadFrame();
-                }),
-                _timeBtn('Chart Time', () {
-                  setState(() => _jdUt = _natalJd);
-                  _loadFrame();
-                }),
+                _timeBtn('Now', () => _jumpTo(nowUtcJd())),
+                _timeBtn('Chart Time', () => _jumpTo(_natalJd)),
+                if (_caseCharts.length > 1)
+                  _iconBtn(
+                    key: const Key('planetarium_next_chart_btn'),
+                    icon: Icons.fast_forward_rounded,
+                    tooltip: _caseIndex < _caseCharts.length - 1
+                        ? 'Wind forward to ${_caseCharts[_caseIndex + 1].label}'
+                        : 'No later chart in this case',
+                    onTap: _caseIndex < _caseCharts.length - 1 &&
+                            (_hop == null || _hop!.targetIndex > _caseIndex)
+                        ? () => _hopTo(_caseIndex + 1)
+                        : null,
+                    active: _hop != null && _hop!.targetIndex > _caseIndex,
+                  ),
               ],
             ),
           ),
+          if (_mode != PlanetariumMode.solarSystem && _hop == null)
+            _buildWindingScrubber(),
           const SizedBox(height: 6),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -927,6 +1252,25 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
                           (v) => _options = _options.copyWith(showHouses: v)),
                       _layerChip('Dark Sky', _options.darkSky,
                           (v) => _options = _options.copyWith(darkSky: v)),
+                      _layerChip('Angles & Vertex', _options.showAngles,
+                          (v) => _options = _options.copyWith(showAngles: v),
+                          chipKey: const Key('planetarium_angles_chip')),
+                      _layerChip('Lots', _options.showLots,
+                          (v) => _options = _options.copyWith(showLots: v),
+                          chipKey: const Key('planetarium_lots_chip')),
+                      _layerChip('Sign Figures', _options.showSignPictograms,
+                          (v) => _options = _options.copyWith(showSignPictograms: v),
+                          chipKey: const Key('planetarium_sign_pictograms_chip')),
+                      _layerChip('Nakshatras', _options.showNakshatraPictograms,
+                          (v) => _options = _options.copyWith(showNakshatraPictograms: v),
+                          chipKey: const Key('planetarium_nakshatra_pictograms_chip')),
+                      if (_overlay != null)
+                        _layerChip(
+                          'Superimpose ${_overlay!.label}',
+                          _options.showChartOverlay,
+                          (v) => _options = _options.copyWith(showChartOverlay: v),
+                          chipKey: const Key('planetarium_chart_overlay_chip'),
+                        ),
                     ]
                   : [
                       _layerChip('Orbits', _options.showOrbits,
@@ -937,6 +1281,117 @@ class _PlanetariumScreenState extends State<PlanetariumScreen> {
             ),
           ),
         ],
+        ),
+      ),
+    );
+  }
+
+  static String _windRateLabel(double hoursPerSec) => hoursPerSec < 1
+      ? '${(hoursPerSec * 60).round()} min/s'
+      : '${hoursPerSec.round()} h/s';
+
+  /// Scrubs within the one-day winding window centred on the anchor moment.
+  Widget _buildWindingScrubber() {
+    final lo = _anchorJd - _windowHalfDays, hi = _anchorJd + _windowHalfDays;
+    final offsetH = (_jdUt - _anchorJd) * 24.0;
+    final sign = offsetH >= 0 ? '+' : '−';
+    final h = offsetH.abs();
+    final label = '$sign${h.floor()}h ${((h - h.floor()) * 60).round().toString().padLeft(2, '0')}m';
+    return Row(
+      children: [
+        Text('−12h', style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
+        Expanded(
+          child: Slider(
+            key: const Key('planetarium_wind_scrubber'),
+            value: _jdUt.clamp(lo, hi),
+            min: lo,
+            max: hi,
+            label: label,
+            semanticFormatterCallback: (_) => '$label from the centre moment',
+            onChanged: (v) {
+              _stopWinding();
+              setState(() => _showAt(v));
+            },
+          ),
+        ),
+        Text('+12h', style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
+        const SizedBox(width: 8),
+        Text(label,
+            style: TextStyle(
+                color: AppTheme.secondary, fontSize: 11, fontFamily: 'monospace')),
+      ],
+    );
+  }
+
+  Widget _iconBtn({
+    Key? key,
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback? onTap,
+    bool active = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: IconButton.outlined(
+        key: key,
+        tooltip: tooltip,
+        onPressed: onTap,
+        isSelected: active,
+        visualDensity: VisualDensity.compact,
+        icon: Icon(icon, size: 18),
+      ),
+    );
+  }
+
+  Future<void> _showCaseChartsSheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppTheme.surface,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+              child: Text(
+                'CHARTS IN THIS CASE',
+                style: TextStyle(
+                  color: AppTheme.textMuted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1,
+                ),
+              ),
+            ),
+            for (var i = 0; i < _caseCharts.length; i++)
+              ListTile(
+                selected: i == _caseIndex,
+                leading: Icon(
+                  i == _caseIndex ? Icons.visibility_rounded : Icons.public_rounded,
+                  color: i == _caseIndex ? AppTheme.secondary : AppTheme.textMuted,
+                ),
+                title: Text(_caseCharts[i].label,
+                    style: TextStyle(color: AppTheme.text, fontSize: 13)),
+                subtitle: Text(
+                  '${formatJdUtc(_caseCharts[i].jdUt)}${_caseCharts[i].locationName != null ? ' • ${_caseCharts[i].locationName}' : ''}',
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                ),
+                trailing: IconButton(
+                  tooltip: 'Superimpose this chart on the sky',
+                  isSelected: i == _overlayIndex && _options.showChartOverlay,
+                  icon: const Icon(Icons.layers_outlined),
+                  selectedIcon: Icon(Icons.layers_rounded, color: AppTheme.success),
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    _setOverlay(i);
+                  },
+                ),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _hopTo(i);
+                },
+              ),
+          ],
         ),
       ),
     );

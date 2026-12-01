@@ -177,6 +177,36 @@ class PlanetariumBodyData {
     );
   }
 
+  PlanetariumBodyData moved({
+    required double eclLon,
+    required double raDeg,
+    required double decDeg,
+    required double azimuthDeg,
+    required double altitudeDeg,
+  }) =>
+      PlanetariumBodyData(
+        id: id,
+        name: name,
+        eclLon: eclLon,
+        eclLat: eclLat,
+        distAu: distAu,
+        speedLon: speedLon,
+        isRetrograde: isRetrograde,
+        signIndex: (eclLon ~/ 30.0) % 12,
+        signName: signIndex == (eclLon ~/ 30.0) % 12 ? signName : _signNames[(eclLon ~/ 30.0) % 12],
+        raDeg: raDeg,
+        decDeg: decDeg,
+        azimuthDeg: azimuthDeg,
+        altitudeDeg: altitudeDeg,
+        phaseFraction: phaseFraction,
+        visualMag: visualMag,
+        helioXAu: helioXAu,
+        helioYAu: helioYAu,
+        helioZAu: helioZAu,
+        hasHelioOrbit: hasHelioOrbit,
+        orbitXyz: orbitXyz,
+      );
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'name': name,
@@ -200,6 +230,11 @@ class PlanetariumBodyData {
         'orbitXyz': orbitXyz,
       };
 }
+
+const _signNames = [
+  'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
+  'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces',
+];
 
 class PlanetariumStarData {
   final String id;
@@ -237,6 +272,18 @@ class PlanetariumStarData {
       altitudeDeg: (j['altitudeDeg'] as num?)?.toDouble() ?? 0.0,
     );
   }
+
+  PlanetariumStarData withHorizon(double az, double alt) => PlanetariumStarData(
+        id: id,
+        name: name,
+        constellation: constellation,
+        mag: mag,
+        bv: bv,
+        raDeg: raDeg,
+        decDeg: decDeg,
+        azimuthDeg: az,
+        altitudeDeg: alt,
+      );
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -302,6 +349,14 @@ class SkyCurvePointData {
     );
   }
 
+  SkyCurvePointData withHorizon(double az, double alt) => SkyCurvePointData(
+        raDeg: raDeg,
+        decDeg: decDeg,
+        azimuthDeg: az,
+        altitudeDeg: alt,
+        eclLon: eclLon,
+      );
+
   Map<String, dynamic> toJson() => {
         'raDeg': raDeg,
         'decDeg': decDeg,
@@ -309,6 +364,40 @@ class SkyCurvePointData {
         'altitudeDeg': altitudeDeg,
         'eclLon': eclLon,
       };
+}
+
+/// A chart frozen at its own moment, drawn over a different sky. Longitudes are
+/// tropical of the chart's date; the renderer precesses them to the sky's date
+/// so each natal point sits exactly where it was among the stars.
+class ChartSkyOverlay {
+  final String label;
+  final double jdUt;
+  final List<PlanetariumBodyData> bodies;
+  final double? asc;
+  final double? mc;
+  final double? vertex;
+  final List<double> cusps;
+
+  const ChartSkyOverlay({
+    required this.label,
+    required this.jdUt,
+    required this.bodies,
+    this.asc,
+    this.mc,
+    this.vertex,
+    this.cusps = const [],
+  });
+
+  factory ChartSkyOverlay.fromScene(PlanetariumScene s, String label) =>
+      ChartSkyOverlay(
+        label: label,
+        jdUt: s.jdUt,
+        bodies: s.bodies.where((b) => b.id != 14).toList(),
+        asc: s.asc,
+        mc: s.mc,
+        vertex: s.vertex,
+        cusps: s.cusps,
+      );
 }
 
 class PlanetariumScene {
@@ -322,6 +411,9 @@ class PlanetariumScene {
   final double sunAltitudeDeg;
   final double? asc;
   final double? mc;
+  final double? armc;
+  final double? vertex;
+  final double ayanamsaDeg;
   final List<double> cusps;
   final List<PlanetariumBodyData> bodies;
   final List<PlanetariumStarData> stars;
@@ -330,6 +422,7 @@ class PlanetariumScene {
   final List<SkyCurvePointData> eclipticNorthPoints;
   final List<SkyCurvePointData> eclipticSouthPoints;
   final HorizonSceneryData horizonScenery;
+  final ChartSkyOverlay? chartOverlay;
 
   PlanetariumScene({
     required this.jdUt,
@@ -342,6 +435,9 @@ class PlanetariumScene {
     required this.sunAltitudeDeg,
     this.asc,
     this.mc,
+    this.armc,
+    this.vertex,
+    this.ayanamsaDeg = 23.85,
     this.cusps = const [],
     this.bodies = const [],
     this.stars = const [],
@@ -350,7 +446,76 @@ class PlanetariumScene {
     this.eclipticNorthPoints = const [],
     this.eclipticSouthPoints = const [],
     HorizonSceneryData? horizonScenery,
+    this.chartOverlay,
   }) : horizonScenery = horizonScenery ?? HorizonSceneryData.calmValley();
+
+  /// Angles and cusps pass through as given (null clears them), since a wound
+  /// sky recomputes them; everything else defaults to this scene.
+  PlanetariumScene copyWith({
+    double? jdUt,
+    double? gstDeg,
+    double? lstDeg,
+    double? sunAltitudeDeg,
+    required double? asc,
+    required double? mc,
+    required double? armc,
+    required double? vertex,
+    List<double>? cusps,
+    List<PlanetariumBodyData>? bodies,
+    List<PlanetariumStarData>? stars,
+    List<SkyCurvePointData>? eclipticPoints,
+    List<SkyCurvePointData>? eclipticNorthPoints,
+    List<SkyCurvePointData>? eclipticSouthPoints,
+  }) =>
+      PlanetariumScene(
+        jdUt: jdUt ?? this.jdUt,
+        hasObserver: hasObserver,
+        lat: lat,
+        lon: lon,
+        gstDeg: gstDeg ?? this.gstDeg,
+        lstDeg: lstDeg ?? this.lstDeg,
+        trueObliquityDeg: trueObliquityDeg,
+        sunAltitudeDeg: sunAltitudeDeg ?? this.sunAltitudeDeg,
+        asc: asc,
+        mc: mc,
+        armc: armc,
+        vertex: vertex,
+        ayanamsaDeg: ayanamsaDeg,
+        cusps: cusps ?? this.cusps,
+        bodies: bodies ?? this.bodies,
+        stars: stars ?? this.stars,
+        constellations: constellations,
+        eclipticPoints: eclipticPoints ?? this.eclipticPoints,
+        eclipticNorthPoints: eclipticNorthPoints ?? this.eclipticNorthPoints,
+        eclipticSouthPoints: eclipticSouthPoints ?? this.eclipticSouthPoints,
+        horizonScenery: horizonScenery,
+        chartOverlay: chartOverlay,
+      );
+
+  PlanetariumScene withOverlay(ChartSkyOverlay? overlay) => PlanetariumScene(
+        jdUt: jdUt,
+        hasObserver: hasObserver,
+        lat: lat,
+        lon: lon,
+        gstDeg: gstDeg,
+        lstDeg: lstDeg,
+        trueObliquityDeg: trueObliquityDeg,
+        sunAltitudeDeg: sunAltitudeDeg,
+        asc: asc,
+        mc: mc,
+        armc: armc,
+        vertex: vertex,
+        ayanamsaDeg: ayanamsaDeg,
+        cusps: cusps,
+        bodies: bodies,
+        stars: stars,
+        constellations: constellations,
+        eclipticPoints: eclipticPoints,
+        eclipticNorthPoints: eclipticNorthPoints,
+        eclipticSouthPoints: eclipticSouthPoints,
+        horizonScenery: horizonScenery,
+        chartOverlay: overlay,
+      );
 
   double horizonAltAtAzimuth(double azDeg) =>
       hasObserver ? horizonScenery.horizonAltAtAzimuth(azDeg) : -90.0;
@@ -367,6 +532,9 @@ class PlanetariumScene {
       sunAltitudeDeg: (j['sunAltitudeDeg'] as num?)?.toDouble() ?? -20.0,
       asc: (j['asc'] as num?)?.toDouble(),
       mc: (j['mc'] as num?)?.toDouble(),
+      armc: (j['armc'] as num?)?.toDouble(),
+      vertex: (j['vertex'] as num?)?.toDouble(),
+      ayanamsaDeg: (j['ayanamsaDeg'] as num?)?.toDouble() ?? 23.85,
       cusps: ((j['cusps'] as List?) ?? const [])
           .map((e) => (e as num).toDouble())
           .toList(),
@@ -412,6 +580,9 @@ class PlanetariumScene {
         'sunAltitudeDeg': sunAltitudeDeg,
         if (asc != null) 'asc': asc,
         if (mc != null) 'mc': mc,
+        if (armc != null) 'armc': armc,
+        if (vertex != null) 'vertex': vertex,
+        'ayanamsaDeg': ayanamsaDeg,
         'cusps': cusps,
         'bodies': bodies.map((b) => b.toJson()).toList(),
         'stars': stars.map((s) => s.toJson()).toList(),
@@ -443,6 +614,8 @@ class PlanetariumScene {
       sunAltitudeDeg: -24.0,
       asc: 42.0,
       mc: 312.0,
+      armc: 314.5,
+      vertex: 228.0,
       cusps: List<double>.generate(13, (i) => i == 0 ? 0.0 : ((i - 1) * 30.0)),
       bodies: const [
         PlanetariumBodyData(
@@ -699,6 +872,11 @@ class PlanetariumDisplayOptions {
   final bool darkSky;
   final bool showOrbits;
   final bool showSightline;
+  final bool showSignPictograms;
+  final bool showNakshatraPictograms;
+  final bool showAngles;
+  final bool showLots;
+  final bool showChartOverlay;
 
   const PlanetariumDisplayOptions({
     this.showConstellations = true,
@@ -711,6 +889,11 @@ class PlanetariumDisplayOptions {
     this.darkSky = false,
     this.showOrbits = true,
     this.showSightline = true,
+    this.showSignPictograms = false,
+    this.showNakshatraPictograms = false,
+    this.showAngles = true,
+    this.showLots = false,
+    this.showChartOverlay = false,
   });
 
   PlanetariumDisplayOptions copyWith({
@@ -724,6 +907,11 @@ class PlanetariumDisplayOptions {
     bool? darkSky,
     bool? showOrbits,
     bool? showSightline,
+    bool? showSignPictograms,
+    bool? showNakshatraPictograms,
+    bool? showAngles,
+    bool? showLots,
+    bool? showChartOverlay,
   }) {
     return PlanetariumDisplayOptions(
       showConstellations: showConstellations ?? this.showConstellations,
@@ -736,6 +924,12 @@ class PlanetariumDisplayOptions {
       darkSky: darkSky ?? this.darkSky,
       showOrbits: showOrbits ?? this.showOrbits,
       showSightline: showSightline ?? this.showSightline,
+      showSignPictograms: showSignPictograms ?? this.showSignPictograms,
+      showNakshatraPictograms:
+          showNakshatraPictograms ?? this.showNakshatraPictograms,
+      showAngles: showAngles ?? this.showAngles,
+      showLots: showLots ?? this.showLots,
+      showChartOverlay: showChartOverlay ?? this.showChartOverlay,
     );
   }
 }

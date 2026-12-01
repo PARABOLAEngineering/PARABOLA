@@ -8,6 +8,7 @@ import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';
 import 'planetarium_renderer.dart';
 import 'planetarium_scene.dart';
+import 'sky_math.dart' as sky;
 
 final List<({double raDeg, double decDeg, double mag, bool warm})>
     _kDeepSkyFieldStars = List.generate(220, (i) {
@@ -611,6 +612,11 @@ class _PlanetariumVectorPainter extends CustomPainter {
       }
     }
 
+    // 4b. Translucent sidereal sign figures and nakshatra symbols, behind the stars
+    if (options.showSignPictograms || options.showNakshatraPictograms) {
+      _paintPictograms(canvas, proj);
+    }
+
     // 5. Star projection map + Constellation stick figures
     final starMap = <String, ({PlanetariumStarData star, SkyPoint2D pt})>{};
     for (final s in scene.stars) {
@@ -787,6 +793,13 @@ class _PlanetariumVectorPainter extends CustomPainter {
         bold: true,
       );
     }
+
+    // 7b. Chart points on the ecliptic; the ground mask below still occludes them
+    if (options.showChartOverlay && scene.chartOverlay != null) {
+      _paintChartOverlay(canvas, proj, scene.chartOverlay!);
+    }
+    if (options.showLots) _paintLots(canvas, proj);
+    if (options.showAngles) _paintAngles(canvas, proj);
 
     // 8. Observer Earth Mask, Subterranean Guides & Peaceful Dark-Sky Scenery Silhouette
     if (options.showHorizon && scene.hasObserver) {
@@ -1216,19 +1229,187 @@ class _PlanetariumVectorPainter extends CustomPainter {
       );
 
   ({double az, double alt}) _eqToHorizon(
-      double raDeg, double decDeg, double lstDeg, double latDeg) {
-    final ha = (lstDeg - raDeg) * math.pi / 180.0;
-    final dec = decDeg * math.pi / 180.0;
-    final lat = latDeg * math.pi / 180.0;
-    final sinAlt = math.sin(dec) * math.sin(lat) +
-        math.cos(dec) * math.cos(lat) * math.cos(ha);
-    final alt = math.asin(sinAlt.clamp(-1.0, 1.0));
-    final y = -math.cos(dec) * math.sin(ha);
-    final x = math.sin(dec) * math.cos(lat) -
-        math.cos(dec) * math.sin(lat) * math.cos(ha);
-    var az = math.atan2(y, x) * 180.0 / math.pi;
-    az = (az % 360.0 + 360.0) % 360.0;
-    return (az: az, alt: alt * 180.0 / math.pi);
+          double raDeg, double decDeg, double lstDeg, double latDeg) =>
+      sky.eqToHorizon(raDeg, decDeg, lstDeg, latDeg);
+
+  SkyPoint2D? _projectEcliptic(
+      CelestialDomeProjection proj, double lonDeg, double latDeg) {
+    final e = sky.eclToEq(lonDeg, latDeg, scene.trueObliquityDeg);
+    final h = sky.eqToHorizon(e.ra, e.dec, scene.lstDeg, scene.lat);
+    return proj.projectSky(
+      scene: scene,
+      azimuthDeg: h.az,
+      altitudeDeg: h.alt,
+      raDeg: e.ra,
+      decDeg: e.dec,
+    );
+  }
+
+  /// A short tick across the ecliptic with a label above it.
+  void _paintEclipticMarker(
+    Canvas canvas,
+    CelestialDomeProjection proj,
+    double lonDeg,
+    String label,
+    Color color, {
+    double halfSpanDeg = 2.5,
+    double strokeWidth = 1.6,
+    double fontSize = 10,
+  }) {
+    final a = _projectEcliptic(proj, lonDeg, -halfSpanDeg);
+    final b = _projectEcliptic(proj, lonDeg, halfSpanDeg);
+    if (a == null || b == null) return;
+    canvas.drawLine(
+      a.offset,
+      b.offset,
+      Paint()
+        ..color = color
+        ..strokeWidth = strokeWidth
+        ..strokeCap = StrokeCap.round,
+    );
+    final up = b.offset - a.offset;
+    final dir = up.distance < 1e-6 ? const Offset(0, -1) : up / up.distance;
+    _paintLabel(canvas, label, b.offset + dir * (fontSize + 2),
+        color: color, fontSize: fontSize, bold: true);
+  }
+
+  void _paintAngles(Canvas canvas, CelestialDomeProjection proj) {
+    final asc = scene.asc, mc = scene.mc;
+    if (!scene.hasObserver || asc == null || mc == null) return;
+    final angleInk = AppTheme.secondary;
+    final axisInk = AppTheme.primaryText;
+    _paintEclipticMarker(canvas, proj, asc, 'ASC', angleInk);
+    _paintEclipticMarker(canvas, proj, asc + 180.0, 'DSC', angleInk);
+    _paintEclipticMarker(canvas, proj, mc, 'MC', axisInk);
+    _paintEclipticMarker(canvas, proj, mc + 180.0, 'IC', axisInk);
+    final vx = scene.vertex;
+    if (vx != null) {
+      final muted = AppTheme.textMuted;
+      _paintEclipticMarker(canvas, proj, vx, 'Vx', muted, strokeWidth: 1.2);
+      _paintEclipticMarker(canvas, proj, vx + 180.0, 'AVx', muted,
+          strokeWidth: 1.2, fontSize: 9);
+    }
+  }
+
+  void _paintLots(Canvas canvas, CelestialDomeProjection proj) {
+    final ink = AppTheme.gold;
+    for (final lot in sky.sceneLots(scene)) {
+      final sp = _projectEcliptic(proj, lot.lon, 0.0);
+      if (sp == null) continue;
+      final c = sp.offset;
+      final path = Path()
+        ..moveTo(c.dx, c.dy - 5)
+        ..lineTo(c.dx + 5, c.dy)
+        ..lineTo(c.dx, c.dy + 5)
+        ..lineTo(c.dx - 5, c.dy)
+        ..close();
+      canvas.drawPath(path, Paint()..color = ink.withValues(alpha: 0.85));
+      _paintLabel(
+        canvas,
+        lot.id == 'fortune' ? '⊗ Fortune' : lot.name,
+        c + const Offset(0, 13),
+        color: ink,
+        fontSize: 9.5,
+        bold: lot.id == 'fortune' || lot.id == 'spirit',
+      );
+    }
+  }
+
+  static const _signPictograms = [
+    ('🐏', 'Aries'), ('🐂', 'Taurus'), ('👬', 'Gemini'), ('🦀', 'Cancer'),
+    ('🦁', 'Leo'), ('🌾', 'Virgo'), ('⚖️', 'Libra'), ('🦂', 'Scorpio'),
+    ('🏹', 'Sagittarius'), ('🐐', 'Capricorn'), ('🏺', 'Aquarius'), ('🐟', 'Pisces'),
+  ];
+
+  // Traditional nakshatra symbols, nearest common emoji.
+  static const _nakshatraPictograms = [
+    ('🐴', 'Ashwini'), ('🔺', 'Bharani'), ('🔪', 'Krittika'), ('🐂', 'Rohini'),
+    ('🦌', 'Mrigashira'), ('💧', 'Ardra'), ('🏹', 'Punarvasu'), ('🌸', 'Pushya'),
+    ('🐍', 'Ashlesha'), ('👑', 'Magha'), ('🛏️', 'P. Phalguni'), ('🛏️', 'U. Phalguni'),
+    ('✋', 'Hasta'), ('💎', 'Chitra'), ('🌱', 'Swati'), ('⛩️', 'Vishakha'),
+    ('🌺', 'Anuradha'), ('☂️', 'Jyeshtha'), ('🌿', 'Mula'), ('🧺', 'P. Ashadha'),
+    ('🐘', 'U. Ashadha'), ('👂', 'Shravana'), ('🥁', 'Dhanishta'), ('⭕', 'Shatabhisha'),
+    ('⚔️', 'P. Bhadrapada'), ('👥', 'U. Bhadrapada'), ('🐟', 'Revati'),
+  ];
+
+  /// Sidereal (Lahiri) placement so each figure sits on its own stars: signs
+  /// above the zodiacal belt, nakshatras below it.
+  void _paintPictograms(Canvas canvas, CelestialDomeProjection proj) {
+    final px = (30.0 * camera.fovScale).clamp(18.0, 96.0);
+    void draw(String emoji, String name, double lon, double lat, double alpha) {
+      final sp = _projectEcliptic(proj, lon, lat);
+      if (sp == null) return;
+      canvas.saveLayer(
+        Rect.fromCircle(center: sp.offset, radius: px * 1.8),
+        Paint()..color = Color.fromRGBO(255, 255, 255, alpha),
+      );
+      _paintLabel(canvas, emoji, sp.offset, fontSize: px);
+      _paintLabel(canvas, name, sp.offset + Offset(0, px * 0.78),
+          color: AppTheme.text, fontSize: 9);
+      canvas.restore();
+    }
+
+    final aya = scene.ayanamsaDeg;
+    if (options.showSignPictograms) {
+      for (var i = 0; i < 12; i++) {
+        final p = _signPictograms[i];
+        draw(p.$1, p.$2, i * 30.0 + 15.0 + aya, 12.0, 0.24);
+      }
+    }
+    if (options.showNakshatraPictograms) {
+      const span = 360.0 / 27.0;
+      for (var k = 0; k < 27; k++) {
+        final p = _nakshatraPictograms[k];
+        draw(p.$1, p.$2, (k + 0.5) * span + aya, -12.0, 0.2);
+      }
+    }
+  }
+
+  /// The chart's own wheel laid on the sky: its zodiac ring, cusps, angles and
+  /// bodies, each precessed to the sky's date.
+  void _paintChartOverlay(
+      Canvas canvas, CelestialDomeProjection proj, ChartSkyOverlay ov) {
+    double here(double lon) => sky.precessLon(lon, ov.jdUt, scene.jdUt);
+    final ink = AppTheme.success;
+
+    for (var k = 0; k < 12; k++) {
+      _paintEclipticMarker(canvas, proj, here(k * 30.0), '', ink.withValues(alpha: 0.4),
+          halfSpanDeg: 8.0, strokeWidth: 0.8);
+    }
+    if (ov.cusps.length >= 13) {
+      for (var h = 1; h <= 12; h++) {
+        _paintEclipticMarker(canvas, proj, here(ov.cusps[h]), '$h',
+            ink.withValues(alpha: 0.7),
+            halfSpanDeg: 4.0, strokeWidth: 1.0, fontSize: 9);
+      }
+    }
+    if (ov.asc != null) {
+      _paintEclipticMarker(canvas, proj, here(ov.asc!), '◌ASC', ink, halfSpanDeg: 5.0);
+      _paintEclipticMarker(canvas, proj, here(ov.asc! + 180.0), '◌DSC', ink, halfSpanDeg: 5.0);
+    }
+    if (ov.mc != null) {
+      _paintEclipticMarker(canvas, proj, here(ov.mc!), '◌MC', ink, halfSpanDeg: 5.0);
+      _paintEclipticMarker(canvas, proj, here(ov.mc! + 180.0), '◌IC', ink, halfSpanDeg: 5.0);
+    }
+    if (ov.vertex != null) {
+      _paintEclipticMarker(canvas, proj, here(ov.vertex!), '◌Vx',
+          ink.withValues(alpha: 0.75), strokeWidth: 1.1, fontSize: 9);
+    }
+    for (final b in ov.bodies) {
+      final sp = _projectEcliptic(proj, here(b.eclLon), b.eclLat);
+      if (sp == null) continue;
+      final col = _planetColor(b.name);
+      canvas.drawCircle(
+        sp.offset,
+        7.0,
+        Paint()
+          ..color = col.withValues(alpha: 0.85)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4,
+      );
+      _paintLabel(canvas, planetGlyphFor(b.name), sp.offset + const Offset(0, -15),
+          color: col.withValues(alpha: 0.9), fontSize: 11, fontFamily: 'AstroSymbols');
+    }
   }
 
   void _drawPhasedDisc(
