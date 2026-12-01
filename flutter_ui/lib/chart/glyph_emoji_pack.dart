@@ -15,6 +15,9 @@ const Map<String, String> kEmojiGlyphPack = {
   'mars': '🔪',
   'jupiter': '🙏',
   'saturn': '🪐',
+  'uranus': '👽',
+  'neptune': '😶‍🌫️',
+  'pluto': '🕶️',
   // Nodes: Rahu is the north node, Ketu the south node.
   'mean node': '🐲',
   'true node': '🐲',
@@ -58,6 +61,15 @@ String emojiMoonGlyph(double elongationDeg) {
   return _moonPhaseEmoji[index];
 }
 
+/// The bundled Twemoji artwork for [emoji] (scripts/fetch_twemoji.py), named by
+/// Twemoji's rule: U+FE0F is dropped unless the sequence has a ZWJ. Painters
+/// fall back to the system emoji font while it loads or if it is not bundled.
+String twemojiAsset(String emoji) {
+  var cps = emoji.runes.toList();
+  if (!cps.contains(0x200D)) cps = cps.where((c) => c != 0xFE0F).toList();
+  return 'assets/twemoji/${cps.map((c) => c.toRadixString(16)).join('-')}.svg';
+}
+
 /// Emoji for a body, or null when the body keeps its classic glyph.
 String? emojiPackGlyph(String body) => kEmojiGlyphPack[normalizeGlyphBody(body)];
 
@@ -83,6 +95,9 @@ const Map<String, Color> kEmojiGlyphColors = {
   '🔪': Color(0xFF99AAB5),
   '🙏': Color(0xFFFFCC4D),
   '🪐': Color(0xFFF4A261),
+  '👽': Color(0xFFCCD6DD),
+  '😶‍🌫️': Color(0xFFDEE7ED),
+  '🕶️': Color(0xFF31373D),
   '🐲': Color(0xFF77B255),
   '🐍': Color(0xFF77B255),
 };

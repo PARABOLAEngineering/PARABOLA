@@ -193,6 +193,16 @@ void _registerParabolaLicenses() {
       'Enhanced image by Kevin M. Gill, licensed under Creative Commons Attribution (CC BY),\n'
       'based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS. Resized for this app.',
     );
+    var twemojiText = 'Creative Commons Attribution 4.0 International (CC-BY 4.0).';
+    try {
+      twemojiText = await rootBundle.loadString('assets/twemoji/LICENSE-GRAPHICS.txt');
+    } catch (_) {}
+    yield LicenseEntryWithLineBreaks(
+      <String>['Twemoji'],
+      'Emoji artwork: Twemoji v15.1.0, Copyright 2019 Twitter, Inc and other contributors;\n'
+      'Copyright 2024 jdecked and contributors. https://github.com/jdecked/twemoji\n'
+      'Licensed under CC-BY 4.0. Used unmodified.\n\n$twemojiText',
+    );
     yield const LicenseEntryWithLineBreaks(
       <String>['Icons8 (icons8.com)'],
       'Sunrise and sunset chart glyphs: Icons8, https://icons8.com\n'

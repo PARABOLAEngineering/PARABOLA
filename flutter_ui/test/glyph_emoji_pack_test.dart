@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/painting.dart';
 import 'package:flutter_ui/chart/glyph_style.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,10 +20,25 @@ void main() {
     expect(emojiPackGlyph('Rahu'), '🐲');
     expect(emojiPackGlyph('South Node'), '🐍');
     expect(emojiPackGlyph('Ketu'), '🐍');
-    expect(emojiPackGlyph('Uranus'), isNull);
-    expect(emojiPackGlyph('Neptune'), isNull);
-    expect(emojiPackGlyph('Pluto'), isNull);
+    expect(emojiPackGlyph('Uranus'), '👽');
+    expect(emojiPackGlyph('Neptune'), '😶‍🌫️');
+    expect(emojiPackGlyph('Pluto'), '🕶️');
     expect(emojiPackGlyph('Chiron'), isNull);
+  });
+
+  test('every pack and pictogram emoji has bundled Twemoji artwork', () {
+    final dir = Directory('assets/twemoji');
+    final emoji = {
+      ...kEmojiGlyphPack.values,
+      ...kEmojiGlyphColors.keys,
+    };
+    for (final e in emoji) {
+      expect(File('${dir.path}/${twemojiAsset(e).split('/').last}').existsSync(), isTrue,
+          reason: '$e -> ${twemojiAsset(e)}');
+    }
+    // Twemoji keeps FE0F only inside ZWJ sequences.
+    expect(twemojiAsset('☀️'), 'assets/twemoji/2600.svg');
+    expect(twemojiAsset('😶‍🌫️'), 'assets/twemoji/1f636-200d-1f32b-fe0f.svg');
   });
 
   test('sun emoji follows the daily state', () {
