@@ -13,6 +13,10 @@ import '../screens/acg_globe_painter.dart';
 import 'production_models.dart';
 import 'production_stage_host.dart';
 
+/// Worker handshake token length; must match `WORKER_TOKEN_LEN` in
+/// `src/media_production.rs`.
+const int _workerTokenLength = 32;
+
 /// Ensures fonts and ACG vector meshes are loaded prior to frame 0 so
 /// offscreen renders match interactive builds cleanly.
 Future<void> ensureMediaAssetsPreloaded() async {
@@ -227,6 +231,15 @@ Future<void> runMediaProductionWorker(List<String> args) async {
     exit(2);
   }
 
+  // Proves to the Rust controller that this is the worker it spawned. The
+  // Windows transport is a loopback TCP port any local process could dial, so
+  // the first bytes on the socket are this per-spawn secret.
+  final token = Platform.environment['PARABOLA_MEDIA_TOKEN'];
+  if (token == null || token.length != _workerTokenLength) {
+    stderr.writeln('PARABOLA_MEDIA_TOKEN is not set or malformed.');
+    exit(2);
+  }
+
   final surfaceMode = Platform.environment['PARABOLA_MEDIA_SURFACE'] ?? 'invisible';
   final renderer = OffscreenStageRenderer(
     presentToView: surfaceMode == 'visible',
@@ -234,10 +247,9 @@ Future<void> runMediaProductionWorker(List<String> args) async {
 
   Socket? sock;
   try {
-    sock = await Socket.connect(
-      InternetAddress(sockPath, type: InternetAddressType.unix),
-      0,
-    );
+    sock = await _connectWorkerSocket(sockPath);
+    sock.add(utf8.encode(token));
+    await sock.flush();
   } catch (e) {
     stderr.writeln('Failed to connect media socket $sockPath: $e');
     exit(3);
@@ -300,6 +312,31 @@ Future<void> runMediaProductionWorker(List<String> args) async {
     renderer.dispose();
   }
   exit(0);
+}
+
+/// Connects to the render worker over whichever transport PARABOLA chose for
+/// this platform. On Linux/macOS `PARABOLA_MEDIA_SOCKET` is a Unix domain
+/// socket path; on Windows it is a `127.0.0.1:<port>` TCP address (Windows has
+/// no Unix domain sockets in the Dart VM). A `host:port` value is therefore
+/// treated as TCP everywhere, so the same worker can serve a Windows build.
+Future<Socket> _connectWorkerSocket(String sockPath) {
+  final tcp = RegExp(r'^([^/]+):(\d+)$').firstMatch(sockPath);
+  if (Platform.isWindows || tcp != null) {
+    final host = tcp?.group(1) ?? sockPath.split(':').first;
+    final port = tcp != null
+        ? int.parse(tcp.group(2)!)
+        : int.tryParse(sockPath.split(':').last) ?? 0;
+    if (host.isEmpty || port == 0) {
+      return Future.error(
+        'Invalid TCP media socket address "$sockPath" (expected host:port)',
+      );
+    }
+    return Socket.connect(host, port);
+  }
+  return Socket.connect(
+    InternetAddress(sockPath, type: InternetAddressType.unix),
+    0,
+  );
 }
 
 void _sendError(Socket sock, String message) {

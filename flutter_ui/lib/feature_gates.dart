@@ -12,6 +12,7 @@ class ParabolaFeatureGates {
   static const bool _kReleaseArSkyCameraEnabled = false;
   static const bool _kReleaseMessagingStickersEnabled = false;
   static const bool _kReleaseDirectCloudOAuthEnabled = false;
+  static const bool _kReleaseMediaProductionEnabled = false;
 
   static const String _envGDriveClientId =
       String.fromEnvironment('PARABOLA_GDRIVE_CLIENT_ID');
@@ -31,6 +32,9 @@ class ParabolaFeatureGates {
   @visibleForTesting
   static bool? debugOverrideDirectCloudOAuthEnabled;
 
+  @visibleForTesting
+  static bool? debugOverrideMediaProductionEnabled;
+
   static bool get castingEnabled =>
       debugOverrideCastingEnabled ?? _kReleaseCastingEnabled;
 
@@ -47,6 +51,13 @@ class ParabolaFeatureGates {
       debugOverrideDirectCloudOAuthEnabled ??
       (_envGDriveClientId.trim().isNotEmpty || _kReleaseDirectCloudOAuthEnabled);
 
+  /// The headless media/video production suite. Gated off in release builds,
+  /// but let loose on debug builds so the pipeline can be exercised and
+  /// hardened in development before a public launch.
+  static bool get mediaProductionEnabled =>
+      debugOverrideMediaProductionEnabled ??
+      (kDebugMode || _kReleaseMediaProductionEnabled);
+
   @visibleForTesting
   static void resetForTest() {
     debugOverrideCastingEnabled = null;
@@ -54,5 +65,6 @@ class ParabolaFeatureGates {
     debugOverrideArSkyCameraEnabled = null;
     debugOverrideMessagingStickersEnabled = null;
     debugOverrideDirectCloudOAuthEnabled = null;
+    debugOverrideMediaProductionEnabled = null;
   }
 }

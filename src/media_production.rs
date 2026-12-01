@@ -11,11 +11,13 @@ use std::fs;
 use std::io::{BufReader, Read, Write};
 #[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
+#[cfg(windows)]
+use std::net::TcpListener;
 
 /// Transport to the Flutter render worker. The worker protocol runs over a
-/// Unix domain socket; other platforms do not have the worker yet (see
-/// `FlutterRenderWorker::spawn`), but keep the same stream API so the rest of
-/// the pipeline builds everywhere.
+/// Unix domain socket on Linux/macOS and a localhost TCP socket on Windows
+/// (the Dart VM exposes no Unix domain sockets there); both share the same
+/// stream API so the rest of the pipeline builds everywhere.
 #[cfg(unix)]
 type WorkerStream = UnixStream;
 #[cfg(not(unix))]
@@ -1132,13 +1134,31 @@ fn resolve_flutter_sdk_paths() -> Option<FlutterSdkPaths> {
     let resolved = fs::canonicalize(&flutter_bin).unwrap_or(flutter_bin.clone());
     // .../flutter/bin/flutter -> .../flutter
     let sdk_root = resolved.parent()?.parent()?.to_path_buf();
-    let engine_linux = sdk_root.join("bin/cache/artifacts/engine/linux-x64");
+
+    #[cfg(target_os = "windows")]
+    let (engine_dir, exe, tester_name, snapshot_name) = (
+        "windows-x64",
+        ".exe",
+        "flutter_tester.exe",
+        "frontend_server_aot.dart.snapshot",
+    );
+    #[cfg(not(target_os = "windows"))]
+    let (engine_dir, exe, tester_name, snapshot_name) = (
+        "linux-x64",
+        "",
+        "flutter_tester",
+        "frontend_server_aot.dart.snapshot",
+    );
+
+    let engine_dir = sdk_root
+        .join("bin/cache/artifacts/engine")
+        .join(engine_dir);
     let dart_bin = sdk_root.join("bin/cache/dart-sdk/bin");
-    let flutter_tester = engine_linux.join("flutter_tester");
-    let dartaotruntime = dart_bin.join("dartaotruntime");
-    let frontend_server_snapshot = engine_linux.join("frontend_server_aot.dart.snapshot");
+    let flutter_tester = engine_dir.join(tester_name);
+    let dartaotruntime = dart_bin.join(format!("dartaotruntime{exe}"));
+    let frontend_server_snapshot = engine_dir.join(snapshot_name);
     let patched_sdk = sdk_root.join("bin/cache/artifacts/engine/common/flutter_patched_sdk");
-    let icudtl_dat = engine_linux.join("icudtl.dat");
+    let icudtl_dat = engine_dir.join("icudtl.dat");
 
     if flutter_tester.exists()
         && dartaotruntime.exists()
@@ -1242,7 +1262,11 @@ pub fn resolve_ffmpeg_bin() -> String {
 
 pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
     let root = workspace_root();
-    let release_bundle = root.join("flutter_ui/build/linux/x64/release/bundle/flutter_ui");
+
+    // The desktop release bundle (used by the `invisible`/`visible` surfaces)
+    // lives at a per-OS path; Windows needs no X11/Wayland display.
+    let release_bundle = release_bundle_path(&root.join("flutter_ui"));
+
     let configured_ffmpeg = resolve_ffmpeg_bin();
     let ffmpeg_path = if Path::new(&configured_ffmpeg).is_absolute()
         || configured_ffmpeg.contains(std::path::MAIN_SEPARATOR)
@@ -1288,6 +1312,12 @@ pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
     let xdg_session_type = std::env::var("XDG_SESSION_TYPE").ok().filter(|s| !s.is_empty());
 
     let release_bundle_exists = release_bundle.exists();
+    // On Windows an invisible top-level window can be realised without any
+    // display server; on Linux/macOS the InvisibleWindow surface needs a
+    // compositor (X11/Wayland) to rasterise on the GPU.
+    #[cfg(target_os = "windows")]
+    let invisible_window_supported = release_bundle_exists;
+    #[cfg(not(target_os = "windows"))]
     let invisible_window_supported =
         release_bundle_exists && (display_env.is_some() || wayland_display_env.is_some());
     let headless_offscreen_supported = sdk.is_some() && root.join("flutter_ui/build/flutter_assets").exists();
@@ -1345,10 +1375,175 @@ pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 6. Flutter Render Worker Process & Unix Socket Pipe
+// 6. Flutter Render Worker Process & Socket Pipe
 // ─────────────────────────────────────────────────────────────────────────────
 
+#[cfg(unix)]
 static NEXT_SOCK_SEQ: AtomicU64 = AtomicU64::new(1);
+
+/// Bytes in the worker handshake token (32 hex characters).
+const WORKER_TOKEN_LEN: usize = 32;
+
+/// A fresh secret handed to the worker process, so only *our* child can attach
+/// to the worker socket. The Windows transport is a loopback TCP port that any
+/// local process could dial, so the worker proves it holds this token before
+/// the pipeline trusts the connection.
+fn new_worker_token() -> Result<String, String> {
+    let mut raw = [0u8; WORKER_TOKEN_LEN / 2];
+    getrandom::getrandom(&mut raw).map_err(|e| format!("Generate media worker token: {e}"))?;
+    Ok(raw.iter().map(|b| format!("{b:02x}")).collect())
+}
+
+/// The release bundle that hosts the invisible/visible surfaces on this OS.
+fn release_bundle_path(flutter_ui: &Path) -> PathBuf {
+    #[cfg(target_os = "windows")]
+    {
+        flutter_ui.join("build/windows/x64/runner/Release/flutter_ui.exe")
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        flutter_ui.join("build/linux/x64/release/bundle/flutter_ui")
+    }
+}
+
+/// The `flutter build` command that produces [`release_bundle_path`].
+fn release_build_hint() -> &'static str {
+    #[cfg(target_os = "windows")]
+    {
+        "flutter build windows --release"
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        "flutter build linux --release"
+    }
+}
+
+/// Launches the render worker for `surface`; it dials back to `endpoint`
+/// (`<path>` on Unix, `127.0.0.1:<port>` on Windows) with `token`.
+fn launch_worker(
+    surface: RenderSurfaceMode,
+    endpoint: &Path,
+    token: &str,
+) -> Result<Child, String> {
+    let root = workspace_root();
+    let flutter_ui = root.join("flutter_ui");
+
+    let mut cmd = match surface {
+        RenderSurfaceMode::InvisibleWindow | RenderSurfaceMode::VisibleWindow => {
+            let bin = release_bundle_path(&flutter_ui);
+            if !bin.exists() {
+                return Err(format!(
+                    "Release Flutter bundle missing at {}. Run `{}`.",
+                    bin.display(),
+                    release_build_hint()
+                ));
+            }
+            #[cfg(unix)]
+            {
+                let has_display = std::env::var("DISPLAY").is_ok_and(|s| !s.is_empty())
+                    || std::env::var("WAYLAND_DISPLAY").is_ok_and(|s| !s.is_empty());
+                if !has_display {
+                    return Err(format!(
+                        "{surface:?} requires DISPLAY or WAYLAND_DISPLAY; use HeadlessOffscreen when running displayless."
+                    ));
+                }
+            }
+            let mut cmd = Command::new(&bin);
+            cmd.arg("--parabola-media-worker");
+            cmd
+        }
+        RenderSurfaceMode::HeadlessOffscreen => {
+            let sdk = resolve_flutter_sdk_paths().ok_or_else(|| {
+                "Flutter SDK / flutter_tester not found on PATH for HeadlessOffscreen mode"
+                    .to_string()
+            })?;
+            let dill = ensure_media_worker_dill(&root, &sdk)?;
+            let assets_dir = flutter_ui.join("build/flutter_assets");
+            let mut cmd = Command::new(&sdk.flutter_tester);
+            cmd.arg("--non-interactive")
+                .arg("--run-forever")
+                .arg("--disable-vm-service")
+                .arg("--skia-deterministic-rendering")
+                .arg(format!("--flutter-assets-dir={}", assets_dir.display()))
+                .arg(format!("--icu-data-file-path={}", sdk.icudtl_dat.display()))
+                .arg(&dill);
+            #[cfg(unix)]
+            cmd.env_remove("DISPLAY").env_remove("WAYLAND_DISPLAY");
+            cmd
+        }
+    };
+
+    cmd.current_dir(&flutter_ui)
+        .env("PARABOLA_MEDIA_WORKER", "1")
+        .env("PARABOLA_MEDIA_SURFACE", surface.env_value())
+        .env("PARABOLA_MEDIA_SOCKET", endpoint)
+        .env("PARABOLA_MEDIA_TOKEN", token)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("Spawn media worker for {surface:?}: {e}"))
+}
+
+/// Waits for the worker to dial back, failing fast if the child exits first.
+fn await_worker_connection<T>(
+    child: &mut Child,
+    surface: RenderSurfaceMode,
+    mut accept: impl FnMut() -> std::io::Result<T>,
+) -> Result<T, String> {
+    let deadline = Instant::now() + Duration::from_secs(15);
+    loop {
+        match accept() {
+            Ok(conn) => return Ok(conn),
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                if let Some(status) = child
+                    .try_wait()
+                    .map_err(|we| format!("Wait worker startup: {we}"))?
+                {
+                    let mut err_msg = String::new();
+                    if let Some(mut stderr) = child.stderr.take() {
+                        let _ = stderr.read_to_string(&mut err_msg);
+                    }
+                    return Err(format!(
+                        "Flutter media worker ({surface:?}) exited during startup with {status}: {}",
+                        err_msg.trim()
+                    ));
+                }
+                if Instant::now() >= deadline {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(format!(
+                        "Timed out waiting 15s for Flutter media worker ({surface:?}) to connect"
+                    ));
+                }
+                std::thread::sleep(Duration::from_millis(12));
+            }
+            Err(e) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!("Accept media socket failed: {e}"));
+            }
+        }
+    }
+}
+
+/// Puts an accepted connection into request/response mode and verifies the
+/// worker handshake token (see [`new_worker_token`]).
+fn attach_worker_stream(stream: &mut WorkerStream, token: &str) -> Result<(), String> {
+    stream
+        .set_nonblocking(false)
+        .map_err(|e| format!("Configure accepted media socket: {e}"))?;
+    stream.set_read_timeout(Some(Duration::from_secs(5))).ok();
+    let mut got = [0u8; WORKER_TOKEN_LEN];
+    stream
+        .read_exact(&mut got)
+        .map_err(|e| format!("Read media worker handshake: {e}"))?;
+    if got.as_slice() != token.as_bytes() {
+        return Err("Media worker handshake rejected: token mismatch".to_string());
+    }
+    stream.set_read_timeout(Some(Duration::from_secs(20))).ok();
+    Ok(())
+}
 
 fn ensure_media_worker_dill(root: &Path, sdk: &FlutterSdkPaths) -> Result<PathBuf, String> {
     let flutter_ui = root.join("flutter_ui");
@@ -1420,6 +1615,7 @@ struct CapturedFrameHeader {
 
 struct FlutterRenderWorker {
     surface: RenderSurfaceMode,
+    /// `<path>` on Unix, `127.0.0.1:<port>` on Windows.
     sock_path: PathBuf,
     stream: WorkerStream,
     child: Child,
@@ -1432,24 +1628,27 @@ impl FlutterRenderWorker {
         {
             Self::spawn_unix(surface)
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            Self::spawn_windows(surface)
+        }
+        #[cfg(all(not(unix), not(windows)))]
         {
             Err(format!(
-                "{surface:?}: the Flutter media render worker is only available on Linux and macOS so far"
+                "{surface:?}: the Flutter media render worker is not available on this platform yet"
             ))
         }
     }
 
     #[cfg(unix)]
     fn spawn_unix(surface: RenderSurfaceMode) -> Result<Self, String> {
-        let root = workspace_root();
-        let flutter_ui = root.join("flutter_ui");
         let seq = NEXT_SOCK_SEQ.fetch_add(1, Ordering::Relaxed);
         let sock_path = std::env::temp_dir().join(format!(
             "parabola_media_{}_{seq}.sock",
             std::process::id()
         ));
         let _ = fs::remove_file(&sock_path);
+        let token = new_worker_token()?;
 
         let listener = UnixListener::bind(&sock_path)
             .map_err(|e| format!("Bind unix socket {}: {e}", sock_path.display()))?;
@@ -1457,111 +1656,68 @@ impl FlutterRenderWorker {
             .set_nonblocking(true)
             .map_err(|e| format!("Set nonblocking unix listener: {e}"))?;
 
-        let mut child = match surface {
-            RenderSurfaceMode::InvisibleWindow | RenderSurfaceMode::VisibleWindow => {
-                let bin = flutter_ui.join("build/linux/x64/release/bundle/flutter_ui");
-                if !bin.exists() {
-                    let _ = fs::remove_file(&sock_path);
-                    return Err(format!(
-                        "Release Flutter bundle missing at {}. Run `flutter build linux --release`.",
-                        bin.display()
-                    ));
-                }
-                let has_display = std::env::var("DISPLAY").is_ok_and(|s| !s.is_empty())
-                    || std::env::var("WAYLAND_DISPLAY").is_ok_and(|s| !s.is_empty());
-                if !has_display {
-                    let _ = fs::remove_file(&sock_path);
-                    return Err(format!(
-                        "{:?} requires DISPLAY or WAYLAND_DISPLAY; use HeadlessOffscreen when running displayless.",
-                        surface
-                    ));
-                }
-                Command::new(&bin)
-                    .current_dir(&flutter_ui)
-                    .arg("--parabola-media-worker")
-                    .env("PARABOLA_MEDIA_WORKER", "1")
-                    .env("PARABOLA_MEDIA_SURFACE", surface.env_value())
-                    .env("PARABOLA_MEDIA_SOCKET", &sock_path)
-                    .stdin(Stdio::null())
-                    .stdout(Stdio::null())
-                    .stderr(Stdio::piped())
-                    .spawn()
-                    .map_err(|e| format!("Spawn Flutter worker {}: {e}", bin.display()))?
-            }
-            RenderSurfaceMode::HeadlessOffscreen => {
-                let sdk = resolve_flutter_sdk_paths().ok_or_else(|| {
-                    "Flutter SDK / flutter_tester not found on PATH for HeadlessOffscreen mode"
-                        .to_string()
-                })?;
-                let dill = ensure_media_worker_dill(&root, &sdk)?;
-                let assets_dir = flutter_ui.join("build/flutter_assets");
-                let mut cmd = Command::new(&sdk.flutter_tester);
-                cmd.current_dir(&flutter_ui)
-                    .arg("--non-interactive")
-                    .arg("--run-forever")
-                    .arg("--disable-vm-service")
-                    .arg("--skia-deterministic-rendering")
-                    .arg(format!("--flutter-assets-dir={}", assets_dir.display()))
-                    .arg(format!("--icu-data-file-path={}", sdk.icudtl_dat.display()))
-                    .arg(&dill)
-                    .env_remove("DISPLAY")
-                    .env_remove("WAYLAND_DISPLAY")
-                    .env("PARABOLA_MEDIA_WORKER", "1")
-                    .env("PARABOLA_MEDIA_SURFACE", surface.env_value())
-                    .env("PARABOLA_MEDIA_SOCKET", &sock_path)
-                    .stdin(Stdio::null())
-                    .stdout(Stdio::null())
-                    .stderr(Stdio::piped());
-                cmd.spawn()
-                    .map_err(|e| format!("Spawn flutter_tester headless worker: {e}"))?
+        let mut child = match launch_worker(surface, &sock_path, &token) {
+            Ok(child) => child,
+            Err(e) => {
+                let _ = fs::remove_file(&sock_path);
+                return Err(e);
             }
         };
 
-        let deadline = Instant::now() + Duration::from_secs(15);
-        let stream = loop {
-            match listener.accept() {
-                Ok((s, _)) => {
-                    s.set_nonblocking(false)
-                        .map_err(|e| format!("Configure accepted media socket: {e}"))?;
-                    s.set_read_timeout(Some(Duration::from_secs(20))).ok();
-                    break s;
-                }
-                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                    if let Some(status) = child
-                        .try_wait()
-                        .map_err(|we| format!("Wait worker startup: {we}"))?
-                    {
-                        let mut err_msg = String::new();
-                        if let Some(mut stderr) = child.stderr.take() {
-                            let _ = stderr.read_to_string(&mut err_msg);
-                        }
-                        let _ = fs::remove_file(&sock_path);
-                        return Err(format!(
-                            "Flutter media worker ({:?}) exited during startup with {}: {}",
-                            surface,
-                            status,
-                            err_msg.trim()
-                        ));
-                    }
-                    if Instant::now() >= deadline {
-                        let _ = child.kill();
-                        let _ = child.wait();
-                        let _ = fs::remove_file(&sock_path);
-                        return Err(format!(
-                            "Timed out waiting 15s for Flutter media worker ({:?}) to connect",
-                            surface
-                        ));
-                    }
-                    std::thread::sleep(Duration::from_millis(12));
-                }
-                Err(e) => {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    let _ = fs::remove_file(&sock_path);
-                    return Err(format!("Accept media socket failed: {e}"));
-                }
+        let mut stream = match await_worker_connection(&mut child, surface, || {
+            listener.accept().map(|(stream, _)| stream)
+        }) {
+            Ok(stream) => stream,
+            Err(e) => {
+                let _ = fs::remove_file(&sock_path);
+                return Err(e);
             }
         };
+
+        if let Err(e) = attach_worker_stream(&mut stream, &token) {
+            let _ = child.kill();
+            let _ = child.wait();
+            let _ = fs::remove_file(&sock_path);
+            return Err(e);
+        }
+
+        let child_pid = child.id();
+        Ok(Self {
+            surface,
+            sock_path,
+            stream,
+            child,
+            child_pid,
+        })
+    }
+
+    /// Windows spawn path: the same worker protocol over a
+    /// `127.0.0.1:<ephemeral>` TCP socket (the Dart VM exposes no Unix domain
+    /// sockets on Windows) and no display-server requirement.
+    #[cfg(windows)]
+    fn spawn_windows(surface: RenderSurfaceMode) -> Result<Self, String> {
+        let listener = TcpListener::bind(("127.0.0.1", 0u16))
+            .map_err(|e| format!("Bind worker TCP listener: {e}"))?;
+        listener
+            .set_nonblocking(true)
+            .map_err(|e| format!("Set nonblocking TCP listener: {e}"))?;
+        let port = listener
+            .local_addr()
+            .map_err(|e| format!("Read worker TCP address: {e}"))?
+            .port();
+        let sock_path = PathBuf::from(format!("127.0.0.1:{port}"));
+        let token = new_worker_token()?;
+
+        let mut child = launch_worker(surface, &sock_path, &token)?;
+
+        let mut stream =
+            await_worker_connection(&mut child, surface, || listener.accept().map(|(s, _)| s))?;
+
+        if let Err(e) = attach_worker_stream(&mut stream, &token) {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(e);
+        }
 
         let child_pid = child.id();
         Ok(Self {
@@ -1700,6 +1856,8 @@ impl Drop for FlutterRenderWorker {
                 }
             }
         }
+        // Unix sockets live on disk; on Windows `sock_path` is a `host:port`
+        // string and this removal simply fails, which is harmless.
         let _ = fs::remove_file(&self.sock_path);
     }
 }

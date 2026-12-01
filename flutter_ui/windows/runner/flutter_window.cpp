@@ -1,5 +1,6 @@
 #include "flutter_window.h"
 
+#include <cstring>
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -13,6 +14,19 @@ FlutterWindow::~FlutterWindow() {}
 bool FlutterWindow::OnCreate() {
   if (!Win32Window::OnCreate()) {
     return false;
+  }
+
+  // Detect the headless media worker and hide the window for the invisible
+  // surface (matching the Linux runner, which skips gtk_widget_show).
+  char worker_env[16] = {0};
+  char surface_env[16] = {0};
+  if (::GetEnvironmentVariableA("PARABOLA_MEDIA_WORKER", worker_env,
+                                sizeof(worker_env)) > 0 &&
+      worker_env[0] == '1') {
+    ::GetEnvironmentVariableA("PARABOLA_MEDIA_SURFACE", surface_env,
+                              sizeof(surface_env));
+    media_worker_hidden_ = (surface_env[0] == '\0' ||
+                            std::strcmp(surface_env, "visible") != 0);
   }
 
   RECT frame = GetClientArea();
@@ -32,7 +46,9 @@ bool FlutterWindow::OnCreate() {
   parabola_plugin_->IngestCommandLineArgs(launch_args_);
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
-    this->Show();
+    if (!media_worker_hidden_) {
+      this->Show();
+    }
   });
 
   // Flutter can complete the first frame before the "show window" callback is

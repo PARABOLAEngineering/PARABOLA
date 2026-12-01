@@ -98,7 +98,7 @@ All production controls are wired as strongly typed intents:
   - *GPU path:* Realized GTK/FlView with RGBA visual, `#00000000` background, `gtk_widget_show` skipped (`my_application.cc`, compiled with `-Wall -Werror`).
   - *Displayless CPU path:* `flutter_tester` executing compiled `media_worker.dill` (`56M`), zero X11/Wayland socket needed.
 - **macOS (Architecture Ready):** Offscreen `NSWindow` with `alphaValue = 0.0` / `ignoresMouseEvents = true` for Metal Impeller GPU rendering, or headless `FlutterEngine` texture target.
-- **Windows (Architecture Ready):** Hidden Win32 `HWND` (`ShowWindow(SW_HIDE)`) or headless ANGLE/D3D11 surface feeding `FlutterDesktopEngine`.
+- **Windows (Implemented):** Hidden Win32 `HWND` (`flutter_window.cpp` never calls `Show()` for the worker, compiled with `/W4 /WX`), worker protocol over a `127.0.0.1:<ephemeral>` TCP socket (the Dart VM has no Unix domain sockets there) authenticated by a per-spawn handshake token.
 - **Android / iOS (Architecture Ready):** Offscreen `SurfaceTexture` / `CVPixelBuffer`-backed `FlutterEngine` instances without attaching a visible view controller/activity.
 
 ---

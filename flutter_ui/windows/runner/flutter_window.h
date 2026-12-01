@@ -29,6 +29,11 @@ class FlutterWindow : public Win32Window {
   flutter::DartProject project_;
   std::vector<std::string> launch_args_;
 
+  // When PARABOLA runs as the media render worker (PARABOLA_MEDIA_WORKER=1) on
+  // an invisible surface, the top-level window is realised but never shown, so
+  // the desktop stays clean while the offscreen pipeline rasterises.
+  bool media_worker_hidden_ = false;
+
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
   std::unique_ptr<ParabolaWindowsPlugin> parabola_plugin_;
