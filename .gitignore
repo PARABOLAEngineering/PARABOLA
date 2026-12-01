@@ -61,3 +61,13 @@ editions/store/.applied
 parity_bench/reference/
 # Windows cross-build output (scripts/check_windows_build.sh)
 /target-win/
+
+# SkillDB
+.skilldb/
+.skilldbrc
+
+# Local cargo registry cache used by sandboxed builds
+/.cargo/
+
+# Lean build transcripts (formal/scripts/verify.sh writes .lake/verify-*.log)
+formal/.lake-*.log
