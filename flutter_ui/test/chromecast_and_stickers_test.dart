@@ -559,7 +559,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('CastConnectSheet is release-gated by default and connects when enabled', (tester) async {
+    testWidgets('CastConnectSheet stays shut when gated and connects when enabled', (tester) async {
+      ParabolaFeatureGates.debugOverrideCastingEnabled = false;
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.darkTheme,

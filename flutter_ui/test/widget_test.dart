@@ -2049,7 +2049,7 @@ lon = -85.18383
         find.byKey(const Key('chart_desktop_wide_layout')),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('chart_cast_btn')), findsNothing);
+      expect(find.byKey(const Key('chart_cast_btn')), findsOneWidget);
       expect(find.byKey(const Key('chart_embedded_timeline_scrubber')),
           findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -2059,7 +2059,7 @@ lon = -85.18383
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(find.byKey(const Key('chart_desktop_wide_layout')), findsNothing);
-      expect(find.byKey(const Key('chart_cast_btn')), findsNothing);
+      expect(find.byKey(const Key('chart_cast_btn')), findsNothing); // in the techniques menu on phones
       expect(find.byKey(const Key('chart_embedded_timeline_scrubber')),
           findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -2169,8 +2169,11 @@ lon = -85.18383
           expect(htmlRes.statusCode, HttpStatus.ok);
           expect(htmlRes.body, contains('PARABOLA WIDE STAGE'));
 
-          final stateRes = await rawHttpGet(baseUri.resolve('/state'));
+          final stateRes = await rawHttpGet(baseUri.resolve('state'));
           expect(stateRes.statusCode, HttpStatus.ok);
+          // Without the session token the server reveals nothing.
+          final noToken = await rawHttpGet(baseUri.resolve('/state'));
+          expect(noToken.statusCode, HttpStatus.notFound);
           final decoded = jsonDecode(stateRes.body) as Map<String, dynamic>;
           expect(decoded['viewMode'], isNotNull);
         } finally {
@@ -2445,7 +2448,7 @@ lon = -85.18383
           expect(htmlRes.body, contains('obj.lon'));
           expect(htmlRes.body, contains('renderZrTable'));
 
-          final stateRes = await rawHttpGet(baseUri.replace(path: '/state'));
+          final stateRes = await rawHttpGet(baseUri.resolve('state'));
           expect(stateRes.statusCode, HttpStatus.ok);
           final stateJson = jsonDecode(stateRes.body) as Map<String, dynamic>;
           if (ParabolaBridge.isAvailable) {

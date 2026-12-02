@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' show Random;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../data/world_coastlines.dart' show kGlobeLandRings;
 import '../ffi_bridge.dart';
@@ -378,6 +380,9 @@ class CastSessionService extends ChangeNotifier {
 
   HttpServer? _lanServer;
   String? _lanServerUrl;
+  // Unguessable first path segment: the stage carries birth data, and the
+  // server listens on the whole LAN, so only holders of the URL get in.
+  String _lanToken = '';
   final Set<WebSocket> _wsClients = {};
   WebSocket? _remoteClientWs;
   CastV2Client? _castV2Client;
@@ -687,7 +692,26 @@ class CastSessionService extends ChangeNotifier {
     }
     _ensureLiveComputation();
     _broadcastState();
-    notifyListeners();
+    _notifyOutsideBuild();
+  }
+
+  bool _notifyQueued = false;
+
+  /// Screens sync the stage from their own change handlers, which can fire
+  /// while a frame is building (e.g. a chart loading in didChangeDependencies);
+  /// rebuilding listeners then is an error, so defer to after that frame.
+  void _notifyOutsideBuild() {
+    if (SchedulerBinding.instance.schedulerPhase !=
+        SchedulerPhase.persistentCallbacks) {
+      notifyListeners();
+      return;
+    }
+    if (_notifyQueued) return;
+    _notifyQueued = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _notifyQueued = false;
+      notifyListeners();
+    });
   }
 
   void syncFromWindingController(
@@ -1243,7 +1267,7 @@ class CastSessionService extends ChangeNotifier {
           _lanServer!.address,
           targetHost: targetHost,
         );
-        _lanServerUrl = 'http://$matchedIp:${_lanServer!.port}/';
+        _lanServerUrl = 'http://$matchedIp:${_lanServer!.port}/$_lanToken/';
       }
       _ensureLiveComputation();
       return _lanServerUrl;
@@ -1252,11 +1276,26 @@ class CastSessionService extends ChangeNotifier {
     final address = bindAddress ?? InternetAddress.anyIPv4;
     final server = await HttpServer.bind(address, port);
     _lanServer = server;
+    final rng = Random.secure();
+    _lanToken = List.generate(16, (_) => rng.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+    final tokenPrefix = '/$_lanToken';
     final hostIp = await _resolveLanDisplayHost(address, targetHost: targetHost);
-    _lanServerUrl = 'http://$hostIp:${server.port}/';
+    _lanServerUrl = 'http://$hostIp:${server.port}/$_lanToken/';
 
     server.listen((HttpRequest req) async {
       try {
+        final rawPath = req.uri.path;
+        if (rawPath != tokenPrefix && !rawPath.startsWith('$tokenPrefix/')) {
+          req.response.statusCode = HttpStatus.notFound;
+          await req.response.close();
+          return;
+        }
+        final path = rawPath.substring(tokenPrefix.length);
+        if (path.isEmpty) {
+          await req.response.redirect(Uri.parse('$tokenPrefix/'),
+              status: HttpStatus.movedPermanently);
+          return;
+        }
         _applyCorsHeaders(req.response);
         if (req.method.toUpperCase() == 'OPTIONS') {
           req.response.statusCode = HttpStatus.noContent;
@@ -1264,7 +1303,7 @@ class CastSessionService extends ChangeNotifier {
           return;
         }
         if (WebSocketTransformer.isUpgradeRequest(req) &&
-            req.uri.path == '/ws') {
+            path == '/ws') {
           final ws = await WebSocketTransformer.upgrade(req);
           _wsClients.add(ws);
           _peekPhoneUi = false;
@@ -1301,7 +1340,7 @@ class CastSessionService extends ChangeNotifier {
           return;
         }
 
-        if (req.uri.path == '/coastlines.json') {
+        if (path == '/coastlines.json') {
           req.response.statusCode = HttpStatus.ok;
           req.response.headers.contentType = ContentType.json;
           req.response.headers.set('Cache-Control', 'public, max-age=3600');
@@ -1310,7 +1349,7 @@ class CastSessionService extends ChangeNotifier {
           return;
         }
 
-        if (req.uri.path == '/state') {
+        if (path == '/state') {
           _ensureLiveComputation();
           req.response.statusCode = HttpStatus.ok;
           req.response.headers.contentType = ContentType.json;
@@ -1320,7 +1359,7 @@ class CastSessionService extends ChangeNotifier {
           return;
         }
 
-        if (req.uri.path == '/stage_frame.png') {
+        if (path == '/stage_frame.png') {
           _ensureLiveComputation();
           Uint8List? png;
           if (ParabolaBridge.isAvailable) {
@@ -1341,7 +1380,7 @@ class CastSessionService extends ChangeNotifier {
           return;
         }
 
-        if (req.uri.path == '/health') {
+        if (path == '/health') {
           req.response.statusCode = HttpStatus.ok;
           req.response.headers.contentType = ContentType.json;
           req.response.write('{"ok":true,"app":"PARABOLA","revision":${_state.revision}}');
@@ -1655,7 +1694,7 @@ let currentState = __INITIAL_STATE_JSON__;
 let coastlineRings = [];
 let activeWs = null;
 
-fetch("/coastlines.json").then(r => r.ok ? r.json() : []).then(rings => {
+fetch("coastlines.json").then(r => r.ok ? r.json() : []).then(rings => {
   if (Array.isArray(rings)) {
     coastlineRings = rings;
     if (currentState.viewMode === "acg_globe") render(currentState);
@@ -2182,7 +2221,7 @@ function render(st) {
 render(currentState);
 function connectWs() {
   const proto = location.protocol === "https:" ? "wss://" : "ws://";
-  const ws = new WebSocket(proto + location.host + "/ws");
+  const ws = new WebSocket(proto + location.host + location.pathname.replace(/\/?$/, "/") + "ws");
   activeWs = ws;
   const dot = document.getElementById("wsDot");
   ws.onopen = () => dot.classList.remove("offline");

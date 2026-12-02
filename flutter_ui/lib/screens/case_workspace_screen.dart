@@ -1248,28 +1248,6 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         ),
         actions: [
           const LanguageQuickToggleButton(),
-          if (ParabolaFeatureGates.castingEnabled)
-            IconButton(
-              tooltip: 'Cast Case to Wide Display',
-              style: IconButton.styleFrom(
-                tapTargetSize: MaterialTapTargetSize.padded,
-                minimumSize: Size.square(40),
-                padding: EdgeInsets.zero,
-              ),
-              icon: Icon(PIcons.cast_rounded,
-                  color: AppTheme.secondary, size: 18),
-              onPressed: () {
-                final primary = _primaryChart;
-                if (primary != null) {
-                  CastSessionService.instance.loadCaseChartOnStage(
-                    caseId: _caseId,
-                    caseTitle: title,
-                    chart: primary,
-                  );
-                }
-                showCastConnectSheet(context);
-              },
-            ),
           IconButton(
             tooltip: 'Open in Planetarium',
             style: IconButton.styleFrom(
@@ -1342,6 +1320,16 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 if (updated != null && mounted) {
                   setState(() => _caseData = updated);
                 }
+              } else if (v == 'cast') {
+                final primary = _primaryChart;
+                if (primary != null) {
+                  CastSessionService.instance.loadCaseChartOnStage(
+                    caseId: _caseId,
+                    caseTitle: title,
+                    chart: primary,
+                  );
+                }
+                await showCastConnectSheet(context);
               } else if (v == 'wallpaper') {
                 await showChartWallpaperSheet(context);
               } else if (v == 'lenses') {
@@ -1402,6 +1390,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
               ),
               const PopupMenuDivider(),
+              if (ParabolaFeatureGates.castingEnabled)
+                PopupMenuItem(
+                  key: const Key('workspace_menu_cast'),
+                  value: 'cast',
+                  child: ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(PIcons.cast_rounded, color: AppTheme.primary),
+                    title: Text('Cast to Wide Display',
+                        style: TextStyle(color: AppTheme.text)),
+                  ),
+                ),
               PopupMenuItem(
                 key: const Key('workspace_menu_wallpaper'),
                 value: 'wallpaper',

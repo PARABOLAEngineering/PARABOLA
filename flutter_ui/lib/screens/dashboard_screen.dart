@@ -1130,16 +1130,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 onPressed: () => Navigator.pushNamed(context, '/appearance'),
               ),
-              if (ParabolaFeatureGates.castingEnabled)
-                _dashBarBtn(
-                  key: const Key('dashboard_cast_btn'),
-                  tooltip: 'Cast / Wide TV Stage',
-                  icon: Icon(
-                    PIcons.cast_rounded,
-                    color: AppTheme.secondary,
-                  ),
-                  onPressed: () => showCastConnectSheet(context),
-                ),
               if (devEnabled)
                 _dashBarBtn(
                   key: const Key('dashboard_diagnostics_btn'),
@@ -1195,6 +1185,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       break;
                     case 'wallpaper':
                       showChartWallpaperSheet(context);
+                      break;
+                    case 'cast':
+                      showCastConnectSheet(context);
                       break;
                     case 'contribute':
                       showKnowledgeEntryEditorSheet(context);
@@ -1257,6 +1250,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     iconColor: AppTheme.primary,
                     label: 'Default Chart Settings',
                   ),
+                  if (ParabolaFeatureGates.castingEnabled)
+                    themedMenuItem(
+                      value: 'cast',
+                      icon: PIcons.cast_rounded,
+                      iconColor: AppTheme.secondary,
+                      label: 'Cast / Wide TV Stage',
+                    ),
                   const PopupMenuDivider(),
                   themedMenuItem(
                     value: 'lenses',

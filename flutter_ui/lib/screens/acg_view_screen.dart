@@ -596,6 +596,36 @@ class _ACGViewScreenState extends State<ACGViewScreen>
       fallback: '',
     );
 
+    final narrowBar = MediaQuery.sizeOf(context).width < 600;
+    final barActions = <(Key?, IconData, String, VoidCallback)>[
+      if (ParabolaFeatureGates.castingEnabled)
+        (const Key('acg_cast_btn'), PIcons.cast_rounded, 'Cast 3D Globe to Wide Display', () {
+          CastSessionService.instance.syncContext(
+            viewMode: 'acg_globe',
+            title: chartTitle.isNotEmpty ? 'ACG • $chartTitle' : 'Astrocartography Globe',
+            jdUt: _jdUt,
+            globeLat: _centerLatDeg,
+            globeLon: _centerLonDeg,
+            globeZoom: _zoom,
+            acg2dMode: !_isGlobeMode,
+            acgCurves: curves,
+            acgCities: cities,
+            acgParans: parans,
+          );
+          showCastConnectSheet(context);
+        }),
+      if (_jdUt != null)
+        (const Key('acg_export_send_btn'), PIcons.ios_share_rounded, 'Export ACG Report', () {
+          showExportAndSendSheet(
+            context,
+            artifactKind: 'acg',
+            title: chartTitle.isNotEmpty ? 'ACG • $chartTitle' : 'ACG Report',
+            jdUt: _jdUt,
+          );
+        }),
+      if (_jdUt != null)
+        (null, PIcons.refresh, 'Recompute Lines & Parans', _fetchAcgData),
+    ];
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -621,58 +651,39 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         ),
         actions: [
           const LanguageQuickToggleButton(),
-          if (ParabolaFeatureGates.castingEnabled)
-            IconButton(
-              tooltip: 'Cast 3D Globe to Wide Display',
-              style: IconButton.styleFrom(
-                tapTargetSize: MaterialTapTargetSize.padded,
-                minimumSize: Size.square(40),
-                padding: EdgeInsets.zero,
-              ),
-              icon: Icon(PIcons.cast_rounded,
-                  color: AppTheme.secondary, size: 19),
-              onPressed: () {
-                CastSessionService.instance.syncContext(
-                  viewMode: 'acg_globe',
-                  title: chartTitle.isNotEmpty
-                      ? 'ACG • $chartTitle'
-                      : 'Astrocartography Globe',
-                  jdUt: _jdUt,
-                  globeLat: _centerLatDeg,
-                  globeLon: _centerLonDeg,
-                  globeZoom: _zoom,
-                  acg2dMode: !_isGlobeMode,
-                  acgCurves: curves,
-                  acgCities: cities,
-                  acgParans: parans,
-                );
-                showCastConnectSheet(context);
-              },
-            ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             child: _buildModeToggle(),
           ),
-          if (_jdUt != null)
-            IconButton(
-              key: const Key('acg_export_send_btn'),
-              icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 19),
-              tooltip: 'Export ACG Report',
-              onPressed: () {
-                showExportAndSendSheet(
-                  context,
-                  artifactKind: 'acg',
-                  title: chartTitle.isNotEmpty ? 'ACG • $chartTitle' : 'ACG Report',
-                  jdUt: _jdUt,
-                );
-              },
-            ),
-          if (_jdUt != null)
-            IconButton(
-              icon: const Icon(PIcons.refresh, size: 20),
-              tooltip: 'Recompute Lines & Parans',
-              onPressed: _fetchAcgData,
-            ),
+          // Phones can't fit three more icons beside the mode toggle.
+          if (narrowBar)
+            PopupMenuButton<VoidCallback>(
+              key: const Key('acg_more_menu_btn'),
+              tooltip: 'More',
+              icon: Icon(PIcons.more_horiz_rounded, color: AppTheme.secondary),
+              onSelected: (run) => run(),
+              itemBuilder: (_) => [
+                for (final a in barActions)
+                  PopupMenuItem<VoidCallback>(
+                    key: a.$1,
+                    value: a.$4,
+                    child: ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(a.$2, color: AppTheme.secondary),
+                      title: Text(a.$3),
+                    ),
+                  ),
+              ],
+            )
+          else
+            for (final a in barActions)
+              IconButton(
+                key: a.$1,
+                tooltip: a.$3,
+                icon: Icon(a.$2, color: AppTheme.secondary, size: 19),
+                onPressed: a.$4,
+              ),
           const SizedBox(width: 4),
         ],
       ),

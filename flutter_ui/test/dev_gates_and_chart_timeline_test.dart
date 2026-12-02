@@ -28,7 +28,7 @@ void main() {
     testWidgets(
       'Release build defaults hide unready gates and Dev Console while reopening Classical Library; Developer Options unlocks Diagnostics',
       (tester) async {
-        expect(ParabolaFeatureGates.castingEnabled, isFalse);
+        expect(ParabolaFeatureGates.castingEnabled, isTrue);
         expect(ParabolaFeatureGates.arSkyCameraEnabled, isFalse);
         expect(ParabolaFeatureGates.messagingStickersEnabled, isFalse);
         expect(ParabolaFeatureGates.directCloudOAuthEnabled, isFalse);
@@ -132,6 +132,8 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         expect(find.text('Aphelion Intent Bus'), findsOneWidget);
+        // Casting is released: it lives in the More menu, not the narrow bar.
+        expect(find.text('Cast / Wide TV Stage'), findsOneWidget);
         await tester.tapAt(const Offset(10, 10));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -188,6 +190,7 @@ void main() {
     testWidgets(
       'ParabolaCastShell & showCastConnectSheet stay dormant when casting is gated',
       (tester) async {
+        ParabolaFeatureGates.debugOverrideCastingEnabled = false;
         tester.view.physicalSize = const Size(360, 800);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() => tester.view.resetPhysicalSize());

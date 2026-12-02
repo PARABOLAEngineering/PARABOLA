@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 
 /// Centralized release feature gates for PARABOLA UI.
 ///
-/// Unready surfaces (Casting, AR Sky Camera, Messaging Stickers, Direct Cloud
+/// Unready surfaces (AR Sky Camera, Messaging Stickers, Direct Cloud
 /// OAuth) remain inaccessible in release builds until enabled in a future update.
 class ParabolaFeatureGates {
   ParabolaFeatureGates._();
 
-  static const bool _kReleaseCastingEnabled = false;
+  static const bool _kReleaseCastingEnabled = true;
   static const bool _kReleaseKnowledgeLibraryEnabled = true;
   static const bool _kReleaseArSkyCameraEnabled = false;
   static const bool _kReleaseMessagingStickersEnabled = false;

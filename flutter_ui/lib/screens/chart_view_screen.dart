@@ -2736,7 +2736,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             tooltip: 'Spoken Chart Briefing & Clock-Face Wheel',
             onPressed: _openSpokenChartBriefing,
           ),
-          if (ParabolaFeatureGates.castingEnabled)
+          // Under 400 dp the bar can't take another icon; Cast moves into
+          // the techniques menu there.
+          if (ParabolaFeatureGates.castingEnabled &&
+              MediaQuery.sizeOf(context).width >= 400)
             _barIconBtn(
               key: const Key('chart_cast_btn'),
               icon: PIcons.cast_rounded,
@@ -2786,6 +2789,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   'siderealConfig': w.siderealConfig,
               };
               switch (value) {
+                case 'cast':
+                  _syncCastStage();
+                  await showCastConnectSheet(context);
+                  break;
                 case 'zr':
                   await Navigator.pushNamed(context, '/zr_view',
                       arguments: baseArgs);
@@ -2843,6 +2850,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               }
             },
             itemBuilder: (context) => [
+              if (ParabolaFeatureGates.castingEnabled &&
+                  MediaQuery.sizeOf(context).width < 400)
+                themedMenuItem(
+                  key: const Key('chart_tech_cast'),
+                  value: 'cast',
+                  icon: PIcons.cast_rounded,
+                  iconColor: AppTheme.secondary,
+                  label: 'Cast / Wide TV Stage',
+                ),
               themedMenuItem(
                 key: const Key('chart_tech_zr'),
                 value: 'zr',
