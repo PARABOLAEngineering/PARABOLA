@@ -274,7 +274,7 @@ void main() {
 
   group('3. Liquid Glass, Frosted Glass & Neon Terminal Themes', () {
     test('All builtin themes pass WCAG AA contrast audit', () {
-      expect(kBuiltinThemes.length, 10);
+      expect(kBuiltinThemes.length, 16);
       for (final t in kBuiltinThemes) {
         final summary = ThemeContrastSummary.computeLocal(t);
         expect(
