@@ -182,6 +182,12 @@ void _registerParabolaLicenses() {
       dejavuText = await rootBundle.loadString('assets/fonts/DEJAVU-LICENSE.txt');
     } catch (_) {}
     yield LicenseEntryWithLineBreaks(<String>['DejaVu Sans Fonts'], dejavuText);
+    var interText = 'Inter 4.1, Copyright (c) 2016 The Inter Project Authors. '
+        'SIL Open Font License 1.1.';
+    try {
+      interText = await rootBundle.loadString('assets/fonts/inter/OFL.txt');
+    } catch (_) {}
+    yield LicenseEntryWithLineBreaks(<String>['Inter (typeface)'], interText);
     yield const LicenseEntryWithLineBreaks(
       <String>['Mononoki Nerd Font'],
       'Mononoki Nerd Font (fonts/MononokiNerdFont-Regular.ttf)\n'
@@ -414,6 +420,7 @@ class _ParabolaAppState extends State<ParabolaApp>
           key: ValueKey(appKeyStr),
           title: appTitle,
           theme: AppTheme.themeData,
+          scrollBehavior: const ParabolaScrollBehavior(),
           locale: AppThemeController.instance.activeLocale,
           supportedLocales: kParabolaSupportedLocales,
           localizationsDelegates: const [

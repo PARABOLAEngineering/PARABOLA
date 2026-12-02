@@ -3789,6 +3789,19 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      // One iOS-style typeface on every OS (Apple's SF can't ship off Apple
+      // platforms; Inter is the usual stand-in). Hacker keeps its monospace.
+      fontFamily: hacker ? null : 'Inter',
+      // iOS gives tap feedback as a brief tint, not a ripple.
+      splashFactory: NoSplash.splashFactory,
+      splashColor: Colors.transparent,
+      highlightColor: p.text.withValues(alpha: p.isDark ? 0.10 : 0.07),
+      cupertinoOverrideTheme: CupertinoThemeData(
+        brightness: brightness,
+        primaryColor: p.primary,
+        scaffoldBackgroundColor: p.background,
+        barBackgroundColor: appBarBg,
+      ),
       scaffoldBackgroundColor: p.background,
       primaryColor: p.primary,
       cardColor: cardSurfaceColor,
@@ -3994,4 +4007,18 @@ PopupMenuItem<String> themedMenuItem({
       title: Text(label, style: TextStyle(color: AppTheme.text)),
     ),
   );
+}
+
+/// iOS scrolling on every OS: rubber-band bounce, no Material glow/stretch.
+class ParabolaScrollBehavior extends MaterialScrollBehavior {
+  const ParabolaScrollBehavior();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) =>
+      const BouncingScrollPhysics(parent: RangeMaintainingScrollPhysics());
+
+  @override
+  Widget buildOverscrollIndicator(
+          BuildContext context, Widget child, ScrollableDetails details) =>
+      child;
 }
