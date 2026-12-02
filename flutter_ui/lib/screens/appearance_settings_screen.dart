@@ -1016,6 +1016,24 @@ class _AppearanceAndAccessibilityScreenState
                 ctrl.updateAccessibility(a11y.copyWith(displayScale: v));
               },
             ),
+            label('Clock'),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (v, text) in const [
+                  ('system', 'Phone setting'),
+                  ('h12', '12-hour (6:12 PM)'),
+                  ('h24', '24-hour (18:12)'),
+                ])
+                  ChoiceChip(
+                    key: Key('clock_format_$v'),
+                    label: Text(text),
+                    selected: a11y.clockFormat == v,
+                    onSelected: (_) =>
+                        ctrl.updateAccessibility(a11y.copyWith(clockFormat: v)),
+                  ),
+              ],
+            ),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
@@ -1025,6 +1043,7 @@ class _AppearanceAndAccessibilityScreenState
                   readingFont: 'default',
                   largeTextScale: 1.0,
                   displayScale: 1.0,
+                  clockFormat: 'system',
                 )),
                 child: const Text('Reset display & reading'),
               ),

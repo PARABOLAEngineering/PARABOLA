@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import '../data/world_coastlines.dart' show kGlobeLandRings;
 import '../ffi_bridge.dart';
 import '../planetarium/planetarium_scene.dart';
+import '../screens/wide_stage_screen.dart' show renderTvStagePng;
 import '../winding_controller.dart';
 import 'castv2_client.dart';
 import 'mdns_cast_discovery.dart';
@@ -383,6 +384,8 @@ class CastSessionService extends ChangeNotifier {
   // Unguessable first path segment: the stage carries birth data, and the
   // server listens on the whole LAN, so only holders of the URL get in.
   String _lanToken = '';
+  Uint8List? _tvFrame;
+  int _tvFrameRev = -1;
   final Set<WebSocket> _wsClients = {};
   WebSocket? _remoteClientWs;
   CastV2Client? _castV2Client;
@@ -1362,7 +1365,18 @@ class CastSessionService extends ChangeNotifier {
         if (path == '/stage_frame.png') {
           _ensureLiveComputation();
           Uint8List? png;
-          if (ParabolaBridge.isAvailable) {
+          // The designed TV workspace; the Rust image is the fallback.
+          try {
+            final rev = _state.revision;
+            if (_tvFrameRev != rev || _tvFrame == null) {
+              _tvFrame = await renderTvStagePng(_state);
+              _tvFrameRev = rev;
+            }
+            png = _tvFrame;
+          } catch (_) {
+            png = null;
+          }
+          if (png == null && ParabolaBridge.isAvailable) {
             png = ParabolaBridge().renderCastStagePng(
               state: _state.toRustStageMap(),
               width: 1280,

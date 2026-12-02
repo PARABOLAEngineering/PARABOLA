@@ -394,6 +394,32 @@ class _ParabolaRemoteControlViewState
             ),
           ),
           const SizedBox(height: 8),
+          // Big previous/next: step the TV through its views without looking.
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  key: const Key('cast_view_prev'),
+                  onPressed: () => service.setMode(_cycleView(st.viewMode, -1)),
+                  icon: const Icon(PIcons.chevron_left_rounded, size: 28),
+                  label: const Text('Previous'),
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  key: const Key('cast_view_next'),
+                  onPressed: () => service.setMode(_cycleView(st.viewMode, 1)),
+                  iconAlignment: IconAlignment.end,
+                  icon: const Icon(PIcons.chevron_right_rounded, size: 28),
+                  label: const Text('Next'),
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -1173,4 +1199,11 @@ class _InlineQrCodeBox extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The view [step] places away from [current] in the TV's view bar order.
+String _cycleView(String current, int step) {
+  final i = kTvViews.indexWhere((v) => v.$1 == current);
+  final n = kTvViews.length;
+  return kTvViews[((i < 0 ? 0 : i) + step + n) % n].$1;
 }

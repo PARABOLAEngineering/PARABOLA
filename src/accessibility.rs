@@ -52,6 +52,9 @@ pub struct AccessibilityPreferences {
     /// Enlarges every UI element, 1.0..=1.6.
     #[serde(default = "default_text_scale")]
     pub display_scale: f64,
+    /// "system" (the device's 12/24-hour setting), "h12" or "h24".
+    #[serde(default = "default_system")]
+    pub clock_format: String,
 }
 
 fn default_system() -> String {
@@ -83,6 +86,7 @@ impl Default for AccessibilityPreferences {
             high_visibility: default_system(),
             reading_font: default_reading_font(),
             display_scale: 1.0,
+            clock_format: default_system(),
         }
     }
 }
@@ -102,6 +106,9 @@ impl AccessibilityPreferences {
         }
         if !["default", "intel_one_mono"].contains(&self.reading_font.as_str()) {
             self.reading_font = default_reading_font();
+        }
+        if !["system", "h12", "h24"].contains(&self.clock_format.as_str()) {
+            self.clock_format = default_system();
         }
         self
     }

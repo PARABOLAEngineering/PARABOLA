@@ -736,9 +736,12 @@ class AccessibilityConfig {
   final String readingFont;
   /// Scales every element (icons, buttons, spacing), like the OS display size.
   final double displayScale;
+  /// 'system' (the phone's 12/24-hour setting), 'h12' or 'h24'.
+  final String clockFormat;
 
   static const highVisibilityValues = ['system', 'on', 'off'];
   static const readingFontValues = ['default', 'intel_one_mono'];
+  static const clockFormatValues = ['system', 'h12', 'h24'];
   static const minDisplayScale = 1.0, maxDisplayScale = 1.6;
 
   const AccessibilityConfig({
@@ -752,6 +755,7 @@ class AccessibilityConfig {
     this.highVisibility = 'system',
     this.readingFont = 'default',
     this.displayScale = 1.0,
+    this.clockFormat = 'system',
   });
 
   factory AccessibilityConfig.fromWire(Map<String, dynamic> j) =>
@@ -774,6 +778,9 @@ class AccessibilityConfig {
             : 'default',
         displayScale: ((j['displayScale'] as num?)?.toDouble() ?? 1.0)
             .clamp(minDisplayScale, maxDisplayScale),
+        clockFormat: clockFormatValues.contains(j['clockFormat'])
+            ? j['clockFormat'] as String
+            : 'system',
       );
 
   Map<String, dynamic> toWire() => {
@@ -787,6 +794,7 @@ class AccessibilityConfig {
         'highVisibility': highVisibility,
         'readingFont': readingFont,
         'displayScale': displayScale,
+        'clockFormat': clockFormat,
       };
 
   AccessibilityConfig copyWith({
@@ -800,6 +808,7 @@ class AccessibilityConfig {
     String? highVisibility,
     String? readingFont,
     double? displayScale,
+    String? clockFormat,
   }) =>
       AccessibilityConfig(
         screenReaderOptimized:
@@ -815,6 +824,7 @@ class AccessibilityConfig {
         highVisibility: highVisibility ?? this.highVisibility,
         readingFont: readingFont ?? this.readingFont,
         displayScale: displayScale ?? this.displayScale,
+        clockFormat: clockFormat ?? this.clockFormat,
       );
 }
 

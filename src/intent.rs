@@ -1017,6 +1017,24 @@ pub enum Command {
     ParseTimelineDate {
         raw: String,
     },
+    /// Reads a typed date/time ("Dec 2 2026 6:12 pm", "12/2/98", "JD 2451545",
+    /// "tomorrow noon EST"...) as a UT Julian Day, in the zone the text names,
+    /// else the context's zone/place, else the device's offset.
+    ParseDateTimeInput {
+        raw: String,
+        #[serde(default)]
+        context: crate::datetime_input::DateTimeInputContext,
+    },
+    /// The wall-clock time at a zone or place for a UT Julian Day.
+    LocalTimeAt {
+        jd_ut: f64,
+        #[serde(default)]
+        timezone: Option<String>,
+        #[serde(default)]
+        lat: Option<f64>,
+        #[serde(default)]
+        lon: Option<f64>,
+    },
     // ── Continuous Watch-Hand Chart Winding ───────────────────────────────
     WindChartByAngle {
         request: crate::winding::WindChartRequest,
@@ -2072,6 +2090,12 @@ pub enum CommandResult {
     TimelineDateParsed {
         jd_ut: f64,
         display_utc: String,
+    },
+    DateTimeInputResolved {
+        resolved: crate::datetime_input::ResolvedDateTimeInput,
+    },
+    LocalTime {
+        info: crate::datetime_input::LocalTimeInfo,
     },
     WoundChart {
         result: Box<crate::winding::WindChartResult>,
@@ -4313,6 +4337,19 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::timeline::generate_auto_timeline(request),
             TimelineManifestResult { manifest }
         ),
+
+        Command::ParseDateTimeInput { raw, context } => match crate::datetime_input::resolve_datetime_input(
+            raw,
+            context,
+            chrono::Local::now().date_naive(),
+        ) {
+            Ok(resolved) => CommandResult::DateTimeInputResolved { resolved },
+            Err(reason) => CommandResult::Error { reason },
+        },
+
+        Command::LocalTimeAt { jd_ut, timezone, lat, lon } => CommandResult::LocalTime {
+            info: crate::datetime_input::local_time_at(*jd_ut, timezone.as_deref(), *lat, *lon),
+        },
 
         Command::ParseTimelineDate { raw } => ok_res!(
             crate::timeline::parse_flexible_timeline_date(raw),
@@ -7062,6 +7099,15 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
                     ..Default::default()
                 },
             })
+        }
+
+        // `parsedatetime Dec 2 2026 6pm EST` (the whole rest of the line).
+        "parsedatetime" | "parsedate" | "readdate" => {
+            let raw = args.join(" ");
+            if raw.trim().is_empty() {
+                return Err("ParseDateTimeInput requires a date/time, e.g. parsedatetime Dec 2 2026 6pm".into());
+            }
+            Ok(Command::ParseDateTimeInput { raw, context: Default::default() })
         }
 
         "parsetimelinedate" | "timelinedate" => dsl_req_str!(ParseTimelineDate {

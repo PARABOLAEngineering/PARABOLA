@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
@@ -13,6 +14,8 @@ import 'acg_globe_painter.dart';
 import 'acg_view_screen.dart' show AcgWorldMapPainter;
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../utils/civil_time.dart';
+import '../media/studio/slide_renderer.dart';
 
 double _bodyLonDeg(Map<String, dynamic> m) =>
     ((m['lon'] ?? m['longitude'] ?? 0) as num).toDouble();
@@ -104,27 +107,16 @@ class WideStageScreen extends StatelessWidget {
           body: SafeArea(
             child: Column(
               children: [
-                _StageHeaderBar(st: st, showExitButton: showExitButton),
+                if (MediaQuery.sizeOf(context).width < 760 || showExitButton)
+                  _StageHeaderBar(st: st, showExitButton: showExitButton),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final isWide = constraints.maxWidth >= 760;
                       if (isWide) {
-                        return Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 12,
-                                child: _StagePrimaryCanvas(st: st),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                flex: 8,
-                                child: _StageTelemetrySidebar(st: st),
-                              ),
-                            ],
-                          ),
+                        // The TV workspace, scaled to whatever the screen is.
+                        return FittedBox(
+                          child: TvWorkspace(st: st, interactive: true),
                         );
                       }
                       return SingleChildScrollView(
@@ -790,3 +782,394 @@ class _StageTelemetrySidebar extends StatelessWidget {
     );
   }
 }
+
+// ── 10-foot TV workspace ─────────────────────────────────────────────────────
+
+/// The views the TV can show, in the order the phone's ◀ ▶ cycle through.
+const List<(String, String, IconData)> kTvViews = [
+  ('chart', 'Chart', PIcons.donut_large_rounded),
+  ('acg_globe', 'Globe', PIcons.public_rounded),
+  ('planetarium_sky', 'Night Sky', PIcons.nights_stay_rounded),
+  ('planetarium_solar', 'Orrery', PIcons.wb_sunny_outlined),
+  ('zr', 'Releasing', PIcons.timeline_rounded),
+];
+
+/// The TV design space: Chromecast frames render at exactly this size, and
+/// wired/mirrored screens scale it to fit, so every TV looks the same.
+const Size kTvStageSize = Size(1920, 1080);
+
+const _aspectGlyphs = {
+  'conjunction': '☌', 'opposition': '☍', 'trine': '△', 'square': '□',
+  'sextile': '⚹', 'quincunx': '⚻', 'semisextile': '⚺', 'semisquare': '∠',
+  'sesquiquadrate': '⚼', 'quintile': 'Q', 'biquintile': 'bQ',
+};
+
+/// A complete 1920×1080 workspace: header with local time, the view bar,
+/// the main canvas and a chart sidebar, sized for reading from a couch.
+class TvWorkspace extends StatelessWidget {
+  final CastStageSnapshot st;
+  /// Tapping a view switches to it (wired screens, desktop preview). On a
+  /// Chromecast the bar only shows where the phone remote is.
+  final bool interactive;
+
+  const TvWorkspace({super.key, required this.st, this.interactive = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTextStyle(
+      style: TextStyle(color: AppTheme.text, fontFamily: DefaultTextStyle.of(context).style.fontFamily),
+      child: Container(
+        width: kTvStageSize.width,
+        height: kTvStageSize.height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppTheme.background,
+              Color.lerp(AppTheme.background, AppTheme.primary, 0.08)!,
+            ],
+          ),
+        ),
+        // TV overscan: keep everything inside the title-safe area.
+        padding: const EdgeInsets.fromLTRB(72, 48, 72, 44),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TvHeader(st: st),
+            const SizedBox(height: 26),
+            _TvNavBar(st: st, interactive: interactive),
+            const SizedBox(height: 28),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _StagePrimaryCanvas(st: st)),
+                  const SizedBox(width: 32),
+                  SizedBox(width: 620, child: _TvSidebar(st: st)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TvHeader extends StatelessWidget {
+  final CastStageSnapshot st;
+  const _TvHeader({required this.st});
+
+  @override
+  Widget build(BuildContext context) {
+    final when = formatJdLocal(st.jdUt, context: context);
+    final place = st.hasLocation
+        ? (st.subtitle.trim().isNotEmpty ? st.subtitle.trim() : '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°')
+        : 'No birthplace (sky only)';
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                st.title.isEmpty ? 'The sky right now' : st.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w800, letterSpacing: -1),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '$when  ·  $place',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 28, color: AppTheme.textMuted),
+              ),
+            ],
+          ),
+        ),
+        if (st.frozen)
+          Container(
+            margin: const EdgeInsets.only(left: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppTheme.warning.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppTheme.warning, width: 2),
+            ),
+            child: Text('PAUSED',
+                style: TextStyle(color: AppTheme.warning, fontSize: 24, fontWeight: FontWeight.w800)),
+          ),
+        const SizedBox(width: 32),
+        Text('PARABOLA',
+            style: TextStyle(
+                fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: 10, color: AppTheme.textMuted)),
+      ],
+    );
+  }
+}
+
+class _TvNavBar extends StatelessWidget {
+  final CastStageSnapshot st;
+  final bool interactive;
+  const _TvNavBar({required this.st, required this.interactive});
+
+  @override
+  Widget build(BuildContext context) {
+    final current = kTvViews.indexWhere((v) => v.$1 == st.viewMode);
+    return Row(
+      children: [
+        // Shrinks rather than overflows if labels grow (translations).
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              children: [
+                for (final (i, (id, label, icon)) in kTvViews.indexed) ...[
+                  if (i > 0) const SizedBox(width: 14),
+                  _TvNavPill(
+                    label: label,
+                    icon: icon,
+                    selected: i == current || (current < 0 && i == 0),
+                    onTap: interactive
+                        ? () => CastSessionService.instance.setMode(id)
+                        : null,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        if (!interactive) ...[
+          const SizedBox(width: 24),
+          Text('◀ ▶ on your phone to switch views',
+              style: TextStyle(fontSize: 24, color: AppTheme.textMuted)),
+        ],
+      ],
+    );
+  }
+}
+
+class _TvNavPill extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback? onTap;
+  const _TvNavPill({required this.label, required this.icon, required this.selected, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected ? AppTheme.background : AppTheme.text;
+    return Material(
+      color: selected ? AppTheme.primary : AppTheme.surface,
+      shape: StadiumBorder(
+          side: BorderSide(color: selected ? AppTheme.primary : AppTheme.border, width: 2)),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 30, color: fg),
+              const SizedBox(width: 12),
+              Text(label,
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: fg)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TvSidebar extends StatelessWidget {
+  final CastStageSnapshot st;
+  const _TvSidebar({required this.st});
+
+  Map<String, dynamic>? _planet(String name) =>
+      st.planets.where((p) => p['name'] == name).firstOrNull;
+
+  @override
+  Widget build(BuildContext context) {
+    final sun = _planet('Sun'), moon = _planet('Moon');
+    final rising = st.hasLocation && st.cusps.length >= 13 ? st.cusps[1] : null;
+    final aspects = [...st.aspects]..sort((a, b) =>
+        (((a['orbDeg'] ?? a['orb'] ?? 99) as num).abs())
+            .compareTo(((b['orbDeg'] ?? b['orb'] ?? 99) as num).abs()));
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: AppTheme.border, width: 2),
+      ),
+      padding: const EdgeInsets.fromLTRB(32, 28, 32, 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              if (sun != null) Expanded(child: _BigThreeCell('SUN', _bodyLonDeg(sun))),
+              if (moon != null) Expanded(child: _BigThreeCell('MOON', _bodyLonDeg(moon))),
+              if (rising != null) Expanded(child: _BigThreeCell('RISING', rising)),
+            ],
+          ),
+          const SizedBox(height: 26),
+          _heading('PLANETS'),
+          const SizedBox(height: 10),
+          Expanded(
+            child: LayoutBuilder(builder: (context, c) {
+              final rows = (st.planets.length / 2).ceil().clamp(1, 7);
+              final half = rows;
+              Widget col(int from) => Column(
+                    children: [
+                      for (var i = from; i < math.min(from + half, st.planets.length); i++)
+                        SizedBox(height: c.maxHeight / rows, child: _planetRow(st.planets[i], i == st.selectedPlanetIndex)),
+                    ],
+                  );
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [Expanded(child: col(0)), const SizedBox(width: 18), Expanded(child: col(half))],
+              );
+            }),
+          ),
+          if (st.showAspects && aspects.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            _heading('TIGHTEST ASPECTS'),
+            const SizedBox(height: 10),
+            for (final a in aspects.take(4)) _aspectRow(a),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _heading(String t) => Text(t,
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 4, color: AppTheme.secondary));
+
+  Widget _planetRow(Map<String, dynamic> p, bool selected) {
+    final lon = _bodyLonDeg(p);
+    final sign = ((lon % 360 + 360) % 360 ~/ 30) % 12;
+    final deg = (lon % 30 + 30) % 30;
+    final retro = p['isRetrograde'] == true;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: selected
+          ? BoxDecoration(color: AppTheme.gold.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12))
+          : null,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            child: Text(bodyGlyph((p['name'] as String?) ?? ''),
+                style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 30, color: AppTheme.gold)),
+          ),
+          Expanded(
+            child: Text('${p['name']}', maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)),
+          ),
+          Text("${deg.floor()}°${((deg - deg.floor()) * 60).floor().toString().padLeft(2, '0')}'",
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+          const SizedBox(width: 6),
+          Text(kSignGlyphs[sign],
+              style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 28, color: AppTheme.secondary)),
+          SizedBox(
+            width: 34,
+            child: Text(retro ? '℞' : '',
+                textAlign: TextAlign.right,
+                style: TextStyle(fontSize: 24, color: AppTheme.warning, fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _aspectRow(Map<String, dynamic> a) {
+    final b1 = (a['bodyA'] ?? a['body1'] ?? '') as String;
+    final b2 = (a['bodyB'] ?? a['body2'] ?? '') as String;
+    final typ = ((a['aspectName'] ?? a['aspectType'] ?? '') as String);
+    final orb = ((a['orbDeg'] ?? a['orb']) as num?)?.toDouble().abs() ?? 0.0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Text('${bodyGlyph(b1)}  ${_aspectGlyphs[typ.toLowerCase()] ?? '·'}  ${bodyGlyph(b2)}',
+              style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 30, color: AppTheme.gold)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text('$b1 ${typ.toLowerCase()} $b2',
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 24)),
+          ),
+          Text('${orb.toStringAsFixed(1)}°',
+              style: TextStyle(fontSize: 24, color: AppTheme.textMuted)),
+        ],
+      ),
+    );
+  }
+}
+
+class _BigThreeCell extends StatelessWidget {
+  final String label;
+  final double lon;
+  const _BigThreeCell(this.label, this.lon);
+
+  @override
+  Widget build(BuildContext context) {
+    final sign = ((lon % 360 + 360) % 360 ~/ 30) % 12;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: 3, color: AppTheme.textMuted)),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Text(kSignGlyphs[sign],
+                style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 44, color: AppTheme.secondary)),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(kSignNames[sign], maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+
+/// The Chromecast frame: the TV workspace rendered off screen at 1920×1080
+/// with the app's theme and the phone's clock style.
+Future<Uint8List> renderTvStagePng(CastStageSnapshot st) => renderWidgetToPng(
+      MediaQuery(
+        data: MediaQueryData(
+          size: kTvStageSize,
+          alwaysUse24HourFormat:
+              WidgetsBinding.instance.platformDispatcher.alwaysUse24HourFormat,
+        ),
+        child: Localizations(
+          locale: WidgetsBinding.instance.platformDispatcher.locale,
+          delegates: const [
+            DefaultMaterialLocalizations.delegate,
+            DefaultWidgetsLocalizations.delegate,
+          ],
+          child: Theme(
+            data: AppTheme.themeData,
+            child: Material(
+              type: MaterialType.transparency,
+              child: DefaultTextStyle(
+                style: TextStyle(fontFamily: AppTheme.themeData.textTheme.bodyMedium?.fontFamily),
+                child: TvWorkspace(st: st),
+              ),
+            ),
+          ),
+        ),
+      ),
+      kTvStageSize,
+    );
