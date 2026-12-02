@@ -495,11 +495,6 @@ class WorkspaceTabManager extends ChangeNotifier {
     }
   }
 
-  void focusTabById(String tabId) {
-    final idx = _tabs.indexWhere((t) => t.id == tabId);
-    if (idx >= 0) setActiveIndex(idx);
-  }
-
   void closeTab(String tabId, {bool force = true}) {
     final idx = _tabs.indexWhere((t) => t.id == tabId);
     if (idx < 0) return;

@@ -2623,8 +2623,6 @@ class AppThemeController extends ChangeNotifier {
   KnowledgeLensConfig get knowledgeLenses => _knowledgeLenses;
   List<String> get timelineActivityLenses =>
       List<String>.unmodifiable(_timelineActivityLenses);
-  bool isTimelineLensActive(String lensId) =>
-      _timelineActivityLenses.contains(lensId.trim().toLowerCase());
   bool get allTimelineLensesActive => kAllTimelineActivityLenses
       .every((id) => _timelineActivityLenses.contains(id));
   ChartAppearanceConfig get chartAppearance => _chartAppearance;

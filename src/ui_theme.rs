@@ -3427,57 +3427,6 @@ pub fn save_workspace_session(
     save_workspace_session_in_root(&resolve_vault_root_dir(), tabs, active_tab_index)
 }
 
-pub(crate) fn set_exposure_level_in_root(
-    vault_root: &Path,
-    level: &str,
-) -> Result<UiPreferencesPayload, String> {
-    let mut store = load_store_file_in_root(vault_root);
-    store.workspace.exposure_level = level.to_string();
-    store.workspace = store.workspace.sanitized();
-    save_store_file_in_root(vault_root, &store)?;
-    Ok(materialize_payload(&store))
-}
-
-pub fn set_exposure_level(level: &str) -> Result<UiPreferencesPayload, String> {
-    set_exposure_level_in_root(&resolve_vault_root_dir(), level)
-}
-
-pub(crate) fn set_pinned_dashboard_features_in_root(
-    vault_root: &Path,
-    pins: Vec<PinnedFeatureRef>,
-) -> Result<UiPreferencesPayload, String> {
-    let mut store = load_store_file_in_root(vault_root);
-    store.workspace.pinned_dashboard_features = pins;
-    store.workspace = store.workspace.sanitized();
-    save_store_file_in_root(vault_root, &store)?;
-    Ok(materialize_payload(&store))
-}
-
-pub fn set_pinned_dashboard_features(
-    pins: Vec<PinnedFeatureRef>,
-) -> Result<UiPreferencesPayload, String> {
-    set_pinned_dashboard_features_in_root(&resolve_vault_root_dir(), pins)
-}
-
-pub(crate) fn record_recent_dashboard_feature_in_root(
-    vault_root: &Path,
-    feature: PinnedFeatureRef,
-) -> Result<UiPreferencesPayload, String> {
-    let mut store = load_store_file_in_root(vault_root);
-    let mut list = vec![feature];
-    list.extend(store.workspace.recent_dashboard_features);
-    store.workspace.recent_dashboard_features = list;
-    store.workspace = store.workspace.sanitized();
-    save_store_file_in_root(vault_root, &store)?;
-    Ok(materialize_payload(&store))
-}
-
-pub fn record_recent_dashboard_feature(
-    feature: PinnedFeatureRef,
-) -> Result<UiPreferencesPayload, String> {
-    record_recent_dashboard_feature_in_root(&resolve_vault_root_dir(), feature)
-}
-
 pub fn find_theme_by_id(id: &str) -> Option<ThemePalette> {
     let prefs = get_ui_preferences();
     prefs.themes.into_iter().find(|t| t.id == id)
@@ -4102,56 +4051,8 @@ mod tests {
         assert!(initial.pinned_dashboard_features.is_empty());
         assert!(!initial.default_chart_settings.chart_overlays.antiscia_mirrors);
 
-        // Exposure level validation & persistence
-        let invalid_exp = set_exposure_level_in_root(&tmp, "QUANTUM_MAX").unwrap();
-        assert_eq!(invalid_exp.exposure_level, "standard");
-        let adv = set_exposure_level_in_root(&tmp, "RESEARCH").unwrap();
-        assert_eq!(adv.exposure_level, "research");
-        assert_eq!(adv.workspace.exposure_level, "research");
-
-        // Pinned & recent features persistence + dedup + trimming
-        let pins = vec![
-            PinnedFeatureRef {
-                id: " varga_d150 ".to_string(),
-                kind: "specific_varga".to_string(),
-                label: Some(" Nadiamsa ".to_string()),
-                target_arg: Some("Equal150".to_string()),
-            },
-            PinnedFeatureRef {
-                id: "varga_d150".to_string(),
-                kind: "specific_varga".to_string(),
-                label: None,
-                target_arg: Some("Equal150".to_string()),
-            },
-            PinnedFeatureRef {
-                id: "   ".to_string(),
-                kind: "".to_string(),
-                label: None,
-                target_arg: None,
-            },
-            PinnedFeatureRef {
-                id: "antiscia".to_string(),
-                kind: "".to_string(),
-                label: None,
-                target_arg: None,
-            },
-        ];
-        let pinned_payload = set_pinned_dashboard_features_in_root(&tmp, pins).unwrap();
-        assert_eq!(pinned_payload.pinned_dashboard_features.len(), 2);
-        assert_eq!(pinned_payload.pinned_dashboard_features[0].id, "varga_d150");
-        assert_eq!(pinned_payload.pinned_dashboard_features[1].kind, "observatory_page");
-
-        let rec = record_recent_dashboard_feature_in_root(&tmp, PinnedFeatureRef {
-            id: "shadbala".to_string(),
-            kind: "strength_metric".to_string(),
-            label: Some("Shadbala".to_string()),
-            target_arg: None,
-        }).unwrap();
-        assert_eq!(rec.recent_dashboard_features.len(), 1);
-        assert_eq!(rec.recent_dashboard_features[0].id, "shadbala");
-
         // Chart overlay defaults persistence
-        let mut settings = rec.default_chart_settings.clone();
+        let mut settings = get_ui_preferences_in_root(&tmp).default_chart_settings;
         settings.chart_overlays.antiscia_mirrors = true;
         settings.chart_overlays.special_lagnas = true;
         settings.chart_overlays.bounds_terms_ring = true;
@@ -4161,8 +4062,6 @@ mod tests {
         assert!(!saved_settings.default_chart_settings.chart_overlays.arudha_padas);
 
         let reloaded = get_ui_preferences_in_root(&tmp);
-        assert_eq!(reloaded.exposure_level, "research");
-        assert_eq!(reloaded.pinned_dashboard_features.len(), 2);
         assert!(reloaded.default_chart_settings.chart_overlays.bounds_terms_ring);
 
         let _ = fs::remove_dir_all(&tmp);

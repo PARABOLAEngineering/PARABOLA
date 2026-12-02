@@ -74,40 +74,6 @@ impl ChartContactInfo {
         if clean.is_empty() { None } else { Some(clean) }
     }
 
-    pub fn formatted_address(&self) -> Option<String> {
-        let mut city_line = String::new();
-        if let Some(c) = self.city.as_deref().filter(|s| !s.is_empty()) {
-            city_line.push_str(c);
-        }
-        if let Some(r) = self.region.as_deref().filter(|s| !s.is_empty()) {
-            if !city_line.is_empty() {
-                city_line.push_str(", ");
-            }
-            city_line.push_str(r);
-        }
-        if let Some(z) = self.postal_code.as_deref().filter(|s| !s.is_empty()) {
-            if !city_line.is_empty() {
-                city_line.push(' ');
-            }
-            city_line.push_str(z);
-        }
-
-        let mut parts = Vec::new();
-        if let Some(st) = self.street_address.as_deref().filter(|s| !s.is_empty()) {
-            parts.push(st.to_string());
-        }
-        if !city_line.is_empty() {
-            parts.push(city_line);
-        }
-        if let Some(co) = self.country.as_deref().filter(|s| !s.is_empty()) {
-            parts.push(co.to_string());
-        }
-        if parts.is_empty() {
-            None
-        } else {
-            Some(parts.join(", "))
-        }
-    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

@@ -7,28 +7,8 @@ pub fn default_true() -> bool {
 }
 
 #[inline]
-pub fn default_false() -> bool {
-    false
-}
-
-#[inline]
 pub fn default_hsys() -> String {
     "W".to_string()
-}
-
-#[inline]
-pub fn default_one_u16() -> u16 {
-    1
-}
-
-#[inline]
-pub fn default_one_f64() -> f64 {
-    1.0
-}
-
-#[inline]
-pub fn default_zero_f64() -> f64 {
-    0.0
 }
 
 #[macro_export]

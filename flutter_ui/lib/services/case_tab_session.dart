@@ -128,12 +128,6 @@ class CaseTabSessionManager extends ChangeNotifier {
     return raw.clamp(0, list.length - 1);
   }
 
-  ChartTabEntry? activeTabFor(String? caseId) {
-    final list = tabsFor(caseId);
-    if (list.isEmpty) return null;
-    return list[activeIndexFor(caseId)];
-  }
-
   void setActiveIndex(String? caseId, int index) {
     final key = sessionKeyForCase(caseId);
     final list = _tabsBySession[key];

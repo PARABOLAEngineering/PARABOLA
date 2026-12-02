@@ -1167,16 +1167,3 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
     );
   }
 }
-
-Future<void> showLibraryBookReaderSheet(
-  BuildContext context,
-  Map<String, dynamic> book,
-) async {
-  if (!ParabolaFeatureGates.knowledgeLibraryEnabled) return;
-  final res = await openLibraryBookInSystemViewer(book);
-  if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(res.message)),
-    );
-  }
-}

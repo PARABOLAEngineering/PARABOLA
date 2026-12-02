@@ -8,7 +8,7 @@
 //!   AND/OR user-supplied custom passphrases (Argon2id KDF).
 //! - Memory zeroization on lock (`zeroize::Zeroizing`).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, RwLock};
@@ -351,21 +351,6 @@ pub fn seal_bytes_with_raw_key(
     let nonce = random_bytes::<24>()?;
     let header = build_raw_header(&nonce, aad_context);
     encode_binary_penc1(&header, key, &nonce, plaintext)
-}
-
-pub fn seal_bytes_with_passphrase(
-    passphrase: &str,
-    plaintext: &[u8],
-    aad_context: &str,
-) -> Result<Vec<u8>, String> {
-    seal_bytes_with_passphrase_params(
-        passphrase,
-        plaintext,
-        aad_context,
-        DEFAULT_ARGON2_M_KIB,
-        DEFAULT_ARGON2_T_COST,
-        DEFAULT_ARGON2_P_COST,
-    )
 }
 
 pub fn seal_bytes_with_passphrase_params(
@@ -1790,16 +1775,6 @@ pub(crate) fn read_vault_toml<T: serde::de::DeserializeOwned>(
     toml::from_str(&raw).map_err(|e| VaultIoError::Io(e.to_string()))
 }
 
-#[allow(dead_code)]
-pub(crate) fn write_vault_toml<T: serde::Serialize>(
-    vault_root: &Path,
-    abs_path: &Path,
-    val: &T,
-) -> Result<(), String> {
-    let txt = toml::to_string_pretty(val).map_err(|e| e.to_string())?;
-    write_vault_file_bytes(vault_root, abs_path, txt.as_bytes())
-}
-
 fn entry_lock_state(
     vault_root: &Path,
     manifest: &VaultSecurityManifest,
@@ -1849,17 +1824,6 @@ pub fn vault_root_from_cases_dir(cases_root: &Path) -> PathBuf {
         .filter(|p| !p.as_os_str().is_empty())
         .map(Path::to_path_buf)
         .unwrap_or_else(|| cases_root.to_path_buf())
-}
-
-pub fn unlocked_protected_case_ids(vault_root: &Path) -> BTreeSet<String> {
-    let mut set = BTreeSet::new();
-    let status = get_vault_security_status_in_root(vault_root);
-    for it in status.protected_items {
-        if it.scope_kind == "case" && !it.unlocked {
-            set.insert(it.case_id);
-        }
-    }
-    set
 }
 
 #[cfg(test)]

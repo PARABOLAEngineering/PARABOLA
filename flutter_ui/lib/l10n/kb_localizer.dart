@@ -297,18 +297,6 @@ class KbLocalizer {
     return fallback;
   }
 
-  static String localizePlanetName(String name, [String? langCode]) {
-    final pack = getPack(langCode);
-    final zod = pack?['zodiac'];
-    final planets = zod is Map ? zod['planets'] : null;
-    if (planets is Map &&
-        planets[name] is String &&
-        (planets[name] as String).trim().isNotEmpty) {
-      return planets[name] as String;
-    }
-    return name;
-  }
-
   static Map<String, dynamic> localizeLens(Map<String, dynamic> raw, [String? langCode]) {
     final pack = getPack(langCode);
     if (pack == null) return raw;

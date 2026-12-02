@@ -20,13 +20,11 @@ void main() {
     setUp(() {
       _resetNativeLensesIfAvailable();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     tearDown(() {
       _resetNativeLensesIfAvailable();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     test('Catalog & FFI/Fallback resolve all 121 ages with exact Profection, Day/Night Firdaria & major transits', () {

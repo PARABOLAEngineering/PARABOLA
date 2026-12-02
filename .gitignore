@@ -71,3 +71,8 @@ parity_bench/reference/
 
 # Lean build transcripts (formal/scripts/verify.sh writes .lake/verify-*.log)
 formal/.lake-*.log
+
+# build outputs and IDE state
+parity_bench/parity_bench
+parity_bench/edge_case_parity
+.idea/

@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';

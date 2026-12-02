@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -61,7 +60,6 @@ class ReportDiagnostics {
 
   /// Errors left over from the last run (it probably crashed).
   List<Map<String, String>> get previousSessionErrors => _previousSessionErrors;
-  void clearPreviousSession() => _previousSessionErrors = const [];
 
   /// The crash offer was shown; keep the errors for a report this session,
   /// but don't offer again.
@@ -242,9 +240,6 @@ class ReportDiagnostics {
     _crashPromptShown = false;
   }
 
-  @visibleForTesting
-  void seedPreviousSessionForTest(List<Map<String, String>> errors) =>
-      _previousSessionErrors = errors;
 }
 
 extension on String {

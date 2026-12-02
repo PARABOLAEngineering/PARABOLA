@@ -22,7 +22,6 @@ import '../widgets/liquid_glass.dart';
 import 'create_case_screen.dart';
 import '../services/case_tab_session.dart';
 import '../services/cast_session_service.dart';
-import '../services/chart_overlays_fallback.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
@@ -1924,17 +1923,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         );
       } catch (_) {}
     }
-    res ??= fallbackComputeArabicParts(
-      jdUt: w.currentJd,
-      hsys: w.hsys,
-      planets: w.planets,
-      cusps: w.cusps,
-      isDayChart: w.isDayChart,
-      query: q.isEmpty ? null : q,
-      category: cat,
-      traditionalOnly: _arabicPartsTraditionalOnly,
-      lotPolarityMode: defs.lotPolarityMode,
-    );
+    res ??= const <String, dynamic>{};
     final parsed = ((res['parts'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => m.cast<String, dynamic>())
@@ -1968,15 +1957,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             );
           } catch (_) {}
         }
-        pinRes ??= fallbackComputeArabicParts(
-          jdUt: w.currentJd,
-          hsys: w.hsys,
-          planets: w.planets,
-          cusps: w.cusps,
-          isDayChart: w.isDayChart,
-          lotPolarityMode: defs.lotPolarityMode,
-          includeIds: _pinnedArabicPartIds.toList(),
-        );
+        pinRes ??= const <String, dynamic>{};
         pinnedList = ((pinRes['parts'] as List?) ?? const [])
             .whereType<Map>()
             .map((m) => m.cast<String, dynamic>())
@@ -2023,18 +2004,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         );
       } catch (_) {}
     }
-    res ??= fallbackComputeFixedStars(
-      jdUt: w.currentJd,
-      hsys: w.hsys,
-      planets: w.planets,
-      cusps: w.cusps,
-      vertex: w.cusps.length > 1 ? w.vertex : null,
-      ayanamsaDeg: w.ayanamsaDeg,
-      catalog: _fixedStarCatalog,
-      orbDeg: _fixedStarOrbDeg,
-      conjunctionsOnly: _fixedStarConjunctionsOnly,
-      pinnedIds: _pinnedFixedStarIds.toList(),
-    );
+    res ??= const <String, dynamic>{};
     final rawStars = ((res['stars'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => m.cast<String, dynamic>())

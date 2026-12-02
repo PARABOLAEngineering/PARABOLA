@@ -589,19 +589,6 @@ pub const EGYPTIAN_BOUNDS: [[(u8, &str); 5]; 12] = [
     [(12, "Venus"), (16, "Jupiter"), (19, "Mercury"), (28, "Mars"), (30, "Saturn")],  // Pisces
 ];
 
-/// Returns the Egyptian Bound (Term) ruler for any ecliptic longitude.
-pub fn egyptian_bound_ruler(lon_deg: f64) -> &'static str {
-    let angle = laminar_one::geom::AngleDeg::new(lon_deg);
-    let sign = angle.sign_index() as usize;
-    let deg_in_sign = angle.deg_in_sign();
-    for &(limit, ruler) in &EGYPTIAN_BOUNDS[sign] {
-        if deg_in_sign < (limit as f64) || limit == 30 {
-            return ruler;
-        }
-    }
-    EGYPTIAN_BOUNDS[sign][4].1
-}
-
 /// Traditional Hellenistic/Ptolemaic essential dignities (Domicile, Exaltation,
 /// Detriment, Fall) for the 7 classical planets (Sun..Saturn).
 pub fn traditional_dignity(body_id: i32, sign: Sign) -> Option<String> {

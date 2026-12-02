@@ -75,26 +75,6 @@ impl<E: Clone> IntervalSet<E> {
         idx > 0 && jd < self.intervals[idx - 1].end_jd
     }
 
-    /// O(N + M) two-pointer intersection merging evidence from surviving spans.
-    pub fn intersect_with<F: Clone>(&self, other: &IntervalSet<F>) -> IntervalSet<(Option<E>, Option<F>)> {
-        let mut out = Vec::new();
-        let (mut i, mut j) = (0usize, 0usize);
-        while i < self.intervals.len() && j < other.intervals.len() {
-            let a = &self.intervals[i];
-            let b = &other.intervals[j];
-            let s = a.start_jd.max(b.start_jd);
-            let e = a.end_jd.min(b.end_jd);
-            if e > s + 1e-12 {
-                let mut ev = Vec::new();
-                for ea in &a.evidence { ev.push((Some(ea.clone()), None)); }
-                for eb in &b.evidence { ev.push((None, Some(eb.clone()))); }
-                out.push(TimeInterval { start_jd: s, end_jd: e, evidence: ev });
-            }
-            if a.end_jd <= b.end_jd { i += 1; } else { j += 1; }
-        }
-        IntervalSet { intervals: out }
-    }
-
     /// O(N + M) same-evidence intersection keeping combined evidence flat.
     pub fn intersect_same(&self, other: &IntervalSet<E>) -> IntervalSet<E> {
         let mut out = Vec::new();
@@ -112,13 +92,6 @@ impl<E: Clone> IntervalSet<E> {
             if a.end_jd <= b.end_jd { i += 1; } else { j += 1; }
         }
         IntervalSet { intervals: out }
-    }
-
-    /// O(N + M) union coalescing overlapping/abutting spans.
-    pub fn union_boolean(&self, other: &IntervalSet<E>) -> IntervalSet<E> {
-        let mut merged = self.intervals.clone();
-        merged.extend(other.intervals.iter().cloned());
-        Self::normalize(merged)
     }
 
     /// O(N + M) set difference `self \ other` (used for Not(...) & Rahu Kalam exclusions).

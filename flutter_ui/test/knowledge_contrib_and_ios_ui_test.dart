@@ -6,7 +6,6 @@ import 'package:flutter_ui/screens/chart_wheel_painter.dart';
 import 'package:flutter_ui/screens/dashboard_screen.dart';
 import 'package:flutter_ui/screens/knowledgebase_screen.dart';
 import 'package:flutter_ui/theme.dart';
-import 'package:flutter_ui/widgets/knowledgebase_sheet.dart';
 
 void _cleanupNativeTestKnowledgeAndPrefs() {
   if (!ParabolaBridge.isAvailable) return;
@@ -103,13 +102,11 @@ void main() {
     setUp(() {
       _cleanupNativeTestKnowledgeAndPrefs();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     tearDown(() {
       _cleanupNativeTestKnowledgeAndPrefs();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     testWidgets(

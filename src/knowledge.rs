@@ -3523,20 +3523,6 @@ pub fn sabian_symbol_articles() -> &'static [KnowledgeArticle] {
     })
 }
 
-pub(crate) fn get_sabian_knowledge_article_in_root(
-    vault_root: &Path,
-    raw: &str,
-) -> Option<KnowledgeArticle> {
-    let idx = parse_sabian_slug_index(raw).or_else(|| crate::sabian::parse_sabian_ref(raw))?;
-    let base = sabian_symbol_articles().get((idx - 1) as usize)?.clone();
-    let store = load_user_knowledge_store_in_root(vault_root);
-    Some(attach_user_factoids_to_builtin(base, &store.factoid_additions))
-}
-
-pub fn get_sabian_knowledge_article(raw: &str) -> Option<KnowledgeArticle> {
-    get_sabian_knowledge_article_in_root(&resolve_vault_root_dir(), raw)
-}
-
 fn user_knowledge_path_in_root(vault_root: &Path) -> PathBuf {
     vault_root.join(KB_USER_STORE_FILENAME)
 }

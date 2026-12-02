@@ -542,10 +542,6 @@ pub(crate) fn trash_dir_for_cases_dir(cases_dir: &Path) -> PathBuf {
         .join("trash")
 }
 
-pub fn resolve_vault_trash_dir() -> PathBuf {
-    trash_dir_for_cases_dir(&resolve_vault_cases_dir())
-}
-
 static ATOMIC_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// Crash-safe atomic write: writes to a temporary sibling file in the same directory,

@@ -34,20 +34,6 @@ pub enum Planet {
 const ZR_YEAR_DAYS: i64 = 360;
 const SECONDS_PER_DAY: i64 = 86_400;
 
-/// Major period lengths in symbolic years (all integer), by planetary ruler.
-/// (Kept for reference; we primarily use sign_period_years below.)
-pub fn planetary_period_years(p: Planet) -> i64 {
-    match p {
-        Planet::Moon => 25,
-        Planet::Mercury => 20,
-        Planet::Venus => 8,
-        Planet::Sun => 19,
-        Planet::Mars => 15,
-        Planet::Jupiter => 12,
-        Planet::Saturn => 30,
-    }
-}
-
 /// Sign → Ruler (domicile scheme)
 pub fn ruler_of(sign: Sign) -> Planet {
     use Planet::*;

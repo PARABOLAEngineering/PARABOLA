@@ -33,13 +33,11 @@ void main() {
     setUp(() {
       _resetNativeLensesIfAvailable();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     tearDown(() {
       _resetNativeLensesIfAvailable();
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     test('All 13 bundled Public Domain plates exist on disk with valid JPEG headers', () {

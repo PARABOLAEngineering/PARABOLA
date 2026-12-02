@@ -97,12 +97,6 @@ const FLIGHT_RECORDER_CAPACITY: usize = 1024;
 static FLIGHT_RECORDER: LazyLock<Mutex<VecDeque<JournalEntry>>> =
     LazyLock::new(|| Mutex::new(VecDeque::with_capacity(FLIGHT_RECORDER_CAPACITY)));
 
-/// A snapshot of the flight recorder, oldest first.
-pub fn get_flight_record() -> Vec<JournalEntry> {
-    let buf = FLIGHT_RECORDER.lock().unwrap_or_else(|e| e.into_inner());
-    buf.iter().cloned().collect()
-}
-
 /// A lean, serializable summary of one journal entry, suitable for sending
 /// to daemon clients over IPC (the full [`JournalEntry`] embeds an
 /// [`Instant`], which cannot be serialized).

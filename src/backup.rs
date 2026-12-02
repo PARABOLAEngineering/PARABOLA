@@ -472,10 +472,6 @@ fn backup_settings_path_in_root(vault_root: &Path) -> PathBuf {
     vault_root.join("backup_settings.json")
 }
 
-pub fn load_backup_settings() -> BackupSettings {
-    load_backup_settings_in_root(&resolve_vault_root_dir())
-}
-
 pub fn load_backup_settings_in_root(vault_root: &Path) -> BackupSettings {
     let path = backup_settings_path_in_root(vault_root);
     let Ok(bytes) = crate::vault_crypto::read_vault_file_bytes(vault_root, &path) else {
@@ -841,21 +837,6 @@ fn collect_vault_entries_scoped_in_root(
 
     let counts = compute_counts_from_raw(raw_blobs.iter().map(|(r, b)| (r.as_str(), b.as_slice())));
     Ok((entries, counts, preserved_protected))
-}
-
-pub fn create_vault_backup(
-    output_path: Option<&str>,
-    label: Option<&str>,
-    include_media: Option<bool>,
-    provider_tag: Option<&str>,
-) -> Result<BackupArchiveSummary, String> {
-    create_vault_backup_in_root(
-        &resolve_vault_root_dir(),
-        output_path,
-        label,
-        include_media,
-        provider_tag,
-    )
 }
 
 pub fn create_vault_backup_in_root(
@@ -1562,13 +1543,6 @@ fn merge_pattern_watches_bytes(
     crate::vault_crypto::write_vault_file_bytes(vault_root, existing_path, json.as_bytes())
         .map_err(|e| format!("Failed writing merged pattern_watches.json: {e}"))?;
     Ok(added)
-}
-
-pub fn restore_vault_backup(
-    archive_path: &str,
-    mode: RestoreMode,
-) -> Result<BackupRestoreReport, String> {
-    restore_vault_backup_in_root(&resolve_vault_root_dir(), archive_path, mode)
 }
 
 pub fn restore_vault_backup_with_auth(

@@ -824,18 +824,8 @@ class ParabolaPlatformService {
   }
 
   @visibleForTesting
-  void debugEmitIncoming(IncomingPlatformPayload payload) {
-    _incomingController.add(payload);
-  }
-
-  @visibleForTesting
   void debugEmitExternalDisplay(ExternalDisplayStatus status) {
     _externalDisplayController.add(status);
-  }
-
-  @visibleForTesting
-  void debugEmitStageRemoteAction(Map<String, dynamic> action) {
-    _stageRemoteController.add(action);
   }
 
   bool get isAndroid => !kIsWeb && Platform.isAndroid;
@@ -1594,18 +1584,6 @@ end if
     }
     if (kIsWeb) return false;
     return _launchDesktopTarget(trimmed);
-  }
-
-  Future<bool> sendExternalStageRemoteAction(
-    String action, [
-    Map<String, dynamic>? payload,
-  ]) async {
-    _ensureExternalStageChannelHandler();
-    return _invokeBool(
-      'onRemoteAction',
-      {'action': action, ...?payload},
-      _externalStageChannel,
-    );
   }
 
   Future<bool> openFile(String path, {String? mimeType}) async {

@@ -180,7 +180,6 @@ void main() {
 
     setUp(() {
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
       NotificationBusService.instance.stop();
       NotificationBusService.instance.clearCachedState();
       if (ParabolaBridge.isAvailable) {
@@ -198,7 +197,6 @@ void main() {
       }
       NotificationBusService.instance.stop();
       NotificationBusService.instance.clearCachedState();
-      resetFallbackKnowledgeStoreForTest();
       AppThemeController.instance.resetForTest();
     });
 

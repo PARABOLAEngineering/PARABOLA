@@ -16,12 +16,10 @@ void main() {
   group('Signs, Decans & Nakshatras Knowledgebase and Interactive Tooltips', () {
     setUp(() {
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     tearDown(() {
       AppThemeController.instance.resetForTest();
-      resetFallbackKnowledgeStoreForTest();
     });
 
     test('resolveKnowledgeCatalog exposes 12 Signs, 36 Decans & 27 Nakshatras + aliases',

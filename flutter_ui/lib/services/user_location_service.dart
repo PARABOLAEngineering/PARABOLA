@@ -32,17 +32,6 @@ class UserLocationService extends ChangeNotifier {
   bool get isDetecting => _detecting;
 
   @visibleForTesting
-  void setDetectedLocationForTest(DetectedUserLocationConfig? loc) {
-    _overrideForTest = loc;
-    _cached = loc;
-    _attempted = loc != null;
-    if (loc != null) {
-      AppThemeController.instance.setUserLocationConfig(loc, notify: false);
-    }
-    notifyListeners();
-  }
-
-  @visibleForTesting
   void resetForTest() {
     _cached = null;
     _overrideForTest = null;
@@ -157,51 +146,6 @@ class UserLocationService extends ChangeNotifier {
       _detecting = false;
       notifyListeners();
     }
-  }
-
-  void setManualLocation({
-    required double lat,
-    required double lon,
-    String? locationName,
-    String? timezone,
-  }) {
-    var next = DetectedUserLocationConfig(
-      lat: lat,
-      lon: lon,
-      locationName: (locationName != null && locationName.trim().isNotEmpty)
-          ? locationName.trim()
-          : '${lat.toStringAsFixed(2)}°, ${lon.toStringAsFixed(2)}°',
-      timezone: (timezone != null && timezone.trim().isNotEmpty)
-          ? timezone.trim()
-          : 'UTC',
-      source: 'manual',
-      detectedAtUtc: DateTime.now().toUtc().toIso8601String(),
-    );
-
-    if (ParabolaBridge.isAvailable &&
-        (!Platform.environment.containsKey('FLUTTER_TEST') ||
-            Platform.environment.containsKey('PARABOLA_VAULT_DIR'))) {
-      try {
-        final rustRes = ParabolaBridge().setUserLocation(
-          lat: lat,
-          lon: lon,
-          locationName: locationName,
-          timezone: timezone,
-          source: 'manual',
-        );
-        if (rustRes != null && rustRes['location'] is Map) {
-          next = DetectedUserLocationConfig.fromWire(
-            (rustRes['location'] as Map).cast<String, dynamic>(),
-          );
-        }
-      } catch (_) {}
-    }
-
-    _overrideForTest = null;
-    _cached = next;
-    _attempted = true;
-    AppThemeController.instance.setUserLocationConfig(next);
-    notifyListeners();
   }
 
   /// Resolves the most recently cast chart's location inside an existing case so

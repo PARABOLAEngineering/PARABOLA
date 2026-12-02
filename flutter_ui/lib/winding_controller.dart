@@ -446,16 +446,6 @@ class WindingController extends ChangeNotifier {
     }
   }
 
-  /// Backward-compatible target longitude wrapper that converts [targetLon] into
-  /// a continuous signed increment onto [dragDeltaLon].
-  void updateDragTarget(double targetLon, {bool forward = true}) {
-    final curTarget = dragTargetLon ?? dragStartPlanetLon;
-    var d = (targetLon - curTarget) % 360.0;
-    if (d > 180.0) d -= 360.0;
-    if (d < -180.0) d += 360.0;
-    updateDragDelta(dragDeltaLon + d);
-  }
-
   /// Finalizes drag smoothly at the already-computed live [currentJd] without
   /// triggering a jarring post-release reload/flash.
   Future<void> commitDrag() async {

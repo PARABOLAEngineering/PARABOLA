@@ -258,17 +258,6 @@ const List<Map<String, dynamic>> _kFallbackFeatureCatalog = [
   },
 ];
 
-int _exposureRank(String level) {
-  switch (level.trim().toLowerCase()) {
-    case 'standard':
-      return 0;
-    case 'advanced':
-      return 1;
-    default:
-      return 2;
-  }
-}
-
 final List<Map<String, dynamic>> _fallbackSavedTemporalQueries = [];
 
 extension ParabolaResearchBridge on ParabolaBridge {
@@ -741,22 +730,6 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'max_age_years': maxAgeYears,
       });
 
-  Future<Map<String, dynamic>> getSolarOrLunarReturn({
-    required double birthJdUt,
-    required double afterJdUt,
-    required double lat,
-    required double lon,
-    String kind = 'solar',
-  }) =>
-      dispatchResearchAsync({
-        'op': 'solar_or_lunar_return',
-        'birth_jd_ut': birthJdUt,
-        'after_jd_ut': afterJdUt,
-        'lat': lat,
-        'lon': lon,
-        'kind': kind,
-      });
-
   Future<Map<String, dynamic>> getHarmonicSpectrum({
     required double jdUt,
     required double lat,
@@ -773,46 +746,6 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'max_n': maxN,
       });
 
-  Future<Map<String, dynamic>> getCompositeChart({
-    required double aJdUt,
-    required double aLat,
-    required double aLon,
-    required double bJdUt,
-    required double bLat,
-    required double bLon,
-    String hsys = 'P',
-  }) =>
-      dispatchResearchAsync({
-        'op': 'composite_chart',
-        'a_jd_ut': aJdUt,
-        'a_lat': aLat,
-        'a_lon': aLon,
-        'b_jd_ut': bJdUt,
-        'b_lat': bLat,
-        'b_lon': bLon,
-        'hsys': hsys,
-      });
-
-  Future<Map<String, dynamic>> getDavisonChart({
-    required double aJdUt,
-    required double aLat,
-    required double aLon,
-    required double bJdUt,
-    required double bLat,
-    required double bLon,
-    String hsys = 'P',
-  }) =>
-      dispatchResearchAsync({
-        'op': 'davison_chart',
-        'a_jd_ut': aJdUt,
-        'a_lat': aLat,
-        'a_lon': aLon,
-        'b_jd_ut': bJdUt,
-        'b_lat': bLat,
-        'b_lon': bLon,
-        'hsys': hsys,
-      });
-
   Future<Map<String, dynamic>> getLocalSpace({
     required double jdUt,
     required double lat,
@@ -826,18 +759,6 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'lon': lon,
         'hsys': hsys,
       });
-
-  Future<List<Map<String, dynamic>>> getProgressedLunations({
-    required double birthJdUt,
-    double spanYears = 100.0,
-  }) async {
-    final res = await dispatchResearchAsync({
-      'op': 'progressed_lunations',
-      'birth_jd_ut': birthJdUt,
-      'span_years': spanYears,
-    });
-    return asMapList(res['events']);
-  }
 
   Future<List<Map<String, dynamic>>> getUranian90Dial({
     required double jdUt,
@@ -939,35 +860,6 @@ extension ParabolaResearchBridge on ParabolaBridge {
       'format': format,
     });
     return (res['content'] as String?) ?? '';
-  }
-
-  List<Map<String, dynamic>> getFeatureCatalog({
-    String? tradition,
-    String? exposureLevel,
-  }) {
-    if (ParabolaBridge.isAvailable) {
-      try {
-        final res = dispatchResearch({
-          'op': 'get_feature_catalog',
-          'tradition': ?tradition,
-          'exposure_level': ?exposureLevel,
-        });
-        return asMapList(res['entries']);
-      } catch (_) {}
-    }
-    final maxRank =
-        exposureLevel != null ? _exposureRank(exposureLevel) : null;
-    final normTrad = tradition?.trim().toLowerCase();
-    return _kFallbackFeatureCatalog.where((e) {
-      final tradOk = normTrad == null ||
-          normTrad.isEmpty ||
-          normTrad == 'all' ||
-          e['tradition'] == normTrad ||
-          e['tradition'] == 'both';
-      final expOk = maxRank == null ||
-          _exposureRank(e['minExposure'] as String) <= maxRank;
-      return tradOk && expOk;
-    }).toList();
   }
 
   List<Map<String, dynamic>> searchUniversal({

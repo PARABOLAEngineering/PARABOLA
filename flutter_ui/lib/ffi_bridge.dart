@@ -38,14 +38,6 @@ typedef GetChartHousesBatchDart = int Function(
     int hsys, int nJds,
     Pointer<Double> outCusps, Pointer<Double> outAscmc);
 
-typedef FindPlanetIngressC = Bool Function(
-    Double jdStart, Double jdEnd,
-    Int32 planetId, Double targetLon,
-    Int32 forward, Pointer<Double> outJd);
-typedef FindPlanetIngressDart = bool Function(
-    double jdStart, double jdEnd,
-    int planetId, double targetLon,
-    int forward, Pointer<Double> outJd);
 
 typedef GetCityCoordinatesC = Int32 Function(
     Pointer<Utf8> cityName, Pointer<Double> outLat, Pointer<Double> outLon);
@@ -74,15 +66,7 @@ typedef GetZrSubperiodsJsonC = Pointer<Utf8> Function(
 typedef GetZrSubperiodsJsonDart = Pointer<Utf8> Function(
     double parentStartJd, double parentEndJd, Pointer<Utf8> parentSign, int level);
 
-typedef GetAcgLinesJsonC = Pointer<Utf8> Function(
-    Double jdUt, Double maxOrbDeg, Pointer<Int32> bodyIds, IntPtr nBodies);
-typedef GetAcgLinesJsonDart = Pointer<Utf8> Function(
-    double jdUt, double maxOrbDeg, Pointer<Int32> bodyIds, int nBodies);
 
-typedef GetLunationsJsonC = Pointer<Utf8> Function(
-    Double jdCenter, Double daysBefore, Double daysAfter);
-typedef GetLunationsJsonDart = Pointer<Utf8> Function(
-    double jdCenter, double daysBefore, double daysAfter);
 
 typedef DispatchIntentJsonC = Pointer<Utf8> Function(Pointer<Utf8> intentJson);
 typedef DispatchIntentJsonDart = Pointer<Utf8> Function(Pointer<Utf8> intentJson);
@@ -110,41 +94,6 @@ class ChartSnapshot {
 const List<int> kPlanetIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15];
 
 // ─── Default search windows (days) per planet ID or index ─────────────────────
-double planetSearchWindowDaysBySeId(int seId) {
-  switch (seId) {
-    case 0:
-      return 400.0; // Sun
-    case 1:
-      return 60.0; // Moon
-    case 2:
-      return 400.0; // Mercury
-    case 3:
-      return 400.0; // Venus
-    case 4:
-      return 800.0; // Mars
-    case 5:
-      return 4380.0; // Jupiter
-    case 6:
-      return 10800.0; // Saturn
-    case 7:
-      return 30000.0; // Uranus
-    case 8:
-      return 60000.0; // Neptune
-    case 9:
-      return 90000.0; // Pluto
-    case 10:
-    case 11:
-      return 6800.0; // Nodes (~18.6 yr)
-    case 12:
-      return 3300.0; // Lilith (~8.85 yr)
-    case 15:
-      return 18500.0; // Chiron (~50 yr)
-    case 16:
-      return 34000.0; // Pholus (~92 yr)
-    default:
-      return 2000.0; // Main-belt asteroids (~4-5 yr)
-  }
-}
 
 double planetDefaultStepDays(int planetIndex) {
   switch (planetIndex) {
@@ -835,14 +784,11 @@ class ParabolaBridge {
   late GetBodyNameDart _getBodyName;
   late GetDefaultBodyIdsDart _getDefaultBodyIds;
   late GetChartHousesBatchDart _getChartHousesBatch;
-  late FindPlanetIngressDart _findPlanetIngress;
   late GetCityCoordinatesDart _getCityCoordinates;
   late InitAstrologyEngineDart _initAstrologyEngine;
   late ResolveLocalDateTimeJsonDart _resolveLocalDateTimeJson;
   late GetZrPeriodsJsonDart _getZrPeriodsJson;
   late GetZrSubperiodsJsonDart _getZrSubperiodsJson;
-  late GetAcgLinesJsonDart _getAcgLinesJson;
-  late GetLunationsJsonDart _getLunationsJson;
   late DispatchIntentJsonDart _dispatchIntentJson;
   late FreeParabolaStringDart _freeParabolaString;
 
@@ -864,9 +810,6 @@ class ParabolaBridge {
     _getChartHousesBatch =
         _lib.lookupFunction<GetChartHousesBatchC, GetChartHousesBatchDart>(
             'get_chart_houses_batch');
-    _findPlanetIngress =
-        _lib.lookupFunction<FindPlanetIngressC, FindPlanetIngressDart>(
-            'find_planet_ingress');
     _getCityCoordinates =
         _lib.lookupFunction<GetCityCoordinatesC, GetCityCoordinatesDart>(
             'get_city_coordinates');
@@ -882,12 +825,6 @@ class ParabolaBridge {
     _getZrSubperiodsJson =
         _lib.lookupFunction<GetZrSubperiodsJsonC, GetZrSubperiodsJsonDart>(
             'get_zr_subperiods_json');
-    _getAcgLinesJson =
-        _lib.lookupFunction<GetAcgLinesJsonC, GetAcgLinesJsonDart>(
-            'get_acg_lines_json');
-    _getLunationsJson =
-        _lib.lookupFunction<GetLunationsJsonC, GetLunationsJsonDart>(
-            'get_lunations_json');
     _dispatchIntentJson =
         _lib.lookupFunction<DispatchIntentJsonC, DispatchIntentJsonDart>(
             'dispatch_intent_json');
@@ -976,17 +913,6 @@ class ParabolaBridge {
       return catalog;
     }
     return null;
-  }
-
-  List<Map<String, dynamic>> getBodyRegistry() {
-    final res = dispatchIntent('GetBodyRegistry');
-    if (res is Map && res['BodyRegistry'] is Map) {
-      final list = (res['BodyRegistry']['bodies'] as List?) ?? const [];
-      return list
-          .map((e) => {'id': (e[0] as num).toInt(), 'name': e[1] as String})
-          .toList();
-    }
-    return const [];
   }
 
   (Pointer<Int32>, int) _marshalBodyIds(List<int>? bodyIds) {
@@ -1203,87 +1129,6 @@ class ParabolaBridge {
         'result',
       );
 
-  Map<String, dynamic>? scanChartAsteroids({
-    required double jdUt,
-    required double lat,
-    required double lon,
-    String hsys = 'W',
-    int? siderealAyanamsa,
-    double? maxOrbDeg,
-    String? aspectMode,
-    int? topN,
-    Map<String, dynamic>? siderealConfig,
-    Map<String, dynamic>? chartOptions,
-  }) =>
-      _dispatchMap(
-        {
-          'ScanChartAsteroids': {
-            'jd_ut': jdUt,
-            'lat': lat,
-            'lon': lon,
-            'hsys': hsys,
-            'sidereal_ayanamsa': siderealAyanamsa,
-            'max_orb_deg': ?maxOrbDeg,
-            'aspect_mode': ?aspectMode,
-            'top_n': ?topN,
-            'sidereal_config': ?siderealConfig,
-            'options': ?chartOptions,
-          },
-        },
-        'AsteroidScanResult',
-        'result',
-      );
-
-  Map<String, dynamic>? setAsteroidPreferences({
-    bool? showOverlay,
-    String? tier,
-    double? orbDeg,
-    bool? conjunctionsOnly,
-    List<int>? pinnedIds,
-    List<int>? promotedBodyIds,
-    List<int> addPinnedIds = const [],
-    List<int> removePinnedIds = const [],
-    List<int> addPromotedIds = const [],
-    List<int> removePromotedIds = const [],
-  }) =>
-      _dispatchMap(
-        {
-          'SetAsteroidPreferences': {
-            'show_overlay': ?showOverlay,
-            'tier': ?tier,
-            'orb_deg': ?orbDeg,
-            'conjunctions_only': ?conjunctionsOnly,
-            'pinned_ids': ?pinnedIds,
-            'promoted_body_ids': ?promotedBodyIds,
-            if (addPinnedIds.isNotEmpty) 'add_pinned_ids': addPinnedIds,
-            if (removePinnedIds.isNotEmpty)
-              'remove_pinned_ids': removePinnedIds,
-            if (addPromotedIds.isNotEmpty) 'add_promoted_ids': addPromotedIds,
-            if (removePromotedIds.isNotEmpty)
-              'remove_promoted_ids': removePromotedIds,
-          },
-        },
-        'UiPreferences',
-        'preferences',
-      );
-
-  List<Map<String, dynamic>> listArabicPartsCatalog({
-    String? query,
-    String? category,
-    bool traditionalOnly = false,
-  }) =>
-      _dispatchList(
-        {
-          'ListArabicPartsCatalog': {
-            'query': query,
-            'category': category,
-            'traditional_only': traditionalOnly,
-          },
-        },
-        'ArabicPartsCatalogResult',
-        'parts',
-      );
-
   Map<String, dynamic>? getArabicParts({
     required double jdUt,
     required double lat,
@@ -1319,13 +1164,6 @@ class ParabolaBridge {
         },
         'ArabicPartsResult',
         'result',
-      );
-
-  List<Map<String, dynamic>> listFixedStarsCatalog({String? catalog}) =>
-      _dispatchList(
-        {'ListFixedStarsCatalog': {'catalog': catalog}},
-        'FixedStarsCatalogResult',
-        'stars',
       );
 
   Map<String, dynamic>? getFixedStars({
@@ -1457,53 +1295,6 @@ class ParabolaBridge {
     }
   }
 
-  ChartSnapshot getChartAt(
-      double jd, double lat, double lon, {String hsys = 'W', List<int>? bodyIds}) {
-    final ids = bodyIds ?? defaultBodyIds;
-    final rawPlanets = getChartPlanetsBatch([jd], bodyIds: ids);
-    final rawHouses = getChartHousesBatch([jd], [lat], [lon], hsys);
-
-    final planets = <Map<String, dynamic>>[];
-    int idx = 0;
-    for (final e in rawPlanets.entries) {
-      final id = idx < ids.length ? ids[idx] : 0;
-      idx++;
-      final p = e.value.first;
-      final lonDeg = (p['lon'] as num?)?.toDouble() ?? double.nan;
-      final latDeg = (p['lat'] as num?)?.toDouble() ?? double.nan;
-      final distAu = (p['dist'] as num?)?.toDouble() ?? double.nan;
-      if (!lonDeg.isFinite || !latDeg.isFinite || !distAu.isFinite) {
-        continue;
-      }
-      final name = e.key;
-      final angle = (lonDeg + 180) % 360;
-      planets.add({
-        'id': id,
-        'name': name,
-        'lon': lonDeg,
-        'lat': latDeg,
-        'dist': distAu,
-        'angle': angle,
-        'glyph': bodyGlyph(name),
-        'formatted': formatSignDms(lonDeg),
-      });
-    }
-
-    final cusps = rawHouses.isNotEmpty
-        ? (rawHouses.first['cusps'] ?? <double>[])
-        : <double>[];
-    final ascmc = rawHouses.isNotEmpty
-        ? (rawHouses.first['ascmc'] ?? <double>[])
-        : <double>[];
-
-    return ChartSnapshot(
-      jdUt: jd,
-      planets: planets,
-      cusps: cusps,
-      ascmc: ascmc,
-    );
-  }
-
   // ─── ZR / ACG / Lunations / Diagnostics ─────────────────────────────────────
 
   dynamic _decodeAndFree(Pointer<Utf8> ptr) {
@@ -1580,21 +1371,6 @@ class ParabolaBridge {
     }
   }
 
-  List<Map<String, dynamic>> getAcgLines({
-    required double jdUt,
-    double maxOrbDeg = 5.0,
-    List<int>? bodyIds,
-  }) {
-    final (bodyIdsPtr, nBodies) = _marshalBodyIds(bodyIds);
-    try {
-      final result = _getAcgLinesJson(jdUt, maxOrbDeg, bodyIdsPtr, nBodies);
-      final decoded = _decodeAndFree(result) as List?;
-      return decoded?.cast<Map<String, dynamic>>() ?? const [];
-    } finally {
-      if (bodyIdsPtr != nullptr) calloc.free(bodyIdsPtr);
-    }
-  }
-
   Map<String, dynamic>? getAcgMapData({
     required double jdUt,
     double maxOrbDeg = 5.0,
@@ -1653,16 +1429,6 @@ class ParabolaBridge {
         false,
       );
 
-  List<Map<String, dynamic>> getLunations({
-    required double jdCenter,
-    double daysBefore = 60.0,
-    double daysAfter = 60.0,
-  }) {
-    final result = _getLunationsJson(jdCenter, daysBefore, daysAfter);
-    final decoded = _decodeAndFree(result) as List?;
-    return decoded?.cast<Map<String, dynamic>>() ?? const [];
-  }
-
   Map<String, dynamic>? getLunationContext({
     required double jdEvent,
     double daysBefore = 60.0,
@@ -1684,23 +1450,6 @@ class ParabolaBridge {
         'context',
         false,
       );
-
-  double? findPlanetIngress({
-    required double jdStart,
-    required double jdEnd,
-    required int planetId,
-    required double targetLon,
-    required bool forward,
-  }) {
-    final outJd = calloc<Double>(1);
-    try {
-      final found = _findPlanetIngress(
-          jdStart, jdEnd, planetId, targetLon, forward ? 1 : 0, outJd);
-      return found ? outJd[0] : null;
-    } finally {
-      calloc.free(outJd);
-    }
-  }
 
   // ── Investigative Case Vault Intents ───────────────────────────────────────
 
@@ -1986,22 +1735,6 @@ class ParabolaBridge {
         false,
       );
 
-  Map<String, dynamic>? inspectSiderealAyanamsha({
-    required String key,
-    double? jdUt,
-    Map<String, dynamic>? config,
-  }) =>
-      _dispatchMap(
-        {
-          'InspectSiderealAyanamsha': {
-            'key': key,
-            'jd_ut': ?jdUt,
-            'config': ?config,
-          },
-        },
-        'SiderealAyanamshaInspection',
-      );
-
   Map<String, dynamic>? compareSiderealConfigs({
     required double jdUt,
     List<Map<String, dynamic>> configs = const [],
@@ -2244,17 +1977,6 @@ class ParabolaBridge {
         'Failed to encode case QR share',
       );
 
-  Map<String, dynamic>? encodeCaseShareQr({
-    required String caseId,
-    bool includeNotes = true,
-    bool includeZr = true,
-  }) =>
-      encodeCaseShareQrDetailed(
-        caseId: caseId,
-        includeNotes: includeNotes,
-        includeZr: includeZr,
-      ).bundle;
-
   Map<String, dynamic>? encodeTextQr(String text) =>
       _dispatchMap({'EncodeTextQr': {'text': text}}, 'TextQr', 'frame', false);
 
@@ -2272,9 +1994,6 @@ class ParabolaBridge {
     return (payloads: r.value ?? const <String>[], error: r.error);
   }
 
-  List<String> decodeQrImage(String imagePath) =>
-      decodeQrImageDetailed(imagePath).payloads;
-
   ({Map<String, dynamic>? inspection, String? error}) inspectSharePayloadDetailed(
       List<String> payloads) {
     final r = _dispatchWithError<Map<String, dynamic>>(
@@ -2285,9 +2004,6 @@ class ParabolaBridge {
     );
     return (inspection: r.value, error: r.error);
   }
-
-  Map<String, dynamic>? inspectSharePayload(List<String> payloads) =>
-      inspectSharePayloadDetailed(payloads).inspection;
 
   ({Map<String, dynamic>? caseData, String? error}) importSharePayloadDetailed({
     required List<String> payloads,
@@ -2307,57 +2023,8 @@ class ParabolaBridge {
     return (caseData: r.value, error: r.error);
   }
 
-  Map<String, dynamic>? importSharePayload({
-    required List<String> payloads,
-    String? targetCaseId,
-  }) =>
-      importSharePayloadDetailed(
-        payloads: payloads,
-        targetCaseId: targetCaseId,
-      ).caseData;
-
   List<Map<String, dynamic>> getQrThemes() =>
       _dispatchList('GetQrThemes', 'QrThemes', 'themes', throwOnError: false);
-
-  ({String? path, String? themeId, String? hash8, String? error})
-      renderShareQrPngDetailed({
-    String? caseId,
-    String? chartId,
-    Map<String, dynamic>? chart,
-    bool includeNotes = true,
-    bool includeZr = true,
-    int frameIndex = 0,
-    String? themeId,
-    required String outputPath,
-  }) {
-    final r = _dispatchWithError<Map<String, dynamic>>(
-      {
-        'RenderShareQrPng': {
-          'case_id': ?caseId,
-          'chart_id': ?chartId,
-          'chart': ?chart,
-          'include_notes': includeNotes,
-          'include_zr': includeZr,
-          'frame_index': frameIndex,
-          'theme_id': ?themeId,
-          'output_path': outputPath,
-        },
-      },
-      'QrPngExported',
-      (m) => m,
-      'Failed to export themed QR PNG',
-    );
-    if (r.value == null) {
-      return (path: null, themeId: null, hash8: null, error: r.error);
-    }
-    final out = r.value!;
-    return (
-      path: out['path'] as String?,
-      themeId: out['theme_id'] as String?,
-      hash8: out['hash8'] as String?,
-      error: null,
-    );
-  }
 
   ({
     String? path,
@@ -2447,9 +2114,6 @@ class ParabolaBridge {
     );
     return (caseData: r.value, error: r.error);
   }
-
-  Map<String, dynamic>? getCastStageState() =>
-      _dispatchMap('GetCastStageState', 'CastStage', 'state', false);
 
   Map<String, dynamic>? updateCastStageState(Map<String, dynamic> patch) =>
       _dispatchMap(
@@ -2839,13 +2503,6 @@ class ParabolaBridge {
 
   // ── Default Chart Settings & Investigator Profile ──────────────────────
 
-  Map<String, dynamic>? getDefaultChartSettings() => _dispatchMap(
-        'GetDefaultChartSettings',
-        'DefaultChartSettingsResult',
-        null,
-        false,
-      );
-
   Map<String, dynamic>? setDefaultChartSettings(
           Map<String, dynamic> settings) =>
       _dispatchUiPrefs({'SetDefaultChartSettings': {'settings': settings}});
@@ -2857,13 +2514,6 @@ class ParabolaBridge {
 
   Map<String, dynamic>? resetDefaultChartSettings() =>
       _dispatchUiPrefs('ResetDefaultChartSettings');
-
-  Map<String, dynamic>? getInvestigatorProfile() => _dispatchMap(
-        'GetInvestigatorProfile',
-        'InvestigatorProfileResult',
-        'profile',
-        false,
-      );
 
   Map<String, dynamic>? setInvestigatorProfile(Map<String, dynamic> profile) =>
       _dispatchUiPrefs({'SetInvestigatorProfile': {'profile': profile}});
@@ -2898,14 +2548,6 @@ class ParabolaBridge {
 
   Map<String, dynamic>? deleteCustomTheme(String themeId) =>
       _dispatchUiPrefs({'DeleteCustomTheme': {'theme_id': themeId}});
-
-  Map<String, dynamic>? importThemeJson(
-    String rawJson, {
-    bool activate = false,
-  }) =>
-      _dispatchUiPrefs({
-        'ImportThemeJson': {'raw_json': rawJson, 'activate': activate},
-      });
 
   Map<String, dynamic>? auditThemeContrast(Map<String, dynamic> theme) =>
       _dispatchMap(
@@ -3017,9 +2659,6 @@ class ParabolaBridge {
   Map<String, dynamic>? setChartAppearance(Map<String, dynamic> appearance) =>
       _dispatchUiPrefs({'SetChartAppearance': {'appearance': appearance}});
 
-  Map<String, dynamic>? setGlyphPreferences(Map<String, dynamic> glyphs) =>
-      _dispatchUiPrefs({'SetGlyphPreferences': {'glyphs': glyphs}});
-
   Map<String, dynamic>? importGlyphImage({
     required String sourcePath,
     required String body,
@@ -3072,23 +2711,6 @@ class ParabolaBridge {
             'clock_face': ?clockFace,
             'sidereal_ayanamsa': ?siderealAyanamsa,
             'sidereal_config': ?siderealConfig,
-          },
-        },
-        'ChartNarration',
-        'narration',
-      );
-
-  Map<String, dynamic>? narrateCaseChart({
-    required String caseId,
-    String? chartId,
-    String? verbosity,
-  }) =>
-      _dispatchMap(
-        {
-          'NarrateCaseChart': {
-            'case_id': caseId,
-            'chart_id': ?chartId,
-            'verbosity': ?verbosity,
           },
         },
         'ChartNarration',
@@ -3597,53 +3219,6 @@ class ParabolaBridge {
         'result',
       );
 
-  /// Attaches base64-encoded media bytes (e.g. captured screenshot/image) to a Case.
-  Map<String, dynamic>? attachCaseMediaBytes({
-    required String caseId,
-    required String filename,
-    required String dataBase64,
-    String caption = '',
-  }) =>
-      _dispatchMap(
-        {
-          'AttachCaseMediaBytes': {
-            'case_id': caseId,
-            'filename': filename,
-            'data_base64': dataBase64,
-            'caption': caption,
-          },
-        },
-        'CaseDetail',
-        'case',
-      );
-
-  /// Idempotently creates or updates a Recon case dossier (case metadata, charts, notes, media).
-  Map<String, dynamic>? saveReconDossier(Map<String, dynamic> dossier) =>
-      _dispatchMap(
-        {'SaveReconDossier': {'dossier': dossier}},
-        'ReconDossierSaved',
-        'result',
-      );
-
-  /// Launches PARABOLA Desktop GUI targeted at a specific case/chart or deep-link URI.
-  Map<String, dynamic>? launchParabolaGui({
-    String? caseId,
-    String? chartId,
-    String? deepLinkUri,
-  }) =>
-      _dispatchMap(
-        {
-          'LaunchParabolaGui': {
-            if (caseId != null && caseId.isNotEmpty) 'case_id': caseId,
-            if (chartId != null && chartId.isNotEmpty) 'chart_id': chartId,
-            if (deepLinkUri != null && deepLinkUri.isNotEmpty)
-              'deep_link_uri': deepLinkUri,
-          },
-        },
-        'GuiLaunched',
-        'result',
-      );
-
   // ── Vault & Selective Item Encryption Intents ──────────────────────────────
 
   VaultSecurityStatus _parseVaultSecurityResult(dynamic res) =>
@@ -3678,16 +3253,6 @@ class ParabolaBridge {
         },
       };
 
-  VaultSecurityStatus enableVaultEncryption({
-    String? passphrase,
-    String? platformKeyB64,
-    String? platformKeyAlias,
-    bool? encryptBackupsByDefault,
-    int? autoLockMinutes,
-  }) =>
-      _dispatchVault(_enableVaultCmd(passphrase, platformKeyB64,
-          platformKeyAlias, encryptBackupsByDefault, autoLockMinutes));
-
   Future<VaultSecurityStatus> enableVaultEncryptionAsync({
     String? passphrase,
     String? platformKeyB64,
@@ -3698,34 +3263,12 @@ class ParabolaBridge {
       _dispatchVaultAsync(_enableVaultCmd(passphrase, platformKeyB64,
           platformKeyAlias, encryptBackupsByDefault, autoLockMinutes));
 
-  VaultSecurityStatus disableVaultEncryption({
-    String? passphrase,
-    String? platformKeyB64,
-  }) =>
-      _dispatchVault({
-        'DisableVaultEncryption': {
-          'passphrase': ?passphrase,
-          'platform_key_b64': ?platformKeyB64,
-        },
-      });
-
   Future<VaultSecurityStatus> disableVaultEncryptionAsync({
     String? passphrase,
     String? platformKeyB64,
   }) =>
       _dispatchVaultAsync({
         'DisableVaultEncryption': {
-          'passphrase': ?passphrase,
-          'platform_key_b64': ?platformKeyB64,
-        },
-      });
-
-  VaultSecurityStatus unlockVault({
-    String? passphrase,
-    String? platformKeyB64,
-  }) =>
-      _dispatchVault({
-        'UnlockVault': {
           'passphrase': ?passphrase,
           'platform_key_b64': ?platformKeyB64,
         },
@@ -3768,28 +3311,6 @@ class ParabolaBridge {
           'encrypt_backups_by_default': ?encryptBackupsByDefault,
         },
       };
-
-  VaultSecurityStatus changeVaultPassphrase({
-    String? currentPassphrase,
-    String? currentPlatformKeyB64,
-    String? newPassphrase,
-    String? newPlatformKeyB64,
-    String? newPlatformKeyAlias,
-    bool clearPassphrase = false,
-    bool clearPlatformLock = false,
-    int? autoLockMinutes,
-    bool? encryptBackupsByDefault,
-  }) =>
-      _dispatchVault(_changePassphraseCmd(
-          currentPassphrase,
-          currentPlatformKeyB64,
-          newPassphrase,
-          newPlatformKeyB64,
-          newPlatformKeyAlias,
-          clearPassphrase,
-          clearPlatformLock,
-          autoLockMinutes,
-          encryptBackupsByDefault));
 
   Future<VaultSecurityStatus> changeVaultPassphraseAsync({
     String? currentPassphrase,
@@ -3899,16 +3420,6 @@ class ParabolaBridge {
   }) =>
       _dispatchVaultAsync(_vaultItemKeyCmd('DecryptVaultItem', scopeKind,
           caseId, itemId, passphrase, platformKeyB64));
-
-  VaultSecurityStatus unlockVaultItem({
-    required String scopeKind,
-    required String caseId,
-    String? itemId,
-    String? passphrase,
-    String? platformKeyB64,
-  }) =>
-      _dispatchVault(_vaultItemKeyCmd('UnlockVaultItem', scopeKind, caseId,
-          itemId, passphrase, platformKeyB64));
 
   Future<VaultSecurityStatus> unlockVaultItemAsync({
     required String scopeKind,
@@ -4196,49 +3707,12 @@ class ParabolaBridge {
         fallbackError: 'Failed saving script calculation into Case.',
       );
 
-  Map<String, dynamic>? saveCaseCalculation({
-    required String caseId,
-    required Map<String, dynamic> calculation,
-  }) =>
-      _dispatchMap(
-        {'SaveCaseCalculation': {'case_id': caseId, 'calculation': calculation}},
-        'CaseDetail',
-        'case',
-      );
-
   Map<String, dynamic>? deleteCaseCalculation({
     required String caseId,
     required String calcId,
   }) =>
       _dispatchMap(
         {'DeleteCaseCalculation': {'case_id': caseId, 'calc_id': calcId}},
-        'CaseDetail',
-        'case',
-      );
-
-  Map<String, dynamic> exportCaseCalculation({
-    required String caseId,
-    required String calcId,
-    required String outputPath,
-  }) =>
-      _dispatchMapRequired(
-        {
-          'ExportCaseCalculation': {
-            'case_id': caseId,
-            'calc_id': calcId,
-            'output_path': outputPath,
-          },
-        },
-        'CalculationExported',
-        fallbackError: 'Failed exporting calculation.',
-      );
-
-  Map<String, dynamic>? importCaseCalculation({
-    required String caseId,
-    required String path,
-  }) =>
-      _dispatchMap(
-        {'ImportCaseCalculation': {'case_id': caseId, 'path': path}},
         'CaseDetail',
         'case',
       );
@@ -4324,13 +3798,6 @@ class ParabolaBridge {
       );
 
   void lanCancelPairingSession() => dispatchIntent('LanCancelPairingSession');
-
-  Map<String, dynamic> lanParsePairingUri(String uri) => _dispatchMapRequired(
-        {'LanParsePairingUri': {'uri': uri}},
-        'LanPairingUriParsed',
-        field: 'parsed',
-        fallbackError: 'Invalid pairing URI.',
-      );
 
   Map<String, dynamic> lanBuildPairRequest(String uri) => _dispatchMapRequired(
         {'LanBuildPairRequest': {'uri': uri}},

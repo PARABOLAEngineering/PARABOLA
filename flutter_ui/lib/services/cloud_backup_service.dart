@@ -1063,27 +1063,6 @@ class CloudBackupService {
     );
   }
 
-  Map<String, dynamic> restoreFromBackupFile(
-    String path, {
-    String mode = 'merge',
-    String? passphrase,
-    String? platformKeyB64,
-  }) {
-    if (!ParabolaBridge.isAvailable) {
-      throw StateError('PARABOLA native core unavailable.');
-    }
-    final report = ParabolaBridge().restoreVaultBackup(
-      path,
-      mode: mode,
-      passphrase: passphrase,
-      platformKeyB64: platformKeyB64,
-    );
-    if (report == null) {
-      throw StateError('Failed restoring vault backup.');
-    }
-    return report;
-  }
-
   Future<Map<String, dynamic>> restoreFromBackupFileAsync(
     String path, {
     String mode = 'merge',
@@ -1344,28 +1323,4 @@ class CloudBackupService {
     );
   }
 
-  /// Exports any generated PARABOLA document into the configured iCloud Drive
-  /// or Android Storage Access Framework cloud folder.
-  Future<Map<String, dynamic>> exportFileToCloudFolder(
-    File file, {
-    String? fileName,
-  }) async {
-    final name = fileName ?? file.path.split(Platform.pathSeparator).last;
-    if (Platform.isIOS || Platform.isMacOS) {
-      return ParabolaPlatformService.instance.saveBackupToICloud(
-        sourcePath: file.path,
-        fileName: name,
-      );
-    }
-    final res = await ParabolaPlatformService.instance.saveToCloudFolder(
-      sourcePath: file.path,
-      fileName: name,
-    );
-    if (res['saved'] != true) {
-      throw StateError(
-        (res['error'] as String?) ?? 'Could not export into cloud folder.',
-      );
-    }
-    return res;
-  }
 }

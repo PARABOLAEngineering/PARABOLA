@@ -740,28 +740,6 @@ class LanSyncService extends ChangeNotifier {
         return (localMerge: localReport, remoteMerge: remoteReport);
       });
 
-  Future<Map<String, dynamic>> pullVaultFromPeer({
-    required String peerId,
-    String? wsUrlOverride,
-  }) =>
-      _withAuthedClient(peerId, wsUrlOverride, (ws, it) async {
-        final rep = await _pullOnSocket(peerId, ws, it, seq: 1);
-        _recordActivity('Pulled Vault snapshot from $peerId');
-        refreshStatus();
-        return rep;
-      });
-
-  Future<Map<String, dynamic>> pushVaultToPeer({
-    required String peerId,
-    String? wsUrlOverride,
-  }) =>
-      _withAuthedClient(peerId, wsUrlOverride, (ws, it) async {
-        final rep = await _pushOnSocket(peerId, ws, it, seq: 1);
-        _recordActivity('Pushed Vault snapshot to $peerId');
-        notifyListeners();
-        return rep;
-      });
-
   bool revokePeer(String peerId) {
     final ok = _backend.revokePeer(peerId);
     _recordActivity('Revoked peer $peerId');

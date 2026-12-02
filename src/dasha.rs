@@ -1214,27 +1214,6 @@ fn format_period_label_from_period(p: &DashaPeriod) -> String {
     }
 }
 
-/// Builds the lightweight Dasha summary embedded into every sidereal chart analysis.
-pub fn compute_baked_chart_dasha_summary(
-    birth_jd_ut: f64,
-    moon_sidereal_lon: f64,
-    ayanamsa_id: i32,
-    ayanamsa_name: &str,
-    ayanamsa_deg: f64,
-    reference_jd_ut: f64,
-) -> ChartDashaSummary {
-    compute_baked_chart_dasha_summary_with_options(
-        birth_jd_ut,
-        moon_sidereal_lon,
-        ayanamsa_id,
-        ayanamsa_name,
-        ayanamsa_deg,
-        reference_jd_ut,
-        DashaSystem::Vimshottari,
-        DashaYearBasis::Tropical3652422,
-    )
-}
-
 /// Builds the embedded chart Dasha summary honoring configured Dasha system and year basis.
 #[allow(clippy::too_many_arguments)]
 pub fn compute_baked_chart_dasha_summary_with_options(
