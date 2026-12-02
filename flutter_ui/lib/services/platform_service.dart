@@ -657,6 +657,7 @@ class ParabolaPlatformService {
     scanQrOverride = null;
     shareTextOverride = null;
     shareFileOverride = null;
+    shareFilesOverride = null;
     shareNearbyOverride = null;
     openFileOverride = null;
     hasConfiguredEpubReaderOverride = null;
@@ -1372,6 +1373,42 @@ end if
       }
     }
     return openFile(path, mimeType: mimeType);
+  }
+
+  @visibleForTesting
+  Future<bool> Function(List<String> paths, {String? mimeType, String? title, String? text})?
+      shareFilesOverride;
+
+  /// Shares several files in one go (e.g. an image carousel). Phones get one
+  /// share sheet with every file; desktop opens the folder holding them.
+  Future<bool> shareFiles(
+    List<String> paths, {
+    String? mimeType,
+    String? title,
+    String? text,
+  }) async {
+    if (shareFilesOverride != null) {
+      return shareFilesOverride!(paths, mimeType: mimeType, title: title, text: text);
+    }
+    if (paths.isEmpty) return false;
+    if (paths.length == 1) {
+      return shareFile(paths.single, mimeType: mimeType, title: title, text: text);
+    }
+    if (isMobileNative) {
+      try {
+        final ok = await _channel.invokeMethod<bool>('shareFile', {
+          'path': paths.first,
+          'paths': paths,
+          'mimeType': mimeType ?? inferMimeTypeFromPath(paths.first),
+          'title': title ?? 'Share',
+          'text': ?text,
+        });
+        return ok ?? false;
+      } catch (_) {
+        return false;
+      }
+    }
+    return openFile(File(paths.first).parent.path);
   }
 
   /// Sends a file (typically a `.parabola` case/chart bundle) via Quick Share

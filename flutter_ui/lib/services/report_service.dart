@@ -15,6 +15,9 @@ const String kReportEndpoint = String.fromEnvironment(
   defaultValue: 'https://reports.puzzlebox.dev/report',
 );
 
+/// Where people can write directly when they want a conversation.
+const String kReportsEmail = 'reports@puzzlebox.dev';
+
 enum ReportKind {
   problem('Problem', 'Something is wrong or confusing'),
   bug('Bug', 'Something crashed or gave a wrong result'),
@@ -32,12 +35,14 @@ class ProblemReport {
   final String message;
   final String replyTo; // optional; empty keeps the report anonymous
   final String? deviceDetails; // null when the person left it out
+  final String? diagnostics; // recent errors / actions / anonymized chart
 
   const ProblemReport({
     required this.kind,
     required this.message,
     this.replyTo = '',
     this.deviceDetails,
+    this.diagnostics,
   });
 
   String get subject => 'PARABOLA ${kind.label.toLowerCase()} report ($kAppVersion)';
@@ -46,6 +51,7 @@ class ProblemReport {
   String get body => [
         message.trim(),
         if (deviceDetails != null) '\n---\n$deviceDetails',
+        if (diagnostics != null && diagnostics!.isNotEmpty) '\n---\n$diagnostics',
       ].join('\n');
 
   Map<String, Object> toRelayJson() => {

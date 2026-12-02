@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../models/chart_query.dart';
 import '../models/case_categories.dart';
 import '../widgets/case_alerts_sheet.dart';
 import '../feature_gates.dart';
@@ -550,37 +551,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     }
   }
 
-  Map<String, dynamic> _chartRecordToQuery(Map<String, dynamic> ch) {
-    final hasLoc = ch['locationKnown'] == true &&
-        ch['lat'] != null &&
-        ch['lon'] != null;
-    final recCfg = ch['receivedSettings'] is Map && ch['preferUserDefaults'] != true
-        ? (ch['receivedSettings'] as Map).cast<String, dynamic>()
-        : null;
-    final effHsys = (recCfg?['houseSystem'] as String?) ??
-        (ch['hsys'] as String?) ??
-        'W';
-    final effAy = recCfg != null
-        ? (recCfg['zodiacMode'] == 'sidereal'
-            ? (recCfg['siderealAyanamsa'] as num?)?.toInt()
-            : null)
-        : (ch['siderealAyanamsa'] as num?)?.toInt();
-    return {
-      'year': (ch['year'] as num?)?.toInt() ?? 2000,
-      if (ch['month'] != null) 'month': (ch['month'] as num).toInt(),
-      if (ch['day'] != null) 'day': (ch['day'] as num).toInt(),
-      'timeType': (ch['timeType'] as String?) ?? 'EXACT',
-      if (ch['timeStr'] != null) 'timeStr': ch['timeStr'],
-      if (hasLoc && ch['locationName'] != null)
-        'locationName': ch['locationName'],
-      if (hasLoc) 'lat': (ch['lat'] as num).toDouble(),
-      if (hasLoc) 'lon': (ch['lon'] as num).toDouble(),
-      if (ch['timezone'] != null) 'timezone': ch['timezone'],
-      'hsys': effHsys,
-      'siderealAyanamsa': ?effAy,
-      'bodyIds': List<int>.from(kPlanetIds),
-    };
-  }
+  Map<String, dynamic> _chartRecordToQuery(Map<String, dynamic> ch) =>
+      chartRecordToSparseQuery(ch);
 
   Map<String, dynamic> _liveSkyQuery() {
     final now = DateTime.now().toUtc();
@@ -1366,6 +1338,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 if (updated != null && mounted) {
                   setState(() => _caseData = updated);
                 }
+              } else if (v == 'make_post') {
+                await Navigator.pushNamed(context, '/media_studio',
+                    arguments: {
+                      if (_primaryChart?['id'] != null)
+                        'chartId': _primaryChart!['id'],
+                    });
               } else if (v == 'case_alerts' && _caseId != null) {
                 await showCaseAlertsSheet(context,
                     caseId: _caseId!, caseTitle: title);
@@ -1439,6 +1417,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
               ),
               const PopupMenuDivider(),
+              PopupMenuItem(
+                key: const Key('workspace_menu_make_post'),
+                value: 'make_post',
+                child: ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(PIcons.auto_awesome_rounded,
+                      color: AppTheme.primary),
+                  title: Text('Make a Post (Media Studio)',
+                      style: TextStyle(color: AppTheme.text)),
+                ),
+              ),
               PopupMenuItem(
                 key: const Key('workspace_menu_case_alerts'),
                 value: 'case_alerts',

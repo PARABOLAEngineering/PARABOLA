@@ -12,12 +12,14 @@ import 'accessibility/display_scale.dart';
 import 'chart/glyph_assets.dart';
 import 'ffi_bridge.dart';
 import 'media/media_worker.dart';
+import 'screens/media_studio_screen.dart';
 import 'screens/aphelion_console_screen.dart';
 import 'screens/appearance_settings_screen.dart';
 import 'screens/backup_sync_screen.dart';
 import 'screens/case_workspace_screen.dart';
 import 'screens/lan_sync_screen.dart';
 import 'screens/script_guide_screen.dart';
+import 'services/report_diagnostics.dart';
 import 'services/lan_sync_service.dart';
 import 'services/platform_service.dart';
 import 'screens/time_scrubber_screen.dart';
@@ -119,6 +121,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/notifications':
       builder = (_) => const NotificationsScreen();
+      break;
+    case '/media_studio':
+      builder = (_) => const MediaStudioScreen();
       break;
     case '/widget_studio':
       builder = (_) => const WidgetStudioScreen();
@@ -251,6 +256,8 @@ void main([List<String> args = const []]) {
     runMediaProductionWorker(args);
     return;
   }
+  // Keeps recent errors (and any from a crashed last run) for bug reports.
+  ReportDiagnostics.instance.install();
   ParabolaPlatformService.instance.ingestStartupCliArgs(args);
   unawaited(ParabolaPlatformService.instance.refreshPlatformCapabilities());
   runApp(const ParabolaApp());

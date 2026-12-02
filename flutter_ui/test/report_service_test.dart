@@ -74,6 +74,7 @@ void main() {
     await tester.enterText(
         find.byKey(const Key('report_message_field')), 'The ZR list overflows');
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('report_send_btn')));
     await tester.tap(find.byKey(const Key('report_send_btn')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('report_sent')), findsOneWidget);

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../services/report_diagnostics.dart';
+import '../services/report_service.dart';
 import '../models/case_categories.dart';
 import '../widgets/report_problem_sheet.dart';
 import '../app_version.dart';
@@ -105,6 +107,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _loadCurrentSky();
     _initPlatformIntents();
     UserLocationService.instance.ensureDetected();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _offerCrashReport());
+  }
+
+  /// If the last run ended with errors (likely a crash), offer once to send
+  /// them. Ignoring it is fine: nothing is sent and it won't ask again.
+  void _offerCrashReport() {
+    final diag = ReportDiagnostics.instance;
+    if (!mounted || !diag.crashPromptPending) return;
+    final count = diag.previousSessionErrors.length;
+    diag.clearPreviousSessionPrompt();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      key: const Key('crash_report_offer'),
+      duration: const Duration(seconds: 10),
+      content: Text(count == 1
+          ? 'PARABOLA ran into a problem last time.'
+          : 'PARABOLA ran into $count problems last time.'),
+      action: SnackBarAction(
+        label: 'Report',
+        onPressed: () => showReportProblemSheet(context,
+            initialKind: ReportKind.bug, includeErrors: true),
+      ),
+    ));
   }
 
   @override
@@ -1201,6 +1225,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     case 'cast':
                       showCastConnectSheet(context);
                       break;
+                    case 'media_studio':
+                      Navigator.pushNamed(context, '/media_studio');
+                      break;
                     case 'report_problem':
                       showReportProblemSheet(context);
                       break;
@@ -1246,6 +1273,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     icon: PIcons.badge_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Investigator Profile',
+                  ),
+                  themedMenuItem(
+                    value: 'media_studio',
+                    icon: PIcons.auto_awesome_rounded,
+                    iconColor: AppTheme.primary,
+                    label: 'Media Studio: Make a Post',
                   ),
                   themedMenuItem(
                     value: 'report_problem',

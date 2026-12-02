@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
+import 'services/report_diagnostics.dart';
 import 'utils/astro_symbols.dart';
 
 export 'utils/astro_symbols.dart';
@@ -911,6 +912,7 @@ class ParabolaBridge {
   /// core FFI intent bus (`dispatch_intent_json`) and returns the decoded
   /// `CommandResult` JSON value.
   dynamic dispatchIntent(dynamic commandOrString) {
+    ReportDiagnostics.instance.recordIntent(commandOrString);
     final payload = commandOrString is String
         ? commandOrString
         : jsonEncode(commandOrString);
@@ -926,6 +928,7 @@ class ParabolaBridge {
   /// Dispatches heavy intents (such as Argon2id Vault unlock/decryption or large
   /// backup restores) in a background isolate so the Flutter UI thread never stalls.
   Future<dynamic> dispatchIntentAsync(dynamic commandOrString) async {
+    ReportDiagnostics.instance.recordIntent(commandOrString);
     final payload = commandOrString is String
         ? commandOrString
         : jsonEncode(commandOrString);

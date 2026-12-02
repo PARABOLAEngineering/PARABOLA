@@ -244,7 +244,11 @@ final class ParabolaPlatformManager: NSObject,
                 result(FlutterError(code: "SHARE_FAILED", message: "File does not exist", details: nil))
                 return
             }
-            var items: [Any] = [URL(fileURLWithPath: rawPath)]
+            // Several files (e.g. a slide carousel) share together.
+            let many = (args?["paths"] as? [String])?.filter { FileManager.default.fileExists(atPath: $0) } ?? []
+            var items: [Any] = many.count > 1
+                ? many.map { URL(fileURLWithPath: $0) }
+                : [URL(fileURLWithPath: rawPath)]
             if let txt = extraText, !txt.isEmpty {
                 items.append(txt)
             }

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import '../services/report_diagnostics.dart';
 import '../accessibility/accessible_chart_briefing_sheet.dart';
 
 import '../monetization/ad_banner.dart';
@@ -254,6 +255,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 'lon': defaultLoc.lon,
               },
             };
+      // For bug reports: which fields are filled in, never their values.
+      ReportDiagnostics.instance.noteChartRecord(_caseData);
       _loadCatalog();
       _initWinding();
       final outerRaw = _caseData?['biwheelOuterChart'];
