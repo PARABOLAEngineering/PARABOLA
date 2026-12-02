@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../widgets/case_alerts_sheet.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
@@ -52,6 +53,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
   late TabController _tabController;
   String? _pendingInitialTab;
   String? _focusCalculationId;
+  // From an alert link: open this chart's transits at this moment, once.
+  String? _pendingOpenChartId;
+  double? _pendingTransitJd;
 
   String? _caseId;
   Map<String, dynamic>? _caseData;
@@ -154,6 +158,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       initialArgData = args['initialCaseData'] as Map<String, dynamic>?;
       _pendingInitialTab = args['initialTab'] as String?;
       _focusCalculationId = args['focusCalculationId'] as String?;
+      _pendingOpenChartId = args['openChartId'] as String?;
+      _pendingTransitJd = (args['transitFocusJd'] as num?)?.toDouble();
     }
 
     if (widget.initialCase != null) {
@@ -246,6 +252,50 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     if (_comparison == null && _compareIdA != null && _compareIdB != null) {
       _runComparison();
     }
+    final openId = _pendingOpenChartId;
+    if (openId != null) {
+      _pendingOpenChartId = null;
+      final jd = _pendingTransitJd;
+      _pendingTransitJd = null;
+      final ch = _charts.where((c) => c['id'] == openId).firstOrNull;
+      if (ch != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          jd == null ? _openChart(ch) : _openTransitMoment(ch, jd);
+        });
+      }
+    }
+  }
+
+  /// The person's chart with transits at [jd], in a new unsaved tab of this
+  /// case: it stays transient unless the user saves it.
+  void _openTransitMoment(Map<String, dynamic> ch, double jd) {
+    final when = jdToUtcDateTime(jd).toLocal();
+    final date = '${when.year}-${when.month.toString().padLeft(2, '0')}-${when.day.toString().padLeft(2, '0')}';
+    final args = Map<String, dynamic>.from(_chartToViewArgs(ch))
+      ..remove('chartId')
+      ..['transitFocusJd'] = jd
+      ..['showTransits'] = true;
+    final tab = CaseTabSessionManager.instance.openOrFocusTab(
+      caseId: _caseId,
+      caseTitle: _caseData?['title'] as String?,
+      chartArgs: args,
+      label: '${_displayChartTitle(ch)} · transits $date',
+      derivedFromChartId: ch['id'] as String?,
+      isSaved: false,
+      forceNewTab: true,
+    );
+    Navigator.pushNamed(
+      context,
+      '/tabbed_charts',
+      arguments: {
+        if (_caseId != null) 'caseId': _caseId,
+        if (_caseData?['title'] != null) 'caseTitle': _caseData!['title'],
+        'focusTabId': tab.tabId,
+      },
+    ).then((_) {
+      if (mounted) _loadCase();
+    });
   }
 
   void _seedCompareSelections() {
@@ -1320,6 +1370,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 if (updated != null && mounted) {
                   setState(() => _caseData = updated);
                 }
+              } else if (v == 'case_alerts' && _caseId != null) {
+                await showCaseAlertsSheet(context,
+                    caseId: _caseId!, caseTitle: title);
               } else if (v == 'cast') {
                 final primary = _primaryChart;
                 if (primary != null) {
@@ -1390,6 +1443,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
               ),
               const PopupMenuDivider(),
+              PopupMenuItem(
+                key: const Key('workspace_menu_case_alerts'),
+                value: 'case_alerts',
+                child: ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(PIcons.notifications_active_rounded,
+                      color: AppTheme.primary),
+                  title: Text('Alerts for People in This Case',
+                      style: TextStyle(color: AppTheme.text)),
+                ),
+              ),
               if (ParabolaFeatureGates.castingEnabled)
                 PopupMenuItem(
                   key: const Key('workspace_menu_cast'),

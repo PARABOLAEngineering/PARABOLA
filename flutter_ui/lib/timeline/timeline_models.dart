@@ -729,6 +729,8 @@ class TimelineFrameModel {
   double lifeSpanYears = kDefaultLifeSpanYears,
   List<TimelineReferenceChartModel> referenceCharts = const [],
   String? label,
+  // Opens the transit horizon at this moment (e.g. an alert's exact time).
+  double? focusJd,
 }) {
   final normType = (chartType ?? '').trim().toLowerCase();
   final normCase = (caseCategory ?? '').trim().toLowerCase();
@@ -759,8 +761,8 @@ class TimelineFrameModel {
 
   if (isNatalContext) {
     final nowJd = nowUtcJd();
-    final centerJd =
-        (nowJd - baseJdUt).abs() <= 150.0 * 365.25 ? nowJd : baseJdUt;
+    final centerJd = focusJd ??
+        ((nowJd - baseJdUt).abs() <= 150.0 * 365.25 ? nowJd : baseJdUt);
     final halfDays = kDefaultRollingTransitHalfYears * 365.25;
     final jdStart =
         (centerJd - halfDays).clamp(kDe441MinJd, kDe441MaxJd - 365.25);

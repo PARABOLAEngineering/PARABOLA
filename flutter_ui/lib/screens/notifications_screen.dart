@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/case_alerts_sheet.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
@@ -143,6 +144,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         'caseId': item.caseId,
         'caseData': caseData,
         'initialChartId': item.chartId,
+        // Same as the OS notification: that person's transits at the event.
+        'openChartId': item.chartId,
+        if (item.eventJd > 0) 'transitFocusJd': item.eventJd,
       },
     );
     await _loadData(forceEvaluate: true);
@@ -727,7 +731,25 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 'No unlocked charts found in the Vault.',
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
               )
-            else
+            else ...[
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final c in {
+                    for (final m in monitored) m.caseId: m.caseTitle,
+                  }.entries)
+                    ActionChip(
+                      key: Key('notify_case_people_${c.key}'),
+                      avatar: Icon(PIcons.people_outline_rounded,
+                          size: 16, color: AppTheme.secondary),
+                      label: Text('People in ${c.value}'),
+                      onPressed: () => showCaseAlertsSheet(context,
+                          caseId: c.key, caseTitle: c.value),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
               ...monitored.map((m) {
                 final badge = m.subjectDesignation.toUpperCase();
                 final isClient = m.subjectDesignation == 'client';
@@ -772,6 +794,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                   ),
                   value: m.alertsEnabled,
+                  secondary: IconButton(
+                    key: Key('chart_alert_types_${m.caseId}_${m.chartId}'),
+                    tooltip: 'Alert types for ${m.chartLabel}',
+                    icon: Icon(PIcons.tune_rounded, color: AppTheme.secondary),
+                    onPressed: () => showPersonAlertTypesSheet(
+                      context,
+                      caseId: m.caseId,
+                      chartId: m.chartId,
+                      personLabel: m.chartLabel,
+                    ),
+                  ),
                   onChanged: m.isLocked
                       ? null
                       : (v) async {
@@ -784,6 +817,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                         },
                 );
               }),
+            ],
           ],
         ),
       ],

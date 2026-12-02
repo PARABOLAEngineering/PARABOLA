@@ -1299,6 +1299,13 @@ pub enum Command {
         #[serde(default)]
         lead_days: Option<u32>,
     },
+    /// Per-chart alert categories; `categories: null` restores the defaults.
+    SetChartAlertCategories {
+        case_id: String,
+        chart_id: String,
+        #[serde(default)]
+        categories: Option<Vec<String>>,
+    },
     SubscribeChartDashaAlerts {
         case_id: String,
         chart_id: String,
@@ -4735,6 +4742,15 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 *enabled,
                 *lead_days,
             ),
+            NotificationPreferences { preferences }
+        ),
+
+        Command::SetChartAlertCategories {
+            case_id,
+            chart_id,
+            categories,
+        } => ok_res!(
+            crate::notifications::set_chart_alert_categories(case_id, chart_id, categories.clone()),
             NotificationPreferences { preferences }
         ),
 

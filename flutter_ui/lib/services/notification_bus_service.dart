@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import '../ffi_bridge.dart';
+import 'notification_digest.dart';
 import 'platform_service.dart';
 
 /// Cross-platform proactive astrology notification scheduler and state bus.
@@ -145,9 +146,12 @@ class NotificationBusService extends ChangeNotifier {
   Future<void> _syncOsNotifications(NotificationBusSnapshot snap) async {
     // Alerts whose OS-scheduled notification already fired while the app was
     // closed: record them as delivered so they are not posted a second time.
-    final firedIds =
-        (await ParabolaPlatformService.instance.consumeFiredScheduledAlertIds())
-            .toSet();
+    // A fired digest reports all of its alert ids in one field.
+    final firedIds = {
+      for (final raw
+          in await ParabolaPlatformService.instance.consumeFiredScheduledAlertIds())
+        ...raw.split(kAlertIdSeparator).where((id) => id.isNotEmpty),
+    };
     if (firedIds.isNotEmpty) {
       try {
         ParabolaBridge().markNotificationsDelivered(firedIds.toList());
@@ -157,7 +161,11 @@ class NotificationBusService extends ChangeNotifier {
     final hasWork = snap.dueNow.any((a) =>
             !a.dismissed && !a.delivered && !firedIds.contains(a.id)) ||
         snap.upcomingSchedule.any((a) => !a.dismissed && !a.delivered);
-    if (!hasWork) return;
+    if (!hasWork) {
+      // Nothing left to deliver: drop anything still pending from before.
+      await ParabolaPlatformService.instance.cancelAllScheduledNotifications();
+      return;
+    }
 
     // Android 13+ needs a runtime permission; without it every post is
     // silently dropped. Ask (and wait) before posting, and leave alerts
@@ -167,22 +175,22 @@ class NotificationBusService extends ChangeNotifier {
     _osNotificationsBlocked = !allowed;
     if (!allowed) return;
 
+    final digest = digestModeFor(snap);
+    final due = [
+      for (final item in snap.dueNow)
+        if (!item.dismissed && !item.delivered && !firedIds.contains(item.id))
+          item,
+    ];
     final deliveredIds = <String>[];
-    for (final item in snap.dueNow) {
-      if (item.dismissed || item.delivered || firedIds.contains(item.id)) {
-        continue;
-      }
-      final nid = osNotificationId(item.id);
+    for (final n in planDueNow(due, digest: digest)) {
       final ok =
           await ParabolaPlatformService.instance.dispatchLocalNotification(
-        title: item.title,
-        body: item.body,
-        deepLinkUri: item.deepLinkUri,
-        notificationId: nid,
+        title: n.title,
+        body: n.body,
+        deepLinkUri: n.deepLinkUri,
+        notificationId: osNotificationId(n.key),
       );
-      if (ok) {
-        deliveredIds.add(item.id);
-      }
+      if (ok) deliveredIds.addAll(n.alertIds);
     }
     if (deliveredIds.isNotEmpty) {
       try {
@@ -190,26 +198,23 @@ class NotificationBusService extends ChangeNotifier {
       } catch (_) {}
     }
 
-    // Schedule upcoming items within configured lead/horizon window
-    final nowUtc = DateTime.now().toUtc();
-    var scheduledCount = 0;
-    for (final item in snap.upcomingSchedule) {
-      if (scheduledCount >= 20) break;
-      if (item.dismissed || item.delivered) continue;
-      final trigger = DateTime.tryParse(item.notifyAtUtc)?.toUtc();
-      if (trigger == null || !trigger.isAfter(nowUtc.add(const Duration(seconds: 5)))) {
-        continue;
-      }
-      final nid = osNotificationId(item.id);
+    // Rebuild the whole schedule: grouping changes as alerts come and go,
+    // and a stale single alert must not fire beside its day's digest.
+    await ParabolaPlatformService.instance.cancelAllScheduledNotifications();
+    final pending = [
+      for (final item in snap.upcomingSchedule)
+        if (!item.dismissed && !item.delivered) item,
+    ];
+    for (final n in planScheduled(pending,
+        digest: digest, nowUtc: DateTime.now().toUtc())) {
       await ParabolaPlatformService.instance.scheduleLocalNotification(
-        notificationId: nid,
-        title: item.title,
-        body: item.body,
-        triggerAtUtc: trigger,
-        deepLinkUri: item.deepLinkUri,
-        alertId: item.id,
+        notificationId: osNotificationId(n.key),
+        title: n.title,
+        body: n.body,
+        triggerAtUtc: n.triggerAtUtc!,
+        deepLinkUri: n.deepLinkUri,
+        alertId: n.alertIdField,
       );
-      scheduledCount += 1;
     }
   }
 
@@ -256,6 +261,43 @@ class NotificationBusService extends ChangeNotifier {
     if (ok) {
       await evaluateNow(dispatchOsAlerts: false);
     }
+    return ok;
+  }
+
+  /// Turns alerts on or off for several charts at once (e.g. every person in
+  /// a case), re-evaluating once at the end.
+  Future<int> setChartSubscriptions({
+    required String caseId,
+    required Map<String, bool> enabledByChartId,
+  }) async {
+    if (!ParabolaBridge.isAvailable) return 0;
+    var changed = 0;
+    for (final e in enabledByChartId.entries) {
+      if (ParabolaBridge().setChartAlertSubscription(
+        caseId: caseId,
+        chartId: e.key,
+        enabled: e.value,
+      )) {
+        changed++;
+      }
+    }
+    if (changed > 0) await evaluateNow(dispatchOsAlerts: false);
+    return changed;
+  }
+
+  /// Which alert types one person gets; null follows the global defaults.
+  Future<bool> setChartCategories({
+    required String caseId,
+    required String chartId,
+    List<String>? categories,
+  }) async {
+    if (!ParabolaBridge.isAvailable) return false;
+    final ok = ParabolaBridge().setChartAlertCategories(
+      caseId: caseId,
+      chartId: chartId,
+      categories: categories,
+    );
+    if (ok) await evaluateNow(dispatchOsAlerts: false);
     return ok;
   }
 }

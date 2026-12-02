@@ -3941,6 +3941,20 @@ class ParabolaBridge {
         },
       });
 
+  /// Per-person alert types; null restores the global defaults.
+  bool setChartAlertCategories({
+    required String caseId,
+    required String chartId,
+    List<String>? categories,
+  }) =>
+      _dispatchSuccess({
+        'SetChartAlertCategories': {
+          'case_id': caseId,
+          'chart_id': chartId,
+          'categories': categories,
+        },
+      });
+
   NotificationPreferences subscribeChartDashaAlerts({
     required String caseId,
     required String chartId,

@@ -385,6 +385,62 @@ pub fn set_chart_alert_subscription_in_root(
     save_notification_preferences_in_root(vault_root, prefs)
 }
 
+/// Alert categories a chart can be configured with, one switch each.
+pub const ALERT_CATEGORIES: &[&str] = &[
+    "lunation",
+    "eclipse",
+    "major_transit",
+    "lifecycle_return",
+    "zr_shift",
+    "dasha_shift",
+    "station",
+    "custom_watch",
+];
+
+/// Chooses which alert categories one chart gets. `None` goes back to the
+/// global defaults; `Some(list)` overrides them for this chart only.
+pub fn set_chart_alert_categories(
+    case_id: &str,
+    chart_id: &str,
+    categories: Option<Vec<String>>,
+) -> Result<NotificationPreferences, String> {
+    set_chart_alert_categories_in_root(&resolve_vault_root_dir(), case_id, chart_id, categories)
+}
+
+pub fn set_chart_alert_categories_in_root(
+    vault_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+    categories: Option<Vec<String>>,
+) -> Result<NotificationPreferences, String> {
+    let list = match categories {
+        None => None,
+        Some(raw) => {
+            let mut out: Vec<String> = Vec::new();
+            for c in raw {
+                let c = c.trim().to_ascii_lowercase();
+                if !ALERT_CATEGORIES.contains(&c.as_str()) {
+                    return Err(format!(
+                        "unknown alert category '{c}' (expected one of: {})",
+                        ALERT_CATEGORIES.join(", ")
+                    ));
+                }
+                if !out.contains(&c) {
+                    out.push(c);
+                }
+            }
+            Some(out)
+        }
+    };
+    let mut prefs = load_notification_preferences_in_root(vault_root);
+    prefs
+        .per_chart_overrides
+        .entry(chart_key(case_id, chart_id))
+        .or_default()
+        .categories_override = list;
+    save_notification_preferences_in_root(vault_root, prefs)
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn subscribe_chart_dasha_alerts(
     case_id: &str,
@@ -1347,8 +1403,10 @@ pub fn evaluate_notification_bus_in_root(
                                     days_until,
                                     house_num,
                                     Some(sign_name),
+                                    // Opens this person's chart at the return (in their
+                                    // case); `kb` keeps the article one tap away.
                                     format!(
-                                        "parabola://v1/knowledge/transits/{kb_slug}?caseId={}&chartId={}&jd={:.5}",
+                                        "parabola://v1/cases/{}/charts/{}?jd={:.5}&kb=transits/{kb_slug}",
                                         case_ref.id, ch.id, exact_jd
                                     ),
                                 );
@@ -1821,6 +1879,33 @@ mod tests {
         let client_chart_id = client_case.charts[0].id.clone();
 
         (self_case.id, self_chart_id, client_case.id, client_chart_id)
+    }
+
+    #[test]
+    fn per_chart_alert_categories_override_and_reset() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_notify_cats_{}",
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
+        ));
+        fs::create_dir_all(&tmp).unwrap();
+        let prefs = set_chart_alert_categories_in_root(
+            &tmp,
+            "c1",
+            "ch1",
+            Some(vec!["Eclipse".into(), "major_transit".into(), "eclipse".into()]),
+        )
+        .unwrap();
+        let ov = prefs.per_chart_overrides.get(&chart_key("c1", "ch1")).unwrap();
+        assert_eq!(ov.categories_override.as_deref(), Some(&["eclipse".to_string(), "major_transit".to_string()][..]));
+        assert!(chart_category_allowed(&prefs, Some(ov), "eclipse"));
+        assert!(!chart_category_allowed(&prefs, Some(ov), "lunation"));
+
+        assert!(set_chart_alert_categories_in_root(&tmp, "c1", "ch1", Some(vec!["bogus".into()])).is_err());
+
+        let prefs = set_chart_alert_categories_in_root(&tmp, "c1", "ch1", None).unwrap();
+        let ov = prefs.per_chart_overrides.get(&chart_key("c1", "ch1")).unwrap();
+        assert!(ov.categories_override.is_none());
+        let _ = fs::remove_dir_all(&tmp);
     }
 
     #[test]

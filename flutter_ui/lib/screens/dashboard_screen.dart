@@ -154,6 +154,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           await Navigator.pushNamed(context, '/pattern_search');
           return;
         }
+        // Alert digests open the full list, grouped by person.
+        if (rawShare.startsWith('parabola://v1/notifications')) {
+          await Navigator.pushNamed(context, '/notifications');
+          return;
+        }
         final parsedUri = Uri.tryParse(rawShare);
         if (parsedUri != null &&
             parsedUri.scheme == 'parabola' &&
@@ -176,6 +181,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 'caseId': caseId,
                 if (chartId != null && chartId.isNotEmpty)
                   'openChartId': chartId,
+                // Alert links carry the event moment: open the transits then.
+                if (double.tryParse(parsedUri.queryParameters['jd'] ?? '')
+                    case final jd?)
+                  'transitFocusJd': jd,
               },
             );
             if (mounted) await _loadCases();

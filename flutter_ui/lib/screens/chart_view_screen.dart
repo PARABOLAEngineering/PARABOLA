@@ -1142,6 +1142,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (w == null || data == null) return;
     final smart = buildSmartChartTimelineSpec(
       baseJdUt: w.natalJd,
+      focusJd: (data['transitFocusJd'] as num?)?.toDouble(),
       chartType: (data['type'] as String?) ?? (data['chartType'] as String?),
       caseCategory: data['caseCategory'] as String?,
       hasLocation: w.hasLocation,
