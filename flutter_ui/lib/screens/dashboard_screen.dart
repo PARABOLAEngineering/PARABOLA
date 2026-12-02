@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../widgets/report_problem_sheet.dart';
 import '../app_version.dart';
 import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
@@ -1199,6 +1200,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     case 'cast':
                       showCastConnectSheet(context);
                       break;
+                    case 'report_problem':
+                      showReportProblemSheet(context);
+                      break;
                     case 'contribute':
                       showKnowledgeEntryEditorSheet(context);
                       break;
@@ -1241,6 +1245,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     icon: PIcons.badge_outlined,
                     iconColor: AppTheme.secondary,
                     label: 'Investigator Profile',
+                  ),
+                  themedMenuItem(
+                    value: 'report_problem',
+                    icon: PIcons.bug_report_outlined,
+                    iconColor: AppTheme.warning,
+                    label: 'Report a Problem',
                   ),
                   themedMenuItem(
                     value: 'donate',
@@ -2268,6 +2278,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: 'Support PARABOLA',
               subtitle: 'Voluntary sponsorships & community links',
               onTap: () => showSupportParabolaSheet(context),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_report_problem_row'),
+              icon: PIcons.bug_report_outlined,
+              iconBgColor: const Color(0xFFFF9500),
+              title: 'Report a Problem or Idea',
+              subtitle: 'Goes to the developer. Anonymous unless you add your email.',
+              onTap: () => showReportProblemSheet(context),
             ),
             IosGroupedRow(
               key: const Key('settings_version_row'),
