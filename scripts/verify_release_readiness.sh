@@ -24,8 +24,10 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-if [ -z "$APK_PATH" ] && [ -f "$ROOT_DIR/dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk" ]; then
-  APK_PATH="$ROOT_DIR/dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk"
+if [ -z "$APK_PATH" ]; then
+  for _apk in "$ROOT_DIR"/dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk; do
+    [ -f "$_apk" ] && APK_PATH="$_apk"
+  done
 fi
 
 FAILS=0
