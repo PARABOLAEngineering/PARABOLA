@@ -2236,6 +2236,33 @@ const ARTICLES: &[ArticleDef] = &[
             "William Lilly — Christian Astrology (Solstitial Mirror Aspects)",
         ],
     },
+    ArticleDef {
+        slug: "kb://traditions/mc-vs-midheaven",
+        category: "traditions",
+        title: "MC vs Midheaven (Degree of Culmination vs the 10th Place)",
+        subtitle: "Hellenistic astrology keeps the meridian degree and the 10th whole-sign place apart",
+        symbol: "MC",
+        astronomy: "The MC is the point of the ecliptic crossing the local upper meridian, fixed by local sidereal time (the ARMC) and the obliquity of the ecliptic. Because signs rise in unequal times (oblique ascension), the angle between the rising degree and the MC is not a fixed 90°. It ranges widely with latitude and with which signs are rising. So the MC degree often falls in the 9th or 11th sign counted from the rising sign, and at high latitudes it can reach the 8th or 12th.",
+        astrology: "In Hellenistic astrology the Midheaven (mesouranēma) is first of all a place: the 10th whole sign from the Hōroskopos, which carries action, career and reputation. The degree of culmination is a separate point. When it falls in another sign, Valens treats that sign as active and prominent for matters of action too, the MC in the 11th place being the classic case. Valens and Porphyry also divide the quadrants by degree (the method later called Porphyry houses) to judge how busy or declining a planet is, while topics stay with the whole signs. From the medieval period on, quadrant house systems made the MC the cusp of the 10th house, merging the two ideas. Most modern software follows that convention.",
+        preparation_notes: "Under the Hellenistic Tradition Lens, read career and reputation from the 10th sign, and note which place the MC degree falls in. Profections and Zodiacal Releasing peak periods stay sign-based. See docs/MC_VS_MIDHEAVEN.md for the doctrine and display plan.",
+        keywords: &["MC", "Midheaven", "Medium Coeli", "Mesouranēma", "Culmination", "10th Place", "Whole Sign Houses", "Quadrant Houses", "Porphyry Houses", "Valens", "Oblique Ascension"],
+        related_slugs: &["kb://houses/10", "kb://traditions/annual-profections", "kb://traditions/zodiacal-releasing", "kb://traditions/master-of-the-nativity", "kb://traditions/hellenistic-and-medieval-methods"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some("Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair("MC Place", "((sign(MC) − sign(ASC)) mod 12) + 1 • usually 9, 10 or 11"),
+            FactPair("Set By", "Local sidereal time (ARMC) + obliquity of the ecliptic"),
+        ],
+        sources: &[
+            "Vettius Valens — Anthologies, Books II–III (places; the operative midheaven)",
+            "Porphyry — Introduction to the Tetrabiblos, ch. 43 (quadrant division)",
+            "Claudius Ptolemy — Tetrabiblos III (degree-based places of the releaser)",
+            "Chris Brennan — Hellenistic Astrology: The Study of Fate and Fortune (2017), ch. 11",
+        ],
+    },
 ];
 
 pub const KB_USER_STORE_FILENAME: &str = "knowledge_user.json";
@@ -2549,6 +2576,26 @@ fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, 
         }
         "traditions/outer-planet-epochs" => {
             traditions = vec!["modern".to_string(), "mundane".to_string(), "astronomy".to_string()];
+        }
+        "traditions/mc-vs-midheaven" => {
+            traditions = vec![
+                "hellenistic".to_string(),
+                "medieval".to_string(),
+                "modern".to_string(),
+                "astronomy".to_string(),
+            ];
+            factoids.push(bf(
+                "hellenistic",
+                "mc-place",
+                "Midheaven = the 10th Sign",
+                "Career and reputation are read from the 10th whole sign; the MC degree adds emphasis to whichever sign it falls in.",
+            ));
+            factoids.push(bf(
+                "medieval",
+                "mc-cusp",
+                "MC = 10th House Cusp",
+                "Quadrant systems (Alchabitius, Regiomontanus) start the 10th house at the MC degree, so place and degree coincide.",
+            ));
         }
         "traditions/annual-profections" => {
             traditions = vec![

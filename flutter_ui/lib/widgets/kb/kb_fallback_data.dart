@@ -691,6 +691,19 @@ const List<Map<String, dynamic>> _kFallbackArticles = [
     'traditions': ['hellenistic', 'modern'],
     'deepLinkUri': 'parabola://v1/knowledge/traditions/antiscia-contra-antiscia',
   },
+  {
+    'slug': 'kb://traditions/mc-vs-midheaven',
+    'category': 'traditions',
+    'title': 'MC vs Midheaven (Degree of Culmination vs the 10th Place)',
+    'subtitle': 'Hellenistic astrology keeps the meridian degree and the 10th whole-sign place apart',
+    'symbol': 'MC',
+    'astronomy': 'The MC is the ecliptic degree on the upper meridian. Because signs rise in unequal times, it often falls in the 9th or 11th sign from the rising sign.',
+    'astrology': 'The Midheaven place is the 10th whole sign (action, career, reputation); the MC degree adds emphasis to whichever sign it falls in. Medieval quadrant houses merged the two by making the MC the 10th cusp.',
+    'keywords': ['MC', 'Midheaven', 'Mesouranēma', '10th Place', 'Whole Sign Houses', 'Valens'],
+    'relatedSlugs': ['kb://houses/10', 'kb://traditions/annual-profections'],
+    'traditions': ['hellenistic', 'medieval', 'modern'],
+    'deepLinkUri': 'parabola://v1/knowledge/traditions/mc-vs-midheaven',
+  },
 ];
 
 const List<Map<String, dynamic>> _kFallbackBooks = [
