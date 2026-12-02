@@ -10,6 +10,7 @@ import '../services/platform_service.dart';
 import '../services/widget_sync_service.dart';
 import '../theme.dart';
 import '../widgets/astro_widget_card.dart';
+import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
 
@@ -40,10 +41,12 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
 
   String _traditionFilter = 'all';
   String _previewSize = 'medium';
+  String? _wallpaperId;
 
   // Custom Builder state
-  final TextEditingController _customTitleCtrl =
-      TextEditingController(text: 'My Astro Observatory');
+  final TextEditingController _customTitleCtrl = TextEditingController(
+    text: 'My Astro Observatory',
+  );
   final TextEditingController _pscriptCtrl = TextEditingController(
     text:
         'TITLE "Sky Check"\nSAMPLE FROM 2026-06-15 TO 2026-06-17 STEP 1d SELECT sign(Sun), sign(Moon), sep(Sun, Moon)',
@@ -171,6 +174,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           ? 'disc_center_geometric'
           : 'upper_limb_apparent',
       'refreshMinutes': 15,
+      if (_wallpaperId != null) 'wallpaperId': _wallpaperId,
     };
   }
 
@@ -282,7 +286,8 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               tooltip: 'Sync all timelines to OS',
               icon: const Icon(PIcons.sync_rounded),
               onPressed: () async {
-                final ok = await WidgetSyncService.instance.syncAllActiveWidgets();
+                final ok = await WidgetSyncService.instance
+                    .syncAllActiveWidgets();
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -336,103 +341,117 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: ['all', 'vedic', 'tropical', 'hybrid'].map((t) {
-            return ChoiceChip(
-              key: Key('widget_filter_$t'),
-              label: Text(t == 'all' ? 'All (${_presets.length})' : t.toUpperCase()),
-              selected: _traditionFilter == t,
-              onSelected: (_) => setState(() => _traditionFilter = t),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 10),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: sizeOptions.map((opt) {
-              return Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: ChoiceChip(
-                  key: Key('widget_size_preview_${opt.$1}'),
-                  label: Text(opt.$2),
-                  selected: _previewSize == opt.$1,
-                  onSelected: (_) => setState(() => _previewSize = opt.$1),
+          _buildWallpaperPicker(),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: ['all', 'vedic', 'tropical', 'hybrid'].map((t) {
+              return ChoiceChip(
+                key: Key('widget_filter_$t'),
+                label: Text(
+                  t == 'all' ? 'All (${_presets.length})' : t.toUpperCase(),
                 ),
+                selected: _traditionFilter == t,
+                onSelected: (_) => setState(() => _traditionFilter = t),
               );
             }).toList(),
           ),
-        ),
-        const SizedBox(height: 14),
-        for (final preset in filtered) ...[
-          Builder(
-            builder: (context) {
-              final pid = (preset['id'] ?? '').toString();
-              final snap = _presetSnapshots[pid];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (snap != null)
-                      AstroWidgetCard(
-                        snapshot: snap,
-                        sizeOverride: _previewSize,
-                        onOpenKbSlug: (slug) => showKnowledgebaseArticleSheet(
-                          context,
-                          slug: slug,
-                        ),
-                      )
-                    else
-                      ListTile(
-                        title: Text((preset['title'] ?? pid).toString()),
-                        subtitle: Text((preset['tagline'] ?? '').toString()),
-                      ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        TextButton.icon(
-                          icon: const Icon(PIcons.bookmark_add_outlined, size: 17),
-                          label: const Text('Save & Sync'),
-                          onPressed: () {
-                            final cfg = {
-                              'id': 'saved_$pid',
-                              'presetId': pid,
-                              'title': preset['title'],
-                              'tradition': preset['tradition'],
-                              'size': _previewSize,
-                              'mode': 'preset',
-                              'slots': preset['defaultSlots'] ?? const [],
-                              'privacyMode': 'sky_only_when_locked',
-                              'sunriseConvention': preset['tradition'] == 'vedic'
-                                  ? 'disc_center_geometric'
-                                  : 'upper_limb_apparent',
-                              'refreshMinutes': 15,
-                            };
-                            _savePresetOrCustom(cfg);
-                          },
-                        ),
-                        TextButton.icon(
-                          icon: const Icon(PIcons.ios_share_rounded, size: 17),
-                          label: const Text('Card'),
-                          onPressed: () {
-                            setState(() => _shareTargetId = pid);
-                            _renderShareCardNow();
-                            DefaultTabController.of(context).animateTo(3);
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              );
-            },
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: sizeOptions.map((opt) {
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    key: Key('widget_size_preview_${opt.$1}'),
+                    label: Text(opt.$2),
+                    selected: _previewSize == opt.$1,
+                    onSelected: (_) => setState(() => _previewSize = opt.$1),
+                  ),
+                );
+              }).toList(),
+            ),
           ),
-        ],
+          const SizedBox(height: 14),
+          for (final preset in filtered) ...[
+            Builder(
+              builder: (context) {
+                final pid = (preset['id'] ?? '').toString();
+                final snap = _presetSnapshots[pid];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (snap != null)
+                        AstroWidgetCard(
+                          snapshot: snap,
+                          sizeOverride: _previewSize,
+                          wallpaperId: _wallpaperId,
+                          onOpenKbSlug: (slug) => showKnowledgebaseArticleSheet(
+                            context,
+                            slug: slug,
+                          ),
+                        )
+                      else
+                        ListTile(
+                          title: Text((preset['title'] ?? pid).toString()),
+                          subtitle: Text((preset['tagline'] ?? '').toString()),
+                        ),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          TextButton.icon(
+                            icon: const Icon(
+                              PIcons.bookmark_add_outlined,
+                              size: 17,
+                            ),
+                            label: const Text('Save & Sync'),
+                            onPressed: () {
+                              final cfg = {
+                                'id': 'saved_$pid',
+                                'presetId': pid,
+                                'title': preset['title'],
+                                'tradition': preset['tradition'],
+                                'size': _previewSize,
+                                'mode': 'preset',
+                                'slots': preset['defaultSlots'] ?? const [],
+                                'privacyMode': 'sky_only_when_locked',
+                                'sunriseConvention':
+                                    preset['tradition'] == 'vedic'
+                                    ? 'disc_center_geometric'
+                                    : 'upper_limb_apparent',
+                                'refreshMinutes': 15,
+                                if (_wallpaperId != null)
+                                  'wallpaperId': _wallpaperId,
+                              };
+                              _savePresetOrCustom(cfg);
+                            },
+                          ),
+                          TextButton.icon(
+                            icon: const Icon(
+                              PIcons.ios_share_rounded,
+                              size: 17,
+                            ),
+                            label: const Text('Card'),
+                            onPressed: () {
+                              setState(() => _shareTargetId = pid);
+                              _renderShareCardNow();
+                              DefaultTabController.of(context).animateTo(3);
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
         ],
       ),
     );
@@ -482,13 +501,15 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             if (snap != null)
               AstroWidgetCard(
                 snapshot: snap,
-                onOpenKbSlug: (slug) => showKnowledgebaseArticleSheet(
-                  context,
-                  slug: slug,
-                ),
+                onOpenKbSlug: (slug) =>
+                    showKnowledgebaseArticleSheet(context, slug: slug),
                 trailingAction: IconButton(
                   tooltip: 'Delete widget',
-                  icon: Icon(PIcons.delete_outline, size: 18, color: AppTheme.error),
+                  icon: Icon(
+                    PIcons.delete_outline,
+                    size: 18,
+                    color: AppTheme.error,
+                  ),
                   onPressed: () => _deleteSavedWidget(cid),
                 ),
               )
@@ -508,246 +529,401 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
     );
   }
 
+  /// One wallpaper choice for the studio: it applies to previews, preset
+  /// saves and custom widgets alike.
+  Widget _buildWallpaperPicker() {
+    Widget tile(String? id, String label, Widget thumb) {
+      final selected = _wallpaperId == id;
+      return Semantics(
+        button: true,
+        selected: selected,
+        label: 'Widget wallpaper: $label',
+        child: GestureDetector(
+          key: Key('widget_wallpaper_${id ?? 'none'}'),
+          onTap: () {
+            setState(() => _wallpaperId = id);
+            _evaluateCustomPreview();
+          },
+          child: Column(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: selected ? AppTheme.gold : Colors.white24,
+                    width: selected ? 2.2 : 0.8,
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: thumb,
+                ),
+              ),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: 70,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    color: selected ? AppTheme.text : AppTheme.textMuted,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'WALLPAPER',
+          style: TextStyle(
+            color: AppTheme.textMuted,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.0,
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 90,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              tile(
+                null,
+                'Theme',
+                ColoredBox(
+                  color: AppTheme.surface,
+                  child: Icon(PIcons.format_color_reset_rounded, color: AppTheme.textMuted),
+                ),
+              ),
+              for (final p in kChartWallpaperPresets)
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: tile(
+                    p.id,
+                    p.title,
+                    p.assetPath != null
+                        ? Image.asset(
+                            p.assetPath!,
+                            fit: BoxFit.cover,
+                            cacheWidth: 160,
+                          )
+                        : DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: p.gradientColors,
+                              ),
+                            ),
+                          ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildCustomBuilderTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ChoiceChip(
-              key: const Key('custom_mode_slots_chip'),
-              label: const Text('No-Code Modular Slots'),
-              selected: _customMode == 'modular_slots',
-              onSelected: (_) {
-                setState(() => _customMode = 'modular_slots');
-                _evaluateCustomPreview();
-              },
-            ),
-            ChoiceChip(
-              key: const Key('custom_mode_script_chip'),
-              label: const Text('Custom pscript-v1 Formula'),
-              selected: _customMode == 'pscript',
-              onSelected: (_) {
-                setState(() => _customMode = 'pscript');
-                _evaluateCustomPreview();
-              },
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          key: const Key('custom_widget_title_field'),
-          controller: _customTitleCtrl,
-          decoration: const InputDecoration(
-            labelText: 'Widget Title',
-            border: OutlineInputBorder(),
-          ),
-          onChanged: (_) => _evaluateCustomPreview(),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: ['vedic', 'tropical', 'hybrid', 'custom'].map((tr) {
-            return ChoiceChip(
-              label: Text(tr.toUpperCase()),
-              selected: _customTradition == tr,
-              onSelected: (_) {
-                setState(() => _customTradition = tr);
-                _evaluateCustomPreview();
-              },
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            'lock_inline',
-            'lock_circular',
-            'lock_rect',
-            'small',
-            'medium',
-            'large',
-          ].map((sz) {
-            return ChoiceChip(
-              label: Text(sz),
-              selected: _customSize == sz,
-              onSelected: (_) {
-                setState(() => _customSize = sz);
-                _evaluateCustomPreview();
-              },
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            ('sky_only_when_locked', 'Redact Personal if Locked'),
-            ('always_allow_natal', 'Show Linked Natal Always'),
-            ('sky_only', 'Sky Only'),
-          ].map((pm) {
-            return ChoiceChip(
-              label: Text(pm.$2),
-              selected: _customPrivacy == pm.$1,
-              onSelected: (_) {
-                setState(() => _customPrivacy = pm.$1);
-                _evaluateCustomPreview();
-              },
-            );
-          }).toList(),
-        ),
-        if (_cases.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            isExpanded: true,
-            initialValue: _linkedCaseId,
-            decoration: const InputDecoration(
-              labelText: 'Optional Linked Case (Dasha / Transits / ZR)',
-              border: OutlineInputBorder(),
-            ),
-            items: [
-              const DropdownMenuItem<String>(
-                value: null,
-                child: Text('None (Sky Only)', overflow: TextOverflow.ellipsis),
-              ),
-              ..._cases.map((c) {
-                final id = (c['id'] ?? '').toString();
-                final title = (c['title'] ?? id).toString();
-                return DropdownMenuItem<String>(
-                  value: id,
-                  child: Text(title, overflow: TextOverflow.ellipsis),
-                );
-              }),
-            ],
-            onChanged: (val) {
-              setState(() {
-                _linkedCaseId = val;
-                _linkedChartId = null;
-              });
-              _evaluateCustomPreview();
-            },
-          ),
-        ],
-        const SizedBox(height: 14),
-        if (_customMode == 'modular_slots') ...[
-          Text(
-            'Pick up to 6 calculation metrics (${_selectedSlots.length}/6 selected):',
-            style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
+          _buildWallpaperPicker(),
+          const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: _slots.map((s) {
-              final sid = (s['id'] ?? '').toString();
-              final lbl = (s['label'] ?? sid).toString();
-              final selected = _selectedSlots.contains(sid);
-              return FilterChip(
-                key: Key('slot_chip_$sid'),
-                label: Text(lbl),
-                selected: selected,
-                onSelected: (on) {
-                  setState(() {
-                    if (on) {
-                      if (_selectedSlots.length < 6 && !_selectedSlots.contains(sid)) {
-                        _selectedSlots.add(sid);
-                      }
-                    } else if (_selectedSlots.length > 1) {
-                      _selectedSlots.remove(sid);
-                    }
-                  });
+            children: [
+              ChoiceChip(
+                key: const Key('custom_mode_slots_chip'),
+                label: const Text('No-Code Modular Slots'),
+                selected: _customMode == 'modular_slots',
+                onSelected: (_) {
+                  setState(() => _customMode = 'modular_slots');
+                  _evaluateCustomPreview();
+                },
+              ),
+              ChoiceChip(
+                key: const Key('custom_mode_script_chip'),
+                label: const Text('Custom pscript-v1 Formula'),
+                selected: _customMode == 'pscript',
+                onSelected: (_) {
+                  setState(() => _customMode = 'pscript');
+                  _evaluateCustomPreview();
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('custom_widget_title_field'),
+            controller: _customTitleCtrl,
+            decoration: const InputDecoration(
+              labelText: 'Widget Title',
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (_) => _evaluateCustomPreview(),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: ['vedic', 'tropical', 'hybrid', 'custom'].map((tr) {
+              return ChoiceChip(
+                label: Text(tr.toUpperCase()),
+                selected: _customTradition == tr,
+                onSelected: (_) {
+                  setState(() => _customTradition = tr);
                   _evaluateCustomPreview();
                 },
               );
             }).toList(),
           ),
-        ] else ...[
-          Text(
-            'Sandboxed pscript-v1 Formula (max 512 evaluation steps, offline & deterministic):',
-            style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children:
+                [
+                  'lock_inline',
+                  'lock_circular',
+                  'lock_rect',
+                  'small',
+                  'medium',
+                  'large',
+                ].map((sz) {
+                  return ChoiceChip(
+                    label: Text(sz),
+                    selected: _customSize == sz,
+                    onSelected: (_) {
+                      setState(() => _customSize = sz);
+                      _evaluateCustomPreview();
+                    },
+                  );
+                }).toList(),
           ),
           const SizedBox(height: 8),
-          TextField(
-            key: const Key('custom_pscript_field'),
-            controller: _pscriptCtrl,
-            minLines: 4,
-            maxLines: 8,
-            style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              hintText:
-                  'TITLE "My Scan"\nSAMPLE FROM 2026-06-15 TO 2026-06-17 STEP 1d SELECT sign(Sun), sign(Moon)',
-            ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children:
+                [
+                  ('sky_only_when_locked', 'Redact Personal if Locked'),
+                  ('always_allow_natal', 'Show Linked Natal Always'),
+                  ('sky_only', 'Sky Only'),
+                ].map((pm) {
+                  return ChoiceChip(
+                    label: Text(pm.$2),
+                    selected: _customPrivacy == pm.$1,
+                    onSelected: (_) {
+                      setState(() => _customPrivacy = pm.$1);
+                      _evaluateCustomPreview();
+                    },
+                  );
+                }).toList(),
           ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ElevatedButton.icon(
-              key: const Key('custom_eval_script_btn'),
-              onPressed: _evaluateCustomPreview,
-              icon: const Icon(PIcons.play_arrow_rounded),
-              label: const Text('Evaluate Formula'),
+          if (_cases.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            DropdownButtonFormField<String>(
+              isExpanded: true,
+              initialValue: _linkedCaseId,
+              decoration: const InputDecoration(
+                labelText: 'Optional Linked Case (Dasha / Transits / ZR)',
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                const DropdownMenuItem<String>(
+                  value: null,
+                  child: Text(
+                    'None (Sky Only)',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                ..._cases.map((c) {
+                  final id = (c['id'] ?? '').toString();
+                  final title = (c['title'] ?? id).toString();
+                  return DropdownMenuItem<String>(
+                    value: id,
+                    child: Text(title, overflow: TextOverflow.ellipsis),
+                  );
+                }),
+              ],
+              onChanged: (val) {
+                setState(() {
+                  _linkedCaseId = val;
+                  _linkedChartId = null;
+                });
+                _evaluateCustomPreview();
+              },
             ),
+          ],
+          const SizedBox(height: 14),
+          if (_customMode == 'modular_slots') ...[
+            Text(
+              'Pick up to 6 calculation metrics (${_selectedSlots.length}/6 selected):',
+              style: TextStyle(
+                color: AppTheme.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: _slots.map<Widget>((s) {
+                final sid = (s['id'] ?? '').toString();
+                final lbl = (s['label'] ?? sid).toString();
+                final selected = _selectedSlots.contains(sid);
+                return FilterChip(
+                  key: Key('slot_chip_$sid'),
+                  label: Text(lbl),
+                  selected: selected,
+                  onSelected: (on) {
+                    setState(() {
+                      if (on) {
+                        if (_selectedSlots.length < 6 &&
+                            !_selectedSlots.contains(sid)) {
+                          _selectedSlots.add(sid);
+                        }
+                      } else if (_selectedSlots.length > 1) {
+                        _selectedSlots.remove(sid);
+                      }
+                    });
+                    _evaluateCustomPreview();
+                  },
+                );
+              }).toList()
+                ..addAll([
+                  // Chosen midpoints, e.g. slot "midpoint:Sun/Moon".
+                  for (final sid in _selectedSlots
+                      .where((x) => x.startsWith('midpoint:')))
+                    InputChip(
+                      key: Key('slot_chip_$sid'),
+                      label: Text(sid.substring('midpoint:'.length)),
+                      selected: true,
+                      onDeleted: _selectedSlots.length > 1
+                          ? () {
+                              setState(() => _selectedSlots.remove(sid));
+                              _evaluateCustomPreview();
+                            }
+                          : null,
+                    ),
+                  ActionChip(
+                    key: const Key('slot_add_midpoint'),
+                    avatar: const Icon(PIcons.add, size: 16),
+                    label: const Text('Midpoint'),
+                    onPressed: _selectedSlots.length >= 6
+                        ? null
+                        : () async {
+                            final id = await showMidpointPicker(context);
+                            if (id == null) return;
+                            final sid = 'midpoint:${midpointLabel(id)}';
+                            if (_selectedSlots.contains(sid)) return;
+                            setState(() => _selectedSlots.add(sid));
+                            _evaluateCustomPreview();
+                          },
+                  ),
+                ]),
+            ),
+          ] else ...[
+            Text(
+              'Sandboxed pscript-v1 Formula (max 512 evaluation steps, offline & deterministic):',
+              style: TextStyle(
+                color: AppTheme.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const Key('custom_pscript_field'),
+              controller: _pscriptCtrl,
+              minLines: 4,
+              maxLines: 8,
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText:
+                    'TITLE "My Scan"\nSAMPLE FROM 2026-06-15 TO 2026-06-17 STEP 1d SELECT sign(Sun), sign(Moon)',
+              ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ElevatedButton.icon(
+                key: const Key('custom_eval_script_btn'),
+                onPressed: _evaluateCustomPreview,
+                icon: const Icon(PIcons.play_arrow_rounded),
+                label: const Text('Evaluate Formula'),
+              ),
+            ),
+          ],
+          if (_customError != null) ...[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.error.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppTheme.error),
+              ),
+              child: Text(
+                _customError!,
+                style: TextStyle(color: AppTheme.error, fontSize: 12.5),
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          if (_customPreviewSnapshot != null) ...[
+            Text(
+              'LIVE PREVIEW',
+              style: TextStyle(
+                color: AppTheme.textMuted,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.0,
+              ),
+            ),
+            const SizedBox(height: 6),
+            AstroWidgetCard(
+              snapshot: _customPreviewSnapshot!,
+              onOpenKbSlug: (slug) =>
+                  showKnowledgebaseArticleSheet(context, slug: slug),
+            ),
+          ],
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            key: const Key('custom_save_widget_btn'),
+            onPressed: _saveCustomBuilder,
+            icon: const Icon(PIcons.save_alt_rounded),
+            label: const Text('Save Custom Widget & Sync OS'),
           ),
-        ],
-        if (_customError != null) ...[
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppTheme.error.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppTheme.error),
-            ),
-            child: Text(
-              _customError!,
-              style: TextStyle(color: AppTheme.error, fontSize: 12.5),
-            ),
-          ),
-        ],
-        const SizedBox(height: 14),
-        if (_customPreviewSnapshot != null) ...[
-          Text(
-            'LIVE PREVIEW',
-            style: TextStyle(
-              color: AppTheme.textMuted,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.0,
-            ),
-          ),
-          const SizedBox(height: 6),
-          AstroWidgetCard(
-            snapshot: _customPreviewSnapshot!,
-            onOpenKbSlug: (slug) => showKnowledgebaseArticleSheet(
-              context,
-              slug: slug,
-            ),
-          ),
-        ],
-        const SizedBox(height: 14),
-        FilledButton.icon(
-          key: const Key('custom_save_widget_btn'),
-          onPressed: _saveCustomBuilder,
-          icon: const Icon(PIcons.save_alt_rounded),
-          label: const Text('Save Custom Widget & Sync OS'),
-        ),
         ],
       ),
     );
   }
 
   Widget _buildShareInstallTab() {
-    final adaptiveCard = _bridge.exportWidgetAdaptiveCard(widgetId: _shareTargetId);
-    final adaptiveJson = const JsonEncoder.withIndent('  ').convert(adaptiveCard);
+    final adaptiveCard = _bridge.exportWidgetAdaptiveCard(
+      widgetId: _shareTargetId,
+    );
+    final adaptiveJson = const JsonEncoder.withIndent(
+      '  ',
+    ).convert(adaptiveCard);
     final webEmbed =
         '<script type="module" src="/parabola-widget.js"></script>\n<parabola-widget src="/widget_timeline.json" preset="$_shareTargetId" size="medium"></parabola-widget>';
 
@@ -775,141 +951,150 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-        if (targetItems.isNotEmpty)
-          DropdownButtonFormField<String>(
-            isExpanded: true,
-            initialValue: effectiveTarget,
-            decoration: const InputDecoration(
-              labelText: 'Widget to Export / Pin',
-              border: OutlineInputBorder(),
-            ),
-            items: targetItems,
-            onChanged: (v) {
-              if (v != null) {
-                setState(() {
-                  _shareTargetId = v;
-                  _renderedCard = null;
-                });
-              }
-            },
-          ),
-        const SizedBox(height: 12),
-        Text(
-          'Social / Stories PNG Share Card (Offline Rasterizer)',
-          style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ('story_9x16', '9:16 Story'),
-            ('square_1x1', '1:1 Square'),
-            ('wide_16x9', '16:9 Wide'),
-          ].map((a) {
-            return ChoiceChip(
-              label: Text(a.$2),
-              selected: _shareAspect == a.$1,
-              onSelected: (_) => setState(() {
-                _shareAspect = a.$1;
-                _renderedCard = null;
-              }),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          children: [
-            ElevatedButton.icon(
-              key: const Key('share_render_png_btn'),
-              onPressed: _renderShareCardNow,
-              icon: const Icon(PIcons.image_outlined),
-              label: const Text('Render Card PNG'),
-            ),
-            OutlinedButton.icon(
-              onPressed: _saveOrShareRenderedCard,
-              icon: const Icon(PIcons.share_rounded),
-              label: const Text('Share / Save PNG'),
-            ),
-          ],
-        ),
-        if (_renderedCard != null &&
-            (_renderedCard!['pngBase64'] ?? '').toString().isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Container(
-            constraints: const BoxConstraints(maxHeight: 280),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppTheme.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppTheme.border),
-            ),
-            child: Image.memory(
-              base64Decode(_renderedCard!['pngBase64'].toString()),
-              fit: BoxFit.contain,
-            ),
-          ),
-        ],
-        const Divider(height: 32),
-        Text(
-          'Platform Installation (${_caps.platformKind.toUpperCase()})',
-          style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          _caps.setupSummary.isEmpty
-              ? 'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.'
-              : _caps.setupSummary,
-          style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final sz in const ['small', 'medium', 'large'])
-              OutlinedButton.icon(
-                key: Key('android_pin_$sz'),
-                // One pin marks the group; the sizes speak for themselves.
-                icon: sz == 'small'
-                    ? const Icon(PIcons.push_pin_outlined, size: 17)
-                    : null,
-                label: Text(sz == 'small' ? 'Pin Android Small' : sz[0].toUpperCase() + sz.substring(1)),
-                onPressed: () => _pinAndroidWidget(sz),
+          if (targetItems.isNotEmpty)
+            DropdownButtonFormField<String>(
+              isExpanded: true,
+              initialValue: effectiveTarget,
+              decoration: const InputDecoration(
+                labelText: 'Widget to Export / Pin',
+                border: OutlineInputBorder(),
               ),
+              items: targetItems,
+              onChanged: (v) {
+                if (v != null) {
+                  setState(() {
+                    _shareTargetId = v;
+                    _renderedCard = null;
+                  });
+                }
+              },
+            ),
+          const SizedBox(height: 12),
+          Text(
+            'Social / Stories PNG Share Card (Offline Rasterizer)',
+            style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children:
+                [
+                  ('story_9x16', '9:16 Story'),
+                  ('square_1x1', '1:1 Square'),
+                  ('wide_16x9', '16:9 Wide'),
+                ].map((a) {
+                  return ChoiceChip(
+                    label: Text(a.$2),
+                    selected: _shareAspect == a.$1,
+                    onSelected: (_) => setState(() {
+                      _shareAspect = a.$1;
+                      _renderedCard = null;
+                    }),
+                  );
+                }).toList(),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            children: [
+              ElevatedButton.icon(
+                key: const Key('share_render_png_btn'),
+                onPressed: _renderShareCardNow,
+                icon: const Icon(PIcons.image_outlined),
+                label: const Text('Render Card PNG'),
+              ),
+              OutlinedButton.icon(
+                onPressed: _saveOrShareRenderedCard,
+                icon: const Icon(PIcons.share_rounded),
+                label: const Text('Share / Save PNG'),
+              ),
+            ],
+          ),
+          if (_renderedCard != null &&
+              (_renderedCard!['pngBase64'] ?? '').toString().isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Container(
+              constraints: const BoxConstraints(maxHeight: 280),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppTheme.border),
+              ),
+              child: Image.memory(
+                base64Decode(_renderedCard!['pngBase64'].toString()),
+                fit: BoxFit.contain,
+              ),
+            ),
           ],
-        ),
-        const SizedBox(height: 16),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Copy Windows 11 Adaptive Card v1.5 JSON'),
-          trailing: IconButton(
-            tooltip: 'Copy Adaptive Card JSON',
-            icon: const Icon(PIcons.copy_rounded),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: adaptiveJson));
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copied Adaptive Card v1.5 JSON.')),
-              );
-            },
+          const Divider(height: 32),
+          Text(
+            'Platform Installation (${_caps.platformKind.toUpperCase()})',
+            style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
           ),
-        ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Copy Web <parabola-widget> Embed Snippet'),
-          trailing: IconButton(
-            tooltip: 'Copy HTML snippet',
-            icon: const Icon(PIcons.copy_rounded),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: webEmbed));
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copied <parabola-widget> HTML snippet.')),
-              );
-            },
+          const SizedBox(height: 6),
+          Text(
+            _caps.setupSummary.isEmpty
+                ? 'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.'
+                : _caps.setupSummary,
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
           ),
-        ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final sz in const ['small', 'medium', 'large'])
+                OutlinedButton.icon(
+                  key: Key('android_pin_$sz'),
+                  // One pin marks the group; the sizes speak for themselves.
+                  icon: sz == 'small'
+                      ? const Icon(PIcons.push_pin_outlined, size: 17)
+                      : null,
+                  label: Text(
+                    sz == 'small'
+                        ? 'Pin Android Small'
+                        : sz[0].toUpperCase() + sz.substring(1),
+                  ),
+                  onPressed: () => _pinAndroidWidget(sz),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Copy Windows 11 Adaptive Card v1.5 JSON'),
+            trailing: IconButton(
+              tooltip: 'Copy Adaptive Card JSON',
+              icon: const Icon(PIcons.copy_rounded),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: adaptiveJson));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Copied Adaptive Card v1.5 JSON.'),
+                  ),
+                );
+              },
+            ),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Copy Web <parabola-widget> Embed Snippet'),
+            trailing: IconButton(
+              tooltip: 'Copy HTML snippet',
+              icon: const Icon(PIcons.copy_rounded),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: webEmbed));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Copied <parabola-widget> HTML snippet.'),
+                  ),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );

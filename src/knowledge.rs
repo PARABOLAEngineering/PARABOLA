@@ -136,6 +136,47 @@ pub struct KnowledgeArticle {
     pub created_utc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated_utc: Option<String>,
+    /// Researched clarification and depth for built-in articles
+    /// (assets/knowledge/kb_expansions.json).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expansion: Option<KbExpansion>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct KbExpansion {
+    /// Plain paragraph separating the different senses of the term.
+    #[serde(default)]
+    pub disambiguation: String,
+    /// Origin, calculation, reading, variants and disputes.
+    #[serde(default)]
+    pub in_depth: String,
+    #[serde(default)]
+    pub ambiguities: Vec<KbAmbiguity>,
+    #[serde(default)]
+    pub sources: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct KbAmbiguity {
+    pub term: String,
+    pub meanings: Vec<KbMeaning>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct KbMeaning {
+    pub tradition_or_author: String,
+    pub meaning: String,
+}
+
+fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
+    static MAP: OnceLock<HashMap<String, KbExpansion>> = OnceLock::new();
+    MAP.get_or_init(|| {
+        serde_json::from_str(include_str!("../assets/knowledge/kb_expansions.json"))
+            .expect("assets/knowledge/kb_expansions.json is valid")
+    })
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -2700,6 +2741,7 @@ fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, 
 fn to_article(def: &ArticleDef) -> KnowledgeArticle {
     let (traditions, factoids) = builtin_traditions_and_factoids(def.slug, def.category);
     KnowledgeArticle {
+        expansion: kb_expansions().get(def.slug).cloned(),
         slug: def.slug.to_string(),
         category: def.category.to_string(),
         title: def.title.to_string(),
@@ -3260,6 +3302,7 @@ fn build_year_of_life_article(age: u32) -> KnowledgeArticle {
 
     let slug = format!("kb://years/age-{age}");
     KnowledgeArticle {
+        expansion: None,
         slug: slug.clone(),
         category: "years_of_life".to_string(),
         title: format!(
@@ -3472,6 +3515,7 @@ fn build_sabian_article(sym: crate::sabian::SabianSymbol) -> KnowledgeArticle {
     ];
 
     KnowledgeArticle {
+        expansion: None,
         slug: sym.slug.clone(),
         category: "sabian_symbols".to_string(),
         title: format!("{} — {}", sym.label, sym.image_title),
@@ -3583,6 +3627,7 @@ fn stored_user_article_to_public(
         }
     }
     KnowledgeArticle {
+        expansion: None,
         slug: u.slug.clone(),
         category: if u.category.trim().is_empty() {
             "user_notes".to_string()

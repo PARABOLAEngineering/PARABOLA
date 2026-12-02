@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../widgets/investigator_profile_sheet.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../widgets/midpoint_picker.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
@@ -929,6 +930,45 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                       _update(defs.copyWith(lilithType: lt.$1)),
                                 ),
                             ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            'Midpoints',
+                            style: TextStyle(
+                                color: AppTheme.text, fontSize: 13.5),
+                          ),
+                          for (final id in defs.midpointBodyIds)
+                            InputChip(
+                              key: Key('chart_defaults_midpoint_$id'),
+                              label: Text(midpointLabel(id)),
+                              onDeleted: () => _update(defs.copyWith(
+                                midpointBodyIds: [
+                                  ...defs.midpointBodyIds.where((x) => x != id),
+                                ],
+                              )),
+                            ),
+                          ActionChip(
+                            key: const Key('chart_defaults_add_midpoint'),
+                            avatar: const Icon(PIcons.add, size: 16),
+                            label: const Text('Add'),
+                            onPressed: () async {
+                              final id = await showMidpointPicker(context,
+                                  exclude: defs.midpointBodyIds.toSet());
+                              if (id == null) return;
+                              _update(defs.copyWith(midpointBodyIds: [
+                                ...defs.midpointBodyIds,
+                                id,
+                              ]));
+                            },
                           ),
                         ],
                       ),

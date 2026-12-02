@@ -441,6 +441,9 @@ final class ParabolaPlatformManager: NSObject,
             let ok = writeWidgetTimelineBundle(payload: args ?? [:])
             result(ok)
 
+        case "setWidgetWallpaper":
+            result(writeWidgetWallpaper((call.arguments as? FlutterStandardTypedData)?.data))
+
         default:
             result(FlutterMethodNotImplemented)
         }
@@ -1656,6 +1659,30 @@ private final class ParabolaLocationRequester: NSObject, CLLocationManagerDelega
         manager.stopUpdatingLocation()
         manager.delegate = nil
         completion(payload)
+    }
+}
+
+/// Stores (or with nil, removes) the widgets' wallpaper next to the timeline.
+private func writeWidgetWallpaper(_ png: Data?) -> Bool {
+    let fm = FileManager.default
+    guard let root = fm.containerURL(
+        forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+    ) else { return false }
+    let dir = root.appendingPathComponent("Widgets", isDirectory: true)
+    let url = dir.appendingPathComponent("wallpaper.png")
+    do {
+        if let png = png, !png.isEmpty {
+            try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            try png.write(to: url, options: .atomic)
+        } else if fm.fileExists(atPath: url.path) {
+            try fm.removeItem(at: url)
+        }
+        #if canImport(WidgetKit)
+        if #available(iOS 14.0, *) { WidgetCenter.shared.reloadAllTimelines() }
+        #endif
+        return true
+    } catch {
+        return false
     }
 }
 

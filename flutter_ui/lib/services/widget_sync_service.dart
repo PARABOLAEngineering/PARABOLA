@@ -1,4 +1,10 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart' show rootBundle;
+
 import '../ffi_bridge.dart';
+import '../theme.dart' show kChartWallpaperPresets;
 import 'platform_service.dart';
 
 /// Synchronizes active and saved OS widget timelines (`parabola-widget-v1`)
@@ -13,7 +19,8 @@ class WidgetSyncService {
     int hours = 24,
   }) async {
     try {
-      final widgetId = configOrId['id']?.toString() ?? configOrId['presetId']?.toString();
+      final widgetId =
+          configOrId['id']?.toString() ?? configOrId['presetId']?.toString();
       final bundle = ParabolaBridge().computeWidgetTimeline(
         widgetId: configOrId.containsKey('mode') ? null : widgetId,
         config: configOrId.containsKey('mode') ? configOrId : null,
@@ -34,7 +41,10 @@ class WidgetSyncService {
           : [
               {'id': 'preset_daily_panchanga', 'presetId': 'daily_panchanga'},
               {'id': 'preset_daily_sky_pulse', 'presetId': 'daily_sky_pulse'},
-              {'id': 'preset_rahu_kaal_muhurta', 'presetId': 'rahu_kaal_muhurta'},
+              {
+                'id': 'preset_rahu_kaal_muhurta',
+                'presetId': 'rahu_kaal_muhurta',
+              },
             ];
 
       final bundles = <Map<String, dynamic>>[];
@@ -76,6 +86,32 @@ class WidgetSyncService {
       'widgets': bundles,
       'adaptiveCard': adaptiveCard,
     };
+    await ParabolaPlatformService.instance.setWidgetWallpaper(
+      await _wallpaperPng(firstSnap['wallpaperId']?.toString()),
+    );
     return ParabolaPlatformService.instance.syncWidgetTimeline(payload);
+  }
+
+  /// The wallpaper photo downscaled to 720 px wide, as PNG; null for none
+  /// (gradient-only presets fall back to the theme surface on native widgets).
+  static Future<Uint8List?> _wallpaperPng(String? id) async {
+    final asset = kChartWallpaperPresets
+        .where((p) => p.id == id)
+        .firstOrNull
+        ?.assetPath;
+    if (asset == null) return null;
+    try {
+      final data = await rootBundle.load(asset);
+      final codec = await ui.instantiateImageCodec(
+        data.buffer.asUint8List(),
+        targetWidth: 720,
+      );
+      final frame = await codec.getNextFrame();
+      final png = await frame.image.toByteData(format: ui.ImageByteFormat.png);
+      frame.image.dispose();
+      return png?.buffer.asUint8List();
+    } catch (_) {
+      return null;
+    }
   }
 }

@@ -7,6 +7,7 @@ import '../ffi_bridge.dart';
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';
 import 'planetarium_renderer.dart';
+import 'constellation_figures.dart';
 import 'planetarium_scene.dart';
 import 'sky_math.dart' as sky;
 import '../chart/glyph_assets.dart';
@@ -613,6 +614,18 @@ class _PlanetariumVectorPainter extends CustomPainter {
           );
         }
       }
+    }
+
+    // 4a. Star-atlas figures as faint glass, behind the stars and lines
+    if (options.showConstellationFigures && isNight) {
+      paintConstellationFigures(
+        canvas,
+        size,
+        project: (ra, dec) => _projectRaDec(proj, ra, dec)?.offset,
+        altitude: (ra, dec) => scene.hasObserver
+            ? _eqToHorizon(ra, dec, scene.lstDeg, scene.lat).alt
+            : null,
+      );
     }
 
     // 4b. Translucent sidereal sign figures and nakshatra symbols, behind the stars

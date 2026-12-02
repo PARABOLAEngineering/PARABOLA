@@ -9,6 +9,8 @@ import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
+import '../utils/midpoints.dart';
+import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
 
@@ -1136,26 +1138,42 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
     );
   }
 
+  static const int _kPickMidpoint = -999;
+
   Widget _bodyDropdown(int value, ValueChanged<int> onChanged) {
-    final safeValue =
-        _kBodies.any((b) => b.$1 == value) ? value : _kBodies.first.$1;
+    final known = _kBodies.any((b) => b.$1 == value);
+    final safeValue = known || isMidpointId(value) ? value : _kBodies.first.$1;
+    Text label(String glyph, String name) => Text('$glyph $name',
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+        style: const TextStyle(fontFamily: 'AstroSymbols', fontSize: 12));
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 165),
       child: DropdownButton<int>(
         isExpanded: true,
         value: safeValue,
         dropdownColor: AppTheme.surfaceHighlight,
-        items: _kBodies
-            .map((b) => DropdownMenuItem(
-                value: b.$1,
-                child: Text('${b.$3} ${b.$2}',
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: const TextStyle(
-                        fontFamily: 'AstroSymbols', fontSize: 12))))
-            .toList(),
-        onChanged: (v) {
-          if (v != null) onChanged(v);
+        items: [
+          for (final b in _kBodies)
+            DropdownMenuItem(value: b.$1, child: label(b.$3, b.$2)),
+          if (isMidpointId(safeValue))
+            DropdownMenuItem(
+              value: safeValue,
+              child: label(
+                  bodyGlyph(midpointLabel(safeValue)), midpointLabel(safeValue)),
+            ),
+          DropdownMenuItem(
+            value: _kPickMidpoint,
+            child: label('+', 'Midpoint…'),
+          ),
+        ],
+        onChanged: (v) async {
+          if (v == _kPickMidpoint) {
+            final id = await showMidpointPicker(context);
+            if (id != null) onChanged(id);
+          } else if (v != null) {
+            onChanged(v);
+          }
         },
       ),
     );

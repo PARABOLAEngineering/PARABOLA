@@ -75,6 +75,9 @@ pub const fn canonical_body_id(id: i32) -> i32 {
 /// Display name for a body ID. Resolves all built-in bodies AND all 300 NASA NAIF
 /// asteroids (`10005..=11467`), falling back to `"Body<id>"` only for arbitrary IDs.
 pub fn body_name(id: i32) -> String {
+    if let Some((a, b)) = crate::midpoints::midpoint_pair(id) {
+        return format!("{}/{}", body_name(a), body_name(b));
+    }
     let cid = canonical_body_id(id);
     if let Some(found) = KNOWN_BODIES.iter().find(|b| b.id == cid) {
         return found.name.to_string();
@@ -90,6 +93,19 @@ pub fn parse_body_spec(raw: &str) -> Result<i32, String> {
     let trimmed = raw.trim();
     if let Ok(id) = trimmed.parse::<i32>() {
         return Ok(canonical_body_id(id));
+    }
+    // "Sun/Moon" or "midpoint(Sun, Moon)": a midpoint virtual body.
+    let inner = trimmed
+        .strip_prefix("midpoint(")
+        .or_else(|| trimmed.strip_prefix("Midpoint("))
+        .and_then(|r| r.strip_suffix(')'));
+    if let Some((a, b)) = inner
+        .and_then(|r| r.split_once(','))
+        .or_else(|| trimmed.split_once('/'))
+    {
+        let (a, b) = (parse_body_spec(a)?, parse_body_spec(b)?);
+        return crate::midpoints::midpoint_id(a, b)
+            .ok_or_else(|| format!("No midpoint of '{}' and '{}'", a, b));
     }
     let norm = trimmed.to_ascii_lowercase().replace(['_', '-', ' '], "");
     if let Some(found) = KNOWN_BODIES.iter().find(|b| {

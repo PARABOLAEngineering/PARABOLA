@@ -12,6 +12,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../planetarium/ar/ar_sky_view.dart';
 import '../planetarium/planetarium_renderer.dart';
+import '../planetarium/constellation_figures.dart';
 import '../planetarium/planetarium_scene.dart';
 import '../planetarium/sky_math.dart';
 import '../services/cast_session_service.dart';
@@ -121,8 +122,31 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
   double _anchorJd = 2451545.0;
   int _windDir = 0;
   int _windRateIdx = 1;
-  static const double _windowHalfDays = 0.5;
-  static const List<double> _windRatesHoursPerSec = [0.25, 1.0, 2.0];
+  /// The scrubbable window, ± this many days around the anchor moment.
+  /// Remembered for the rest of the session.
+  static double _sessionWindowHalfDays = 0.5;
+  double _windowHalfDays = _sessionWindowHalfDays;
+  static const List<(double, String)> _windowOptions = [
+    (1 / 24, '1h'),
+    (0.25, '6h'),
+    (0.5, '12h'),
+    (1, '1d'),
+    (3, '3d'),
+    (7, '1w'),
+    (30, '1mo'),
+    (182.625, '6mo'),
+    (365.25, '1y'),
+  ];
+  String get _windowLabel => _windowOptions
+      .firstWhere((o) => o.$1 == _windowHalfDays,
+          orElse: () => (_windowHalfDays, '${_windowHalfDays}d'))
+      .$2;
+
+  /// Slow, medium and fast: a full sweep of the window takes 96, 24 or 12 s.
+  List<double> get _windRatesHoursPerSec {
+    final spanH = _windowHalfDays * 48.0;
+    return [spanH / 96.0, spanH / 24.0, spanH / 12.0];
+  }
   static const double _keyframeEveryDays = 15.0 / 1440.0;
 
   // Charts of the open case, oldest first.
@@ -147,6 +171,15 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
     _ticker.dispose();
     _playTimer?.cancel();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Meshes load once per app run; repaint when they arrive.
+    ConstellationFigureLibrary.instance.ensureLoaded().then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -1260,6 +1293,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                       _layerChip('Lots', _options.showLots,
                           (v) => _options = _options.copyWith(showLots: v),
                           chipKey: const Key('planetarium_lots_chip')),
+                      _layerChip('Atlas Figures', _options.showConstellationFigures,
+                          (v) => _options = _options.copyWith(showConstellationFigures: v),
+                          chipKey: const Key('planetarium_atlas_figures_chip')),
                       _layerChip('Sign Figures', _options.showSignPictograms,
                           (v) => _options = _options.copyWith(showSignPictograms: v),
                           chipKey: const Key('planetarium_sign_pictograms_chip')),
@@ -1288,9 +1324,21 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
     );
   }
 
-  static String _windRateLabel(double hoursPerSec) => hoursPerSec < 1
-      ? '${(hoursPerSec * 60).round()} min/s'
-      : '${hoursPerSec.round()} h/s';
+  static String _windRateLabel(double hoursPerSec) {
+    if (hoursPerSec < 1) return '${(hoursPerSec * 60).round()} min/s';
+    if (hoursPerSec < 24) return '${hoursPerSec.round()} h/s';
+    final d = hoursPerSec / 24.0;
+    return '${d < 10 ? d.toStringAsFixed(1) : d.round()} d/s';
+  }
+
+  void _setWindow(double halfDays) {
+    _stopWinding();
+    setState(() {
+      _windowHalfDays = halfDays;
+      _sessionWindowHalfDays = halfDays;
+      _anchorJd = _jdUt;
+    });
+  }
 
   /// Scrubs within the one-day winding window centred on the anchor moment.
   Widget _buildWindingScrubber() {
@@ -1298,10 +1346,36 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
     final offsetH = (_jdUt - _anchorJd) * 24.0;
     final sign = offsetH >= 0 ? '+' : '−';
     final h = offsetH.abs();
-    final label = '$sign${h.floor()}h ${((h - h.floor()) * 60).round().toString().padLeft(2, '0')}m';
+    final label = h >= 48
+        ? '$sign${(h / 24).toStringAsFixed(h >= 240 ? 0 : 1)}d'
+        : '$sign${h.floor()}h ${((h - h.floor()) * 60).round().toString().padLeft(2, '0')}m';
     return Row(
       children: [
-        Text('−12h', style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
+        PopupMenuButton<double>(
+          key: const Key('planetarium_window_picker'),
+          tooltip: 'Scrub window',
+          initialValue: _windowHalfDays,
+          onSelected: _setWindow,
+          itemBuilder: (_) => [
+            for (final o in _windowOptions)
+              PopupMenuItem(value: o.$1, child: Text('± ${o.$2}')),
+          ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('±$_windowLabel',
+                    style: TextStyle(
+                        color: AppTheme.secondary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700)),
+                Icon(PIcons.expand_more_rounded,
+                    size: 14, color: AppTheme.textMuted),
+              ],
+            ),
+          ),
+        ),
         Expanded(
           child: Slider.adaptive(
             key: const Key('planetarium_wind_scrubber'),
@@ -1316,7 +1390,6 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             },
           ),
         ),
-        Text('+12h', style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
         const SizedBox(width: 8),
         Text(label,
             style: TextStyle(

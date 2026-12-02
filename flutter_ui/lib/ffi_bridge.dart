@@ -429,6 +429,9 @@ class NotificationPreferences {
   final int quietEndHour;
   final Map<String, ChartNotificationOverride> perChartOverrides;
 
+  /// Natal midpoints (virtual body IDs) that transit alerts also watch.
+  final List<int> midpointTargets;
+
   const NotificationPreferences({
     this.enabled = true,
     this.investigatorAlertsEnabled = true,
@@ -445,6 +448,7 @@ class NotificationPreferences {
     this.quietStartHour = 22,
     this.quietEndHour = 7,
     this.perChartOverrides = const {},
+    this.midpointTargets = const [],
   });
 
   NotificationPreferences copyWith({
@@ -463,6 +467,7 @@ class NotificationPreferences {
     int? quietStartHour,
     int? quietEndHour,
     Map<String, ChartNotificationOverride>? perChartOverrides,
+    List<int>? midpointTargets,
   }) {
     return NotificationPreferences(
       enabled: enabled ?? this.enabled,
@@ -481,6 +486,7 @@ class NotificationPreferences {
       quietStartHour: quietStartHour ?? this.quietStartHour,
       quietEndHour: quietEndHour ?? this.quietEndHour,
       perChartOverrides: perChartOverrides ?? this.perChartOverrides,
+      midpointTargets: midpointTargets ?? this.midpointTargets,
     );
   }
 
@@ -518,6 +524,11 @@ class NotificationPreferences {
       quietStartHour: (raw['quietStartHour'] as num?)?.toInt() ?? 22,
       quietEndHour: (raw['quietEndHour'] as num?)?.toInt() ?? 7,
       perChartOverrides: overrides,
+      midpointTargets: (raw['midpointTargets'] as List?)
+              ?.whereType<num>()
+              .map((e) => e.toInt())
+              .toList() ??
+          const [],
     );
   }
 
@@ -539,6 +550,7 @@ class NotificationPreferences {
         'perChartOverrides': {
           for (final e in perChartOverrides.entries) e.key: e.value.toJson(),
         },
+        'midpointTargets': midpointTargets,
       };
 }
 

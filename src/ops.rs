@@ -1157,7 +1157,7 @@ pub(crate) fn cstr_buf_to_string(buf: &[c_char]) -> String {
 }
 
 /// True obliquity (with nutation), matching the apparent RA/Dec of the planets.
-fn true_obliquity_deg(jd_ut: f64) -> f64 {
+pub(crate) fn true_obliquity_deg(jd_ut: f64) -> f64 {
     let mut xx = [0.0f64; 6];
     let mut serr = [0 as c_char; 256];
     let rc = unsafe {

@@ -873,6 +873,8 @@ class PlanetariumDisplayOptions {
   final bool showOrbits;
   final bool showSightline;
   final bool showSignPictograms;
+  /// Luminous low-poly star-atlas figures over their constellations.
+  final bool showConstellationFigures;
   final bool showNakshatraPictograms;
   final bool showAngles;
   final bool showLots;
@@ -890,6 +892,7 @@ class PlanetariumDisplayOptions {
     this.showOrbits = true,
     this.showSightline = true,
     this.showSignPictograms = false,
+    this.showConstellationFigures = true,
     this.showNakshatraPictograms = false,
     this.showAngles = true,
     this.showLots = false,
@@ -908,6 +911,7 @@ class PlanetariumDisplayOptions {
     bool? showOrbits,
     bool? showSightline,
     bool? showSignPictograms,
+    bool? showConstellationFigures,
     bool? showNakshatraPictograms,
     bool? showAngles,
     bool? showLots,
@@ -925,6 +929,8 @@ class PlanetariumDisplayOptions {
       showOrbits: showOrbits ?? this.showOrbits,
       showSightline: showSightline ?? this.showSightline,
       showSignPictograms: showSignPictograms ?? this.showSignPictograms,
+      showConstellationFigures:
+          showConstellationFigures ?? this.showConstellationFigures,
       showNakshatraPictograms:
           showNakshatraPictograms ?? this.showNakshatraPictograms,
       showAngles: showAngles ?? this.showAngles,

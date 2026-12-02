@@ -119,6 +119,10 @@ pub struct NotificationPreferences {
     pub quiet_end_hour: u8,
     #[serde(default)]
     pub per_chart_overrides: BTreeMap<String, ChartNotificationOverride>,
+    /// Natal midpoints (virtual body IDs, see `midpoints`) that outer-planet
+    /// transit alerts also watch, alongside Sun, Moon, Venus, Mars and the angles.
+    #[serde(default)]
+    pub midpoint_targets: Vec<i32>,
 }
 
 use crate::serde_defaults::default_true;
@@ -154,12 +158,17 @@ impl Default for NotificationPreferences {
             quiet_start_hour: default_quiet_start(),
             quiet_end_hour: default_quiet_end(),
             per_chart_overrides: BTreeMap::new(),
+            midpoint_targets: Vec::new(),
         }
     }
 }
 
 impl NotificationPreferences {
     pub fn sanitized(mut self) -> Self {
+        self.midpoint_targets.retain(|&id| crate::midpoints::is_midpoint_id(id));
+        self.midpoint_targets.sort_unstable();
+        self.midpoint_targets.dedup();
+        self.midpoint_targets.truncate(24);
         self.default_lead_days = self.default_lead_days.clamp(0, 60);
         self.horizon_days = self.horizon_days.clamp(1, 180);
         self.check_interval_minutes = self.check_interval_minutes.clamp(5, 1440);
@@ -1091,7 +1100,10 @@ pub fn evaluate_notification_bus_in_root(
             SE_URANUS as i32,
             SE_TRUE_NODE as i32,
             SE_CHIRON as i32,
-        ];
+        ]
+        .into_iter()
+        .chain(prefs.midpoint_targets.iter().copied())
+        .collect::<Vec<i32>>();
         let analysis_opt = if ch.jd_ut > 0.0 {
             compute_full_chart_analysis_with_sidereal(
                 ch.jd_ut,
@@ -1423,7 +1435,10 @@ pub fn evaluate_notification_bus_in_root(
                         SE_MOON as i32,
                         SE_VENUS as i32,
                         SE_MARS as i32,
-                    ] {
+                    ]
+                    .into_iter()
+                    .chain(prefs.midpoint_targets.iter().copied())
+                    {
                         if let Some(np) = analysis.planets.iter().find(|p| p.id == pid) {
                             natal_pts.push((np.name.clone(), np.lon));
                         }

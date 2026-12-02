@@ -1744,6 +1744,9 @@ class DefaultChartSettingsConfig {
 
   final String bodyPreset; // standard | classical_7 | modern_full | uranian_tnp | maximalist | custom
   final List<int> defaultBodyIds;
+
+  /// Midpoints (virtual body IDs) added on top of any body preset.
+  final List<int> midpointBodyIds;
   final String nodeType; // true | mean
   final bool includeSouthNode;
   final String lilithType; // none | mean | true_osculating | interpolated
@@ -1818,6 +1821,7 @@ class DefaultChartSettingsConfig {
     this.parallaxMoonCorrection = false,
     this.bodyPreset = 'standard',
     this.defaultBodyIds = kDefaultChartBodyIds,
+    this.midpointBodyIds = const [],
     this.nodeType = 'true',
     this.includeSouthNode = false,
     this.lilithType = 'none',
@@ -1934,6 +1938,7 @@ class DefaultChartSettingsConfig {
       if (nodeType == 'mean' && ids[i] == 11) ids[i] = 10;
       if (nodeType != 'mean' && ids[i] == 10) ids[i] = 11;
     }
+    midpointBodyIds.forEach(pushUnique);
     if (includeSouthNode) {
       pushUnique(northNode);
       pushUnique(-101);
@@ -1981,6 +1986,9 @@ class DefaultChartSettingsConfig {
       parallaxMoonCorrection: j['parallaxMoonCorrection'] == true,
       bodyPreset: (j['bodyPreset'] as String?) ?? 'standard',
       defaultBodyIds: bodyList.isEmpty ? kDefaultChartBodyIds : bodyList,
+      midpointBodyIds: ((j['midpointBodyIds'] as List?) ?? const [])
+          .map((e) => (e as num).toInt())
+          .toList(),
       nodeType: (j['nodeType'] as String?) ?? 'true',
       includeSouthNode: j['includeSouthNode'] == true,
       lilithType: (j['lilithType'] as String?) ?? 'none',
@@ -2094,6 +2102,7 @@ class DefaultChartSettingsConfig {
         'parallaxMoonCorrection': parallaxMoonCorrection,
         'bodyPreset': bodyPreset,
         'defaultBodyIds': defaultBodyIds,
+        'midpointBodyIds': midpointBodyIds,
         'nodeType': nodeType,
         'includeSouthNode': includeSouthNode,
         'lilithType': lilithType,
@@ -2164,6 +2173,7 @@ class DefaultChartSettingsConfig {
     bool? parallaxMoonCorrection,
     String? bodyPreset,
     List<int>? defaultBodyIds,
+    List<int>? midpointBodyIds,
     String? nodeType,
     bool? includeSouthNode,
     String? lilithType,
@@ -2233,6 +2243,7 @@ class DefaultChartSettingsConfig {
         parallaxMoonCorrection: parallaxMoonCorrection ?? this.parallaxMoonCorrection,
         bodyPreset: bodyPreset ?? this.bodyPreset,
         defaultBodyIds: defaultBodyIds ?? this.defaultBodyIds,
+        midpointBodyIds: midpointBodyIds ?? this.midpointBodyIds,
         nodeType: nodeType ?? this.nodeType,
         includeSouthNode: includeSouthNode ?? this.includeSouthNode,
         lilithType: lilithType ?? this.lilithType,

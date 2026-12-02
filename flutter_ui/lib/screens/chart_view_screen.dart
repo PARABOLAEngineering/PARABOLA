@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show compute;
+import '../utils/midpoints.dart';
+import '../widgets/midpoint_picker.dart';
 import '../utils/civil_time.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -186,6 +188,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   int _fixedStarsTotalCatalog = 0;
 
   bool _showAsteroidsOnWheel = false;
+  bool _showMidpointsOnWheel = false;
   String _asteroidTier = 'goddess_4';
   double _asteroidOrbDeg = 1.5;
   bool _asteroidConjunctionsOnly = true;
@@ -3014,6 +3017,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'aspects':
                   setState(() => _showAspects = !_showAspects);
                   break;
+                case 'midpoints':
+                  setState(
+                      () => _showMidpointsOnWheel = !_showMidpointsOnWheel);
+                  break;
                 case 'transits':
                   _setShowTransitsOverlay(!_showTransitsOverlay);
                   break;
@@ -3135,6 +3142,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 label: _showAsteroidsOnWheel
                     ? l10nOf(context).chartMenuAsteroidsHide
                     : l10nOf(context).chartMenuAsteroidsShow,
+              ),
+              themedMenuItem(
+                key: const Key('chart_menu_midpoints'),
+                value: 'midpoints',
+                icon: PIcons.adjust_rounded,
+                iconColor: _showMidpointsOnWheel
+                    ? AppTheme.secondary
+                    : AppTheme.textMuted,
+                label: _showMidpointsOnWheel
+                    ? 'Hide All Midpoints'
+                    : 'Show All Midpoints',
               ),
               themedMenuItem(
                 key: const Key('chart_menu_aspects'),
@@ -3934,6 +3952,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                 showFixedStarsOnWheel: _showFixedStarsOnWheel,
                                 asteroids: _asteroids,
                                 showAsteroidsOnWheel: _showAsteroidsOnWheel,
+                                midpoints: w.midpoints,
+                                showMidpointsOnWheel: _showMidpointsOnWheel,
                                 vargaDivision: w.vargaDivision,
                                 masterOfNativityPlanetName: masterPlanetName,
                                 traditionalLensActive: tradLensActive,

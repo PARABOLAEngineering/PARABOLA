@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -53,6 +54,26 @@ object ParabolaWidgetStore {
             .apply()
         refreshAllWidgets(context)
         scheduleNextWindowAlarm(context)
+    }
+
+    private const val WALLPAPER_FILE = "widget_wallpaper.png"
+
+    /** Stores (or with null, clears) the wallpaper the app chose for its widgets. */
+    fun saveWallpaper(context: Context, png: ByteArray?) {
+        val f = java.io.File(context.filesDir, WALLPAPER_FILE)
+        if (png == null || png.isEmpty()) f.delete() else f.writeBytes(png)
+        refreshAllWidgets(context)
+    }
+
+    /** The stored wallpaper, decoded small enough for RemoteViews' bitmap limit. */
+    fun loadWallpaper(context: Context): android.graphics.Bitmap? {
+        val f = java.io.File(context.filesDir, WALLPAPER_FILE)
+        if (!f.exists()) return null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(f.path, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= 600) sample *= 2
+        return BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 
     fun refreshAllWidgets(context: Context) {
@@ -272,6 +293,10 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
         val accent = d.accentColor ?: WidgetPalette.GOLD
 
         rv.setOnClickPendingIntent(android.R.id.background, pi)
+        val wallpaper = ParabolaWidgetStore.loadWallpaper(context)
+        if (wallpaper != null) rv.setImageViewBitmap(R.id.widget_wallpaper, wallpaper)
+        rv.setViewVisibility(R.id.widget_wallpaper, visibleIf(wallpaper != null))
+        rv.setViewVisibility(R.id.widget_wallpaper_scrim, visibleIf(wallpaper != null))
         rv.setTextViewText(R.id.widget_title, d.title)
         rv.setTextColor(R.id.widget_title, accent)
         rv.setInt(R.id.widget_mark, "setColorFilter", accent)

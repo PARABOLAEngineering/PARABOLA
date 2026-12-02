@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 
 private let parabolaAppGroupId = "group.org.deptoftheunseen.PARABOLA"
@@ -137,7 +138,35 @@ struct ParabolaWidgetView: View {
                 Spacer(minLength: 0)
             }
             .padding(12)
+            .background(wallpaperBackground)
+            .environment(\.colorScheme, wallpaper != nil ? .dark : colorScheme)
             .widgetURL(URL(string: entry.deepLinkUri))
+    }
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// The wallpaper the app chose in Widget Studio, if any.
+    private var wallpaper: UIImage? {
+        guard let root = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: parabolaAppGroupId
+        ) else { return nil }
+        return UIImage(contentsOfFile: root.appendingPathComponent("Widgets/wallpaper.png").path)
+    }
+
+    @ViewBuilder
+    private var wallpaperBackground: some View {
+        if let img = wallpaper {
+            Image(uiImage: img)
+                .resizable()
+                .scaledToFill()
+                .overlay(
+                    LinearGradient(
+                        colors: [.black.opacity(0.22), .black.opacity(0.62)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+        }
     }
 }
 

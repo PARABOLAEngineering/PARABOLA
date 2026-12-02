@@ -230,7 +230,8 @@ lon = -85.18383
       expect(find.text('PARABOLA CASES'), findsOneWidget);
       expect(find.text('CURRENT SKY'), findsOneWidget);
       expect(find.text('LIVE SKY CHART'), findsOneWidget);
-      expect(find.byIcon(PIcons.add), findsOneWidget);
+      // An empty vault also shows the chart bar's own "+", so find the FAB itself.
+      expect(find.byKey(const Key('dashboard_new_case_fab')), findsOneWidget);
       expect(find.byIcon(PIcons.terminal_rounded), findsNothing);
     });
 

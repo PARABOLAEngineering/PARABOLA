@@ -584,6 +584,15 @@ class MainActivity : FlutterActivity() {
                 )
             }
 
+            "setWidgetWallpaper" -> {
+                try {
+                    ParabolaWidgetStore.saveWallpaper(this, call.arguments as? ByteArray)
+                    result.success(true)
+                } catch (_: Throwable) {
+                    result.success(false)
+                }
+            }
+
             "syncWidgetTimeline" -> {
                 val payload = (call.arguments as? Map<*, *>)
                 if (payload == null) {

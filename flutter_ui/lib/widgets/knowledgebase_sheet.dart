@@ -756,9 +756,11 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
         final related = ((art['relatedSlugs'] as List?) ?? const [])
             .map((e) => e.toString())
             .toList();
-        final sources = ((art['sources'] as List?) ?? const [])
-            .map((e) => e.toString())
-            .toList();
+        final sources = <String>{
+          ...((art['sources'] as List?) ?? const []).map((e) => e.toString()),
+          ...(((art['expansion'] as Map?)?['sources'] as List?) ?? const [])
+              .map((e) => e.toString()),
+        }.toList();
         final scienceFacts = asMapList(art['scienceFacts']);
         final presetKey = art['presetQueryKey'] as String?;
         final imageAsset = art['imageAsset'] as String?;
@@ -767,6 +769,11 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
         final nasaUrl = art['nasaUrl'] as String?;
         final astrologyText = ((art['astrology'] as String?) ?? '').trim();
         final prepNotes = ((art['preparationNotes'] as String?) ?? '').trim();
+        final expansion = (art['expansion'] as Map?)?.cast<String, dynamic>();
+        final disambiguation =
+            ((expansion?['disambiguation'] as String?) ?? '').trim();
+        final inDepth = ((expansion?['inDepth'] as String?) ?? '').trim();
+        final ambiguities = asMapList(expansion?['ambiguities']);
         final isUser = art['isUserContributed'] == true;
         final yearAge = parseYearOfLifeAge(slug);
         final isYearArticle = art['category'] == 'years_of_life';
@@ -1310,6 +1317,32 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               },
             ),
           ],
+          if (disambiguation.isNotEmpty || ambiguities.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_disambiguation'),
+              title: 'CLARIFYING THE TERMS',
+              icon: PIcons.menu_book_rounded,
+              body: [
+                if (disambiguation.isNotEmpty) disambiguation,
+                for (final a in ambiguities)
+                  [
+                    '“${a['term']}”',
+                    for (final m in asMapList(a['meanings']))
+                      '• ${m['traditionOrAuthor']}: ${m['meaning']}',
+                  ].join('\n'),
+              ].join('\n\n'),
+            ),
+          ],
+          if (inDepth.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_in_depth'),
+              title: 'IN DEPTH',
+              icon: PIcons.auto_stories_rounded,
+              body: inDepth,
+            ),
+          ],
           if (prepNotes.isNotEmpty) ...[
             const SizedBox(height: 10),
             Builder(
@@ -1584,6 +1617,7 @@ class _SectionCard extends StatelessWidget {
   final String body;
 
   const _SectionCard({
+    super.key,
     required this.title,
     required this.icon,
     required this.body,

@@ -843,6 +843,9 @@ pub struct DefaultChartSettings {
     pub body_preset: String,
     #[serde(default = "default_body_ids_vec")]
     pub default_body_ids: Vec<i32>,
+    /// Midpoints (virtual body IDs) added on top of any body preset.
+    #[serde(default)]
+    pub midpoint_body_ids: Vec<i32>,
     #[serde(default = "default_node_type")]
     pub node_type: String,
     #[serde(default)]
@@ -986,6 +989,7 @@ impl Default for DefaultChartSettings {
             parallax_moon_correction: false,
             body_preset: default_body_preset(),
             default_body_ids: default_body_ids_vec(),
+            midpoint_body_ids: Vec::new(),
             node_type: default_node_type(),
             include_south_node: false,
             lilith_type: default_none_str(),
@@ -1106,6 +1110,8 @@ impl DefaultChartSettings {
             clean_bodies = DEFAULT_BODY_IDS.to_vec();
         }
         self.default_body_ids = clean_bodies;
+        self.midpoint_body_ids.retain(|&id| crate::midpoints::is_midpoint_id(id));
+        self.midpoint_body_ids.dedup();
 
         self.node_type = sanitize_choice(&self.node_type, &["mean", "true"], default_node_type);
         self.lilith_type = sanitize_choice(
@@ -1345,6 +1351,9 @@ impl DefaultChartSettings {
             }
         };
 
+        for &id in &self.midpoint_body_ids {
+            push_unique(id);
+        }
         if self.include_south_node {
             push_unique(north_node_id);
             push_unique(SOUTH_NODE_ID);

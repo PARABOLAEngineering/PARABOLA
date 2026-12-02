@@ -99,8 +99,16 @@ const Map<String, String> kBodyGlyphs = {
   'Poseidon': 'Po',
 };
 
-String bodyGlyph(String name) =>
-    kBodyGlyphs[name] ?? (name.isNotEmpty ? name[0] : '?');
+String bodyGlyph(String name) {
+  final g = kBodyGlyphs[name];
+  if (g != null) return g;
+  // Midpoints are named "Sun/Moon" by the core.
+  final slash = name.indexOf('/');
+  if (slash > 0) {
+    return '${bodyGlyph(name.substring(0, slash))}/${bodyGlyph(name.substring(slash + 1))}';
+  }
+  return name.isNotEmpty ? name[0] : '?';
+}
 
 /// Julian Day -> proleptic Gregorian calendar (UTC) (Meeus), the same
 /// calendar the core uses to read dates (SE_GREG_CAL), so a date round-trips

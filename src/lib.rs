@@ -4,6 +4,7 @@ pub mod datetime_input;
 pub mod asteroids;
 pub mod birthdata;
 pub mod bodies;
+pub mod midpoints;
 pub mod cli;
 pub mod codec;
 pub mod commands;

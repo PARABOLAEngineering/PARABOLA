@@ -70,7 +70,8 @@ class StartupWindowSpec {
 }
 
 class IncomingPlatformPayload {
-  final String type; // 'share_payload' | 'media_file' | 'assistant_text' | 'import_files'
+  final String
+  type; // 'share_payload' | 'media_file' | 'assistant_text' | 'import_files'
   final String? shareText;
   final PickedMediaFile? mediaFile;
   final List<PickedMediaFile> files;
@@ -126,7 +127,8 @@ String inferMimeTypeFromPath(String path) {
   if (lower.endsWith('.pdf')) return 'application/pdf';
   if (lower.endsWith('.epub')) return 'application/epub+zip';
   if (lower.endsWith('.html') || lower.endsWith('.htm')) return 'text/html';
-  if (lower.endsWith('.xml') || lower.endsWith('.xsd')) return 'application/xml';
+  if (lower.endsWith('.xml') || lower.endsWith('.xsd'))
+    return 'application/xml';
   if (lower.endsWith('.json')) return 'application/json';
   if (lower.endsWith('.csv')) return 'text/csv';
   if (lower.endsWith('.tsv')) return 'text/tab-separated-values';
@@ -162,9 +164,8 @@ class ExternalDisplayStatus {
 
   factory ExternalDisplayStatus.fromDynamic(dynamic raw) {
     if (raw is! Map) return const ExternalDisplayStatus();
-    final rn =
-        ((raw['routeName'] as String?) ?? (raw['deviceName'] as String?))
-            ?.trim();
+    final rn = ((raw['routeName'] as String?) ?? (raw['deviceName'] as String?))
+        ?.trim();
     return ExternalDisplayStatus(
       connected: raw['connected'] == true,
       routeName: (rn != null && rn.isNotEmpty) ? rn : null,
@@ -175,12 +176,12 @@ class ExternalDisplayStatus {
   }
 
   Map<String, dynamic> toJson() => {
-        'connected': connected,
-        'routeName': routeName,
-        'width': width,
-        'height': height,
-        'transport': transport,
-      };
+    'connected': connected,
+    'routeName': routeName,
+    'width': width,
+    'height': height,
+    'transport': transport,
+  };
 }
 
 class DiscoveredCastDevice {
@@ -231,13 +232,13 @@ class DiscoveredCastDevice {
   bool get isAirPlay => protocol.trim().toLowerCase() == 'airplay';
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'model': model,
-        'host': host,
-        'port': port,
-        'protocol': protocol,
-      };
+    'id': id,
+    'name': name,
+    'model': model,
+    'host': host,
+    'port': port,
+    'protocol': protocol,
+  };
 }
 
 class MessagingCapabilities {
@@ -343,7 +344,8 @@ class PlatformCapabilities {
       hasTouchscreen: raw['hasTouchscreen'] != false,
       isTelevision: raw['isTelevision'] == true,
       isLowRamDevice: raw['isLowRamDevice'] == true,
-      supportedAbis: (raw['supportedAbis'] as List?)
+      supportedAbis:
+          (raw['supportedAbis'] as List?)
               ?.map((e) => e.toString())
               .where((s) => s.isNotEmpty)
               .toList() ??
@@ -417,10 +419,12 @@ class ParabolaPlatformService {
   static final ParabolaPlatformService instance =
       ParabolaPlatformService._internal();
 
-  static const MethodChannel _channel =
-      MethodChannel('org.deptoftheunseen.PARABOLA/platform');
-  static const MethodChannel _externalStageChannel =
-      MethodChannel('org.deptoftheunseen.PARABOLA/external_stage');
+  static const MethodChannel _channel = MethodChannel(
+    'org.deptoftheunseen.PARABOLA/platform',
+  );
+  static const MethodChannel _externalStageChannel = MethodChannel(
+    'org.deptoftheunseen.PARABOLA/external_stage',
+  );
 
   final StreamController<IncomingPlatformPayload> _incomingController =
       StreamController<IncomingPlatformPayload>.broadcast();
@@ -439,40 +443,56 @@ class ParabolaPlatformService {
   StartupWindowSpec? get startupWindowSpec => _startupWindowSpec;
 
   // Test overrides
-  Future<List<PickedMediaFile>> Function(
-      {bool allowMultiple, List<String>? mimeTypes})? pickFilesOverride;
+  Future<List<PickedMediaFile>> Function({
+    bool allowMultiple,
+    List<String>? mimeTypes,
+  })?
+  pickFilesOverride;
   Future<QrScanCaptureResult?> Function()? scanQrOverride;
   Future<bool> Function(String text, String subject)? shareTextOverride;
-  Future<bool> Function(String path,
-      {String? mimeType, String? title, String? text})? shareFileOverride;
-  Future<bool> Function(String path,
-      {String? mimeType, String? title, String? text})? shareNearbyOverride;
+  Future<bool> Function(
+    String path, {
+    String? mimeType,
+    String? title,
+    String? text,
+  })?
+  shareFileOverride;
+  Future<bool> Function(
+    String path, {
+    String? mimeType,
+    String? title,
+    String? text,
+  })?
+  shareNearbyOverride;
   Future<bool> Function(String path, {String? mimeType})? openFileOverride;
   Future<bool> Function()? hasConfiguredEpubReaderOverride;
   Future<IncomingPlatformPayload?> Function()? consumeInitialIncomingOverride;
   Future<bool> Function()? openCastPickerOverride;
   Future<List<DiscoveredCastDevice>> Function({int timeoutMs})?
-      discoverCastDevicesOverride;
+  discoverCastDevicesOverride;
   Future<ExternalDisplayStatus> Function()? externalDisplayStatusOverride;
   Future<bool> Function(Map<String, dynamic> state)?
-      pushExternalStageStateOverride;
+  pushExternalStageStateOverride;
   Future<bool> Function()? disconnectExternalDisplayOverride;
   Future<bool> Function(String url)? openExternalUrlOverride;
   Future<bool> Function({
     required String title,
     required String body,
     String? deepLinkUri,
-  })? dispatchNotificationOverride;
+  })?
+  dispatchNotificationOverride;
   Future<String?> Function({
     required String sourcePath,
     required String suggestedName,
-  })? saveDocumentOverride;
+  })?
+  saveDocumentOverride;
   Future<String?> Function()? pickDirectoryOverride;
   Future<Map<String, dynamic>> Function()? icloudStatusOverride;
   Future<Map<String, dynamic>> Function({
     required String sourcePath,
     required String fileName,
-  })? icloudSaveOverride;
+  })?
+  icloudSaveOverride;
   Future<List<Map<String, dynamic>>> Function()? icloudListOverride;
   Future<String?> Function(String identifier)? icloudDownloadOverride;
   Future<bool> Function(String identifier)? icloudDeleteOverride;
@@ -483,7 +503,8 @@ class ParabolaPlatformService {
     required String altText,
     required String deepLinkUri,
     bool preferGoogleMessages,
-  })? shareRichStickerOverride;
+  })?
+  shareRichStickerOverride;
   Future<Map<String, dynamic>?> Function({
     required double jdUt,
     bool hasLocation,
@@ -491,7 +512,8 @@ class ParabolaPlatformService {
     double lon,
     String hsys,
     String? title,
-  })? stageNativeStickerPackOverride;
+  })?
+  stageNativeStickerPackOverride;
 
   ParabolaPlatformService._internal() {
     _ensureChannelHandler();
@@ -518,12 +540,14 @@ class ParabolaPlatformService {
             _incomingController.add(parsed);
           }
         } else if (call.method == 'onExternalDisplayChanged') {
-          _externalDisplayController
-              .add(ExternalDisplayStatus.fromDynamic(call.arguments));
+          _externalDisplayController.add(
+            ExternalDisplayStatus.fromDynamic(call.arguments),
+          );
         } else if (call.method == 'onStageRemoteAction' &&
             call.arguments is Map) {
-          _stageRemoteController
-              .add((call.arguments as Map).cast<String, dynamic>());
+          _stageRemoteController.add(
+            (call.arguments as Map).cast<String, dynamic>(),
+          );
         }
       });
     } catch (_) {}
@@ -574,7 +598,8 @@ class ParabolaPlatformService {
     String? caseId,
     String? chartId,
     String? deepLink,
-  })? openNewWindowOverride;
+  })?
+  openNewWindowOverride;
 
   @visibleForTesting
   String? nearbyShareLabelOverrideForTest;
@@ -583,27 +608,27 @@ class ParabolaPlatformService {
 
   @visibleForTesting
   Future<Map<String, dynamic>?> Function({bool promptPermission})?
-      detectCurrentLocationOverrideForTest;
+  detectCurrentLocationOverrideForTest;
 
   @visibleForTesting
   Future<PlatformSecurityCapabilities> Function()?
-      platformSecurityCapabilitiesOverrideForTest;
+  platformSecurityCapabilitiesOverrideForTest;
 
   @visibleForTesting
-  Future<PlatformCapabilities> Function()?
-      platformCapabilitiesOverrideForTest;
+  Future<PlatformCapabilities> Function()? platformCapabilitiesOverrideForTest;
 
   PlatformCapabilities? _platformCapabilities;
 
   @visibleForTesting
   Future<String?> Function({required String keyId, required String reason})?
-      authenticatePlatformKeyOverrideForTest;
+  authenticatePlatformKeyOverrideForTest;
 
   bool get hasPlatformKeyTestOverride =>
       authenticatePlatformKeyOverrideForTest != null;
 
   @visibleForTesting
-  Future<bool> Function({required String keyId})? deletePlatformKeyOverrideForTest;
+  Future<bool> Function({required String keyId})?
+  deletePlatformKeyOverrideForTest;
 
   @visibleForTesting
   Future<bool> Function({
@@ -612,11 +637,12 @@ class ParabolaPlatformService {
     required String body,
     required DateTime triggerAtUtc,
     String? deepLinkUri,
-  })? scheduleNotificationOverrideForTest;
+  })?
+  scheduleNotificationOverrideForTest;
 
   @visibleForTesting
   Future<bool> Function({required int notificationId})?
-      cancelScheduledNotificationOverrideForTest;
+  cancelScheduledNotificationOverrideForTest;
 
   @visibleForTesting
   Future<bool> Function()? cancelAllScheduledNotificationsOverrideForTest;
@@ -635,18 +661,19 @@ class ParabolaPlatformService {
 
   @visibleForTesting
   Future<bool> Function(Map<String, dynamic> contact)?
-      exportSystemContactOverrideForTest;
+  exportSystemContactOverrideForTest;
 
   @visibleForTesting
-  Future<WidgetPlatformCapabilities> Function()? widgetCapabilitiesOverrideForTest;
+  Future<WidgetPlatformCapabilities> Function()?
+  widgetCapabilitiesOverrideForTest;
 
   @visibleForTesting
   Future<bool> Function(Map<String, dynamic> payload)?
-      syncWidgetTimelineOverrideForTest;
+  syncWidgetTimelineOverrideForTest;
 
   @visibleForTesting
   Future<bool> Function({required String sizeFamily, required String widgetId})?
-      requestPinAndroidWidgetOverrideForTest;
+  requestPinAndroidWidgetOverrideForTest;
 
   bool get hasDetectLocationOverride =>
       detectCurrentLocationOverrideForTest != null;
@@ -834,7 +861,8 @@ class ParabolaPlatformService {
 
   bool get isApple => !kIsWeb && (Platform.isIOS || Platform.isMacOS);
 
-  bool get isMobileNative => mobileNativeOverrideForTest ?? (isAndroid || isIOS);
+  bool get isMobileNative =>
+      mobileNativeOverrideForTest ?? (isAndroid || isIOS);
 
   bool get _supportsNativeChannel =>
       isMobileNative || (!kIsWeb && (Platform.isMacOS || Platform.isWindows));
@@ -858,8 +886,7 @@ class ParabolaPlatformService {
 
   bool get supportsMultiWindow =>
       supportsMultiWindowOverrideForTest ??
-      (!kIsWeb &&
-          (Platform.isLinux || Platform.isMacOS || Platform.isWindows));
+      (!kIsWeb && (Platform.isLinux || Platform.isMacOS || Platform.isWindows));
 
   Future<bool> openNewDesktopWindow({
     String? route,
@@ -891,8 +918,9 @@ class ParabolaPlatformService {
     }
     final argsJsonStr = args != null ? jsonEncode(args) : null;
     if (argsJsonStr != null && argsJsonStr.isNotEmpty) {
-      final encoded =
-          base64UrlEncode(utf8.encode(argsJsonStr)).replaceAll('=', '');
+      final encoded = base64UrlEncode(
+        utf8.encode(argsJsonStr),
+      ).replaceAll('=', '');
       cliArgs.addAll(['--window-args', encoded]);
     }
     if (caseId != null && caseId.trim().isNotEmpty) {
@@ -907,10 +935,9 @@ class ParabolaPlatformService {
 
     if (Platform.isMacOS) {
       try {
-        final ok = await _channel.invokeMethod<bool>(
-          'openNewWindow',
-          {'args': cliArgs},
-        );
+        final ok = await _channel.invokeMethod<bool>('openNewWindow', {
+          'args': cliArgs,
+        });
         if (ok == true) return true;
       } catch (_) {}
       try {
@@ -926,11 +953,12 @@ class ParabolaPlatformService {
           cur = cur.parent;
         }
         if (appBundle != null) {
-          await Process.start(
-            'open',
-            ['-n', appBundle.path, '--args', ...cliArgs],
-            mode: ProcessStartMode.detached,
-          );
+          await Process.start('open', [
+            '-n',
+            appBundle.path,
+            '--args',
+            ...cliArgs,
+          ], mode: ProcessStartMode.detached);
           return true;
         }
       } catch (_) {}
@@ -978,10 +1006,9 @@ class ParabolaPlatformService {
         Platform.isWindows) {
       try {
         final raw = await _channel
-            .invokeMethod<dynamic>(
-              'detectCurrentLocation',
-              {'promptPermission': promptPermission},
-            )
+            .invokeMethod<dynamic>('detectCurrentLocation', {
+              'promptPermission': promptPermission,
+            })
             .timeout(const Duration(seconds: 10));
         if (raw is Map) {
           return raw.cast<String, dynamic>();
@@ -1030,15 +1057,15 @@ class ParabolaPlatformService {
     String source = 'timezone';
 
     try {
-      final proc = await Process.run(
-        'where-am-i',
-        ['-t', '2'],
-      ).timeout(const Duration(seconds: 3));
+      final proc = await Process.run('where-am-i', [
+        '-t',
+        '2',
+      ]).timeout(const Duration(seconds: 3));
       final out = '${proc.stdout}\n${proc.stderr}';
-      final latMatch =
-          RegExp(r'Latitude:\s*(-?\d+(?:\.\d+)?)').firstMatch(out);
-      final lonMatch =
-          RegExp(r'Longitude:\s*(-?\d+(?:\.\d+)?)').firstMatch(out);
+      final latMatch = RegExp(r'Latitude:\s*(-?\d+(?:\.\d+)?)').firstMatch(out);
+      final lonMatch = RegExp(
+        r'Longitude:\s*(-?\d+(?:\.\d+)?)',
+      ).firstMatch(out);
       if (latMatch != null && lonMatch != null) {
         final parsedLat = double.tryParse(latMatch.group(1)!);
         final parsedLon = double.tryParse(lonMatch.group(1)!);
@@ -1056,12 +1083,7 @@ class ParabolaPlatformService {
     if (lat == null && lon == null && tz == null) {
       return null;
     }
-    return {
-      'lat': ?lat,
-      'lon': ?lon,
-      'timezone': ?tz,
-      'source': source,
-    };
+    return {'lat': ?lat, 'lon': ?lon, 'timezone': ?tz, 'source': source};
   }
 
   String get nearbyShareLabel {
@@ -1110,16 +1132,15 @@ class ParabolaPlatformService {
     try {
       _ensureChannelHandler();
       final raw = await _channel.invokeMethod<dynamic>(
-          'consumeInitialIncomingIntent');
+        'consumeInitialIncomingIntent',
+      );
       return IncomingPlatformPayload.fromDynamic(raw);
     } catch (_) {
       return null;
     }
   }
 
-  Future<List<PickedMediaFile>> pickChartFiles({
-    bool allowMultiple = true,
-  }) =>
+  Future<List<PickedMediaFile>> pickChartFiles({bool allowMultiple = true}) =>
       pickMediaFiles(allowMultiple: allowMultiple, mimeTypes: null);
 
   Future<List<PickedMediaFile>> pickMediaFiles({
@@ -1153,10 +1174,16 @@ class ParabolaPlatformService {
       }
     }
     if (Platform.isLinux) {
-      return _pickLinuxZenity(allowMultiple: allowMultiple, mimeTypes: mimeTypes);
+      return _pickLinuxZenity(
+        allowMultiple: allowMultiple,
+        mimeTypes: mimeTypes,
+      );
     }
     if (Platform.isMacOS) {
-      return _pickMacOsPanel(allowMultiple: allowMultiple, mimeTypes: mimeTypes);
+      return _pickMacOsPanel(
+        allowMultiple: allowMultiple,
+        mimeTypes: mimeTypes,
+      );
     }
     return const [];
   }
@@ -1166,13 +1193,13 @@ class ParabolaPlatformService {
     List<String>? mimeTypes,
   }) async {
     try {
-      final onlyImages =
-          mimeTypes != null && mimeTypes.contains('image/*');
-      final typeClause = onlyImages
-          ? ' of type {"public.image"}'
+      final onlyImages = mimeTypes != null && mimeTypes.contains('image/*');
+      final typeClause = onlyImages ? ' of type {"public.image"}' : '';
+      final multiClause = allowMultiple
+          ? ' with multiple selections allowed'
           : '';
-      final multiClause = allowMultiple ? ' with multiple selections allowed' : '';
-      final script = '''
+      final script =
+          '''
 set chosen to choose file$typeClause with prompt "Select Case File"$multiClause
 if class of chosen is list then
   set out to ""
@@ -1195,13 +1222,15 @@ end if
         final f = File(p);
         if (!f.existsSync()) continue;
         final name = p.split(Platform.pathSeparator).last;
-        files.add(PickedMediaFile(
-          path: p,
-          name: name,
-          sizeBytes: f.lengthSync(),
-          mimeType: inferMimeTypeFromPath(name),
-          isTemporary: false,
-        ));
+        files.add(
+          PickedMediaFile(
+            path: p,
+            name: name,
+            sizeBytes: f.lengthSync(),
+            mimeType: inferMimeTypeFromPath(name),
+            isTemporary: false,
+          ),
+        );
       }
       return files;
     } catch (_) {
@@ -1235,13 +1264,15 @@ end if
         final f = File(p);
         if (!f.existsSync()) continue;
         final name = p.split(Platform.pathSeparator).last;
-        files.add(PickedMediaFile(
-          path: p,
-          name: name,
-          sizeBytes: f.lengthSync(),
-          mimeType: inferMimeTypeFromPath(name),
-          isTemporary: false,
-        ));
+        files.add(
+          PickedMediaFile(
+            path: p,
+            name: name,
+            sizeBytes: f.lengthSync(),
+            mimeType: inferMimeTypeFromPath(name),
+            isTemporary: false,
+          ),
+        );
       }
       return files;
     } catch (_) {
@@ -1258,7 +1289,8 @@ end if
       final raw = await _channel.invokeMethod<dynamic>('scanQrCode');
       if (raw == null) return null;
       if (raw is Map) {
-        final list = (raw['payloads'] as List?)
+        final list =
+            (raw['payloads'] as List?)
                 ?.map((e) => e.toString())
                 .where((s) => s.isNotEmpty)
                 .toList() ??
@@ -1290,7 +1322,7 @@ end if
   }
 
   Future<({List<String> payloads, String? error, String? filename})>
-      pickAndDecodeQrImage() async {
+  pickAndDecodeQrImage() async {
     final picked = await pickMediaFiles(
       allowMultiple: false,
       mimeTypes: const ['image/*'],
@@ -1308,11 +1340,7 @@ end if
         );
       }
       final res = ParabolaBridge().decodeQrImageDetailed(file.path);
-      return (
-        payloads: res.payloads,
-        error: res.error,
-        filename: file.name,
-      );
+      return (payloads: res.payloads, error: res.error, filename: file.name);
     } finally {
       await safeDeleteTempFile(file);
     }
@@ -1347,7 +1375,12 @@ end if
     String? text,
   }) async {
     if (shareFileOverride != null) {
-      return shareFileOverride!(path, mimeType: mimeType, title: title, text: text);
+      return shareFileOverride!(
+        path,
+        mimeType: mimeType,
+        title: title,
+        text: text,
+      );
     }
     if (isMobileNative) {
       try {
@@ -1366,8 +1399,13 @@ end if
   }
 
   @visibleForTesting
-  Future<bool> Function(List<String> paths, {String? mimeType, String? title, String? text})?
-      shareFilesOverride;
+  Future<bool> Function(
+    List<String> paths, {
+    String? mimeType,
+    String? title,
+    String? text,
+  })?
+  shareFilesOverride;
 
   /// Shares several files in one go (e.g. an image carousel). Phones get one
   /// share sheet with every file; desktop opens the folder holding them.
@@ -1378,11 +1416,21 @@ end if
     String? text,
   }) async {
     if (shareFilesOverride != null) {
-      return shareFilesOverride!(paths, mimeType: mimeType, title: title, text: text);
+      return shareFilesOverride!(
+        paths,
+        mimeType: mimeType,
+        title: title,
+        text: text,
+      );
     }
     if (paths.isEmpty) return false;
     if (paths.length == 1) {
-      return shareFile(paths.single, mimeType: mimeType, title: title, text: text);
+      return shareFile(
+        paths.single,
+        mimeType: mimeType,
+        title: title,
+        text: text,
+      );
     }
     if (isMobileNative) {
       try {
@@ -1411,7 +1459,12 @@ end if
     String? text,
   }) async {
     if (shareNearbyOverride != null) {
-      return shareNearbyOverride!(path, mimeType: mimeType, title: title, text: text);
+      return shareNearbyOverride!(
+        path,
+        mimeType: mimeType,
+        title: title,
+        text: text,
+      );
     }
     final resolvedMime = mimeType ?? inferMimeTypeFromPath(path);
     if (_supportsNativeChannel) {
@@ -1473,10 +1526,10 @@ end if
     final spec = Platform.isLinux
         ? ('xdg-open', [target])
         : Platform.isMacOS
-            ? ('open', [target])
-            : Platform.isWindows
-                ? ('cmd', ['/c', 'start', '', target])
-                : null;
+        ? ('open', [target])
+        : Platform.isWindows
+        ? ('cmd', ['/c', 'start', '', target])
+        : null;
     if (spec == null) return false;
     try {
       final res = await Process.run(spec.$1, spec.$2);
@@ -1535,18 +1588,18 @@ end if
       return pushExternalStageStateOverride!(state);
     }
     if (!_supportsNativeChannel) return false;
-    return _invokeBool(
-      'pushExternalStageState',
-      {'stateJson': jsonEncode(state)},
-    );
+    return _invokeBool('pushExternalStageState', {
+      'stateJson': jsonEncode(state),
+    });
   }
 
   Future<Map<String, dynamic>?> getInitialExternalStageState() async {
     if (!_supportsNativeChannel) return null;
     try {
       _ensureExternalStageChannelHandler();
-      final raw =
-          await _externalStageChannel.invokeMethod<dynamic>('getInitialStageState');
+      final raw = await _externalStageChannel.invokeMethod<dynamic>(
+        'getInitialStageState',
+      );
       return _decodeStagePayload(raw);
     } catch (_) {
       return null;
@@ -1573,10 +1626,9 @@ end if
     }
     if (_supportsNativeChannel) {
       try {
-        final ok = await _channel.invokeMethod<bool>(
-          'openExternalUrl',
-          {'url': trimmed},
-        );
+        final ok = await _channel.invokeMethod<bool>('openExternalUrl', {
+          'url': trimmed,
+        });
         if (ok == true) return true;
       } on MissingPluginException {
         // Fall through to desktop launcher
@@ -1617,10 +1669,11 @@ end if
     }
     if (Platform.isLinux) {
       try {
-        final res = await Process.run(
-          'xdg-mime',
-          ['query', 'default', 'application/epub+zip'],
-        );
+        final res = await Process.run('xdg-mime', [
+          'query',
+          'default',
+          'application/epub+zip',
+        ]);
         if (res.exitCode != 0) return false;
         final desktop = res.stdout.toString().trim().toLowerCase();
         if (desktop.isEmpty) return false;
@@ -1661,16 +1714,14 @@ end if
     }
     if (_supportsNativeChannel) {
       try {
-        final ok = await _channel.invokeMethod<bool>(
-          'dispatchLocalNotification',
-          {
-            'title': title,
-            'body': body,
-            if (deepLinkUri != null && deepLinkUri.isNotEmpty)
-              'deepLinkUri': deepLinkUri,
-            'notificationId': notificationId,
-          },
-        );
+        final ok = await _channel
+            .invokeMethod<bool>('dispatchLocalNotification', {
+              'title': title,
+              'body': body,
+              if (deepLinkUri != null && deepLinkUri.isNotEmpty)
+                'deepLinkUri': deepLinkUri,
+              'notificationId': notificationId,
+            });
         return ok ?? false;
       } on MissingPluginException {
         // Fall through to desktop OS launcher
@@ -1726,7 +1777,8 @@ end if
           'mimeType': 'application/vnd.parabola.backup+json',
         });
         if (raw is Map && raw['saved'] == true) {
-          final dest = (raw['uri'] as String?) ??
+          final dest =
+              (raw['uri'] as String?) ??
               (raw['path'] as String?) ??
               (raw['name'] as String?) ??
               suggestedName;
@@ -1750,7 +1802,7 @@ end if
               '--confirm-overwrite',
               '--title=Save PARABOLA Backup',
               '--filename=$suggestedName',
-            ]
+            ],
           ),
           ('kdialog', ['--getsavefilename', suggestedName]),
         ];
@@ -1823,7 +1875,10 @@ end if
     required String fileName,
   }) async {
     if (!isAndroid) {
-      return const {'saved': false, 'error': 'SAF folder only applies on Android'};
+      return const {
+        'saved': false,
+        'error': 'SAF folder only applies on Android',
+      };
     }
     try {
       final raw = await _channel.invokeMethod<dynamic>('saveToCloudFolder', {
@@ -2026,7 +2081,8 @@ end if
     String dirPath = kIsWeb
         ? ''
         : '${Directory.systemTemp.path}${Platform.pathSeparator}parabola_stickers';
-    final useNativeChannel = !kIsWeb &&
+    final useNativeChannel =
+        !kIsWeb &&
         Platform.environment['FLUTTER_TEST'] != 'true' &&
         (Platform.isAndroid ||
             Platform.isIOS ||
@@ -2057,10 +2113,9 @@ end if
     );
     if (manifest != null && useNativeChannel) {
       try {
-        await _channel.invokeMethod<String>(
-          'stageNativeStickerPack',
-          const {'notify': true},
-        );
+        await _channel.invokeMethod<String>('stageNativeStickerPack', const {
+          'notify': true,
+        });
       } catch (_) {}
     }
     return manifest;
@@ -2088,8 +2143,9 @@ end if
     }
     if (_supportsNativeChannel) {
       try {
-        final raw = await _channel
-            .invokeMethod<dynamic>('getPlatformSecurityCapabilities');
+        final raw = await _channel.invokeMethod<dynamic>(
+          'getPlatformSecurityCapabilities',
+        );
         return PlatformSecurityCapabilities.fromDynamic(raw);
       } catch (_) {}
     }
@@ -2109,8 +2165,9 @@ end if
     }
     if (_supportsNativeChannel) {
       try {
-        final raw =
-            await _channel.invokeMethod<dynamic>('getPlatformCapabilities');
+        final raw = await _channel.invokeMethod<dynamic>(
+          'getPlatformCapabilities',
+        );
         _platformCapabilities = PlatformCapabilities.fromDynamic(raw);
       } catch (_) {}
     }
@@ -2168,7 +2225,9 @@ end if
         !Platform.isLinux) {
       return null;
     }
-    final cleanId = keyId.trim().isEmpty ? 'parabola_vault_default' : keyId.trim();
+    final cleanId = keyId.trim().isEmpty
+        ? 'parabola_vault_default'
+        : keyId.trim();
     Process? proc;
     try {
       proc = await Process.start('secret-tool', [
@@ -2191,8 +2250,7 @@ end if
       final existing = (await outFuture.timeout(
         const Duration(seconds: 1),
         onTimeout: () => '',
-      ))
-          .trim();
+      )).trim();
       return existing.isEmpty ? null : existing;
     } catch (_) {
       proc?.kill();
@@ -2253,18 +2311,16 @@ end if
     }
     if (isMobileNative || Platform.isMacOS) {
       try {
-        final ok = await _channel.invokeMethod<bool>(
-          'scheduleLocalNotification',
-          {
-            'notificationId': notificationId,
-            'title': title,
-            'body': body,
-            'triggerAtEpochMs': triggerAtUtc.toUtc().millisecondsSinceEpoch,
-            if (deepLinkUri != null && deepLinkUri.isNotEmpty)
-              'deepLinkUri': deepLinkUri,
-            if (alertId != null && alertId.isNotEmpty) 'alertId': alertId,
-          },
-        );
+        final ok = await _channel
+            .invokeMethod<bool>('scheduleLocalNotification', {
+              'notificationId': notificationId,
+              'title': title,
+              'body': body,
+              'triggerAtEpochMs': triggerAtUtc.toUtc().millisecondsSinceEpoch,
+              if (deepLinkUri != null && deepLinkUri.isNotEmpty)
+                'deepLinkUri': deepLinkUri,
+              if (alertId != null && alertId.isNotEmpty) 'alertId': alertId,
+            });
         if (ok == true && Platform.isMacOS) {
           // UNUserNotificationCenter keeps it after quit; remember it so the
           // bus can mark it delivered instead of posting it twice.
@@ -2327,10 +2383,9 @@ end if
     final desktop = DesktopNotifier.instance.cancel(notificationId);
     if (isMobileNative || Platform.isMacOS) {
       await desktop;
-      return _invokeBool(
-        'cancelScheduledNotification',
-        {'notificationId': notificationId},
-      );
+      return _invokeBool('cancelScheduledNotification', {
+        'notificationId': notificationId,
+      });
     }
     return desktop;
   }
@@ -2367,8 +2422,9 @@ end if
     // failure itself. Android and macOS ask the user and wait.
     if (!isAndroid && !Platform.isMacOS) return true;
     try {
-      final res = await _channel
-          .invokeMapMethod<String, dynamic>('requestNotificationPermission');
+      final res = await _channel.invokeMapMethod<String, dynamic>(
+        'requestNotificationPermission',
+      );
       return res?['granted'] == true;
     } on MissingPluginException {
       return true;
@@ -2398,8 +2454,11 @@ end if
           ['kcmshell5', 'kcm_notifications'],
         ]) {
           try {
-            await Process.start(cmd.first, cmd.sublist(1),
-                mode: ProcessStartMode.detached);
+            await Process.start(
+              cmd.first,
+              cmd.sublist(1),
+              mode: ProcessStartMode.detached,
+            );
             return true;
           } catch (_) {}
         }
@@ -2419,8 +2478,9 @@ end if
     }
     if (!isAndroid) return DesktopNotifier.instance.consumeFiredAlertIds();
     try {
-      final ids =
-          await _channel.invokeListMethod<String>('consumeFiredAlertIds');
+      final ids = await _channel.invokeListMethod<String>(
+        'consumeFiredAlertIds',
+      );
       return ids ?? const [];
     } catch (_) {
       return const [];
@@ -2438,7 +2498,9 @@ end if
     }
     if (isMobileNative || Platform.isMacOS) {
       try {
-        final raw = await _channel.invokeMethod<dynamic>('getContactsCapabilities');
+        final raw = await _channel.invokeMethod<dynamic>(
+          'getContactsCapabilities',
+        );
         return ContactsCapabilities.fromDynamic(raw);
       } catch (_) {}
     }
@@ -2488,23 +2550,42 @@ end if
         canPinWidgets: false,
         platformKind: 'web',
         supportsLockScreen: false,
-        setupSummary: 'Embed <parabola-widget> Web Component or open /widget.html',
+        setupSummary:
+            'Embed <parabola-widget> Web Component or open /widget.html',
       );
     }
     if (Platform.environment['FLUTTER_TEST'] == 'true') {
       return const WidgetPlatformCapabilities();
     }
-    if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS || Platform.isWindows) {
+    if (Platform.isAndroid ||
+        Platform.isIOS ||
+        Platform.isMacOS ||
+        Platform.isWindows) {
       try {
-        final raw = await _channel.invokeMethod<dynamic>('getWidgetCapabilities');
+        final raw = await _channel.invokeMethod<dynamic>(
+          'getWidgetCapabilities',
+        );
         return WidgetPlatformCapabilities.fromDynamic(raw);
       } catch (_) {}
     }
     return const WidgetPlatformCapabilities(
       supported: false,
       platformKind: 'linux',
-      setupSummary: 'Linux DE widgets planned for a future milestone; use PNG cards or CLI.',
+      setupSummary:
+          'Linux DE widgets planned for a future milestone; use PNG cards or CLI.',
     );
+  }
+
+  /// Hands the native widgets a PNG to draw behind them; null clears it.
+  Future<bool> setWidgetWallpaper(Uint8List? png) async {
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') return false;
+    if (!(Platform.isAndroid || Platform.isIOS)) return false;
+    try {
+      return await _channel.invokeMethod<bool>('setWidgetWallpaper', png) ??
+          false;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<bool> syncWidgetTimeline(Map<String, dynamic> payload) async {
@@ -2514,7 +2595,10 @@ end if
     if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') {
       return false;
     }
-    if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS || Platform.isWindows) {
+    if (Platform.isAndroid ||
+        Platform.isIOS ||
+        Platform.isMacOS ||
+        Platform.isWindows) {
       try {
         return await _invokeBool('syncWidgetTimeline', payload);
       } catch (_) {}

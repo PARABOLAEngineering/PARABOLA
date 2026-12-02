@@ -116,6 +116,9 @@ pub struct WidgetConfig {
     pub location_name_override: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub theme_id: Option<String>,
+    /// A PARABOLA wallpaper preset id (the app's kChartWallpaperPresets) drawn behind the widget.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wallpaper_id: Option<String>,
     #[serde(default = "default_refresh_minutes")]
     pub refresh_minutes: u32,
     #[serde(default)]
@@ -157,6 +160,7 @@ impl WidgetConfig {
             timezone_override: None,
             location_name_override: None,
             theme_id: None,
+            wallpaper_id: None,
             refresh_minutes: 15,
             pinned_platforms: Vec::new(),
         })
@@ -291,6 +295,8 @@ pub struct WidgetSnapshot {
     pub text_hex: String,
     pub muted_hex: String,
     pub is_dark: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wallpaper_id: Option<String>,
     #[serde(default)]
     pub warnings: Vec<String>,
 }
@@ -1947,8 +1953,34 @@ fn evaluate_atomic_slot(slot_id: &str, ctx: &EvalCtx<'_>) -> WidgetRow {
                 kb_slug: "kb://vedic/ayanamsa".into(),
             }
         }
+        other if midpoint_slot_id(other).is_some() => {
+            let id = midpoint_slot_id(other).unwrap_or_default();
+            let name = crate::bodies::body_name(id);
+            match active_analysis.planets.iter().find(|p| p.id == id) {
+                Some(p) => WidgetRow {
+                    id: other.to_string(),
+                    label: name,
+                    value: format_sign_deg(p),
+                    detail: "Midpoint".into(),
+                    glyph: "◐".into(),
+                    tone: "neutral".into(),
+                    kb_slug: MIDPOINTS_KB_SLUG.into(),
+                },
+                None => empty_slot(other, &name, "Unavailable", MIDPOINTS_KB_SLUG),
+            }
+        }
         other => empty_slot(other, other, "Unknown slot ID", "kb://foundations/intro"),
     }
+}
+
+const MIDPOINTS_KB_SLUG: &str = "kb://traditions/uranian-midpoints-90-dial";
+
+/// `midpoint:Sun/Moon` (or `midpoint:<id>`) slots show one chosen midpoint.
+fn midpoint_slot_id(slot: &str) -> Option<i32> {
+    let spec = slot.strip_prefix("midpoint:")?;
+    crate::bodies::parse_body_spec(spec)
+        .ok()
+        .filter(|&id| crate::midpoints::is_midpoint_id(id))
 }
 
 fn empty_slot(id: &str, label: &str, msg: &str, kb_slug: &str) -> WidgetRow {
@@ -2069,7 +2101,7 @@ pub fn evaluate_widget_in_root(
     let conv = RiseSetConvention::from_key(&sr_conv_str);
     let solar = compute_solar_window(jd_ut, has_explicit_loc, lat, lon, &tz_name, &loc_name, conv);
 
-    let default_bodies: Vec<i32> = vec![
+    let default_bodies: Vec<i32> = [
         SE_SUN as i32,
         SE_MOON as i32,
         SE_MERCURY as i32,
@@ -2081,7 +2113,10 @@ pub fn evaluate_widget_in_root(
         SE_NEPTUNE as i32,
         SE_PLUTO as i32,
         SE_TRUE_NODE as i32,
-    ];
+    ]
+    .into_iter()
+    .chain(cfg.slots.iter().filter_map(|s| midpoint_slot_id(s)))
+    .collect();
     let trop_analysis = compute_full_chart_analysis_with_sidereal(
         jd_ut,
         lat,
@@ -2696,6 +2731,7 @@ pub fn evaluate_widget_in_root(
         text_hex: theme.text.clone(),
         muted_hex: theme.text_muted.clone(),
         is_dark: theme.is_dark,
+        wallpaper_id: cfg.wallpaper_id.clone().filter(|w| !w.trim().is_empty()),
         warnings,
     })
 }
@@ -3249,6 +3285,17 @@ mod tests {
         assert_eq!(list_widget_configs_in_root(&tmp.0).len(), 1);
         let snap = evaluate_widget_in_root(&tmp.0, &saved, Some(2461200.5)).unwrap();
         assert_eq!(snap.rows.len(), 4);
+
+        // One chosen midpoint as a slot.
+        let mp_cfg = WidgetConfig {
+            slots: vec!["midpoint:Sun/Moon".into()],
+            wallpaper_id: Some("lake_mcdonald".into()),
+            ..saved.clone()
+        };
+        let mp = evaluate_widget_in_root(&tmp.0, &mp_cfg, Some(2461200.5)).unwrap();
+        assert_eq!(mp.rows[0].label, "Sun/Moon");
+        assert_eq!(mp.rows[0].detail, "Midpoint");
+        assert_eq!(mp.wallpaper_id.as_deref(), Some("lake_mcdonald"));
 
         // Sandboxed pscript-v1 widget formula
         let ps_cfg = WidgetConfig {

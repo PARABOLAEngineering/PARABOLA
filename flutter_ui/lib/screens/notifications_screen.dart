@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/case_alerts_sheet.dart';
+import '../widgets/midpoint_picker.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
@@ -615,6 +616,49 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     onChanged: (v) =>
                         _savePreferences(prefs.copyWith(quietHoursEnabled: v)),
                   ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        _sectionCard(
+          title: 'Natal Midpoints',
+          children: [
+            Text(
+              'Outer-planet transit alerts watch natal Sun, Moon, Venus, '
+              'Mars and the angles. Add the midpoints you also want watched.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final id in prefs.midpointTargets)
+                  InputChip(
+                    key: Key('notify_midpoint_$id'),
+                    label: Text(midpointLabel(id)),
+                    onDeleted: () => _savePreferences(prefs.copyWith(
+                      midpointTargets: [
+                        ...prefs.midpointTargets.where((x) => x != id),
+                      ],
+                    )),
+                  ),
+                ActionChip(
+                  key: const Key('notify_add_midpoint'),
+                  avatar: const Icon(PIcons.add, size: 16),
+                  label: const Text('Watch a midpoint'),
+                  onPressed: () async {
+                    final id = await showMidpointPicker(
+                      context,
+                      exclude: prefs.midpointTargets.toSet(),
+                    );
+                    if (id == null) return;
+                    _savePreferences(prefs.copyWith(
+                      midpointTargets: [...prefs.midpointTargets, id],
+                    ));
+                  },
                 ),
               ],
             ),

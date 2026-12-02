@@ -684,6 +684,7 @@ fn build_sign_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     ];
 
     crate::knowledge::KnowledgeArticle {
+        expansion: None,
         slug: slug.clone(),
         category: "signs".to_string(),
         title: format!("{} {} ({})", m.glyph, m.name, m.sanskrit_name),
@@ -825,6 +826,7 @@ fn build_decan_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     ];
 
     crate::knowledge::KnowledgeArticle {
+        expansion: None,
         slug: slug.clone(),
         category: "decans".to_string(),
         title: format!(
@@ -988,6 +990,7 @@ fn build_nakshatra_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     ];
 
     crate::knowledge::KnowledgeArticle {
+        expansion: None,
         slug: slug.clone(),
         category: "nakshatras".to_string(),
         title: format!("{} ({}) — Nakshatra #{}", m.name, m.short_code, idx + 1),
@@ -1562,6 +1565,7 @@ fn build_house_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     ];
 
     crate::knowledge::KnowledgeArticle {
+        expansion: None,
         slug: slug.clone(),
         category: "houses".to_string(),
         title: format!(

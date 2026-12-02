@@ -6,6 +6,7 @@ import '../chart/glyph_assets.dart';
 import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
 import '../theme.dart';
+import '../utils/astro_symbols.dart' show bodyGlyph;
 import '../ffi_bridge.dart' show kSignGlyphs;
 import '../widgets/nakshatra_pictograms.dart';
 
@@ -655,6 +656,11 @@ class ChartWheelPainter extends CustomPainter {
   final bool showFixedStarsOnWheel;
   final List<Map<String, dynamic>> asteroids;
   final bool showAsteroidsOnWheel;
+
+  /// Every midpoint of the chart ({pair: "Sun/Moon", lon}), drawn as an
+  /// inner-ring overlay when [showMidpointsOnWheel] is on.
+  final List<Map<String, dynamic>> midpoints;
+  final bool showMidpointsOnWheel;
   final String vargaDivision;
   final bool showNakshatras;
   final double nakshatraOffsetDeg;
@@ -706,6 +712,8 @@ class ChartWheelPainter extends CustomPainter {
     this.showFixedStarsOnWheel = false,
     this.asteroids = const [],
     this.showAsteroidsOnWheel = false,
+    this.midpoints = const [],
+    this.showMidpointsOnWheel = false,
     String vargaDivision = 'D1',
     bool? showNakshatras,
     this.nakshatraOffsetDeg = 0.0,
@@ -873,6 +881,9 @@ class ChartWheelPainter extends CustomPainter {
     }
     if (showAsteroidsOnWheel && asteroids.isNotEmpty) {
       _drawAsteroidMarkers(canvas, center, geom, radius);
+    }
+    if (showMidpointsOnWheel && midpoints.isNotEmpty) {
+      _drawMidpointMarkers(canvas, center, geom, radius);
     }
     if (hasOuter) {
       _drawOuterPlanets(canvas, center, radius, geom);
@@ -2399,6 +2410,48 @@ class ChartWheelPainter extends CustomPainter {
     }
   }
 
+  /// All midpoints as fine ticks on a ring just inside the houses, with
+  /// pair glyphs spread apart so they stay legible.
+  void _drawMidpointMarkers(
+    Canvas canvas,
+    Offset center,
+    ChartWheelGeometry geom,
+    double radius,
+  ) {
+    final s = (radius / 160.0).clamp(0.75, 2.25);
+    final rawLons = midpoints
+        .map((m) => ((m['lon'] as num?)?.toDouble() ?? 0.0) % 360.0)
+        .toList();
+    final spreadLons =
+        computeBlendedSpreadLongitudes(rawLons, spreadFactor, minGapDeg: 5.5);
+    final ringR = math.max(geom.aspectR + 4.0 * s, geom.innerHouse - 14.0 * s);
+    final labelR = ringR - 9.0 * s;
+    final color = AppTheme.secondary.withValues(alpha: 0.85);
+    final tick = Paint()
+      ..color = color
+      ..strokeWidth = 0.9;
+    for (var i = 0; i < midpoints.length; i++) {
+      final trueRad = _lonToRad(rawLons[i]);
+      final visualRad = _lonToRad(spreadLons[i]);
+      final dir = Offset(math.cos(trueRad), math.sin(trueRad));
+      canvas.drawLine(
+        center + dir * (ringR - 3.0 * s),
+        center + dir * (ringR + 3.0 * s),
+        tick,
+      );
+      final pair = (midpoints[i]['pair'] as String?) ?? '';
+      final slash = pair.indexOf('/');
+      final label = slash > 0 ? bodyGlyph(pair) : pair;
+      _paintText(
+        canvas,
+        label,
+        center + Offset(math.cos(visualRad), math.sin(visualRad)) * labelR,
+        color: color,
+        fontSize: (6.2 * s).clamp(5.5, 8.5),
+      );
+    }
+  }
+
   void _drawAsteroidMarkers(
     Canvas canvas,
     Offset center,
@@ -3378,6 +3431,8 @@ class ChartWheelPainter extends CustomPainter {
       old.showFixedStarsOnWheel != showFixedStarsOnWheel ||
       old.asteroids != asteroids ||
       old.showAsteroidsOnWheel != showAsteroidsOnWheel ||
+      old.midpoints != midpoints ||
+      old.showMidpointsOnWheel != showMidpointsOnWheel ||
       old.vargaDivision != vargaDivision ||
       old.showNakshatras != showNakshatras ||
       old.nakshatraOffsetDeg != nakshatraOffsetDeg ||

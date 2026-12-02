@@ -40,6 +40,7 @@ flutter:
     - assets/licenses/
     - assets/knowledge/nasa/
     - assets/wallpapers/
+    - assets/planetarium/
     - assets/knowledge/sabian/
     - assets/ebooks/
     - assets/l10n/

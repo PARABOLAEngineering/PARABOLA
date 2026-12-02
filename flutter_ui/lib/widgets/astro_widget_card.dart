@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
@@ -12,6 +14,10 @@ class AstroWidgetCard extends StatelessWidget {
   final ValueChanged<String>? onOpenKbSlug;
   final Widget? trailingAction;
 
+  /// A [kChartWallpaperPresets] id drawn behind the card; falls back to the
+  /// snapshot's `wallpaperId`.
+  final String? wallpaperId;
+
   const AstroWidgetCard({
     super.key,
     required this.snapshot,
@@ -19,7 +25,16 @@ class AstroWidgetCard extends StatelessWidget {
     this.onTap,
     this.onOpenKbSlug,
     this.trailingAction,
+    this.wallpaperId,
   });
+
+  static ChartWallpaperPreset? wallpaperFor(String? id) {
+    if (id == null || id.isEmpty) return null;
+    for (final p in kChartWallpaperPresets) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
 
   static Color _parseHex(dynamic raw, Color fallback) {
     final s = (raw ?? '').toString().trim().replaceFirst('#', '');
@@ -50,8 +65,9 @@ class AstroWidgetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sizeFamily =
-        (sizeOverride ?? snapshot['size'] ?? 'medium').toString().toLowerCase();
+    final sizeFamily = (sizeOverride ?? snapshot['size'] ?? 'medium')
+        .toString()
+        .toLowerCase();
     final title = (snapshot['title'] ?? 'PARABOLA').toString();
     final subtitle = (snapshot['subtitle'] ?? '').toString();
     final headline = (snapshot['headline'] ?? '').toString();
@@ -63,9 +79,11 @@ class AstroWidgetCard extends StatelessWidget {
     final lockCircVal = (snapshot['lockCircularValue'] ?? 'Live').toString();
     final tradition = (snapshot['tradition'] ?? 'hybrid').toString();
     final progressRaw = snapshot['progressFraction'];
-    final double? progress =
-        progressRaw is num ? progressRaw.toDouble().clamp(0.0, 1.0) : null;
-    final provenance = (snapshot['provenance'] as Map?)?.cast<String, dynamic>() ??
+    final double? progress = progressRaw is num
+        ? progressRaw.toDouble().clamp(0.0, 1.0)
+        : null;
+    final provenance =
+        (snapshot['provenance'] as Map?)?.cast<String, dynamic>() ??
         const <String, dynamic>{};
     final rows = ((snapshot['rows'] as List?) ?? const [])
         .whereType<Map>()
@@ -74,9 +92,18 @@ class AstroWidgetCard extends StatelessWidget {
 
     final accent = _parseHex(snapshot['accentHex'], AppTheme.gold);
     final bg = _parseHex(snapshot['surfaceHex'], AppTheme.surface);
-    final txt = _parseHex(snapshot['textHex'], AppTheme.text);
-    final muted = _parseHex(snapshot['mutedHex'], AppTheme.textMuted);
-    final isWarningStatus = snapshot['vaultLockedRedacted'] == true ||
+    final wallpaper = wallpaperFor(
+      wallpaperId ?? snapshot['wallpaperId']?.toString(),
+    );
+    // Over a photo the scrim is dark, so text is always light.
+    final txt = wallpaper != null
+        ? Colors.white
+        : _parseHex(snapshot['textHex'], AppTheme.text);
+    final muted = wallpaper != null
+        ? Colors.white.withValues(alpha: 0.72)
+        : _parseHex(snapshot['mutedHex'], AppTheme.textMuted);
+    final isWarningStatus =
+        snapshot['vaultLockedRedacted'] == true ||
         snapshot['requiresLocationHint'] == true;
 
     Widget cardBody;
@@ -264,7 +291,11 @@ class AstroWidgetCard extends StatelessWidget {
                 secondary,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: accent, fontSize: 12.5, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  color: accent,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
             if (tertiary.isNotEmpty && sizeFamily == 'large') ...[
@@ -296,8 +327,11 @@ class AstroWidgetCard extends StatelessWidget {
                 children: visibleRows.map((r) {
                   final tone = (r['tone'] ?? 'neutral').toString();
                   final kb = (r['kbSlug'] ?? '').toString();
-                  final toneCol =
-                      _toneColor(tone, accent, Theme.of(context).colorScheme);
+                  final toneCol = _toneColor(
+                    tone,
+                    accent,
+                    Theme.of(context).colorScheme,
+                  );
                   return InkWell(
                     onTap: kb.isNotEmpty && onOpenKbSlug != null
                         ? () => onOpenKbSlug!(kb)
@@ -371,26 +405,91 @@ class AstroWidgetCard extends StatelessWidget {
         break;
     }
 
+    final radius = BorderRadius.circular(sizeFamily == 'lock_inline' ? 20 : 22);
+    final content = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: sizeFamily == 'lock_inline' ? 14 : 16,
+        vertical: sizeFamily == 'lock_inline' ? 10 : 14,
+      ),
+      child: cardBody,
+    );
+
+    final Widget surface;
+    if (wallpaper != null) {
+      surface = Stack(
+        fit: StackFit.passthrough,
+        children: [
+          Positioned.fill(child: _WallpaperBackdrop(preset: wallpaper)),
+          // Frosted glass: a light blur plus a scrim that darkens toward the text.
+          Positioned.fill(
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.18),
+                      Colors.black.withValues(alpha: 0.52),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          content,
+        ],
+      );
+    } else {
+      surface = DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color.lerp(bg, Colors.white, 0.05)!, bg],
+          ),
+        ),
+        child: content,
+      );
+    }
+
     return Semantics(
       label: '$title widget: $headline. $secondary',
       container: true,
-      child: Material(
-        color: bg,
-        borderRadius: BorderRadius.circular(sizeFamily == 'lock_inline' ? 20 : 18),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(sizeFamily == 'lock_inline' ? 20 : 18),
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: sizeFamily == 'lock_inline' ? 14 : 16,
-              vertical: sizeFamily == 'lock_inline' ? 10 : 14,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.22),
+              blurRadius: 18,
+              offset: const Offset(0, 6),
             ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(
-                  sizeFamily == 'lock_inline' ? 20 : 18),
-              border: Border.all(color: accent.withValues(alpha: 0.34)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              child: Container(
+                foregroundDecoration: BoxDecoration(
+                  borderRadius: radius,
+                  // Hairline glass rim, tinted by the widget's accent.
+                  border: Border.all(
+                    color: Color.lerp(
+                      Colors.white,
+                      accent,
+                      0.35,
+                    )!.withValues(alpha: wallpaper != null ? 0.30 : 0.14),
+                    width: 0.8,
+                  ),
+                ),
+                child: surface,
+              ),
             ),
-            child: cardBody,
           ),
         ),
       ),
@@ -411,19 +510,27 @@ class AstroWidgetCard extends StatelessWidget {
         Expanded(
           child: Row(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  tradition.toUpperCase(),
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+              // Narrow cards: the tradition chip shrinks before it overflows.
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    tradition.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.5,
+                    ),
                   ),
                 ),
               ),
@@ -449,10 +556,11 @@ class AstroWidgetCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
             decoration: BoxDecoration(
-              color: (isWarningStatus
-                      ? const Color(0xFFFF9F0A)
-                      : const Color(0xFF32D74B))
-                  .withValues(alpha: 0.15),
+              color:
+                  (isWarningStatus
+                          ? const Color(0xFFFF9F0A)
+                          : const Color(0xFF32D74B))
+                      .withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -474,6 +582,33 @@ class AstroWidgetCard extends StatelessWidget {
           trailingAction,
         ],
       ],
+    );
+  }
+}
+
+class _WallpaperBackdrop extends StatelessWidget {
+  final ChartWallpaperPreset preset;
+  const _WallpaperBackdrop({required this.preset});
+
+  @override
+  Widget build(BuildContext context) {
+    final gradient = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: preset.gradientColors,
+        ),
+      ),
+    );
+    final asset = preset.assetPath;
+    if (asset == null) return gradient;
+    return Image.asset(
+      asset,
+      fit: BoxFit.cover,
+      // Widgets are small; decode small so a grid of them stays cheap.
+      cacheWidth: 720,
+      errorBuilder: (_, _, _) => gradient,
     );
   }
 }

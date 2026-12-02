@@ -691,6 +691,19 @@ fn signed_angular_dist(from: f64, to: f64) -> f64 {
 }
 
 fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<BodySample, String> {
+    // Virtual bodies: derived from the physical ones they stand for.
+    if body_id == crate::bodies::SOUTH_NODE_ID {
+        let n = sample_body(jd_ut, SE_TRUE_NODE as i32, mode)?;
+        return Ok(BodySample { lon: normalize_deg(n.lon + 180.0), lat: -n.lat, speed_lon: n.speed_lon });
+    }
+    if let Some((a, b)) = crate::midpoints::midpoint_pair(body_id) {
+        let (sa, sb) = (sample_body(jd_ut, a, mode)?, sample_body(jd_ut, b, mode)?);
+        return Ok(BodySample {
+            lon: crate::midpoints::near_midpoint_lon(sa.lon, sb.lon),
+            lat: 0.0,
+            speed_lon: (sa.speed_lon + sb.speed_lon) / 2.0,
+        });
+    }
     match mode {
         EvalCoordMode::CustomSidereal(cfg) => {
             let states = calculate_planets_sidereal(JulianDate::from_f64(jd_ut), &[body_id], cfg)

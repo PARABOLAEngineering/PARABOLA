@@ -1375,9 +1375,14 @@ pub fn compute_full_chart_analysis_with_options(
     let mut ephemeris_source: Option<String> = None;
 
     let want_south_node = bodies.contains(&SOUTH_NODE_ID);
-    let core_bodies: Vec<i32> = bodies
+    // Midpoints are computed from their components, which are added if missing.
+    let midpoint_ids: Vec<i32> = bodies
         .iter()
         .copied()
+        .filter(|&id| crate::midpoints::is_midpoint_id(id))
+        .collect();
+    let core_bodies: Vec<i32> = crate::midpoints::with_components(&bodies)
+        .into_iter()
         .filter(|&id| id != SOUTH_NODE_ID)
         .collect();
 
@@ -1577,6 +1582,36 @@ pub fn compute_full_chart_analysis_with_options(
                 Some((laminar_one::geom::mod_360(n_ra + 180.0), -n_dec, -n_sdec)),
             ));
         }
+    }
+
+    if !midpoint_ids.is_empty() {
+        let eps = crate::ops::true_obliquity_deg(jd_ut);
+        let eq_of = |id: i32, eq: Option<(f64, f64, f64)>| {
+            eq.unwrap_or_else(|| {
+                let (r, d, sd, _) = compute_planet_equatorial(jd_ut, id, base_iflag);
+                (r, d, sd)
+            })
+        };
+        let mut mids = Vec::with_capacity(midpoint_ids.len());
+        for &mid in &midpoint_ids {
+            let Some((a, b)) = crate::midpoints::midpoint_pair(mid) else { continue };
+            let find = |id: i32| raw_bodies.iter().find(|r| r.0 == id).copied();
+            let (Some(ra), Some(rb)) = (find(a), find(b)) else { continue };
+            let (eq_a, eq_b) = (eq_of(a, ra.5), eq_of(b, rb.5));
+            let (m_ra, m_dec) =
+                crate::midpoints::midpoint_equatorial(eq_a.0, eq_a.1, eq_b.0, eq_b.1, eps);
+            mids.push((
+                mid,
+                crate::midpoints::near_midpoint_lon(ra.1, rb.1),
+                0.0,
+                (ra.3 + rb.3) / 2.0,
+                (ra.4 + rb.4) / 2.0,
+                Some((m_ra, m_dec, (eq_a.2 + eq_b.2) / 2.0)),
+            ));
+        }
+        // Components the caller did not ask for were only inputs.
+        raw_bodies.retain(|r| bodies.contains(&r.0));
+        raw_bodies.extend(mids);
     }
 
     // Evaluate pre-shift sect (true solar horizon altitude before harmonic / Draconic wheel shift)
@@ -2083,9 +2118,8 @@ pub fn compute_planet_kinematics_with_sidereal(
     let (eff_cfg, eff_aya) = resolve_effective_sidereal(sidereal_ayanamsa, sidereal_config, None);
     let north_node_id = SE_TRUE_NODE as i32;
     let want_south_node = body_ids.contains(&SOUTH_NODE_ID);
-    let mut query_ids: Vec<i32> = body_ids
-        .iter()
-        .copied()
+    let mut query_ids: Vec<i32> = crate::midpoints::with_components(body_ids)
+        .into_iter()
         .filter(|&id| id != SOUTH_NODE_ID)
         .collect();
     if want_south_node && !query_ids.contains(&north_node_id) {
@@ -2139,6 +2173,11 @@ pub fn compute_planet_kinematics_with_sidereal(
                     (n_lon + 180.0).rem_euclid(360.0),
                     n_spd,
                 ));
+            }
+        } else if let Some((a, b)) = crate::midpoints::midpoint_pair(id) {
+            if let (Some(&(la, sa)), Some(&(lb, sb))) = (by_id.get(&a), by_id.get(&b)) {
+                let lon = crate::midpoints::near_midpoint_lon(la, lb);
+                out.push((id, body_name(id), lon, (sa + sb) / 2.0));
             }
         } else if let Some(&(lon, spd)) = by_id.get(&id) {
             out.push((id, body_name(id), lon, spd));
@@ -2663,15 +2702,40 @@ fn compute_equatorial_body_coords(
     } else {
         body_ids
     };
+    // Virtual bodies (midpoints, South Node) come from the physical ones.
+    let north_node_id = SE_TRUE_NODE as i32;
+    let mut physical: Vec<i32> = Vec::with_capacity(bodies.len() + 2);
+    for id in crate::midpoints::with_components(bodies) {
+        let id = if id == SOUTH_NODE_ID { north_node_id } else { id };
+        if !physical.contains(&id) {
+            physical.push(id);
+        }
+    }
     let jd = [jd_ut];
-    let mut ra = vec![0.0f64; bodies.len()];
-    let mut dec = vec![0.0f64; bodies.len()];
-    let mut dist = vec![0.0f64; bodies.len()];
-    let n = parallel_get_chart_planets_equatorial_batch(&jd, bodies, &mut ra, &mut dec, &mut dist);
+    let mut ra = vec![0.0f64; physical.len()];
+    let mut dec = vec![0.0f64; physical.len()];
+    let mut dist = vec![0.0f64; physical.len()];
+    let n = parallel_get_chart_planets_equatorial_batch(&jd, &physical, &mut ra, &mut dec, &mut dist);
     let gst_deg = compute_gst(jd_ut).to_degrees().rem_euclid(360.0);
-    let coords = (0..n)
+    let by_id: std::collections::HashMap<i32, (f64, f64)> = (0..n)
         .filter(|&i| ra[i].is_finite() && dec[i].is_finite())
-        .map(|i| (bodies[i], body_name(bodies[i]), ra[i].rem_euclid(360.0), dec[i]))
+        .map(|i| (physical[i], (ra[i].rem_euclid(360.0), dec[i])))
+        .collect();
+    let eps = crate::ops::true_obliquity_deg(jd_ut);
+    let coords = bodies
+        .iter()
+        .filter_map(|&id| {
+            let (r, d) = if id == SOUTH_NODE_ID {
+                let &(r, d) = by_id.get(&north_node_id)?;
+                ((r + 180.0).rem_euclid(360.0), -d)
+            } else if let Some((a, b)) = crate::midpoints::midpoint_pair(id) {
+                let (&(ra_a, dec_a), &(ra_b, dec_b)) = (by_id.get(&a)?, by_id.get(&b)?);
+                crate::midpoints::midpoint_equatorial(ra_a, dec_a, ra_b, dec_b, eps)
+            } else {
+                *by_id.get(&id)?
+            };
+            Some((id, body_name(id), r, d))
+        })
         .collect();
     (coords, gst_deg)
 }
@@ -3011,6 +3075,37 @@ pub fn get_system_catalog() -> SystemCatalog {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn midpoint_bodies_flow_through_analysis_and_acg() {
+        let sm = crate::midpoints::midpoint_id(SE_SUN as i32, SE_MOON as i32).unwrap();
+        let jd = 2451545.0;
+        let full = compute_full_chart_analysis(jd, 51.5, -0.13, "P", None, &[SE_SUN as i32, SE_MOON as i32, sm])
+            .expect("analysis");
+        let lon = |id: i32| full.planets.iter().find(|p| p.id == id).map(|p| p.lon).unwrap();
+        let want = crate::midpoints::near_midpoint_lon(lon(SE_SUN as i32), lon(SE_MOON as i32));
+        assert!((lon(sm) - want).abs() < 1e-9);
+        assert_eq!(full.planets.iter().find(|p| p.id == sm).unwrap().name, "Sun/Moon");
+
+        // Asked for alone, the midpoint comes without its components.
+        let only = compute_full_chart_analysis(jd, 51.5, -0.13, "P", None, &[sm]).expect("analysis");
+        assert_eq!(only.planets.iter().map(|p| p.id).collect::<Vec<_>>(), vec![sm]);
+        assert!((only.planets[0].lon - want).abs() < 1e-9);
+
+        // Sidereal: still the midpoint of the sidereal components.
+        let sid = compute_full_chart_analysis(jd, 51.5, -0.13, "W", Some(1), &[SE_SUN as i32, SE_MOON as i32, sm])
+            .expect("analysis");
+        let slon = |id: i32| sid.planets.iter().find(|p| p.id == id).map(|p| p.lon).unwrap();
+        let swant = crate::midpoints::near_midpoint_lon(slon(SE_SUN as i32), slon(SE_MOON as i32));
+        assert!((slon(sm) - swant).abs() < 1e-9);
+
+        let acg = compute_acg_map_data(jd, 1.0, &[sm, SOUTH_NODE_ID]);
+        let names: Vec<_> = acg.curves.iter().map(|c| c.planet.as_str()).collect();
+        assert!(names.contains(&"Sun/Moon") && names.contains(&"South Node"), "{names:?}");
+
+        assert_eq!(crate::bodies::parse_body_spec("Sun/Moon"), Ok(sm));
+        assert_eq!(crate::bodies::parse_body_spec("midpoint(Moon, Sun)"), Ok(sm));
+    }
+
     use super::*;
 
     #[test]

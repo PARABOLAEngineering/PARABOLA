@@ -124,10 +124,12 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary),
                   onPressed: () {
-                    final ordered = bodies
-                        .map((b) => (b[0] as num).toInt())
-                        .where(_selectedBodies.contains)
-                        .toList();
+                    final ordered = [
+                      ...bodies
+                          .map((b) => (b[0] as num).toInt())
+                          .where(_selectedBodies.contains),
+                      ..._selectedBodies.where(isMidpointId),
+                    ];
                     widget.onApply(
                       _hsys,
                       _sidereal ? _ayanamsaId : null,
@@ -327,6 +329,47 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   },
                 );
               }).toList(),
+            ),
+            const SizedBox(height: 14),
+            Text('MIDPOINTS',
+                style: TextStyle(
+                    color: AppTheme.primaryText,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1)),
+            const SizedBox(height: 4),
+            Text(
+              'Add only the midpoints you work with; each one then shows on '
+              'the wheel, in aspects, ACG and everywhere this chart is used.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final id in _selectedBodies.where(isMidpointId))
+                  InputChip(
+                    key: Key('chart_midpoint_$id'),
+                    label: Text(
+                      '${bodyGlyph(midpointLabel(id))} ${midpointLabel(id)}',
+                      style: const TextStyle(
+                          fontFamily: 'AstroSymbols', fontSize: 11),
+                    ),
+                    onDeleted: () =>
+                        setState(() => _selectedBodies.remove(id)),
+                  ),
+                ActionChip(
+                  key: const Key('chart_add_midpoint'),
+                  avatar: const Icon(PIcons.add, size: 16),
+                  label: const Text('Add midpoint'),
+                  onPressed: () async {
+                    final id = await showMidpointPicker(context,
+                        exclude: _selectedBodies.toSet());
+                    if (id != null) setState(() => _selectedBodies.add(id));
+                  },
+                ),
+              ],
             ),
             const SizedBox(height: 18),
             Text(
