@@ -1361,8 +1361,49 @@ macro_rules! forward_cases_dir {
 
 pub fn list_cases() -> Vec<CaseSummary> {
     let dir = resolve_vault_cases_dir();
+    let fresh = !dir.exists();
     let _ = fs::create_dir_all(&dir);
+    // A fresh vault starts with a worked example. Only here, once: deleting it is final.
+    if fresh && std::env::var_os("PARABOLA_NO_EXAMPLE_CASE").is_none() {
+        if let Err(e) = seed_example_case_in_dir(&dir) {
+            eprintln!("PARABOLA: could not add the example case: {e}");
+        }
+    }
     list_cases_in_dir(&dir)
+}
+
+#[derive(Deserialize)]
+struct ExampleCase {
+    title: String,
+    category: String,
+    summary: String,
+    tags: Vec<String>,
+    pronouns: Option<String>,
+    charts: Vec<CaseChartInput>,
+    notes: Vec<ExampleNote>,
+}
+
+#[derive(Deserialize)]
+struct ExampleNote {
+    title: String,
+    content: String,
+    #[serde(default)]
+    pinned: bool,
+}
+
+/// Adds the example case (assets/example_vault/ada_lovelace.json) to `cases_root`.
+pub(crate) fn seed_example_case_in_dir(cases_root: &Path) -> Result<InvestigationCase, String> {
+    let ex: ExampleCase = serde_json::from_str(include_str!("../assets/example_vault/ada_lovelace.json"))
+        .map_err(|e| format!("example case data: {e}"))?;
+    let mut charts = ex.charts.into_iter();
+    let mut case = create_case_in_dir(cases_root, &ex.title, &ex.category, &ex.summary, ex.tags, ex.pronouns, charts.next())?;
+    for chart in charts {
+        case = upsert_case_chart_in_dir(cases_root, &case.id, chart)?;
+    }
+    for note in ex.notes {
+        case = upsert_case_note_in_dir(cases_root, &case.id, None, &note.title, &note.content, None, note.pinned)?;
+    }
+    Ok(case)
 }
 
 forward_cases_dir! {
@@ -4188,6 +4229,18 @@ pub(crate) fn import_case_calculation_in_dir(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn example_case_seeds_completely() {
+        let root = std::env::temp_dir().join(format!("parabola_example_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let case = seed_example_case_in_dir(&root.join("cases")).expect("seeds");
+        assert_eq!(case.category, "celebrity");
+        assert_eq!(case.charts.len(), 10);
+        assert_eq!(case.notes.len(), 2);
+        assert_eq!(case.charts.iter().filter(|c| c.role == "event").count(), 6);
+        let _ = fs::remove_dir_all(&root);
+    }
+
 
     #[test]
     fn celebrity_and_alias_categories_normalize() {

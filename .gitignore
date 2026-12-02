@@ -41,6 +41,17 @@ rules.txt
 browser_extension/
 reed_marin_*
 ty_*_chart.md
+# Anything exported from a real vault: case bundles, calculations, backups,
+# share QR codes and Markdown chart dumps. Example data lives in
+# assets/example_vault/ (tracked) instead.
+*.parabola
+*.parabola-backup
+*.pcalc.json
+parabola_bundle_*
+qr_*.png
+*_chart.md
+*_zr.md
+*_acg.md
 flutter_ui/android/key.properties
 *-signing.properties
 *.jks

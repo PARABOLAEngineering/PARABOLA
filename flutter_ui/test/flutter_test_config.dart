@@ -15,6 +15,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
           Int32 Function(Pointer<Utf16>, Pointer<Utf16>),
           int Function(Pointer<Utf16>, Pointer<Utf16>)>('SetEnvironmentVariableW');
       set('PARABOLA_VAULT_DIR'.toNativeUtf16(), dir.path.toNativeUtf16());
+      set('PARABOLA_NO_EXAMPLE_CASE'.toNativeUtf16(), '1'.toNativeUtf16());
     } else {
       // The Rust core reads the variable on each call, so setting it before
       // the first test is enough.
@@ -22,6 +23,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
           Int32 Function(Pointer<Utf8>, Pointer<Utf8>, Int32),
           int Function(Pointer<Utf8>, Pointer<Utf8>, int)>('setenv');
       setenv('PARABOLA_VAULT_DIR'.toNativeUtf8(), dir.path.toNativeUtf8(), 1);
+      // Tests count cases; keep the fresh-install example case out of them.
+      setenv('PARABOLA_NO_EXAMPLE_CASE'.toNativeUtf8(), '1'.toNativeUtf8(), 1);
     }
   }
   await testMain();
