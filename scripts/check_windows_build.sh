@@ -18,6 +18,8 @@ MSVC_WINE_BIN="${MSVC_WINE_BIN:-$HOME/dev/msvc-wine/msvc-tools/bin/x64}"
 export PATH="$MSVC_WINE_BIN:$PATH"
 OUT="$ROOT_DIR/target-win/runner"
 MODE="${1:-all}"
+# Short by default: deep target paths overflow MAX_PATH under Wine (LNK1104).
+WIN_TARGET="${PARABOLA_WIN_TARGET_DIR:-$HOME/.cache/ptw}"
 
 if [ "$MODE" != "--rust-only" ]; then
   if [ -z "${FLUTTER_ROOT:-}" ]; then
@@ -58,7 +60,7 @@ if [ "$MODE" != "--runner-only" ]; then
     rustup target add x86_64-pc-windows-msvc
   CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=link \
   CC_x86_64_pc_windows_msvc=cl CXX_x86_64_pc_windows_msvc=cl AR_x86_64_pc_windows_msvc=lib \
-  CARGO_TARGET_DIR="$ROOT_DIR/target-win" \
+  CARGO_TARGET_DIR="$WIN_TARGET" \
     cargo build --release --target x86_64-pc-windows-msvc -p parabola_cli
-  echo "    ok: $ROOT_DIR/target-win/x86_64-pc-windows-msvc/release/parabola.exe"
+  echo "    ok: $WIN_TARGET/x86_64-pc-windows-msvc/release/parabola.exe"
 fi
