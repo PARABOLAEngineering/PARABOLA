@@ -3,6 +3,7 @@ import 'dart:ui' show Color;
 
 import '../models/case_categories.dart';
 import '../ffi_bridge.dart';
+import '../utils/civil_time.dart' show readDateTimeText;
 
 /// Conservative DE441 ephemeris bounds (`~13,199 BCE .. ~17,191 CE`).
 const double kDe441MinJd = -3026600.0;
@@ -70,11 +71,20 @@ double _gregorianToJdPureDart(int astroYear, int month, int day, [double hour = 
 /// Parses ISO dates, `"now"`, `"J2000"`, `"JD 2451545.0"`, `"500 BCE"`,
 /// `"-44-03-15"`, or plain years into a Julian Date (using Rust DE441 parser
 /// when native FFI is available, with pure-Dart fallback).
-double parseFlexibleTimelineInputToJd(String raw) {
+///
+/// Everyday text ("Dec 2 2026 6pm", "tomorrow noon", "14/7/98") is read as
+/// wall-clock time at [lat]/[lon] (or [timezone]), else the device's zone.
+double parseFlexibleTimelineInputToJd(String raw,
+    {double? lat, double? lon, String? timezone, bool everyday = true}) {
   final trimmed = raw.trim();
   if (trimmed.isEmpty) {
     throw const FormatException('Enter a date, year, or Julian Day.');
   }
+  // Internal callers (everyday: false) keep the astronomical UT reading.
+  final reading = everyday
+      ? readDateTimeText(trimmed, lat: lat, lon: lon, timezone: timezone)
+      : null;
+  if (reading != null) return reading.jdUt;
   if (ParabolaBridge.isAvailable) {
     final res = ParabolaBridge().parseTimelineDate(trimmed);
     if (res != null) return res.jdUt;

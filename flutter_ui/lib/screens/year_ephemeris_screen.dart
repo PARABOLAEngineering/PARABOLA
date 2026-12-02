@@ -74,7 +74,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
   }
 
   double _yearStartJd(int yr) =>
-      parseFlexibleTimelineInputToJd('${yr.toString()}-01-01');
+      parseFlexibleTimelineInputToJd('${yr.toString()}-01-01', everyday: false);
 
   void _initYearTimeline() {
     final jdStart = _yearStartJd(_year);

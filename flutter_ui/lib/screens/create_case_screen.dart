@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
@@ -391,13 +392,15 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     final hh = prev?.hour ?? 12;
     final mm = prev?.minute ?? 0;
     final ss = prev?.second ?? 0;
-    if (_timeType == 'EXACT') {
+    // Civilian text ("Jul 14, 1998 6:12 PM") that reads back the same way.
+    if (_timeType == 'EXACT' && ss != 0) {
       final base = '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} '
           '${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}';
-      _dateController.text = ss != 0 ? '$base:${ss.toString().padLeft(2, '0')}' : base;
+      _dateController.text = '$base:${ss.toString().padLeft(2, '0')}';
     } else {
-      _dateController.text =
-          '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+      _dateController.text = formatDateTimeForField(
+          DateTime.utc(picked.year, picked.month, picked.day, hh, mm),
+          withTime: _timeType == 'EXACT');
     }
     setState(() => _dateError = _validateDateText(_dateController.text));
   }
@@ -413,12 +416,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       _timeType = 'EXACT';
       _dateError = null;
     });
-    final y = prev.year.toString().padLeft(4, '0');
-    final m = prev.month.toString().padLeft(2, '0');
-    final d = prev.day.toString().padLeft(2, '0');
-    final hh = picked.hour.toString().padLeft(2, '0');
-    final mm = picked.minute.toString().padLeft(2, '0');
-    _dateController.text = '$y-$m-$d $hh:$mm';
+    _dateController.text = formatDateTimeForField(DateTime.utc(
+        prev.year, prev.month, prev.day, picked.hour, picked.minute));
+    setState(() => _dateError = _validateDateText(_dateController.text));
   }
 
   String get _caseCategory {
@@ -817,13 +817,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         }),
                         decoration: _inputDecoration(
                           _datePrecision == 'year_only'
-                              ? 'YYYY (e.g. 1995)'
+                              ? 'e.g. 1995'
                               : (_datePrecision == 'year_month'
-                                  ? 'YYYY-MM (e.g. 1995-07)'
+                                  ? 'e.g. July 1995'
                                   : (_timeType == 'EXACT'
-                                      ? 'YYYY-MM-DD HH:MM[:SS]'
-                                      : 'YYYY-MM-DD')),
+                                      ? 'e.g. Jul 14 1995 6:12 pm'
+                                      : 'e.g. Jul 14 1995')),
                           errorText: _dateError,
+                          helperText: _dateError == null ? _dateReadAs() : null,
                         ),
                       ),
                     ),
@@ -1260,14 +1261,30 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
   /// Human format for the current date precision, shared by the hint text,
   /// the inline validator and the save path so they can never disagree.
+  /// "Read as Fri, Jul 14, 1995 · 6:12 PM", so people can check how their
+  /// text was understood (and which of day/month came first).
+  String? _dateReadAs() {
+    final t = _dateController.text.trim();
+    if (t.isEmpty || _datePrecision != 'exact_date') return null;
+    final dt = _parseLocalDateTime(t);
+    if (dt == null) return null;
+    final note = readDateTimeText(t)?.notes.firstOrNull;
+    final when = _timeType == 'EXACT'
+        ? formatCivilDateTime(dt, context: context)
+        : formatCivilDate(dt, context: context);
+    return 'Read as $when${note != null ? ' ($note)' : ''}';
+  }
+
   String _dateFormatHint() {
     switch (_datePrecision) {
       case 'year_only':
-        return 'YYYY';
+        return 'a year, like 1995';
       case 'year_month':
-        return 'YYYY-MM';
+        return 'a month and year, like July 1995';
       default:
-        return _timeType == 'EXACT' ? 'YYYY-MM-DD HH:MM' : 'YYYY-MM-DD';
+        return _timeType == 'EXACT'
+            ? 'a date and time, like Jul 14, 1995 6:12 PM'
+            : 'a date, like Jul 14, 1995';
     }
   }
 
@@ -1276,9 +1293,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   String? _validateDateText(String input) {
     final trimmed = input.trim();
     if (trimmed.isEmpty) return null;
-    return _parseFlexibleDate(trimmed) == null
-        ? 'Use ${_dateFormatHint()}'
-        : null;
+    if (_parseFlexibleDate(trimmed) != null) return null;
+    String? reason;
+    readDateTimeText(trimmed, onError: (r) => reason = r);
+    return reason != null ? '$reason. Try ${_dateFormatHint()}' : 'Try ${_dateFormatHint()}';
   }
 
   /// Parses "YYYY-MM-DD HH:MM[:SS]" (falling back to "YYYY-MM-DD" at 12:00)
@@ -1288,7 +1306,12 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     final m = RegExp(
       r'^(-?\d{1,4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$',
     ).firstMatch(trimmed);
-    if (m == null) return null;
+    if (m == null) {
+      // Anything else people type: "Jul 14 1995 6:12 pm", "14/7/95 18:12"...
+      final r = readDateTimeText(trimmed);
+      if (r == null || r.month == null || r.day == null) return null;
+      return DateTime.utc(r.year, r.month!, r.day!, r.hour, r.minute, r.second);
+    }
     final y = int.parse(m.group(1)!);
     final mo = int.parse(m.group(2)!);
     final d = int.parse(m.group(3)!);
@@ -1308,7 +1331,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
     if (_datePrecision == 'year_only') {
       final yMatch = RegExp(r'^(-?\d{1,4})').firstMatch(trimmed);
-      final y = yMatch != null ? int.tryParse(yMatch.group(1)!) : null;
+      final y = yMatch != null
+          ? int.tryParse(yMatch.group(1)!)
+          : readDateTimeText(trimmed)?.year;
       if (y == null) return null;
       return (
         year: y,
@@ -1333,6 +1358,16 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
             timeStr: null,
           );
         }
+      }
+      final r = readDateTimeText(trimmed);
+      if (r != null && r.month != null) {
+        return (
+          year: r.year,
+          month: r.month,
+          day: null,
+          localDate: DateTime.utc(r.year, r.month!, 15, 12, 0, 0),
+          timeStr: null,
+        );
       }
       return null;
     }
@@ -1750,11 +1785,15 @@ lon = $lon
     return candidate;
   }
 
-  InputDecoration _inputDecoration(String placeholder, {String? errorText}) =>
+  InputDecoration _inputDecoration(String placeholder,
+          {String? errorText, String? helperText}) =>
       InputDecoration(
         hintText: placeholder,
         hintStyle: TextStyle(color: AppTheme.textMuted),
         errorText: errorText,
+        helperText: helperText,
+        helperMaxLines: 2,
+        helperStyle: TextStyle(color: AppTheme.secondary, fontSize: 12),
         errorStyle: TextStyle(color: AppTheme.error, fontSize: 12),
         filled: true,
         fillColor: AppTheme.surface,
