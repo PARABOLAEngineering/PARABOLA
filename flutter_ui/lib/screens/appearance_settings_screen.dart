@@ -144,7 +144,7 @@ class _AppearanceAndAccessibilityScreenState
     required bool value,
     required ValueChanged<bool> onChanged,
   }) =>
-      SwitchListTile(
+      SwitchListTile.adaptive(
         key: key,
         title: Text(
           title,
@@ -750,14 +750,14 @@ class _AppearanceAndAccessibilityScreenState
           }),
         ),
         const SizedBox(height: 10),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text('Dark Brightness Mode',
               style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
           value: _draft.isDark,
           onChanged: (v) => setState(() => _draft = _draft.copyWith(isDark: v)),
         ),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text('Colorblind Safe & Aspect Dash Geometry',
               style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
@@ -818,7 +818,7 @@ class _AppearanceAndAccessibilityScreenState
           'Card Corner Radius: ${_draft.cornerRadius.round()} px',
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
-        Slider(
+        Slider.adaptive(
           value: _draft.cornerRadius.clamp(4.0, 26.0),
           min: 4.0,
           max: 26.0,
@@ -950,7 +950,7 @@ class _AppearanceAndAccessibilityScreenState
                   ),
               ],
             ),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('reading_font_intel_one_mono_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text('Intel One Mono typeface',
@@ -968,7 +968,7 @@ class _AppearanceAndAccessibilityScreenState
                   a11y.copyWith(readingFont: v ? 'intel_one_mono' : 'default')),
             ),
             label('Text size: ${(a11y.largeTextScale * 100).round()}%'),
-            Slider(
+            Slider.adaptive(
               key: const Key('text_size_slider'),
               value: a11y.largeTextScale.clamp(0.85, 2.0),
               min: 0.85,
@@ -998,7 +998,7 @@ class _AppearanceAndAccessibilityScreenState
                 style: TextStyle(color: AppTheme.warning, fontSize: 12),
               );
             }),
-            Slider(
+            Slider.adaptive(
               key: const Key('display_size_slider'),
               value: (_displayScaleDrag ?? a11y.displayScale).clamp(
                   AccessibilityConfig.minDisplayScale,

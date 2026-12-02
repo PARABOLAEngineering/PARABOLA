@@ -648,7 +648,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     borderRadius: BorderRadius.circular(10),
                     side: BorderSide(color: AppTheme.border),
                   ),
-                  child: SwitchListTile(
+                  child: SwitchListTile.adaptive(
                     key: const Key('create_chart_alerts_switch'),
                     dense: true,
                     title: Text(
@@ -744,7 +744,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     borderRadius: BorderRadius.circular(10),
                     side: BorderSide(color: AppTheme.border),
                   ),
-                  child: SwitchListTile(
+                  child: SwitchListTile.adaptive(
                     dense: true,
                     title: Text(
                       'Create empty case folder first (add charts later)',
@@ -1094,9 +1094,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     ? SizedBox(
                         width: 18,
                         height: 18,
-                        child: CircularProgressIndicator(
+                        child: CircularProgressIndicator.adaptive(
                           strokeWidth: 2,
-                          color: AppTheme.onPrimary,
+                          valueColor: AlwaysStoppedAnimation<Color>(AppTheme.onPrimary),
                         ),
                       )
                     : Text(

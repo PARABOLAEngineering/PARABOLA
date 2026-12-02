@@ -550,8 +550,8 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                   ? SizedBox(
                       width: 14,
                       height: 14,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 1.5, color: AppTheme.secondary),
+                      child: CircularProgressIndicator.adaptive(
+                          strokeWidth: 1.5, valueColor: AlwaysStoppedAnimation<Color>(AppTheme.secondary)),
                     )
                   : Icon(PIcons.my_location_rounded,
                       size: 18, color: AppTheme.secondary),
@@ -1036,7 +1036,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
           ),
         _buildControlsBar(),
         if (_loading)
-          const Expanded(child: Center(child: CircularProgressIndicator()))
+          const Expanded(child: Center(child: CircularProgressIndicator.adaptive()))
         else if (_error != null)
           Expanded(
             child: Center(
@@ -1210,7 +1210,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                       const SizedBox(
                         width: 14,
                         height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 1.6),
+                        child: CircularProgressIndicator.adaptive(strokeWidth: 1.6),
                       )
                     else
                       Icon(

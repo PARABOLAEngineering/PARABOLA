@@ -470,7 +470,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 Expanded(
-                  child: Slider(
+                  child: Slider.adaptive(
                     key: const Key('settings_asteroid_orb_slider'),
                     min: 0.25,
                     max: 5.0,

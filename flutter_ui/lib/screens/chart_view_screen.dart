@@ -2735,8 +2735,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 child: SizedBox(
                   width: 14,
                   height: 14,
-                  child: CircularProgressIndicator(
-                      strokeWidth: 2, color: AppTheme.secondary),
+                  child: CircularProgressIndicator.adaptive(
+                      strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppTheme.secondary)),
                 ),
               ),
             ),
@@ -3325,7 +3325,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       body: ChartWallpaperBackdrop(
         appearance: chartGlass,
         child: w == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: CircularProgressIndicator.adaptive())
             : (widget.embeddedInTabHost
                 ? Column(
                     children: [
@@ -6048,7 +6048,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   ],
                 ),
                 const SizedBox(height: 10),
-                SwitchListTile(
+                SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     desig == 'client'

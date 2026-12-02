@@ -499,7 +499,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
               if (_generating)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 18),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: CircularProgressIndicator.adaptive()),
                 )
               else if (doc != null) ...[
                 Container(

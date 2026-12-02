@@ -780,7 +780,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               ),
             ],
             const SizedBox(height: 4),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('backup_include_media_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
@@ -1060,7 +1060,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
-                SwitchListTile(
+                SwitchListTile.adaptive(
                   key: const Key('icloud_auto_backup_switch'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(
@@ -1325,7 +1325,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     ),
                   ),
                   const SizedBox(height: 6),
-                  SwitchListTile(
+                  SwitchListTile.adaptive(
                     key: const Key('gdrive_appdata_switch'),
                     contentPadding: EdgeInsets.zero,
                     title: Text(
@@ -2060,7 +2060,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               ),
             ),
             const SizedBox(height: 6),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('backup_encrypt_archive_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
@@ -2129,7 +2129,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               ],
             ],
             const Divider(height: 16),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('backup_selective_scope_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
@@ -2150,7 +2150,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               onChanged: (v) => setState(() => _selectiveScope = v),
             ),
             if (_selectiveScope) ...[
-              CheckboxListTile(
+              CheckboxListTile.adaptive(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 title: Text(
@@ -2174,7 +2174,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   return ExpansionTile(
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.only(left: 16),
-                    leading: Checkbox(
+                    leading: Checkbox.adaptive(
                       key: Key('selective_case_cb_$cid'),
                       value: caseChecked,
                       onChanged: (v) {
@@ -2246,7 +2246,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     String titleKey,
     Set<String> selectedIds,
   ) =>
-      items.map((item) => CheckboxListTile(
+      items.map((item) => CheckboxListTile.adaptive(
             dense: true,
             contentPadding: EdgeInsets.zero,
             title: Text(

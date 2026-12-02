@@ -416,7 +416,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                           ? const SizedBox(
                               width: 15,
                               height: 15,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                             )
                           : const Icon(PIcons.play_circle_outline_rounded,
                               size: 17),

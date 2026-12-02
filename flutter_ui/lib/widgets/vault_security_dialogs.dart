@@ -332,7 +332,7 @@ class _VaultPolicyControls extends StatelessWidget {
             if (v != null) onAutoLockChanged(v);
           },
         ),
-        CheckboxListTile(
+        CheckboxListTile.adaptive(
           dense: true,
           contentPadding: EdgeInsets.zero,
           title: Text(encryptBackupsLabel),
@@ -607,7 +607,7 @@ class _ChangeVaultPassphraseDialogState
               setState(() => _encryptBackupsDefault = v),
         ),
         if (canOfferClearPlatform)
-          CheckboxListTile(
+          CheckboxListTile.adaptive(
             dense: true,
             contentPadding: EdgeInsets.zero,
             title: const Text('Remove legacy platform keyring unlock'),

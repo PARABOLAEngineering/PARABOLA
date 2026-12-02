@@ -993,7 +993,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     ),
                     const SizedBox(height: 8),
                   ],
-                  SwitchListTile(
+                  SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Pin note to top',
                         style: TextStyle(color: AppTheme.text, fontSize: 13)),
@@ -1573,7 +1573,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       ),
       body: _loading && _caseData == null
           ? Center(
-              child: CircularProgressIndicator(color: AppTheme.primary),
+              child: CircularProgressIndicator.adaptive(valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary)),
             )
           : _error != null && _caseData == null
               ? Center(
@@ -2096,7 +2096,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           Row(
                             children: [
                               if (_bulkSortMode) ...[
-                                Checkbox(
+                                Checkbox.adaptive(
                                   key: Key('bulk_select_chart_$cid'),
                                   visualDensity: VisualDensity.compact,
                                   value: isBulkChecked,
@@ -4180,7 +4180,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 }),
               ),
               const SizedBox(height: 12),
-              SwitchListTile(
+              SwitchListTile.adaptive(
                 key: const Key('chart_designation_alerts_switch'),
                 contentPadding: EdgeInsets.zero,
                 title: Text(

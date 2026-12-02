@@ -295,7 +295,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
     final selected = _picked.contains(c);
     final max = _template?.subjects ?? 1;
     final badge = c.isSelf ? 'YOU' : (c.isCelebrity ? 'CELEBRITY' : null);
-    return CheckboxListTile(
+    return CheckboxListTile.adaptive(
       key: Key('studio_person_${c.chartId}'),
       contentPadding: EdgeInsets.zero,
       value: selected,
@@ -386,7 +386,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
           ),
         ),
         if (birthToggleMatters)
-          SwitchListTile(
+          SwitchListTile.adaptive(
             key: const Key('studio_birth_switch'),
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -397,7 +397,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
             value: _showBirth,
             onChanged: _rebuildForBirthToggle,
           ),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           key: const Key('studio_tag_switch'),
           dense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -421,7 +421,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
                   ? const SizedBox(
                       width: 16,
                       height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2))
                   : const Icon(PIcons.ios_share_rounded),
               label: Text(_exporting
                   ? 'Making images…'

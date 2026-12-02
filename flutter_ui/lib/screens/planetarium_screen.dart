@@ -688,7 +688,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           Expanded(
             child: _scene == null
                 ? Center(
-                    child: CircularProgressIndicator(color: AppTheme.primary),
+                    child: CircularProgressIndicator.adaptive(valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary)),
                   )
                 : _buildViewportStack(currentStrategy, _scene!),
           ),
@@ -940,8 +940,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 child: SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(
-                      strokeWidth: 2, color: AppTheme.secondary),
+                  child: CircularProgressIndicator.adaptive(
+                      strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppTheme.secondary)),
                 ),
               ),
 
@@ -1303,7 +1303,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       children: [
         Text('−12h', style: TextStyle(color: AppTheme.textMuted, fontSize: 10)),
         Expanded(
-          child: Slider(
+          child: Slider.adaptive(
             key: const Key('planetarium_wind_scrubber'),
             value: _jdUt.clamp(lo, hi),
             min: lo,

@@ -483,7 +483,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
         if (_loadingCompare)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: CircularProgressIndicator.adaptive()),
           )
         else if (_compareError != null)
           Card(
@@ -679,7 +679,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
         if (_loadingCompare)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: CircularProgressIndicator.adaptive()),
           )
         else if (series.isEmpty)
           Card(
@@ -816,7 +816,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
 
   Widget _buildDiagnosticsTab() {
     if (_loadingDiag) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator.adaptive());
     }
     if (_diagError != null) {
       return Center(
@@ -972,8 +972,8 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               ? SizedBox(
                   width: 15,
                   height: 15,
-                  child: CircularProgressIndicator(
-                      strokeWidth: 2, color: AppTheme.onPrimary),
+                  child: CircularProgressIndicator.adaptive(
+                      strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppTheme.onPrimary)),
                 )
               : const Icon(PIcons.speed_rounded),
           label: Text(

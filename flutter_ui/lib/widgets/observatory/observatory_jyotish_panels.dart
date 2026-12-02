@@ -460,7 +460,7 @@ Widget _buildNakshatraAshtakootaCard(
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             Expanded(
-              child: Slider(
+              child: Slider.adaptive(
                 key: const Key('obs_partner_moon_slider'),
                 min: 0.0,
                 max: 359.9,

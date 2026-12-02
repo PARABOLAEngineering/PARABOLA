@@ -441,7 +441,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 const SizedBox(height: 12),
                 if (validCases.isNotEmpty)
-                  CheckboxListTile(
+                  CheckboxListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     value: createNew,
                     title: Text('Create new Case for this file',

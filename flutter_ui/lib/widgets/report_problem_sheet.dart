@@ -250,7 +250,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                     'Only if you want a reply. Leave empty to stay anonymous.',
               ),
             ),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('report_include_device_switch'),
               contentPadding: EdgeInsets.zero,
               title: const Text('Include app & device details'),
@@ -261,7 +261,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
               onChanged: (v) => setState(() => _includeDevice = v),
             ),
             if (_diag.hasErrorsOrActions)
-              SwitchListTile(
+              SwitchListTile.adaptive(
                 key: const Key('report_include_errors_switch'),
                 contentPadding: EdgeInsets.zero,
                 title: Text(
@@ -284,7 +284,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                   borderRadius: BorderRadius.circular(12),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-                    child: SwitchListTile(
+                    child: SwitchListTile.adaptive(
                       key: const Key('report_include_chart_switch'),
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Include the chart you just used?'),
@@ -369,7 +369,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                   ? const SizedBox(
                       width: 16,
                       height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                     )
                   : const Icon(PIcons.send_rounded),
               label: Text(_sending ? 'Sending…' : 'Send report'),

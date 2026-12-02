@@ -860,7 +860,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                           const SizedBox(
                             width: 14,
                             height: 14,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                           )
                         else
                           IconButton(

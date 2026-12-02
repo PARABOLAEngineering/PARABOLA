@@ -724,7 +724,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         if (_loading)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: CircularProgressIndicator.adaptive()),
           )
         else if (_error != null)
           AstroEmptyState(

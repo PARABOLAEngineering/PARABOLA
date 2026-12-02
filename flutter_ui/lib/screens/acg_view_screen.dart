@@ -904,7 +904,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   ),
                   SizedBox(
                     width: 105,
-                    child: Slider(
+                    child: Slider.adaptive(
                       value: _maxOrbDeg,
                       min: 1.0,
                       max: 10.0,
@@ -955,7 +955,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     List<Map<String, dynamic>> parans,
   ) {
     if (_loading && _mapData == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator.adaptive());
     }
     if (_error != null && _mapData == null) {
       return Center(

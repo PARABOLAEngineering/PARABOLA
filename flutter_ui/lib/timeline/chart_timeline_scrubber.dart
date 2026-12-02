@@ -282,9 +282,9 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                       SizedBox(
                         width: 11,
                         height: 11,
-                        child: CircularProgressIndicator(
+                        child: CircularProgressIndicator.adaptive(
                           strokeWidth: 1.8,
-                          color: AppTheme.primary,
+                          valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
                         ),
                       ),
                     ],

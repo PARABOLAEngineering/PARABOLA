@@ -118,7 +118,7 @@ class _CaseAlertsSheet extends StatelessWidget {
                       style: TextStyle(color: AppTheme.textMuted)),
                 )
               else ...[
-                CheckboxListTile(
+                CheckboxListTile.adaptive(
                   key: const Key('case_alerts_all'),
                   contentPadding: EdgeInsets.zero,
                   tristate: true,
@@ -140,7 +140,7 @@ class _CaseAlertsSheet extends StatelessWidget {
                     shrinkWrap: true,
                     children: [
                       for (final m in people)
-                        CheckboxListTile(
+                        CheckboxListTile.adaptive(
                           key: Key('case_alerts_person_${m.chartId}'),
                           contentPadding: EdgeInsets.zero,
                           value: m.alertsEnabled,
@@ -220,7 +220,7 @@ class _PersonAlertTypes extends StatelessWidget {
             children: [
               Text('Alerts for $personLabel',
                   style: Theme.of(context).textTheme.titleMedium),
-              SwitchListTile(
+              SwitchListTile.adaptive(
                 key: const Key('person_alert_types_follow_defaults'),
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Use my default alert types'),
@@ -237,7 +237,7 @@ class _PersonAlertTypes extends StatelessWidget {
                   shrinkWrap: true,
                   children: [
                     for (final (id, label) in kAlertCategoryLabels)
-                      CheckboxListTile(
+                      CheckboxListTile.adaptive(
                         key: Key('person_alert_type_$id'),
                         contentPadding: EdgeInsets.zero,
                         title: Text(label),

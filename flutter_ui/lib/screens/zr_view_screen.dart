@@ -538,9 +538,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                   ? SizedBox(
                       width: 16,
                       height: 16,
-                      child: CircularProgressIndicator(
+                      child: CircularProgressIndicator.adaptive(
                         strokeWidth: 1.5,
-                        color: AppTheme.secondary,
+                        valueColor: AlwaysStoppedAnimation<Color>(AppTheme.secondary),
                       ),
                     )
                   : Icon(
@@ -645,7 +645,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           ),
         _buildLotSelector(),
         if (_loading)
-          const Expanded(child: Center(child: CircularProgressIndicator()))
+          const Expanded(child: Center(child: CircularProgressIndicator.adaptive()))
         else if (_error != null)
           Expanded(
             child: Center(
@@ -832,9 +832,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                           child: SizedBox(
                             width: 12,
                             height: 12,
-                            child: CircularProgressIndicator(
+                            child: CircularProgressIndicator.adaptive(
                               strokeWidth: 1.5,
-                              color: AppTheme.secondary,
+                              valueColor: AlwaysStoppedAnimation<Color>(AppTheme.secondary),
                             ),
                           ),
                         )

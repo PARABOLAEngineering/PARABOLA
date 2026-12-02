@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import 'design_tokens.dart';
@@ -3880,6 +3881,16 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      // Cupertino everywhere: `.adaptive` controls (switches, sliders,
+      // spinners, checkboxes) and back chevrons take their iOS form on every
+      // OS. Desktop maps to macOS so text selection stays mouse-friendly.
+      platform: switch (defaultTargetPlatform) {
+        TargetPlatform.android ||
+        TargetPlatform.iOS ||
+        TargetPlatform.fuchsia =>
+          TargetPlatform.iOS,
+        _ => TargetPlatform.macOS,
+      },
       // One iOS-style typeface on every OS (Apple's SF can't ship off Apple
       // platforms; Inter is the usual stand-in). Hacker keeps its monospace.
       // Intel One Mono is the optional reading typeface.

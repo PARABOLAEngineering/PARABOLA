@@ -294,7 +294,7 @@ class _AnalysisTabPanel extends StatelessWidget {
     if (dashas.loading && d == null) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 20),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: Center(child: CircularProgressIndicator.adaptive(strokeWidth: 2)),
       );
     }
     if (d == null) {

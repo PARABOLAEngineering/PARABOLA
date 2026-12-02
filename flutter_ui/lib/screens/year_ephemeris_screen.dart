@@ -406,7 +406,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       ),
       body: _loading
           ? Center(
-              child: CircularProgressIndicator(color: AppTheme.primary),
+              child: CircularProgressIndicator.adaptive(valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary)),
             )
           : _error != null
               ? _buildErrorView()

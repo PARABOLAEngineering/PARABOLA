@@ -258,7 +258,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            Slider(
+            Slider.adaptive(
               value: value,
               min: min,
               max: max,
@@ -409,7 +409,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
             child: ListView(
               children: [
                 for (final (id, name) in knownBodyChoices)
-                  CheckboxListTile(
+                  CheckboxListTile.adaptive(
                     dense: true,
                     value: working.contains(id),
                     title: Text(

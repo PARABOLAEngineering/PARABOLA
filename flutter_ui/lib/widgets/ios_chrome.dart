@@ -2275,7 +2275,7 @@ Widget _sliderRow(
           ),
         ],
       ),
-      Slider(
+      Slider.adaptive(
         value: value.clamp(min, max),
         min: min,
         max: max,

@@ -283,7 +283,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
           ),
         _buildWindowSelector(),
         if (_loading)
-          const Expanded(child: Center(child: CircularProgressIndicator()))
+          const Expanded(child: Center(child: CircularProgressIndicator.adaptive()))
         else if (_error != null)
           Expanded(
             child: Center(

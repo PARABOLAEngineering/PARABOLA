@@ -464,7 +464,7 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
                       ),
                     ),
                     child: _loading
-                        ? const Center(child: CircularProgressIndicator())
+                        ? const Center(child: CircularProgressIndicator.adaptive())
                         : (_pngBytes != null
                             ? Image.memory(
                                 _pngBytes!,

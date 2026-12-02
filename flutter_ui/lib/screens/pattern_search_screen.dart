@@ -843,7 +843,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SwitchListTile(
+                SwitchListTile.adaptive(
                   key: const Key('separate_by_moon_phase_switch'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(
@@ -995,7 +995,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                           ? const SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                             )
                           : const Icon(PIcons.saved_search_rounded, size: 18),
                       label: Text(_searching
@@ -1452,7 +1452,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
         ),
         const SizedBox(height: 10),
         if (_loadingAlerts)
-          const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()))
+          const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator.adaptive()))
         else if (alerts.isEmpty)
           Card(
             child: Padding(

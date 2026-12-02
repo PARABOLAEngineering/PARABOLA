@@ -177,7 +177,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 child: SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                 ),
               ),
             ),
@@ -200,7 +200,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator.adaptive())
           : _error != null
           ? _buildErrorState()
           : Column(
@@ -524,7 +524,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         _sectionCard(
           title: 'Notification Bus Behavior',
           children: [
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('notify_master_enabled_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
@@ -542,7 +542,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               onChanged: (v) => _savePreferences(prefs.copyWith(enabled: v)),
             ),
             const Divider(height: 16),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               key: const Key('notify_investigator_auto_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
@@ -604,7 +604,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: SwitchListTile(
+                  child: SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(
@@ -807,7 +807,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     : m.isInvestigator
                     ? AppTheme.primary
                     : AppTheme.secondary;
-                return SwitchListTile(
+                return SwitchListTile.adaptive(
                   key: Key('chart_alert_sub_${m.caseId}_${m.chartId}'),
                   contentPadding: EdgeInsets.zero,
                   title: Row(
@@ -954,7 +954,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     required bool value,
     required ValueChanged<bool> onChanged,
   }) {
-    return SwitchListTile(
+    return SwitchListTile.adaptive(
       key: key,
       contentPadding: EdgeInsets.zero,
       dense: true,
