@@ -105,7 +105,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   late double _nowJd;
 
   String? get _caseId => (_ctx?.caseId ?? _args?['caseId'] as String?)?.trim();
-  String? get _chartId => (_ctx?.chartId ?? _args?['chartId'] as String?)?.trim();
+  String? get _chartId =>
+      (_ctx?.chartId ?? _args?['chartId'] as String?)?.trim();
 
   @override
   void initState() {
@@ -141,10 +142,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   void _applyContext(ResolvedChartContext next) {
     setState(() {
       _ctx = next;
-      _args = {
-        ...(_args ?? const {}),
-        ...next.toChartArgs(),
-      };
+      _args = {...(_args ?? const {}), ...next.toChartArgs()};
     });
     _load();
   }
@@ -172,13 +170,14 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       );
       return;
     }
-    final defaultTitle = (_args?['savedTitle'] as String?) ??
+    final defaultTitle =
+        (_args?['savedTitle'] as String?) ??
         'Lot of ${kLotNames[_lotIndex]} (${_spanYears.round()}y)';
     final titleCtrl = TextEditingController(text: defaultTitle);
     final notesCtrl = TextEditingController();
-    final vaultTargets = listVaultChartContexts(maxCases: 40)
-        .where((c) => c.caseId != null && c.chartId != null)
-        .toList();
+    final vaultTargets = listVaultChartContexts(
+      maxCases: 40,
+    ).where((c) => c.caseId != null && c.chartId != null).toList();
     String? targetCaseId = _caseId;
     String? targetChartId = _chartId;
     if ((targetCaseId == null || targetChartId == null) &&
@@ -192,8 +191,10 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
           backgroundColor: AppTheme.surface,
-          title: Text('Save ZR Investigation to Case',
-              style: TextStyle(color: AppTheme.text, fontSize: 16)),
+          title: Text(
+            'Save ZR Investigation to Case',
+            style: TextStyle(color: AppTheme.text, fontSize: 16),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -251,16 +252,19 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                 controller: notesCtrl,
                 maxLines: 3,
                 style: TextStyle(color: AppTheme.text),
-                decoration:
-                    const InputDecoration(labelText: 'Research Notes (Optional)'),
+                decoration: const InputDecoration(
+                  labelText: 'Research Notes (Optional)',
+                ),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Cancel',
-                  style: TextStyle(color: AppTheme.textMuted)),
+              child: Text(
+                'Cancel',
+                style: TextStyle(color: AppTheme.textMuted),
+              ),
             ),
             ElevatedButton(
               onPressed: (targetCaseId != null && targetChartId != null)
@@ -308,8 +312,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   }
 
   Future<void> _load() async {
-    final jdUt =
-        ((_args?['jdUt'] ?? _args?['jd']) as num?)?.toDouble();
+    final jdUt = ((_args?['jdUt'] ?? _args?['jd']) as num?)?.toDouble();
     final lat = (_args?['lat'] as num?)?.toDouble();
     final lon = (_args?['lon'] as num?)?.toDouble();
     final hsys = (_args?['hsys'] as String?) ?? 'P';
@@ -332,8 +335,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     try {
       _nowJd = nowUtcJd();
       final siderealAyanamsa = (_args?['siderealAyanamsa'] as num?)?.toInt();
-      final siderealConfig =
-          (_args?['siderealConfig'] as Map?)?.cast<String, dynamic>();
+      final siderealConfig = (_args?['siderealConfig'] as Map?)
+          ?.cast<String, dynamic>();
       final result = await compute(
         _zrIsolateEntry,
         _ZrArgs(
@@ -351,7 +354,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       if (result == null) {
         setState(() {
           _loading = false;
-          _error = 'Could not compute Zodiacal Releasing — houses/Ascendant '
+          _error =
+              'Could not compute Zodiacal Releasing — houses/Ascendant '
               'or classical planets unavailable for this chart.';
         });
         return;
@@ -361,8 +365,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       setState(() {
         _l1 = l1;
         for (var i = 0; i < l1.length; i++) {
-          _childrenOf[_periodKey(l1[i])] =
-              l2.where((c) => c['parent'] == i).toList();
+          _childrenOf[_periodKey(l1[i])] = l2
+              .where((c) => c['parent'] == i)
+              .toList();
         }
         if (_pendingExpandedKeys != null) {
           _expandedKeys.addAll(_pendingExpandedKeys!);
@@ -380,7 +385,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   }
 
   Future<List<Map<String, dynamic>>> _ensureChildren(
-      Map<String, dynamic> period) async {
+    Map<String, dynamic> period,
+  ) async {
     final key = _periodKey(period);
     if (_childrenOf.containsKey(key)) {
       return _childrenOf[key]!;
@@ -432,9 +438,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to load subperiods: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to load subperiods: $e')));
     }
   }
 
@@ -475,8 +481,10 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       setState(() {});
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scrollController.hasClients) {
-          final targetOffset = (l1Idx * 96.0)
-              .clamp(0.0, _scrollController.position.maxScrollExtent);
+          final targetOffset = (l1Idx * 96.0).clamp(
+            0.0,
+            _scrollController.position.maxScrollExtent,
+          );
           _scrollController.animateTo(
             targetOffset,
             duration: const Duration(milliseconds: 350),
@@ -505,10 +513,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'ZODIACAL RELEASING',
-              overflow: TextOverflow.ellipsis,
-            ),
+            const Text('ZODIACAL RELEASING', overflow: TextOverflow.ellipsis),
             if (chartTitle.isNotEmpty)
               Text(
                 chartTitle,
@@ -525,51 +530,35 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
         actions: [
           const LanguageQuickToggleButton(),
           if (!_loading && _l1.isNotEmpty)
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              ),
+            IconButton(
+              tooltip: l10nOf(context).zrCurrentButtonLabel,
+              visualDensity: VisualDensity.compact,
               onPressed: _jumpingToNow ? null : _jumpToCurrent,
               icon: _jumpingToNow
                   ? SizedBox(
-                      width: 12,
-                      height: 12,
+                      width: 16,
+                      height: 16,
                       child: CircularProgressIndicator(
-                          strokeWidth: 1.5, color: AppTheme.secondary),
+                        strokeWidth: 1.5,
+                        color: AppTheme.secondary,
+                      ),
                     )
-                  : Icon(PIcons.my_location_rounded,
-                      size: 16, color: AppTheme.secondary),
-              label: Text(
-                l10nOf(context).zrCurrentButtonLabel,
-                softWrap: false,
-                style: TextStyle(
-                  color: AppTheme.secondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
-                ),
-              ),
+                  : Icon(
+                      PIcons.my_location_rounded,
+                      size: 18,
+                      color: AppTheme.secondary,
+                    ),
             ),
           if (!_loading && _l1.isNotEmpty)
-            TextButton.icon(
+            IconButton(
               key: const Key('zr_save_to_case_btn'),
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              ),
+              tooltip: l10nOf(context).zrSaveToCaseLabel,
+              visualDensity: VisualDensity.compact,
               onPressed: _saveToCaseDialog,
-              icon: Icon(PIcons.bookmark_add_outlined,
-                  size: 16, color: AppTheme.primary),
-              label: Text(
-                l10nOf(context).zrSaveToCaseLabel,
-                softWrap: false,
-                style: TextStyle(
-                  color: AppTheme.primaryText,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
-                ),
+              icon: Icon(
+                PIcons.bookmark_add_outlined,
+                size: 18,
+                color: AppTheme.primary,
               ),
             ),
           if (!_loading && _l1.isNotEmpty)
@@ -577,7 +566,11 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               key: const Key('zr_export_send_btn'),
               tooltip: 'Export ZR Report',
               visualDensity: VisualDensity.compact,
-              icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 18),
+              icon: Icon(
+                PIcons.ios_share_rounded,
+                color: AppTheme.secondary,
+                size: 18,
+              ),
               onPressed: () {
                 showExportAndSendSheet(
                   context,
@@ -589,7 +582,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                   lat: (_args?['lat'] as num?)?.toDouble(),
                   lon: (_args?['lon'] as num?)?.toDouble(),
                   hsys: _args?['hsys'] as String?,
-                  siderealAyanamsa: (_args?['siderealAyanamsa'] as num?)?.toInt(),
+                  siderealAyanamsa: (_args?['siderealAyanamsa'] as num?)
+                      ?.toInt(),
                   lotIndex: _lotIndex,
                 );
               },
@@ -623,7 +617,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               selectedColor: AppTheme.primary,
               backgroundColor: AppTheme.surface,
               side: BorderSide(
-                  color: selected ? AppTheme.primary : AppTheme.border),
+                color: selected ? AppTheme.primary : AppTheme.border,
+              ),
               onSelected: _loading
                   ? null
                   : (_) {
@@ -656,17 +651,21 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24.0),
-                child: Text(_error!,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.textMuted)),
+                child: Text(
+                  _error!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppTheme.textMuted),
+                ),
               ),
             ),
           )
         else if (_l1.isEmpty)
           Expanded(
             child: Center(
-              child: Text('No periods computed.',
-                  style: TextStyle(color: AppTheme.textMuted)),
+              child: Text(
+                'No periods computed.',
+                style: TextStyle(color: AppTheme.textMuted),
+              ),
             ),
           )
         else ...[
@@ -712,7 +711,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
 
     return Padding(
       padding: EdgeInsets.only(
-          left: depth == 0 ? 0 : 14.0, bottom: depth == 0 ? 12.0 : 6.0),
+        left: depth == 0 ? 0 : 14.0,
+        bottom: depth == 0 ? 12.0 : 6.0,
+      ),
       child: Column(
         children: [
           InkWell(
@@ -724,17 +725,17 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                 color: isActive
                     ? AppTheme.secondary.withValues(alpha: 0.1)
                     : depth == 0
-                        ? (isLob ? const Color(0x0DFF4A6B) : AppTheme.surface)
-                        : (isLob
-                            ? const Color(0x1AFF4A6B)
-                            : AppTheme.surfaceHighlight),
+                    ? (isLob ? const Color(0x0DFF4A6B) : AppTheme.surface)
+                    : (isLob
+                          ? const Color(0x1AFF4A6B)
+                          : AppTheme.surfaceHighlight),
                 borderRadius: BorderRadius.circular(depth == 0 ? 14.0 : 10.0),
                 border: Border.all(
                   color: isActive
                       ? AppTheme.secondary
                       : isLob
-                          ? AppTheme.error.withValues(alpha: depth == 0 ? 0.9 : 0.6)
-                          : AppTheme.border,
+                      ? AppTheme.error.withValues(alpha: depth == 0 ? 0.9 : 0.6)
+                      : AppTheme.border,
                   width: isActive ? 1.5 : 1,
                 ),
               ),
@@ -744,15 +745,18 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                   Expanded(
                     child: Row(
                       children: [
-                        Text(_glyphForSign(sign),
-                            style: TextStyle(
-                                color: isActive
-                                    ? AppTheme.secondary
-                                    : depth == 0
-                                        ? AppTheme.primaryText
-                                        : AppTheme.secondary,
-                                fontSize: depth == 0 ? 22 : 14,
-                                fontFamily: 'AstroSymbols')),
+                        Text(
+                          _glyphForSign(sign),
+                          style: TextStyle(
+                            color: isActive
+                                ? AppTheme.secondary
+                                : depth == 0
+                                ? AppTheme.primaryText
+                                : AppTheme.secondary,
+                            fontSize: depth == 0 ? 22 : 14,
+                            fontFamily: 'AstroSymbols',
+                          ),
+                        ),
                         SizedBox(width: depth == 0 ? 12 : 8),
                         Expanded(
                           child: Column(
@@ -774,11 +778,17 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                           : FontWeight.w600,
                                     ),
                                   ),
-                                  _badge('L$level', AppTheme.textMuted,
-                                      AppTheme.surface),
+                                  _badge(
+                                    'L$level',
+                                    AppTheme.textMuted,
+                                    AppTheme.surface,
+                                  ),
                                   if (isActive)
-                                    _badge('ACTIVE', Colors.black,
-                                        AppTheme.secondary),
+                                    _badge(
+                                      'ACTIVE',
+                                      Colors.black,
+                                      AppTheme.secondary,
+                                    ),
                                   if (isLob)
                                     _badge('LOB', Colors.white, AppTheme.error),
                                 ],
@@ -788,9 +798,24 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                 Text(
                                   'ruled by ${period['ruler']}',
                                   style: TextStyle(
-                                      color: AppTheme.textMuted, fontSize: 11),
+                                    color: AppTheme.textMuted,
+                                    fontSize: 11,
+                                  ),
                                 ),
                               ],
+                              const SizedBox(height: 3),
+                              Text(
+                                '$startStr → $endStr',
+                                style: TextStyle(
+                                  color: isActive
+                                      ? AppTheme.text
+                                      : AppTheme.textMuted,
+                                  fontSize: level >= 5
+                                      ? 9.5
+                                      : (depth == 0 ? 11 : 10),
+                                  fontFamily: 'monospace',
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -801,14 +826,6 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        '$startStr → $endStr',
-                        style: TextStyle(
-                          color: isActive ? AppTheme.text : AppTheme.textMuted,
-                          fontSize: level >= 5 ? 9.5 : (depth == 0 ? 11 : 10),
-                          fontFamily: 'monospace',
-                        ),
-                      ),
                       if (loading)
                         Padding(
                           padding: EdgeInsets.only(left: 8),
@@ -816,7 +833,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                             width: 12,
                             height: 12,
                             child: CircularProgressIndicator(
-                                strokeWidth: 1.5, color: AppTheme.secondary),
+                              strokeWidth: 1.5,
+                              color: AppTheme.secondary,
+                            ),
                           ),
                         )
                       else if (canExpand)
@@ -846,15 +865,14 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   }
 
   Widget _badge(String text, Color fg, Color bg) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-              color: fg, fontSize: 9, fontWeight: FontWeight.w800),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(color: fg, fontSize: 9, fontWeight: FontWeight.w800),
+    ),
+  );
 }
