@@ -3111,13 +3111,13 @@ fn read_case_trash_payload_bytes(
     }
     let sk = crate::vault_crypto::make_scope_key(scope_kind, case_id, Some(item_id));
     if let Some(ik) = crate::vault_crypto::get_active_item_key_in_root(vault_root, &sk)
-        && let Ok(pt) = crate::vault_crypto::open_bytes(&raw, Some(&ik), None)
+        && let Ok(pt) = crate::vault_crypto::open_bytes(&raw, &ik)
     {
         return Ok(pt.to_vec());
     }
     let case_sk = crate::vault_crypto::make_scope_key("case", case_id, None);
     if let Some(ck) = crate::vault_crypto::get_active_item_key_in_root(vault_root, &case_sk)
-        && let Ok(pt) = crate::vault_crypto::open_bytes(&raw, Some(&ck), None)
+        && let Ok(pt) = crate::vault_crypto::open_bytes(&raw, &ck)
     {
         return Ok(pt.to_vec());
     }

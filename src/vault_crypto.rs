@@ -1,4 +1,4 @@
-//! Full-Vault & Selective Item Encryption Engine (`PENC1\0`, Argon2id + XChaCha20-Poly1305).
+//! Full-Vault & Selective Item Encryption Engine (files: `PENC2` via [`crate::seal`]; key wrapping: Argon2id + XChaCha20-Poly1305 envelopes).
 //!
 //! Supports:
 //! - Whole-vault transparent encryption at rest (`cases/`, preferences, watches, custom KB).
@@ -23,7 +23,6 @@ use crate::cases::write_atomic;
 use crate::codec::{decode_base64_standard, encode_base64_standard};
 use crate::ui_theme::resolve_vault_root_dir;
 
-pub const VAULT_ENC_MAGIC: &[u8; 6] = b"PENC1\0";
 pub const ENVELOPE_FORMAT: &str = "parabola-enc-v1";
 pub const SECURITY_MANIFEST_FILENAME: &str = "vault_security.json";
 const KEY_CHECK_PLAINTEXT: &[u8] = b"PARABOLA-KEY-VERIFIED-v1";
@@ -34,7 +33,6 @@ pub const DEFAULT_ARGON2_P_COST: u32 = 1;
 pub const MAX_ARGON2_M_KIB: u32 = 262_144;
 pub const MAX_ARGON2_T_COST: u32 = 16;
 pub const MAX_ARGON2_P_COST: u32 = 8;
-pub const MAX_PENC1_HEADER_BYTES: usize = 1_048_576;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum VaultIoError {
@@ -343,34 +341,6 @@ fn aead_decrypt_payload(
     Ok(Zeroizing::new(pt))
 }
 
-pub fn seal_bytes_with_raw_key(
-    key: &[u8; 32],
-    plaintext: &[u8],
-    aad_context: &str,
-) -> Result<Vec<u8>, String> {
-    let nonce = random_bytes::<24>()?;
-    let header = build_raw_header(&nonce, aad_context);
-    encode_binary_penc1(&header, key, &nonce, plaintext)
-}
-
-pub fn seal_bytes_with_passphrase_params(
-    passphrase: &str,
-    plaintext: &[u8],
-    aad_context: &str,
-    m_kib: u32,
-    t_cost: u32,
-    p_cost: u32,
-) -> Result<Vec<u8>, String> {
-    if passphrase.is_empty() {
-        return Err("Passphrase cannot be empty".to_string());
-    }
-    let salt = random_bytes::<16>()?;
-    let nonce = random_bytes::<24>()?;
-    let key = derive_key_argon2id_with_params(passphrase, salt.as_ref(), m_kib, t_cost, p_cost)?;
-    let header = build_passphrase_header(&salt, m_kib, t_cost, p_cost, &nonce, aad_context);
-    encode_binary_penc1(&header, &key, &nonce, plaintext)
-}
-
 pub fn seal_envelope_with_raw_key(
     key: &[u8; 32],
     plaintext: &[u8],
@@ -467,63 +437,26 @@ fn resolve_open_key(
     }
 }
 
-fn encode_binary_penc1(
-    header: &EncryptedHeader,
-    key: &[u8; 32],
-    nonce: &[u8; 24],
-    plaintext: &[u8],
-) -> Result<Vec<u8>, String> {
-    let (header_json, ct) = aead_encrypt_payload(key, nonce, header, plaintext)?;
-    let header_len = u32::try_from(header_json.len())
-        .map_err(|_| "Encrypted header exceeds u32 length".to_string())?;
-
-    let mut out = Vec::with_capacity(VAULT_ENC_MAGIC.len() + 4 + header_json.len() + ct.len());
-    out.extend_from_slice(VAULT_ENC_MAGIC);
-    out.extend_from_slice(&header_len.to_le_bytes());
-    out.extend_from_slice(&header_json);
-    out.extend_from_slice(&ct);
-    Ok(out)
+/// Opens a vault file sealed by [`seal_vault_file`].
+pub fn open_bytes(blob: &[u8], key: &[u8; 32]) -> Result<Zeroizing<Vec<u8>>, String> {
+    crate::seal::open(&vault_file_key(key), VAULT_FILE_DOMAIN, blob)
 }
 
-fn parse_penc1_header(blob: &[u8]) -> Result<(EncryptedHeader, &[u8], &[u8]), String> {
-    if blob.len() < VAULT_ENC_MAGIC.len() + 4 || !blob.starts_with(VAULT_ENC_MAGIC) {
-        return Err("Not a valid PENC1 encrypted blob".to_string());
-    }
-    let len_bytes: [u8; 4] = blob[6..10]
-        .try_into()
-        .map_err(|_| "Corrupted encrypted header length".to_string())?;
-    let header_len = u32::from_le_bytes(len_bytes) as usize;
-    if header_len == 0 || header_len > MAX_PENC1_HEADER_BYTES {
-        return Err(format!(
-            "Invalid PENC1 header length {header_len} (must be 1..={MAX_PENC1_HEADER_BYTES})"
-        ));
-    }
-    let header_end = 10usize
-        .checked_add(header_len)
-        .ok_or_else(|| "Corrupted encrypted header offset".to_string())?;
-    if header_end > blob.len() {
-        return Err("Truncated PENC1 encrypted header".to_string());
-    }
-    let header_json = &blob[10..header_end];
-    let header: EncryptedHeader = serde_json::from_slice(header_json)
-        .map_err(|e| format!("Invalid PENC1 header JSON: {e}"))?;
-    if header.format != ENVELOPE_FORMAT || header.cipher != "xchacha20poly1305" {
-        return Err(format!("Unsupported PENC1 cipher/format '{}'", header.format));
-    }
-    Ok((header, header_json, &blob[header_end..]))
+const VAULT_FILE_DOMAIN: &str = "vault file";
+
+fn vault_file_key(key: &[u8; 32]) -> Zeroizing<[u8; 32]> {
+    crate::seal::derive_key(key, VAULT_FILE_DOMAIN)
 }
 
-pub fn open_bytes(
-    blob: &[u8],
-    raw_key: Option<&[u8; 32]>,
-    passphrase: Option<&str>,
-) -> Result<Zeroizing<Vec<u8>>, String> {
-    let (header, header_json, payload) = parse_penc1_header(blob)?;
-    aead_decrypt_payload(&header, header_json, payload, raw_key, passphrase)
+/// Seals a vault file as PENC2: no clear-text header (so no case or item ids
+/// on disk) and a padded size. Not location-bound: trash and restore move
+/// sealed files between paths, including locked ones that can't be re-sealed.
+pub fn seal_vault_file(key: &[u8; 32], plaintext: &[u8]) -> Result<Vec<u8>, String> {
+    crate::seal::seal(&vault_file_key(key), VAULT_FILE_DOMAIN, plaintext)
 }
 
 pub fn is_encrypted_blob(bytes: &[u8]) -> bool {
-    bytes.starts_with(VAULT_ENC_MAGIC)
+    crate::seal::is_sealed(bytes)
 }
 
 pub fn load_security_manifest_in_root(vault_root: &Path) -> VaultSecurityManifest {
@@ -531,7 +464,12 @@ pub fn load_security_manifest_in_root(vault_root: &Path) -> VaultSecurityManifes
     let Ok(raw) = fs::read_to_string(&path) else {
         return VaultSecurityManifest::default();
     };
-    serde_json::from_str::<VaultSecurityManifest>(&raw).unwrap_or_default()
+    serde_json::from_str::<VaultSecurityManifest>(&raw).unwrap_or_else(|_| {
+        // Fail closed: a corrupt manifest must never read as "not encrypted", or new
+        // sensitive writes would land in plaintext. Keep the bytes for manual key recovery.
+        let _ = fs::copy(&path, path.with_extension("json.corrupt"));
+        VaultSecurityManifest { vault_encrypted: true, ..Default::default() }
+    })
 }
 
 pub fn save_security_manifest_in_root(
@@ -1077,10 +1015,10 @@ pub fn enable_vault_encryption_in_root(
         let res: Result<(), String> = (|| {
             let raw = fs::read(&path).map_err(|e| e.to_string())?;
             if is_encrypted_blob(&raw) {
-                // Preserve any pre-existing selectively encrypted PENC1 item.
+                // Preserve any pre-existing selectively encrypted item.
                 return Ok(());
             }
-            let sealed = seal_bytes_with_raw_key(&master_key, &raw, "vault")?;
+            let sealed = seal_vault_file(&master_key, &raw)?;
             write_atomic(&path, &sealed)?;
             sealed_paths.push(path.clone());
             Ok(())
@@ -1091,7 +1029,7 @@ pub fn enable_vault_encryption_in_root(
                 let rb_ok = fs::read(p)
                     .ok()
                     .filter(|b| is_encrypted_blob(b))
-                    .and_then(|b| open_bytes(&b, Some(&master_key), None).ok())
+                    .and_then(|b| open_bytes(&b, &master_key).ok())
                     .and_then(|pt| write_atomic(p, &pt).ok())
                     .is_some();
                 if !rb_ok {
@@ -1204,14 +1142,14 @@ pub fn disable_vault_encryption_in_root(
             )
         })?;
         if is_encrypted_blob(&raw) {
-            let (header, _, _) = parse_penc1_header(&raw).map_err(|e| {
-                format!("Invalid encrypted header in '{rel}': {e}. Vault remains encrypted.")
-            })?;
-            let is_vault_owned = header.aad_context == "vault"
-                || match_protected_item(&manifest, &rel)
-                    .is_some_and(|p| p.auth_mode == "vault_key");
+            // Unclaimed blobs count as vault-owned, so one that won't open aborts
+            // the disable (keeping the key) instead of being orphaned.
+            let is_vault_owned = match match_protected_item(&manifest, &rel) {
+                Some(p) => p.auth_mode == "vault_key",
+                None => blob_item_scope_key(vault_root, &manifest, &raw).is_none(),
+            };
             if is_vault_owned {
-                let _plain = open_bytes(&raw, Some(&mk), None).map_err(|e| {
+                let _plain = open_bytes(&raw, &mk).map_err(|e| {
                     format!(
                         "Failed verifying decryption of '{rel}': {e}. Vault remains encrypted so no data is lost."
                     )
@@ -1227,7 +1165,7 @@ pub fn disable_vault_encryption_in_root(
         let raw = fs::read(&path)
             .map_err(|e| format!("Failed re-reading '{rel}' during decryption: {e}"))?;
         if is_encrypted_blob(&raw) {
-            let plain = open_bytes(&raw, Some(&mk), None).map_err(|e| {
+            let plain = open_bytes(&raw, &mk).map_err(|e| {
                 format!("Failed decrypting '{rel}': {e}. Vault key preserved to prevent data loss.")
             })?;
             write_atomic(&path, &plain)?;
@@ -1443,8 +1381,7 @@ pub fn encrypt_vault_item_in_root(
             read_vault_file_bytes(vault_root, &path)
                 .map_err(|e| format!("Cannot re-seal '{}': {e}", path.display()))?,
         );
-        let aad = format!("item:{scope_key}");
-        let sealed = seal_bytes_with_raw_key(&item_key, &plain, &aad)?;
+        let sealed = seal_vault_file(&item_key, &plain)?;
         write_atomic(&path, &sealed)?;
     }
 
@@ -1569,9 +1506,21 @@ pub fn decrypt_vault_item(
     )
 }
 
-fn blob_item_scope_key(raw: &[u8]) -> Option<String> {
-    let (hdr, _, _) = parse_penc1_header(raw).ok()?;
-    hdr.aad_context.strip_prefix("item:").map(str::to_string)
+/// The protected item whose *unlocked* key opens `raw`. Sealed files name no
+/// scope, so a file outside its item's path is found only once it is unlocked.
+fn blob_item_scope_key(
+    vault_root: &Path,
+    manifest: &VaultSecurityManifest,
+    raw: &[u8],
+) -> Option<String> {
+    manifest
+        .protected_items
+        .iter()
+        .find(|p| {
+            get_active_item_key_in_root(vault_root, &p.scope_key)
+                .is_some_and(|k| open_bytes(raw, &k).is_ok())
+        })
+        .map(|p| p.scope_key.clone())
 }
 
 pub fn decrypt_vault_item_in_root(
@@ -1593,7 +1542,7 @@ pub fn decrypt_vault_item_in_root(
         && let Some(hdr_sk) = files
             .iter()
             .filter_map(|p| fs::read(p).ok())
-            .find_map(|raw| blob_item_scope_key(&raw))
+            .find_map(|raw| blob_item_scope_key(vault_root, &manifest, &raw))
         && let Some(found) = manifest.protected_items.iter().find(|p| p.scope_key == hdr_sk)
     {
         scope_key = hdr_sk;
@@ -1615,13 +1564,13 @@ pub fn decrypt_vault_item_in_root(
         let raw = fs::read(&path).map_err(|e| e.to_string())?;
         let prot_sk = match_protected_item(&manifest, &rel)
             .map(|p| p.scope_key.clone())
-            .or_else(|| blob_item_scope_key(&raw));
+            .or_else(|| blob_item_scope_key(vault_root, &manifest, &raw));
         if scope_kind == "case" && prot_sk.as_deref().is_some_and(|sk| sk != scope_key) {
             // Preserve independently encrypted notes/charts/ZR/media items inside the case.
             continue;
         }
         if is_encrypted_blob(&raw) {
-            let _ = open_bytes(&raw, Some(&item_key), passphrase)?;
+            let _ = open_bytes(&raw, &item_key)?;
         }
         target_paths.push(path);
     }
@@ -1629,7 +1578,7 @@ pub fn decrypt_vault_item_in_root(
     for path in target_paths {
         let raw = fs::read(&path).map_err(|e| e.to_string())?;
         let plain = if is_encrypted_blob(&raw) {
-            open_bytes(&raw, Some(&item_key), passphrase)?
+            open_bytes(&raw, &item_key)?
         } else {
             Zeroizing::new(raw)
         };
@@ -1637,7 +1586,7 @@ pub fn decrypt_vault_item_in_root(
             let vk = active_vk.as_ref().ok_or_else(|| {
                 "Vault must be unlocked to re-seal item under main vault key".to_string()
             })?;
-            let sealed = seal_bytes_with_raw_key(vk, &plain, "vault")?;
+            let sealed = seal_vault_file(vk, &plain)?;
             write_atomic(&path, &sealed)?;
         } else {
             write_atomic(&path, &plain)?;
@@ -1665,21 +1614,20 @@ pub fn read_vault_file_bytes(vault_root: &Path, abs_path: &Path) -> Result<Vec<u
 
     let manifest = load_security_manifest_in_root(vault_root);
     let rel = rel_path_in_vault(vault_root, abs_path).unwrap_or_default();
-    let header_scope = blob_item_scope_key(&raw);
+    let entry = match_protected_item(&manifest, &rel).or_else(|| {
+        let sk = blob_item_scope_key(vault_root, &manifest, &raw)?;
+        manifest.protected_items.iter().find(|p| p.scope_key == sk)
+    });
 
-    if let Some(entry) = match_protected_item(&manifest, &rel).or_else(|| {
-        header_scope
-            .as_deref()
-            .and_then(|sk| manifest.protected_items.iter().find(|p| p.scope_key == sk))
-    }) {
+    if let Some(entry) = entry {
         if entry.auth_mode == "vault_key" {
             if let Some(vk) = get_active_vault_key_in_root(vault_root)
-                && let Ok(pt) = open_bytes(&raw, Some(&vk), None)
+                && let Ok(pt) = open_bytes(&raw, &vk)
             {
                 return Ok(pt.to_vec());
             }
             if let Some(ik) = get_active_item_key_in_root(vault_root, &entry.scope_key)
-                && let Ok(pt) = open_bytes(&raw, Some(&ik), None)
+                && let Ok(pt) = open_bytes(&raw, &ik)
             {
                 return Ok(pt.to_vec());
             }
@@ -1690,7 +1638,7 @@ pub fn read_vault_file_bytes(vault_root: &Path, abs_path: &Path) -> Result<Vec<u
             });
         }
         if let Some(ik) = get_active_item_key_in_root(vault_root, &entry.scope_key)
-            && let Ok(pt) = open_bytes(&raw, Some(&ik), None)
+            && let Ok(pt) = open_bytes(&raw, &ik)
         {
             return Ok(pt.to_vec());
         }
@@ -1701,21 +1649,14 @@ pub fn read_vault_file_bytes(vault_root: &Path, abs_path: &Path) -> Result<Vec<u
         });
     }
 
-    if let Some(ref sk) = header_scope
-        && let Some(ik) = get_active_item_key_in_root(vault_root, sk)
-        && let Ok(pt) = open_bytes(&raw, Some(&ik), None)
-    {
-        return Ok(pt.to_vec());
-    }
-
     if let Some(vk) = get_active_vault_key_in_root(vault_root)
-        && let Ok(pt) = open_bytes(&raw, Some(&vk), None)
+        && let Ok(pt) = open_bytes(&raw, &vk)
     {
         return Ok(pt.to_vec());
     }
 
     Err(VaultIoError::Locked {
-        scope_key: header_scope.unwrap_or_else(|| "vault".to_string()),
+        scope_key: "vault".to_string(),
         auth_mode: manifest.auth_mode,
         platform_key_alias: manifest.platform_key_alias,
     })
@@ -1732,14 +1673,19 @@ pub fn write_vault_file_bytes(
     let manifest = load_security_manifest_in_root(vault_root);
     let rel = rel_path_in_vault(vault_root, abs_path).unwrap_or_default();
     let header_entry = if match_protected_item(&manifest, &rel).is_none() && abs_path.is_file() {
-        fs::read(abs_path).ok().and_then(|raw| {
-            let sk = blob_item_scope_key(&raw)?;
-            manifest
-                .protected_items
-                .iter()
-                .find(|p| p.scope_key == sk)
-                .cloned()
-        })
+        let raw = fs::read(abs_path).map_err(|e| e.to_string())?;
+        if !is_encrypted_blob(&raw) {
+            None
+        } else if let Some(sk) = blob_item_scope_key(vault_root, &manifest, &raw) {
+            manifest.protected_items.iter().find(|p| p.scope_key == sk).cloned()
+        } else if get_active_vault_key_in_root(vault_root)
+            .is_some_and(|vk| open_bytes(&raw, &vk).is_ok())
+        {
+            None
+        } else {
+            // Sealed under a key that isn't unlocked: never overwrite it, least of all with plaintext.
+            return Err("This file is encrypted with a locked key; unlock it before modifying".to_string());
+        }
     } else {
         None
     };
@@ -1752,14 +1698,14 @@ pub fn write_vault_file_bytes(
             get_active_item_key_in_root(vault_root, &entry.scope_key)
                 .ok_or_else(|| format!("Protected item '{}' is locked; unlock before modifying", entry.scope_key))?
         };
-        let sealed = seal_bytes_with_raw_key(&key, plaintext, &format!("item:{}", entry.scope_key))?;
+        let sealed = seal_vault_file(&key, plaintext)?;
         return write_atomic(abs_path, &sealed);
     }
 
     if manifest.vault_encrypted && is_vault_sensitive_rel_path(&rel) {
         let vk = get_active_vault_key_in_root(vault_root)
             .ok_or_else(|| "Vault is locked; unlock before modifying vault files".to_string())?;
-        let sealed = seal_bytes_with_raw_key(&vk, plaintext, "vault")?;
+        let sealed = seal_vault_file(&vk, plaintext)?;
         return write_atomic(abs_path, &sealed);
     }
 
@@ -1843,20 +1789,19 @@ mod tests {
     }
 
     #[test]
-    fn penc1_passphrase_roundtrip_and_tamper_rejection() {
-        let msg = b"Sensitive astrological birth data & session notes";
-        let blob = seal_bytes_with_passphrase_params("SecretPass!42", msg, "test:unit", 1024, 1, 1)
-            .expect("seal succeeds");
+    fn vault_file_roundtrip_tamper_and_no_cleartext_metadata() {
+        let key = random_bytes::<32>().unwrap();
+        let msg = b"case:abc123 Sensitive astrological birth data & session notes";
+        let blob = seal_vault_file(&key, msg).expect("seal succeeds");
         assert!(is_encrypted_blob(&blob));
-        let opened = open_bytes(&blob, None, Some("SecretPass!42")).expect("open succeeds");
-        assert_eq!(opened.as_slice(), msg);
+        assert_eq!(open_bytes(&blob, &key).expect("open succeeds").as_slice(), msg);
+        assert!(!blob.windows(6).any(|w| w == b"abc123"), "plaintext leaked");
 
-        assert!(open_bytes(&blob, None, Some("WrongPass!")).is_err());
-
+        assert!(open_bytes(&blob, &random_bytes::<32>().unwrap()).is_err());
         let mut tampered = blob.clone();
         let last = tampered.len() - 1;
         tampered[last] ^= 0xFF;
-        assert!(open_bytes(&tampered, None, Some("SecretPass!42")).is_err());
+        assert!(open_bytes(&tampered, &key).is_err());
     }
 
     #[test]
@@ -2064,7 +2009,21 @@ mod tests {
     }
 
     #[test]
-    fn open_bytes_rejects_oversized_argon2_and_header_params() {
+    fn corrupt_manifest_fails_closed() {
+        let root = temp_vault_dir("corrupt_manifest");
+        enable_vault_encryption_in_root(&root, Some("StrongPass"), None, None, None, None).unwrap();
+        fs::write(root.join(SECURITY_MANIFEST_FILENAME), b"{ not json").unwrap();
+        lock_vault_in_root(&root);
+        assert!(load_security_manifest_in_root(&root).vault_encrypted);
+        let prefs = root.join("ui_preferences.json");
+        let err = write_vault_file_bytes(&root, &prefs, b"{\"secret\":1}");
+        assert!(err.is_err() || is_encrypted_blob(&fs::read(&prefs).unwrap()), "plaintext written");
+        assert!(root.join("vault_security.json.corrupt").exists());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn open_envelope_rejects_oversized_argon2_params() {
         let header = EncryptedHeader {
             format: ENVELOPE_FORMAT.to_string(),
             cipher: "xchacha20poly1305".to_string(),
@@ -2076,19 +2035,9 @@ mod tests {
             nonce_b64: encode_base64_standard(&[0x22u8; 24]),
             aad_context: "vault".to_string(),
         };
-        let header_json = serde_json::to_vec(&header).unwrap();
-        let mut blob = Vec::new();
-        blob.extend_from_slice(VAULT_ENC_MAGIC);
-        blob.extend_from_slice(&(header_json.len() as u32).to_le_bytes());
-        blob.extend_from_slice(&header_json);
-        blob.extend_from_slice(&[0u8; 32]);
-        let err = open_bytes(&blob, None, Some("Pass123")).unwrap_err();
+        let env = EncryptedEnvelope { header, ciphertext_b64: encode_base64_standard(&[0u8; 32]) };
+        let err = open_envelope(&env, None, Some("Pass123")).unwrap_err();
         assert!(err.contains("outside allowed bounds"));
-
-        let mut big_hdr = Vec::new();
-        big_hdr.extend_from_slice(VAULT_ENC_MAGIC);
-        big_hdr.extend_from_slice(&((MAX_PENC1_HEADER_BYTES as u32) + 1).to_le_bytes());
-        assert!(open_bytes(&big_hdr, Some(&[0x11u8; 32]), None).is_err());
     }
 
     #[test]

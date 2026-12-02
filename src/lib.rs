@@ -43,6 +43,7 @@ pub mod rival_import;
 pub mod sabian;
 pub mod script;
 pub mod script_cli;
+pub mod seal;
 pub mod serde_defaults;
 pub mod soa;
 pub mod ui_cli;
