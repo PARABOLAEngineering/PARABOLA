@@ -17,7 +17,6 @@ use parabola::intent::{Intent, IntentResult, Command, CommandResult};
 use log::info;
 use anyhow::Result;
 
-const SOCKET_PATH: &str = "/tmp/parabola.sock";
 
 fn is_rmp_unexpected_eof(err: &rmp_serde::decode::Error) -> bool {
     match err {
@@ -34,7 +33,7 @@ fn is_rmp_unexpected_eof(err: &rmp_serde::decode::Error) -> bool {
 /// Sends one Command over a fresh connection and reads the complete
 /// MessagePack response in a loop (handling payloads larger than 4KB).
 async fn send_command(command: Command) -> Result<IntentResult> {
-    let mut stream = UnixStream::connect(SOCKET_PATH).await?;
+    let mut stream = UnixStream::connect(parabola::recon::apheliond_socket_path()).await?;
     let intent = Intent::Command(command);
     info!("Sending intent: {:?}", intent);
 
@@ -61,7 +60,7 @@ async fn send_command(command: Command) -> Result<IntentResult> {
 pub async fn main() -> Result<()> {
     env_logger::init();
 
-    info!("Connecting to {}", SOCKET_PATH);
+    info!("Connecting to {}", parabola::recon::apheliond_socket_path().display());
 
     // 1. Live sky & diagnostics
     let result = send_command(Command::GetCurrentSky).await?;
@@ -238,7 +237,7 @@ pub async fn main() -> Result<()> {
 
     // 7. SubscribeEvents stream check
     info!("Connecting again for SubscribeEvents...");
-    let mut stream2 = UnixStream::connect(SOCKET_PATH).await?;
+    let mut stream2 = UnixStream::connect(parabola::recon::apheliond_socket_path()).await?;
     let sub_intent = Intent::Command(Command::SubscribeEvents);
     let sub_data = rmp_serde::to_vec(&sub_intent)?;
     stream2.write_all(&sub_data).await?;

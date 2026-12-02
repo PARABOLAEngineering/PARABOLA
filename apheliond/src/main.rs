@@ -70,8 +70,8 @@ async fn main() -> Result<()> {
 
     #[cfg(unix)]
     {
-        let socket_path = "/tmp/parabola.sock";
-        let server = ipc::IpcServer::new(socket_path, dispatcher.clone());
+        let socket_path = parabola::recon::apheliond_socket_path();
+        let server = ipc::IpcServer::new(&socket_path.to_string_lossy(), dispatcher.clone());
 
         info!("Daemon initialized successfully.");
         server.start().await?;

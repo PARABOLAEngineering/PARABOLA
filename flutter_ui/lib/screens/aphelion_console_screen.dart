@@ -155,7 +155,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
   Future<void> _refreshDiagnostics() async {
     if (mounted) setState(() => _diagLoading = true);
     try {
-      const client = DaemonClient();
+      final client = DaemonClient();
       final diagRes = await client.dispatchWithFallback('GetDiagnostics');
       final frRes = await client.dispatchWithFallback('GetFlightRecord');
 
@@ -254,7 +254,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
   Future<void> _executeRawIntent() async {
     final expr = _intentController.text.trim();
     if (expr.isEmpty) return;
-    const client = DaemonClient();
+    final client = DaemonClient();
     dynamic payload = expr;
     if (expr.startsWith('{')) {
       try {
@@ -549,7 +549,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             const Spacer(),
             TextButton(
               onPressed: () async {
-                await const DaemonClient()
+                await DaemonClient()
                     .dispatchWithFallback('ClearFlightRecord');
                 _refreshDiagnostics();
               },

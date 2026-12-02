@@ -4585,7 +4585,15 @@ class ParabolaBridge {
 
 class DaemonClient {
   final String socketPath;
-  const DaemonClient({this.socketPath = '/tmp/parabola.sock'});
+  DaemonClient({String? socketPath}) : socketPath = socketPath ?? defaultSocketPath;
+
+  /// Mirrors apheliond_socket_path() in src/recon.rs: the user's private
+  /// runtime dir, never a shared /tmp path another user could impersonate.
+  static String get defaultSocketPath {
+    final env = Platform.environment;
+    final dir = env['XDG_RUNTIME_DIR'] ?? env['HOME'] ?? Directory.systemTemp.path;
+    return '$dir/parabola.sock';
+  }
 
   Future<bool> get socketExists async =>
       FileSystemEntity.typeSync(socketPath) != FileSystemEntityType.notFound;

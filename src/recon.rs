@@ -691,11 +691,21 @@ fn try_open_deep_link_os(uri: &str) -> bool {
 
 // ── Aphelion Daemon Socket Bridge + Stdio Native Messaging Loop ───────────────
 
+/// The daemon socket lives in the user's private runtime dir, never a shared
+/// /tmp path another local user could squat or impersonate.
+pub fn apheliond_socket_path() -> std::path::PathBuf {
+    std::env::var_os("XDG_RUNTIME_DIR")
+        .or_else(|| std::env::var_os("HOME"))
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir)
+        .join("parabola.sock")
+}
+
 pub fn is_apheliond_available() -> bool {
     #[cfg(unix)]
     {
         use std::os::unix::net::UnixStream;
-        UnixStream::connect("/tmp/parabola.sock").is_ok()
+        UnixStream::connect(apheliond_socket_path()).is_ok()
     }
     #[cfg(not(unix))]
     {
@@ -709,7 +719,7 @@ fn try_dispatch_via_apheliond(cmd: &Command) -> Option<CommandResult> {
     use std::os::unix::net::UnixStream;
     use std::time::Duration;
 
-    let mut stream = UnixStream::connect("/tmp/parabola.sock").ok()?;
+    let mut stream = UnixStream::connect(apheliond_socket_path()).ok()?;
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(2)));
     let payload = serde_json::to_string(&Intent::Command(cmd.clone())).ok()?;

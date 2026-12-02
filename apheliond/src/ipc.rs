@@ -33,6 +33,11 @@ impl IpcServer {
         }
 
         let listener = UnixListener::bind(path)?;
+        // Owner-only: other local users must not drive the daemon.
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+        }
         info!("IPC Server listening on {}", self.socket_path);
 
         loop {
@@ -52,6 +57,9 @@ impl IpcServer {
         }
     }
 }
+
+/// Intents are small commands; anything bigger is a bug or an attack.
+const MAX_INTENT_BYTES: usize = 4 * 1024 * 1024;
 
 enum WireFormat {
     MessagePack,
@@ -102,6 +110,9 @@ async fn read_intent_frame(stream: &mut UnixStream) -> Result<Option<(Intent, Wi
         }
 
         buf.extend_from_slice(&chunk[..n]);
+        if buf.len() > MAX_INTENT_BYTES {
+            anyhow::bail!("Intent frame exceeds {MAX_INTENT_BYTES} bytes");
+        }
 
         if detect_ascii_intent(&buf) {
             let text = String::from_utf8_lossy(&buf);

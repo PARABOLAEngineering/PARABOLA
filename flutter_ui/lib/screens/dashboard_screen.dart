@@ -566,7 +566,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       _skyError = null;
     });
     try {
-      final daemonAvailable = await const DaemonClient().isDaemonAvailable();
+      final daemonAvailable = await DaemonClient().isDaemonAvailable();
       if (!ParabolaBridge.isAvailable) {
         if (!mounted) return;
         setState(() {
