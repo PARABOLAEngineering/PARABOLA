@@ -34,6 +34,7 @@ flutter:
     - assets/images/parabola_logo.png
     - assets/fonts/DEJAVU-LICENSE.txt
     - assets/fonts/inter/OFL.txt
+    - assets/fonts/intel_one_mono/OFL.txt
     - assets/glyphs/
     - assets/twemoji/
     - assets/licenses/
@@ -58,6 +59,21 @@ flutter:
           weight: 700
         - asset: assets/fonts/inter/Inter-ExtraBold.ttf
           weight: 800
+    - family: IntelOneMono
+      fonts:
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-Regular.ttf
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-Italic.ttf
+          style: italic
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/intel_one_mono/IntelOneMono-BoldItalic.ttf
+          weight: 700
+          style: italic
     - family: AstroSymbols
       fonts:
         - asset: assets/fonts/DejaVuSans.ttf

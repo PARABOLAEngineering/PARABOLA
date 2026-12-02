@@ -29,6 +29,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 - **DejaVu Fonts (`DejaVuSans.ttf`, `DejaVuSans-Bold.ttf`)** — Copyright (c) 2003 by Bitstream, Inc.; Copyright (c) 2006 by Tavmjong Bah (see full notice in [flutter_ui/assets/fonts/DEJAVU-LICENSE.txt](flutter_ui/assets/fonts/DEJAVU-LICENSE.txt)). Permissive Bitstream Vera / Arev license.
 - **Inter 4.1 (`flutter_ui/assets/fonts/inter/`)**: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter). Licensed under the **SIL Open Font License 1.1 (OFL-1.1)** (licence text: `flutter_ui/assets/fonts/inter/OFL.txt`). The app's interface typeface. Regular, Medium, SemiBold, Bold and ExtraBold static TTFs, unmodified, from the official v4.1 release.
+- **Intel One Mono 1.5.0 (`flutter_ui/assets/fonts/intel_one_mono/`)**: Copyright 2023-2026 The Intel One Mono Project Authors (https://github.com/intel/intel-one-mono), with Reserved Font Name 'Intel'. Licensed under the **SIL Open Font License 1.1 (OFL-1.1)** (licence text: `flutter_ui/assets/fonts/intel_one_mono/OFL.txt`). The optional reading typeface. Regular, Medium and Bold with italics, static TTFs, unmodified, from the official V1.5.0 release.
 - **Mononoki Nerd Font (`fonts/MononokiNerdFont-Regular.ttf`)** — Copyright (c) 2015-2023 Matthias Tellen; Nerd Fonts 3.4.0 patch set (Ryan L McIntyre). Licensed under the **SIL Open Font License 1.1 (OFL-1.1)** (see full license text in [MONONOKI-OFL-LICENSE.txt](MONONOKI-OFL-LICENSE.txt)).
 
 ---

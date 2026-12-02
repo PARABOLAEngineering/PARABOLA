@@ -736,8 +736,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
               icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
-              label: const Text(
-                'Save to Case',
+              label: Text(
+                // Short label where the full one would push the row over.
+                MediaQuery.sizeOf(context).width < 340 ? 'Save' : 'Save to Case',
                 softWrap: false,
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
               ),
@@ -754,8 +755,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
               icon: const Icon(PIcons.drive_file_move_outlined, size: 15),
-              label: const Text(
-                'Move / Unattach',
+              label: Text(
+                MediaQuery.sizeOf(context).width < 340
+                    ? 'Move'
+                    : 'Move / Unattach',
                 softWrap: false,
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
               ),

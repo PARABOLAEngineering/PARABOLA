@@ -8,6 +8,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/parabola_l10n.dart';
+import 'accessibility/display_scale.dart';
 import 'chart/glyph_assets.dart';
 import 'ffi_bridge.dart';
 import 'media/media_worker.dart';
@@ -188,6 +189,14 @@ void _registerParabolaLicenses() {
       interText = await rootBundle.loadString('assets/fonts/inter/OFL.txt');
     } catch (_) {}
     yield LicenseEntryWithLineBreaks(<String>['Inter (typeface)'], interText);
+    var intelMonoText = 'Intel One Mono 1.5.0, Copyright 2023-2026 The Intel One '
+        'Mono Project Authors. SIL Open Font License 1.1.';
+    try {
+      intelMonoText =
+          await rootBundle.loadString('assets/fonts/intel_one_mono/OFL.txt');
+    } catch (_) {}
+    yield LicenseEntryWithLineBreaks(
+        <String>['Intel One Mono (typeface)'], intelMonoText);
     yield const LicenseEntryWithLineBreaks(
       <String>['Mononoki Nerd Font'],
       'Mononoki Nerd Font (fonts/MononokiNerdFont-Regular.ttf)\n'
@@ -347,6 +356,12 @@ class _ParabolaAppState extends State<ParabolaApp>
   }
 
   @override
+  void didChangeAccessibilityFeatures() {
+    // High visibility on "System" follows the OS contrast setting live.
+    AppThemeController.instance.systemAccessibilityChanged();
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final sec = VaultSecurityController.instance.status;
     // Coming back from system settings (or after a long background stint):
@@ -437,14 +452,17 @@ class _ParabolaAppState extends State<ParabolaApp>
                 ? base
                 : Overlay.wrap(child: ParabolaCastShell(child: base));
             if ((a11y.largeTextScale - 1.0).abs() > 0.01) {
+              // On top of the phone's own text size, never instead of it.
+              final mq = MediaQuery.of(context);
               wrapped = MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  textScaler: TextScaler.linear(a11y.largeTextScale),
+                data: mq.copyWith(
+                  textScaler: ScaledTextScaler(
+                      mq.textScaler, a11y.largeTextScale),
                 ),
                 child: wrapped,
               );
             }
-            return wrapped;
+            return DisplayScale(scale: a11y.displayScale, child: wrapped);
           },
           home: vaultLocked
               ? VaultLockGate(

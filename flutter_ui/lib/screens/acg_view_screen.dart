@@ -819,15 +819,18 @@ class _ACGViewScreenState extends State<ACGViewScreen>
               Icon(icon,
                   size: 14,
                   color: active ? AppTheme.secondary : AppTheme.textMuted),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: active ? AppTheme.secondary : AppTheme.textMuted,
+              // Very narrow screens keep the icons; labels stay in tooltips.
+              if (MediaQuery.sizeOf(context).width >= 340) ...[
+                const SizedBox(width: 5),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: active ? AppTheme.secondary : AppTheme.textMuted,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),

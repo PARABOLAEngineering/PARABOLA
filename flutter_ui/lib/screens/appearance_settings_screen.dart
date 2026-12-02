@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../accessibility/display_scale.dart';
 import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
@@ -95,6 +96,7 @@ class AppearanceAndAccessibilityScreen extends StatefulWidget {
 class _AppearanceAndAccessibilityScreenState
     extends State<AppearanceAndAccessibilityScreen>
     with SingleTickerProviderStateMixin {
+  double? _displayScaleDrag;
   late TabController _tabCtrl;
 
   // Custom theme draft editor state
@@ -897,6 +899,142 @@ class _AppearanceAndAccessibilityScreenState
     );
   }
 
+  /// Text size, display size, high visibility and the reading typeface.
+  /// Changes apply at once and are saved on this device.
+  Widget _buildDisplayReadingCard(
+      AppThemeController ctrl, AccessibilityConfig a11y) {
+    Widget label(String text) => Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 2),
+          child: Text(text,
+              style: TextStyle(
+                  color: AppTheme.text,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14)),
+        );
+    final systemContrast = MediaQuery.highContrastOf(context);
+    return Card(
+      key: const Key('display_reading_card'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _sectionHeader('DISPLAY & READING'),
+            const SizedBox(height: 4),
+            Text(
+              'Saved on this device. These add to your phone\'s own text and display size settings.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            label('High visibility'),
+            Text(
+              'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (v, text) in [
+                  ('system', systemContrast
+                      ? 'System (on: phone asks for more contrast)'
+                      : 'System (follows phone contrast)'),
+                  ('on', 'On'),
+                  ('off', 'Off'),
+                ])
+                  ChoiceChip(
+                    key: Key('high_visibility_$v'),
+                    label: Text(text),
+                    selected: a11y.highVisibility == v,
+                    onSelected: (_) => ctrl
+                        .updateAccessibility(a11y.copyWith(highVisibility: v)),
+                  ),
+              ],
+            ),
+            SwitchListTile(
+              key: const Key('reading_font_intel_one_mono_switch'),
+              contentPadding: EdgeInsets.zero,
+              title: Text('Intel One Mono typeface',
+                  style: TextStyle(
+                      color: AppTheme.text, fontWeight: FontWeight.w600)),
+              subtitle: Text(
+                'Monospaced letters with very distinct shapes: Il1 O0 rn m',
+                style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 13,
+                    fontFamily: 'IntelOneMono'),
+              ),
+              value: a11y.readingFont == 'intel_one_mono',
+              onChanged: (v) => ctrl.updateAccessibility(
+                  a11y.copyWith(readingFont: v ? 'intel_one_mono' : 'default')),
+            ),
+            label('Text size: ${(a11y.largeTextScale * 100).round()}%'),
+            Slider(
+              key: const Key('text_size_slider'),
+              value: a11y.largeTextScale.clamp(0.85, 2.0),
+              min: 0.85,
+              max: 2.0,
+              divisions: 23,
+              label: '${(a11y.largeTextScale * 100).round()}%',
+              semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
+              onChanged: (v) =>
+                  ctrl.updateAccessibility(a11y.copyWith(largeTextScale: v)),
+            ),
+            label(
+                'Display size: ${((_displayScaleDrag ?? a11y.displayScale) * 100).round()}%'),
+            Text(
+              'Enlarges everything: icons, buttons, spacing and text.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            Builder(builder: (context) {
+              // The real screen width, not the zoomed one this card sees.
+              final view = View.of(context);
+              final width = view.physicalSize.width / view.devicePixelRatio;
+              final requested = _displayScaleDrag ?? a11y.displayScale;
+              final applied = DisplayScale.effectiveScale(requested, width);
+              if (applied >= requested - 0.005) return const SizedBox.shrink();
+              return Text(
+                'This screen fits up to ${(DisplayScale.effectiveScale(9, width) * 100).floor()}%, so ${(applied * 100).round()}% is used here. Larger screens use the full size.',
+                key: const Key('display_size_capped_note'),
+                style: TextStyle(color: AppTheme.warning, fontSize: 12),
+              );
+            }),
+            Slider(
+              key: const Key('display_size_slider'),
+              value: (_displayScaleDrag ?? a11y.displayScale).clamp(
+                  AccessibilityConfig.minDisplayScale,
+                  AccessibilityConfig.maxDisplayScale),
+              min: AccessibilityConfig.minDisplayScale,
+              max: AccessibilityConfig.maxDisplayScale,
+              divisions: 12,
+              label: '${(a11y.displayScale * 100).round()}%',
+              semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
+              // Applied on release: re-laying out the app mid-drag would
+              // move the slider out from under the finger.
+              onChanged: (v) => setState(() => _displayScaleDrag = v),
+              onChangeEnd: (v) {
+                setState(() => _displayScaleDrag = null);
+                ctrl.updateAccessibility(a11y.copyWith(displayScale: v));
+              },
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                key: const Key('display_reading_reset_btn'),
+                onPressed: () => ctrl.updateAccessibility(a11y.copyWith(
+                  highVisibility: 'system',
+                  readingFont: 'default',
+                  largeTextScale: 1.0,
+                  displayScale: 1.0,
+                )),
+                child: const Text('Reset display & reading'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildScreenReaderTab(
     BuildContext context,
     AppThemeController ctrl,
@@ -905,6 +1043,8 @@ class _AppearanceAndAccessibilityScreenState
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        _buildDisplayReadingCard(ctrl, a11y),
+        const SizedBox(height: 12),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -987,20 +1127,6 @@ class _AppearanceAndAccessibilityScreenState
                 ),
               ),
           ],
-        ),
-        const SizedBox(height: 14),
-        Text(
-          'Typography Text Scale: ${a11y.largeTextScale.toStringAsFixed(2)}×',
-          style: TextStyle(
-              color: AppTheme.text, fontWeight: FontWeight.w600, fontSize: 13),
-        ),
-        Slider(
-          value: a11y.largeTextScale.clamp(0.85, 2.0),
-          min: 0.85,
-          max: 2.0,
-          divisions: 23,
-          onChanged: (v) =>
-              ctrl.updateAccessibility(a11y.copyWith(largeTextScale: v)),
         ),
         const SizedBox(height: 12),
         ElevatedButton.icon(

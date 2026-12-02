@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -729,6 +730,16 @@ class AccessibilityConfig {
   final bool reduceMotion;
   final double largeTextScale;
   final bool alwaysShowAspectPatterns;
+  /// 'system' follows the OS contrast setting; 'on' / 'off' override it.
+  final String highVisibility;
+  /// 'default' (Inter) or 'intel_one_mono'.
+  final String readingFont;
+  /// Scales every element (icons, buttons, spacing), like the OS display size.
+  final double displayScale;
+
+  static const highVisibilityValues = ['system', 'on', 'off'];
+  static const readingFontValues = ['default', 'intel_one_mono'];
+  static const minDisplayScale = 1.0, maxDisplayScale = 1.6;
 
   const AccessibilityConfig({
     this.screenReaderOptimized = false,
@@ -738,6 +749,9 @@ class AccessibilityConfig {
     this.reduceMotion = false,
     this.largeTextScale = 1.0,
     this.alwaysShowAspectPatterns = false,
+    this.highVisibility = 'system',
+    this.readingFont = 'default',
+    this.displayScale = 1.0,
   });
 
   factory AccessibilityConfig.fromWire(Map<String, dynamic> j) =>
@@ -750,6 +764,16 @@ class AccessibilityConfig {
         largeTextScale:
             ((j['largeTextScale'] as num?)?.toDouble() ?? 1.0).clamp(0.85, 2.0),
         alwaysShowAspectPatterns: j['alwaysShowAspectPatterns'] == true,
+        // Stored values are checked against allowlists; anything else falls
+        // back to the default.
+        highVisibility: highVisibilityValues.contains(j['highVisibility'])
+            ? j['highVisibility'] as String
+            : 'system',
+        readingFont: readingFontValues.contains(j['readingFont'])
+            ? j['readingFont'] as String
+            : 'default',
+        displayScale: ((j['displayScale'] as num?)?.toDouble() ?? 1.0)
+            .clamp(minDisplayScale, maxDisplayScale),
       );
 
   Map<String, dynamic> toWire() => {
@@ -760,6 +784,9 @@ class AccessibilityConfig {
         'reduceMotion': reduceMotion,
         'largeTextScale': largeTextScale,
         'alwaysShowAspectPatterns': alwaysShowAspectPatterns,
+        'highVisibility': highVisibility,
+        'readingFont': readingFont,
+        'displayScale': displayScale,
       };
 
   AccessibilityConfig copyWith({
@@ -770,6 +797,9 @@ class AccessibilityConfig {
     bool? reduceMotion,
     double? largeTextScale,
     bool? alwaysShowAspectPatterns,
+    String? highVisibility,
+    String? readingFont,
+    double? displayScale,
   }) =>
       AccessibilityConfig(
         screenReaderOptimized:
@@ -782,7 +812,35 @@ class AccessibilityConfig {
         largeTextScale: largeTextScale ?? this.largeTextScale,
         alwaysShowAspectPatterns:
             alwaysShowAspectPatterns ?? this.alwaysShowAspectPatterns,
+        highVisibility: highVisibility ?? this.highVisibility,
+        readingFont: readingFont ?? this.readingFont,
+        displayScale: displayScale ?? this.displayScale,
       );
+}
+
+/// The palette with high visibility applied: flat surfaces instead of glass,
+/// muted text lifted to at least 7:1 contrast where the palette allows,
+/// stronger borders, and dash patterns so aspects never rely on colour alone.
+ParabolaThemePalette highVisibilityPalette(ParabolaThemePalette p) {
+  Color lift(Color c, double target) {
+    for (final t in const [0.0, 0.25, 0.5, 0.75]) {
+      final x = Color.lerp(c, p.text, t)!;
+      if (ThemeContrastSummary.contrastRatio(x, p.surface) >= target &&
+          ThemeContrastSummary.contrastRatio(x, p.background) >= target) {
+        return x;
+      }
+    }
+    return p.text;
+  }
+
+  return p.copyWith(
+    surfaceStyle: p.surfaceStyle == 'hacker_terminal'
+        ? p.surfaceStyle
+        : 'flat_high_contrast',
+    textMuted: lift(p.textMuted, 7.0),
+    border: lift(p.border, 4.5),
+    useAspectDashPatterns: true,
+  );
 }
 
 class ThemeContrastSummary {
@@ -2527,6 +2585,28 @@ class AppThemeController extends ChangeNotifier {
   final List<String> recentAnnouncements = <String>[];
 
   ParabolaThemePalette get activeTheme => _activeTheme;
+
+  /// On when chosen, or (on "System") when the OS asks for more contrast.
+  bool get highVisibilityActive => switch (_accessibility.highVisibility) {
+        'on' => true,
+        'off' => false,
+        _ => ui.PlatformDispatcher.instance.accessibilityFeatures.highContrast,
+      };
+
+  ParabolaThemePalette? _hvBase, _hvPalette;
+
+  /// The palette screens actually draw with.
+  ParabolaThemePalette get effectiveTheme {
+    if (!highVisibilityActive) return _activeTheme;
+    if (!identical(_hvBase, _activeTheme) || _hvPalette == null) {
+      _hvBase = _activeTheme;
+      _hvPalette = highVisibilityPalette(_activeTheme);
+    }
+    return _hvPalette!;
+  }
+
+  /// The OS changed an accessibility setting (e.g. Increase Contrast).
+  void systemAccessibilityChanged() => notifyListeners();
   List<ParabolaThemePalette> get themes => List.unmodifiable(_themes);
   List<ParabolaThemePalette> get customThemes => List.unmodifiable(_customThemes);
   AccessibilityConfig get accessibility => _accessibility;
@@ -3460,7 +3540,7 @@ class AppThemeController extends ChangeNotifier {
 /// Dynamic design tokens resolved from the active [AppThemeController] palette.
 class AppTheme {
   static ParabolaThemePalette get palette =>
-      AppThemeController.instance.activeTheme;
+      AppThemeController.instance.effectiveTheme;
 
   static Color get background => palette.background;
   static Color get appBarSurface => palette.appBarSurface;
@@ -3623,11 +3703,14 @@ class AppTheme {
             : hacker
                 ? p.primary.withValues(alpha: 0.42)
                 : p.border.withValues(alpha: p.isDark ? 0.55 : 0.78);
+    final hv = AppThemeController.instance.highVisibilityActive;
     final cardBorderSide = BorderSide(
-      color: subtleBorder,
-      width: p.surfaceStyle == 'flat_high_contrast'
-          ? 1.5
-          : (liquid ? 1.15 : (heavyFrost || hacker ? 1.1 : 0.85)),
+      color: hv ? p.border : subtleBorder,
+      width: hv
+          ? 2.0
+          : p.surfaceStyle == 'flat_high_contrast'
+              ? 1.5
+              : (liquid ? 1.15 : (heavyFrost || hacker ? 1.1 : 0.85)),
     );
     final cardSurfaceColor = liquid
         ? p.surface.withValues(alpha: 0.62)
@@ -3791,7 +3874,17 @@ class AppTheme {
       brightness: brightness,
       // One iOS-style typeface on every OS (Apple's SF can't ship off Apple
       // platforms; Inter is the usual stand-in). Hacker keeps its monospace.
-      fontFamily: hacker ? null : 'Inter',
+      // Intel One Mono is the optional reading typeface.
+      fontFamily: AppThemeController.instance.accessibility.readingFont ==
+              'intel_one_mono'
+          ? 'IntelOneMono'
+          : (hacker ? null : 'Inter'),
+      // High visibility: full-size tap targets and a strong focus ring.
+      materialTapTargetSize:
+          hv ? MaterialTapTargetSize.padded : null,
+      visualDensity: hv ? VisualDensity.standard : null,
+      focusColor: hv ? p.primary.withValues(alpha: 0.45) : null,
+      iconTheme: hv ? IconThemeData(color: p.text, size: 26) : null,
       // iOS gives tap feedback as a brief tint, not a ripple.
       splashFactory: NoSplash.splashFactory,
       splashColor: Colors.transparent,
@@ -3954,7 +4047,8 @@ class AppTheme {
           side: cardBorderSide,
         ),
       ),
-      dividerTheme: DividerThemeData(color: subtleBorder, thickness: 0.7),
+      dividerTheme: DividerThemeData(
+          color: hv ? p.border : subtleBorder, thickness: hv ? 1.5 : 0.7),
     );
   }
 }

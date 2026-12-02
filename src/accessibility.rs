@@ -43,6 +43,23 @@ pub struct AccessibilityPreferences {
     pub large_text_scale: f64,
     #[serde(default)]
     pub always_show_aspect_patterns: bool,
+    /// "system" (follow the OS contrast setting), "on" or "off".
+    #[serde(default = "default_system")]
+    pub high_visibility: String,
+    /// "default" (Inter) or "intel_one_mono".
+    #[serde(default = "default_reading_font")]
+    pub reading_font: String,
+    /// Enlarges every UI element, 1.0..=1.6.
+    #[serde(default = "default_text_scale")]
+    pub display_scale: f64,
+}
+
+fn default_system() -> String {
+    "system".to_string()
+}
+
+fn default_reading_font() -> String {
+    "default".to_string()
 }
 
 fn default_true_pref() -> bool {
@@ -63,6 +80,9 @@ impl Default for AccessibilityPreferences {
             reduce_motion: false,
             large_text_scale: 1.0,
             always_show_aspect_patterns: false,
+            high_visibility: default_system(),
+            reading_font: default_reading_font(),
+            display_scale: 1.0,
         }
     }
 }
@@ -73,6 +93,16 @@ impl AccessibilityPreferences {
             self.large_text_scale = 1.0;
         }
         self.large_text_scale = self.large_text_scale.clamp(0.85, 2.0);
+        if !self.display_scale.is_finite() {
+            self.display_scale = 1.0;
+        }
+        self.display_scale = self.display_scale.clamp(1.0, 1.6);
+        if !["system", "on", "off"].contains(&self.high_visibility.as_str()) {
+            self.high_visibility = default_system();
+        }
+        if !["default", "intel_one_mono"].contains(&self.reading_font.as_str()) {
+            self.reading_font = default_reading_font();
+        }
         self
     }
 }
@@ -862,6 +892,33 @@ pub fn narrate_case_chart(
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn display_reading_prefs_round_trip_and_reject_bad_values() {
+        let old: AccessibilityPreferences =
+            serde_json::from_str(r#"{"largeTextScale":1.2}"#).unwrap();
+        assert_eq!(old.high_visibility, "system");
+        assert_eq!(old.reading_font, "default");
+        assert_eq!(old.display_scale, 1.0);
+
+        let bad: AccessibilityPreferences = serde_json::from_str(
+            r#"{"highVisibility":"max","readingFont":"comic","displayScale":9}"#,
+        )
+        .unwrap();
+        let bad = bad.sanitized();
+        assert_eq!(bad.high_visibility, "system");
+        assert_eq!(bad.reading_font, "default");
+        assert_eq!(bad.display_scale, 1.6);
+
+        let good: AccessibilityPreferences = serde_json::from_str(
+            r#"{"highVisibility":"on","readingFont":"intel_one_mono","displayScale":1.3}"#,
+        )
+        .unwrap();
+        let back: AccessibilityPreferences =
+            serde_json::from_str(&serde_json::to_string(&good.clone().sanitized()).unwrap()).unwrap();
+        assert_eq!(back, good);
+    }
+
     use super::*;
 
     #[test]

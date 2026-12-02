@@ -75,15 +75,19 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     try {
       NotificationBusSnapshot? snap;
       if (forceEvaluate) {
-        snap = await NotificationBusService.instance
-            .evaluateNow(dispatchOsAlerts: false);
+        snap = await NotificationBusService.instance.evaluateNow(
+          dispatchOsAlerts: false,
+        );
       } else {
-        snap = NotificationBusService.instance.snapshot ??
-            await NotificationBusService.instance
-                .evaluateNow(dispatchOsAlerts: false);
+        snap =
+            NotificationBusService.instance.snapshot ??
+            await NotificationBusService.instance.evaluateNow(
+              dispatchOsAlerts: false,
+            );
       }
       if (!mounted) return;
-      final prefs = snap?.preferences ??
+      final prefs =
+          snap?.preferences ??
           (ParabolaBridge.isAvailable
               ? ParabolaBridge().getNotificationPreferences()
               : const NotificationPreferences());
@@ -133,7 +137,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     if (!mounted) return;
     if (caseData == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Case could not be loaded (check lock status).')),
+        const SnackBar(
+          content: Text('Case could not be loaded (check lock status).'),
+        ),
       );
       return;
     }
@@ -196,22 +202,22 @@ class _NotificationsScreenState extends State<NotificationsScreen>
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? _buildErrorState()
-              : Column(
-                  children: [
-                    if (NotificationBusService.instance.osNotificationsBlocked)
-                      _buildBlockedBanner(),
-                    Expanded(
-                      child: TabBarView(
-                        controller: _tabCtrl,
-                        children: [
-                          _buildAlertsFeedTab(),
-                          _buildSettingsAndChartsTab(),
-                        ],
-                      ),
-                    ),
-                  ],
+          ? _buildErrorState()
+          : Column(
+              children: [
+                if (NotificationBusService.instance.osNotificationsBlocked)
+                  _buildBlockedBanner(),
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabCtrl,
+                    children: [
+                      _buildAlertsFeedTab(),
+                      _buildSettingsAndChartsTab(),
+                    ],
+                  ),
                 ),
+              ],
+            ),
     );
   }
 
@@ -262,8 +268,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(PIcons.notifications_off_outlined,
-                size: 42, color: AppTheme.error),
+            Icon(
+              PIcons.notifications_off_outlined,
+              size: 42,
+              color: AppTheme.error,
+            ),
             const SizedBox(height: 12),
             Text(
               _error ?? 'Failed loading notifications',
@@ -284,8 +293,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
   Widget _buildAlertsFeedTab() {
     final snap = _snapshot;
-    final visibleAlerts =
-        (snap?.alerts ?? const <AstroAlertItem>[]).where((a) => !a.dismissed).toList();
+    final visibleAlerts = (snap?.alerts ?? const <AstroAlertItem>[])
+        .where((a) => !a.dismissed)
+        .toList();
 
     if (visibleAlerts.isEmpty) {
       return Center(
@@ -337,14 +347,14 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     final severityColor = item.severity == 'major'
         ? AppTheme.warning
         : item.severity == 'notable'
-            ? AppTheme.secondary
-            : AppTheme.textMuted;
+        ? AppTheme.secondary
+        : AppTheme.textMuted;
 
     final timingChip = item.daysUntil == 0
         ? 'Today'
         : item.daysUntil > 0
-            ? 'In ${item.daysUntil}d'
-            : '${item.daysUntil.abs()}d ago';
+        ? 'In ${item.daysUntil}d'
+        : '${item.daysUntil.abs()}d ago';
 
     return InkWell(
       key: Key('alert_card_${item.id}'),
@@ -366,38 +376,42 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           children: [
             Row(
               children: [
-                _pillBadge(
-                  label: isClient ? 'CLIENT CHECK-IN' : 'PERSONAL',
-                  color: badgeColor,
-                  hPad: 8,
-                  vPad: 3,
-                  bordered: true,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.6,
-                ),
-                const SizedBox(width: 8),
-                _pillBadge(
-                  label: timingChip,
-                  color: severityColor,
-                  bgAlpha: 0.14,
-                  vPad: 3,
-                ),
-                if (item.category == 'dasha_shift') ...[
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: _pillBadge(
-                      badgeKey: Key('alert_dasha_badge_${item.id}'),
-                      label: 'DASHA',
-                      color: AppTheme.gold,
-                      vPad: 3,
-                      bordered: true,
-                      borderAlpha: 0.45,
-                      fontWeight: FontWeight.w800,
-                      icon: PIcons.auto_graph_rounded,
-                    ),
+                // Wraps instead of overflowing on narrow screens / big text.
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      _pillBadge(
+                        label: isClient ? 'CLIENT CHECK-IN' : 'PERSONAL',
+                        color: badgeColor,
+                        hPad: 8,
+                        vPad: 3,
+                        bordered: true,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.6,
+                      ),
+                      _pillBadge(
+                        label: timingChip,
+                        color: severityColor,
+                        bgAlpha: 0.14,
+                        vPad: 3,
+                      ),
+                      if (item.category == 'dasha_shift')
+                        _pillBadge(
+                          badgeKey: Key('alert_dasha_badge_${item.id}'),
+                          label: 'DASHA',
+                          color: AppTheme.gold,
+                          vPad: 3,
+                          bordered: true,
+                          borderAlpha: 0.45,
+                          fontWeight: FontWeight.w800,
+                          icon: PIcons.auto_graph_rounded,
+                        ),
+                    ],
                   ),
-                ],
-                const Spacer(),
+                ),
                 PopupMenuButton<String>(
                   tooltip: 'Alert actions',
                   icon: Icon(PIcons.more_horiz, color: AppTheme.textMuted),
@@ -405,22 +419,40 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     if (value == 'dismiss') {
                       await NotificationBusService.instance.dismiss(item.id);
                     } else if (value == 'snooze_24') {
-                      await NotificationBusService.instance
-                          .snooze(item.id, hours: 24);
+                      await NotificationBusService.instance.snooze(
+                        item.id,
+                        hours: 24,
+                      );
                     } else if (value == 'snooze_72') {
-                      await NotificationBusService.instance
-                          .snooze(item.id, hours: 72);
+                      await NotificationBusService.instance.snooze(
+                        item.id,
+                        hours: 72,
+                      );
                     } else if (value == 'snooze_168') {
-                      await NotificationBusService.instance
-                          .snooze(item.id, hours: 168);
+                      await NotificationBusService.instance.snooze(
+                        item.id,
+                        hours: 168,
+                      );
                     }
                   },
                   itemBuilder: (_) => const [
-                    PopupMenuItem(value: 'snooze_24', child: Text('Snooze 24 hours')),
-                    PopupMenuItem(value: 'snooze_72', child: Text('Snooze 3 days')),
-                    PopupMenuItem(value: 'snooze_168', child: Text('Snooze 7 days')),
+                    PopupMenuItem(
+                      value: 'snooze_24',
+                      child: Text('Snooze 24 hours'),
+                    ),
+                    PopupMenuItem(
+                      value: 'snooze_72',
+                      child: Text('Snooze 3 days'),
+                    ),
+                    PopupMenuItem(
+                      value: 'snooze_168',
+                      child: Text('Snooze 7 days'),
+                    ),
                     PopupMenuDivider(),
-                    PopupMenuItem(value: 'dismiss', child: Text('Dismiss alert')),
+                    PopupMenuItem(
+                      value: 'dismiss',
+                      child: Text('Dismiss alert'),
+                    ),
                   ],
                 ),
               ],
@@ -446,7 +478,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             const SizedBox(height: 10),
             Row(
               children: [
-                Icon(PIcons.person_outline, size: 14, color: AppTheme.textMuted),
+                Icon(
+                  PIcons.person_outline,
+                  size: 14,
+                  color: AppTheme.textMuted,
+                ),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
@@ -460,7 +496,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   ),
                 ),
                 TextButton.icon(
-                  onPressed: () => NotificationBusService.instance.dismiss(item.id),
+                  onPressed: () =>
+                      NotificationBusService.instance.dismiss(item.id),
                   icon: const Icon(PIcons.check_rounded, size: 16),
                   label: const Text('Dismiss'),
                   style: TextButton.styleFrom(
@@ -478,7 +515,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
   Widget _buildSettingsAndChartsTab() {
     final prefs = _editingPrefs ?? const NotificationPreferences();
-    final monitored = _snapshot?.monitoredCharts ?? const <MonitoredChartSummary>[];
+    final monitored =
+        _snapshot?.monitoredCharts ?? const <MonitoredChartSummary>[];
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -491,7 +529,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               contentPadding: EdgeInsets.zero,
               title: Text(
                 'Enable Proactive Notification Bus',
-                style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               subtitle: Text(
                 'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.',
@@ -506,7 +547,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               contentPadding: EdgeInsets.zero,
               title: Text(
                 'Auto-Alert on Investigator Chart',
-                style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  color: AppTheme.text,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               subtitle: Text(
                 'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).',
@@ -526,9 +570,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     value: prefs.defaultLeadDays,
                     options: const [0, 1, 2, 3, 5, 7, 14, 30],
                     format: (d) => d == 0 ? 'Same day' : '$d days before',
-                    onChanged: (d) => _savePreferences(
-                      prefs.copyWith(defaultLeadDays: d),
-                    ),
+                    onChanged: (d) =>
+                        _savePreferences(prefs.copyWith(defaultLeadDays: d)),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -538,9 +581,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     value: prefs.horizonDays,
                     options: const [7, 14, 21, 30, 45, 60, 90],
                     format: (d) => 'Next $d days',
-                    onChanged: (d) => _savePreferences(
-                      prefs.copyWith(horizonDays: d),
-                    ),
+                    onChanged: (d) =>
+                        _savePreferences(prefs.copyWith(horizonDays: d)),
                   ),
                 ),
               ],
@@ -553,7 +595,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     label: 'Check Cadence',
                     value: prefs.checkIntervalMinutes,
                     options: const [15, 30, 60, 120, 360, 720, 1440],
-                    format: (m) => m >= 60 ? 'Every ${m ~/ 60}h' : 'Every ${m}m',
+                    format: (m) =>
+                        m >= 60 ? 'Every ${m ~/ 60}h' : 'Every ${m}m',
                     onChanged: (m) => _savePreferences(
                       prefs.copyWith(checkIntervalMinutes: m),
                     ),
@@ -569,9 +612,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
                     ),
                     value: prefs.quietHoursEnabled,
-                    onChanged: (v) => _savePreferences(
-                      prefs.copyWith(quietHoursEnabled: v),
-                    ),
+                    onChanged: (v) =>
+                        _savePreferences(prefs.copyWith(quietHoursEnabled: v)),
                   ),
                 ),
               ],
@@ -634,7 +676,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               ),
             ];
             return [
-              for (final (keyName, title, value, updateCat) in categoryDefs) ...[
+              for (final (keyName, title, value, updateCat)
+                  in categoryDefs) ...[
                 _catSwitch(
                   key: Key(keyName),
                   title: title,
@@ -741,11 +784,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   }.entries)
                     ActionChip(
                       key: Key('notify_case_people_${c.key}'),
-                      avatar: Icon(PIcons.people_outline_rounded,
-                          size: 16, color: AppTheme.secondary),
+                      avatar: Icon(
+                        PIcons.people_outline_rounded,
+                        size: 16,
+                        color: AppTheme.secondary,
+                      ),
                       label: Text('People in ${c.value}'),
-                      onPressed: () => showCaseAlertsSheet(context,
-                          caseId: c.key, caseTitle: c.value),
+                      onPressed: () => showCaseAlertsSheet(
+                        context,
+                        caseId: c.key,
+                        caseTitle: c.value,
+                      ),
                     ),
                 ],
               ),
@@ -756,8 +805,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 final roleColor = isClient
                     ? AppTheme.gold
                     : m.isInvestigator
-                        ? AppTheme.primary
-                        : AppTheme.secondary;
+                    ? AppTheme.primary
+                    : AppTheme.secondary;
                 return SwitchListTile(
                   key: Key('chart_alert_sub_${m.caseId}_${m.chartId}'),
                   contentPadding: EdgeInsets.zero,
@@ -787,10 +836,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     m.isLocked
                         ? 'Chart is locked — unlock to evaluate alerts.'
                         : isClient
-                            ? 'Opt-in practitioner prompt (e.g. "${m.chartLabel}\'s Saturn Return is coming up; check in?")'
-                            : m.isInvestigator
-                                ? 'Automatic personal actionable alerts (unless opted out).'
-                                : 'Opt-in personal chart tracking.',
+                        ? 'Opt-in practitioner prompt (e.g. "${m.chartLabel}\'s Saturn Return is coming up; check in?")'
+                        : m.isInvestigator
+                        ? 'Automatic personal actionable alerts (unless opted out).'
+                        : 'Opt-in personal chart tracking.',
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                   ),
                   value: m.alertsEnabled,
@@ -810,10 +859,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       : (v) async {
                           await NotificationBusService.instance
                               .setChartSubscription(
-                            caseId: m.caseId,
-                            chartId: m.chartId,
-                            enabled: v,
-                          );
+                                caseId: m.caseId,
+                                chartId: m.chartId,
+                                enabled: v,
+                              );
                         },
                 );
               }),
@@ -824,10 +873,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     );
   }
 
-  Widget _sectionCard({
-    required String title,
-    required List<Widget> children,
-  }) {
+  Widget _sectionCard({required String title, required List<Widget> children}) {
     return Material(
       color: AppTheme.surface,
       shape: RoundedRectangleBorder(
@@ -929,7 +975,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5)),
+        Text(
+          label,
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+        ),
         const SizedBox(height: 4),
         DropdownButtonFormField<T>(
           value: safeValue,
@@ -941,8 +990,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             filled: true,
             fillColor: AppTheme.surfaceHighlight,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 8,
+            ),
           ),
           items: options
               .map(
