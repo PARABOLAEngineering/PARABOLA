@@ -89,7 +89,19 @@ android {
             (project.findProperty("parabolaVersionCode") as? String)?.trim()?.toIntOrNull()
         val overrideVersionName =
             (project.findProperty("parabolaVersionName") as? String)?.trim()?.takeIf { it.isNotEmpty() }
-        versionCode = overrideVersionCode ?: flutter.versionCode
+        // Without an explicit code (release scripts pass one), use the git
+        // commit count so every build from a new commit installs as newer and
+        // is told apart in Settings > Apps. An explicit --build-number still wins.
+        val gitCommitCount = runCatching {
+            providers.exec {
+                commandLine("git", "rev-list", "--count", "HEAD")
+                isIgnoreExitValue = true
+            }.standardOutput.asText.get().trim().toIntOrNull()
+        }.getOrNull()
+        versionCode = overrideVersionCode
+            ?: flutter.versionCode.takeIf { it > 1 }
+            ?: gitCommitCount
+            ?: flutter.versionCode
         versionName = overrideVersionName ?: flutter.versionName
     }
 

@@ -144,7 +144,7 @@ flutter test --no-pub test/platform_compatibility_test.dart
 
 # Play AAB shape (needs Android SDK/NDK)
 ./scripts/build_android_apk.sh --play --unsigned
-unzip -Z1 dist/play/PARABOLA-play-release.aab \
+unzip -Z1 dist/play/PARABOLA-play-*-release.aab \
   | grep -E '^base/lib/(arm64-v8a|armeabi-v7a|x86_64)/libparabola\.so$'
 ```
 

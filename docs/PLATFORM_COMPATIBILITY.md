@@ -143,7 +143,7 @@ ARM64 device. Fixed in `core/LaminarOne/src/simd_cheb.rs`.
 
 # Play: AAB with 32/64-bit phones + Chromebooks
 ./scripts/build_android_apk.sh --play --unsigned
-unzip -Z1 dist/play/PARABOLA-play-release.aab \
+unzip -Z1 dist/play/PARABOLA-play-*-release.aab \
   | grep -E '^base/lib/(arm64-v8a|armeabi-v7a|x86_64)/libparabola\.so$'
 ```
 

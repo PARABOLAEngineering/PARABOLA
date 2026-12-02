@@ -97,7 +97,11 @@ GRADLE_EXTRA_ARGS=("-PparabolaFdroid=true")
 [ "$GRADLE_TASK" = "assembleRelease" ] && GRADLE_EXTRA_ARGS+=("-Psplit-per-abi=true")
 [ "$UNSIGNED_MODE" -eq 1 ] && GRADLE_EXTRA_ARGS+=("-PparabolaUnsignedRelease=true")
 [ "$OFFLINE_MODE" -eq 1 ] && GRADLE_EXTRA_ARGS+=("--offline")
-[ -n "$VERSION_CODE_OVERRIDE" ] && GRADLE_EXTRA_ARGS+=("-PparabolaVersionCode=$VERSION_CODE_OVERRIDE")
+# --version-code wins; otherwise the commit count (see parabola_build_number).
+export PARABOLA_BUILD_NUMBER="${VERSION_CODE_OVERRIDE:-$(parabola_build_number)}"
+GRADLE_EXTRA_ARGS+=("-PparabolaVersionCode=$PARABOLA_BUILD_NUMBER" "-PparabolaVersionName=$(parabola_version_name)")
+VERSION_TAG="$(parabola_version_tag)"
+echo "==> PARABOLA $(parabola_version_name) build $PARABOLA_BUILD_NUMBER ($(parabola_git_sha))"
 
 # Store edition: forward PARABOLA_EDITION and the ad unit ids to Dart.
 while IFS= read -r _edition_arg; do
@@ -157,7 +161,7 @@ copy_split_apks() {
       "$ROOT_DIR/flutter_ui/build/app/outputs/flutter-apk/app-${abi}-release.apk"; do
       if [ -f "$cand" ]; then
         require_ephemeris "$cand"
-        cp -f "$cand" "$out_dir/${prefix}${abi}${suffix}.apk"
+        cp -f "$cand" "$out_dir/${prefix}${abi}-${VERSION_TAG}${suffix}.apk"
         break
       fi
     done
@@ -174,7 +178,7 @@ if [ "$PLAY_MODE" -eq 1 ]; then
     exit 1
   fi
   require_ephemeris "$AAB_SRC"
-  cp -f "$AAB_SRC" "$PLAY_DIST/PARABOLA-play-release.aab"
+  cp -f "$AAB_SRC" "$PLAY_DIST/PARABOLA-play-${VERSION_TAG}-release.aab"
   (cd "$PLAY_DIST" && write_sha256_file . "SHA256SUMS.txt" ./*.aab)
   echo "==> Play (phones + Chromebooks) AAB staged in $PLAY_DIST:"
   ls -lh "$PLAY_DIST"/*
@@ -192,7 +196,7 @@ elif [ "$UNSIGNED_MODE" -eq 0 ]; then
   if [ "$GRADLE_TASK" = "bundleRelease" ]; then
     rm -f "$SIGNED_DIST"/*.aab
     AAB_SRC="$(find "$ROOT_DIR/flutter_ui/build/app/outputs/bundle/release" -maxdepth 1 -name '*.aab' | head -n 1 || true)"
-    [ -n "$AAB_SRC" ] && [ -f "$AAB_SRC" ] && cp -f "$AAB_SRC" "$SIGNED_DIST/PARABOLA-android-release-signed.aab"
+    [ -n "$AAB_SRC" ] && [ -f "$AAB_SRC" ] && cp -f "$AAB_SRC" "$SIGNED_DIST/PARABOLA-android-${VERSION_TAG}-release-signed.aab"
   else
     rm -f "$SIGNED_DIST"/*.apk
     copy_split_apks "$SIGNED_DIST" "PARABOLA-android-" "-signed"

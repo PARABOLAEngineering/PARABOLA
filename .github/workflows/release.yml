@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Install Linux test dependencies
         run: |
@@ -77,6 +79,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Install Linux build dependencies
         run: |
@@ -104,7 +108,9 @@ jobs:
         working-directory: flutter_ui
         run: |
           flutter pub get
-          flutter build linux --release
+          ROOT_DIR="$GITHUB_WORKSPACE"; source "$ROOT_DIR/scripts/lib/build_common.sh"
+          mapfile -t VERSION_ARGS < <(parabola_edition_flutter_args)
+          flutter build linux --release "${VERSION_ARGS[@]}"
 
       - name: Audit portable glibc floor (Ubuntu 22.04 / glibc 2.35)
         env:
@@ -152,6 +158,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Install build dependencies
         run: |
@@ -188,7 +196,7 @@ jobs:
           export ANDROID_NDK_HOME="$NDK_DIR"
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a,armeabi-v7a,x86_64
-          ./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
+          ./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk
 
       - name: Upload F-Droid Android artifacts
         uses: actions/upload-artifact@v4
@@ -221,8 +229,8 @@ jobs:
           mkdir -p dist/android-signed
           APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)"
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            src="dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-${abi}-release.apk"
-            dst="dist/android-signed/PARABOLA-android-${abi}-signed.apk"
+            src="$(ls dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-${abi}-*-release.apk)"
+            dst="dist/android-signed/$(basename "$src" -release.apk | sed 's/^org\.deptoftheunseen\.PARABOLA-fdroid-/PARABOLA-android-/')-signed.apk"
             cp -f "$src" "$dst"
             "$APKSIGNER" verify --print-certs "$dst"
           done
@@ -245,6 +253,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Install build dependencies
         run: |
@@ -284,7 +294,7 @@ jobs:
 
       - name: Audit the Play bundle (ABIs, no Vault, no personal data)
         run: |
-          AAB=dist/play/PARABOLA-play-release.aab
+          AAB="$(ls dist/play/PARABOLA-play-*-release.aab)"
           unzip -Z1 "$AAB" | grep '^base/lib/arm64-v8a/libparabola\.so$' >/dev/null || { echo "ERROR: arm64 native core missing"; exit 1; }
           unzip -Z1 "$AAB" | grep '^base/lib/armeabi-v7a/libparabola\.so$' >/dev/null || { echo "ERROR: 32-bit ARM native core missing"; exit 1; }
           unzip -Z1 "$AAB" | grep '^base/lib/x86_64/libparabola\.so$' >/dev/null || { echo "ERROR: x86_64 Chromebook native core missing"; exit 1; }
@@ -313,7 +323,8 @@ jobs:
           printf '%s' "$PARABOLA_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
           export PARABOLA_KEYSTORE_PATH="$KEYSTORE_FILE"
           ./scripts/build_android_apk.sh --play
-          cp -f dist/play/PARABOLA-play-release.aab dist/play/PARABOLA-play-release-signed.aab
+          AAB="$(ls dist/play/PARABOLA-play-*-release.aab)"
+          cp -f "$AAB" "${AAB%-release.aab}-release-signed.aab"
 
       - name: Clean up ephemeral Android signing keystore
         if: always()
@@ -339,6 +350,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -392,6 +405,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Install Rust stable & Apple targets
         uses: dtolnay/rust-toolchain@stable
@@ -439,6 +454,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Verify Xcode & macOS iOS toolchain
         run: |
@@ -558,6 +575,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -586,7 +605,7 @@ jobs:
             - **Linux arm64** (`PARABOLA-linux-arm64.tar.xz`, `PARABOLA-cli-linux-arm64.tar.xz`, `aarch64` `.flatpak`, `arm64` `.snap`; Raspberry Pi 4/5 and ARM laptops) — **CI-built, currently untested on hardware**
             - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
             - **Android Pure-FOSS F-Droid Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned audit APKs (F-Droid signs with its own release key)**
-            - **Android Play AAB** (`PARABOLA-play-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
+            - **Android Play AAB** (`PARABOLA-play-*-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
             - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
             - **Windows ARM64** (`PARABOLA-Windows-arm64-Portable.zip`, `.msix`; Snapdragon and other ARM laptops) — **CI-built, currently untested on hardware**
             - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, notarized when Apple credentials are configured; currently untested on hardware**

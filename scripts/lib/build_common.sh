@@ -124,9 +124,43 @@ check_macho_ffi_symbols() {
   fi
 }
 
+# Release identity. The semantic version lives only in flutter_ui/pubspec.yaml.
+# The build number is the commit count (it only goes up, and the same commit
+# always gets the same number), so two APKs with different numbers come from
+# different sources. PARABOLA_BUILD_NUMBER overrides it (e.g. F-Droid metadata).
+# CI must check out full history (fetch-depth: 0) or the count collapses to 1.
+parabola_version_name() {
+  sed -n 's/^version: *\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' "$ROOT_DIR/flutter_ui/pubspec.yaml" | head -n 1
+}
+
+parabola_build_number() {
+  if [ -n "${PARABOLA_BUILD_NUMBER:-}" ]; then
+    printf '%s\n' "$PARABOLA_BUILD_NUMBER"
+  else
+    git -C "$ROOT_DIR" rev-list --count HEAD 2>/dev/null || printf '1\n'
+  fi
+}
+
+parabola_git_sha() {
+  local sha
+  sha="$(git -C "$ROOT_DIR" rev-parse --short=8 HEAD 2>/dev/null)" || { printf 'unknown\n'; return 0; }
+  git -C "$ROOT_DIR" diff --quiet HEAD -- 2>/dev/null || sha="$sha-dirty"
+  printf '%s\n' "$sha"
+}
+
+# File-name-safe tag for artifacts, e.g. 1.0.0-120 (no '+': GitHub mangles it).
+parabola_version_tag() {
+  printf '%s-%s\n' "$(parabola_version_name)" "$(parabola_build_number)"
+}
+
 # Store-edition build wiring. `PARABOLA_EDITION=store` must be exported by the
 # caller; the ad unit ids are optional and only used by the store provider.
+# Every build also gets its version, build number and source hash from here.
 parabola_edition_flutter_args() {
+  printf '%s\n' "--build-name=$(parabola_version_name)" "--build-number=$(parabola_build_number)" \
+    "--dart-define=PARABOLA_VERSION=$(parabola_version_name)" \
+    "--dart-define=PARABOLA_BUILD_NUMBER=$(parabola_build_number)" \
+    "--dart-define=PARABOLA_GIT_SHA=$(parabola_git_sha)"
   if [ "${PARABOLA_EDITION:-}" != "store" ]; then
     return 0
   fi
@@ -142,18 +176,22 @@ parabola_edition_flutter_args() {
 
 # Gradle receives dart-defines as Base64-encoded entries joined by commas.
 parabola_edition_gradle_args() {
-  if [ "${PARABOLA_EDITION:-}" != "store" ]; then
-    return 0
-  fi
   local entries="" name value b64
-  for name in PARABOLA_EDITION PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT \
+  for name in PARABOLA_VERSION PARABOLA_BUILD_NUMBER PARABOLA_GIT_SHA \
+    PARABOLA_EDITION PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT \
     PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT; do
-    if [ "$name" = "PARABOLA_EDITION" ]; then
-      value="store"
-    else
-      eval "value=\${$name:-}"
-      [ -n "$value" ] || continue
-    fi
+    case "$name" in
+      PARABOLA_VERSION) value="$(parabola_version_name)" ;;
+      PARABOLA_BUILD_NUMBER) value="$(parabola_build_number)" ;;
+      PARABOLA_GIT_SHA) value="$(parabola_git_sha)" ;;
+      PARABOLA_EDITION)
+        [ "${PARABOLA_EDITION:-}" = "store" ] || continue
+        value="store" ;;
+      *)
+        [ "${PARABOLA_EDITION:-}" = "store" ] || continue
+        eval "value=\${$name:-}"
+        [ -n "$value" ] || continue ;;
+    esac
     b64="$(printf '%s' "$name=$value" | base64 | tr -d '\n')"
     if [ -n "$entries" ]; then entries="$entries,$b64"; else entries="$b64"; fi
   done

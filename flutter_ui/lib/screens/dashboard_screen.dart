@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../app_version.dart';
 import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
@@ -2260,6 +2261,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => showSupportParabolaSheet(context),
             ),
             IosGroupedRow(
+              key: const Key('settings_version_row'),
+              icon: PIcons.info_outline_rounded,
+              iconBgColor: const Color(0xFF8E8E93),
+              title: 'Version',
+              subtitle: appVersionLabel,
+            ),
+            IosGroupedRow(
               key: const Key('settings_licenses_row'),
               icon: PIcons.gavel_rounded,
               iconBgColor: const Color(0xFF5E5CE6),
@@ -2268,7 +2276,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: 'PARABOLA',
-                applicationVersion: '1.0.0',
+                applicationVersion: appVersionLabel,
                 applicationLegalese:
                     'Apache-2.0 • Laminar One (Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • NASA Imagery (public domain; Jupiter image CC BY Kevin M. Gill) • Pre-1929 Public Domain Classical Texts',
               ),

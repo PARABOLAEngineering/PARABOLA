@@ -249,7 +249,7 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 | :--- | :--- | :--- |
 | **Linux x64** | `PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz` | **Tested** |
 | **Android (F-Droid Pure-FOSS)** | `org.deptoftheunseen.PARABOLA-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
-| **Android Play + ChromeOS** | `PARABOLA-play-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
+| **Android Play + ChromeOS** | `PARABOLA-play-<version>-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
 | **Windows x64** | `PARABOLA-Windows-x64-Portable.zip`, `PARABOLA-Windows-x64-Store.msix` | **CI-built — currently untested on physical hardware** |
 | **macOS** | `PARABOLA-macos-arm64.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
 | **iOS (Unsigned IPA)** | `PARABOLA-ios-arm64-unsigned.ipa` (AltStore / TrollStore) | **CI-built — currently untested on physical hardware** |

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app_version.dart';
 import '../monetization/ad_bridge.dart';
 import '../monetization/ad_provider.dart';
 import '../monetization/edition.dart';
@@ -474,7 +475,7 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                         showLicensePage(
                           context: context,
                           applicationName: 'PARABOLA',
-                          applicationVersion: '1.0.0',
+                          applicationVersion: appVersionLabel,
                           applicationLegalese:
                               'Apache-2.0 • Laminar One (Rust + JPL DE441 & NASA AST300) • GeoNames CC BY 4.0 • DejaVu • Mononoki OFL-1.1',
                         );

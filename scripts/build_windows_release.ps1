@@ -58,7 +58,17 @@ $PrebuiltDir = Join-Path $RootDir "flutter_ui\windows\prebuilt\$Arch"
 New-Item -ItemType Directory -Path $PrebuiltDir -Force | Out-Null
 Copy-Item -Path $DllSource -Destination (Join-Path $PrebuiltDir "parabola.dll") -Force
 
-$DartDefines = @()
+# Same release identity as scripts/lib/build_common.sh: pubspec version,
+# commit-count build number, short source hash.
+$VersionName = (Select-String -Path (Join-Path $RootDir "flutter_ui\pubspec.yaml") -Pattern '^version:\s*(\d+\.\d+\.\d+)').Matches[0].Groups[1].Value
+$BuildNumber = if ($env:PARABOLA_BUILD_NUMBER) { $env:PARABOLA_BUILD_NUMBER } else { (git -C $RootDir rev-list --count HEAD).Trim() }
+$GitSha = (git -C $RootDir rev-parse --short=8 HEAD).Trim()
+$DartDefines = @(
+    "--build-name=$VersionName", "--build-number=$BuildNumber",
+    "--dart-define=PARABOLA_VERSION=$VersionName",
+    "--dart-define=PARABOLA_BUILD_NUMBER=$BuildNumber",
+    "--dart-define=PARABOLA_GIT_SHA=$GitSha"
+)
 if (-not [string]::IsNullOrWhiteSpace($DonateUrl)) {
     $DartDefines += "--dart-define=PARABOLA_DONATE_URL=$DonateUrl"
 }

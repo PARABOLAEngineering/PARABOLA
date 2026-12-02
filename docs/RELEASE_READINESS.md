@@ -29,7 +29,7 @@ disagrees. Do not hand-edit derived versions.
 | :--- | :--- | :--- | :--- | :--- |
 | Linux x64 | `release.yml` → `build-linux-x64` | `build_linux_bundle.sh` | `.tar.xz`, CLI tarball, Flatpak, Snap | Tarball floor: glibc 2.35 (built on Ubuntu 22.04); Flatpak/Snap carry their own runtime |
 | Android F-Droid | `build-android-fdroid` | `build_android_apk.sh --fdroid --unsigned` | split APKs | Signed by F-Droid |
-| Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-release.aab` | arm64 + armeabi-v7a phones + x86_64 Chromebooks; Play splits per ABI |
+| Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-<version>-release.aab` | arm64 + armeabi-v7a phones + x86_64 Chromebooks; Play splits per ABI |
 | Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | Windows 10 1809+; CI-built, untested on hardware |
 | macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | macOS 12+ universal (Apple Silicon + Intel); signed with hardened runtime, notarized and stapled |
 | iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | iOS/iPadOS 15+; TestFlight upload when ASC API key exists |
@@ -115,8 +115,8 @@ cd flutter_ui && flutter analyze --no-pub --no-fatal-infos lib test && flutter t
 ChromeOS-specific checks (run against the Play AAB):
 
 ```bash
-unzip -Z1 dist/play/PARABOLA-play-release.aab | grep -E 'lib/x86_64/libparabola\.so|lib/arm64-v8a/libparabola\.so'
-unzip -Z1 dist/play/PARABOLA-play-release.aab | grep -c PARABOLA_VAULT   # must be 0
+unzip -Z1 dist/play/PARABOLA-play-*-release.aab | grep -E 'lib/x86_64/libparabola\.so|lib/arm64-v8a/libparabola\.so'
+unzip -Z1 dist/play/PARABOLA-play-*-release.aab | grep -c PARABOLA_VAULT   # must be 0
 ```
 
 On a Chromebook: install from Play internal testing, verify freeform/resizable
