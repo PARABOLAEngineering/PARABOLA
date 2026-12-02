@@ -234,7 +234,30 @@ class MainActivity : FlutterActivity() {
                 val mime = call.argument<String>("mimeType") ?: inferMimeType(rawPath)
                 val title = call.argument<String>("title") ?: "Share File"
                 val text = call.argument<String>("text")
-                try {
+                val many = call.argument<List<String>>("paths")
+                if (many != null && many.size > 1) {
+                    // Several files (e.g. a slide carousel) in one share sheet.
+                    try {
+                        val uris = ArrayList<android.net.Uri>()
+                        for (p in many) {
+                            val f = ensureFileProviderReachable(File(p))
+                            uris.add(FileProvider.getUriForFile(this, "$packageName.fileprovider", f))
+                        }
+                        val clip = ClipData.newUri(contentResolver, title, uris[0])
+                        for (i in 1 until uris.size) clip.addItem(ClipData.Item(uris[i]))
+                        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                            type = mime
+                            putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+                            if (!text.isNullOrBlank()) putExtra(Intent.EXTRA_TEXT, text)
+                            clipData = clip
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        startActivity(Intent.createChooser(intent, title))
+                        result.success(true)
+                    } catch (e: Throwable) {
+                        result.error("SHARE_FAILED", e.message, null)
+                    }
+                } else try {
                     val shareableFile = ensureFileProviderReachable(File(rawPath))
                     val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", shareableFile)
                     val intent = Intent(Intent.ACTION_SEND).apply {
