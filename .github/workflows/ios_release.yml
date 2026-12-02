@@ -40,6 +40,16 @@ concurrency:
   group: ios-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
+env:
+  # `secrets` can't appear in `if:`; steps test these flags instead.
+  HAS_IOS_API_ISSUER_ID: ${{ secrets.IOS_API_ISSUER_ID != '' }}
+  HAS_IOS_API_KEY_ID: ${{ secrets.IOS_API_KEY_ID != '' }}
+  HAS_IOS_API_PRIVATE_KEY_BASE64: ${{ secrets.IOS_API_PRIVATE_KEY_BASE64 != '' }}
+  HAS_IOS_BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' }}
+  HAS_IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD != '' }}
+  HAS_IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' }}
+  HAS_IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID != '' }}
+
 jobs:
   build-ios:
     name: iOS Build & Binary Audit
@@ -107,10 +117,10 @@ jobs:
         if: >-
           ${{
             ((inputs.build_mode || '') == 'signed-ipa' || (inputs.build_mode || '') == 'all') &&
-            secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' &&
-            secrets.IOS_P12_PASSWORD != '' &&
-            secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' &&
-            secrets.IOS_TEAM_ID != ''
+            env.HAS_IOS_BUILD_CERTIFICATE_BASE64 == 'true' &&
+            env.HAS_IOS_P12_PASSWORD == 'true' &&
+            env.HAS_IOS_PROVISIONING_PROFILE_BASE64 == 'true' &&
+            env.HAS_IOS_TEAM_ID == 'true'
           }}
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
@@ -159,9 +169,9 @@ jobs:
       - name: Upload signed IPA to TestFlight (when App Store Connect API key is configured)
         if: >-
           ${{
-            secrets.IOS_API_KEY_ID != '' &&
-            secrets.IOS_API_ISSUER_ID != '' &&
-            secrets.IOS_API_PRIVATE_KEY_BASE64 != ''
+            env.HAS_IOS_API_KEY_ID == 'true' &&
+            env.HAS_IOS_API_ISSUER_ID == 'true' &&
+            env.HAS_IOS_API_PRIVATE_KEY_BASE64 == 'true'
           }}
         env:
           IOS_API_KEY_ID: ${{ secrets.IOS_API_KEY_ID }}

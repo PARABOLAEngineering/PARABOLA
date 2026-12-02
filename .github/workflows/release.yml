@@ -14,6 +14,17 @@ on:
 permissions:
   contents: write
 
+env:
+  # `secrets` can't appear in `if:`; steps test these flags instead.
+  HAS_IOS_BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' }}
+  HAS_IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD != '' }}
+  HAS_IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' }}
+  HAS_IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID != '' }}
+  HAS_PARABOLA_KEYSTORE_BASE64: ${{ secrets.PARABOLA_KEYSTORE_BASE64 != '' }}
+  HAS_PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD != '' }}
+  HAS_PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS != '' }}
+  HAS_PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD != '' }}
+
 jobs:
   verify-parity-and-tests:
     name: legacy ephemeris Parity & Release Gate
@@ -207,10 +218,10 @@ jobs:
       - name: Build signed Android release APKs (when Android keystore secrets are configured)
         if: >-
           ${{
-            secrets.PARABOLA_KEYSTORE_BASE64 != '' &&
-            secrets.PARABOLA_KEYSTORE_PASSWORD != '' &&
-            secrets.PARABOLA_KEY_ALIAS != '' &&
-            secrets.PARABOLA_KEY_PASSWORD != ''
+            env.HAS_PARABOLA_KEYSTORE_BASE64 == 'true' &&
+            env.HAS_PARABOLA_KEYSTORE_PASSWORD == 'true' &&
+            env.HAS_PARABOLA_KEY_ALIAS == 'true' &&
+            env.HAS_PARABOLA_KEY_PASSWORD == 'true'
           }}
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
@@ -304,10 +315,10 @@ jobs:
       - name: Build signed Play AAB (when Android keystore secrets are configured)
         if: >-
           ${{
-            secrets.PARABOLA_KEYSTORE_BASE64 != '' &&
-            secrets.PARABOLA_KEYSTORE_PASSWORD != '' &&
-            secrets.PARABOLA_KEY_ALIAS != '' &&
-            secrets.PARABOLA_KEY_PASSWORD != ''
+            env.HAS_PARABOLA_KEYSTORE_BASE64 == 'true' &&
+            env.HAS_PARABOLA_KEYSTORE_PASSWORD == 'true' &&
+            env.HAS_PARABOLA_KEY_ALIAS == 'true' &&
+            env.HAS_PARABOLA_KEY_PASSWORD == 'true'
           }}
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
@@ -497,10 +508,10 @@ jobs:
       - name: Build signed iOS IPA (when Apple signing secrets are configured)
         if: >-
           ${{
-            secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' &&
-            secrets.IOS_P12_PASSWORD != '' &&
-            secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' &&
-            secrets.IOS_TEAM_ID != ''
+            env.HAS_IOS_BUILD_CERTIFICATE_BASE64 == 'true' &&
+            env.HAS_IOS_P12_PASSWORD == 'true' &&
+            env.HAS_IOS_PROVISIONING_PROFILE_BASE64 == 'true' &&
+            env.HAS_IOS_TEAM_ID == 'true'
           }}
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}

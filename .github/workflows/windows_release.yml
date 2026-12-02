@@ -11,6 +11,9 @@ on:
 jobs:
   build-windows-x64:
     runs-on: windows-latest
+    env:
+      # `secrets` can't appear in `if:`; expose whether the cert is set instead.
+      HAS_STORE_CERT: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +41,7 @@ jobs:
         run: .\scripts\build_windows_release.ps1 -EpheProfile "${{ inputs.ephe_profile || 'full' }}"
 
       - name: Build Microsoft Store MSIX (when signing certificate is configured)
-        if: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 != '' }}
+        if: env.HAS_STORE_CERT == 'true'
         shell: pwsh
         env:
           PARABOLA_WINDOWS_PFX_BASE64: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}
@@ -58,7 +61,7 @@ jobs:
           path: dist/PARABOLA-Windows-x64-Portable.zip
 
       - name: Upload Microsoft Store MSIX
-        if: ${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 != '' }}
+        if: env.HAS_STORE_CERT == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: PARABOLA-Windows-x64-Store
