@@ -1749,9 +1749,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 aspectName: name,
                 orbDeg: orb,
                 isApplying: applying,
-                dateDisplay: controller.utcDatetime.isNotEmpty
-                    ? controller.utcDatetime
-                    : formatJdUtc(controller.currentJd),
+                dateDisplay: controller.displayMoment,
                 accentColor: color,
               ),
               child: Container(

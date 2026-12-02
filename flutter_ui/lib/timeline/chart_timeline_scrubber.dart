@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';
@@ -94,8 +95,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
             : controller.activeChapterForProgress(controller.progress);
         final previewProgress = controller.hoverProgress ??
             (controller.isScrubbing ? controller.progress : null);
-        final currentDisplay =
-            frame?.displayUtc ?? deepTimeJdToDisplayUtc(controller.currentJd);
+        final currentDisplay = controller.displayAt(controller.currentJd);
         final rawNowP = (nowUtcJd() - controller.spec.jdStartUt) /
             math.max(1.0, controller.spec.spanDays);
         final nowProgress =
@@ -707,7 +707,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
           slider: true,
           label: 'Orbital timeline position scrubber',
           value:
-              '${(controller.progress * 100).round()} percent, ${controller.currentFrame?.displayUtc ?? deepTimeJdToDisplayUtc(controller.currentJd)}',
+              '${(controller.progress * 100).round()} percent, ${controller.displayAt(controller.currentJd)}',
           increasedValue:
               '${((controller.progress + 0.02).clamp(0.0, 1.0) * 100).round()} percent',
           decreasedValue:

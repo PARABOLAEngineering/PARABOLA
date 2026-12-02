@@ -20,9 +20,7 @@ class _JdStatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = l10nOf(context);
-    final dtStr = controller.utcDatetime.isNotEmpty
-        ? controller.utcDatetime
-        : formatJdUtc(controller.currentJd);
+    final dtStr = controller.displayMoment;
     final jdLabel = 'JD ${controller.currentJd.toStringAsFixed(4)}';
     final isWound = controller.isWound;
 
@@ -88,7 +86,7 @@ class _JdStatusBar extends StatelessWidget {
               if (isWound) ...[
                 const SizedBox(width: 6),
                 Tooltip(
-                  message: l10n.chartRevertTooltip(formatJdUtc(controller.natalJd)),
+                  message: l10n.chartRevertTooltip(controller.displayNatalMoment),
                   child: InkWell(
                     key: const Key('chart_revert_start_time_btn'),
                     onTap: onRevertToStart ??
@@ -280,9 +278,10 @@ class _WindingOverlay extends StatelessWidget {
     final targetLon = controller.dragTargetLon;
     final deltaDeg = controller.dragDeltaLon;
     final liveJd = controller.resolvedDragJd ?? controller.currentJd;
-    final dtLabel = controller.utcDatetime.isNotEmpty
-        ? controller.utcDatetime
-        : formatJdUtc(liveJd);
+    final dtLabel = formatChartMoment(liveJd,
+        lat: controller.lat,
+        lon: controller.lon,
+        hasLocation: controller.hasLocation);
     final signPrefix = deltaDeg >= 0 ? '+' : '';
 
     return Container(
@@ -350,8 +349,13 @@ class _PlanetInspectorCard extends StatefulWidget {
   final Map<String, dynamic>? masterOfNativityReport;
   final String? masterPlanetName;
   final VoidCallback onClose;
+  /// The chart's place, so times read in its local zone (null: device zone).
+  final double? lat;
+  final double? lon;
 
   const _PlanetInspectorCard({
+    this.lat,
+    this.lon,
     required this.planet,
     required this.jdUt,
     required this.aspects,
@@ -934,7 +938,10 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     aspectName: aspName,
                     orbDeg: orb,
                     isApplying: applying,
-                    dateDisplay: formatJdUtc(jdUt),
+                    dateDisplay: formatChartMoment(jdUt,
+                        lat: widget.lat,
+                        lon: widget.lon,
+                        hasLocation: widget.lat != null),
                     accentColor: col,
                   ),
                   child: Container(
@@ -1110,7 +1117,7 @@ class _StepControls extends StatelessWidget {
             if (a11y.screenReaderOptimized && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
-                'Wound backward to ${formatJdUtc(controller.currentJd)}',
+                'Wound backward to ${controller.displayMoment}',
               );
             }
           },
@@ -1125,7 +1132,7 @@ class _StepControls extends StatelessWidget {
             if (a11y.screenReaderOptimized && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
-                'Wound forward to ${formatJdUtc(controller.currentJd)}',
+                'Wound forward to ${controller.displayMoment}',
               );
             }
           },

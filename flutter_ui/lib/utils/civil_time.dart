@@ -6,6 +6,10 @@ import 'package:intl/intl.dart';
 import '../ffi_bridge.dart';
 import '../theme.dart';
 import 'astro_symbols.dart' show jdToUtcDateTime;
+import '../timeline/timeline_models.dart' show deepTimeJdToDisplayUtc;
+
+/// The astronomical UTC stamp, for deep time.
+String deepTimeUtcLabel(double jd) => deepTimeJdToDisplayUtc(jd);
 
 /// Everyday dates and times for display: local time, in the clock style the
 /// person uses (their phone's 12/24-hour setting unless they chose one),
@@ -84,11 +88,20 @@ String formatJdAtPlace(double jd,
     bool seconds = false,
     bool weekday = true}) {
   Map<String, dynamic>? info;
-  if ((timezone != null || (lat != null && lon != null)) &&
-      ParabolaBridge.isAvailable) {
+  // The nearest-city lookup is the slow part; remember each place's zone so
+  // scrubbing only pays for the fast zone conversion.
+  final placeKey = lat != null && lon != null
+      ? '${lat.toStringAsFixed(3)},${lon.toStringAsFixed(3)}'
+      : null;
+  final zone = timezone ?? (placeKey == null ? null : _placeZones[placeKey]);
+  if ((zone != null || placeKey != null) && ParabolaBridge.isAvailable) {
     try {
-      info = ParabolaBridge()
-          .localTimeAt(jd, timezone: timezone, lat: lat, lon: lon);
+      info = ParabolaBridge().localTimeAt(jd,
+          timezone: zone, lat: zone == null ? lat : null, lon: zone == null ? lon : null);
+      if (placeKey != null && zone == null && info?['timezone'] is String) {
+        if (_placeZones.length > 256) _placeZones.clear();
+        _placeZones[placeKey] = info!['timezone'] as String;
+      }
     } catch (_) {}
   }
   if (info == null) {
@@ -101,4 +114,25 @@ String formatJdAtPlace(double jd,
       f('minute'), f('second'));
   return '${formatCivilDateTime(wall, context: context, h24: h24, seconds: seconds, weekday: weekday)}'
       ' ${info['abbreviation'] ?? ''}'.trimRight();
+}
+
+final Map<String, String> _placeZones = {};
+
+/// The moment of a chart, for display: its place's local time when it has a
+/// location, else the device's. Years before 1 CE keep the astronomical
+/// UTC stamp (time zones mean nothing there), e.g. "44 BCE-03-15 12:00 UTC".
+String formatChartMoment(double jd,
+    {double? lat,
+    double? lon,
+    bool hasLocation = true,
+    String? timezone,
+    BuildContext? context,
+    bool seconds = false,
+    bool weekday = true}) {
+  if (jdToUtcDateTime(jd).year < 1) return deepTimeUtcLabel(jd);
+  return hasLocation && (timezone != null || (lat != null && lon != null))
+      ? formatJdAtPlace(jd,
+          lat: lat, lon: lon, timezone: timezone, context: context,
+          seconds: seconds, weekday: weekday)
+      : formatJdLocal(jd, context: context, seconds: seconds, weekday: weekday);
 }

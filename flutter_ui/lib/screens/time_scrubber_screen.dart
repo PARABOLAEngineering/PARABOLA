@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../utils/civil_time.dart';
 import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
@@ -1155,7 +1156,8 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          frame.displayUtc,
+          formatChartMoment(frame.jdUt,
+              lat: frame.lat, lon: frame.lon, hasLocation: frame.hasLocation),
           style: TextStyle(
             color: AppTheme.text,
             fontSize: 16,
@@ -1228,13 +1230,14 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 compact: true,
                 title:
                     '${bodyGlyph(bA)} $bA ${kAspectGlyphs[aspName] ?? aspName} ${bodyGlyph(bB)} $bB',
-                subtitle: '$bA ${aspName.toLowerCase()} $bB • ${frame.displayUtc}',
+                subtitle: '$bA ${aspName.toLowerCase()} $bB • ${formatChartMoment(frame.jdUt, lat: frame.lat, lon: frame.lon, hasLocation: frame.hasLocation)}',
                 bodyA: bA,
                 bodyB: bB,
                 aspectName: aspName,
                 orbDeg: orb,
                 isApplying: applying,
-                dateDisplay: frame.displayUtc,
+                dateDisplay: formatChartMoment(frame.jdUt,
+                    lat: frame.lat, lon: frame.lon, hasLocation: frame.hasLocation),
                 accentColor: col,
               ),
             );

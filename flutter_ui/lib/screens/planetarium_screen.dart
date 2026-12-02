@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../utils/civil_time.dart';
 import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
@@ -377,7 +378,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       _locationName = c.locationName;
       _showAt(c.jdUt, forceKey: true);
     });
-    announceForAccessibility(context, 'Sky of ${c.label}, ${formatJdUtc(c.jdUt)}.');
+    announceForAccessibility(context, 'Sky of ${c.label}, ${formatChartMoment(c.jdUt, lat: c.lat, lon: c.lon, hasLocation: c.lat != null)}.');
   }
 
   void _hopTo(int i) {
@@ -731,7 +732,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
               onTap: () => setState(() => _mode = PlanetariumMode.arSky),
             ),
           Text(
-            formatJdUtc(_jdUt),
+            formatChartMoment(_jdUt, lat: _lat, lon: _lon, hasLocation: _lat != null),
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 12,
@@ -914,7 +915,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   ),
                   child: Text(
                     _hop != null
-                        ? 'Winding to ${_caseCharts[_hop!.targetIndex].label} • ${formatJdUtc(_jdUt)}'
+                        ? 'Winding to ${_caseCharts[_hop!.targetIndex].label} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon, hasLocation: _lat != null)}'
                         : _mode == PlanetariumMode.nightSky
                         ? (scene.hasObserver
                             ? 'Az ${_camera.azimuthDeg.toStringAsFixed(0)}° • Alt ${_camera.altitudeDeg.toStringAsFixed(0)}° • LST ${scene.lstDeg.toStringAsFixed(1)}° • ${scene.horizonScenery.archetypeLabel}${_options.translucentGround ? ' • Translucent Ground' : ''}'
@@ -1374,7 +1375,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 title: Text(_caseCharts[i].label,
                     style: TextStyle(color: AppTheme.text, fontSize: 13)),
                 subtitle: Text(
-                  '${formatJdUtc(_caseCharts[i].jdUt)}${_caseCharts[i].locationName != null ? ' • ${_caseCharts[i].locationName}' : ''}',
+                  '${formatChartMoment(_caseCharts[i].jdUt, lat: _caseCharts[i].lat, lon: _caseCharts[i].lon, hasLocation: _caseCharts[i].lat != null)}${_caseCharts[i].locationName != null ? ' • ${_caseCharts[i].locationName}' : ''}',
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 trailing: IconButton(

@@ -154,6 +154,8 @@ void main() {
           );
           await tester.pumpAndSettle();
 
+          await tester.ensureVisible(find.byKey(const Key('a11y_screen_reader_switch')));
+          await tester.pumpAndSettle();
           await tester.tap(find.byKey(const Key('a11y_screen_reader_switch')));
           await tester.pumpAndSettle();
           expect(AppThemeController.instance.accessibility.screenReaderOptimized,

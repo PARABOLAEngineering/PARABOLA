@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../utils/civil_time.dart';
 import '../models/chart_query.dart';
 import '../models/case_categories.dart';
 import '../widgets/case_alerts_sheet.dart';
@@ -2757,7 +2758,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     _ringLegendPill('Ring: ${r.label}', r.color),
                   _ringLegendPill(
                     hasLiveScrubOuter
-                        ? 'Outer Transit: ${tlFrame.displayUtc}'
+                        ? 'Outer Transit: ${formatChartMoment(tlFrame.jdUt, lat: tlFrame.lat, lon: tlFrame.lon, hasLocation: tlFrame.hasLocation)}'
                         : 'Outer Wheel (B)',
                     AppTheme.secondary,
                   ),
@@ -2927,7 +2928,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               orbDeg: orb,
                               isApplying: applying,
                               chartLabel: asp['chartLabel'] as String?,
-                              dateDisplay: tlFrame?.displayUtc,
+                              dateDisplay: tlFrame == null
+                                  ? null
+                                  : formatChartMoment(tlFrame.jdUt,
+                                      lat: tlFrame.lat,
+                                      lon: tlFrame.lon,
+                                      hasLocation: tlFrame.hasLocation),
                               accentColor: col,
                             ),
                             child: Container(

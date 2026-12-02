@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../utils/civil_time.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../screens/wide_stage_screen.dart';
@@ -269,7 +270,8 @@ class _ParabolaRemoteControlViewState
                   ),
                 ),
                 Text(
-                  formatJdUtc(st.jdUt, includeSeconds: false),
+                  formatChartMoment(st.jdUt,
+                      lat: st.lat, lon: st.lon, hasLocation: st.hasLocation),
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 11,

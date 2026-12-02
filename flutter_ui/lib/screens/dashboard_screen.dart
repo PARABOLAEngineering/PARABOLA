@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../utils/civil_time.dart';
 import '../services/report_diagnostics.dart';
 import '../services/report_service.dart';
 import '../models/case_categories.dart';
@@ -2562,7 +2563,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           children: [
                             Text(
                               jdNow != null
-                                  ? '${currentLoc.locationName} • ${formatJdUtc(jdNow, includeSeconds: false)}'
+                                  ? '${currentLoc.locationName} • ${formatJdLocal(jdNow)}'
                                   : '${currentLoc.locationName} • Live Transit Moment',
                               key: const Key('dashboard_current_sky_location'),
                               maxLines: 1,

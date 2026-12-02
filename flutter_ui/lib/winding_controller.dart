@@ -1,3 +1,4 @@
+import 'utils/civil_time.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'ffi_bridge.dart';
@@ -33,6 +34,15 @@ class WindingController extends ChangeNotifier {
   bool isDayChart = true;
   String ephemerisSource = '';
   String utcDatetime = '';
+
+  /// The chart's current moment for people: local time at its place
+  /// (or the device's when it has no place), in their clock style.
+  String get displayMoment =>
+      formatChartMoment(currentJd, lat: lat, lon: lon, hasLocation: hasLocation);
+
+  /// The birth (base) moment, same style.
+  String get displayNatalMoment =>
+      formatChartMoment(natalJd, lat: lat, lon: lon, hasLocation: hasLocation);
   String zodiacMode = 'Tropical';
   double ayanamsaDeg = 0.0;
   double lahiriAyanamsaDeg = 23.853222;

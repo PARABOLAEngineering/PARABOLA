@@ -175,7 +175,8 @@ class _StageHeaderBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final jdText = formatJdUtc(st.jdUt);
+    final jdText = formatChartMoment(st.jdUt,
+        lat: st.lat, lon: st.lon, hasLocation: st.hasLocation);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: BoxDecoration(

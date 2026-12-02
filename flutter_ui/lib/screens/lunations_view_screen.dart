@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../utils/civil_time.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
@@ -154,7 +155,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
     final jd = (l['jd'] as num).toDouble();
     final kind = l['kind'] as String? ?? 'Lunation';
     final label = _kKindLabels[kind] ?? kind;
-    final dateStr = formatJdUtc(jd, includeSeconds: false);
+    final dateStr = formatJdLocal(jd);
     final fallbackLoc = UserLocationService.instance.currentLocation;
     final lat = _asDouble(_args?['lat']) ?? fallbackLoc.lat;
     final lon = _asDouble(_args?['lon']) ?? fallbackLoc.lon;
@@ -451,7 +452,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                               ),
                             ),
                             Text(
-                              formatJdUtc(lJd, includeSeconds: false),
+                              formatJdLocal(lJd),
                               style: TextStyle(
                                   color: AppTheme.textMuted, fontSize: 10),
                             ),
@@ -498,7 +499,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
         ? '+${deltaDays.toStringAsFixed(1)}d'
         : '${deltaDays.toStringAsFixed(1)}d';
 
-    final dateStr = formatJdUtc(jd, includeSeconds: false);
+    final dateStr = formatJdLocal(jd);
     final nodeOrb = (l['nodeOrb'] as num).toDouble();
     final posStr = formatSignDms(lon, includeSeconds: false);
 

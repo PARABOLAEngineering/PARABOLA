@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
 import 'timeline_models.dart';
 
@@ -162,8 +163,13 @@ class TimelineController extends ChangeNotifier {
   String previewDisplayAtProgress(double p) {
     final s = spec;
     final jd = s.jdStartUt + s.spanDays * p.clamp(0.0, 1.0);
-    return deepTimeJdToDisplayUtc(jd);
+    return displayAt(jd);
   }
+
+  /// A moment on this timeline for people: local civil time at the
+  /// timeline's place (the device's when it has none).
+  String displayAt(double jd) => formatChartMoment(jd,
+      lat: spec.lat, lon: spec.lon, hasLocation: spec.hasLocation);
 
   void loadSpec(
     TimelineSpecModel nextSpec, {

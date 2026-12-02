@@ -415,7 +415,7 @@ void main() {
         // Even if tap wins over pan recognizer and fires onCancel, JD stays 1990.
         await tester.tap(find.byKey(const Key('chart_planet_glyph_0')));
         await tester.pump(const Duration(milliseconds: 120));
-        expect(find.textContaining('1990-'), findsWidgets);
+        expect(find.textContaining('1990'), findsWidgets);
         expect(find.textContaining('4713'), findsNothing);
         expect(find.textContaining('4712'), findsNothing);
         expect(find.textContaining('4714'), findsNothing);
@@ -582,9 +582,9 @@ void main() {
           await tester.tap(addOuterBtn);
           await pumpWindingIdle(tester);
 
-          // Inner wheel restored to original natal birth chart (1995-06-15 + NATAL badge)
+          // Inner wheel restored to original natal birth chart (Jun 15, 1995 + NATAL badge)
           expect(find.text('NATAL'), findsWidgets);
-          expect(find.textContaining('1995-06-15'), findsWidgets);
+          expect(find.textContaining('Jun 15, 1995'), findsWidgets);
           expect(find.byKey(const Key('chart_pinned_transit_rings_banner')),
               findsOneWidget);
 

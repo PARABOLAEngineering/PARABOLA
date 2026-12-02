@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show compute;
+import '../utils/civil_time.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -1621,6 +1622,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       } catch (_) {}
     }
 
+    // Ring labels are for people: the base chart's local civil time.
+    ringUtc = formatChartMoment(woundJd,
+        lat: w.lat, lon: w.lon, hasLocation: w.hasLocation);
     final resolvedLabel = existingLabel ?? '$baseTitle Transit ($ringUtc)';
     if (cross.isEmpty && ringPlanets.isNotEmpty && w.planets.isNotEmpty) {
       cross = _computeComparisonCrossAspects(ringPlanets, w.planets)
@@ -2520,9 +2524,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     }
     narration ??= synthesizeDartChartNarration(
       chartTitle: title,
-      utcDatetime: w.utcDatetime.isNotEmpty
-          ? w.utcDatetime
-          : formatJdUtc(w.currentJd),
+      utcDatetime: w.displayMoment,
       zodiacMode: w.zodiacMode,
       hsys: w.hsys,
       hasHouses: w.hasHouses,
@@ -3260,7 +3262,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             child: Text(
               subtitleParts.isNotEmpty
                   ? subtitleParts.join(' • ')
-                  : formatJdUtc(w.currentJd),
+                  : w.displayMoment,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -3736,7 +3738,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       if (showScrubBiwheel && priorPinned.length < 3) {
         priorPinned.add(
           ChartWheelRing(
-            label: 'Live ${tlFrame.displayUtc}',
+            label: 'Live ${formatChartMoment(tlFrame.jdUt, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)}',
             planets: tlFrame.planets,
             color: AppTheme.primary,
           ),
@@ -4100,7 +4102,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       return [
         _buildPinnedTransitRingsBanner(
           w,
-          liveTransitUtc: showScrubBiwheel ? tlFrame.displayUtc : null,
+          liveTransitUtc: showScrubBiwheel
+              ? formatChartMoment(tlFrame.jdUt,
+                  lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)
+              : null,
         ),
         const SizedBox(height: 6),
       ];
@@ -4639,6 +4644,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         Widget buildInspector() => _selectedPlanetIndex != null &&
                 _selectedPlanetIndex! < w.planets.length
             ? _PlanetInspectorCard(
+                lat: w.hasLocation ? w.lat : null,
+                lon: w.hasLocation ? w.lon : null,
                 planet: _inspectorPlanet(w, w.planets[_selectedPlanetIndex!]),
                 jdUt: w.currentJd,
                 aspects: w.aspects,
@@ -5210,17 +5217,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     } else if (isLiveBiwheel && tlFrame.crossAspects.isNotEmpty) {
       rawList = tlFrame.crossAspects;
       panelHeading = 'RELEVANT TRANSITS & CYCLES';
-      dateStr = tlFrame.displayUtc;
+      dateStr = formatChartMoment(tlFrame.jdUt,
+          lat: w.lat, lon: w.lon, hasLocation: w.hasLocation);
     } else {
       rawList = w.aspects;
       panelHeading = isLiveBiwheel
           ? 'RELEVANT TRANSITS & CYCLES'
           : 'ACTIVE ASPECTS & KNOWLEDGEBASE';
       dateStr = isLiveBiwheel
-          ? tlFrame.displayUtc
-          : (w.utcDatetime.isNotEmpty
-              ? w.utcDatetime
-              : formatJdUtc(w.currentJd));
+          ? formatChartMoment(tlFrame.jdUt,
+              lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)
+          : w.displayMoment;
     }
 
     final sorted = List<Map<String, dynamic>>.from(rawList)
@@ -5408,7 +5415,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           onTap: () => _deriveChartFromMoment(
                             w,
                             jdUt: tl.currentJd,
-                            label: 'Timeline ${formatJdUtc(tl.currentJd)}',
+                            label: 'Timeline ${formatChartMoment(tl.currentJd, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)}',
                             sourceFormat: 'parabola_derived_timeline',
                           ),
                           borderRadius: BorderRadius.circular(6),

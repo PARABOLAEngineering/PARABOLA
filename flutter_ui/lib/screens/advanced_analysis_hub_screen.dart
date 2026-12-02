@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
@@ -470,7 +471,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                   ),
                 ),
                 Text(
-                  '${_chartName ?? 'Live Research Epoch'} • ${formatJdUtc(_jdUt, includeSeconds: false)}',
+                  '${_chartName ?? 'Live Research Epoch'} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
