@@ -2363,7 +2363,8 @@ lon = -85.18383
       expect(find.byKey(const Key('stage_wheel_glyph_0')), findsOneWidget);
       expect(find.byKey(const Key('stage_wheel_glyph_1')), findsOneWidget);
       expect(find.textContaining("10°30'"), findsOneWidget);
-      expect(find.textContaining('Sun △ Moon (1.2°)'), findsOneWidget);
+      expect(find.textContaining('Sun trine Moon'), findsOneWidget);
+      expect(find.text('1.2°'), findsOneWidget);
       expect(find.textContaining('Fortune:'), findsOneWidget);
       expect(tester.takeException(), isNull);
 

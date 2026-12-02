@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
+import '../ffi_bridge.dart';
 import '../theme.dart';
 import 'astro_symbols.dart' show jdToUtcDateTime;
 
@@ -67,4 +68,37 @@ String formatJdLocal(double jd,
   final local = jdToUtcDateTime(jd).toLocal();
   return '${formatCivilDateTime(local, context: context, h24: h24, seconds: seconds, weekday: weekday)}'
       ' ${local.timeZoneName}';
+}
+
+
+/// A Julian Day as the wall-clock time *at a place*: the chart's own zone
+/// (or the nearest city's), with its abbreviation, e.g.
+/// "Sat, Jan 1, 2000 · 12:00 PM WET". Falls back to the device's zone
+/// when there's no place or the core isn't available.
+String formatJdAtPlace(double jd,
+    {double? lat,
+    double? lon,
+    String? timezone,
+    BuildContext? context,
+    bool? h24,
+    bool seconds = false,
+    bool weekday = true}) {
+  Map<String, dynamic>? info;
+  if ((timezone != null || (lat != null && lon != null)) &&
+      ParabolaBridge.isAvailable) {
+    try {
+      info = ParabolaBridge()
+          .localTimeAt(jd, timezone: timezone, lat: lat, lon: lon);
+    } catch (_) {}
+  }
+  if (info == null) {
+    return formatJdLocal(jd,
+        context: context, h24: h24, seconds: seconds, weekday: weekday);
+  }
+  int f(String k) => (info![k] as num?)?.toInt() ?? 0;
+  // UTC DateTime only as a field holder, so the device's own DST can't shift it.
+  final wall = DateTime.utc(f('year'), f('month'), f('day'), f('hour'),
+      f('minute'), f('second'));
+  return '${formatCivilDateTime(wall, context: context, h24: h24, seconds: seconds, weekday: weekday)}'
+      ' ${info['abbreviation'] ?? ''}'.trimRight();
 }

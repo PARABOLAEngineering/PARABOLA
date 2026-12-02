@@ -1893,6 +1893,43 @@ class ParabolaBridge {
         false,
       );
 
+  /// Wall-clock time at a zone or place for a UT Julian Day (zone: [timezone],
+  /// else the nearest city to [lat]/[lon], else UTC). Keys: timezone,
+  /// abbreviation, utcOffsetMinutes, year, month, day, hour, minute, second, weekday.
+  Map<String, dynamic>? localTimeAt(double jdUt,
+          {String? timezone, double? lat, double? lon}) =>
+      _dispatchMap(
+        {
+          'LocalTimeAt': {
+            'jd_ut': jdUt,
+            'timezone': ?timezone,
+            'lat': ?lat,
+            'lon': ?lon,
+          },
+        },
+        'LocalTime',
+        'info',
+      );
+
+  /// Reads typed date/time text ("Dec 2 2026 6:12 pm", "12/2/98", "JD 2451545",
+  /// "tomorrow noon EST"…) as a UT Julian Day. [context] may carry timezone,
+  /// locationName, lat, lon, deviceOffsetMinutes and order ('mdy' | 'dmy').
+  /// Throws a [StateError] with a readable reason when the text can't be read.
+  Map<String, dynamic> parseDateTimeInput(String raw,
+      {Map<String, dynamic> context = const {}}) {
+    final res = dispatchIntent({
+      'ParseDateTimeInput': {'raw': raw, 'context': context},
+    });
+    if (res is Map && res['DateTimeInputResolved'] is Map) {
+      return ((res['DateTimeInputResolved'] as Map)['resolved'] as Map)
+          .cast<String, dynamic>();
+    }
+    final reason = res is Map && res['Error'] is Map
+        ? '${(res['Error'] as Map)['reason']}'
+        : 'Couldn\'t read that date';
+    throw StateError(reason);
+  }
+
   Map<String, dynamic>? compareCharts({
     required Map<String, dynamic> queryA,
     required Map<String, dynamic> queryB,

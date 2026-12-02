@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_ui/ffi_bridge.dart';
 import 'package:flutter_ui/screens/wide_stage_screen.dart';
 import 'package:flutter_ui/services/cast_session_service.dart';
 import 'package:flutter_ui/theme.dart';
@@ -77,5 +78,25 @@ void main() {
     expect(formatClockTime(t), '18:05');
     expect(formatClockTime(t, h24: false, seconds: true), '6:05:00 PM');
     expect(formatCivilDateTime(t, h24: false), 'Wed, Dec 2, 2026 · 6:05 PM');
+  });
+
+  test('chart times show in the chart place\'s own zone', () {
+    final ctrl = AppThemeController.instance;
+    ctrl.updateAccessibility(ctrl.accessibility.copyWith(clockFormat: 'h12'),
+        persistToRust: false);
+    // J2000 = 12:00 UT: noon in Lisbon (WET), 7 AM in New York (EST).
+    expect(formatJdAtPlace(2451545.0, lat: 38.72, lon: -9.14),
+        'Sat, Jan 1, 2000 · 12:00 PM WET');
+    expect(formatJdAtPlace(2451545.0, timezone: 'America/New_York'),
+        'Sat, Jan 1, 2000 · 7:00 AM EST');
+  });
+
+  test('typed dates resolve through the core', () {
+    final r = ParabolaBridge().parseDateTimeInput('Dec 2 2026 6:12 pm',
+        context: const {'timezone': 'America/New_York'});
+    expect(r['hour'], 18);
+    expect(r['timezone'], 'America/New_York');
+    expect(() => ParabolaBridge().parseDateTimeInput('banana'),
+        throwsA(isA<StateError>()));
   });
 }

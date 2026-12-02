@@ -846,7 +846,7 @@ class TvWorkspace extends StatelessWidget {
                 children: [
                   Expanded(child: _StagePrimaryCanvas(st: st)),
                   const SizedBox(width: 32),
-                  SizedBox(width: 620, child: _TvSidebar(st: st)),
+                  SizedBox(width: 680, child: _TvSidebar(st: st)),
                 ],
               ),
             ),
@@ -863,7 +863,10 @@ class _TvHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final when = formatJdLocal(st.jdUt, context: context);
+    // The chart's own local time (its place's zone), not the phone's.
+    final when = st.hasLocation
+        ? formatJdAtPlace(st.jdUt, lat: st.lat, lon: st.lon, context: context)
+        : formatJdLocal(st.jdUt, context: context);
     final place = st.hasLocation
         ? (st.subtitle.trim().isNotEmpty ? st.subtitle.trim() : '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°')
         : 'No birthplace (sky only)';
@@ -1043,6 +1046,18 @@ class _TvSidebar extends StatelessWidget {
             const SizedBox(height: 10),
             for (final a in aspects.take(4)) _aspectRow(a),
           ],
+          if (st.showLots && st.lots.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              [
+                for (final l in st.lots.take(3))
+                  '${l['name']}: ${kSignNames[((_bodyLonDeg(l) % 360 + 360) % 360 ~/ 30) % 12]} ${(_bodyLonDeg(l) % 30).floor()}°',
+              ].join('   ·   '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 22, color: AppTheme.textMuted),
+            ),
+          ],
         ],
       ),
     );
@@ -1064,21 +1079,33 @@ class _TvSidebar extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 40,
+            width: 36,
             child: Text(bodyGlyph((p['name'] as String?) ?? ''),
-                style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 30, color: AppTheme.gold)),
+                style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 28, color: AppTheme.gold)),
           ),
           Expanded(
             child: Text('${p['name']}', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
           ),
-          Text("${deg.floor()}°${((deg - deg.floor()) * 60).floor().toString().padLeft(2, '0')}'",
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
-          const SizedBox(width: 6),
-          Text(kSignGlyphs[sign],
-              style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 28, color: AppTheme.secondary)),
+          // Fixed columns so degrees and signs line up down the list.
           SizedBox(
-            width: 34,
+            width: 84,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(
+                  "${deg.floor()}°${((deg - deg.floor()) * 60).floor().toString().padLeft(2, '0')}'",
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          const SizedBox(width: 6),
+          SizedBox(
+            width: 30,
+            child: Text(kSignGlyphs[sign],
+                style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 26, color: AppTheme.secondary)),
+          ),
+          SizedBox(
+            width: 28,
             child: Text(retro ? '℞' : '',
                 textAlign: TextAlign.right,
                 style: TextStyle(fontSize: 24, color: AppTheme.warning, fontWeight: FontWeight.w700)),
