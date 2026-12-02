@@ -38,6 +38,13 @@ import 'package:flutter_ui/icons/parabola_icons.dart';
 
 void main() {
   group('Pure-Dart astro & date helpers', () {
+    test('jdToUtcDateTime is proleptic Gregorian, like the core, before 1582', () {
+      for (final d in [DateTime.utc(1500, 1, 1, 12), DateTime.utc(1066, 10, 14, 9), DateTime.utc(1582, 10, 4)]) {
+        final jd = d.millisecondsSinceEpoch / 86400000.0 + 2440587.5;
+        expect(jdToUtcDateTime(jd), d, reason: '$d');
+      }
+    });
+
     test('jdToUtcDateTime and utcDateTimeToJd round-trip J2000', () {
       final dt = jdToUtcDateTime(2451545.0);
       expect(dt.year, 2000);

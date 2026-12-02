@@ -102,17 +102,14 @@ const Map<String, String> kBodyGlyphs = {
 String bodyGlyph(String name) =>
     kBodyGlyphs[name] ?? (name.isNotEmpty ? name[0] : '?');
 
-/// Standard Julian Day -> Gregorian calendar (UTC) conversion (Meeus).
+/// Julian Day -> proleptic Gregorian calendar (UTC) (Meeus), the same
+/// calendar the core uses to read dates (SE_GREG_CAL), so a date round-trips
+/// unchanged even before 1582.
 DateTime jdToUtcDateTime(double jd) {
   final z = (jd + 0.5).floor();
   final f = (jd + 0.5) - z;
-  int a;
-  if (z < 2299161) {
-    a = z;
-  } else {
-    final alpha = ((z - 1867216.25) / 36524.25).floor();
-    a = z + 1 + alpha - (alpha / 4).floor();
-  }
+  final alpha = ((z - 1867216.25) / 36524.25).floor();
+  final a = z + 1 + alpha - (alpha / 4).floor();
   final b = a + 1524;
   final c = ((b - 122.1) / 365.25).floor();
   final d = (365.25 * c).floor();

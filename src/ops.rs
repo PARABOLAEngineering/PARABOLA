@@ -2,7 +2,7 @@ use laminar_one::{fnlookup, fnmap::FnId};
 
 use std::os::raw::c_char;
 
-use chrono::{Datelike, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Timelike, Utc};
+use chrono::{Datelike, NaiveDate, NaiveDateTime, NaiveTime, Timelike, Utc};
 use chrono_tz::Tz;
 use serde::{Deserialize, Serialize};
 
@@ -765,7 +765,7 @@ pub fn compute_chart_from_birth(
     };
 
     // --- SoA Construction ---
-    let obliquity_deg = mean_obliquity_deg(jd_ut);
+    let obliquity_deg = true_obliquity_deg(jd_ut);
 
     // 1. Planets
     let mut soa_planets: Vec<BodyState> = planet_pairs
@@ -927,8 +927,8 @@ pub fn compute_chart_from_birth(
 /// Resolves a naive local calendar date/time + `Location` into UTC date/time
 /// components, via the location's IANA timezone (`Location::timezone`).
 /// Falls back to treating the input as already UTC if there's no location,
-/// its timezone string doesn't parse, or the local time doesn't exist in
-/// that zone (e.g. a spring-forward DST gap).
+/// or its timezone string doesn't parse. DST gaps and overlaps are resolved
+/// by `analysis::local_to_utc_in_tz`.
 ///
 /// This is the *only* correct way to turn a birth/event's local wall-clock
 /// time into a UT Julian Day — never parse the date/time string as if it
@@ -942,9 +942,8 @@ fn local_ndt_to_utc_components(ndt: NaiveDateTime, loc: Option<&Location>) -> (i
 
     let Some(l) = loc else { return naive_fallback() };
     let Ok(tz) = l.timezone.parse::<Tz>() else { return naive_fallback() };
-    let Some(dt_tz) = tz.from_local_datetime(&ndt).latest() else { return naive_fallback() };
+    let Some(dt_utc) = crate::analysis::local_to_utc_in_tz(tz, ndt) else { return naive_fallback() };
 
-    let dt_utc = dt_tz.with_timezone(&Utc);
     let uh_f = dt_utc.hour() as f64 + dt_utc.minute() as f64 / 60.0 + dt_utc.second() as f64 / 3600.0;
     (dt_utc.year(), dt_utc.month() as i32, dt_utc.day() as i32, uh_f)
 }
@@ -1157,7 +1156,8 @@ pub(crate) fn cstr_buf_to_string(buf: &[c_char]) -> String {
     String::from_utf8_lossy(&bytes).to_string()
 }
 
-fn mean_obliquity_deg(jd_ut: f64) -> f64 {
+/// True obliquity (with nutation), matching the apparent RA/Dec of the planets.
+fn true_obliquity_deg(jd_ut: f64) -> f64 {
     let mut xx = [0.0f64; 6];
     let mut serr = [0 as c_char; 256];
     let rc = unsafe {

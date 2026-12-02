@@ -1,7 +1,7 @@
 use std::os::raw::c_char;
 use std::sync::LazyLock;
 
-use chrono::{Datelike, NaiveDate, TimeZone, Timelike, Utc};
+use chrono::{Datelike, NaiveDate, TimeZone, Timelike};
 use chrono_tz::Tz;
 use laminar_one::bindings::{
     SE_EARTH, SE_ECL_NUT, SE_EQU2HOR, SE_GREG_CAL, SE_JUPITER, SE_MARS, SE_MEAN_NODE,
@@ -235,17 +235,25 @@ pub(crate) fn utc_ndt_to_jd(dt: chrono::NaiveDateTime) -> f64 {
     }
 }
 
+/// Local wall-clock time in `tz` to UTC. Ambiguous (fall-back) times take the
+/// later instant. A time inside a spring-forward gap is read in the offset in
+/// force just before the jump, as an unchanged clock would show it
+/// (02:30 in New York's 1h gap -> 07:30 UTC), so gaps of any length work.
+pub(crate) fn local_to_utc_in_tz(tz: Tz, ndt: chrono::NaiveDateTime) -> Option<chrono::NaiveDateTime> {
+    use chrono::Offset;
+    if let Some(dt) = tz.from_local_datetime(&ndt).latest() {
+        return Some(dt.naive_utc());
+    }
+    let before = tz.from_local_datetime(&(ndt - chrono::Duration::hours(3))).earliest()?;
+    Some(ndt - chrono::Duration::seconds(before.offset().fix().local_minus_utc() as i64))
+}
+
 pub(crate) fn local_ndt_to_utc_jd(ndt: chrono::NaiveDateTime, tz_name: Option<&str>) -> f64 {
     if let Some(tz_s) = tz_name
         && let Ok(tz) = tz_s.parse::<Tz>()
+        && let Some(utc) = local_to_utc_in_tz(tz, ndt)
     {
-        let resolved = tz
-            .from_local_datetime(&ndt)
-            .latest()
-            .or_else(|| tz.from_local_datetime(&(ndt + chrono::Duration::hours(1))).earliest());
-        if let Some(dt) = resolved {
-            return utc_ndt_to_jd(dt.with_timezone(&Utc).naive_utc());
-        }
+        return utc_ndt_to_jd(utc);
     }
     utc_ndt_to_jd(ndt)
 }
@@ -3004,6 +3012,19 @@ pub fn get_system_catalog() -> SystemCatalog {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn local_to_utc_handles_dst_gaps_and_overlaps() {
+        let t = |s: &str| chrono::NaiveDateTime::parse_from_str(s, "%Y-%m-%d %H:%M").unwrap();
+        let ny: Tz = "America/New_York".parse().unwrap();
+        // Ordinary, spring-forward gap (read in EST), and fall-back overlap (later instant, EST).
+        assert_eq!(local_to_utc_in_tz(ny, t("2024-07-01 12:00")), Some(t("2024-07-01 16:00")));
+        assert_eq!(local_to_utc_in_tz(ny, t("2024-03-10 02:30")), Some(t("2024-03-10 07:30")));
+        assert_eq!(local_to_utc_in_tz(ny, t("2024-11-03 01:30")), Some(t("2024-11-03 06:30")));
+        // Lord Howe's 30-minute gap: 02:10 read at +10:30 -> 15:40 UTC the day before.
+        let lh: Tz = "Australia/Lord_Howe".parse().unwrap();
+        assert_eq!(local_to_utc_in_tz(lh, t("2024-10-06 02:10")), Some(t("2024-10-05 15:40")));
+    }
 
     #[test]
     fn search_cities_ranks_exact_and_hints() {
