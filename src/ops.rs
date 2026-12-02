@@ -12,7 +12,7 @@ use crate::lots::compute_all_hermetic;
 use crate::soa::{BodyState, ChartSoA};
 use crate::zodiac::ZodiacPosition;
 use laminar_one::bindings::{
-    SE_CERES, SE_CHIRON, SE_ECL_NUT, SE_GREG_CAL, SE_JUNO, SE_JUPITER, SE_MARS, SE_MERCURY,
+    SE_CERES, SE_CHIRON, SE_GREG_CAL, SE_JUNO, SE_JUPITER, SE_MARS, SE_MERCURY,
     SE_MOON, SE_NEPTUNE, SE_PALLAS, SE_PHOLUS, SE_PLUTO, SE_SATURN, SE_SIDM_ALDEBARAN_15TAU,
     SE_SIDM_ARYABHATA, SE_SIDM_ARYABHATA_522, SE_SIDM_ARYABHATA_MSUN, SE_SIDM_B1950,
     SE_SIDM_BABYL_BRITTON, SE_SIDM_BABYL_ETPSC, SE_SIDM_BABYL_HUBER, SE_SIDM_BABYL_KUGLER1,
@@ -765,7 +765,7 @@ pub fn compute_chart_from_birth(
     };
 
     // --- SoA Construction ---
-    let obliquity_deg = true_obliquity_deg(jd_ut);
+    let obliquity_deg = crate::analysis::true_obliquity_deg(jd_ut);
 
     // 1. Planets
     let mut soa_planets: Vec<BodyState> = planet_pairs
@@ -1157,39 +1157,6 @@ pub(crate) fn cstr_buf_to_string(buf: &[c_char]) -> String {
 }
 
 /// True obliquity (with nutation), matching the apparent RA/Dec of the planets.
-pub(crate) fn true_obliquity_deg(jd_ut: f64) -> f64 {
-    let mut xx = [0.0f64; 6];
-    let mut serr = [0 as c_char; 256];
-    let rc = unsafe {
-        swe_calc_ut(
-            jd_ut,
-            SE_ECL_NUT as i32,
-            0,
-            xx.as_mut_ptr(),
-            serr.as_mut_ptr(),
-        )
-    };
-    if rc >= 0 { xx[0] } else { 23.4392911 }
-}
-
-fn ecliptic_to_equatorial_deg(lon_deg: f64, lat_deg: f64, eps_deg: f64) -> (f64, f64) {
-    let lon = lon_deg.to_radians();
-    let lat = lat_deg.to_radians();
-    let eps = eps_deg.to_radians();
-
-    let x = lat.cos() * lon.cos();
-    let y = lat.cos() * lon.sin();
-    let z = lat.sin();
-
-    let x_eq = x;
-    let y_eq = y * eps.cos() - z * eps.sin();
-    let z_eq = y * eps.sin() + z * eps.cos();
-
-    let ra = y_eq.atan2(x_eq).to_degrees().rem_euclid(360.0);
-    let dec = z_eq.asin().to_degrees();
-    (ra, dec)
-}
-
 fn body_state_from_ecliptic_with_ayanamsa(
     name: impl Into<String>,
     lon: f64,
@@ -1200,7 +1167,7 @@ fn body_state_from_ecliptic_with_ayanamsa(
 ) -> BodyState {
     let normalized_lon = lon.rem_euclid(360.0);
     let tropical_lon = (normalized_lon + ayanamsa_deg).rem_euclid(360.0);
-    let (ra, dec) = ecliptic_to_equatorial_deg(tropical_lon, lat, eps_deg);
+    let (ra, dec) = crate::midpoints::ecliptic_to_equatorial(tropical_lon, lat, eps_deg);
     BodyState {
         name: name.into(),
         lon: normalized_lon,
@@ -1251,20 +1218,12 @@ fn midpoint_lon_lat(lon_a: f64, lat_a: f64, lon_b: f64, lat_b: f64) -> (f64, f64
     let y = ay + by;
     let z = az + bz;
     if x == 0.0 && y == 0.0 && z == 0.0 {
-        let lon = midpoint_longitude(lon_a, lon_b);
+        let lon = crate::midpoints::near_midpoint_lon(lon_a, lon_b);
         let lat = (lat_a + lat_b) / 2.0;
         (lon, lat)
     } else {
         cartesian_to_lon_lat(x, y, z)
     }
-}
-
-fn midpoint_longitude(a: f64, b: f64) -> f64 {
-    let mut diff = (b - a).rem_euclid(360.0);
-    if diff > 180.0 {
-        diff -= 360.0;
-    }
-    (a + diff / 2.0).rem_euclid(360.0)
 }
 
 fn compute_midpoint_states(planets: &[PlanetPosition], eps_deg: f64) -> Vec<BodyState> {

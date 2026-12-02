@@ -65,6 +65,16 @@ pub const KNOWN_BODIES: &[BodyDef] = &[
     BodyDef { id: SE_ADMETOS as i32, name: "Admetos" },
     BodyDef { id: SE_VULKANUS as i32, name: "Vulkanus" },
     BodyDef { id: SE_POSEIDON as i32, name: "Poseidon" },
+    // Chart points: derived from the houses (see `points`), usable like any body.
+    BodyDef { id: crate::points::ASC_ID, name: "Ascendant" },
+    BodyDef { id: crate::points::MC_ID, name: "Midheaven" },
+    BodyDef { id: crate::points::DSC_ID, name: "Descendant" },
+    BodyDef { id: crate::points::IC_ID, name: "Imum Coeli" },
+    BodyDef { id: crate::points::VERTEX_ID, name: "Vertex" },
+    BodyDef { id: crate::points::ANTI_VERTEX_ID, name: "Anti-Vertex" },
+    BodyDef { id: crate::points::EAST_POINT_ID, name: "East Point" },
+    BodyDef { id: crate::points::FORTUNE_ID, name: "Lot of Fortune" },
+    BodyDef { id: crate::points::SPIRIT_ID, name: "Lot of Spirit" },
 ];
 
 /// Canonicalizes alias asteroid IDs (`SE_AST_OFFSET + 1..=4`) onto `SE_CERES..=SE_VESTA`.
@@ -120,6 +130,14 @@ pub fn parse_body_spec(raw: &str) -> Result<i32, String> {
         "northnode" | "node" | "truenode" => Ok(SE_TRUE_NODE as i32),
         "meannode" => Ok(SE_MEAN_NODE as i32),
         "blackmoonlilith" | "meanapog" | "apogee" => Ok(SE_MEAN_APOG as i32),
+        "asc" | "ac" | "rising" => Ok(crate::points::ASC_ID),
+        "mc" => Ok(crate::points::MC_ID),
+        "dsc" | "dc" => Ok(crate::points::DSC_ID),
+        "ic" => Ok(crate::points::IC_ID),
+        "vx" => Ok(crate::points::VERTEX_ID),
+        "fortune" | "partoffortune" | "pof" => Ok(crate::points::FORTUNE_ID),
+        "spirit" | "partofspirit" => Ok(crate::points::SPIRIT_ID),
+        "ketu" => Ok(SOUTH_NODE_ID),
         _ => crate::asteroids::parse_asteroid_spec(trimmed)
             .map_err(|_| format!("Unknown celestial body '{raw}'")),
     }

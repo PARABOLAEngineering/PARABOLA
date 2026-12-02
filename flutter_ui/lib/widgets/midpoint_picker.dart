@@ -5,16 +5,15 @@ import '../theme.dart';
 import '../utils/astro_symbols.dart';
 import '../utils/midpoints.dart';
 
-/// Bodies a midpoint can be built from: the classical and modern planets,
-/// the nodes and Chiron.
-const List<int> kMidpointComponentIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 15];
+/// Points a midpoint can be built from: planets, nodes, Chiron, the angles
+/// and the Lots of Fortune and Spirit.
+const List<int> kMidpointComponentIds = [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, kSouthNodeId, 15, //
+  kAscId, kMcId, kVertexId, kEastPointId, kFortuneId, kSpiritId,
+];
 
-String midpointLabel(int id) {
-  final pair = midpointPair(id);
-  if (pair == null) return ParabolaBridge().bodyName(id);
-  final bridge = ParabolaBridge();
-  return '${bridge.bodyName(pair.$1)}/${bridge.bodyName(pair.$2)}';
-}
+/// The core names midpoints "Sun/Moon", "Sun/Ascendant" and so on.
+String midpointLabel(int id) => ParabolaBridge().bodyName(id);
 
 /// Asks for two bodies and returns their midpoint's virtual-body ID, or null.
 Future<int?> showMidpointPicker(BuildContext context, {Set<int> exclude = const {}}) {

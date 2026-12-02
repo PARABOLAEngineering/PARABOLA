@@ -691,18 +691,16 @@ fn signed_angular_dist(from: f64, to: f64) -> f64 {
 }
 
 fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<BodySample, String> {
-    // Virtual bodies: derived from the physical ones they stand for.
-    if body_id == crate::bodies::SOUTH_NODE_ID {
-        let n = sample_body(jd_ut, SE_TRUE_NODE as i32, mode)?;
-        return Ok(BodySample { lon: normalize_deg(n.lon + 180.0), lat: -n.lat, speed_lon: n.speed_lon });
-    }
-    if let Some((a, b)) = crate::midpoints::midpoint_pair(body_id) {
-        let (sa, sb) = (sample_body(jd_ut, a, mode)?, sample_body(jd_ut, b, mode)?);
-        return Ok(BodySample {
-            lon: crate::midpoints::near_midpoint_lon(sa.lon, sb.lon),
-            lat: 0.0,
-            speed_lon: (sa.speed_lon + sb.speed_lon) / 2.0,
-        });
+    // Virtual points derive from the ephemeris bodies they stand for.
+    if crate::points::is_virtual(body_id) {
+        let get = |id: i32| {
+            sample_body(jd_ut, id, mode)
+                .ok()
+                .map(|b| crate::points::PointState { lon: b.lon, lat: b.lat, dist: 0.0, speed: b.speed_lon, eq: None })
+        };
+        let p = crate::points::derive(body_id, &get, None, 0.0)
+            .ok_or_else(|| format!("{} has no sky position on its own", crate::bodies::body_name(body_id)))?;
+        return Ok(BodySample { lon: p.lon, lat: p.lat, speed_lon: p.speed });
     }
     match mode {
         EvalCoordMode::CustomSidereal(cfg) => {

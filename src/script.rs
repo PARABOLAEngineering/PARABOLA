@@ -23,7 +23,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::analysis::{compute_full_chart_analysis_with_sidereal, house_for_longitude, search_cities};
 use crate::arabic_parts::compute_arabic_parts;
-use crate::bodies::SOUTH_NODE_ID;
 use crate::fixed_stars::compute_fixed_stars;
 use crate::lots::normalize_deg;
 use crate::ops::{Ayanamsa, compute_houses_at};
@@ -2900,13 +2899,7 @@ pub fn validate_script(src: &str) -> ScriptValidationReport {
     let referenced_bodies = req
         .body_ids
         .iter()
-        .map(|id| {
-            if *id == SOUTH_NODE_ID {
-                "South Node".to_string()
-            } else {
-                point_kind_display_name(PointKind::Body(*id)).to_string()
-            }
-        })
+        .map(|&id| crate::bodies::body_name(id))
         .collect();
 
     ScriptValidationReport {

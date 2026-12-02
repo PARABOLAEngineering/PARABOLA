@@ -53,6 +53,13 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
   late int _ayanamsaId;
   Map<String, dynamic>? _siderealConfig;
   late Set<int> _selectedBodies;
+  bool _showAdvancedPoints = false;
+
+  /// Everyday bodies stay in view; angles, lots, asteroids, Uranian points
+  /// and other specialist points sit behind a toggle.
+  static bool _isAdvancedPoint(int id) =>
+      !const {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, -101}.contains(id) &&
+      !isMidpointId(id);
   late String _vargaDivision;
   late bool _showAsteroids;
   late String _asteroidTier;
@@ -68,6 +75,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
     _ayanamsaId = widget.currentAyanamsa ?? 1; // Lahiri default when sidereal
     _siderealConfig = widget.currentSiderealConfig;
     _selectedBodies = widget.currentBodyIds.toSet();
+    _showAdvancedPoints = _selectedBodies.any(_isAdvancedPoint);
     _vargaDivision = normalizeVargaCode(widget.currentVargaDivision);
     _showAsteroids = widget.showAsteroidsOnWheel;
     _asteroidTier = widget.asteroidTier;
@@ -305,7 +313,11 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: bodies.map((b) {
+              children: bodies
+                  .where((b) =>
+                      _showAdvancedPoints ||
+                      !_isAdvancedPoint((b[0] as num).toInt()))
+                  .map((b) {
                 final id = (b[0] as num).toInt();
                 final name = b[1] as String;
                 final selected = _selectedBodies.contains(id);
@@ -329,6 +341,22 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   },
                 );
               }).toList(),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('chart_settings_advanced_points'),
+                onPressed: () =>
+                    setState(() => _showAdvancedPoints = !_showAdvancedPoints),
+                icon: Icon(
+                    _showAdvancedPoints
+                        ? PIcons.expand_less_rounded
+                        : PIcons.expand_more_rounded,
+                    size: 18),
+                label: Text(_showAdvancedPoints
+                    ? 'Fewer points'
+                    : 'Advanced points: angles, lots, asteroids…'),
+              ),
             ),
             const SizedBox(height: 14),
             Text('MIDPOINTS',

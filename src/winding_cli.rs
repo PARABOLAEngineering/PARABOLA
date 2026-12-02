@@ -4,7 +4,7 @@
 use clap::Args;
 use laminar_one::bindings::{SE_GREG_CAL, swe_revjul};
 
-use crate::bodies::{KNOWN_BODIES, body_name};
+use crate::bodies::body_name;
 use crate::cases::CaseChartInput;
 use crate::error::{RecoveryResult, cli_err};
 use crate::intent::{Command, CommandResult, dispatch_intent_traced};
@@ -49,22 +49,16 @@ pub struct WindArgs {
 }
 
 fn resolve_body_id(raw: &str) -> Result<i32, String> {
-    let trimmed = raw.trim();
-    if let Ok(id) = trimmed.parse::<i32>() {
-        return Ok(id);
-    }
-    let needle = trimmed.to_ascii_lowercase().replace(['_', '-'], " ");
-    for b in KNOWN_BODIES {
-        if b.name.to_ascii_lowercase() == needle {
-            return Ok(b.id);
-        }
-    }
+    // The CLI has always read a bare "node" as the Mean Node.
+    let needle = raw.trim().to_ascii_lowercase();
     if needle == "node" || needle == "north node" || needle == "rahu" {
         return Ok(10);
     }
-    Err(format!(
-        "Unknown celestial body '{raw}'. Pass a numeric body ID or name (e.g. sun, moon, mars, jupiter, saturn, pluto)."
-    ))
+    crate::bodies::parse_body_spec(raw).map_err(|_| {
+        format!(
+            "Unknown point '{raw}'. Pass a numeric ID or a name (e.g. sun, moon, mars, ascendant, Sun/Moon)."
+        )
+    })
 }
 
 pub fn handle_wind_cli(args: WindArgs) -> RecoveryResult<()> {

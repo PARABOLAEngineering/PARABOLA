@@ -127,6 +127,10 @@ pub struct NotificationPreferences {
 
 use crate::serde_defaults::default_true;
 
+/// Angles that outer-planet transit alerts watch when the birth time is known.
+const NATAL_ANGLE_TARGETS: &[i32] =
+    &[crate::points::ASC_ID, crate::points::MC_ID, crate::points::VERTEX_ID];
+
 crate::define_serde_defaults! {
     default_lead_days: u32 = 7;
     default_horizon_days: u32 = 30;
@@ -1102,6 +1106,7 @@ pub fn evaluate_notification_bus_in_root(
             SE_CHIRON as i32,
         ]
         .into_iter()
+        .chain(ch.has_houses.then_some(NATAL_ANGLE_TARGETS).into_iter().flatten().copied())
         .chain(prefs.midpoint_targets.iter().copied())
         .collect::<Vec<i32>>();
         let analysis_opt = if ch.jd_ut > 0.0 {
@@ -1429,25 +1434,19 @@ pub fn evaluate_notification_bus_in_root(
 
                 // Major outer hard transits to personal natal points
                 if want_tr && ipl != SE_TRUE_NODE as i32 && ipl != SE_CHIRON as i32 {
-                    let mut natal_pts: Vec<(String, f64)> = Vec::new();
-                    for pid in [
+                    // Personal planets, angles (when the time is known) and chosen midpoints.
+                    let natal_pts: Vec<(String, f64)> = [
                         SE_SUN as i32,
                         SE_MOON as i32,
                         SE_VENUS as i32,
                         SE_MARS as i32,
                     ]
-                    .into_iter()
-                    .chain(prefs.midpoint_targets.iter().copied())
-                    {
-                        if let Some(np) = analysis.planets.iter().find(|p| p.id == pid) {
-                            natal_pts.push((np.name.clone(), np.lon));
-                        }
-                    }
-                    if ch.has_houses {
-                        natal_pts.push(("Ascendant".to_string(), analysis.asc));
-                        natal_pts.push(("Midheaven".to_string(), analysis.mc));
-                        natal_pts.push(("Vertex".to_string(), analysis.vertex));
-                    }
+                    .iter()
+                    .chain(NATAL_ANGLE_TARGETS)
+                    .chain(&prefs.midpoint_targets)
+                    .filter_map(|&pid| analysis.planets.iter().find(|p| p.id == pid))
+                    .map(|np| (np.name.clone(), np.lon))
+                    .collect();
 
                     let aspects = [
                         (0.0, "conjunct"),

@@ -95,12 +95,18 @@ fn single_body_lon_and_speed_raw(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<(f64, f64), String> {
-    let is_south_node = planet_id == SOUTH_NODE_ID;
-    let query_id = if is_south_node {
-        SE_TRUE_NODE as i32
-    } else {
-        planet_id
-    };
+    // Virtual points (South Node, midpoints) derive from their inputs.
+    if crate::points::is_virtual(planet_id) {
+        let get = |id: i32| {
+            single_body_lon_and_speed_raw(jd_ut, id, sidereal_ayanamsa, sidereal_config)
+                .ok()
+                .map(|(lon, speed)| crate::points::PointState { lon, lat: 0.0, dist: 0.0, speed, eq: None })
+        };
+        let p = crate::points::derive(planet_id, &get, None, 0.0)
+            .ok_or_else(|| format!("{} has no position without a chart", body_name(planet_id)))?;
+        return Ok((p.lon, p.speed));
+    }
+    let query_id = planet_id;
 
     if let Some(cfg) = sidereal_config {
         let states = calculate_planets_sidereal(JulianDate::from_f64(jd_ut), &[query_id], cfg)
@@ -110,11 +116,7 @@ fn single_body_lon_and_speed_raw(
             .next()
             .ok_or_else(|| format!("Body {planet_id} failed sidereal evaluation"))?;
         let (lon_deg, _, _) = st.position.to_degrees();
-        let mut lon = lon_deg.rem_euclid(360.0);
-        if is_south_node {
-            lon = (lon + 180.0).rem_euclid(360.0);
-        }
-        return Ok((lon, st.lon_speed.to_degrees()));
+        return Ok((lon_deg.rem_euclid(360.0), st.lon_speed.to_degrees()));
     }
 
     let mut iflag = (SEFLG_SWIEPH | SEFLG_SPEED) as i32;
@@ -134,11 +136,7 @@ fn single_body_lon_and_speed_raw(
             .to_string();
         return Err(format!("swe_calc_ut failed for body {planet_id} at JD {jd_ut}: {msg}"));
     }
-    let mut lon = xx[0].rem_euclid(360.0);
-    if is_south_node {
-        lon = (lon + 180.0).rem_euclid(360.0);
-    }
-    Ok((lon, xx[3]))
+    Ok((xx[0].rem_euclid(360.0), xx[3]))
 }
 
 fn unwrapped_lon_span(

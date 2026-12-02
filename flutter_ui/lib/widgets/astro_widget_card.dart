@@ -551,8 +551,8 @@ class AstroWidgetCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
+        // Loose flex: the badge keeps its width until space runs out, then ellipsizes.
         Flexible(
-          flex: 0,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
             decoration: BoxDecoration(
