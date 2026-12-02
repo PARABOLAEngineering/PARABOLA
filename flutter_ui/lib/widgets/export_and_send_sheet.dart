@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
@@ -267,17 +268,18 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
       if (!mounted) return;
       final go = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => CupertinoAlertDialog(
           title: const Text('Connect Google Drive'),
           content: const Text(
             'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your "PARABOLA Exports" folder.',
           ),
           actions: [
-            TextButton(
+            CupertinoDialogAction(
               onPressed: () => Navigator.pop(ctx, false),
               child: const Text('Cancel'),
             ),
-            ElevatedButton(
+            CupertinoDialogAction(
+              isDefaultAction: true,
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text('Open Cloud Sync'),
             ),

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/civil_time.dart';
@@ -3071,20 +3072,20 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
   Future<void> _showCompareCycleMapConfirmDialog() async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => CupertinoAlertDialog(
         key: const Key('cycle_map_framing_dialog'),
-        backgroundColor: AppTheme.surface,
         title: const Text('Orbital Cycle Map'),
         content: Text(
           'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.',
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12, height: 1.4),
         ),
         actions: [
-          TextButton(
+          CupertinoDialogAction(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Cancel'),
           ),
-          ElevatedButton(
+          CupertinoDialogAction(
+            isDefaultAction: true,
             key: const Key('cycle_map_confirm_btn'),
             onPressed: () {
               AppThemeController.instance.markCycleMapConfirmed();
@@ -4091,8 +4092,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     // Explicitly protected selective item currently unlocked -> Lock or Remove encryption
     final choice = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppTheme.surface,
+      builder: (ctx) => CupertinoAlertDialog(
         title: Text('Security: $label',
             style: TextStyle(color: AppTheme.text, fontSize: 16)),
         content: Text(
@@ -4100,19 +4100,21 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
         ),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel')),
-          OutlinedButton(
+          CupertinoDialogAction(
+            isDefaultAction: true,
             key: const Key('item_lock_now_btn'),
             onPressed: () => Navigator.pop(ctx, 'lock'),
             child: const Text('Lock Now'),
           ),
-          ElevatedButton(
+          CupertinoDialogAction(
+            isDestructiveAction: true,
             key: const Key('item_decrypt_perm_btn'),
             onPressed: () => Navigator.pop(ctx, 'decrypt'),
             child: const Text('Remove Encryption'),
           ),
+          CupertinoDialogAction(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel')),
         ],
       ),
     );

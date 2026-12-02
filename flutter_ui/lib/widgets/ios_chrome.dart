@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -2340,10 +2341,9 @@ Future<bool> confirmDestructiveAction(
 }) async {
   final res = await showDialog<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: AppTheme.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+    builder: (ctx) => CupertinoAlertDialog(
       title: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             isPermanent
@@ -2353,7 +2353,7 @@ Future<bool> confirmDestructiveAction(
             size: 22,
           ),
           const SizedBox(width: 8),
-          Expanded(
+          Flexible(
             child: Text(
               title,
               style: TextStyle(
@@ -2367,7 +2367,6 @@ Future<bool> confirmDestructiveAction(
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             message,
@@ -2401,16 +2400,14 @@ Future<bool> confirmDestructiveAction(
         ],
       ),
       actions: [
-        TextButton(
+        CupertinoDialogAction(
+          isDefaultAction: true,
           onPressed: () => Navigator.pop(ctx, false),
           child: Text(cancelLabel),
         ),
-        ElevatedButton(
+        CupertinoDialogAction(
           key: const Key('confirm_destructive_action_btn'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppTheme.error,
-            foregroundColor: Colors.white,
-          ),
+          isDestructiveAction: true,
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmLabel),
         ),
