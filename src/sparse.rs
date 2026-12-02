@@ -145,6 +145,8 @@ pub struct SparseChartAnalysis {
     pub mc: Option<f64>,
     pub dsc: Option<f64>,
     pub ic: Option<f64>,
+    pub armc: Option<f64>,
+    pub vertex: Option<f64>,
     pub cusps: Vec<f64>,
     pub jd_ut: f64,
     pub jd_min: f64,
@@ -350,6 +352,8 @@ pub fn compute_sparse_chart(query: &SparseChartQuery) -> SparseChartAnalysis {
         mc: None,
         dsc: None,
         ic: None,
+        armc: None,
+        vertex: None,
         cusps: Vec::new(),
         jd_ut: 2451545.0,
         jd_min: 2451545.0,
@@ -632,6 +636,8 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
     let mut mc_val: Option<f64> = None;
     let mut dsc_val: Option<f64> = None;
     let mut ic_val: Option<f64> = None;
+    let mut armc_val: Option<f64> = None;
+    let mut vertex_val: Option<f64> = None;
     let mut final_has_houses = false;
 
     if has_houses {
@@ -668,6 +674,8 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
                 mc_val = Some(mc);
                 dsc_val = Some((asc + 180.0).rem_euclid(360.0));
                 ic_val = Some((mc + 180.0).rem_euclid(360.0));
+                armc_val = Some(ascmc[2].rem_euclid(360.0));
+                vertex_val = Some(ascmc[3].rem_euclid(360.0));
                 final_has_houses = true;
             }
         }
@@ -954,6 +962,8 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
         mc: mc_val,
         dsc: dsc_val,
         ic: ic_val,
+        armc: armc_val,
+        vertex: vertex_val,
         cusps: if final_has_houses {
             cusps_arr.to_vec()
         } else {
@@ -1844,5 +1854,39 @@ mod tests {
         assert!(!saturn.retrograde_windows.is_empty());
         let total_events: usize = yr.months.iter().map(|m| m.events.len()).sum();
         assert!(total_events > 30, "Expected >30 annual events, got {total_events}");
+    }
+}
+
+#[cfg(test)]
+mod vertex_regression {
+    use super::*;
+
+    // The chart screen loads through the sparse path; it used to omit the
+    // Vertex and ARMC, so the app showed the Vertex at 0° Aries for everyone.
+    #[test]
+    fn sparse_chart_carries_vertex_and_armc_like_full_analysis() {
+        let bodies = [0, 1];
+        let sp = compute_sparse_chart(&SparseChartQuery {
+            year: 2000,
+            month: Some(1),
+            day: Some(1),
+            time_type: "EXACT".to_string(),
+            time_str: Some("12:00:00".to_string()),
+            location_name: None,
+            lat: Some(51.5),
+            lon: Some(-0.12),
+            timezone: Some("UTC".to_string()),
+            hsys: "P".to_string(),
+            sidereal_ayanamsa: None,
+            body_ids: bodies.to_vec(),
+            sidereal_config: None,
+        });
+        let full = crate::analysis::compute_full_chart_analysis(sp.jd_ut, 51.5, -0.12, "P", None, &bodies)
+            .expect("full analysis");
+        let vx = sp.vertex.expect("sparse vertex");
+        let armc = sp.armc.expect("sparse armc");
+        assert!(vx > 1e-6, "vertex must not default to 0° Aries");
+        assert!((vx - full.vertex).abs() < 1e-9, "{vx} vs {}", full.vertex);
+        assert!((armc - full.armc).abs() < 1e-9, "{armc} vs {}", full.armc);
     }
 }

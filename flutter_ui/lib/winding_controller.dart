@@ -171,7 +171,10 @@ class WindingController extends ChangeNotifier {
     mc = frame.mc;
     dsc = frame.dsc;
     ic = frame.ic;
+    armc = frame.armc;
+    vertex = frame.vertex;
     cusps = frame.cusps;
+    ascmc = (hasHouses && cusps.length >= 13) ? [asc, mc, armc, vertex] : const [];
     planets = frame.planets;
     lots = frame.lots;
     aspects = frame.aspects;

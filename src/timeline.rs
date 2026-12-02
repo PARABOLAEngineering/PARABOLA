@@ -301,6 +301,10 @@ pub struct TimelineFrame {
     pub mc: f64,
     pub dsc: f64,
     pub ic: f64,
+    #[serde(default)]
+    pub armc: f64,
+    #[serde(default)]
+    pub vertex: f64,
     pub cusps: Vec<f64>,
     pub planets: Vec<AnalyzedPlanet>,
     pub lots: Vec<AnalyzedLot>,
@@ -1184,6 +1188,7 @@ pub fn evaluate_timeline_frame(
     );
 
     let mut planets = analysis.planets;
+    let (armc, vertex) = if norm.has_location { (analysis.armc, analysis.vertex) } else { (0.0, 0.0) };
     let (has_houses, cusps, lots, asc, mc, dsc, ic, is_day_chart, location_name) =
         if norm.has_location {
             (
@@ -1234,6 +1239,8 @@ pub fn evaluate_timeline_frame(
         mc,
         dsc,
         ic,
+        armc,
+        vertex,
         cusps,
         planets,
         lots,

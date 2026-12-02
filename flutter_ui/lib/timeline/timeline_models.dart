@@ -614,6 +614,8 @@ class TimelineFrameModel {
   final double mc;
   final double dsc;
   final double ic;
+  final double armc;
+  final double vertex;
   final List<double> cusps;
   final List<Map<String, dynamic>> planets;
   final List<Map<String, dynamic>> lots;
@@ -643,6 +645,8 @@ class TimelineFrameModel {
     required this.mc,
     required this.dsc,
     required this.ic,
+    this.armc = 0.0,
+    this.vertex = 0.0,
     required this.cusps,
     required this.planets,
     required this.lots,
@@ -674,6 +678,8 @@ class TimelineFrameModel {
         mc: (j['mc'] as num?)?.toDouble() ?? 0.0,
         dsc: (j['dsc'] as num?)?.toDouble() ?? 180.0,
         ic: (j['ic'] as num?)?.toDouble() ?? 180.0,
+        armc: (j['armc'] as num?)?.toDouble() ?? 0.0,
+        vertex: (j['vertex'] as num?)?.toDouble() ?? 0.0,
         cusps: ((j['cusps'] as List?) ?? const [])
             .map((e) => (e as num).toDouble())
             .toList(),
