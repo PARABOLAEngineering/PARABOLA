@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../models/case_categories.dart';
 import '../widgets/report_problem_sheet.dart';
 import '../app_version.dart';
 import '../accessibility/astro_semantics.dart';
@@ -654,7 +655,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           final primaryChart = s['primaryChart'] as Map<String, dynamic>?;
           final mappedType = category == 'event'
               ? 'event'
-              : (category == 'person' ? 'natal' : category);
+              : (isPersonLikeCategory(category) ? 'natal' : category);
           loadedCases.add({
             'id': s['id'],
             'label': (s['title'] as String?) ?? (s['id'] as String?) ?? 'Case',

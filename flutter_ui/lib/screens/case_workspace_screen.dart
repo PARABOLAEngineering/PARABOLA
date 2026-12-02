@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../models/case_categories.dart';
 import '../widgets/case_alerts_sheet.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
@@ -856,14 +857,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       text: ((_caseData?['tags'] as List?) ?? const []).join(', '),
     );
     var category = (_caseData?['category'] as String?) ?? 'person';
-    const categories = [
-      'person',
-      'relationship',
-      'event',
-      'mundane',
-      'investigation',
-    ];
-    if (!categories.contains(category)) category = 'person';
+    final categories = [for (final (id, _) in kCaseCategories) id];
+    // Keep an unknown stored value selectable instead of silently resetting it.
+    if (!categories.contains(category)) categories.add(category);
 
     final saved = await showDialog<bool>(
       context: context,

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../models/case_categories.dart';
 import '../ffi_bridge.dart';
 import '../services/case_tab_session.dart';
 import '../theme.dart';
@@ -549,12 +550,9 @@ class _SaveOrAttachChartSheetBodyState
                           isDense: true,
                           border: OutlineInputBorder(),
                         ),
-                        items: const [
-                          DropdownMenuItem(value: 'person', child: Text('Person / Natal')),
-                          DropdownMenuItem(value: 'event', child: Text('Event / Mundane')),
-                          DropdownMenuItem(value: 'historical', child: Text('Historical')),
-                          DropdownMenuItem(value: 'composite', child: Text('Composite / Synastry')),
-                          DropdownMenuItem(value: 'election', child: Text('Electional')),
+                        items: [
+                          for (final (id, label) in kCaseCategories)
+                            DropdownMenuItem(value: id, child: Text(label)),
                         ],
                         onChanged: _busy
                             ? null

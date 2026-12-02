@@ -425,6 +425,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     switch (_caseType) {
       case 'natal':
         return 'person';
+      case 'celebrity':
+        return 'celebrity';
       case 'event':
         return 'event';
       case 'relationship':
@@ -517,6 +519,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     children: [
                       _typeChip('natal', 'NATAL CHART', PIcons.person_outline,
                           expand: false),
+                      _typeChip('celebrity', 'CELEBRITY', PIcons.star_rounded,
+                          expand: false),
                       _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined,
                           expand: false),
                       _typeChip('relationship', 'RELATIONSHIP',
@@ -532,15 +536,21 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     children: [
                       _typeChip('natal', 'NATAL CHART', PIcons.person_outline),
                       const SizedBox(width: 12),
-                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined),
+                      _typeChip('celebrity', 'CELEBRITY', PIcons.star_rounded),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
+                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined),
+                      const SizedBox(width: 12),
                       _typeChip('relationship', 'RELATIONSHIP',
                           PIcons.people_outline_rounded),
-                      const SizedBox(width: 12),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
                       _typeChip('investigation', 'INVESTIGATION',
                           PIcons.folder_special_outlined),
                     ],
@@ -607,7 +617,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
               ),
               const SizedBox(height: 16),
 
-              if (_caseType == 'natal' && !_isAddingToCase) ...[
+              if ((_caseType == 'natal' || _caseType == 'celebrity') && !_isAddingToCase) ...[
                 _buildInputGroup(
                   'PRONOUNS (OPTIONAL)',
                   'e.g. she/her, he/him, they/them',

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show Color;
 
+import '../models/case_categories.dart';
 import '../ffi_bridge.dart';
 
 /// Conservative DE441 ephemeris bounds (`~13,199 BCE .. ~17,191 CE`).
@@ -739,7 +740,7 @@ class TimelineFrameModel {
       hasHouses &&
       (normType == 'natal' ||
           normType == 'partner' ||
-          (normCase == 'person' && normType.isEmpty));
+          (isPersonLikeCategory(normCase) && normType.isEmpty));
 
   final effectiveRefs = referenceCharts.isNotEmpty
       ? referenceCharts

@@ -660,7 +660,11 @@ fn now_iso() -> String {
 fn normalize_category(raw: &str) -> String {
     match raw.trim().to_ascii_lowercase().as_str() {
         "person" | "natal" => "person".to_string(),
-        "relationship" | "synastry" | "couple" => "relationship".to_string(),
+        "celebrity" | "celeb" | "public_figure" | "public figure" | "famous" => {
+            "celebrity".to_string()
+        }
+        "relationship" | "synastry" | "couple" | "composite" => "relationship".to_string(),
+        "election" | "electional" => "election".to_string(),
         "event" => "event".to_string(),
         "mundane" | "world" => "mundane".to_string(),
         "investigation" | "case" => "investigation".to_string(),
@@ -4188,6 +4192,16 @@ pub(crate) fn import_case_calculation_in_dir(
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn celebrity_and_alias_categories_normalize() {
+        assert_eq!(normalize_category("Celebrity"), "celebrity");
+        assert_eq!(normalize_category("public figure"), "celebrity");
+        assert_eq!(normalize_category("composite"), "relationship");
+        assert_eq!(normalize_category("Electional"), "election");
+        assert_eq!(normalize_category(""), "person");
+    }
+
     use super::*;
 
     #[test]
