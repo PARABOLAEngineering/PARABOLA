@@ -2,6 +2,7 @@
 //!
 //! Generated strictly from official IERS tables (`tab5.3a.txt`, `tab5.3b.txt`, `tab5.2e.txt`).
 //! Units: microarcseconds (`1e-6 arcsec`), scaled as `[dpsi_sin0, dpsi_cos0, dpsi_sin1, dpsi_cos1, deps_sin0, deps_cos0, deps_sin1, deps_cos1]`.
+#![allow(clippy::approx_constant)] // published series coefficients / sample angles, not truncated π
 
 #[derive(Clone, Copy)]
 pub struct LunisolarNutTerm {

@@ -66,10 +66,11 @@ pub fn load_locations() -> LocationDB {
         let bytes = &blob[*offset..*offset + total_bytes];
         *offset += total_bytes;
 
-        let mut out = Vec::with_capacity(count);
+        let mut out: Vec<T> = Vec::with_capacity(count);
+        // Fill first, then expose: never a moment with uninitialized elements.
         unsafe {
-            out.set_len(count);
             std::ptr::copy_nonoverlapping(bytes.as_ptr(), out.as_mut_ptr() as *mut u8, total_bytes);
+            out.set_len(count);
         }
         out
     }

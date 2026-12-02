@@ -16,6 +16,7 @@
 //! Output frame: geocentric longitude, latitude and distance in the mean
 //! ecliptic and equinox of date.  Consumed by `SEFLG_MOSEPH` and by the
 //! interpolated apsis routines.
+#![allow(clippy::approx_constant)] // published series coefficients / sample angles, not truncated π
 
 /// Secular coefficients of the DE404 simultaneous least-squares fit, as
 /// adopted by the reference ephemeris (`swemmoon.c`, the `!MOSH_MOON_200`

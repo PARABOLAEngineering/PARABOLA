@@ -2755,7 +2755,7 @@ pub fn compute_widget_timeline_in_root(
         if nsr > start_jd && nsr < end_jd {
             jds.push(nsr + 1.0 / 86400.0);
         }
-        if sr < ss && ss > sr {
+        if sr < ss {
             let oct = (ss - sr) / 8.0;
             if let Some(wd) = solar.vara_weekday_idx {
                 let rk_s = sr + RAHU_KAAL_OCTANT[wd % 7] as f64 * oct;

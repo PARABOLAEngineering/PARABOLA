@@ -1,3 +1,4 @@
+#![allow(clippy::approx_constant)] // published series coefficients / sample angles, not truncated π
 use crate::sidereal::frames::{CustomReferenceFrame, ReferenceFrame, RotationMatrix3};
 use crate::sidereal::models::{
     CartesianPosition, CartesianState, JulianDate, SphericalPosition, SphericalState, DEG_TO_RAD,

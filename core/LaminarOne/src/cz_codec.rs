@@ -1539,7 +1539,7 @@ impl ParCz01Archive {
             }
         };
 
-        if 0 >= write_from_s {
+        if write_from_s == 0 {
             target.write(
                 bi,
                 first_seg_idx,

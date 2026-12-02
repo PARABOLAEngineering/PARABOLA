@@ -2099,7 +2099,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     let method = method % SE_NODBIT_FOPOINT as c_int;
     let is_bar = (method & SE_NODBIT_OSCU_BAR as c_int) != 0;
     let mean_branch = (method == 0 || (method & SE_NODBIT_MEAN as c_int) != 0)
-        && (((ipl as u32) >= SE_SUN && (ipl as u32) <= SE_NEPTUNE)
+        && (((ipl as u32) <= SE_NEPTUNE) // SE_SUN is 0; a negative ipl wraps above SE_NEPTUNE
             || (ipl as u32) == SE_EARTH);
 
     // legacy engine rejects lunar points, fictitious bodies, and the Uranian bodies.
