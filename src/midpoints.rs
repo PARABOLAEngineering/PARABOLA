@@ -13,16 +13,16 @@
 pub const MIDPOINT_ID_BASE: i32 = -1_000_000;
 const SPAN: i32 = 1000;
 const VIRTUAL_CODES: &[(i32, i32)] = &[
-    (crate::bodies::SOUTH_NODE_ID, 950),
-    (crate::points::ASC_ID, 901),
-    (crate::points::MC_ID, 902),
-    (crate::points::DSC_ID, 903),
-    (crate::points::IC_ID, 904),
-    (crate::points::VERTEX_ID, 905),
-    (crate::points::ANTI_VERTEX_ID, 906),
-    (crate::points::EAST_POINT_ID, 907),
-    (crate::points::FORTUNE_ID, 911),
-    (crate::points::SPIRIT_ID, 912),
+    (crate::chart_model::SOUTH_NODE_ID, 950),
+    (crate::chart_model::ASC_ID, 901),
+    (crate::chart_model::MC_ID, 902),
+    (crate::chart_model::DSC_ID, 903),
+    (crate::chart_model::IC_ID, 904),
+    (crate::chart_model::VERTEX_ID, 905),
+    (crate::chart_model::ANTI_VERTEX_ID, 906),
+    (crate::chart_model::EAST_POINT_ID, 907),
+    (crate::chart_model::FORTUNE_ID, 911),
+    (crate::chart_model::SPIRIT_ID, 912),
 ];
 
 fn component_code(id: i32) -> Option<i32> {
@@ -110,11 +110,11 @@ mod tests {
         assert!(is_midpoint_id(id));
         assert_eq!(midpoint_id(3, 3), None);
         assert_eq!(midpoint_id(-999, 0), None);
-        assert!(!is_midpoint_id(crate::bodies::SOUTH_NODE_ID));
+        assert!(!is_midpoint_id(crate::chart_model::SOUTH_NODE_ID));
         assert!(!is_midpoint_id(0));
         assert_eq!(midpoint_pair(midpoint_id(0, 898).unwrap()), Some((0, 898)));
-        let asc_mc = midpoint_id(crate::points::MC_ID, crate::points::ASC_ID).unwrap();
-        assert_eq!(midpoint_pair(asc_mc), Some((crate::points::ASC_ID, crate::points::MC_ID)));
+        let asc_mc = midpoint_id(crate::chart_model::MC_ID, crate::chart_model::ASC_ID).unwrap();
+        assert_eq!(midpoint_pair(asc_mc), Some((crate::chart_model::ASC_ID, crate::chart_model::MC_ID)));
     }
 
     #[test]

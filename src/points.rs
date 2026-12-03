@@ -12,18 +12,12 @@
 //! A consumer asks [`ephemeris_inputs`] what to compute, computes those,
 //! then calls [`derive`] for each requested ID.
 
-use crate::bodies::SOUTH_NODE_ID;
+use crate::chart_model::SOUTH_NODE_ID;
+pub use crate::chart_model::{
+    ANTI_VERTEX_ID, ASC_ID, DSC_ID, EAST_POINT_ID, FORTUNE_ID, IC_ID, MC_ID, SPIRIT_ID, VERTEX_ID,
+};
 use crate::midpoints::{midpoint_pair, near_midpoint_lon};
 
-pub const ASC_ID: i32 = -201;
-pub const MC_ID: i32 = -202;
-pub const DSC_ID: i32 = -203;
-pub const IC_ID: i32 = -204;
-pub const VERTEX_ID: i32 = -205;
-pub const ANTI_VERTEX_ID: i32 = -206;
-pub const EAST_POINT_ID: i32 = -207;
-pub const FORTUNE_ID: i32 = -301;
-pub const SPIRIT_ID: i32 = -302;
 
 const SUN: i32 = 0;
 const MOON: i32 = 1;
