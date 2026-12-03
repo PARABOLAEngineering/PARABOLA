@@ -743,32 +743,6 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    #[test]
-    fn dsl_forms_parse() {
-        use crate::intent::{Command, parse_intent_string};
-        match parse_intent_string(r#"Compatibility("Ana")"#).unwrap() {
-            Command::ReadCompatibility { person_a, person_b } => {
-                assert_eq!(person_a, None);
-                assert_eq!(person_b, "Ana");
-            }
-            c => panic!("{c:?}"),
-        }
-        match parse_intent_string(r#"Compatibility("Ana", "Ben")"#).unwrap() {
-            Command::ReadCompatibility { person_a, person_b } => {
-                assert_eq!(person_a.as_deref(), Some("Ana"));
-                assert_eq!(person_b, "Ben");
-            }
-            c => panic!("{c:?}"),
-        }
-        assert!(matches!(
-            parse_intent_string(r#"AddPerson("born 3 March 1991 in Lagos", "Ana")"#).unwrap(),
-            Command::AddPersonFromText { is_self: false, .. }
-        ));
-        assert!(matches!(
-            parse_intent_string(r#"SaveMoment("Our first date")"#).unwrap(),
-            Command::SaveMoment { name: Some(_), jd_ut: None, place: None }
-        ));
-    }
 
     #[test]
     fn hindi_and_tamil_readings_lead_with_guna_milan() {

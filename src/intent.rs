@@ -9455,7 +9455,6 @@ fn resolve_import_payload(
     Err("Provide raw_bytes_base64, raw_text, or file_path for chart import".to_string())
 }
 
-
 /// Runs a CLI command through the intent bus and maps its result (lives here, not in `error`, because it names intent types).
 #[macro_export]
 macro_rules! cli_dispatch {
@@ -9506,4 +9505,84 @@ mod bus_tests {
         }
     }
 
+    #[test]
+    fn intent_bus_dispatches_and_parses_widget_commands() {
+        let cmd = parse_intent_string("widget.presets").unwrap();
+        assert!(matches!(cmd, Command::ListWidgetPresets));
+        match dispatch_intent_traced(&cmd) {
+            CommandResult::WidgetPresets { presets, slots } => {
+                assert_eq!(presets.len(), 11);
+                assert!(slots.len() >= 24);
+            }
+            other => panic!("Unexpected result: {other:?}"),
+        }
+
+        let ev = parse_intent_string("widget.eval id=daily_sky_pulse").unwrap();
+        match dispatch_intent_traced(&ev) {
+            CommandResult::WidgetSnapshot { snapshot } => {
+                assert_eq!(snapshot.preset_id, "daily_sky_pulse");
+                assert!(!snapshot.headline.is_empty());
+            }
+            other => panic!("Unexpected eval result: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn connections_dsl_forms_parse() {
+        match parse_intent_string(r#"Compatibility("Ana")"#).unwrap() {
+            Command::ReadCompatibility { person_a, person_b } => {
+                assert_eq!(person_a, None);
+                assert_eq!(person_b, "Ana");
+            }
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"Compatibility("Ana", "Ben")"#).unwrap() {
+            Command::ReadCompatibility { person_a, person_b } => {
+                assert_eq!(person_a.as_deref(), Some("Ana"));
+                assert_eq!(person_b, "Ben");
+            }
+            c => panic!("{c:?}"),
+        }
+        assert!(matches!(
+            parse_intent_string(r#"AddPerson("born 3 March 1991 in Lagos", "Ana")"#).unwrap(),
+            Command::AddPersonFromText { is_self: false, .. }
+        ));
+        assert!(matches!(
+            parse_intent_string(r#"SaveMoment("Our first date")"#).unwrap(),
+            Command::SaveMoment { name: Some(_), jd_ut: None, place: None }
+        ));
+    }
+
+    #[test]
+    fn research_ping_and_intent_bus_roundtrip() {
+        let json = r#"{"op":"ping"}"#;
+        let cmd: crate::research_intent::ResearchCommand = serde_json::from_str(json).unwrap();
+        let res = crate::research_intent::dispatch_research_command(&cmd).unwrap();
+        assert_eq!(
+            res,
+            crate::research_intent::ResearchResult::Pong {
+                subsystem: "observatory_research_v1".to_string()
+            }
+        );
+
+        let wrapped = Command::Research(Box::new(crate::research_intent::ResearchCommand::SearchUniversal {
+            query: "nadiamsa".to_string(),
+            category_filter: None,
+            include_kb: true,
+            include_cases: false,
+            include_saved_queries: false,
+        }));
+        let round_json = serde_json::to_string(&wrapped).unwrap();
+        let parsed: Command = serde_json::from_str(&round_json).unwrap();
+        match dispatch_intent_traced(&parsed) {
+            CommandResult::Research(boxed) => match *boxed {
+                crate::research_intent::ResearchResult::UniversalSearchHits { hits } => {
+                    assert!(hits.iter().any(|h| h.id == "varga_d150"));
+                    assert!(hits.iter().any(|h| h.kb_slug.as_deref() == Some("kb://traditions/d150-nadiamsa")));
+                }
+                other => panic!("Unexpected research result: {other:?}"),
+            },
+            other => panic!("Unexpected command result: {other:?}"),
+        }
+    }
 }
