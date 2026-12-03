@@ -36,6 +36,7 @@ pub mod kp;
 #[cfg(feature = "cli")]
 pub mod lan_cli;
 pub mod lan_sync;
+pub mod link_store;
 pub mod location;
 pub mod location_parser;
 pub mod lots;

@@ -42,15 +42,10 @@ pub const SCOPES: &[(&str, &str)] = &[
 
 // ── Store ──────────────────────────────────────────────────────────────────
 
-fn dir(root: &Path) -> PathBuf {
-    root.join("link")
-}
+use crate::link_store::{alerts_path, dir, load};
+pub use crate::link_store::{LinkAlert, list_alerts};
 
 static STORE_LOCK: Mutex<()> = Mutex::new(());
-
-fn load<T: for<'de> Deserialize<'de> + Default>(path: &Path) -> T {
-    std::fs::read(path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
-}
 
 fn save<T: Serialize>(path: &Path, v: &T) -> Result<(), String> {
     std::fs::create_dir_all(path.parent().unwrap_or(Path::new("."))).map_err(|e| e.to_string())?;
@@ -150,18 +145,6 @@ fn default_cooldown() -> f64 {
 }
 fn yes() -> bool {
     true
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
-pub struct LinkAlert {
-    pub id: String,
-    pub rule_id: String,
-    pub title: String,
-    pub body: String,
-    pub at_unix: f64,
-    #[serde(default)]
-    pub delivered: bool,
 }
 
 fn now_unix() -> f64 {
@@ -697,9 +680,6 @@ fn last_seq(root: &Path) -> u64 {
 fn rules_path(root: &Path) -> PathBuf {
     dir(root).join("rules.json")
 }
-fn alerts_path(root: &Path) -> PathBuf {
-    dir(root).join("alerts.json")
-}
 
 pub fn list_rules(root: &Path) -> Vec<LinkRule> {
     load(&rules_path(root))
@@ -750,10 +730,6 @@ pub fn delete_rule(root: &Path, id: &str) -> Result<bool, String> {
     all.retain(|r| r.id != id);
     save(&rules_path(root), &all)?;
     Ok(n != all.len())
-}
-
-pub fn list_alerts(root: &Path) -> Vec<LinkAlert> {
-    load(&alerts_path(root))
 }
 
 /// Marks alerts delivered so the notification bus shows each once.

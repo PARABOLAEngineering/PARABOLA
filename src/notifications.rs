@@ -1777,7 +1777,7 @@ pub fn evaluate_notification_bus_in_root(
 
     // 6. PARABOLA Link rules (fired when scripts push data, or by transit timers).
     if prefs.enabled {
-        for la in crate::link_api::list_alerts(vault_root) {
+        for la in crate::link_store::list_alerts(vault_root) {
             let event_dt = DateTime::from_timestamp(la.at_unix as i64, 0).unwrap_or(now_dt);
             if (now_dt - event_dt).num_days() > 3 || !seen_ids.insert(la.id.clone()) {
                 continue;
