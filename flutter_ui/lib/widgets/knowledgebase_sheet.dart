@@ -20,94 +20,6 @@ part 'kb/kb_library_and_editors.dart';
 
 const int kMaxYearOfLifeAge = 120;
 
-const List<({String slug, String name, String glyph, String asset, String url})>
-    _kSabianSigns = [
-  (
-    slug: 'aries',
-    name: 'Aries',
-    glyph: '♈',
-    asset: 'assets/knowledge/sabian/aries.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg',
-  ),
-  (
-    slug: 'taurus',
-    name: 'Taurus',
-    glyph: '♉',
-    asset: 'assets/knowledge/sabian/taurus.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg',
-  ),
-  (
-    slug: 'gemini',
-    name: 'Gemini',
-    glyph: '♊',
-    asset: 'assets/knowledge/sabian/gemini.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg',
-  ),
-  (
-    slug: 'cancer',
-    name: 'Cancer',
-    glyph: '♋',
-    asset: 'assets/knowledge/sabian/cancer.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg',
-  ),
-  (
-    slug: 'leo',
-    name: 'Leo',
-    glyph: '♌',
-    asset: 'assets/knowledge/sabian/leo.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg',
-  ),
-  (
-    slug: 'virgo',
-    name: 'Virgo',
-    glyph: '♍',
-    asset: 'assets/knowledge/sabian/virgo.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg',
-  ),
-  (
-    slug: 'libra',
-    name: 'Libra',
-    glyph: '♎',
-    asset: 'assets/knowledge/sabian/libra.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg',
-  ),
-  (
-    slug: 'scorpio',
-    name: 'Scorpio',
-    glyph: '♏',
-    asset: 'assets/knowledge/sabian/scorpio.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg',
-  ),
-  (
-    slug: 'sagittarius',
-    name: 'Sagittarius',
-    glyph: '♐',
-    asset: 'assets/knowledge/sabian/sagittarius.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis,_Microscopium,_and_Telescopium.png',
-  ),
-  (
-    slug: 'capricorn',
-    name: 'Capricorn',
-    glyph: '♑',
-    asset: 'assets/knowledge/sabian/capricorn.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg',
-  ),
-  (
-    slug: 'aquarius',
-    name: 'Aquarius',
-    glyph: '♒',
-    asset: 'assets/knowledge/sabian/aquarius.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius,_Piscis_Australis_%26_Ballon_Aerostatique.jpg',
-  ),
-  (
-    slug: 'pisces',
-    name: 'Pisces',
-    glyph: '♓',
-    asset: 'assets/knowledge/sabian/pisces.jpg',
-    url: 'https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg',
-  ),
-];
-
 int? parseSabianSlugIndex(String raw) {
   var s = raw
       .trim()
@@ -140,7 +52,7 @@ int? parseSabianSlugIndex(String raw) {
   final signTok = m.group(1)!;
   final deg = int.tryParse(m.group(2)!);
   if (deg == null || deg < 1 || deg > 30) return null;
-  final si = _kSabianSigns.indexWhere((k) => k.slug == signTok);
+  final si = kZodiacSignKbCatalog.indexWhere((k) => k.slug == signTok);
   if (si < 0) return null;
   return si * 30 + deg;
 }
@@ -149,14 +61,14 @@ String sabianSlugForIndex(int index) {
   final idx0 = ((index - 1) % 360 + 360) % 360;
   final si = (idx0 ~/ 30) % 12;
   final deg = (idx0 % 30) + 1;
-  return 'kb://sabian/${_kSabianSigns[si].slug}-$deg';
+  return 'kb://sabian/${kZodiacSignKbCatalog[si].slug}-$deg';
 }
 
 String sabianShortButtonLabel(int index) {
   final idx0 = ((index - 1) % 360 + 360) % 360;
   final si = (idx0 ~/ 30) % 12;
   final deg = (idx0 % 30) + 1;
-  return '$deg°${_kSabianSigns[si].glyph}';
+  return '$deg°${kZodiacSignKbCatalog[si].glyph}';
 }
 
 String sabianSlugForLongitude(double lonDeg) {
@@ -166,77 +78,6 @@ String sabianSlugForLongitude(double lonDeg) {
 }
 
 final Map<int, Map<String, dynamic>> _sabianSummaryCache = {};
-
-Map<String, dynamic> _fallbackSabianSummary(int absIdx0) {
-  final index = absIdx0 + 1;
-  final si = (absIdx0 ~/ 30) % 12;
-  final deg = (absIdx0 % 30) + 1;
-  final meta = _kSabianSigns[si];
-  final oppIdx0 = (absIdx0 + 180) % 360;
-  final oppMeta = _kSabianSigns[(oppIdx0 ~/ 30) % 12];
-  final oppDeg = (oppIdx0 % 30) + 1;
-  const chaldean = ['Mars', 'Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter'];
-  const phases = ['Impulse', 'Contrast', 'Synthesis', 'Form', 'Release'];
-  final decan = ((deg - 1) ~/ 10) + 1;
-  final faceRuler = chaldean[(absIdx0 ~/ 10) % 7];
-  final fiveStep = (absIdx0 % 5) + 1;
-  final imageTitle = switch (index) {
-    1 => 'Woman Emerging From Ocean Waves Guided By A Seal',
-    135 => 'Festive Pageant Rolling Proudly Through Crowded Avenue',
-    181 => 'Pinned Swallowtail Butterfly Gleaming Inside Museum Glass',
-    360 => 'Natural Stone Profile Carved Calmly By Wind Against Wide Sky',
-    _ => '$deg° ${meta.name} Celestial Emblem (#$index/360)',
-  };
-  final keyword = switch (index) {
-    1 => 'Emergence',
-    135 => 'Collective Joy',
-    181 => 'Perfected Form',
-    360 => 'Timeless Archetype',
-    _ => '${meta.name} ${phases[fiveStep - 1]}',
-  };
-  return {
-    'index': index,
-    'signIndex': si,
-    'sign': meta.name,
-    'signSlug': meta.slug,
-    'signGlyph': meta.glyph,
-    'degree': deg,
-    'label': '$deg° ${meta.name}',
-    'slug': 'kb://sabian/${meta.slug}-$deg',
-    'lonStartDeg': absIdx0.toDouble(),
-    'lonEndDeg': index.toDouble(),
-    'imageTitle': imageTitle,
-    'keyword': keyword,
-    'constructive': 'Honors clear $deg° ${meta.name} degree focus',
-    'shadow': 'Overextends ${meta.name} expression without balance',
-    'interpretation':
-        'Sabian degree $deg° ${meta.name} ($index/360) pairs across 180° with $oppDeg° ${oppMeta.name} inside Decan $decan ($faceRuler face).',
-    'polarityIndex': oppIdx0 + 1,
-    'polarityLabel': '$oppDeg° ${oppMeta.name}',
-    'polaritySlug': 'kb://sabian/${oppMeta.slug}-$oppDeg',
-    'polarityImageTitle': '$oppDeg° ${oppMeta.name}',
-    'hemicycle': index <= 180
-        ? 'Individualization (Aries–Virgo)'
-        : 'Collectivization & Integration (Libra–Pisces)',
-    'quarter': switch (absIdx0 ~/ 90) {
-      0 => 'Spring • Emergence',
-      1 => 'Summer • Stabilization',
-      2 => 'Autumn • Relationship',
-      _ => 'Winter • Synthesis',
-    },
-    'sceneNumber': (absIdx0 ~/ 15) + 1,
-    'sequenceNumber': (absIdx0 ~/ 5) + 1,
-    'fiveFoldStep': fiveStep,
-    'fiveFoldPhase': phases[fiveStep - 1],
-    'decan': decan,
-    'chaldeanFaceRuler': faceRuler,
-    'imageAsset': meta.asset,
-    'imageCredit':
-        'Sidney Hall — Urania\'s Mirror (${meta.name}, London, 1824) • Public Domain',
-    'imageSourceUrl': meta.url,
-    'imageLicense': 'Public Domain (Urania\'s Mirror, 1824)',
-  };
-}
 
 Map<String, dynamic> resolveSabianSummaryForLon(double lonDeg) {
   final norm = lonDeg.isFinite ? ((lonDeg % 360.0) + 360.0) % 360.0 : 0.0;
@@ -253,9 +94,17 @@ Map<String, dynamic> resolveSabianSummaryForLon(double lonDeg) {
       }
     } catch (_) {}
   }
-  final fb = _fallbackSabianSummary(absIdx0);
-  _sabianSummaryCache[index] = fb;
-  return fb;
+  // No core answer: identity only (not cached), never invented symbol text.
+  final sign = kZodiacSignKbCatalog[absIdx0 ~/ 30];
+  final deg = (absIdx0 % 30) + 1;
+  return {
+    'index': index,
+    'degree': deg,
+    'sign': sign.name,
+    'signGlyph': sign.glyph,
+    'label': '$deg° ${sign.name}',
+    'slug': sabianSlugForIndex(index),
+  };
 }
 
 int? parseYearOfLifeAge(String raw) {
@@ -293,44 +142,13 @@ int? parseYearOfLifeAge(String raw) {
   return age;
 }
 
-String _canonicalSlug(String slugOrUri) {
-  final ageMatch = parseYearOfLifeAge(slugOrUri);
-  if (ageMatch != null) return 'kb://years/age-$ageMatch';
-  final sabMatch = parseSabianSlugIndex(slugOrUri);
-  if (sabMatch != null) return sabianSlugForIndex(sabMatch);
-  final signMatch = parseSignSlugIndex(slugOrUri);
-  if (signMatch != null) return signSlugForIndex(signMatch);
-  final decMatch = parseDecanSlugIndex(slugOrUri);
-  if (decMatch != null) {
-    return decanSlugFor(decMatch ~/ 3, (decMatch % 3) + 1);
-  }
-  final nakMatch = parseNakshatraSlugIndex(slugOrUri);
-  if (nakMatch != null) return nakshatraSlugForIndex(nakMatch);
-  final houseMatch = parseHouseSlugIndex(slugOrUri);
-  if (houseMatch != null) return houseSlugForIndex(houseMatch);
-  var cleaned = slugOrUri
-      .trim()
-      .split('?')
-      .first
-      .replaceFirst('parabola://v1/knowledge/', 'kb://')
-      .replaceFirst('parabola://knowledge/', 'kb://');
-  if (!cleaned.startsWith('kb://')) cleaned = 'kb://$cleaned';
-  if (cleaned.startsWith('kb://planetarium/bodies/')) {
-    return 'kb://bodies/${cleaned.substring('kb://planetarium/bodies/'.length)}';
-  }
-  if (cleaned.startsWith('kb://planetarium/stars/')) {
-    return 'kb://astronomy/fixed-stars-and-proper-motion';
-  }
-  return cleaned;
-}
-
 Map<String, dynamic>? resolveKnowledgeArticle(String slugOrUri) {
-  final canonical = _canonicalSlug(slugOrUri);
   final lang = AppThemeController.instance.activeLanguageCode;
-  final age = parseYearOfLifeAge(canonical);
+  final age = parseYearOfLifeAge(slugOrUri);
+  // The core normalizes the slug (normalize_knowledge_slug).
   final art = age != null
       ? ParabolaBridge().getYearOfLife(age)
-      : ParabolaBridge().getKnowledgeArticle(canonical, lang: lang);
+      : ParabolaBridge().getKnowledgeArticle(slugOrUri, lang: lang);
   return art == null ? null : KbLocalizer.localizeArticle(art, lang);
 }
 
@@ -2008,7 +1826,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                         () => _sabianSignFilter = 'all'),
                                   ),
                                 ),
-                                ..._kSabianSigns.map(
+                                ...kZodiacSignKbCatalog.map(
                                   (s) => Padding(
                                     padding: const EdgeInsets.only(right: 6),
                                     child: ChoiceChip(
@@ -2042,7 +1860,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     contentPadding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 8),
                                     hintText:
-                                        'Degree 1–30 in ${_sabianSignFilter == 'all' ? 'Aries' : _kSabianSigns.firstWhere((e) => e.slug == _sabianSignFilter).name}',
+                                        'Degree 1–30 in ${_sabianSignFilter == 'all' ? 'Aries' : kZodiacSignKbCatalog.firstWhere((e) => e.slug == _sabianSignFilter).name}',
                                     errorText: _sabianDegError,
                                   ),
                                   onSubmitted: (_) => _openSabianByInput(),
