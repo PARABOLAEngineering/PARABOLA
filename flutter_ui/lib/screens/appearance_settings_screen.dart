@@ -96,6 +96,7 @@ class AppearanceAndAccessibilityScreen extends StatefulWidget {
 class _AppearanceAndAccessibilityScreenState
     extends State<AppearanceAndAccessibilityScreen>
     with SingleTickerProviderStateMixin {
+  double? _textScaleDrag;
   double? _displayScaleDrag;
   late TabController _tabCtrl;
 
@@ -210,6 +211,10 @@ class _AppearanceAndAccessibilityScreenState
           ),
           body: TabBarView(
             controller: _tabCtrl,
+            // Tabs change from the tab bar only. Cupertino sliders take a drag
+            // only from the thumb, so a swipe along a size slider's track would
+            // otherwise slide the whole page to the next tab.
+            physics: const NeverScrollableScrollPhysics(),
             children: [
               _buildThemesTab(context, ctrl, active, themes, contrast),
               _buildCustomThemeTab(context, ctrl),
@@ -967,17 +972,23 @@ class _AppearanceAndAccessibilityScreenState
               onChanged: (v) => ctrl.updateAccessibility(
                   a11y.copyWith(readingFont: v ? 'intel_one_mono' : 'default')),
             ),
-            label('Text size: ${(a11y.largeTextScale * 100).round()}%'),
+            label(
+                'Text size: ${((_textScaleDrag ?? a11y.largeTextScale) * 100).round()}%'),
             Slider.adaptive(
               key: const Key('text_size_slider'),
-              value: a11y.largeTextScale.clamp(0.85, 2.0),
+              value: (_textScaleDrag ?? a11y.largeTextScale).clamp(0.85, 2.0),
               min: 0.85,
               max: 2.0,
               divisions: 23,
-              label: '${(a11y.largeTextScale * 100).round()}%',
+              label: '${((_textScaleDrag ?? a11y.largeTextScale) * 100).round()}%',
               semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
-              onChanged: (v) =>
-                  ctrl.updateAccessibility(a11y.copyWith(largeTextScale: v)),
+              // Applied on release, like display size: resizing all text
+              // mid-drag moves the slider out from under the finger.
+              onChanged: (v) => setState(() => _textScaleDrag = v),
+              onChangeEnd: (v) {
+                setState(() => _textScaleDrag = null);
+                ctrl.updateAccessibility(a11y.copyWith(largeTextScale: v));
+              },
             ),
             label(
                 'Display size: ${((_displayScaleDrag ?? a11y.displayScale) * 100).round()}%'),
