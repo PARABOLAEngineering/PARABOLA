@@ -114,6 +114,7 @@ abstract final class PIcons {
   static const IconData donut_large_rounded = CupertinoIcons.chart_pie;
   static const IconData donut_small_rounded = CupertinoIcons.chart_pie_fill;
   static const IconData download_done_rounded = CupertinoIcons.checkmark_alt_circle;
+  static const IconData file_download_outlined = CupertinoIcons.tray_arrow_down;
   static const IconData drive_file_move_outlined = CupertinoIcons.arrowshape_turn_up_right;
   static const IconData drive_file_move_rounded = CupertinoIcons.arrowshape_turn_up_right;
   static const IconData edit_calendar_rounded = CupertinoIcons.calendar_badge_plus;
@@ -164,6 +165,7 @@ abstract final class PIcons {
   static const IconData inventory_2_outlined = CupertinoIcons.tray_2;
   static const IconData ios_share_rounded = CupertinoIcons.square_arrow_up;
   static const IconData key_rounded = Icons.key_rounded; // no Apple-style counterpart
+  static const IconData keyboard_rounded = CupertinoIcons.keyboard;
   static const IconData keyboard_arrow_down = CupertinoIcons.chevron_down;
   static const IconData keyboard_arrow_down_rounded = CupertinoIcons.chevron_down;
   static const IconData keyboard_arrow_up_rounded = CupertinoIcons.chevron_up;

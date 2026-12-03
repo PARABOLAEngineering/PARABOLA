@@ -7,6 +7,7 @@ import '../widgets/body_categories.dart';
 import '../utils/civil_time.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/scheduler.dart';
 import '../services/report_diagnostics.dart';
 import '../accessibility/accessible_chart_briefing_sheet.dart';
@@ -37,6 +38,8 @@ import '../winding_controller.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
 import '../widgets/astro_info_tooltip.dart';
 import '../widgets/body_tooltip.dart';
+import '../services/keymap.dart';
+import '../widgets/app_shortcuts.dart' show chartMenuHandlers;
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_case_actions_sheet.dart';
 import '../widgets/chart_zoom_resize_frame.dart';
@@ -3270,7 +3273,168 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   @override
+  void deactivate() {
+    if (chartMenuHandlers.value == _chartShortcuts) chartMenuHandlers.value = null;
+    super.deactivate();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (chartMenuHandlers.value != _chartShortcuts) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) chartMenuHandlers.value = _chartShortcuts;
+      });
+    }
+    return KeymapScope(
+        autofocus: true,
+        handlers: _chartShortcuts(),
+        child: _buildScreen(context),
+      );
+  }
+
+  // ── Keyboard: select, wind, step and toggle without a pointer ──────────
+
+  int? _keySelectIndex(int delta) {
+    final n = _winding?.planets.length ?? 0;
+    if (n == 0) return null;
+    final cur = _selectedPlanetIndex;
+    return cur == null ? (delta > 0 ? 0 : n - 1) : (cur + delta) % n;
+  }
+
+  void _keySelect(int? i) {
+    final w = _winding;
+    if (w == null || i == null || i < 0 || i >= w.planets.length) return;
+    setState(() => _selectedPlanetIndex = i);
+    announceForAccessibility(
+      context,
+      formatSpokenPlanet(w.planets[i],
+          ascAnchorLon: _ascLon,
+          includeClock: AppThemeController.instance.accessibility.clockFaceWheelNavigation),
+    );
+  }
+
+  void _openBodyCard(int i) {
+    final w = _winding;
+    if (w == null || i >= w.planets.length) return;
+    setState(() => _selectedPlanetIndex = i);
+    final box = context.findRenderObject() as RenderBox?;
+    final c = box == null ? Offset.zero : box.localToGlobal(box.size.center(Offset.zero));
+    showBodyTooltip(
+      context,
+      BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
+          aspects: w.aspects, hasHouses: w.hasHouses),
+      anchor: Rect.fromCenter(center: c, width: 2, height: 2),
+    );
+  }
+
+  /// Winds time until the selected body (planet, asteroid or point) has moved
+  /// [deg] along the zodiac, as dragging it would.
+  Future<void> _keyWind(double deg) async {
+    final w = _winding;
+    final i = _selectedPlanetIndex;
+    if (w == null || w.planets.isEmpty) return;
+    if (i == null) return _keySelect(0);
+    if (i >= w.planets.length || w.isDragging) return;
+    w.beginDrag(i);
+    w.updateDragDelta(deg);
+    await w.commitDrag();
+    _syncCastStage();
+    if (!mounted || i >= w.planets.length) return;
+    final p = w.planets[i];
+    announceForAccessibility(
+        context, '${p['name']} ${formatSignDms((p['lon'] as num).toDouble(), includeSeconds: false)}');
+  }
+
+  void _semanticWind(int i, double deg) {
+    setState(() => _selectedPlanetIndex = i);
+    _keyWind(deg);
+  }
+
+  /// To just past the next (or just before the previous) sign boundary.
+  Future<void> _keyWindSign(int dir) async {
+    final w = _winding;
+    final i = _selectedPlanetIndex;
+    if (w == null || i == null || i >= w.planets.length) return _keyWind(0);
+    final lon = ((w.planets[i]['lon'] as num).toDouble() % 360 + 360) % 360;
+    final target = dir > 0 ? (lon / 30).floor() * 30 + 30.05 : (lon / 30).ceil() * 30 - 30.05;
+    await _keyWind(target - lon);
+  }
+
+  Future<void> _keyStep(double factor) async {
+    final w = _winding;
+    if (w == null) return;
+    final days = _stepOptions[_selectedStep].days * factor.abs();
+    if (factor > 0) {
+      await w.stepForward(days: days);
+    } else {
+      await w.stepBack(days: days);
+    }
+    _syncCastStage();
+  }
+
+  void _keyToggle(String what, bool Function() flip) {
+    final on = flip();
+    announceForAccessibility(context, '$what ${on ? 'shown' : 'hidden'}');
+  }
+
+  Map<String, VoidCallback> _chartShortcuts() {
+    final selected = _selectedPlanetIndex;
+    return {
+      'chart.next_body': () => _keySelect(_keySelectIndex(1)),
+      'chart.prev_body': () => _keySelect(_keySelectIndex(-1)),
+      for (var n = 1; n <= 10; n++) 'chart.body_$n': () => _keySelect(n - 1),
+      // Escape deselects first; with nothing selected it goes back as usual.
+      if (selected != null) 'chart.deselect': () {
+        hideBodyTooltip();
+        setState(() => _selectedPlanetIndex = null);
+      },
+      'chart.body_info': () {
+        if (selected != null) _openBodyCard(selected);
+      },
+      'chart.wind_forward': () => _keyWind(1),
+      'chart.wind_back': () => _keyWind(-1),
+      'chart.wind_forward_big': () => _keyWind(10),
+      'chart.wind_back_big': () => _keyWind(-10),
+      'chart.wind_forward_fine': () => _keyWind(0.1),
+      'chart.wind_back_fine': () => _keyWind(-0.1),
+      'chart.wind_forward_sign': () => _keyWindSign(1),
+      'chart.wind_back_sign': () => _keyWindSign(-1),
+      'chart.step_forward': () => _keyStep(1),
+      'chart.step_back': () => _keyStep(-1),
+      'chart.step_forward_big': () => _keyStep(10),
+      'chart.step_back_big': () => _keyStep(-10),
+      'chart.now': () async {
+        await _winding?.jumpToJd(nowUtcJd());
+        _syncCastStage();
+        if (mounted) announceForAccessibility(context, 'Now');
+      },
+      'chart.toggle_aspects': () => _keyToggle('Aspects', () {
+            setState(() => _showAspects = !_showAspects);
+            return _showAspects;
+          }),
+      'chart.toggle_lots': () => _keyToggle('Lots', () {
+            setState(() => _showLots = !_showLots);
+            return _showLots;
+          }),
+      'chart.toggle_asteroids': () => _keyToggle('Asteroids', () {
+            setState(() => _showAsteroidsOnWheel = !_showAsteroidsOnWheel);
+            if (_showAsteroidsOnWheel) _refreshAsteroids();
+            return _showAsteroidsOnWheel;
+          }),
+      'chart.toggle_stars': () => _keyToggle('Fixed stars', () {
+            setState(() => _showFixedStarsOnWheel = !_showFixedStarsOnWheel);
+            if (_showFixedStarsOnWheel) _refreshFixedStars();
+            return _showFixedStarsOnWheel;
+          }),
+      'chart.toggle_midpoints': () => _keyToggle('Midpoints', () {
+            setState(() => _showMidpointsOnWheel = !_showMidpointsOnWheel);
+            return _showMidpointsOnWheel;
+          }),
+      'chart.read_aloud': _openSpokenChartBriefing,
+    };
+  }
+
+  Widget _buildScreen(BuildContext context) {
     final w = _winding;
     final label = resolveChartTitle(_caseData, fallback: 'Natal Chart');
     final dateStr = (_caseData?['date'] as String?)?.trim() ?? '';
@@ -5850,8 +6014,27 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           label: isMaster
               ? '$spokenLabel — ${l10n.inspectorMasterCrownBadge}'
               : spokenLabel,
-          hint: 'Double tap to inspect planet or drag around wheel to wind time.',
+          hint: 'Double tap for its card. Swipe up or down to wind it one degree; '
+              'more winding in the actions rotor.',
           excludeSemantics: true,
+          onTap: () => _openBodyCard(i),
+          // Adjustable, like a slider: each step winds the sky by a degree.
+          onIncrease: () => _semanticWind(i, 1),
+          onDecrease: () => _semanticWind(i, -1),
+          customSemanticsActions: {
+            const CustomSemanticsAction(label: 'Wind forward 10 degrees'): () => _semanticWind(i, 10),
+            const CustomSemanticsAction(label: 'Wind back 10 degrees'): () => _semanticWind(i, -10),
+            const CustomSemanticsAction(label: 'Wind into the next sign'): () {
+              _selectedPlanetIndex = i;
+              _keyWindSign(1);
+            },
+            const CustomSemanticsAction(label: 'Wind into the previous sign'): () {
+              _selectedPlanetIndex = i;
+              _keyWindSign(-1);
+            },
+            const CustomSemanticsAction(label: 'Back to now'): () => _chartShortcuts()['chart.now']!(),
+            const CustomSemanticsAction(label: 'Read the whole chart'): _openSpokenChartBriefing,
+          },
           child: Center(
             // Desktop hover previews the body; a click or tap opens its card.
             child: Tooltip(

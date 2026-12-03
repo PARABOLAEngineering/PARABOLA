@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'widgets/app_shortcuts.dart';
+import 'screens/keyboard_shortcuts_screen.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
@@ -103,6 +105,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/script_guide':
       builder = (_) => const ScriptGuideScreen();
+      break;
+    case '/keyboard_shortcuts':
+      builder = (_) => const KeyboardShortcutsScreen();
       break;
     case '/timeline':
       builder = (_) => const TimeScrubberScreen();
@@ -464,7 +469,10 @@ class _ParabolaAppState extends State<ParabolaApp>
             // cast shell (whose remote controls carry tooltips) gets its own.
             Widget wrapped = vaultLocked
                 ? base
-                : Overlay.wrap(child: ParabolaCastShell(child: base));
+                : Overlay.wrap(
+                    child: AppShortcuts(
+                        navigatorKey: navKey,
+                        child: ParabolaCastShell(child: base)));
             if ((a11y.largeTextScale - 1.0).abs() > 0.01) {
               // On top of the phone's own text size, never instead of it.
               final mq = MediaQuery.of(context);
