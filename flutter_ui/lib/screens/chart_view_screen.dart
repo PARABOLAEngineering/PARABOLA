@@ -36,6 +36,7 @@ import '../timeline/timeline_models.dart';
 import '../winding_controller.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
 import '../widgets/astro_info_tooltip.dart';
+import '../widgets/body_tooltip.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_case_actions_sheet.dart';
 import '../widgets/chart_zoom_resize_frame.dart';
@@ -2277,6 +2278,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   @override
   void dispose() {
+    hideBodyTooltip();
     WorkspaceTabManager.instance.epochBus
         .removeListener(_onWorkspaceEpochSignal);
     _timeline?.removeListener(_onTimelineChanged);
@@ -5851,7 +5853,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           hint: 'Double tap to inspect planet or drag around wheel to wind time.',
           excludeSemantics: true,
           child: Center(
-            child: RawGestureDetector(
+            // Desktop hover previews the body; a click or tap opens its card.
+            child: Tooltip(
+              triggerMode: TooltipTriggerMode.manual,
+              waitDuration: const Duration(milliseconds: 350),
+              message: '${p['name']} · ${formatChartDegreeLabel((p['lon'] as num).toDouble(), includeSignGlyph: true)}'
+                  '${p['house'] != null && (w0?.hasHouses ?? false) ? ' · house ${p['house']}' : ''}'
+                  '${p['isRetrograde'] == true ? ' · ℞' : ''}',
+              textStyle: const TextStyle(fontFamily: 'AstroSymbols', fontSize: 12, color: Colors.white),
+              child: Builder(builder: (glyphCtx) => RawGestureDetector(
               key: Key('chart_planet_glyph_$i'),
               behavior: HitTestBehavior.opaque,
               gestures: <Type, GestureRecognizerFactory>{
@@ -5859,10 +5869,23 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
                   () => TapGestureRecognizer(),
                   (instance) {
-                    instance.onTap = () => setState(() {
-                          _selectedPlanetIndex =
-                              (_selectedPlanetIndex == i) ? null : i;
-                        });
+                    instance.onTap = () {
+                      final opening = _selectedPlanetIndex != i;
+                      setState(() => _selectedPlanetIndex = opening ? i : null);
+                      if (!opening) return hideBodyTooltip();
+                      final box = glyphCtx.findRenderObject() as RenderBox?;
+                      if (box == null || !box.attached) return;
+                      final w = _winding;
+                      showBodyTooltip(
+                        context,
+                        BodyTooltipData.fromPlanet(
+                          w != null ? _inspectorPlanet(w, p) : p,
+                          aspects: w?.aspects ?? const [],
+                          hasHouses: w?.hasHouses ?? false,
+                        ),
+                        anchor: box.localToGlobal(Offset.zero) & box.size,
+                      );
+                    };
                   },
                 ),
                 _PlanetPanRecognizer:
@@ -6012,6 +6035,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               ],
             ),
             ),
+            )), // Builder, Tooltip
           ),
         ),
       );

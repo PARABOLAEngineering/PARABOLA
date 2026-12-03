@@ -276,6 +276,10 @@ void main() {
           await tester.tap(saturnGlyph);
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
+          // Tapping a body opens its tooltip; close it to reach the inspector.
+          expect(find.byKey(const Key('body_tooltip')), findsOneWidget);
+          await tester.tap(find.byKey(const Key('body_tooltip_close')));
+          await tester.pump();
 
           final sabianCard = find.byKey(const Key('planet_inspector_sabian_card'));
           expect(sabianCard, findsOneWidget);
