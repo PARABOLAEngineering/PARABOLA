@@ -25,52 +25,17 @@ const List<({String code, double days})> kQuickTimelineSpans = [
 
 /// Formats a Julian Date (proleptic Gregorian, incl. negative / BCE years) cleanly.
 String deepTimeJdToDisplayUtc(double jdUt) {
-  final roundedJd = jdUt + 0.5 / 1440.0;
-  final z = (roundedJd + 0.5).floor();
-  final f = (roundedJd + 0.5) - z;
-  var a = z;
-  if (z >= 2299161) {
-    final alpha = ((z - 1867216.25) / 36524.25).floor();
-    a = z + 1 + alpha - (alpha ~/ 4);
-  }
-  final b = a + 1524;
-  final c = ((b - 122.1) / 365.25).floor();
-  final d = (365.25 * c).floor();
-  final e = ((b - d) / 30.6001).floor();
-
-  final day = b - d - (30.6001 * e).floor();
-  final month = e < 14 ? e - 1 : e - 13;
-  final year = month > 2 ? c - 4716 : c - 4715;
-  final totalMinutes = (f.clamp(0.0, 0.999999) * 1440.0).floor();
-  final hour = (totalMinutes ~/ 60).clamp(0, 23);
-  final minute = totalMinutes % 60;
-
+  // Half a minute added so the truncated minute is the nearest one.
+  final dt = jdToUtcDateTime(jdUt + 0.5 / 1440.0);
+  String two(int v) => v.toString().padLeft(2, '0');
   final yrStr =
-      year >= 1 ? year.toString().padLeft(4, '0') : '${1 - year} BCE';
-  return '$yrStr-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')} '
-      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} UTC';
-}
-
-double _gregorianToJdPureDart(int astroYear, int month, int day, [double hour = 0.0]) {
-  var y = astroYear;
-  var m = month.clamp(1, 12);
-  if (m <= 2) {
-    y -= 1;
-    m += 12;
-  }
-  final a = (y / 100.0).floor();
-  final b = 2 - a + (a / 4.0).floor();
-  return (365.25 * (y + 4716)).floor() +
-      (30.6001 * (m + 1)).floor() +
-      day +
-      hour / 24.0 +
-      b -
-      1524.5;
+      dt.year >= 1 ? dt.year.toString().padLeft(4, '0') : '${1 - dt.year} BCE';
+  return '$yrStr-${two(dt.month)}-${two(dt.day)} ${two(dt.hour)}:${two(dt.minute)} UTC';
 }
 
 /// Parses ISO dates, `"now"`, `"J2000"`, `"JD 2451545.0"`, `"500 BCE"`,
-/// `"-44-03-15"`, or plain years into a Julian Date (using Rust DE441 parser
-/// when native FFI is available, with pure-Dart fallback).
+/// `"-44-03-15"`, or plain years into a Julian Date via the core's
+/// `ParseTimelineDate`.
 ///
 /// Everyday text ("Dec 2 2026 6pm", "tomorrow noon", "14/7/98") is read as
 /// wall-clock time at [lat]/[lon] (or [timezone]), else the device's zone.
@@ -85,56 +50,9 @@ double parseFlexibleTimelineInputToJd(String raw,
       ? readDateTimeText(trimmed, lat: lat, lon: lon, timezone: timezone)
       : null;
   if (reading != null) return reading.jdUt;
-  if (ParabolaBridge.isAvailable) {
-    final res = ParabolaBridge().parseTimelineDate(trimmed);
-    if (res != null) return res.jdUt;
-  }
-  final lower = trimmed.toLowerCase();
-  if (lower == 'now' || lower == 'today' || lower == 'current') {
-    return nowUtcJd();
-  }
-  if (lower == 'j2000' || lower == 'j2000.0') {
-    return 2451545.0;
-  }
-  if (lower.startsWith('jd:') || lower.startsWith('jd ')) {
-    return double.parse(trimmed.substring(3).trim());
-  }
-  final asNum = double.tryParse(trimmed);
-  if (asNum != null &&
-      ((trimmed.contains('.') && asNum.abs() >= 10000.0) ||
-          asNum.abs() >= 100000.0)) {
-    return asNum;
-  }
-  if (lower.endsWith('bce') ||
-      lower.endsWith('bc') ||
-      lower.endsWith('ce') ||
-      lower.endsWith('ad')) {
-    final isBce = lower.endsWith('bce') || lower.endsWith('bc');
-    final core = trimmed.replaceAll(RegExp(r'[a-zA-Z\s]+$'), '').trim();
-    final parts = core.split(RegExp(r'[-/]'));
-    final yr = int.parse(parts[0]);
-    final astroYr = isBce ? 1 - yr : yr;
-    final mo = parts.length > 1 ? int.tryParse(parts[1]) ?? 1 : 1;
-    final dy = parts.length > 2 ? int.tryParse(parts[2]) ?? 1 : 1;
-    return _gregorianToJdPureDart(astroYr, mo, dy);
-  }
-  final splitDt = trimmed.split(RegExp(r'[Tt\s]+'));
-  final dateStr = splitDt[0];
-  final neg = dateStr.startsWith('-');
-  final dParts = (neg ? dateStr.substring(1) : dateStr).split('-');
-  final yr = (neg ? -1 : 1) * int.parse(dParts[0]);
-  final mo = dParts.length > 1 ? int.parse(dParts[1]) : 1;
-  final dy = dParts.length > 2 ? int.parse(dParts[2]) : 1;
-  var hr = 0.0;
-  if (splitDt.length > 1) {
-    final tStr = splitDt[1].replaceAll(RegExp(r'[Zz]$'), '');
-    final tParts = tStr.split(':');
-    final hh = double.tryParse(tParts[0]) ?? 0.0;
-    final mm = tParts.length > 1 ? (double.tryParse(tParts[1]) ?? 0.0) : 0.0;
-    final ss = tParts.length > 2 ? (double.tryParse(tParts[2]) ?? 0.0) : 0.0;
-    hr = hh + mm / 60.0 + ss / 3600.0;
-  }
-  return _gregorianToJdPureDart(yr, mo, dy, hr);
+  final res = ParabolaBridge().parseTimelineDate(trimmed);
+  if (res == null) throw FormatException('Unrecognised date: $trimmed');
+  return res.jdUt;
 }
 
 Map<String, dynamic> decoratePlanetMapForWheel(Map<String, dynamic> raw) {
