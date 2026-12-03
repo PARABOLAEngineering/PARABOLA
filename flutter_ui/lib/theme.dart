@@ -1485,84 +1485,22 @@ class ChartAppearanceConfig {
       );
 }
 
+/// The settings' const default; equals the core's default body set ([kPlanetIds]).
 const List<int> kDefaultChartBodyIds = <int>[
   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15,
 ];
 
-const List<({String code, String label})> kBuiltinHouseSystems = [
-  (code: 'W', label: 'Whole Sign'),
-  (code: 'P', label: 'Placidus'),
-  (code: 'K', label: 'Koch'),
-  (code: 'E', label: 'Equal'),
-  (code: 'O', label: 'Porphyry'),
-  (code: 'R', label: 'Regiomontanus'),
-  (code: 'C', label: 'Campanus'),
-  (code: 'B', label: 'Alcabitius'),
-  (code: 'T', label: 'Topocentric (Polich/Page)'),
-  (code: 'X', label: 'Meridian (Axial Rotation)'),
-  (code: 'V', label: 'Vehlow Equal'),
-  (code: 'H', label: 'Horizontal/Azimuth'),
-  (code: 'M', label: 'Morinus (Equatorial)'),
-  (code: 'U', label: 'Krusinski-Pisa-Goelzer'),
-  (code: 'Y', label: 'APC Houses'),
-  (code: 'I', label: 'Sunshine (Treindl)'),
-  (code: 'L', label: 'Pullen SD (Sinusoidal Delta)'),
-  (code: 'Q', label: 'Pullen SR (Sinusoidal Ratio)'),
-  (code: 'S', label: 'Sripati (Vedic Bhava)'),
-  (code: 'F', label: 'Carter Poli-Equatorial'),
-  (code: 'D', label: 'Equal from MC'),
-  (code: 'N', label: 'Whole Sign 0° Aries'),
-];
+/// House systems from the core's SystemCatalog.
+List<({String code, String label})> get kBuiltinHouseSystems => [
+      for (final h in systemCatalog()?['houseSystems'] as List? ?? const [])
+        (code: h['code'] as String, label: h['label'] as String),
+    ];
 
-const List<({int id, String label})> kBuiltinAyanamsas = [
-  (id: 0, label: 'Fagan/Bradley'),
-  (id: 1, label: 'Lahiri'),
-  (id: 2, label: 'De Luce'),
-  (id: 3, label: 'Raman'),
-  (id: 4, label: 'Ushashashi'),
-  (id: 5, label: 'Krishnamurti (KP)'),
-  (id: 6, label: 'Djwhal Khul'),
-  (id: 7, label: 'Sri Yukteswar'),
-  (id: 8, label: 'J.N. Bhasin'),
-  (id: 9, label: 'Babylonian (Kugler 1)'),
-  (id: 10, label: 'Babylonian (Kugler 2)'),
-  (id: 11, label: 'Babylonian (Kugler 3)'),
-  (id: 12, label: 'Babylonian (Huber)'),
-  (id: 13, label: 'Babylonian (EtPSC)'),
-  (id: 14, label: 'Aldebaran 15° Tau'),
-  (id: 15, label: 'Hipparchos'),
-  (id: 16, label: 'Sassanian'),
-  (id: 17, label: 'Galactic Center 0° Sag'),
-  (id: 18, label: 'J2000'),
-  (id: 19, label: 'J1900'),
-  (id: 20, label: 'B1950'),
-  (id: 21, label: 'Surya Siddhanta'),
-  (id: 22, label: 'Surya Siddhanta, Mean Sun'),
-  (id: 23, label: 'Aryabhata'),
-  (id: 24, label: 'Aryabhata, Mean Sun'),
-  (id: 25, label: 'SS Revati'),
-  (id: 26, label: 'SS Citra'),
-  (id: 27, label: 'True Chitrapaksha (Citra)'),
-  (id: 28, label: 'True Revati'),
-  (id: 29, label: 'True Pushya'),
-  (id: 30, label: 'Galactic Center (Gilbrand)'),
-  (id: 31, label: 'Galactic Equator IAU 1958'),
-  (id: 32, label: 'Galactic Equator True'),
-  (id: 33, label: 'Galactic Equator Mula'),
-  (id: 34, label: 'Galactic Alignment (Mardyks)'),
-  (id: 35, label: 'True Mula'),
-  (id: 36, label: 'Galactic Center Mula (Wilhelm)'),
-  (id: 37, label: 'Aryabhata 522'),
-  (id: 38, label: 'Babylonian (Britton)'),
-  (id: 39, label: 'True Sheoran'),
-  (id: 40, label: 'Galactic Center (Cochrane)'),
-  (id: 41, label: 'Galactic Equator (Fiorenza)'),
-  (id: 42, label: 'Valens Moon'),
-  (id: 43, label: 'Lahiri 1940'),
-  (id: 44, label: 'Lahiri VP285'),
-  (id: 45, label: 'Krishnamurti VP291'),
-  (id: 46, label: 'Lahiri ICRC'),
-];
+/// Ayanamsas from the core's SystemCatalog.
+List<({int id, String label})> get kBuiltinAyanamsas => [
+      for (final a in systemCatalog()?['ayanamsas'] as List? ?? const [])
+        (id: (a['id'] as num).toInt(), label: a['label'] as String),
+    ];
 
 const List<({String id, String label, String subtitle})> kBuiltinSiderealPresets = [
   (
@@ -1923,14 +1861,14 @@ class DefaultChartSettingsConfig {
     final northNode = nodeType == 'mean' ? 10 : 11;
     final List<int> ids = switch (bodyPreset) {
       'classical_7' => <int>[0, 1, 2, 3, 4, 5, 6],
-      'modern_full' => <int>[...kDefaultChartBodyIds, northNode, 13, 17, 18, 19, 20],
+      'modern_full' => <int>[...kPlanetIds, northNode, 13, 17, 18, 19, 20],
       'uranian_tnp' => <int>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, northNode, 40, 41, 42, 43, 44, 45, 46, 47],
       'maximalist' => <int>[
           0, 1, 2, 3, 4, 5, 6, 7, 8, 9, northNode, -101, 13, 56, 15, 16, 17, 18, 19, 20,
           40, 41, 42, 43, 44, 45, 46, 47,
         ],
       'custom' => List<int>.from(defaultBodyIds),
-      _ => List<int>.from(kDefaultChartBodyIds),
+      _ => List<int>.from(kPlanetIds),
     };
     void pushUnique(int id) {
       if (!ids.contains(id)) ids.add(id);
@@ -1962,7 +1900,7 @@ class DefaultChartSettingsConfig {
     for (final aid in promotedAsteroidBodyIds) {
       pushUnique(aid);
     }
-    return ids.isEmpty ? List<int>.from(kDefaultChartBodyIds) : ids;
+    return ids.isEmpty ? List<int>.from(kPlanetIds) : ids;
   }
 
   factory DefaultChartSettingsConfig.fromWire(Map<String, dynamic> j) {

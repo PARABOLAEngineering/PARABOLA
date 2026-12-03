@@ -6,6 +6,9 @@ import 'dart:ffi';
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter_ui/ffi_bridge.dart';
+
+import 'support/core_catalogs.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   if ((Platform.environment['PARABOLA_VAULT_DIR'] ?? '').isEmpty) {
@@ -27,5 +30,6 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
       setenv('PARABOLA_NO_EXAMPLE_CASE'.toNativeUtf8(), '1'.toNativeUtf8(), 1);
     }
   }
+  systemCatalog = () => kTestSystemCatalog;
   await testMain();
 }

@@ -40,27 +40,8 @@ Map<String, dynamic>? _runAlertsEvalIsolate(Map<String, dynamic> req) {
   );
 }
 
-const List<(int, String, String)> _kBodies = [
-  (0, 'Sun', '☉'),
-  (1, 'Moon', '☽'),
-  (2, 'Mercury', '☿'),
-  (3, 'Venus', '♀'),
-  (4, 'Mars', '♂'),
-  (5, 'Jupiter', '♃'),
-  (6, 'Saturn', '♄'),
-  (7, 'Uranus', '♅'),
-  (8, 'Neptune', '♆'),
-  (9, 'Pluto', '♇'),
-  (11, 'True Node', '☊'),
-  (10, 'Mean Node', '☊'),
-  (12, 'Lilith', '⚸'),
-  (15, 'Chiron', '⚷'),
-  (16, 'Pholus', 'Φ'),
-  (17, 'Ceres', '⚳'),
-  (18, 'Pallas', '⚴'),
-  (19, 'Juno', '⚵'),
-  (20, 'Vesta', '⚶'),
-];
+/// Bodies offered in aspect clauses; names come from the core's catalog.
+const List<int> _kBodyIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 15, 16, 17, 18, 19, 20];
 
 const List<(double, String, String)> _kAspectOptions = [
   (0.0, 'Conjunction (0°)', '☌'),
@@ -1142,8 +1123,12 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
   static const int _kPickMidpoint = -999;
 
   Widget _bodyDropdown(int value, ValueChanged<int> onChanged) {
-    final known = _kBodies.any((b) => b.$1 == value);
-    final safeValue = known || isMidpointId(value) ? value : _kBodies.first.$1;
+    final names = {
+      for (final b in systemCatalog()?['bodies'] as List? ?? const [])
+        (b[0] as num).toInt(): b[1] as String,
+    };
+    final known = _kBodyIds.contains(value);
+    final safeValue = known || isMidpointId(value) ? value : _kBodyIds.first;
     Text label(String glyph, String name) => Text('$glyph $name',
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
@@ -1155,8 +1140,9 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
         value: safeValue,
         dropdownColor: AppTheme.surfaceHighlight,
         items: [
-          for (final b in _kBodies)
-            DropdownMenuItem(value: b.$1, child: label(b.$3, b.$2)),
+          for (final id in _kBodyIds)
+            DropdownMenuItem(
+                value: id, child: label(bodyGlyph(names[id] ?? ''), names[id] ?? '$id')),
           if (isMidpointId(safeValue))
             DropdownMenuItem(
               value: safeValue,

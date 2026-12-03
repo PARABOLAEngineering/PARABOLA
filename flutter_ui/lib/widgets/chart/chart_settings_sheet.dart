@@ -126,21 +126,10 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final houseSystems = (widget.catalog?['houseSystems'] as List?) ??
-        const [
-          {'code': 'W', 'label': 'Whole Sign'},
-          {'code': 'P', 'label': 'Placidus'},
-          {'code': 'K', 'label': 'Koch'},
-          {'code': 'E', 'label': 'Equal'},
-        ];
-    final ayanamsas = (widget.catalog?['ayanamsas'] as List?) ??
-        const [
-          {'id': 0, 'label': 'Fagan/Bradley'},
-          {'id': 1, 'label': 'Lahiri'},
-          {'id': 3, 'label': 'Raman'},
-        ];
-    final bodies = (widget.catalog?['bodies'] as List?) ??
-        kPlanetIds.map((id) => [id, 'Body $id']).toList();
+    final catalog = widget.catalog ?? systemCatalog();
+    final houseSystems = catalog?['houseSystems'] as List? ?? const [];
+    final ayanamsas = catalog?['ayanamsas'] as List? ?? const [];
+    final bodies = catalog?['bodies'] as List? ?? const [];
 
     final filteredAyanamsas = ayanamsas.where((a) {
       if (_ayanamsaFilter.trim().isEmpty) return true;
