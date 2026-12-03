@@ -19,9 +19,9 @@ use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use serde::{Deserialize, Serialize};
 use zeroize::{Zeroize, Zeroizing};
 
-use crate::cases::write_atomic;
+use crate::fsutil::write_atomic;
 use crate::codec::{decode_base64_standard, encode_base64_standard};
-use crate::ui_theme::resolve_vault_root_dir;
+use crate::fsutil::resolve_vault_root_dir;
 
 pub const ENVELOPE_FORMAT: &str = "parabola-enc-v1";
 pub const SECURITY_MANIFEST_FILENAME: &str = "vault_security.json";

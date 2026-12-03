@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::accessibility::AccessibilityPreferences;
 use crate::bodies::{DEFAULT_BODY_IDS, SOUTH_NODE_ID};
-use crate::cases::resolve_vault_cases_dir;
+pub use crate::fsutil::resolve_vault_root_dir;
 use crate::ops::HouseSystem;
 
 pub const DEFAULT_THEME_ID: &str = "cupertino_dark";
@@ -2532,15 +2532,6 @@ pub fn audit_theme_contrast(theme: &ThemePalette) -> ThemeContrastReport {
     }
 }
 
-pub fn resolve_vault_root_dir() -> PathBuf {
-    let cases_dir = resolve_vault_cases_dir();
-    cases_dir
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .map(Path::to_path_buf)
-        .unwrap_or_else(|| PathBuf::from("PARABOLA_VAULT"))
-}
-
 fn prefs_path_in_root(vault_root: &Path) -> PathBuf {
     vault_root.join("ui_preferences.json")
 }
@@ -2876,7 +2867,7 @@ pub(crate) fn import_chart_wallpaper_in_root(
         .map_err(|e| format!("Failed creating wallpapers directory: {e}"))?;
     let filename = format!("{stem}_{hash8}.{ext}");
     let dest = wallpapers_dir.join(&filename);
-    crate::cases::write_atomic(&dest, &bytes)
+    crate::fsutil::write_atomic(&dest, &bytes)
         .map_err(|e| format!("Failed copying wallpaper into Vault: {e}"))?;
 
     let rel_path = format!("wallpapers/{filename}");
@@ -3190,7 +3181,7 @@ pub(crate) fn import_glyph_image_in_root(
     let filename = format!("{stem}_{body_key}_{hash8}.{out_ext}")
         .replace(' ', "_");
     let dest = glyphs_dir.join(&filename);
-    crate::cases::write_atomic(&dest, &payload)
+    crate::fsutil::write_atomic(&dest, &payload)
         .map_err(|e| format!("Failed writing glyph into Vault: {e}"))?;
 
     let mut store = load_store_file_in_root(vault_root);

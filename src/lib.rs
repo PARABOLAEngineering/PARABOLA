@@ -16,6 +16,7 @@ pub mod commands;
 pub mod dispatcher;
 pub mod error;
 pub mod export;
+pub mod fsutil;
 #[cfg(feature = "cli")]
 pub mod export_cli;
 pub mod ffi;
