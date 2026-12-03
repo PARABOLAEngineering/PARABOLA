@@ -53,6 +53,12 @@ pub const NAKSHATRA_NAMES: [&str; 27] = [
     "Revati",
 ];
 
+/// Sign index 0..12 (Aries = 0) for an ecliptic longitude in degrees.
+#[inline]
+pub fn sign_of(lon: f64) -> usize {
+    ((laminar_one::geom::mod_360(lon) / 30.0).floor() as usize) % 12
+}
+
 #[inline]
 pub fn sign_name(idx: usize) -> &'static str {
     SIGN_NAMES[idx % 12]

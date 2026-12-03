@@ -3,6 +3,7 @@
 //! explicit BPHS Neecha Bhanga clauses, and classical citations.
 
 use laminar_one::bindings::{SE_MEAN_NODE, SE_TRUE_NODE};
+use crate::zodiac::sign_of;
 use laminar_one::geom::mod_360;
 use serde::{Deserialize, Serialize};
 
@@ -42,11 +43,6 @@ pub struct YogasReport {
     pub asc_sign: usize,
     pub yogas: Vec<YogaEvaluation>,
     pub active_count: usize,
-}
-
-#[inline]
-fn sign_of(lon: f64) -> usize {
-    ((mod_360(lon) / 30.0).floor() as usize) % 12
 }
 
 #[inline]

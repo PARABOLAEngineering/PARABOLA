@@ -153,7 +153,7 @@ fn post_windows(title: &str, body: &str, deep_link: Option<&str>) -> bool {
         ps(aumid)
     );
     let utf16: Vec<u8> = script.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
-    let encoded = base64(&utf16);
+    let encoded = crate::codec::encode_base64_standard(&utf16);
     let mut cmd = Command::new("powershell.exe");
     cmd.args([
         "-NoProfile",
@@ -166,31 +166,8 @@ fn post_windows(title: &str, body: &str, deep_link: Option<&str>) -> bool {
     quiet(cmd)
 }
 
-/// Standard base64 (PowerShell `-EncodedCommand`); avoids a dependency.
-pub fn base64(bytes: &[u8]) -> String {
-    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
-    for chunk in bytes.chunks(3) {
-        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
-        let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | b[2] as u32;
-        out.push(T[(n >> 18) as usize & 63] as char);
-        out.push(T[(n >> 12) as usize & 63] as char);
-        out.push(if chunk.len() > 1 { T[(n >> 6) as usize & 63] as char } else { '=' });
-        out.push(if chunk.len() > 2 { T[n as usize & 63] as char } else { '=' });
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn base64_matches_rfc4648_vectors() {
-        assert_eq!(super::base64(b""), "");
-        assert_eq!(super::base64(b"f"), "Zg==");
-        assert_eq!(super::base64(b"fo"), "Zm8=");
-        assert_eq!(super::base64(b"foobar"), "Zm9vYmFy");
-    }
-
     use super::*;
 
     #[test]

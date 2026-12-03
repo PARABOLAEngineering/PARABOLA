@@ -1479,7 +1479,9 @@ mod tests {
         let disk = std::fs::read_to_string(tokens_path(&r)).unwrap();
         assert!(!disk.contains(&secret), "secret must not be stored");
         assert_eq!(authenticate(&r, &secret).unwrap().id, rec.id);
-        assert!(authenticate(&r, &format!("{}0", &secret[..67])).is_none());
+        // Change the last hex digit (a fixed "0" matched the real secret 1 time in 16).
+        let wrong = if secret.ends_with('0') { '1' } else { '0' };
+        assert!(authenticate(&r, &format!("{}{wrong}", &secret[..67])).is_none());
         assert!(create_token(&r, "x", &["root".into()], None).is_err());
         assert!(revoke_token(&r, &rec.id).unwrap());
         assert!(authenticate(&r, &secret).is_none());

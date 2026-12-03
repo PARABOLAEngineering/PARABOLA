@@ -507,7 +507,7 @@ fn is_safe_segment(seg: &str) -> bool {
         && seg != "."
 }
 
-fn slugify_filename(raw: &str, fallback: &str) -> String {
+pub(crate) fn slugify_filename(raw: &str, fallback: &str) -> String {
     let mut out = String::new();
     let mut prev_us = false;
     for ch in raw.trim().chars() {

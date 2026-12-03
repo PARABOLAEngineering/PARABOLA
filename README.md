@@ -159,7 +159,7 @@ Every computation and workflow in PARABOLA is designed around strict separation 
 - **Zero-File Embedded or Mapped Ephemeris (`ephe_blob.bin`)**: Packs DE441, SB441, and AST300 directly into `ephe_blob.bin` (`mmap`-backed for instant startup on desktop and mobile) with seamless analytical Moshier fallback outside profile bounds.
 
 ### Pure-Source Binary City Gazetteer (`location.soa.bin`)
-- **Reproducible F-Droid & Clean-Tree Builds**: [`build.rs`](build.rs) compiles the `32,854`-entry plain-text GeoNames dataset (`location.tsv`) directly into a Structure-of-Arrays binary lookup index (`location.soa.bin`) whenever the binary index is absent or `PARABOLA_REBUILD_LOCATION_SOA=1` is set — delivering instant offline city search with zero precompiled opaque binary dependencies.
+- **Reproducible Clean-Tree Builds**: [`crates/parabola-base/build.rs`](crates/parabola-base/build.rs) compiles the `32,854`-entry plain-text GeoNames dataset (`location.tsv`) directly into a Structure-of-Arrays binary lookup index (`location.soa.bin`) whenever the binary index is absent or `PARABOLA_REBUILD_LOCATION_SOA=1` is set — delivering instant offline city search with zero precompiled opaque binary dependencies.
 
 ### Universal Aphelion Intent Bus & CLI Parity
 - **167 Unified Command Intents (`src/intent.rs`)**: Every application action — from chart calculation, continuous watch-hand winding, Arabic Parts, and Fixed Stars to Knowledgebase contributions, multi-tab workspace sync, theme auditing, and Vault Recovery Bin operations — is modeled as a strongly typed Rust `Command` / `CommandResult` reachable via JSON IPC, human-friendly single-string DSL (`"GetFixedStars(2451545.0, 40.71, -74.01, \"W\")"`), Dart FFI (`ParabolaBridge.dispatchIntent`), Unix domain socket (`apheliond`), Native Messaging, and `parabola intent`.
@@ -170,7 +170,7 @@ Every computation and workflow in PARABOLA is designed around strict separation 
 ### Testing & Release Engineering
 - **NASA/JPL & Legacy Parity Suite ([`parity_bench/`](parity_bench/parity_bench.rs))**: Automated benchmark & regression gate verifying clean-room Laminar One against NASA JPL Horizons reference vectors (`DE441`, `SB441`, `AST300`), multi-threaded concurrency, and full workspace tests.
 - **Responsive Flutter Verification**: `150` automated Flutter unit & widget tests validating charts, overlays, themes, multi-tab workspaces, location detection, accessibility semantics, and `0`-overflow responsive layouts at both `360x800` (mobile) and `1280x800` (desktop).
-- **Pure-FOSS Supply-Chain Hygiene**: F-Droid build pipeline ([`scripts/build_android_apk.sh`](scripts/build_android_apk.sh) `--fdroid`, [`scripts/verify_release_readiness.sh`](scripts/verify_release_readiness.sh)) guarantees the default tree has no Google Mobile Ads / GMS dependency, hardens `network_security_config.xml`, and enforces clean empty-Vault builds across all CI workflows. Optional store editions add AdMob **only** through a build-time overlay that is applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md).
+- **Pure-FOSS Supply-Chain Hygiene**: Google-free Android build ([`scripts/build_android_apk.sh`](scripts/build_android_apk.sh) `--fdroid`, [`scripts/verify_release_readiness.sh`](scripts/verify_release_readiness.sh)) guarantees the default tree has no Google Mobile Ads / GMS dependency, hardens `network_security_config.xml`, and enforces clean empty-Vault builds across all CI workflows. Optional store editions add AdMob **only** through a build-time overlay that is applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md).
 
 ---
 
@@ -207,7 +207,7 @@ parabola intent 'ListArabicPartsCatalog(query="Fortune", traditional_only=true)'
 
 ## v1.0.0 Scope & Intentionally Gated Features
 
-To keep the `v1.0.0` GitHub and F-Droid release strictly rock-solid and F-Droid compliant, experimental or post-1.0 integrations are **compiled behind release gates** ([`ParabolaFeatureGates`](flutter_ui/lib/feature_gates.dart)) or Developer Options:
+To keep the `v1.0.0` release strictly rock-solid, experimental or post-1.0 integrations are **compiled behind release gates** ([`ParabolaFeatureGates`](flutter_ui/lib/feature_gates.dart)) or Developer Options:
 
 - **TV / Second-Screen Casting** (`castingEnabled = false`) — Disabled until cross-platform media/receiver discovery polish completes.
 - **Planetarium AR Camera Mode** (`arSkyCameraEnabled = false`) — Hidden until compass declination calibration & camera resume hardening complete.
@@ -248,7 +248,7 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 | Platform | Artifact(s) | Status |
 | :--- | :--- | :--- |
 | **Linux x64** | `PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz` | **Tested** |
-| **Android (F-Droid Pure-FOSS)** | `org.deptoftheunseen.PARABOLA-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
+| **Android (Pure-FOSS, Google-free)** | `org.deptoftheunseen.PARABOLA-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
 | **Android Play + ChromeOS** | `PARABOLA-play-<version>-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
 | **Windows x64** | `PARABOLA-Windows-x64-Portable.zip`, `PARABOLA-Windows-x64-Store.msix` | **CI-built — currently untested on physical hardware** |
 | **macOS** | `PARABOLA-macos-arm64.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
@@ -261,13 +261,13 @@ cd flutter_ui && flutter test --no-pub && flutter build linux --release
 ./build/linux/x64/release/bundle/flutter_ui
 ```
 
-### 3. Android & F-Droid (`org.deptoftheunseen.PARABOLA`)
+### 3. Android (`org.deptoftheunseen.PARABOLA`)
 Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android NDK and outputs APKs under application ID `org.deptoftheunseen.PARABOLA`:
 ```bash
 # Signed pure-FOSS Android split APKs:
 ./scripts/build_android_apk.sh
 
-# Pure-FOSS unsigned F-Droid build:
+# Pure-FOSS unsigned Google-free build (`--fdroid` = no Google Play Services):
 ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a
 
 # Google Play AAB for phones and Chromebooks (arm64 + x86_64):
@@ -276,10 +276,10 @@ Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android
 # Or choose a smaller ephemeris span:
 ./scripts/build_android_apk.sh --fdroid --profile modern
 
-# Verify GitHub & F-Droid release compliance + audit built APK:
+# Verify release compliance + audit built APK:
 ./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
 ```
-F-Droid packaging metadata, release guide, and store assets live in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml), [`FDROID_RELEASE.md`](FDROID_RELEASE.md), and [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt). The Play AAB reuses that listing for phones and Chromebooks.
+Store listing text and assets live in [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt). The Play AAB reuses that listing for phones and Chromebooks.
 
 ### 4. iOS & macOS *(Currently Untested on Hardware)*
 GitHub Actions builds clean macOS `.zip` (`build-macos`) and unsigned iOS `.ipa` (`build-ios`) artifacts automatically on release tags, though **Windows, macOS, and iOS CI builds are currently untested on physical devices**. See [`IOS_RELEASE.md`](IOS_RELEASE.md) for Xcode Run Script wiring and App Store / sideload details:
@@ -329,7 +329,7 @@ Produces MV3 packages for Chromium (`browser_extension/dist/chromium/`), Firefox
 ## Sustainability, Sponsorship & Social
 
 PARABOLA has **no subscriptions, no accounts, no ads, no tracking, and zero locked features**:
-- **100% Pure FOSS & Ad-Free Everywhere**: Linux, macOS, Windows, Android (APK, AAB, F-Droid), iOS, and the Rust CLI contain zero ad SDKs, zero store telemetry, and zero tracking libraries.
+- **100% Pure FOSS & Ad-Free Everywhere**: Linux, macOS, Windows, Android (APK, AAB), iOS, and the Rust CLI contain zero ad SDKs, zero store telemetry, and zero tracking libraries.
 - **Voluntary Sponsorship Only**: Users can optionally support development from **Support PARABOLA** via Patreon, Ko-fi, Strike, Cash App (`$horrorpunkwizard`), or GitHub Sponsors.
 
 If PARABOLA helps your research or practice, consider sponsoring development:

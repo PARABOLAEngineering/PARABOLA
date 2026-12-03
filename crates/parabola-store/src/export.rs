@@ -687,26 +687,6 @@ pub struct ExportedDocumentPayload {
     pub written_path: Option<String>,
 }
 
-fn sanitize_file_stem(raw: &str, fallback: &str) -> String {
-    let mut out = String::new();
-    let mut prev_us = false;
-    for ch in raw.trim().chars() {
-        if ch.is_ascii_alphanumeric() {
-            out.push(ch.to_ascii_lowercase());
-            prev_us = false;
-        } else if !prev_us && !out.is_empty() {
-            out.push('_');
-            prev_us = true;
-        }
-    }
-    let clean = out.trim_matches('_').to_string();
-    if clean.is_empty() {
-        fallback.to_string()
-    } else {
-        clean
-    }
-}
-
 fn html_escape(raw: &str) -> String {
     raw.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -796,7 +776,7 @@ fn finalize_payload(
 ) -> Result<ExportedDocumentPayload, String> {
     let b3 = blake3::hash(&bytes).to_hex().to_string();
     let hash8 = b3[..8].to_string();
-    let stem = sanitize_file_stem(title, fallback_stem);
+    let stem = crate::cases::slugify_filename(title, fallback_stem);
     let filename = format!("{stem}.{}", format.extension());
     let written_path = if let Some(out) = output_path.map(str::trim).filter(|s| !s.is_empty()) {
         let p = PathBuf::from(out);
@@ -1510,7 +1490,7 @@ pub fn export_case_document(
             serde_json::to_vec_pretty(case_rec).map_err(|e| e.to_string())?
         }
         DocumentExportFormat::ParabolaBundle => {
-            let tmp = std::env::temp_dir().join(format!("parabola_bundle_{}.parabola", sanitize_file_stem(&case_rec.id, "case")));
+            let tmp = std::env::temp_dir().join(format!("parabola_bundle_{}.parabola", crate::cases::slugify_filename(&case_rec.id, "case")));
             let (_, _, _) = crate::share::export_share_bundle_file(
                 Some(&case_rec.id),
                 None,

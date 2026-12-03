@@ -22,6 +22,14 @@ const DEFAULT_STICKER_DIM: u32 = 512;
 const MIN_DIM: u32 = 64;
 const MAX_DIM: u32 = 1920;
 
+fn sign_abbr(sign_index: u8) -> &'static str {
+    crate::zodiac::SIGN_ABBR[sign_index as usize % 12]
+}
+
+fn sign_full_name(sign_index: u8) -> &'static str {
+    crate::zodiac::sign_name(sign_index as usize)
+}
+
 fn default_now_jd() -> f64 {
     current_utc_jd()
 }
@@ -803,31 +811,6 @@ pub fn draw_planet_glyph_aa(img: &mut RgbaImage, body_id: i32, cx: f32, cy: f32,
             fill_circle_aa(img, cx, cy, r * 0.38, c);
         }
     }
-}
-
-fn sign_abbr(sign_index: u8) -> &'static str {
-    const SIGNS: [&str; 12] = [
-        "ARI", "TAU", "GEM", "CAN", "LEO", "VIR", "LIB", "SCO", "SAG", "CAP", "AQU", "PIS",
-    ];
-    SIGNS[(sign_index as usize) % 12]
-}
-
-fn sign_full_name(sign_index: u8) -> &'static str {
-    const SIGNS: [&str; 12] = [
-        "Aries",
-        "Taurus",
-        "Gemini",
-        "Cancer",
-        "Leo",
-        "Virgo",
-        "Libra",
-        "Scorpio",
-        "Sagittarius",
-        "Capricorn",
-        "Aquarius",
-        "Pisces",
-    ];
-    SIGNS[(sign_index as usize) % 12]
 }
 
 fn draw_natal_wheel_artwork(

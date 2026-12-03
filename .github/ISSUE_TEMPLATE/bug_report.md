@@ -11,7 +11,7 @@ body:
     attributes:
       label: Platform & Distribution
       options:
-        - Android (F-Droid)
+        - Android (sideloaded APK)
         - Android (GitHub Release / Google Play)
         - Linux Desktop
         - macOS

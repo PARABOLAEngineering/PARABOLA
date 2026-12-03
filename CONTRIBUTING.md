@@ -11,7 +11,7 @@ PARABOLA strictly follows a four-layer modular architecture:
 3. **Layer 3 — Standalone & Fallback CLI (`src/cli.rs`, `src/bin/`)**: Must maintain feature parity with the GUI.
 4. **Layer 4 — Modular Flutter GUI (`flutter_ui/`)**: Invokes the Rust FFI bridge / intent bus while maintaining accessibility, high performance, and offline reliability.
 
-## F-Droid & FOSS Compliance Rules
+## FOSS Compliance Rules
 
 - **No proprietary tracking, ad SDKs, or GMS blobs anywhere in PARABOLA**: Keep all builds 100% pure-FOSS (`flutter_ui/` has zero `google_mobile_ads` or Play Services dependencies).
 - **Build everything from source**: Never introduce new binary blobs without a deterministic plain-text source generator (`build.rs`, `pack_ephe.py`, `scripts/build_public_domain_epubs.py`).
@@ -32,7 +32,7 @@ flutter analyze --no-pub --no-fatal-infos lib test
 flutter test --no-pub
 cd ..
 
-# 3. Release & F-Droid pre-flight verification
+# 3. Release pre-flight verification
 ./scripts/verify_release_readiness.sh
 ```
 

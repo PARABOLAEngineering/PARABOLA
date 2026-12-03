@@ -88,3 +88,5 @@ formal/.lake-*.log
 parity_bench/parity_bench
 parity_bench/edge_case_parity
 .idea/
+
+__pycache__/

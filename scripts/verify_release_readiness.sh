@@ -46,8 +46,7 @@ for check_desc in \
   "apheliond/Cargo.toml|^version = \"$EXPECTED_VERSION\"\$" \
   "flutter_ui/pubspec.yaml|^version: $EXPECTED_VERSION\\+1\$" \
   "snap/snapcraft.yaml|^version: '$EXPECTED_VERSION'\$" \
-  "packaging/linux/org.deptoftheunseen.PARABOLA.metainfo.xml|<release version=\"$EXPECTED_VERSION\"" \
-  "fdroid/org.deptoftheunseen.PARABOLA.yml|^CurrentVersion: $EXPECTED_VERSION\$"
+  "packaging/linux/org.deptoftheunseen.PARABOLA.metainfo.xml|<release version=\"$EXPECTED_VERSION\""
 do
   file="${check_desc%%|*}"
   pat="${check_desc#*|}"
@@ -66,7 +65,7 @@ LIVE_PUBSPEC="flutter_ui/pubspec.yaml"
 LIVE_MANIFEST="flutter_ui/android/app/src/main/AndroidManifest.xml"
 
 check_no_grep -F "google_mobile_ads" "Default flutter_ui/pubspec.yaml is pure-FOSS (omits google_mobile_ads)" "Default flutter_ui/pubspec.yaml must not contain google_mobile_ads" "$LIVE_PUBSPEC"
-check_no_grep -rnF "google_mobile_ads" "Source and CI trees contain zero google_mobile_ads references" "google_mobile_ads reference found" flutter_ui/lib src apheliond fdroid .github
+check_no_grep -rnF "google_mobile_ads" "Source and CI trees contain zero google_mobile_ads references" "google_mobile_ads reference found" flutter_ui/lib src crates apheliond .github
 
 for required_asset in "assets/knowledge/nasa/" "assets/knowledge/sabian/" "assets/ebooks/" "assets/images/parabola_logo.png"; do
   check_grep -F "$required_asset" "flutter_ui/pubspec.yaml includes $required_asset" "flutter_ui/pubspec.yaml is missing $required_asset" "$LIVE_PUBSPEC"
@@ -132,9 +131,9 @@ else
   fail "network_security_config.xml does not enforce cleartextTrafficPermitted=\"false\""
 fi
 
-echo "==> 5. Fastlane & F-Droid store metadata"
+echo "==> 5. Fastlane store metadata"
 SHORT_DESC_LEN="$(wc -m < fastlane/metadata/android/en-US/short_description.txt)"
-# F-Droid's arm64 APK is versionCode 2000 + the pubspec build number.
+# The arm64 APK is versionCode 2000 + the pubspec build number.
 BUILD_N="$(sed -n 's/^version: *[0-9.]*+\([0-9][0-9]*\).*/\1/p' flutter_ui/pubspec.yaml | head -n 1)"
 CHANGELOG_FILE="fastlane/metadata/android/en-US/changelogs/$((2000 + ${BUILD_N:-0})).txt"
 CHANGELOG_LEN="$(wc -m < "$CHANGELOG_FILE" 2>/dev/null || echo 0)"

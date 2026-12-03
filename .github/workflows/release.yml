@@ -1,4 +1,4 @@
-name: GitHub & F-Droid Release
+name: GitHub Release
 
 on:
   workflow_dispatch:
@@ -69,7 +69,7 @@ jobs:
           flutter analyze --no-pub --no-fatal-infos lib test
           flutter test --no-pub
 
-      - name: Verify release & F-Droid readiness
+      - name: Verify release readiness
         run: ./scripts/verify_release_readiness.sh
 
   build-linux-x64:
@@ -615,7 +615,7 @@ jobs:
             - **Linux x64** (`PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz`, `.flatpak`, `.snap`) — **Tested**
             - **Linux arm64** (`PARABOLA-linux-arm64.tar.xz`, `PARABOLA-cli-linux-arm64.tar.xz`, `aarch64` `.flatpak`, `arm64` `.snap`; Raspberry Pi 4/5 and ARM laptops) — **CI-built, currently untested on hardware**
             - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
-            - **Android Pure-FOSS F-Droid Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned audit APKs (F-Droid signs with its own release key)**
+            - **Android Pure-FOSS Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned, Google-free build for auditing**
             - **Android Play AAB** (`PARABOLA-play-*-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
             - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
             - **Windows ARM64** (`PARABOLA-Windows-arm64-Portable.zip`, `.msix`; Snapdragon and other ARM laptops) — **CI-built, currently untested on hardware**

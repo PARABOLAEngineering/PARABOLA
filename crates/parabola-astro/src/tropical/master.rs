@@ -5,6 +5,7 @@
 //! Core doctrinal invariant: the **Sun can never be Master of the Nativity**.
 
 use std::os::raw::c_char;
+use crate::zodiac::sign_of;
 
 use chrono::Datelike;
 use laminar_one::bindings::{
@@ -376,11 +377,6 @@ pub struct MasterOfNativityReport {
     pub kurios_candidates: Vec<KuriosCandidate>,
     pub disqualifications: Vec<DisqualificationRecord>,
     pub chart_ruler: ClassicalPlanet,
-}
-
-#[inline]
-fn sign_of(lon: f64) -> usize {
-    ((mod_360(lon) / 30.0).floor() as usize) % 12
 }
 
 #[inline]
