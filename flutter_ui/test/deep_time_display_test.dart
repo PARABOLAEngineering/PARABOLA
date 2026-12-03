@@ -18,7 +18,7 @@ void main() {
       DateTime.utc(17000, 12, 31),
     ]) {
       final want = dt.year >= 1
-          ? '${dt.year.toString().padLeft(4, '0')}'
+          ? dt.year.toString().padLeft(4, '0')
           : '${1 - dt.year} BCE';
       final mm = dt.month.toString().padLeft(2, '0');
       final dd = dt.day.toString().padLeft(2, '0');
