@@ -132,8 +132,11 @@ pub const SEMOD_DELTAT_BORKOWSKI: u32 = SEMOD_DELTAT_STEPHENSON_1997;
 pub const SEMOD_DELTAT_STEPHENSON_MORRISON_1997: u32 = SEMOD_DELTAT_MORRISON_STEPHENSON_2004;
 pub const SEMOD_DELTAT_STEPHENSON_ETC_2016: u32 = 5;
 /// Morrison, Stephenson, Hohenkerk & Zawilski (2021) "Addendum 2020" spline.
-pub const SEMOD_DELTAT_MORRISON_ETC_2021: u32 = 6;
-pub const SEMOD_DELTAT_DEFAULT: u32 = SEMOD_DELTAT_MORRISON_ETC_2021;
+/// This is Swiss Ephemeris 2.10.04's `SEMOD_DELTAT_STEPHENSON_ETC_2020`; the
+/// `MORRISON_ETC_2021` spelling is the older internal name for the same code.
+pub const SEMOD_DELTAT_STEPHENSON_ETC_2020: u32 = 6;
+pub const SEMOD_DELTAT_MORRISON_ETC_2021: u32 = SEMOD_DELTAT_STEPHENSON_ETC_2020;
+pub const SEMOD_DELTAT_DEFAULT: u32 = SEMOD_DELTAT_STEPHENSON_ETC_2020;
 
 pub const SEMOD_PREC_IAU_1976: u32 = 1;
 pub const SEMOD_PREC_LASKAR_1986: u32 = 2;
@@ -259,7 +262,7 @@ pub use crate::astrometry::{
     swe_get_ayanamsa_ex_ut, swe_get_ayanamsa_name, swe_get_denum, swe_get_planet_name,
     swe_julday, swe_lun_eclipse_when, swe_nod_aps_ut, swe_pheno_ut, swe_revjul,
     swe_set_astro_models, swe_set_ephe_path, swe_set_sid_mode, swe_set_sid_mode_if_changed,
-    swe_set_topo, swe_sidtime, swe_sol_eclipse_when_glob, swe_version,
+    swe_set_topo, swe_sidtime, swe_sol_eclipse_when_glob, swe_split_deg, swe_version,
 };
 pub use crate::blob::{
     swi_ast300_count, swi_ast300_entry_meta, swi_ast300_eval_helio, swi_ast300_get_name,

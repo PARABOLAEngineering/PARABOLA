@@ -62,3 +62,32 @@ which assumed both sides ran the same model).
 Also found: this engine's USNO-derived table differs from the Almanac table by
 up to 12 s around 1690–1700. It was only used by the SMH models after 1952, so
 the default was unaffected; the classic models now use the Almanac table.
+
+## Follow-up: exact historical paths (`parity/orbital-edge-cases`, 2026-11-28)
+
+The rebase onto this findings commit replaced the fitted stand-ins above with
+the reference's own code paths (`fix(core): mirror Swiss 2.10.04's historical
+ΔT models exactly`), so the residual column is now closed:
+
+- **1984:** exact two-piece polynomial, no tidal term (ephemeris-independent).
+- **1997:** p. 508 parabola with the 100-year blend onto `dt97`, then the
+  table and 1600→1620 blend, all in Julian years.
+- **2004:** parabola, the reference's exact −1100…−1000 blend onto `dt2`, and
+  its shifted Julian-year table index (JD 2451557.5 epoch).
+- **1–4 shared:** `adjust_for_tidacc` uses `Y − 1955.5` and `0.000091072`,
+  not the pre-2.10.4 `1955`/`0.000091` pair. The modern era routes through the
+  Astronomical Almanac annual table rather than the blob's USNO series, so the
+  1690–1700 mismatch no longer affects classic models.
+- **MOSEPH tidal constant:** the header's `SE_TIDAL_DE404 = −25.580`, not the
+  fitted −25.5797; the ~7 s deep-time difference was that 0.0003 rounding.
+- **Model 5:** curve and tidal term use `Y` (365.2425-day epoch years), which
+  removes the 0.3 s deep-time year-convention drift.
+- **Model 6:** exact `eval_smh2020_deltat` path, zero residual.
+
+Dense sweep (−3000…2300, flags 0/1/2/4, models 1–6): models 1–4 agree with
+`swe_deltat_ex` to ≤0.05 s, model 6 is exact, and model 5 is exact except the
+0.1-day sliver just below its −720 spline knot, where upstream jumps 449 s.
+Ours stays continuous there by design; no parity case exercises that sliver.
+`time::tests::classic_deltat_models_match_swiss_2_10_04_anchors` pins the
+anchor table, and `tests/ephemeris_cache_test.rs` pins model 5 for the legacy
+deep-time vectors.

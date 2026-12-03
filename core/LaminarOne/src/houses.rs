@@ -109,6 +109,10 @@ impl Dual {
         Self::new(s, d)
     }
     #[inline]
+    fn abs(self) -> Self {
+        if self.v < 0.0 { -self } else { self }
+    }
+    #[inline]
     fn to_norm_deg_pair(self) -> (f64, f64) {
         ((self.v * RAD2DEG).rem_euclid(360.0), self.d * RAD2DEG)
     }
@@ -898,7 +902,202 @@ fn solve_apc(th: Dual, phi: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 12] {
     out
 }
 
-/// Sunshine houses (`'I'` Treindl clamped at polar night/day, `'i'` Makransky Porphyry fallback).
+/// Final Makransky projection: the ecliptic cusp as a function of `w`, the
+/// house circle's position measured from the meridian.  `w`, `pole` and `ecl`
+/// are in degrees; the returned cusp is in degrees.  This is the step the
+/// Makransky solution shares for every cusp, so the derivative with respect to
+/// `w` follows the same chain of `atand` calls.
+fn makransky_cusp_from_w(w: Dual, pole: Dual, ecl: Dual, ih: usize, lat: f64) -> Dual {
+    let sinecl = sind_d(ecl);
+    let mut r = Dual::c(0.0);
+    let mut cu;
+    if w.v == 90.0 || w.v == 270.0 {
+        // Which meridian side w names depends on the hemisphere.  Southern
+        // charts have already had rah turned by 180, so the side this frame
+        // calls w == 90 is the one a northern chart calls w == 270.
+        let at90 = if w.v == 90.0 { lat >= 0.0 } else { lat < 0.0 };
+        r = atand_d(sinecl * tand_d(pole));
+        cu = if at90 {
+            if ih <= 3 || ih >= 11 { Dual::c(90.0) + r } else { Dual::c(90.0) - r }
+        } else if ih <= 3 || ih >= 11 {
+            Dual::c(270.0) - r
+        } else {
+            Dual::c(270.0) + r
+        };
+    } else {
+        let m = atand_d((tand_d(pole) / cosd_d(w)).abs());
+        let z = if ih <= 3 || ih >= 11 {
+            if w.v > 90.0 && w.v < 270.0 { m - ecl } else { m + ecl }
+        } else if w.v > 90.0 && w.v < 270.0 {
+            m + ecl
+        } else {
+            m - ecl
+        };
+        if z.v == 90.0 {
+            cu = Dual::c(if w.v < 180.0 { 90.0 } else { 270.0 });
+        } else {
+            // r is between 0 and 90.
+            r = atand_d((cosd_d(m) * tand_d(w) / cosd_d(z)).abs());
+            cu = if w.v < 90.0 {
+                r
+            } else if w.v > 90.0 && w.v < 180.0 {
+                Dual::c(180.0) - r
+            } else if w.v >= 180.0 && w.v < 270.0 {
+                Dual::c(180.0) + r
+            } else {
+                Dual::c(360.0) - r
+            };
+        }
+        if z.v > 90.0 {
+            // The value falls away from Cancer; quadrant and the side of
+            // z = 90 only fix the sign in front of r.
+            cu = if w.v < 90.0 {
+                Dual::c(180.0) - r
+            } else if w.v > 90.0 && w.v < 180.0 {
+                r
+            } else if w.v >= 180.0 && w.v < 270.0 {
+                Dual::c(360.0) - r
+            } else {
+                Dual::c(180.0) + r
+            };
+        }
+        if lat < 0.0 {
+            cu = degnorm_d(cu + Dual::c(180.0));
+        }
+    }
+    degnorm_d(cu)
+}
+
+/// Sunshine houses, Makransky solution (`'i'`).
+///
+/// Makransky divides the Sun's diurnal and nocturnal arcs into sixths and
+/// carries house circles through the division points; each cusp is the
+/// ecliptic intersection of a great circle whose pole height is set by the
+/// Sun's declination.  The released reference holds the declination fixed for
+/// the derivative, and so does this routine: `dec_sun.d` is zero by contract.
+fn solve_makransky(th: Dual, phi_deg: f64, eps: Dual, asc: Dual, mc: Dual, dec_sun: Dual) -> Option<[Dual; 12]> {
+    let lat = phi_deg;
+    let ramc = th * Dual::c(RAD2DEG);
+    let dec = dec_sun * Dual::c(RAD2DEG);
+    let ecl = eps * Dual::c(RAD2DEG);
+    let (sinlat, coslat) = (lat * DEG2RAD).sin_cos();
+    let tanlat = sinlat / coslat;
+    let tandec = tand_d(dec);
+    let arg = tandec * Dual::c(tanlat);
+    // Beyond the polar circle the Sun can stay above or below the horizon and
+    // the arcs are undefined; the reference falls back to Porphyry there.
+    if arg.v.abs() >= 1.0 {
+        return None;
+    }
+    let ad = asind_d(arg);
+    let nsa = Dual::c(90.0) - ad;
+    let dsa = Dual::c(90.0) + ad;
+    let third = Dual::c(1.0 / 3.0);
+    let twothirds = Dual::c(2.0 / 3.0);
+    let mut xh = [Dual::c(0.0); 13];
+    xh[2] = nsa * third * Dual::c(-2.0);
+    xh[3] = nsa * third * Dual::c(-1.0);
+    xh[5] = nsa * third;
+    xh[6] = nsa * twothirds;
+    xh[8] = dsa * third * Dual::c(-2.0);
+    xh[9] = dsa * third * Dual::c(-1.0);
+    xh[11] = dsa * third;
+    xh[12] = dsa * twothirds;
+
+    let mut out = [Dual::c(0.0); 12];
+    // Cusps 1 and 10 are the Ascendant and MC, and 4 and 7 their opposites.
+    out[0] = asc;
+    out[3] = mc + Dual::c(PI);
+    out[6] = asc + Dual::c(PI);
+    out[9] = mc;
+    for ih in 1..=12usize {
+        if (ih - 1) % 3 == 0 {
+            continue;
+        }
+        let md = xh[ih].abs();
+        let rah = if ih <= 6 {
+            degnorm_d(ramc + Dual::c(180.0) + xh[ih])
+        } else {
+            degnorm_d(ramc + xh[ih])
+        };
+        let rah = if lat < 0.0 { degnorm_d(rah + Dual::c(180.0)) } else { rah };
+        let zd = if md.v == 90.0 {
+            // CP is the east or west point; HP lies on the meridian between
+            // that point and the pole.
+            Dual::c(90.0) - atand_d(Dual::c(sinlat) * tandec)
+        } else {
+            let a = if md.v < 90.0 {
+                atand_d(Dual::c(coslat) * tand_d(md))
+            } else {
+                atand_d(tand_d(md - Dual::c(90.0)) / Dual::c(coslat))
+            };
+            let b = atand_d(Dual::c(tanlat) * cosd_d(md));
+            let c = if ih <= 6 { b + dec } else { b - dec };
+            let f = atand_d(Dual::c(sinlat) * sind_d(md) * tand_d(c));
+            a + f
+        };
+        let pole = asind_d(sind_d(zd) * Dual::c(sinlat));
+        let q = asind_d(tandec * tand_d(pole));
+        let w = if ih <= 3 || ih >= 11 {
+            degnorm_d(rah - q)
+        } else {
+            degnorm_d(rah + q)
+        };
+        out[ih - 1] = makransky_cusp_from_w(w, pole, ecl, ih, lat) * Dual::c(DEG2RAD);
+    }
+    Some(out)
+}
+
+/// Savard-A ("supposed Albategnius") houses (`'J'`).
+///
+/// Cusps 11/12 and 2/3 are the ecliptic points carried by circles whose pole
+/// heights come from trisecting the prime vertical; the common mirror gives
+/// 5/6 and 8/9.  `th` is the sidereal angle, `eps` the true obliquity.
+fn solve_savard(th: Dual, phi_deg: f64, eps: Dual, asc: Dual, mc: Dual) -> [Dual; 12] {
+    let th_deg = th * Dual::c(RAD2DEG);
+    let sine = eps.sin();
+    let cose = eps.cos();
+    let fi = phi_deg;
+    let sinfi = (fi * DEG2RAD).sin();
+    let cosfi = (fi * DEG2RAD).cos();
+    let (xs2, xs1) = if fi.abs() < 1e-10 {
+        (1.0 / 3.0, 2.0 / 3.0)
+    } else {
+        (
+            (fi / 3.0 * DEG2RAD).sin() / sinfi,
+            (2.0 * fi / 3.0 * DEG2RAD).sin() / sinfi,
+        )
+    };
+    let xs2 = asind_d(Dual::c(xs2));
+    let xs1 = asind_d(Dual::c(xs1));
+    let (xh1, xh2) = if cosfi == 0.0 {
+        if fi > 0.0 { (Dual::c(90.0), Dual::c(90.0)) } else { (Dual::c(270.0), Dual::c(270.0)) }
+    } else {
+        (
+            atand_d(tand_d(xs1) / Dual::c(cosfi)),
+            atand_d(tand_d(xs2) / Dual::c(cosfi)),
+        )
+    };
+    let fh1 = asind_d(Dual::c(sinfi) * sind_d(Dual::c(90.0) - xs1));
+    let fh2 = asind_d(Dual::c(sinfi) * sind_d(Dual::c(90.0) - xs2));
+    let mut out = [Dual::c(0.0); 12];
+    out[11] = ascendant_d(th_deg + Dual::c(90.0) - xh2, fh2.v, sine, cose) * Dual::c(DEG2RAD);
+    out[10] = ascendant_d(th_deg + Dual::c(90.0) - xh1, fh1.v, sine, cose) * Dual::c(DEG2RAD);
+    out[1] = ascendant_d(th_deg + Dual::c(90.0) + xh2, fh2.v, sine, cose) * Dual::c(DEG2RAD);
+    out[2] = ascendant_d(th_deg + Dual::c(90.0) + xh1, fh1.v, sine, cose) * Dual::c(DEG2RAD);
+    out[0] = asc;
+    out[9] = mc;
+    out[3] = mc + Dual::c(PI);
+    out[4] = out[10] + Dual::c(PI);
+    out[5] = out[11] + Dual::c(PI);
+    out[6] = asc + Dual::c(PI);
+    out[7] = out[1] + Dual::c(PI);
+    out[8] = out[2] + Dual::c(PI);
+    out
+}
+
+/// Sunshine houses, Treindl solution (`'I'`).  Cusps are built directly as
+/// great-circle intersections, clamped at polar night/day.
 fn solve_sunshine(
     th: Dual,
     phi: f64,
@@ -906,15 +1105,11 @@ fn solve_sunshine(
     asc: Dual,
     mc: Dual,
     dec_sun: Dual,
-    is_strict_makransky: bool,
 ) -> Option<[Dual; 12]> {
     let (st, ct) = th.sin_cos();
     let (sp, cp) = phi.sin_cos();
     let n_hor = [Dual::c(-sp) * ct, Dual::c(-sp) * st, Dual::c(cp)];
     let x = -Dual::c(phi.tan()) * dec_sun.tan();
-    if is_strict_makransky && x.v.abs() >= 1.0 - 1e-13 {
-        return None;
-    }
     let dsa = if x.v >= 1.0 {
         Dual::c(0.0)
     } else if x.v <= -1.0 {
@@ -1022,7 +1217,12 @@ fn compute_armc_houses(
     let eps = Dual::new(eps_deg * DEG2RAD, eps_speed_deg_d * DEG2RAD);
 
     let raw_char = char::from_u32(hsys as u32).unwrap_or('P');
-    let h_char = if raw_char == 'i' {
+    // The sidereal path upper-cases the house letter before evaluating it
+    // (the reference's `ihs = toupper(hsys)`), so a sidereal 'i' is solved as
+    // the Treindl 'I' variant, while the tropical path keeps the lowercase
+    // Makransky solution.  Mirror that split rather than treating the two
+    // letters as interchangeable.
+    let h_char = if raw_char == 'i' && !is_sidereal {
         'i'
     } else {
         raw_char.to_ascii_uppercase()
@@ -1357,8 +1557,41 @@ fn compute_armc_houses(
             }
         }
         'Y' => c12 = solve_apc(th, ph, eps, asc, mc),
-        'I' | 'i' => {
-            if let Some(c) = solve_sunshine(th, ph, eps, asc, mc, dec_sun_dual, h_char == 'i') {
+        'J' => {
+            let mut c = solve_savard(th, ph_deg, eps, asc_raw, mc_raw);
+            // Within the polar circle the ascendant can sit on the western
+            // side; the reference then swaps AC/DC and turns the cusps that
+            // depend on the meridian with it.
+            let acmc = ((asc_raw.v - mc_raw.v) * RAD2DEG + 180.0).rem_euclid(360.0) - 180.0;
+            if polar_circle && acmc < 0.0 {
+                let a = flip(asc_raw);
+                let m = flip(mc_raw);
+                ascmc_d[0] = a;
+                ascmc_d[1] = m;
+                for idx in [1usize, 2, 10, 11] {
+                    c[idx] = c[idx] + Dual::c(PI);
+                }
+                c[0] = a;
+                c[3] = m + Dual::c(PI);
+                c[6] = a + Dual::c(PI);
+                c[9] = m;
+                c[4] = c[10] + Dual::c(PI);
+                c[5] = c[11] + Dual::c(PI);
+                c[7] = c[1] + Dual::c(PI);
+                c[8] = c[2] + Dual::c(PI);
+            }
+            c12 = c;
+        }
+        'I' => {
+            if let Some(c) = solve_sunshine(th, ph, eps, asc, mc, dec_sun_dual) {
+                c12 = c;
+            } else {
+                rc = -1;
+                c12 = solve_porphyry(asc, mc);
+            }
+        }
+        'i' => {
+            if let Some(c) = solve_makransky(th, ph_deg, eps, asc, mc, dec_sun_dual) {
                 c12 = c;
             } else {
                 rc = -1;
@@ -2564,5 +2797,140 @@ pub unsafe extern "C" fn swe_rise_trans(
             tret,
             serr,
         )
+    }
+}
+
+#[cfg(test)]
+mod house_system_regression {
+    use super::*;
+
+    /// Swiss Ephemeris 2.10.04 `swe_houses_armc_ex2` at
+    /// armc 158.15707243802598 deg, true obliquity 23.43767671605485 deg,
+    /// geolat 47.4 deg, Sun declination -23.03242536797977 deg.
+    /// Savard-A ('J') and the Sunshine solutions must reproduce these;
+    /// the old clean-room core silently solved 'J' as Placidus and produced
+    /// different Makransky cusps.
+    fn reference_inputs() -> (f64, f64, f64) {
+        (158.15707243802598, 23.43767671605485, -23.03242536797977)
+    }
+
+    fn solve(hsys: char) -> ([f64; 12], [f64; 12]) {
+        let (armc, eps, dec) = reference_inputs();
+        let mut cusps = [0.0f64; 13];
+        let mut ascmc = [0.0f64; 10];
+        let mut cusp_speed = [0.0f64; 13];
+        let mut ascmc_speed = [0.0f64; 10];
+        let rc = compute_armc_houses(
+            armc,
+            ARMCS_DEG_PER_DAY,
+            47.4,
+            eps,
+            0.0,
+            Dual::new(dec * DEG2RAD, 0.0),
+            hsys as i32,
+            &mut cusps,
+            &mut ascmc,
+            Some(&mut cusp_speed),
+            Some(&mut ascmc_speed),
+            0.0,
+            0.0,
+            false,
+            false,
+        );
+        assert_eq!(rc, 0, "house system {hsys} must not error");
+        let mut c = [0.0f64; 12];
+        let mut s = [0.0f64; 12];
+        c.copy_from_slice(&cusps[1..13]);
+        s.copy_from_slice(&cusp_speed[1..13]);
+        (c, s)
+    }
+
+    fn assert_close(actual: &[f64; 12], expected: &[f64; 12], tol: f64, what: &str) {
+        for i in 0..12 {
+            let d = (actual[i] - expected[i] + 180.0).rem_euclid(360.0) - 180.0;
+            assert!(
+                d.abs() <= tol,
+                "{what}[{}]: got {:.10}, want {:.10}, diff {d:.2e}",
+                i + 1,
+                actual[i],
+                expected[i]
+            );
+        }
+    }
+
+    #[test]
+    fn savard_albategnius_matches_the_reference() {
+        let (c, s) = solve('J');
+        let cusp = [
+            230.1794658192, 256.6128479781, 288.6489331316, 336.4001123283,
+            10.2649106589, 29.0929578191, 50.1794658192, 76.6128479781,
+            108.6489331316, 156.4001123283, 190.2649106589, 209.0929578191,
+        ];
+        let spd = [
+            266.5479834253, 301.1203997720, 372.2816138379, 383.4711016288,
+            311.0548401947, 276.7962767813, 266.5479834253, 301.1203997720,
+            372.2816138379, 383.4711016288, 311.0548401947, 276.7962767813,
+        ];
+        assert_close(&c, &cusp, 1e-6, "J cusp");
+        assert_close(&s, &spd, 1e-5, "J speed");
+    }
+
+    #[test]
+    fn sunshine_makransky_matches_the_reference() {
+        let (c, s) = solve('i');
+        let cusp = [
+            230.1794658192, 260.5514757917, 298.3556815697, 336.4001123283,
+            4.6675456597, 26.5729792126, 50.1794658192, 69.4094420998,
+            104.1183491358, 156.4001123283, 192.8230310348, 214.0088095436,
+        ];
+        let spd = [
+            266.5479834253, 309.5340081598, 388.1695026151, 383.4711016288,
+            323.8093406030, 280.2572509107, 266.5479834253, 287.3932280731,
+            363.2039569037, 383.4711016288, 305.4750999606, 271.3162639811,
+        ];
+        assert_close(&c, &cusp, 1e-6, "i cusp");
+        assert_close(&s, &spd, 1e-5, "i speed");
+    }
+
+    #[test]
+    fn sidereal_lowercase_i_is_solved_as_treindl() {
+        // The reference upper-cases the house letter on its sidereal path, so a
+        // sidereal 'i' must equal a sidereal 'I', not the tropical Makransky
+        // solution shifted by the ayanamsha.
+        let (armc, eps, dec) = reference_inputs();
+        let run = |hsys: i32| -> [f64; 13] {
+            let mut cusps = [0.0f64; 13];
+            let mut ascmc = [0.0f64; 10];
+            let mut spd = [0.0f64; 13];
+            let rc = compute_armc_houses(
+                armc,
+                ARMCS_DEG_PER_DAY,
+                47.4,
+                eps,
+                0.0,
+                Dual::new(dec * DEG2RAD, 0.0),
+                hsys,
+                &mut cusps,
+                &mut ascmc,
+                Some(&mut spd),
+                None,
+                23.72,
+                0.0,
+                true,
+                false,
+            );
+            assert_eq!(rc, 0);
+            cusps
+        };
+        let ci = run('i' as i32);
+        let cI = run('I' as i32);
+        for k in 1..=12 {
+            assert!(
+                (ci[k] - cI[k]).abs() < 1e-9,
+                "sidereal 'i' cusp {k} must equal 'I': {:.9} vs {:.9}",
+                ci[k],
+                cI[k]
+            );
+        }
     }
 }
