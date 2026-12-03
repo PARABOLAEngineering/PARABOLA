@@ -33,6 +33,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navTools => 'অনুসন্ধান ও সরঞ্জাম';
 
   @override
+  String get navHereAndNow => 'এখানে ও এখন';
+
+  @override
   String get navSettings => 'সেটিংস';
 
   @override

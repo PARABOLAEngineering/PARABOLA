@@ -8,6 +8,10 @@
   "navKnowledgebase": "Knowledgebase",
   "navObservatory": "Observatory",
   "navTools": "Explore & Tools",
+  "navHereAndNow": "Here & Now",
+  "@navHereAndNow": {
+    "description": "Title of the Here & Now tab: the live chart of this moment where you are."
+  },
   "navSettings": "Settings",
   "actionSave": "Save",
   "actionCancel": "Cancel",

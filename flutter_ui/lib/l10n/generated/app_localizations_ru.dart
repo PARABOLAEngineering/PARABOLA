@@ -33,6 +33,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navTools => 'Инструменты и поиск';
 
   @override
+  String get navHereAndNow => 'Здесь и сейчас';
+
+  @override
   String get navSettings => 'Настройки';
 
   @override

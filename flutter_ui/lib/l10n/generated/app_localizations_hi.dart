@@ -33,6 +33,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navTools => 'अन्वेषण एवं उपकरण';
 
   @override
+  String get navHereAndNow => 'यहाँ और अभी';
+
+  @override
   String get navSettings => 'सेटिंग्स';
 
   @override

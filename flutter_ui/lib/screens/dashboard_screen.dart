@@ -1161,7 +1161,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             )
                 : Text(
                     // -1 is the Here & Now tab, which has no entry in navTitles.
-                    _selectedNavTab < 0 ? 'Here & Now' : navTitles[_selectedNavTab],
+                    _selectedNavTab < 0 ? l10n.navHereAndNow : navTitles[_selectedNavTab],
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.title(context).copyWith(

@@ -33,6 +33,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navTools => '探索・ツール';
 
   @override
+  String get navHereAndNow => 'いま・ここ';
+
+  @override
   String get navSettings => '設定';
 
   @override

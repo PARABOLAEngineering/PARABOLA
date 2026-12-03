@@ -33,6 +33,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navTools => '탐색 및 도구';
 
   @override
+  String get navHereAndNow => '지금 여기';
+
+  @override
   String get navSettings => '설정';
 
   @override

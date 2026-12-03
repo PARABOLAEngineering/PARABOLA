@@ -173,6 +173,12 @@ abstract class AppLocalizations {
   /// **'Explore & Tools'**
   String get navTools;
 
+  /// Title of the Here & Now tab: the live chart of this moment where you are.
+  ///
+  /// In en, this message translates to:
+  /// **'Here & Now'**
+  String get navHereAndNow;
+
   /// No description provided for @navSettings.
   ///
   /// In en, this message translates to:

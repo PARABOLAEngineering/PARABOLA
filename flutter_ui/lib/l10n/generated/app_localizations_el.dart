@@ -33,6 +33,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get navTools => 'Εξερεύνηση & Εργαλεία';
 
   @override
+  String get navHereAndNow => 'Εδώ & Τώρα';
+
+  @override
   String get navSettings => 'Ρυθμίσεις';
 
   @override

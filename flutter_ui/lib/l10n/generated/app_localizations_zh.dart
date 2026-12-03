@@ -33,6 +33,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navTools => '探索与工具';
 
   @override
+  String get navHereAndNow => '此时此地';
+
+  @override
   String get navSettings => '设置';
 
   @override
@@ -608,6 +611,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get navTools => '探索与工具';
 
   @override
+  String get navHereAndNow => '此时此地';
+
+  @override
   String get navSettings => '设置';
 
   @override
@@ -1181,6 +1187,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get navTools => '探索與工具';
+
+  @override
+  String get navHereAndNow => '此時此地';
 
   @override
   String get navSettings => '設定';

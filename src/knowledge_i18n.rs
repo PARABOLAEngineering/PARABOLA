@@ -299,6 +299,18 @@ mod tests {
     use crate::ui_theme::SUPPORTED_LANGUAGE_CODES;
 
     #[test]
+    fn every_language_pack_translates_the_same_articles() {
+        // Tamil once shipped 64 of 82; a reader then got English mid-browse.
+        let packs = kb_packs();
+        let reference: std::collections::BTreeSet<_> = packs["hi"].articles.keys().collect();
+        for (code, pack) in packs {
+            let have: std::collections::BTreeSet<_> = pack.articles.keys().collect();
+            let missing: Vec<_> = reference.difference(&have).collect();
+            assert!(missing.is_empty(), "{code} lacks {missing:?}");
+        }
+    }
+
+    #[test]
     fn all_non_english_kb_packs_load_and_localize_master_of_nativity() {
         let packs = kb_packs();
         assert_eq!(packs.len(), 14);

@@ -33,6 +33,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navTools => 'Explorar y herramientas';
 
   @override
+  String get navHereAndNow => 'Aquí y ahora';
+
+  @override
   String get navSettings => 'Configuración';
 
   @override

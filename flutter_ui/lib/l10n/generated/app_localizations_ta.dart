@@ -33,6 +33,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navTools => 'ஆய்வு & கருவிகள்';
 
   @override
+  String get navHereAndNow => 'இங்கே, இப்போது';
+
+  @override
   String get navSettings => 'அமைப்புகள்';
 
   @override

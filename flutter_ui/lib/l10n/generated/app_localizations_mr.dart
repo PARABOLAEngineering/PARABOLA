@@ -33,6 +33,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get navTools => 'शोध व साधने';
 
   @override
+  String get navHereAndNow => 'इथे आणि आता';
+
+  @override
   String get navSettings => 'सेटिंग्ज';
 
   @override

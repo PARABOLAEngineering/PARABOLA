@@ -33,6 +33,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navTools => 'الاستكشاف والأدوات';
 
   @override
+  String get navHereAndNow => 'هنا والآن';
+
+  @override
   String get navSettings => 'الإعدادات';
 
   @override

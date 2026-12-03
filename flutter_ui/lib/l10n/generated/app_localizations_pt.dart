@@ -33,6 +33,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navTools => 'Explorar e ferramentas';
 
   @override
+  String get navHereAndNow => 'Aqui e agora';
+
+  @override
   String get navSettings => 'Configurações';
 
   @override
@@ -636,6 +639,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get navTools => 'Explorar e ferramentas';
+
+  @override
+  String get navHereAndNow => 'Aqui e agora';
 
   @override
   String get navSettings => 'Configurações';
