@@ -15,7 +15,8 @@
         android:importantForAccessibility="no"
         android:visibility="gone" />
 
-    <View
+    <!-- FrameLayout, not View: widgets may only inflate RemoteViews-approved classes. -->
+    <FrameLayout
         android:id="@+id/widget_wallpaper_scrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
