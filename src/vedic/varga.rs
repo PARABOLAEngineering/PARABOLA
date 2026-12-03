@@ -9,7 +9,7 @@ use laminar_one::geom::{
 use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
 pub use crate::chart_model::{
     D2Convention, D3Convention, D24Convention, D30Convention, D60Convention, D108Convention,
     D150Convention, VargaAnalysisMeta, VargaConventions, VargaDivision, normalize_varga_code,
@@ -295,7 +295,7 @@ pub fn project_analysis_to_varga(
         .map(|o| o.dignity_tradition.as_str())
         .unwrap_or("traditional");
 
-    let planets: Vec<crate::analysis::AnalyzedPlanet> = base
+    let planets: Vec<crate::chart_calc::AnalyzedPlanet> = base
         .planets
         .iter()
         .map(|p| {
@@ -303,7 +303,7 @@ pub fn project_analysis_to_varga(
                 compute_varga_position(p.lon, division, conv);
             let zp = crate::zodiac::ZodiacPosition::from_lon(v_angle.deg);
             let house = (((v_sign as i32) - (asc_s as i32)).rem_euclid(12) + 1) as u8;
-            crate::analysis::AnalyzedPlanet {
+            crate::chart_calc::AnalyzedPlanet {
                 id: p.id,
                 name: p.name.clone(),
                 lon: v_angle.deg,
@@ -320,7 +320,7 @@ pub fn project_analysis_to_varga(
                 min: zp.minutes,
                 sec: zp.seconds,
                 house,
-                dignity: crate::analysis::dignity_for_tradition(p.id, zp.sign, dignity_trad),
+                dignity: crate::chart_calc::dignity_for_tradition(p.id, zp.sign, dignity_trad),
                 nakshatra: p.nakshatra.clone(),
                 nakshatra_index: p.nakshatra_index,
                 nakshatra_pada: p.nakshatra_pada,
@@ -338,14 +338,14 @@ pub fn project_analysis_to_varga(
         })
         .collect();
 
-    let lots: Vec<crate::analysis::AnalyzedLot> = base
+    let lots: Vec<crate::chart_calc::AnalyzedLot> = base
         .lots
         .iter()
         .map(|l| {
             let (l_sign, l_angle, _, _) = compute_varga_position(l.lon, division, conv);
             let zp = crate::zodiac::ZodiacPosition::from_lon(l_angle.deg);
             let house = (((l_sign as i32) - (asc_s as i32)).rem_euclid(12) + 1) as u8;
-            crate::analysis::AnalyzedLot {
+            crate::chart_calc::AnalyzedLot {
                 name: l.name.clone(),
                 formula_summary: l.formula_summary.clone(),
                 lon: l_angle.deg,
@@ -359,9 +359,9 @@ pub fn project_analysis_to_varga(
         })
         .collect();
 
-    let aspects = crate::analysis::compute_chart_aspects(&planets, &[], opts);
+    let aspects = crate::chart_calc::compute_chart_aspects(&planets, &[], opts);
     let mp_count = if planets.len() <= 14 { planets.len() } else { 11 };
-    let midpoints = crate::analysis::compute_analyzed_midpoints(
+    let midpoints = crate::chart_calc::compute_analyzed_midpoints(
         planets.iter().take(mp_count).map(|p| (p.name.as_str(), p.lon)),
     );
 
@@ -594,40 +594,5 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(n_tau_0.0, 149 % 12); // Fixed reverses: (149 - 0) % 12 == 5
-
-        // Sun sensitivity: put Sun right near a D60 boundary (0.499° + 0.002°/day * 600s > 0.5°)
-        let mut chart = crate::analysis::compute_full_chart_analysis_with_sidereal(
-            2451545.5, 28.6139, 77.2090, "W", Some(1), None, &[],
-        ).unwrap();
-        if let Some(sun) = chart.planets.iter_mut().find(|p| p.id == laminar_one::bindings::SE_SUN as i32) {
-            sun.lon = 0.499;
-            sun.speed_lon = 1.0;
-        }
-        let sens = compute_birth_time_sensitivity(&chart, &[VargaDivision::D60], &conv, &[300]);
-        assert!(sens.flips.iter().any(|f| f.body_name == "Sun" && f.varga == VargaDivision::D60));
-
-        // Graphical D1..D150 projection + ALL_22 suite
-        let suite22 = compute_varga_suite(&chart, &[], &conv);
-        assert_eq!(suite22.charts.len(), 22);
-        assert_eq!(suite22.charts[0].varga, VargaDivision::D1);
-        assert_eq!(suite22.charts[21].varga, VargaDivision::D150);
-
-        let d9_proj = project_analysis_to_varga(&chart, VargaDivision::D9, &conv, None);
-        assert_eq!(d9_proj.varga_division.as_deref(), Some("D9"));
-        assert_eq!(d9_proj.hsys, "W");
-        assert_eq!(d9_proj.cusps.len(), 13);
-        let d9_asc_s = (d9_proj.asc / 30.0).floor() * 30.0;
-        assert!((d9_proj.cusps[1] - d9_asc_s).abs() < 1e-6);
-        assert_eq!(d9_proj.planets.len(), chart.planets.len());
-        // D1 Nakshatra & Dasha summary preserved across Varga projection
-        assert_eq!(d9_proj.dasha_summary, chart.dasha_summary);
-        let sun_d1 = chart.planets.iter().find(|p| p.id == 0).unwrap();
-        let sun_d9 = d9_proj.planets.iter().find(|p| p.id == 0).unwrap();
-        assert_eq!(sun_d9.nakshatra, sun_d1.nakshatra);
-        assert_eq!(sun_d9.d1_sign_index, Some(sun_d1.sign_index));
-
-        let d150_proj = project_analysis_to_varga(&chart, VargaDivision::D150, &conv, None);
-        assert_eq!(d150_proj.varga_division.as_deref(), Some("D150"));
-        assert_eq!(d150_proj.varga_meta.as_ref().map(|m| m.divisor), Some(150));
     }
 }

@@ -12,7 +12,7 @@ base = [
 ]
 # 1 — the astrology engine: pure computation on charts.
 astro = [
-  "ops", "bodies", "midpoints", "lots", "points", "analysis", "chart_model", "chart_settings", "asteroid_catalog", "tropical", "vedic",
+  "ops", "bodies", "midpoints", "lots", "points", "analysis", "chart_model", "chart_settings", "chart_calc", "asteroid_catalog", "tropical", "vedic",
   "dasha", "jaimini", "panchanga", "sparse", "asteroids", "zr", "lunations", "kp",
   "tajika", "fixed_stars", "arabic_parts", "phenomena", "temporal", "planetarium",
   "body_categories",

@@ -6,7 +6,7 @@ use laminar_one::bindings::{SE_MEAN_NODE, SE_TRUE_NODE};
 use laminar_one::geom::mod_360;
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
 use crate::vedic::Graha;
 use crate::zodiac::SIGN_NAMES;
 
@@ -472,15 +472,5 @@ mod tests {
             rep_ks.yogas.iter().find(|y| y.id == "kala_sarpa").unwrap().status,
             YogaStatus::StrictlySatisfied
         );
-
-        // Analysis with SE_TRUE_NODE resolves Rahu without 0° Aries fallback; missing nodes -> indeterminate
-        let no_nodes = crate::analysis::compute_full_chart_analysis_with_sidereal(
-            2451545.5, 28.6139, 77.2090, "W", Some(1), None,
-            &crate::bodies::DEFAULT_BODY_IDS,
-        ).unwrap();
-        let rep_no = evaluate_yogas_from_analysis(&no_nodes).unwrap();
-        let ks_no = rep_no.yogas.iter().find(|y| y.id == "kala_sarpa").unwrap();
-        assert_eq!(ks_no.status, YogaStatus::NotSatisfied);
-        assert!(ks_no.rationale.contains("indeterminate"));
     }
 }

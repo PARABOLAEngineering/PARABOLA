@@ -4,7 +4,7 @@
 use laminar_one::geom::{TICKS_PER_SIGN, CircleTicks, mod_360};
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
 use crate::vedic::Graha;
 use crate::zodiac::SIGN_NAMES;
 

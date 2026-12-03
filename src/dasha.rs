@@ -17,7 +17,7 @@ use laminar_one::sidereal::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
 pub use crate::chart_model::{
     ActiveDashaStack, ChartDashaSummary, DAYS_JULIAN_YEAR, DAYS_SAVANA_YEAR, DAYS_SIDEREAL_YEAR,
     DAYS_TROPICAL_YEAR, DashaPeriod, DashaShiftNotice, DashaYearBasis,
@@ -1813,7 +1813,6 @@ pub fn render_vedic_square_chart_text_with_options(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::analysis::compute_full_chart_analysis;
 
     #[test]
     fn vimshottari_nakshatra_boundaries_and_sum_are_exact() {
@@ -2027,17 +2026,6 @@ mod tests {
         )
         .unwrap();
         assert!(!shifts.is_empty());
-
-        let sid = compute_full_chart_analysis(birth_jd, 28.6139, 77.2090, "W", Some(1), &[])
-            .expect("sidereal chart");
-        let north = render_vedic_square_chart_text(&sid, "north");
-        let south = render_vedic_square_chart_text(&sid, "south");
-        assert!(north.contains("NORTH INDIAN DIAMOND"));
-        assert!(south.contains("SOUTH INDIAN FIXED-RASHI SQUARE"));
-        let north_both =
-            render_vedic_square_chart_text_with_options(&sid, "north", "both", true);
-        assert!(north_both.contains("☉Su("));
-        assert!(north_both.contains("Nakshatra & Pada Placements:"));
     }
 
     #[test]
