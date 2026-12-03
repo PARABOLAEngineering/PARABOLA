@@ -51,6 +51,7 @@ pub mod patterns_cli;
 pub mod phenomena;
 pub mod profiles;
 pub mod recon;
+pub mod recon_host;
 #[cfg(feature = "cli")]
 pub mod recon_cli;
 #[cfg(feature = "cli")]

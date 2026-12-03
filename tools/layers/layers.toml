@@ -26,6 +26,6 @@ store = [
 ]
 # 3 — the app surface: intents, scripting, APIs, FFI, CLI.
 app = [
-  "intent", "recon", "link_api", "research_intent", "connections", "widgets",
+  "intent", "recon", "recon_host", "link_api", "research_intent", "connections", "widgets",
   "script", "ffi", "cli", "commands", "dispatcher",
 ]

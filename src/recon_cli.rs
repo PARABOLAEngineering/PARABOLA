@@ -8,8 +8,8 @@ use crate::error::{ParabolaError, ParabolaErrorKind, RecoveryResult};
 use crate::intent::{Command, CommandResult};
 use crate::recon::{
     RECON_FIREFOX_EXT_ID, ReconDossierInput, install_native_messaging_hosts, recon_host_status,
-    run_native_messaging_host,
 };
+use crate::recon_host::run_native_messaging_host;
 
 #[derive(Args, Debug, Clone)]
 pub struct ReconArgs {

@@ -3333,28 +3333,6 @@ mod tests {
         assert!(delete_widget_config_in_root(&tmp.0, "my_modular").unwrap());
     }
 
-    #[test]
-    fn intent_bus_dispatches_and_parses_widget_commands() {
-        use crate::intent::{Command, CommandResult, dispatch_intent_traced, parse_intent_string};
-        let cmd = parse_intent_string("widget.presets").unwrap();
-        assert!(matches!(cmd, Command::ListWidgetPresets));
-        match dispatch_intent_traced(&cmd) {
-            CommandResult::WidgetPresets { presets, slots } => {
-                assert_eq!(presets.len(), 11);
-                assert!(slots.len() >= 24);
-            }
-            other => panic!("Unexpected result: {other:?}"),
-        }
-
-        let ev = parse_intent_string("widget.eval id=daily_sky_pulse").unwrap();
-        match dispatch_intent_traced(&ev) {
-            CommandResult::WidgetSnapshot { snapshot } => {
-                assert_eq!(snapshot.preset_id, "daily_sky_pulse");
-                assert!(!snapshot.headline.is_empty());
-            }
-            other => panic!("Unexpected eval result: {other:?}"),
-        }
-    }
 
     #[test]
     fn timeline_adaptive_card_and_png_render_produce_valid_outputs() {

@@ -4846,6 +4846,8 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         ),
 
         Command::Link { action, args } => {
+            // The gateway can only be started from here, so this registers in time.
+            crate::link_api::set_intent_runner(link_intent);
             ok_res!(crate::link_api::run_action(&crate::ui_theme::resolve_vault_root_dir(), action, args), LinkResult { data })
         }
 
@@ -5974,7 +5976,7 @@ fn execute_compare_sidereal_configs(
 /// runtime flight recorder.
 pub fn dispatch_intent_traced(cmd: &Command) -> CommandResult {
     let ctx = crate::runtime::ExecCtx::root(crate::runtime::OperationType::Intent(
-        Intent::Command(cmd.clone()),
+        std::sync::Arc::new(Intent::Command(cmd.clone())),
     ));
     let res = execute_command_core(cmd);
     let status = match &res {
@@ -9453,4 +9455,178 @@ fn resolve_import_payload(
         return crate::rival_import::parse_import_file(path, format_hint);
     }
     Err("Provide raw_bytes_base64, raw_text, or file_path for chart import".to_string())
+}
+
+/// The Link gateway's `/v1/intent` runner (see `link_api::IntentRunner`).
+fn link_intent(body: &serde_json::Value, allowed: &dyn Fn(&str) -> bool) -> Result<serde_json::Value, (u16, String)> {
+    let cmd = match body {
+        serde_json::Value::String(s) => parse_intent_string(s),
+        v => serde_json::from_value::<Command>(v.clone()).map_err(|e| e.to_string()),
+    }
+    .map_err(|e| (400, e))?;
+    let name = match serde_json::to_value(&cmd) {
+        Ok(serde_json::Value::String(s)) => s,
+        Ok(serde_json::Value::Object(m)) => m.keys().next().cloned().unwrap_or_default(),
+        _ => String::new(),
+    };
+    if !allowed(&name) {
+        return Err((403, format!("'{name}' is not open to this token")));
+    }
+    Ok(serde_json::to_value(dispatch_intent_traced(&cmd)).unwrap_or(serde_json::Value::Null))
+}
+
+/// Runs a CLI command through the intent bus and maps its result (lives here, not in `error`, because it names intent types).
+#[macro_export]
+macro_rules! cli_dispatch {
+    ($cmd:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
+        $crate::cli_dispatch!(
+            $cmd,
+            $crate::error::ParabolaErrorKind::CalculationError,
+            $pat => $body,
+            $unexp
+        )
+    };
+    ($cmd:expr, $err_kind:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
+        match $crate::intent::dispatch_intent_traced($cmd) {
+            $pat => {
+                $body;
+                $crate::error::RecoveryResult::Success(())
+            }
+            $crate::intent::CommandResult::Error { reason } => {
+                $crate::error::RecoveryResult::Fatal($crate::error::ParabolaError::new(
+                    $err_kind,
+                    &reason,
+                ))
+            }
+            _ => $crate::error::cli_err($unexp),
+        }
+    };
+}
+
+/// Tests that exercise the intent bus from lower modules' features; they live
+/// here because the lower modules must not depend on `intent`.
+#[cfg(test)]
+mod bus_tests {
+    use super::*;
+    use crate::runtime::redact_debug;
+
+    #[test]
+    fn every_secret_bearing_command_is_redacted() {
+        // Serialize every Command variant carrying a secret through serde to
+        // avoid hand-building them; any variant whose JSON has a secret field
+        // must come out redacted.
+        for json in [
+            r#"{"UnlockVault":{"passphrase":"TOPSECRET1","platform_key_b64":"TOPSECRET2"}}"#,
+        ] {
+            if let Ok(cmd) = serde_json::from_str::<Command>(json) {
+                let s = redact_debug(&format!("{cmd:?}"));
+                assert!(!s.contains("TOPSECRET"), "{s}");
+            }
+        }
+    }
+
+    #[test]
+    fn intent_bus_dispatches_and_parses_widget_commands() {
+        let cmd = parse_intent_string("widget.presets").unwrap();
+        assert!(matches!(cmd, Command::ListWidgetPresets));
+        match dispatch_intent_traced(&cmd) {
+            CommandResult::WidgetPresets { presets, slots } => {
+                assert_eq!(presets.len(), 11);
+                assert!(slots.len() >= 24);
+            }
+            other => panic!("Unexpected result: {other:?}"),
+        }
+
+        let ev = parse_intent_string("widget.eval id=daily_sky_pulse").unwrap();
+        match dispatch_intent_traced(&ev) {
+            CommandResult::WidgetSnapshot { snapshot } => {
+                assert_eq!(snapshot.preset_id, "daily_sky_pulse");
+                assert!(!snapshot.headline.is_empty());
+            }
+            other => panic!("Unexpected eval result: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn connections_dsl_forms_parse() {
+        match parse_intent_string(r#"Compatibility("Ana")"#).unwrap() {
+            Command::ReadCompatibility { person_a, person_b } => {
+                assert_eq!(person_a, None);
+                assert_eq!(person_b, "Ana");
+            }
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"Compatibility("Ana", "Ben")"#).unwrap() {
+            Command::ReadCompatibility { person_a, person_b } => {
+                assert_eq!(person_a.as_deref(), Some("Ana"));
+                assert_eq!(person_b, "Ben");
+            }
+            c => panic!("{c:?}"),
+        }
+        assert!(matches!(
+            parse_intent_string(r#"AddPerson("born 3 March 1991 in Lagos", "Ana")"#).unwrap(),
+            Command::AddPersonFromText { is_self: false, .. }
+        ));
+        assert!(matches!(
+            parse_intent_string(r#"SaveMoment("Our first date")"#).unwrap(),
+            Command::SaveMoment { name: Some(_), jd_ut: None, place: None }
+        ));
+    }
+
+    #[test]
+    fn research_ping_and_intent_bus_roundtrip() {
+        let json = r#"{"op":"ping"}"#;
+        let cmd: crate::research_intent::ResearchCommand = serde_json::from_str(json).unwrap();
+        let res = crate::research_intent::dispatch_research_command(&cmd).unwrap();
+        assert_eq!(
+            res,
+            crate::research_intent::ResearchResult::Pong {
+                subsystem: "observatory_research_v1".to_string()
+            }
+        );
+
+        let wrapped = Command::Research(Box::new(crate::research_intent::ResearchCommand::SearchUniversal {
+            query: "nadiamsa".to_string(),
+            category_filter: None,
+            include_kb: true,
+            include_cases: false,
+            include_saved_queries: false,
+        }));
+        let round_json = serde_json::to_string(&wrapped).unwrap();
+        let parsed: Command = serde_json::from_str(&round_json).unwrap();
+        match dispatch_intent_traced(&parsed) {
+            CommandResult::Research(boxed) => match *boxed {
+                crate::research_intent::ResearchResult::UniversalSearchHits { hits } => {
+                    assert!(hits.iter().any(|h| h.id == "varga_d150"));
+                    assert!(hits.iter().any(|h| h.kb_slug.as_deref() == Some("kb://traditions/d150-nadiamsa")));
+                }
+                other => panic!("Unexpected research result: {other:?}"),
+            },
+            other => panic!("Unexpected command result: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn link_gateway_runs_intents_within_token_scope() {
+        use std::io::{Read, Write};
+        let http = |port: u16, raw: &str| -> u16 {
+            let mut s = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+            s.write_all(raw.as_bytes()).unwrap();
+            let mut out = String::new();
+            let _ = s.read_to_string(&mut out);
+            out.get(9..12).and_then(|c| c.parse().ok()).unwrap_or(0)
+        };
+        let r = std::env::temp_dir().join(format!("parabola_link_intent_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&r);
+        std::fs::create_dir_all(&r).unwrap();
+        crate::link_api::set_intent_runner(link_intent);
+        let (_, secret) = crate::link_api::create_token(&r, "t", &["read".into(), "series".into()], None).unwrap();
+        let port = crate::link_api::start_on(r.clone(), 0, vec![]).unwrap();
+        let h = format!("127.0.0.1:{port}");
+        // read+series may not run vault commands, but may ping.
+        let cmd = "LockVault";
+        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 403);
+        let cmd = "ping";
+        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 200);
+    }
 }
