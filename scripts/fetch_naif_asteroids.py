@@ -9,8 +9,10 @@ Downloads:
   - codes_300ast_20100725.cmt (13 KiB, NAIF comment / orbit provenance notes)
   - codes_300ast_20100725.tf  (25 KiB, NAIF frame kernel + 300 asteroid ID/name map)
 
-No non-free CSPICE library is used or linked; downstream conversion into
-PARABOLA's derived `ast300_cheb.bin` uses clean-room Apache-2.0 Python in `pack_ephe.py`.
+No non-free CSPICE library is used or linked. The converter into PARABOLA's
+derived `ast300_cheb.bin` is not yet in this repository; see
+docs/REBUILDING_EPHEMERIS.md. scripts/fetch_ephemeris_sources.sh fetches these
+files together with DE441 and SB441.
 """
 
 from __future__ import annotations

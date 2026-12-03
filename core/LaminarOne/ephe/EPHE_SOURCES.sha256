@@ -1,0 +1,9 @@
+# SHA-256 of every pinned ephemeris source; checked by scripts/fetch_ephemeris_sources.sh.
+# Hashed 2026-12-03 from the URLs in that script (sizes match the servers' Content-Length).
+13757827f5db41b835a24bbd637488636ce79a8ca754062fed17844f7d5b618e  de441_part-1.bsp
+3abb17dae2d78dd34880377544aacb54892104a0d4462b322cb9f4454d4887f6  de441_part-2.bsp
+919d612ce3c72a78fc7158f9120156542d0f21e6b8b052e4c1339c759747fd90  sb441-n16.bsp
+7bb92faaadac29ec0b62aa96041a37c92ae24b9a5460de03d3fcaa2f63fe51f0  codes_300ast_20100725.bsp
+6fffa31a3d91276aa9bcb2ef9737806df57c6d95702193a785f6cc53534de1f8  codes_300ast_20100725.cmt
+15ee3b1731817774672725ccc226b249eb9ca5aa5d0a6a7805c91e5f57497f40  codes_300ast_20100725.tf
+3524e1ae34d67e858873a89e59983bbc5bd100221da898e796c1b36036a310c3  tai-utc.dat
