@@ -9,6 +9,7 @@ pub mod chart_calc;
 pub mod chart_model;
 pub mod chart_settings;
 pub mod body_categories;
+pub mod body_category_store;
 pub mod midpoints;
 pub mod points;
 #[cfg(feature = "cli")]

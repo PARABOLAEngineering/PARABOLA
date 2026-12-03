@@ -3039,19 +3039,19 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         },
 
         Command::ListBodyCategories { body_ids } => with_vault_root!(|root| CommandResult::BodyCategories {
-            categories: crate::body_categories::list_in_root(&root, body_ids),
+            categories: crate::body_category_store::list_in_root(&root, body_ids),
         }),
         Command::SaveBodyCategory(edit) => with_vault_root!(|root| ok_res!(
-            crate::body_categories::save_in_root(&root, edit.clone()),
+            crate::body_category_store::save_in_root(&root, edit.clone()),
             BodyCategory { category }
         )),
         Command::DeleteBodyCategory { id } => with_vault_root!(|root| ok_res!(
-            crate::body_categories::delete_in_root(&root, id)
-                .map(|()| crate::body_categories::list_in_root(&root, &[])),
+            crate::body_category_store::delete_in_root(&root, id)
+                .map(|()| crate::body_category_store::list_in_root(&root, &[])),
             BodyCategories { categories }
         )),
         Command::ApplyBodyCategory { id, mode, body_ids } => with_vault_root!(|root| ok_res!(
-            crate::body_categories::apply_in_root(&root, id, *mode, body_ids),
+            crate::body_category_store::apply_in_root(&root, id, *mode, body_ids),
             BodySelection { body_ids }
         )),
 
@@ -8079,6 +8079,33 @@ fn parse_id_list_dsl(raw: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Moved from body_categories' tests: scripts reach body categories by name.
+    #[test]
+    fn parses_body_category_intents() {
+        use crate::body_categories::CategoryMode;
+        use crate::points::ASC_ID;
+        let sun_asc = crate::midpoints::midpoint_id(0, ASC_ID).unwrap();
+        match parse_intent_string(r#"SaveBodyCategory("Fate", "Sun, ASC, Sun/ASC, Vertex")"#).unwrap() {
+            Command::SaveBodyCategory(e) => {
+                assert_eq!(e.name.as_deref(), Some("Fate"));
+                assert_eq!(e.body_ids, Some(vec![0, ASC_ID, sun_asc, crate::points::VERTEX_ID]));
+            }
+            other => panic!("{other:?}"),
+        }
+        match parse_intent_string(r#"SaveBodyCategory(id="custom:fate", add="Moon", remove="Sun")"#).unwrap() {
+            Command::SaveBodyCategory(e) => {
+                assert_eq!((e.id.as_deref(), e.name, e.body_ids), (Some("custom:fate"), None, None));
+                assert_eq!((e.add, e.remove), (vec![1], vec![0]));
+            }
+            other => panic!("{other:?}"),
+        }
+        assert_eq!(
+            parse_intent_string(r#"ShowCategory("angle", "only", "Sun, Moon")"#).unwrap(),
+            Command::ApplyBodyCategory { id: "angle".into(), mode: CategoryMode::Only, body_ids: vec![0, 1] }
+        );
+        assert!(parse_intent_string(r#"{"ApplyBodyCategory":{"id":"lot","mode":"toggle"}}"#).is_ok());
+    }
 
     #[test]
     fn parses_json_and_dsl_intents() {
