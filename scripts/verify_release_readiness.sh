@@ -134,9 +134,12 @@ fi
 
 echo "==> 5. Fastlane & F-Droid store metadata"
 SHORT_DESC_LEN="$(wc -m < fastlane/metadata/android/en-US/short_description.txt)"
-CHANGELOG_LEN="$(wc -m < fastlane/metadata/android/en-US/changelogs/1.txt)"
+# F-Droid's arm64 APK is versionCode 2000 + the pubspec build number.
+BUILD_N="$(sed -n 's/^version: *[0-9.]*+\([0-9][0-9]*\).*/\1/p' flutter_ui/pubspec.yaml | head -n 1)"
+CHANGELOG_FILE="fastlane/metadata/android/en-US/changelogs/$((2000 + ${BUILD_N:-0})).txt"
+CHANGELOG_LEN="$(wc -m < "$CHANGELOG_FILE" 2>/dev/null || echo 0)"
 check_ok "fastlane short_description.txt length OK ($SHORT_DESC_LEN <= 80 chars)" "fastlane short_description.txt length out of bounds ($SHORT_DESC_LEN)" test "$SHORT_DESC_LEN" -le 80 -a "$SHORT_DESC_LEN" -gt 10
-check_ok "fastlane changelogs/1.txt length OK ($CHANGELOG_LEN <= 500 chars)" "fastlane changelogs/1.txt length exceeds 500 chars ($CHANGELOG_LEN)" test "$CHANGELOG_LEN" -le 500 -a "$CHANGELOG_LEN" -gt 10
+check_ok "$CHANGELOG_FILE length OK ($CHANGELOG_LEN <= 500 chars)" "$CHANGELOG_FILE missing or not 11-500 chars ($CHANGELOG_LEN)" test "$CHANGELOG_LEN" -le 500 -a "$CHANGELOG_LEN" -gt 10
 if file fastlane/metadata/android/en-US/images/icon.png | grep '512 x 512' >/dev/null; then
   pass "fastlane icon.png is 512x512 PNG"
 else

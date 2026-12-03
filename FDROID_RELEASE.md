@@ -23,7 +23,7 @@ From a fresh clone of the tag, F-Droid:
    (`core/LaminarOne/pack_de441.rs`, `pack_ephe.py`), which F-Droid's build
    server cannot fetch.
 5. Builds one unsigned arm64-v8a APK with
-   `scripts/build_android_apk.sh --fdroid --version-code $$VERCODE$$`;
+   `scripts/build_android_apk.sh --fdroid --version-code N`, giving versionCode `2000 + N`;
    F-Droid signs it with its own key.
 
 The app declares the **NonFreeNet** anti-feature for its two optional
@@ -33,8 +33,10 @@ There are no Google Play Services, Firebase, ML Kit, ads or analytics.
 ## Releasing a version
 
 1. **Version:** set `version: X.Y.Z+N` in `flutter_ui/pubspec.yaml`.
-   F-Droid reads `N` as the versionCode, so it must go up every release.
-2. **Changelog:** add `fastlane/metadata/android/en-US/changelogs/N.txt`
+   It must go up every release. The arm64 APK's versionCode is `2000 + N`
+   (Flutter's per-ABI split numbering, as in the GitHub APKs); the recipe's
+   `VercodeOperation` does that sum.
+2. **Changelog:** add `fastlane/metadata/android/en-US/changelogs/<2000+N>.txt`
    (500 characters at most).
 3. **Ephemeris (only when the data changed):**
    `scripts/publish_ephemeris_release.sh ephemeris-mobile-<k>` packs the

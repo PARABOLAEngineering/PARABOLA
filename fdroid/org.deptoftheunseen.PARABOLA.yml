@@ -20,7 +20,7 @@ Repo: https://github.com/PARABOLAEngineering/PARABOLA.git
 
 Builds:
   - versionName: 1.0.0
-    versionCode: 1
+    versionCode: 2001
     commit: v1.0.0
     subdir: flutter_ui
     sudo:
@@ -54,11 +54,13 @@ Builds:
     build:
       - export PATH="$$flutter$$/bin:$PATH" PUB_CACHE=$(pwd)/.pub-cache
       - ../scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a --profile
-        mobile --version-code $$VERCODE$$
+        mobile --version-code $(($$VERCODE$$ - 2000))
     ndk: 30.0.16248370
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
+VercodeOperation:
+  - 2000 + %c
 UpdateCheckData: flutter_ui/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
 CurrentVersion: 1.0.0
-CurrentVersionCode: 1
+CurrentVersionCode: 2001
