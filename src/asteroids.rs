@@ -20,7 +20,6 @@ use crate::analysis::{
     resolve_effective_sidereal, true_obliquity_deg, FullChartAnalysis,
 };
 use crate::bodies::DEFAULT_BODY_IDS;
-use crate::sabian::sabian_for_longitude;
 use crate::chart_settings::DefaultChartSettings;
 use crate::zodiac::{ZodiacPosition, SIGN_NAMES};
 
@@ -489,7 +488,6 @@ pub fn compute_asteroids(
         };
         let deg_in_sign = z.degrees as f64 + z.minutes as f64 / 60.0 + z.seconds as f64 / 3600.0;
         let sign_idx = z.sign as usize;
-        let sabian = sabian_for_longitude(raw_lon);
         asteroids.push(AnalyzedAsteroid {
             body_id,
             mpc_number: meta.mpc_number,
@@ -512,7 +510,7 @@ pub fn compute_asteroids(
             ra: mod_360(xx_eq[0]),
             dec: xx_eq[1],
             is_out_of_bounds: xx_eq[1].abs() > eps_true,
-            sabian_index: sabian.index,
+            sabian_index: sabian_index_for_longitude(raw_lon),
             contacts,
         });
     }
@@ -648,6 +646,13 @@ pub fn scan_chart_asteroids(
         total_scanned: res.asteroids.len(),
         hits,
     })
+}
+
+/// The Sabian symbol number (1..=360) of a longitude, numbered as
+/// `sabian::sabian_for_longitude` does (1-based ceiling degree).
+pub(crate) fn sabian_index_for_longitude(lon_deg: f64) -> u16 {
+    let angle = laminar_one::geom::AngleDeg::new(lon_deg);
+    (angle.sign_index() as u16) * 30 + (angle.dms().0 as u16).min(29) + 1
 }
 
 #[cfg(test)]
