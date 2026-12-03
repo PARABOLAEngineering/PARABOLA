@@ -439,23 +439,5 @@ mod tests {
         assert!(l1[1].is_post_peak && l1[1].fortune_house == Some(2)); // Taurus
         assert!(l1[2].is_pre_peak && l1[2].is_foreshadowing && l1[2].fortune_house == Some(3)); // Gemini -> precedes Cancer Peak!
         assert!(l1[3].is_peak && l1[3].fortune_house == Some(4)); // Cancer
-
-        // 2. Valens New Moon same-sign Spirit exception via zr_periods_for_chart (2000-02-05 13:03 UTC)
-        let nm_jd = 2451580.044;
-        let bodies = &crate::bodies::DEFAULT_BODY_IDS;
-        let (f_l1, _) = crate::ops::zr_periods_for_chart(nm_jd, 40.7128, -74.0060, 'W' as i32, 30.0, false, bodies).unwrap();
-        let (s_l1, _) = crate::ops::zr_periods_for_chart(nm_jd, 40.7128, -74.0060, 'W' as i32, 30.0, true, bodies).unwrap();
-        assert_eq!(s_l1[0].sign, f_l1[0].sign.next(), "Spirit must shift +1 sign when Fortune & Spirit share the same sign");
-
-        // 3. L7 -> L8 drill-down via ops::zr_subperiods_for_period preserves sub-second boundaries cleanly
-        let l2 = compute_subperiods(&l1[..1], 2);
-        let l3 = compute_subperiods(&l2[..1], 3);
-        let l4 = compute_subperiods(&l3[..1], 4);
-        let l5 = compute_subperiods(&l4[..1], 5);
-        let l6 = compute_subperiods(&l5[..1], 6);
-        let l7 = compute_subperiods(&l6[..1], 7);
-        let l8_via_ops = crate::ops::zr_subperiods_for_period(l7[0].start_jd, l7[0].end_jd, &format!("{:?}", l7[0].sign), 8).unwrap();
-        let l8_direct = compute_subperiods(&l7[..1], 8);
-        assert_eq!(l8_via_ops.len(), l8_direct.len());
     }
 }

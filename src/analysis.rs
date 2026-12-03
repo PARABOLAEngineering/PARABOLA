@@ -1,10 +1,10 @@
 use std::os::raw::c_char;
 use std::sync::LazyLock;
 
-use chrono::{Datelike, NaiveDate, TimeZone, Timelike};
+use chrono::{Datelike, NaiveDate, Timelike};
 use chrono_tz::Tz;
 use laminar_one::bindings::{
-    SE_EARTH, SE_ECL_NUT, SE_EQU2HOR, SE_GREG_CAL, SE_JUPITER, SE_MARS, SE_MEAN_NODE,
+    SE_EARTH, SE_EQU2HOR, SE_GREG_CAL, SE_JUPITER, SE_MARS, SE_MEAN_NODE,
     SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
     SE_VENUS, SEFLG_ASTROMETRIC, SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_JPLEPH,
     SEFLG_MOSEPH, SEFLG_NONUT, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR,
@@ -39,6 +39,7 @@ use crate::ops::{
 use crate::ui_theme::DefaultChartSettings;
 use crate::zodiac::{Sign, ZodiacPosition};
 use crate::zr::{ZRPeriod, compute_l1, compute_subperiods};
+pub(crate) use crate::chart_model::{local_to_utc_in_tz, true_obliquity_deg};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // City Search
@@ -201,21 +202,6 @@ pub(crate) fn signed_lon_diff(a: f64, b: f64) -> f64 {
     d
 }
 
-pub(crate) fn true_obliquity_deg(jd_ut: f64) -> f64 {
-    let mut nut_xx = [0.0f64; 6];
-    let mut serr = [0 as c_char; 256];
-    let rc = unsafe {
-        swe_calc_ut(
-            jd_ut,
-            SE_ECL_NUT as i32,
-            0,
-            nut_xx.as_mut_ptr(),
-            serr.as_mut_ptr(),
-        )
-    };
-    if rc >= 0 { nut_xx[0] } else { 23.4392911 }
-}
-
 pub(crate) fn ayanamsa_from_swe_code(code: i32) -> Ayanamsa {
     Ayanamsa::all()
         .iter()
@@ -235,19 +221,6 @@ pub(crate) fn utc_ndt_to_jd(dt: chrono::NaiveDateTime) -> f64 {
             SE_GREG_CAL as i32,
         )
     }
-}
-
-/// Local wall-clock time in `tz` to UTC. Ambiguous (fall-back) times take the
-/// later instant. A time inside a spring-forward gap is read in the offset in
-/// force just before the jump, as an unchanged clock would show it
-/// (02:30 in New York's 1h gap -> 07:30 UTC), so gaps of any length work.
-pub(crate) fn local_to_utc_in_tz(tz: Tz, ndt: chrono::NaiveDateTime) -> Option<chrono::NaiveDateTime> {
-    use chrono::Offset;
-    if let Some(dt) = tz.from_local_datetime(&ndt).latest() {
-        return Some(dt.naive_utc());
-    }
-    let before = tz.from_local_datetime(&(ndt - chrono::Duration::hours(3))).earliest()?;
-    Some(ndt - chrono::Duration::seconds(before.offset().fix().local_minus_utc() as i64))
 }
 
 pub(crate) fn local_ndt_to_utc_jd(ndt: chrono::NaiveDateTime, tz_name: Option<&str>) -> f64 {
