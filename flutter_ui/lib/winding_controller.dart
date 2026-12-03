@@ -102,8 +102,6 @@ class WindingController extends ChangeNotifier {
   double? cachedDragRateDegPerDay;
   bool exactFingerLocked = false;
   List<Map<String, dynamic>> _dragStartPlanets = const [];
-  double _dragStartAsc = 0.0;
-  double _dragStartMc = 0.0;
   int _refreshSeq = 0;
   bool _disposed = false;
 
@@ -248,8 +246,7 @@ class WindingController extends ChangeNotifier {
   }
 
   /// Fetches and memoizes all 22 Varga summaries (`D1`–`D150`) for the current
-  /// epoch + ayanamsa + conventions, falling back to deterministic Dart
-  /// harmonic projection when FFI is unavailable in widget tests.
+  /// epoch + ayanamsa + conventions.
   Future<void> ensureVargaSuiteCached({
     Map<String, dynamic>? overrideConventions,
     bool force = false,
@@ -286,43 +283,6 @@ class WindingController extends ChangeNotifier {
           }
         }
         vargaSuiteSummary = rep;
-      } else {
-        // Offline / FFI-free test fallback
-        for (final m in kVargaDivisions22) {
-          final vAsc = (asc * m.divisor) % 360.0;
-          final ascSign = (vAsc ~/ 30) % 12;
-          final bList = planets.map((p) {
-            final plon = (((((p['lon'] as num?)?.toDouble() ?? 0.0) * m.divisor) %
-                    360.0) +
-                360.0) %
-                360.0;
-            final s = (plon ~/ 30) % 12;
-            return <String, dynamic>{
-              'id': p['id'],
-              'name': p['name'],
-              'signIndex': s,
-              'signName': kSignNames[s],
-              'degInSign': plon % 30.0,
-              'houseWholeSign': ((s - ascSign + 12) % 12) + 1,
-              'partIndex': 0,
-            };
-          }).toList();
-          map[m.code] = {
-            'varga': m.code,
-            'title': '${m.code} (${m.sanskrit})',
-            'englishName': m.english,
-            'domain': m.domain,
-            'ascSignIndex': ascSign,
-            'ascSignName': kSignNames[ascSign],
-            'ascDegInSign': vAsc % 30.0,
-            'bodies': bList,
-          };
-        }
-        vargaSuiteSummary = const {
-          'vargottamaBodies': <String>[],
-          'pushkaraNavamsaBodies': <String>[],
-          'pushkaraBhagaBodies': <String>[],
-        };
       }
       vargaSuiteByCode = map;
       _vargaSuiteCacheKey = key;
@@ -356,8 +316,6 @@ class WindingController extends ChangeNotifier {
     exactFingerLocked = false;
     _dragStartPlanets =
         planets.map((p) => Map<String, dynamic>.from(p)).toList();
-    _dragStartAsc = asc;
-    _dragStartMc = mc;
     _safeNotify();
   }
 
@@ -434,13 +392,6 @@ class WindingController extends ChangeNotifier {
         }
       }
 
-      // Pure-Dart synchronous kinematics fallback (used in FFI-free test envs)
-      _applyPureDartFallbackWind(
-        seId: seId,
-        unwrappedDeltaDeg: scaledDelta,
-        stepDelta: stepDelta,
-        prevJd: prevJd,
-      );
     } catch (e) {
       debugPrint('WindingController.updateDragDelta error: $e');
     }
@@ -461,8 +412,6 @@ class WindingController extends ChangeNotifier {
     cachedDragRateDegPerDay = null;
     exactFingerLocked = false;
     _dragStartPlanets = const [];
-    _dragStartAsc = 0.0;
-    _dragStartMc = 0.0;
     _safeNotify();
   }
 
@@ -478,8 +427,6 @@ class WindingController extends ChangeNotifier {
     cachedDragRateDegPerDay = null;
     exactFingerLocked = false;
     _dragStartPlanets = const [];
-    _dragStartAsc = 0.0;
-    _dragStartMc = 0.0;
     if (restoreJd.isFinite) {
       currentJd = restoreJd;
     }
@@ -487,98 +434,6 @@ class WindingController extends ChangeNotifier {
   }
 
   // ── Internal helpers ────────────────────────────────────────────────────────
-
-  static double _fallbackRateBySeId(int seId) {
-    switch (seId) {
-      case 0:
-      case 2:
-      case 3:
-        return 360.0 / 365.242189;
-      case 1:
-        return 13.17635815;
-      case 4:
-        return 0.524033;
-      case 5:
-        return 360.0 / 4332.59;
-      case 6:
-        return 360.0 / 10759.22;
-      case 7:
-        return 360.0 / 30688.5;
-      case 8:
-        return 360.0 / 60182.0;
-      case 9:
-        return 360.0 / 90560.0;
-      case 10:
-      case 11:
-        return -0.052953808;
-      case 12:
-        return 0.11140408;
-      case 15:
-        return 360.0 / 18432.0;
-      default:
-        return 360.0 / 1680.0;
-    }
-  }
-
-  void _applyPureDartFallbackWind({
-    required int seId,
-    required double unwrappedDeltaDeg,
-    required double stepDelta,
-    required double prevJd,
-  }) {
-    final rate = cachedDragRateDegPerDay ?? _fallbackRateBySeId(seId);
-    cachedDragRateDegPerDay ??= rate;
-    exactFingerLocked = seId == 0 || seId == 1 || seId == 10 || seId == 12;
-
-    final nextJd = dragStartJd + unwrappedDeltaDeg / rate;
-    final dt = nextJd - dragStartJd;
-    if ((nextJd - prevJd).abs() > 1e-8) {
-      dragForward = nextJd >= prevJd;
-    } else if (stepDelta.abs() > 1e-4) {
-      dragForward = (stepDelta * rate) >= 0;
-    }
-    currentJd = nextJd;
-    resolvedDragJd = nextJd;
-    utcDatetime = formatJdUtc(nextJd);
-
-    final baseList =
-        _dragStartPlanets.isNotEmpty ? _dragStartPlanets : planets;
-    planets = baseList.map((raw) {
-      final p = Map<String, dynamic>.from(raw);
-      final bid = (p['id'] as num?)?.toInt() ?? 0;
-      final baseLon = (p['lon'] as num?)?.toDouble() ?? 0.0;
-      final bRate = _fallbackRateBySeId(bid);
-      final nextLon = (((baseLon + dt * bRate) % 360.0) + 360.0) % 360.0;
-      final deg = (nextLon % 30.0).floor();
-      final min = (((nextLon % 30.0) - deg) * 60.0).floor();
-      final sec = ((((nextLon % 30.0) - deg) * 60.0 - min) * 60.0).floor();
-      final si = (nextLon ~/ 30) % 12;
-      final signName = kSignNames[si];
-      p['lon'] = nextLon;
-      p['signIndex'] = si;
-      p['signName'] = signName;
-      p['deg'] = deg;
-      p['min'] = min;
-      p['sec'] = sec;
-      p['angle'] = (nextLon + 180.0) % 360.0;
-      p['formatted'] =
-          '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" $signName';
-      return p;
-    }).toList();
-
-    if (hasLocation && hasHouses && cusps.length >= 13) {
-      final rot = dt * 360.985647;
-      asc = (((_dragStartAsc + rot) % 360.0) + 360.0) % 360.0;
-      mc = (((_dragStartMc + rot) % 360.0) + 360.0) % 360.0;
-      dsc = (asc + 180.0) % 360.0;
-      ic = (mc + 180.0) % 360.0;
-      cusps = List<double>.generate(13, (i) {
-        if (i == 0) return 0.0;
-        return (asc + (i - 1) * 30.0) % 360.0;
-      });
-    }
-    _safeNotify();
-  }
 
   void _applyAnalysis(Map<String, dynamic> data) {
     final rawVargaDiv = data['vargaDivision'] as String?;
@@ -590,15 +445,8 @@ class WindingController extends ChangeNotifier {
     utcDatetime = (data['utcDatetime'] as String?) ?? formatJdUtc(currentJd);
     zodiacMode = (data['zodiacMode'] as String?) ?? 'Tropical';
     ayanamsaDeg = (data['ayanamsaDeg'] as num?)?.toDouble() ?? 0.0;
-    final wireLahiri = (data['lahiriAyanamsaDeg'] as num?)?.toDouble();
-    if (wireLahiri != null && wireLahiri > 0.0) {
-      lahiriAyanamsaDeg = wireLahiri;
-    } else if (isSidereal && ayanamsaDeg > 0.0) {
-      lahiriAyanamsaDeg = ayanamsaDeg;
-    } else {
-      lahiriAyanamsaDeg =
-          23.853222 + ((currentJd - 2451545.0) / 365.25) * (50.290966 / 3600.0);
-    }
+    lahiriAyanamsaDeg =
+        (data['lahiriAyanamsaDeg'] as num?)?.toDouble() ?? lahiriAyanamsaDeg;
     trueObliquityDeg = (data['trueObliquityDeg'] as num?)?.toDouble() ?? 23.4393;
     reproducibilityFingerprint = data['reproducibilityFingerprint'] as String?;
     siderealDiagnostics =
