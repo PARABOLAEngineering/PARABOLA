@@ -20,13 +20,10 @@ use flate2::write::ZlibEncoder;
 use serde::{Deserialize, Serialize};
 
 use crate::ui_theme::resolve_vault_root_dir;
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScienceFact {
-    pub label: String,
-    pub value: String,
-}
+pub use crate::knowledge_model::{
+    KbAmbiguity, KbExpansion, KbMeaning, KnowledgeArticle, ScienceFact, TraditionFactoid,
+};
+pub(crate) use crate::knowledge_model::bf;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -38,24 +35,6 @@ pub struct TraditionLensInfo {
     pub is_builtin: bool,
     pub article_count: usize,
     pub factoid_count: usize,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct TraditionFactoid {
-    pub id: String,
-    pub tradition: String,
-    #[serde(default)]
-    pub term: String,
-    pub text: String,
-    #[serde(default)]
-    pub tags: Vec<String>,
-    #[serde(default)]
-    pub is_user_contributed: bool,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub created_utc: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub updated_utc: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -94,81 +73,6 @@ pub struct UserKnowledgeArticleInput {
     pub related_slugs: Vec<String>,
     #[serde(default)]
     pub factoids: Vec<KnowledgeFactoidInput>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct KnowledgeArticle {
-    pub slug: String,
-    pub category: String, // "bodies" | "astronomy" | "transits" | "aspects" | "lunations" | "cycles" | "traditions" | "user_notes"
-    pub title: String,
-    pub subtitle: String,
-    pub symbol: String,
-    pub astronomy: String,
-    pub astrology: String,
-    pub preparation_notes: String,
-    pub keywords: Vec<String>,
-    pub related_slugs: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub preset_query_key: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub image_asset: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub nasa_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub nasa_credit: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub nasa_url: Option<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub science_facts: Vec<ScienceFact>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub sources: Vec<String>,
-    pub deep_link_uri: String,
-    #[serde(default)]
-    pub traditions: Vec<String>,
-    #[serde(default)]
-    pub user_tags: Vec<String>,
-    #[serde(default)]
-    pub factoids: Vec<TraditionFactoid>,
-    #[serde(default)]
-    pub is_user_contributed: bool,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub created_utc: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub updated_utc: Option<String>,
-    /// Researched clarification and depth for built-in articles
-    /// (assets/knowledge/kb_expansions.json).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub expansion: Option<KbExpansion>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase")]
-pub struct KbExpansion {
-    /// Plain paragraph separating the different senses of the term.
-    #[serde(default)]
-    pub disambiguation: String,
-    /// Origin, calculation, reading, variants and disputes.
-    #[serde(default)]
-    pub in_depth: String,
-    #[serde(default)]
-    pub ambiguities: Vec<KbAmbiguity>,
-    #[serde(default)]
-    pub sources: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase")]
-pub struct KbAmbiguity {
-    pub term: String,
-    pub meanings: Vec<KbMeaning>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase")]
-pub struct KbMeaning {
-    pub tradition_or_author: String,
-    pub meaning: String,
 }
 
 fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
@@ -2454,19 +2358,6 @@ fn clean_list(items: &[String], normalize_lower: bool) -> Vec<String> {
         }
     }
     out
-}
-
-pub(crate) fn bf(tradition: &str, slug_key: &str, term: &str, text: &str) -> TraditionFactoid {
-    TraditionFactoid {
-        id: format!("builtin_{tradition}_{slug_key}"),
-        tradition: tradition.to_string(),
-        term: term.to_string(),
-        text: text.to_string(),
-        tags: Vec::new(),
-        is_user_contributed: false,
-        created_utc: None,
-        updated_utc: None,
-    }
 }
 
 fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, Vec<TraditionFactoid>) {
@@ -5472,6 +5363,18 @@ pub fn read_library_book(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn zodiac_article_deep_links_match_make_knowledge_deep_link() {
+        let all = crate::knowledge_zodiac::sign_articles()
+            .iter()
+            .chain(crate::knowledge_zodiac::decan_articles())
+            .chain(crate::knowledge_zodiac::nakshatra_articles())
+            .chain(crate::knowledge_zodiac::house_articles());
+        for a in all {
+            assert_eq!(a.deep_link_uri, make_knowledge_deep_link(&a.slug), "{}", a.slug);
+        }
+    }
 
     #[test]
     fn knowledge_lookup_normalizes_deep_links_and_aspect_angles() {

@@ -30,6 +30,7 @@ pub mod knowledge;
 #[cfg(feature = "cli")]
 pub mod knowledge_cli;
 pub mod knowledge_i18n;
+pub mod knowledge_model;
 pub mod knowledge_zodiac;
 pub mod kp;
 #[cfg(feature = "cli")]

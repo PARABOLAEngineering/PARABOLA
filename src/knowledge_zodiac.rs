@@ -4,9 +4,7 @@
 
 use std::sync::OnceLock;
 
-use crate::knowledge::{
-    ScienceFact, bf, make_knowledge_deep_link,
-};
+use crate::knowledge_model::{KnowledgeArticle, ScienceFact, bf};
 use crate::sabian::SIGN_PLATES;
 
 #[derive(Clone, Copy)]
@@ -455,9 +453,13 @@ pub const NAKSHATRA_METAS: [NakshatraMeta; 27] = [
     },
 ];
 
-pub(crate) const CHALDEAN_FACE_RULERS: [&str; 7] = [
-    "Mars", "Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter",
-];
+pub(crate) use crate::sabian::CHALDEAN_FACE_RULERS;
+
+/// `knowledge::make_knowledge_deep_link` for the canonical `kb://` slugs built here
+/// (checked against it in `knowledge`'s tests).
+fn zodiac_deep_link(slug: &str) -> String {
+    format!("parabola://v1/knowledge/{}", slug.strip_prefix("kb://").unwrap_or(slug))
+}
 
 fn body_slug_for_name(name: &str) -> &'static str {
     match name {
@@ -576,7 +578,7 @@ pub fn is_builtin_zodiac_kb_slug(raw: &str) -> bool {
         || parse_house_slug_index(raw).is_some()
 }
 
-fn build_sign_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
+fn build_sign_article(idx: usize) -> KnowledgeArticle {
     let m = SIGN_METAS[idx];
     let plate = SIGN_PLATES[idx];
     let slug = format!("kb://signs/{}", m.slug);
@@ -683,7 +685,7 @@ fn build_sign_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
         ),
     ];
 
-    crate::knowledge::KnowledgeArticle {
+    KnowledgeArticle {
         expansion: None,
         slug: slug.clone(),
         category: "signs".to_string(),
@@ -726,7 +728,7 @@ fn build_sign_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
             "Dorotheus of Sidon — Carmen Astrologicum (Triplicities)".to_string(),
             "Brihat Parashara Hora Shastra (Rashi Characteristics)".to_string(),
         ],
-        deep_link_uri: make_knowledge_deep_link(&slug),
+        deep_link_uri: zodiac_deep_link(&slug),
         traditions: vec![
             "astronomy".to_string(),
             "hellenistic".to_string(),
@@ -741,7 +743,7 @@ fn build_sign_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     }
 }
 
-fn build_decan_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
+fn build_decan_article(idx: usize) -> KnowledgeArticle {
     let sign_idx = idx / 3;
     let dec0 = idx % 3;
     let dec = dec0 + 1;
@@ -825,7 +827,7 @@ fn build_decan_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
         ),
     ];
 
-    crate::knowledge::KnowledgeArticle {
+    KnowledgeArticle {
         expansion: None,
         slug: slug.clone(),
         category: "decans".to_string(),
@@ -886,7 +888,7 @@ fn build_decan_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
             "William Lilly — Christian Astrology (Chaldean Faces)".to_string(),
             "Brihat Parashara Hora Shastra — Drekkana (D-3)".to_string(),
         ],
-        deep_link_uri: make_knowledge_deep_link(&slug),
+        deep_link_uri: zodiac_deep_link(&slug),
         traditions: vec![
             "hellenistic".to_string(),
             "medieval".to_string(),
@@ -901,7 +903,7 @@ fn build_decan_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     }
 }
 
-fn build_nakshatra_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
+fn build_nakshatra_article(idx: usize) -> KnowledgeArticle {
     let m = NAKSHATRA_METAS[idx];
     let slug = format!("kb://nakshatras/{}", m.slug);
     let prev_slug = format!("kb://nakshatras/{}", NAKSHATRA_METAS[(idx + 26) % 27].slug);
@@ -989,7 +991,7 @@ fn build_nakshatra_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
         ),
     ];
 
-    crate::knowledge::KnowledgeArticle {
+    KnowledgeArticle {
         expansion: None,
         slug: slug.clone(),
         category: "nakshatras".to_string(),
@@ -1032,7 +1034,7 @@ fn build_nakshatra_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
             "Brihat Parashara Hora Shastra (Vimshottari & Navamsha Padas)".to_string(),
             "Sūrya Siddhānta (Yogatārā Junction Star Longitudes)".to_string(),
         ],
-        deep_link_uri: make_knowledge_deep_link(&slug),
+        deep_link_uri: zodiac_deep_link(&slug),
         traditions: vec!["vedic".to_string(), "astronomy".to_string()],
         user_tags: Vec::new(),
         factoids,
@@ -1464,7 +1466,7 @@ pub fn parse_house_slug_index(raw: &str) -> Option<usize> {
     })
 }
 
-fn build_house_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
+fn build_house_article(idx: usize) -> KnowledgeArticle {
     let m = HOUSE_METAS[idx];
     let sign_kp = SIGN_METAS[m.kalapurusha_sign];
     let plate = SIGN_PLATES[m.kalapurusha_sign];
@@ -1564,7 +1566,7 @@ fn build_house_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
         ),
     ];
 
-    crate::knowledge::KnowledgeArticle {
+    KnowledgeArticle {
         expansion: None,
         slug: slug.clone(),
         category: "houses".to_string(),
@@ -1621,7 +1623,7 @@ fn build_house_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
             "Vettius Valens — Anthology • Firmicus Maternus — Mathesis (Topoi & Joys)".to_string(),
             "Abraham Ibn Ezra — Beginning of Wisdom (Domus Strengths & Angularity)".to_string(),
         ],
-        deep_link_uri: make_knowledge_deep_link(&slug),
+        deep_link_uri: zodiac_deep_link(&slug),
         traditions: vec![
             "astronomy".to_string(),
             "hellenistic".to_string(),
@@ -1637,25 +1639,25 @@ fn build_house_article(idx: usize) -> crate::knowledge::KnowledgeArticle {
     }
 }
 
-static SIGN_ARTICLES: OnceLock<Vec<crate::knowledge::KnowledgeArticle>> = OnceLock::new();
-static DECAN_ARTICLES: OnceLock<Vec<crate::knowledge::KnowledgeArticle>> = OnceLock::new();
-static NAKSHATRA_ARTICLES: OnceLock<Vec<crate::knowledge::KnowledgeArticle>> = OnceLock::new();
-static HOUSE_ARTICLES: OnceLock<Vec<crate::knowledge::KnowledgeArticle>> = OnceLock::new();
+static SIGN_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
+static DECAN_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
+static NAKSHATRA_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
+static HOUSE_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
 
-pub fn sign_articles() -> &'static [crate::knowledge::KnowledgeArticle] {
+pub fn sign_articles() -> &'static [KnowledgeArticle] {
     SIGN_ARTICLES.get_or_init(|| (0..12).map(build_sign_article).collect())
 }
 
-pub fn decan_articles() -> &'static [crate::knowledge::KnowledgeArticle] {
+pub fn decan_articles() -> &'static [KnowledgeArticle] {
     DECAN_ARTICLES.get_or_init(|| (0..36).map(build_decan_article).collect())
 }
 
-pub fn nakshatra_articles() -> &'static [crate::knowledge::KnowledgeArticle] {
+pub fn nakshatra_articles() -> &'static [KnowledgeArticle] {
     NAKSHATRA_ARTICLES.get_or_init(|| (0..27).map(build_nakshatra_article).collect())
 }
 
 /// Returns the cached list of all 12 built-in House / Bhāva knowledgebase articles.
-pub fn house_articles() -> &'static [crate::knowledge::KnowledgeArticle] {
+pub fn house_articles() -> &'static [KnowledgeArticle] {
     HOUSE_ARTICLES.get_or_init(|| (0..12).map(build_house_article).collect())
 }
 
