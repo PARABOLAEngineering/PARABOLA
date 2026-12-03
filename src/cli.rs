@@ -190,6 +190,11 @@ pub fn run_cli() {
 }
 
 fn show_banner() {
+    if crate::screen_reader::active() {
+        // The ASCII-art logo is noise read aloud.
+        println!("PARABOLA. Screen reader mode is on. Type the number of a choice, then Return.");
+        return;
+    }
     stage_banner_font();
     let banner = include_str!("../assets/banner.txt");
     let colorize = std::env::var_os("NO_COLOR").is_none() && std::io::IsTerminal::is_terminal(&io::stdout());

@@ -128,7 +128,7 @@ class _AppearanceAndAccessibilityScreenState
     _draftIdCtrl.text = _draft.id;
   }
 
-  Widget _sectionHeader(String label, {Color? color}) => Text(
+  Widget _sectionHeader(String label, {Color? color}) => Semantics(header: true, child: Text(
         label,
         style: TextStyle(
           color: color ?? AppTheme.secondary,
@@ -136,7 +136,7 @@ class _AppearanceAndAccessibilityScreenState
           fontWeight: FontWeight.w800,
           letterSpacing: 1.2,
         ),
-      );
+      ));
 
   Widget _styledSwitch({
     Key? key,

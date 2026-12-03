@@ -739,7 +739,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
   }
 
   Widget _buildSectionHeader(String title) {
-    return Text(
+    return Semantics(header: true, child: Text(
       title,
       style: TextStyle(
         color: AppTheme.textMuted,
@@ -747,7 +747,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
         fontWeight: FontWeight.w800,
         letterSpacing: 1.5,
       ),
-    );
+    ));
   }
 
   double? _utcStringToYearFraction(String raw, double yrStart, double yrEnd) {

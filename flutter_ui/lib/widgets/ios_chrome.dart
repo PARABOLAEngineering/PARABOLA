@@ -805,9 +805,10 @@ class IosGroupedCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (header != null && header!.isNotEmpty)
-          Padding(
+          Semantics(header: true, child: Padding(
             padding: const EdgeInsets.fromLTRB(6, 0, 6, 6),
             child: Text(
+              semanticsLabel: header,
               header!.toUpperCase(),
               style: TextStyle(
                 color: hacker ? p.primary : AppTheme.textMuted,
@@ -817,7 +818,7 @@ class IosGroupedCard extends StatelessWidget {
                 fontFamily: hacker ? 'monospace' : null,
               ),
             ),
-          ),
+          )),
         cardBody,
       ],
     );
