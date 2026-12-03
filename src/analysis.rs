@@ -36,7 +36,7 @@ use crate::ops::{
     Ayanamsa, Chart, ChartOptions, HouseSystem, LunationOut, PlanetPosition, ResolvedDateTime,
     ZodiacCalculation, compute_gst, compute_planet_positions, cstr_buf_to_string, jd_to_utc,
 };
-use crate::ui_theme::DefaultChartSettings;
+use crate::chart_settings::DefaultChartSettings;
 use crate::zodiac::{Sign, ZodiacPosition};
 use crate::zr::{ZRPeriod, compute_l1, compute_subperiods};
 pub(crate) use crate::chart_model::{local_to_utc_in_tz, true_obliquity_deg};

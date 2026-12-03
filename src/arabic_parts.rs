@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::analysis::{compute_full_chart_analysis_with_options, house_for_longitude};
 use crate::bodies::SOUTH_NODE_ID;
-use crate::ui_theme::DefaultChartSettings;
+use crate::chart_settings::DefaultChartSettings;
 use crate::zodiac::{Sign, ZodiacPosition};
 
 #[derive(Copy, Clone, Debug, PartialEq)]

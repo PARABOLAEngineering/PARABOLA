@@ -260,7 +260,7 @@ pub fn project_analysis_to_varga(
     base: &FullChartAnalysis,
     division: VargaDivision,
     conv: &VargaConventions,
-    opts: Option<&crate::ui_theme::DefaultChartSettings>,
+    opts: Option<&crate::chart_settings::DefaultChartSettings>,
 ) -> FullChartAnalysis {
     let meta = VargaAnalysisMeta {
         code: division.code().to_string(),

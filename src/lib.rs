@@ -6,6 +6,7 @@ pub mod asteroids;
 pub mod birthdata;
 pub mod bodies;
 pub mod chart_model;
+pub mod chart_settings;
 pub mod body_categories;
 pub mod midpoints;
 pub mod points;

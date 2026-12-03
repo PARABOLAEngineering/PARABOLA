@@ -21,7 +21,7 @@ use crate::analysis::{
 };
 use crate::bodies::DEFAULT_BODY_IDS;
 use crate::sabian::sabian_for_longitude;
-use crate::ui_theme::DefaultChartSettings;
+use crate::chart_settings::DefaultChartSettings;
 use crate::zodiac::{ZodiacPosition, SIGN_NAMES};
 
 pub use crate::asteroid_catalog::*;
