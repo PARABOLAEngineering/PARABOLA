@@ -5,6 +5,7 @@ import '../accessibility/astro_semantics.dart';
 import '../chart/glyph_assets.dart';
 import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
+import '../data/zodiac_kb_catalog.dart' show zodiacCatalogJson;
 import '../theme.dart';
 import '../utils/astro_symbols.dart' show bodyGlyph;
 import '../ffi_bridge.dart' show kSignGlyphs;
@@ -52,19 +53,9 @@ const Map<String, String> kAspectGlyphs = {
   'Contra-Parallel': '∦',
 };
 
-const List<List<(int, String)>> _kEgyptianBounds = [
-  [(6, '♃'), (12, '♀'), (20, '☿'), (25, '♂'), (30, '♄')], // Aries
-  [(8, '♀'), (14, '☿'), (22, '♃'), (27, '♄'), (30, '♂')], // Taurus
-  [(6, '☿'), (12, '♃'), (17, '♀'), (24, '♂'), (30, '♄')], // Gemini
-  [(7, '♂'), (13, '♀'), (19, '☿'), (26, '♃'), (30, '♄')], // Cancer
-  [(6, '♃'), (11, '♀'), (18, '♄'), (24, '☿'), (30, '♂')], // Leo
-  [(7, '☿'), (17, '♀'), (21, '♃'), (28, '♂'), (30, '♄')], // Virgo
-  [(6, '♄'), (14, '☿'), (21, '♃'), (28, '♀'), (30, '♂')], // Libra
-  [(7, '♂'), (11, '♀'), (19, '☿'), (24, '♃'), (30, '♄')], // Scorpio
-  [(12, '♃'), (17, '♀'), (21, '☿'), (26, '♄'), (30, '♂')], // Sagittarius
-  [(7, '☿'), (14, '♃'), (22, '♀'), (26, '♄'), (30, '♂')], // Capricorn
-  [(7, '☿'), (13, '♀'), (20, '♃'), (25, '♂'), (30, '♄')], // Aquarius
-  [(12, '♀'), (16, '♃'), (19, '☿'), (28, '♂'), (30, '♄')], // Pisces
+final List<List<(int, String)>> _kEgyptianBounds = [
+  for (final sign in zodiacCatalogJson['egyptianBounds'] as List)
+    [for (final b in sign as List) ((b as List)[0] as int, bodyGlyph(b[1] as String))],
 ];
 
 double resolveWheelBaseScreenDeg(String orientation, double customOffsetDeg) {

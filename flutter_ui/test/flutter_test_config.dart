@@ -2,10 +2,12 @@
 // Gives each run a throwaway vault so tests never read or write the
 // developer's real one (cases, notification state, preferences).
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter_ui/data/zodiac_kb_catalog.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   if ((Platform.environment['PARABOLA_VAULT_DIR'] ?? '').isEmpty) {
@@ -27,5 +29,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
       setenv('PARABOLA_NO_EXAMPLE_CASE'.toNativeUtf8(), '1'.toNativeUtf8(), 1);
     }
   }
+  // The core's zodiac tables, as the Rust test `zodiac_catalog_fixture_matches_core` keeps them.
+  zodiacCatalogJson = jsonDecode(File('test/fixtures/zodiac_catalog.json').readAsStringSync())
+      as Map<String, dynamic>;
   await testMain();
 }

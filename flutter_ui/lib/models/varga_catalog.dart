@@ -1,213 +1,25 @@
+import '../data/zodiac_kb_catalog.dart';
+
 /// Canonical catalog of all 22 Vedic divisional harmonics (D1–D150) and their
-/// lineage conventions matching Rust `crate::vedic::varga`.
+/// lineage conventions, from the core's `GetZodiacCatalog`.
 
 class VargaDivisionMeta {
-  final String code;
-  final int divisor;
-  final String sanskrit;
-  final String english;
-  final String domain;
-  final String group; // 'shodashavarga' | 'sub_varga' | 'research'
-  final bool hasConventions;
+  const VargaDivisionMeta._(this._j);
+  final Map<String, dynamic> _j;
 
-  const VargaDivisionMeta({
-    required this.code,
-    required this.divisor,
-    required this.sanskrit,
-    required this.english,
-    required this.domain,
-    required this.group,
-    this.hasConventions = false,
-  });
+  String get code => _j['code'] as String;
+  int get divisor => _j['divisor'] as int;
+  String get sanskrit => _j['sanskritName'] as String;
+  String get english => _j['englishName'] as String;
+  String get domain => _j['traditionalDomain'] as String;
+  String get group => _j['group'] as String; // 'shodashavarga' | 'sub_varga' | 'research'
 
   String get displayLabel => '$code • $sanskrit';
   bool get isPrimaryRashi => divisor == 1;
 }
 
-const List<VargaDivisionMeta> kVargaDivisions22 = [
-  VargaDivisionMeta(
-    code: 'D1',
-    divisor: 1,
-    sanskrit: 'Rashi',
-    english: 'Main Birth Chart',
-    domain: 'Self & Body',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D2',
-    divisor: 2,
-    sanskrit: 'Hora',
-    english: 'Wealth & Sustenance',
-    domain: 'Wealth & Family',
-    group: 'shodashavarga',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D3',
-    divisor: 3,
-    sanskrit: 'Drekkana',
-    english: 'Siblings & Courage',
-    domain: 'Courage & Siblings',
-    group: 'shodashavarga',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D4',
-    divisor: 4,
-    sanskrit: 'Chaturthamsha',
-    english: 'Property & Fortune',
-    domain: 'Home & Assets',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D5',
-    divisor: 5,
-    sanskrit: 'Panchamsha',
-    english: 'Fame & Authority',
-    domain: 'Merit & Authority',
-    group: 'sub_varga',
-  ),
-  VargaDivisionMeta(
-    code: 'D6',
-    divisor: 6,
-    sanskrit: 'Shashthamsha',
-    english: 'Health & Obstacles',
-    domain: 'Debts & Illness',
-    group: 'sub_varga',
-  ),
-  VargaDivisionMeta(
-    code: 'D7',
-    divisor: 7,
-    sanskrit: 'Saptamsha',
-    english: 'Children & Progeny',
-    domain: 'Progeny & Creativity',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D8',
-    divisor: 8,
-    sanskrit: 'Ashtamsha',
-    english: 'Longevity & Trials',
-    domain: 'Longevity & Crises',
-    group: 'sub_varga',
-  ),
-  VargaDivisionMeta(
-    code: 'D9',
-    divisor: 9,
-    sanskrit: 'Navamsha',
-    english: 'Dharma, Marriage & Inner Strength',
-    domain: 'Spouse & Dharma',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D10',
-    divisor: 10,
-    sanskrit: 'Dashamsha',
-    english: 'Career & Status',
-    domain: 'Karma & Career',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D12',
-    divisor: 12,
-    sanskrit: 'Dwadashamsha',
-    english: 'Parents & Lineage',
-    domain: 'Parents & Ancestors',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D16',
-    divisor: 16,
-    sanskrit: 'Shodashamsha',
-    english: 'Vehicles & Comforts',
-    domain: 'Conveyances & Joy',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D20',
-    divisor: 20,
-    sanskrit: 'Vimshamsha',
-    english: 'Spiritual Practice',
-    domain: 'Upasana & Devotion',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D24',
-    divisor: 24,
-    sanskrit: 'Chaturvimshamsha',
-    english: 'Education & Learning',
-    domain: 'Siddha Vidya & Study',
-    group: 'shodashavarga',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D27',
-    divisor: 27,
-    sanskrit: 'Saptavimshamsha',
-    english: 'Physical & Mental Strength',
-    domain: 'Bala & Stamina',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D30',
-    divisor: 30,
-    sanskrit: 'Trimshamsha',
-    english: 'Misfortunes & Remedies',
-    domain: 'Arishta & Protection',
-    group: 'shodashavarga',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D40',
-    divisor: 40,
-    sanskrit: 'Khavedamsha',
-    english: 'Maternal Legacy & Auspiciousness',
-    domain: 'Khaveda Auspiciousness',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D45',
-    divisor: 45,
-    sanskrit: 'Akshavedamsha',
-    english: 'Paternal Legacy & Character',
-    domain: 'Akshaveda Conduct',
-    group: 'shodashavarga',
-  ),
-  VargaDivisionMeta(
-    code: 'D60',
-    divisor: 60,
-    sanskrit: 'Shashtiamsha',
-    english: 'Past Karma & Root Destiny',
-    domain: 'Past-Life Karma',
-    group: 'shodashavarga',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D81',
-    divisor: 81,
-    sanskrit: 'Navanavamsha',
-    english: 'Nava-Navamsha Micro-Harmony',
-    domain: 'Subtle Harmony',
-    group: 'research',
-  ),
-  VargaDivisionMeta(
-    code: 'D108',
-    divisor: 108,
-    sanskrit: 'Ashtottaramsha',
-    english: 'Ashtottaramsha Fate',
-    domain: '108-Fold Destiny',
-    group: 'research',
-    hasConventions: true,
-  ),
-  VargaDivisionMeta(
-    code: 'D150',
-    divisor: 150,
-    sanskrit: 'Nadiamsha',
-    english: 'Nadiamsha Subtle Timing',
-    domain: 'Subtle Birth-Clock',
-    group: 'research',
-    hasConventions: true,
-  ),
+final List<VargaDivisionMeta> kVargaDivisions22 = [
+  for (final j in zodiacCatalogJson['vargas'] as List) VargaDivisionMeta._(j as Map<String, dynamic>),
 ];
 
 String normalizeVargaCode(String? raw) {

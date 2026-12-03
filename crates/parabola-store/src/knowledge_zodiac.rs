@@ -8,7 +8,8 @@ use crate::knowledge_model::{KnowledgeArticle, ScienceFact, bf};
 use crate::sabian::SIGN_PLATES;
 pub use crate::vedic::nakshatras::{NAKSHATRA_METAS, NakshatraMeta};
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ZodiacSignMeta {
     pub index: usize,
     pub name: &'static str,
@@ -866,7 +867,8 @@ fn build_nakshatra_article(idx: usize) -> KnowledgeArticle {
 
 /// Metadata for each of the 12 astrological Houses (Hellenistic Topoi,
 /// Medieval Domus, Modern Houses, and Jyotisha Bhāvas).
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct HouseMeta {
     pub number: usize,
     pub slug: &'static str,
@@ -1499,4 +1501,64 @@ pub fn canonical_zodiac_slug_if_match(raw: &str) -> Option<String> {
         return Some(format!("kb://houses/{}", HOUSE_METAS[i].slug));
     }
     None
+}
+
+/// The zodiac tables the UI draws from (`GetZodiacCatalog`): signs (with their
+/// Urania plates), houses, nakshatras, the 22 vargas and the Egyptian bounds.
+pub fn zodiac_catalog() -> serde_json::Value {
+    use crate::chart_model::VargaDivision;
+    use serde_json::{json, to_value};
+    let signs: Vec<_> = SIGN_METAS
+        .iter()
+        .zip(SIGN_PLATES)
+        .map(|(s, p)| {
+            let mut v = to_value(s).expect("sign meta serializes");
+            v["imageAsset"] = p.image_asset.into();
+            v["imageUrl"] = p.image_source_url.into();
+            v["plateTitle"] = p.plate_title.into();
+            v
+        })
+        .collect();
+    let vargas: Vec<_> = VargaDivision::ALL_22
+        .iter()
+        .map(|&d| {
+            let group = if VargaDivision::SHODASHAVARGA_16.contains(&d) {
+                "shodashavarga"
+            } else if d.divisor() > 60 {
+                "research"
+            } else {
+                "sub_varga"
+            };
+            json!({
+                "code": d.code(),
+                "divisor": d.divisor(),
+                "sanskritName": d.sanskrit_name(),
+                "englishName": d.english_name(),
+                "traditionalDomain": d.traditional_domain(),
+                "group": group,
+            })
+        })
+        .collect();
+    json!({
+        "signs": signs,
+        "houses": HOUSE_METAS,
+        "nakshatras": NAKSHATRA_METAS,
+        "vargas": vargas,
+        "egyptianBounds": crate::chart_calc::EGYPTIAN_BOUNDS,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    /// The Flutter tests read this fixture instead of the native library.
+    /// Regenerate: `PARABOLA_WRITE_FIXTURE=1 cargo test -p parabola-store zodiac_catalog_fixture`.
+    #[test]
+    fn zodiac_catalog_fixture_matches_core() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../flutter_ui/test/fixtures/zodiac_catalog.json");
+        let json = serde_json::to_string_pretty(&super::zodiac_catalog()).unwrap() + "\n";
+        if std::env::var_os("PARABOLA_WRITE_FIXTURE").is_some() {
+            std::fs::write(path, &json).unwrap();
+        }
+        assert_eq!(std::fs::read_to_string(path).unwrap(), json, "stale fixture; regenerate (see doc comment)");
+    }
 }
