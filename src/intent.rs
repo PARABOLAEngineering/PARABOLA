@@ -169,6 +169,27 @@ pub enum Command {
 
     /// Lists every body PARABOLA has a built-in name for, plus the default set.
     GetBodyRegistry,
+    /// Built-in and custom body categories; `body_ids` (e.g. the current
+    /// selection) adds its midpoints and asteroids to the built-in families.
+    ListBodyCategories {
+        #[serde(default)]
+        body_ids: Vec<i32>,
+    },
+    /// Creates (no `id`) or edits a custom category: rename, replace
+    /// members, or sort bodies into (`add`) and out of (`remove`) it.
+    SaveBodyCategory(crate::body_categories::CategoryEdit),
+    DeleteBodyCategory {
+        id: String,
+    },
+    /// A selection after showing (`add`), hiding (`remove`), toggling or
+    /// isolating (`only`) a category; any body can be re-added afterwards.
+    ApplyBodyCategory {
+        id: String,
+        #[serde(default)]
+        mode: crate::body_categories::CategoryMode,
+        #[serde(default)]
+        body_ids: Vec<i32>,
+    },
 
     /// Lists all supported house systems, sidereal ayanamsas, Hermetic lots,
     /// and tracked bodies dynamically from the Rust core.
@@ -1920,6 +1941,9 @@ pub enum CommandResult {
     ZrPeriods { l1: Vec<crate::zr::ZRPeriod>, l2: Vec<crate::zr::ZRPeriod> },
     ZrSubperiods { periods: Vec<crate::zr::ZRPeriod> },
     BodyRegistry { bodies: Vec<(i32, String)>, default_body_ids: Vec<i32> },
+    BodyCategories { categories: Vec<crate::body_categories::BodyCategory> },
+    BodyCategory { category: crate::body_categories::BodyCategory },
+    BodySelection { body_ids: Vec<i32> },
     SystemCatalog { catalog: crate::analysis::SystemCatalog },
     AcgLines { lines: Vec<crate::ops::AcgHit> },
     AcgMapData { map: crate::analysis::AcgMapData },
@@ -2944,6 +2968,23 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 .collect(),
             default_body_ids: crate::bodies::DEFAULT_BODY_IDS.to_vec(),
         },
+
+        Command::ListBodyCategories { body_ids } => with_vault_root!(|root| CommandResult::BodyCategories {
+            categories: crate::body_categories::list_in_root(&root, body_ids),
+        }),
+        Command::SaveBodyCategory(edit) => with_vault_root!(|root| ok_res!(
+            crate::body_categories::save_in_root(&root, edit.clone()),
+            BodyCategory { category }
+        )),
+        Command::DeleteBodyCategory { id } => with_vault_root!(|root| ok_res!(
+            crate::body_categories::delete_in_root(&root, id)
+                .map(|()| crate::body_categories::list_in_root(&root, &[])),
+            BodyCategories { categories }
+        )),
+        Command::ApplyBodyCategory { id, mode, body_ids } => with_vault_root!(|root| ok_res!(
+            crate::body_categories::apply_in_root(&root, id, *mode, body_ids),
+            BodySelection { body_ids }
+        )),
 
         Command::GetSystemCatalog => CommandResult::SystemCatalog {
             catalog: crate::analysis::get_system_catalog(),
@@ -6185,6 +6226,32 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
         "getflightrecord" | "flightrecord" => Ok(Command::GetFlightRecord),
         "getbodyregistry" | "bodyregistry" | "bodies" => Ok(Command::GetBodyRegistry),
         "getsystemcatalog" | "systemcatalog" | "catalog" => Ok(Command::GetSystemCatalog),
+        "listbodycategories" | "bodycategories" => Ok(Command::ListBodyCategories {
+            body_ids: body_spec_list(&d.opt_id_list(0, &["body_ids", "bodies"]))?,
+        }),
+        "savebodycategory" | "bodycategory" => {
+            let id = d.named_str(&["id"]);
+            Ok(Command::SaveBodyCategory(crate::body_categories::CategoryEdit {
+                // Positional form: SaveBodyCategory("Name", "Sun, Moon, ASC")
+                name: d.named_str(&["name"]).or_else(|| if id.is_none() { d.opt_str(0, &[]) } else { None }),
+                body_ids: match d.raw(1, &["body_ids", "bodies"]) {
+                    Some(_) => Some(body_spec_list(&d.opt_id_list(1, &["body_ids", "bodies"]))?),
+                    None => None,
+                },
+                add: body_spec_list(&d.opt_id_list(usize::MAX, &["add"]))?,
+                remove: body_spec_list(&d.opt_id_list(usize::MAX, &["remove"]))?,
+                id,
+            }))
+        }
+        "deletebodycategory" => dsl_req_str!(DeleteBodyCategory {
+            id: &["id", "category"],
+            "DeleteBodyCategory requires id"
+        }),
+        "applybodycategory" | "showcategory" => Ok(Command::ApplyBodyCategory {
+            id: d.req_str(0, &["id", "category"], "ApplyBodyCategory requires (category, mode, bodies)")?,
+            mode: crate::body_categories::CategoryMode::parse(&d.str_or(1, &["mode"], "add"))?,
+            body_ids: body_spec_list(&d.opt_id_list(2, &["body_ids", "bodies", "selection"]))?,
+        }),
 
         "openchart" => Ok(Command::OpenChart {
             name: d.req_str(0, &["name"], "OpenChart requires (name, datetime)")?,
@@ -7729,7 +7796,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
 
         other => Err(format!(
             "Unknown intent '{other}'. Supported: Ping, GetCurrentSky, GetDiagnostics, GetFlightRecord, \
-             GetBodyRegistry, GetSystemCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
+             GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
              GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
              GetZrSubperiods, GetAcgLines, GetAcgMapData, GetAcgParans, ExplainAcgFeature, \
              GetLunations, GetLunationContext, ListCases, GetCase, CreateCase, UpdateCaseMeta, \
@@ -7782,6 +7849,11 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              ListWidgetPresets, ListWidgetConfigs, SaveWidgetConfig, DeleteWidgetConfig, EvaluateWidget, ComputeWidgetTimeline, ExportWidgetAdaptiveCard, RenderWidgetShareCard"
         )),
     }
+}
+
+/// Body names, midpoints ("Sun/ASC") or numeric IDs, as parsed anywhere else.
+fn body_spec_list(raw: &[String]) -> Result<Vec<i32>, String> {
+    raw.iter().map(|r| crate::bodies::parse_body_spec(r)).collect()
 }
 
 fn parse_id_list_dsl(raw: &str) -> Vec<String> {

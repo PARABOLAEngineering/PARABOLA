@@ -54,6 +54,14 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
   Map<String, dynamic>? _siderealConfig;
   late Set<int> _selectedBodies;
   bool _showAdvancedPoints = false;
+  List<BodyCategory> _categories = const [];
+  final Set<int> _seenBodies = {};
+
+  void _reloadCategories() {
+    _seenBodies.addAll(_selectedBodies);
+    final cats = loadBodyCategories(_seenBodies);
+    if (mounted) setState(() => _categories = cats);
+  }
 
   /// Everyday bodies stay in view; angles, lots, asteroids, Uranian points
   /// and other specialist points sit behind a toggle.
@@ -76,10 +84,44 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
     _siderealConfig = widget.currentSiderealConfig;
     _selectedBodies = widget.currentBodyIds.toSet();
     _showAdvancedPoints = _selectedBodies.any(_isAdvancedPoint);
+    _seenBodies.addAll(_selectedBodies);
+    _categories = loadBodyCategories(_seenBodies);
     _vargaDivision = normalizeVargaCode(widget.currentVargaDivision);
     _showAsteroids = widget.showAsteroidsOnWheel;
     _asteroidTier = widget.asteroidTier;
     _asteroidOrbDeg = widget.asteroidOrbDeg.clamp(0.25, 5.0);
+  }
+
+  Widget _bodyChip(int id, List bodies) {
+    final name = (bodies.firstWhere((b) => (b[0] as num).toInt() == id,
+            orElse: () => null)?[1] as String?) ??
+        ParabolaBridge().bodyName(id);
+    final selected = _selectedBodies.contains(id);
+    return GestureDetector(
+      // Long-press sorts the body into or out of custom categories.
+      onLongPress: () =>
+          showBodyCategoryMembership(context, id, name, _reloadCategories),
+      child: FilterChip(
+        key: Key('chart_body_$id'),
+        label: Text('${bodyGlyph(name)} $name',
+            style: TextStyle(
+                color: selected ? Colors.white : AppTheme.textMuted,
+                fontFamily: 'AstroSymbols',
+                fontSize: 11)),
+        selected: selected,
+        selectedColor: AppTheme.primary,
+        backgroundColor: AppTheme.background,
+        onSelected: (on) {
+          setState(() {
+            if (on) {
+              _selectedBodies.add(id);
+            } else if (_selectedBodies.length > 1) {
+              _selectedBodies.remove(id);
+            }
+          });
+        },
+      ),
+    );
   }
 
   @override
@@ -310,38 +352,49 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1)),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: bodies
-                  .where((b) =>
-                      _showAdvancedPoints ||
-                      !_isAdvancedPoint((b[0] as num).toInt()))
-                  .map((b) {
-                final id = (b[0] as num).toInt();
-                final name = b[1] as String;
-                final selected = _selectedBodies.contains(id);
-                return FilterChip(
-                  label: Text('${bodyGlyph(name)} $name',
-                      style: TextStyle(
-                          color: selected ? Colors.white : AppTheme.textMuted,
-                          fontFamily: 'AstroSymbols',
-                          fontSize: 11)),
-                  selected: selected,
-                  selectedColor: AppTheme.primary,
-                  backgroundColor: AppTheme.background,
-                  onSelected: (on) {
-                    setState(() {
-                      if (on) {
-                        _selectedBodies.add(id);
-                      } else if (_selectedBodies.length > 1) {
-                        _selectedBodies.remove(id);
-                      }
-                    });
-                  },
-                );
-              }).toList(),
+            Text(
+              'Tap a category to show or hide it. Long-press it to show only '
+              'that category, or long-press a body to sort it into your own.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
+            const SizedBox(height: 8),
+            BodyCategoryBar(
+              categories: _categories
+                  .where((c) =>
+                      _showAdvancedPoints ||
+                      c.custom ||
+                      const {'planet', 'node'}.contains(c.id))
+                  .toList(),
+              selection: _selectedBodies,
+              onSelection: (next) => setState(() {
+                _selectedBodies = next;
+                _seenBodies.addAll(next);
+              }),
+              onCategoriesChanged: _reloadCategories,
+            ),
+            const SizedBox(height: 10),
+            for (final cat in _categories.where((c) =>
+                !c.custom &&
+                c.id != 'midpoint' &&
+                (_showAdvancedPoints ||
+                    const {'planet', 'node'}.contains(c.id)))) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 4),
+                child: Text(cat.name.toUpperCase(),
+                    style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8)),
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final id in cat.bodyIds) _bodyChip(id, bodies),
+                ],
+              ),
+            ],
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
@@ -376,16 +429,27 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final id in _selectedBodies.where(isMidpointId))
-                  InputChip(
-                    key: Key('chart_midpoint_$id'),
-                    label: Text(
-                      '${bodyGlyph(midpointLabel(id))} ${midpointLabel(id)}',
-                      style: const TextStyle(
-                          fontFamily: 'AstroSymbols', fontSize: 11),
+                for (final id in _seenBodies.where(isMidpointId))
+                  GestureDetector(
+                    onLongPress: () => showBodyCategoryMembership(
+                        context, id, midpointLabel(id), _reloadCategories),
+                    child: InputChip(
+                      key: Key('chart_midpoint_$id'),
+                      label: Text(
+                        '${bodyGlyph(midpointLabel(id))} ${midpointLabel(id)}',
+                        style: const TextStyle(
+                            fontFamily: 'AstroSymbols', fontSize: 11),
+                      ),
+                      selected: _selectedBodies.contains(id),
+                      onSelected: (on) => setState(() => on
+                          ? _selectedBodies.add(id)
+                          : _selectedBodies.remove(id)),
+                      // Removing forgets the midpoint for this chart.
+                      onDeleted: () => setState(() {
+                        _selectedBodies.remove(id);
+                        _seenBodies.remove(id);
+                      }),
                     ),
-                    onDeleted: () =>
-                        setState(() => _selectedBodies.remove(id)),
                   ),
                 ActionChip(
                   key: const Key('chart_add_midpoint'),
@@ -394,7 +458,12 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                   onPressed: () async {
                     final id = await showMidpointPicker(context,
                         exclude: _selectedBodies.toSet());
-                    if (id != null) setState(() => _selectedBodies.add(id));
+                    if (id != null) {
+                      setState(() {
+                        _selectedBodies.add(id);
+                        _seenBodies.add(id);
+                      });
+                    }
                   },
                 ),
               ],

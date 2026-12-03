@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show compute;
 import '../utils/midpoints.dart';
 import '../widgets/midpoint_picker.dart';
+import '../widgets/body_categories.dart';
 import '../utils/civil_time.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';

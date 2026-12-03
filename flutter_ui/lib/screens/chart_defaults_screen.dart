@@ -5,6 +5,8 @@ import '../theme.dart';
 import '../widgets/investigator_profile_sheet.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../ffi_bridge.dart';
+import '../widgets/body_categories.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../widgets/vedic_square_chart.dart';
@@ -361,40 +363,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
     BuildContext context,
     DefaultChartSettingsConfig defs,
   ) async {
-    const knownBodyChoices = <(int, String)>[
-      (0, 'Sun'),
-      (1, 'Moon'),
-      (2, 'Mercury'),
-      (3, 'Venus'),
-      (4, 'Mars'),
-      (5, 'Jupiter'),
-      (6, 'Saturn'),
-      (7, 'Uranus'),
-      (8, 'Neptune'),
-      (9, 'Pluto'),
-      (11, 'True Node'),
-      (10, 'Mean Node'),
-      (-101, 'South Node'),
-      (12, 'Mean Lilith'),
-      (13, 'True Lilith'),
-      (21, 'Interpolated Lilith'),
-      (56, 'Selena (White Moon)'),
-      (15, 'Chiron'),
-      (16, 'Pholus'),
-      (17, 'Ceres'),
-      (18, 'Pallas'),
-      (19, 'Juno'),
-      (20, 'Vesta'),
-      (40, 'Cupido (TNP)'),
-      (41, 'Hades (TNP)'),
-      (42, 'Zeus (TNP)'),
-      (43, 'Kronos (TNP)'),
-      (44, 'Apollon (TNP)'),
-      (45, 'Admetos (TNP)'),
-      (46, 'Vulkanus (TNP)'),
-      (47, 'Poseidon (TNP)'),
-    ];
-    final working = Set<int>.from(defs.defaultBodyIds);
+    var working = Set<int>.from(defs.defaultBodyIds);
+    var cats = loadBodyCategories(working);
+    final bridge = ParabolaBridge();
     final confirmed = await showDialog<List<int>>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -409,12 +380,30 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
             height: 360,
             child: ListView(
               children: [
-                for (final (id, name) in knownBodyChoices)
+                BodyCategoryBar(
+                  categories: cats,
+                  selection: working,
+                  onSelection: (next) => setDlgState(() => working = next),
+                  onCategoriesChanged: () =>
+                      setDlgState(() => cats = loadBodyCategories(working)),
+                ),
+                for (final cat in cats.where((c) => !c.custom && c.id != 'midpoint'))
+                  for (final (i, id) in cat.bodyIds.indexed) ...[
+                    if (i == 0)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10, left: 4),
+                        child: Text(cat.name.toUpperCase(),
+                            style: TextStyle(
+                                color: AppTheme.textMuted,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.8)),
+                      ),
                   CheckboxListTile.adaptive(
                     dense: true,
                     value: working.contains(id),
                     title: Text(
-                      name,
+                      bridge.bodyName(id),
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
                     ),
                     onChanged: (v) {
@@ -427,6 +416,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       });
                     },
                   ),
+                  ],
               ],
             ),
           ),
