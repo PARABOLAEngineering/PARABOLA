@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'widgets/app_shortcuts.dart';
 import 'screens/keyboard_shortcuts_screen.dart';
+import 'screens/link_settings_screen.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
@@ -108,6 +109,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/keyboard_shortcuts':
       builder = (_) => const KeyboardShortcutsScreen();
+      break;
+    case '/link':
+      builder = (_) => const LinkSettingsScreen();
       break;
     case '/timeline':
       builder = (_) => const TimeScrubberScreen();
@@ -272,6 +276,12 @@ void main([List<String> args = const []]) {
   ReportDiagnostics.instance.install();
   ParabolaPlatformService.instance.ingestStartupCliArgs(args);
   unawaited(ParabolaPlatformService.instance.refreshPlatformCapabilities());
+  // The local API, if the user turned it on (it listens on 127.0.0.1 only).
+  if (ParabolaBridge.isAvailable) {
+    try {
+      ParabolaBridge().dispatchIntent({'Link': {'action': 'start', 'args': {}}});
+    } catch (_) {}
+  }
   runApp(const ParabolaApp());
 }
 

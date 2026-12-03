@@ -2146,6 +2146,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: () => Navigator.pushNamed(context, '/keyboard_shortcuts'),
             ),
             IosGroupedRow(
+              key: const Key('settings_link'),
+              icon: PIcons.link_rounded,
+              iconBgColor: const Color(0xFF5856D6),
+              title: 'PARABOLA Link',
+              subtitle: 'Let your scripts and apps use PARABOLA on this device: data in, astrology out',
+              onTap: () => Navigator.pushNamed(context, '/link'),
+            ),
+            IosGroupedRow(
               key: const Key('settings_home_here_and_now'),
               icon: PIcons.public_rounded,
               iconBgColor: AppTheme.secondary,

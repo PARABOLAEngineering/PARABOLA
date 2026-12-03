@@ -51,6 +51,11 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
 
+        await tester.dragUntilVisible(
+          find.byKey(const Key('settings_recovery_bin_row')),
+          find.byType(Scrollable).last,
+          const Offset(0, -200),
+        );
         expect(
           find.byKey(const Key('settings_recovery_bin_row')),
           findsOneWidget,

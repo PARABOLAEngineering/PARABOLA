@@ -79,6 +79,7 @@ pub mod sparse;
 pub mod chart_code;
 pub mod connections;
 pub mod keymap;
+pub mod link_api;
 pub mod screen_reader;
 pub mod stickers;
 pub mod stickers_cli;

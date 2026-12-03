@@ -720,7 +720,7 @@ fn is_in_quiet_hours(dt: DateTime<Utc>, prefs: &NotificationPreferences) -> bool
     }
 }
 
-fn body_display_name(ipl: i32) -> &'static str {
+pub(crate) fn body_display_name(ipl: i32) -> &'static str {
     match ipl {
         x if x == SE_SUN as i32 => "Sun",
         x if x == SE_MOON as i32 => "Moon",
@@ -738,7 +738,7 @@ fn body_display_name(ipl: i32) -> &'static str {
     }
 }
 
-fn sample_body_lon_speed(
+pub(crate) fn sample_body_lon_speed(
     jd_ut: f64,
     ipl: i32,
     sidereal_ayanamsa: Option<i32>,
@@ -836,7 +836,7 @@ fn scan_stations_window(
     out
 }
 
-fn signed_angular_delta(a: f64, b: f64) -> f64 {
+pub(crate) fn signed_angular_delta(a: f64, b: f64) -> f64 {
     let mut d = normalize_deg(a) - normalize_deg(b);
     if d > 180.0 {
         d -= 360.0;
@@ -1772,6 +1772,36 @@ pub fn evaluate_notification_bus_in_root(
                 None,
                 w.deep_link_uri,
             );
+        }
+    }
+
+    // 6. PARABOLA Link rules (fired when scripts push data, or by transit timers).
+    if prefs.enabled {
+        for la in crate::link_api::list_alerts(vault_root) {
+            let event_dt = DateTime::from_timestamp(la.at_unix as i64, 0).unwrap_or(now_dt);
+            if (now_dt - event_dt).num_days() > 3 || !seen_ids.insert(la.id.clone()) {
+                continue;
+            }
+            alerts.push(AstroAlertItem {
+                dismissed: state.dismissed_ids.contains(&la.id),
+                delivered: state.delivered_ids.contains_key(&la.id),
+                id: la.id,
+                category: "link_rule".into(),
+                audience: "personal".into(),
+                severity: "notable".into(),
+                case_id: String::new(),
+                chart_id: String::new(),
+                chart_label: String::new(),
+                title: la.title,
+                body: la.body,
+                event_utc: event_dt.to_rfc3339(),
+                event_jd: la.at_unix / 86_400.0 + 2_440_587.5,
+                notify_at_utc: event_dt.to_rfc3339(),
+                days_until: 0,
+                house_number: None,
+                sign_name: None,
+                deep_link_uri: "parabola://v1/settings/link".into(),
+            });
         }
     }
 

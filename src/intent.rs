@@ -1310,6 +1310,12 @@ pub enum Command {
         #[serde(default)]
         platform_key_b64: Option<String>,
     },
+    /// PARABOLA Link, the local API: tokens, series, rules, transits. Local only.
+    Link {
+        action: String,
+        #[serde(default)]
+        args: serde_json::Value,
+    },
     LockVault,
     ChangeVaultPassphrase {
         #[serde(default)]
@@ -2021,6 +2027,7 @@ pub enum CommandResult {
         data: crate::chart_code::ChartCodeData,
         chart: crate::cases::CaseChartInput,
     },
+    LinkResult { data: serde_json::Value },
     DecodedQrPayloads { payloads: Vec<String> },
     ShareInspection { inspection: crate::share::ShareInspection },
     QrThemes { themes: Vec<crate::share::QrThemeSpec> },
@@ -4838,6 +4845,10 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             VaultSecurityStatus { status }
         ),
 
+        Command::Link { action, args } => {
+            ok_res!(crate::link_api::run_action(&crate::ui_theme::resolve_vault_root_dir(), action, args), LinkResult { data })
+        }
+
         Command::LockVault => CommandResult::VaultSecurityStatus {
             status: crate::vault_crypto::lock_vault(),
         },
@@ -6610,6 +6621,10 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             include_zr: d.bool_or(2, &["include_zr"], "include_zr", true)?,
         }),
 
+        "link" => Ok(Command::Link {
+            action: d.opt_str(0, &["action"]).unwrap_or_else(|| "status".into()),
+            args: serde_json::Value::Null,
+        }),
         "encodechartcode" | "chartcode" => Ok(Command::EncodeChartCode {
             case_id: d.opt_str(0, &["case_id", "case"]),
             chart_id: d.opt_str(1, &["chart_id"]),
@@ -7989,7 +8004,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
              GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, EncodeChartShareQr, \
-             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
+             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \
              GetEphemerisStatus, MountEphemerisBlob, GetSupportLinks, OpenChart, GetSiderealCatalog, \

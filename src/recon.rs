@@ -818,6 +818,11 @@ pub fn handle_native_message_json(raw: &str) -> String {
         }
     };
 
+    // The browser extension never manages API tokens, rules or the local server.
+    if matches!(cmd, Command::Link { .. }) {
+        return serde_json::to_string(&json!({"ok": false, "error": "PARABOLA Link is managed in the app only"}))
+            .unwrap_or_else(|_| "{\"ok\":false}".to_string());
+    }
     let res = dispatch_intent_to_bus(&cmd);
     match res {
         CommandResult::Error { reason } => serde_json::to_string(&json!({
