@@ -1,0 +1,31 @@
+# Target layering for src/. A module may use modules in its own layer or
+# below, never above, and the module graph must have no cycles at all.
+# Checked by tools/layers/check_layers.py (run in CI and before splitting
+# the core into crates: each layer becomes a crate).
+
+[layers]
+# 0 — foundation: no astrology, no vault policy.
+base = [
+  "error", "serde_defaults", "codec", "soa", "zodiac", "location", "location_parser",
+  "birthdata", "contacts", "seal", "support", "os_notify", "screen_reader",
+  "asteroids_table", "fsutil", "benchmark", "runtime", "acg",
+]
+# 1 — the astrology engine: pure computation on charts.
+astro = [
+  "ops", "bodies", "midpoints", "lots", "points", "analysis", "chart_model", "tropical", "vedic",
+  "dasha", "jaimini", "panchanga", "sparse", "asteroids", "zr", "lunations", "kp",
+  "tajika", "fixed_stars", "arabic_parts", "phenomena", "temporal", "planetarium",
+  "body_categories",
+]
+# 2 — the vault and everything built on stored charts and text.
+store = [
+  "ui_theme", "cases", "vault_crypto", "backup", "profiles", "knowledge", "knowledge_zodiac",
+  "knowledge_i18n", "sabian", "notifications", "patterns", "share", "chart_code", "export",
+  "timeline", "winding", "stickers", "media_production", "rival_import", "lan_sync", "cast",
+  "feature_registry", "datetime_input", "input", "keymap", "accessibility", "importer",
+]
+# 3 — the app surface: intents, scripting, APIs, FFI, CLI.
+app = [
+  "intent", "recon", "link_api", "research_intent", "connections", "widgets",
+  "script", "ffi", "cli", "commands", "dispatcher",
+]
