@@ -648,7 +648,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   String? _masterOfNativityPlanetName(WindingController w) {
     if (!_shouldShowMasterOfNativity(w)) return null;
     final rpt = _masterOfNativityReport;
-    if (rpt == null || rpt['isOfflineFallback'] == true) return null;
+    if (rpt == null) return null;
     final lens = (rpt['lens'] as String?) ??
         AppThemeController.instance.preferredMasterOfNativityLens;
     final raw = (rpt['masterPlanet'] as String?) ??
