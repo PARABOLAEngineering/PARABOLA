@@ -13,12 +13,17 @@ REQUESTED_ABIS="${PARABOLA_ANDROID_ABIS:-armeabi-v7a,arm64-v8a,x86_64}"
 CARGO_OFFLINE_ARGS=()
 [ "${PARABOLA_OFFLINE:-0}" = "1" ] && CARGO_OFFLINE_ARGS+=(--offline)
 
+# Store builds get the fully optimised `release` profile (1 codegen unit, LTO).
+# Everything else (flutter run, debug/profile APKs) gets `fast-release`, about
+# 3x faster to compile. Gradle sets PARABOLA_BUILD_MODE from the task it runs.
 if [ -n "${PARABOLA_RUST_PROFILE:-}" ]; then
   RUST_PROFILE="$PARABOLA_RUST_PROFILE"
 elif [ "${PARABOLA_FAST_BUILD:-0}" = "1" ]; then
   RUST_PROFILE="fast-release"
-else
+elif [ "${PARABOLA_BUILD_MODE:-release}" = "release" ]; then
   RUST_PROFILE="release"
+else
+  RUST_PROFILE="fast-release"
 fi
 if [ "$RUST_PROFILE" = "release" ]; then
   CARGO_PROFILE_ARGS=(--release)
@@ -47,20 +52,45 @@ mkdir -p "$JNILIBS_DIR"
 PROFILE_MARKER="$JNILIBS_DIR/.ephe_profile"
 FORCE_JNI_COPY="${PARABOLA_FORCE_JNI_COPY:-0}"
 PREV_PROFILE="$(cat "$PROFILE_MARKER" 2>/dev/null || true)"
-[ "$PREV_PROFILE" != "$PARABOLA_EPHE_PROFILE" ] && FORCE_JNI_COPY="1"
+# The marker records the Rust profile too, so a store build never keeps a
+# fast-release library that happens to be newer on disk.
+PROFILE_STAMP="$PARABOLA_EPHE_PROFILE $RUST_PROFILE"
+[ "$PREV_PROFILE" != "$PROFILE_STAMP" ] && FORCE_JNI_COPY="1"
 
 cd "$ROOT_DIR"
 
-build_abi() {
-  local rust_target="$1" abi_dir="$2"
-  local src_lib="$ROOT_DIR/target/$rust_target/$RUST_PROFILE/libparabola.so"
-  local dst_lib="$JNILIBS_DIR/$abi_dir/libparabola.so"
+rust_target_for() {
+  case "$1" in
+    armeabi-v7a) echo "armv7-linux-androideabi" ;;
+    arm64-v8a)   echo "aarch64-linux-android" ;;
+    x86_64)      echo "x86_64-linux-android" ;;
+    *) echo "ERROR: Unsupported Android ABI in PARABOLA_ANDROID_ABIS: '$1'" >&2; return 1 ;;
+  esac
+}
 
+ABIS=()
+TARGET_ARGS=()
+IFS=',' read -r -a ABI_LIST <<< "$REQUESTED_ABIS"
+for raw_abi in "${ABI_LIST[@]}"; do
+  abi="${raw_abi//[[:space:]]/}"
+  [ -n "$abi" ] || continue
+  rust_target="$(rust_target_for "$abi")"
   ensure_rust_target "$rust_target"
-  echo "==> Building libparabola.so ($RUST_PROFILE) for $rust_target ($abi_dir)..."
-  "$ROOT_DIR/scripts/rust_tool.sh" build "${CARGO_PROFILE_ARGS[@]}" ${CARGO_OFFLINE_ARGS[@]+"${CARGO_OFFLINE_ARGS[@]}"} -p parabola_cli --lib --target "$rust_target"
+  ABIS+=("$abi")
+  TARGET_ARGS+=(--target "$rust_target")
+done
 
-  mkdir -p "$JNILIBS_DIR/$abi_dir"
+# One cargo run for every ABI: they compile side by side and share the job
+# limit in .cargo/config.toml, instead of one after another. The command-line
+# program is left out (--no-default-features drops the `cli` feature).
+echo "==> Building libparabola.so ($RUST_PROFILE) for ${ABIS[*]}..."
+"$ROOT_DIR/scripts/rust_tool.sh" build "${CARGO_PROFILE_ARGS[@]}" ${CARGO_OFFLINE_ARGS[@]+"${CARGO_OFFLINE_ARGS[@]}"} \
+  -p parabola_cli --lib --no-default-features "${TARGET_ARGS[@]}"
+
+for abi in "${ABIS[@]}"; do
+  src_lib="$ROOT_DIR/target/$(rust_target_for "$abi")/$RUST_PROFILE/libparabola.so"
+  dst_lib="$JNILIBS_DIR/$abi/libparabola.so"
+  mkdir -p "$JNILIBS_DIR/$abi"
   if [ "$FORCE_JNI_COPY" = "1" ] || [ ! -f "$dst_lib" ] || [ "$src_lib" -nt "$dst_lib" ]; then
     cp "$src_lib" "$dst_lib"
     "$NDK_BIN/llvm-strip" --strip-unneeded "$dst_lib"
@@ -68,19 +98,7 @@ build_abi() {
     echo "==> Up to date: $dst_lib"
   fi
   ls -lh "$dst_lib"
-}
-
-IFS=',' read -r -a ABI_LIST <<< "$REQUESTED_ABIS"
-for raw_abi in "${ABI_LIST[@]}"; do
-  abi="${raw_abi//[[:space:]]/}"
-  [ -n "$abi" ] || continue
-  case "$abi" in
-    armeabi-v7a) build_abi "armv7-linux-androideabi" "armeabi-v7a" ;;
-    arm64-v8a)   build_abi "aarch64-linux-android" "arm64-v8a" ;;
-    x86_64)      build_abi "x86_64-linux-android" "x86_64" ;;
-    *) echo "ERROR: Unsupported Android ABI in PARABOLA_ANDROID_ABIS: '$abi'" >&2; exit 1 ;;
-  esac
 done
 
-printf '%s\n' "$PARABOLA_EPHE_PROFILE" > "$PROFILE_MARKER"
+printf '%s\n' "$PROFILE_STAMP" > "$PROFILE_MARKER"
 echo "==> Android JNI libraries ready under $JNILIBS_DIR"

@@ -1,5 +1,4 @@
 use crate::BirthData;
-use crate::cli::format_in_location;
 use crate::location::Location;
 use crate::soa::ChartSoA;
 use crate::zr::{ZRPeriod, ZRResult, compute_subperiods};
@@ -2142,4 +2141,22 @@ mod tests {
 
         let _ = std::fs::remove_dir_all(&tmp);
     }
+}
+
+/// A UTC instant shown in the birth place's own time zone (falls back to UTC).
+pub fn format_in_location(ndt: chrono::NaiveDateTime, loc: &Option<Location>) -> String {
+    let utc_dt = chrono::DateTime::<chrono::Utc>::from_naive_utc_and_offset(ndt, chrono::Utc);
+
+    if let Some(l) = loc {
+        if let Ok(tz) = l.timezone.parse::<chrono_tz::Tz>() {
+            let local = utc_dt.with_timezone(&tz);
+            return format!(
+                "{} {}",
+                local.format("%Y-%m-%d %H:%M:%S"),
+                local.format("%Z")
+            );
+        }
+    }
+
+    format!("{} UTC", utc_dt.format("%Y-%m-%d %H:%M:%S"))
 }

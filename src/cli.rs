@@ -1,3 +1,4 @@
+use crate::export::format_in_location;
 use crate::zodiac::Sign;
 use crate::zr::compute_zr;
 use std::fs;
@@ -5,8 +6,7 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
-use chrono_tz::Tz;
+use chrono::{NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 
 use crate::acg::{self, AcgConfig, CityRecord, PlanetAngle};
@@ -23,23 +23,6 @@ use crate::ops::{
     Ayanamsa, Chart, ChartOptions, HouseSystem, ZodiacCalculation, compute_chart_from_birth,
 };
 use crate::{BirthData, BirthTime};
-
-pub fn format_in_location(ndt: NaiveDateTime, loc: &Option<Location>) -> String {
-    let utc_dt = DateTime::<Utc>::from_naive_utc_and_offset(ndt, Utc);
-
-    if let Some(l) = loc {
-        if let Ok(tz) = l.timezone.parse::<Tz>() {
-            let local = utc_dt.with_timezone(&tz);
-            return format!(
-                "{} {}",
-                local.format("%Y-%m-%d %H:%M:%S"),
-                local.format("%Z")
-            );
-        }
-    }
-
-    format!("{} UTC", utc_dt.format("%Y-%m-%d %H:%M:%S"))
-}
 
 fn prompt(msg: &str) -> String {
     print!("{msg} ");

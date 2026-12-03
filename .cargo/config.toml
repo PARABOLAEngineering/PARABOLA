@@ -1,0 +1,4 @@
+# Shared by every cargo build in this repo (desktop, Android, iOS, CI).
+[build]
+# Leave the rest of the machine usable while the core compiles.
+jobs = 8

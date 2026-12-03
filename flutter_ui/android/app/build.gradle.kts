@@ -187,6 +187,10 @@ val buildRustAndroidJni by tasks.registering(Exec::class) {
     if (requestedAbis != null) {
         environment("PARABOLA_ANDROID_ABIS", requestedAbis.joinToString(","))
     }
+    // Release tasks (store APK/AAB) get the fully optimised Rust profile; debug
+    // and profile builds get fast-release, which compiles about 3x faster.
+    val releaseTask = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+    environment("PARABOLA_BUILD_MODE", if (releaseTask) "release" else "debug")
 
     workingDir = jniScript.parentFile.parentFile
     commandLine("bash", jniScript.absolutePath)

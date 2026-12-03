@@ -78,7 +78,8 @@ parity_bench/reference/
 .skilldbrc
 
 # Local cargo registry cache used by sandboxed builds
-/.cargo/
+/.cargo/*
+!/.cargo/config.toml
 
 # Lean build transcripts (formal/scripts/verify.sh writes .lake/verify-*.log)
 formal/.lake-*.log

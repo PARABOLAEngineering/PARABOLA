@@ -74,7 +74,7 @@ if [ "$MAKE_XCFRAMEWORK" -eq 1 ]; then
   echo "==> Building multi-slice ParabolaCore.xcframework (iOS + Simulator)..."
   for t in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
     ensure_rust_target "$t"
-    PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target "$t"
+    PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --no-default-features --target "$t"
   done
 
   SIM_FAT="$IOS_FRAMEWORKS/libparabola_sim_universal.a"
@@ -103,7 +103,7 @@ if [ "$MODE" = "simulator" ]; then
   fi
   echo "==> Building Rust core for iOS Simulator ($SIM_TARGET)..."
   ensure_rust_target "$SIM_TARGET"
-  PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target "$SIM_TARGET"
+  PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --no-default-features --target "$SIM_TARGET"
   cp "$ROOT_DIR/target/$SIM_TARGET/release/libparabola.a" "$IOS_FRAMEWORKS/libparabola.a"
   check_macho_ffi_symbols "$IOS_FRAMEWORKS/libparabola.a" "$EXPECTED_SIM_ARCH"
 
@@ -124,7 +124,7 @@ fi
 
 echo "==> Building Rust core for iOS device (aarch64-apple-ios)..."
 ensure_rust_target "aarch64-apple-ios"
-PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target aarch64-apple-ios
+PARABOLA_REBUILD_LOCATION_SOA=1 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --no-default-features --target aarch64-apple-ios
 cp "$ROOT_DIR/target/aarch64-apple-ios/release/libparabola.a" "$IOS_FRAMEWORKS/libparabola.a"
 check_macho_ffi_symbols "$IOS_FRAMEWORKS/libparabola.a" "arm64"
 

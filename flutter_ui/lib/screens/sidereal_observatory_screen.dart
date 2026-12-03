@@ -95,8 +95,13 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               (args['initialConfig'] as Map).cast<String, dynamic>();
         }
       }
-      _loadComparison();
-      _loadDiagnostics();
+      // Both loaders call setState at once; didChangeDependencies runs during
+      // build, so start them after this frame.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _loadComparison();
+        _loadDiagnostics();
+      });
     }
   }
 

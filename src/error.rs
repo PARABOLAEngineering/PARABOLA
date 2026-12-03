@@ -57,6 +57,7 @@ pub enum RecoveryResult<T> {
     Fatal(ParabolaError),
 }
 
+#[cfg(feature = "cli")]
 pub(crate) fn cli_err(msg: impl Into<String>) -> RecoveryResult<()> {
     RecoveryResult::Fatal(ParabolaError::new(
         ParabolaErrorKind::CalculationError,
@@ -64,6 +65,7 @@ pub(crate) fn cli_err(msg: impl Into<String>) -> RecoveryResult<()> {
     ))
 }
 
+#[cfg(feature = "cli")]
 pub(crate) fn io_err(msg: impl Into<String>) -> RecoveryResult<()> {
     RecoveryResult::Fatal(ParabolaError::new(
         ParabolaErrorKind::IoError,
@@ -71,6 +73,7 @@ pub(crate) fn io_err(msg: impl Into<String>) -> RecoveryResult<()> {
     ))
 }
 
+#[cfg(feature = "cli")]
 pub(crate) fn print_json_or<T: Serialize>(json: bool, val: &T, render: impl FnOnce(&T)) {
     if json {
         println!("{}", serde_json::to_string_pretty(val).unwrap_or_default());

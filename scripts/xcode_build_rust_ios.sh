@@ -62,16 +62,28 @@ unset CC CXX AR CFLAGS CXXFLAGS LDFLAGS || true
 
 cd "$ROOT_DIR"
 
+# Xcode Release (App Store, TestFlight) gets the fully optimised profile;
+# Debug gets fast-release, about 3x faster to compile.
+if [ "${CONFIGURATION:-Release}" = "Release" ]; then
+  RUST_PROFILE="release"; PROFILE_ARGS=(--release)
+else
+  RUST_PROFILE="fast-release"; PROFILE_ARGS=(--profile fast-release)
+fi
+
 BUILT_LIBS=()
+TARGET_ARGS=()
 for rust_target in "${targets_for_build[@]}"; do
   if ! rustup target list --installed | grep -x "$rust_target" >/dev/null; then
     echo "==> Installing Rust target $rust_target..."
     rustup target add "$rust_target"
   fi
-  echo "==> Building libparabola.a for $rust_target..."
-  "$ROOT_DIR/scripts/rust_tool.sh" build --release -p parabola_cli --lib --target "$rust_target"
-  BUILT_LIBS+=("$ROOT_DIR/target/$rust_target/release/libparabola.a")
+  TARGET_ARGS+=(--target "$rust_target")
+  BUILT_LIBS+=("$ROOT_DIR/target/$rust_target/$RUST_PROFILE/libparabola.a")
 done
+# One cargo run for every slice (they share the job limit in .cargo/config.toml);
+# the command-line program is left out.
+echo "==> Building libparabola.a ($RUST_PROFILE) for ${targets_for_build[*]}..."
+"$ROOT_DIR/scripts/rust_tool.sh" build "${PROFILE_ARGS[@]}" -p parabola_cli --lib --no-default-features "${TARGET_ARGS[@]}"
 
 DEST_LIB="$OUT_DIR/libparabola.a"
 if [ "${#BUILT_LIBS[@]}" -eq 1 ]; then

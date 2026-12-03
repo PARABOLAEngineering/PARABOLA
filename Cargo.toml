@@ -9,13 +9,29 @@ license = "Apache-2.0"
 name = "parabola"
 crate-type = ["lib", "staticlib", "cdylib"]
 
+# The command-line program and its argument parsing. On by default; the
+# Android and iOS libraries build with --no-default-features and leave it out.
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[[bin]]
+name = "parabola_cli"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "parabola"
+path = "src/bin/parabola.rs"
+required-features = ["cli"]
+
 [dependencies]
 argon2 = "0.5"
 blake3 = "1.8.2"
 chacha20poly1305 = "0.10"
 chrono = { version = "0.4.42", features = ["serde"] }
 chrono-tz = "0.10"
-clap = { version = "4.5.52", features = ["derive"] }
+clap = { version = "4.5.52", features = ["derive"], optional = true }
 flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
 getrandom = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }

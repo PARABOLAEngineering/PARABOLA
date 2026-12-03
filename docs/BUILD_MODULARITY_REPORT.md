@@ -5,6 +5,26 @@ copy of the tree (12 cores, host x86_64 target, same flags the Android and iOS s
 use), plus a prototype with the CLI behind a Cargo feature. Nothing in the real tree was
 changed to produce these numbers.
 
+## Status: implemented (3 December 2026)
+
+| Point | Done |
+|---|---|
+| 1. `fast-release` for development builds | Gradle passes `PARABOLA_BUILD_MODE`; release tasks (store APK/AAB) use `release`, everything else `fast-release`. Xcode Debug uses `fast-release`, Release uses `release`. The jniLibs marker now records the profile, so a store build never reuses a development library. |
+| 2. One ABI while developing | Already worked for `flutter run` and `--target-platform` (Gradle narrows `PARABOLA_ANDROID_ABIS`). |
+| 3. ABIs in parallel | One cargo run with several `--target` flags, on Android and iOS. |
+| 4. CLI behind a feature | `cli` feature (default on); mobile builds pass `--no-default-features`. `format_in_location` moved to `export.rs`. |
+| Cargo limited to 8 cores | `.cargo/config.toml`: `[build] jobs = 8` (tracked in git). Measured peak: 8 rustc processes. |
+| 5. Split the core into crates | **Not done**, see below. |
+
+**Result:** a cold debug APK for all three ABIs now spends **3 min 41 s** in Rust (was
+roughly 18 minutes: three serial ~6-minute builds).
+
+**Why point 5 was not done:** a dependency map of `src/` shows every large module
+reaching all 68 others through some chain: the core is one big cycle. Only 15 small
+leaf modules (about 3,600 of 119,000 lines, 3%) could move to their own crate today, which
+would save about 3%. A real split means breaking those cycles first (for example, intents
+and cases calling each other), which is an architecture change, not a move.
+
 ## Short answers
 
 1. **Does the APK build compile the CLI program?** No. `scripts/build_android_jni.sh`
