@@ -1,5 +1,6 @@
 pub mod benchmark;
 pub mod accessibility;
+pub mod accessibility_prefs;
 pub mod datetime_input;
 pub mod asteroids;
 pub mod birthdata;

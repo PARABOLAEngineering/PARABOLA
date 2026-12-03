@@ -12,7 +12,7 @@ use laminar_one::bindings::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::accessibility::AccessibilityPreferences;
+use crate::accessibility_prefs::AccessibilityPreferences;
 use crate::bodies::{DEFAULT_BODY_IDS, SOUTH_NODE_ID};
 pub use crate::fsutil::resolve_vault_root_dir;
 use crate::ops::HouseSystem;
