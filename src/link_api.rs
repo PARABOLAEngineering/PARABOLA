@@ -323,12 +323,16 @@ pub fn intent_allowed(name: &str, scopes: &[String]) -> bool {
     has("intents") || (has("read") && READ.iter().any(|p| name.starts_with(p)))
 }
 
-fn command_name(cmd: &crate::intent::Command) -> String {
-    match serde_json::to_value(cmd) {
-        Ok(Value::String(s)) => s,
-        Ok(Value::Object(m)) => m.keys().next().cloned().unwrap_or_default(),
-        _ => String::new(),
-    }
+/// Runs a `/v1/intent` body (a DSL string or a `Command` as JSON) and returns the
+/// result as JSON, or an HTTP status and message. `allowed` says whether a
+/// command name is open to the caller's token.
+pub type IntentRunner = fn(&Value, &dyn Fn(&str) -> bool) -> Result<Value, (u16, String)>;
+
+// Set by the intent dispatcher, which sits above this module and must not be named here.
+static INTENT_RUNNER: OnceLock<IntentRunner> = OnceLock::new();
+
+pub fn set_intent_runner(run: IntentRunner) {
+    let _ = INTENT_RUNNER.set(run);
 }
 
 // ── Series ─────────────────────────────────────────────────────────────────
@@ -1363,21 +1367,13 @@ fn route(g: &Gate, req: &Request, token: &TokenRecord) -> (u16, Reply) {
     };
     match (req.method.as_str(), segs.as_slice()) {
         ("GET", ["v1", "me"]) => ok(json!({"token": token})),
-        ("POST", ["v1", "intent"]) => {
-            let cmd = match &body {
-                Value::String(s) => crate::intent::parse_intent_string(s),
-                v => serde_json::from_value::<crate::intent::Command>(v.clone()).map_err(|e| e.to_string()),
-            };
-            let cmd = match cmd {
-                Ok(c) => c,
-                Err(e) => return err(400, e),
-            };
-            let name = command_name(&cmd);
-            if !intent_allowed(&name, &token.scopes) {
-                return err(403, format!("'{name}' is not open to this token"));
-            }
-            ok(serde_json::to_value(crate::intent::dispatch_intent_traced(&cmd)).unwrap_or(Value::Null))
-        }
+        ("POST", ["v1", "intent"]) => match INTENT_RUNNER.get() {
+            Some(run) => match run(&body, &|name| intent_allowed(name, &token.scopes)) {
+                Ok(v) => ok(v),
+                Err((code, e)) => err(code, e),
+            },
+            None => err(503, "The intent bus is not running"),
+        },
         ("GET", ["v1", "series"]) => need("read").unwrap_or_else(|| ok(json!({"series": list_series(root)}))),
         ("GET", ["v1", "series", name]) => need("read").unwrap_or_else(|| match get_series(root, name, qtime("from"), qtime("to")) {
             Ok(p) if q("format") == Some("csv") => {
@@ -1628,10 +1624,7 @@ mod tests {
         // Scope: read+series cannot write rules or run write commands, nor any vault command.
         let rule = r#"{"name":"x","series":"btc","condition":{"kind":"above","value":1}}"#;
         assert_eq!(http(port, &format!("POST /v1/rules HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{rule}", rule.len())).0, 403);
-        let cmd = "LockVault";
-        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())).0, 403);
-        let cmd = "ping";
-        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())).0, 200);
+        // /v1/intent is tested in intent::bus_tests, which can register the runner.
         // Oversized and smuggled bodies.
         assert_eq!(http(port, &format!("POST /v1/series/btc HTTP/1.1\r\nHost: {h}\r\nContent-Length: 99999999\r\n\r\n")).0, 413);
         assert_eq!(http(port, &format!("POST /v1/series/btc HTTP/1.1\r\nHost: {h}\r\nTransfer-Encoding: chunked\r\n\r\n")).0, 411);

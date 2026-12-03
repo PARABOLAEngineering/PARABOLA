@@ -4846,6 +4846,8 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         ),
 
         Command::Link { action, args } => {
+            // The gateway can only be started from here, so this registers in time.
+            crate::link_api::set_intent_runner(link_intent);
             ok_res!(crate::link_api::run_action(&crate::ui_theme::resolve_vault_root_dir(), action, args), LinkResult { data })
         }
 
@@ -9455,6 +9457,24 @@ fn resolve_import_payload(
     Err("Provide raw_bytes_base64, raw_text, or file_path for chart import".to_string())
 }
 
+/// The Link gateway's `/v1/intent` runner (see `link_api::IntentRunner`).
+fn link_intent(body: &serde_json::Value, allowed: &dyn Fn(&str) -> bool) -> Result<serde_json::Value, (u16, String)> {
+    let cmd = match body {
+        serde_json::Value::String(s) => parse_intent_string(s),
+        v => serde_json::from_value::<Command>(v.clone()).map_err(|e| e.to_string()),
+    }
+    .map_err(|e| (400, e))?;
+    let name = match serde_json::to_value(&cmd) {
+        Ok(serde_json::Value::String(s)) => s,
+        Ok(serde_json::Value::Object(m)) => m.keys().next().cloned().unwrap_or_default(),
+        _ => String::new(),
+    };
+    if !allowed(&name) {
+        return Err((403, format!("'{name}' is not open to this token")));
+    }
+    Ok(serde_json::to_value(dispatch_intent_traced(&cmd)).unwrap_or(serde_json::Value::Null))
+}
+
 /// Runs a CLI command through the intent bus and maps its result (lives here, not in `error`, because it names intent types).
 #[macro_export]
 macro_rules! cli_dispatch {
@@ -9584,5 +9604,29 @@ mod bus_tests {
             },
             other => panic!("Unexpected command result: {other:?}"),
         }
+    }
+
+    #[test]
+    fn link_gateway_runs_intents_within_token_scope() {
+        use std::io::{Read, Write};
+        let http = |port: u16, raw: &str| -> u16 {
+            let mut s = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+            s.write_all(raw.as_bytes()).unwrap();
+            let mut out = String::new();
+            let _ = s.read_to_string(&mut out);
+            out.get(9..12).and_then(|c| c.parse().ok()).unwrap_or(0)
+        };
+        let r = std::env::temp_dir().join(format!("parabola_link_intent_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&r);
+        std::fs::create_dir_all(&r).unwrap();
+        crate::link_api::set_intent_runner(link_intent);
+        let (_, secret) = crate::link_api::create_token(&r, "t", &["read".into(), "series".into()], None).unwrap();
+        let port = crate::link_api::start_on(r.clone(), 0, vec![]).unwrap();
+        let h = format!("127.0.0.1:{port}");
+        // read+series may not run vault commands, but may ping.
+        let cmd = "LockVault";
+        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 403);
+        let cmd = "ping";
+        assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 200);
     }
 }
