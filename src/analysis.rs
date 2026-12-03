@@ -1784,7 +1784,7 @@ pub fn moon_phase_info(jd_ut: f64) -> (f64, String) {
     let sun_lon = pos.first().map(|p| p.lon).unwrap_or(0.0);
     let moon_lon = pos.get(1).map(|p| p.lon).unwrap_or(0.0);
     let phase = (moon_lon - sun_lon).rem_euclid(360.0);
-    let name = crate::patterns::MoonPhaseOctant::from_elongation_deg(phase).label();
+    let name = crate::chart_model::MoonPhaseOctant::from_elongation_deg(phase).label();
     (phase, name.to_string())
 }
 

@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use crate::analysis::compute_full_chart_analysis_with_sidereal;
 use crate::dasha::{DashaSeed, DashaSystem, DashaYearBasis, compute_chart_dasha_timeline, jd_to_iso_utc};
 use crate::jaimini::{CharaKarakaConfig, JaiminiConfig, JaiminiDashaConfig, compute_jaimini_report_raw};
-use crate::patterns::AspectChannel;
+use crate::chart_model::AspectChannel;
 use crate::temporal::interval::{IntervalSet, TimeInterval};
 use crate::tropical::timing::{DIURNAL_FIRDARIA, NOCTURNAL_FIRDARIA, compute_firdaria_for_year};
 use crate::vedic::Graha;
