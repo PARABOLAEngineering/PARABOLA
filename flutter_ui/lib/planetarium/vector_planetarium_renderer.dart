@@ -47,21 +47,6 @@ final List<({double raDeg, double decDeg, bool isCore})> _kMilkyWayPlane =
   return (raDeg: raNorm, decDeg: dec, isCore: dCore < 55.0);
 });
 
-const List<String> _kZodiacSymbols = [
-  '♈',
-  '♉',
-  '♊',
-  '♋',
-  '♌',
-  '♍',
-  '♎',
-  '♏',
-  '♐',
-  '♑',
-  '♒',
-  '♓',
-];
-
 const Map<String, Color> _kPlanetColors = {
   'Sun': Color(0xFFFFD54F),
   'Moon': Color(0xFFE0E6F8),
@@ -951,7 +936,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
           final signIdx = (pt.eclLon / 30.0).floor() % 12;
           _paintLabel(
             canvas,
-            _kZodiacSymbols[signIdx],
+            kSignGlyphs[signIdx],
             sp.offset + const Offset(0, -10),
             color: kZodiacColors[signIdx].withValues(alpha: 0.88),
             fontSize: 11,
@@ -1549,7 +1534,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
           0.0);
       _paintLabel(
         canvas,
-        _kZodiacSymbols[i],
+        kSignGlyphs[i],
         ptLbl.offset,
         color: kZodiacColors[i].withValues(alpha: 0.9),
         fontSize: 12,

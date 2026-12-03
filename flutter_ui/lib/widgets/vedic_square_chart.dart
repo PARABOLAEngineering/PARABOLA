@@ -414,38 +414,9 @@ class VedicSquareChartGeometry {
   }
 
   /// Returns Western astronomical symbol for a body (`☉`, `☽`, `☿`, ...).
-  static String westernPlanetGlyphFor(String name, {int? id, String? existing}) {
+  static String westernPlanetGlyphFor(String name, {String? existing}) {
     if (existing != null && existing.trim().isNotEmpty && existing != '?') {
       return existing.trim();
-    }
-    switch (id) {
-      case 0:
-        return '☉';
-      case 1:
-        return '☽';
-      case 2:
-        return '☿';
-      case 3:
-        return '♀';
-      case 4:
-        return '♂';
-      case 5:
-        return '♃';
-      case 6:
-        return '♄';
-      case 7:
-        return '♅';
-      case 8:
-        return '♆';
-      case 9:
-        return '♇';
-      case 10:
-      case 11:
-        return '☊';
-      case -101:
-        return '☋';
-      case 15:
-        return '⚷';
     }
     return bodyGlyph(name);
   }
@@ -631,7 +602,6 @@ class VedicSquareChart extends StatelessWidget {
                   ),
                   westernGlyph: VedicSquareChartGeometry.westernPlanetGlyphFor(
                     name,
-                    id: id,
                     existing: p['glyph'] as String?,
                   ),
                   deg: VedicSquareChartGeometry.planetDegInSign(p),
