@@ -862,19 +862,6 @@ mod tests {
     }
 
     #[test]
-    fn photo_import_reads_chart_codes_like_qr_codes() {
-        let dir = std::env::temp_dir().join(format!("parabola_cc_{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("code.png");
-        rasterize(&encode(&sample()).unwrap(), 480, true).save(&path).unwrap();
-        let uris = crate::share::decode_qr_image_file(path.to_str().unwrap()).unwrap();
-        let insp = crate::share::inspect_share_payload(&uris).unwrap();
-        let v = serde_json::to_value(&insp).unwrap().to_string();
-        assert!(v.contains("From a Chart Code"), "{v}");
-        let _ = std::fs::remove_dir_all(dir);
-    }
-
-    #[test]
     fn svg_is_labelled_for_screen_readers() {
         let svg = to_svg(&encode(&sample()).unwrap(), 400.0, true, Some("Meena & Arun <3"));
         assert!(svg.contains(r#"role="img" aria-label="PARABOLA Chart Code: Meena &amp; Arun &lt;3""#));

@@ -1580,6 +1580,21 @@ mod tests {
     use std::fs;
     use std::sync::{Mutex, OnceLock};
 
+    #[test]
+    fn photo_import_reads_chart_codes_like_qr_codes() {
+        // Chart-code sample: 1990-03-03 15:30 UT, Madurai.
+        let chart_code_sample = || crate::chart_code::ChartCodeData { jd_ut: 2447954.1458333335, time_known: true, lat: Some(9.93), lon: Some(78.12), hsys: "W".into() };
+        let dir = std::env::temp_dir().join(format!("parabola_cc_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("code.png");
+        crate::chart_code::rasterize(&crate::chart_code::encode(&chart_code_sample()).unwrap(), 480, true).save(&path).unwrap();
+        let uris = decode_qr_image_file(path.to_str().unwrap()).unwrap();
+        let insp = inspect_share_payload(&uris).unwrap();
+        let v = serde_json::to_value(&insp).unwrap().to_string();
+        assert!(v.contains("From a Chart Code"), "{v}");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     static VAULT_TEST_LOCK: OnceLock<Mutex<()>> = OnceLock::new();
 
     fn render_frame_to_png_bytes_image(frame: &QrFrameOut, scale: u32, quiet: u32) -> GrayImage {
