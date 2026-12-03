@@ -2606,6 +2606,7 @@ class ChartWheelPainter extends CustomPainter {
       }
     }
 
+    final degreeLabels = <_DegreeLabel>[];
     for (int i = 0; i < n; i++) {
       final p = planets[i];
       final trueRad = _lonToRad(rawLons[i]);
@@ -2710,48 +2711,106 @@ class ChartWheelPainter extends CustomPainter {
         final fullMinutes = radius >= 130.0 &&
             !(outerPlanets.isNotEmpty && radius < 165.0) &&
             !crowded;
-        final staggerOffset = crowded
-            ? ((clusterRankByIdx[i] % 2 == 0) ? 3.5 * s : -3.5 * s)
-            : 0.0;
-        final rawDegR = geom.degreeLabelR + staggerOffset;
-        final minAllowed = math.min(geom.degreeLabelR, geom.aspectR + 4.5 * s);
-        final maxAllowed = math.max(geom.degreeLabelR, glyphR - 8.5 * s);
-        final degR = rawDegR.clamp(minAllowed, maxAllowed);
-        final degCenter = Offset(
-          center.dx + degR * math.cos(visualRad),
-          center.dy + degR * math.sin(visualRad),
-        );
-        final degStr = formatChartDegreeLabel(
-          rawLons[i],
-          includeMinutes: fullMinutes,
-          precision: degreeLabelPrecision,
-        );
-        if (isSelected) {
-          _paintHaloDegreeLabel(
-            canvas,
-            degStr,
-            degCenter,
-            textColor: AppTheme.secondary,
-            fontSize: (radius < 140.0 ? 7.6 : 8.4) * s,
-            bold: true,
-            haloAlpha: 0.92,
-            borderColor: AppTheme.secondary.withValues(alpha: 0.80),
-          );
-        } else {
-          _paintHaloDegreeLabel(
-            canvas,
-            degStr,
-            degCenter,
-            textColor: AppTheme.textMuted.withValues(alpha: 0.94),
-            fontSize: (radius < 140.0 ? 7.3 : 8.0) * s,
-            bold: false,
-            haloAlpha: 0.78,
-          );
+        degreeLabels.add(_DegreeLabel(
+          text: formatChartDegreeLabel(
+            rawLons[i],
+            includeMinutes: fullMinutes,
+            precision: degreeLabelPrecision,
+          ),
+          rad: visualRad,
+          selected: isSelected,
+        ));
+      }
+    }
+    _paintDegreeSpokes(canvas, center, geom, radius, s, glyphR, degreeLabels);
+  }
+
+  /// Inner degree labels as short upright stacks (degree and sign over
+  /// minutes) on each body's spoke, just inside its glyph. A stack that would
+  /// overlap one already placed steps inward along its own spoke, so tight
+  /// clusters fan out in depth instead of piling up.
+  void _paintDegreeSpokes(Canvas canvas, Offset center, ChartWheelGeometry geom,
+      double radius, double s, double glyphR, List<_DegreeLabel> labels) {
+    if (labels.isEmpty) return;
+    final minR = math.min(geom.degreeLabelR, geom.aspectR + 4.5 * s);
+    final glyphHalf = (radius < 140.0 ? 11.5 : 13.5) * s * 0.62;
+    final placed = <Rect>[];
+    // Selected label first, so it keeps the best slot.
+    final order = List<int>.generate(labels.length, (k) => k)
+      ..sort((a, b) => (labels[b].selected ? 1 : 0) - (labels[a].selected ? 1 : 0));
+    for (final k in order) {
+      final l = labels[k];
+      final fontSize = (radius < 140.0 ? 7.3 : 8.0) * s * (l.selected ? 1.06 : 1.0);
+      final style = _degreeStyle(fontSize, l.selected);
+      final color = l.selected
+          ? AppTheme.secondary
+          : AppTheme.text.withValues(alpha: 0.86);
+      // Split "12°♈34'" into "12°♈" over "34'".
+      final cut = l.text.indexOf('°');
+      final lines = <String>[
+        if (cut >= 0 && cut + 1 < l.text.length) ...[
+          l.text.substring(0, l.text.length - (l.text.endsWith("'") ? 3 : 0)),
+          if (l.text.endsWith("'")) l.text.substring(l.text.length - 3),
+        ] else
+          l.text,
+      ];
+      final tps = [
+        for (final t in lines) _layoutTp(t, style: style.copyWith(color: color))
+      ];
+      final w = tps.map((t) => t.width).reduce(math.max);
+      final h = tps.fold<double>(0, (a, t) => a + t.height * 0.92);
+      final cosA = math.cos(l.rad), sinA = math.sin(l.rad);
+      // How far an upright w x h box reaches along this spoke.
+      final reach = (cosA.abs() * w + sinA.abs() * h) / 2;
+      final startR = glyphR - glyphHalf - reach - 1.5 * s;
+      Rect boxAt(double r) => Rect.fromCenter(
+          center: Offset(center.dx + r * cosA, center.dy + r * sinA),
+          width: w + 2,
+          height: h + 1);
+      double overlap(Rect b) => placed.fold<double>(0, (a, p) {
+            final x = b.intersect(p);
+            return a + (x.width > 0 && x.height > 0 ? x.width * x.height : 0);
+          });
+      var bestR = startR;
+      var bestCost = double.infinity;
+      final step = math.max(h * 0.75, 5.0 * s);
+      // Past the aspect ring if the band is full: the halo cuts the lines.
+      final floorR = math.min(minR, geom.aspectR * 0.45) + reach;
+      for (var r = startR; r >= floorR || r == startR; r -= step) {
+        final cost = overlap(boxAt(r));
+        if (cost < bestCost) {
+          bestCost = cost;
+          bestR = r;
         }
+        if (cost == 0) break;
+      }
+      final box = boxAt(bestR);
+      placed.add(box);
+      if (bestR < startR - step * 0.5) {
+        // Displaced inward: a hairline on its own spoke back to the glyph.
+        canvas.drawLine(
+          Offset(center.dx + (bestR + reach + 1) * cosA,
+              center.dy + (bestR + reach + 1) * sinA),
+          Offset(center.dx + (startR + reach) * cosA,
+              center.dy + (startR + reach) * sinA),
+          Paint()
+            ..color = color.withValues(alpha: 0.35)
+            ..strokeWidth = 0.7 * s,
+        );
+      }
+      var y = box.top + 0.5;
+      for (var n = 0; n < tps.length; n++) {
+        final at = Offset(box.center.dx - tps[n].width / 2, y);
+        _paintHaloText(canvas, lines[n], style, at, fontSize, 0.80);
+        tps[n].paint(canvas, at);
+        y += tps[n].height * 0.92;
       }
     }
   }
 
+  /// Degree text with a knockout halo (a background-coloured outline under
+  /// the glyphs, as on maps) instead of an opaque box, so lines and
+  /// wallpapers show through and close labels never hide each other.
   void _paintHaloDegreeLabel(
     Canvas canvas,
     String text,
@@ -2762,28 +2821,46 @@ class ChartWheelPainter extends CustomPainter {
     double haloAlpha = 0.78,
     Color? borderColor,
   }) {
-      final tp = _layoutTp(
-        text,
-        style: TextStyle(
-          color: textColor,
-          fontSize: fontSize,
-          fontFamily: 'AstroSymbols',
-          fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
+    final style = _degreeStyle(fontSize, bold);
+    final fill = _layoutTp(text, style: style.copyWith(color: textColor));
+    final at = Offset(center.dx - fill.width / 2, center.dy - fill.height / 2);
+    _paintHaloText(canvas, text, style, at, fontSize, haloAlpha);
+    fill.paint(canvas, at);
+    if (borderColor != null) {
+      // Selection: a short underline in the accent instead of a frame.
+      canvas.drawLine(
+        Offset(at.dx + 0.5, at.dy + fill.height + 0.6),
+        Offset(at.dx + fill.width - 0.5, at.dy + fill.height + 0.6),
+        Paint()
+          ..color = borderColor
+          ..strokeWidth = 1.0
+          ..strokeCap = StrokeCap.round,
       );
-      _drawHaloPill(
-        canvas,
-        center: center,
-        width: tp.width + 5.0,
-        height: tp.height + 2.4,
-        radius: 4.5,
-        fillAlpha: haloAlpha,
-        borderColor: borderColor,
-        borderWidth: 0.8,
-      );
-      tp.paint(canvas, Offset(center.dx - tp.width / 2, center.dy - tp.height / 2));
     }
+  }
+
+  static TextStyle _degreeStyle(double fontSize, bool bold) => TextStyle(
+        fontSize: fontSize,
+        fontFamily: 'AstroSymbols',
+        fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
+
+  void _paintHaloText(Canvas canvas, String text, TextStyle style, Offset at,
+      double fontSize, double haloAlpha) {
+    final halo = _layoutTp(
+      text,
+      style: style.copyWith(
+        foreground: Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (fontSize * 0.42).clamp(2.2, 4.0)
+          ..strokeJoin = StrokeJoin.round
+          ..color = AppTheme.background
+              .withValues(alpha: math.min(1.0, haloAlpha + 0.14)),
+      ),
+    );
+    halo.paint(canvas, at);
+  }
 
   void _drawHaloPill(
     Canvas canvas, {
@@ -3445,4 +3522,11 @@ class ChartWheelPainter extends CustomPainter {
       old.chartObliquity != chartObliquity ||
       old.isDayChart != isDayChart ||
       old.themeToken != themeToken;
+}
+
+class _DegreeLabel {
+  final String text;
+  final double rad;
+  final bool selected;
+  const _DegreeLabel({required this.text, required this.rad, required this.selected});
 }
