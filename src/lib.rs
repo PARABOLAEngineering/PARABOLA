@@ -59,6 +59,7 @@ pub mod research_intent;
 pub mod feature_registry;
 pub mod rival_import;
 pub mod sabian;
+pub mod temporal_vault;
 pub mod script;
 #[cfg(feature = "cli")]
 pub mod script_cli;

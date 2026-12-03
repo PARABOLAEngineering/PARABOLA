@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::cases::list_cases;
 use crate::knowledge::list_knowledge_articles;
-use crate::temporal::list_temporal_queries;
+use crate::temporal_vault::list_temporal_queries;
 use crate::ui_theme::PinnedFeatureRef;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
