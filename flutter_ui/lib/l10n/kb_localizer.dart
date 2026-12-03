@@ -102,6 +102,13 @@ const List<ParabolaLanguageOption> kParabolaLanguages = [
     locale: Locale('mr'),
   ),
   ParabolaLanguageOption(
+    code: 'ta',
+    nativeName: 'தமிழ்',
+    englishName: 'Tamil',
+    shortBadge: 'TA',
+    locale: Locale('ta'),
+  ),
+  ParabolaLanguageOption(
     code: 'zh_Hans',
     nativeName: '简体中文',
     englishName: 'Chinese (Simplified)',
@@ -183,6 +190,12 @@ String normalizeLanguageCode(String? raw) {
     case 'mr_in':
     case 'marathi':
       return 'mr';
+    case 'ta':
+    case 'ta_in':
+    case 'ta_lk':
+    case 'ta_sg':
+    case 'tamil':
+      return 'ta';
     case 'zh_hans':
     case 'zh_cn':
     case 'zh_sg':

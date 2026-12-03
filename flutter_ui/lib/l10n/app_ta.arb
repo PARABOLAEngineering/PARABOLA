@@ -1,0 +1,246 @@
+{
+  "@@locale": "ta",
+  "appTitle": "PARABOLA",
+  "appBrandHeader": "PARABOLA கோப்புகள்",
+  "navDashboard": "முகப்பு",
+  "navCases": "கோப்புகள்",
+  "navCurrentSky": "தற்போதைய வானம்",
+  "navKnowledgebase": "அறிவுக் களஞ்சியம்",
+  "navObservatory": "வானாய்வகம்",
+  "navTools": "ஆய்வு & கருவிகள்",
+  "navSettings": "அமைப்புகள்",
+  "actionSave": "சேமி",
+  "actionCancel": "ரத்துசெய்",
+  "actionClose": "மூடு",
+  "actionDone": "முடிந்தது",
+  "actionEdit": "திருத்து",
+  "actionDelete": "நீக்கு",
+  "actionRetry": "மீண்டும் முயல்",
+  "actionShowAll": "அனைத்தையும் காட்டு",
+  "actionClear": "அழி",
+  "actionBack": "பின்செல்",
+  "actionConfirm": "உறுதிசெய்",
+  "actionOpen": "திற",
+  "actionPinToDashboard": "முகப்பில் பொருத்து",
+  "actionPinnedToDashboard": "முகப்பில் பொருத்தப்பட்டது",
+  "actionUnpinFromDashboard": "முகப்பிலிருந்து அகற்று",
+  "actionOpenInObservatory": "வானாய்வகத்தில் திற",
+  "dashSearchTooltip": "அனைத்துக் கருவிகளையும் அறிவுக் களஞ்சியத்தையும் தேடு",
+  "dashNotificationsTooltip": "விழிப்பூட்டல்கள் & வாடிக்கையாளர் பின்தொடர்வுகள்",
+  "dashLockVaultTooltip": "மறையாக்கப் பெட்டகத்தைப் பூட்டு",
+  "dashPinnedSectionTitle": "பொருத்திய வானாய்வகக் கருவிகள்",
+  "dashPinnedEmptyHint": "ஜோதிட, ஹெலனிஸ்டிக் (Hellenistic) அல்லது ஆய்வுக் கருவி எதையும் தேடி இங்கே பொருத்துங்கள்.",
+  "dashEmptyCasesTitle": "பெட்டகத்தில் இன்னும் கோப்புகள் இல்லை",
+  "dashEmptyCasesSubtitle": "தொடங்க, ஜனன, நிகழ்வு, உறவு அல்லது ஆய்வுக் கோப்பு ஒன்றை உருவாக்குங்கள்.",
+  "dashNewCaseButton": "புதிய கோப்பு",
+  "dashMassImportButton": "ஜாதகங்களை மொத்தமாக இறக்குமதி செய்",
+  "dashLiveSkyBannerTitle": "தற்போதைய வானம்",
+  "dashOpenLiveSkyButton": "நேரடி ஜாதகத்தைத் திற",
+  "dashRecentCasesTitle": "சமீபத்திய கோப்புகள்",
+  "dashToolsObservatoryTitle": "PARABOLA வானாய்வகம்",
+  "dashToolsObservatorySubtitle": "ஜோதிடம், ஜைமினி, ஹெலனிஸ்டிக், இடைக்கால & கால முறைக் கணிப்பான்கள் அனைத்தும்",
+  "dashToolsChartDefaults": "இயல்புநிலை ஜாதக அமைப்புகள்",
+  "dashToolsAppearance": "தோற்றம் & அணுகல்தன்மை",
+  "dashToolsWidgets": "முகப்புத்திரை & கணினி விட்ஜெட்டுகள்",
+  "dashToolsBackup": "காப்புப்பிரதி & LAN ஒத்திசைவு",
+  "dashToolsProfile": "ஆய்வாளர் சுயவிவரம்",
+  "profileWelcomeTitle": "PARABOLA-வுக்கு வரவேற்கிறோம்",
+  "profileSheetTitle": "ஆய்வாளர் சுயவிவரம்",
+  "profileWelcomeSubtitle": "உங்கள் ஆய்வாளர் சுயவிவரம், தனிப்பட்ட ஜனனக் கோப்பு & இயல்புநிலை ஜாதக அளவுத்திருத்தத்தை அமையுங்கள்.",
+  "profileManageSubtitle": "இணைத்த ஜனனக் கோப்பு, முதன்மை மரபு, மொழிகள் & இயல்புநிலை ஜாதக அமைப்பை நிர்வகியுங்கள்.",
+  "profileNameLabel": "உங்கள் பெயர் / ஆய்வாளர் அடையாளம் *",
+  "profileHandleLabel": "பயனர்பெயர் (விருப்பத்தேர்வு)",
+  "profilePronounsLabel": "பதிலிடு பெயர்கள் (Pronouns)",
+  "profileTraditionSection": "முதன்மைப் பயிற்சி / மரபு",
+  "profileBioLabel": "ஆய்வுக் குறிப்புகள் / சுயவிவரம் (விருப்பத்தேர்வு)",
+  "profileLanguageSection": "மொழி விருப்பங்கள்",
+  "profilePrimaryLanguageLabel": "இயல்புநிலை மொழி",
+  "profileSecondaryLanguageLabel": "இரண்டாவது விரைவு மாற்று மொழி (விருப்பத்தேர்வு)",
+  "profileSecondaryNone": "எதுவுமில்லை (ஒரே மொழி)",
+  "profileQuickToggleHint": "இரண்டு மொழிகளை அமைத்தால், உடனே மாற்றுவதற்கு மேல் பட்டையில் ஒரு சிறிய மாற்றி தோன்றும்.",
+  "profileDualToggleTooltip": "இடைமுகம் & அறிவுக் களஞ்சிய மொழியை மாற்று ({lang})",
+  "@profileDualToggleTooltip": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNatalCaseSection": "தனிப்பட்ட ஜனனக் கோப்பு",
+  "profileCaseCreateNew": "என் ஜனனக் கோப்பை உருவாக்கு",
+  "profileCaseLinkExisting": "உள்ள கோப்பை இணை",
+  "profileCaseProfileOnly": "சுயவிவரம் மட்டும் (ஜாதகம் பிறகு)",
+  "caseNewTitle": "புதிய கோப்பு",
+  "caseEditTitle": "கோப்பைத் திருத்து",
+  "chartEditScreenTitle": "ஜாதகத்தைத் திருத்து",
+  "chartAddToCaseTitle": "{caseTitle} கோப்பில் ஜாதகம் சேர்",
+  "@chartAddToCaseTitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartEditDataHeading": "ஜாதகத் தரவைத் திருத்து",
+  "chartSaveChangesButton": "ஜாதக மாற்றங்களைச் சேமி",
+  "chartEnterBirthDataHeading": "பிறப்பு விவரங்களை உள்ளிடுக",
+  "chartEnterEventDataHeading": "நிகழ்வு விவரங்களை உள்ளிடுக",
+  "chartEditTooltip": "ஜாதகத் தரவைத் திருத்து",
+  "chartLabelField": "பெயர் / ஜாதகத் தலைப்பு *",
+  "chartDateTimeField": "தேதி & நேரம்",
+  "chartLocationField": "இடம் (நகரம், பகுதி)",
+  "chartHouseSystemLabel": "பாவ முறை",
+  "chartZodiacModeLabel": "ராசிச் சக்கர முறை",
+  "chartTropicalLabel": "சாயன",
+  "chartSiderealLabel": "நிராயன",
+  "caseWorkspaceChartsTab": "ஜாதகங்கள்",
+  "caseWorkspaceNotesTab": "குறிப்புகள்",
+  "caseWorkspaceMetaTab": "கோப்பு விவரம்",
+  "caseAddChartButton": "ஜாதகம் சேர்",
+  "caseEditMetadataButton": "கோப்பு விவரங்களைத் திருத்து",
+  "chartStatusWinding": "நேரம் நகர்கிறது",
+  "chartStatusWound": "நேரம் மாற்றப்பட்டது",
+  "chartStatusNatal": "ஜனன",
+  "chartRevertToStart": "தொடக்க நேரத்துக்குத் திரும்பு",
+  "chartRevertCompact": "திரும்பு",
+  "chartRevertTooltip": "தொடக்க நேரத்துக்குத் திரும்பு ({utc})",
+  "@chartRevertTooltip": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNowButton": "இப்போது",
+  "chartAddOuterRingButton": "+ வெளி வளையம்",
+  "chartSaveTabButton": "+ தாவலைச் சேமி",
+  "chartNewTabButton": "+ புதிய தாவல்",
+  "chartZoomInTooltip": "பெரிதாக்கு",
+  "chartZoomOutTooltip": "சிறிதாக்கு",
+  "chartShrinkTooltip": "ஜாதகச் சட்டகத்தைச் சுருக்கு",
+  "chartExpandTooltip": "ஜாதகச் சட்டகத்தை விரி",
+  "chartSettingsTitle": "ஜாதக அமைப்புகள்",
+  "chartOverlaysHeading": "ஆய்வு மேலடுக்குகள் (வட்ட & சதுர ஜாதகம்)",
+  "chartOverlaysTraditionalHint": "பாரம்பரிய மேலடுக்குகளுக்கு ஹெலனிஸ்டிக் அல்லது இடைக்கால மரபுப் பார்வை தேவை.",
+  "inspectorMasterCrownBadge": "ஜாதகத் தலைவர் (Master of the Nativity)",
+  "inspectorMasterWhatIsButton": "ஜாதகத் தலைவர் என்றால் என்ன?",
+  "inspectorMasterBreakdownButton": "முழு விவரம்",
+  "inspectorMasterCrownTooltip": "ஜாதகத் தலைவர்: {verdict}",
+  "@inspectorMasterCrownTooltip": {
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorBodyFactsTitle": "வானியல் & வான இயக்கவியல்",
+  "inspectorAspectsHeading": "கோணத் தொடர்புகள் (aspects)",
+  "inspectorDignityHeading": "அடிப்படை பலம் (Essential Dignity)",
+  "inspectorObservatoryJumps": "வானாய்வகக் கருவிகள்",
+  "kbScreenTitle": "அறிவுக் களஞ்சியம் & மரபுகள்",
+  "kbTabScienceTraditions": "அறிவியல் & மரபுகள்",
+  "kbTabClassicalLibrary": "செவ்வியல் நூலகம்",
+  "kbSearchHint": "29 வயது, புரொஃபெக்ஷன், ஃபிர்டாரியா, சனி மீட்சி, சிசிஜி... தேடுங்கள்",
+  "kbAllLensesActive": "மரபுப் பார்வைகள்: அனைத்தும் இயக்கத்தில்",
+  "kbSomeLensesActive": "மரபுப் பார்வைகள்: {count} இயக்கத்தில்",
+  "@kbSomeLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbLensesButton": "பார்வைகள்",
+  "kbContributeButton": "பங்களியுங்கள்",
+  "kbTraditionLensesTitle": "மரபுப் பார்வைகள்",
+  "kbTraditionLensesSubtitle": "அறிவுக் களஞ்சியக் கட்டுரைகள், குறிப்புத் தகவல்கள், சொற்குறிப்புகளில் எந்த ஜோதிட & வானியல் மரபுகள் தோன்ற வேண்டும் என்பதைத் தேர்வுசெய்யுங்கள். அனைத்தையும் ஒன்றாகக் காண எல்லாப் பார்வைகளையும் இயக்குங்கள்.",
+  "kbActivateAllLensesTitle": "எல்லா மரபுப் பார்வைகளையும் இயக்கு",
+  "kbActivateAllLensesSubtitle": "வானியல், பண்டைய, கீழைத்தேய, நவீன முறைகளின் எல்லாத் தகவல்களையும் சொற்களையும் காட்டும்",
+  "kbIndividualLensesHeader": "தனித்தனி மரபுப் பார்வைகள்",
+  "kbSectionAstronomy": "வான இயக்கவியல்",
+  "kbSectionSymbolicImage": "குறியீட்டுப் படிமம் & சூரியப் பாதைப் பரப்பு",
+  "kbSectionAstrologyContext": "ஆயத்தொலைவு & வரலாற்றுப் பின்னணி",
+  "kbSectionSabianSynthesis": "ஜோதிடத் தொகுப்பு & எதிர்முனைத்தன்மை",
+  "kbSectionObsNotes": "அவதானிப்பு & மென்பொருள் குறிப்புகள்",
+  "kbSectionFactoids": "மரபுத் தகவல்கள் & சொற்கள் ({visible}/{total})",
+  "@kbSectionFactoids": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kbAddFactoidButton": "தகவல் சேர்",
+  "kbFactsTelemetryHeading": "NASA / IAU தொலைஅளவீடு & இயற்பியல் அளவுகள்",
+  "kbFactsSignHeading": "ராசி பலங்கள், திரிகோணக் குழுக்கள் (Triplicities) & பிரிவு",
+  "kbFactsHouseHeading": "பாவம் (House) பகல்நேர வடிவியல், மகிழ்ச்சி இடங்கள் (Joys) & காரகங்கள்",
+  "kbFactsNakshatraHeading": "நட்சத்திரப் பரப்பு, யோகதாரை, விம்சோத்தரி அதிபதி & பாதங்கள்",
+  "kbFactsDecanHeading": "கல்தேய முகம் (Face) & திரேக்காணம் (D-3) ஆயத்தொலைவுகள்",
+  "kbFactsYearHeading": "புரொஃபெக்ஷன் (Profection), ஃபிர்டாரியா (Firdaria) & சுற்றுப்பாதைத் தொலைஅளவீடு",
+  "kbFactsSabianHeading": "சேபியன் (Sabian) பாகை ஆயத்தொலைவுகள் & அமைப்பு",
+  "obsTitle": "PARABOLA வானாய்வகம்",
+  "obsExposureStandard": "அடிப்படை",
+  "obsExposureAdvanced": "மேம்பட்டது",
+  "obsExposureResearch": "ஆய்வு",
+  "obsFilterAll": "அனைத்தும்",
+  "obsFilterSidereal": "நிராயன",
+  "obsFilterTropical": "சாயன",
+  "obsRunQueryButton": "வினவலை இயக்கு",
+  "obsSaveQueryButton": "சேமி ({count})",
+  "@obsSaveQueryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "obsExportCsvButton": "CSV ஏற்றுமதி",
+  "obsDocsButton": "ஆவணங்கள்",
+  "searchModalHint": "ஜோதிடம், ஹெலனிஸ்டிக், தசை, நாடியம்சம், அறிவுக் கட்டுரைகள்... தேடுங்கள்",
+  "searchNoHitsTitle": "பொருந்தும் கருவிகளோ கட்டுரைகளோ இல்லை",
+  "searchNoHitsSubtitle": "நவாம்சம், ஷட்பலம், அல்முட்டன் (Almuten), முகூர்த்தம், புரொஃபெக்ஷன் அல்லது நாடியம்சம் எனத் தேடிப் பாருங்கள்.",
+  "vargaAccordionTitle": "வேத வர்க்கங்கள் (D1–D150)",
+  "vargaAccordionSubtitle": "22 வர்க்க ஜாதகங்களையும் பாருங்கள், நேரடி முன்னோட்டங்கள் & மரபு விதிகளை விரியுங்கள், பயன்படுத்துங்கள் அல்லது சேமியுங்கள்.",
+  "vargaSearchHint": "D1–D150, ராசி, நவாம்சம், நாடியம்சம்... தேடுங்கள்",
+  "vargaFilterAll": "அனைத்தும்",
+  "vargaFilterShodasha": "ஷோடச வர்க்கம்",
+  "vargaFilterHigher": "உப வர்க்கம் & ஆய்வு",
+  "vargaSettleAction": "{code} பயன்படுத்து",
+  "@vargaSettleAction": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "vargaSaveChartAction": "ஜாதகத்தைச் சேமி",
+  "chartContextVaultBtn": "பெட்டக ஜாதகம்",
+  "chartContextLiveSkyBtn": "இப்போதைய வானம்",
+  "chartContextCustomBtn": "தேதி / நகரம்",
+  "chartContextOpenMainBtn": "முதன்மை ஜாதகத்தில் திற",
+  "vargaOpenMainChartBtn": "முதன்மை வரைபட ஜாதகமாகத் திற",
+  "vargaSensitivityHeading": "பிறந்த நேர உணர்திறன் (±Δt நேரத் திருத்தம்)",
+  "asteroidsOverlayHeading": "NASA 300 சிறுகோள் மேலடுக்கு",
+  "asteroidsShowOnChart": "ஜாதகத்தில் சிறுகோள்களைக் காட்டு",
+  "casePickerHeading": "ஒரு கோப்பைத் தேர்ந்தெடுங்கள்",
+  "casePickerCreateNew": "புதிய கோப்பை உருவாக்கு",
+  "casePickerSubtitle": "பெட்டகத்தில் உள்ள ஆய்வுக் கோப்பைத் தேர்ந்தெடுங்கள் அல்லது புதியதைத் தொடங்குங்கள்.",
+  "casePickerEmptyHint": "பெட்டகத்தில் இன்னும் கோப்புகள் இல்லை. உங்கள் முதல் ஜாதகம் அல்லது ஆய்வைச் சேர்க்க \"புதிய கோப்பை உருவாக்கு\" என்பதைத் தட்டுங்கள்.",
+  "vargaDivisionHeading": "வேத வர்க்கப் பிரிவு (D1–D150)",
+  "vargaAll22AccordionBtn": "22 வர்க்கங்களும்…",
+  "vargaAll22CardTitle": "22 வேத வர்க்கங்களும் (D1–D150)",
+  "vargaConventionsTitle": "வர்க்க மரபு விதிகள் (7 பாரம்பரிய மரபுகள்)",
+  "vargaConventionsSubtitle": "D2, D3, D24, D30, D60, D108 & D150 விதிகளை அமையுங்கள்",
+  "vargaUnequalD150Label": "சமமற்ற ஷோடச வர்க்க D-150 எல்லைகளைப் பயன்படுத்து",
+  "asteroidsEphemSubtitle": "NAIF DE440 + AST300 செபிஷேவ் (Chebyshev) கிரக நிலை அட்டவணை",
+  "chartMenuAsteroidsShow": "NASA சிறுகோள்களைக் காட்டு (300)",
+  "chartMenuAsteroidsHide": "ஜாதகத்தில் NASA சிறுகோள்களை மறை",
+  "obsOpenFullDashaBtn": "முழு தசை அடுக்கைத் திற",
+  "obsOpenFullZrBtn": "முழு ராசி விடுவிப்பைத் திற (Zodiacal Releasing)",
+  "zrSaveToCaseLabel": "கோப்பில் சேமி",
+  "zrCurrentButtonLabel": "நடப்பு",
+  "navBackToDashboard": "முகப்பு"
+}

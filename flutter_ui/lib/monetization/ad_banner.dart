@@ -36,7 +36,7 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
   @override
   void initState() {
     super.initState();
-    if (!AppEdition.isStore) return;
+    if (!AdEditionPolicy.adsAllowed) return;
     AdBridge.load(widget.slot).then((render) {
       if (!mounted) return;
       setState(() => _render = render);
@@ -45,7 +45,7 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
 
   @override
   Widget build(BuildContext context) {
-    if (!AppEdition.isStore) return const SizedBox.shrink();
+    if (!AdEditionPolicy.adsAllowed) return const SizedBox.shrink();
     if (_dismissed.contains(widget.slot.id)) return const SizedBox.shrink();
 
     final render = _render;

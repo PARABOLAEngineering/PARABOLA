@@ -216,7 +216,11 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
         SizedBox(
           width: eff,
           height: eff,
-          child: ClipRect(
+          // The wheel; each body inside is its own VoiceOver item.
+          child: Semantics(
+            label: 'Chart wheel',
+            hint: 'Pinch to zoom. Each planet inside can be selected and wound.',
+            child: ClipRect(
             child: Listener(
               behavior: HitTestBehavior.translucent,
               onPointerDown: _handlePassivePointerDown,
@@ -235,7 +239,7 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
                 ),
               ),
             ),
-          ),
+          )),
         ),
         MouseRegion(
           cursor: SystemMouseCursors.resizeUpDown,

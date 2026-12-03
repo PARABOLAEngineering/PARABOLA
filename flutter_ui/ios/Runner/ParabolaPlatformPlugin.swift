@@ -300,7 +300,11 @@ final class ParabolaPlatformManager: NSObject,
             let text = (args?["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             if !text.isEmpty {
                 speech.stopSpeaking(at: .immediate)
-                speech.speak(AVSpeechUtterance(string: text))
+                let utterance = AVSpeechUtterance(string: text)
+                if let lang = args?["lang"] as? String, let voice = AVSpeechSynthesisVoice(language: lang) {
+                    utterance.voice = voice
+                }
+                speech.speak(utterance)
             }
             result(true)
 

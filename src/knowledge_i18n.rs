@@ -92,6 +92,7 @@ fn kb_packs() -> &'static HashMap<&'static str, KbPack> {
             ("hi", include_str!("../flutter_ui/assets/l10n/kb_hi.json")),
             ("bn", include_str!("../flutter_ui/assets/l10n/kb_bn.json")),
             ("mr", include_str!("../flutter_ui/assets/l10n/kb_mr.json")),
+            ("ta", include_str!("../flutter_ui/assets/l10n/kb_ta.json")),
             ("zh_Hans", include_str!("../flutter_ui/assets/l10n/kb_zh_Hans.json")),
             ("zh_Hant", include_str!("../flutter_ui/assets/l10n/kb_zh_Hant.json")),
             ("ko", include_str!("../flutter_ui/assets/l10n/kb_ko.json")),
@@ -298,9 +299,9 @@ mod tests {
     use crate::ui_theme::SUPPORTED_LANGUAGE_CODES;
 
     #[test]
-    fn all_13_non_english_kb_packs_load_and_localize_master_of_nativity() {
+    fn all_non_english_kb_packs_load_and_localize_master_of_nativity() {
         let packs = kb_packs();
-        assert_eq!(packs.len(), 13);
+        assert_eq!(packs.len(), 14);
 
         for code in SUPPORTED_LANGUAGE_CODES.iter().copied() {
             let art = get_knowledge_article_localized(
@@ -351,5 +352,58 @@ mod tests {
                 .any(|a| a.slug == "kb://traditions/master-of-the-nativity"),
             "Expected Japanese search hit for Master of the Nativity"
         );
+    }
+}
+
+/// `PARABOLA_KB_EN_OUT=path cargo test --lib dump_english_kb_pack -- --ignored`
+/// writes the English source in the same shape as `kb_<lang>.json`, for translators.
+#[cfg(test)]
+mod english_source {
+    use serde_json::{Map, Value, json};
+
+    #[test]
+    #[ignore]
+    fn dump_english_kb_pack() {
+        let Ok(out) = std::env::var("PARABOLA_KB_EN_OUT") else { return };
+        let hi: Value = serde_json::from_str(include_str!("../flutter_ui/assets/l10n/kb_hi.json")).unwrap();
+        let art = |slug: &str| crate::knowledge::get_knowledge_article(slug).unwrap_or_else(|| panic!("{slug}"));
+        let keys = |v: &Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
+        let mut articles = Map::new();
+        for slug in keys(&hi["articles"]) {
+            let a = art(&slug);
+            articles.insert(slug, json!({"title": a.title, "subtitle": a.subtitle, "astronomy": a.astronomy,
+                "astrology": a.astrology, "preparationNotes": a.preparation_notes, "keywords": a.keywords}));
+        }
+        let z = &hi["zodiac"];
+        let mut signs = Map::new();
+        for slug in keys(&z["signs"]) {
+            let a = art(&slug);
+            signs.insert(slug, json!({"name": a.title, "overview": a.astrology, "astronomyNote": a.astronomy}));
+        }
+        let mut houses = Map::new();
+        for slug in keys(&z["houses"]) {
+            let a = art(&slug);
+            houses.insert(slug, json!({"title": a.title, "overview": a.astrology, "diurnalZone": a.astronomy}));
+        }
+        let mut naks = Map::new();
+        for slug in keys(&z["nakshatras"]) {
+            let a = art(&slug);
+            let (deity, shakti) = a.subtitle.split_once(" • ").unwrap_or((a.subtitle.as_str(), ""));
+            naks.insert(slug, json!({"name": a.title, "deity": deity, "shakti": shakti, "interpretation": a.astrology}));
+        }
+        let lenses: Map<String, Value> = crate::knowledge::list_tradition_lenses()
+            .into_iter()
+            .map(|l| (l.id, json!({"label": l.label, "description": l.description})))
+            .collect();
+        let pack = json!({
+            "categories": hi["categories"].as_object().unwrap().keys().map(|k| (k.clone(), json!(k))).collect::<Map<_, _>>(),
+            "lenses": lenses,
+            "articles": articles,
+            "zodiac": {"signs": signs, "houses": houses, "nakshatras": naks,
+                "planets": z["planets"].as_object().unwrap().keys().map(|k| (k.clone(), json!(k))).collect::<Map<_, _>>(),
+                "templates": z["templates"]},
+            "_note": "categories/planets values are their English keys; templates show the Hindi wording with {placeholders} to keep",
+        });
+        std::fs::write(out, serde_json::to_string_pretty(&pack).unwrap()).unwrap();
     }
 }

@@ -1643,9 +1643,12 @@ end if
 
   /// Reads [text] aloud with the platform's own voice (answers to voice
   /// assistant requests). Returns false where no voice is available.
-  Future<bool> speak(String text) async {
+  /// Speaks [text] in the voice for [lang] (BCP-47), or for the text's own
+  /// script: a Tamil answer needs a Tamil voice whatever the UI language.
+  Future<bool> speak(String text, {String? lang, String appLanguage = 'en'}) async {
     final t = text.trim();
     if (t.isEmpty) return false;
+    final voice = lang ?? speechLanguageFor(t, appLanguage: appLanguage);
     if (speakOverride != null) {
       speakOverride!(t);
       return true;
@@ -1653,14 +1656,15 @@ end if
     if (kIsWeb) return false;
     if (isMobileNative || Platform.isMacOS) {
       try {
-        return await _channel.invokeMethod<bool>('speak', {'text': t}) ?? false;
+        return await _channel.invokeMethod<bool>('speak', {'text': t, 'lang': voice}) ?? false;
       } catch (_) {
         return false;
       }
     }
     try {
       if (Platform.isLinux) {
-        await Process.start('spd-say', ['--', t], mode: ProcessStartMode.detached);
+        await Process.start('spd-say', ['-l', voice.split('-').first, '--', t],
+            mode: ProcessStartMode.detached);
         return true;
       }
       if (Platform.isWindows) {
@@ -2672,4 +2676,34 @@ end if
     }
     return false;
   }
+}
+
+/// The BCP-47 voice for [text], from its script. Latin-script text uses the
+/// app language when that is Latin-script too, else English.
+String speechLanguageFor(String text, {String appLanguage = 'en'}) {
+  final counts = <String, int>{};
+  for (final r in text.runes) {
+    final tag = switch (r) {
+      >= 0x0900 && <= 0x097F => appLanguage == 'mr' ? 'mr-IN' : 'hi-IN',
+      >= 0x0980 && <= 0x09FF => 'bn-IN',
+      >= 0x0B80 && <= 0x0BFF => 'ta-IN',
+      >= 0x0600 && <= 0x06FF => 'ar',
+      >= 0x0370 && <= 0x03FF => 'el-GR',
+      >= 0x0400 && <= 0x04FF => 'ru-RU',
+      >= 0xAC00 && <= 0xD7AF => 'ko-KR',
+      >= 0x3040 && <= 0x30FF => 'ja-JP',
+      >= 0x4E00 && <= 0x9FFF => appLanguage == 'ja' ? 'ja-JP' : (appLanguage == 'zh_Hant' ? 'zh-TW' : 'zh-CN'),
+      _ => null,
+    };
+    if (tag != null) counts[tag] = (counts[tag] ?? 0) + 1;
+  }
+  if (counts.isNotEmpty) {
+    return counts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
+  }
+  return switch (appLanguage) {
+    'es' => 'es-ES',
+    'fr' => 'fr-FR',
+    'pt_BR' => 'pt-BR',
+    _ => 'en-US',
+  };
 }

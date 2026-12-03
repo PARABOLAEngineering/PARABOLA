@@ -30,6 +30,12 @@ pub struct CompatibilityReading {
     pub notes: Vec<String>,
     /// The whole reading as a few sentences to read aloud.
     pub spoken: String,
+    /// Vedic Ashtakoota (guna milan) on the sidereal Moons, out of 36.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ashtakoota: Option<crate::vedic::nakshatra_adv::AshtakootaReport>,
+    /// Language the text is in ("en", "hi", "ta").
+    #[serde(default)]
+    pub lang: String,
 }
 
 fn importance(body: &str) -> f64 {
@@ -108,6 +114,18 @@ fn aspect_verb(aspect: &str) -> &'static str {
 
 /// Reads a comparison of A's chart with B's as a compatibility verdict.
 pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> CompatibilityReading {
+    read_compatibility_in(cmp, name_a, name_b, "en")
+}
+
+/// [`read_compatibility`] in `lang`: Hindi and Tamil get the whole reading in
+/// their language, led by the guna milan score; other languages get English.
+pub fn read_compatibility_in(
+    cmp: &ChartComparison,
+    name_a: &str,
+    name_b: &str,
+    lang: &str,
+) -> CompatibilityReading {
+    let l = Lang::from_code(lang);
     let mut sum = 0.0;
     let mut strengths: Vec<(f64, String)> = Vec::new();
     let mut challenges: Vec<(f64, String)> = Vec::new();
@@ -141,14 +159,7 @@ pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> 
         sum += w;
         let harmonious = valence > 0.0;
         if let Some(meaning) = pair_meaning(a, b, harmonious) {
-            let line = format!(
-                "{} {} {} {}: {meaning}",
-                possessive(name_a),
-                a,
-                aspect_verb(&asp.aspect_name),
-                format!("{} {}", possessive(name_b), b),
-            );
-            let line = capitalise(&line);
+            let line = l.aspect_line(name_a, a, &asp.aspect_name, name_b, b, meaning);
             if harmonious {
                 strengths.push((w, line));
             } else {
@@ -164,22 +175,12 @@ pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> 
             continue;
         }
         let (guest, host) = if ov.owner == "A" { (name_b, name_a) } else { (name_a, name_b) };
-        let what = match ov.house {
-            7 => "house of partnership",
-            5 => "house of romance",
-            _ => continue,
-        };
+        if !matches!(ov.house, 5 | 7) {
+            continue;
+        }
         let w = 0.5 * importance(&ov.body_name) / 3.0;
         sum += w;
-        strengths.push((
-            w,
-            capitalise(&format!(
-                "{} {} falls in {} {what}",
-                possessive(guest),
-                ov.body_name,
-                possessive(host)
-            )),
-        ));
+        strengths.push((w, l.house_line(guest, &ov.body_name, host, ov.house)));
     }
 
     let score = (50.0 + 50.0 * (sum / 5.0).tanh()).round().clamp(1.0, 99.0) as u8;
@@ -190,7 +191,8 @@ pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> 
         35..=49 => "a challenging match that can grow you both",
         _ => "a tough match",
     }
-    .to_string();
+    ;
+    let verdict = l.tr(verdict);
 
     strengths.sort_by(|x, y| y.0.total_cmp(&x.0));
     challenges.sort_by(|x, y| y.0.total_cmp(&x.0));
@@ -200,27 +202,14 @@ pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> 
     let mut notes = Vec::new();
     for (chart, name) in [(&cmp.chart_a, name_a), (&cmp.chart_b, name_b)] {
         if !chart.has_houses {
-            notes.push(format!(
-                "Without {} birth time and place, the Moon and houses are approximate.",
-                possessive(name)
-            ));
+            notes.push(l.no_time_note(name));
         }
     }
 
-    let mut spoken = format!("{name_a} and {name_b}: {score} out of 100, {verdict}.");
-    if let Some(s) = strengths.first() {
-        spoken.push_str(&format!(" Strongest: {s}."));
-    }
-    if let Some(s) = strengths.get(1) {
-        spoken.push_str(&format!(" Also, {}.", lower_first(s)));
-    }
-    if let Some(c) = challenges.first() {
-        spoken.push_str(&format!(" Watch for: {}.", lower_first(c)));
-    }
-    if let Some(n) = notes.first() {
-        spoken.push(' ');
-        spoken.push_str(n);
-    }
+    let ashtakoota = sidereal_moon(&cmp.chart_a)
+        .zip(sidereal_moon(&cmp.chart_b))
+        .map(|(a, b)| crate::vedic::nakshatra_adv::compute_ashtakoota(a, b));
+    let spoken = l.spoken(name_a, name_b, score, &verdict, &strengths, &challenges, &notes, ashtakoota.as_ref());
 
     CompatibilityReading {
         name_a: name_a.to_string(),
@@ -231,8 +220,237 @@ pub fn read_compatibility(cmp: &ChartComparison, name_a: &str, name_b: &str) -> 
         challenges,
         notes,
         spoken,
+        ashtakoota,
+        lang: l.code().to_string(),
     }
 }
+
+/// The Moon's sidereal (Lahiri) longitude, for guna milan.
+fn sidereal_moon(chart: &crate::sparse::SparseChartAnalysis) -> Option<f64> {
+    let moon = chart.planets.iter().find(|p| p.name == "Moon")?;
+    let lon = if chart.zodiac_mode.starts_with("Sidereal") {
+        moon.lon
+    } else {
+        moon.lon - crate::dasha::lahiri_ayanamsa_deg_for_jd(chart.jd_ut)
+    };
+    Some(lon.rem_euclid(360.0))
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Lang {
+    En,
+    Hi,
+    Ta,
+}
+
+impl Lang {
+    fn from_code(code: &str) -> Self {
+        match crate::ui_theme::normalize_language_code(code).as_str() {
+            "hi" => Lang::Hi,
+            "ta" => Lang::Ta,
+            _ => Lang::En,
+        }
+    }
+
+    fn code(self) -> &'static str {
+        match self {
+            Lang::En => "en",
+            Lang::Hi => "hi",
+            Lang::Ta => "ta",
+        }
+    }
+
+    /// An English phrase in this language; English if untranslated.
+    fn tr(self, en: &str) -> String {
+        let row = PHRASES.iter().find(|r| r.0 == en);
+        match (self, row) {
+            (Lang::Hi, Some(r)) => r.1.to_string(),
+            (Lang::Ta, Some(r)) => r.2.to_string(),
+            _ => en.to_string(),
+        }
+    }
+
+    fn name(self, name: &str) -> String {
+        match (self, is_me(name) || name == "You") {
+            (Lang::Hi, true) => "आप".into(),
+            (Lang::Ta, true) => "நீங்கள்".into(),
+            _ => name.to_string(),
+        }
+    }
+
+    fn planet(self, p: &str) -> String {
+        let i = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
+            .iter()
+            .position(|x| *x == p);
+        match (self, i) {
+            (Lang::Hi, Some(i)) => ["सूर्य", "चंद्रमा", "बुध", "शुक्र", "मंगल", "गुरु", "शनि", "अरुण", "वरुण", "यम"][i].into(),
+            (Lang::Ta, Some(i)) => {
+                ["சூரியன்", "சந்திரன்", "புதன்", "சுக்கிரன்", "செவ்வாய்", "குரு", "சனி", "யுரேனஸ்", "நெப்டியூன்", "புளூட்டோ"][i].into()
+            }
+            _ => p.to_string(),
+        }
+    }
+
+    /// "Ana's" / "अना का" / "அனா அவர்களின்"; "your" / "आपका" / "உங்கள்".
+    fn of(self, name: &str) -> String {
+        let me = is_me(name) || name == "You";
+        match self {
+            Lang::En => possessive(name),
+            Lang::Hi if me => "आपका".into(),
+            Lang::Hi => format!("{name} का"),
+            Lang::Ta if me => "உங்கள்".into(),
+            Lang::Ta => format!("{name} அவர்களின்"),
+        }
+    }
+
+    fn aspect(self, aspect: &str) -> String {
+        match self {
+            Lang::En => aspect_verb(aspect).to_string(),
+            Lang::Hi => match aspect {
+                "Conjunction" => "युति",
+                "Opposition" => "प्रतियुति",
+                "Trine" => "त्रिकोण",
+                "Square" => "केंद्र (चतुष्कोण)",
+                "Sextile" => "षट्कोण",
+                _ => "संबंध",
+            }
+            .into(),
+            Lang::Ta => match aspect {
+                "Conjunction" => "சேர்க்கை",
+                "Opposition" => "எதிர்நிலை",
+                "Trine" => "திரிகோணம்",
+                "Square" => "சதுரம்",
+                "Sextile" => "அறுகோணம்",
+                _ => "தொடர்பு",
+            }
+            .into(),
+        }
+    }
+
+    fn aspect_line(self, a: &str, pa: &str, aspect: &str, b: &str, pb: &str, meaning: &str) -> String {
+        match self {
+            Lang::En => capitalise(&format!("{} {pa} {} {} {pb}: {meaning}", self.of(a), self.aspect(aspect), self.of(b))),
+            _ => format!(
+                "{} {} – {} {}, {}: {}",
+                self.of(a),
+                self.planet(pa),
+                self.of(b),
+                self.planet(pb),
+                self.aspect(aspect),
+                self.tr(meaning)
+            ),
+        }
+    }
+
+    fn house_line(self, guest: &str, body: &str, host: &str, house: u8) -> String {
+        match (self, house) {
+            (Lang::En, 7) => capitalise(&format!("{} {body} falls in {} house of partnership", self.of(guest), self.of(host))),
+            (Lang::En, _) => capitalise(&format!("{} {body} falls in {} house of romance", self.of(guest), self.of(host))),
+            (Lang::Hi, 7) => format!("{} {} {} सप्तम भाव (साझेदारी) में है", self.of(guest), self.planet(body), self.of(host).replace(" का", " के").replace("आपका", "आपके")),
+            (Lang::Hi, _) => format!("{} {} {} पंचम भाव (प्रेम) में है", self.of(guest), self.planet(body), self.of(host).replace(" का", " के").replace("आपका", "आपके")),
+            (Lang::Ta, 7) => format!("{} {}, {} 7-ஆம் பாவத்தில் (கூட்டுறவு) உள்ளது", self.of(guest), self.planet(body), self.of(host)),
+            (Lang::Ta, _) => format!("{} {}, {} 5-ஆம் பாவத்தில் (காதல்) உள்ளது", self.of(guest), self.planet(body), self.of(host)),
+        }
+    }
+
+    fn no_time_note(self, name: &str) -> String {
+        match self {
+            Lang::En => format!("Without {} birth time and place, the Moon and houses are approximate.", possessive(name)),
+            Lang::Hi => format!("{} जन्म-समय और स्थान न होने से चंद्रमा और भाव अनुमानित हैं।", self.of(name)),
+            Lang::Ta => format!("{} பிறந்த நேரமும் இடமும் இல்லாததால், சந்திரனும் பாவங்களும் தோராயமானவை.", self.of(name)),
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn spoken(
+        self,
+        a: &str,
+        b: &str,
+        score: u8,
+        verdict: &str,
+        strengths: &[String],
+        challenges: &[String],
+        notes: &[String],
+        guna: Option<&crate::vedic::nakshatra_adv::AshtakootaReport>,
+    ) -> String {
+        let (a, b) = (self.name(a), self.name(b));
+        let nadi = guna.is_some_and(|g| g.nadi_dosha && !g.nadi_cancelled);
+        let mut out = match (self, guna) {
+            (Lang::Hi, Some(g)) => format!(
+                "{a} और {b}: अष्टकूट गुण मिलान में 36 में से {} गुण{}। कुल अनुकूलता 100 में से {score}, {verdict}।",
+                fmt_points(g.total_points),
+                if nadi { ", नाड़ी दोष के साथ" } else { "" }
+            ),
+            (Lang::Ta, Some(g)) => format!(
+                "{a} மற்றும் {b}: அஷ்டகூட பொருத்தத்தில் 36-க்கு {} புள்ளிகள்{}. மொத்தப் பொருத்தம் 100-க்கு {score}, {verdict}.",
+                fmt_points(g.total_points),
+                if nadi { ", நாடி தோஷத்துடன்" } else { "" }
+            ),
+            (Lang::Hi, None) => format!("{a} और {b}: 100 में से {score}, {verdict}।"),
+            (Lang::Ta, None) => format!("{a} மற்றும் {b}: 100-க்கு {score}, {verdict}."),
+            (Lang::En, _) => format!("{a} and {b}: {score} out of 100, {verdict}."),
+        };
+        let (strongest, also, watch, stop) = match self {
+            Lang::En => ("Strongest", "Also", "Watch for", "."),
+            Lang::Hi => ("सबसे मज़बूत", "साथ ही", "ध्यान रखें", "।"),
+            Lang::Ta => ("மிக வலுவானது", "மேலும்", "கவனிக்க", "."),
+        };
+        let soft = |s: &str| if self == Lang::En { lower_first(s) } else { s.to_string() };
+        if let Some(s) = strengths.first() {
+            out.push_str(&format!(" {strongest}: {s}{stop}"));
+        }
+        if let Some(s) = strengths.get(1) {
+            out.push_str(&format!(" {also}, {}{stop}", soft(s)));
+        }
+        if let Some(c) = challenges.first() {
+            out.push_str(&format!(" {watch}: {}{stop}", soft(c)));
+        }
+        if let Some(n) = notes.first() {
+            out.push(' ');
+            out.push_str(n);
+        }
+        out
+    }
+}
+
+fn fmt_points(p: f64) -> String {
+    if p.fract().abs() < 0.01 { format!("{p:.0}") } else { format!("{p:.1}") }
+}
+
+/// (English, Hindi, Tamil). Machine-drafted; a native-speaker review is due.
+const PHRASES: &[(&str, &str, &str)] = &[
+    ("you understand each other at a gut level", "आप एक-दूसरे को भीतर से समझते हैं", "நீங்கள் ஒருவரையொருவர் உள்ளுணர்வால் புரிந்துகொள்கிறீர்கள்"),
+    ("what one needs and what the other wants can pull apart", "एक की ज़रूरत और दूसरे की चाह अलग दिशाओं में खिंच सकती हैं", "ஒருவரின் தேவையும் மற்றவரின் விருப்பமும் வேறு திசைகளில் இழுக்கலாம்"),
+    ("you feel at home with each other", "आप एक-दूसरे के साथ घर जैसा महसूस करते हैं", "ஒருவருடன் ஒருவர் வீட்டில் இருப்பது போல் உணர்கிறீர்கள்"),
+    ("your moods run on different rhythms", "आपके मन की लय अलग-अलग है", "உங்கள் மனநிலைகள் வெவ்வேறு தாளத்தில் ஓடுகின்றன"),
+    ("strong romantic and physical chemistry", "गहरा प्रेम और शारीरिक आकर्षण", "வலுவான காதலும் உடல் ஈர்ப்பும்"),
+    ("hot attraction that can spark friction", "तीव्र आकर्षण, जो टकराव भी ला सकता है", "உரசலையும் உண்டாக்கக்கூடிய தீவிர ஈர்ப்பு"),
+    ("real affection and admiration", "सच्चा स्नेह और सम्मान", "உண்மையான பாசமும் மதிப்பும்"),
+    ("affection, with different ideas of how to show it", "स्नेह है, पर उसे जताने के ढंग अलग हैं", "பாசம் உண்டு, ஆனால் அதைக் காட்டும் விதம் வேறுபடும்"),
+    ("tenderness comes easily", "कोमलता सहज रूप से आती है", "கனிவு இயல்பாக வருகிறது"),
+    ("love is there, but feelings can get hurt", "प्रेम है, पर भावनाएँ आहत हो सकती हैं", "அன்பு உண்டு, ஆனால் மனம் புண்படலாம்"),
+    ("you love the same things", "आपको एक जैसी चीज़ें प्रिय हैं", "உங்களுக்கு ஒரே விஷயங்கள் பிடிக்கும்"),
+    ("your tastes differ", "आपकी रुचियाँ अलग हैं", "உங்கள் ரசனைகள் வேறுபடுகின்றன"),
+    ("you energise each other", "आप एक-दूसरे में ऊर्जा भरते हैं", "நீங்கள் ஒருவருக்கொருவர் உற்சாகம் தருகிறீர்கள்"),
+    ("you can clash over who leads", "कौन आगे चले, इस पर टकराव हो सकता है", "யார் வழிநடத்துவது என்பதில் மோதல் வரலாம்"),
+    ("kindred spirits", "एक जैसी आत्माएँ", "ஒத்த மனம் கொண்டவர்கள்"),
+    ("two strong wills", "दो दृढ़ इच्छाशक्तियाँ", "இரண்டு உறுதியான மனங்கள்"),
+    ("protective, passionate care", "रक्षा करने वाली, जोशीली परवाह", "பாதுகாக்கும், தீவிரமான அக்கறை"),
+    ("quick tempers meet tender feelings", "जल्दी भड़कने वाला स्वभाव कोमल भावनाओं से मिलता है", "விரைவான கோபம் மென்மையான உணர்வுகளைச் சந்திக்கிறது"),
+    ("you spur each other on", "आप एक-दूसरे को आगे बढ़ाते हैं", "நீங்கள் ஒருவரையொருவர் முன்னேறத் தூண்டுகிறீர்கள்"),
+    ("competition can creep in", "होड़ घर कर सकती है", "போட்டி மனப்பான்மை நுழையலாம்"),
+    ("conversation flows", "बातचीत सहज बहती है", "உரையாடல் இயல்பாகப் பாய்கிறது"),
+    ("you can talk past each other", "आप एक-दूसरे की बात चूक सकते हैं", "ஒருவர் சொல்வதை மற்றவர் தவறாகப் புரிந்துகொள்ளலாம்"),
+    ("generosity and good luck together", "साथ में उदारता और सौभाग्य", "சேர்ந்து தாராள மனமும் நல்ல அதிர்ஷ்டமும்"),
+    ("you can bring out each other's excesses", "आप एक-दूसरे की अति को बढ़ा सकते हैं", "ஒருவரின் அளவுமீறலை மற்றவர் தூண்டலாம்"),
+    ("staying power: this bond is built to last", "टिकाऊपन: यह बंधन लंबा चलने के लिए बना है", "நிலைத்தன்மை: இந்த உறவு நீடிக்கக் கட்டப்பட்டது"),
+    ("duty and distance can weigh on the bond", "कर्तव्य और दूरी इस बंधन पर भारी पड़ सकते हैं", "கடமையும் இடைவெளியும் இந்த உறவைப் பாரமாக்கலாம்"),
+    ("a rare, natural match", "दुर्लभ, स्वाभाविक जोड़ी", "அரிய, இயல்பான பொருத்தம்"),
+    ("a warm, promising match", "स्नेह भरी, आशाजनक जोड़ी", "அன்பான, நம்பிக்கையூட்டும் பொருத்தம்"),
+    ("a real connection, with things to work on", "सच्चा जुड़ाव, कुछ बातों पर काम ज़रूरी", "உண்மையான பிணைப்பு, சில விஷயங்களில் உழைப்பு தேவை"),
+    ("a challenging match that can grow you both", "चुनौती भरी जोड़ी, जो दोनों को निखार सकती है", "சவாலான பொருத்தம், இருவரையும் வளர்க்கக்கூடியது"),
+    ("a tough match", "कठिन जोड़ी", "கடினமான பொருத்தம்"),
+];
 
 fn capitalise(s: &str) -> String {
     let mut c = s.chars();
@@ -347,26 +565,32 @@ pub fn compatibility_between(
     person_a: Option<&str>,
     person_b: &str,
 ) -> Result<CompatibilityReading, String> {
+    let lang = crate::knowledge_i18n::resolve_effective_kb_lang(None);
+    let l = Lang::from_code(&lang);
     let resolve = |who: Option<&str>| -> Result<(String, CaseChartRecord), String> {
         match who {
             Some(w) if !is_me(w) => find_person(cases_root, w)
                 .map(|(case, ch)| (case.title, ch))
-                .ok_or_else(|| {
-                    format!("I couldn't find {w} in PARABOLA. Add their birth details first.")
+                .ok_or_else(|| match l {
+                    Lang::Hi => format!("PARABOLA में {w} नहीं मिले। पहले उनका जन्म विवरण जोड़ें।"),
+                    Lang::Ta => format!("PARABOLA-வில் {w} கிடைக்கவில்லை. முதலில் அவர்களின் பிறப்பு விவரங்களைச் சேர்க்கவும்."),
+                    Lang::En => format!("I couldn't find {w} in PARABOLA. Add their birth details first."),
                 }),
             _ => find_self_chart(cases_root, profile_link)
                 .map(|(_, ch)| ("You".to_string(), ch))
-                .ok_or_else(|| {
-                    "I don't know your birth details yet. Add yourself first, for example: \
+                .ok_or_else(|| match l {
+                    Lang::Hi => "मुझे अभी आपका जन्म विवरण नहीं पता। पहले स्वयं को जोड़ें, जैसे: मुझे PARABOLA में जोड़ो, जन्म 3 मार्च 1990, शाम 7:30, वाराणसी।".to_string(),
+                    Lang::Ta => "உங்கள் பிறப்பு விவரங்கள் இன்னும் தெரியவில்லை. முதலில் உங்களைச் சேர்க்கவும், உதாரணமாக: என்னை PARABOLA-வில் சேர், பிறந்தது 3 மார்ச் 1990, மாலை 7:30, மதுரை.".to_string(),
+                    Lang::En => "I don't know your birth details yet. Add yourself first, for example: \
                      add me to PARABOLA, born the 3rd of March 1990 at 7:30 pm in Lagos."
-                        .to_string()
+                        .to_string(),
                 }),
         }
     };
     let (name_a, a) = resolve(person_a)?;
     let (name_b, b) = resolve(Some(person_b))?;
     let cmp = crate::sparse::compute_chart_comparison(&query_from_record(&a), &query_from_record(&b));
-    Ok(read_compatibility(&cmp, &name_a, &name_b))
+    Ok(read_compatibility_in(&cmp, &name_a, &name_b, &lang))
 }
 
 /// Saves a person from free text such as "Ana, born 3 March 1990 at 7:30 pm
@@ -544,6 +768,51 @@ mod tests {
             parse_intent_string(r#"SaveMoment("Our first date")"#).unwrap(),
             Command::SaveMoment { name: Some(_), jd_ut: None, place: None }
         ));
+    }
+
+    #[test]
+    fn hindi_and_tamil_readings_lead_with_guna_milan() {
+        let q = |y, m, d| -> SparseChartQuery {
+            serde_json::from_value(serde_json::json!({
+                "year": y, "month": m, "day": d, "timeType": "exact", "timeStr": "07:30",
+                "lat": 13.08, "lon": 80.27, "timezone": "Asia/Kolkata", "hsys": "W"
+            }))
+            .unwrap()
+        };
+        let cmp = crate::sparse::compute_chart_comparison(&q(1990, 3, 3), &q(1992, 11, 21));
+        let en = read_compatibility_in(&cmp, "You", "Meena", "en");
+        let hi = read_compatibility_in(&cmp, "You", "Meena", "hi");
+        let ta = read_compatibility_in(&cmp, "You", "Meena", "ta_IN");
+        let g = en.ashtakoota.as_ref().expect("guna milan");
+        assert!(g.total_points >= 0.0 && g.total_points <= 36.0);
+        assert_eq!(en, read_compatibility(&cmp, "You", "Meena"));
+        assert!(en.spoken.starts_with("You and Meena:"), "{}", en.spoken);
+        assert!(hi.spoken.starts_with("आप और Meena: अष्टकूट गुण मिलान में 36 में से"), "{}", hi.spoken);
+        assert!(ta.spoken.starts_with("நீங்கள் மற்றும் Meena: அஷ்டகூட பொருத்தத்தில் 36-க்கு"), "{}", ta.spoken);
+        assert_eq!((hi.lang.as_str(), ta.lang.as_str(), hi.score), ("hi", "ta", en.score));
+        // Every line is in the reader's script, not English.
+        for line in hi.strengths.iter().chain(&hi.challenges) {
+            assert!(line.chars().any(|c| ('\u{0900}'..='\u{097F}').contains(&c)), "{line}");
+        }
+        for line in ta.strengths.iter().chain(&ta.challenges) {
+            assert!(line.chars().any(|c| ('\u{0B80}'..='\u{0BFF}').contains(&c)), "{line}");
+        }
+    }
+
+    #[test]
+    fn every_phrase_is_translated() {
+        let mut ens = vec![];
+        for (a, b) in [("Moon", "Sun"), ("Moon", "Moon"), ("Mars", "Venus"), ("Sun", "Venus"), ("Moon", "Venus"),
+            ("Venus", "Venus"), ("Mars", "Mars"), ("Sun", "Sun"), ("Mars", "Moon"), ("Mars", "Sun"),
+            ("Mercury", "Mercury"), ("Jupiter", "Sun"), ("Saturn", "Moon")] {
+            for h in [true, false] {
+                ens.extend(pair_meaning(a, b, h));
+            }
+        }
+        for en in ens {
+            assert_ne!(Lang::Hi.tr(en), en, "untranslated: {en}");
+            assert_ne!(Lang::Ta.tr(en), en, "untranslated: {en}");
+        }
     }
 
     #[test]

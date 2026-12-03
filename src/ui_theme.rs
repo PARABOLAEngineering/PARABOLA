@@ -590,9 +590,9 @@ crate::define_serde_defaults! {
     default_exposure_level: String = "standard".to_string();
 }
 
-pub const SUPPORTED_LANGUAGE_CODES: [&str; 14] = [
-    "en", "es", "fr", "ja", "el", "ru", "ar", "pt_BR", "hi", "bn", "mr", "zh_Hans", "zh_Hant",
-    "ko",
+pub const SUPPORTED_LANGUAGE_CODES: [&str; 15] = [
+    "en", "es", "fr", "ja", "el", "ru", "ar", "pt_BR", "hi", "bn", "mr", "ta", "zh_Hans",
+    "zh_Hant", "ko",
 ];
 
 pub fn normalize_language_code(raw: &str) -> String {
@@ -609,6 +609,7 @@ pub fn normalize_language_code(raw: &str) -> String {
         "hi" | "hi_in" | "hindi" => "hi".to_string(),
         "bn" | "bn_in" | "bn_bd" | "bengali" | "bangla" => "bn".to_string(),
         "mr" | "mr_in" | "marathi" => "mr".to_string(),
+        "ta" | "ta_in" | "ta_lk" | "ta_sg" | "tamil" => "ta".to_string(),
         "zh_hans" | "zh_cn" | "zh_sg" | "zh" | "zh_chs" | "chinese_simplified" => {
             "zh_Hans".to_string()
         }

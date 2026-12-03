@@ -845,7 +845,9 @@ class IosGroupedRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    // One VoiceOver stop: "title, subtitle, switch, on" rather than an
+    // unlabelled switch after the text.
+    return MergeSemantics(child: Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
@@ -898,7 +900,7 @@ class IosGroupedRow extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

@@ -380,7 +380,7 @@ class MainActivity : FlutterActivity() {
             }
 
             "speak" -> {
-                speakText((call.argument<String>("text") ?: "").trim())
+                speakText((call.argument<String>("text") ?: "").trim(), call.argument<String>("lang"))
                 result.success(true)
             }
 
@@ -2256,17 +2256,27 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun speakText(text: String) {
+    private fun speakText(text: String, lang: String?) {
         if (text.isEmpty()) return
+        val say = { engine: android.speech.tts.TextToSpeech ->
+            if (!lang.isNullOrBlank()) {
+                // Missing voice data keeps the default voice rather than staying silent.
+                val r = engine.setLanguage(java.util.Locale.forLanguageTag(lang))
+                if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA ||
+                    r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED
+                ) engine.setLanguage(java.util.Locale.getDefault())
+            }
+            engine.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parabola_answer")
+        }
         val engine = tts
         if (engine != null) {
-            engine.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parabola_answer")
+            say(engine)
             return
         }
         var created: android.speech.tts.TextToSpeech? = null
         created = android.speech.tts.TextToSpeech(applicationContext) { status ->
             if (status == android.speech.tts.TextToSpeech.SUCCESS) {
-                created?.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parabola_answer")
+                created?.let(say)
             }
         }
         tts = created

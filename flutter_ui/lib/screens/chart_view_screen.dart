@@ -20,6 +20,7 @@ import '../data/zodiac_kb_catalog.dart';
 import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
+import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
 import '../widgets/chart/computation_hub_sheet.dart';
 import '../widgets/liquid_glass.dart';
@@ -4051,6 +4052,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           child: GestureDetector(
                             key: const Key('chart_wheel_ring_hit_area'),
                             behavior: HitTestBehavior.translucent,
+                            // A screen-reader double-tap lands mid-wheel and hits
+                            // nothing; signs are reached through each body instead.
+                            excludeFromSemantics: true,
                             onTapUp: (details) {
                               final hit = hitAt(details.localPosition);
                               if (hit == null) return;
@@ -5076,7 +5080,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         ...statusHeaderWidgets,
                         const SizedBox(height: 12),
                         ...navButtons,
-                        if (AppEdition.isStore)
+                        if (AdEditionPolicy.adsAllowed)
                           const AdBannerSlot(slot: AdSlot.chartFooter),
                         if (inspector != null) ...[
                           const SizedBox(height: 12),
@@ -5122,7 +5126,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               windingOverlay,
               const SizedBox(height: 12),
               ...navButtons,
-              if (AppEdition.isStore)
+              if (AdEditionPolicy.adsAllowed)
                 const AdBannerSlot(slot: AdSlot.chartFooter),
               if (inspector != null) ...[
                 const SizedBox(height: 12),

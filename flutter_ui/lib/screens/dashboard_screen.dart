@@ -13,6 +13,7 @@ import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
+import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import 'aphelion_console_screen.dart';
 import 'backup_sync_screen.dart';
 import 'chart_wheel_painter.dart';
@@ -1597,7 +1598,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
               ),
-            if (AppEdition.isStore)
+            if (AdEditionPolicy.adsAllowed)
               const SliverPadding(
                 padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
                 sliver: SliverToBoxAdapter(
@@ -1697,6 +1698,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (_selectedNavTab == 0) {
       return FloatingActionButton(
         key: const Key('dashboard_new_case_fab'),
+        tooltip: 'New case',
         onPressed: () async {
           await Navigator.pushNamed(context, '/create_case');
           _loadCases();

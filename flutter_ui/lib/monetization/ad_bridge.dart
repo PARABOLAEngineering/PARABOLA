@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../theme.dart';
 import 'package:flutter/widgets.dart';
 
 import 'ad_provider.dart';
@@ -137,8 +138,28 @@ class AdBridge {
 class AdEditionPolicy {
   const AdEditionPolicy._();
 
-  /// Compile-time memory of the edition, so a mixin or test can read it.
-  static bool get adsAllowed => AppEdition.isStore;
+  /// Store edition only, and never in India: PARABOLA is offered there
+  /// ad-free as accessible public-interest software.
+  static bool get adsAllowed => AppEdition.isStore && !inIndia;
+
+  /// Test hook for [inIndia].
+  static bool? debugInIndia;
+
+  /// Device region IN, the clock on IST, or an Indian app language. Generous
+  /// on purpose: a false positive only means fewer ads.
+  static bool get inIndia {
+    if (debugInIndia case final v?) return v;
+    final locales = WidgetsBinding.instance.platformDispatcher.locales;
+    if (locales.any((l) => l.countryCode?.toUpperCase() == 'IN')) return true;
+    if (DateTime.now().timeZoneOffset == const Duration(hours: 5, minutes: 30)) return true;
+    try {
+      return kIndianLanguages.contains(AppThemeController.instance.activeLanguageCode);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static const kIndianLanguages = {'hi', 'mr', 'bn', 'ta'};
 
   /// Minimum time between two interstitial-style placements.
   static const Duration placementCooldown = Duration(minutes: 10);

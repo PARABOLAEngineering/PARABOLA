@@ -85,7 +85,7 @@ class VoiceActions {
       // ignore: deprecated_member_use
       await SemanticsService.announce(text, Directionality.of(context));
     } else {
-      await ParabolaPlatformService.instance.speak(text);
+      await ParabolaPlatformService.instance.speak(text, appLanguage: AppThemeController.instance.activeLanguageCode);
     }
   }
 }

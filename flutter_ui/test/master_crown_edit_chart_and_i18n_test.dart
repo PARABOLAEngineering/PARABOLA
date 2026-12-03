@@ -414,9 +414,9 @@ void main() {
     });
   });
 
-  group('4. 14-Language Localization, Investigator Profile Dual Toggle & Arabic RTL/LTR Wheel', () {
-    test('All 14 language codes & KB packs load cleanly and preserve distinct Marathi / Chinese variants', () {
-      expect(kParabolaLanguages.length, 14);
+  group('4. 15-Language Localization, Investigator Profile Dual Toggle & Arabic RTL/LTR Wheel', () {
+    test('All 15 language codes & KB packs load cleanly and preserve distinct Marathi / Chinese variants', () {
+      expect(kParabolaLanguages.length, 15);
       final enTitle = resolveKnowledgeArticle('kb://traditions/master-of-the-nativity')!['title'];
       for (final opt in kParabolaLanguages) {
         AppThemeController.instance.updateInvestigatorProfile(

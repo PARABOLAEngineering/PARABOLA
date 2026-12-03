@@ -468,11 +468,11 @@ void main() {
           find.byKey(const Key('dashboard_settings_tab_view')),
           findsOneWidget,
         );
-        await tester.drag(
+        await tester.dragUntilVisible(
+          find.byKey(const Key('settings_tab_dev_options_switch')),
           find.byKey(const Key('dashboard_settings_tab_view')),
-          const Offset(0, -300),
+          const Offset(0, -200),
         );
-        await tester.pump();
         await tester.pump(const Duration(milliseconds: 200));
         expect(
           find.byKey(const Key('settings_tab_dev_options_switch')),
