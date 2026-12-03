@@ -1,32 +1,22 @@
-# F-Droid Build Recipe for PARABOLA (Pure FOSS, GMS-free)
-#
-# Before submitting this recipe in a merge request to `fdroiddata`:
-# - Ensure `Repo:` / `SourceCode:` / `IssueTracker:` below match your public
-#   canonical GitHub repository (if publishing under PARABOLAEngineering/parabola_ui_flutter
-#   instead of deptoftheunseen/PARABOLA, update these three URLs before submitting).
-# - Ensure tag `v1.0.0` matches `commit:` (LaminarOne is tracked in-tree; no submodules)
-#   are pushed publicly so F-Droid's recursive clone succeeds cleanly.
-# - To publish additional ABIs (e.g. `armeabi-v7a`, `x86_64`) on F-Droid with
-#   split APKs, duplicate the `Builds:` entry per ABI with distinct `versionCode`
-#   values (passing `--version-code` to `../scripts/build_android_apk.sh`) and
-#   matching `output:` filenames.
-
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional Google Drive backup and an optional assistant that calls the Google
+      Gemini API with the user's own key. Both are off until the user sets them up;
+      everything else works offline.
 Categories:
   - Science & Education
-  - Time
 License: Apache-2.0
 AuthorName: Department of the Unseen
-WebSite: https://patreon.com/departmentoftheunseen
-SourceCode: https://github.com/deptoftheunseen/PARABOLA
-IssueTracker: https://github.com/deptoftheunseen/PARABOLA/issues
+WebSite: https://github.com/PARABOLAEngineering/PARABOLA
+SourceCode: https://github.com/PARABOLAEngineering/PARABOLA
+IssueTracker: https://github.com/PARABOLAEngineering/PARABOLA/issues
+Changelog: https://github.com/PARABOLAEngineering/PARABOLA/blob/HEAD/CHANGELOG.md
 Donate: https://patreon.com/departmentoftheunseen
 
 AutoName: PARABOLA
-Summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library
 
 RepoType: git
-Repo: https://github.com/deptoftheunseen/PARABOLA.git
-Submodules: false
+Repo: https://github.com/PARABOLAEngineering/PARABOLA.git
 
 Builds:
   - versionName: 1.0.0
@@ -35,31 +25,37 @@ Builds:
     subdir: flutter_ui
     sudo:
       - apt-get update
-      - apt-get install -y python3 clang cmake ninja-build pkg-config curl unzip
-    output: ../dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
+      - apt-get install -y rustup curl unzip xz-utils
+    output: ../dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk
     srclibs:
       - flutter@3.50.1
-      - rustup@1.28.1
     rm:
-      - dist
-      - location.soa.bin
-      - flutter_ui/windows/prebuilt
-      - flutter_ui/android/app/src/main/jniLibs
-      - core/LaminarOne/ephe/ephe_blob.bin
-      - core/LaminarOne/ephe/list.zip
+      - flutter_ui/ios
+      - flutter_ui/macos
+      - flutter_ui/windows
+      - flutter_ui/linux
+      - flutter_ui/web
+      - browser_extension
+      - packaging
+      - snap
     prebuild:
-      - export PATH="$$flutter$$/bin:$$rustup$$/cargo/bin:$PATH"
+      - rustup default 1.100.0
       - rustup target add aarch64-linux-android
       - cargo fetch --locked --manifest-path ../Cargo.toml
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+      - ../scripts/fetch_ephemeris_blob.sh
+    scandelete:
+      - flutter_ui/.pub-cache
     build:
-      - export PATH="$$flutter$$/bin:$$rustup$$/cargo/bin:$PATH"
-      - export PARABOLA_REBUILD_LOCATION_SOA=1
-      - export PARABOLA_OFFLINE=1
-      # Use --profile mobile for APK store/size efficiency (~17 MiB); desktop uses --profile full.
-      - python3 ../core/LaminarOne/pack_ephe.py --profile mobile
-      - ../scripts/build_android_apk.sh --fdroid --keep-fdroid-tree --no-pub-get --unsigned --abis arm64-v8a --profile mobile
+      - export PATH="$$flutter$$/bin:$PATH" PUB_CACHE=$(pwd)/.pub-cache
+      - ../scripts/build_android_apk.sh --fdroid --no-pub-get --unsigned --abis arm64-v8a
+        --profile mobile --version-code $$VERCODE$$
+    ndk: 30.0.16248370
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags
+UpdateCheckMode: Tags ^v[0-9.]+$
+UpdateCheckData: flutter_ui/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
 CurrentVersion: 1.0.0
 CurrentVersionCode: 1
