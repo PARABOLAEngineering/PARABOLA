@@ -26,9 +26,10 @@ use crate::panchanga::{
 };
 use crate::tajika::{TajikaConfig, VarshaphalaReport, compute_varshaphala};
 use crate::temporal::{
-    TemporalQueryReport, TemporalQuerySpec, delete_temporal_query, export_query_results_csv,
-    export_query_results_markdown, list_temporal_queries, run_temporal_query, save_temporal_query,
+    TemporalQueryReport, TemporalQuerySpec, export_query_results_csv,
+    export_query_results_markdown, run_temporal_query,
 };
+use crate::temporal_vault::{delete_temporal_query, list_temporal_queries, save_temporal_query};
 use crate::tropical::antiscia::{AntisciaOrbProfile, AntisciaReport, compute_antiscia_report};
 use crate::tropical::charts::{
     CompositeChartReport, HarmonicSpectrumReport, ProgressedLunationEvent,

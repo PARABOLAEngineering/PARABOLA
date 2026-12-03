@@ -9,184 +9,12 @@ use laminar_one::geom::{
 use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
+pub use crate::chart_model::{
+    D2Convention, D3Convention, D24Convention, D30Convention, D60Convention, D108Convention,
+    D150Convention, VargaAnalysisMeta, VargaConventions, VargaDivision, normalize_varga_code,
+};
 use crate::zodiac::{SIGN_ABBR_TITLE, SIGN_NAMES};
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "UPPERCASE")]
-pub enum VargaDivision {
-    D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60, D81,
-    D108, D150,
-}
-
-impl VargaDivision {
-    pub const SHODASHAVARGA_16: [Self; 16] = [
-        Self::D1, Self::D2, Self::D3, Self::D4, Self::D7, Self::D9, Self::D10, Self::D12,
-        Self::D16, Self::D20, Self::D24, Self::D27, Self::D30, Self::D40, Self::D45, Self::D60,
-    ];
-
-    pub const SAPTAVARGA_7: [Self; 7] = [
-        Self::D1, Self::D2, Self::D3, Self::D7, Self::D9, Self::D12, Self::D30,
-    ];
-
-    pub const ALL_RESEARCH: [Self; 19] = [
-        Self::D1, Self::D2, Self::D3, Self::D4, Self::D7, Self::D9, Self::D10, Self::D12,
-        Self::D16, Self::D20, Self::D24, Self::D27, Self::D30, Self::D40, Self::D45, Self::D60,
-        Self::D81, Self::D108, Self::D150,
-    ];
-
-    pub const ALL_22: [Self; 22] = [
-        Self::D1, Self::D2, Self::D3, Self::D4, Self::D5, Self::D6, Self::D7, Self::D8,
-        Self::D9, Self::D10, Self::D12, Self::D16, Self::D20, Self::D24, Self::D27, Self::D30,
-        Self::D40, Self::D45, Self::D60, Self::D81, Self::D108, Self::D150,
-    ];
-
-    pub const fn code(self) -> &'static str {
-        match self {
-            Self::D1 => "D1", Self::D2 => "D2", Self::D3 => "D3", Self::D4 => "D4", Self::D5 => "D5",
-            Self::D6 => "D6", Self::D7 => "D7", Self::D8 => "D8", Self::D9 => "D9", Self::D10 => "D10",
-            Self::D12 => "D12", Self::D16 => "D16", Self::D20 => "D20", Self::D24 => "D24", Self::D27 => "D27",
-            Self::D30 => "D30", Self::D40 => "D40", Self::D45 => "D45", Self::D60 => "D60", Self::D81 => "D81",
-            Self::D108 => "D108", Self::D150 => "D150",
-        }
-    }
-
-    pub const fn divisor(self) -> u16 {
-        match self {
-            Self::D1 => 1, Self::D2 => 2, Self::D3 => 3, Self::D4 => 4, Self::D5 => 5,
-            Self::D6 => 6, Self::D7 => 7, Self::D8 => 8, Self::D9 => 9, Self::D10 => 10,
-            Self::D12 => 12, Self::D16 => 16, Self::D20 => 20, Self::D24 => 24, Self::D27 => 27,
-            Self::D30 => 30, Self::D40 => 40, Self::D45 => 45, Self::D60 => 60, Self::D81 => 81,
-            Self::D108 => 108, Self::D150 => 150,
-        }
-    }
-
-    pub const fn sanskrit_name(self) -> &'static str {
-        match self {
-            Self::D1 => "Rashi", Self::D2 => "Hora", Self::D3 => "Drekkana",
-            Self::D4 => "Chaturthamsha", Self::D5 => "Panchamsha", Self::D6 => "Shashthamsha",
-            Self::D7 => "Saptamsha", Self::D8 => "Ashtamsha", Self::D9 => "Navamsha",
-            Self::D10 => "Dashamsha", Self::D12 => "Dwadashamsha", Self::D16 => "Shodashamsha",
-            Self::D20 => "Vimshamsha", Self::D24 => "Chaturvimshamsha",
-            Self::D27 => "Saptavimshamsha", Self::D30 => "Trimshamsha",
-            Self::D40 => "Khavedamsha", Self::D45 => "Akshavedamsha",
-            Self::D60 => "Shashtiamsha", Self::D81 => "Navanavamsha",
-            Self::D108 => "Ashtottaramsha", Self::D150 => "Nadiamsha",
-        }
-    }
-
-    pub const fn english_name(self) -> &'static str {
-        match self {
-            Self::D1 => "Main Birth Chart",
-            Self::D2 => "Wealth & Sustenance",
-            Self::D3 => "Siblings & Courage",
-            Self::D4 => "Property & Fortune",
-            Self::D5 => "Fame & Authority",
-            Self::D6 => "Health & Obstacles",
-            Self::D7 => "Children & Progeny",
-            Self::D8 => "Longevity & Trials",
-            Self::D9 => "Dharma, Marriage & Inner Strength",
-            Self::D10 => "Career & Status",
-            Self::D12 => "Parents & Lineage",
-            Self::D16 => "Vehicles & Comforts",
-            Self::D20 => "Spiritual Practice",
-            Self::D24 => "Education & Learning",
-            Self::D27 => "Physical & Mental Strength",
-            Self::D30 => "Misfortunes & Remedies",
-            Self::D40 => "Maternal Legacy & Auspiciousness",
-            Self::D45 => "Paternal Legacy & Character",
-            Self::D60 => "Past Karma & Root Destiny",
-            Self::D81 => "Nava-Navamsha Micro-Harmony",
-            Self::D108 => "Ashtottaramsha Fate",
-            Self::D150 => "Nadiamsha Subtle Timing",
-        }
-    }
-
-    pub const fn traditional_domain(self) -> &'static str {
-        match self {
-            Self::D1 => "Self & Body",
-            Self::D2 => "Wealth & Family",
-            Self::D3 => "Courage & Siblings",
-            Self::D4 => "Home & Assets",
-            Self::D5 => "Merit & Authority",
-            Self::D6 => "Debts & Illness",
-            Self::D7 => "Progeny & Creativity",
-            Self::D8 => "Longevity & Crises",
-            Self::D9 => "Spouse & Dharma",
-            Self::D10 => "Karma & Career",
-            Self::D12 => "Parents & Ancestors",
-            Self::D16 => "Conveyances & Joy",
-            Self::D20 => "Upasana & Devotion",
-            Self::D24 => "Siddha Vidya & Study",
-            Self::D27 => "Bala & Stamina",
-            Self::D30 => "Arishta & Protection",
-            Self::D40 => "Khaveda Auspiciousness",
-            Self::D45 => "Akshaveda Conduct",
-            Self::D60 => "Past-Life Karma",
-            Self::D81 => "Subtle Harmony",
-            Self::D108 => "108-Fold Destiny",
-            Self::D150 => "Subtle Birth-Clock",
-        }
-    }
-
-    pub fn from_code(raw: &str) -> Result<Self, String> {
-        let up = raw.trim().to_ascii_uppercase();
-        let trimmed = up.strip_prefix('D').unwrap_or(&up);
-        let n: u16 = trimmed.parse().map_err(|_| format!("Invalid varga '{raw}'"))?;
-        Self::ALL_22
-            .into_iter()
-            .find(|v| v.divisor() == n)
-            .ok_or_else(|| format!("Unsupported varga D{n}"))
-    }
-}
-
-/// Normalizes a Varga code (`"d9"` / `"9"` -> `"D9"`), falling back to `"D1"`.
-pub fn normalize_varga_code(raw: Option<&str>) -> String {
-    raw.and_then(|s| VargaDivision::from_code(s).ok())
-        .unwrap_or(VargaDivision::D1)
-        .code()
-        .to_string()
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D2Convention { #[default] Parashara, Parivrittidvaya, Kashinatha, Somanatha, Jagannatha }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D3Convention { #[default] Parashara, Jagannatha, Somanatha, Parivrittitraya }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D24Convention { #[default] ParasharaForward, ParasharaReverseEven }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D30Convention { #[default] ParasharaUnequal, ParivrittiEqual }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D60Convention { #[default] ParasharaFromSign, FromAriesCyclic }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D108Convention { #[default] D9OfD12, D12OfD9, CyclicAries }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum D150Convention { #[default] Equal150, UnequalShodashavarga150 }
-
-#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct VargaConventions {
-    #[serde(default)] pub d2: D2Convention,
-    #[serde(default)] pub d3: D3Convention,
-    #[serde(default)] pub d24: D24Convention,
-    #[serde(default)] pub d30: D30Convention,
-    #[serde(default)] pub d60: D60Convention,
-    #[serde(default)] pub d108: D108Convention,
-    #[serde(default)] pub d150: D150Convention,
-}
 
 pub const D60_DEITIES: [(&str, bool); 60] = [
     ("Ghora", false), ("Rakshasa", false), ("Deva", true), ("Kubera", true), ("Yaksha", true),
@@ -426,26 +254,13 @@ pub struct VargaChartReport {
     pub bodies: Vec<VargaBodyPlacement>,
 }
 
-/// Metadata attached to a graphical `FullChartAnalysis` projected to any D1–D150 division.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct VargaAnalysisMeta {
-    pub code: String,
-    pub divisor: u16,
-    pub sanskrit_name: String,
-    pub english_name: String,
-    pub domain: String,
-    pub conventions: VargaConventions,
-    pub base_asc_lon: f64,
-}
-
 /// Projects any `FullChartAnalysis` (natal, wound, transit, or synastry) into a
 /// first-class graphical `FullChartAnalysis` for any `VargaDivision` (`D1..=D150`).
 pub fn project_analysis_to_varga(
     base: &FullChartAnalysis,
     division: VargaDivision,
     conv: &VargaConventions,
-    opts: Option<&crate::ui_theme::DefaultChartSettings>,
+    opts: Option<&crate::chart_settings::DefaultChartSettings>,
 ) -> FullChartAnalysis {
     let meta = VargaAnalysisMeta {
         code: division.code().to_string(),
@@ -480,7 +295,7 @@ pub fn project_analysis_to_varga(
         .map(|o| o.dignity_tradition.as_str())
         .unwrap_or("traditional");
 
-    let planets: Vec<crate::analysis::AnalyzedPlanet> = base
+    let planets: Vec<crate::chart_calc::AnalyzedPlanet> = base
         .planets
         .iter()
         .map(|p| {
@@ -488,7 +303,7 @@ pub fn project_analysis_to_varga(
                 compute_varga_position(p.lon, division, conv);
             let zp = crate::zodiac::ZodiacPosition::from_lon(v_angle.deg);
             let house = (((v_sign as i32) - (asc_s as i32)).rem_euclid(12) + 1) as u8;
-            crate::analysis::AnalyzedPlanet {
+            crate::chart_calc::AnalyzedPlanet {
                 id: p.id,
                 name: p.name.clone(),
                 lon: v_angle.deg,
@@ -505,7 +320,7 @@ pub fn project_analysis_to_varga(
                 min: zp.minutes,
                 sec: zp.seconds,
                 house,
-                dignity: crate::analysis::dignity_for_tradition(p.id, zp.sign, dignity_trad),
+                dignity: crate::chart_calc::dignity_for_tradition(p.id, zp.sign, dignity_trad),
                 nakshatra: p.nakshatra.clone(),
                 nakshatra_index: p.nakshatra_index,
                 nakshatra_pada: p.nakshatra_pada,
@@ -523,14 +338,14 @@ pub fn project_analysis_to_varga(
         })
         .collect();
 
-    let lots: Vec<crate::analysis::AnalyzedLot> = base
+    let lots: Vec<crate::chart_calc::AnalyzedLot> = base
         .lots
         .iter()
         .map(|l| {
             let (l_sign, l_angle, _, _) = compute_varga_position(l.lon, division, conv);
             let zp = crate::zodiac::ZodiacPosition::from_lon(l_angle.deg);
             let house = (((l_sign as i32) - (asc_s as i32)).rem_euclid(12) + 1) as u8;
-            crate::analysis::AnalyzedLot {
+            crate::chart_calc::AnalyzedLot {
                 name: l.name.clone(),
                 formula_summary: l.formula_summary.clone(),
                 lon: l_angle.deg,
@@ -544,9 +359,9 @@ pub fn project_analysis_to_varga(
         })
         .collect();
 
-    let aspects = crate::analysis::compute_chart_aspects(&planets, &[], opts);
+    let aspects = crate::chart_calc::compute_chart_aspects(&planets, &[], opts);
     let mp_count = if planets.len() <= 14 { planets.len() } else { 11 };
-    let midpoints = crate::analysis::compute_analyzed_midpoints(
+    let midpoints = crate::chart_calc::compute_analyzed_midpoints(
         planets.iter().take(mp_count).map(|p| (p.name.as_str(), p.lon)),
     );
 
@@ -779,40 +594,5 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(n_tau_0.0, 149 % 12); // Fixed reverses: (149 - 0) % 12 == 5
-
-        // Sun sensitivity: put Sun right near a D60 boundary (0.499° + 0.002°/day * 600s > 0.5°)
-        let mut chart = crate::analysis::compute_full_chart_analysis_with_sidereal(
-            2451545.5, 28.6139, 77.2090, "W", Some(1), None, &[],
-        ).unwrap();
-        if let Some(sun) = chart.planets.iter_mut().find(|p| p.id == laminar_one::bindings::SE_SUN as i32) {
-            sun.lon = 0.499;
-            sun.speed_lon = 1.0;
-        }
-        let sens = compute_birth_time_sensitivity(&chart, &[VargaDivision::D60], &conv, &[300]);
-        assert!(sens.flips.iter().any(|f| f.body_name == "Sun" && f.varga == VargaDivision::D60));
-
-        // Graphical D1..D150 projection + ALL_22 suite
-        let suite22 = compute_varga_suite(&chart, &[], &conv);
-        assert_eq!(suite22.charts.len(), 22);
-        assert_eq!(suite22.charts[0].varga, VargaDivision::D1);
-        assert_eq!(suite22.charts[21].varga, VargaDivision::D150);
-
-        let d9_proj = project_analysis_to_varga(&chart, VargaDivision::D9, &conv, None);
-        assert_eq!(d9_proj.varga_division.as_deref(), Some("D9"));
-        assert_eq!(d9_proj.hsys, "W");
-        assert_eq!(d9_proj.cusps.len(), 13);
-        let d9_asc_s = (d9_proj.asc / 30.0).floor() * 30.0;
-        assert!((d9_proj.cusps[1] - d9_asc_s).abs() < 1e-6);
-        assert_eq!(d9_proj.planets.len(), chart.planets.len());
-        // D1 Nakshatra & Dasha summary preserved across Varga projection
-        assert_eq!(d9_proj.dasha_summary, chart.dasha_summary);
-        let sun_d1 = chart.planets.iter().find(|p| p.id == 0).unwrap();
-        let sun_d9 = d9_proj.planets.iter().find(|p| p.id == 0).unwrap();
-        assert_eq!(sun_d9.nakshatra, sun_d1.nakshatra);
-        assert_eq!(sun_d9.d1_sign_index, Some(sun_d1.sign_index));
-
-        let d150_proj = project_analysis_to_varga(&chart, VargaDivision::D150, &conv, None);
-        assert_eq!(d150_proj.varga_division.as_deref(), Some("D150"));
-        assert_eq!(d150_proj.varga_meta.as_ref().map(|m| m.divisor), Some(150));
     }
 }

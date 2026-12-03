@@ -3039,19 +3039,19 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         },
 
         Command::ListBodyCategories { body_ids } => with_vault_root!(|root| CommandResult::BodyCategories {
-            categories: crate::body_categories::list_in_root(&root, body_ids),
+            categories: crate::body_category_store::list_in_root(&root, body_ids),
         }),
         Command::SaveBodyCategory(edit) => with_vault_root!(|root| ok_res!(
-            crate::body_categories::save_in_root(&root, edit.clone()),
+            crate::body_category_store::save_in_root(&root, edit.clone()),
             BodyCategory { category }
         )),
         Command::DeleteBodyCategory { id } => with_vault_root!(|root| ok_res!(
-            crate::body_categories::delete_in_root(&root, id)
-                .map(|()| crate::body_categories::list_in_root(&root, &[])),
+            crate::body_category_store::delete_in_root(&root, id)
+                .map(|()| crate::body_category_store::list_in_root(&root, &[])),
             BodyCategories { categories }
         )),
         Command::ApplyBodyCategory { id, mode, body_ids } => with_vault_root!(|root| ok_res!(
-            crate::body_categories::apply_in_root(&root, id, *mode, body_ids),
+            crate::body_category_store::apply_in_root(&root, id, *mode, body_ids),
             BodySelection { body_ids }
         )),
 
@@ -5226,7 +5226,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             max_steps,
             max_hits,
         } => ok_res!(
-            crate::script::run_script_and_save_to_case(
+            run_script_and_save_to_case(
                 script,
                 case_id.as_deref(),
                 case_title.as_deref(),
@@ -8082,6 +8082,33 @@ fn parse_id_list_dsl(raw: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
+    // Moved from body_categories' tests: scripts reach body categories by name.
+    #[test]
+    fn parses_body_category_intents() {
+        use crate::body_categories::CategoryMode;
+        use crate::points::ASC_ID;
+        let sun_asc = crate::midpoints::midpoint_id(0, ASC_ID).unwrap();
+        match parse_intent_string(r#"SaveBodyCategory("Fate", "Sun, ASC, Sun/ASC, Vertex")"#).unwrap() {
+            Command::SaveBodyCategory(e) => {
+                assert_eq!(e.name.as_deref(), Some("Fate"));
+                assert_eq!(e.body_ids, Some(vec![0, ASC_ID, sun_asc, crate::points::VERTEX_ID]));
+            }
+            other => panic!("{other:?}"),
+        }
+        match parse_intent_string(r#"SaveBodyCategory(id="custom:fate", add="Moon", remove="Sun")"#).unwrap() {
+            Command::SaveBodyCategory(e) => {
+                assert_eq!((e.id.as_deref(), e.name, e.body_ids), (Some("custom:fate"), None, None));
+                assert_eq!((e.add, e.remove), (vec![1], vec![0]));
+            }
+            other => panic!("{other:?}"),
+        }
+        assert_eq!(
+            parse_intent_string(r#"ShowCategory("angle", "only", "Sun, Moon")"#).unwrap(),
+            Command::ApplyBodyCategory { id: "angle".into(), mode: CategoryMode::Only, body_ids: vec![0, 1] }
+        );
+        assert!(parse_intent_string(r#"{"ApplyBodyCategory":{"id":"lot","mode":"toggle"}}"#).is_ok());
+    }
+
     #[test]
     fn parses_json_and_dsl_intents() {
         assert_eq!(parse_intent_string("ping").unwrap(), Command::Ping);
@@ -9628,5 +9655,206 @@ mod bus_tests {
         assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 403);
         let cmd = "ping";
         assert_eq!(http(port, &format!("POST /v1/intent HTTP/1.1\r\nHost: {h}\r\nAuthorization: Bearer {secret}\r\nContent-Length: {}\r\n\r\n{cmd}", cmd.len())), 200);
+    }
+}
+
+// Running a script for a case needs the intent bus, so it lives here, above script and cases.
+pub fn run_script_and_save_to_case(
+    script: &str,
+    case_id: Option<&str>,
+    case_title: Option<&str>,
+    calc_title: Option<&str>,
+    notes: Option<&str>,
+    max_steps: Option<usize>,
+    max_hits: Option<usize>,
+) -> Result<(crate::cases::InvestigationCase, crate::cases::SavedCalculationRecord, bool), String> {
+    run_script_and_save_to_case_in_dir(
+        &crate::cases::resolve_vault_cases_dir(),
+        script,
+        case_id,
+        case_title,
+        calc_title,
+        notes,
+        max_steps,
+        max_hits,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn run_script_and_save_to_case_in_dir(
+    cases_root: &std::path::Path,
+    script: &str,
+    case_id: Option<&str>,
+    case_title: Option<&str>,
+    calc_title: Option<&str>,
+    notes: Option<&str>,
+    max_steps: Option<usize>,
+    max_hits: Option<usize>,
+) -> Result<(crate::cases::InvestigationCase, crate::cases::SavedCalculationRecord, bool), String> {
+    let resolver = |cid: &str, chid: &str| -> Result<crate::script::ResolvedExternalChart, String> {
+        let case = crate::cases::get_case_in_dir(cases_root, cid)
+            .ok_or_else(|| format!("Case '{cid}' not found for CHART reference"))?;
+        if case.is_locked {
+            return Err(format!("Case '{cid}' is locked; unlock before referencing in script"));
+        }
+        let ch = if chid.trim().is_empty() {
+            case.primary_chart_id
+                .as_deref()
+                .and_then(|pid| case.charts.iter().find(|c| c.id == pid))
+                .or_else(|| case.charts.first())
+        } else {
+            case.charts
+                .iter()
+                .find(|c| c.id == chid || c.label.eq_ignore_ascii_case(chid))
+        }
+        .ok_or_else(|| format!("Chart '{chid}' not found in case '{cid}'"))?;
+        if ch.is_locked {
+            return Err(format!("Chart '{}' is locked", ch.label));
+        }
+        Ok(crate::script::ResolvedExternalChart {
+            label: ch.label.clone(),
+            jd_ut: ch.jd_ut,
+            lat: ch.lat.unwrap_or(51.4769),
+            lon: ch.lon.unwrap_or(0.0),
+            hsys: Some(ch.hsys.clone()),
+            location_name: ch
+                .location_name
+                .clone()
+                .unwrap_or_else(|| "Chart Location".to_string()),
+            sidereal_ayanamsa: ch.sidereal_ayanamsa,
+        })
+    };
+    let intent_exec = |raw: &str| -> Result<serde_json::Value, String> {
+        let cmd = crate::intent::parse_intent_string(raw)?;
+        let res = crate::intent::execute_command_core(&cmd);
+        if let crate::intent::CommandResult::Error { reason } = &res {
+            return Err(reason.clone());
+        }
+        serde_json::to_value(res).map_err(|e| e.to_string())
+    };
+    let hooks = crate::script::ScriptHooks {
+        case_chart_resolver: Some(&resolver),
+        intent_executor: Some(&intent_exec),
+    };
+    let exec_res = crate::script::execute_script_with_hooks(script, max_steps, max_hits, &hooks)?;
+    crate::cases::save_script_result_to_case_in_dir(cases_root, exec_res, case_id, case_title, calc_title, notes)
+}
+
+#[cfg(test)]
+mod script_case_tests {
+    use super::*;
+
+    #[test]
+    fn pcalc_calculation_save_encrypt_delete_and_trash_restore_work() {
+        use crate::cases::{
+            delete_case_calculation_in_dir, export_case_calculation_in_dir, get_case_in_dir,
+            import_case_calculation_in_dir, list_trash_in_cases_dir, restore_trash_item_in_cases_dir,
+        };
+        use std::fs;
+
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp = std::env::temp_dir().join(format!("parabola_pcalc_test_{nanos}"));
+        let _ = fs::remove_dir_all(&tmp);
+        let cases_root = tmp.join("cases");
+        fs::create_dir_all(&cases_root).unwrap();
+
+        let script = r#"
+            TITLE "Saturn-Pluto 2020 Audit"
+            SCAN FROM 2019-11-01 TO 2020-03-01 STEP 2d WHERE
+                aspect(Saturn, Pluto, 0, 2.0) AND in_sign(Saturn, "Capricorn")
+            SELECT sign(Saturn), sep(Saturn, Pluto)
+        "#;
+
+        let (case_rec, calc_rec, created_new) = run_script_and_save_to_case_in_dir(
+            &cases_root,
+            script,
+            None,
+            None,
+            None,
+            Some("Verified historical window"),
+            None,
+            None,
+        )
+        .expect("run_script_and_save_to_case succeeds");
+        assert!(created_new);
+        assert_eq!(case_rec.calculations.len(), 1);
+        assert_eq!(calc_rec.format, "parabola-calc-v1");
+        assert!(calc_rec.hit_count >= 1);
+        assert!(
+            cases_root
+                .join(&case_rec.id)
+                .join("calculations")
+                .join(format!("{}.pcalc.json", calc_rec.id))
+                .is_file()
+        );
+
+        // Selective encryption of calculation item
+        crate::vault_crypto::encrypt_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+            false,
+            Some("calc-key-99"),
+            None,
+            None,
+            Some("Saturn-Pluto Audit"),
+        )
+        .unwrap();
+        crate::vault_crypto::lock_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+        );
+        let locked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert!(locked_case.calculations[0].is_locked);
+        assert!(locked_case.calculations[0].sections.is_empty());
+
+        crate::vault_crypto::unlock_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+            Some("calc-key-99"),
+            None,
+        )
+        .unwrap();
+        let unlocked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert!(!unlocked_case.calculations[0].is_locked);
+        assert!(!unlocked_case.calculations[0].sections.is_empty());
+
+        // Export .pcalc.json to file and re-import as copy
+        let pcalc_out = tmp.join("exported.pcalc.json");
+        let (_, bytes_written) = export_case_calculation_in_dir(
+            &cases_root,
+            &case_rec.id,
+            &calc_rec.id,
+            &pcalc_out.to_string_lossy(),
+        )
+        .unwrap();
+        assert!(bytes_written > 100);
+        let with_copy =
+            import_case_calculation_in_dir(&cases_root, &case_rec.id, &pcalc_out.to_string_lossy())
+                .unwrap();
+        assert_eq!(with_copy.calculations.len(), 2);
+
+        // Soft delete to Recovery Bin and restore
+        let after_del =
+            delete_case_calculation_in_dir(&cases_root, &case_rec.id, &calc_rec.id).unwrap();
+        assert_eq!(after_del.calculations.len(), 1);
+        let trash = list_trash_in_cases_dir(&cases_root);
+        let entry = trash
+            .iter()
+            .find(|t| t.kind == "calculation" && t.item_id == calc_rec.id)
+            .expect("expected trashed calculation");
+        restore_trash_item_in_cases_dir(&cases_root, &entry.trash_id).unwrap();
+        let restored = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert_eq!(restored.calculations.len(), 2);
+
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

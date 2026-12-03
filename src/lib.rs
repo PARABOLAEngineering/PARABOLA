@@ -2,10 +2,15 @@ pub mod benchmark;
 pub mod accessibility;
 pub mod accessibility_prefs;
 pub mod datetime_input;
+pub mod asteroid_catalog;
 pub mod asteroids;
 pub mod birthdata;
 pub mod bodies;
+pub mod chart_calc;
+pub mod chart_model;
+pub mod chart_settings;
 pub mod body_categories;
+pub mod body_category_store;
 pub mod midpoints;
 pub mod points;
 #[cfg(feature = "cli")]
@@ -60,6 +65,7 @@ pub mod research_intent;
 pub mod feature_registry;
 pub mod rival_import;
 pub mod sabian;
+pub mod temporal_vault;
 pub mod script;
 pub mod script_model;
 #[cfg(feature = "cli")]

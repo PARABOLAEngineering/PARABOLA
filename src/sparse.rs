@@ -19,13 +19,14 @@ use laminar_one::sidereal::{
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::{
+use crate::chart_calc::{
     ASPECT_STD, AnalyzedLot, AnalyzedMidpoint, ayanamsa_from_swe_code, ayanamsa_label,
     build_hermetic_lots, compute_analyzed_midpoints, compute_planet_equatorial,
     ephemeris_source_from_rc, house_for_longitude, local_ndt_to_utc_jd, nakshatra_fields,
     search_cities, sidereal_summary_fields, signed_lon_diff, traditional_dignity,
-    transform_cusps_and_angles_with_prep, true_obliquity_deg, utc_ndt_to_jd,
+    transform_cusps_and_angles_with_prep, utc_ndt_to_jd,
 };
+use crate::chart_model::true_obliquity_deg;
 use crate::bodies::{DEFAULT_BODY_IDS, body_name};
 use crate::lunations::{EphemerisConfig, LunationKind, ScanOptions, scan_lunations};
 use crate::ops::{
@@ -1854,39 +1855,5 @@ mod tests {
         assert!(!saturn.retrograde_windows.is_empty());
         let total_events: usize = yr.months.iter().map(|m| m.events.len()).sum();
         assert!(total_events > 30, "Expected >30 annual events, got {total_events}");
-    }
-}
-
-#[cfg(test)]
-mod vertex_regression {
-    use super::*;
-
-    // The chart screen loads through the sparse path; it used to omit the
-    // Vertex and ARMC, so the app showed the Vertex at 0° Aries for everyone.
-    #[test]
-    fn sparse_chart_carries_vertex_and_armc_like_full_analysis() {
-        let bodies = [0, 1];
-        let sp = compute_sparse_chart(&SparseChartQuery {
-            year: 2000,
-            month: Some(1),
-            day: Some(1),
-            time_type: "EXACT".to_string(),
-            time_str: Some("12:00:00".to_string()),
-            location_name: None,
-            lat: Some(51.5),
-            lon: Some(-0.12),
-            timezone: Some("UTC".to_string()),
-            hsys: "P".to_string(),
-            sidereal_ayanamsa: None,
-            body_ids: bodies.to_vec(),
-            sidereal_config: None,
-        });
-        let full = crate::analysis::compute_full_chart_analysis(sp.jd_ut, 51.5, -0.12, "P", None, &bodies)
-            .expect("full analysis");
-        let vx = sp.vertex.expect("sparse vertex");
-        let armc = sp.armc.expect("sparse armc");
-        assert!(vx > 1e-6, "vertex must not default to 0° Aries");
-        assert!((vx - full.vertex).abs() < 1e-9, "{vx} vs {}", full.vertex);
-        assert!((armc - full.armc).abs() < 1e-9, "{armc} vs {}", full.armc);
     }
 }

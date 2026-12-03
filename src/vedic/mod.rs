@@ -6,6 +6,7 @@
 
 pub mod ashtakavarga;
 pub mod nakshatra_adv;
+pub mod nakshatras;
 pub mod shadbala;
 pub mod varga;
 pub mod yogas;

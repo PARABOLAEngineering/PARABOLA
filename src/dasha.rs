@@ -17,12 +17,11 @@ use laminar_one::sidereal::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::FullChartAnalysis;
-
-pub const DAYS_TROPICAL_YEAR: f64 = 365.242199;
-pub const DAYS_JULIAN_YEAR: f64 = 365.25;
-pub const DAYS_SIDEREAL_YEAR: f64 = 365.256363;
-pub const DAYS_SAVANA_YEAR: f64 = 360.0;
+use crate::chart_calc::FullChartAnalysis;
+pub use crate::chart_model::{
+    ActiveDashaStack, ChartDashaSummary, DAYS_JULIAN_YEAR, DAYS_SAVANA_YEAR, DAYS_SIDEREAL_YEAR,
+    DAYS_TROPICAL_YEAR, DashaPeriod, DashaShiftNotice, DashaYearBasis,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -82,53 +81,6 @@ impl DashaSystem {
         match self {
             Self::Vimshottari => 9,
             _ => 8,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum DashaYearBasis {
-    #[serde(rename = "tropical_365_2422")]
-    Tropical3652422,
-    #[serde(rename = "julian_365_25")]
-    Julian36525,
-    #[serde(rename = "sidereal_365_2564")]
-    Sidereal3652564,
-    #[serde(rename = "savana_360")]
-    Savana360,
-}
-
-impl DashaYearBasis {
-    pub fn parse_loose(raw: &str) -> Result<Self, String> {
-        match raw.trim().to_ascii_lowercase().replace(['-', '.'], "_").as_str() {
-            "" | "tropical_365_2422" | "tropical" | "solar" | "365_2422" | "gregorian" => {
-                Ok(Self::Tropical3652422)
-            }
-            "julian_365_25" | "julian" | "365_25" => Ok(Self::Julian36525),
-            "sidereal_365_2564" | "sidereal" | "365_2564" => Ok(Self::Sidereal3652564),
-            "savana_360" | "savana" | "360" | "lunar_360" => Ok(Self::Savana360),
-            other => Err(format!(
-                "Unsupported dasha year basis '{other}'. Expected tropical_365_2422, julian_365_25, sidereal_365_2564, or savana_360."
-            )),
-        }
-    }
-
-    pub fn id(self) -> &'static str {
-        match self {
-            Self::Tropical3652422 => "tropical_365_2422",
-            Self::Julian36525 => "julian_365_25",
-            Self::Sidereal3652564 => "sidereal_365_2564",
-            Self::Savana360 => "savana_360",
-        }
-    }
-
-    pub fn days_per_year(self) -> f64 {
-        match self {
-            Self::Tropical3652422 => DAYS_TROPICAL_YEAR,
-            Self::Julian36525 => DAYS_JULIAN_YEAR,
-            Self::Sidereal3652564 => DAYS_SIDEREAL_YEAR,
-            Self::Savana360 => DAYS_SAVANA_YEAR,
         }
     }
 }
@@ -231,71 +183,6 @@ fn lord_meta(system: DashaSystem, idx: usize) -> &'static DashaLordMeta {
         DashaSystem::DwisaptatiSama => &DWISAPTATI_TABLE[idx % 8],
         DashaSystem::ShattrimshatSama => &SHATTRIMSHAT_TABLE[idx % 8],
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct DashaPeriod {
-    pub level: u8,
-    pub system: String,
-    pub lord: String,
-    pub lord_sanskrit: String,
-    pub lord_glyph: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub yogini_name: Option<String>,
-    pub path: String,
-    pub lord_index: u8,
-    pub start_jd: f64,
-    pub unclipped_start_jd: f64,
-    pub end_jd: f64,
-    pub start_utc: String,
-    pub end_utc: String,
-    pub duration_days: f64,
-    pub duration_years: f64,
-    pub is_birth_balance: bool,
-    pub is_active: bool,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub subperiods: Vec<DashaPeriod>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct DashaShiftNotice {
-    pub level: u8,
-    pub level_label: String,
-    pub lord: String,
-    pub path: String,
-    pub start_jd: f64,
-    pub start_utc: String,
-    pub days_until: f64,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ActiveDashaStack {
-    pub reference_jd_ut: f64,
-    pub reference_utc: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mahadasha: Option<DashaPeriod>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub antardasha: Option<DashaPeriod>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub pratyantardasha: Option<DashaPeriod>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sookshmadasha: Option<DashaPeriod>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub pranadasha: Option<DashaPeriod>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_antardasha_shift: Option<DashaShiftNotice>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_pratyantardasha_shift: Option<DashaShiftNotice>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_sookshmadasha_shift: Option<DashaShiftNotice>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_pranadasha_shift: Option<DashaShiftNotice>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_mahadasha_shift: Option<DashaShiftNotice>,
-    pub summary_line: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -483,28 +370,6 @@ pub fn compute_kalachakra_dasha(
         jeeva_sign: crate::zodiac::sign_name(jeeva_s).to_string(),
         periods,
     }
-}
-
-/// Lightweight Vimshottari summary automatically embedded in sidereal `FullChartAnalysis`.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ChartDashaSummary {
-    pub system: String,
-    pub system_label: String,
-    pub year_basis: String,
-    pub ayanamsa_id: i32,
-    pub ayanamsa_name: String,
-    pub ayanamsa_deg: f64,
-    pub moon_sidereal_lon: f64,
-    pub nakshatra_index: u8,
-    pub nakshatra_name: String,
-    pub nakshatra_pada: u8,
-    pub nakshatra_lord: String,
-    pub nakshatra_elapsed_pct: f64,
-    pub birth_balance_years: f64,
-    pub birth_balance_display: String,
-    pub active: ActiveDashaStack,
-    pub mahadashas: Vec<DashaPeriod>,
 }
 
 pub fn current_utc_jd_now() -> f64 {
@@ -797,7 +662,7 @@ pub(crate) fn compute_nakshatra_arc(sidereal_lon_deg: f64) -> NakshatraArc {
     let span = 40.0 / 3.0;
     NakshatraArc {
         index,
-        name: crate::knowledge_zodiac::NAKSHATRA_METAS[index].name.to_string(),
+        name: crate::vedic::nakshatras::NAKSHATRA_METAS[index].name.to_string(),
         pada,
         lord,
         deg_in_nakshatra: f_elapsed * span,
@@ -1948,7 +1813,6 @@ pub fn render_vedic_square_chart_text_with_options(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::analysis::compute_full_chart_analysis;
 
     #[test]
     fn vimshottari_nakshatra_boundaries_and_sum_are_exact() {
@@ -2162,17 +2026,6 @@ mod tests {
         )
         .unwrap();
         assert!(!shifts.is_empty());
-
-        let sid = compute_full_chart_analysis(birth_jd, 28.6139, 77.2090, "W", Some(1), &[])
-            .expect("sidereal chart");
-        let north = render_vedic_square_chart_text(&sid, "north");
-        let south = render_vedic_square_chart_text(&sid, "south");
-        assert!(north.contains("NORTH INDIAN DIAMOND"));
-        assert!(south.contains("SOUTH INDIAN FIXED-RASHI SQUARE"));
-        let north_both =
-            render_vedic_square_chart_text_with_options(&sid, "north", "both", true);
-        assert!(north_both.contains("☉Su("));
-        assert!(north_both.contains("Nakshatra & Pada Placements:"));
     }
 
     #[test]

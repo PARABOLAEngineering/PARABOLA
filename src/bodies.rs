@@ -18,8 +18,7 @@ use laminar_one::bindings::{
     SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA, SE_VULKANUS, SE_WHITE_MOON, SE_ZEUS,
 };
 
-/// Synthetic body ID representing the opposite Lunar Node (`North Node + 180°`).
-pub const SOUTH_NODE_ID: i32 = -101;
+pub use crate::chart_model::SOUTH_NODE_ID;
 
 /// A known body: its legacy ephemeris ID (or synthetic negative ID) and a display name.
 #[derive(Debug, Clone, Copy)]
@@ -79,7 +78,7 @@ pub const KNOWN_BODIES: &[BodyDef] = &[
 
 /// Canonicalizes alias asteroid IDs (`SE_AST_OFFSET + 1..=4`) onto `SE_CERES..=SE_VESTA`.
 pub const fn canonical_body_id(id: i32) -> i32 {
-    crate::asteroids::canonical_body_id(id)
+    crate::asteroid_catalog::canonical_body_id(id)
 }
 
 /// Display name for a body ID. Resolves all built-in bodies AND all 300 NASA NAIF
@@ -92,7 +91,7 @@ pub fn body_name(id: i32) -> String {
     if let Some(found) = KNOWN_BODIES.iter().find(|b| b.id == cid) {
         return found.name.to_string();
     }
-    if let Some(ast) = crate::asteroids::lookup_asteroid_by_body_id(cid) {
+    if let Some(ast) = crate::asteroid_catalog::lookup_asteroid_by_body_id(cid) {
         return ast.name.to_string();
     }
     format!("Body{id}")
@@ -138,7 +137,7 @@ pub fn parse_body_spec(raw: &str) -> Result<i32, String> {
         "fortune" | "partoffortune" | "pof" => Ok(crate::points::FORTUNE_ID),
         "spirit" | "partofspirit" => Ok(crate::points::SPIRIT_ID),
         "ketu" => Ok(SOUTH_NODE_ID),
-        _ => crate::asteroids::parse_asteroid_spec(trimmed)
+        _ => crate::asteroid_catalog::parse_asteroid_spec(trimmed)
             .map_err(|_| format!("Unknown celestial body '{raw}'")),
     }
 }

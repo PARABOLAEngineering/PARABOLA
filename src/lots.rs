@@ -1,7 +1,7 @@
 //! Seven Hermetic Lots (Golden Circle)
 //! Pure compiled-in math: personal_point + significator - trigger.
 
-use crate::ops::Chart;
+use crate::chart_model::Chart;
 use crate::zr::Planet;
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Hash)]
@@ -602,7 +602,7 @@ pub fn compute_jyotish_special_points(
         other => other,
     };
 
-    let dt_utc = crate::ops::jd_to_utc(jd_ut);
+    let dt_utc = crate::chart_model::jd_to_utc(jd_ut);
     let fallback_wd = dt_utc.weekday().num_days_from_sunday() as u8;
 
     let (sr_jd_opt, ss_jd_opt, nsr_jd_opt, polar_note) = match next_sr {
@@ -628,7 +628,7 @@ pub fn compute_jyotish_special_points(
         let hours_from_sr = (jd_ut - sr) * 24.0;
         let (sr_sun_lon, _) = sidereal_sun_and_asc_at_jd(sr, lat, lon, ayanamsa_id);
         // Vedic Vara runs sunrise-to-sunrise; approximate local solar day via lon/15h shift on sr
-        let sr_local_dt = crate::ops::jd_to_utc(sr + lon / 360.0);
+        let sr_local_dt = crate::chart_model::jd_to_utc(sr + lon / 360.0);
         let vara_wd = sr_local_dt.weekday().num_days_from_sunday() as u8;
 
         let special_lagnas = compute_special_lagnas_raw(
@@ -770,7 +770,7 @@ mod jyotish_lots_tests {
 
     #[test]
     fn batch_c_hermetic_lots_all_seven_reverse_by_sect_with_paulus_base_lots() {
-        use crate::ops::{ChartOptions, PlanetPosition};
+        use crate::chart_model::{ChartOptions, PlanetPosition};
         let mut chart = Chart {
             jd_ut: 2451545.0,
             planets: vec![

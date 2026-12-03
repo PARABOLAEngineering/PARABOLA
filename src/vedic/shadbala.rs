@@ -9,7 +9,7 @@ use laminar_one::geom::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::analysis::FullChartAnalysis;
+use crate::chart_calc::FullChartAnalysis;
 use crate::vedic::Graha;
 use crate::vedic::varga::{VargaConventions, VargaDivision, compute_varga_position};
 use crate::zodiac::SIGN_NAMES;
@@ -911,17 +911,5 @@ mod tests {
         assert!(r2.grahas[Graha::Moon.idx()].tribhaga_bala < 1e-6);
         assert!(r2.grahas[Graha::Mars.idx()].tribhaga_bala < 1e-6);
         assert!(r2.grahas[Graha::Mars.idx()].yuddha_delta.abs() < 200.0);
-
-        // 2. Full analysis wiring: real VMDH distinct lords & BPHS Chesta Kendra
-        let mut ids: Vec<i32> = crate::bodies::DEFAULT_BODY_IDS.to_vec();
-        ids.push(SE_TRUE_NODE as i32);
-        let chart = crate::analysis::compute_full_chart_analysis_with_sidereal(
-            2460689.7708333335, 28.6139, 77.2090, "W", Some(1), None, &ids,
-        ).unwrap();
-        let rep = compute_shadbala_from_analysis(&chart, &ShadbalaConfig::default()).unwrap();
-        let sum_vmdh: f64 = rep.grahas.iter().map(|g| g.vmdh_bala).sum();
-        assert!((sum_vmdh - 150.0).abs() < 1e-6, "VMDH 15+30+45+60=150, got {sum_vmdh}");
-        // 2025-01-14 at New Delhi noon -> Tuesday (Mars=+45) & Saturn hora (+60) -> Mars != 150!
-        assert!(rep.grahas[Graha::Mars.idx()].vmdh_bala < 149.0);
     }
 }

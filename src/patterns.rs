@@ -27,6 +27,8 @@ use laminar_one::swe_set_sid_mode_if_changed;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
+pub use crate::chart_model::{AspectChannel, MoonPhaseOctant};
+
 use crate::bodies::{DEFAULT_BODY_IDS, body_name};
 use crate::cases::{get_case_in_dir, list_cases_in_dir, resolve_vault_cases_dir};
 use crate::knowledge::{
@@ -172,107 +174,6 @@ pub fn aspect_label_for_angle(angle_deg: f64) -> String {
 // Moon Phases (8 Octants) & Public Data Models
 // ─────────────────────────────────────────────────────────────────────────────
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum MoonPhaseOctant {
-    NewMoon,
-    WaxingCrescent,
-    FirstQuarter,
-    WaxingGibbous,
-    FullMoon,
-    WaningGibbous,
-    LastQuarter,
-    WaningCrescent,
-}
-
-impl MoonPhaseOctant {
-    pub const ALL: [MoonPhaseOctant; 8] = [
-        Self::NewMoon,
-        Self::WaxingCrescent,
-        Self::FirstQuarter,
-        Self::WaxingGibbous,
-        Self::FullMoon,
-        Self::WaningGibbous,
-        Self::LastQuarter,
-        Self::WaningCrescent,
-    ];
-
-    pub fn from_elongation_deg(elong_deg: f64) -> Self {
-        let phase = elong_deg.rem_euclid(360.0);
-        if phase < 22.5 || phase >= 337.5 {
-            Self::NewMoon
-        } else if phase < 67.5 {
-            Self::WaxingCrescent
-        } else if phase < 112.5 {
-            Self::FirstQuarter
-        } else if phase < 157.5 {
-            Self::WaxingGibbous
-        } else if phase < 202.5 {
-            Self::FullMoon
-        } else if phase < 247.5 {
-            Self::WaningGibbous
-        } else if phase < 292.5 {
-            Self::LastQuarter
-        } else {
-            Self::WaningCrescent
-        }
-    }
-
-    pub fn octant_index(self) -> u8 {
-        match self {
-            Self::NewMoon => 0,
-            Self::WaxingCrescent => 1,
-            Self::FirstQuarter => 2,
-            Self::WaxingGibbous => 3,
-            Self::FullMoon => 4,
-            Self::WaningGibbous => 5,
-            Self::LastQuarter => 6,
-            Self::WaningCrescent => 7,
-        }
-    }
-
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::NewMoon => "New Moon",
-            Self::WaxingCrescent => "Waxing Crescent",
-            Self::FirstQuarter => "First Quarter",
-            Self::WaxingGibbous => "Waxing Gibbous",
-            Self::FullMoon => "Full Moon",
-            Self::WaningGibbous => "Waning Gibbous",
-            Self::LastQuarter => "Last Quarter",
-            Self::WaningCrescent => "Waning Crescent",
-        }
-    }
-
-    pub fn symbol(self) -> &'static str {
-        match self {
-            Self::NewMoon => "🌑",
-            Self::WaxingCrescent => "🌒",
-            Self::FirstQuarter => "🌓",
-            Self::WaxingGibbous => "🌔",
-            Self::FullMoon => "🌕",
-            Self::WaningGibbous => "🌖",
-            Self::LastQuarter => "🌗",
-            Self::WaningCrescent => "🌘",
-        }
-    }
-
-    pub fn parse_loose(raw: &str) -> Result<Self, String> {
-        let norm = raw.trim().to_ascii_lowercase().replace(['_', '-', ' '], "");
-        match norm.as_str() {
-            "newmoon" | "new" | "0" => Ok(Self::NewMoon),
-            "waxingcrescent" | "1" => Ok(Self::WaxingCrescent),
-            "firstquarter" | "waxingquarter" | "2" => Ok(Self::FirstQuarter),
-            "waxinggibbous" | "3" => Ok(Self::WaxingGibbous),
-            "fullmoon" | "full" | "4" => Ok(Self::FullMoon),
-            "waninggibbous" | "disseminating" | "5" => Ok(Self::WaningGibbous),
-            "lastquarter" | "thirdquarter" | "waningquarter" | "6" => Ok(Self::LastQuarter),
-            "waningcrescent" | "balsamic" | "7" => Ok(Self::WaningCrescent),
-            _ => Err(format!("Unknown Moon phase '{raw}'")),
-        }
-    }
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub enum PatternMatchMode {
@@ -311,15 +212,6 @@ pub enum PatternTarget {
         #[serde(default, alias = "natal_body_id", skip_serializing_if = "Option::is_none")]
         natal_body_id: Option<i32>,
     },
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum AspectChannel {
-    #[default]
-    Zodiacal,
-    Antiscia,
-    ContraAntiscia,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

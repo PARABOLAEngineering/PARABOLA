@@ -1,5 +1,5 @@
 use crate::lots::normalize_deg;
-use crate::ops::ZodiacCalculation;
+use crate::chart_model::ZodiacCalculation;
 use laminar_one::bindings::{
     SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_SATURN, SE_SIDM_FAGAN_BRADLEY, SE_SUN, SE_VENUS,
     SEFLG_EQUATORIAL, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, int32, swe_calcvec_ut,
@@ -233,7 +233,7 @@ pub fn build_lunation_context(
 pub fn is_out_of_bounds(jd: f64, ipl: i32) -> bool {
     let eph = EphemerisConfig::default();
     let (_, _, _, _, dec, _) = planet_vector(jd, ipl, &eph);
-    dec.abs() > crate::analysis::true_obliquity_deg(jd)
+    dec.abs() > crate::chart_model::true_obliquity_deg(jd)
 }
 
 /// Hellenistic void-of-course Moon check: scan until exact Moon sign ingress for any
