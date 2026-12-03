@@ -48,6 +48,7 @@ pub struct SiderealConfig {
     #[serde(default)]
     pub frame_bias: FrameBiasModel,
     /// Ayanamsha zero-point convention.
+    #[serde(deserialize_with = "deserialize_ayanamsha")]
     pub ayanamsha: Ayanamsha,
     /// Target celestial reference plane / frame.
     pub frame: ReferenceFrame,
@@ -67,6 +68,15 @@ pub struct SiderealConfig {
     /// Optional human preset tag retained for UI & ledger reproducibility.
     #[serde(default)]
     pub preset_name: Option<String>,
+}
+
+/// Resolves `{"kind":"presetId","params":n}` to the named ayanamsha it stands for, so UIs can send
+/// a bare preset id and still get the named variant's behaviour (e.g. star locking for True Citra).
+fn deserialize_ayanamsha<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Ayanamsha, D::Error> {
+    match Ayanamsha::deserialize(d)? {
+        Ayanamsha::PresetId(id) => Ayanamsha::from_preset_id(id as i32).map_err(serde::de::Error::custom),
+        other => Ok(other),
+    }
 }
 
 impl Default for SiderealConfig {

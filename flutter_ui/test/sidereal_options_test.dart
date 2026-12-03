@@ -5,6 +5,8 @@ import 'package:flutter_ui/screens/sidereal_observatory_screen.dart';
 import 'package:flutter_ui/theme.dart';
 import 'package:flutter_ui/widgets/advanced_sidereal_options_dropdown.dart';
 
+import 'support/core_catalogs.dart';
+
 void main() {
   testWidgets(
       'Advanced Sidereal Options starts collapsed, expands, emits presets, and enforces model compatibility',
@@ -28,6 +30,7 @@ void main() {
             padding: const EdgeInsets.all(16),
             child: AdvancedSiderealOptionsDropdown(
               ayanamshaId: latestAyaId,
+              siderealCatalog: kTestSiderealCatalog,
               onAyanamshaIdChanged: (id) => latestAyaId = id,
               onChanged: (cfg) => latestConfig = cfg,
               onOpenObservatory: () => observatoryTapped = true,
@@ -71,7 +74,7 @@ void main() {
     // Switch Precession -> Legacy IAU 1976: incompatible IAU 2000A must auto-adjust!
     await tester.tap(find.byKey(const Key('sidereal_precession_dropdown')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Legacy IAU 1976').last);
+    await tester.tap(find.text('Legacy IAU 1976 (Lieske)').last);
     await tester.pumpAndSettle();
 
     expect(latestConfig!['precession']['kind'], 'legacyIau1976');
