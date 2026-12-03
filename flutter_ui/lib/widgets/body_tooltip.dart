@@ -23,12 +23,16 @@ class BodyTooltipData {
   /// The chart's aspects: maps with bodyA, bodyB, type, orb.
   final List<Map<String, dynamic>> aspects;
 
+  /// The core's essential dignity ("Domicile", "Exaltation & ...", ...), or null.
+  final String? dignity;
+
   const BodyTooltipData({
     required this.name,
     required this.lon,
     this.speedLon,
     this.house,
     this.aspects = const [],
+    this.dignity,
   });
 
   factory BodyTooltipData.fromPlanet(
@@ -41,6 +45,7 @@ class BodyTooltipData {
     speedLon: (p['speedLon'] as num?)?.toDouble(),
     house: hasHouses ? (p['house'] as num?)?.toInt() : null,
     aspects: aspects,
+    dignity: p['dignity'] as String?,
   );
 
   ZodiacSignKbMeta get sign =>
@@ -452,7 +457,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
         _heading('In this chart'),
         _placement(
           '${sign.glyph} In ${sign.name}',
-          _signLine(d.name, sign),
+          _signLine(d.name, sign, d.dignity),
           _tag('${sign.glyph} ${sign.name}', slug: sign.slugUri),
         ),
         if (house != null)
@@ -493,20 +498,15 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
   }
 
   /// Element, modality, rulership and the body's dignity in [sign].
-  static String _signLine(String body, ZodiacSignKbMeta sign) {
-    bool names(String field) =>
-        field.toLowerCase().startsWith(body.toLowerCase());
-    final dignity =
-        names(sign.traditionalRuler) ||
-            (sign.modernRuler != null && names(sign.modernRuler!))
-        ? '$body is at home here (domicile): its nature flows freely.'
-        : names(sign.exaltation)
-        ? '$body is exalted here: honoured and at its best.'
-        : names(sign.detriment)
-        ? '$body is in detriment here: working against the sign\'s grain.'
-        : names(sign.fall)
-        ? '$body is in fall here: its expression is muted.'
-        : '$body acts through ${sign.name}\'s style, guided by its ruler ${sign.traditionalRuler}.';
+  static String _signLine(String body, ZodiacSignKbMeta sign, String? coreDignity) {
+    // "Domicile & Exaltation" reads as domicile, "Detriment & Fall" as detriment.
+    final dignity = switch (coreDignity?.split(' & ').first) {
+      'Domicile' => '$body is at home here (domicile): its nature flows freely.',
+      'Exaltation' => '$body is exalted here: honoured and at its best.',
+      'Detriment' => '$body is in detriment here: working against the sign\'s grain.',
+      'Fall' => '$body is in fall here: its expression is muted.',
+      _ => '$body acts through ${sign.name}\'s style, guided by its ruler ${sign.traditionalRuler}.',
+    };
     return '${sign.element} · ${sign.modality.split(' ').first} · ruled by '
         '${sign.traditionalRuler}${sign.modernRuler != null ? ' (modern: ${sign.modernRuler})' : ''}. $dignity';
   }
