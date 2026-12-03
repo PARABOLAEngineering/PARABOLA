@@ -1,45 +1,79 @@
-# F-Droid & Pure-FOSS Android Release Guide
+# F-Droid Release Guide
 
-PARABOLA is **100% pure-FOSS** in Git under application ID **`org.deptoftheunseen.PARABOLA`**, with zero proprietary ad SDKs, Google Play Services, or telemetry libraries anywhere in the repository or release builds.
+PARABOLA is published on F-Droid as **`org.deptoftheunseen.PARABOLA`**. The
+recipe lives in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml);
+store text and images live in [`fastlane/metadata/android/`](fastlane/metadata/android/),
+which F-Droid reads from the tagged commit.
 
-## 1. How F-Droid / Pure-FOSS Release Builds Work
+## What the F-Droid build does
 
-1. The checked-in tree in `flutter_ui/` (`pubspec.yaml`, `AndroidManifest.xml`, `build.gradle.kts`) is canonical pure-FOSS out of the box and preserves all assets (`assets/knowledge/nasa/`, `assets/knowledge/sabian/`, `assets/ebooks/`), `CHANGE_WIFI_MULTICAST_STATE`, EPUB/PDF/HTML `<queries>`, and `@xml/network_security_config`.
-2. [`scripts/build_android_apk.sh`](scripts/build_android_apk.sh) builds pure-FOSS split APKs by default, and accepts `--fdroid --unsigned --abis arm64-v8a` for deterministic unsigned F-Droid verification.
-3. During F-Droid's `rm:` step in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml), prebuilt binaries (`dist`, `location.soa.bin`, `jniLibs`, `ephe_blob.bin`, `list.zip`, `windows/prebuilt`) are purged before scanning.
-4. [`build.rs`](build.rs) deterministically regenerates `location.soa.bin` in `OUT_DIR` directly from plain-text `location.tsv` during Cargo compilation, and `pack_ephe.py` packs `ephe_blob.bin` from `.se1` sources.
+From a fresh clone of the tag, F-Droid:
 
-## 2. Building Locally & Auditing the F-Droid APK
+1. Deletes the desktop/iOS/web trees it does not need (`rm:`).
+2. Installs Debian's `rustup`, pins Rust **1.100.0**, adds the
+   `aarch64-linux-android` target and fetches crates (`cargo fetch --locked`).
+3. Runs `flutter pub get --enforce-lockfile` with Flutter **3.50.1** (srclib)
+   into `flutter_ui/.pub-cache`, which is deleted before the source scan.
+4. Downloads the packed ephemeris with
+   [`scripts/fetch_ephemeris_blob.sh`](scripts/fetch_ephemeris_blob.sh),
+   which refuses any file whose SHA-256 differs from
+   [`core/LaminarOne/ephe/EPHE_SOURCE`](core/LaminarOne/ephe/EPHE_SOURCE).
+   It is public-domain NASA/JPL and USNO data in PARABOLA's own clean-room
+   format; regenerating it takes ~4 GB of JPL kernels
+   (`core/LaminarOne/pack_de441.rs`, `pack_ephe.py`), which F-Droid's build
+   server cannot fetch.
+5. Builds one unsigned arm64-v8a APK with
+   `scripts/build_android_apk.sh --fdroid --version-code $$VERCODE$$`;
+   F-Droid signs it with its own key.
+
+The app declares the **NonFreeNet** anti-feature for its two optional
+services: Google Drive backup and the Gemini assistant (user's own key).
+There are no Google Play Services, Firebase, ML Kit, ads or analytics.
+
+## Releasing a version
+
+1. **Version:** set `version: X.Y.Z+N` in `flutter_ui/pubspec.yaml`.
+   F-Droid reads `N` as the versionCode, so it must go up every release.
+2. **Changelog:** add `fastlane/metadata/android/en-US/changelogs/N.txt`
+   (500 characters at most).
+3. **Ephemeris (only when the data changed):**
+   `scripts/publish_ephemeris_release.sh ephemeris-mobile-<k>` packs the
+   mobile profile, uploads it as a GitHub release asset and rewrites
+   `EPHE_SOURCE`; commit that file.
+4. **Tag:** `git tag -s vX.Y.Z && git push origin vX.Y.Z`. After the first
+   release, F-Droid's checkupdates finds new `v*` tags and adds the build
+   entries itself.
+
+## First submission
+
+1. Publish the ephemeris asset pinned in `EPHE_SOURCE` (step 3 above, with
+   tag `ephemeris-mobile-1`; the pin already matches today's blob).
+2. Tag `v1.0.0` with `pubspec.yaml` at `1.0.0+1`.
+3. Fork <https://gitlab.com/fdroid/fdroiddata>, copy the recipe to
+   `metadata/org.deptoftheunseen.PARABOLA.yml`, run
+   `fdroid lint org.deptoftheunseen.PARABOLA`, `fdroid rewritemeta` and,
+   if you have a build VM, `fdroid build -v -l org.deptoftheunseen.PARABOLA`,
+   then open a merge request with the *App inclusion* template.
+4. Expect the reviewers to ask about the downloaded ephemeris (step 4 above):
+   point them to `CLEANROOM_PROVENANCE.md` and the packing tools.
+
+## Checking locally
 
 ```bash
-# Build pure-FOSS unsigned release APK (arm64-v8a) and restore store tree afterward
-./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a
+# Same build the recipe runs (unsigned, arm64-v8a, mobile ephemeris)
+./scripts/fetch_ephemeris_blob.sh
+./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a --profile mobile --version-code 1
 
-# Run full source + fastlane + APK manifest/DEX compliance audit
-./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
+# Source, fastlane and APK checks
+./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk
 ```
 
-Outputs are written to `dist/fdroid/`:
-- `org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk`
-- `SHA256SUMS.txt`
+## Signed builds outside F-Droid
 
-## 3. Production Store Signing (GitHub Releases / Play)
-
-Never commit keystores or `key.properties` (both are ignored in [`.gitignore`](.gitignore)). PARABOLA **refuses silent debug-keystore fallback** on release builds; to sign a release APK/AAB for direct GitHub distribution or store uploads, either:
-
-- Create `flutter_ui/android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), **or**
-- Export `PARABOLA_KEYSTORE_PATH`, `PARABOLA_KEYSTORE_PASSWORD`, `PARABOLA_KEY_ALIAS`, and `PARABOLA_KEY_PASSWORD`.
-
-Pass `--unsigned` (or `-PparabolaUnsignedRelease=true`) when producing unsigned F-Droid / verification APKs. Without `--fdroid`, `./scripts/build_android_apk.sh` builds pure-FOSS signed split APKs into `dist/android-signed/`.
-
-## 4. Submitting to F-Droid (`fdroiddata`)
-
-1. `core/LaminarOne` is tracked directly in this repository (it is not a submodule). Verify `Repo:`, `SourceCode:`, and `IssueTracker:` URLs in [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml) match your public GitHub repository.
-2. Tag the release cleanly on GitHub (e.g., `git tag -s v1.0.0 && git push origin v1.0.0`).
-3. Verify Fastlane assets under [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt) (`icon.png` 512x512 RGBA PNG, `short_description.txt` <= 80 chars, `changelogs/1.txt` <= 500 chars) are committed on the tagged commit.
-4. Copy [`fdroid/org.deptoftheunseen.PARABOLA.yml`](fdroid/org.deptoftheunseen.PARABOLA.yml) into `metadata/org.deptoftheunseen.PARABOLA.yml` in a fork of `fdroid/fdroiddata`, run `fdroid lint org.deptoftheunseen.PARABOLA` and `fdroid build -v org.deptoftheunseen.PARABOLA`, and open an MR!
-   - *Multi-ABI tip*: To ship separate `armeabi-v7a` / `x86_64` APKs via F-Droid with unique `versionCode`s, add extra entries under `Builds:` passing `--version-code 2 --abis armeabi-v7a`, etc.
-
-## 5. Privacy Pre-Push Check
-
-Run `./scripts/verify_release_readiness.sh` before every push or tag to confirm zero personal `PARABOLA_VAULT/` files, scratch charts, credentials, or keystores are tracked in `git ls-files`.
+Never commit keystores or `key.properties`. Release builds refuse to fall
+back to the debug key: create `flutter_ui/android/key.properties`
+(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) or export
+`PARABOLA_KEYSTORE_PATH`, `PARABOLA_KEYSTORE_PASSWORD`, `PARABOLA_KEY_ALIAS`
+and `PARABOLA_KEY_PASSWORD`. Without `--fdroid`,
+`./scripts/build_android_apk.sh` writes signed split APKs to
+`dist/android-signed/`.

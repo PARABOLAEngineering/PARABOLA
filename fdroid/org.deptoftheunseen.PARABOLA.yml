@@ -38,6 +38,7 @@ Builds:
       - browser_extension
       - packaging
       - snap
+      - tools/report-relay
     prebuild:
       - rustup default 1.100.0
       - rustup target add aarch64-linux-android
@@ -46,12 +47,14 @@ Builds:
       - $$flutter$$/bin/flutter config --no-analytics
       - $$flutter$$/bin/flutter pub get --enforce-lockfile
       - ../scripts/fetch_ephemeris_blob.sh
+    scanignore:
+      - core/LaminarOne/ephe/ephe_blob.bin
     scandelete:
       - flutter_ui/.pub-cache
     build:
       - export PATH="$$flutter$$/bin:$PATH" PUB_CACHE=$(pwd)/.pub-cache
-      - ../scripts/build_android_apk.sh --fdroid --no-pub-get --unsigned --abis arm64-v8a
-        --profile mobile --version-code $$VERCODE$$
+      - ../scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a --profile
+        mobile --version-code $$VERCODE$$
     ndk: 30.0.16248370
 
 AutoUpdateMode: Version
