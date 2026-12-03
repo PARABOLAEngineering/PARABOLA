@@ -10,6 +10,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
+import '../widgets/body_categories.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
@@ -598,6 +599,18 @@ class _ACGViewScreenState extends State<ACGViewScreen>
 
     final narrowBar = MediaQuery.sizeOf(context).width < 600;
     final barActions = <(Key?, IconData, String, VoidCallback)>[
+      if (_jdUt != null)
+        (const Key('acg_bodies_btn'), PIcons.adjust_rounded, 'Choose Bodies', () async {
+          final picked = await showBodySelectionSheet(
+            context,
+            title: 'Bodies on the map',
+            initial: _bodyIds ??
+                AppThemeController.instance.defaultChartSettings.effectiveBodyIds(),
+          );
+          if (picked == null || !mounted) return;
+          setState(() => _bodyIds = picked.toList());
+          _fetchAcgData();
+        }),
       if (ParabolaFeatureGates.castingEnabled)
         (const Key('acg_cast_btn'), PIcons.cast_rounded, 'Cast 3D Globe to Wide Display', () {
           CastSessionService.instance.syncContext(

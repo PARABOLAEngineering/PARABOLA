@@ -80,7 +80,7 @@ fn save(root: &Path, store: &Store) -> Result<(), String> {
 }
 
 /// True for any ID the app can name: catalog bodies, asteroids, virtual points.
-fn is_known_body(id: i32) -> bool {
+pub fn is_known_body(id: i32) -> bool {
     id >= laminar_one::bindings::SE_AST_OFFSET as i32 || crate::bodies::body_name(id) != format!("Body{id}")
 }
 

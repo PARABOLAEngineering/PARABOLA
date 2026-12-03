@@ -285,3 +285,95 @@ Future<void> showBodyCategoryMembership(
     }),
   );
 }
+
+/// A body picker for any feature: the category bar over every point,
+/// grouped by family. Returns the chosen IDs, or null when dismissed.
+/// [maxCount] caps the selection (e.g. widget slots).
+Future<Set<int>?> showBodySelectionSheet(
+  BuildContext context, {
+  required Iterable<int> initial,
+  String title = 'Choose bodies',
+  int? maxCount,
+  bool allowEmpty = false,
+}) {
+  var selection = initial.toSet();
+  final seen = {...selection};
+  var cats = loadBodyCategories(seen);
+  final bridge = ParabolaBridge();
+  return showModalBottomSheet<Set<int>>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => StatefulBuilder(builder: (ctx, setSheet) {
+      void select(Set<int> next) => setSheet(() {
+            selection = next;
+            seen.addAll(next);
+          });
+      final over = maxCount != null && selection.length > maxCount;
+      return DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.75,
+        builder: (ctx, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: [
+            Row(children: [
+              Expanded(
+                child: Text(title,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w700)),
+              ),
+              FilledButton(
+                key: const Key('body_selection_done'),
+                onPressed: over || (!allowEmpty && selection.isEmpty)
+                    ? null
+                    : () => Navigator.pop(ctx, selection),
+                child: Text(maxCount == null
+                    ? 'Done'
+                    : 'Done (${selection.length}/$maxCount)'),
+              ),
+            ]),
+            const SizedBox(height: 10),
+            BodyCategoryBar(
+              categories: cats,
+              selection: selection,
+              onSelection: select,
+              onCategoriesChanged: () =>
+                  setSheet(() => cats = loadBodyCategories(seen)),
+            ),
+            for (final cat in cats.where((c) => !c.custom)) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 12, bottom: 6),
+                child: Text(cat.name.toUpperCase(),
+                    style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8)),
+              ),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final id in cat.bodyIds)
+                  GestureDetector(
+                    onLongPress: () => showBodyCategoryMembership(
+                        ctx,
+                        id,
+                        bridge.bodyName(id),
+                        () => setSheet(() => cats = loadBodyCategories(seen))),
+                    child: FilterChip(
+                      key: Key('body_select_$id'),
+                      label: Text(bridge.bodyName(id),
+                          style: const TextStyle(fontSize: 11)),
+                      selected: selection.contains(id),
+                      onSelected: (on) => select(on
+                          ? {...selection, id}
+                          : ({...selection}..remove(id))),
+                    ),
+                  ),
+              ]),
+            ],
+          ],
+        ),
+      );
+    }),
+  );
+}

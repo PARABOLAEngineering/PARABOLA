@@ -10,6 +10,7 @@ import '../services/platform_service.dart';
 import '../services/widget_sync_service.dart';
 import '../theme.dart';
 import '../widgets/astro_widget_card.dart';
+import '../widgets/body_categories.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
@@ -260,6 +261,35 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
         ),
       ),
     );
+  }
+
+  String _bodySlotLabel(String sid) {
+    final spec = sid.substring(sid.indexOf(':') + 1);
+    final id = int.tryParse(spec);
+    return id == null ? spec : ParabolaBridge().bodyName(id);
+  }
+
+  /// Any points as `body:<id>` slots, within the 6-slot limit.
+  Future<void> _chooseBodySlots() async {
+    bool isBody(String s) => s.startsWith('body:');
+    final others = _selectedSlots.where((s) => !isBody(s)).toList();
+    final picked = await showBodySelectionSheet(
+      context,
+      title: 'Bodies on this widget',
+      initial: [
+        for (final s in _selectedSlots.where(isBody))
+          if (int.tryParse(s.substring(5)) case final id?) id
+      ],
+      maxCount: 6 - others.length,
+      allowEmpty: others.isNotEmpty,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedSlots
+        ..removeWhere(isBody)
+        ..addAll([for (final id in picked) 'body:$id']);
+    });
+    _evaluateCustomPreview();
   }
 
   @override
@@ -810,11 +840,11 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               }).toList()
                 ..addAll([
                   // Chosen midpoints, e.g. slot "midpoint:Sun/Moon".
-                  for (final sid in _selectedSlots
-                      .where((x) => x.startsWith('midpoint:')))
+                  for (final sid in _selectedSlots.where((x) =>
+                      x.startsWith('midpoint:') || x.startsWith('body:')))
                     InputChip(
                       key: Key('slot_chip_$sid'),
-                      label: Text(sid.substring('midpoint:'.length)),
+                      label: Text(_bodySlotLabel(sid)),
                       selected: true,
                       onDeleted: _selectedSlots.length > 1
                           ? () {
@@ -823,6 +853,12 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                             }
                           : null,
                     ),
+                  ActionChip(
+                    key: const Key('slot_choose_bodies'),
+                    avatar: const Icon(PIcons.adjust_rounded, size: 16),
+                    label: const Text('Bodies'),
+                    onPressed: _chooseBodySlots,
+                  ),
                   ActionChip(
                     key: const Key('slot_add_midpoint'),
                     avatar: const Icon(PIcons.add, size: 16),

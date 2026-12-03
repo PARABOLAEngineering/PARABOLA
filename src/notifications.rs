@@ -119,14 +119,17 @@ pub struct NotificationPreferences {
     pub quiet_end_hour: u8,
     #[serde(default)]
     pub per_chart_overrides: BTreeMap<String, ChartNotificationOverride>,
-    /// Natal midpoints (virtual body IDs, see `midpoints`) that outer-planet
-    /// transit alerts also watch, alongside Sun, Moon, Venus, Mars and the angles.
+    /// Extra natal points outer-planet transit alerts watch besides Sun, Moon,
+    /// Venus, Mars and the angles: any point, midpoints included (the name
+    /// predates that and stays for stored preferences).
     #[serde(default)]
     pub midpoint_targets: Vec<i32>,
 }
 
 use crate::serde_defaults::default_true;
 
+/// Natal points outer-planet transit alerts always watch; users add more.
+const BASE_TRANSIT_TARGETS: &[i32] = &[SE_SUN as i32, SE_MOON as i32, SE_VENUS as i32, SE_MARS as i32];
 /// Angles that outer-planet transit alerts watch when the birth time is known.
 const NATAL_ANGLE_TARGETS: &[i32] =
     &[crate::points::ASC_ID, crate::points::MC_ID, crate::points::VERTEX_ID];
@@ -169,7 +172,12 @@ impl Default for NotificationPreferences {
 
 impl NotificationPreferences {
     pub fn sanitized(mut self) -> Self {
-        self.midpoint_targets.retain(|&id| crate::midpoints::is_midpoint_id(id));
+        // Any point: midpoints, asteroids, lots, angles (not only midpoints, despite the name).
+        self.midpoint_targets.retain(|&id| {
+            crate::body_categories::is_known_body(id)
+                && !BASE_TRANSIT_TARGETS.contains(&id)
+                && !NATAL_ANGLE_TARGETS.contains(&id)
+        });
         self.midpoint_targets.sort_unstable();
         self.midpoint_targets.dedup();
         self.midpoint_targets.truncate(24);
@@ -1108,7 +1116,12 @@ pub fn evaluate_notification_bus_in_root(
         .into_iter()
         .chain(ch.has_houses.then_some(NATAL_ANGLE_TARGETS).into_iter().flatten().copied())
         .chain(prefs.midpoint_targets.iter().copied())
-        .collect::<Vec<i32>>();
+        .fold(Vec::<i32>::new(), |mut v, id| {
+            if !v.contains(&id) {
+                v.push(id);
+            }
+            v
+        });
         let analysis_opt = if ch.jd_ut > 0.0 {
             compute_full_chart_analysis_with_sidereal(
                 ch.jd_ut,
@@ -1435,12 +1448,7 @@ pub fn evaluate_notification_bus_in_root(
                 // Major outer hard transits to personal natal points
                 if want_tr && ipl != SE_TRUE_NODE as i32 && ipl != SE_CHIRON as i32 {
                     // Personal planets, angles (when the time is known) and chosen midpoints.
-                    let natal_pts: Vec<(String, f64)> = [
-                        SE_SUN as i32,
-                        SE_MOON as i32,
-                        SE_VENUS as i32,
-                        SE_MARS as i32,
-                    ]
+                    let natal_pts: Vec<(String, f64)> = BASE_TRANSIT_TARGETS
                     .iter()
                     .chain(NATAL_ANGLE_TARGETS)
                     .chain(&prefs.midpoint_targets)

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../widgets/case_alerts_sheet.dart';
 import '../widgets/midpoint_picker.dart';
+import '../widgets/body_categories.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
@@ -623,11 +624,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         ),
         const SizedBox(height: 16),
         _sectionCard(
-          title: 'Natal Midpoints',
+          title: 'Extra Natal Points',
           children: [
             Text(
               'Outer-planet transit alerts watch natal Sun, Moon, Venus, '
-              'Mars and the angles. Add the midpoints you also want watched.',
+              'Mars and the angles. Add any other points you want watched: '
+              'planets, asteroids, lots or midpoints.',
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
             ),
             const SizedBox(height: 8),
@@ -638,7 +640,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 for (final id in prefs.midpointTargets)
                   InputChip(
                     key: Key('notify_midpoint_$id'),
-                    label: Text(midpointLabel(id)),
+                    label: Text(ParabolaBridge().bodyName(id)),
                     onDeleted: () => _savePreferences(prefs.copyWith(
                       midpointTargets: [
                         ...prefs.midpointTargets.where((x) => x != id),
@@ -658,6 +660,22 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     _savePreferences(prefs.copyWith(
                       midpointTargets: [...prefs.midpointTargets, id],
                     ));
+                  },
+                ),
+                ActionChip(
+                  key: const Key('notify_choose_points'),
+                  avatar: const Icon(PIcons.adjust_rounded, size: 16),
+                  label: const Text('Choose points'),
+                  onPressed: () async {
+                    final picked = await showBodySelectionSheet(
+                      context,
+                      title: 'Extra natal points to watch',
+                      initial: prefs.midpointTargets,
+                      allowEmpty: true,
+                    );
+                    if (picked == null) return;
+                    _savePreferences(
+                        prefs.copyWith(midpointTargets: picked.toList()));
                   },
                 ),
               ],

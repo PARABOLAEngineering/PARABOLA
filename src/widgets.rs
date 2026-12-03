@@ -1953,20 +1953,26 @@ fn evaluate_atomic_slot(slot_id: &str, ctx: &EvalCtx<'_>) -> WidgetRow {
                 kb_slug: "kb://vedic/ayanamsa".into(),
             }
         }
-        other if midpoint_slot_id(other).is_some() => {
-            let id = midpoint_slot_id(other).unwrap_or_default();
+        other if body_slot_id(other).is_some() => {
+            let id = body_slot_id(other).unwrap_or_default();
             let name = crate::bodies::body_name(id);
+            let midpoint = crate::midpoints::is_midpoint_id(id);
+            let kb_slug = if midpoint {
+                MIDPOINTS_KB_SLUG.to_string()
+            } else {
+                format!("kb://bodies/{}", name.to_ascii_lowercase().replace(' ', "-"))
+            };
             match active_analysis.planets.iter().find(|p| p.id == id) {
                 Some(p) => WidgetRow {
                     id: other.to_string(),
                     label: name,
                     value: format_sign_deg(p),
-                    detail: "Midpoint".into(),
-                    glyph: "◐".into(),
+                    detail: if midpoint { "Midpoint".into() } else { crate::points::category(id).to_string() },
+                    glyph: crate::points::virtual_glyph(id).unwrap_or(if midpoint { "◐" } else { "●" }).into(),
                     tone: "neutral".into(),
-                    kb_slug: MIDPOINTS_KB_SLUG.into(),
+                    kb_slug,
                 },
-                None => empty_slot(other, &name, "Unavailable", MIDPOINTS_KB_SLUG),
+                None => empty_slot(other, &name, "Unavailable (needs a birth time?)", &kb_slug),
             }
         }
         other => empty_slot(other, other, "Unknown slot ID", "kb://foundations/intro"),
@@ -1975,12 +1981,13 @@ fn evaluate_atomic_slot(slot_id: &str, ctx: &EvalCtx<'_>) -> WidgetRow {
 
 const MIDPOINTS_KB_SLUG: &str = "kb://traditions/uranian-midpoints-90-dial";
 
-/// `midpoint:Sun/Moon` (or `midpoint:<id>`) slots show one chosen midpoint.
-fn midpoint_slot_id(slot: &str) -> Option<i32> {
-    let spec = slot.strip_prefix("midpoint:")?;
+/// `body:<spec>` slots show any one point: `body:Ceres`, `body:ASC`,
+/// `body:Sun/Moon`, `body:-201`. `midpoint:<spec>` is the older spelling.
+fn body_slot_id(slot: &str) -> Option<i32> {
+    let spec = slot.strip_prefix("body:").or_else(|| slot.strip_prefix("midpoint:"))?;
     crate::bodies::parse_body_spec(spec)
         .ok()
-        .filter(|&id| crate::midpoints::is_midpoint_id(id))
+        .filter(|&id| crate::body_categories::is_known_body(id))
 }
 
 fn empty_slot(id: &str, label: &str, msg: &str, kb_slug: &str) -> WidgetRow {
@@ -2115,8 +2122,13 @@ pub fn evaluate_widget_in_root(
         SE_TRUE_NODE as i32,
     ]
     .into_iter()
-    .chain(cfg.slots.iter().filter_map(|s| midpoint_slot_id(s)))
-    .collect();
+    .collect::<Vec<i32>>();
+    let mut default_bodies = default_bodies;
+    for id in cfg.slots.iter().filter_map(|s| body_slot_id(s)) {
+        if !default_bodies.contains(&id) {
+            default_bodies.push(id);
+        }
+    }
     let trop_analysis = compute_full_chart_analysis_with_sidereal(
         jd_ut,
         lat,
@@ -3296,6 +3308,12 @@ mod tests {
         assert_eq!(mp.rows[0].label, "Sun/Moon");
         assert_eq!(mp.rows[0].detail, "Midpoint");
         assert_eq!(mp.wallpaper_id.as_deref(), Some("lake_mcdonald"));
+        // Any point as a slot: an asteroid, a lot, and (with no birth place) an angle.
+        let any_cfg = WidgetConfig { slots: vec!["body:Ceres".into(), "body:Sun/ASC".into()], ..saved.clone() };
+        let any = evaluate_widget_in_root(&tmp.0, &any_cfg, Some(2461200.5)).unwrap();
+        assert_eq!(any.rows[0].label, "Ceres");
+        assert_ne!(any.rows[0].value, "Unavailable");
+        assert_eq!(any.rows[1].label, "Sun/Ascendant");
 
         // Sandboxed pscript-v1 widget formula
         let ps_cfg = WidgetConfig {
