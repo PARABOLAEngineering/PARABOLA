@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../ffi_bridge.dart' show asMapList, kSignNames;
+import '../../ffi_bridge.dart' show ParabolaBridge, asMapList, kSignNames;
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
@@ -45,6 +45,7 @@ Widget buildObservatoryJyotishPanel(
       return _buildNakshatraAshtakootaCard(
         context,
         rep: rep,
+        ayanamsa: chartContext.siderealAyanamsa ?? 1,
         activeMoonLonSid: activeMoonLonSid,
         partnerMoonLonSid: partnerMoonLonSid,
         onPartnerMoonChanged: onPartnerMoonChanged,
@@ -410,6 +411,7 @@ Widget _buildJaiminiCard(Map<String, dynamic> rep) {
 Widget _buildNakshatraAshtakootaCard(
   BuildContext context, {
   required Map<String, dynamic> rep,
+  required int ayanamsa,
   required double activeMoonLonSid,
   required double partnerMoonLonSid,
   required ValueChanged<double> onPartnerMoonChanged,
@@ -470,19 +472,32 @@ Widget _buildNakshatraAshtakootaCard(
               ),
             ),
             if (vaultChoices.isNotEmpty)
-              PopupMenuButton<double>(
+              PopupMenuButton<ResolvedChartContext>(
                 tooltip: 'Compare with Vault Chart Moon',
                 icon: Icon(PIcons.folder_open_rounded,
                     size: 18, color: AppTheme.primary),
                 itemBuilder: (_) => [
                   for (final v in vaultChoices)
-                    PopupMenuItem<double>(
-                      value: ((v.jdUt * 13.176396) % 360.0),
+                    PopupMenuItem<ResolvedChartContext>(
+                      value: v,
                       child: Text(v.displayTitle,
                           overflow: TextOverflow.ellipsis),
                     ),
                 ],
-                onSelected: onPartnerMoonChanged,
+                onSelected: (v) {
+                  // The chart's sidereal Moon, from the core.
+                  final planets = asMapList(ParabolaBridge().getChartAnalysis(
+                    jdUt: v.jdUt,
+                    lat: v.lat,
+                    lon: v.lon,
+                    hsys: v.hsys,
+                    siderealAyanamsa: ayanamsa,
+                    bodyIds: const [1],
+                  )?['planets']);
+                  final moon = planets.where((p) => p['id'] == 1).firstOrNull;
+                  final lon = (moon?['lon'] as num?)?.toDouble();
+                  if (lon != null) onPartnerMoonChanged(lon);
+                },
               ),
           ],
         ),
