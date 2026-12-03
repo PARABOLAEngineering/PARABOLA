@@ -193,7 +193,7 @@ class PlanetariumBodyData {
         speedLon: speedLon,
         isRetrograde: isRetrograde,
         signIndex: (eclLon ~/ 30.0) % 12,
-        signName: signIndex == (eclLon ~/ 30.0) % 12 ? signName : _signNames[(eclLon ~/ 30.0) % 12],
+        signName: signIndex == (eclLon ~/ 30.0) % 12 ? signName : kSignNames[(eclLon ~/ 30.0) % 12],
         raDeg: raDeg,
         decDeg: decDeg,
         azimuthDeg: azimuthDeg,
@@ -230,11 +230,6 @@ class PlanetariumBodyData {
         'orbitXyz': orbitXyz,
       };
 }
-
-const _signNames = [
-  'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
-  'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces',
-];
 
 class PlanetariumStarData {
   final String id;

@@ -1043,12 +1043,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
-                    children: const [
-                      (1, 'Lahiri'),
-                      (0, 'Fagan/Bradley'),
-                      (3, 'Raman'),
-                      (5, 'KP'),
-                      (27, 'True Chitrapaksha'),
+                    children: [
+                      for (final id in const [1, 0, 3, 5, 27])
+                        for (final a in kBuiltinAyanamsas)
+                          if (a.id == id) (a.id, a.label),
                     ].map((pair) {
                       final selected = _ayanamsaId == pair.$1;
                       return ChoiceChip(

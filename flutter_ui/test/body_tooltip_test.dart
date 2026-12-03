@@ -20,6 +20,7 @@ void main() {
             lon: 12.5, // Aries: Mars's own sign
             speedLon: -0.2,
             house: 7,
+            dignity: 'Domicile', // as the core sends it
             aspects: [
               {'bodyA': 'Sun', 'bodyB': 'Mars', 'type': 'Trine', 'orb': 2.1},
               {'bodyA': 'Venus', 'bodyB': 'Jupiter', 'type': 'Square', 'orb': 1.0},

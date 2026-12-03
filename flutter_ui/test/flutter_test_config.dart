@@ -8,6 +8,9 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter_ui/data/zodiac_kb_catalog.dart';
+import 'package:flutter_ui/ffi_bridge.dart';
+
+import 'support/core_catalogs.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   if ((Platform.environment['PARABOLA_VAULT_DIR'] ?? '').isEmpty) {
@@ -32,5 +35,6 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // The core's zodiac tables, as the Rust test `zodiac_catalog_fixture_matches_core` keeps them.
   zodiacCatalogJson = jsonDecode(File('test/fixtures/zodiac_catalog.json').readAsStringSync())
       as Map<String, dynamic>;
+  systemCatalog = () => kTestSystemCatalog;
   await testMain();
 }

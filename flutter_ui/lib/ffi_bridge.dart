@@ -90,8 +90,16 @@ class ChartSnapshot {
   });
 }
 
-// ─── Default tracked body set ─────────────────────────────────────────────────
-const List<int> kPlanetIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15];
+// ─── The core's SystemCatalog (house systems, ayanamsas, bodies, lots) ───────
+/// Host tests swap this for a captured copy: the core isn't loaded there.
+Map<String, dynamic>? Function() systemCatalog =
+    () => ParabolaBridge().getSystemCatalog();
+
+/// The core's default tracked body set.
+List<int> get kPlanetIds => [
+      for (final id in systemCatalog()?['defaultBodyIds'] as List? ?? const [])
+        (id as num).toInt(),
+    ];
 
 // ─── Default search windows (days) per planet ID or index ─────────────────────
 

@@ -8437,6 +8437,23 @@ mod tests {
     }
 
     #[test]
+    fn sidereal_config_resolves_preset_id_ayanamsha_to_the_named_kind() {
+        use laminar_one::sidereal::{Ayanamsha, SiderealConfig};
+        let with = |aya: &str| -> Result<SiderealConfig, serde_json::Error> {
+            let mut v = serde_json::to_value(SiderealConfig::default()).unwrap();
+            v["ayanamsha"] = serde_json::from_str(aya).unwrap();
+            serde_json::from_value(v)
+        };
+        let cfg = with(r#"{"kind":"presetId","params":27}"#).unwrap();
+        assert_eq!(cfg.ayanamsha, Ayanamsha::TrueChitrapaksha);
+        assert_eq!(cfg.ayanamsha.preset_id(), 27);
+        // 8 is J.N. Bhasin, which has no named kind: it stays a preset id.
+        assert_eq!(with(r#"{"kind":"presetId","params":8}"#).unwrap().ayanamsha, Ayanamsha::PresetId(8));
+        assert!(with(r#"{"kind":"presetId","params":99}"#).is_err());
+        assert_eq!(with(r#"{"kind":"lahiri"}"#).unwrap().ayanamsha, Ayanamsha::Lahiri);
+    }
+
+    #[test]
     fn executes_advanced_sidereal_intents_and_enforces_strict_errors() {
         use laminar_one::sidereal::{
             Ayanamsha, NutationModel, PrecessionModel, ReferenceFrame, SiderealConfig,

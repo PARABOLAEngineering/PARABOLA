@@ -4,135 +4,13 @@ import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
 
-/// Validated option descriptors shared across the dropdown & Observatory UI.
+/// An option shown in the dropdown: id, label and a one-line description.
 class SiderealOptionSpec {
   final String id;
   final String label;
   final String subtitle;
   const SiderealOptionSpec(this.id, this.label, this.subtitle);
 }
-
-const List<SiderealOptionSpec> kPrecessionModelSpecs = [
-  SiderealOptionSpec(
-    'vondrak2011',
-    'Vondrák 2011',
-    'Long-term ecliptic & equator precession (-200,000 .. +200,000 yr)',
-  ),
-  SiderealOptionSpec(
-    'iau2006',
-    'IAU 2006 (P03)',
-    'Modern astronomical standard (-2000 .. +4000 CE)',
-  ),
-  SiderealOptionSpec(
-    'iau2000',
-    'IAU 2000',
-    'Mathews/Lieske IAU 2000 precession (1000 .. 3000 CE)',
-  ),
-  SiderealOptionSpec(
-    'legacyIau1976',
-    'Legacy IAU 1976',
-    'Lieske FK5 historical compatibility (1800 .. 2200 CE)',
-  ),
-  SiderealOptionSpec(
-    'laskar1986',
-    'Laskar 1986',
-    '10th-order secular polynomial (-10,000 .. +10,000 yr)',
-  ),
-];
-
-const List<SiderealOptionSpec> kNutationModelSpecs = [
-  SiderealOptionSpec(
-    'iau2000A',
-    'IAU 2000A (Full + P03)',
-    '1,365-term MHB2000 series (~0.2 mas)',
-  ),
-  SiderealOptionSpec(
-    'iau2000B',
-    'IAU 2000B (77-Term)',
-    'Fast 77-term lunisolar model (~1 mas, reference default)',
-  ),
-  SiderealOptionSpec(
-    'iau1980',
-    'IAU 1980 (FK5 Legacy)',
-    'Wahr/Seidelmann 106-term series for Legacy IAU 1976 only',
-  ),
-  SiderealOptionSpec(
-    'none',
-    'None (Mean Frame)',
-    'Zero nutation (Δψ = 0, Δε = 0) for mean/fixed frames',
-  ),
-];
-
-const List<SiderealOptionSpec> kReferenceFrameSpecs = [
-  SiderealOptionSpec(
-    'eclipticOfDate',
-    'True Ecliptic of Date',
-    'True equator and equinox of date (includes precession + nutation)',
-  ),
-  SiderealOptionSpec(
-    'meanEclipticOfDate',
-    'Mean Ecliptic of Date',
-    'Precessed mean ecliptic of date without nutation',
-  ),
-  SiderealOptionSpec(
-    'j2000',
-    'Fixed J2000.0 Ecliptic',
-    'Standard epoch J2000.0 (JD 2451545.0 TT) mean ecliptic',
-  ),
-  SiderealOptionSpec(
-    'b1950',
-    'Fixed B1950.0 Ecliptic',
-    'Historical Besselian 1950.0 (JD 2433282.4235 TT) ecliptic',
-  ),
-  SiderealOptionSpec(
-    'fixedEpoch',
-    'Fixed Reference Epoch (t0)',
-    'Custom reference epoch ecliptic for precession-corrected charts',
-  ),
-  SiderealOptionSpec(
-    'solarSystemInvariable',
-    'Solar-System Invariable Plane',
-    'Fixed Souami & Souchay 2012 angular-momentum plane (SE_SIDBIT_SSY_PLANE)',
-  ),
-  SiderealOptionSpec(
-    'galactic',
-    'IAU Galactic Plane',
-    'IAU 1958 / Hipparcos Galactic coordinate frame (l, b)',
-  ),
-  SiderealOptionSpec(
-    'experimentalInstantaneousInvariable',
-    'Instantaneous Invariable (Experimental)',
-    'Dynamic DE441 instantaneous barycentric L = Σ GM r×v plane',
-  ),
-];
-
-const List<SiderealOptionSpec> kProjectionMethodSpecs = [
-  SiderealOptionSpec(
-    'traditionalAyanamshaSubtraction',
-    'Traditional Subtraction',
-    'Compute tropical longitude of date and subtract ayanamsha',
-  ),
-  SiderealOptionSpec(
-    'eclipticOfDateConsistent',
-    'Consistent 3D Ecliptic',
-    'Full 3D reference-frame transformation along ecliptic of date',
-  ),
-  SiderealOptionSpec(
-    'referenceEpochProjection',
-    'Fixed Epoch (t0) Projection',
-    'Project positions onto fixed reference-epoch ecliptic plane',
-  ),
-  SiderealOptionSpec(
-    'fixedStarBound',
-    'Fixed-Star-Bound Ecliptic',
-    'Continuously lock zero point to 3D space-motion stellar anchor',
-  ),
-  SiderealOptionSpec(
-    'solarSystemPlaneProjection',
-    'Solar-System Plane Projection',
-    'Project positions onto Solar-System Invariable Plane',
-  ),
-];
 
 const List<SiderealOptionSpec> kStellarAnchorSpecs = [
   SiderealOptionSpec('spica', 'Spica (α Vir)', '180.0'),
@@ -208,7 +86,6 @@ const List<Map<String, dynamic>> kBuiltinSiderealPresets = [
     'nutation': 'iau2000A',
     'frame': 'eclipticOfDate',
     'projection': 'fixedStarBound',
-    'ayanamshaKind': 'trueChitrapaksha',
     'ayanamshaId': 27,
   },
   {
@@ -219,51 +96,13 @@ const List<Map<String, dynamic>> kBuiltinSiderealPresets = [
     'nutation': 'iau2000A',
     'frame': 'eclipticOfDate',
     'projection': 'fixedStarBound',
-    'ayanamshaKind': 'galacticCenter0Sag',
     'ayanamshaId': 17,
   },
 ];
 
-const Map<int, String> _kAyanamshaKindByPresetId = {
-  0: 'faganBradley',
-  1: 'lahiri',
-  3: 'raman',
-  5: 'krishnamurti',
-  7: 'yukteshwar',
-  8: 'suryasiddhanta',
-  11: 'aryabhata',
-  14: 'babylonianKugler1',
-  15: 'babylonianHuber',
-  17: 'galacticCenter0Sag',
-  18: 'j2000',
-  20: 'b1950',
-  21: 'suryasiddhanta',
-  27: 'trueChitrapaksha',
-  28: 'trueRevati',
-  29: 'truePushya',
-  30: 'galacticCenterBrand',
-  31: 'cochrane',
-  34: 'aldebaran15Tau',
-  35: 'hipparchos',
-  36: 'trueMula',
-  40: 'valensMoon',
-  41: 'lahiri1940',
-  42: 'lahiriVp285',
-  43: 'krishnamurtiVp291',
-  45: 'babylonianBritton',
-  46: 'lahiriIcrc',
-};
-
-String ayanamshaKindFromPresetId(int id) =>
-    _kAyanamshaKindByPresetId[id] ?? 'presetId';
-
-Map<String, dynamic> buildAyanamshaJsonFromPresetId(int id) {
-  final kind = ayanamshaKindFromPresetId(id);
-  if (kind == 'presetId') {
-    return {'kind': 'presetId', 'params': id};
-  }
-  return {'kind': kind};
-}
+/// The core maps the preset id to its named ayanamsha (SiderealConfig deserialization).
+Map<String, dynamic> buildAyanamshaJsonFromPresetId(int id) =>
+    {'kind': 'presetId', 'params': id};
 
 List<String> compatibleNutationIds(String precessionId, String frameId) {
   if (frameId == 'meanEclipticOfDate' ||
@@ -675,12 +514,27 @@ class _AdvancedSiderealOptionsDropdownState
     return id;
   }
 
+  /// Option specs from the core's sidereal catalog. Model ids there are
+  /// PascalCase (`Vondrak2011`); configs use camelCase (`vondrak2011`).
+  List<SiderealOptionSpec> _catalogSpecs(String key) => [
+        for (final m in asMapList(widget.siderealCatalog?[key]))
+          SiderealOptionSpec(
+            '${(m['id'] as String)[0].toLowerCase()}${(m['id'] as String).substring(1)}',
+            (m['label'] ?? m['name']) as String,
+            (m['description'] ?? m['notes'] ?? '') as String,
+          ),
+      ];
+
   @override
   Widget build(BuildContext context) {
+    final precessionSpecs = _catalogSpecs('precessionModels');
+    final nutationSpecs = _catalogSpecs('nutationModels');
+    final frameSpecs = _catalogSpecs('referenceFrames');
+    final projectionSpecs = _catalogSpecs('projectionMethods');
     final allowedNutIds = compatibleNutationIds(_precession, _frame);
     final allowedProjIds = compatibleProjectionIds(_frame);
     final activeSummary =
-        '${_labelFor(kPrecessionModelSpecs, _precession)} · ${_labelFor(kNutationModelSpecs, _nutation)} · ${_labelFor(kReferenceFrameSpecs, _frame)}';
+        '${_labelFor(precessionSpecs, _precession)} · ${_labelFor(nutationSpecs, _nutation)} · ${_labelFor(frameSpecs, _frame)}';
 
     return Material(
       key: const Key('advanced_sidereal_options_dropdown'),
@@ -869,7 +723,7 @@ class _AdvancedSiderealOptionsDropdownState
                     fieldKey: const Key('sidereal_precession_dropdown'),
                     label: 'PRECESSION MODEL',
                     value: _precession,
-                    items: kPrecessionModelSpecs,
+                    items: precessionSpecs,
                     onChanged: (val) =>
                         _selectModelOption(() => _precession = val),
                   ),
@@ -879,7 +733,7 @@ class _AdvancedSiderealOptionsDropdownState
                     fieldKey: const Key('sidereal_nutation_dropdown'),
                     label: 'NUTATION MODEL (COMPATIBILITY-FILTERED)',
                     value: _nutation,
-                    items: kNutationModelSpecs
+                    items: nutationSpecs
                         .where((s) => allowedNutIds.contains(s.id))
                         .toList(),
                     onChanged: (val) =>
@@ -891,7 +745,7 @@ class _AdvancedSiderealOptionsDropdownState
                     fieldKey: const Key('sidereal_frame_dropdown'),
                     label: 'REFERENCE FRAME / PLANE',
                     value: _frame,
-                    items: kReferenceFrameSpecs,
+                    items: frameSpecs,
                     onChanged: (val) => _selectModelOption(() => _frame = val),
                   ),
                   if (_frame == 'experimentalInstantaneousInvariable') ...[
@@ -929,7 +783,7 @@ class _AdvancedSiderealOptionsDropdownState
                     fieldKey: const Key('sidereal_projection_dropdown'),
                     label: 'PROJECTION / REALIZATION METHOD',
                     value: _projection,
-                    items: kProjectionMethodSpecs
+                    items: projectionSpecs
                         .where((s) => allowedProjIds.contains(s.id))
                         .toList(),
                     onChanged: (val) =>
@@ -1151,6 +1005,7 @@ class _AdvancedSiderealOptionsDropdownState
     required List<SiderealOptionSpec> items,
     required ValueChanged<String> onChanged,
   }) {
+    if (items.isEmpty) return const SizedBox.shrink(); // no catalog from the core
     final safeValue =
         items.any((e) => e.id == value) ? value : items.first.id;
     return Column(

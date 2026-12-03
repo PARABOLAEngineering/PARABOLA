@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../ffi_bridge.dart';
+
 /// Shared astrological constants, glyphs, Julian Date, and DMS/RA/Dec formatters
 /// shared cleanly across PARABOLA UI widgets, painters, and bridge code.
 
@@ -54,15 +56,11 @@ const List<String> kSignGlyphs = [
   '♓',
 ];
 
-const List<String> kLotNames = [
-  'Fortune',
-  'Spirit',
-  'Eros',
-  'Victory',
-  'Necessity',
-  'Courage',
-  'Nemesis',
-];
+/// Hermetic lot names, in the core's lot-index order (SystemCatalog.lots).
+List<String> get kLotNames => [
+      for (final l in systemCatalog()?['lots'] as List? ?? const [])
+        l['name'] as String,
+    ];
 
 const Map<String, String> kBodyGlyphs = {
   'Sun': '☉',
