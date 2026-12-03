@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Darkens a widget wallpaper toward the bottom so text stays readable. -->
+<!-- Darkens a widget wallpaper enough that every widget text colour keeps at least
+     4.5:1 contrast even over a pure white photo (WCAG 1.4.3). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/widget_radius" />
     <gradient
         android:angle="270"
-        android:startColor="#38000000"
-        android:endColor="#9E000000" />
+        android:startColor="#CC000000"
+        android:endColor="#D9000000" />
     <stroke android:width="1dp" android:color="#4DFFFFFF" />
 </shape>

@@ -24,6 +24,7 @@ import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CaptureRequest
 import android.media.ImageReader
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
@@ -36,6 +37,7 @@ import android.view.Surface
 import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -69,6 +71,9 @@ class QrScannerActivity : Activity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var torchBtn: Button
     private lateinit var permissionFallback: LinearLayout
+    private lateinit var fallbackTitle: TextView
+    // Everything under the permission panel; hidden from TalkBack while the panel covers it.
+    private val scannerLayers = mutableListOf<View>()
 
     private var cameraManager: CameraManager? = null
     private var cameraId: String? = null
@@ -105,6 +110,7 @@ class QrScannerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cameraManager = getSystemService(Context.CAMERA_SERVICE) as? CameraManager
+        setTitle(R.string.qr_scanner_title)
         buildUi()
         ensureCameraPermissionOrFallback()
     }
@@ -121,6 +127,8 @@ class QrScannerActivity : Activity() {
         }
 
         textureView = TextureView(this).apply {
+            contentDescription = getString(R.string.qr_scanner_preview_desc)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -146,6 +154,7 @@ class QrScannerActivity : Activity() {
         root.addView(textureView)
 
         val reticle = ScannerOverlayView(this).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -158,30 +167,31 @@ class QrScannerActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), dp(38), dp(16), dp(12))
-            setBackgroundColor(Color.parseColor("#AA070B12"))
+            setBackgroundColor(Color.parseColor("#E6070B12"))
         }
         val titleCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         titleCol.addView(TextView(this).apply {
-            text = "PARABOLA QR SCANNER"
+            text = getString(R.string.qr_scanner_title)
             setTextColor(Color.parseColor("#EDF2FA"))
             textSize = 15f
             paint.isFakeBoldText = true
-            letterSpacing = 0.08f
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isAccessibilityHeading = true
         })
         titleCol.addView(TextView(this).apply {
-            text = "Point at single or animated case QR"
-            setTextColor(Color.parseColor("#8E9BB5"))
+            text = getString(R.string.qr_scanner_subhint)
+            setTextColor(Color.parseColor("#AEB5C6"))
             textSize = 12f
         })
         topBar.addView(titleCol)
 
-        torchBtn = styledActionButton("FLASH", Color.parseColor("#172133"), Color.parseColor("#7CE0F4")) {
+        torchBtn = styledActionButton(getString(R.string.qr_scanner_flash), Color.parseColor("#172133"), Color.parseColor("#7CE0F4")) {
             toggleTorch()
         }.apply {
             visibility = View.GONE
+            contentDescription = getString(R.string.qr_scanner_flash_off_desc)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -189,7 +199,7 @@ class QrScannerActivity : Activity() {
         }
         topBar.addView(torchBtn)
 
-        val closeBtn = styledActionButton("CLOSE", Color.parseColor("#172133"), Color.parseColor("#EDF2FA")) {
+        val closeBtn = styledActionButton(getString(R.string.qr_scanner_close), Color.parseColor("#172133"), Color.parseColor("#EDF2FA")) {
             setResult(RESULT_CANCELED)
             finish()
         }
@@ -205,20 +215,21 @@ class QrScannerActivity : Activity() {
         val bottomCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(24))
-            setBackgroundColor(Color.parseColor("#CC0A101B"))
+            setBackgroundColor(Color.parseColor("#E60A101B"))
         }
 
         statusText = TextView(this).apply {
-            text = "Align QR code inside frame"
+            text = getString(R.string.qr_scanner_hint)
             setTextColor(Color.parseColor("#EDF2FA"))
             textSize = 14f
             paint.isFakeBoldText = true
+            // Progress, success and failure are spoken as they happen.
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         bottomCard.addView(statusText)
 
         subStatusText = TextView(this).apply {
-            text = "Supports compressed chart & animated multipart case QR streams"
-            setTextColor(Color.parseColor("#8E9BB5"))
+            setTextColor(Color.parseColor("#AEB5C6"))
             textSize = 12f
             setPadding(0, dp(4), 0, dp(8))
         }
@@ -232,7 +243,7 @@ class QrScannerActivity : Activity() {
         }
         bottomCard.addView(progressBar)
 
-        val pickBtn = styledActionButton("PICK QR IMAGE FROM DEVICE", Color.parseColor("#5E8BFF"), Color.WHITE) {
+        val pickBtn = styledActionButton(getString(R.string.qr_scanner_pick_image), Color.parseColor("#3A66D9"), Color.WHITE) {
             launchImagePicker()
         }.apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -256,28 +267,30 @@ class QrScannerActivity : Activity() {
             setBackgroundColor(Color.parseColor("#E6070B12"))
             visibility = View.GONE
         }
-        permissionFallback.addView(TextView(this).apply {
-            text = "Camera Access Needed for Live Scan"
+        fallbackTitle = TextView(this).apply {
+            text = getString(R.string.qr_scanner_permission_title)
             setTextColor(Color.parseColor("#EDF2FA"))
             textSize = 16f
             paint.isFakeBoldText = true
             gravity = Gravity.CENTER
-        })
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isAccessibilityHeading = true
+        }
+        permissionFallback.addView(fallbackTitle)
         permissionFallback.addView(TextView(this).apply {
-            text = "Grant camera permission to scan PARABOLA QR codes live, or pick a saved QR screenshot directly from your device."
-            setTextColor(Color.parseColor("#8E9BB5"))
+            text = getString(R.string.qr_scanner_permission_body)
+            setTextColor(Color.parseColor("#AEB5C6"))
             textSize = 13f
             gravity = Gravity.CENTER
             setPadding(0, dp(10), 0, dp(18))
         })
-        permissionFallback.addView(styledActionButton("PICK QR IMAGE", Color.parseColor("#5E8BFF"), Color.WHITE) {
+        permissionFallback.addView(styledActionButton(getString(R.string.qr_scanner_pick_image), Color.parseColor("#3A66D9"), Color.WHITE) {
             launchImagePicker()
         }.apply {
             layoutParams = LinearLayout.LayoutParams(dp(240), ViewGroup.LayoutParams.WRAP_CONTENT).apply {
                 bottomMargin = dp(10)
             }
         })
-        permissionFallback.addView(styledActionButton("GRANT CAMERA PERMISSION", Color.parseColor("#172133"), Color.parseColor("#7CE0F4")) {
+        permissionFallback.addView(styledActionButton(getString(R.string.qr_scanner_grant_permission), Color.parseColor("#172133"), Color.parseColor("#7CE0F4")) {
             val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                 data = Uri.fromParts("package", packageName, null)
             }
@@ -287,7 +300,7 @@ class QrScannerActivity : Activity() {
                 bottomMargin = dp(10)
             }
         })
-        permissionFallback.addView(styledActionButton("CANCEL", Color.parseColor("#172133"), Color.parseColor("#8E9BB5")) {
+        permissionFallback.addView(styledActionButton(getString(R.string.qr_scanner_cancel), Color.parseColor("#172133"), Color.parseColor("#AEB5C6")) {
             setResult(RESULT_CANCELED)
             finish()
         }.apply {
@@ -299,7 +312,22 @@ class QrScannerActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT
         ))
 
+        scannerLayers += listOf(textureView, topBar, bottomCard)
         setContentView(root)
+    }
+
+    private fun showPermissionFallback(show: Boolean) {
+        permissionFallback.visibility = if (show) View.VISIBLE else View.GONE
+        // Keep TalkBack and Switch Access inside the panel while it covers the scanner.
+        val behind = if (show) View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS else View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+        for (v in scannerLayers) v.importantForAccessibility = behind
+        textureView.importantForAccessibility = if (show) behind else View.IMPORTANT_FOR_ACCESSIBILITY_YES
+        if (show) fallbackTitle.post { fallbackTitle.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) }
+    }
+
+    @Suppress("DEPRECATION") // announceForAccessibility: still the only way to speak before finish() on API 24-35.
+    private fun announce(textRes: Int) {
+        textureView.announceForAccessibility(getString(textRes))
     }
 
     private fun styledActionButton(label: String, bgColor: Int, fgColor: Int, onClick: () -> Unit): Button {
@@ -309,6 +337,10 @@ class QrScannerActivity : Activity() {
             textSize = 12f
             paint.isFakeBoldText = true
             isAllCaps = false
+            minHeight = dp(48)
+            minimumHeight = dp(48)
+            minWidth = dp(48)
+            minimumWidth = dp(48)
             setPadding(dp(14), dp(10), dp(14), dp(10))
             background = GradientDrawable().apply {
                 setColor(bgColor)
@@ -321,7 +353,7 @@ class QrScannerActivity : Activity() {
 
     private fun ensureCameraPermissionOrFallback() {
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            permissionFallback.visibility = View.GONE
+            showPermissionFallback(false)
             if (textureView.isAvailable) {
                 tryOpenCameraIfPermitted()
             }
@@ -334,12 +366,12 @@ class QrScannerActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQ_CAMERA_PERM) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                permissionFallback.visibility = View.GONE
+                showPermissionFallback(false)
                 if (textureView.isAvailable) {
                     tryOpenCameraIfPermitted()
                 }
             } else {
-                permissionFallback.visibility = View.VISIBLE
+                showPermissionFallback(true)
             }
         }
     }
@@ -348,7 +380,7 @@ class QrScannerActivity : Activity() {
         super.onResume()
         startBackgroundThread()
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            permissionFallback.visibility = View.GONE
+            showPermissionFallback(false)
             if (textureView.isAvailable) {
                 tryOpenCameraIfPermitted()
             }
@@ -439,7 +471,7 @@ class QrScannerActivity : Activity() {
         startBackgroundThread()
         val mgr = cameraManager ?: return
         val id = selectCamera() ?: run {
-            runOnUiThread { permissionFallback.visibility = View.VISIBLE }
+            runOnUiThread { showPermissionFallback(true) }
             return
         }
         cameraId = id
@@ -486,15 +518,16 @@ class QrScannerActivity : Activity() {
                     camera.close()
                     cameraDevice = null
                     runOnUiThread {
-                        statusText.text = "Camera unavailable (code $error)"
-                        permissionFallback.visibility = View.VISIBLE
+                        statusText.text = getString(R.string.qr_scanner_camera_error, error)
+                        fallbackTitle.text = statusText.text
+                        showPermissionFallback(true)
                     }
                 }
             }, cameraHandler)
         } catch (_: SecurityException) {
-            runOnUiThread { permissionFallback.visibility = View.VISIBLE }
+            runOnUiThread { showPermissionFallback(true) }
         } catch (_: Throwable) {
-            runOnUiThread { permissionFallback.visibility = View.VISIBLE }
+            runOnUiThread { showPermissionFallback(true) }
         }
     }
 
@@ -540,7 +573,9 @@ class QrScannerActivity : Activity() {
     private fun toggleTorch() {
         if (!hasFlash) return
         torchEnabled = !torchEnabled
-        torchBtn.text = if (torchEnabled) "FLASH ON" else "FLASH"
+        torchBtn.text = getString(if (torchEnabled) R.string.qr_scanner_flash_on else R.string.qr_scanner_flash)
+        torchBtn.contentDescription = getString(if (torchEnabled) R.string.qr_scanner_flash_on_desc else R.string.qr_scanner_flash_off_desc)
+        announce(if (torchEnabled) R.string.qr_scanner_flash_turned_on else R.string.qr_scanner_flash_turned_off)
         val builder = previewBuilder ?: return
         val session = captureSession ?: return
         try {
@@ -640,6 +675,7 @@ class QrScannerActivity : Activity() {
         if (m == null) {
             completed = true
             textureView.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            announce(R.string.qr_scanner_success)
             val res = Intent().apply {
                 putStringArrayListExtra(EXTRA_PAYLOADS, arrayListOf(trimmed))
             }
@@ -668,8 +704,8 @@ class QrScannerActivity : Activity() {
         val count = capturedMultipartFrames.size
         progressBar.visibility = View.VISIBLE
         progressBar.progress = ((count * 100) / total).coerceIn(0, 100)
-        statusText.text = "Animated QR: captured $count of $total frames"
-        subStatusText.text = "Keep camera aimed while frames cycle (hash $hash8)"
+        statusText.text = getString(R.string.qr_scanner_multipart_progress, count, total)
+        subStatusText.text = getString(R.string.qr_scanner_multipart_hint)
 
         if (count >= total) {
             val ordered = ArrayList<String>(total)
@@ -679,6 +715,7 @@ class QrScannerActivity : Activity() {
             if (ordered.size == total) {
                 completed = true
                 textureView.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                announce(R.string.qr_scanner_success)
                 val res = Intent().apply {
                     putStringArrayListExtra(EXTRA_PAYLOADS, ordered)
                 }
@@ -716,7 +753,9 @@ class QrScannerActivity : Activity() {
                         setResult(RESULT_OK, res)
                         finish()
                     } else {
-                        statusText.text = "Could not read selected image"
+                        statusText.text = getString(R.string.qr_scanner_image_unreadable)
+                        // The live status line is hidden behind the permission panel; speak it directly.
+                        if (permissionFallback.visibility == View.VISIBLE) announce(R.string.qr_scanner_image_unreadable)
                     }
                 }
             }.start()

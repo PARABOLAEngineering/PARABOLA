@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- QR / Chart Code scanner (QrScannerActivity) -->
+    <string name="qr_scanner_title">Scan a QR code or Chart Code</string>
+    <string name="qr_scanner_hint">Point the camera at a QR code or Chart Code</string>
+    <string name="qr_scanner_subhint">Works with single and animated multi-part codes</string>
+    <string name="qr_scanner_preview_desc">Camera viewfinder. Point the camera at a QR code or Chart Code</string>
+    <string name="qr_scanner_close">Close</string>
+    <string name="qr_scanner_flash">Flash</string>
+    <string name="qr_scanner_flash_on">Flash on</string>
+    <string name="qr_scanner_flash_off_desc">Flash, off</string>
+    <string name="qr_scanner_flash_on_desc">Flash, on</string>
+    <string name="qr_scanner_flash_turned_on">Flash turned on</string>
+    <string name="qr_scanner_flash_turned_off">Flash turned off</string>
+    <string name="qr_scanner_pick_image">Choose a picture instead</string>
+    <string name="qr_scanner_multipart_progress">Animated code: %1$d of %2$d parts captured</string>
+    <string name="qr_scanner_multipart_hint">Keep the camera on the code while its parts cycle</string>
+    <string name="qr_scanner_success">Code scanned</string>
+    <string name="qr_scanner_image_unreadable">Could not read a code in that picture. Try another picture or the camera.</string>
+    <string name="qr_scanner_camera_error">Camera unavailable (error %1$d)</string>
+    <string name="qr_scanner_permission_title">Camera access needed for live scanning</string>
+    <string name="qr_scanner_permission_body">Allow camera access to scan PARABOLA codes live, or choose a saved picture of a code from your device.</string>
+    <string name="qr_scanner_grant_permission">Open camera permission settings</string>
+    <string name="qr_scanner_cancel">Cancel</string>
+
+    <!-- Notifications -->
+    <string name="alert_channel_name">Celestial pattern and return alerts</string>
+    <string name="alert_channel_description">Upcoming transits, lunations, eclipses, returns and client check-ins you asked PARABOLA to remind you about.</string>
+    <string name="alert_default_title">PARABOLA alert</string>
+
+    <!-- App shortcut long labels (spoken by TalkBack and matched by Voice Access) -->
+    <string name="shortcut_here_now_long">Open the sky here and now</string>
+    <string name="shortcut_people_long">Open people and their charts</string>
+    <string name="shortcut_knowledge_long">Open the knowledge base</string>
+
+    <!-- Words used to speak astrology shorthand (widgets, notifications). -->
+    <string name="spoken_position">in %1$s, %2$d degrees %3$d minutes</string>
+    <string name="spoken_range">%1$s to %2$s</string>
+    <string name="spoken_pada">pada %1$s</string>
+    <!-- Same order as the zodiac: Aries first. -->
+    <string-array name="spoken_sign_names">
+        <item>Aries</item>
+        <item>Taurus</item>
+        <item>Gemini</item>
+        <item>Cancer</item>
+        <item>Leo</item>
+        <item>Virgo</item>
+        <item>Libra</item>
+        <item>Scorpio</item>
+        <item>Sagittarius</item>
+        <item>Capricorn</item>
+        <item>Aquarius</item>
+        <item>Pisces</item>
+    </string-array>
+    <!-- glyph=word; an empty word drops a purely decorative glyph. -->
+    <string-array name="spoken_glyphs">
+        <item>☉=Sun</item>
+        <item>☀=Sun</item>
+        <item>☽=Moon</item>
+        <item>☾=Moon</item>
+        <item>☿=Mercury</item>
+        <item>♀=Venus</item>
+        <item>♂=Mars</item>
+        <item>♃=Jupiter</item>
+        <item>♄=Saturn</item>
+        <item>♅=Uranus</item>
+        <item>♆=Neptune</item>
+        <item>♇=Pluto</item>
+        <item>⚷=Chiron</item>
+        <item>☊=North Node</item>
+        <item>☋=South Node</item>
+        <item>☌=conjunct</item>
+        <item>☍=opposite</item>
+        <item>△=trine</item>
+        <item>□=square</item>
+        <item>⚹=sextile</item>
+        <item>⚻=quincunx</item>
+        <item>℞=retrograde</item>
+        <item>°=degrees</item>
+        <item>′=minutes</item>
+        <item>·=,</item>
+        <item>◐=</item>
+        <item>◑=</item>
+        <item>★=</item>
+        <item>❖=</item>
+        <item>⌛=</item>
+        <item>ॐ=</item>
+    </string-array>
+    <!-- Whole-word abbreviations: abbreviation=word. -->
+    <string-array name="spoken_words">
+        <item>Asc=Ascendant</item>
+        <item>MC=Midheaven</item>
+        <item>Rx=retrograde</item>
+        <item>Hr=hour</item>
+    </string-array>
+</resources>

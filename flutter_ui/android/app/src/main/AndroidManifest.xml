@@ -154,6 +154,7 @@
         <activity
             android:name=".QrScannerActivity"
             android:exported="false"
+            android:label="@string/qr_scanner_title"
             android:screenOrientation="fullUser"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
         <provider

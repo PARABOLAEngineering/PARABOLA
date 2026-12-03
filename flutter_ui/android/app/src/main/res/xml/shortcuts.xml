@@ -75,17 +75,20 @@
         </intent>
     </capability>
 
-    <shortcut android:shortcutId="here_and_now" android:shortcutShortLabel="@string/shortcut_here_now">
+    <shortcut android:shortcutId="here_and_now" android:shortcutShortLabel="@string/shortcut_here_now"
+        android:shortcutLongLabel="@string/shortcut_here_now_long">
         <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
             <parameter-binding android:key="feature" android:value="@array/HereAndNowSynonyms" />
         </capability-binding>
     </shortcut>
-    <shortcut android:shortcutId="people" android:shortcutShortLabel="@string/shortcut_people">
+    <shortcut android:shortcutId="people" android:shortcutShortLabel="@string/shortcut_people"
+        android:shortcutLongLabel="@string/shortcut_people_long">
         <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
             <parameter-binding android:key="feature" android:value="@array/PeopleSynonyms" />
         </capability-binding>
     </shortcut>
-    <shortcut android:shortcutId="knowledge" android:shortcutShortLabel="@string/shortcut_knowledge">
+    <shortcut android:shortcutId="knowledge" android:shortcutShortLabel="@string/shortcut_knowledge"
+        android:shortcutLongLabel="@string/shortcut_knowledge_long">
         <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
             <parameter-binding android:key="feature" android:value="@array/KnowledgeSynonyms" />
         </capability-binding>

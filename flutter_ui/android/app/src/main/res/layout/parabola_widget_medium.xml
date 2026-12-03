@@ -20,6 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/widget_wallpaper_scrim"
+        android:importantForAccessibility="no"
         android:visibility="gone" />
 
     <LinearLayout
@@ -41,6 +42,7 @@
                 android:layout_height="13dp"
                 android:layout_marginEnd="6dp"
                 android:contentDescription="@null"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_widget_mark" />
 
             <TextView

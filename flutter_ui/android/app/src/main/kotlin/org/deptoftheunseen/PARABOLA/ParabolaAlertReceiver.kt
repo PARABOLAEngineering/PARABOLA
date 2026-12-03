@@ -93,9 +93,9 @@ class ParabolaAlertReceiver : BroadcastReceiver() {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     val ch = NotificationChannel(
                         CHANNEL_ID,
-                        "Celestial Pattern & Return Alerts",
+                        context.getString(R.string.alert_channel_name),
                         NotificationManager.IMPORTANCE_HIGH,
-                    )
+                    ).apply { description = context.getString(R.string.alert_channel_description) }
                     nm.createNotificationChannel(ch)
                 }
                 if (!canPostNotifications(context)) {
@@ -130,11 +130,17 @@ class ParabolaAlertReceiver : BroadcastReceiver() {
                     @Suppress("DEPRECATION")
                     Notification.Builder(context)
                 }
+                // Screen readers read notifications verbatim: glyph shorthand becomes words,
+                // and a title with no words at all gets a plain one.
+                val spokenBody = SpokenText.speak(context.resources, body)
+                val spokenTitle = SpokenText.speak(context.resources, title)
+                    .takeIf { t -> t.any { it.isLetterOrDigit() } }
+                    ?: context.getString(R.string.alert_default_title)
                 val notification = builder
                     .setSmallIcon(iconRes)
-                    .setContentTitle(title)
-                    .setContentText(body)
-                    .setStyle(Notification.BigTextStyle().bigText(body))
+                    .setContentTitle(spokenTitle)
+                    .setContentText(spokenBody)
+                    .setStyle(Notification.BigTextStyle().bigText(spokenBody))
                     .setAutoCancel(true)
                     .setContentIntent(pendingIntent)
                     .build()

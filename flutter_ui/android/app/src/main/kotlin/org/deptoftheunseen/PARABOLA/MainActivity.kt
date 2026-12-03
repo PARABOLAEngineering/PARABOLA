@@ -1614,6 +1614,13 @@ class MainActivity : FlutterActivity() {
         val isTelevision =
             packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
                 uiMode?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
+        val a11y = getSystemService(Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager
+        val switchAccessOn = a11y?.getEnabledAccessibilityServiceList(
+            android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK,
+        )?.any { it.id.contains("switchaccess", ignoreCase = true) } == true
+        val animatorScale = android.provider.Settings.Global.getFloat(
+            contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f,
+        )
         return mapOf(
             "platform" to "android",
             "sdkInt" to Build.VERSION.SDK_INT,
@@ -1622,6 +1629,11 @@ class MainActivity : FlutterActivity() {
             "isTelevision" to isTelevision,
             "isLowRamDevice" to (am?.isLowRamDevice == true),
             "supportedAbis" to Build.SUPPORTED_ABIS.toList(),
+            // Accessibility facts (snapshot at call time).
+            "touchExplorationEnabled" to (a11y?.isTouchExplorationEnabled == true),
+            "switchAccessEnabled" to switchAccessOn,
+            "fontScale" to resources.configuration.fontScale.toDouble(),
+            "animationsDisabled" to (animatorScale == 0f),
         )
     }
 

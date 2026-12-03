@@ -250,9 +250,13 @@ class ParabolaWidgetAlarmReceiver : BroadcastReceiver() {
 /** Palette shared with res/values/widget_colors.xml (kept as ints: Context colour lookup needs API 23). */
 private object WidgetPalette {
     const val GOLD = 0xFFF3C66C.toInt()
-    const val MUTED = 0xFF98A0B3.toInt()
+    const val MUTED = 0xFFAEB5C6.toInt()
     const val GOOD = 0xFF32D74B.toInt()
     const val CAUTION = 0xFFFF9F0A.toInt()
+
+    // Lightest widget background (the gold glow corner) has luminance ~0.052, so text
+    // needs luminance >= 0.41 for 4.5:1. Darker accent colours from data fall back to gold.
+    const val MIN_TEXT_LUMINANCE = 0.41f
 }
 
 private val TILE_IDS = intArrayOf(
@@ -290,9 +294,18 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
 
     private fun render(context: Context, d: WidgetSnapshotDisplay, pi: PendingIntent): RemoteViews {
         val rv = RemoteViews(context.packageName, family.layoutResId)
-        val accent = d.accentColor ?: WidgetPalette.GOLD
+        val accent = d.accentColor?.takeIf { Color.luminance(it) >= WidgetPalette.MIN_TEXT_LUMINANCE }
+            ?: WidgetPalette.GOLD
+        // At large system font sizes (up to 200%) the lower lines would be clipped by the
+        // fixed widget box, so the least essential ones are dropped; the spoken summary
+        // set below still carries all of them.
+        val fontScale = context.resources.configuration.fontScale
+        val bigText = fontScale >= 1.3f
+        val hugeText = fontScale >= 1.6f
 
         rv.setOnClickPendingIntent(android.R.id.background, pi)
+        // One focusable, clickable summary in plain words (no glyphs) for TalkBack and Switch Access.
+        rv.setContentDescription(android.R.id.background, spokenSummary(context, d))
         val wallpaper = ParabolaWidgetStore.loadWallpaper(context)
         if (wallpaper != null) rv.setImageViewBitmap(R.id.widget_wallpaper, wallpaper)
         rv.setViewVisibility(R.id.widget_wallpaper, visibleIf(wallpaper != null))
@@ -312,15 +325,15 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
         }
 
         rv.setTextViewText(R.id.widget_headline, d.headline)
-        setOptionalText(rv, R.id.widget_secondary, d.secondaryLine)
+        setOptionalText(rv, R.id.widget_secondary, d.secondaryLine, show = !(hugeText && family == WidgetFamily.SMALL))
         if (family != WidgetFamily.SMALL) {
             rv.setTextColor(R.id.widget_secondary, accent)
-            setOptionalText(rv, R.id.widget_subtitle, d.subtitle)
+            setOptionalText(rv, R.id.widget_subtitle, d.subtitle, show = !bigText)
         }
         if (family == WidgetFamily.LARGE) {
-            setOptionalText(rv, R.id.widget_tertiary, d.tertiaryLine)
-            setOptionalText(rv, R.id.widget_footer, d.footer)
-            setOptionalText(rv, R.id.widget_time, d.timeLabel)
+            setOptionalText(rv, R.id.widget_tertiary, d.tertiaryLine, show = !bigText)
+            setOptionalText(rv, R.id.widget_footer, d.footer, show = !hugeText)
+            setOptionalText(rv, R.id.widget_time, d.timeLabel, show = !hugeText)
         }
 
         val p = d.progressFraction
@@ -332,7 +345,7 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
         }
 
         if (family.maxTiles > 0) {
-            renderTiles(rv, d.tiles.take(family.maxTiles), accent)
+            renderTiles(rv, d.tiles.take(family.maxTiles), accent, hugeText)
         }
         return rv
     }
@@ -341,6 +354,7 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
         rv: RemoteViews,
         tiles: List<WidgetTile>,
         accent: Int,
+        hugeText: Boolean,
     ) {
         for (i in 0 until family.maxTiles) {
             val tileId = TILE_IDS[i]
@@ -359,9 +373,9 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
             rv.setTextViewText(valueId, tile.value)
         }
         // Hide whole rows that have no content at all.
-        rv.setViewVisibility(R.id.widget_tiles_a, visibleIf(tiles.isNotEmpty()))
+        rv.setViewVisibility(R.id.widget_tiles_a, visibleIf(tiles.isNotEmpty() && !(hugeText && family == WidgetFamily.MEDIUM)))
         if (family == WidgetFamily.LARGE) {
-            rv.setViewVisibility(R.id.widget_tiles_b, visibleIf(tiles.size > 3))
+            rv.setViewVisibility(R.id.widget_tiles_b, visibleIf(tiles.size > 3 && !hugeText))
         }
     }
 
@@ -373,9 +387,22 @@ open class BaseParabolaWidgetProvider(private val family: WidgetFamily) : AppWid
         else -> WidgetPalette.MUTED
     }
 
-    private fun setOptionalText(rv: RemoteViews, id: Int, text: String) {
+    private fun setOptionalText(rv: RemoteViews, id: Int, text: String, show: Boolean = true) {
         rv.setTextViewText(id, text)
-        rv.setViewVisibility(id, visibleIf(text.isNotBlank()))
+        rv.setViewVisibility(id, visibleIf(show && text.isNotBlank()))
+    }
+
+    /** Everything this widget size shows, as sentences a screen reader speaks naturally. */
+    private fun spokenSummary(context: Context, d: WidgetSnapshotDisplay): String {
+        val res = context.resources
+        val lines = mutableListOf(d.title, d.statusBadge)
+        if (family != WidgetFamily.SMALL) lines += d.subtitle
+        lines += listOf(d.headline, d.secondaryLine)
+        if (family == WidgetFamily.LARGE) lines += d.tertiaryLine
+        val parts = lines.map { SpokenText.speak(res, it) } +
+            d.tiles.take(family.maxTiles).map { SpokenText.labelled(res, it.label, it.value) } +
+            if (family == WidgetFamily.LARGE) listOf(d.footer, d.timeLabel).map { SpokenText.speak(res, it) } else emptyList()
+        return parts.map { it.trimEnd('.', ' ') }.filter { it.isNotBlank() }.joinToString(". ")
     }
 
     private fun visibleIf(cond: Boolean) = if (cond) View.VISIBLE else View.GONE
