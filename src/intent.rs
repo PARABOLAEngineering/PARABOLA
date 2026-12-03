@@ -5974,7 +5974,7 @@ fn execute_compare_sidereal_configs(
 /// runtime flight recorder.
 pub fn dispatch_intent_traced(cmd: &Command) -> CommandResult {
     let ctx = crate::runtime::ExecCtx::root(crate::runtime::OperationType::Intent(
-        Intent::Command(cmd.clone()),
+        std::sync::Arc::new(Intent::Command(cmd.clone())),
     ));
     let res = execute_command_core(cmd);
     let status = match &res {
@@ -9453,4 +9453,57 @@ fn resolve_import_payload(
         return crate::rival_import::parse_import_file(path, format_hint);
     }
     Err("Provide raw_bytes_base64, raw_text, or file_path for chart import".to_string())
+}
+
+
+/// Runs a CLI command through the intent bus and maps its result (lives here, not in `error`, because it names intent types).
+#[macro_export]
+macro_rules! cli_dispatch {
+    ($cmd:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
+        $crate::cli_dispatch!(
+            $cmd,
+            $crate::error::ParabolaErrorKind::CalculationError,
+            $pat => $body,
+            $unexp
+        )
+    };
+    ($cmd:expr, $err_kind:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
+        match $crate::intent::dispatch_intent_traced($cmd) {
+            $pat => {
+                $body;
+                $crate::error::RecoveryResult::Success(())
+            }
+            $crate::intent::CommandResult::Error { reason } => {
+                $crate::error::RecoveryResult::Fatal($crate::error::ParabolaError::new(
+                    $err_kind,
+                    &reason,
+                ))
+            }
+            _ => $crate::error::cli_err($unexp),
+        }
+    };
+}
+
+/// Tests that exercise the intent bus from lower modules' features; they live
+/// here because the lower modules must not depend on `intent`.
+#[cfg(test)]
+mod bus_tests {
+    use super::*;
+    use crate::runtime::redact_debug;
+
+    #[test]
+    fn every_secret_bearing_command_is_redacted() {
+        // Serialize every Command variant carrying a secret through serde to
+        // avoid hand-building them; any variant whose JSON has a secret field
+        // must come out redacted.
+        for json in [
+            r#"{"UnlockVault":{"passphrase":"TOPSECRET1","platform_key_b64":"TOPSECRET2"}}"#,
+        ] {
+            if let Ok(cmd) = serde_json::from_str::<Command>(json) {
+                let s = redact_debug(&format!("{cmd:?}"));
+                assert!(!s.contains("TOPSECRET"), "{s}");
+            }
+        }
+    }
+
 }

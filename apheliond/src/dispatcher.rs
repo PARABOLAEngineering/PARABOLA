@@ -51,7 +51,7 @@ impl Dispatcher {
 
     fn execute_command(&self, command: &Command) -> CommandResult {
         use parabola::runtime::{ExecCtx, OperationType, Status};
-        let ctx = ExecCtx::root(OperationType::Intent(parabola::intent::Intent::Command(command.clone())));
+        let ctx = ExecCtx::root(OperationType::Intent(std::sync::Arc::new(parabola::intent::Intent::Command(command.clone()))));
 
         let result = match command {
             Command::OpenChart { name, datetime: _ } => {

@@ -82,33 +82,6 @@ pub(crate) fn print_json_or<T: Serialize>(json: bool, val: &T, render: impl FnOn
     }
 }
 
-#[macro_export]
-macro_rules! cli_dispatch {
-    ($cmd:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
-        $crate::cli_dispatch!(
-            $cmd,
-            $crate::error::ParabolaErrorKind::CalculationError,
-            $pat => $body,
-            $unexp
-        )
-    };
-    ($cmd:expr, $err_kind:expr, $pat:pat => $body:expr, $unexp:expr $(,)?) => {
-        match $crate::intent::dispatch_intent_traced($cmd) {
-            $pat => {
-                $body;
-                $crate::error::RecoveryResult::Success(())
-            }
-            $crate::intent::CommandResult::Error { reason } => {
-                $crate::error::RecoveryResult::Fatal($crate::error::ParabolaError::new(
-                    $err_kind,
-                    &reason,
-                ))
-            }
-            _ => $crate::error::cli_err($unexp),
-        }
-    };
-}
-
 /// When a function needs more data from a user (CLI or GUI), it returns this.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UserPrompt {
