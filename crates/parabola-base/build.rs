@@ -10,17 +10,17 @@ fn main() {
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     let dest = out.join("location.soa.bin");
 
-    println!("cargo:rerun-if-changed=location.tsv");
-    println!("cargo:rerun-if-changed=location.soa.bin");
+    println!("cargo:rerun-if-changed=../../location.tsv");
+    println!("cargo:rerun-if-changed=../../location.soa.bin");
     println!("cargo:rerun-if-env-changed=PARABOLA_REBUILD_LOCATION_SOA");
 
     let force_rebuild = env::var("PARABOLA_REBUILD_LOCATION_SOA").as_deref() == Ok("1");
-    let prebuilt = Path::new("location.soa.bin");
+    let prebuilt = Path::new("../../location.soa.bin");
 
     if !force_rebuild && prebuilt.is_file() {
         fs::copy(prebuilt, &dest).expect("failed to copy location.soa.bin");
     } else {
-        build_location_soa_from_tsv(Path::new("location.tsv"), &dest);
+        build_location_soa_from_tsv(Path::new("../../location.tsv"), &dest);
     }
 }
 

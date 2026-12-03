@@ -5,11 +5,11 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-pub(crate) fn dir(root: &Path) -> PathBuf {
+pub fn dir(root: &Path) -> PathBuf {
     root.join("link")
 }
 
-pub(crate) fn load<T: for<'de> Deserialize<'de> + Default>(path: &Path) -> T {
+pub fn load<T: for<'de> Deserialize<'de> + Default>(path: &Path) -> T {
     std::fs::read(path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
 }
 
@@ -25,7 +25,7 @@ pub struct LinkAlert {
     pub delivered: bool,
 }
 
-pub(crate) fn alerts_path(root: &Path) -> PathBuf {
+pub fn alerts_path(root: &Path) -> PathBuf {
     dir(root).join("alerts.json")
 }
 

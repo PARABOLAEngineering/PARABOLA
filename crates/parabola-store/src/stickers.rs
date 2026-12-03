@@ -206,21 +206,21 @@ pub fn list_sticker_templates() -> Vec<StickerTemplateInfo> {
 // ─── Minimal Anti-Aliased Vector Canvas & Stroke Font ─────────────────────────
 
 #[derive(Clone, Copy)]
-pub(crate) struct Color4 {
-    pub(crate) r: u8,
-    pub(crate) g: u8,
-    pub(crate) b: u8,
-    pub(crate) a: u8,
+pub struct Color4 {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+    pub a: u8,
 }
 
 impl Color4 {
-    pub(crate) const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
+    pub const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
     }
-    pub(crate) const fn rgb(r: u8, g: u8, b: u8) -> Self {
+    pub const fn rgb(r: u8, g: u8, b: u8) -> Self {
         Self { r, g, b, a: 255 }
     }
-    pub(crate) fn with_alpha(self, alpha: f32) -> Self {
+    pub fn with_alpha(self, alpha: f32) -> Self {
         Self {
             r: self.r,
             g: self.g,
@@ -288,13 +288,13 @@ fn rounded_rect_sdf(fx: f32, fy: f32, cx: f32, cy: f32, hx: f32, hy: f32, r: f32
     dx.max(0.0).hypot(dy.max(0.0)) + dx.max(dy).min(0.0) - r
 }
 
-pub(crate) fn fill_circle_aa(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, c: Color4) {
+pub fn fill_circle_aa(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, c: Color4) {
     rasterize_sdf_aa(img, cx - r, cy - r, cx + r, cy + r, 0.0, c, |fx, fy| {
         (fx - cx).hypot(fy - cy) - r
     });
 }
 
-pub(crate) fn stroke_circle_aa(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, width: f32, c: Color4) {
+pub fn stroke_circle_aa(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, width: f32, c: Color4) {
     let half = (width * 0.5).max(0.45);
     rasterize_sdf_aa(img, cx - r, cy - r, cx + r, cy + r, half, c, |fx, fy| {
         ((fx - cx).hypot(fy - cy) - r).abs() - half
@@ -315,7 +315,7 @@ fn dist_point_to_seg(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> f3
     (px - qx).hypot(py - qy)
 }
 
-pub(crate) fn draw_line_aa(
+pub fn draw_line_aa(
     img: &mut RgbaImage,
     x0: f32,
     y0: f32,
@@ -366,7 +366,7 @@ fn draw_arc_aa(
     }
 }
 
-pub(crate) fn fill_rounded_rect_aa(
+pub fn fill_rounded_rect_aa(
     img: &mut RgbaImage,
     x: f32,
     y: f32,
@@ -382,7 +382,7 @@ pub(crate) fn fill_rounded_rect_aa(
     });
 }
 
-pub(crate) fn stroke_rounded_rect_aa(
+pub fn stroke_rounded_rect_aa(
     img: &mut RgbaImage,
     x: f32,
     y: f32,
@@ -690,7 +690,7 @@ fn vector_char_segments(ch: char) -> &'static [(f32, f32, f32, f32)] {
     }
 }
 
-pub(crate) fn draw_text_aa(
+pub fn draw_text_aa(
     img: &mut RgbaImage,
     text: &str,
     x: f32,
@@ -726,7 +726,7 @@ pub(crate) fn draw_text_aa(
 }
 
 /// Crisp vector astrological body glyphs centered at `(cx, cy)` with radius `r`.
-pub(crate) fn draw_planet_glyph_aa(img: &mut RgbaImage, body_id: i32, cx: f32, cy: f32, r: f32, c: Color4) {
+pub fn draw_planet_glyph_aa(img: &mut RgbaImage, body_id: i32, cx: f32, cy: f32, r: f32, c: Color4) {
     let w = (r * 0.18).max(1.3);
     match body_id {
         0 => {
@@ -1084,7 +1084,7 @@ fn draw_big_three_badge_artwork(
     );
 }
 
-pub(crate) fn lunar_phase_summary(sun_lon: f64, moon_lon: f64) -> (f64, f64, &'static str) {
+pub fn lunar_phase_summary(sun_lon: f64, moon_lon: f64) -> (f64, f64, &'static str) {
     let phase_deg = (moon_lon - sun_lon).rem_euclid(360.0);
     let illum_pct = (1.0 - phase_deg.to_radians().cos()) * 50.0;
     let name = if phase_deg < 22.5 || phase_deg >= 337.5 {
@@ -1267,7 +1267,7 @@ fn build_accessible_alt_text(
     )
 }
 
-pub(crate) fn encode_png(img: &RgbaImage) -> Result<Vec<u8>, String> {
+pub fn encode_png(img: &RgbaImage) -> Result<Vec<u8>, String> {
     let mut bytes = Vec::new();
     let mut cursor = Cursor::new(&mut bytes);
     img.write_to(&mut cursor, ImageFormat::Png)

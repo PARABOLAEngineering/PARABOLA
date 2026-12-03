@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check src/ against tools/layers/layers.toml.
+"""Check src/ and crates/*/src against tools/layers/layers.toml.
 
 Reports (1) uses of a higher layer, (2) module cycles, (3) modules missing from
 the map. Exit 1 if any. `--summary` prints counts only.
@@ -13,14 +13,15 @@ SRC = os.path.join(ROOT, "src")
 
 def modules():
     out = {}
-    for f in glob.glob(os.path.join(SRC, "*.rs")):
-        n = os.path.basename(f)[:-3]
-        if n not in ("lib", "main"):
-            out.setdefault(n, []).append(f)
-    for d in glob.glob(os.path.join(SRC, "*/")):
-        n = os.path.basename(d.rstrip("/"))
-        if n != "bin":
-            out.setdefault(n, []).extend(glob.glob(d + "**/*.rs", recursive=True))
+    for src in [SRC] + glob.glob(os.path.join(ROOT, "crates/*/src")):
+        for f in glob.glob(os.path.join(src, "*.rs")):
+            n = os.path.basename(f)[:-3]
+            if n not in ("lib", "main", "build", "asteroids_table"):
+                out.setdefault(n, []).append(f)
+        for d in glob.glob(os.path.join(src, "*/")):
+            n = os.path.basename(d.rstrip("/"))
+            if n != "bin":
+                out.setdefault(n, []).extend(glob.glob(d + "**/*.rs", recursive=True))
     return out
 
 def strip_comments(t):

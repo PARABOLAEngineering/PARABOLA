@@ -1312,7 +1312,7 @@ struct ExampleNote {
 
 /// Adds the example case (assets/example_vault/ada_lovelace.json) to `cases_root`.
 pub(crate) fn seed_example_case_in_dir(cases_root: &Path) -> Result<InvestigationCase, String> {
-    let ex: ExampleCase = serde_json::from_str(include_str!("../assets/example_vault/ada_lovelace.json"))
+    let ex: ExampleCase = serde_json::from_str(include_str!("../../../assets/example_vault/ada_lovelace.json"))
         .map_err(|e| format!("example case data: {e}"))?;
     let mut charts = ex.charts.into_iter();
     let mut case = create_case_in_dir(cases_root, &ex.title, &ex.category, &ex.summary, ex.tags, ex.pronouns, charts.next())?;
@@ -1346,7 +1346,7 @@ forward_cases_dir! {
     ) -> Result<InvestigationCase, String> => set_chart_varga_in_dir;
 }
 
-pub(crate) fn list_cases_in_dir(root: &Path) -> Vec<CaseSummary> {
+pub fn list_cases_in_dir(root: &Path) -> Vec<CaseSummary> {
     let Ok(entries) = fs::read_dir(root) else {
         return Vec::new();
     };
@@ -1361,7 +1361,7 @@ pub(crate) fn list_cases_in_dir(root: &Path) -> Vec<CaseSummary> {
     out
 }
 
-pub(crate) fn get_case_in_dir(root: &Path, case_id: &str) -> Option<InvestigationCase> {
+pub fn get_case_in_dir(root: &Path, case_id: &str) -> Option<InvestigationCase> {
     if !is_safe_segment(case_id) {
         return None;
     }
@@ -1628,7 +1628,7 @@ pub fn create_case(
     )
 }
 
-pub(crate) fn create_case_in_dir(
+pub fn create_case_in_dir(
     cases_root: &Path,
     title: &str,
     category: &str,
@@ -1734,7 +1734,7 @@ fn commit_case_meta_updated(
     get_case_in_dir(cases_root, case_id).ok_or_else(|| "Failed to reload case".to_string())
 }
 
-pub(crate) fn update_case_meta_in_dir(
+pub fn update_case_meta_in_dir(
     cases_root: &Path,
     case_id: &str,
     title: Option<String>,
@@ -1810,7 +1810,7 @@ pub fn upsert_case_chart(case_id: &str, input: CaseChartInput) -> Result<Investi
     upsert_case_chart_in_dir(&resolve_vault_cases_dir(), case_id, input)
 }
 
-pub(crate) fn upsert_case_chart_in_dir(
+pub fn upsert_case_chart_in_dir(
     cases_root: &Path,
     case_id: &str,
     mut input: CaseChartInput,
@@ -2044,7 +2044,7 @@ pub fn upsert_case_note(
     )
 }
 
-pub(crate) fn upsert_case_note_in_dir(
+pub fn upsert_case_note_in_dir(
     cases_root: &Path,
     case_id: &str,
     note_id: Option<String>,
@@ -2521,7 +2521,7 @@ pub(crate) fn default_settings_source_label(source_format: Option<&str>) -> Opti
     Some(label.to_string())
 }
 
-pub(crate) fn attach_outgoing_chart_settings(input: &mut CaseChartInput, default_label: &str) {
+pub fn attach_outgoing_chart_settings(input: &mut CaseChartInput, default_label: &str) {
     if input.received_settings.is_none() {
         let mut snap = crate::ui_theme::get_ui_preferences().default_chart_settings;
         if !input.hsys.trim().is_empty() {
@@ -2675,7 +2675,7 @@ pub fn attach_case_media_bytes(
     )
 }
 
-pub(crate) fn attach_case_media_bytes_in_dir(
+pub fn attach_case_media_bytes_in_dir(
     cases_root: &Path,
     case_id: &str,
     filename: &str,
@@ -3029,7 +3029,7 @@ pub fn list_trash() -> Vec<TrashEntry> {
     list_trash_in_cases_dir(&resolve_vault_cases_dir())
 }
 
-pub(crate) fn list_trash_in_cases_dir(cases_root: &Path) -> Vec<TrashEntry> {
+pub fn list_trash_in_cases_dir(cases_root: &Path) -> Vec<TrashEntry> {
     let trash_root = trash_dir_for_cases_dir(cases_root);
     let Ok(entries) = fs::read_dir(&trash_root) else {
         return Vec::new();
@@ -3508,7 +3508,7 @@ fn restore_trashed_media(
     })
 }
 
-pub(crate) fn restore_trash_item_in_cases_dir(
+pub fn restore_trash_item_in_cases_dir(
     cases_root: &Path,
     trash_id: &str,
 ) -> Result<TrashRestoreResult, String> {
@@ -3912,7 +3912,7 @@ pub fn delete_case_calculation(case_id: &str, calc_id: &str) -> Result<Investiga
     delete_case_calculation_in_dir(&resolve_vault_cases_dir(), case_id, calc_id)
 }
 
-pub(crate) fn delete_case_calculation_in_dir(
+pub fn delete_case_calculation_in_dir(
     cases_root: &Path,
     case_id: &str,
     calc_id: &str,
@@ -3935,7 +3935,7 @@ pub(crate) fn delete_case_calculation_in_dir(
 
 /// Saves an executed script's result as a `.pcalc.json` calculation in a Case
 /// (a new Case when `case_id` is `None`).
-pub(crate) fn save_script_result_to_case_in_dir(
+pub fn save_script_result_to_case_in_dir(
     cases_root: &Path,
     exec_res: crate::script_model::ScriptExecutionResult,
     case_id: Option<&str>,
@@ -4028,7 +4028,7 @@ pub fn export_case_calculation(
     export_case_calculation_in_dir(&resolve_vault_cases_dir(), case_id, calc_id, output_path)
 }
 
-pub(crate) fn export_case_calculation_in_dir(
+pub fn export_case_calculation_in_dir(
     cases_root: &Path,
     case_id: &str,
     calc_id: &str,
@@ -4062,7 +4062,7 @@ pub fn import_case_calculation(case_id: &str, input_path: &str) -> Result<Invest
     import_case_calculation_in_dir(&resolve_vault_cases_dir(), case_id, input_path)
 }
 
-pub(crate) fn import_case_calculation_in_dir(
+pub fn import_case_calculation_in_dir(
     cases_root: &Path,
     case_id: &str,
     input_path: &str,

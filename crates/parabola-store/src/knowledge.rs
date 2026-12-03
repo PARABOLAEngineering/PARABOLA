@@ -78,7 +78,7 @@ pub struct UserKnowledgeArticleInput {
 fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
     static MAP: OnceLock<HashMap<String, KbExpansion>> = OnceLock::new();
     MAP.get_or_init(|| {
-        serde_json::from_str(include_str!("../assets/knowledge/kb_expansions.json"))
+        serde_json::from_str(include_str!("../../../assets/knowledge/kb_expansions.json"))
             .expect("assets/knowledge/kb_expansions.json is valid")
     })
 }
@@ -2684,7 +2684,7 @@ fn ordinal_en(n: u32) -> String {
     format!("{n}{suffix}")
 }
 
-pub(crate) use crate::tropical::timing::{
+pub use crate::tropical::timing::{
     BONATTI_NOCTURNAL_FIRDARIA, DIURNAL_FIRDARIA, NOCTURNAL_FIRDARIA, PROFECTION_HOUSES,
     compute_firdaria_for_year,
 };
@@ -4518,7 +4518,7 @@ fn find_ebook_path(asset_file: &str) -> Option<PathBuf> {
         roots.push(dir.join("data/flutter_assets/assets/ebooks"));
         roots.push(dir.join("assets/ebooks"));
     }
-    roots.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("flutter_ui/assets/ebooks"));
+    roots.push(PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../..")).join("flutter_ui/assets/ebooks"));
 
     for root in roots {
         let p = root.join(asset_file);

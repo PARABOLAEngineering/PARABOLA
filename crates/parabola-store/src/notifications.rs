@@ -738,7 +738,7 @@ pub(crate) fn body_display_name(ipl: i32) -> &'static str {
     }
 }
 
-pub(crate) fn sample_body_lon_speed(
+pub fn sample_body_lon_speed(
     jd_ut: f64,
     ipl: i32,
     sidereal_ayanamsa: Option<i32>,
@@ -836,7 +836,7 @@ fn scan_stations_window(
     out
 }
 
-pub(crate) fn signed_angular_delta(a: f64, b: f64) -> f64 {
+pub fn signed_angular_delta(a: f64, b: f64) -> f64 {
     let mut d = normalize_deg(a) - normalize_deg(b);
     if d > 180.0 {
         d -= 360.0;

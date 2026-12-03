@@ -61,7 +61,7 @@ static ATOMIC_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// Crash-safe atomic write: writes to a temporary sibling file in the same directory,
 /// flushes to disk, and renames over `path`.
-pub(crate) fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
+pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }

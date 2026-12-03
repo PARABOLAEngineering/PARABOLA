@@ -1,0 +1,25 @@
+[package]
+name = "parabola-store"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+
+[dependencies]
+parabola-astro = { path = "../parabola-astro" }
+argon2 = "0.5"
+blake3 = "1.8.2"
+chacha20poly1305 = "0.10"
+chrono = { version = "0.4.42", features = ["serde"] }
+chrono-tz = "0.10"
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+getrandom = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+laminar_one = { path = "../../core/LaminarOne" }
+qrcode = { version = "0.14", default-features = false }
+rayon = "1.10.0"
+rqrr = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.145"
+toml = "0.9.8"
+zeroize = { version = "1.8", features = ["derive"] }

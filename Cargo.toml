@@ -13,7 +13,7 @@ crate-type = ["lib", "staticlib", "cdylib"]
 # Android and iOS libraries build with --no-default-features and leave it out.
 [features]
 default = ["cli"]
-cli = ["dep:clap"]
+cli = ["dep:clap", "parabola-base/cli"]
 
 [[bin]]
 name = "parabola_cli"
@@ -26,19 +26,15 @@ path = "src/bin/parabola.rs"
 required-features = ["cli"]
 
 [dependencies]
-argon2 = "0.5"
+parabola-base = { path = "crates/parabola-base" }
+parabola-store = { path = "crates/parabola-store" }
 blake3 = "1.8.2"
-chacha20poly1305 = "0.10"
 chrono = { version = "0.4.42", features = ["serde"] }
 chrono-tz = "0.10"
 clap = { version = "4.5.52", features = ["derive"], optional = true }
-flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
-getrandom = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 laminar_one = { path = "core/LaminarOne" }
-qrcode = { version = "0.14", default-features = false }
 rayon = "1.10.0"
-rqrr = "0.8"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1.0.145"
 toml = "0.9.8"
@@ -47,7 +43,10 @@ zeroize = { version = "1.8", features = ["derive"] }
 [workspace]
 members = [
     ".",
-    "apheliond"
+    "apheliond",
+    "crates/parabola-base",
+    "crates/parabola-astro",
+    "crates/parabola-store",
 ]
 
 [profile.release]

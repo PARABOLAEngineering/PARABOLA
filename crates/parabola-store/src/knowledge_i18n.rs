@@ -82,20 +82,20 @@ static KB_PACKS: OnceLock<HashMap<&'static str, KbPack>> = OnceLock::new();
 fn kb_packs() -> &'static HashMap<&'static str, KbPack> {
     KB_PACKS.get_or_init(|| {
         let raw_entries: &[(&'static str, &'static str)] = &[
-            ("es", include_str!("../flutter_ui/assets/l10n/kb_es.json")),
-            ("fr", include_str!("../flutter_ui/assets/l10n/kb_fr.json")),
-            ("ja", include_str!("../flutter_ui/assets/l10n/kb_ja.json")),
-            ("el", include_str!("../flutter_ui/assets/l10n/kb_el.json")),
-            ("ru", include_str!("../flutter_ui/assets/l10n/kb_ru.json")),
-            ("ar", include_str!("../flutter_ui/assets/l10n/kb_ar.json")),
-            ("pt_BR", include_str!("../flutter_ui/assets/l10n/kb_pt_BR.json")),
-            ("hi", include_str!("../flutter_ui/assets/l10n/kb_hi.json")),
-            ("bn", include_str!("../flutter_ui/assets/l10n/kb_bn.json")),
-            ("mr", include_str!("../flutter_ui/assets/l10n/kb_mr.json")),
-            ("ta", include_str!("../flutter_ui/assets/l10n/kb_ta.json")),
-            ("zh_Hans", include_str!("../flutter_ui/assets/l10n/kb_zh_Hans.json")),
-            ("zh_Hant", include_str!("../flutter_ui/assets/l10n/kb_zh_Hant.json")),
-            ("ko", include_str!("../flutter_ui/assets/l10n/kb_ko.json")),
+            ("es", include_str!("../../../flutter_ui/assets/l10n/kb_es.json")),
+            ("fr", include_str!("../../../flutter_ui/assets/l10n/kb_fr.json")),
+            ("ja", include_str!("../../../flutter_ui/assets/l10n/kb_ja.json")),
+            ("el", include_str!("../../../flutter_ui/assets/l10n/kb_el.json")),
+            ("ru", include_str!("../../../flutter_ui/assets/l10n/kb_ru.json")),
+            ("ar", include_str!("../../../flutter_ui/assets/l10n/kb_ar.json")),
+            ("pt_BR", include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json")),
+            ("hi", include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")),
+            ("bn", include_str!("../../../flutter_ui/assets/l10n/kb_bn.json")),
+            ("mr", include_str!("../../../flutter_ui/assets/l10n/kb_mr.json")),
+            ("ta", include_str!("../../../flutter_ui/assets/l10n/kb_ta.json")),
+            ("zh_Hans", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json")),
+            ("zh_Hant", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json")),
+            ("ko", include_str!("../../../flutter_ui/assets/l10n/kb_ko.json")),
         ];
         let mut map = HashMap::with_capacity(raw_entries.len());
         for (code, raw) in raw_entries {
@@ -377,7 +377,7 @@ mod english_source {
     #[ignore]
     fn dump_english_kb_pack() {
         let Ok(out) = std::env::var("PARABOLA_KB_EN_OUT") else { return };
-        let hi: Value = serde_json::from_str(include_str!("../flutter_ui/assets/l10n/kb_hi.json")).unwrap();
+        let hi: Value = serde_json::from_str(include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")).unwrap();
         let art = |slug: &str| crate::knowledge::get_knowledge_article(slug).unwrap_or_else(|| panic!("{slug}"));
         let keys = |v: &Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
         let mut articles = Map::new();

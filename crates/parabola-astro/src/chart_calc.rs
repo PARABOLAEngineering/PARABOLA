@@ -183,7 +183,7 @@ pub(crate) const ASPECT_STD: &[(&str, f64, f64)] = &[
     ("Quincunx", 150.0, 3.0),
 ];
 
-pub(crate) fn signed_lon_diff(a: f64, b: f64) -> f64 {
+pub fn signed_lon_diff(a: f64, b: f64) -> f64 {
     let mut d = (a - b).rem_euclid(360.0);
     if d > 180.0 {
         d -= 360.0;
@@ -191,7 +191,7 @@ pub(crate) fn signed_lon_diff(a: f64, b: f64) -> f64 {
     d
 }
 
-pub(crate) fn ayanamsa_from_swe_code(code: i32) -> Ayanamsa {
+pub fn ayanamsa_from_swe_code(code: i32) -> Ayanamsa {
     Ayanamsa::all()
         .iter()
         .find(|a| a.code() == code)
@@ -199,7 +199,7 @@ pub(crate) fn ayanamsa_from_swe_code(code: i32) -> Ayanamsa {
         .unwrap_or(Ayanamsa::Lahiri)
 }
 
-pub(crate) fn utc_ndt_to_jd(dt: chrono::NaiveDateTime) -> f64 {
+pub fn utc_ndt_to_jd(dt: chrono::NaiveDateTime) -> f64 {
     let hf = dt.hour() as f64 + dt.minute() as f64 / 60.0 + dt.second() as f64 / 3600.0;
     unsafe {
         swe_julday(
@@ -212,7 +212,7 @@ pub(crate) fn utc_ndt_to_jd(dt: chrono::NaiveDateTime) -> f64 {
     }
 }
 
-pub(crate) fn local_ndt_to_utc_jd(ndt: chrono::NaiveDateTime, tz_name: Option<&str>) -> f64 {
+pub fn local_ndt_to_utc_jd(ndt: chrono::NaiveDateTime, tz_name: Option<&str>) -> f64 {
     if let Some(tz_s) = tz_name
         && let Ok(tz) = tz_s.parse::<Tz>()
         && let Some(utc) = local_to_utc_in_tz(tz, ndt)
@@ -383,7 +383,7 @@ pub(crate) fn ephemeris_source_from_rc(rc: i32) -> String {
     }
 }
 
-pub(crate) fn house_for_longitude(lon: f64, hsys_char: char, asc: f64, cusps: &[f64; 13]) -> u8 {
+pub fn house_for_longitude(lon: f64, hsys_char: char, asc: f64, cusps: &[f64; 13]) -> u8 {
     let norm_lon = lon.rem_euclid(360.0);
     if hsys_char.eq_ignore_ascii_case(&'W') {
         let asc_sign = (asc.rem_euclid(360.0) / 30.0).floor() as i32;

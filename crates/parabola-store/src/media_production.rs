@@ -1108,7 +1108,7 @@ fn workspace_root() -> PathBuf {
             }
         }
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
 }
 
 fn find_in_path(bin: &str) -> Option<PathBuf> {

@@ -1681,7 +1681,7 @@ pub fn builtin_themes() -> Vec<ThemePalette> {
     ]
 }
 
-pub(crate) fn parse_hex_rgba(hex: &str) -> Result<(u8, u8, u8, u8), String> {
+pub fn parse_hex_rgba(hex: &str) -> Result<(u8, u8, u8, u8), String> {
     let raw = hex.trim().trim_start_matches('#');
     match raw.len() {
         6 => {
@@ -1952,7 +1952,7 @@ fn materialize_payload(store: &UiPreferencesStoreFile) -> UiPreferencesPayload {
     }
 }
 
-pub(crate) fn get_ui_preferences_in_root(vault_root: &Path) -> UiPreferencesPayload {
+pub fn get_ui_preferences_in_root(vault_root: &Path) -> UiPreferencesPayload {
     let store = load_store_file_in_root(vault_root);
     materialize_payload(&store)
 }
@@ -2679,7 +2679,7 @@ pub(crate) fn reset_default_chart_settings_in_root(
     set_default_chart_settings_in_root(vault_root, DefaultChartSettings::default())
 }
 
-pub(crate) fn set_user_location_in_root(
+pub fn set_user_location_in_root(
     vault_root: &Path,
     location: DetectedUserLocation,
 ) -> Result<(DetectedUserLocation, UiPreferencesPayload), String> {

@@ -8,7 +8,7 @@
 base = [
   "error", "serde_defaults", "codec", "soa", "zodiac", "location", "location_parser",
   "birthdata", "contacts", "seal", "support", "os_notify", "screen_reader",
-  "asteroids_table", "fsutil", "benchmark", "runtime", "acg",
+  "fsutil", "benchmark", "runtime", "acg",
 ]
 # 1 — the astrology engine: pure computation on charts.
 astro = [

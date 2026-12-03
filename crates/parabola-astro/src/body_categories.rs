@@ -41,7 +41,7 @@ impl CategoryMode {
     }
 }
 
-pub(crate) const BUILTIN: &[(&str, &str)] = &[
+pub const BUILTIN: &[(&str, &str)] = &[
     ("planet", "Planets"),
     ("node", "Nodes"),
     ("angle", "Angles"),
@@ -51,16 +51,16 @@ pub(crate) const BUILTIN: &[(&str, &str)] = &[
     ("point", "Other points"),
     ("midpoint", "Midpoints"),
 ];
-pub(crate) const MAX_CUSTOM: usize = 64;
-pub(crate) const MAX_MEMBERS: usize = 256;
-pub(crate) const MAX_NAME: usize = 48;
+pub const MAX_CUSTOM: usize = 64;
+pub const MAX_MEMBERS: usize = 256;
+pub const MAX_NAME: usize = 48;
 
 /// True for any ID the app can name: catalog bodies, asteroids, virtual points.
 pub fn is_known_body(id: i32) -> bool {
     id >= laminar_one::bindings::SE_AST_OFFSET as i32 || crate::bodies::body_name(id) != format!("Body{id}")
 }
 
-pub(crate) fn push_unique(v: &mut Vec<i32>, id: i32) {
+pub fn push_unique(v: &mut Vec<i32>, id: i32) {
     if !v.contains(&id) {
         v.push(id);
     }
@@ -85,7 +85,7 @@ pub struct CategoryEdit {
     pub remove: Vec<i32>,
 }
 
-pub(crate) fn slug(name: &str) -> String {
+pub fn slug(name: &str) -> String {
     let s: String = name
         .to_ascii_lowercase()
         .chars()

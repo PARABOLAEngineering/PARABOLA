@@ -14,11 +14,11 @@ use serde::{Deserialize, Serialize};
 use crate::bodies::{DEFAULT_BODY_IDS, SOUTH_NODE_ID};
 use crate::chart_model::HouseSystem;
 
-pub(crate) fn default_true_flag() -> bool {
+pub fn default_true_flag() -> bool {
     crate::serde_defaults::default_true()
 }
 
-pub(crate) fn sanitize_choice(raw: &str, allowed: &[&str], fallback: fn() -> String) -> String {
+pub fn sanitize_choice(raw: &str, allowed: &[&str], fallback: fn() -> String) -> String {
     let norm = raw.trim().to_ascii_lowercase();
     if allowed.contains(&norm.as_str()) { norm } else { fallback() }
 }
@@ -27,7 +27,7 @@ pub(crate) fn clamp_finite_or(val: f64, min: f64, max: f64, fallback: f64) -> f6
     if val.is_finite() { val.clamp(min, max) } else { fallback }
 }
 
-pub(crate) fn dedup_lower_strings(items: Vec<String>) -> Vec<String> {
+pub fn dedup_lower_strings(items: Vec<String>) -> Vec<String> {
     let mut out = Vec::new();
     for raw in items {
         let clean = raw.trim().to_ascii_lowercase();

@@ -840,7 +840,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 
 [[package]]
-name = "parabola_cli"
+name = "parabola-astro"
+version = "1.0.0"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "laminar_one",
+ "parabola-base",
+ "rayon",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "parabola-base"
+version = "1.0.0"
+dependencies = [
+ "blake3",
+ "chacha20poly1305",
+ "chrono",
+ "getrandom",
+ "laminar_one",
+ "serde",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "parabola-store"
 version = "1.0.0"
 dependencies = [
  "argon2",
@@ -848,14 +875,33 @@ dependencies = [
  "chacha20poly1305",
  "chrono",
  "chrono-tz",
- "clap",
  "flate2",
  "getrandom",
  "image",
  "laminar_one",
+ "parabola-astro",
  "qrcode",
  "rayon",
  "rqrr",
+ "serde",
+ "serde_json",
+ "toml",
+ "zeroize",
+]
+
+[[package]]
+name = "parabola_cli"
+version = "1.0.0"
+dependencies = [
+ "blake3",
+ "chrono",
+ "chrono-tz",
+ "clap",
+ "image",
+ "laminar_one",
+ "parabola-base",
+ "parabola-store",
+ "rayon",
  "serde",
  "serde_json",
  "toml",
