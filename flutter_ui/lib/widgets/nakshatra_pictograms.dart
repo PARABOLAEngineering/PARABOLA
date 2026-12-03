@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../data/zodiac_kb_catalog.dart';
+
 class NakshatraMeta {
   final int index;
   final String name;
@@ -19,34 +21,47 @@ class NakshatraMeta {
   });
 }
 
-const List<NakshatraMeta> kNakshatraCatalog = [
-  NakshatraMeta(index: 0, name: 'Ashwini', shortCode: 'Asw', ruler: 'Ketu', symbolName: 'Horse Head', colorTint: Color(0xFFFF6B6B)),
-  NakshatraMeta(index: 1, name: 'Bharani', shortCode: 'Bha', ruler: 'Venus', symbolName: 'Vessel / Yoni', colorTint: Color(0xFFFF9F43)),
-  NakshatraMeta(index: 2, name: 'Krittika', shortCode: 'Kri', ruler: 'Sun', symbolName: 'Flame / Razor', colorTint: Color(0xFFFFD166)),
-  NakshatraMeta(index: 3, name: 'Rohini', shortCode: 'Roh', ruler: 'Moon', symbolName: 'Chariot Wheel', colorTint: Color(0xFF06D6A0)),
-  NakshatraMeta(index: 4, name: 'Mrigashira', shortCode: 'Mri', ruler: 'Mars', symbolName: 'Antlered Deer', colorTint: Color(0xFF4ECDC4)),
-  NakshatraMeta(index: 5, name: 'Ardra', shortCode: 'Ard', ruler: 'Rahu', symbolName: 'Teardrop', colorTint: Color(0xFF45B7D1)),
-  NakshatraMeta(index: 6, name: 'Punarvasu', shortCode: 'Pun', ruler: 'Jupiter', symbolName: 'Bow & Arrow', colorTint: Color(0xFF54A0FF)),
-  NakshatraMeta(index: 7, name: 'Pushya', shortCode: 'Pus', ruler: 'Saturn', symbolName: 'Lotus Bud', colorTint: Color(0xFF70A1FF)),
-  NakshatraMeta(index: 8, name: 'Ashlesha', shortCode: 'Ash', ruler: 'Mercury', symbolName: 'Coiled Serpent', colorTint: Color(0xFF5F27CD)),
-  NakshatraMeta(index: 9, name: 'Magha', shortCode: 'Mag', ruler: 'Ketu', symbolName: 'Royal Crown', colorTint: Color(0xFFFF6B81)),
-  NakshatraMeta(index: 10, name: 'Purva Phalguni', shortCode: 'PPh', ruler: 'Venus', symbolName: 'Hammock', colorTint: Color(0xFFFF9FF3)),
-  NakshatraMeta(index: 11, name: 'Uttara Phalguni', shortCode: 'UPh', ruler: 'Sun', symbolName: 'Bedframe', colorTint: Color(0xFFFECA57)),
-  NakshatraMeta(index: 12, name: 'Hasta', shortCode: 'Has', ruler: 'Moon', symbolName: 'Open Palm', colorTint: Color(0xFF1DD1A1)),
-  NakshatraMeta(index: 13, name: 'Chitra', shortCode: 'Chi', ruler: 'Mars', symbolName: 'Bright Jewel', colorTint: Color(0xFF00D2D3)),
-  NakshatraMeta(index: 14, name: 'Swati', shortCode: 'Swa', ruler: 'Rahu', symbolName: 'Swaying Shoot', colorTint: Color(0xFF48DBFB)),
-  NakshatraMeta(index: 15, name: 'Vishakha', shortCode: 'Vis', ruler: 'Jupiter', symbolName: 'Triumphal Arch', colorTint: Color(0xFF2E86DE)),
-  NakshatraMeta(index: 16, name: 'Anuradha', shortCode: 'Anu', ruler: 'Saturn', symbolName: 'Stemmed Lotus', colorTint: Color(0xFF6C5CE7)),
-  NakshatraMeta(index: 17, name: 'Jyeshtha', shortCode: 'Jye', ruler: 'Mercury', symbolName: 'Royal Umbrella', colorTint: Color(0xFFA29BFE)),
-  NakshatraMeta(index: 18, name: 'Mula', shortCode: 'Mul', ruler: 'Ketu', symbolName: 'Tied Roots', colorTint: Color(0xFFE17055)),
-  NakshatraMeta(index: 19, name: 'Purva Ashadha', shortCode: 'PAs', ruler: 'Venus', symbolName: 'Winnowing Fan', colorTint: Color(0xFFFD79A8)),
-  NakshatraMeta(index: 20, name: 'Uttara Ashadha', shortCode: 'UAs', ruler: 'Sun', symbolName: 'Elephant Tusk', colorTint: Color(0xFFFDCB6E)),
-  NakshatraMeta(index: 21, name: 'Shravana', shortCode: 'Shr', ruler: 'Moon', symbolName: 'Three Footprints', colorTint: Color(0xFF55EFC4)),
-  NakshatraMeta(index: 22, name: 'Dhanishta', shortCode: 'Dha', ruler: 'Mars', symbolName: 'Damru Drum', colorTint: Color(0xFF81ECEC)),
-  NakshatraMeta(index: 23, name: 'Shatabhisha', shortCode: 'Sha', ruler: 'Rahu', symbolName: 'Healing Circle', colorTint: Color(0xFF74B9FF)),
-  NakshatraMeta(index: 24, name: 'Purva Bhadrapada', shortCode: 'PBh', ruler: 'Jupiter', symbolName: 'Sword Blade', colorTint: Color(0xFF0984E3)),
-  NakshatraMeta(index: 25, name: 'Uttara Bhadrapada', shortCode: 'UBh', ruler: 'Saturn', symbolName: 'Twin Serpents', colorTint: Color(0xFF6C5CE7)),
-  NakshatraMeta(index: 26, name: 'Revati', shortCode: 'Rev', ruler: 'Mercury', symbolName: 'Swimming Fish', colorTint: Color(0xFF00CEC9)),
+// One tint per nakshatra, in catalog order.
+const List<Color> _kNakshatraTints = [
+  Color(0xFFFF6B6B),
+  Color(0xFFFF9F43),
+  Color(0xFFFFD166),
+  Color(0xFF06D6A0),
+  Color(0xFF4ECDC4),
+  Color(0xFF45B7D1),
+  Color(0xFF54A0FF),
+  Color(0xFF70A1FF),
+  Color(0xFF5F27CD),
+  Color(0xFFFF6B81),
+  Color(0xFFFF9FF3),
+  Color(0xFFFECA57),
+  Color(0xFF1DD1A1),
+  Color(0xFF00D2D3),
+  Color(0xFF48DBFB),
+  Color(0xFF2E86DE),
+  Color(0xFF6C5CE7),
+  Color(0xFFA29BFE),
+  Color(0xFFE17055),
+  Color(0xFFFD79A8),
+  Color(0xFFFDCB6E),
+  Color(0xFF55EFC4),
+  Color(0xFF81ECEC),
+  Color(0xFF74B9FF),
+  Color(0xFF0984E3),
+  Color(0xFF6C5CE7),
+  Color(0xFF00CEC9),
+];
+
+final List<NakshatraMeta> kNakshatraCatalog = [
+  for (final n in kNakshatraKbCatalog)
+    NakshatraMeta(
+      index: n.index,
+      name: n.name,
+      shortCode: n.shortCode,
+      ruler: n.lord,
+      symbolName: n.symbolName,
+      colorTint: _kNakshatraTints[n.index],
+    ),
 ];
 
 class SignNakshatraSegment {

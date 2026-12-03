@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../data/zodiac_kb_catalog.dart' show kZodiacSignKbCatalog;
 import '../ffi_bridge.dart' show bodyGlyph, kSignGlyphs, kSignShortNames;
 import '../screens/chart_wheel_painter.dart' show SubtleCrownMark;
 import '../theme.dart';
@@ -29,19 +30,8 @@ String normalizeVedicLabelStyle(String? raw) {
 class VedicSquareChartGeometry {
   static const List<String> signShortNames = kSignShortNames;
 
-  static const List<String> signSanskritNames = [
-    'Mesha',
-    'Vrishabha',
-    'Mithuna',
-    'Karka',
-    'Simha',
-    'Kanya',
-    'Tula',
-    'Vrishchika',
-    'Dhanu',
-    'Makara',
-    'Kumbha',
-    'Meena',
+  static final List<String> signSanskritNames = [
+    for (final s in kZodiacSignKbCatalog) s.sanskritName,
   ];
 
   /// In North Indian charts, houses 1..12 occupy fixed diamond/triangular
