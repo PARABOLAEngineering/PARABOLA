@@ -4,7 +4,7 @@
 //! Connects Chromium (Chrome, Edge, Brave, Vivaldi, Opera, Arc), Firefox/LibreWolf,
 //! and Safari macOS extensions directly to the PARABOLA Aphelion Intent Bus.
 //!
-//! IMPORTANT: While `run_native_messaging_host()` is active, `stdout` is strictly
+//! IMPORTANT: While `recon_host::run_native_messaging_host()` is active, `stdout` is strictly
 //! reserved for 4-byte little-endian length-prefixed JSON frames per the WebExtensions
 //! Native Messaging specification. Never write debug output to `stdout`.
 
@@ -21,7 +21,6 @@ use crate::cases::{
     create_case_in_dir, get_case_in_dir, resolve_vault_cases_dir, update_case_meta_in_dir,
     upsert_case_chart_in_dir, upsert_case_note_in_dir,
 };
-use crate::intent::{Command, CommandResult, Intent, IntentResult, execute_command_core, parse_intent_string};
 
 pub const RECON_NATIVE_HOST_NAME: &str = "org.deptoftheunseen.parabola.recon";
 pub const RECON_FIREFOX_EXT_ID: &str = "parabola-recon@deptoftheunseen.org";
@@ -713,132 +712,6 @@ pub fn is_apheliond_available() -> bool {
     }
 }
 
-#[cfg(unix)]
-fn try_dispatch_via_apheliond(cmd: &Command) -> Option<CommandResult> {
-    use std::io::{BufRead, BufReader};
-    use std::os::unix::net::UnixStream;
-    use std::time::Duration;
-
-    let mut stream = UnixStream::connect(apheliond_socket_path()).ok()?;
-    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
-    let _ = stream.set_write_timeout(Some(Duration::from_secs(2)));
-    let payload = serde_json::to_string(&Intent::Command(cmd.clone())).ok()?;
-    stream.write_all(payload.as_bytes()).ok()?;
-    stream.write_all(b"\n").ok()?;
-    stream.flush().ok()?;
-
-    let mut line = String::new();
-    let mut reader = BufReader::new(stream);
-    reader.read_line(&mut line).ok()?;
-    match serde_json::from_str::<IntentResult>(line.trim()).ok()? {
-        IntentResult::CommandResult(res) => Some(res),
-        IntentResult::Error { reason } => Some(CommandResult::Error { reason }),
-    }
-}
-
-#[cfg(not(unix))]
-fn try_dispatch_via_apheliond(_cmd: &Command) -> Option<CommandResult> {
-    None
-}
-
-fn dispatch_intent_to_bus(cmd: &Command) -> CommandResult {
-    try_dispatch_via_apheliond(cmd).unwrap_or_else(|| execute_command_core(cmd))
-}
-
-fn parse_command_value(val: &Value) -> Result<Command, String> {
-    if let Some(s) = val.as_str() {
-        return parse_intent_string(s);
-    }
-    if let Some(obj) = val.as_object() {
-        if let Some(cmd_val) = obj.get("Command") {
-            return serde_json::from_value::<Command>(cmd_val.clone()).map_err(|e| e.to_string());
-        }
-    }
-    serde_json::from_value::<Command>(val.clone()).map_err(|e| e.to_string())
-}
-
-pub fn handle_native_message_json(raw: &str) -> String {
-    let val: Value = match serde_json::from_str(raw.trim()) {
-        Ok(v) => v,
-        Err(e) => {
-            return serde_json::to_string(&json!({
-                "ok": false,
-                "error": format!("Invalid JSON message: {e}")
-            }))
-            .unwrap_or_else(|_| "{\"ok\":false}".to_string());
-        }
-    };
-
-    let op = val
-        .get("op")
-        .and_then(|v| v.as_str())
-        .map(str::trim)
-        .unwrap_or("");
-
-    if op.eq_ignore_ascii_case("ping") {
-        return serde_json::to_string(&json!({
-            "ok": true,
-            "protocol": "parabola-recon-v1",
-            "version": env!("CARGO_PKG_VERSION"),
-            "daemonAvailable": is_apheliond_available(),
-            "vaultDir": resolve_vault_cases_dir()
-                .parent()
-                .unwrap_or_else(|| Path::new("."))
-                .to_string_lossy(),
-            "guiBinary": discover_parabola_gui_binary().map(|p| p.to_string_lossy().to_string()),
-        }))
-        .unwrap_or_else(|_| "{\"ok\":false}".to_string());
-    }
-
-    if op.eq_ignore_ascii_case("status") {
-        let status = recon_host_status(&[], RECON_FIREFOX_EXT_ID, None);
-        return serde_json::to_string(&json!({
-            "ok": true,
-            "status": status,
-        }))
-        .unwrap_or_else(|_| "{\"ok\":false}".to_string());
-    }
-
-    let intent_val = if op.eq_ignore_ascii_case("intent") {
-        val.get("intent").cloned().unwrap_or(Value::Null)
-    } else if val.get("intent").is_some() {
-        val.get("intent").cloned().unwrap_or(Value::Null)
-    } else {
-        val
-    };
-
-    let cmd = match parse_command_value(&intent_val) {
-        Ok(c) => c,
-        Err(reason) => {
-            return serde_json::to_string(&json!({
-                "ok": false,
-                "error": format!("Invalid Intent command: {reason}")
-            }))
-            .unwrap_or_else(|_| "{\"ok\":false}".to_string());
-        }
-    };
-
-    // The browser extension never manages API tokens, rules or the local server.
-    if matches!(cmd, Command::Link { .. }) {
-        return serde_json::to_string(&json!({"ok": false, "error": "PARABOLA Link is managed in the app only"}))
-            .unwrap_or_else(|_| "{\"ok\":false}".to_string());
-    }
-    let res = dispatch_intent_to_bus(&cmd);
-    match res {
-        CommandResult::Error { reason } => serde_json::to_string(&json!({
-            "ok": false,
-            "error": reason,
-            "result": { "Error": { "reason": reason } },
-        }))
-        .unwrap_or_else(|_| "{\"ok\":false}".to_string()),
-        other => serde_json::to_string(&json!({
-            "ok": true,
-            "result": other,
-        }))
-        .unwrap_or_else(|_| "{\"ok\":false}".to_string()),
-    }
-}
-
 pub fn read_framed_message<R: Read>(reader: &mut R) -> Result<Option<String>, String> {
     let mut len_buf = [0u8; 4];
     match reader.read_exact(&mut len_buf) {
@@ -877,22 +750,6 @@ pub fn write_framed_message<W: Write>(writer: &mut W, json_text: &str) -> Result
     writer
         .flush()
         .map_err(|e| format!("Failed flushing stdout frame: {e}"))
-}
-
-pub fn run_native_messaging_host() -> Result<(), String> {
-    let stdin = io::stdin();
-    let stdout = io::stdout();
-    let mut reader = stdin.lock();
-    let mut writer = stdout.lock();
-
-    while let Some(raw_msg) = read_framed_message(&mut reader)? {
-        if raw_msg.trim().is_empty() {
-            continue;
-        }
-        let reply = handle_native_message_json(&raw_msg);
-        write_framed_message(&mut writer, &reply)?;
-    }
-    Ok(())
 }
 
 // ── Cross-Browser NativeMessagingHosts Manifest Generation & Installation ────
@@ -1124,7 +981,6 @@ fn install_windows_registry_keys(targets: &[BrowserHostTarget]) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::Cursor;
 
     fn unique_temp_dir(tag: &str) -> PathBuf {
         let nanos = std::time::SystemTime::now()
@@ -1135,24 +991,6 @@ mod tests {
         let _ = fs::remove_dir_all(&p);
         fs::create_dir_all(&p).unwrap();
         p
-    }
-
-    #[test]
-    fn native_messaging_binary_framing_roundtrip_and_ping() {
-        let req_json = r#"{"op":"ping"}"#;
-        let mut wire = Vec::new();
-        write_framed_message(&mut wire, req_json).unwrap();
-        assert_eq!(&wire[..4], &(req_json.len() as u32).to_le_bytes());
-
-        let mut cur = Cursor::new(wire);
-        let decoded = read_framed_message(&mut cur).unwrap().unwrap();
-        assert_eq!(decoded, req_json);
-        assert!(read_framed_message(&mut cur).unwrap().is_none());
-
-        let reply_str = handle_native_message_json(&decoded);
-        let reply: Value = serde_json::from_str(&reply_str).unwrap();
-        assert_eq!(reply["ok"], true);
-        assert_eq!(reply["protocol"], "parabola-recon-v1");
     }
 
     #[test]
