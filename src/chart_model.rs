@@ -276,3 +276,338 @@ pub(crate) fn local_to_utc_in_tz(tz: Tz, ndt: chrono::NaiveDateTime) -> Option<c
     let before = tz.from_local_datetime(&(ndt - chrono::Duration::hours(3))).earliest()?;
     Some(ndt - chrono::Duration::seconds(before.offset().fix().local_minus_utc() as i64))
 }
+
+// ── Dasha data ──────────────────────────────────────────────────────────────
+
+pub const DAYS_TROPICAL_YEAR: f64 = 365.242199;
+
+pub const DAYS_JULIAN_YEAR: f64 = 365.25;
+
+pub const DAYS_SIDEREAL_YEAR: f64 = 365.256363;
+
+pub const DAYS_SAVANA_YEAR: f64 = 360.0;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DashaYearBasis {
+    #[serde(rename = "tropical_365_2422")]
+    Tropical3652422,
+    #[serde(rename = "julian_365_25")]
+    Julian36525,
+    #[serde(rename = "sidereal_365_2564")]
+    Sidereal3652564,
+    #[serde(rename = "savana_360")]
+    Savana360,
+}
+
+impl DashaYearBasis {
+    pub fn parse_loose(raw: &str) -> Result<Self, String> {
+        match raw.trim().to_ascii_lowercase().replace(['-', '.'], "_").as_str() {
+            "" | "tropical_365_2422" | "tropical" | "solar" | "365_2422" | "gregorian" => {
+                Ok(Self::Tropical3652422)
+            }
+            "julian_365_25" | "julian" | "365_25" => Ok(Self::Julian36525),
+            "sidereal_365_2564" | "sidereal" | "365_2564" => Ok(Self::Sidereal3652564),
+            "savana_360" | "savana" | "360" | "lunar_360" => Ok(Self::Savana360),
+            other => Err(format!(
+                "Unsupported dasha year basis '{other}'. Expected tropical_365_2422, julian_365_25, sidereal_365_2564, or savana_360."
+            )),
+        }
+    }
+
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::Tropical3652422 => "tropical_365_2422",
+            Self::Julian36525 => "julian_365_25",
+            Self::Sidereal3652564 => "sidereal_365_2564",
+            Self::Savana360 => "savana_360",
+        }
+    }
+
+    pub fn days_per_year(self) -> f64 {
+        match self {
+            Self::Tropical3652422 => DAYS_TROPICAL_YEAR,
+            Self::Julian36525 => DAYS_JULIAN_YEAR,
+            Self::Sidereal3652564 => DAYS_SIDEREAL_YEAR,
+            Self::Savana360 => DAYS_SAVANA_YEAR,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DashaPeriod {
+    pub level: u8,
+    pub system: String,
+    pub lord: String,
+    pub lord_sanskrit: String,
+    pub lord_glyph: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub yogini_name: Option<String>,
+    pub path: String,
+    pub lord_index: u8,
+    pub start_jd: f64,
+    pub unclipped_start_jd: f64,
+    pub end_jd: f64,
+    pub start_utc: String,
+    pub end_utc: String,
+    pub duration_days: f64,
+    pub duration_years: f64,
+    pub is_birth_balance: bool,
+    pub is_active: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub subperiods: Vec<DashaPeriod>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DashaShiftNotice {
+    pub level: u8,
+    pub level_label: String,
+    pub lord: String,
+    pub path: String,
+    pub start_jd: f64,
+    pub start_utc: String,
+    pub days_until: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ActiveDashaStack {
+    pub reference_jd_ut: f64,
+    pub reference_utc: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mahadasha: Option<DashaPeriod>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub antardasha: Option<DashaPeriod>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pratyantardasha: Option<DashaPeriod>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sookshmadasha: Option<DashaPeriod>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pranadasha: Option<DashaPeriod>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_antardasha_shift: Option<DashaShiftNotice>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_pratyantardasha_shift: Option<DashaShiftNotice>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_sookshmadasha_shift: Option<DashaShiftNotice>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_pranadasha_shift: Option<DashaShiftNotice>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_mahadasha_shift: Option<DashaShiftNotice>,
+    pub summary_line: String,
+}
+
+/// Lightweight Vimshottari summary automatically embedded in sidereal `FullChartAnalysis`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChartDashaSummary {
+    pub system: String,
+    pub system_label: String,
+    pub year_basis: String,
+    pub ayanamsa_id: i32,
+    pub ayanamsa_name: String,
+    pub ayanamsa_deg: f64,
+    pub moon_sidereal_lon: f64,
+    pub nakshatra_index: u8,
+    pub nakshatra_name: String,
+    pub nakshatra_pada: u8,
+    pub nakshatra_lord: String,
+    pub nakshatra_elapsed_pct: f64,
+    pub birth_balance_years: f64,
+    pub birth_balance_display: String,
+    pub active: ActiveDashaStack,
+    pub mahadashas: Vec<DashaPeriod>,
+}
+
+// ── Varga data ──────────────────────────────────────────────────────────────
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "UPPERCASE")]
+pub enum VargaDivision {
+    D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60, D81,
+    D108, D150,
+}
+
+impl VargaDivision {
+    pub const SHODASHAVARGA_16: [Self; 16] = [
+        Self::D1, Self::D2, Self::D3, Self::D4, Self::D7, Self::D9, Self::D10, Self::D12,
+        Self::D16, Self::D20, Self::D24, Self::D27, Self::D30, Self::D40, Self::D45, Self::D60,
+    ];
+
+    pub const SAPTAVARGA_7: [Self; 7] = [
+        Self::D1, Self::D2, Self::D3, Self::D7, Self::D9, Self::D12, Self::D30,
+    ];
+
+    pub const ALL_RESEARCH: [Self; 19] = [
+        Self::D1, Self::D2, Self::D3, Self::D4, Self::D7, Self::D9, Self::D10, Self::D12,
+        Self::D16, Self::D20, Self::D24, Self::D27, Self::D30, Self::D40, Self::D45, Self::D60,
+        Self::D81, Self::D108, Self::D150,
+    ];
+
+    pub const ALL_22: [Self; 22] = [
+        Self::D1, Self::D2, Self::D3, Self::D4, Self::D5, Self::D6, Self::D7, Self::D8,
+        Self::D9, Self::D10, Self::D12, Self::D16, Self::D20, Self::D24, Self::D27, Self::D30,
+        Self::D40, Self::D45, Self::D60, Self::D81, Self::D108, Self::D150,
+    ];
+
+    pub const fn code(self) -> &'static str {
+        match self {
+            Self::D1 => "D1", Self::D2 => "D2", Self::D3 => "D3", Self::D4 => "D4", Self::D5 => "D5",
+            Self::D6 => "D6", Self::D7 => "D7", Self::D8 => "D8", Self::D9 => "D9", Self::D10 => "D10",
+            Self::D12 => "D12", Self::D16 => "D16", Self::D20 => "D20", Self::D24 => "D24", Self::D27 => "D27",
+            Self::D30 => "D30", Self::D40 => "D40", Self::D45 => "D45", Self::D60 => "D60", Self::D81 => "D81",
+            Self::D108 => "D108", Self::D150 => "D150",
+        }
+    }
+
+    pub const fn divisor(self) -> u16 {
+        match self {
+            Self::D1 => 1, Self::D2 => 2, Self::D3 => 3, Self::D4 => 4, Self::D5 => 5,
+            Self::D6 => 6, Self::D7 => 7, Self::D8 => 8, Self::D9 => 9, Self::D10 => 10,
+            Self::D12 => 12, Self::D16 => 16, Self::D20 => 20, Self::D24 => 24, Self::D27 => 27,
+            Self::D30 => 30, Self::D40 => 40, Self::D45 => 45, Self::D60 => 60, Self::D81 => 81,
+            Self::D108 => 108, Self::D150 => 150,
+        }
+    }
+
+    pub const fn sanskrit_name(self) -> &'static str {
+        match self {
+            Self::D1 => "Rashi", Self::D2 => "Hora", Self::D3 => "Drekkana",
+            Self::D4 => "Chaturthamsha", Self::D5 => "Panchamsha", Self::D6 => "Shashthamsha",
+            Self::D7 => "Saptamsha", Self::D8 => "Ashtamsha", Self::D9 => "Navamsha",
+            Self::D10 => "Dashamsha", Self::D12 => "Dwadashamsha", Self::D16 => "Shodashamsha",
+            Self::D20 => "Vimshamsha", Self::D24 => "Chaturvimshamsha",
+            Self::D27 => "Saptavimshamsha", Self::D30 => "Trimshamsha",
+            Self::D40 => "Khavedamsha", Self::D45 => "Akshavedamsha",
+            Self::D60 => "Shashtiamsha", Self::D81 => "Navanavamsha",
+            Self::D108 => "Ashtottaramsha", Self::D150 => "Nadiamsha",
+        }
+    }
+
+    pub const fn english_name(self) -> &'static str {
+        match self {
+            Self::D1 => "Main Birth Chart",
+            Self::D2 => "Wealth & Sustenance",
+            Self::D3 => "Siblings & Courage",
+            Self::D4 => "Property & Fortune",
+            Self::D5 => "Fame & Authority",
+            Self::D6 => "Health & Obstacles",
+            Self::D7 => "Children & Progeny",
+            Self::D8 => "Longevity & Trials",
+            Self::D9 => "Dharma, Marriage & Inner Strength",
+            Self::D10 => "Career & Status",
+            Self::D12 => "Parents & Lineage",
+            Self::D16 => "Vehicles & Comforts",
+            Self::D20 => "Spiritual Practice",
+            Self::D24 => "Education & Learning",
+            Self::D27 => "Physical & Mental Strength",
+            Self::D30 => "Misfortunes & Remedies",
+            Self::D40 => "Maternal Legacy & Auspiciousness",
+            Self::D45 => "Paternal Legacy & Character",
+            Self::D60 => "Past Karma & Root Destiny",
+            Self::D81 => "Nava-Navamsha Micro-Harmony",
+            Self::D108 => "Ashtottaramsha Fate",
+            Self::D150 => "Nadiamsha Subtle Timing",
+        }
+    }
+
+    pub const fn traditional_domain(self) -> &'static str {
+        match self {
+            Self::D1 => "Self & Body",
+            Self::D2 => "Wealth & Family",
+            Self::D3 => "Courage & Siblings",
+            Self::D4 => "Home & Assets",
+            Self::D5 => "Merit & Authority",
+            Self::D6 => "Debts & Illness",
+            Self::D7 => "Progeny & Creativity",
+            Self::D8 => "Longevity & Crises",
+            Self::D9 => "Spouse & Dharma",
+            Self::D10 => "Karma & Career",
+            Self::D12 => "Parents & Ancestors",
+            Self::D16 => "Conveyances & Joy",
+            Self::D20 => "Upasana & Devotion",
+            Self::D24 => "Siddha Vidya & Study",
+            Self::D27 => "Bala & Stamina",
+            Self::D30 => "Arishta & Protection",
+            Self::D40 => "Khaveda Auspiciousness",
+            Self::D45 => "Akshaveda Conduct",
+            Self::D60 => "Past-Life Karma",
+            Self::D81 => "Subtle Harmony",
+            Self::D108 => "108-Fold Destiny",
+            Self::D150 => "Subtle Birth-Clock",
+        }
+    }
+
+    pub fn from_code(raw: &str) -> Result<Self, String> {
+        let up = raw.trim().to_ascii_uppercase();
+        let trimmed = up.strip_prefix('D').unwrap_or(&up);
+        let n: u16 = trimmed.parse().map_err(|_| format!("Invalid varga '{raw}'"))?;
+        Self::ALL_22
+            .into_iter()
+            .find(|v| v.divisor() == n)
+            .ok_or_else(|| format!("Unsupported varga D{n}"))
+    }
+}
+
+/// Normalizes a Varga code (`"d9"` / `"9"` -> `"D9"`), falling back to `"D1"`.
+pub fn normalize_varga_code(raw: Option<&str>) -> String {
+    raw.and_then(|s| VargaDivision::from_code(s).ok())
+        .unwrap_or(VargaDivision::D1)
+        .code()
+        .to_string()
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D2Convention { #[default] Parashara, Parivrittidvaya, Kashinatha, Somanatha, Jagannatha }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D3Convention { #[default] Parashara, Jagannatha, Somanatha, Parivrittitraya }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D24Convention { #[default] ParasharaForward, ParasharaReverseEven }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D30Convention { #[default] ParasharaUnequal, ParivrittiEqual }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D60Convention { #[default] ParasharaFromSign, FromAriesCyclic }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D108Convention { #[default] D9OfD12, D12OfD9, CyclicAries }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum D150Convention { #[default] Equal150, UnequalShodashavarga150 }
+
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VargaConventions {
+    #[serde(default)] pub d2: D2Convention,
+    #[serde(default)] pub d3: D3Convention,
+    #[serde(default)] pub d24: D24Convention,
+    #[serde(default)] pub d30: D30Convention,
+    #[serde(default)] pub d60: D60Convention,
+    #[serde(default)] pub d108: D108Convention,
+    #[serde(default)] pub d150: D150Convention,
+}
+
+/// Metadata attached to a graphical `FullChartAnalysis` projected to any D1–D150 division.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VargaAnalysisMeta {
+    pub code: String,
+    pub divisor: u16,
+    pub sanskrit_name: String,
+    pub english_name: String,
+    pub domain: String,
+    pub conventions: VargaConventions,
+    pub base_asc_lon: f64,
+}
