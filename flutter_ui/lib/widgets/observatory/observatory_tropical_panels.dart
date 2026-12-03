@@ -6,6 +6,7 @@ import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 /// Modular Tropical, Hellenistic, Medieval & Uranian panels for
 /// `AdvancedAnalysisHubScreen`.
@@ -233,7 +234,7 @@ Widget _buildTropicalDignitiesPanel(
               .map((bp) => ChoiceChip(
                     label: Text(bp, style: const TextStyle(fontSize: 11)),
                     selected: boundsProfile == bp,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onBoundsChanged(bp),
                   ))
               .toList(),
@@ -292,7 +293,7 @@ Widget _buildMasterOfNativityPanel(
                     label: Text(l.toUpperCase(),
                         style: const TextStyle(fontSize: 11)),
                     selected: masterLens == l,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onMasterLensChanged(l),
                   ))
               .toList(),
@@ -310,7 +311,7 @@ Widget _buildMasterOfNativityPanel(
                 .map((m) => ChoiceChip(
                       label: Text(m.$2, style: const TextStyle(fontSize: 10.5)),
                       selected: hellenisticMethod == m.$1,
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       onSelected: (_) => onHellenisticMethodChanged(m.$1),
                     ))
                 .toList(),
@@ -325,7 +326,7 @@ Widget _buildMasterOfNativityPanel(
               label: const Text('Strict 5-Planet Rule (Exclude Sun & Moon)',
                   style: TextStyle(fontSize: 10.5)),
               selected: luminaryPolicy == 'exclude_both_lights',
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onSelected: (on) => onLuminaryPolicyChanged(
                 on ? 'exclude_both_lights' : 'exclude_sun_only',
               ),
@@ -335,7 +336,7 @@ Widget _buildMasterOfNativityPanel(
               label: const Text('Allow Modern Outers (♅ ♆ ♇)',
                   style: TextStyle(fontSize: 10.5)),
               selected: allowModernPlanets,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onSelected: onAllowModernPlanetsChanged,
             ),
           ],
@@ -507,7 +508,7 @@ Widget _buildZrBridgePanel(
               key: Key('obs_zr_lot_$i'),
               label: Text(lots[i], style: const TextStyle(fontSize: 11)),
               selected: lotIndex == i,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onSelected: (_) => onLotChanged(i),
             );
           }),

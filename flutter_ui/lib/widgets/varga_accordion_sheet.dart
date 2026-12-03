@@ -6,6 +6,7 @@ import '../theme.dart';
 import '../winding_controller.dart';
 import 'vedic_square_chart.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Opens the scrollable Varga D1–D150 accordion popup allowing the user to
 /// browse all 22 Vedic divisions, expand inline live previews and lineage
@@ -528,7 +529,7 @@ class _VargaAccordionSheetState extends State<_VargaAccordionSheet> {
                   key: Key('varga_conv_${m.code}_${opt.$1}'),
                   label: Text(opt.$2, style: const TextStyle(fontSize: 10.5)),
                   selected: selected,
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onSelected: (_) {
                     final updated =
                         _conventions.withDivisionValue(m.code, opt.$1);

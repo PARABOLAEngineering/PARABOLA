@@ -1669,7 +1669,7 @@ pub fn evaluate_notification_bus_in_root(
                             )
                         } else {
                             (
-                                format!("{sys_title} {level_lbl} Shift -> {}", p.path),
+                                format!("{sys_title} {level_lbl} shifts to {}", p.path),
                                 format!(
                                     "Your {sys_title} {level_lbl} shifts into {lord_display} ({}) {timing}.",
                                     p.path

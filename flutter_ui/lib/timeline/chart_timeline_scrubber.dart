@@ -11,6 +11,7 @@ import '../widgets/knowledgebase_sheet.dart';
 import 'timeline_controller.dart';
 import 'timeline_models.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 Color _timelineCategoryColor(
   String category, {
@@ -115,6 +116,13 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                     : (leadAsp != null
                         ? '${bodyGlyph(leadAsp['bodyA'] as String? ?? '')} ${kAspectGlyphs[leadAsp['aspectName']] ?? leadAsp['aspectName']} ${bodyGlyph(leadAsp['bodyB'] as String? ?? '')}'
                         : null));
+        // The same, in words, for screen readers (the label above is glyphs).
+        String? asWords(Map? a) => a == null
+            ? null
+            : '${a['bodyA'] ?? ''} ${(a['aspectName'] as String? ?? '').toLowerCase()} ${a['bodyB'] ?? ''}'.trim();
+        final activeHeaderSpoken = activeChapter?.title ??
+            asWords(leadCross) ??
+            (frame?.activityLabel?.isNotEmpty == true ? frame!.activityLabel! : asWords(leadAsp));
         final activeHeaderColor = activeChapter != null
             ? _categoryColor(activeChapter.category, lensId: activeChapter.lensId)
             : AppTheme.secondary;
@@ -169,7 +177,11 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                     if (activeHeaderLabel != null) ...[
                       const SizedBox(width: 8),
                       Flexible(
-                        child: InkWell(
+                        child: TouchTarget(child: Semantics(
+                          button: true,
+                          label: 'Explain ${activeHeaderSpoken ?? activeHeaderLabel}',
+                          excludeSemantics: true,
+                          child: InkWell(
                           key: const Key('timeline_active_transit_tooltip_btn'),
                           borderRadius: BorderRadius.circular(10),
                           onTap: () {
@@ -264,7 +276,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                               ],
                             ),
                           ),
-                        ),
+                        ))),
                       ),
                     ],
                     const Spacer(),
@@ -400,7 +412,8 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                           button: true,
                           selected: selected,
                           label: 'Chapter ${ch.title} at ${ch.displayUtc}',
-                          child: InkWell(
+                          excludeSemantics: true,
+                          child: TouchTarget(child: InkWell(
                             key: Key('timeline_chapter_chip_$i'),
                             onTap: () {
                               controller.jumpToChapter(ch);
@@ -448,7 +461,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                                 ],
                               ),
                             ),
-                          ),
+                          )),
                         );
                       },
                     ),
@@ -735,7 +748,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
               onHorizontalDragEnd: (_) => controller.endScrub(),
               onHorizontalDragCancel: () => controller.endScrub(),
               child: SizedBox(
-                height: compact ? 40 : 58,
+                height: compact ? math.max(40.0, AppDensity.minTap(context)) : 58,
                 width: trackWidth,
                 child: CustomPaint(
                   painter: _YoutubeTimelineTrackPainter(
@@ -795,7 +808,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
               backgroundColor: AppTheme.primary,
               foregroundColor: AppTheme.background,
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               minimumSize: const Size(0, 30),
             ),
             icon: Icon(

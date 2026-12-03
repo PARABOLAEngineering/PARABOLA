@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Validated option descriptors shared across the dropdown & Observatory UI.
 class SiderealOptionSpec {
@@ -773,7 +774,7 @@ class _AdvancedSiderealOptionsDropdownState
                         style: TextButton.styleFrom(
                           foregroundColor: AppTheme.secondary,
                           padding: const EdgeInsets.symmetric(horizontal: 6),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                         ),
                       ),
                       TextButton(
@@ -783,7 +784,7 @@ class _AdvancedSiderealOptionsDropdownState
                         style: TextButton.styleFrom(
                           foregroundColor: AppTheme.textMuted,
                           padding: const EdgeInsets.symmetric(horizontal: 6),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                         ),
                         child: const Text('Reset', style: TextStyle(fontSize: 11)),
                       ),
@@ -810,7 +811,7 @@ class _AdvancedSiderealOptionsDropdownState
                           selected: selected,
                           selectedColor: AppTheme.primary,
                           backgroundColor: AppTheme.surface,
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           onSelected: (_) => _applyBuiltinPreset(p),
                         );
                       }),
@@ -822,7 +823,7 @@ class _AdvancedSiderealOptionsDropdownState
                             style: const TextStyle(fontSize: 10),
                           ),
                           backgroundColor: AppTheme.surfaceHighlight,
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           onPressed: () {
                             final rawCfg = (sp['config'] as Map?)
                                 ?.cast<String, dynamic>();

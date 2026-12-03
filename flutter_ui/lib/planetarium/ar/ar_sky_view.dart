@@ -11,6 +11,7 @@ import '../vector_planetarium_renderer.dart';
 import 'ar_sky_bridge.dart';
 import 'planetarium_body_facts.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 class _ArTargetCandidate {
   final String id;
@@ -560,7 +561,7 @@ class _PlanetariumArSkyViewState extends State<PlanetariumArSkyView> {
                                 const SizedBox(height: 6),
                                 ActionChip(
                                   key: const Key('ar_locked_kb_hyperlink'),
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   avatar: Icon(PIcons.public_rounded,
                                       size: 13, color: AppTheme.secondary),
                                   label: const Text(

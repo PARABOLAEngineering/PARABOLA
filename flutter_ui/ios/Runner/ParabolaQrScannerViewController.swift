@@ -73,6 +73,9 @@ final class ParabolaQrScannerViewController: UIViewController,
 
     private func buildUi() {
         previewContainer.translatesAutoresizingMaskIntoConstraints = false
+        previewContainer.isAccessibilityElement = true
+        previewContainer.accessibilityLabel = "Camera viewfinder"
+        previewContainer.accessibilityHint = "Point the back camera at a QR code. Scanning is automatic."
         view.addSubview(previewContainer)
 
         reticleView.translatesAutoresizingMaskIntoConstraints = false
@@ -101,12 +104,18 @@ final class ParabolaQrScannerViewController: UIViewController,
         let titleLabel = UILabel()
         titleLabel.text = "PARABOLA QR SCANNER"
         titleLabel.textColor = UIColor(red: 0.929, green: 0.949, blue: 0.980, alpha: 1.0)
-        titleLabel.font = UIFont.systemFont(ofSize: 15, weight: .heavy)
+        titleLabel.font = Self.scaledFont(15, .heavy, .headline)
+        titleLabel.adjustsFontForContentSizeCategory = true
+        titleLabel.numberOfLines = 0
+        titleLabel.accessibilityLabel = "PARABOLA QR scanner"
+        titleLabel.accessibilityTraits = .header
 
         let subtitle = UILabel()
         subtitle.text = "Point at single or animated case QR"
         subtitle.textColor = UIColor(red: 0.557, green: 0.608, blue: 0.710, alpha: 1.0)
-        subtitle.font = UIFont.systemFont(ofSize: 12, weight: .medium)
+        subtitle.font = Self.scaledFont(12, .medium, .caption1)
+        subtitle.adjustsFontForContentSizeCategory = true
+        subtitle.numberOfLines = 0
 
         let titleStack = UIStackView(arrangedSubviews: [titleLabel, subtitle])
         titleStack.axis = .vertical
@@ -120,6 +129,8 @@ final class ParabolaQrScannerViewController: UIViewController,
             fg: UIColor(red: 0.486, green: 0.878, blue: 0.957, alpha: 1.0)
         )
         torchButton.isHidden = true
+        torchButton.accessibilityLabel = "Flash"
+        torchButton.accessibilityValue = "Off"
         torchButton.addTarget(self, action: #selector(toggleTorch), for: .touchUpInside)
 
         let closeBtn = UIButton(type: .system)
@@ -130,6 +141,8 @@ final class ParabolaQrScannerViewController: UIViewController,
             fg: UIColor(red: 0.929, green: 0.949, blue: 0.980, alpha: 1.0)
         )
         closeBtn.addTarget(self, action: #selector(cancelScan), for: .touchUpInside)
+        closeBtn.accessibilityLabel = "Close scanner"
+        closeBtn.accessibilityUserInputLabels = ["Close", "Close scanner"]
 
         let btnRow = UIStackView(arrangedSubviews: [torchButton, closeBtn])
         btnRow.axis = .horizontal
@@ -161,12 +174,14 @@ final class ParabolaQrScannerViewController: UIViewController,
 
         statusLabel.text = "Align QR code inside frame"
         statusLabel.textColor = UIColor(red: 0.929, green: 0.949, blue: 0.980, alpha: 1.0)
-        statusLabel.font = UIFont.systemFont(ofSize: 14, weight: .bold)
+        statusLabel.font = Self.scaledFont(14, .bold, .subheadline)
+        statusLabel.adjustsFontForContentSizeCategory = true
         statusLabel.numberOfLines = 0
 
         subStatusLabel.text = "Supports compressed chart & animated multipart case QR streams"
         subStatusLabel.textColor = UIColor(red: 0.557, green: 0.608, blue: 0.710, alpha: 1.0)
-        subStatusLabel.font = UIFont.systemFont(ofSize: 12, weight: .regular)
+        subStatusLabel.font = Self.scaledFont(12, .regular, .caption1)
+        subStatusLabel.adjustsFontForContentSizeCategory = true
         subStatusLabel.numberOfLines = 0
 
         progressView.isHidden = true
@@ -177,7 +192,7 @@ final class ParabolaQrScannerViewController: UIViewController,
         styleActionButton(
             pickImageButton,
             title: "PICK QR IMAGE FROM DEVICE",
-            bg: UIColor(red: 0.369, green: 0.545, blue: 1.0, alpha: 1.0),
+            bg: UIColor(red: 0.2, green: 0.38, blue: 0.86, alpha: 1.0),
             fg: .white
         )
         pickImageButton.addTarget(self, action: #selector(pickQrImageTapped), for: .touchUpInside)
@@ -202,10 +217,11 @@ final class ParabolaQrScannerViewController: UIViewController,
 
         // Permission / Simulator Fallback
         fallbackContainer.axis = .vertical
-        fallbackContainer.alignment = .center
+        fallbackContainer.alignment = .fill
         fallbackContainer.spacing = 12
         fallbackContainer.isHidden = true
         fallbackContainer.translatesAutoresizingMaskIntoConstraints = false
+        fallbackContainer.accessibilityViewIsModal = true
         fallbackContainer.backgroundColor = UIColor(red: 0.027, green: 0.043, blue: 0.071, alpha: 0.92)
         fallbackContainer.isLayoutMarginsRelativeArrangement = true
         fallbackContainer.layoutMargins = UIEdgeInsets(top: 28, left: 24, bottom: 28, right: 24)
@@ -216,19 +232,22 @@ final class ParabolaQrScannerViewController: UIViewController,
         let fbTitle = UILabel()
         fbTitle.text = "Camera Unavailable or Permission Needed"
         fbTitle.textColor = UIColor(red: 0.929, green: 0.949, blue: 0.980, alpha: 1.0)
-        fbTitle.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+        fbTitle.font = Self.scaledFont(16, .bold, .headline)
+        fbTitle.adjustsFontForContentSizeCategory = true
+        fbTitle.accessibilityTraits = .header
         fbTitle.textAlignment = .center
         fbTitle.numberOfLines = 0
 
         let fbBody = UILabel()
         fbBody.text = "Allow camera access in Settings to scan live QR codes, or pick a QR screenshot from Photos or Files."
         fbBody.textColor = UIColor(red: 0.557, green: 0.608, blue: 0.710, alpha: 1.0)
-        fbBody.font = UIFont.systemFont(ofSize: 13)
+        fbBody.font = Self.scaledFont(13, .regular, .footnote)
+        fbBody.adjustsFontForContentSizeCategory = true
         fbBody.textAlignment = .center
         fbBody.numberOfLines = 0
 
         let fbPick = UIButton(type: .system)
-        styleActionButton(fbPick, title: "PICK QR IMAGE", bg: UIColor(red: 0.369, green: 0.545, blue: 1.0, alpha: 1.0), fg: .white)
+        styleActionButton(fbPick, title: "PICK QR IMAGE", bg: UIColor(red: 0.2, green: 0.38, blue: 0.86, alpha: 1.0), fg: .white)
         fbPick.addTarget(self, action: #selector(pickQrImageTapped), for: .touchUpInside)
 
         let fbSettings = UIButton(type: .system)
@@ -246,9 +265,8 @@ final class ParabolaQrScannerViewController: UIViewController,
             fallbackContainer.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             fallbackContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
             fallbackContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            fbPick.widthAnchor.constraint(equalToConstant: 230),
-            fbSettings.widthAnchor.constraint(equalToConstant: 230),
-            fbCancel.widthAnchor.constraint(equalToConstant: 230),
+            fallbackContainer.topAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.topAnchor),
+            fallbackContainer.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor),
         ])
     }
 
@@ -264,15 +282,48 @@ final class ParabolaQrScannerViewController: UIViewController,
         config.contentInsets = NSDirectionalEdgeInsets(top: 9, leading: 14, bottom: 9, trailing: 14)
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming
-            outgoing.font = UIFont.systemFont(ofSize: 12, weight: .bold)
+            outgoing.font = Self.scaledFont(12, .bold, .footnote)
             return outgoing
         }
         button.configuration = config
+        // 44pt minimum touch target (Apple HIG / WCAG 2.5.5).
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+    }
+
+    private static func scaledFont(_ size: CGFloat, _ weight: UIFont.Weight, _ style: UIFont.TextStyle) -> UIFont {
+        UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight))
+    }
+
+    private static var motionAnimated: Bool { !UIAccessibility.isReduceMotionEnabled }
+
+    private static func announce(_ text: String, queued: Bool = false) {
+        let message = NSAttributedString(string: text, attributes: [.accessibilitySpeechQueueAnnouncement: queued])
+        UIAccessibility.post(notification: .announcement, argument: message)
+    }
+
+    private func showFallback() {
+        fallbackContainer.isHidden = false
+        UIAccessibility.post(notification: .screenChanged, argument: fallbackContainer.arrangedSubviews.first)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard fallbackContainer.isHidden else { return }
+        UIAccessibility.post(
+            notification: .screenChanged,
+            argument: "QR scanner. Hold the back camera about 30 centimetres from a PARABOLA QR code. It scans by itself; animated codes take a few seconds."
+        )
+    }
+
+    // VoiceOver two-finger scrub (Z) closes the scanner.
+    override func accessibilityPerformEscape() -> Bool {
+        cancelScan()
+        return true
     }
 
     private func configureCameraAuthorization() {
         if AVCaptureDevice.default(for: .video) == nil {
-            fallbackContainer.isHidden = false
+            showFallback()
             return
         }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -285,12 +336,12 @@ final class ParabolaQrScannerViewController: UIViewController,
                     if granted {
                         self.setupCaptureSession()
                     } else {
-                        self.fallbackContainer.isHidden = false
+                        self.showFallback()
                     }
                 }
             }
         default:
-            fallbackContainer.isHidden = false
+            showFallback()
         }
     }
 
@@ -307,7 +358,7 @@ final class ParabolaQrScannerViewController: UIViewController,
                 session.canAddInput(input)
             else {
                 session.commitConfiguration()
-                DispatchQueue.main.async { self.fallbackContainer.isHidden = false }
+                DispatchQueue.main.async { self.showFallback() }
                 return
             }
             session.addInput(input)
@@ -399,13 +450,14 @@ final class ParabolaQrScannerViewController: UIViewController,
         capturedMultipartFrames[idx] = trimmed
         if isNew {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Self.announce("Part \(capturedMultipartFrames.count) of \(total)")
         }
 
         let count = capturedMultipartFrames.count
         progressView.isHidden = false
-        progressView.setProgress(Float(count) / Float(total), animated: true)
-        statusLabel.text = "Animated QR: captured \(count) of \(total) frames"
-        subStatusLabel.text = "Keep camera aimed while frames cycle (hash \(hash8))"
+        progressView.setProgress(Float(count) / Float(total), animated: Self.motionAnimated)
+        statusLabel.text = "Animated QR: captured \(count) of \(total) parts"
+        subStatusLabel.text = "Keep the camera still while the code cycles through its parts."
 
         if count >= total {
             let ordered = (1...total).compactMap { capturedMultipartFrames[$0] }
@@ -430,6 +482,7 @@ final class ParabolaQrScannerViewController: UIViewController,
             var config = torchButton.configuration
             config?.title = torchEnabled ? "FLASH ON" : "FLASH"
             torchButton.configuration = config
+            torchButton.accessibilityValue = torchEnabled ? "On" : "Off"
         } catch {}
     }
 
@@ -475,7 +528,11 @@ final class ParabolaQrScannerViewController: UIViewController,
         stopSession()
         let cb = onComplete
         onComplete = nil
+        let spoken: String? = payloads == nil
+            ? (fallbackPath == nil ? nil : "Reading the QR image.")
+            : "QR code scanned."
         dismiss(animated: true) {
+            if let spoken = spoken { Self.announce(spoken, queued: true) }
             cb?(payloads, fallbackPath)
         }
     }

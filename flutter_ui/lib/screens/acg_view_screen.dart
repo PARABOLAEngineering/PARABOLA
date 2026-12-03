@@ -16,6 +16,7 @@ import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
 import 'acg_globe_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 export '../data/acg_knowledge.dart'
     show kAcgPlanetColors, kAcgPlanetSymbols, acgColorForPlanet, acgSymbolForPlanet;
@@ -1439,7 +1440,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
               children: [
                 if (entry.lat != null && entry.lon != null && _isGlobeMode)
                   ActionChip(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     avatar: Icon(PIcons.flight_takeoff,
                         size: 13, color: AppTheme.secondary),
                     label: const Text('Center Globe',
@@ -1448,7 +1449,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                         _flyTo(entry.lon!, entry.lat!, targetZoom: 2.0),
                   ),
                 ActionChip(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: Icon(PIcons.menu_book_rounded,
                       size: 13, color: entry.accentColor),
                   label: Text(
@@ -1673,7 +1674,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 runSpacing: 6,
                 children: [
                   ActionChip(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     label: const Text('★ Zenith',
                         style: TextStyle(fontSize: 11)),
                     onPressed: () {
@@ -1684,7 +1685,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   ),
                   for (final angle in const ['MC', 'IC', 'ASC', 'DSC'])
                     ActionChip(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       label: Text('$angle Explainer',
                           style: const TextStyle(fontSize: 11)),
                       onPressed: () {

@@ -9,6 +9,7 @@ import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Proactive Notification Bus Center & Alert Subscription Manager.
 ///
@@ -504,7 +505,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   label: const Text('Dismiss'),
                   style: TextButton.styleFrom(
                     foregroundColor: AppTheme.textMuted,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                   ),
                 ),
               ],

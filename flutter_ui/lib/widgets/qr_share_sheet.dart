@@ -12,6 +12,7 @@ import '../theme.dart';
 import 'astro_sticker_sheet.dart';
 import 'qr_themes.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 export 'qr_themes.dart';
 
@@ -800,7 +801,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           tooltip: 'Previous Frame',
                           icon: Icon(PIcons.chevron_left_rounded,
                               color: AppTheme.text),
@@ -814,7 +815,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                           },
                         ),
                         IconButton(
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           tooltip:
                               _playing ? 'Pause Animation' : 'Play Animation',
                           icon: Icon(
@@ -826,7 +827,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
                           onPressed: _togglePlay,
                         ),
                         IconButton(
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           tooltip: 'Next Frame',
                           icon: Icon(PIcons.chevron_right_rounded,
                               color: AppTheme.text),

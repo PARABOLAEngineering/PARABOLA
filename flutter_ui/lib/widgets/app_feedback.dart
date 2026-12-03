@@ -28,7 +28,7 @@ void showAppToast(
     duration: duration,
     actionLabel: actionLabel,
     onAction: onAction,
-    reduceMotion: AppThemeController.instance.accessibility.reduceMotion,
+    reduceMotion: AppThemeController.instance.reduceMotionActive,
   );
 }
 

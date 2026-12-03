@@ -87,7 +87,11 @@ class _JdStatusBar extends StatelessWidget {
                 const SizedBox(width: 6),
                 Tooltip(
                   message: l10n.chartRevertTooltip(controller.displayNatalMoment),
-                  child: InkWell(
+                  child: TouchTarget(child: Semantics(
+                    button: true,
+                    label: l10n.chartRevertTooltip(controller.displayNatalMoment),
+                    excludeSemantics: true,
+                    child: InkWell(
                     key: const Key('chart_revert_start_time_btn'),
                     onTap: onRevertToStart ??
                         () => controller.jumpToJd(controller.natalJd),
@@ -110,24 +114,31 @@ class _JdStatusBar extends StatelessWidget {
                             size: 11,
                             color: AppTheme.primary,
                           ),
-                          const SizedBox(width: 3),
-                          Text(
-                            l10n.chartRevertToStart,
-                            softWrap: false,
-                            style: TextStyle(
-                              color: AppTheme.primaryText,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
+                          // Icon only on touch: the row has no room for a 48 pt NOW and a label at 360 px.
+                          if (!AppDensity.isTouch(context)) ...[
+                            const SizedBox(width: 3),
+                            Text(
+                              l10n.chartRevertToStart,
+                              softWrap: false,
+                              style: TextStyle(
+                                color: AppTheme.primaryText,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
-                  ),
+                  ))),
                 ),
               ],
               const SizedBox(width: 6),
-              InkWell(
+              TouchTarget(child: Semantics(
+                button: true,
+                label: 'Back to now',
+                excludeSemantics: true,
+                child: InkWell(
                 onTap: () => controller.jumpToJd(nowUtcJd()),
                 borderRadius: BorderRadius.circular(6),
                 child: Container(
@@ -142,11 +153,11 @@ class _JdStatusBar extends StatelessWidget {
                     softWrap: false,
                     style: TextStyle(
                         color: AppTheme.secondary,
-                        fontSize: 9,
+                        fontSize: 11,
                         fontWeight: FontWeight.w800),
                   ),
                 ),
-              ),
+              ))),
             ],
           ),
           const SizedBox(height: 6),
@@ -522,7 +533,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               ),
               IconButton(
                 tooltip: 'Close inspector',
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 icon: Icon(PIcons.close,
                     size: 16, color: AppTheme.textMuted),
                 onPressed: onClose,
@@ -617,7 +628,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                         OutlinedButton.icon(
                           key: const Key('inspector_master_kb_btn'),
                           style: OutlinedButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
+                            visualDensity: AppDensity.compact,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             side: BorderSide(
@@ -638,7 +649,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                         TextButton.icon(
                           key: const Key('inspector_master_breakdown_btn'),
                           style: TextButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
+                            visualDensity: AppDensity.compact,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             foregroundColor: AppTheme.primary,
@@ -830,7 +841,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                     ActionChip(
                       key: Key('inspector_jump_${j.$1.substring(12)}'),
                       label: Text(j.$2, style: const TextStyle(fontSize: 10.5)),
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       onPressed: () => FeatureRouteDispatcher.dispatch(
                         context,
                         j.$1,
@@ -1114,7 +1125,7 @@ class _StepControls extends StatelessWidget {
           onTap: () {
             controller.stepBack(days: step);
             final a11y = AppThemeController.instance.accessibility;
-            if (a11y.screenReaderOptimized && a11y.announceTimeWinding) {
+            if (AppThemeController.instance.screenReaderActive && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
                 'Wound backward to ${controller.displayMoment}',
@@ -1129,7 +1140,7 @@ class _StepControls extends StatelessWidget {
           onTap: () {
             controller.stepForward(days: step);
             final a11y = AppThemeController.instance.accessibility;
-            if (a11y.screenReaderOptimized && a11y.announceTimeWinding) {
+            if (AppThemeController.instance.screenReaderActive && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
                 'Wound forward to ${controller.displayMoment}',

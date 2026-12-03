@@ -1,4 +1,5 @@
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// PARABOLA design tokens.
@@ -49,6 +50,17 @@ class AppDensity {
 
   /// Minimum height for a tappable list row.
   static double row(BuildContext context) => isTouch(context) ? 52.0 : 44.0;
+
+  /// Smallest tap area on touch screens: 48, which meets both Android's
+  /// 48 dp and Apple's 44 pt. Desktop has none (a mouse is precise).
+  static double minTap(BuildContext context) => isTouch(context) ? 48.0 : 0.0;
+
+  /// Use instead of `VisualDensity.compact`: compact for a mouse, standard on
+  /// touch screens so Material controls keep their 48 dp / 44 pt targets.
+  static VisualDensity get compact => switch (defaultTargetPlatform) {
+        TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia => VisualDensity.standard,
+        _ => VisualDensity.compact,
+      };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -206,4 +218,18 @@ class AppMotion {
 
   static Duration respect(bool reduceMotion, Duration duration) =>
       reduceMotion ? Duration.zero : duration;
+}
+
+/// Grows a small control's tap area to [AppDensity.minTap] on touch screens
+/// without changing how it looks; on desktop it changes nothing.
+class TouchTarget extends StatelessWidget {
+  final Widget child;
+  const TouchTarget({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppDensity.minTap(context);
+    if (t == 0) return child;
+    return ConstrainedBox(constraints: BoxConstraints(minWidth: t, minHeight: t), child: Center(widthFactor: 1, heightFactor: 1, child: child));
+  }
 }

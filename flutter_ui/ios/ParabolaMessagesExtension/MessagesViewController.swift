@@ -4,6 +4,43 @@ import Messages
 /// Shared App Group identifier linking the main PARABOLA iOS app and the iMessage Extension.
 private let parabolaAppGroupId = "group.org.deptoftheunseen.PARABOLA"
 
+// Same spoken-form table as ParabolaWidgetsExtension/ParabolaWidgetsBundle.swift (separate target); keep in step.
+/// VoiceOver reads astrology glyphs as symbol names ("black sun with rays") or not at all,
+/// so every widget string gets a spoken form: "☽ 18° Tau 42′" -> "Moon 18 degrees Taurus 42 minutes".
+private let parabolaSpokenGlyphs: [(String, String)] = [
+    ("☉", "Sun"), ("☽", "Moon"), ("☾", "Moon"), ("☿", "Mercury"), ("♀", "Venus"), ("♂", "Mars"),
+    ("♃", "Jupiter"), ("♄", "Saturn"), ("♅", "Uranus"), ("♆", "Neptune"), ("♇", "Pluto"),
+    ("⚷", "Chiron"), ("☊", "North Node"), ("☋", "South Node"), ("⊗", "Part of Fortune"),
+    ("♈", "Aries"), ("♉", "Taurus"), ("♊", "Gemini"), ("♋", "Cancer"), ("♌", "Leo"), ("♍", "Virgo"),
+    ("♎", "Libra"), ("♏", "Scorpio"), ("♐", "Sagittarius"), ("♑", "Capricorn"), ("♒", "Aquarius"), ("♓", "Pisces"),
+    ("☌", "conjunct"), ("☍", "opposite"), ("□", "square"), ("△", "trine"), ("⚹", "sextile"), ("✶", "sextile"),
+    ("°", " degrees "), ("′", " minutes "), ("″", " seconds "), ("·", ", "), ("→", " to "),
+    ("🔒", "locked"), ("★", ""), ("ƒ", ""), ("λ", ""),
+]
+
+private let parabolaSpokenPatterns: [(String, String)] = [
+    // Sign abbreviations only right after a degree, so ordinary words like "Can" are left alone.
+    ("\\s{2,}", " "),
+    ("(?<=degrees )Ari\\b", "Aries"), ("(?<=degrees )Tau\\b", "Taurus"), ("(?<=degrees )Gem\\b", "Gemini"),
+    ("(?<=degrees )Can\\b", "Cancer"), ("(?<=degrees )Vir\\b", "Virgo"), ("(?<=degrees )Lib\\b", "Libra"),
+    ("(?<=degrees )Sco\\b", "Scorpio"), ("(?<=degrees )Sag\\b", "Sagittarius"), ("(?<=degrees )Cap\\b", "Capricorn"),
+    ("(?<=degrees )Aqu\\b", "Aquarius"), ("(?<=degrees )Pis\\b", "Pisces"),
+    ("\\bRx\\b", "retrograde"), ("\\b(\\d+)h\\b", "$1 hours"), ("\\b(\\d+)m\\b", "$1 minutes"),
+    ("^T(\\d+)$", "number $1"), ("^ACT$", "active now"), (" ,", ","),
+]
+
+private func parabolaSpoken(_ text: String) -> String {
+    var s = text
+    for (glyph, word) in parabolaSpokenGlyphs {
+        s = s.replacingOccurrences(of: glyph, with: " \(word) ")
+    }
+    s = s.trimmingCharacters(in: .whitespaces)
+    for (pattern, word) in parabolaSpokenPatterns {
+        s = s.replacingOccurrences(of: pattern, with: word, options: .regularExpression)
+    }
+    return s.trimmingCharacters(in: .whitespaces)
+}
+
 /// Native iMessage Extension (`MSMessagesAppViewController` + `MSStickerBrowserViewDataSource`)
 /// exposing PARABOLA's 512x512 die-cut celestial stickers and interactive `MSMessage` chart cards.
 class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewDataSource {
@@ -22,7 +59,10 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
     private let headerLabel: UILabel = {
         let lbl = UILabel()
         lbl.text = "PARABOLA Stickers"
-        lbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+        lbl.font = UIFont.preferredFont(forTextStyle: .headline)
+        lbl.adjustsFontForContentSizeCategory = true
+        lbl.numberOfLines = 0
+        lbl.accessibilityTraits = .header
         lbl.textColor = .label
         lbl.translatesAutoresizingMaskIntoConstraints = false
         return lbl
@@ -35,6 +75,7 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
         let btn = UIButton(configuration: cfg, primaryAction: UIAction { [weak self] _ in
             self?.sendInteractiveChartCard()
         })
+        btn.accessibilityHint = "Adds a card for your latest chart to the message field."
         btn.translatesAutoresizingMaskIntoConstraints = false
         return btn
     }()
@@ -58,6 +99,8 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
             headerLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14),
             sendCardButton.centerYAnchor.constraint(equalTo: headerLabel.centerYAnchor),
             sendCardButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
+            sendCardButton.leadingAnchor.constraint(greaterThanOrEqualTo: headerLabel.trailingAnchor, constant: 8),
+            sendCardButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             browser.view.topAnchor.constraint(equalTo: headerLabel.bottomAnchor, constant: 8),
             browser.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             browser.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -109,7 +152,7 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
             let template = (row["template"] as? String) ?? "natal_wheel"
             let deepLinkUri = (row["deepLinkUri"] as? String) ?? "parabola://v1/sticker"
 
-            if let msSticker = try? MSSticker(contentsOfFileURL: fileUrl, localizedDescription: altText) {
+            if let msSticker = try? MSSticker(contentsOfFileURL: fileUrl, localizedDescription: parabolaSpoken(altText)) {
                 stickers.append(msSticker)
                 items.append(
                     StagedStickerItem(
@@ -123,6 +166,13 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
             }
         }
         browserViewController?.stickerBrowserView.reloadData()
+    }
+
+    // VoiceOver two-finger scrub (Z) shrinks the expanded drawer back to compact.
+    override func accessibilityPerformEscape() -> Bool {
+        guard presentationStyle == .expanded else { return false }
+        requestPresentationStyle(.compact)
+        return true
     }
 
     func numberOfStickers(in stickerBrowserView: MSStickerBrowserView) -> Int {
@@ -159,8 +209,15 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
         let message = MSMessage(session: conversation.selectedMessage?.session ?? MSSession())
         message.layout = layout
         message.url = urlComponents?.url
-        message.summaryText = layout.subcaption
-        conversation.insert(message) { _ in }
+        message.summaryText = layout.subcaption.map(parabolaSpoken)
+        conversation.insert(message) { error in
+            let spoken = error == nil
+                ? "Chart card added to the message field. Send it when you're ready."
+                : "Couldn't add the chart card. Try again."
+            DispatchQueue.main.async {
+                UIAccessibility.post(notification: .announcement, argument: spoken)
+            }
+        }
         requestPresentationStyle(.compact)
     }
 }

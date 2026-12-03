@@ -8,6 +8,7 @@ import 'ios_chrome.dart';
 import 'knowledgebase_sheet.dart';
 import 'nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 List<Map<String, dynamic>> _extractActiveLensFactoids(
     Map<String, dynamic>? article) {
@@ -620,7 +621,7 @@ Future<void> showTransitTooltipDialog(
           for (var i = 0; i < links.length; i++)
             ActionChip(
               key: Key('transit_kb_link_$i'),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               backgroundColor: color.withValues(alpha: 0.12),
               side: BorderSide(color: color.withValues(alpha: 0.45)),
               avatar: Icon(links[i].icon, size: 14, color: color),

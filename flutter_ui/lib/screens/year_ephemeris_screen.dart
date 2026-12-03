@@ -12,6 +12,7 @@ import '../timeline/timeline_models.dart';
 import '../widgets/export_and_send_sheet.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 class YearEphemerisScreen extends StatefulWidget {
   final Map<String, dynamic>? initialData;
@@ -340,13 +341,13 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           const LanguageQuickToggleButton(),
           IconButton(
             tooltip: 'Previous Year',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             icon: Icon(PIcons.chevron_left_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year - 1),
           ),
           TextButton(
             style: TextButton.styleFrom(
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 6),
               minimumSize: const Size(44, 32),
             ),
@@ -362,14 +363,14 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           ),
           IconButton(
             tooltip: 'Next Year',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             icon: Icon(PIcons.chevron_right_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year + 1),
           ),
           IconButton(
             key: const Key('ephemeris_export_send_btn'),
             tooltip: 'Export Year Ephemeris',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 18),
             onPressed: () {
               showExportAndSendSheet(
@@ -387,7 +388,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             tooltip: _siderealAyanamsa == null
                 ? 'Switch to Sidereal (Lahiri)'
                 : 'Switch to Tropical',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             icon: Icon(
               PIcons.brightness_5_rounded,
               color: _siderealAyanamsa == null
@@ -1017,7 +1018,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                       label: const Text('Add Month Chart', softWrap: false),
                       style: TextButton.styleFrom(
                         foregroundColor: AppTheme.secondary,
-                        visualDensity: VisualDensity.compact,
+                        visualDensity: AppDensity.compact,
                       ),
                     ),
                   TextButton.icon(
@@ -1055,7 +1056,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                     label: const Text('Sparse Wheel', softWrap: false),
                     style: TextButton.styleFrom(
                       foregroundColor: AppTheme.primary,
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                     ),
                   ),
                 ],

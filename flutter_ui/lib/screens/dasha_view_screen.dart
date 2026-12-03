@@ -11,6 +11,7 @@ import '../widgets/export_and_send_sheet.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 const int kMaxDashaLevel = 5;
 
@@ -544,7 +545,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
             IconButton(
               key: const Key('dasha_jump_now_btn'),
               tooltip: 'Jump to Active Dasha (Now)',
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onPressed: _jumpingToNow ? null : _jumpToNow,
               icon: _jumpingToNow
                   ? SizedBox(
@@ -561,7 +562,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
             tooltip: _dashaSubscribed
                 ? 'Dasha Transition Alerts Enabled'
                 : 'Subscribe to Dasha Transition Alerts',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             onPressed: _togglingAlerts ? null : _toggleDashaAlerts,
             icon: Icon(
               _dashaSubscribed
@@ -575,7 +576,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
             IconButton(
               key: const Key('dasha_export_send_btn'),
               tooltip: 'Export Dasha Timeline',
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onPressed: () {
                 showExportAndSendSheet(
                   context,

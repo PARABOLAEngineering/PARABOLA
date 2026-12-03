@@ -7,6 +7,7 @@ import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../liquid_glass.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 Future<void> showUniversalSearchSheet(
   BuildContext context, {
@@ -192,7 +193,7 @@ class _UniversalSearchModalState extends State<_UniversalSearchModal> {
                               label: Text(c.$2,
                                   style: const TextStyle(fontSize: 11)),
                               selected: selected,
-                              visualDensity: VisualDensity.compact,
+                              visualDensity: AppDensity.compact,
                               onSelected: (_) =>
                                   setState(() => _category = c.$1),
                             ),

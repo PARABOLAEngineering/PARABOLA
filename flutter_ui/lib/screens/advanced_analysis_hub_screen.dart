@@ -14,6 +14,7 @@ import '../widgets/observatory/observatory_jyotish_panels.dart';
 import '../widgets/observatory/observatory_tropical_panels.dart';
 import '../widgets/observatory/observatory_varga_panel.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 class _ObservatorySectionDef {
   final String id;
@@ -600,7 +601,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                                         style: const TextStyle(fontSize: 11)),
                                     selected:
                                         filtered[idx].id == _activeFeatureId,
-                                    visualDensity: VisualDensity.compact,
+                                    visualDensity: AppDensity.compact,
                                     onSelected: (_) =>
                                         _selectSection(filtered[idx].id),
                                   ),
@@ -643,7 +644,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                 style: const TextStyle(fontSize: 11),
               ),
               selected: ctrl.exposureLevel == lvl,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onSelected: (_) => ctrl.setExposureLevel(lvl),
             ),
           const SizedBox(width: 6),
@@ -656,7 +657,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
               key: Key('tradition_filter_${t.$1}'),
               label: Text(t.$2, style: const TextStyle(fontSize: 11)),
               selected: _traditionFilter == t.$1,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onSelected: (_) => setState(() => _traditionFilter = t.$1),
             ),
         ],
@@ -916,7 +917,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                 children: [1, 4, 7, 10, 11].map((h) => ChoiceChip(
                   label: Text('H$h', style: const TextStyle(fontSize: 11)),
                   selected: _profectionHouse == h,
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onSelected: (_) => setState(() => _profectionHouse = h),
                 )).toList(),
               ),

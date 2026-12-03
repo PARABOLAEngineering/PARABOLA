@@ -7,6 +7,7 @@ import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 Future<Map<String, dynamic>?> showInvestigatorProfileSheet(
   BuildContext context, {
@@ -763,7 +764,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
                               ].join(', ');
                               return ListTile(
                                 dense: true,
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 title: Text(
                                   label,
                                   maxLines: 1,
@@ -846,7 +847,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
                 const SizedBox(width: 6),
                 TextButton(
                   style: TextButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                   ),
                   onPressed: () =>
                       Navigator.pushNamed(context, '/chart_defaults'),

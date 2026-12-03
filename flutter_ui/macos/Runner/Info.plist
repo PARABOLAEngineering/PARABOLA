@@ -55,13 +55,13 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>PARABOLA connects over local Wi-Fi to receive or cast the widescreen telemetry stage.</string>
+	<string>PARABOLA connects over your local network to show your chart on another screen, or to receive one.</string>
 	<key>NSLocationUsageDescription</key>
-	<string>PARABOLA uses your location to cast accurate local 'Here &amp; Now' charts, planetarium skies, and presumptive default case locations.</string>
+	<string>PARABOLA uses your location to make charts and sky views for where you are now, and to suggest a place when you add a chart.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PARABOLA uses your location to cast accurate local 'Here &amp; Now' charts, planetarium skies, and presumptive default case locations.</string>
+	<string>PARABOLA uses your location to make charts and sky views for where you are now, and to suggest a place when you add a chart.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>PARABOLA optionally imports contact details and addresses for human charts and exports client cards to your Contacts.</string>
+	<string>PARABOLA can use a contact's name and address to make their chart, and can save people to your Contacts. It only does this when you ask.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>$(PRODUCT_COPYRIGHT)</string>
 	<key>NSMainNibFile</key>

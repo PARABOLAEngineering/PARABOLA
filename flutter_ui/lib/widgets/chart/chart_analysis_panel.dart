@@ -359,7 +359,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   OutlinedButton.icon(
                     key: const Key('chart_dasha_subscribe_btn'),
                     style: OutlinedButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 9, vertical: 4),
                       side: BorderSide(
@@ -1010,7 +1010,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           children: [
             ActionChip(
               key: const Key('houses_asc_sabian_chip'),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               avatar: Text('◎',
                   style: TextStyle(color: AppTheme.secondary, fontSize: 12)),
               label: Text(
@@ -1024,7 +1024,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             ),
             ActionChip(
               key: const Key('houses_mc_sabian_chip'),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               avatar: Text('◎',
                   style: TextStyle(color: AppTheme.primaryText, fontSize: 12)),
               label: Text(

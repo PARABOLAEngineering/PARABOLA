@@ -12,6 +12,7 @@ import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Top-level browser-like workspace chrome hosting 1..N live persistent
 /// tab [Navigator]s, an optional side-by-side Split View with draggable sash,
@@ -265,7 +266,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
       IconButton(
         key: key,
         tooltip: tooltip,
-        visualDensity: VisualDensity.compact,
+        visualDensity: AppDensity.compact,
         constraints: BoxConstraints(
           minWidth: mini ? 26 : 30,
           minHeight: mini ? 26 : 34,
@@ -964,7 +965,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
               onPressed: () =>
                   _mgr.compareTabsInBiwheel(leftTab.id, rightTab.id),
               style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 padding: const EdgeInsets.symmetric(horizontal: 6),
               ),
               icon: const Icon(PIcons.donut_large_rounded, size: 13),
@@ -1408,7 +1409,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
                   icon: const Icon(PIcons.open_in_new_rounded, size: 15),
                   label: const Text('New Window'),
                   style: OutlinedButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                   ),
                 ),
             ],

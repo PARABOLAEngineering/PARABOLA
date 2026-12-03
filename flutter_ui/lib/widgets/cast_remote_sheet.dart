@@ -13,6 +13,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import 'qr_themes.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Wraps the application navigator inside `MaterialApp.builder`. When casting to
 /// a wide TV / External Display on a compact phone screen (`width < 900`), the
@@ -119,7 +120,7 @@ class _CastActiveBanner extends StatelessWidget {
               TextButton(
                 onPressed: () => service.setPeekPhoneUi(false),
                 style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: const Text('Remote', style: TextStyle(fontSize: 12)),
@@ -127,7 +128,7 @@ class _CastActiveBanner extends StatelessWidget {
               TextButton(
                 onPressed: () => service.toggleFreeze(),
                 style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: Text(
@@ -591,7 +592,7 @@ class _ParabolaRemoteControlViewState
               TextButton(
                 onPressed: () => service.jumpNatal(),
                 style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: const Text('NATAL'),
@@ -599,7 +600,7 @@ class _ParabolaRemoteControlViewState
               TextButton(
                 onPressed: () => service.jumpNow(),
                 style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: const Text('NOW'),
@@ -615,7 +616,7 @@ class _ParabolaRemoteControlViewState
                   (s) => OutlinedButton(
                     onPressed: () => service.stepTimeDays(s.$2),
                     style: OutlinedButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 8),
                       minimumSize: const Size(0, 34),
@@ -934,7 +935,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                               OutlinedButton(
                                 key: Key('cast_connect_device_${dev.id}'),
                                 style: OutlinedButton.styleFrom(
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 4),
                                 ),
@@ -1032,7 +1033,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                   ),
                                   TextButton.icon(
                                     style: TextButton.styleFrom(
-                                      visualDensity: VisualDensity.compact,
+                                      visualDensity: AppDensity.compact,
                                       padding: EdgeInsets.zero,
                                     ),
                                     icon: const Icon(PIcons.copy_rounded,

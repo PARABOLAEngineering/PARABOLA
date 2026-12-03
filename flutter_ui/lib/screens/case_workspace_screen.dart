@@ -37,6 +37,7 @@ import '../widgets/vault_lock_gate.dart';
 import '../widgets/vault_security_dialogs.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 class CaseWorkspaceScreen extends StatefulWidget {
   final Map<String, dynamic>? initialCase;
@@ -723,7 +724,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         style: OutlinedButton.styleFrom(
           foregroundColor: foregroundColor ?? AppTheme.text,
           side: BorderSide(color: borderColor ?? AppTheme.border),
-          visualDensity: VisualDensity.compact,
+          visualDensity: AppDensity.compact,
         ),
       );
 
@@ -740,7 +741,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     bool compact = true,
   }) =>
       IconButton(
-        visualDensity: compact ? VisualDensity.compact : null,
+        visualDensity: compact ? AppDensity.compact : null,
         tooltip: isEncrypted ? manageTooltip : encryptTooltip,
         icon: Icon(
           isEncrypted
@@ -1130,7 +1131,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             ),
                             IconButton(
                               tooltip: 'Remove attachment',
-                              visualDensity: VisualDensity.compact,
+                              visualDensity: AppDensity.compact,
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),
                               icon: Icon(PIcons.close_rounded,
@@ -1158,7 +1159,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     child: TextButton(
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
-                        visualDensity: VisualDensity.compact,
+                        visualDensity: AppDensity.compact,
                       ),
                       onPressed: () => setDialogState(
                           () => showManualPath = !showManualPath),
@@ -1532,7 +1533,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             padding: const EdgeInsets.only(right: 6),
             child: TextButton.icon(
               style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               ),
               onPressed: _addChartToCase,
@@ -1611,7 +1612,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             itemBuilder: (_, idx) {
                               final t = openTabs[idx];
                               return ActionChip(
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 materialTapTargetSize:
                                     MaterialTapTargetSize.shrinkWrap,
                                 avatar: Icon(PIcons.tab_rounded,
@@ -1859,7 +1860,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               _caseData?['isLocked'] == true)
             ActionChip(
               key: const Key('workspace_case_lock_chip'),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               avatar: Icon(
                 _caseData?['isLocked'] == true
                     ? PIcons.lock_rounded
@@ -1979,7 +1980,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           );
                         },
                   style: FilledButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 6),
                   ),
@@ -1997,7 +1998,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   });
                 },
                 style: OutlinedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   foregroundColor:
@@ -2099,7 +2100,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               if (_bulkSortMode) ...[
                                 Checkbox.adaptive(
                                   key: Key('bulk_select_chart_$cid'),
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   value: isBulkChecked,
                                   onChanged: (v) {
                                     setState(() {
@@ -3685,7 +3686,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ),
                               if (absPath.isNotEmpty || isMediaEncrypted)
                                 IconButton(
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   tooltip: 'Share File',
                                   icon: Icon(PIcons.share_rounded,
                                       color: AppTheme.secondary, size: 19),
@@ -3693,7 +3694,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                       m, absPath, filename, caption),
                                 ),
                               IconButton(
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 tooltip: 'Remove Media',
                                 icon: Icon(PIcons.delete_outline_rounded,
                                     color: AppTheme.error, size: 20),

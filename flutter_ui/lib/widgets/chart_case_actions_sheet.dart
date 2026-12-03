@@ -7,6 +7,7 @@ import '../ffi_bridge.dart';
 import '../services/case_tab_session.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 bool get _canPersistVault =>
     ParabolaBridge.isAvailable &&
@@ -474,7 +475,7 @@ class _SaveOrAttachChartSheetBodyState
                       tooltip: 'Close',
                       onPressed: _busy ? null : () => Navigator.pop(context),
                       icon: const Icon(PIcons.close_rounded, size: 20),
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                     ),
                   ],
                 ),

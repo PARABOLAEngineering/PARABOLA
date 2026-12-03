@@ -6,6 +6,7 @@ import '../../services/feature_route_dispatcher.dart';
 import '../../theme.dart';
 import 'universal_search_sheet.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 class PinnedFeaturesStrip extends StatelessWidget {
   final double? jdUt;
@@ -52,7 +53,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                       size: 15, color: AppTheme.primary),
                   label: const Text('Find & Pin Tools',
                       style: TextStyle(fontSize: 11.5)),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onPressed: () => showUniversalSearchSheet(
                     context,
                     jdUt: resolvedJd,
@@ -71,7 +72,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                     'Observatory (${ctrl.exposureLevel})',
                     style: const TextStyle(fontSize: 11.5),
                   ),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onPressed: () => FeatureRouteDispatcher.dispatch(
                     context,
                     'observatory:observatory_overview',
@@ -120,7 +121,7 @@ class PinnedFeaturesStrip extends StatelessWidget {
                   TextButton.icon(
                     key: const Key('open_universal_search_btn'),
                     style: TextButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                     onPressed: () => showUniversalSearchSheet(

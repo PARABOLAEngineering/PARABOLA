@@ -24,26 +24,26 @@ struct CastChartAppIntent: AppIntent {
   )
   static var openAppWhenRun: Bool = true
 
-  @Parameter(title: "Subject Name", default: "Quick Chart")
+  @Parameter(title: "Name", default: "Quick Chart")
   var name: String
 
-  @Parameter(title: "Birth Date (YYYY-MM-DD)")
+  @Parameter(title: "Birth date (year-month-day)", requestValueDialog: "What is the birth date? Say the year, month and day, for example 1990-03-03.")
   var birthDate: String
 
-  @Parameter(title: "Birth Time (HH:MM)")
+  @Parameter(title: "Birth time (24-hour, hours:minutes)")
   var birthTime: String?
 
   @Parameter(title: "Location")
   var location: String?
 
-  @Parameter(title: "UTC Offset (e.g. -05:00)")
+  @Parameter(title: "UTC offset (for example -05:00)")
   var utcOffset: String?
 
   @Parameter(title: "Notes")
   var notes: String?
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     if var comps = URLComponents(string: "parabola://v1/cast") {
       var items = [
         URLQueryItem(name: "name", value: name),
@@ -66,7 +66,7 @@ struct CastChartAppIntent: AppIntent {
         NSWorkspace.shared.open(url)
       }
     }
-    return .result()
+    return .result(dialog: "Opening the chart for \(name) in PARABOLA.")
   }
 }
 
@@ -78,18 +78,18 @@ struct ExtractChartsTextAppIntent: AppIntent {
   )
   static var openAppWhenRun: Bool = true
 
-  @Parameter(title: "Birth Data or Page Text")
+  @Parameter(title: "Birth details or page text", requestValueDialog: "What text should I look for birth details in?")
   var rawText: String
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     if var comps = URLComponents(string: "parabola://v1/extract") {
       comps.queryItems = [URLQueryItem(name: "text", value: rawText)]
       if let url = comps.url {
         NSWorkspace.shared.open(url)
       }
     }
-    return .result()
+    return .result(dialog: "Opening PARABOLA to find the birth details in that text.")
   }
 }
 
@@ -119,9 +119,9 @@ struct AddMeAppIntent: AppIntent {
   var details: String
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     openVoiceLink("person", ["details": details, "me": "1"])
-    return .result()
+    return .result(dialog: "Opening PARABOLA to save your birth chart.")
   }
 }
 
@@ -138,9 +138,9 @@ struct AddPersonAppIntent: AppIntent {
   var details: String
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     openVoiceLink("person", ["name": name, "details": details])
-    return .result()
+    return .result(dialog: "Opening PARABOLA to save \(name)'s chart.")
   }
 }
 
@@ -157,9 +157,9 @@ struct CompatibilityAppIntent: AppIntent {
   var details: String?
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     openVoiceLink("compat", ["with": person, "details": details])
-    return .result()
+    return .result(dialog: "Opening PARABOLA to compare you with \(person). It will read the result aloud.")
   }
 }
 
@@ -173,9 +173,9 @@ struct SaveMomentAppIntent: AppIntent {
   var name: String?
 
   @MainActor
-  func perform() async throws -> some IntentResult {
+  func perform() async throws -> some IntentResult & ProvidesDialog {
     openVoiceLink("moment", ["name": name])
-    return .result()
+    return .result(dialog: "Saving this moment in PARABOLA.")
   }
 }
 

@@ -8,6 +8,7 @@ import '../icons/parabola_icons.dart';
 import '../services/keymap.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import '../design_tokens.dart';
 
 /// Every keyboard shortcut, rebindable, with export and import.
 class KeyboardShortcutsScreen extends StatelessWidget {
@@ -167,7 +168,7 @@ class _ActionRow extends StatelessWidget {
               InputChip(
                 key: Key('keymap_chip_${action.id}_$k'),
                 label: Text(KeyBinding.describe(k)),
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 deleteButtonTooltipMessage: 'Remove ${KeyBinding.describe(k)}',
                 onDeleted: () => km.setBindings(action.id, [...keys]..remove(k)),
               ),

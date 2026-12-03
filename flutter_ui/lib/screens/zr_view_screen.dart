@@ -6,6 +6,7 @@ import '../ffi_bridge.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 const int kMaxZrLevel = 8;
 
@@ -532,7 +533,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           if (!_loading && _l1.isNotEmpty)
             IconButton(
               tooltip: l10nOf(context).zrCurrentButtonLabel,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onPressed: _jumpingToNow ? null : _jumpToCurrent,
               icon: _jumpingToNow
                   ? SizedBox(
@@ -553,7 +554,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
             IconButton(
               key: const Key('zr_save_to_case_btn'),
               tooltip: l10nOf(context).zrSaveToCaseLabel,
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               onPressed: _saveToCaseDialog,
               icon: Icon(
                 PIcons.bookmark_add_outlined,
@@ -565,7 +566,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
             IconButton(
               key: const Key('zr_export_send_btn'),
               tooltip: 'Export ZR Report',
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               icon: Icon(
                 PIcons.ios_share_rounded,
                 color: AppTheme.secondary,

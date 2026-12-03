@@ -139,21 +139,21 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>PARABOLA uses the camera to scan chart QR codes and superimpose the live AR Planetarium sky view.</string>
+	<string>PARABOLA uses the camera to scan chart QR codes, and to show the planets over the real sky when you use sky view.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PARABOLA uses your location to cast accurate local 'Here &amp; Now' charts, planetarium skies, and presumptive default case locations.</string>
+	<string>PARABOLA uses your location to make charts and sky views for where you are now, and to suggest a place when you add a chart.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>PARABOLA uses Face ID and device passcode to unlock your encrypted Vault and protected backups.</string>
+	<string>PARABOLA uses Face ID or your passcode to unlock your private, encrypted vault and backups.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>PARABOLA optionally imports contact details and addresses for human charts and exports client cards to your Contacts.</string>
+	<string>PARABOLA can use a contact's name and address to make their chart, and can save people to your Contacts. It only does this when you ask.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>PARABOLA uses device orientation sensors to align planets and the Zodiacal Belt in AR Planetarium mode.</string>
+	<string>PARABOLA uses motion sensors so the planets in sky view follow where you point your device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>PARABOLA saves exported chart and case QR cards to your photo library.</string>
+	<string>PARABOLA saves chart images and QR codes to your photo library when you ask.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>PARABOLA accesses your photo library to attach case evidence and scan saved QR images.</string>
+	<string>PARABOLA opens your photo library so you can attach images and scan saved QR codes.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>PARABOLA connects to nearby displays and desktops on your local network to cast the widescreen stage view.</string>
+	<string>PARABOLA connects to screens and computers on your local network to show your chart on a bigger display.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_parabola-stage._tcp</string>

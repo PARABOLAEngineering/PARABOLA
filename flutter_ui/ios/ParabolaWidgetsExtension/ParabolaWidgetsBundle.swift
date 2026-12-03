@@ -82,17 +82,67 @@ struct ParabolaTimelineProvider: TimelineProvider {
     }
 }
 
+/// VoiceOver reads astrology glyphs as symbol names ("black sun with rays") or not at all,
+/// so every widget string gets a spoken form: "☽ 18° Tau 42′" -> "Moon 18 degrees Taurus 42 minutes".
+private let parabolaSpokenGlyphs: [(String, String)] = [
+    ("☉", "Sun"), ("☽", "Moon"), ("☾", "Moon"), ("☿", "Mercury"), ("♀", "Venus"), ("♂", "Mars"),
+    ("♃", "Jupiter"), ("♄", "Saturn"), ("♅", "Uranus"), ("♆", "Neptune"), ("♇", "Pluto"),
+    ("⚷", "Chiron"), ("☊", "North Node"), ("☋", "South Node"), ("⊗", "Part of Fortune"),
+    ("♈", "Aries"), ("♉", "Taurus"), ("♊", "Gemini"), ("♋", "Cancer"), ("♌", "Leo"), ("♍", "Virgo"),
+    ("♎", "Libra"), ("♏", "Scorpio"), ("♐", "Sagittarius"), ("♑", "Capricorn"), ("♒", "Aquarius"), ("♓", "Pisces"),
+    ("☌", "conjunct"), ("☍", "opposite"), ("□", "square"), ("△", "trine"), ("⚹", "sextile"), ("✶", "sextile"),
+    ("°", " degrees "), ("′", " minutes "), ("″", " seconds "), ("·", ", "), ("→", " to "),
+    ("🔒", "locked"), ("★", ""), ("ƒ", ""), ("λ", ""),
+]
+
+private let parabolaSpokenPatterns: [(String, String)] = [
+    // Sign abbreviations only right after a degree, so ordinary words like "Can" are left alone.
+    ("\\s{2,}", " "),
+    ("(?<=degrees )Ari\\b", "Aries"), ("(?<=degrees )Tau\\b", "Taurus"), ("(?<=degrees )Gem\\b", "Gemini"),
+    ("(?<=degrees )Can\\b", "Cancer"), ("(?<=degrees )Vir\\b", "Virgo"), ("(?<=degrees )Lib\\b", "Libra"),
+    ("(?<=degrees )Sco\\b", "Scorpio"), ("(?<=degrees )Sag\\b", "Sagittarius"), ("(?<=degrees )Cap\\b", "Capricorn"),
+    ("(?<=degrees )Aqu\\b", "Aquarius"), ("(?<=degrees )Pis\\b", "Pisces"),
+    ("\\bRx\\b", "retrograde"), ("\\b(\\d+)h\\b", "$1 hours"), ("\\b(\\d+)m\\b", "$1 minutes"),
+    ("^T(\\d+)$", "number $1"), ("^ACT$", "active now"), (" ,", ","),
+]
+
+func parabolaSpoken(_ text: String) -> String {
+    var s = text
+    for (glyph, word) in parabolaSpokenGlyphs {
+        s = s.replacingOccurrences(of: glyph, with: " \(word) ")
+    }
+    s = s.trimmingCharacters(in: .whitespaces)
+    for (pattern, word) in parabolaSpokenPatterns {
+        s = s.replacingOccurrences(of: pattern, with: word, options: .regularExpression)
+    }
+    return s.trimmingCharacters(in: .whitespaces)
+}
+
 struct ParabolaWidgetView: View {
     @Environment(\.widgetFamily) var family
+    @Environment(\.colorSchemeContrast) private var contrast
     var entry: ParabolaWidgetTimelineEntry
 
     var body: some View {
-        if #available(iOSApplicationExtension 16.0, *) {
-            accessoryOrHome
-        } else {
-            home
+        Group {
+            if #available(iOSApplicationExtension 16.0, *) {
+                accessoryOrHome
+            } else {
+                home
+            }
         }
+        .parabolaWidgetBackground(homeBackground)
+        .widgetURL(URL(string: entry.deepLinkUri))
     }
+
+    private var isDark: Bool { wallpaper != nil || colorScheme == .dark }
+    private var highContrast: Bool { contrast == .increased }
+    // Light-mode variants keep 4.5:1 on white; the dark ones are 9:1 or better on black.
+    private var titleColor: Color {
+        isDark ? Color(red: 0.95, green: 0.78, blue: 0.42) : Color(red: 0.55, green: 0.38, blue: 0.05)
+    }
+    private var badgeColor: Color { isDark ? .green : Color(red: 0, green: 0.45, blue: 0.15) }
+    private var mutedStyle: Color { highContrast ? .primary : .secondary }
 
     // Accessory families are iOS 16+, so they may only be named behind this gate.
     @available(iOSApplicationExtension 16.0, *)
@@ -101,17 +151,27 @@ struct ParabolaWidgetView: View {
         switch family {
         case .accessoryInline:
             Text(entry.lockInlineText)
+                .accessibilityLabel(parabolaSpoken(entry.lockInlineText))
         case .accessoryCircular:
             VStack(spacing: 1) {
-                Text(entry.lockCircularLabel).font(.caption2).bold()
+                Text(entry.lockCircularLabel).font(.caption2).bold().widgetAccentable()
                 Text(entry.lockCircularValue).font(.caption).bold()
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(
+                "\(entry.lockCircularLabel.capitalized): \(parabolaSpoken(entry.lockCircularValue))"
+            )
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 2) {
-                Text(entry.title).font(.caption2).bold()
+                Text(entry.title).font(.caption2).bold().widgetAccentable()
                 Text(entry.headline).font(.caption).lineLimit(1)
                 Text(entry.secondaryLine).font(.caption2).lineLimit(1)
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(
+                [entry.title, entry.headline, entry.secondaryLine]
+                    .map(parabolaSpoken).filter { !$0.isEmpty }.joined(separator: ". ")
+            )
         default:
             home
         }
@@ -120,27 +180,32 @@ struct ParabolaWidgetView: View {
     private var home: some View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text(entry.title).font(.caption).bold().foregroundStyle(Color(red: 0.95, green: 0.78, blue: 0.42))
+                    Text(entry.title).font(.caption).bold().foregroundStyle(titleColor)
                     Spacer()
-                    Text(entry.statusBadge).font(.caption2).foregroundStyle(.green)
+                    Text(entry.statusBadge).font(.caption2).foregroundStyle(badgeColor)
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(parabolaSpoken(entry.title)), \(parabolaSpoken(entry.statusBadge))")
+                .accessibilityAddTraits(.isHeader)
                 Text(entry.headline).font(.headline).lineLimit(2)
-                Text(entry.secondaryLine).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    .accessibilityLabel(parabolaSpoken(entry.headline))
+                Text(entry.secondaryLine).font(.caption).foregroundStyle(mutedStyle).lineLimit(2)
+                    .accessibilityLabel(parabolaSpoken(entry.secondaryLine))
                 if family != .systemSmall {
                     ForEach(Array(entry.rows.enumerated()), id: \.offset) { _, row in
                         HStack {
-                            Text(row.0).font(.caption2).foregroundStyle(.secondary)
+                            Text(row.0).font(.caption2).foregroundStyle(mutedStyle)
                             Spacer()
                             Text(row.1).font(.caption2).bold()
                         }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(parabolaSpoken(row.0)): \(parabolaSpoken(row.1))")
                     }
                 }
                 Spacer(minLength: 0)
             }
             .padding(12)
-            .background(wallpaperBackground)
             .environment(\.colorScheme, wallpaper != nil ? .dark : colorScheme)
-            .widgetURL(URL(string: entry.deepLinkUri))
     }
 
     @Environment(\.colorScheme) private var colorScheme
@@ -153,19 +218,43 @@ struct ParabolaWidgetView: View {
         return UIImage(contentsOfFile: root.appendingPathComponent("Widgets/wallpaper.png").path)
     }
 
+    // Lock Screen accessories draw no wallpaper; the system supplies their backdrop.
+    @ViewBuilder
+    private var homeBackground: some View {
+        if family == .systemSmall || family == .systemMedium || family == .systemLarge {
+            wallpaperBackground
+        }
+    }
+
     @ViewBuilder
     private var wallpaperBackground: some View {
         if let img = wallpaper {
             Image(uiImage: img)
                 .resizable()
                 .scaledToFill()
+                .accessibilityHidden(true)
                 .overlay(
                     LinearGradient(
-                        colors: [.black.opacity(0.22), .black.opacity(0.62)],
+                        // Increase Contrast darkens the scrim so text over a photo stays readable.
+                        colors: highContrast
+                            ? [.black.opacity(0.55), .black.opacity(0.85)]
+                            : [.black.opacity(0.22), .black.opacity(0.62)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
                 )
+        }
+    }
+}
+
+private extension View {
+    // iOS 17 shows "Please adopt containerBackground API" instead of a widget that lacks one.
+    @ViewBuilder
+    func parabolaWidgetBackground<B: View>(_ background: B) -> some View {
+        if #available(iOSApplicationExtension 17.0, *) {
+            containerBackground(for: .widget) { background }
+        } else {
+            self.background(background)
         }
     }
 }

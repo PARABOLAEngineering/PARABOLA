@@ -6,6 +6,7 @@ import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 /// Modular Jyotish & Panchanga panels for `AdvancedAnalysisHubScreen`.
 /// Covers Shadbala, Ashtakavarga, Classical Yogas, Special Lagnas/Upagrahas,
@@ -559,7 +560,7 @@ Widget _buildMuhurtaCard(
                     key: Key('obs_muhurta_act_$act'),
                     label: Text(act, style: const TextStyle(fontSize: 11)),
                     selected: activity == act,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onActivityChanged(act),
                   ))
               .toList(),

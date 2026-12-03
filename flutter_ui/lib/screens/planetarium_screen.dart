@@ -19,6 +19,7 @@ import '../services/cast_session_service.dart';
 import '../theme.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 class PlanetariumScreen extends StatefulWidget {
   final PlanetariumScene? initialScene;
@@ -696,14 +697,14 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             IconButton(
               key: const Key('planetarium_case_charts_btn'),
               tooltip: 'Charts in this case',
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               icon: Icon(PIcons.collections_bookmark_rounded,
                   color: AppTheme.secondary),
               onPressed: _showCaseChartsSheet,
             ),
           IconButton(
             tooltip: 'Reset Camera View',
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             icon: Icon(PIcons.center_focus_strong_rounded,
                 color: AppTheme.text),
             onPressed: () {
@@ -1221,7 +1222,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary,
                       foregroundColor: AppTheme.onPrimary,
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                     ),
                   ),
                 ),
@@ -1412,7 +1413,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         tooltip: tooltip,
         onPressed: onTap,
         isSelected: active,
-        visualDensity: VisualDensity.compact,
+        visualDensity: AppDensity.compact,
         icon: Icon(icon, size: 18),
       ),
     );
@@ -1480,7 +1481,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         style: OutlinedButton.styleFrom(
           foregroundColor: AppTheme.text,
           side: BorderSide(color: AppTheme.border),
-          visualDensity: VisualDensity.compact,
+          visualDensity: AppDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         ),
         child: Text(label, style: const TextStyle(fontSize: 11)),

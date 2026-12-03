@@ -13,6 +13,7 @@ import '../theme.dart';
 import 'ios_chrome.dart';
 import 'nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 
 part 'kb/kb_library_and_editors.dart';
@@ -1017,7 +1018,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     isNasaImage ? 'NASA Portal' : 'Source Plate',
                     style: const TextStyle(fontSize: 11),
                   ),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onPressed: () =>
                       ParabolaPlatformService.instance.openExternalUrl(nasaUrl),
                 ),
@@ -1382,7 +1383,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   ),
                   TextButton.icon(
                     style: TextButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 2),
                     ),
@@ -1401,7 +1402,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               FilledButton.tonalIcon(
                 key: const Key('kb_add_factoid_btn'),
                 style: FilledButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 ),
@@ -1481,7 +1482,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   .map(
                     (k) => Chip(
                       label: Text(k, style: const TextStyle(fontSize: 11)),
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                     ),
                   )
                   .toList(),
@@ -1830,7 +1831,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                       OutlinedButton.icon(
                         key: const Key('kb_lenses_manage_btn'),
                         style: OutlinedButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                         ),
@@ -1843,7 +1844,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                       FilledButton.tonalIcon(
                         key: const Key('kb_contribute_btn'),
                         style: FilledButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                         ),
@@ -1938,7 +1939,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                               FilledButton.tonal(
                                 key: const Key('kb_year_jump_open_btn'),
                                 style: FilledButton.styleFrom(
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 12, vertical: 9),
                                 ),
@@ -1958,7 +1959,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       padding: const EdgeInsets.only(right: 6),
                                       child: ActionChip(
                                         key: Key('kb_year_quick_${m.$1}'),
-                                        visualDensity: VisualDensity.compact,
+                                        visualDensity: AppDensity.compact,
                                         label: Text(m.$2,
                                             style:
                                                 const TextStyle(fontSize: 10.5)),
@@ -1999,7 +2000,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                   padding: const EdgeInsets.only(right: 6),
                                   child: ChoiceChip(
                                     key: const Key('kb_sabian_sign_all'),
-                                    visualDensity: VisualDensity.compact,
+                                    visualDensity: AppDensity.compact,
                                     label: const Text('All Signs (360)',
                                         style: TextStyle(fontSize: 10.5)),
                                     selected: _sabianSignFilter == 'all',
@@ -2012,7 +2013,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     padding: const EdgeInsets.only(right: 6),
                                     child: ChoiceChip(
                                       key: Key('kb_sabian_sign_${s.slug}'),
-                                      visualDensity: VisualDensity.compact,
+                                      visualDensity: AppDensity.compact,
                                       label: Text('${s.glyph} ${s.name}',
                                           style:
                                               const TextStyle(fontSize: 10.5)),
@@ -2051,7 +2052,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                               FilledButton.tonal(
                                 key: const Key('kb_sabian_jump_open_btn'),
                                 style: FilledButton.styleFrom(
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 12, vertical: 9),
                                 ),
@@ -2068,7 +2069,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                             children: [
                               ActionChip(
                                 key: const Key('kb_sabian_overview_btn'),
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 label: const Text('About Sabian Symbols',
                                     style: TextStyle(fontSize: 10.5)),
                                 onPressed: () => showKnowledgebaseArticleSheet(

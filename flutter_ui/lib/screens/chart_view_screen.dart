@@ -54,6 +54,7 @@ import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
 import '../chart/glyph_style.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 import 'dasha_view_screen.dart'
     show
         DashaTimelineArgs,
@@ -743,7 +744,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               style: FilledButton.styleFrom(
                 backgroundColor: AppTheme.warning,
                 foregroundColor: AppTheme.background,
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
@@ -762,7 +763,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppTheme.primary,
                 side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.5)),
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
@@ -2369,7 +2370,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       _unwrappedDragDeltaDeg = 0.0;
     });
 
-    if (AppThemeController.instance.accessibility.reduceMotion) {
+    if (AppThemeController.instance.reduceMotionActive) {
       _dragVisualController.value = 1.0;
     } else {
       _dragVisualController.forward();
@@ -2442,13 +2443,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       _frozenWheelAnchorLon = null;
       _prevPointerLon = null;
       _isSettlingRelease =
-          !AppThemeController.instance.accessibility.reduceMotion;
+          !AppThemeController.instance.reduceMotionActive;
     });
 
     w?.commitDrag();
     _syncCastStage();
 
-    if (AppThemeController.instance.accessibility.reduceMotion) {
+    if (AppThemeController.instance.reduceMotionActive) {
       _dragVisualController.value = 0.0;
     } else {
       _dragVisualController.reverse();
@@ -2469,12 +2470,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     setState(() {
       _settleStartAnchorLon = currentAnchor;
       _isSettlingRelease =
-          !AppThemeController.instance.accessibility.reduceMotion;
+          !AppThemeController.instance.reduceMotionActive;
     });
 
     w.cancelDrag();
 
-    if (AppThemeController.instance.accessibility.reduceMotion) {
+    if (AppThemeController.instance.reduceMotionActive) {
       _dragVisualController.value = 0.0;
     } else {
       _dragVisualController.reverse();
@@ -3609,7 +3610,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             key: const Key('chart_biwheel_swap_btn'),
             onPressed: _swapBiwheelCharts,
             style: TextButton.styleFrom(
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             ),
             icon: const Icon(PIcons.swap_horiz_rounded, size: 15),
@@ -3626,7 +3627,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               });
             },
             style: TextButton.styleFrom(
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             ),
             child: Text('Clear',
@@ -4514,8 +4515,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     EdgeInsetsGeometry padding =
         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     Color? inactiveBorderColor,
+    String? semanticLabel,
   }) =>
-      InkWell(
+      TouchTarget(child: Semantics(
+        button: true,
+        selected: active,
+        label: semanticLabel ?? label,
+        excludeSemantics: true,
+        child: InkWell(
         key: key,
         borderRadius: BorderRadius.circular(8),
         onTap: onTap,
@@ -4551,7 +4558,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ],
           ),
         ),
-      );
+      )));
 
   Widget _buildChartStyleSwitcher(WindingController w) {
     final style = _effectiveChartStyle;
@@ -4572,11 +4579,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in const [
-            ('western_wheel', 'Wheel', PIcons.adjust_rounded),
-            ('vedic_north', 'North Sq', PIcons.grid_view_rounded),
-            ('vedic_south', 'South Sq', PIcons.apps_rounded),
+            ('western_wheel', 'Wheel', PIcons.adjust_rounded, 'Wheel chart'),
+            ('vedic_north', 'North Sq', PIcons.grid_view_rounded, 'North Indian square chart'),
+            ('vedic_south', 'South Sq', PIcons.apps_rounded, 'South Indian square chart'),
           ])
             _switcherPill(
+              semanticLabel: opt.$4,
               key: Key('chart_style_${opt.$1}'),
               active: style == opt.$1,
               activeColor: AppTheme.secondary,
@@ -4610,11 +4618,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ),
           if (style != 'western_wheel')
             for (final vs in const [
-              ('vedic_abbr', 'Ab'),
-              ('western_glyphs', '☉'),
-              ('both', '☉Ab'),
+              ('vedic_abbr', 'Ab', 'Planet abbreviations'),
+              ('western_glyphs', '☉', 'Planet glyphs'),
+              ('both', '☉Ab', 'Glyphs and abbreviations'),
             ])
               _switcherPill(
+                semanticLabel: vs.$3,
                 key: Key('vedic_label_style_${vs.$1}'),
                 active: labelStyle == vs.$1,
                 activeColor: AppTheme.primary,
@@ -4631,6 +4640,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               activeColor: AppTheme.gold,
               inactiveBorderColor: AppTheme.gold.withValues(alpha: 0.65),
               label: '× D1',
+              semanticLabel: 'Back to the birth chart, D1',
               onTap: () => _setChartVarga(w, 'D1'),
             ),
         ],
@@ -4652,6 +4662,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         color: isDivisional ? AppTheme.gold : AppTheme.textMuted,
       ),
       label: isDivisional ? '${w.vargaDivision} ${meta.sanskrit}' : 'D1–D150',
+      semanticLabel: isDivisional
+          ? 'Divisional chart ${w.vargaDivision}, ${meta.sanskrit}. Choose another'
+          : 'Choose a divisional chart, D1 to D150',
       onTap: () => _openVargaAccordion(w),
     );
   }
@@ -4753,7 +4766,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           const SizedBox(width: 6),
           TextButton(
             style: TextButton.styleFrom(
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -5240,7 +5253,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       message: active
           ? 'Hide transits to view clean primary chart'
           : 'Show transits on natal chart',
-      child: Material(
+      child: Semantics(
+        button: true,
+        toggled: active,
+        label: 'Transits',
+        child: Material(
         color: active
             ? AppTheme.secondary.withValues(alpha: 0.18)
             : AppTheme.surface,
@@ -5250,6 +5267,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           borderRadius: BorderRadius.circular(10),
           onTap: () => _setShowTransitsOverlay(!active),
           child: Container(
+            constraints: BoxConstraints(minHeight: AppDensity.minTap(context)),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
@@ -5290,15 +5308,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 
   Widget _buildQuickSettingsBar(WindingController w) {
-    return InkWell(
+    return Semantics(
+      button: true,
+      label: 'Chart settings: ${_houseSystemLabel(w.hsys)} houses, ${w.zodiacMode}, ${w.bodyIds.length} bodies',
+      excludeSemantics: true,
+      child: InkWell(
       onTap: _openSettingsSheet,
       borderRadius: BorderRadius.circular(10),
       child: Container(
+        constraints: BoxConstraints(minHeight: AppDensity.minTap(context)),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: AppTheme.surface,
@@ -5332,7 +5355,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _pill(String label, Color color) => Container(
@@ -5546,7 +5569,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
-                    height: 24,
+                    height: AppDensity.minTap(context) > 0 ? AppDensity.minTap(context) : 24,
                     child: Row(
                       children: [
                         Icon(
@@ -5571,7 +5594,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             ),
                           ),
                         ),
-                        InkWell(
+                        TouchTarget(child: Semantics(
+                          button: true,
+                          label: _currentCaseId != null
+                              ? 'Save this moment to the case'
+                              : 'Open this moment in a new tab',
+                          excludeSemantics: true,
+                          child: InkWell(
                           key: const Key('timeline_derive_chart_btn'),
                           onTap: () => _deriveChartFromMoment(
                             w,
@@ -5594,13 +5623,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               _currentCaseId != null ? '+ Save Moment' : '+ Tab',
                               softWrap: false,
                               style: TextStyle(
-                                color: AppTheme.primaryText,
-                                fontSize: 9.5,
+                                color: AppTheme.text,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                           ),
-                        ),
+                        ))),
                         const SizedBox(width: 4),
                         if (_canToggleTransits && _showTransitsOverlay)
                           IconButton(
@@ -5943,8 +5972,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }) {
     final radius = size / 2;
     final s = (radius / 160.0).clamp(0.82, 1.75);
-    final boxW = 44.0 * s;
-    final boxH = 36.0 * s;
+    // At least a full touch target on phones and tablets; centred, so the
+    // glyph sits where it did.
+    final boxW = math.max(44.0 * s, AppDensity.minTap(context));
+    final boxH = math.max(36.0 * s, AppDensity.minTap(context));
     // Resolves glyph packs, overrides and the dynamic Sun/Moon exactly as the
     // wheel does; the chips draw their own retrograde/out-of-bounds badges.
     final w0 = _winding;

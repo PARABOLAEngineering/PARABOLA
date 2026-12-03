@@ -13,6 +13,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import 'liquid_glass.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 Directory resolveLocalVaultRoot() {
   final custom = Platform.environment['PARABOLA_VAULT_DIR']?.trim() ?? '';
@@ -548,8 +549,7 @@ class IosFrostedNavBar extends StatelessWidget {
                             children: [
                               AnimatedContainer(
                                 duration: AppMotion.respect(
-                                    AppThemeController
-                                        .instance.accessibility.reduceMotion,
+                                    AppThemeController.instance.reduceMotionActive,
                                     AppMotion.base),
                                 curve: AppMotion.curveState,
                                 padding: const EdgeInsets.symmetric(
@@ -1082,7 +1082,7 @@ class TraditionLensChipBar extends StatelessWidget {
                   selected: cfg.showAllLenses,
                   avatar: const Text('✦', style: TextStyle(fontSize: 12)),
                   label: const Text('All Lenses', style: TextStyle(fontSize: 11)),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onSelected: (selected) {
                     if (selected) {
                       AppThemeController.instance
@@ -1106,7 +1106,7 @@ class TraditionLensChipBar extends StatelessWidget {
                   avatar: Icon(PIcons.tune_rounded,
                       size: 14, color: AppTheme.secondary),
                   label: const Text('Customize', style: TextStyle(fontSize: 11)),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   onPressed: onOpenSheet,
                 ),
             ],
@@ -1144,7 +1144,7 @@ class TraditionLensChipBar extends StatelessWidget {
           color: active ? AppTheme.text : AppTheme.textMuted,
         ),
       ),
-      visualDensity: VisualDensity.compact,
+      visualDensity: AppDensity.compact,
       onSelected: (_) => AppThemeController.instance
           .toggleKnowledgeLens(id, knownAllLensIds: allIds),
     );
@@ -2062,7 +2062,7 @@ Widget _glyphIconButton({
     icon: Icon(icon, size: 17),
     color: AppTheme.secondary,
     tooltip: tooltip,
-    visualDensity: VisualDensity.compact,
+    visualDensity: AppDensity.compact,
     constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
     padding: EdgeInsets.zero,
     onPressed: onPressed,

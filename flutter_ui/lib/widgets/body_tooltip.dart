@@ -9,6 +9,7 @@ import '../utils/astro_symbols.dart';
 import 'astro_info_tooltip.dart'
     show knowledgeSlugForBodyName, knowledgeSlugForAspectName;
 import 'knowledgebase_sheet.dart';
+import '../design_tokens.dart';
 
 /// A body on the wheel, as the tooltip reads it.
 class BodyTooltipData {
@@ -338,7 +339,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
           label,
           style: const TextStyle(fontFamily: 'AstroSymbols', fontSize: 12),
         ),
-        visualDensity: VisualDensity.compact,
+        visualDensity: AppDensity.compact,
         materialTapTargetSize: MaterialTapTargetSize.padded,
         onPressed: () => slug != null ? _openSlug(slug) : _push(_TagPage(tag!)),
       );

@@ -421,6 +421,8 @@ void main() {
 
         final kbBadge = find.byKey(const Key('planet_inspector_kb_link'));
         expect(kbBadge, findsOneWidget);
+        await tester.ensureVisible(kbBadge);
+        await tester.pump();
         await tester.tap(kbBadge);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));

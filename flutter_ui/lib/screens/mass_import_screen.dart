@@ -11,6 +11,7 @@ import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Universal Rival Chart Mass Importer & AI/Webpage Birth Data Extractor.
 /// Supports:
@@ -1080,7 +1081,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               icon: const Icon(PIcons.arrow_back_rounded, size: 16),
               label: const Text('Edit Source'),
               style: OutlinedButton.styleFrom(
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
               ),
             ),
             const SizedBox(width: 10),

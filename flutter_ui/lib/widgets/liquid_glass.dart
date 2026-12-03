@@ -101,7 +101,7 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface>
       setState(() => _shader = shader);
     });
     if (widget.animateSheen &&
-        !AppThemeController.instance.accessibility.reduceMotion) {
+        !AppThemeController.instance.reduceMotionActive) {
       _sheenController = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 9),

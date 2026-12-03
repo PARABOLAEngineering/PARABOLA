@@ -7,6 +7,7 @@ import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Normalized chart context used across standalone analytical views
 /// (`/zr_view`, `/dasha_view`, `/acg_view`, `/lunations_view`, `/observatory`)
@@ -542,7 +543,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                         final hLon = (h['lon'] as num?)?.toDouble();
                         return ListTile(
                           dense: true,
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           title: Text(name, style: const TextStyle(fontSize: 12)),
                           onTap: () {
                             if (hLat == null || hLon == null) return;
@@ -707,7 +708,7 @@ class ChartContextSelectorBar extends StatelessWidget {
           ),
           ActionChip(
             key: const Key('chart_context_vault_btn'),
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             avatar: Icon(PIcons.folder_open_rounded,
                 size: 14, color: AppTheme.primary),
@@ -720,7 +721,7 @@ class ChartContextSelectorBar extends StatelessWidget {
           ),
           ActionChip(
             key: const Key('chart_context_live_btn'),
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             avatar: Icon(PIcons.public_rounded,
                 size: 14, color: AppTheme.secondary),
@@ -730,7 +731,7 @@ class ChartContextSelectorBar extends StatelessWidget {
           ),
           ActionChip(
             key: const Key('chart_context_custom_btn'),
-            visualDensity: VisualDensity.compact,
+            visualDensity: AppDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             avatar: Icon(PIcons.edit_calendar_rounded,
                 size: 14, color: AppTheme.gold),
@@ -745,7 +746,7 @@ class ChartContextSelectorBar extends StatelessWidget {
           if (showOpenInMainChart)
             ActionChip(
               key: const Key('chart_context_open_main_btn'),
-              visualDensity: VisualDensity.compact,
+              visualDensity: AppDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               avatar: Icon(PIcons.open_in_new_rounded,
                   size: 14, color: AppTheme.text),

@@ -12,6 +12,7 @@ import '../widgets/nakshatra_pictograms.dart';
 import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 final List<Map<String, dynamic>> _kDefaultsPreviewPlanets = [
   {
@@ -789,7 +790,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               ),
                               IconButton(
                                 tooltip: 'Decrease harmonic number',
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 icon: const Icon(PIcons.remove_circle_outline,
                                     size: 18),
                                 onPressed: defs.harmonicNumber > 1
@@ -800,7 +801,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               ),
                               IconButton(
                                 tooltip: 'Increase harmonic number',
-                                visualDensity: VisualDensity.compact,
+                                visualDensity: AppDensity.compact,
                                 icon: const Icon(PIcons.add_circle_outline,
                                     size: 18),
                                 onPressed: defs.harmonicNumber < 360
@@ -1444,7 +1445,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 style: TextButton.styleFrom(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 4),
-                                  visualDensity: VisualDensity.compact,
+                                  visualDensity: AppDensity.compact,
                                 ),
                                 onPressed: () => showKnowledgebaseArticleSheet(
                                   context,

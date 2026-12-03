@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../design_tokens.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 
@@ -164,7 +165,11 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
                 tooltip: 'Zoom out',
                 onPressed: _zoomScale > 1.02 ? () => _setZoom(_zoomScale - 0.35) : null,
               ),
-              InkWell(
+              TouchTarget(child: Semantics(
+                button: true,
+                label: 'Reset zoom. Now $zoomPct percent, ${eff.round()} pixels',
+                excludeSemantics: true,
+                child: InkWell(
                 key: const Key('chart_zoom_reset_btn'),
                 onTap: () {
                   _setZoom(1.0);
@@ -190,7 +195,7 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
                     ),
                   ),
                 ),
-              ),
+              ))),
               _miniBtn(
                 key: const Key('chart_zoom_in_btn'),
                 icon: PIcons.zoom_in_rounded,
@@ -279,9 +284,10 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
     required String tooltip,
     required VoidCallback? onPressed,
   }) {
+    final t = AppDensity.minTap(context);
     return SizedBox(
-      width: 26,
-      height: 24,
+      width: t > 0 ? t : 26,
+      height: t > 0 ? t : 24,
       child: IconButton(
         key: key,
         tooltip: tooltip,

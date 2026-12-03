@@ -13,6 +13,7 @@ import '../utils/midpoints.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 Map<String, dynamic>? _runPatternSearchIsolate(Map<String, dynamic> query) {
   return ParabolaBridge().findCelestialPatterns(query);
@@ -1100,7 +1101,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       Chip(
                         label: Text('${grp['matchCount']}',
                             style: const TextStyle(fontSize: 11)),
-                        visualDensity: VisualDensity.compact,
+                        visualDensity: AppDensity.compact,
                       ),
                     ],
                   ),
@@ -1367,7 +1368,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               children: passes
                   .map(
                     (p) => Chip(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       label: Text(
                         'Pass ${p['passNumber']}: ${p['dateUtc']}${p['bodyARetrograde'] == true ? ' ℞' : ''}',
                         style: const TextStyle(fontSize: 10),

@@ -15,6 +15,7 @@ import '../timeline/timeline_models.dart';
 import '../widgets/astro_info_tooltip.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 /// Tactile YouTube-style chart timeline scrubber & deep-time winding studio.
 ///
@@ -626,7 +627,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 style: FilledButton.styleFrom(
                   backgroundColor: AppTheme.primary,
                   foregroundColor: AppTheme.background,
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                 ),
                 icon: const Icon(PIcons.check_rounded, size: 16),
                 label: const Text(
@@ -742,7 +743,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
               children: [
                 ChoiceChip(
                   key: const Key('timeline_mode_general_chip'),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: Icon(
                     PIcons.public_rounded,
                     size: 15,
@@ -757,7 +758,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 const SizedBox(width: 6),
                 ChoiceChip(
                   key: const Key('timeline_mode_location_chip'),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: Icon(
                     PIcons.location_on_rounded,
                     size: 15,
@@ -775,7 +776,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 const SizedBox(width: 6),
                 ActionChip(
                   key: const Key('timeline_pick_location_btn'),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.edit_location_alt_rounded, size: 15),
                   label: const Text('City', style: TextStyle(fontSize: 12)),
                   onPressed: _pickCity,
@@ -799,7 +800,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                       PopupMenuItem(value: 'R', child: Text('Regiomontanus (R)')),
                     ],
                     child: Chip(
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       label: Text(
                         'Houses: ${spec.hsys}',
                         style: const TextStyle(fontSize: 11),
@@ -810,7 +811,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 const SizedBox(width: 6),
                 ActionChip(
                   key: const Key('timeline_custom_span_btn'),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.date_range_rounded, size: 15),
                   label: const Text('Custom Span', style: TextStyle(fontSize: 12)),
                   onPressed: _openCustomSpanDialog,
@@ -818,7 +819,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 const SizedBox(width: 6),
                 ActionChip(
                   key: const Key('timeline_auto_preset_btn'),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.auto_awesome_rounded, size: 15),
                   label: const Text('Auto', style: TextStyle(fontSize: 12)),
                   onPressed: _openAutoPresets,

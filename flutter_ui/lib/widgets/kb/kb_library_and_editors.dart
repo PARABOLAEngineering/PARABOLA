@@ -65,7 +65,7 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
                   return ChoiceChip(
                     key: Key('kb_factoid_trad_$id'),
                     label: Text(label, style: const TextStyle(fontSize: 11)),
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     selected: _selectedTradition == id &&
                         _customTradCtrl.text.trim().isEmpty,
                     onSelected: (_) => setState(() {
@@ -352,7 +352,7 @@ class _KnowledgeEntryEditorSheetState
                     (c) => ChoiceChip(
                       key: Key('kb_editor_cat_${c.$1}'),
                       label: Text(c.$2, style: const TextStyle(fontSize: 11)),
-                      visualDensity: VisualDensity.compact,
+                      visualDensity: AppDensity.compact,
                       selected: _category == c.$1,
                       onSelected: (_) => setState(() => _category = c.$1),
                     ),
@@ -381,7 +381,7 @@ class _KnowledgeEntryEditorSheetState
                   key: Key('kb_editor_trad_$id'),
                   avatar: Text(sym, style: const TextStyle(fontSize: 11)),
                   label: Text(label, style: const TextStyle(fontSize: 11)),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   selected: _selectedTraditions.contains(id),
                   onSelected: (sel) => setState(() {
                     if (sel) {
@@ -940,7 +940,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                           key: Key('lib_filter_${tab.$1}'),
                           label: Text(tab.$2,
                               style: const TextStyle(fontSize: 11.5)),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           selected: _traditionFilter == tab.$1,
                           onSelected: (_) =>
                               setState(() => _traditionFilter = tab.$1),
@@ -971,7 +971,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                           key: Key('lib_fmt_${fmt.$1}'),
                           label: Text(fmt.$2,
                               style: const TextStyle(fontSize: 11)),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: AppDensity.compact,
                           selected: _preferredFormat == fmt.$1,
                           onSelected: (_) =>
                               setState(() => _preferredFormat = fmt.$1),

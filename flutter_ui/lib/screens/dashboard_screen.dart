@@ -47,6 +47,7 @@ import '../widgets/qr_share_sheet.dart';
 import '../widgets/support_parabola_sheet.dart';
 import '../widgets/vault_lock_gate.dart';
 import '../icons/parabola_icons.dart';
+import '../design_tokens.dart';
 
 Map<String, dynamic> _computeCurrentSkyIsolate(Map<String, dynamic> req) {
   final jdNow = (req['jdNow'] as num).toDouble();
@@ -1739,7 +1740,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: SegmentedButton<int>(
               showSelectedIcon: false,
               style: SegmentedButton.styleFrom(
-                visualDensity: VisualDensity.compact,
+                visualDensity: AppDensity.compact,
                 selectedBackgroundColor:
                     AppTheme.primary.withValues(alpha: 0.2),
                 selectedForegroundColor: AppTheme.secondary,
@@ -2080,7 +2081,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   icon: const Icon(PIcons.auto_graph_rounded, size: 15),
                   label: const Text('My Case', style: TextStyle(fontSize: 12)),
                   style: FilledButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 6),
                   ),
@@ -2092,7 +2093,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 label: const Text('Chart Defaults',
                     style: TextStyle(fontSize: 12)),
                 style: OutlinedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 ),
@@ -2104,7 +2105,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 label: const Text('Edit Profile',
                     style: TextStyle(fontSize: 12)),
                 style: OutlinedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 ),
@@ -2599,7 +2600,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
                   IconButton(
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     icon: Icon(PIcons.refresh, size: 16, color: AppTheme.textMuted),
                     tooltip: 'Refresh Current Sky',
                     onPressed: _loadCurrentSky,
@@ -2851,7 +2852,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               OutlinedButton(
                 key: const Key('dashboard_planetarium_btn'),
                 style: OutlinedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: AppDensity.compact,
                   foregroundColor: AppTheme.secondary,
                   backgroundColor: Colors.transparent,
                   side: BorderSide(

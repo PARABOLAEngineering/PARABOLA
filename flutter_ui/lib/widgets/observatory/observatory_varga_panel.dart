@@ -7,6 +7,7 @@ import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
 import '../vedic_square_chart.dart';
 import '../../icons/parabola_icons.dart';
+import '../../design_tokens.dart';
 
 /// Full interactive Vedic Shodashavarga + Higher Harmonics (`D1`–`D150`) panel
 /// for the Observatory Hub. Renders a live graphical North/South Indian
@@ -172,7 +173,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
                     selected: selected,
                     selectedColor: AppTheme.primary,
                     backgroundColor: AppTheme.surfaceHighlight,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onSelectVarga(v.code),
                   );
                 }).toList(),
@@ -191,14 +192,14 @@ class ObservatoryVargaPanel extends StatelessWidget {
                     key: const Key('obs_varga_north_btn'),
                     label: const Text('North Sq', style: TextStyle(fontSize: 11)),
                     selected: !isSouthStyle,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onToggleSouth(false),
                   ),
                   ChoiceChip(
                     key: const Key('obs_varga_south_btn'),
                     label: const Text('South Sq', style: TextStyle(fontSize: 11)),
                     selected: isSouthStyle,
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: AppDensity.compact,
                     onSelected: (_) => onToggleSouth(true),
                   ),
                   if (matchingChart != null)
@@ -290,7 +291,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
                             label: Text(opt.$2,
                                 style: const TextStyle(fontSize: 10.5)),
                             selected: active,
-                            visualDensity: VisualDensity.compact,
+                            visualDensity: AppDensity.compact,
                             onSelected: (_) => onConventionsChanged(
                               conventions.withDivisionValue(
                                   entry.key, opt.$1),

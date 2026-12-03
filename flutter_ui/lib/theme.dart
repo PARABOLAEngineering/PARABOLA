@@ -2840,6 +2840,17 @@ class AppThemeController extends ChangeNotifier {
         _ => ui.PlatformDispatcher.instance.accessibilityFeatures.highContrast,
       };
 
+  /// On when chosen, or when the OS asks to reduce motion (iOS Reduce Motion,
+  /// Android "Remove animations"). Windows does not pass this on, so there
+  /// the in-app Reduce motion switch is the way.
+  bool get reduceMotionActive =>
+      _accessibility.reduceMotion || ui.PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
+
+  /// On when chosen, or while a screen reader (VoiceOver, TalkBack, Narrator,
+  /// Orca) or Switch Control is driving the app.
+  bool get screenReaderActive =>
+      _accessibility.screenReaderOptimized || ui.PlatformDispatcher.instance.accessibilityFeatures.accessibleNavigation;
+
   ParabolaThemePalette? _hvBase, _hvPalette;
 
   /// The palette screens actually draw with.
@@ -3914,15 +3925,19 @@ class AppTheme {
         width: AppSpace.hairline,
       );
 
-  static Color get onPrimary =>
-      ThemeData.estimateBrightnessForColor(primary) == Brightness.dark
-          ? Colors.white
-          : const Color(0xFF0A0B0E);
+  static Color get onPrimary => _bestOn(primary);
 
-  static Color get onSecondary =>
-      ThemeData.estimateBrightnessForColor(secondary) == Brightness.dark
-          ? Colors.white
-          : const Color(0xFF0A0B0E);
+  static Color get onSecondary => _bestOn(secondary);
+
+  /// White or near-black, whichever reads better on [bg]. Flutter's brightness
+  /// guess picks white on mid blues (#0A84FF: 3.6:1, below WCAG's 4.5:1).
+  static Color _bestOn(Color bg) {
+    const ink = Color(0xFF0A0B0E);
+    final l = bg.computeLuminance();
+    return (1.05 / (l + 0.05)) >= ((l + 0.05) / (ink.computeLuminance() + 0.05))
+        ? Colors.white
+        : ink;
+  }
 
   static bool get useAspectDashPatterns =>
       palette.useAspectDashPatterns ||

@@ -231,6 +231,12 @@ final class ParabolaPlatformManager: NSObject,
                 "isTelevision": false,
                 "isLowRamDevice": ProcessInfo.processInfo.physicalMemory < 3 * 1024 * 1024 * 1024,
                 "supportedAbis": ["arm64"],
+                "voiceOverRunning": UIAccessibility.isVoiceOverRunning,
+                "switchControlRunning": UIAccessibility.isSwitchControlRunning,
+                "boldTextEnabled": UIAccessibility.isBoldTextEnabled,
+                "reduceMotionEnabled": UIAccessibility.isReduceMotionEnabled,
+                "darkerSystemColorsEnabled": UIAccessibility.isDarkerSystemColorsEnabled,
+                "preferredContentSizeCategory": UIApplication.shared.preferredContentSizeCategory.rawValue,
             ])
 
         case "shareText":

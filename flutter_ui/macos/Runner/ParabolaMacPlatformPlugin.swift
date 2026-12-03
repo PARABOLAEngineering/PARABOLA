@@ -152,6 +152,19 @@ final class ParabolaMacPlatformPlugin: NSObject,
             }
             result(NSWorkspace.shared.open(URL(fileURLWithPath: rawPath)))
 
+        case "getPlatformCapabilities":
+            // Same keys as iOS; camera/touch keys are left out so Dart keeps its current macOS defaults.
+            let os = ProcessInfo.processInfo.operatingSystemVersion
+            let ws = NSWorkspace.shared
+            result([
+                "platform": "macos",
+                "osVersion": "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
+                "voiceOverRunning": ws.isVoiceOverEnabled,
+                "switchControlRunning": ws.isSwitchControlEnabled,
+                "reduceMotionEnabled": ws.accessibilityDisplayShouldReduceMotion,
+                "darkerSystemColorsEnabled": ws.accessibilityDisplayShouldIncreaseContrast,
+            ])
+
         case "getExternalDisplayStatus":
             result(currentExternalDisplayStatus())
 
