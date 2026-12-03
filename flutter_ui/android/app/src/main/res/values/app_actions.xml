@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_here_now">Here &amp; Now</string>
+    <string name="shortcut_people">People</string>
+    <string name="shortcut_knowledge">Knowledge</string>
+
+    <string-array name="CompatibilityQueries">
+        <item>am I compatible with $with</item>
+        <item>how compatible am I with $with</item>
+        <item>check compatibility with $with</item>
+        <item>are $with and I a match</item>
+        <item>check compatibility with $with born $details</item>
+        <item>am I compatible with $with who was born $details</item>
+    </string-array>
+    <string-array name="AddPersonQueries">
+        <item>add $name born $details</item>
+        <item>save $name born $details</item>
+        <item>add $name who was born $details</item>
+        <item>$name was born $details</item>
+    </string-array>
+    <string-array name="AddMeQueries">
+        <item>I was born $details</item>
+        <item>my birthday is $details</item>
+        <item>add me born $details</item>
+        <item>set up my chart born $details</item>
+    </string-array>
+    <string-array name="SaveMomentQueries">
+        <item>save this moment</item>
+        <item>save the chart of now</item>
+        <item>save this moment as $name</item>
+        <item>remember this moment as $name</item>
+    </string-array>
+    <string-array name="HereAndNowSynonyms">
+        <item>here and now</item>
+        <item>the sky now</item>
+        <item>live sky</item>
+    </string-array>
+    <string-array name="PeopleSynonyms">
+        <item>people</item>
+        <item>cases</item>
+        <item>my charts</item>
+    </string-array>
+    <string-array name="KnowledgeSynonyms">
+        <item>knowledge</item>
+        <item>knowledge base</item>
+        <item>learn</item>
+    </string-array>
+</resources>

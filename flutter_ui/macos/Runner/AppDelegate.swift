@@ -93,9 +93,132 @@ struct ExtractChartsTextAppIntent: AppIntent {
   }
 }
 
+/// Voice requests open `parabola://v1/voice/...`, which the app runs as an
+/// intent and answers out loud.
+@available(macOS 13.0, *)
+@MainActor
+private func openVoiceLink(_ action: String, _ params: [String: String?]) {
+  guard var comps = URLComponents(string: "parabola://v1/voice/" + action) else { return }
+  let items = params.compactMap { key, value -> URLQueryItem? in
+    guard let v = value?.trimmingCharacters(in: .whitespacesAndNewlines), !v.isEmpty else { return nil }
+    return URLQueryItem(name: key, value: v)
+  }
+  comps.queryItems = items.isEmpty ? nil : items
+  if let url = comps.url {
+    NSWorkspace.shared.open(url)
+  }
+}
+
+@available(macOS 13.0, *)
+struct AddMeAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Add My Birth Details to PARABOLA"
+  static var description = IntentDescription("Save your own birth chart from your birth date, time and place.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Birth details", requestValueDialog: "When and where were you born? For example: the 3rd of March 1990 at 7:30 pm in Lagos.")
+  var details: String
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    openVoiceLink("person", ["details": details, "me": "1"])
+    return .result()
+  }
+}
+
+@available(macOS 13.0, *)
+struct AddPersonAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Add a Person to PARABOLA"
+  static var description = IntentDescription("Save someone's birth chart from their name and birth details.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Name", requestValueDialog: "What's their name?")
+  var name: String
+
+  @Parameter(title: "Birth details", requestValueDialog: "When and where were they born?")
+  var details: String
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    openVoiceLink("person", ["name": name, "details": details])
+    return .result()
+  }
+}
+
+@available(macOS 13.0, *)
+struct CompatibilityAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Check Compatibility in PARABOLA"
+  static var description = IntentDescription("Hear how compatible you are with someone, by name. New people can be added with their birth details.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "With", requestValueDialog: "Who should I compare you with?")
+  var person: String
+
+  @Parameter(title: "Their birth details (if new)")
+  var details: String?
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    openVoiceLink("compat", ["with": person, "details": details])
+    return .result()
+  }
+}
+
+@available(macOS 13.0, *)
+struct SaveMomentAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Save This Moment in PARABOLA"
+  static var description = IntentDescription("Name and save the chart of right now, where you are.")
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Name")
+  var name: String?
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    openVoiceLink("moment", ["name": name])
+    return .result()
+  }
+}
+
 @available(macOS 14.0, *)
 struct ParabolaAppShortcutsProvider: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
+    AppShortcut(
+      intent: CompatibilityAppIntent(),
+      phrases: [
+        "Check compatibility in \(.applicationName)",
+        "Am I compatible with someone in \(.applicationName)",
+        "Are we a match in \(.applicationName)",
+      ],
+      shortTitle: "Compatibility",
+      systemImageName: "heart.circle"
+    )
+    AppShortcut(
+      intent: AddPersonAppIntent(),
+      phrases: [
+        "Add a person to \(.applicationName)",
+        "Save someone's birthday in \(.applicationName)",
+      ],
+      shortTitle: "Add Person",
+      systemImageName: "person.badge.plus"
+    )
+    AppShortcut(
+      intent: AddMeAppIntent(),
+      phrases: [
+        "Add my birth details to \(.applicationName)",
+        "Set up my chart in \(.applicationName)",
+      ],
+      shortTitle: "Add Me",
+      systemImageName: "person.crop.circle.badge.plus"
+    )
+    AppShortcut(
+      intent: SaveMomentAppIntent(),
+      phrases: [
+        "Save this moment in \(.applicationName)",
+        "Save the chart of now in \(.applicationName)",
+      ],
+      shortTitle: "Save Moment",
+      systemImageName: "clock.badge.checkmark"
+    )
     AppShortcut(
       intent: CastChartAppIntent(),
       phrases: [

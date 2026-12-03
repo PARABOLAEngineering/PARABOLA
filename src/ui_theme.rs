@@ -732,11 +732,20 @@ pub struct WorkspacePreferences {
     pub pinned_dashboard_features: Vec<PinnedFeatureRef>,
     #[serde(default)]
     pub recent_dashboard_features: Vec<PinnedFeatureRef>,
+    /// "cases" (default) or "here_and_now": the live chart of this moment at
+    /// the user's location opens first, with cases on their own tab.
+    #[serde(default = "default_home_page")]
+    pub home_page: String,
+}
+
+fn default_home_page() -> String {
+    "cases".to_string()
 }
 
 impl Default for WorkspacePreferences {
     fn default() -> Self {
         Self {
+            home_page: default_home_page(),
             multi_tab_enabled: false,
             multi_window_enabled: true,
             reopen_tabs_on_startup: true,
@@ -753,6 +762,9 @@ impl Default for WorkspacePreferences {
 
 impl WorkspacePreferences {
     pub fn sanitized(mut self) -> Self {
+        if self.home_page != "here_and_now" {
+            self.home_page = default_home_page();
+        }
         let pos = self.tab_bar_position.trim().to_ascii_lowercase();
         self.tab_bar_position = if pos == "bottom" {
             "bottom".to_string()

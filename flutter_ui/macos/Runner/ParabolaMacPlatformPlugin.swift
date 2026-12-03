@@ -1,3 +1,4 @@
+import AVFoundation
 import Cocoa
 import Contacts
 import CoreLocation
@@ -24,6 +25,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
 
     private var channel: FlutterMethodChannel?
     private var initialIncomingPayload: [String: Any]?
+    private let speech = AVSpeechSynthesizer()
     private var activeLocationRequesters: [ParabolaMacLocationRequester] = []
 
     private override init() {
@@ -163,6 +165,14 @@ final class ParabolaMacPlatformPlugin: NSObject,
             let payload = initialIncomingPayload
             initialIncomingPayload = nil
             result(payload)
+
+        case "speak":
+            let text = (args?["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if !text.isEmpty {
+                speech.stopSpeaking(at: .immediate)
+                speech.speak(AVSpeechUtterance(string: text))
+            }
+            result(true)
 
         case "openExternalUrl":
             let rawUrl = (args?["url"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""

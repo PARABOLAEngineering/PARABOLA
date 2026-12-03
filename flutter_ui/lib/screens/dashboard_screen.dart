@@ -21,6 +21,10 @@ import '../ffi_bridge.dart';
 import '../services/lan_sync_service.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
+import '../services/voice_actions.dart';
+import 'chart_view_screen.dart';
+import '../widgets/moment_save_bar.dart';
+import '../widgets/app_shortcuts.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
 import '../widgets/app_feedback.dart';
@@ -82,7 +86,14 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  int _selectedNavTab = 0;
+  /// 0 cases, 1 knowledge, 2 tools, 3 settings; -1 the Here & Now tab
+  /// (only when it is the home page).
+  late int _selectedNavTab =
+      AppThemeController.instance.workspacePreferences.homeIsHereAndNow ? -1 : 0;
+  /// Bumped to recast the Here & Now tab at the current moment.
+  int _nowEpoch = 0;
+  bool get _homeIsNow =>
+      AppThemeController.instance.workspacePreferences.homeIsHereAndNow;
   int _kbSubTab = 0;
   List<Map<String, dynamic>> _cases = [];
   bool _loading = true;
@@ -100,8 +111,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
   double? _lastSkyLat;
   double? _lastSkyLon;
 
+  final _searchFocus = FocusNode(debugLabel: 'case search');
+
+  late final Map<String, VoidCallback> _shortcuts = {
+    'app.here_and_now': _openLiveSkyChart,
+    'app.tab_now': () => _homeIsNow ? setState(() => _selectedNavTab = -1) : _openLiveSkyChart(),
+    'app.tab_cases': () => setState(() => _selectedNavTab = 0),
+    'app.tab_knowledge': () => setState(() => _selectedNavTab = 1),
+    'app.tab_tools': () => setState(() => _selectedNavTab = 2),
+    'app.tab_settings': () => setState(() => _selectedNavTab = 3),
+    'app.search': () {
+      setState(() => _selectedNavTab = 0);
+      _searchFocus.requestFocus();
+    },
+  };
+
   @override
   void initState() {
+    appShortcutHandlers.addAll(_shortcuts);
     super.initState();
     UserLocationService.instance.addListener(_onUserLocationChanged);
     _loadCases();
@@ -134,6 +161,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void dispose() {
+    _shortcuts.keys.forEach(appShortcutHandlers.remove);
+    _searchFocus.dispose();
     UserLocationService.instance.removeListener(_onUserLocationChanged);
     _incomingSub?.cancel();
     super.dispose();
@@ -172,6 +201,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       if (payload.type == 'share_payload' && payload.shareText != null) {
         final rawShare = payload.shareText!.trim();
+        // Assistant "open <feature>" requests.
+        if (rawShare.startsWith('parabola://v1/open')) {
+          switch (Uri.tryParse(rawShare)?.queryParameters['feature']) {
+            case 'here_and_now':
+              _openLiveSkyChart();
+            case 'knowledge':
+              setState(() => _selectedNavTab = 1);
+            default:
+              setState(() => _selectedNavTab = 0);
+          }
+          return;
+        }
+        if (VoiceActions.handles(rawShare)) {
+          await VoiceActions.handle(context, rawShare);
+          if (mounted) await _loadCases();
+          return;
+        }
         if (rawShare.startsWith('parabola://v1/knowledge/') ||
             rawShare.startsWith('kb://')) {
           await showKnowledgebaseArticleSheet(context, slug: rawShare);
@@ -1029,13 +1075,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  void _openLiveSkyChart() {
-    final jdNow = (_skyData?['jdUt'] as num?)?.toDouble() ?? nowUtcJd();
+  Map<String, dynamic> _liveSkyArgs(double jdNow) {
     final loc = UserLocationService.instance.currentLocation;
-    Navigator.pushNamed(
-      context,
-      '/chart_view',
-      arguments: {
+    return {
         'label': loc.isFallback ? 'LIVE SKY (UTC)' : 'HERE & NOW — ${loc.locationName}',
         'date': formatJdUtc(jdNow),
         'location': loc.locationName,
@@ -1050,8 +1092,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
           'lon': loc.lon,
           'timezone': loc.timezone,
         },
-      },
-    );
+      };
+  }
+
+  /// Opens the chart of this moment and offers to save it (cancellable).
+  void _openLiveSkyChart() {
+    final jdNow = (_skyData?['jdUt'] as num?)?.toDouble() ?? nowUtcJd();
+    if (_homeIsNow) {
+      setState(() {
+        _selectedNavTab = -1;
+        _nowEpoch++;
+      });
+    } else {
+      Navigator.pushNamed(context, '/chart_view', arguments: _liveSkyArgs(jdNow));
+    }
+    showMomentSaveBar(context, jdUt: jdNow, onSaved: (_) => _loadCases());
   }
 
   void _openSystemIntentSheet() {
@@ -1384,8 +1439,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
       body: IndexedStack(
-        index: _selectedNavTab,
+        index: _homeIsNow ? _selectedNavTab + 1 : _selectedNavTab.clamp(0, 3),
         children: [
+          if (_homeIsNow) _buildHereAndNowTab(),
           RefreshIndicator(
         onRefresh: () async {
           await Future.wait([_loadCases(), _loadCurrentSky()]);
@@ -1562,9 +1618,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: [
           IosFrostedNavBar(
             key: const Key('parabola_bottom_nav_bar'),
-            currentIndex: _selectedNavTab,
-            onTap: (idx) => setState(() => _selectedNavTab = idx),
+            currentIndex:
+                _homeIsNow ? _selectedNavTab + 1 : _selectedNavTab.clamp(0, 3),
+            onTap: (idx) {
+              final tab = _homeIsNow ? idx - 1 : idx;
+              // Tapping Here & Now casts this moment and offers to save it.
+              if (tab == -1) return _openLiveSkyChart();
+              setState(() => _selectedNavTab = tab);
+            },
             items: [
+              if (_homeIsNow)
+                IosNavItem(
+                  key: const Key('nav_tab_here_and_now'),
+                  icon: PIcons.public_rounded,
+                  activeIcon: PIcons.public_rounded,
+                  label: 'Now',
+                ),
               IosNavItem(
                 key: const Key('nav_tab_cases'),
                 icon: PIcons.auto_awesome_mosaic_outlined,
@@ -1700,6 +1769,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
               : const KnowledgebaseBrowserView(),
         ),
       ],
+    );
+  }
+
+  /// The live chart of this moment here, with its own navigation so the
+  /// bottom bar stays.
+  Widget _buildHereAndNowTab() {
+    final jdNow = nowUtcJd();
+    // The app's own route table, so pushes inside the tab work as anywhere.
+    final appRoutes = Navigator.of(context, rootNavigator: true).widget.onGenerateRoute;
+    return Navigator(
+      key: ValueKey('here_and_now_$_nowEpoch'),
+      onGenerateRoute: (settings) => settings.name == '/'
+          ? MaterialPageRoute<void>(
+              settings: RouteSettings(name: '/chart_view', arguments: _liveSkyArgs(jdNow)),
+              builder: (_) => const ChartViewScreen(),
+            )
+          : appRoutes?.call(settings),
     );
   }
 
@@ -2046,6 +2132,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
       key: const Key('dashboard_settings_tab_view'),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
+        IosGroupedCard(
+          header: 'HOME',
+          children: [
+            IosGroupedRow(
+              key: const Key('settings_keyboard_shortcuts'),
+              icon: PIcons.keyboard_rounded,
+              iconBgColor: const Color(0xFF636366),
+              title: 'Keyboard Shortcuts',
+              subtitle: 'Every action, rebindable; export and import your keys (press ? anywhere)',
+              onTap: () => Navigator.pushNamed(context, '/keyboard_shortcuts'),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_home_here_and_now'),
+              icon: PIcons.public_rounded,
+              iconBgColor: AppTheme.secondary,
+              title: 'Open to Here & Now',
+              subtitle: 'Start on the live chart of this moment where you are; cases get their own tab',
+              trailing: Switch.adaptive(
+                key: const Key('settings_home_here_and_now_switch'),
+                value: _homeIsNow,
+                onChanged: (on) {
+                  final ctrl = AppThemeController.instance;
+                  ctrl.updateWorkspacePreferences(ctrl.workspacePreferences
+                      .copyWith(homePage: on ? 'here_and_now' : 'cases'));
+                  setState(() => _selectedNavTab = 3); // stay on Settings
+                },
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
         IosGroupedCard(
           header: 'APPEARANCE & CHART GLASS',
           children: [
@@ -2947,6 +3064,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Column(
       children: [
         TextField(
+          focusNode: _searchFocus,
           onChanged: (v) => setState(() => _searchQuery = v),
           style: TextStyle(color: AppTheme.text, fontSize: 14),
           decoration: InputDecoration(

@@ -97,6 +97,8 @@ class MainActivity : FlutterActivity() {
     private var pendingNotificationPermResult: MethodChannel.Result? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var initialIncomingPayload: Map<String, Any>? = null
+    // Spoken answers for voice-assistant requests (created on first use).
+    private var tts: android.speech.tts.TextToSpeech? = null
 
     private var displayManager: DisplayManager? = null
     private var activePresentation: ParabolaTvPresentation? = null
@@ -147,6 +149,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        tts?.shutdown()
+        tts = null
         try {
             arSkyBridge?.stopAll()
         } catch (_: Throwable) {
@@ -373,6 +377,11 @@ class MainActivity : FlutterActivity() {
                 val payload = initialIncomingPayload
                 initialIncomingPayload = null
                 result.success(payload)
+            }
+
+            "speak" -> {
+                speakText((call.argument<String>("text") ?: "").trim())
+                result.success(true)
             }
 
             "openExternalUrl" -> {
@@ -2245,5 +2254,21 @@ class MainActivity : FlutterActivity() {
         } catch (_: Throwable) {
             false
         }
+    }
+
+    private fun speakText(text: String) {
+        if (text.isEmpty()) return
+        val engine = tts
+        if (engine != null) {
+            engine.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parabola_answer")
+            return
+        }
+        var created: android.speech.tts.TextToSpeech? = null
+        created = android.speech.tts.TextToSpeech(applicationContext) { status ->
+            if (status == android.speech.tts.TextToSpeech.SUCCESS) {
+                created?.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parabola_answer")
+            }
+        }
+        tts = created
     }
 }

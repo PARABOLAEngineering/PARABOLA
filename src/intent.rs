@@ -875,6 +875,40 @@ pub enum Command {
         #[serde(default)]
         force_save: bool,
     },
+    /// The user's keyboard shortcut overrides (action id -> bindings).
+    GetKeymap,
+    /// Stores shortcut overrides; `merge` keeps the others.
+    SetKeymap {
+        bindings: crate::keymap::Bindings,
+        #[serde(default)]
+        merge: bool,
+    },
+    /// Compatibility between two people, by name or case id. Without
+    /// `person_a` (or with "me") it is the user's own chart.
+    ReadCompatibility {
+        #[serde(default)]
+        person_a: Option<String>,
+        person_b: String,
+    },
+    /// Saves a person from free text ("Ana, born 3 March 1991 at 7:30 pm in
+    /// Lagos"), as spoken to a voice assistant.
+    AddPersonFromText {
+        text: String,
+        #[serde(default)]
+        name: Option<String>,
+        #[serde(default)]
+        is_self: bool,
+    },
+    /// Names and saves the chart of a moment (default: now, at the user's
+    /// saved location).
+    SaveMoment {
+        #[serde(default)]
+        name: Option<String>,
+        #[serde(default)]
+        jd_ut: Option<f64>,
+        #[serde(default)]
+        place: Option<crate::connections::MomentPlace>,
+    },
     ExtractChartsFromText {
         text: String,
         #[serde(default)]
@@ -1943,6 +1977,8 @@ pub enum CommandResult {
     BodyRegistry { bodies: Vec<(i32, String)>, default_body_ids: Vec<i32> },
     BodyCategories { categories: Vec<crate::body_categories::BodyCategory> },
     BodyCategory { category: crate::body_categories::BodyCategory },
+    Keymap { bindings: crate::keymap::Bindings },
+    Compatibility { reading: crate::connections::CompatibilityReading },
     BodySelection { body_ids: Vec<i32> },
     SystemCatalog { catalog: crate::analysis::SystemCatalog },
     AcgLines { lines: Vec<crate::ops::AcgHit> },
@@ -3982,6 +4018,62 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ImportCommitResult { report }
         ),
 
+        Command::GetKeymap => with_vault_root!(|root| CommandResult::Keymap {
+            bindings: crate::keymap::load_in_root(&root),
+        }),
+        Command::SetKeymap { bindings, merge } => with_vault_root!(|root| ok_res!(
+            crate::keymap::set_in_root(&root, bindings, *merge),
+            Keymap { bindings }
+        )),
+        Command::ReadCompatibility { person_a, person_b } => {
+            let prefs = crate::ui_theme::get_ui_preferences();
+            let p = &prefs.investigator_profile;
+            let link = p.case_id.as_deref().zip(p.chart_id.as_deref());
+            ok_res!(
+                crate::connections::compatibility_between(
+                    &crate::cases::resolve_vault_cases_dir(),
+                    link,
+                    person_a.as_deref(),
+                    person_b,
+                ),
+                Compatibility { reading }
+            )
+        }
+        Command::AddPersonFromText { text, name, is_self } => ok_res!(
+            crate::connections::add_person_from_text(
+                &crate::cases::resolve_vault_cases_dir(),
+                text,
+                name.as_deref(),
+                *is_self,
+            ),
+            CaseDetail { case }
+        ),
+        Command::SaveMoment { name, jd_ut, place } => {
+            let place = place.clone().or_else(|| {
+                crate::ui_theme::get_ui_preferences().user_location.map(|l| {
+                    crate::connections::MomentPlace {
+                        lat: l.lat,
+                        lon: l.lon,
+                        location_name: l.location_name,
+                        timezone: l.timezone,
+                    }
+                })
+            });
+            match place {
+                Some(place) => ok_res!(
+                    crate::connections::save_moment(
+                        &crate::cases::resolve_vault_cases_dir(),
+                        name.as_deref(),
+                        jd_ut.unwrap_or_else(crate::ops::utc_now_jd),
+                        &place,
+                    ),
+                    CaseDetail { case }
+                ),
+                None => CommandResult::Error {
+                    reason: "I don't know where you are yet. Set your location in PARABOLA first.".to_string(),
+                },
+            }
+        }
         Command::ExtractChartsFromText { text, source_hint } => ok_res!(
             crate::rival_import::parse_import_text(text, source_hint.as_deref(), None),
             ImportPreviewResult { batch }
@@ -6888,6 +6980,36 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             force_save: false,
         }),
 
+        "getkeymap" | "keymap" => Ok(Command::GetKeymap),
+        // BindKey("chart.wind_forward", "l, shift+arrowright"); no keys unbinds.
+        "bindkey" | "setkeybinding" => {
+            let action = d.req_str(0, &["action", "id"], "BindKey requires an action id")?;
+            let keys = d.opt_str(1, &["keys", "bindings"]).unwrap_or_default();
+            let mut bindings = crate::keymap::Bindings::new();
+            bindings.insert(
+                action,
+                keys.split(',').map(str::trim).filter(|k| !k.is_empty()).map(str::to_string).collect(),
+            );
+            Ok(Command::SetKeymap { bindings, merge: true })
+        }
+        "readcompatibility" | "compatibility" | "compat" => Ok(Command::ReadCompatibility {
+            // Compatibility("Ana") is me with Ana; Compatibility("Ana", "Ben") is the pair.
+            person_a: d.opt_str(1, &["person_b", "with"]).and(d.opt_str(0, &["person_a"])),
+            person_b: d
+                .opt_str(1, &["person_b", "with"])
+                .or_else(|| d.opt_str(0, &["person"]))
+                .ok_or("Compatibility requires a person")?,
+        }),
+        "addpersonfromtext" | "addperson" => Ok(Command::AddPersonFromText {
+            text: d.req_str(0, &["text", "details"], "AddPerson requires birth details")?,
+            name: d.opt_str(1, &["name"]),
+            is_self: d.opt_bool(2, &["is_self", "me"], "is_self")?.unwrap_or(false),
+        }),
+        "savemoment" | "moment" | "savenow" => Ok(Command::SaveMoment {
+            name: d.opt_str(0, &["name"]),
+            jd_ut: d.raw(1, &["jd_ut", "jd"]).and_then(|v| v.parse::<f64>().ok()),
+            place: None,
+        }),
         "extractchartsfromtext" | "importextracttext" => Ok(Command::ExtractChartsFromText {
             text: d.req_str(0, &["text", "raw_text"], "ExtractChartsFromText requires text")?,
             source_hint: d.opt_str(1, &["source_hint", "source"]),

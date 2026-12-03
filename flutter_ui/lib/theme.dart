@@ -2624,8 +2624,12 @@ class WorkspacePreferencesConfig {
   final String exposureLevel; // standard | advanced | research
   final List<PinnedFeatureRefConfig> pinnedDashboardFeatures;
   final List<PinnedFeatureRefConfig> recentDashboardFeatures;
+  /// 'cases' or 'here_and_now'.
+  final String homePage;
+  bool get homeIsHereAndNow => homePage == 'here_and_now';
 
   const WorkspacePreferencesConfig({
+    this.homePage = 'cases',
     this.multiTabEnabled = false,
     this.multiWindowEnabled = true,
     this.reopenTabsOnStartup = true,
@@ -2677,6 +2681,7 @@ class WorkspacePreferencesConfig {
       exposureLevel: _sanitizeExposure(j['exposureLevel'] as String?),
       pinnedDashboardFeatures: _parsePins(j['pinnedDashboardFeatures']),
       recentDashboardFeatures: _parsePins(j['recentDashboardFeatures']),
+      homePage: j['homePage'] == 'here_and_now' ? 'here_and_now' : 'cases',
     );
   }
 
@@ -2693,6 +2698,7 @@ class WorkspacePreferencesConfig {
             pinnedDashboardFeatures.map((p) => p.toWire()).toList(),
         'recentDashboardFeatures':
             recentDashboardFeatures.map((p) => p.toWire()).toList(),
+        'homePage': homePage,
       };
 
   WorkspacePreferencesConfig copyWith({
@@ -2706,8 +2712,10 @@ class WorkspacePreferencesConfig {
     String? exposureLevel,
     List<PinnedFeatureRefConfig>? pinnedDashboardFeatures,
     List<PinnedFeatureRefConfig>? recentDashboardFeatures,
+    String? homePage,
   }) =>
       WorkspacePreferencesConfig(
+        homePage: homePage ?? this.homePage,
         multiTabEnabled: multiTabEnabled ?? this.multiTabEnabled,
         multiWindowEnabled: multiWindowEnabled ?? this.multiWindowEnabled,
         reopenTabsOnStartup: reopenTabsOnStartup ?? this.reopenTabsOnStartup,

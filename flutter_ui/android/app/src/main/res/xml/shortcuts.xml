@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Assistant App Actions. Each capability opens a parabola:// link
+     that the app runs as an intent and answers out loud. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- "Hey Google, am I compatible with Ana on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.CHECK_COMPATIBILITY"
+        app:queryPatterns="@array/CompatibilityQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/compat{?with,details}" />
+            <parameter android:name="with" android:key="with"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+            <parameter android:name="details" android:key="details"
+                android:mimeType="https://schema.org/Text" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, add Ana born March 3rd 1991 at 7:30 pm in Lagos on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.ADD_PERSON"
+        app:queryPatterns="@array/AddPersonQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/person{?name,details}" />
+            <parameter android:name="name" android:key="name"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+            <parameter android:name="details" android:key="details"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, I was born March 3rd 1990 in Lagos on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.ADD_ME"
+        app:queryPatterns="@array/AddMeQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/me{?details}" />
+            <parameter android:name="details" android:key="details"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, save this moment on PARABOLA as our first date" -->
+    <capability
+        android:name="custom.actions.intent.SAVE_MOMENT"
+        app:queryPatterns="@array/SaveMomentQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/moment{?name}" />
+            <parameter android:name="name" android:key="name"
+                android:mimeType="https://schema.org/Text" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, open here and now on PARABOLA" -->
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/open{?feature}" />
+            <parameter android:name="feature" android:key="feature" />
+        </intent>
+    </capability>
+
+    <shortcut android:shortcutId="here_and_now" android:shortcutShortLabel="@string/shortcut_here_now">
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding android:key="feature" android:value="@array/HereAndNowSynonyms" />
+        </capability-binding>
+    </shortcut>
+    <shortcut android:shortcutId="people" android:shortcutShortLabel="@string/shortcut_people">
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding android:key="feature" android:value="@array/PeopleSynonyms" />
+        </capability-binding>
+    </shortcut>
+    <shortcut android:shortcutId="knowledge" android:shortcutShortLabel="@string/shortcut_knowledge">
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding android:key="feature" android:value="@array/KnowledgeSynonyms" />
+        </capability-binding>
+    </shortcut>
+</shortcuts>

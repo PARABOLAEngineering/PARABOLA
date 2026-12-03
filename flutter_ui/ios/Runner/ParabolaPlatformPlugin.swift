@@ -1,3 +1,4 @@
+import AVFoundation
 import AVKit
 import Contacts
 import ContactsUI
@@ -67,6 +68,7 @@ final class ParabolaPlatformManager: NSObject,
 
     private var channel: FlutterMethodChannel?
     private var initialIncomingPayload: [String: Any]?
+    private let speech = AVSpeechSynthesizer()
 
     private var pendingPickResult: FlutterResult?
     private var pendingExportResult: FlutterResult?
@@ -293,6 +295,14 @@ final class ParabolaPlatformManager: NSObject,
             let payload = initialIncomingPayload
             initialIncomingPayload = nil
             result(payload)
+
+        case "speak":
+            let text = (args?["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if !text.isEmpty {
+                speech.stopSpeaking(at: .immediate)
+                speech.speak(AVSpeechUtterance(string: text))
+            }
+            result(true)
 
         case "openExternalUrl":
             let rawUrl = (args?["url"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""

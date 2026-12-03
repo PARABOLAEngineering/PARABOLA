@@ -1638,6 +1638,49 @@ end if
     return _launchDesktopTarget(trimmed);
   }
 
+  /// Test hook: receives what would be spoken.
+  void Function(String text)? speakOverride;
+
+  /// Reads [text] aloud with the platform's own voice (answers to voice
+  /// assistant requests). Returns false where no voice is available.
+  Future<bool> speak(String text) async {
+    final t = text.trim();
+    if (t.isEmpty) return false;
+    if (speakOverride != null) {
+      speakOverride!(t);
+      return true;
+    }
+    if (kIsWeb) return false;
+    if (isMobileNative || Platform.isMacOS) {
+      try {
+        return await _channel.invokeMethod<bool>('speak', {'text': t}) ?? false;
+      } catch (_) {
+        return false;
+      }
+    }
+    try {
+      if (Platform.isLinux) {
+        await Process.start('spd-say', ['--', t], mode: ProcessStartMode.detached);
+        return true;
+      }
+      if (Platform.isWindows) {
+        // Text goes through an environment variable, never the command line.
+        await Process.start(
+          'powershell',
+          [
+            '-NoProfile',
+            '-Command',
+            r'Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak($env:PARABOLA_SAY)',
+          ],
+          environment: {'PARABOLA_SAY': t},
+          mode: ProcessStartMode.detached,
+        );
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   Future<bool> openFile(String path, {String? mimeType}) async {
     if (openFileOverride != null) {
       return openFileOverride!(path, mimeType: mimeType);
