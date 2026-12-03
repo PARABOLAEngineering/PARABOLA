@@ -1,6 +1,7 @@
 //! The 27 nakshatras: names, lords, deities and short interpretations.
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct NakshatraMeta {
     pub index: usize,
     pub name: &'static str,

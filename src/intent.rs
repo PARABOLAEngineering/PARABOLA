@@ -195,6 +195,9 @@ pub enum Command {
     /// and tracked bodies dynamically from the Rust core.
     GetSystemCatalog,
 
+    /// Sign, house, nakshatra, varga and Egyptian-bound tables for the UI.
+    GetZodiacCatalog,
+
     /// Astrocartography crossings for the chart at `jd_ut`.
     GetAcgLines {
         jd_ut: f64,
@@ -2004,6 +2007,7 @@ pub enum CommandResult {
     Compatibility { reading: crate::connections::CompatibilityReading },
     BodySelection { body_ids: Vec<i32> },
     SystemCatalog { catalog: crate::analysis::SystemCatalog },
+    ZodiacCatalog { catalog: serde_json::Value },
     AcgLines { lines: Vec<crate::ops::AcgHit> },
     AcgMapData { map: crate::analysis::AcgMapData },
     AcgParans { parans: Vec<crate::acg::AcgParan> },
@@ -3057,6 +3061,9 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
 
         Command::GetSystemCatalog => CommandResult::SystemCatalog {
             catalog: crate::analysis::get_system_catalog(),
+        },
+        Command::GetZodiacCatalog => CommandResult::ZodiacCatalog {
+            catalog: crate::knowledge_zodiac::zodiac_catalog(),
         },
 
         Command::GetAcgLines {
@@ -6383,6 +6390,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
         "getflightrecord" | "flightrecord" => Ok(Command::GetFlightRecord),
         "getbodyregistry" | "bodyregistry" | "bodies" => Ok(Command::GetBodyRegistry),
         "getsystemcatalog" | "systemcatalog" | "catalog" => Ok(Command::GetSystemCatalog),
+        "getzodiaccatalog" | "zodiaccatalog" => Ok(Command::GetZodiacCatalog),
         "listbodycategories" | "bodycategories" => Ok(Command::ListBodyCategories {
             body_ids: body_spec_list(&d.opt_id_list(0, &["body_ids", "bodies"]))?,
         }),
@@ -7999,7 +8007,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
 
         other => Err(format!(
             "Unknown intent '{other}'. Supported: Ping, GetCurrentSky, GetDiagnostics, GetFlightRecord, \
-             GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
+             GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, GetZodiacCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
              GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
              GetZrSubperiods, GetAcgLines, GetAcgMapData, GetAcgParans, ExplainAcgFeature, \
              GetLunations, GetLunationContext, ListCases, GetCase, CreateCase, UpdateCaseMeta, \
