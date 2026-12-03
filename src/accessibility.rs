@@ -46,7 +46,7 @@ pub struct AccessibilityPreferences {
     /// "system" (follow the OS contrast setting), "on" or "off".
     #[serde(default = "default_system")]
     pub high_visibility: String,
-    /// "default" (Inter) or "intel_one_mono".
+    /// "default" (Varela Round), "system" (platform font) or "intel_one_mono".
     #[serde(default = "default_reading_font")]
     pub reading_font: String,
     /// Enlarges every UI element, 1.0..=1.6.
@@ -104,7 +104,7 @@ impl AccessibilityPreferences {
         if !["system", "on", "off"].contains(&self.high_visibility.as_str()) {
             self.high_visibility = default_system();
         }
-        if !["default", "intel_one_mono"].contains(&self.reading_font.as_str()) {
+        if !["default", "system", "intel_one_mono"].contains(&self.reading_font.as_str()) {
             self.reading_font = default_reading_font();
         }
         if !["system", "h12", "h24"].contains(&self.clock_format.as_str()) {

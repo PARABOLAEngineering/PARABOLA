@@ -385,6 +385,38 @@ class _AppearanceAndAccessibilityScreenState
     );
   }
 
+  /// Varela Round by default; one tap goes back to the platform's own font.
+  Widget _buildTypefaceRow(AppThemeController ctrl) {
+    final a11y = ctrl.accessibility;
+    return Column(
+      key: const Key('typeface_row'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Typeface',
+            style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 6),
+        SegmentedButton<String>(
+          key: const Key('typeface_choice'),
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(
+                value: 'default',
+                label: Text('Varela Round',
+                    style: TextStyle(fontFamily: 'VarelaRound'))),
+            ButtonSegment(value: 'system', label: Text('System')),
+          ],
+          // The reading typeface (Intel One Mono) shows neither as selected.
+          selected: {if (a11y.readingFont != 'intel_one_mono') a11y.readingFont},
+          emptySelectionAllowed: true,
+          onSelectionChanged: (v) {
+            if (v.isEmpty) return;
+            ctrl.updateAccessibility(a11y.copyWith(readingFont: v.first));
+          },
+        ),
+      ],
+    );
+  }
+
   Widget _buildThemesTab(
     BuildContext context,
     AppThemeController ctrl,
@@ -467,6 +499,8 @@ class _AppearanceAndAccessibilityScreenState
             ),
           ),
         ),
+        const SizedBox(height: 10),
+        _buildTypefaceRow(ctrl),
         const SizedBox(height: 10),
         _styledSwitch(
           key: const Key('appearance_dash_aspects_switch'),

@@ -949,7 +949,8 @@ class AccessibilityConfig {
   final bool alwaysShowAspectPatterns;
   /// 'system' follows the OS contrast setting; 'on' / 'off' override it.
   final String highVisibility;
-  /// 'default' (Inter) or 'intel_one_mono'.
+  /// 'default' (Varela Round), 'system' (the platform's own font) or
+  /// 'intel_one_mono'.
   final String readingFont;
   /// Scales every element (icons, buttons, spacing), like the OS display size.
   final double displayScale;
@@ -957,7 +958,7 @@ class AccessibilityConfig {
   final String clockFormat;
 
   static const highVisibilityValues = ['system', 'on', 'off'];
-  static const readingFontValues = ['default', 'intel_one_mono'];
+  static const readingFontValues = ['default', 'system', 'intel_one_mono'];
   static const clockFormatValues = ['system', 'h12', 'h24'];
   static const minDisplayScale = 1.0, maxDisplayScale = 1.6;
 
@@ -4118,13 +4119,14 @@ class AppTheme {
           TargetPlatform.iOS,
         _ => TargetPlatform.macOS,
       },
-      // One iOS-style typeface on every OS (Apple's SF can't ship off Apple
-      // platforms; Inter is the usual stand-in). Hacker keeps its monospace.
-      // Intel One Mono is the optional reading typeface.
-      fontFamily: AppThemeController.instance.accessibility.readingFont ==
-              'intel_one_mono'
-          ? 'IntelOneMono'
-          : (hacker ? null : 'Inter'),
+      // Varela Round on every OS by default; 'system' uses each platform's
+      // own font. Hacker keeps its monospace. Intel One Mono is the optional
+      // reading typeface.
+      fontFamily: switch (AppThemeController.instance.accessibility.readingFont) {
+        'intel_one_mono' => 'IntelOneMono',
+        'system' => null,
+        _ => hacker ? null : 'VarelaRound',
+      },
       // High visibility: full-size tap targets and a strong focus ring.
       materialTapTargetSize:
           hv ? MaterialTapTargetSize.padded : null,

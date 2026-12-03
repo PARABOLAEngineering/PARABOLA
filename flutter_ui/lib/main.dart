@@ -194,6 +194,13 @@ void _registerParabolaLicenses() {
       interText = await rootBundle.loadString('assets/fonts/inter/OFL.txt');
     } catch (_) {}
     yield LicenseEntryWithLineBreaks(<String>['Inter (typeface)'], interText);
+    var varelaText = 'Varela Round, Copyright 2023 The Varela Round Project '
+        'Authors. SIL Open Font License 1.1.';
+    try {
+      varelaText =
+          await rootBundle.loadString('assets/fonts/varela_round/OFL.txt');
+    } catch (_) {}
+    yield LicenseEntryWithLineBreaks(<String>['Varela Round (typeface)'], varelaText);
     var intelMonoText = 'Intel One Mono 1.5.0, Copyright 2023-2026 The Intel One '
         'Mono Project Authors. SIL Open Font License 1.1.';
     try {
