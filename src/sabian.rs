@@ -14,6 +14,11 @@
 
 use serde::{Deserialize, Serialize};
 
+/// Chaldean order of the 36 decan (face) rulers, cycling from Aries 1.
+pub(crate) const CHALDEAN_FACE_RULERS: [&str; 7] = [
+    "Mars", "Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter",
+];
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SabianSymbol {
@@ -658,7 +663,7 @@ fn build_symbol(index: u16) -> Option<SabianSymbol> {
 
     let decan = ((deg - 1) / 10) + 1;
     let decan_global_idx0 = (abs_idx0 / 10) as usize;
-    let chaldean_face_ruler = crate::knowledge_zodiac::CHALDEAN_FACE_RULERS[decan_global_idx0 % 7];
+    let chaldean_face_ruler = CHALDEAN_FACE_RULERS[decan_global_idx0 % 7];
 
     let scene_number = ((abs_idx0 / 15) + 1) as u8;
     let sequence_number = ((abs_idx0 / 5) + 1) as u8;
