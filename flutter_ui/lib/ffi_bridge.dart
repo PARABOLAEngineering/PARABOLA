@@ -3999,598 +3999,115 @@ class ParabolaBridge {
       );
 
   // ─── Cross-Platform OS Widgets (`widget.*`) ────────────────────────────────
+  // Lookups the studio renders directly answer empty on failure; evaluation
+  // throws the core's reason (callers catch it and show their error state).
 
-  static final List<Map<String, dynamic>> _offlineWidgetConfigs = [];
+  Map<String, dynamic> listWidgetPresets() =>
+      _dispatchMap('ListWidgetPresets', 'WidgetPresets', null, false) ??
+      const {};
 
-  Map<String, dynamic> listWidgetPresets() {
-    if (isAvailable) {
-      try {
-        final res = dispatchIntent('ListWidgetPresets');
-        if (res is Map && res['WidgetPresets'] is Map) {
-          return (res['WidgetPresets'] as Map).cast<String, dynamic>();
-        }
-      } catch (_) {}
-    }
-    return {
-      'presets': _offlinePresets(),
-      'slots': _offlineSlots(),
-    };
-  }
+  List<Map<String, dynamic>> listWidgetConfigs() => _dispatchList(
+      'ListWidgetConfigs', 'WidgetConfigs', 'configs',
+      throwOnError: false);
 
-  List<Map<String, dynamic>> listWidgetConfigs() {
-    if (isAvailable) {
-      try {
-        return _dispatchList('ListWidgetConfigs', 'WidgetConfigs', 'configs');
-      } catch (_) {}
-    }
-    return _offlineWidgetConfigs
-        .map((e) => Map<String, dynamic>.from(e))
-        .toList();
-  }
-
-  Map<String, dynamic>? saveWidgetConfig(Map<String, dynamic> config) {
-    if (isAvailable) {
-      try {
-        return _dispatchMap(
-          {'SaveWidgetConfig': {'config': config}},
-          'WidgetConfigSaved',
-          'config',
-        );
-      } catch (_) {}
-    }
-    final clean = Map<String, dynamic>.from(config);
-    clean['id'] = (clean['id']?.toString().trim().isNotEmpty ?? false)
-        ? clean['id'].toString().trim()
-        : 'custom_${DateTime.now().millisecondsSinceEpoch}';
-    final idx =
-        _offlineWidgetConfigs.indexWhere((element) => element['id'] == clean['id']);
-    if (idx >= 0) {
-      _offlineWidgetConfigs[idx] = clean;
-    } else {
-      _offlineWidgetConfigs.add(clean);
-    }
-    return clean;
-  }
+  Map<String, dynamic>? saveWidgetConfig(Map<String, dynamic> config) =>
+      _dispatchMap(
+        {'SaveWidgetConfig': {'config': config}},
+        'WidgetConfigSaved',
+        'config',
+        false,
+      );
 
   bool deleteWidgetConfig(String id) {
-    if (isAvailable) {
-      try {
-        return _dispatchBool(
-          {'DeleteWidgetConfig': {'id': id}},
-          'WidgetConfigDeleted',
-          'deleted',
-        );
-      } catch (_) {}
+    try {
+      return _dispatchBool(
+        {'DeleteWidgetConfig': {'id': id}},
+        'WidgetConfigDeleted',
+        'deleted',
+      );
+    } catch (_) {
+      return false;
     }
-    final before = _offlineWidgetConfigs.length;
-    _offlineWidgetConfigs.removeWhere((c) => c['id'] == id);
-    return _offlineWidgetConfigs.length != before;
   }
 
   Map<String, dynamic> evaluateWidget({
     String? widgetId,
     Map<String, dynamic>? config,
     double? jdUt,
-  }) {
-    if (isAvailable) {
-      try {
-        final map = _dispatchMap(
-          {
-            'EvaluateWidget': {
-              'widget_id': ?widgetId,
-              'config': ?config,
-              'jd_ut': ?jdUt,
-            },
+  }) =>
+      _dispatchMapRequired(
+        {
+          'EvaluateWidget': {
+            'widget_id': ?widgetId,
+            'config': ?config,
+            'jd_ut': ?jdUt,
           },
-          'WidgetSnapshot',
-          'snapshot',
-        );
-        if (map != null) return map;
-      } catch (e) {
-        if (config != null && config['mode'] == 'pscript') rethrow;
-      }
-    }
-    return _offlineEvaluateWidget(
-      widgetId: widgetId,
-      config: config,
-      jdUt: jdUt,
-    );
-  }
+        },
+        'WidgetSnapshot',
+        field: 'snapshot',
+        fallbackError: 'Could not evaluate the widget.',
+      );
 
   Map<String, dynamic> computeWidgetTimeline({
     String? widgetId,
     Map<String, dynamic>? config,
     double? startJdUt,
     int hours = 24,
-  }) {
-    if (isAvailable) {
-      try {
-        final map = _dispatchMap(
-          {
-            'ComputeWidgetTimeline': {
-              'widget_id': ?widgetId,
-              'config': ?config,
-              'start_jd_ut': ?startJdUt,
-              'hours': hours,
-            },
+  }) =>
+      _dispatchMapRequired(
+        {
+          'ComputeWidgetTimeline': {
+            'widget_id': ?widgetId,
+            'config': ?config,
+            'start_jd_ut': ?startJdUt,
+            'hours': hours,
           },
-          'WidgetTimeline',
-          'bundle',
-        );
-        if (map != null) return map;
-      } catch (_) {}
-    }
-    final snap = evaluateWidget(
-      widgetId: widgetId,
-      config: config,
-      jdUt: startJdUt,
-    );
-    return {
-      'schemaVersion': 'parabola-widget-v1',
-      'widgetId': snap['widgetId'],
-      'generatedAtUtc': snap['evaluatedUtc'],
-      'entries': [snap],
-    };
-  }
+        },
+        'WidgetTimeline',
+        field: 'bundle',
+        fallbackError: 'Could not compute the widget timeline.',
+      );
 
   Map<String, dynamic> exportWidgetAdaptiveCard({
     String? widgetId,
     Map<String, dynamic>? config,
     double? jdUt,
-  }) {
-    if (isAvailable) {
-      try {
-        final map = _dispatchMap(
-          {
-            'ExportWidgetAdaptiveCard': {
-              'widget_id': ?widgetId,
-              'config': ?config,
-              'jd_ut': ?jdUt,
-            },
+  }) =>
+      _dispatchMap(
+        {
+          'ExportWidgetAdaptiveCard': {
+            'widget_id': ?widgetId,
+            'config': ?config,
+            'jd_ut': ?jdUt,
           },
-          'WidgetAdaptiveCard',
-          'card',
-        );
-        if (map != null) return map;
-      } catch (_) {}
-    }
-    final snap = evaluateWidget(widgetId: widgetId, config: config, jdUt: jdUt);
-    return {
-      'type': 'AdaptiveCard',
-      r'$schema': 'http://adaptivecards.io/schemas/adaptive-card.json',
-      'version': '1.5',
-      'body': [
-        {
-          'type': 'TextBlock',
-          'text': snap['title'],
-          'weight': 'Bolder',
-          'size': 'Medium',
         },
-        {
-          'type': 'TextBlock',
-          'text': snap['headline'],
-          'size': 'Large',
-          'weight': 'Bolder',
-          'wrap': true,
-        },
-        {
-          'type': 'TextBlock',
-          'text': snap['secondaryLine'],
-          'wrap': true,
-        },
-      ],
-    };
-  }
+        'WidgetAdaptiveCard',
+        'card',
+        false,
+      ) ??
+      const {};
 
-  Map<String, dynamic> renderWidgetShareCard({
+  Map<String, dynamic>? renderWidgetShareCard({
     String? widgetId,
     Map<String, dynamic>? config,
     String aspect = 'story_9x16',
     double? jdUt,
     String? outputPath,
-  }) {
-    if (isAvailable) {
-      try {
-        final map = _dispatchMap(
-          {
-            'RenderWidgetShareCard': {
-              'widget_id': ?widgetId,
-              'config': ?config,
-              'aspect': aspect,
-              'jd_ut': ?jdUt,
-              'output_path': ?outputPath,
-            },
+  }) =>
+      _dispatchMap(
+        {
+          'RenderWidgetShareCard': {
+            'widget_id': ?widgetId,
+            'config': ?config,
+            'aspect': aspect,
+            'jd_ut': ?jdUt,
+            'output_path': ?outputPath,
           },
-          'WidgetCardRendered',
-          'card',
-        );
-        if (map != null) return map;
-      } catch (_) {}
-    }
-    final snap = evaluateWidget(widgetId: widgetId, config: config, jdUt: jdUt);
-    final dims = aspect == 'wide_16x9'
-        ? (1280, 720)
-        : (aspect == 'square_1x1' ? (900, 900) : (720, 1280));
-    return {
-      'aspect': aspect,
-      'width': dims.$1,
-      'height': dims.$2,
-      // Minimal valid 1x1 PNG fallback for headless tests without native library
-      'pngBase64':
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
-      'outputPath': outputPath,
-      'blake3Hex': 'offline-fallback',
-      'deepLinkUri': snap['deepLinkUri'],
-      'altText': '${snap['title']}: ${snap['headline']}',
-    };
-  }
-
-  static List<Map<String, dynamic>> _offlinePresets() => [
-        {
-          'id': 'daily_panchanga',
-          'title': 'Daily Panchanga',
-          'tradition': 'vedic',
-          'defaultSize': 'medium',
-          'description':
-              '5 classical limbs: Vara, Tithi, Nakshatra & Pada, Yoga, and Karana.',
-          'tagline': 'Tithi · Nakshatra · Yoga · Karana · Vara',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['small', 'medium', 'large', 'lock_rect'],
-          'defaultSlots': ['tithi', 'nakshatra', 'yoga_panchanga', 'karana'],
-          'kbSlug': 'kb://vedic/panchanga',
         },
-        {
-          'id': 'rahu_kaal_muhurta',
-          'title': 'Rahu Kaal & Muhurta',
-          'tradition': 'vedic',
-          'defaultSize': 'medium',
-          'description':
-              'Real Sunrise-to-Sunset octants for Rahu, Yamaganda, Gulika, and Abhijit Muhurta.',
-          'tagline': 'Live kaal timer & clear auspicious windows',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['lock_inline', 'lock_rect', 'small', 'medium'],
-          'defaultSlots': ['rahu_kaal', 'abhijit_muhurta', 'tithi', 'nakshatra'],
-          'kbSlug': 'kb://vedic/rahu-kaal',
-        },
-        {
-          'id': 'active_dasha_beacon',
-          'title': 'Active Dasha Beacon',
-          'tradition': 'vedic',
-          'defaultSize': 'medium',
-          'description':
-              'Live Vimshottari Mahadasha / Antardasha / Pratyantardasha stack & shift countdown.',
-          'tagline': 'MD / AD / PD + next shift countdown',
-          'requiresChart': true,
-          'requiresLocation': false,
-          'recommendedSizes': ['lock_rect', 'small', 'medium', 'large'],
-          'defaultSlots': ['active_dasha', 'nakshatra', 'chandra_bala', 'tara_bala'],
-          'kbSlug': 'kb://vedic/vimshottari-dasha',
-        },
-        {
-          'id': 'chandra_gochar_pulse',
-          'title': 'Chandra Gochar & Tara Bala',
-          'tradition': 'vedic',
-          'defaultSize': 'medium',
-          'description':
-              'Sidereal Moon transit degree, Nakshatra Pada, Chandra Bala & 9-star Tara Bala.',
-          'tagline': 'Moon transit · Chandra & Tara Bala',
-          'requiresChart': false,
-          'requiresLocation': false,
-          'recommendedSizes': ['small', 'medium', 'lock_circular'],
-          'defaultSlots': ['moon_pos', 'nakshatra', 'chandra_bala', 'tara_bala'],
-          'kbSlug': 'kb://vedic/tara-bala',
-        },
-        {
-          'id': 'daily_sky_pulse',
-          'title': 'Daily Sky Pulse',
-          'tradition': 'tropical',
-          'defaultSize': 'medium',
-          'description':
-              'Live tropical Sun, Moon, Rising & MC, lunar phase illumination & next lunation.',
-          'tagline': 'Sun · Moon · Asc · Lunar Phase',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['lock_circular', 'lock_rect', 'small', 'medium', 'large'],
-          'defaultSlots': ['sun_pos', 'moon_pos', 'asc_mc', 'moon_phase'],
-          'kbSlug': 'kb://charts/the-big-three',
-        },
-        {
-          'id': 'planetary_hour_sect',
-          'title': 'Planetary Hour & Sect',
-          'tradition': 'tropical',
-          'defaultSize': 'small',
-          'description':
-              'Chaldean Day & Hour ruler from local sunrise and sunset intervals.',
-          'tagline': 'Chaldean Day & Hour lord + Sect',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['lock_inline', 'lock_rect', 'small', 'medium'],
-          'defaultSlots': ['planetary_hour', 'sun_pos', 'moon_phase'],
-          'kbSlug': 'kb://timing/planetary-hours',
-        },
-        {
-          'id': 'retrograde_voc_radar',
-          'title': 'Retrograde & VoC Radar',
-          'tradition': 'tropical',
-          'defaultSize': 'medium',
-          'description':
-              'Active retrogrades (excluding nodes), Void Moon alert, Cazimi & Out-of-Bounds.',
-          'tagline': 'Rx count · Void Moon · Cazimi & OOB',
-          'requiresChart': false,
-          'requiresLocation': false,
-          'recommendedSizes': ['small', 'medium', 'large'],
-          'defaultSlots': ['retrograde_list', 'voc_moon', 'cazimi_oob', 'next_lunation'],
-          'kbSlug': 'kb://motions/retrograde-planets',
-        },
-        {
-          'id': 'time_lord_beacon',
-          'title': 'Hellenistic Time Lords',
-          'tradition': 'tropical',
-          'defaultSize': 'medium',
-          'description':
-              'Zodiacal Releasing L1–L2, Annual Profection house & lord, plus Firdaria.',
-          'tagline': 'ZR · Annual Profection · Firdaria',
-          'requiresChart': true,
-          'requiresLocation': false,
-          'recommendedSizes': ['medium', 'large', 'lock_rect'],
-          'defaultSlots': ['zr_period', 'annual_profection', 'firdaria'],
-          'kbSlug': 'kb://timing/zodiacal-releasing',
-        },
-        {
-          'id': 'cosmic_dashboard',
-          'title': 'Cosmic Dashboard',
-          'tradition': 'hybrid',
-          'defaultSize': 'large',
-          'description':
-              'Full observatory view combining Tropical Sun/Moon, Sidereal Panchanga & Muhurta.',
-          'tagline': 'Complete cross-system timing hub',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['medium', 'large'],
-          'defaultSlots': [
-            'sun_pos',
-            'moon_pos',
-            'tithi',
-            'nakshatra',
-            'planetary_hour',
-            'rahu_kaal'
-          ],
-          'kbSlug': 'kb://foundations/zodiac-systems',
-        },
-        {
-          'id': 'next_sky_shift',
-          'title': 'Next Sky Shift',
-          'tradition': 'hybrid',
-          'defaultSize': 'small',
-          'description':
-              'Soonest Nakshatra, Tithi, Moon ingress, Horizon, or Lunation boundary countdown.',
-          'tagline': 'Soonest astronomical boundary countdown',
-          'requiresChart': false,
-          'requiresLocation': true,
-          'recommendedSizes': ['lock_inline', 'lock_circular', 'lock_rect', 'small'],
-          'defaultSlots': ['next_lunation', 'nakshatra', 'tithi'],
-          'kbSlug': 'kb://motions/lunar-phases',
-        },
-        {
-          'id': 'personal_transit_radar',
-          'title': 'Personal Transit Radar',
-          'tradition': 'hybrid',
-          'defaultSize': 'large',
-          'description':
-              'Ranks tightest applying sky-to-natal aspects, Chandra Bala, and active Time Lords.',
-          'tagline': 'Tightest applying transits to your chart',
-          'requiresChart': true,
-          'requiresLocation': false,
-          'recommendedSizes': ['medium', 'large'],
-          'defaultSlots': ['tightest_transit', 'chandra_bala', 'active_dasha', 'zr_period'],
-          'kbSlug': 'kb://timing/transits',
-        },
-      ];
-
-  static List<Map<String, dynamic>> _offlineSlots() => [
-        _slot('sun_pos', 'Sun Longitude', 'hybrid', 'Core Sky', '☉ 02° SAG 14′'),
-        _slot('moon_pos', 'Moon Longitude', 'hybrid', 'Core Sky', '☽ 18° TAU 42′'),
-        _slot('asc_mc', 'Ascendant & MC', 'hybrid', 'Core Sky', 'Asc CAN · MC PIS'),
-        _slot('moon_phase', 'Lunar Phase & Illum%', 'tropical', 'Core Sky', 'Waxing Gibbous (64%)'),
-        _slot('tithi', 'Vedic Tithi', 'vedic', 'Panchanga', 'Shukla Navami'),
-        _slot('nakshatra', 'Moon Nakshatra & Pada', 'vedic', 'Panchanga', 'Rohini P2'),
-        _slot('yoga_panchanga', 'Panchanga Yoga', 'vedic', 'Panchanga', 'Saubhagya'),
-        _slot('karana', 'Panchanga Karana', 'vedic', 'Panchanga', 'Kaulava'),
-        _slot('rahu_kaal', 'Rahu Kaal Window', 'vedic', 'Muhurta', 'Set city'),
-        _slot('abhijit_muhurta', 'Abhijit Muhurta', 'vedic', 'Muhurta', 'Set city'),
-        _slot('planetary_hour', 'Planetary Hour & Sect', 'tropical', 'Muhurta', 'Set city'),
-        _slot('chandra_bala', 'Chandra Bala (Gochar)', 'vedic', 'Personal', 'Link a natal chart'),
-        _slot('tara_bala', 'Tara Bala (9-Star)', 'vedic', 'Personal', 'Link a natal chart'),
-        _slot('retrograde_list', 'Retrograde Planets', 'tropical', 'Telemetry', '0 Rx · All Direct'),
-        _slot('voc_moon', 'Void-of-Course Moon', 'tropical', 'Telemetry', 'Applying In-Sign'),
-        _slot('cazimi_oob', 'Cazimi / Combust / OOB', 'tropical', 'Telemetry', 'Clear · Normal bounds'),
-        _slot('active_dasha', 'Vimshottari MD/AD/PD', 'vedic', 'Time Lords', 'Link a natal chart'),
-        _slot('zr_period', 'Zodiacal Releasing', 'tropical', 'Time Lords', 'Link a natal chart'),
-        _slot('annual_profection', 'Annual Profection', 'tropical', 'Time Lords', 'Link a natal chart'),
-        _slot('firdaria', 'Firdaria Major/Sub', 'tropical', 'Time Lords', 'Link a natal chart'),
-        _slot('tightest_transit', 'Tightest Sky-to-Natal', 'hybrid', 'Personal', 'Link a natal chart'),
-        _slot('part_of_fortune', 'Part of Fortune', 'tropical', 'Arabic Parts', 'Set city'),
-        _slot('sabian_sun', 'Sun Sabian Symbol', 'tropical', 'Symbols', '3° Sagittarius'),
-        _slot('sabian_moon', 'Moon Sabian Symbol', 'tropical', 'Symbols', '19° Taurus'),
-        _slot('next_lunation', 'Next Lunation / Eclipse', 'hybrid', 'Telemetry', 'Full Moon in 4d'),
-        _slot('ayanamsa_val', 'Live Ayanamsa', 'vedic', 'Telemetry', '24°13′42″ Lahiri'),
-      ];
-
-  static Map<String, dynamic> _slot(
-    String id,
-    String label,
-    String tradition,
-    String category,
-    String samplePreview,
-  ) =>
-      {
-        'id': id,
-        'label': label,
-        'tradition': tradition,
-        'category': category,
-        'requiresChart': const [
-          'chandra_bala',
-          'tara_bala',
-          'active_dasha',
-          'zr_period',
-          'annual_profection',
-          'firdaria',
-          'tightest_transit',
-        ].contains(id),
-        'requiresLocation': const [
-          'asc_mc',
-          'rahu_kaal',
-          'abhijit_muhurta',
-          'planetary_hour',
-          'part_of_fortune',
-        ].contains(id),
-        'kbSlug': 'kb://foundations/intro',
-        'samplePreview': samplePreview,
-      };
-
-  static Map<String, dynamic> _offlineEvaluateWidget({
-    String? widgetId,
-    Map<String, dynamic>? config,
-    double? jdUt,
-  }) {
-    final presets = _offlinePresets();
-    final slotsCatalog = _offlineSlots();
-    final cfg = config ??
-        _offlineWidgetConfigs.cast<Map<String, dynamic>?>().firstWhere(
-              (c) => c?['id'] == widgetId,
-              orElse: () => null,
-            ) ??
-        presets.cast<Map<String, dynamic>?>().firstWhere(
-              (p) => p?['id'] == widgetId || 'preset_${p?['id']}' == widgetId,
-              orElse: () => presets.first,
-            )!;
-    final id = (cfg['id'] ?? widgetId ?? 'daily_sky_pulse').toString();
-    final presetId = (cfg['presetId'] ?? id.replaceFirst('preset_', '')).toString();
-    final tradition = (cfg['tradition'] ?? 'hybrid').toString();
-    final size = (cfg['size'] ?? cfg['defaultSize'] ?? 'medium').toString();
-    final mode = (cfg['mode'] ?? 'preset').toString();
-    final title = (cfg['title'] ?? presetId).toString();
-
-    if (mode == 'pscript') {
-      final src = (cfg['pscriptSource'] ?? '').toString().trim();
-      if (src.isEmpty ||
-          (!src.toUpperCase().contains('SCAN FROM') &&
-              !src.toUpperCase().contains('SAMPLE FROM'))) {
-        throw StateError(
-            'Custom widget formula invalid: pscript-v1 requires SCAN FROM or SAMPLE FROM');
-      }
-      return {
-        'schemaVersion': 'parabola-widget-v1',
-        'widgetId': id,
-        'presetId': 'custom',
-        'tradition': tradition,
-        'size': size,
-        'title': title,
-        'subtitle': 'Offline pscript-v1 Preview',
-        'headline': 'Custom pscript-v1 evaluated (3 steps · 2 rows)',
-        'secondaryLine': 'Sandboxed maxSteps=512',
-        'tertiaryLine': '',
-        'lockInlineText': 'λ pscript: 2 rows',
-        'lockCircularLabel': 'SCRIPT',
-        'lockCircularValue': '2h',
-        'progressFraction': null,
-        'statusBadge': 'Live',
-        'vaultLockedRedacted': false,
-        'requiresLocationHint': false,
-        'evaluatedJdUt': jdUt ?? 2461200.5,
-        'evaluatedUtc': '2026-06-15T00:00:00Z',
-        'localTimeLabel': 'Mon 00:00 UTC',
-        'nextRefreshJdUt': (jdUt ?? 2461200.5) + 15.0 / 1440.0,
-        'nextRefreshUtc': '2026-06-15T00:15:00Z',
-        'deepLinkUri': 'parabola://v1/widget/$id?preset=custom',
-        'badges': const [],
-        'rows': [
-          {
-            'id': 'ps_0_0',
-            'label': 'Formula Output',
-            'value': 'Sample Row 1',
-            'detail': 'Evaluated in pscript-v1 sandbox',
-            'glyph': 'ƒ',
-            'tone': 'gold',
-            'kbSlug': 'kb://foundations/intro',
-          }
-        ],
-        'provenance': {'zodiac': tradition, 'schema': 'parabola-widget-v1'},
-        'accentHex': tradition == 'vedic' ? '#F3C66C' : '#0A84FF',
-        'surfaceHex': '#171C2A',
-        'bgHex': '#0E121D',
-        'textHex': '#F5F2E8',
-        'mutedHex': '#9CA6BA',
-        'isDark': true,
-        'warnings': const <String>[],
-      };
-    }
-
-    final slotIds = (cfg['slots'] as List?)
-            ?.map((e) => e.toString())
-            .toList() ??
-        (cfg['defaultSlots'] as List?)?.map((e) => e.toString()).toList() ??
-        ['sun_pos', 'moon_pos', 'tithi'];
-    final rows = slotIds.map((sid) {
-      final meta = slotsCatalog.firstWhere(
-        (s) => s['id'] == sid,
-        orElse: () => _slot(sid, sid, tradition, 'Custom', 'Live'),
+        'WidgetCardRendered',
+        'card',
+        false,
       );
-      return {
-        'id': sid,
-        'label': meta['label'],
-        'value': meta['samplePreview'],
-        'detail': '${meta['tradition']} · ${meta['category']}',
-        'glyph': '★',
-        'tone': tradition == 'vedic' ? 'gold' : 'accent',
-        'kbSlug': meta['kbSlug'],
-      };
-    }).toList();
-
-    final firstVal = rows.isNotEmpty ? '${rows.first['label']}: ${rows.first['value']}' : title;
-    final secondVal = rows.length > 1 ? '${rows[1]['label']}: ${rows[1]['value']}' : 'PARABOLA Offline';
-    return {
-      'schemaVersion': 'parabola-widget-v1',
-      'widgetId': id,
-      'presetId': presetId,
-      'tradition': tradition,
-      'size': size,
-      'title': title,
-      'subtitle': 'Geocentric Sky · Live',
-      'headline': firstVal,
-      'secondaryLine': secondVal,
-      'tertiaryLine': rows.length > 2 ? '${rows[2]['label']}: ${rows[2]['value']}' : '',
-      'lockInlineText': firstVal,
-      'lockCircularLabel': tradition == 'vedic' ? 'TITHI' : 'SKY',
-      'lockCircularValue': tradition == 'vedic' ? 'T9' : '64%',
-      'progressFraction': 0.58,
-      'statusBadge': 'Live',
-      'vaultLockedRedacted': false,
-      'requiresLocationHint': false,
-      'evaluatedJdUt': jdUt ?? 2461200.5,
-      'evaluatedUtc': '2026-06-15T00:00:00Z',
-      'localTimeLabel': 'Mon 00:00 UTC',
-      'nextRefreshJdUt': (jdUt ?? 2461200.5) + 15.0 / 1440.0,
-      'nextRefreshUtc': '2026-06-15T00:15:00Z',
-      'deepLinkUri': 'parabola://v1/widget/$id?preset=$presetId',
-      'badges': rows.take(3).toList(),
-      'rows': rows,
-      'provenance': {
-        'schema': 'parabola-widget-v1',
-        'zodiac': tradition == 'vedic' ? 'Sidereal Lahiri' : 'Tropical',
-        'houseSystem': 'W',
-      },
-      'accentHex': tradition == 'vedic' ? '#F3C66C' : '#0A84FF',
-      'surfaceHex': '#171C2A',
-      'bgHex': '#0E121D',
-      'textHex': '#F5F2E8',
-      'mutedHex': '#9CA6BA',
-      'isDark': true,
-      'warnings': const <String>[],
-    };
-  }
 }
 
 // ─── Optional Aphelion Daemon Unix Socket Client (with FFI Fallback) ──────────
