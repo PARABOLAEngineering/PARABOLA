@@ -959,7 +959,15 @@ pub fn decode_qr_image_file(image_path: &str) -> Result<Vec<String>, String> {
         return Ok(inv_res);
     }
 
-    Err("No readable QR code found in the selected image.".to_string())
+    // Not a QR code: maybe a Chart Code. It becomes an ordinary chart share,
+    // so every import path (camera, photo, CLI) takes it unchanged.
+    if let Ok(data) = crate::chart_code::decode_image(&scaled) {
+        let input = crate::chart_code::to_chart_input(&data, "From a Chart Code")?;
+        let bundle = encode_chart_share_qr(None, None, Some(input))?;
+        return Ok(bundle.frames.into_iter().map(|f| f.uri).collect());
+    }
+
+    Err("No readable QR code or Chart Code found in the selected image.".to_string())
 }
 
 /// Renders a QR frame as compact half-block Unicode characters for CLI output.

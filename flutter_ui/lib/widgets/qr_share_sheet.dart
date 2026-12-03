@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'chart_code_view.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -323,6 +324,7 @@ class _QrShareSheetContent extends StatefulWidget {
 class _QrShareSheetContentState extends State<_QrShareSheetContent> {
   bool _includeNotes = true;
   bool _includeZr = true;
+  bool _showCode = true;
   Map<String, dynamic>? _bundle;
   String? _error;
 
@@ -507,8 +509,67 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
     }
   }
 
+  /// A single chart can be shared as a Chart Code; whole cases need QR.
+  bool get _canShowCode =>
+      !_isWholeCaseShare &&
+      ((widget.caseId != null && widget.chartId != null) || widget.stickerContext?['jdUt'] is num);
+
+  Widget _modeSwitch() => Center(
+        child: SegmentedButton<bool>(
+          key: const Key('share_mode_switch'),
+          segments: const [
+            ButtonSegment(value: true, label: Text('Chart Code')),
+            ButtonSegment(value: false, label: Text('QR (with notes)')),
+          ],
+          selected: {_showCode},
+          onSelectionChanged: (v) => setState(() => _showCode = v.first),
+        ),
+      );
+
+  Widget _buildCodeMode(BuildContext context) {
+    final title = (widget.stickerContext?['title'] as String?) ??
+        (_bundle?['title'] as String?) ??
+        widget.fallbackTitle ??
+        'Chart';
+    return SingleChildScrollView(
+      key: const Key('chart_code_share_sheet'),
+      padding: EdgeInsets.fromLTRB(20, 16, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text('Share $title',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: AppTheme.text, fontSize: 16, fontWeight: FontWeight.w800)),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Close',
+              icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          _modeSwitch(),
+          const SizedBox(height: 14),
+          ChartCodePanel(
+            caseId: widget.caseId,
+            chartId: widget.chartId,
+            chartContext: widget.stickerContext,
+            title: title,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_canShowCode && _showCode) return _buildCodeMode(context);
     final b = _bundle;
     final frames = (b?['frames'] as List?) ?? const [];
     final currentFrame = frames.isNotEmpty
@@ -580,6 +641,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
               ),
             ],
           ),
+          if (_canShowCode) ...[const SizedBox(height: 8), _modeSwitch()],
           if (_isWholeCaseShare) ...[
             const SizedBox(height: 10),
             Wrap(

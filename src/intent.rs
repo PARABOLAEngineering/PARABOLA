@@ -385,6 +385,23 @@ pub enum Command {
         #[serde(default)]
         chart: Option<crate::cases::CaseChartInput>,
     },
+    /// A Chart Code for a saved chart, or for raw chart data.
+    EncodeChartCode {
+        #[serde(default)]
+        case_id: Option<String>,
+        #[serde(default)]
+        chart_id: Option<String>,
+        #[serde(default)]
+        data: Option<crate::chart_code::ChartCodeData>,
+        #[serde(default)]
+        dark: bool,
+        #[serde(default)]
+        caption: Option<String>,
+    },
+    /// Reads a Chart Code from a photo or screenshot.
+    DecodeChartCode {
+        image_path: String,
+    },
     EncodeCaseShareQr {
         case_id: String,
         #[serde(default = "default_true")]
@@ -1995,6 +2012,15 @@ pub enum CommandResult {
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ShareQr { bundle: crate::share::ShareQrBundle },
     TextQr { frame: crate::share::QrFrameOut },
+    ChartCode {
+        code: crate::chart_code::ChartCode,
+        data: crate::chart_code::ChartCodeData,
+        svg: String,
+    },
+    ChartCodeDecoded {
+        data: crate::chart_code::ChartCodeData,
+        chart: crate::cases::CaseChartInput,
+    },
     DecodedQrPayloads { payloads: Vec<String> },
     ShareInspection { inspection: crate::share::ShareInspection },
     QrThemes { themes: Vec<crate::share::QrThemeSpec> },
@@ -3299,6 +3325,32 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ),
             ShareQr { bundle }
         ),
+
+        Command::EncodeChartCode { case_id, chart_id, data, dark, caption } => {
+            let resolved = match (data, case_id) {
+                (Some(d), _) => Ok((d.clone(), caption.clone().unwrap_or_default())),
+                (None, Some(cid)) => crate::chart_code::data_for_case(cid, chart_id.as_deref()),
+                (None, None) => Err("EncodeChartCode needs a case_id or chart data".to_string()),
+            };
+            match resolved.and_then(|(d, title)| {
+                let code = crate::chart_code::encode(&d)?;
+                let cap = caption.clone().or(Some(title)).filter(|c| !c.trim().is_empty());
+                let svg = crate::chart_code::to_svg(&code, 512.0, *dark, cap.as_deref());
+                Ok(CommandResult::ChartCode { code, data: d, svg })
+            }) {
+                Ok(r) => r,
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+
+        Command::DecodeChartCode { image_path } => match image::open(image_path)
+            .map_err(|e| format!("Could not open that picture: {e}"))
+            .and_then(|img| crate::chart_code::decode_image(&img))
+            .and_then(|d| Ok((crate::chart_code::to_chart_input(&d, "From a Chart Code")?, d)))
+        {
+            Ok((chart, data)) => CommandResult::ChartCodeDecoded { data, chart },
+            Err(reason) => CommandResult::Error { reason },
+        },
 
         Command::EncodeCaseShareQr {
             case_id,
@@ -6558,6 +6610,18 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             include_zr: d.bool_or(2, &["include_zr"], "include_zr", true)?,
         }),
 
+        "encodechartcode" | "chartcode" => Ok(Command::EncodeChartCode {
+            case_id: d.opt_str(0, &["case_id", "case"]),
+            chart_id: d.opt_str(1, &["chart_id"]),
+            data: None,
+            dark: d.opt_bool(2, &["dark"], "dark")?.unwrap_or(false),
+            caption: d.opt_str(3, &["caption"]),
+        }),
+        "decodechartcode" | "scanchartcode" => dsl_req_str!(DecodeChartCode {
+            image_path: &["image_path", "path"],
+            "DecodeChartCode requires (image_path)"
+        }),
+
         "encodetextqr" | "textqr" => dsl_req_str!(EncodeTextQr {
             text: &["text", "url"],
             "EncodeTextQr requires (text)"
@@ -7925,7 +7989,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
              GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, EncodeChartShareQr, \
-             EncodeCaseShareQr, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
+             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \
              GetEphemerisStatus, MountEphemerisBlob, GetSupportLinks, OpenChart, GetSiderealCatalog, \

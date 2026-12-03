@@ -76,6 +76,7 @@ pub mod planetarium;
 pub mod share;
 pub mod sidereal_cli;
 pub mod sparse;
+pub mod chart_code;
 pub mod connections;
 pub mod keymap;
 pub mod screen_reader;
