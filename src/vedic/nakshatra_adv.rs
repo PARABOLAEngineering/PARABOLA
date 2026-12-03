@@ -4,7 +4,7 @@
 use laminar_one::geom::{TICKS_PER_NAKSHATRA, CircleTicks, mod_360};
 use serde::{Deserialize, Serialize};
 
-use crate::knowledge_zodiac::NAKSHATRA_METAS;
+use crate::vedic::nakshatras::NAKSHATRA_METAS;
 use crate::vedic::Graha;
 use crate::zodiac::SIGN_NAMES;
 

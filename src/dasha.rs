@@ -662,7 +662,7 @@ pub(crate) fn compute_nakshatra_arc(sidereal_lon_deg: f64) -> NakshatraArc {
     let span = 40.0 / 3.0;
     NakshatraArc {
         index,
-        name: crate::knowledge_zodiac::NAKSHATRA_METAS[index].name.to_string(),
+        name: crate::vedic::nakshatras::NAKSHATRA_METAS[index].name.to_string(),
         pada,
         lord,
         deg_in_nakshatra: f_elapsed * span,
