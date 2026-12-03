@@ -21,7 +21,7 @@ astro = [
 store = [
   "accessibility_prefs", "ui_theme", "cases", "vault_crypto", "backup", "profiles", "knowledge_model", "knowledge", "knowledge_zodiac",
   "knowledge_i18n", "sabian", "notifications", "patterns", "share", "chart_code", "export",
-  "timeline", "winding", "stickers", "media_production", "rival_import", "lan_sync", "cast",
+  "script_model", "timeline", "winding", "stickers", "media_production", "rival_import", "lan_sync", "cast",
   "feature_registry", "datetime_input", "input", "keymap", "accessibility", "importer",
 ]
 # 3 — the app surface: intents, scripting, APIs, FFI, CLI.

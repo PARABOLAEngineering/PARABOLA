@@ -5224,7 +5224,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             max_steps,
             max_hits,
         } => ok_res!(
-            crate::cases::run_script_and_save_to_case(
+            crate::script::run_script_and_save_to_case(
                 script,
                 case_id.as_deref(),
                 case_title.as_deref(),

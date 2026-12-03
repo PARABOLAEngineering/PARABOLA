@@ -1913,7 +1913,7 @@ pub fn ws_client_two_way_sync_in_root(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::cases::{CaseChartInput, create_case_in_dir, run_script_and_save_to_case_in_dir};
+    use crate::cases::{CaseChartInput, create_case_in_dir, save_script_result_to_case_in_dir};
 
     fn tmp_vault(tag: &str) -> PathBuf {
         let nanos = std::time::SystemTime::now()
@@ -2006,13 +2006,27 @@ mod tests {
         let unpaired = tmp_vault("unpaired_ws");
 
         // Seed desktop with a Case + a custom .pcalc.json calculation
-        let (_, desktop_calc, _) = run_script_and_save_to_case_in_dir(
+        // A saved script result; running scripts is the app layer's job.
+        let calc = crate::script_model::ScriptExecutionResult {
+            format: crate::script_model::SCRIPT_RESULT_FORMAT.to_string(),
+            language_version: crate::script_model::SCRIPT_LANGUAGE_VERSION.to_string(),
+            title: "Desktop Moon Scan".to_string(),
+            script_source: "TITLE \"Desktop Moon Scan\"\nSCAN FROM 2026-03-25 TO 2026-04-06 STEP 1d WHERE moon_phase(\"Full Moon\", 6.0)\nSELECT sign(Moon)".to_string(),
+            executed_utc: String::new(),
+            duration_ms: 0,
+            steps_evaluated: 0,
+            hit_count: 0,
+            summary: "Desktop Moon Scan".to_string(),
+            config: Default::default(),
+            charts: Vec::new(),
+            sections: Vec::new(),
+            warnings: Vec::new(),
+        };
+        let (_, desktop_calc, _) = save_script_result_to_case_in_dir(
             &desktop.join("cases"),
-            "TITLE \"Desktop Moon Scan\"\nSCAN FROM 2026-03-25 TO 2026-04-06 STEP 1d WHERE moon_phase(\"Full Moon\", 6.0)\nSELECT sign(Moon)",
+            calc,
             None,
             Some("Desktop Moon Study"),
-            None,
-            None,
             None,
             None,
         )

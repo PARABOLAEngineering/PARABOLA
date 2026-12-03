@@ -59,6 +59,7 @@ pub mod feature_registry;
 pub mod rival_import;
 pub mod sabian;
 pub mod script;
+pub mod script_model;
 #[cfg(feature = "cli")]
 pub mod script_cli;
 pub mod seal;

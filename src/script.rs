@@ -29,121 +29,15 @@ use crate::ops::{Ayanamsa, compute_houses_at};
 use crate::patterns::format_deep_time_jd;
 use crate::zodiac::{Element, Quality, Sign};
 
-pub const SCRIPT_RESULT_FORMAT: &str = "parabola-calc-v1";
-pub const SCRIPT_LANGUAGE_VERSION: &str = "pscript-v1";
-pub const DEFAULT_MAX_STEPS: usize = 250_000;
-pub const HARD_MAX_STEPS: usize = 1_000_000;
-pub const DEFAULT_MAX_HITS: usize = 500;
-pub const HARD_MAX_HITS: usize = 5_000;
+pub use crate::script_model::{
+    DEFAULT_MAX_HITS, DEFAULT_MAX_STEPS, HARD_MAX_HITS, HARD_MAX_STEPS, SCRIPT_LANGUAGE_VERSION,
+    SCRIPT_RESULT_FORMAT, ScriptChartSummary, ScriptConfig, ScriptExecutionResult,
+    ScriptOutputSection, ScriptResultRow, script_result_to_csv,
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Public Data Models
 // ─────────────────────────────────────────────────────────────────────────────
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScriptConfig {
-    pub zodiac: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sidereal_ayanamsa: Option<i32>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sidereal_config: Option<SiderealConfig>,
-    pub houses: String,
-    pub location_name: String,
-    pub lat: f64,
-    pub lon: f64,
-    pub max_steps: usize,
-    pub max_hits: usize,
-}
-
-impl Default for ScriptConfig {
-    fn default() -> Self {
-        Self {
-            zodiac: "tropical".to_string(),
-            sidereal_ayanamsa: None,
-            sidereal_config: None,
-            houses: "W".to_string(),
-            location_name: "Greenwich, UK".to_string(),
-            lat: 51.4769,
-            lon: 0.0,
-            max_steps: DEFAULT_MAX_STEPS,
-            max_hits: DEFAULT_MAX_HITS,
-        }
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScriptChartSummary {
-    pub alias: String,
-    pub source_label: String,
-    pub jd_ut: f64,
-    pub utc_label: String,
-    pub location_name: String,
-    pub lat: f64,
-    pub lon: f64,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub asc_deg: Option<f64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mc_deg: Option<f64>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScriptResultRow {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub peak_jd_ut: Option<f64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub peak_utc: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub start_utc: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub end_utc: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub duration_days: Option<f64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tightest_orb_deg: Option<f64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub label: Option<String>,
-    #[serde(default)]
-    pub cells: BTreeMap<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScriptOutputSection {
-    pub kind: String, // "scan_hits" | "sample_series" | "chart_comparison" | "intent_output"
-    pub heading: String,
-    #[serde(default)]
-    pub columns: Vec<String>,
-    #[serde(default)]
-    pub rows: Vec<ScriptResultRow>,
-    #[serde(default)]
-    pub stats: BTreeMap<String, serde_json::Value>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub raw_json: Option<serde_json::Value>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ScriptExecutionResult {
-    pub format: String,
-    pub language_version: String,
-    pub title: String,
-    pub script_source: String,
-    pub executed_utc: String,
-    pub duration_ms: u64,
-    pub steps_evaluated: usize,
-    pub hit_count: usize,
-    pub summary: String,
-    pub config: ScriptConfig,
-    #[serde(default)]
-    pub charts: Vec<ScriptChartSummary>,
-    #[serde(default)]
-    pub sections: Vec<ScriptOutputSection>,
-    #[serde(default)]
-    pub warnings: Vec<String>,
-}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -3691,71 +3585,85 @@ fn run_pairwise_compare(
     })
 }
 
-pub fn script_result_to_csv(res: &ScriptExecutionResult) -> String {
-    let mut lines = Vec::new();
-    for sec in &res.sections {
-        if !lines.is_empty() {
-            lines.push(String::new());
-        }
-        lines.push(format!("# Section: {}", sec.heading));
-        let mut all_cols = vec![
-            "label".to_string(),
-            "peak_utc".to_string(),
-            "peak_jd_ut".to_string(),
-            "start_utc".to_string(),
-            "end_utc".to_string(),
-            "duration_days".to_string(),
-            "tightest_orb_deg".to_string(),
-        ];
-        for c in &sec.columns {
-            if !all_cols.contains(c) {
-                all_cols.push(c.clone());
-            }
-        }
-        lines.push(
-            all_cols
-                .iter()
-                .map(|c| csv_escape(c))
-                .collect::<Vec<_>>()
-                .join(","),
-        );
-        for row in &sec.rows {
-            let mut vals = Vec::with_capacity(all_cols.len());
-            for c in &all_cols {
-                let s = match c.as_str() {
-                    "label" => row.label.clone().unwrap_or_default(),
-                    "peak_utc" => row.peak_utc.clone().unwrap_or_default(),
-                    "peak_jd_ut" => row.peak_jd_ut.map(|j| format!("{j:.6}")).unwrap_or_default(),
-                    "start_utc" => row.start_utc.clone().unwrap_or_default(),
-                    "end_utc" => row.end_utc.clone().unwrap_or_default(),
-                    "duration_days" => row.duration_days.map(|d| format!("{d:.2}")).unwrap_or_default(),
-                    "tightest_orb_deg" => {
-                        row.tightest_orb_deg.map(|o| format!("{o:.4}")).unwrap_or_default()
-                    }
-                    other => row
-                        .cells
-                        .get(other)
-                        .map(|v| match v {
-                            serde_json::Value::String(s) => s.clone(),
-                            serde_json::Value::Null => String::new(),
-                            other => other.to_string(),
-                        })
-                        .unwrap_or_default(),
-                };
-                vals.push(csv_escape(&s));
-            }
-            lines.push(vals.join(","));
-        }
-    }
-    lines.join("\n")
+pub fn run_script_and_save_to_case(
+    script: &str,
+    case_id: Option<&str>,
+    case_title: Option<&str>,
+    calc_title: Option<&str>,
+    notes: Option<&str>,
+    max_steps: Option<usize>,
+    max_hits: Option<usize>,
+) -> Result<(crate::cases::InvestigationCase, crate::cases::SavedCalculationRecord, bool), String> {
+    run_script_and_save_to_case_in_dir(
+        &crate::cases::resolve_vault_cases_dir(),
+        script,
+        case_id,
+        case_title,
+        calc_title,
+        notes,
+        max_steps,
+        max_hits,
+    )
 }
 
-fn csv_escape(s: &str) -> String {
-    if s.contains(',') || s.contains('"') || s.contains('\n') {
-        format!("\"{}\"", s.replace('"', "\"\""))
-    } else {
-        s.to_string()
-    }
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn run_script_and_save_to_case_in_dir(
+    cases_root: &std::path::Path,
+    script: &str,
+    case_id: Option<&str>,
+    case_title: Option<&str>,
+    calc_title: Option<&str>,
+    notes: Option<&str>,
+    max_steps: Option<usize>,
+    max_hits: Option<usize>,
+) -> Result<(crate::cases::InvestigationCase, crate::cases::SavedCalculationRecord, bool), String> {
+    let resolver = |cid: &str, chid: &str| -> Result<ResolvedExternalChart, String> {
+        let case = crate::cases::get_case_in_dir(cases_root, cid)
+            .ok_or_else(|| format!("Case '{cid}' not found for CHART reference"))?;
+        if case.is_locked {
+            return Err(format!("Case '{cid}' is locked; unlock before referencing in script"));
+        }
+        let ch = if chid.trim().is_empty() {
+            case.primary_chart_id
+                .as_deref()
+                .and_then(|pid| case.charts.iter().find(|c| c.id == pid))
+                .or_else(|| case.charts.first())
+        } else {
+            case.charts
+                .iter()
+                .find(|c| c.id == chid || c.label.eq_ignore_ascii_case(chid))
+        }
+        .ok_or_else(|| format!("Chart '{chid}' not found in case '{cid}'"))?;
+        if ch.is_locked {
+            return Err(format!("Chart '{}' is locked", ch.label));
+        }
+        Ok(ResolvedExternalChart {
+            label: ch.label.clone(),
+            jd_ut: ch.jd_ut,
+            lat: ch.lat.unwrap_or(51.4769),
+            lon: ch.lon.unwrap_or(0.0),
+            hsys: Some(ch.hsys.clone()),
+            location_name: ch
+                .location_name
+                .clone()
+                .unwrap_or_else(|| "Chart Location".to_string()),
+            sidereal_ayanamsa: ch.sidereal_ayanamsa,
+        })
+    };
+    let intent_exec = |raw: &str| -> Result<serde_json::Value, String> {
+        let cmd = crate::intent::parse_intent_string(raw)?;
+        let res = crate::intent::execute_command_core(&cmd);
+        if let crate::intent::CommandResult::Error { reason } = &res {
+            return Err(reason.clone());
+        }
+        serde_json::to_value(res).map_err(|e| e.to_string())
+    };
+    let hooks = ScriptHooks {
+        case_chart_resolver: Some(&resolver),
+        intent_executor: Some(&intent_exec),
+    };
+    let exec_res = execute_script_with_hooks(script, max_steps, max_hits, &hooks)?;
+    crate::cases::save_script_result_to_case_in_dir(cases_root, exec_res, case_id, case_title, calc_title, notes)
 }
 
 pub fn get_script_completions(prefix: &str, context: Option<&str>) -> Vec<ScriptCompletionItem> {
@@ -4024,6 +3932,120 @@ fn fdoc(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pcalc_calculation_save_encrypt_delete_and_trash_restore_work() {
+        use crate::cases::{
+            delete_case_calculation_in_dir, export_case_calculation_in_dir, get_case_in_dir,
+            import_case_calculation_in_dir, list_trash_in_cases_dir, restore_trash_item_in_cases_dir,
+        };
+        use std::fs;
+
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp = std::env::temp_dir().join(format!("parabola_pcalc_test_{nanos}"));
+        let _ = fs::remove_dir_all(&tmp);
+        let cases_root = tmp.join("cases");
+        fs::create_dir_all(&cases_root).unwrap();
+
+        let script = r#"
+            TITLE "Saturn-Pluto 2020 Audit"
+            SCAN FROM 2019-11-01 TO 2020-03-01 STEP 2d WHERE
+                aspect(Saturn, Pluto, 0, 2.0) AND in_sign(Saturn, "Capricorn")
+            SELECT sign(Saturn), sep(Saturn, Pluto)
+        "#;
+
+        let (case_rec, calc_rec, created_new) = run_script_and_save_to_case_in_dir(
+            &cases_root,
+            script,
+            None,
+            None,
+            None,
+            Some("Verified historical window"),
+            None,
+            None,
+        )
+        .expect("run_script_and_save_to_case succeeds");
+        assert!(created_new);
+        assert_eq!(case_rec.calculations.len(), 1);
+        assert_eq!(calc_rec.format, "parabola-calc-v1");
+        assert!(calc_rec.hit_count >= 1);
+        assert!(
+            cases_root
+                .join(&case_rec.id)
+                .join("calculations")
+                .join(format!("{}.pcalc.json", calc_rec.id))
+                .is_file()
+        );
+
+        // Selective encryption of calculation item
+        crate::vault_crypto::encrypt_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+            false,
+            Some("calc-key-99"),
+            None,
+            None,
+            Some("Saturn-Pluto Audit"),
+        )
+        .unwrap();
+        crate::vault_crypto::lock_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+        );
+        let locked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert!(locked_case.calculations[0].is_locked);
+        assert!(locked_case.calculations[0].sections.is_empty());
+
+        crate::vault_crypto::unlock_vault_item_in_root(
+            &tmp,
+            "calculation",
+            &case_rec.id,
+            Some(&calc_rec.id),
+            Some("calc-key-99"),
+            None,
+        )
+        .unwrap();
+        let unlocked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert!(!unlocked_case.calculations[0].is_locked);
+        assert!(!unlocked_case.calculations[0].sections.is_empty());
+
+        // Export .pcalc.json to file and re-import as copy
+        let pcalc_out = tmp.join("exported.pcalc.json");
+        let (_, bytes_written) = export_case_calculation_in_dir(
+            &cases_root,
+            &case_rec.id,
+            &calc_rec.id,
+            &pcalc_out.to_string_lossy(),
+        )
+        .unwrap();
+        assert!(bytes_written > 100);
+        let with_copy =
+            import_case_calculation_in_dir(&cases_root, &case_rec.id, &pcalc_out.to_string_lossy())
+                .unwrap();
+        assert_eq!(with_copy.calculations.len(), 2);
+
+        // Soft delete to Recovery Bin and restore
+        let after_del =
+            delete_case_calculation_in_dir(&cases_root, &case_rec.id, &calc_rec.id).unwrap();
+        assert_eq!(after_del.calculations.len(), 1);
+        let trash = list_trash_in_cases_dir(&cases_root);
+        let entry = trash
+            .iter()
+            .find(|t| t.kind == "calculation" && t.item_id == calc_rec.id)
+            .expect("expected trashed calculation");
+        restore_trash_item_in_cases_dir(&cases_root, &entry.trash_id).unwrap();
+        let restored = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
+        assert_eq!(restored.calculations.len(), 2);
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
 
     #[test]
     fn scans_saturn_pluto_capricorn_2020_conjunction() {

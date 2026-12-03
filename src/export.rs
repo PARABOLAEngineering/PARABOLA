@@ -1395,7 +1395,7 @@ pub fn export_calculation_document(
     if rec.is_locked {
         return Err(format!("Calculation '{}' is locked; unlock before exporting", rec.title));
     }
-    let exec_res = crate::script::ScriptExecutionResult {
+    let exec_res = crate::script_model::ScriptExecutionResult {
         format: rec.format.clone(),
         language_version: rec.language_version.clone(),
         title: rec.title.clone(),
@@ -1414,7 +1414,7 @@ pub fn export_calculation_document(
         DocumentExportFormat::Pcalc | DocumentExportFormat::Json => {
             serde_json::to_vec_pretty(rec).map_err(|e| e.to_string())?
         }
-        DocumentExportFormat::Csv => crate::script::script_result_to_csv(&exec_res).into_bytes(),
+        DocumentExportFormat::Csv => crate::script_model::script_result_to_csv(&exec_res).into_bytes(),
         DocumentExportFormat::Markdown => {
             let mut s = format!(
                 "# {}\n\n- **Summary:** {}\n- **Executed:** `{}` (`{} ms`, `{}` steps)\n\n```pscript\n{}\n```\n\n",

@@ -348,11 +348,11 @@ pub struct SavedCalculationRecord {
     #[serde(default)]
     pub summary: String,
     #[serde(default)]
-    pub config: crate::script::ScriptConfig,
+    pub config: crate::script_model::ScriptConfig,
     #[serde(default)]
-    pub charts: Vec<crate::script::ScriptChartSummary>,
+    pub charts: Vec<crate::script_model::ScriptChartSummary>,
     #[serde(default)]
-    pub sections: Vec<crate::script::ScriptOutputSection>,
+    pub sections: Vec<crate::script_model::ScriptOutputSection>,
     #[serde(default)]
     pub warnings: Vec<String>,
     #[serde(default)]
@@ -364,11 +364,11 @@ pub struct SavedCalculationRecord {
 }
 
 fn default_pcalc_format() -> String {
-    crate::script::SCRIPT_RESULT_FORMAT.to_string()
+    crate::script_model::SCRIPT_RESULT_FORMAT.to_string()
 }
 
 fn default_pscript_version() -> String {
-    crate::script::SCRIPT_LANGUAGE_VERSION.to_string()
+    crate::script_model::SCRIPT_LANGUAGE_VERSION.to_string()
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1128,18 +1128,18 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
         },
         "Locked Calculation (.pcalc.json)",
         |stem, title| SavedCalculationRecord {
-            format: crate::script::SCRIPT_RESULT_FORMAT.to_string(),
+            format: crate::script_model::SCRIPT_RESULT_FORMAT.to_string(),
             id: stem,
             title,
             script_source: String::new(),
-            language_version: crate::script::SCRIPT_LANGUAGE_VERSION.to_string(),
+            language_version: crate::script_model::SCRIPT_LANGUAGE_VERSION.to_string(),
             created_utc: String::new(),
             updated_utc: String::new(),
             duration_ms: 0,
             steps_evaluated: 0,
             hit_count: 0,
             summary: "Encrypted — unlock to view calculation results".to_string(),
-            config: crate::script::ScriptConfig::default(),
+            config: crate::script_model::ScriptConfig::default(),
             charts: Vec::new(),
             sections: Vec::new(),
             warnings: Vec::new(),
@@ -3890,9 +3890,9 @@ pub(crate) fn save_case_calculation_in_dir(
     };
     let now = now_iso();
     calculation.id = id.clone();
-    calculation.format = crate::script::SCRIPT_RESULT_FORMAT.to_string();
+    calculation.format = crate::script_model::SCRIPT_RESULT_FORMAT.to_string();
     if calculation.language_version.trim().is_empty() {
-        calculation.language_version = crate::script::SCRIPT_LANGUAGE_VERSION.to_string();
+        calculation.language_version = crate::script_model::SCRIPT_LANGUAGE_VERSION.to_string();
     }
     if calculation.created_utc.trim().is_empty() {
         calculation.created_utc = now;
@@ -3933,84 +3933,16 @@ pub(crate) fn delete_case_calculation_in_dir(
     )
 }
 
-pub fn run_script_and_save_to_case(
-    script: &str,
-    case_id: Option<&str>,
-    case_title: Option<&str>,
-    calc_title: Option<&str>,
-    notes: Option<&str>,
-    max_steps: Option<usize>,
-    max_hits: Option<usize>,
-) -> Result<(InvestigationCase, SavedCalculationRecord, bool), String> {
-    run_script_and_save_to_case_in_dir(
-        &resolve_vault_cases_dir(),
-        script,
-        case_id,
-        case_title,
-        calc_title,
-        notes,
-        max_steps,
-        max_hits,
-    )
-}
-
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn run_script_and_save_to_case_in_dir(
+/// Saves an executed script's result as a `.pcalc.json` calculation in a Case
+/// (a new Case when `case_id` is `None`).
+pub(crate) fn save_script_result_to_case_in_dir(
     cases_root: &Path,
-    script: &str,
+    exec_res: crate::script_model::ScriptExecutionResult,
     case_id: Option<&str>,
     case_title: Option<&str>,
     calc_title: Option<&str>,
     notes: Option<&str>,
-    max_steps: Option<usize>,
-    max_hits: Option<usize>,
 ) -> Result<(InvestigationCase, SavedCalculationRecord, bool), String> {
-    let resolver = |cid: &str, chid: &str| -> Result<crate::script::ResolvedExternalChart, String> {
-        let case = get_case_in_dir(cases_root, cid)
-            .ok_or_else(|| format!("Case '{cid}' not found for CHART reference"))?;
-        if case.is_locked {
-            return Err(format!("Case '{cid}' is locked; unlock before referencing in script"));
-        }
-        let ch = if chid.trim().is_empty() {
-            case.primary_chart_id
-                .as_deref()
-                .and_then(|pid| case.charts.iter().find(|c| c.id == pid))
-                .or_else(|| case.charts.first())
-        } else {
-            case.charts
-                .iter()
-                .find(|c| c.id == chid || c.label.eq_ignore_ascii_case(chid))
-        }
-        .ok_or_else(|| format!("Chart '{chid}' not found in case '{cid}'"))?;
-        if ch.is_locked {
-            return Err(format!("Chart '{}' is locked", ch.label));
-        }
-        Ok(crate::script::ResolvedExternalChart {
-            label: ch.label.clone(),
-            jd_ut: ch.jd_ut,
-            lat: ch.lat.unwrap_or(51.4769),
-            lon: ch.lon.unwrap_or(0.0),
-            hsys: Some(ch.hsys.clone()),
-            location_name: ch
-                .location_name
-                .clone()
-                .unwrap_or_else(|| "Chart Location".to_string()),
-            sidereal_ayanamsa: ch.sidereal_ayanamsa,
-        })
-    };
-    let intent_exec = |raw: &str| -> Result<serde_json::Value, String> {
-        let cmd = crate::intent::parse_intent_string(raw)?;
-        let res = crate::intent::execute_command_core(&cmd);
-        if let crate::intent::CommandResult::Error { reason } = &res {
-            return Err(reason.clone());
-        }
-        serde_json::to_value(res).map_err(|e| e.to_string())
-    };
-    let hooks = crate::script::ScriptHooks {
-        case_chart_resolver: Some(&resolver),
-        intent_executor: Some(&intent_exec),
-    };
-    let exec_res = crate::script::execute_script_with_hooks(script, max_steps, max_hits, &hooks)?;
 
     let effective_calc_title = calc_title
         .map(str::trim)
@@ -4139,7 +4071,7 @@ pub(crate) fn import_case_calculation_in_dir(
         .map_err(|e| format!("Failed reading calculation file '{input_path}': {e}"))?;
     let mut rec = serde_json::from_slice::<SavedCalculationRecord>(&raw)
         .map_err(|e| format!("Invalid .pcalc.json file: {e}"))?;
-    if !rec.format.is_empty() && rec.format != crate::script::SCRIPT_RESULT_FORMAT {
+    if !rec.format.is_empty() && rec.format != crate::script_model::SCRIPT_RESULT_FORMAT {
         return Err(format!("Unsupported calculation format '{}'", rec.format));
     }
     rec.id.clear(); // allocate non-colliding ID in destination case
@@ -4722,114 +4654,6 @@ mod tests {
         let unlocked_case = get_case_in_dir(&cases_root, &created.id).unwrap();
         assert!(!unlocked_case.is_locked);
         assert_eq!(unlocked_case.charts[0].label, "Ada Natal");
-
-        let _ = fs::remove_dir_all(&tmp);
-    }
-
-    #[test]
-    fn pcalc_calculation_save_encrypt_delete_and_trash_restore_work() {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        let tmp = std::env::temp_dir().join(format!("parabola_pcalc_test_{nanos}"));
-        let _ = fs::remove_dir_all(&tmp);
-        let cases_root = tmp.join("cases");
-        fs::create_dir_all(&cases_root).unwrap();
-
-        let script = r#"
-            TITLE "Saturn-Pluto 2020 Audit"
-            SCAN FROM 2019-11-01 TO 2020-03-01 STEP 2d WHERE
-                aspect(Saturn, Pluto, 0, 2.0) AND in_sign(Saturn, "Capricorn")
-            SELECT sign(Saturn), sep(Saturn, Pluto)
-        "#;
-
-        let (case_rec, calc_rec, created_new) = run_script_and_save_to_case_in_dir(
-            &cases_root,
-            script,
-            None,
-            None,
-            None,
-            Some("Verified historical window"),
-            None,
-            None,
-        )
-        .expect("run_script_and_save_to_case succeeds");
-        assert!(created_new);
-        assert_eq!(case_rec.calculations.len(), 1);
-        assert_eq!(calc_rec.format, "parabola-calc-v1");
-        assert!(calc_rec.hit_count >= 1);
-        assert!(
-            cases_root
-                .join(&case_rec.id)
-                .join("calculations")
-                .join(format!("{}.pcalc.json", calc_rec.id))
-                .is_file()
-        );
-
-        // Selective encryption of calculation item
-        crate::vault_crypto::encrypt_vault_item_in_root(
-            &tmp,
-            "calculation",
-            &case_rec.id,
-            Some(&calc_rec.id),
-            false,
-            Some("calc-key-99"),
-            None,
-            None,
-            Some("Saturn-Pluto Audit"),
-        )
-        .unwrap();
-        crate::vault_crypto::lock_vault_item_in_root(
-            &tmp,
-            "calculation",
-            &case_rec.id,
-            Some(&calc_rec.id),
-        );
-        let locked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
-        assert!(locked_case.calculations[0].is_locked);
-        assert!(locked_case.calculations[0].sections.is_empty());
-
-        crate::vault_crypto::unlock_vault_item_in_root(
-            &tmp,
-            "calculation",
-            &case_rec.id,
-            Some(&calc_rec.id),
-            Some("calc-key-99"),
-            None,
-        )
-        .unwrap();
-        let unlocked_case = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
-        assert!(!unlocked_case.calculations[0].is_locked);
-        assert!(!unlocked_case.calculations[0].sections.is_empty());
-
-        // Export .pcalc.json to file and re-import as copy
-        let pcalc_out = tmp.join("exported.pcalc.json");
-        let (_, bytes_written) = export_case_calculation_in_dir(
-            &cases_root,
-            &case_rec.id,
-            &calc_rec.id,
-            &pcalc_out.to_string_lossy(),
-        )
-        .unwrap();
-        assert!(bytes_written > 100);
-        let with_copy =
-            import_case_calculation_in_dir(&cases_root, &case_rec.id, &pcalc_out.to_string_lossy())
-                .unwrap();
-        assert_eq!(with_copy.calculations.len(), 2);
-
-        // Soft delete to Recovery Bin and restore
-        let after_del =
-            delete_case_calculation_in_dir(&cases_root, &case_rec.id, &calc_rec.id).unwrap();
-        assert_eq!(after_del.calculations.len(), 1);
-        let trash = list_trash_in_cases_dir(&cases_root);
-        let entry = trash
-            .iter()
-            .find(|t| t.kind == "calculation" && t.item_id == calc_rec.id)
-            .expect("expected trashed calculation");
-        restore_trash_item_in_cases_dir(&cases_root, &entry.trash_id).unwrap();
-        let restored = get_case_in_dir(&cases_root, &case_rec.id).unwrap();
-        assert_eq!(restored.calculations.len(), 2);
 
         let _ = fs::remove_dir_all(&tmp);
     }
