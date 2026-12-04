@@ -1085,6 +1085,9 @@ pub struct UiPreferencesPayload {
     pub recent_dashboard_features: Vec<PinnedFeatureRef>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub user_location: Option<DetectedUserLocation>,
+    /// Hidden modes the user switched on from their knowledge-base article.
+    #[serde(default)]
+    pub unlocked_experiments: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
@@ -1112,6 +1115,8 @@ struct UiPreferencesStoreFile {
     workspace: WorkspacePreferences,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     user_location: Option<DetectedUserLocation>,
+    #[serde(default)]
+    unlocked_experiments: Vec<String>,
 }
 
 fn default_theme_id_fn() -> String {
@@ -1883,6 +1888,7 @@ fn load_store_file_in_root(vault_root: &Path) -> UiPreferencesStoreFile {
         parsed.investigator_profile = parsed.investigator_profile.sanitized();
         parsed.workspace = parsed.workspace.sanitized();
         parsed.user_location = parsed.user_location.map(DetectedUserLocation::sanitized);
+        parsed.unlocked_experiments.retain(|e| HIDDEN_EXPERIMENTS.contains(&e.as_str()));
         return parsed;
     }
     UiPreferencesStoreFile::default()
@@ -1949,6 +1955,7 @@ fn materialize_payload(store: &UiPreferencesStoreFile) -> UiPreferencesPayload {
         pinned_dashboard_features: store.workspace.pinned_dashboard_features.clone(),
         recent_dashboard_features: store.workspace.recent_dashboard_features.clone(),
         user_location: store.user_location.clone(),
+        unlocked_experiments: store.unlocked_experiments.clone(),
     }
 }
 
@@ -2549,7 +2556,7 @@ pub(crate) fn set_default_chart_settings_in_root(
     settings: DefaultChartSettings,
 ) -> Result<UiPreferencesPayload, String> {
     let mut store = load_store_file_in_root(vault_root);
-    store.default_chart_settings = settings.sanitized();
+    store.default_chart_settings = lock_chart_settings(settings.sanitized(), &store.unlocked_experiments);
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
 }
@@ -2677,6 +2684,53 @@ pub(crate) fn reset_default_chart_settings_in_root(
     vault_root: &Path,
 ) -> Result<UiPreferencesPayload, String> {
     set_default_chart_settings_in_root(vault_root, DefaultChartSettings::default())
+}
+
+/// Modes kept out of every menu until the user opens their article and switches them on.
+pub const HIDDEN_EXPERIMENTS: &[&str] = &["actual_sky", "human_design"];
+
+pub fn is_experiment_unlocked_in_root(vault_root: &Path, id: &str) -> bool {
+    load_store_file_in_root(vault_root).unlocked_experiments.iter().any(|e| e == id)
+}
+
+pub fn is_experiment_unlocked(id: &str) -> bool {
+    is_experiment_unlocked_in_root(&resolve_vault_root_dir(), id)
+}
+
+pub(crate) fn set_experiment_unlocked_in_root(
+    vault_root: &Path,
+    id: &str,
+    unlocked: bool,
+) -> Result<UiPreferencesPayload, String> {
+    if !HIDDEN_EXPERIMENTS.contains(&id) {
+        return Err(format!("unknown experiment '{id}'"));
+    }
+    let mut store = load_store_file_in_root(vault_root);
+    store.unlocked_experiments.retain(|e| e != id);
+    if unlocked {
+        store.unlocked_experiments.push(id.to_string());
+    } else {
+        store.default_chart_settings = lock_chart_settings(store.default_chart_settings, &store.unlocked_experiments);
+    }
+    save_store_file_in_root(vault_root, &store)?;
+    Ok(materialize_payload(&store))
+}
+
+pub fn set_experiment_unlocked(id: &str, unlocked: bool) -> Result<UiPreferencesPayload, String> {
+    set_experiment_unlocked_in_root(&resolve_vault_root_dir(), id, unlocked)
+}
+
+/// Locked modes fall back to the tropical wheel, so a stale setting can't reach them.
+fn lock_chart_settings(mut s: DefaultChartSettings, unlocked: &[String]) -> DefaultChartSettings {
+    if !unlocked.iter().any(|e| e == "actual_sky") {
+        if s.zodiac_mode == "actual_sky" {
+            s.zodiac_mode = "tropical".to_string();
+        }
+        if s.chart_style == "actual_sky" {
+            s.chart_style = "western_wheel".to_string();
+        }
+    }
+    s
 }
 
 pub fn set_user_location_in_root(

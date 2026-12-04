@@ -345,7 +345,7 @@ impl DefaultChartSettings {
             .unwrap_or_else(default_hsys_code);
         self.zodiac_mode = sanitize_choice(
             &self.zodiac_mode,
-            &["tropical", "sidereal", "draconic", "custom_offset"],
+            &["tropical", "sidereal", "draconic", "custom_offset", "actual_sky"],
             default_zodiac_mode,
         );
         let sp = self.sidereal_preset.trim().to_ascii_lowercase();
@@ -507,7 +507,7 @@ impl DefaultChartSettings {
 
         self.chart_style = sanitize_choice(
             &self.chart_style,
-            &["western_wheel", "vedic_north", "vedic_south"],
+            &["western_wheel", "vedic_north", "vedic_south", "actual_sky"],
             default_chart_style,
         );
         self.dasha_system = sanitize_choice(

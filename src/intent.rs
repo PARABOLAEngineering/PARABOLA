@@ -697,6 +697,11 @@ pub enum Command {
         #[serde(default)]
         enabled_lenses: Vec<String>,
     },
+    /// Switches a hidden mode (`actual_sky`, `human_design`) on or off.
+    SetExperimentUnlocked {
+        id: String,
+        unlocked: bool,
+    },
     SetTimelineLenses {
         #[serde(default)]
         enabled_lenses: Vec<String>,
@@ -3810,6 +3815,10 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             show_all_lenses,
             enabled_lenses,
         } => ui_prefs!(crate::ui_theme::set_knowledge_lenses(*show_all_lenses, enabled_lenses.clone())),
+
+        Command::SetExperimentUnlocked { id, unlocked } => {
+            ui_prefs!(crate::ui_theme::set_experiment_unlocked(id, *unlocked))
+        }
 
         Command::SetTimelineLenses { enabled_lenses } => {
             ui_prefs!(crate::ui_theme::set_timeline_lenses(enabled_lenses.clone()))
@@ -6934,6 +6943,11 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             enabled_lenses: d.opt_csv_opt(1, &["enabled_lenses", "lenses"]).unwrap_or_default(),
         }),
 
+        "setexperimentunlocked" | "unlockexperiment" => Ok(Command::SetExperimentUnlocked {
+            id: d.req_str(0, &["id", "experiment"], "id")?,
+            unlocked: d.bool_or(1, &["unlocked", "on"], "unlocked", true)?,
+        }),
+
         "settimelinelenses" | "timelinelenses" => Ok(Command::SetTimelineLenses {
             enabled_lenses: d.opt_csv_opt(0, &["enabled_lenses", "lenses"]).unwrap_or_default(),
         }),
@@ -8024,7 +8038,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              EvaluatePatternAlerts, ListPatternWatches, SavePatternWatch, DeletePatternWatch, \
              ListKnowledgeArticles, GetKnowledgeArticle, GetYearOfLife, GetSabianSymbol, ListSabianSymbols, GetChartSabianSymbols, UpsertUserKnowledgeArticle, \
              DeleteUserKnowledgeArticle, AddKnowledgeFactoid, DeleteKnowledgeFactoid, \
-             ListTraditionLenses, SetKnowledgeLenses, SetTimelineLenses, GetPlanetaryPhenomena, ListLibraryBooks, \
+             ListTraditionLenses, SetKnowledgeLenses, SetExperimentUnlocked, SetTimelineLenses, GetPlanetaryPhenomena, ListLibraryBooks, \
              ReadLibraryBook, ExportLibraryBook, GetUiPreferences, SetActiveTheme, \
              SaveCustomTheme, DeleteCustomTheme, ImportThemeJson, AuditThemeContrast, \
              SetAccessibilityPreferences, SetDeveloperOptions, SetChartAppearance, ImportChartWallpaper, \
