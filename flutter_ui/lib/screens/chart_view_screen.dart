@@ -25,6 +25,7 @@ import '../ffi_bridge.dart';
 import '../widgets/chart/computation_hub_sheet.dart';
 import '../widgets/liquid_glass.dart';
 import 'create_case_screen.dart';
+import 'human_design_screen.dart';
 import '../services/case_tab_session.dart';
 import '../services/cast_session_service.dart';
 import '../services/feature_route_dispatcher.dart';
@@ -2837,6 +2838,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'export_send':
                   _openChartExportSheet(w);
                   break;
+                case 'human_design':
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => HumanDesignScreen(
+                        jdUt: w.currentJd,
+                        name: (_caseData?['name'] as String?) ?? 'Chart',
+                      ),
+                    ),
+                  );
+                  break;
               }
             },
             itemBuilder: (context) => [
@@ -2920,6 +2932,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 iconColor: AppTheme.secondary,
                 label: 'Export / Send to Drive or LAN',
               ),
+              if (AppThemeController.instance
+                  .isExperimentUnlocked('human_design'))
+                themedMenuItem(
+                  key: const Key('chart_tech_human_design'),
+                  value: 'human_design',
+                  icon: PIcons.hub_rounded,
+                  iconColor: AppTheme.textMuted,
+                  label: 'Human Design',
+                ),
             ],
             child: Container(
               margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),

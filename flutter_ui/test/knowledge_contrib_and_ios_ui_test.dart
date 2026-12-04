@@ -523,6 +523,8 @@ void main() {
         expect(find.byKey(const Key('chart_tech_zr')), findsOneWidget);
         expect(find.byKey(const Key('chart_tech_acg')), findsOneWidget);
         expect(find.byKey(const Key('chart_tech_lunations')), findsOneWidget);
+        // Hidden experiment: no Human Design entry until the lens is unlocked.
+        expect(find.byKey(const Key('chart_tech_human_design')), findsNothing);
 
         // Dismiss Techniques dropdown
         await tester.tapAt(const Offset(10, 10));
