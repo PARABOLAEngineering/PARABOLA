@@ -1668,7 +1668,7 @@ class PinnedFeatureRefConfig {
 
 class DefaultChartSettingsConfig {
   final String houseSystem;
-  final String zodiacMode; // tropical | sidereal | draconic | custom_offset
+  final String zodiacMode; // tropical | sidereal | draconic | custom_offset | actual_sky
   final int? siderealAyanamsa;
   final String siderealPreset;
   final double customZodiacOffsetDeg;
@@ -1710,7 +1710,7 @@ class DefaultChartSettingsConfig {
   final String wheelOrientation; // asc_left | aries_left | mc_top | asc_top | south_up | custom
   final double wheelRotationOffsetDeg;
   final String wheelDirection; // counterclockwise | clockwise
-  final String chartStyle; // western_wheel | vedic_north | vedic_south
+  final String chartStyle; // western_wheel | vedic_north | vedic_south | actual_sky
   final String dashaSystem; // vimshottari | yogini
   final String dashaYearBasis; // tropical_365_2422 | julian_365_25 | sidereal_365_2564 | savana_360
   final String vedicPlanetLabelStyle; // vedic_abbr | western_glyphs | both
@@ -1838,6 +1838,8 @@ class DefaultChartSettingsConfig {
         return 'Draconic';
       case 'custom_offset':
         return 'Offset (${customZodiacOffsetDeg.toStringAsFixed(1)}°)';
+      case 'actual_sky':
+        return 'Actual sky';
       default:
         return 'Tropical';
     }
@@ -1955,6 +1957,7 @@ class DefaultChartSettingsConfig {
       chartStyle: switch (j['chartStyle'] as String?) {
         'vedic_north' => 'vedic_north',
         'vedic_south' => 'vedic_south',
+        'actual_sky' => 'actual_sky',
         _ => 'western_wheel',
       },
       dashaSystem: (j['dashaSystem'] as String?) == 'yogini'
@@ -2749,6 +2752,7 @@ class AppThemeController extends ChangeNotifier {
   List<ParabolaThemePalette> _customThemes = const [];
   AccessibilityConfig _accessibility = const AccessibilityConfig();
   KnowledgeLensConfig _knowledgeLenses = const KnowledgeLensConfig();
+  List<String> _unlockedExperiments = const [];
   List<String> _timelineActivityLenses =
       List<String>.from(kDefaultTimelineActivityLenses);
   ChartAppearanceConfig _chartAppearance = const ChartAppearanceConfig();
@@ -2807,6 +2811,9 @@ class AppThemeController extends ChangeNotifier {
   List<ParabolaThemePalette> get customThemes => List.unmodifiable(_customThemes);
   AccessibilityConfig get accessibility => _accessibility;
   KnowledgeLensConfig get knowledgeLenses => _knowledgeLenses;
+  /// Hidden modes the user switched on from a knowledge article.
+  List<String> get unlockedExperiments => _unlockedExperiments;
+  bool isExperimentUnlocked(String id) => _unlockedExperiments.contains(id);
   List<String> get timelineActivityLenses =>
       List<String>.unmodifiable(_timelineActivityLenses);
   bool get allTimelineLensesActive => kAllTimelineActivityLenses
@@ -2906,6 +2913,10 @@ class AppThemeController extends ChangeNotifier {
     if (raw['knowledgeLenses'] is Map) {
       _knowledgeLenses = KnowledgeLensConfig.fromWire(
           (raw['knowledgeLenses'] as Map).cast<String, dynamic>());
+    }
+    if (raw['unlockedExperiments'] is List) {
+      _unlockedExperiments = List<String>.unmodifiable(
+          (raw['unlockedExperiments'] as List).map((e) => e.toString()));
     }
     if (raw['timelineLenses'] is Map) {
       final rawList =
@@ -3063,6 +3074,18 @@ class AppThemeController extends ChangeNotifier {
         showAllLenses: showAllLenses,
         enabledLenses: clean,
       ),
+      persistToRust: persistToRust,
+    );
+  }
+
+  void setExperimentUnlocked(String id, bool unlocked,
+      {bool persistToRust = true}) {
+    _unlockedExperiments = List<String>.unmodifiable([
+      ..._unlockedExperiments.where((e) => e != id),
+      if (unlocked) id,
+    ]);
+    _persistPrefs(
+      () => ParabolaBridge().setExperimentUnlocked(id, unlocked),
       persistToRust: persistToRust,
     );
   }
@@ -3715,6 +3738,7 @@ class AppThemeController extends ChangeNotifier {
     _customThemes = const [];
     _accessibility = const AccessibilityConfig();
     _knowledgeLenses = const KnowledgeLensConfig();
+    _unlockedExperiments = const [];
     _timelineActivityLenses = List<String>.from(kDefaultTimelineActivityLenses);
     _chartAppearance = const ChartAppearanceConfig();
     _defaultChartSettings = const DefaultChartSettingsConfig();

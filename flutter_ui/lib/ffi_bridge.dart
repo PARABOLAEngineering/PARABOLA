@@ -1841,6 +1841,32 @@ class ParabolaBridge {
         false,
       );
 
+  /// Bodies, stars, IAU boundaries, labels and figures in ecliptic-of-date
+  /// degrees, for the Actual-Sky band.
+  Map<String, dynamic>? getActualSkyFrame({
+    required double jdUt,
+    double? lat,
+    double? lon,
+    bool topocentric = false,
+    List<int>? bodyIds,
+    double? bandDeg,
+  }) =>
+      _dispatchMap(
+        {
+          'GetActualSkyFrame': {
+            'jd_ut': jdUt,
+            'lat': ?lat,
+            'lon': ?lon,
+            'topocentric': topocentric,
+            'body_ids': ?bodyIds,
+            'band_deg': ?bandDeg,
+          },
+        },
+        'ActualSkyFrame',
+        'frame',
+        false,
+      );
+
   // ── Portable QR Sharing & Decoding ─────────────────────────────────────────
 
   String? _extractErrorReason(dynamic res) {
@@ -2515,6 +2541,11 @@ class ParabolaBridge {
           'enabled_lenses': enabledLenses,
         },
       });
+
+  Map<String, dynamic>? setExperimentUnlocked(String id, bool unlocked) =>
+      _dispatchUiPrefs(
+        {'SetExperimentUnlocked': {'id': id, 'unlocked': unlocked}},
+      );
 
   Map<String, dynamic>? setTimelineLenses(List<String> enabledLenses) =>
       _dispatchUiPrefs(
