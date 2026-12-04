@@ -395,6 +395,9 @@ pub enum Command {
         band_deg: Option<f64>,
     },
 
+    /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
+    GetHumanDesignChart { jd_ut: f64 },
+
     // ── Portable QR Sharing & Decoding ──────────────────────────────────
     EncodeChartShareQr {
         #[serde(default)]
@@ -2042,6 +2045,7 @@ pub enum CommandResult {
     YearEphemeris { breakdown: crate::sparse::YearEphemerisBreakdown },
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
+    HumanDesignChart { chart: crate::human_design::Bodygraph },
     ShareQr { bundle: crate::share::ShareQrBundle },
     TextQr { frame: crate::share::QrFrameOut },
     ChartCode {
@@ -3341,6 +3345,14 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 )
             } else {
                 CommandResult::Error { reason: "Actual-Sky mode is not switched on".into() }
+            }
+        }
+
+        Command::GetHumanDesignChart { jd_ut } => {
+            if crate::ui_theme::is_experiment_unlocked("human_design") {
+                ok_res!(crate::human_design::compute_human_design(*jd_ut), HumanDesignChart { chart })
+            } else {
+                CommandResult::Error { reason: "The Human Design lens is not switched on".into() }
             }
         }
 
@@ -6658,6 +6670,10 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             band_deg: d.opt_num(5, &["band_deg", "band"], "number", "band_deg")?,
         }),
 
+        "gethumandesignchart" | "humandesign" => Ok(Command::GetHumanDesignChart {
+            jd_ut: d.req_num(0, &["jd_ut", "jd"], "number", "jd_ut", "GetHumanDesignChart requires (jd_ut)")?,
+        }),
+
         "attachcasemedia" | "attachmedia" => Ok(Command::AttachCaseMedia {
             case_id: d.req_str(0, &["case_id", "id"], "AttachCaseMedia requires (case_id, source_path[, caption, display_name])")?,
             source_path: d.req_str(1, &["source_path", "path"], "AttachCaseMedia requires (case_id, source_path)")?,
@@ -8064,7 +8080,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              GetLunations, GetLunationContext, ListCases, GetCase, CreateCase, UpdateCaseMeta, \
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
-             GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, GetActualSkyFrame, EncodeChartShareQr, \
+             GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, GetActualSkyFrame, GetHumanDesignChart, EncodeChartShareQr, \
              EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \

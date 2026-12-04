@@ -545,8 +545,7 @@ mod tests {
 
     #[test]
     fn analysis_in_actual_sky_names_constellations_and_drops_sign_techniques() {
-        let mut o = crate::chart_settings::DefaultChartSettings::default();
-        o.zodiac_mode = "actual_sky".into();
+        let o = crate::chart_settings::DefaultChartSettings { zodiac_mode: "actual_sky".into(), ..Default::default() };
         let a = crate::analysis::compute_full_chart_analysis_with_options(2_461_014.5, 51.5, 0.0, "W", None, None, &[], Some(&o))
             .unwrap();
         assert_eq!(a.framework.as_deref(), Some("actual_sky"));
