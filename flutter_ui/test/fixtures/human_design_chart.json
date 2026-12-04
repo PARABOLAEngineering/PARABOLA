@@ -1,223 +1,235 @@
 {
-  "designJdUt": 2449795.4,
+  "designJdUt": 2460925.96677052,
   "personality": [
     {
       "body": "Sun",
-      "lon": 84.2,
-      "gate": 12,
+      "lon": 253.0944517207285,
+      "gate": 5,
       "line": 2
     },
     {
       "body": "Earth",
-      "lon": 264.2,
-      "gate": 11,
+      "lon": 73.0944517207285,
+      "gate": 35,
       "line": 2
     },
     {
       "body": "Moon",
-      "lon": 213.7,
-      "gate": 28,
-      "line": 2
+      "lon": 73.55097046685712,
+      "gate": 35,
+      "line": 3
     },
     {
       "body": "North Node",
-      "lon": 170.1,
-      "gate": 47,
-      "line": 4
+      "lon": 343.71842511973506,
+      "gate": 63,
+      "line": 3
     },
     {
       "body": "South Node",
-      "lon": 350.1,
-      "gate": 22,
-      "line": 4
+      "lon": 163.718425119735,
+      "gate": 64,
+      "line": 3
     },
     {
       "body": "Mercury",
-      "lon": 70.3,
-      "gate": 16,
+      "lon": 232.85868436221395,
+      "gate": 43,
       "line": 5
     },
     {
       "body": "Venus",
-      "lon": 101.9,
-      "gate": 39,
-      "line": 3
+      "lon": 245.22740609532468,
+      "gate": 34,
+      "line": 6
     },
     {
       "body": "Mars",
-      "lon": 150.4,
-      "gate": 59,
-      "line": 1
+      "lon": 262.26798395709426,
+      "gate": 26,
+      "line": 6
     },
     {
       "body": "Jupiter",
-      "lon": 232.5,
-      "gate": 43,
+      "lon": 114.25796591344022,
+      "gate": 62,
       "line": 4
     },
     {
       "body": "Saturn",
-      "lon": 290.8,
-      "gate": 61,
-      "line": 1
+      "lon": 355.1996842720224,
+      "gate": 36,
+      "line": 3
     },
     {
       "body": "Uranus",
-      "lon": 298.6,
-      "gate": 60,
-      "line": 3
+      "lon": 58.88867079000124,
+      "gate": 8,
+      "line": 5
     },
     {
       "body": "Neptune",
-      "lon": 276.1,
-      "gate": 58,
-      "line": 3
+      "lon": 359.38113843675575,
+      "gate": 25,
+      "line": 2
     },
     {
       "body": "Pluto",
-      "lon": 239.9,
-      "gate": 14,
+      "lon": 301.99139339256976,
+      "gate": 60,
       "line": 6
     }
   ],
   "design": [
     {
       "body": "Sun",
-      "lon": -3.8,
-      "gate": 36,
+      "lon": 165.09445172059603,
+      "gate": 64,
       "line": 4
     },
     {
       "body": "Earth",
-      "lon": 176.2,
-      "gate": 6,
+      "lon": 345.094451720596,
+      "gate": 63,
       "line": 4
     },
     {
       "body": "Moon",
-      "lon": 12.5,
-      "gate": 21,
-      "line": 4
+      "lon": 341.27108346340617,
+      "gate": 37,
+      "line": 6
     },
     {
       "body": "North Node",
-      "lon": 174.9,
-      "gate": 6,
-      "line": 3
-    },
-    {
-      "body": "South Node",
-      "lon": 354.9,
-      "gate": 36,
-      "line": 3
-    },
-    {
-      "body": "Mercury",
-      "lon": 343.0,
-      "gate": 63,
+      "lon": 348.3336158452272,
+      "gate": 22,
       "line": 2
     },
     {
-      "body": "Venus",
-      "lon": 30.6,
-      "gate": 3,
-      "line": 5
+      "body": "South Node",
+      "lon": 168.3336158452272,
+      "gate": 47,
+      "line": 2
     },
     {
-      "body": "Mars",
-      "lon": 108.2,
-      "gate": 53,
+      "body": "Mercury",
+      "lon": 159.48684272832207,
+      "gate": 40,
       "line": 4
     },
     {
-      "body": "Jupiter",
-      "lon": 226.0,
-      "gate": 1,
+      "body": "Venus",
+      "lon": 135.3476121219674,
+      "gate": 7,
       "line": 3
+    },
+    {
+      "body": "Mars",
+      "lon": 200.13352925328098,
+      "gate": 57,
+      "line": 6
+    },
+    {
+      "body": "Jupiter",
+      "lon": 109.0009418055392,
+      "gate": 53,
+      "line": 5
     },
     {
       "body": "Saturn",
-      "lon": 293.1,
-      "gate": 61,
-      "line": 3
+      "lon": 359.5604387279401,
+      "gate": 25,
+      "line": 2
     },
     {
       "body": "Uranus",
-      "lon": 297.9,
-      "gate": 60,
+      "lon": 61.463030423719616,
+      "gate": 20,
       "line": 2
     },
     {
       "body": "Neptune",
-      "lon": 275.8,
-      "gate": 58,
-      "line": 3
+      "lon": 1.1954170018838675,
+      "gate": 25,
+      "line": 4
     },
     {
       "body": "Pluto",
-      "lon": 239.2,
-      "gate": 14,
+      "lon": 301.66824573105725,
+      "gate": 60,
       "line": 6
     }
   ],
   "activeGates": [
-    1,
-    3,
-    6,
-    11,
-    12,
-    14,
-    16,
-    21,
+    5,
+    7,
+    8,
+    20,
     22,
-    28,
+    25,
+    26,
+    34,
+    35,
     36,
-    39,
+    37,
+    40,
     43,
     47,
     53,
-    58,
-    59,
+    57,
     60,
-    61,
-    63
+    62,
+    63,
+    64
   ],
   "definedChannels": [
     [
-      3,
-      60
+      20,
+      34
     ],
     [
-      6,
-      59
+      20,
+      57
     ],
     [
-      12,
-      22
+      34,
+      57
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      37,
+      40
+    ],
+    [
+      47,
+      64
     ]
   ],
   "definedCenters": [
-    "throat",
-    "sacral",
-    "solar_plexus",
-    "root"
-  ],
-  "openCenters": [
     "head",
     "ajna",
-    "g",
+    "throat",
     "heart",
+    "sacral",
+    "solar_plexus",
     "spleen"
+  ],
+  "openCenters": [
+    "g",
+    "root"
   ],
   "hdType": "Manifesting Generator",
   "authority": "Emotional",
-  "definition": "Single",
+  "definition": "Split",
   "profile": "2/4",
   "incarnationCross": {
-    "personalitySun": 12,
-    "personalityEarth": 11,
-    "designSun": 36,
-    "designEarth": 6,
+    "personalitySun": 5,
+    "personalityEarth": 35,
+    "designSun": 64,
+    "designEarth": 63,
     "angle": "Right Angle"
   }
 }

@@ -32,16 +32,16 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('hd_about_link')), findsOneWidget);
-    // Activation lists are real text: Personality Sun in gate 12 line 2.
-    expect(find.text('12.2'), findsWidgets);
+    // Activation lists are real text: Personality Sun in gate 5 line 2.
+    expect(find.text('5.2'), findsWidgets);
 
     expect(
-      find.bySemanticsLabel('Sacral centre, defined, gates 3, 14 and 59 active'),
+      find.bySemanticsLabel('Sacral centre, defined, gates 5 and 34 active'),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('Head centre, open, gates 61 and 63 active'),
+    expect(find.bySemanticsLabel('Head centre, defined, gates 63 and 64 active'),
         findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^Channel 3 to 60, Sacral to Root')),
+    expect(find.bySemanticsLabel(RegExp(r'^Channel 20 to 34, Throat to Sacral')),
         findsOneWidget);
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     expect(tester.takeException(), isNull);
