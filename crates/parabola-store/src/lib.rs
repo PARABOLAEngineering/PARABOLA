@@ -13,6 +13,7 @@ pub mod profiles;
 pub mod knowledge_model;
 pub mod knowledge;
 pub mod knowledge_zodiac;
+pub mod knowledge_human_design;
 pub mod knowledge_i18n;
 pub mod sabian;
 pub mod notifications;

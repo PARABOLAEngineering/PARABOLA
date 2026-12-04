@@ -2525,6 +2525,14 @@ class ParabolaBridge {
         'article',
       );
 
+  /// Human Design positions, gates, channels and labels for a birth moment
+  /// (hidden `human_design` experiment).
+  Map<String, dynamic>? getHumanDesignChart(double jdUt) => _dispatchMap(
+        {'GetHumanDesignChart': {'jd_ut': jdUt}},
+        'HumanDesignChart',
+        'chart',
+      );
+
   Map<String, dynamic>? listTraditionLenses() =>
       _dispatchMap('ListTraditionLenses', 'TraditionLensesListed');
 
