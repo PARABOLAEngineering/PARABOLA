@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_ui/ffi_bridge.dart';
 import 'package:flutter_ui/screens/human_design_screen.dart';
 import 'package:flutter_ui/theme.dart';
 
@@ -46,5 +47,20 @@ void main() {
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     expect(tester.takeException(), isNull);
     semantics.dispose();
+  });
+
+  test('getHumanDesignChart refuses while locked and answers once unlocked', () {
+    if (!ParabolaBridge.isAvailable) return;
+    final bridge = ParabolaBridge();
+    void unlock(bool on) => bridge.dispatchIntent({
+          'SetExperimentUnlocked': {'id': 'human_design', 'unlocked': on},
+        });
+    expect(() => bridge.getHumanDesignChart(2461014.5), throwsA(anything));
+    unlock(true);
+    addTearDown(() => unlock(false));
+    final live = bridge.getHumanDesignChart(2461014.5)!;
+    for (final k in ['hdType', 'authority', 'profile', 'definition', 'definedCenters']) {
+      expect(live[k], chart[k], reason: k);
+    }
   });
 }
