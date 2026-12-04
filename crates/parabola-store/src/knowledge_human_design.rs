@@ -8,7 +8,6 @@
 
 use std::sync::OnceLock;
 
-use crate::knowledge::make_knowledge_deep_link;
 use crate::knowledge_model::{KnowledgeArticle, ScienceFact};
 
 pub const EXPERIMENT_ID: &str = "human_design";
@@ -107,7 +106,7 @@ fn article(
 ) -> KnowledgeArticle {
     let slug = format!("{SLUG_PREFIX}{tail}");
     KnowledgeArticle {
-        deep_link_uri: make_knowledge_deep_link(&slug),
+        deep_link_uri: format!("parabola://v1/knowledge/{}", slug.trim_start_matches("kb://")),
         slug,
         category: "traditions".to_string(),
         title: title.to_string(),

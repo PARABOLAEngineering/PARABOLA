@@ -1030,10 +1030,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   String get _effectiveChartStyle {
-    // An Actual-Sky chart opens on the band; only the wheel is offered beside it.
-    if (_winding?.isActualSky == true) {
-      return _chartStyleOverride == 'western_wheel' ? 'western_wheel' : 'actual_sky';
-    }
+    // An Actual-Sky chart has no 30° signs, so the wheel's sign ring would mislead.
+    if (_winding?.isActualSky == true) return 'actual_sky';
     final raw = _chartStyleOverride ??
         (_preferUserDefaults
             ? _effectiveBaseSettings.chartStyle
@@ -4657,8 +4655,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in [
-            ('western_wheel', 'Wheel', PIcons.adjust_rounded, 'Wheel chart'),
             if (!sky) ...const [
+              ('western_wheel', 'Wheel', PIcons.adjust_rounded, 'Wheel chart'),
               ('vedic_north', 'North Sq', PIcons.grid_view_rounded, 'North Indian square chart'),
               ('vedic_south', 'South Sq', PIcons.apps_rounded, 'South Indian square chart'),
             ],

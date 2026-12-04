@@ -270,7 +270,7 @@ pub struct AnalyzedPlanet {
     pub d60_is_benefic: Option<bool>,
     /// Set only in Actual-Sky mode: the IAU constellation this body is in.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub constellation: Option<crate::actual_sky::ConstellationPlacement>,
+    pub constellation: Option<crate::constellations::ConstellationPlacement>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

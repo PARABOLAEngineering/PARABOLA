@@ -1002,7 +1002,7 @@ pub fn compute_full_chart_analysis_with_options(
     };
     if actual_sky {
         let mut base = base;
-        crate::actual_sky::annotate_analysis(&mut base);
+        annotate_actual_sky(&mut base);
         return Ok(base);
     }
     if let Some(o) = opts
@@ -1017,6 +1017,20 @@ pub fn compute_full_chart_analysis_with_options(
         ));
     }
     Ok(base)
+}
+
+/// Swaps 30° sign judgements for constellations in a finished analysis.
+/// Dignity and nakshatra are sign-based, so they become not defined here.
+fn annotate_actual_sky(a: &mut FullChartAnalysis) {
+    for p in &mut a.planets {
+        p.constellation = Some(crate::constellations::place_true_of_date(p.ra, p.dec, a.jd_tt));
+        p.dignity = None;
+        p.nakshatra = None;
+        p.nakshatra_index = None;
+        p.nakshatra_pada = None;
+        p.nakshatra_lord = None;
+    }
+    a.framework = Some("actual_sky".to_string());
 }
 
 /// Lightweight sidereal-aware `(body_id, name, lon_deg, speed_lon_deg_per_day)` computation

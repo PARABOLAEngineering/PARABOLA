@@ -29,5 +29,6 @@ pub mod phenomena;
 pub mod temporal;
 pub mod planetarium;
 pub mod actual_sky;
+pub mod constellations;
 pub mod human_design;
 pub mod body_categories;
