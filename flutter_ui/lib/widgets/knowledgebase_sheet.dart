@@ -9,6 +9,7 @@ import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/platform_service.dart';
+import '../accessibility/astro_semantics.dart' show announceForAccessibility;
 import '../theme.dart';
 import 'ios_chrome.dart';
 import 'nakshatra_pictograms.dart';
@@ -1179,6 +1180,10 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               },
             ),
           ],
+          if (kExperimentUnlockArticles.containsKey(slug)) ...[
+            const SizedBox(height: 10),
+            ExperimentUnlockCard(slug: slug),
+          ],
           const SizedBox(height: 14),
           Builder(
             builder: (context) {
@@ -2185,3 +2190,96 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
   }
 }
 
+// ── Hidden experiments ─────────────────────────────────────────────────────
+
+typedef ExperimentUnlockText = ({
+  String id,
+  String blurb,
+  String turnOn,
+  String turnOff,
+  String onMessage,
+  String offMessage,
+});
+
+/// The only way into the hidden modes: a card at the end of one article each.
+const Map<String, ExperimentUnlockText> kExperimentUnlockArticles = {
+  'kb://astronomy/where-is-ophiuchus': (
+    id: 'actual_sky',
+    blurb: 'An experimental mode places each body in the IAU constellation '
+        'it actually appears in, Ophiuchus included. Signs, dignities and '
+        'other 30° techniques are not defined there.',
+    turnOn: 'Show me the actual sky',
+    turnOff: 'Hide Actual-Sky mode',
+    onMessage: 'Actual-Sky mode is on. Open a chart and choose Sky above the '
+        'wheel, or pick Actual sky in Chart defaults.',
+    offMessage: 'Actual-Sky mode is off. Your default zodiac is tropical again.',
+  ),
+  'kb://traditions/human-design': (
+    id: 'human_design',
+    blurb: 'An experimental lens adds Human Design readings next to the '
+        'astrology. It is a separate system and is labelled as such.',
+    turnOn: 'Turn on the Human Design lens',
+    turnOff: 'Turn off the Human Design lens',
+    onMessage: 'The Human Design lens is on.',
+    offMessage: 'The Human Design lens is off.',
+  ),
+};
+
+/// Switch for the hidden experiment tied to [slug]; nothing for other articles.
+class ExperimentUnlockCard extends StatelessWidget {
+  final String slug;
+  const ExperimentUnlockCard({super.key, required this.slug});
+
+  @override
+  Widget build(BuildContext context) {
+    final exp = kExperimentUnlockArticles[slug];
+    if (exp == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: AppThemeController.instance,
+      builder: (context, _) {
+        final ctrl = AppThemeController.instance;
+        final on = ctrl.isExperimentUnlocked(exp.id);
+        return Container(
+          key: Key('experiment_unlock_card_${exp.id}'),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppTheme.secondary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.4)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'EXPERIMENTAL',
+                style: TextStyle(
+                  color: AppTheme.secondary,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.0,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(exp.blurb,
+                  style: TextStyle(color: AppTheme.text, fontSize: 13, height: 1.4)),
+              const SizedBox(height: 10),
+              FilledButton.icon(
+                key: Key('experiment_unlock_button_${exp.id}'),
+                icon: Icon(on ? PIcons.visibility_off_outlined : PIcons.public_rounded,
+                    size: 16),
+                label: Text(on ? exp.turnOff : exp.turnOn),
+                onPressed: () {
+                  ctrl.setExperimentUnlocked(exp.id, !on);
+                  final msg = on ? exp.offMessage : exp.onMessage;
+                  announceForAccessibility(context, msg);
+                  ScaffoldMessenger.maybeOf(context)
+                      ?.showSnackBar(SnackBar(content: Text(msg)));
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
