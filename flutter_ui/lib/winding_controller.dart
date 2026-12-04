@@ -44,6 +44,9 @@ class WindingController extends ChangeNotifier {
   String get displayNatalMoment =>
       formatChartMoment(natalJd, lat: lat, lon: lon, hasLocation: hasLocation);
   String zodiacMode = 'Tropical';
+  /// `actual_sky` when bodies are placed in IAU constellations, else null.
+  String? framework;
+  bool get isActualSky => framework == 'actual_sky';
   double ayanamsaDeg = 0.0;
   double lahiriAyanamsaDeg = 23.853222;
   double trueObliquityDeg = 23.4393;
@@ -444,6 +447,7 @@ class WindingController extends ChangeNotifier {
     analysis = data;
     utcDatetime = (data['utcDatetime'] as String?) ?? formatJdUtc(currentJd);
     zodiacMode = (data['zodiacMode'] as String?) ?? 'Tropical';
+    framework = data['framework'] as String?;
     ayanamsaDeg = (data['ayanamsaDeg'] as num?)?.toDouble() ?? 0.0;
     lahiriAyanamsaDeg =
         (data['lahiriAyanamsaDeg'] as num?)?.toDouble() ?? lahiriAyanamsaDeg;
@@ -478,6 +482,18 @@ class WindingController extends ChangeNotifier {
       final p = (raw as Map).cast<String, dynamic>();
       final name = p['name'] as String? ?? '?';
       final lonDeg = (p['lon'] as num).toDouble();
+      final con = p['constellation'];
+      if (con is Map) {
+        // Actual sky: the ecliptic longitude and the constellation, no 30° sign.
+        final total = (((lonDeg % 360) + 360) % 360 * 60).round();
+        return {
+          ...p,
+          'glyph': bodyGlyph(name),
+          'formatted':
+              '${(total ~/ 60).toString().padLeft(3, '0')}°${(total % 60).toString().padLeft(2, '0')}\' ${con['name'] ?? ''}',
+          'angle': (lonDeg + 180.0) % 360.0,
+        };
+      }
       final deg = (p['deg'] as num).toInt();
       final min = (p['min'] as num).toInt();
       final sec = (p['sec'] as num).toInt();

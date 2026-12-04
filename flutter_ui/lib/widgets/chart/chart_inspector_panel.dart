@@ -764,7 +764,13 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 accentColor: AppTheme.secondary,
                 icon: PIcons.menu_book_rounded,
               ),
-              if (lon != null) ...[
+              if (planet['constellation'] is Map)
+                Text(
+                  'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.',
+                  key: const Key('inspector_actual_sky_not_defined'),
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                )
+              else if (lon != null) ...[
                 _kbPill(
                   key: const Key('inspector_sign_tooltip_pill'),
                   tooltip: signHoverSummary(signMeta.index),

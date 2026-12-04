@@ -45,8 +45,11 @@ String formatSpokenPlanet(
       .map((e) => e.toString())
       .toList();
 
+  final con = planet['constellation'];
   final parts = <String>[
-    if (uncSpan > 0.8 && possibleSigns.isNotEmpty)
+    if (con is Map)
+      '$name$rx in ${con['name']}${_boundaryPhrase(con)}$oob'
+    else if (uncSpan > 0.8 && possibleSigns.isNotEmpty)
       '$name$rx centered near ${formatSpokenSignLon(lon)}, spanning ${uncSpan.toStringAsFixed(1)} degrees across ${possibleSigns.join(" or ")}'
     else
       '$name$rx at ${formatSpokenSignLon(lon)}$oob',
@@ -62,6 +65,14 @@ String formatSpokenPlanet(
     parts.add('in $dignity');
   }
   return parts.join(', ');
+}
+
+/// ", 1.2 degrees from the Scorpius boundary" for an Actual-Sky constellation.
+String _boundaryPhrase(Map con) {
+  final n = con['nearestNeighbour'];
+  final d = (con['boundaryDistDeg'] as num?)?.toDouble();
+  if (n is! Map || d == null) return '';
+  return ', ${d.toStringAsFixed(1)} degrees from the ${n['name']} boundary';
 }
 
 String formatSpokenAspect(Map<String, dynamic> aspect) {

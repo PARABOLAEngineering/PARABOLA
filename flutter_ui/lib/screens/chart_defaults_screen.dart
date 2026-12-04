@@ -658,11 +658,13 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       labelFontSize: 12,
                       selectedValue: defs.zodiacMode,
                       keyOf: (v) => Key('chart_defaults_zodiac_$v'),
-                      options: const [
+                      options: [
                         ('tropical', 'Tropical'),
                         ('sidereal', 'Sidereal'),
                         ('draconic', 'Draconic (0°♈ = Node)'),
                         ('custom_offset', 'Custom Offset °'),
+                        if (ctrl.isExperimentUnlocked('actual_sky'))
+                          ('actual_sky', 'Actual sky (experimental)'),
                       ],
                       onSelected: (v) => _update(defs.copyWith(zodiacMode: v)),
                     ),

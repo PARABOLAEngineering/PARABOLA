@@ -22,6 +22,8 @@ import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
+import '../planetarium/actual_sky_band.dart';
+import '../planetarium/actual_sky_frame.dart';
 import '../widgets/chart/computation_hub_sheet.dart';
 import '../widgets/liquid_glass.dart';
 import 'create_case_screen.dart';
@@ -1027,13 +1029,62 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   String get _effectiveChartStyle {
+    // An Actual-Sky chart opens on the band; only the wheel is offered beside it.
+    if (_winding?.isActualSky == true) {
+      return _chartStyleOverride == 'western_wheel' ? 'western_wheel' : 'actual_sky';
+    }
     final raw = _chartStyleOverride ??
         (_preferUserDefaults
             ? _effectiveBaseSettings.chartStyle
             : ((_caseData?['chartStyle'] as String?) ??
                 _effectiveBaseSettings.chartStyle));
     if (raw == 'vedic_north' || raw == 'vedic_south') return raw;
+    if (raw == 'actual_sky' &&
+        AppThemeController.instance.isExperimentUnlocked('actual_sky')) {
+      return raw;
+    }
     return 'western_wheel';
+  }
+
+  ActualSkyFrame? _skyFrame;
+  String? _skyFrameKey;
+
+  Widget _buildActualSkyView(WindingController w, double size) {
+    final key = '${w.currentJd}|${w.lat}|${w.lon}|${w.hasLocation}|${w.bodyIds.join(',')}';
+    if (key != _skyFrameKey) {
+      _skyFrameKey = key;
+      Map<String, dynamic>? raw;
+      try {
+        raw = ParabolaBridge.isAvailable
+            ? ParabolaBridge().getActualSkyFrame(
+                jdUt: w.currentJd,
+                lat: w.hasLocation ? w.lat : null,
+                lon: w.hasLocation ? w.lon : null,
+                bodyIds: w.bodyIds,
+              )
+            : null;
+      } catch (_) {}
+      _skyFrame = raw == null ? null : ActualSkyFrame.fromWire(raw);
+    }
+    final frame = _skyFrame;
+    final sel = _selectedPlanetIndex;
+    final focusId = sel != null && sel < w.planets.length
+        ? (w.planets[sel]['id'] as num?)?.toInt()
+        : null;
+    return SizedBox(
+      key: const Key('chart_actual_sky_view'),
+      width: size,
+      height: math.min(size * 0.62, 380.0),
+      child: frame == null
+          ? Center(
+              child: Text('The actual sky is not available for this chart.',
+                  style: TextStyle(color: AppTheme.textMuted)),
+            )
+          : ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: ActualSkyBand(frame: frame, focusBodyId: focusId),
+            ),
+    );
   }
 
   String get _effectiveVedicLabelStyle {
@@ -1057,7 +1108,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       w.isSidereal ? 0.0 : w.lahiriAyanamsaDeg;
 
   bool _shouldShowBakedDashas(WindingController w) =>
-      w.isSidereal || _effectiveChartStyle != 'western_wheel';
+      !w.isActualSky &&
+      (w.isSidereal || _effectiveChartStyle.startsWith('vedic_'));
 
   void _syncChartDashaSubscription() {
     final cid = _currentCaseId;
@@ -3863,6 +3915,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   Widget _buildWheelView(WindingController w, double wheelSize) {
+    if (_effectiveChartStyle == 'actual_sky') {
+      return _buildActualSkyView(w, wheelSize);
+    }
     final tlFrame = _timeline?.currentFrame;
     final hasStaticBiwheel =
         _biwheelOuterChartArgs != null && _comparisonOuterPlanets.isNotEmpty;
@@ -4564,6 +4619,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final style = _effectiveChartStyle;
     final labelStyle = _effectiveVedicLabelStyle;
     final showNakshatras = _effectiveShowNakshatras;
+    // Nakshatras, vargas and square charts are sign-based: not defined there.
+    final sky = w.isActualSky;
     return Container(
       key: const Key('chart_style_switcher'),
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
@@ -4578,10 +4635,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          for (final opt in const [
+          for (final opt in [
             ('western_wheel', 'Wheel', PIcons.adjust_rounded, 'Wheel chart'),
-            ('vedic_north', 'North Sq', PIcons.grid_view_rounded, 'North Indian square chart'),
-            ('vedic_south', 'South Sq', PIcons.apps_rounded, 'South Indian square chart'),
+            if (!sky) ...const [
+              ('vedic_north', 'North Sq', PIcons.grid_view_rounded, 'North Indian square chart'),
+              ('vedic_south', 'South Sq', PIcons.apps_rounded, 'South Indian square chart'),
+            ],
+            if (sky || AppThemeController.instance.isExperimentUnlocked('actual_sky'))
+              ('actual_sky', 'Sky', PIcons.public_rounded, 'Actual sky, constellations along the ecliptic'),
           ])
             _switcherPill(
               semanticLabel: opt.$4,
@@ -4597,11 +4658,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               label: opt.$2,
               onTap: () {
                 setState(() => _chartStyleOverride = opt.$1);
-                if (opt.$1 != 'western_wheel' && _liveDashaTimeline == null) {
+                if (opt.$1.startsWith('vedic_') && _liveDashaTimeline == null) {
                   _refreshChartDasha(w);
                 }
               },
             ),
+          if (!sky)
           _switcherPill(
             key: const Key('chart_nakshatras_toggle_btn'),
             active: showNakshatras,
@@ -4616,7 +4678,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             onTap: () =>
                 setState(() => _showNakshatrasOverride = !showNakshatras),
           ),
-          if (style != 'western_wheel')
+          if (style.startsWith('vedic_'))
             for (final vs in const [
               ('vedic_abbr', 'Ab', 'Planet abbreviations'),
               ('western_glyphs', '☉', 'Planet glyphs'),
@@ -4632,8 +4694,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 label: vs.$2,
                 onTap: () => setState(() => _vedicLabelStyleOverride = vs.$1),
               ),
-          _buildVargaSwitcherPill(w),
-          if (w.vargaDivision != 'D1')
+          if (!sky) _buildVargaSwitcherPill(w),
+          if (!sky && w.vargaDivision != 'D1')
             _switcherPill(
               key: const Key('chart_varga_reset_d1_btn'),
               active: false,

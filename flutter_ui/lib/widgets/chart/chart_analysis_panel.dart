@@ -278,11 +278,20 @@ class _AnalysisTabPanel extends StatelessWidget {
           const SizedBox(height: 14),
           if (effectiveTab == 0) _buildPlanetsTab(),
           if (effectiveTab == 1) _buildHousesTab(context),
-          if (effectiveTab == 2) _buildLotsTab(context),
+          if (controller.isActualSky && (effectiveTab == 2 || effectiveTab == 6))
+            Text(
+              effectiveTab == 2
+                  ? 'Lots are not defined in Actual-Sky mode: they are read by 30° sign.'
+                  : 'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.',
+              key: const Key('actual_sky_tab_not_defined'),
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            )
+          else if (effectiveTab == 2) _buildLotsTab(context),
           if (effectiveTab == 3) _buildAspectsTab(context),
           if (effectiveTab == 4) _buildMidpointsTab(),
           if (effectiveTab == 5) _buildFixedStarsTab(context),
-          if (effectiveTab == 6 && dashas.showTab) _buildDashasTab(context),
+          if (effectiveTab == 6 && dashas.showTab && !controller.isActualSky)
+            _buildDashasTab(context),
           if (effectiveTab == 7) _buildAsteroidsTab(context),
         ],
       ),
@@ -661,8 +670,20 @@ class _AnalysisTabPanel extends StatelessWidget {
       return Text('No planetary data.',
           style: TextStyle(color: AppTheme.textMuted));
     }
+    final sky = controller.isActualSky;
     return Column(
-      children: controller.planets.asMap().entries.map((entry) {
+      children: [
+        if (sky)
+          Padding(
+            key: const Key('actual_sky_not_defined_note'),
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              'Actual sky: each body is in the IAU constellation it appears in. '
+              'Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
+            ),
+          ),
+        ...controller.planets.asMap().entries.map((entry) {
         final i = entry.key;
         final p = entry.value;
         final isSelected = selectedPlanetIndex == i;
@@ -684,8 +705,14 @@ class _AnalysisTabPanel extends StatelessWidget {
           includeClock: AppThemeController.instance.accessibility.clockFaceWheelNavigation,
         );
         final planetLon = (p['lon'] as num?)?.toDouble();
-        final planetSabian =
-            planetLon != null ? resolveSabianSummaryForLon(planetLon) : null;
+        final planetSabian = planetLon != null && !sky
+            ? resolveSabianSummaryForLon(planetLon)
+            : null;
+        final con = p['constellation'];
+        final neighbour = con is Map ? con['nearestNeighbour'] : null;
+        final skyNote = neighbour is Map
+            ? ' • ${((con['boundaryDistDeg'] as num?) ?? 0).toStringAsFixed(1)}° from ${neighbour['name']}'
+            : '';
 
         return Semantics(
           button: true,
@@ -813,8 +840,9 @@ class _AnalysisTabPanel extends StatelessWidget {
                           Flexible(
                             child: Builder(builder: (posCtx) {
                               final pLon = (p['lon'] as num?)?.toDouble();
-                              final pSignIdx =
-                                  (p['signIndex'] as num?)?.toInt() ??
+                              final pSignIdx = sky
+                                  ? null
+                                  : (p['signIndex'] as num?)?.toInt() ??
                                       (pLon != null
                                           ? ((((pLon % 360.0) + 360.0) % 360.0) ~/
                                                   30.0)
@@ -853,7 +881,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${houseNum > 0 ? "H$houseNum" : "Houseless"} • ${speed >= 0 ? "+" : ""}${speed.toStringAsFixed(3)}°/d'
+                        '${houseNum > 0 ? "H$houseNum" : "Houseless"} • ${speed >= 0 ? "+" : ""}${speed.toStringAsFixed(3)}°/d$skyNote'
                         '${p['crossesSignBoundary'] == true && possibleSigns.isNotEmpty ? " • Signs: ${possibleSigns.join("/")}" : ""}',
                         style: TextStyle(
                             color: AppTheme.textMuted, fontSize: 10),
@@ -879,7 +907,8 @@ class _AnalysisTabPanel extends StatelessWidget {
           ),
         ),
         );
-      }).toList(),
+      }),
+      ],
     );
   }
 
