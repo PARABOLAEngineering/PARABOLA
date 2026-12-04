@@ -183,6 +183,9 @@ pub fn compute_full_chart_analysis_with_options(
         hsys
     };
     let hsys_char = hsys_raw.trim().chars().next().unwrap_or('W').to_ascii_uppercase();
+    let actual_sky = opts.is_some_and(|o| o.zodiac_mode == "actual_sky");
+    // Whole-sign houses are 30° signs; the actual sky keeps only spatial (quadrant) houses.
+    let hsys_char = if actual_sky && matches!(hsys_char, 'W' | 'N') { 'O' } else { hsys_char };
 
     let (base_iflag, is_topocentric) = base_planet_iflag(opts);
     let (eff_sidereal_cfg_owned, eff_sidereal_ayanamsa) =
@@ -766,6 +769,7 @@ pub fn compute_full_chart_analysis_with_options(
             is_pushkara_bhaga: None,
             d60_deity: None,
             d60_is_benefic: None,
+            constellation: None,
         });
     }
 
@@ -994,7 +998,13 @@ pub fn compute_full_chart_analysis_with_options(
         profile_digest: None,
         varga_division: None,
         varga_meta: None,
+        framework: None,
     };
+    if actual_sky {
+        let mut base = base;
+        crate::actual_sky::annotate_analysis(&mut base);
+        return Ok(base);
+    }
     if let Some(o) = opts
         && !o.varga_division.eq_ignore_ascii_case("D1")
         && let Ok(div) = crate::vedic::varga::VargaDivision::from_code(&o.varga_division)

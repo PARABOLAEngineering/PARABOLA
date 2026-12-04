@@ -268,6 +268,9 @@ pub struct AnalyzedPlanet {
     pub d60_deity: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub d60_is_benefic: Option<bool>,
+    /// Set only in Actual-Sky mode: the IAU constellation this body is in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constellation: Option<crate::actual_sky::ConstellationPlacement>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -342,6 +345,9 @@ pub struct FullChartAnalysis {
     pub vertex: f64,
     pub cusps: Vec<f64>,
     pub planets: Vec<AnalyzedPlanet>,
+    /// `"actual_sky"` when signs are replaced by constellations; absent for 30° zodiacs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub framework: Option<String>,
     pub lots: Vec<AnalyzedLot>,
     pub aspects: Vec<AnalyzedAspect>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

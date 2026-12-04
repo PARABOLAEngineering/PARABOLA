@@ -427,7 +427,7 @@ pub fn gcrs_to_mean_equator_matrix(jd_tt: f64, prec_code: i32, bias_code: i32) -
 /// The `R_x(eps_A)` tilt uses the *mean* obliquity, so this is the plain
 /// precession-only ecliptic frame (no nutation).
 #[inline]
-fn gcrs_to_mean_ecliptic_matrix(jd_tt: f64, prec_code: i32, bias_code: i32) -> Mat3 {
+pub fn gcrs_to_mean_ecliptic_matrix(jd_tt: f64, prec_code: i32, bias_code: i32) -> Mat3 {
     let eps = mean_obliquity_rad(jd_tt, prec_code);
     mat3_mul(
         &rot_x(eps),

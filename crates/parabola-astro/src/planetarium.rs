@@ -134,18 +134,18 @@ pub struct PlanetariumFrame {
     pub horizon_scenery: HorizonSceneryProfile,
 }
 
-struct StarDef {
-    id: &'static str,
-    name: &'static str,
-    con: &'static str,
-    ra_deg: f64,
-    dec_deg: f64,
-    mag: f64,
-    bv: f64,
+pub(crate) struct StarDef {
+    pub(crate) id: &'static str,
+    pub(crate) name: &'static str,
+    pub(crate) con: &'static str,
+    pub(crate) ra_deg: f64,
+    pub(crate) dec_deg: f64,
+    pub(crate) mag: f64,
+    pub(crate) bv: f64,
 }
 
 // Catalog of bright J2000 stars (Zodiacal constellations + major N/S constellations).
-const STARS: &[StarDef] = &[
+pub(crate) const STARS: &[StarDef] = &[
     // Aries
     StarDef { id: "alf_ari", name: "Hamal", con: "Ari", ra_deg: 31.793, dec_deg: 23.462, mag: 2.01, bv: 1.15 },
     StarDef { id: "bet_ari", name: "Sheratan", con: "Ari", ra_deg: 28.660, dec_deg: 20.808, mag: 2.64, bv: 0.13 },
@@ -292,11 +292,32 @@ const STARS: &[StarDef] = &[
     StarDef { id: "bet_cru", name: "Mimosa", con: "Cru", ra_deg: 191.930, dec_deg: -59.689, mag: 1.25, bv: -0.23 },
     StarDef { id: "gam_cru", name: "Gacrux", con: "Cru", ra_deg: 187.791, dec_deg: -57.113, mag: 1.59, bv: 1.59 },
     StarDef { id: "alf_oph", name: "Rasalhague", con: "Oph", ra_deg: 263.734, dec_deg: 12.560, mag: 2.08, bv: 0.15 },
+    // Ophiuchus, Serpens and Cetus cross the ecliptic band; FK6 (CC0) J2000 positions.
+    // shortcut: bv is a neutral 0.6 placeholder (colour only), replace with catalogue B-V if one is added.
+    StarDef { id: "bet_oph", name: "Cebalrai", con: "Oph", ra_deg: 265.868, dec_deg: 4.567, mag: 2.76, bv: 0.6 },
+    StarDef { id: "kap_oph", name: "Kappa Oph", con: "Oph", ra_deg: 254.417, dec_deg: 9.375, mag: 3.19, bv: 0.6 },
+    StarDef { id: "del_oph", name: "Yed Prior", con: "Oph", ra_deg: 243.586, dec_deg: -3.694, mag: 2.73, bv: 0.6 },
+    StarDef { id: "zet_oph", name: "Zeta Oph", con: "Oph", ra_deg: 249.290, dec_deg: -10.567, mag: 2.54, bv: 0.6 },
+    StarDef { id: "nu_oph", name: "Nu Oph", con: "Oph", ra_deg: 269.757, dec_deg: -9.774, mag: 3.32, bv: 0.6 },
+    StarDef { id: "gam_oph", name: "Gamma Oph", con: "Oph", ra_deg: 266.973, dec_deg: 2.707, mag: 3.75, bv: 0.6 },
+    StarDef { id: "44_oph", name: "44 Oph", con: "Oph", ra_deg: 261.593, dec_deg: -24.175, mag: 4.16, bv: 0.6 },
+    StarDef { id: "alf_ser", name: "Unukalhai", con: "Ser", ra_deg: 236.067, dec_deg: 6.426, mag: 2.63, bv: 0.6 },
+    StarDef { id: "eps_ser", name: "Epsilon Ser", con: "Ser", ra_deg: 237.704, dec_deg: 4.478, mag: 3.71, bv: 0.6 },
+    StarDef { id: "gam_ser", name: "Gamma Ser", con: "Ser", ra_deg: 239.113, dec_deg: 15.662, mag: 3.85, bv: 0.6 },
+    StarDef { id: "kap_ser", name: "Kappa Ser", con: "Ser", ra_deg: 237.185, dec_deg: 18.142, mag: 4.09, bv: 0.6 },
+    StarDef { id: "eta_ser", name: "Eta Ser", con: "Ser", ra_deg: 275.328, dec_deg: -2.899, mag: 3.23, bv: 0.6 },
+    StarDef { id: "bet_cet", name: "Diphda", con: "Cet", ra_deg: 10.897, dec_deg: -17.987, mag: 2.04, bv: 0.6 },
+    StarDef { id: "alf_cet", name: "Menkar", con: "Cet", ra_deg: 45.570, dec_deg: 4.090, mag: 2.54, bv: 0.6 },
+    StarDef { id: "eta_cet", name: "Eta Cet", con: "Cet", ra_deg: 17.147, dec_deg: -10.182, mag: 3.46, bv: 0.6 },
+    StarDef { id: "tau_cet", name: "Tau Cet", con: "Cet", ra_deg: 26.017, dec_deg: -15.937, mag: 3.49, bv: 0.6 },
+    StarDef { id: "iot_cet", name: "Iota Cet", con: "Cet", ra_deg: 4.857, dec_deg: -8.824, mag: 3.56, bv: 0.6 },
+    StarDef { id: "the_cet", name: "Theta Cet", con: "Cet", ra_deg: 21.006, dec_deg: -8.183, mag: 3.60, bv: 0.6 },
+    StarDef { id: "del_cet", name: "Delta Cet", con: "Cet", ra_deg: 39.871, dec_deg: 0.329, mag: 4.08, bv: 0.6 },
     StarDef { id: "alf_hya", name: "Alphard", con: "Hya", ra_deg: 141.897, dec_deg: -8.659, mag: 1.99, bv: 1.44 },
     StarDef { id: "alf_crb", name: "Alphecca", con: "CrB", ra_deg: 233.672, dec_deg: 26.715, mag: 2.22, bv: -0.02 },
 ];
 
-const CONSTELLATION_LINES: &[(&str, &str, &str)] = &[
+pub(crate) const CONSTELLATION_LINES: &[(&str, &str, &str)] = &[
     // Aries
     ("Ari", "alf_ari", "bet_ari"),
     ("Ari", "bet_ari", "gam_ari"),
@@ -417,6 +438,24 @@ const CONSTELLATION_LINES: &[(&str, &str, &str)] = &[
     ("Lyr", "alf_lyr", "bet_lyr"),
     ("Lyr", "bet_lyr", "gam_lyr"),
     ("Lyr", "gam_lyr", "alf_lyr"),
+    // Ophiuchus, Serpens, Cetus (PARABOLA's own simple figures)
+    ("Oph", "alf_oph", "kap_oph"),
+    ("Oph", "kap_oph", "del_oph"),
+    ("Oph", "del_oph", "zet_oph"),
+    ("Oph", "zet_oph", "44_oph"),
+    ("Oph", "44_oph", "nu_oph"),
+    ("Oph", "nu_oph", "bet_oph"),
+    ("Oph", "bet_oph", "alf_oph"),
+    ("Oph", "bet_oph", "gam_oph"),
+    ("Ser", "kap_ser", "gam_ser"),
+    ("Ser", "gam_ser", "alf_ser"),
+    ("Ser", "alf_ser", "eps_ser"),
+    ("Cet", "iot_cet", "bet_cet"),
+    ("Cet", "bet_cet", "tau_cet"),
+    ("Cet", "bet_cet", "eta_cet"),
+    ("Cet", "eta_cet", "the_cet"),
+    ("Cet", "the_cet", "del_cet"),
+    ("Cet", "del_cet", "alf_cet"),
 ];
 
 /// Applies precomputed J2000->date transformation matrix to a star catalog vector.
