@@ -2208,6 +2208,35 @@ const ARTICLES: &[ArticleDef] = &[
             "Chris Brennan — Hellenistic Astrology: The Study of Fate and Fortune (2017), ch. 11",
         ],
     },
+    // Entrance to the hidden Human Design lens: always listed; the rest of the
+    // lens (knowledge_human_design.rs) appears only once the user unlocks it.
+    ArticleDef {
+        slug: "kb://traditions/human-design",
+        category: "traditions",
+        title: "Human Design (a modern synthesis)",
+        subtitle: "A 1987 system that blends the I Ching, the Tree of Life, chakras and Western astrology",
+        symbol: "⬡",
+        astronomy: "Human Design is calculated from two moments. The first is birth. The second, called the design moment, is the instant when the Sun stood 88° of ecliptic longitude earlier than at birth, roughly three months before. For both moments the positions of the Sun, Earth (the point opposite the Sun), Moon, the lunar nodes and the planets Mercury to Pluto are taken in the tropical zodiac. The 360° wheel is cut into 64 equal gates of 5.625° each, starting at 2° Aquarius, and every gate is split into six lines of 0.9375°. Each gate belongs to one of nine centres. Two gates joined in one of 36 fixed pairs make a channel, and a centre is called defined when a complete channel touches it.",
+        astrology: "Human Design is not a traditional astrology. It was introduced in 1987 by Alan Robert Krakower, who published under the name Ra Uru Hu. It combines several older systems — the 64 hexagrams of the I Ching, the Kabbalistic Tree of Life, the Hindu-Tantric chakras and Western astrological positions — with modern claims about neutrinos and genetics. None of these claims comes from the source traditions it draws on, and they are not supported by physics or biology. PARABOLA computes the positions and the bookkeeping that follows from them (gates, lines, channels, centres, the type and profile labels) and shows them on a diagram. It does not claim that the system describes a person, and it does not give advice on how to live. The Department of the Unseen offers Human Design in its spirit of unbiased exploration: as a modern system you can look at, compare and judge for yourself.",
+        preparation_notes: "Human Design stays hidden until you switch its lens on. Once it is on, a Human Design view appears in the chart screen, and articles on the types, authority, centres, channels, profiles, the 64 gates and the design moment join the knowledge base. Switch it off again in this article at any time.",
+        keywords: &["Human Design", "human design", "bodygraph", "body graph", "gates", "channels", "centres", "centers", "generator", "manifesting generator", "projector", "manifestor", "reflector", "authority", "profile", "incarnation cross", "Ra Uru Hu", "I Ching", "modern synthesis"],
+        related_slugs: &["kb://traditions/sabian-symbols", "kb://bodies/sun"],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Introduced", "1987, by Alan Robert Krakower (Ra Uru Hu)"),
+            FactPair("Design Moment", "Sun 88° of longitude before its birth position (≈ 88–89 days)"),
+            FactPair("Gates", "64 × 5.625°, starting at 2° Aquarius; 6 lines of 0.9375° each"),
+            FactPair("Structure", "9 centres • 36 channels • 13 bodies at each of 2 moments"),
+        ],
+        sources: &[
+            "Richard Wilhelm & Cary F. Baynes — The I Ching or Book of Changes (hexagram names)",
+            "Lynda Bunnell & Ra Uru Hu — The Definitive Book of Human Design (2011), for the system's own rules",
+        ],
+    },
 ];
 
 pub const KB_USER_STORE_FILENAME: &str = "knowledge_user.json";
@@ -2320,6 +2349,13 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         symbol: "✎",
         description: "Your own contributed Knowledgebase articles, field research, and personal study notes.",
     },
+    // Listed only while the human_design experiment is unlocked.
+    BuiltinLensDef {
+        id: "human_design",
+        label: "Human Design (modern synthesis)",
+        symbol: "⬡",
+        description: "A 1987 system combining the I Ching, the Tree of Life, chakras and Western astrology; shown for exploration, not as a traditional technique.",
+    },
 ];
 
 pub fn normalize_tradition_id(raw: &str) -> String {
@@ -2337,6 +2373,7 @@ pub fn normalize_tradition_id(raw: &str) -> String {
         "cosmobiology" | "hamburg" | "midpoint" | "midpoints" => "uranian".to_string(),
         "historical" | "secular" | "cycles" => "mundane".to_string(),
         "custom" | "mine" | "my notes" | "user" => "personal".to_string(),
+        "human design" | "human-design" | "humandesign" => "human_design".to_string(),
         _ => clean,
     }
 }
@@ -2594,6 +2631,9 @@ fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, 
                 "Triplicity Element Shading",
                 "Modern western textbooks shade Decan I with the home sign, Decan II with the second sign of the same element, and Decan III with the third.",
             ));
+        }
+        "traditions/human-design" => {
+            traditions = vec!["modern".to_string()];
         }
         "traditions/sabian-symbols" => {
             traditions = vec!["modern".to_string(), "astronomy".to_string()];
@@ -3938,6 +3978,11 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
     for u in store.articles.iter().rev() {
         out.push(stored_user_article_to_public(u, &store.factoid_additions));
     }
+    let human_design: &[KnowledgeArticle] = if human_design_unlocked(vault_root) {
+        crate::knowledge_human_design::articles()
+    } else {
+        &[]
+    };
     let builtins = ARTICLES
         .iter()
         .map(to_article)
@@ -3946,7 +3991,8 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
         .chain(naks.iter().cloned())
         .chain(houses.iter().cloned())
         .chain(years.iter().cloned())
-        .chain(sabians.iter().cloned());
+        .chain(sabians.iter().cloned())
+        .chain(human_design.iter().cloned());
     for art in builtins {
         out.push(attach_user_factoids_to_builtin(art, &store.factoid_additions));
     }
@@ -3959,8 +4005,11 @@ pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionL
     let mut factoid_counts: BTreeMap<String, usize> = BTreeMap::new();
     let mut discovered_order: Vec<String> = Vec::new();
 
+    let hd_unlocked = human_design_unlocked(vault_root);
     for def in BUILTIN_TRADITION_LENSES {
-        discovered_order.push(def.id.to_string());
+        if def.id != crate::knowledge_human_design::EXPERIMENT_ID || hd_unlocked {
+            discovered_order.push(def.id.to_string());
+        }
     }
 
     for art in &articles {
@@ -4020,6 +4069,13 @@ pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionL
             }
         })
         .collect()
+}
+
+fn human_design_unlocked(vault_root: &Path) -> bool {
+    crate::ui_theme::is_experiment_unlocked_in_root(
+        vault_root,
+        crate::knowledge_human_design::EXPERIMENT_ID,
+    )
 }
 
 pub fn list_tradition_lenses() -> Vec<TraditionLensInfo> {
@@ -4169,6 +4225,15 @@ pub(crate) fn get_knowledge_article_in_root(
     let canonical = normalize_knowledge_slug(slug_or_uri);
     let store = load_user_knowledge_store_in_root(vault_root);
 
+    if crate::knowledge_human_design::is_hidden_slug(&canonical) {
+        if !human_design_unlocked(vault_root) {
+            return None;
+        }
+        return crate::knowledge_human_design::articles()
+            .iter()
+            .find(|a| a.slug.eq_ignore_ascii_case(&canonical))
+            .map(|a| attach_user_factoids_to_builtin(a.clone(), &store.factoid_additions));
+    }
     if let Some(found_user) = store.articles.iter().find(|a| a.slug.eq_ignore_ascii_case(&canonical)) {
         return Some(stored_user_article_to_public(found_user, &store.factoid_additions));
     }
@@ -5363,6 +5428,41 @@ pub fn read_library_book(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn human_design_lens_stays_hidden_until_unlocked() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_kb_hd_test_{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        ));
+        let _ = fs::create_dir_all(&tmp);
+        let hidden = |root: &Path| -> (usize, bool, bool, bool) {
+            let listed = list_knowledge_articles_filtered_in_root(root, None, None, None, None, true);
+            let searched = list_knowledge_articles_filtered_in_root(root, None, Some("bodygraph"), None, None, true);
+            (
+                listed.iter().filter(|a| a.slug.starts_with("kb://human-design/")).count(),
+                searched.iter().any(|a| a.slug == "kb://human-design/centres"),
+                get_knowledge_article_in_root(root, "kb://human-design/gates").is_some(),
+                list_tradition_lenses_in_root(root).iter().any(|l| l.id == "human_design"),
+            )
+        };
+
+        // The entrance stays visible and searchable while locked.
+        assert!(get_knowledge_article_in_root(&tmp, "kb://traditions/human-design").is_some());
+        let found = list_knowledge_articles_filtered_in_root(&tmp, None, Some("projector"), None, None, true);
+        assert!(found.iter().any(|a| a.slug == "kb://traditions/human-design"));
+        assert_eq!(hidden(&tmp), (0, false, false, false));
+
+        crate::ui_theme::set_experiment_unlocked_in_root(&tmp, "human_design", true).unwrap();
+        assert_eq!(hidden(&tmp), (7, true, true, true));
+        let lens = vec!["human_design".to_string()];
+        let in_lens = list_knowledge_articles_filtered_in_root(&tmp, None, None, Some(&lens), None, true);
+        assert_eq!(in_lens.len(), 7);
+
+        crate::ui_theme::set_experiment_unlocked_in_root(&tmp, "human_design", false).unwrap();
+        assert_eq!(hidden(&tmp), (0, false, false, false));
+        let _ = fs::remove_dir_all(&tmp);
+    }
 
     #[test]
     fn zodiac_article_deep_links_match_make_knowledge_deep_link() {
