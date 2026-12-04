@@ -1,0 +1,50 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_ui/screens/human_design_screen.dart';
+import 'package:flutter_ui/theme.dart';
+
+void main() {
+  final chart = jsonDecode(
+    File('test/fixtures/human_design_chart.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+
+  testWidgets('Human Design screen renders the fixture accessibly',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final semantics = tester.ensureSemantics();
+
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.themeData,
+      home: HumanDesignScreen(jdUt: 2449884.0, name: 'Test Natal', chart: chart),
+    ));
+    await tester.pump();
+
+    expect(find.textContaining('Manifesting Generator', findRichText: true),
+        findsOneWidget);
+    expect(find.textContaining('Emotional', findRichText: true), findsOneWidget);
+    expect(
+      find.text('Human Design is a modern synthesis, not a traditional astrological technique.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('hd_about_link')), findsOneWidget);
+    // Activation lists are real text: Personality Sun in gate 12 line 2.
+    expect(find.text('12.2'), findsWidgets);
+
+    expect(
+      find.bySemanticsLabel('Sacral centre, defined, gates 3, 14 and 59 active'),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('Head centre, open, gates 61 and 63 active'),
+        findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Channel 3 to 60, Sacral to Root')),
+        findsOneWidget);
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
+}

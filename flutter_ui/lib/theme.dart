@@ -2749,6 +2749,7 @@ class AppThemeController extends ChangeNotifier {
   List<ParabolaThemePalette> _customThemes = const [];
   AccessibilityConfig _accessibility = const AccessibilityConfig();
   KnowledgeLensConfig _knowledgeLenses = const KnowledgeLensConfig();
+  List<String> _unlockedExperiments = const [];
   List<String> _timelineActivityLenses =
       List<String>.from(kDefaultTimelineActivityLenses);
   ChartAppearanceConfig _chartAppearance = const ChartAppearanceConfig();
@@ -2847,6 +2848,8 @@ class AppThemeController extends ChangeNotifier {
   bool isFeaturePinned(String id) =>
       _workspacePreferences.pinnedDashboardFeatures.any((p) => p.id == id);
   int get knowledgeRevision => _knowledgeRevision;
+  /// Hidden experiments ("human_design", "actual_sky") the user switched on.
+  bool isExperimentUnlocked(String id) => _unlockedExperiments.contains(id);
   bool get developerOptionsEnabled => _developerOptionsEnabled;
   ThemeContrastSummary get contrast => _contrast;
 
@@ -2918,6 +2921,11 @@ class AppThemeController extends ChangeNotifier {
         }
       }
       _timelineActivityLenses = clean;
+    }
+    if (raw['unlockedExperiments'] is List) {
+      _unlockedExperiments = [
+        for (final e in raw['unlockedExperiments'] as List) e.toString(),
+      ];
     }
     if (raw['chartAppearance'] is Map) {
       _chartAppearance = ChartAppearanceConfig.fromWire(
