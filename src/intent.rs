@@ -379,6 +379,22 @@ pub enum Command {
         body_ids: Vec<i32>,
     },
 
+    /// The ecliptic sky band for Actual-Sky mode: each body's IAU constellation, plus
+    /// stars, boundaries, labels and figures to draw. Refused until the mode is unlocked.
+    GetActualSkyFrame {
+        jd_ut: f64,
+        #[serde(default)]
+        lat: Option<f64>,
+        #[serde(default)]
+        lon: Option<f64>,
+        #[serde(default)]
+        topocentric: bool,
+        #[serde(default)]
+        body_ids: Option<Vec<i32>>,
+        #[serde(default)]
+        band_deg: Option<f64>,
+    },
+
     // ── Portable QR Sharing & Decoding ──────────────────────────────────
     EncodeChartShareQr {
         #[serde(default)]
@@ -2025,6 +2041,7 @@ pub enum CommandResult {
     SparseChart { analysis: crate::sparse::SparseChartAnalysis },
     YearEphemeris { breakdown: crate::sparse::YearEphemerisBreakdown },
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
+    ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
     ShareQr { bundle: crate::share::ShareQrBundle },
     TextQr { frame: crate::share::QrFrameOut },
     ChartCode {
@@ -3315,6 +3332,17 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ),
             YearEphemeris { breakdown }
         ),
+
+        Command::GetActualSkyFrame { jd_ut, lat, lon, topocentric, body_ids, band_deg } => {
+            if crate::ui_theme::is_experiment_unlocked("actual_sky") {
+                ok_res!(
+                    crate::actual_sky::compute_actual_sky_frame(*jd_ut, *lat, *lon, *topocentric, body_ids.as_deref(), *band_deg),
+                    ActualSkyFrame { frame }
+                )
+            } else {
+                CommandResult::Error { reason: "Actual-Sky mode is not switched on".into() }
+            }
+        }
 
         Command::GetPlanetariumFrame {
             jd_ut,
@@ -6621,6 +6649,15 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             body_ids: d.opt_i32_list(4, &["body_ids", "bodies"], "body_ids")?,
         }),
 
+        "getactualskyframe" | "actualsky" => Ok(Command::GetActualSkyFrame {
+            jd_ut: d.req_num(0, &["jd_ut", "jd"], "number", "jd_ut", "GetActualSkyFrame requires (jd_ut[, lat, lon, topocentric])")?,
+            lat: d.opt_num(1, &["lat"], "number", "lat")?,
+            lon: d.opt_num(2, &["lon"], "number", "lon")?,
+            topocentric: d.bool_or(3, &["topocentric", "topo"], "topocentric", false)?,
+            body_ids: d.opt_i32_list_opt(4, &["body_ids", "bodies"], "body_ids")?,
+            band_deg: d.opt_num(5, &["band_deg", "band"], "number", "band_deg")?,
+        }),
+
         "attachcasemedia" | "attachmedia" => Ok(Command::AttachCaseMedia {
             case_id: d.req_str(0, &["case_id", "id"], "AttachCaseMedia requires (case_id, source_path[, caption, display_name])")?,
             source_path: d.req_str(1, &["source_path", "path"], "AttachCaseMedia requires (case_id, source_path)")?,
@@ -8027,7 +8064,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              GetLunations, GetLunationContext, ListCases, GetCase, CreateCase, UpdateCaseMeta, \
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
-             GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, EncodeChartShareQr, \
+             GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, GetActualSkyFrame, EncodeChartShareQr, \
              EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \

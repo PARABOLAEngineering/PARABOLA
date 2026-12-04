@@ -334,6 +334,7 @@ pub fn project_analysis_to_varga(
                 is_pushkara_bhaga: Some(is_pushkara_bhaga(p.lon, 1.0)),
                 d60_deity: d60_deity.map(|(nm, _)| nm.to_string()),
                 d60_is_benefic: d60_deity.map(|(_, b)| b),
+                constellation: None,
             }
         })
         .collect();
