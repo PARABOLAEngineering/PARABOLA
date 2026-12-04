@@ -62,7 +62,7 @@ const Map<String, Color> _kPlanetColors = {
   'Chiron': Color(0xFF80CBC4),
 };
 
-Color _planetColor(String name) => _kPlanetColors[name] ?? AppTheme.secondary;
+Color planetariumBodyColor(String name) => _kPlanetColors[name] ?? AppTheme.secondary;
 
 Color _starColorFromBv(double bv) {
   if (bv < -0.05) return const Color(0xFFB5D6FF);
@@ -724,7 +724,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
         decDeg: b.decDeg,
       );
       if (sp == null) continue;
-      final col = _planetColor(b.name);
+      final col = planetariumBodyColor(b.name);
       final isSel =
           selectedTargetId == 'body_${b.id}' || hoveredTargetId == 'body_${b.id}';
       final discR = b.name == 'Sun'
@@ -1410,7 +1410,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     for (final b in ov.bodies) {
       final sp = _projectEcliptic(proj, here(b.eclLon), b.eclLat);
       if (sp == null) continue;
-      final col = _planetColor(b.name);
+      final col = planetariumBodyColor(b.name);
       canvas.drawCircle(
         sp.offset,
         7.0,
@@ -1546,7 +1546,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     if (options.showOrbits) {
       for (final b in scene.bodies) {
         if (!b.hasHelioOrbit || b.orbitXyz.isEmpty) continue;
-        final col = _planetColor(b.name);
+        final col = planetariumBodyColor(b.name);
         final abovePaint = Paint()
           ..color = col.withValues(alpha: 0.45)
           ..strokeWidth = 1.1;
@@ -1640,7 +1640,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     for (final entry in orreryBodies) {
       final b = entry.body;
       final pt = entry.pt.offset;
-      final col = _planetColor(b.name);
+      final col = planetariumBodyColor(b.name);
       final r = b.id == 0
           ? 12.0
           : (b.id == 14 ? 5.8 : (b.id == 5 || b.id == 6 ? 7.5 : 5.0));

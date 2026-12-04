@@ -1,0 +1,399 @@
+{
+ "ActualSkyFrame": {
+  "frame": {
+   "jdUt": 2461378.5,
+   "topocentric": false,
+   "bandDeg": 30.0,
+   "bodies": [
+    {
+     "id": 0,
+     "name": "Sun",
+     "lon": 252.1,
+     "lat": 0.0,
+     "ra": 250.3,
+     "dec": -22.3,
+     "speedLon": 1.017,
+     "constellation": {
+      "abbr": "Oph",
+      "name": "Ophiuchus"
+     },
+     "boundaryDistDeg": 4.4,
+     "nearestNeighbour": {
+      "abbr": "Sco",
+      "name": "Scorpius"
+     }
+    },
+    {
+     "id": 1,
+     "name": "Moon",
+     "lon": 290.6,
+     "lat": -4.1,
+     "ra": 292.4,
+     "dec": -26.9,
+     "speedLon": 13.2,
+     "constellation": {
+      "abbr": "Sgr",
+      "name": "Sagittarius"
+     },
+     "boundaryDistDeg": 9.8,
+     "nearestNeighbour": {
+      "abbr": "Cap",
+      "name": "Capricornus"
+     }
+    },
+    {
+     "id": 4,
+     "name": "Mars",
+     "lon": 247.95,
+     "lat": -0.6,
+     "ra": 245.9,
+     "dec": -21.4,
+     "speedLon": 0.71,
+     "constellation": {
+      "abbr": "Oph",
+      "name": "Ophiuchus"
+     },
+     "boundaryDistDeg": 0.3,
+     "nearestNeighbour": {
+      "abbr": "Sco",
+      "name": "Scorpius"
+     }
+    },
+    {
+     "id": 3,
+     "name": "Venus",
+     "lon": 301.2,
+     "lat": -1.2,
+     "ra": 303.9,
+     "dec": -20.6,
+     "speedLon": 1.24,
+     "constellation": {
+      "abbr": "Cap",
+      "name": "Capricornus"
+     },
+     "boundaryDistDeg": 2.1,
+     "nearestNeighbour": {
+      "abbr": "Sgr",
+      "name": "Sagittarius"
+     }
+    },
+    {
+     "id": 5,
+     "name": "Jupiter",
+     "lon": 112.4,
+     "lat": 0.4,
+     "ra": 114.0,
+     "dec": 21.9,
+     "speedLon": -0.05,
+     "constellation": {
+      "abbr": "Gem",
+      "name": "Gemini"
+     },
+     "boundaryDistDeg": 1.6,
+     "nearestNeighbour": {
+      "abbr": "Cnc",
+      "name": "Cancer"
+     }
+    }
+   ],
+   "stars": [
+    {
+     "key": "HIP80763",
+     "name": "Antares",
+     "con": "Sco",
+     "lon": 250.0,
+     "lat": -4.57,
+     "mag": 1.06
+    },
+    {
+     "key": "HIP81377",
+     "name": "zeta Oph",
+     "con": "Oph",
+     "lon": 249.6,
+     "lat": 11.4,
+     "mag": 2.54
+    },
+    {
+     "key": "HIP86032",
+     "name": "Rasalhague",
+     "con": "Oph",
+     "lon": 262.6,
+     "lat": 35.8,
+     "mag": 2.08
+    },
+    {
+     "key": "HIP84012",
+     "name": "eta Oph",
+     "con": "Oph",
+     "lon": 258.0,
+     "lat": 7.2,
+     "mag": 2.43
+    },
+    {
+     "key": "HIP90185",
+     "name": "Kaus Australis",
+     "con": "Sgr",
+     "lon": 275.3,
+     "lat": -11.1,
+     "mag": 1.79
+    },
+    {
+     "key": "HIP92855",
+     "name": "Nunki",
+     "con": "Sgr",
+     "lon": 282.7,
+     "lat": -3.4,
+     "mag": 2.05
+    },
+    {
+     "key": "HIP78401",
+     "name": "Dschubba",
+     "con": "Sco",
+     "lon": 242.8,
+     "lat": -1.98,
+     "mag": 2.29
+    },
+    {
+     "key": "HIP107556",
+     "name": "Deneb Algedi",
+     "con": "Cap",
+     "lon": 323.8,
+     "lat": -2.6,
+     "mag": 2.85
+    },
+    {
+     "key": "HIP36850",
+     "name": "Castor",
+     "con": "Gem",
+     "lon": 110.5,
+     "lat": 10.1,
+     "mag": 1.58
+    },
+    {
+     "key": "HIP37826",
+     "name": "Pollux",
+     "con": "Gem",
+     "lon": 113.5,
+     "lat": 6.7,
+     "mag": 1.14
+    },
+    {
+     "key": "HIP5447",
+     "name": "Mirach",
+     "con": "And",
+     "lon": 30.7,
+     "lat": 25.9,
+     "mag": 2.05
+    },
+    {
+     "key": "HIP14135",
+     "name": "Menkar",
+     "con": "Cet",
+     "lon": 44.6,
+     "lat": -12.6,
+     "mag": 2.54
+    }
+   ],
+   "boundaries": [
+    {
+     "a": "Oph",
+     "b": "Sco",
+     "points": [
+      [
+       247.7,
+       -8.0
+      ],
+      [
+       247.7,
+       -2.0
+      ],
+      [
+       244.5,
+       3.0
+      ],
+      [
+       244.5,
+       8.0
+      ]
+     ]
+    },
+    {
+     "a": "Oph",
+     "b": "Sgr",
+     "points": [
+      [
+       266.3,
+       -8.0
+      ],
+      [
+       266.3,
+       4.0
+      ],
+      [
+       268.0,
+       9.0
+      ]
+     ]
+    },
+    {
+     "a": "Sgr",
+     "b": "Cap",
+     "points": [
+      [
+       299.8,
+       -10.0
+      ],
+      [
+       299.8,
+       6.0
+      ]
+     ]
+    },
+    {
+     "a": "Gem",
+     "b": "Cnc",
+     "points": [
+      [
+       117.9,
+       -5.0
+      ],
+      [
+       117.9,
+       10.0
+      ]
+     ]
+    },
+    {
+     "a": "Psc",
+     "b": "Cet",
+     "points": [
+      [
+       358.2,
+       -4.0
+      ],
+      [
+       359.99,
+       -6.5
+      ]
+     ]
+    },
+    {
+     "a": "Psc",
+     "b": "Cet",
+     "points": [
+      [
+       0.0,
+       -6.5
+      ],
+      [
+       2.4,
+       -9.0
+      ]
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "abbr": "Oph",
+     "name": "Ophiuchus",
+     "lon": 256.0,
+     "lat": 14.0
+    },
+    {
+     "abbr": "Sco",
+     "name": "Scorpius",
+     "lon": 243.0,
+     "lat": -8.0
+    },
+    {
+     "abbr": "Sgr",
+     "name": "Sagittarius",
+     "lon": 283.0,
+     "lat": -8.0
+    },
+    {
+     "abbr": "Cap",
+     "name": "Capricornus",
+     "lon": 315.0,
+     "lat": -6.0
+    },
+    {
+     "abbr": "Gem",
+     "name": "Gemini",
+     "lon": 105.0,
+     "lat": 6.0
+    },
+    {
+     "abbr": "Cnc",
+     "name": "Cancer",
+     "lon": 128.0,
+     "lat": 2.0
+    },
+    {
+     "abbr": "Psc",
+     "name": "Pisces",
+     "lon": 8.0,
+     "lat": 6.0
+    },
+    {
+     "abbr": "Cet",
+     "name": "Cetus",
+     "lon": 20.0,
+     "lat": -15.0
+    }
+   ],
+   "figures": [
+    {
+     "abbr": "Oph",
+     "segments": [
+      [
+       249.6,
+       11.4,
+       258.0,
+       7.2
+      ],
+      [
+       258.0,
+       7.2,
+       262.6,
+       35.8
+      ]
+     ]
+    },
+    {
+     "abbr": "Sco",
+     "segments": [
+      [
+       242.8,
+       -1.98,
+       250.0,
+       -4.57
+      ]
+     ]
+    },
+    {
+     "abbr": "Sgr",
+     "segments": [
+      [
+       275.3,
+       -11.1,
+       282.7,
+       -3.4
+      ]
+     ]
+    },
+    {
+     "abbr": "Gem",
+     "segments": [
+      [
+       110.5,
+       10.1,
+       113.5,
+       6.7
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
