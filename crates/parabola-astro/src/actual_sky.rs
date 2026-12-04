@@ -558,3 +558,16 @@ mod tests {
     }
 }
 
+
+/// `PARABOLA_WRITE_FIXTURE=<dir> cargo test -p parabola-astro write_flutter_fixtures` refreshes the
+/// Flutter test fixtures from the real core.
+#[cfg(test)]
+#[test]
+fn write_flutter_fixtures() {
+    let Ok(dir) = std::env::var("PARABOLA_WRITE_FIXTURE") else { return };
+    let jd = 2_461_014.5; // 2025-12-05 00:00 UT, Sun in Ophiuchus
+    let frame = compute_actual_sky_frame(jd, Some(51.5), Some(0.0), false, None, Some(20.0)).unwrap();
+    std::fs::write(format!("{dir}/actual_sky_frame.json"), serde_json::to_string(&frame).unwrap()).unwrap();
+    let hd = crate::human_design::compute_human_design(jd).unwrap();
+    std::fs::write(format!("{dir}/human_design_chart.json"), serde_json::to_string_pretty(&hd).unwrap()).unwrap();
+}
