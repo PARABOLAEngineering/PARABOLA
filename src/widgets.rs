@@ -1,6 +1,6 @@
 //! PARABOLA Cross-Platform OS Widget & Custom Telemetry Engine (`parabola-widget-v1`).
 //!
-//! Computes deterministic Vedic, Tropical, Hybrid, Modular-Slot, and sandboxed `pscript-v1`
+//! Computes deterministic Vedic, Tropical, Hybrid, Modular-Slot, and sandboxed `powerglove-v1`
 //! widget snapshots, event-aligned 24-hour timelines, Windows Adaptive Card v1.5 payloads,
 //! and anti-aliased Share Card PNGs (`9:16`, `1:1`, `16:9`) without new external dependencies.
 //!
@@ -87,7 +87,7 @@ pub struct WidgetConfig {
     pub title: String,
     pub tradition: String, // "vedic" | "tropical" | "hybrid" | "custom"
     pub size: String,      // "lock_inline" | "lock_circular" | "lock_rect" | "small" | "medium" | "large"
-    pub mode: String,      // "preset" | "modular_slots" | "pscript"
+    pub mode: String,      // "preset" | "modular_slots" | "pscript" (`powerglove` aliases to pscript)
     #[serde(default)]
     pub slots: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -187,6 +187,7 @@ impl WidgetConfig {
             _ => "hybrid".to_string(),
         };
         self.mode = match self.mode.trim().to_ascii_lowercase().as_str() {
+            "powerglove" => "pscript".to_string(),
             "preset" | "modular_slots" | "pscript" => self.mode.trim().to_ascii_lowercase(),
             _ => "modular_slots".to_string(),
         };
@@ -2282,7 +2283,7 @@ pub fn evaluate_widget_in_root(
                 .diagnostics
                 .first()
                 .map(|d| format!("Line {}: {}", d.line, d.message))
-                .unwrap_or_else(|| "Invalid pscript-v1 formula".to_string());
+                .unwrap_or_else(|| "Invalid PowerGlove formula".to_string());
             return Err(format!("Custom widget formula invalid: {msg}"));
         }
         let exec = execute_script(
@@ -2295,7 +2296,7 @@ pub fn evaluate_widget_in_root(
         } else {
             exec.summary.lines().next().unwrap_or(&exec.title).to_string()
         };
-        secondary_line = format!("pscript-v1 · {} steps · {} hits", exec.steps_evaluated, exec.hit_count);
+        secondary_line = format!("PowerGlove · {} steps · {} hits", exec.steps_evaluated, exec.hit_count);
         tertiary_line = format!("{}ms sandboxed", exec.duration_ms);
         lock_inline_text = headline.chars().take(36).collect();
         lock_circular_label = "SCRIPT".to_string();
@@ -3315,7 +3316,7 @@ mod tests {
         assert_ne!(any.rows[0].value, "Unavailable");
         assert_eq!(any.rows[1].label, "Sun/Ascendant");
 
-        // Sandboxed pscript-v1 widget formula
+        // Sandboxed powerglove-v1 widget formula
         let ps_cfg = WidgetConfig {
             id: "my_script".into(),
             preset_id: "custom".into(),
@@ -3333,6 +3334,15 @@ mod tests {
         assert!(delete_widget_config_in_root(&tmp.0, "my_modular").unwrap());
     }
 
+
+    #[test]
+    fn powerglove_mode_alias_normalizes_to_legacy_pscript_storage() {
+        let cfg = WidgetConfig {
+            mode: "powerglove".into(),
+            ..WidgetConfig::from_preset("daily_sky_pulse").unwrap()
+        };
+        assert_eq!(cfg.sanitized().mode, "pscript");
+    }
 
     #[test]
     fn timeline_adaptive_card_and_png_render_produce_valid_outputs() {

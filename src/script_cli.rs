@@ -1,4 +1,4 @@
-//! CLI subcommands for PARABOLA Script (`pscript-v1`) & `.pcalc.json`
+//! CLI subcommands for PARABOLA PowerGlove (`powerglove-v1`) & `.pcalc.json`
 //! Case calculations (`parabola script ...`).
 //! Routes every computation and vault operation through the Aphelion Intent Bus.
 
@@ -18,9 +18,9 @@ pub struct ScriptArgs {
 
 #[derive(Subcommand, Debug, Clone)]
 pub enum ScriptSubcommand {
-    /// Execute a PARABOLA Script expression or `.pscript` file (optionally saving `.pcalc.json` into a Case)
+    /// Execute a PARABOLA PowerGlove expression or `.powerglove` file (optionally saving `.pcalc.json` into a Case)
     Run {
-        /// Inline PARABOLA Script source (omit if using --file)
+        /// Inline PARABOLA PowerGlove source (omit if using --file)
         script: Option<String>,
         /// Read script source from a local file
         #[arg(long, short = 'f')]
@@ -64,7 +64,7 @@ pub enum ScriptSubcommand {
         #[arg(long)]
         json: bool,
     },
-    /// Return context-aware autocomplete suggestions for Scripting Studio or Intent Console
+    /// Return context-aware autocomplete suggestions for PowerGlove Studio or Intent Console
     Complete {
         #[arg(long, default_value = "")]
         prefix: String,
@@ -73,12 +73,12 @@ pub enum ScriptSubcommand {
         #[arg(long)]
         json: bool,
     },
-    /// Print the PARABOLA Script (`pscript-v1`) language guide & built-in functions
+    /// Print the PARABOLA PowerGlove (`powerglove-v1`) language guide & built-in functions
     Guide {
         #[arg(long)]
         json: bool,
     },
-    /// List ready-to-run PARABOLA Script recipes
+    /// List ready-to-run PARABOLA PowerGlove recipes
     Examples {
         #[arg(long)]
         json: bool,

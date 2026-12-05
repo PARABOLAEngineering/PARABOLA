@@ -5,7 +5,7 @@ import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 
-/// Searchable PARABOLA Script (`pscript-v1`) Language Reference & Recipe Catalog,
+/// Searchable PARABOLA PowerGlove (`powerglove-v1`) Language Reference & Recipe Catalog,
 /// gated behind Developer Options.
 class ScriptGuideScreen extends StatefulWidget {
   const ScriptGuideScreen({super.key});
@@ -47,9 +47,9 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
   Widget build(BuildContext context) {
     if (!AppThemeController.instance.developerOptionsEnabled) {
       return Scaffold(
-        appBar: AppBar(title: const Text('PARABOLA Scripting Guide')),
+        appBar: AppBar(title: const Text('PARABOLA PowerGlove Guide')),
         body: const Center(
-          child: Text('Enable Developer Options to access the Scripting Guide.'),
+          child: Text('Enable Developer Options to access the PowerGlove Guide.'),
         ),
       );
     }
@@ -79,7 +79,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${guide?['title'] ?? 'PARABOLA Scripting Guide'}'),
+        title: Text('${guide?['title'] ?? 'PARABOLA PowerGlove Guide'}'),
         actions: const [LanguageQuickToggleButton()],
       ),
       body: ListView(
@@ -243,7 +243,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
                           }
                         },
                         icon: const Icon(PIcons.code_rounded, size: 16),
-                        label: const Text('Load in Scripting Studio'),
+                        label: const Text('Load in PowerGlove Studio'),
                       ),
                     ),
                   ],

@@ -112,7 +112,7 @@ pub enum Commands {
     Vault(VaultArgs),
     /// Cross-platform astrological alerts & advance notifications bus
     Notify(NotifyArgs),
-    /// PARABOLA Script (`pscript-v1`) engine, guide & `.pcalc.json` Case artifacts
+    /// PARABOLA PowerGlove (`powerglove-v1`) engine, guide & `.pcalc.json` Case artifacts
     Script(ScriptArgs),
     /// Multi-format chart, case, ZR, ACG, ephemeris & calculation export
     Export(ExportArgs),
@@ -120,7 +120,7 @@ pub enum Commands {
     Lan(LanArgs),
     /// Vedic Dashas (Vimshottari 120y / Yogini 36y) and North/South Indian Square Charts
     Dasha(DashaArgs),
-    /// Cross-platform OS widgets (Vedic/Tropical/Hybrid presets, Custom modular & pscript-v1)
+    /// Cross-platform OS widgets (Vedic/Tropical/Hybrid presets, Custom modular & powerglove-v1)
     Widget(WidgetArgs),
     /// Advanced Jyotish suite (Vargas D1-D150, Shadbala, Ashtakavarga, Yogas, Specials, Nakshatra, Kalachakra)
     Jyotish(crate::research_cli::JyotishArgs),

@@ -19,7 +19,7 @@ void _cleanupCaseCompletely(String? cid) {
 }
 
 void main() {
-  group('Developer Console, PARABOLA Scripting Studio & .pcalc.json Cases', () {
+  group('Developer Console, PARABOLA PowerGlove Studio & .pcalc.json Cases', () {
     setUp(() {
       AppThemeController.instance.resetForTest();
     });
@@ -60,11 +60,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(
-          find.text('Enable Developer Options to access the Scripting Guide.'),
+          find.text('Enable Developer Options to access the PowerGlove Guide.'),
           findsOneWidget,
         );
 
-        // Unlock via Developer Options -> both tabs & Scripting Studio appear
+        // Unlock via Developer Options -> both tabs & PowerGlove Studio appear
         AppThemeController.instance.setDeveloperOptionsEnabled(true);
         await tester.pumpWidget(
           MaterialApp(
@@ -82,7 +82,7 @@ void main() {
     );
 
     testWidgets(
-      'Scripting Studio autocomplete, live validation, Run & Open in Case -> Calculations tab & ScriptGuide search',
+      'PowerGlove Studio autocomplete, live validation, Run & Open in Case -> Calculations tab & Guide search',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1280, 900);
         tester.view.devicePixelRatio = 1.0;

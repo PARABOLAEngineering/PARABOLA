@@ -203,20 +203,50 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       if (payload.type == 'share_payload' && payload.shareText != null) {
         final rawShare = payload.shareText!.trim();
-        // Assistant "open <feature>" requests.
+        // Assistant "open <feature>" requests, including a saved chart by name.
         if (rawShare.startsWith('parabola://v1/open')) {
-          switch (Uri.tryParse(rawShare)?.queryParameters['feature']) {
+          final q = Uri.tryParse(rawShare)?.queryParameters ?? const <String, String>{};
+          final feature =
+              (q['feature'] ?? q['name'] ?? q['chart'] ?? q['case'] ?? '').trim();
+          switch (feature.toLowerCase()) {
             case 'here_and_now':
+            case 'here and now':
+            case 'now':
+            case 'live':
+            case 'live sky':
+            case 'current sky':
               _openLiveSkyChart();
             case 'knowledge':
+            case 'knowledge base':
               setState(() => _selectedNavTab = 1);
-            default:
+            case 'people':
+            case 'cases':
+            case 'charts':
+            case '':
               setState(() => _selectedNavTab = 0);
+            default:
+              final found = ParabolaBridge().findCase(feature);
+              if (found != null) {
+                _openCaseById(
+                  found['id'] as String,
+                  found['primaryChartId'] as String?,
+                );
+              } else {
+                setState(() => _selectedNavTab = 0);
+                ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+                  content: Text('No saved chart matches "$feature".'),
+                ));
+              }
           }
           return;
         }
         if (VoiceActions.handles(rawShare)) {
-          await VoiceActions.handle(context, rawShare);
+          await VoiceActions.handle(
+            context,
+            rawShare,
+            openHereAndNow: _openLiveSkyChart,
+            openCase: _openCaseById,
+          );
           if (mounted) await _loadCases();
           return;
         }
@@ -1111,6 +1141,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
     showMomentSaveBar(context, jdUt: jdNow, onSaved: (_) => _loadCases());
   }
 
+  /// Opens a saved case, optionally straight to one of its charts.
+  void _openCaseById(String caseId, String? chartId) {
+    Navigator.pushNamed(
+      context,
+      '/case_workspace',
+      arguments: {
+        'caseId': caseId,
+        if (chartId != null && chartId.isNotEmpty) 'openChartId': chartId,
+      },
+    );
+  }
+
   void _openSystemIntentSheet() {
     showSystemDiagnosticsSheet(context);
   }
@@ -1870,7 +1912,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               icon: PIcons.widgets_rounded,
               iconBgColor: const Color(0xFFFF9F0A),
               title: 'OS Widgets & Custom Studio',
-              subtitle: 'Vedic & Tropical widgets, custom slots, pscript & PNG cards',
+              subtitle: 'Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards',
               onTap: () => Navigator.pushNamed(context, '/widget_studio'),
             ),
             IosGroupedRow(
@@ -1932,7 +1974,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 key: const Key('tools_scripting_studio_row'),
                 icon: PIcons.code_rounded,
                 iconBgColor: const Color(0xFF5E5CE6),
-                title: 'PARABOLA Scripting Studio',
+                title: 'PARABOLA PowerGlove Studio',
                 subtitle: 'Run multi-century queries & save `.pcalc.json` into Cases',
                 onTap: () => showSystemDiagnosticsSheet(context, initialTab: 1),
               ),
@@ -1941,7 +1983,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 key: const Key('tools_script_guide_row'),
                 icon: PIcons.menu_book_rounded,
                 iconBgColor: const Color(0xFF30D158),
-                title: 'PARABOLA Scripting Guide',
+                title: 'PARABOLA PowerGlove Guide',
                 subtitle: 'Syntax reference, predicates & example recipes',
                 onTap: () => Navigator.pushNamed(context, '/script_guide'),
               ),
@@ -2279,7 +2321,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 key: const Key('settings_scripting_studio_row'),
                 icon: PIcons.code_rounded,
                 iconBgColor: const Color(0xFF5E5CE6),
-                title: 'PARABOLA Scripting Studio & Guide',
+                title: 'PARABOLA PowerGlove Studio & Guide',
                 subtitle: 'Complex cross-time queries & `.pcalc.json` Case scripts',
                 onTap: () => showSystemDiagnosticsSheet(context, initialTab: 1),
               ),
@@ -3403,10 +3445,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       AstroStatusPill(label: text, color: color);
 }
 
-// ─── Developer Diagnostics, Intent Console & Scripting Studio Screen ─────────
+// ─── Developer Diagnostics, Intent Console & PowerGlove Studio Screen ─────────
 
 /// Opens the developer-only Aphelion Developer Console (`Intent Bus & Debug`
-/// + `PARABOLA Scripting Studio`), gated behind Developer Options.
+/// + `PARABOLA PowerGlove Studio`), gated behind Developer Options.
 Future<void> showSystemDiagnosticsSheet(
   BuildContext context, {
   int initialTab = 0,

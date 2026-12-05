@@ -4,8 +4,10 @@
 //!   speakable reading ("the arc of your lives, together").
 //! - [`add_person_from_text`] saves a chart from spoken or typed birth details.
 //! - [`save_moment`] names and saves the chart of this moment, here.
+//! - [`save_moment_from_text`] does the same for a moment named in free text.
+//! - [`find_case`] turns a spoken name into a saved chart to open.
 //!
-//! All three back intents, so voice assistants, scripts and the UI share them.
+//! All back intents, so voice assistants, scripts and the UI share them.
 
 use std::path::Path;
 
@@ -526,6 +528,42 @@ fn primary_chart(case: &InvestigationCase) -> Option<CaseChartRecord> {
         .cloned()
 }
 
+/// A saved case by case id, title, or chart label, as the user would say it.
+/// Exact matches win, then a prefix ("Noah" for "Noah Kahan"), then any title
+/// that contains the words.
+pub fn find_case(cases_root: &Path, query: &str) -> Option<InvestigationCase> {
+    let want = query.trim().to_lowercase();
+    if want.is_empty() {
+        return None;
+    }
+    let load = |id: &str| crate::cases::get_case_in_dir(cases_root, id);
+    if let Some(case) = load(query.trim()) {
+        return Some(case);
+    }
+    let summaries = crate::cases::list_cases_in_dir(cases_root);
+    let mut prefix_hit: Option<&str> = None;
+    let mut contains_hit: Option<&str> = None;
+    for s in &summaries {
+        let title = s.title.trim().to_lowercase();
+        if title == want {
+            return load(&s.id);
+        }
+        if s.primary_chart
+            .as_ref()
+            .map(|c| c.label.trim().to_lowercase())
+            .is_some_and(|label| label == want)
+        {
+            return load(&s.id);
+        }
+        if title.starts_with(&format!("{want} ")) || title.starts_with(&format!("{want} —")) {
+            prefix_hit.get_or_insert(&s.id);
+        } else if title.contains(&want) {
+            contains_hit.get_or_insert(&s.id);
+        }
+    }
+    prefix_hit.or(contains_hit).and_then(load)
+}
+
 /// A saved person by case id, case title or chart label (exact match first,
 /// then a prefix such as a first name).
 pub fn find_person(cases_root: &Path, who: &str) -> Option<(InvestigationCase, CaseChartRecord)> {
@@ -595,12 +633,14 @@ pub fn compatibility_between(
 
 /// Saves a person from free text such as "Ana, born 3 March 1990 at 7:30 pm
 /// in Lagos". [`name`] overrides the parsed name; `is_self` marks the chart
-/// as the user's own.
+/// as the user's own; [`category`] is normally "person" or "celebrity" for a
+/// public figure.
 pub fn add_person_from_text(
     cases_root: &Path,
     text: &str,
     name: Option<&str>,
     is_self: bool,
+    category: &str,
 ) -> Result<InvestigationCase, String> {
     let batch = crate::rival_import::parse_import_text(text, Some("voice"), None)?;
     let draft = batch
@@ -620,7 +660,7 @@ pub fn add_person_from_text(
     crate::cases::create_case_in_dir(
         cases_root,
         &name,
-        "person",
+        if category.trim().is_empty() { "person" } else { category.trim() },
         "",
         vec![],
         None,
@@ -687,6 +727,59 @@ pub fn save_moment(
     crate::cases::create_case_in_dir(cases_root, &title, "event", "", vec!["moment".to_string()], None, Some(input))
 }
 
+/// Names and saves the chart of a moment described in free text
+/// ("4 July 1776 at 12:00 pm in Philadelphia"), as spoken to an assistant.
+/// The date, time and place are parsed with the same extractor as a shared
+/// chart, then saved as an event rather than a person.
+pub fn save_moment_from_text(
+    cases_root: &Path,
+    text: &str,
+    name: Option<&str>,
+) -> Result<InvestigationCase, String> {
+    let clean = text.trim();
+    if clean.is_empty() {
+        return Err("Tell me the date, and if you know it, the time and place.".to_string());
+    }
+    let batch = crate::rival_import::parse_import_text(clean, Some("voice"), None)?;
+    let draft = batch.entries.first().ok_or_else(|| {
+        "I couldn't hear a date in that. Try: 4 July 1776 at 12:00 pm in Philadelphia.".to_string()
+    })?;
+    let mut input: CaseChartInput = draft.to_case_chart_input();
+    let title = name
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+        .map(str::to_string)
+        .or_else(|| {
+            let subject = draft.subject_name.trim();
+            (!subject.is_empty() && !subject.starts_with("Extracted Chart")).then(|| subject.to_string())
+        })
+        .unwrap_or_else(|| {
+            let date = chrono::NaiveDate::from_ymd_opt(
+                draft.year,
+                draft.month.unwrap_or(1),
+                draft.day.unwrap_or(1),
+            )
+            .map(|d| d.format("%-d %b %Y").to_string())
+            .unwrap_or_else(|| draft.year.to_string());
+            match draft.location_name.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+                Some(place) => format!("Moment {date} · {place}"),
+                None => format!("Moment {date}"),
+            }
+        });
+    input.label = title.clone();
+    input.role = "event".to_string();
+    input.subject_designation = Some("event".to_string());
+    crate::cases::create_case_in_dir(
+        cases_root,
+        &title,
+        "event",
+        "",
+        vec!["moment".to_string()],
+        None,
+        Some(input),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -711,9 +804,9 @@ mod tests {
         let err = compatibility_between(&root, None, None, "Ana").unwrap_err();
         assert!(err.contains("Ana") || err.contains("Add yourself"), "{err}");
 
-        let me = add_person_from_text(&root, "born 15 May 1990 at 14:30 in London", Some("me"), true).unwrap();
+        let me = add_person_from_text(&root, "born 15 May 1990 at 14:30 in London", Some("me"), true, "person").unwrap();
         assert_eq!(me.charts[0].subject_designation, "self");
-        let ana = add_person_from_text(&root, "Ana, born 3 March 1991 at 7:30 pm in Lagos", None, false).unwrap();
+        let ana = add_person_from_text(&root, "Ana, born 3 March 1991 at 7:30 pm in Lagos", None, false, "person").unwrap();
         assert_eq!(ana.title, "Ana");
 
         let r = compatibility_between(&root, None, Some("me"), "ana").unwrap();
@@ -740,6 +833,51 @@ mod tests {
         assert!((m.charts[0].jd_ut - 2_460_000.5).abs() < 1e-6);
         let named = save_moment(&root, Some("Our first date"), 2_460_000.5, &MomentPlace::default()).unwrap();
         assert_eq!(named.title, "Our first date");
+
+        // An assistant can find a saved chart by the name someone says.
+        let by_first_name = find_case(&root, "Ana").expect("Ana by first name");
+        assert_eq!(by_first_name.id, ana.id);
+        let by_lowercase = find_case(&root, "ana").expect("Ana case-insensitively");
+        assert_eq!(by_lowercase.id, ana.id);
+        assert!(find_case(&root, "Nobody Here").is_none());
+
+        // A public figure is saved under the celebrity category.
+        let figure = add_person_from_text(
+            &root,
+            "Alexander Hamilton, born 11 January 1757 in Charlestown, Nevis",
+            Some("Alexander Hamilton"),
+            false,
+            "celebrity",
+        )
+        .unwrap();
+        assert_eq!(figure.category, "celebrity");
+        assert_eq!(find_case(&root, "Alexander Hamilton").unwrap().id, figure.id);
+        assert_eq!(find_case(&root, "Alexander").unwrap().id, figure.id);
+
+        // Arbitrary date, time and place, not just right now.
+        let declaration = save_moment_from_text(
+            &root,
+            "4 July 1776 at 12:00 pm in Philadelphia",
+            Some("Declaration of Independence"),
+        )
+        .unwrap();
+        assert_eq!(declaration.title, "Declaration of Independence");
+        assert_eq!(declaration.category, "event");
+        assert_eq!(declaration.charts[0].role, "event");
+        assert!(declaration.charts[0]
+            .location_name
+            .as_deref()
+            .unwrap_or("")
+            .contains("Philadelphia"));
+        assert_eq!(declaration.charts[0].year, 1776);
+
+        // Without a name, it is called after the moment itself.
+        let nameless = save_moment_from_text(&root, "16 December 1773 in Boston", None).unwrap();
+        assert!(
+            nameless.title.starts_with("Moment 16 Dec 1773"),
+            "{}",
+            nameless.title
+        );
         std::fs::remove_dir_all(&root).ok();
     }
 

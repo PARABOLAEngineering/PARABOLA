@@ -10,7 +10,7 @@ import '../icons/parabola_icons.dart';
 
 /// Full-featured Developer Console gated behind Developer Options:
 /// - Tab 0: `Intent Bus & Debug` (Diagnostics, Flight Recorder, upgraded Intent Console + Autocomplete)
-/// - Tab 1: `Scripting Studio` (`pscript-v1` editor, mobile syntax chips, autocomplete, live validator, `Run & Open in Case` -> `.pcalc.json`)
+/// - Tab 1: `PowerGlove Studio` (`powerglove-v1` editor, mobile syntax chips, autocomplete, live validator, `Run & Open in Case` -> `.pcalc.json`)
 class AphelionConsoleScreen extends StatefulWidget {
   final int initialTab;
   final String? initialScript;
@@ -42,7 +42,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
   String _intentOutput = '';
   List<Map<String, dynamic>> _intentCompletions = const [];
 
-  // Tab 1: Scripting Studio
+  // Tab 1: PowerGlove Studio
   static const String _defaultScript =
       'TITLE "Saturn-Pluto Conjunct Study"\n'
       'SCAN FROM 2020-01-01 TO 2020-03-01 STEP 2d WHERE aspect(Saturn, Pluto, 0, 2.0)';
@@ -363,7 +363,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA Scripting Studio.',
+                  'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
                 ),
@@ -413,7 +413,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             Tab(
               key: Key('console_tab_scripting'),
               icon: Icon(PIcons.code_rounded, size: 17),
-              text: 'Scripting Studio',
+              text: 'PowerGlove Studio',
             ),
           ],
         ),
@@ -675,7 +675,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           maxLines: 16,
           style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
           decoration: const InputDecoration(
-            labelText: 'PARABOLA Script (pscript-v1)',
+            labelText: 'PARABOLA PowerGlove (powerglove-v1)',
             alignLabelWithHint: true,
             border: OutlineInputBorder(),
           ),

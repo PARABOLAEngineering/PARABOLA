@@ -1479,6 +1479,10 @@ class ParabolaBridge {
   Map<String, dynamic>? getCase(String caseId) =>
       _dispatchMap({'GetCase': {'case_id': caseId}}, 'CaseDetail', 'case', false);
 
+  /// Finds a saved chart by a name someone says, such as "Noah Kahan".
+  Map<String, dynamic>? findCase(String query) =>
+      _dispatchMap({'FindCase': {'query': query}}, 'CaseDetail', 'case', false);
+
   Map<String, dynamic>? createCase({
     required String title,
     String category = 'person',
@@ -3694,7 +3698,7 @@ class ParabolaBridge {
     return (item: item, bytes: b64.isEmpty ? Uint8List(0) : base64Decode(b64));
   }
 
-  // ─── PARABOLA Script (`pscript-v1`) & `.pcalc.json` Case Artifacts ──────
+  // ─── PARABOLA PowerGlove (`powerglove-v1`) & `.pcalc.json` Case Artifacts ──────
 
   Map<String, dynamic> runParabolaScript({
     required String script,
@@ -3711,7 +3715,7 @@ class ParabolaBridge {
         },
         'ParabolaScriptExecuted',
         field: 'result',
-        fallbackError: 'Failed to execute PARABOLA Script.',
+        fallbackError: 'Failed to execute PARABOLA PowerGlove.',
       );
 
   Map<String, dynamic> validateParabolaScript(String script) =>
@@ -3719,7 +3723,7 @@ class ParabolaBridge {
         {'ValidateParabolaScript': {'script': script}},
         'ParabolaScriptValidated',
         field: 'report',
-        fallbackError: 'Failed to validate PARABOLA Script.',
+        fallbackError: 'Failed to validate PARABOLA PowerGlove.',
       );
 
   List<Map<String, dynamic>> getScriptCompletions({

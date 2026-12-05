@@ -263,6 +263,9 @@ pub enum Command {
     // ── Investigative Multi-Item Case Vault ─────────────────────────────
     ListCases,
     GetCase { case_id: String },
+    /// Finds a saved case by id, title or chart label, as the user would say
+    /// it ("Noah Kahan", "Ana", "Declaration of Independence").
+    FindCase { query: String },
     CreateCase {
         title: String,
         #[serde(default = "default_person_cat")]
@@ -935,13 +938,16 @@ pub enum Command {
         person_b: String,
     },
     /// Saves a person from free text ("Ana, born 3 March 1991 at 7:30 pm in
-    /// Lagos"), as spoken to a voice assistant.
+    /// Lagos"), as spoken to a voice assistant. [`category`] is normally
+    /// "person", or "celebrity" for a public figure.
     AddPersonFromText {
         text: String,
         #[serde(default)]
         name: Option<String>,
         #[serde(default)]
         is_self: bool,
+        #[serde(default = "default_person_cat")]
+        category: String,
     },
     /// Names and saves the chart of a moment (default: now, at the user's
     /// saved location).
@@ -952,6 +958,13 @@ pub enum Command {
         jd_ut: Option<f64>,
         #[serde(default)]
         place: Option<crate::connections::MomentPlace>,
+    },
+    /// Names and saves the chart of a moment described in free text
+    /// ("4 July 1776 at 12:00 pm in Philadelphia").
+    SaveMomentFromText {
+        text: String,
+        #[serde(default)]
+        name: Option<String>,
     },
     ExtractChartsFromText {
         text: String,
@@ -1532,7 +1545,7 @@ pub enum Command {
         case_id: String,
         media_id: String,
     },
-    // ── PARABOLA Script Engine & `.pcalc.json` Case Calculations ───────────
+    // ── PARABOLA PowerGlove Engine & `.pcalc.json` Case Calculations ───────────
     RunParabolaScript {
         script: String,
         #[serde(default)]
@@ -2346,7 +2359,7 @@ pub enum CommandResult {
         item: crate::cases::CaseMediaItem,
         data_base64: String,
     },
-    // ── PARABOLA Script Engine & `.pcalc.json` Case Calculations ───────────
+    // ── PARABOLA PowerGlove Engine & `.pcalc.json` Case Calculations ───────────
     ParabolaScriptExecuted {
         result: crate::script::ScriptExecutionResult,
     },
@@ -3180,6 +3193,12 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::cases::get_case(case_id),
             CaseDetail { case },
             format!("Case '{case_id}' not found")
+        ),
+
+        Command::FindCase { query } => some_res!(
+            crate::connections::find_case(&crate::cases::resolve_vault_cases_dir(), query),
+            CaseDetail { case },
+            format!("No saved chart matches '{query}'")
         ),
 
         Command::CreateCase {
@@ -4154,12 +4173,21 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 Compatibility { reading }
             )
         }
-        Command::AddPersonFromText { text, name, is_self } => ok_res!(
+        Command::AddPersonFromText { text, name, is_self, category } => ok_res!(
             crate::connections::add_person_from_text(
                 &crate::cases::resolve_vault_cases_dir(),
                 text,
                 name.as_deref(),
                 *is_self,
+                category,
+            ),
+            CaseDetail { case }
+        ),
+        Command::SaveMomentFromText { text, name } => ok_res!(
+            crate::connections::save_moment_from_text(
+                &crate::cases::resolve_vault_cases_dir(),
+                text,
+                name.as_deref(),
             ),
             CaseDetail { case }
         ),
@@ -6621,6 +6649,11 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             "GetCase requires (case_id)"
         }),
 
+        "findcase" | "findchart" | "searchcases" => dsl_req_str!(FindCase {
+            query: &["query", "name", "q"],
+            "FindCase requires a name, title or case id"
+        }),
+
         "deletecase" => dsl_req_str!(DeleteCase {
             case_id: &["case_id", "id"],
             "DeleteCase requires (case_id)"
@@ -7160,11 +7193,16 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             text: d.req_str(0, &["text", "details"], "AddPerson requires birth details")?,
             name: d.opt_str(1, &["name"]),
             is_self: d.opt_bool(2, &["is_self", "me"], "is_self")?.unwrap_or(false),
+            category: d.str_or(3, &["category"], "person"),
         }),
         "savemoment" | "moment" | "savenow" => Ok(Command::SaveMoment {
             name: d.opt_str(0, &["name"]),
             jd_ut: d.raw(1, &["jd_ut", "jd"]).and_then(|v| v.parse::<f64>().ok()),
             place: None,
+        }),
+        "savemomentfromtext" | "saveeventfromtext" | "momentfromtext" => Ok(Command::SaveMomentFromText {
+            text: d.req_str(0, &["text", "when", "details"], "SaveMomentFromText requires a date, time and place")?,
+            name: d.opt_str(1, &["name", "title"]),
         }),
         "extractchartsfromtext" | "importextracttext" => Ok(Command::ExtractChartsFromText {
             text: d.req_str(0, &["text", "raw_text"], "ExtractChartsFromText requires text")?,
@@ -8077,11 +8115,11 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, GetZodiacCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
              GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
              GetZrSubperiods, GetAcgLines, GetAcgMapData, GetAcgParans, ExplainAcgFeature, \
-             GetLunations, GetLunationContext, ListCases, GetCase, CreateCase, UpdateCaseMeta, \
+             GetLunations, GetLunationContext, ListCases, GetCase, FindCase, CreateCase, UpdateCaseMeta, \
              DeleteCase, UpsertCaseChart, DeleteCaseChart, UpsertCaseNote, DeleteCaseNote, \
              SaveCaseZrPage, DeleteCaseZrPage, AttachCaseMedia, DeleteCaseMedia, CompareCharts, \
              GetSparseChart, GetYearEphemeris, GetPlanetariumFrame, GetActualSkyFrame, GetHumanDesignChart, EncodeChartShareQr, \
-             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
+             EncodeCaseShareQr, EncodeChartCode, DecodeChartCode, Link, ReadCompatibility, AddPersonFromText, SaveMoment, SaveMomentFromText, GetKeymap, SetKeymap, EncodeTextQr, DecodeQrImage, InspectSharePayload, ImportSharePayload, \
              GetQrThemes, RenderShareQrPng, ExportShareBundleFile, InspectShareBundleFile, \
              ImportShareBundleFile, GetCastStageState, UpdateCastStageState, ApplyCastRemoteAction, \
              GetEphemerisStatus, MountEphemerisBlob, GetSupportLinks, OpenChart, GetSiderealCatalog, \
@@ -9690,6 +9728,25 @@ mod bus_tests {
             parse_intent_string(r#"SaveMoment("Our first date")"#).unwrap(),
             Command::SaveMoment { name: Some(_), jd_ut: None, place: None }
         ));
+        match parse_intent_string(r#"AddPerson("born 11 January 1757 in Nevis", "Alexander Hamilton", false, "celebrity")"#).unwrap() {
+            Command::AddPersonFromText { name, category, is_self, .. } => {
+                assert_eq!(name.as_deref(), Some("Alexander Hamilton"));
+                assert_eq!(category, "celebrity");
+                assert!(!is_self);
+            }
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"FindCase("Noah Kahan")"#).unwrap() {
+            Command::FindCase { query } => assert_eq!(query, "Noah Kahan"),
+            c => panic!("{c:?}"),
+        }
+        match parse_intent_string(r#"SaveMomentFromText("4 July 1776 at 12:00 pm in Philadelphia", "Declaration")"#).unwrap() {
+            Command::SaveMomentFromText { text, name } => {
+                assert_eq!(text, "4 July 1776 at 12:00 pm in Philadelphia");
+                assert_eq!(name.as_deref(), Some("Declaration"));
+            }
+            c => panic!("{c:?}"),
+        }
     }
 
     #[test]

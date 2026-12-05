@@ -147,8 +147,52 @@ Rules:
 - Use `role`: "natal" for people, "event" for mundane/historical/electional moments; `category`: "person" | "event" | "historical".
 - Keep East longitudes positive (+) and West longitudes negative (-); keep North latitudes positive (+) and South negative (-).
 - If you are constructing a direct mobile deep link for a SINGLE chart instead of JSON, format it as:
-  parabola://v1/cast?name=NAME&date=YYYY-MM-DD&time=HH:MM&location=CITY&offset=%2BHH%3AMM''';
+  parabola://v1/cast?name=NAME&date=YYYY-MM-DD&time=HH:MM&location=CITY&offset=%2BHH%3AMM
+
+Assistant actions (use one of these when the user asks PARABOLA to open something):
+- Public figure by name: search the web for the birth date, birth time (when published) and birth place, then emit
+  parabola://v1/voice/figure?name=NAME&details=born%20DATE%20at%20TIME%20in%20PLACE
+  Include the time only when a reliable source gives it; otherwise omit it and say the time is unknown.
+- A chart already saved in PARABOLA: parabola://v1/voice/open?name=NAME
+- Here and now: parabola://v1/open?feature=here_and_now
+- Any moment described by date, time and place:
+  parabola://v1/voice/moment?name=LABEL&at=DATE%20at%20TIME&place=PLACE''';
   }
+
+  /// A `parabola://v1/voice/figure` link for a public figure whose birth
+  /// details the assistant found.
+  String buildFigureLink({required String name, String? details}) =>
+      Uri(
+        scheme: 'parabola',
+        host: 'v1',
+        path: '/voice/figure',
+        queryParameters: {
+          'name': name.trim(),
+          if (details != null && details.trim().isNotEmpty)
+            'details': details.trim(),
+        },
+      ).toString();
+
+  /// A link that opens a saved chart by its spoken name.
+  String buildOpenChartLink(String name) => Uri(
+        scheme: 'parabola',
+        host: 'v1',
+        path: '/voice/open',
+        queryParameters: {'name': name.trim()},
+      ).toString();
+
+  /// A link that saves any moment by free-text date, time and place.
+  String buildMomentLink({required String at, String? place, String? name}) =>
+      Uri(
+        scheme: 'parabola',
+        host: 'v1',
+        path: '/voice/moment',
+        queryParameters: {
+          'at': at.trim(),
+          if (place != null && place.trim().isNotEmpty) 'place': place.trim(),
+          if (name != null && name.trim().isNotEmpty) 'name': name.trim(),
+        },
+      ).toString();
 
   Future<String> fetchWebpageText(String rawUrl) async {
     final uri = Uri.tryParse(rawUrl.trim());

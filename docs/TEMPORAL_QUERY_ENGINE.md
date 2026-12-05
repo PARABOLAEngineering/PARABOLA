@@ -1,7 +1,7 @@
 # PARABOLA — Unified Temporal Query Engine Specification (Phase 0)
 
 **Authority:** Agent G (Applied Mathematics & Computational Geometry), Agent H (Reuse Architecture)  
-**Reuse Strategy:** Strictly extends `src/patterns.rs` (DE441 Rayon wave scanner), `src/script.rs` (`pscript-v1` AST/CSV/JSON), `src/timeline.rs`, `src/dasha.rs`, `src/zr.rs`, and `LaminarOne/src/sidereal/batch.rs` (zero competing transit/timeline engines!).
+**Reuse Strategy:** Strictly extends `src/patterns.rs` (DE441 Rayon wave scanner), `src/script.rs` (`powerglove-v1` AST/CSV/JSON), `src/timeline.rs`, `src/dasha.rs`, `src/zr.rs`, and `LaminarOne/src/sidereal/batch.rs` (zero competing transit/timeline engines!).
 
 ---
 
@@ -65,7 +65,7 @@ Because `swe_calc_ut(..., SEFLG_SPEED)` and `calculate_planets_sidereal` already
 
 ---
 
-## 5. `TemporalQuerySpec` Schema, `pscript-v1`, Provenance & Exports
+## 5. `TemporalQuerySpec` Schema, `powerglove-v1`, Provenance & Exports
 
 Queries serialize cleanly to human-readable JSON/TOML under `$PARABOLA_VAULT/queries/<id>.json` (using `Temporary/SavedCalculationRecord` persistence from `src/script.rs`), embed exact `L1SID-v1` + `PPROF-v1` provenance digests, export deterministically to JSON/CSV/Markdown (`.pcalc.json` parity), and run offline via `parabola query run <file>` or Visual Query Builder in the Research Lab.
 

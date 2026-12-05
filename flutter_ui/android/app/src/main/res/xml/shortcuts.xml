@@ -50,7 +50,50 @@
         </intent>
     </capability>
 
-    <!-- "Hey Google, save this moment on PARABOLA as our first date" -->
+    <!-- "Hey Google, pull the chart for Noah Kahan on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.PUBLIC_FIGURE"
+        app:queryPatterns="@array/PublicFigureQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/figure{?name,details}" />
+            <parameter android:name="name" android:key="name"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+            <parameter android:name="details" android:key="details"
+                android:mimeType="https://schema.org/Text" android:required="false" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, open here and now on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.OPEN_HERE_AND_NOW"
+        app:queryPatterns="@array/OpenHereAndNowQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/open?feature=here_and_now" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, open Noah Kahan's chart on PARABOLA" -->
+    <capability
+        android:name="custom.actions.intent.OPEN_CHART"
+        app:queryPatterns="@array/OpenChartQueries">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.deptoftheunseen.PARABOLA"
+            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            <url-template android:value="parabola://v1/voice/open{?name}" />
+            <parameter android:name="name" android:key="name"
+                android:mimeType="https://schema.org/Text" android:required="true" />
+        </intent>
+    </capability>
+
+    <!-- "Hey Google, save this moment on PARABOLA as our first date"
+         or "save the moment of 4 July 1776 at noon in Philadelphia". -->
     <capability
         android:name="custom.actions.intent.SAVE_MOMENT"
         app:queryPatterns="@array/SaveMomentQueries">
@@ -58,9 +101,13 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="org.deptoftheunseen.PARABOLA"
             android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
-            <url-template android:value="parabola://v1/voice/moment{?name}" />
+            <url-template android:value="parabola://v1/voice/moment{?name,at,place}" />
             <parameter android:name="name" android:key="name"
-                android:mimeType="https://schema.org/Text" />
+                android:mimeType="https://schema.org/Text" android:required="false" />
+            <parameter android:name="at" android:key="at"
+                android:mimeType="https://schema.org/Text" android:required="false" />
+            <parameter android:name="place" android:key="place"
+                android:mimeType="https://schema.org/Text" android:required="false" />
         </intent>
     </capability>
 

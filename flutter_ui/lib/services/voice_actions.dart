@@ -12,8 +12,11 @@ import 'user_location_service.dart';
 ///
 /// - `person?details=born 3 March 1991 at 7:30 pm in Lagos&name=Ana[&me=1]`
 /// - `me?details=...` (the user's own chart)
+/// - `figure?name=Alexander Hamilton&details=born 11 January 1757 in Nevis`
+///   (a public figure, supplied from the assistant's search)
+/// - `open?name=Noah Kahan` or `open?feature=here_and_now`
 /// - `compat?with=Ana[&details=...][&person=Ben]`
-/// - `moment[?name=Our first date]`
+/// - `moment[?name=Our first date][&at=4 July 1776 at noon&place=Philadelphia]`
 ///
 /// Each runs one intent, speaks the answer, and shows it.
 class VoiceActions {
@@ -22,20 +25,38 @@ class VoiceActions {
   static bool handles(String raw) => raw.trim().startsWith(prefix);
 
   /// Runs the request; returns what was said.
-  static Future<String> handle(BuildContext context, String raw, {bool speak = true}) async {
+  ///
+  /// [openHereAndNow] and [openCase] let the screen that owns the chart
+  /// navigate to it. Without them the answer is spoken but nothing moves.
+  static Future<String> handle(
+    BuildContext context,
+    String raw, {
+    bool speak = true,
+    void Function()? openHereAndNow,
+    void Function(String caseId, String? chartId)? openCase,
+  }) async {
     final uri = Uri.tryParse(raw.trim());
     final q = uri?.queryParameters ?? const <String, String>{};
     final action = uri?.pathSegments.length == 2 ? uri!.pathSegments[1] : '';
     final String said;
     switch (action) {
       case 'person':
-        said = _addPerson(q['details'] ?? '', q['name'], isSelf: _truthy(q['me']));
+        final saved = _addPerson(q['details'] ?? '', q['name'],
+            isSelf: _truthy(q['me']), category: q['category']);
+        _openSavedCase(saved.caseData, openCase);
+        said = saved.message;
       case 'me':
-        said = _addPerson(q['details'] ?? '', null, isSelf: true);
+        final saved = _addPerson(q['details'] ?? '', null, isSelf: true);
+        _openSavedCase(saved.caseData, openCase);
+        said = saved.message;
+      case 'figure':
+        said = _figure(q, openCase);
+      case 'open':
+        said = _open(q, openCase, openHereAndNow);
       case 'compat':
         said = _compatibility(context, q);
       case 'moment':
-        said = saveMomentNow(name: q['name']).message;
+        said = _moment(q, openCase);
       default:
         said = "Sorry, I don't know how to do that yet.";
     }
@@ -46,20 +67,156 @@ class VoiceActions {
   static bool _truthy(String? v) =>
       const {'1', 'true', 'yes', 'me'}.contains((v ?? '').trim().toLowerCase());
 
-  static String _addPerson(String details, String? name, {required bool isSelf}) {
+  /// A public figure: the assistant supplies the name and the birth details
+  /// its search found. Without details, an already-saved chart opens by name.
+  static String _figure(
+    Map<String, String> q,
+    void Function(String caseId, String? chartId)? openCase,
+  ) {
+    final name = (q['name'] ?? q['figure'] ?? '').trim();
+    if (name.isEmpty) return 'Who should I pull the chart for?';
+    final details = (q['details'] ?? q['birth'] ?? q['born'] ?? '').trim();
+    if (details.isNotEmpty) {
+      final saved = _addPerson(details, name, isSelf: false, category: 'celebrity');
+      if (saved.caseData == null) return saved.message;
+      return _openSavedCase(saved.caseData, openCase)
+          ? '${saved.message} Opening the chart.'
+          : saved.message;
+    }
+    final existing = ParabolaBridge().findCase(name);
+    if (existing != null) {
+      _openSavedCase(existing, openCase);
+      return 'Opening ${existing['title'] as String? ?? name}.';
+    }
+    return "I don't have $name's birth details yet. Tell me the date, and if "
+        'you know them, the time and place — for example, "$name was born '
+        '4 July 1990 at 12:00 pm in Boston".';
+  }
+
+  /// Here and now, or a chart already in the vault.
+  static String _open(
+    Map<String, String> q,
+    void Function(String caseId, String? chartId)? openCase,
+    void Function()? openHereAndNow,
+  ) {
+    final id = (q['case_id'] ?? q['id'] ?? '').trim();
+    if (id.isNotEmpty) {
+      final saved = ParabolaBridge().getCase(id);
+      if (saved != null) {
+        _openSavedCase(saved, openCase);
+        return 'Opening ${saved['title'] as String? ?? id}.';
+      }
+    }
+    final target = (q['name'] ?? q['chart'] ?? q['case'] ?? q['feature'] ?? '').trim();
+    if (target.isEmpty || _isHereAndNow(target)) {
+      openHereAndNow?.call();
+      return 'Here and now.';
+    }
+    final saved = ParabolaBridge().findCase(target);
+    if (saved != null) {
+      _openSavedCase(saved, openCase);
+      return 'Opening ${saved['title'] as String? ?? target}.';
+    }
+    return "I couldn't find a chart called $target in your vault. Say a saved "
+        "person's name, or 'here and now'.";
+  }
+
+  static bool _isHereAndNow(String raw) => const {
+        'now',
+        'here',
+        'here and now',
+        'here_and_now',
+        'live',
+        'live sky',
+        'current sky',
+        'the sky now',
+        'the sky',
+        'today',
+        'this moment',
+        'right now',
+      }.contains(raw.trim().toLowerCase());
+
+  /// Save this moment — or any moment the assistant named by date, time and
+  /// place.
+  static String _moment(
+    Map<String, String> q,
+    void Function(String caseId, String? chartId)? openCase,
+  ) {
+    final name = (q['name'] ?? q['title'] ?? '').trim();
+    final details = (q['details'] ?? q['text'] ?? '').trim();
+    final when = (q['at'] ?? q['when'] ?? q['date'] ?? '').trim();
+    final place = (q['place'] ?? q['location'] ?? '').trim();
+    final text = details.isNotEmpty
+        ? details
+        : when.isEmpty
+            ? ''
+            : '$when${place.isEmpty ? '' : ' in $place'}';
+    if (text.isNotEmpty) {
+      final saved = _saveMomentFromText(text, name.isEmpty ? null : name);
+      if (saved.error != null) return saved.error!;
+      _openSavedCase(saved.caseData, openCase);
+      return 'Saved this moment as ${saved.caseData?['title'] ?? (name.isEmpty ? 'a new chart' : name)}.';
+    }
+    final now = saveMomentNow(name: name.isEmpty ? null : name);
+    _openSavedCase(now.caseData, openCase);
+    return now.message;
+  }
+
+  static ({Map<String, dynamic>? caseData, String? error}) _saveMomentFromText(
+    String text,
+    String? name,
+  ) {
+    final res = ParabolaBridge().dispatchIntent({
+      'SaveMomentFromText': {'text': text, 'name': ?name},
+    });
+    if (_error(res) case final e?) return (caseData: null, error: e);
+    final c = ((res as Map)['CaseDetail']?['case'] as Map?)?.cast<String, dynamic>();
+    if (c == null) return (caseData: null, error: 'PARABOLA could not save that moment.');
+    return (caseData: c, error: null);
+  }
+
+  /// Opens the case and its primary chart through the screen that owns the
+  /// chart. Returns false when there is nowhere to navigate.
+  static bool _openSavedCase(
+    Map<String, dynamic>? caseData,
+    void Function(String caseId, String? chartId)? openCase,
+  ) {
+    final id = caseData?['id'] as String?;
+    if (id == null || id.isEmpty || openCase == null) return false;
+    openCase(id, caseData?['primaryChartId'] as String?);
+    return true;
+  }
+
+  static ({Map<String, dynamic>? caseData, String message}) _addPerson(
+    String details,
+    String? name, {
+    required bool isSelf,
+    String? category,
+  }) {
     if (details.trim().isEmpty) {
-      return 'Tell me the birth date, and if you know them, the time and place.';
+      return (
+        caseData: null,
+        message: 'Tell me the birth date, and if you know them, the time and place.',
+      );
     }
     final res = ParabolaBridge().dispatchIntent({
-      'AddPersonFromText': {'text': details, 'name': name, 'is_self': isSelf},
+      'AddPersonFromText': {
+        'text': details,
+        'name': name,
+        'is_self': isSelf,
+        if (category != null && category.trim().isNotEmpty) 'category': category.trim(),
+      },
     });
-    if (_error(res) case final e?) return e;
+    if (_error(res) case final e?) return (caseData: null, message: e);
     final c = (res as Map)['CaseDetail']?['case'] as Map?;
     final chart = ((c?['charts'] as List?) ?? const []).cast<Map>().firstOrNull;
     final who = isSelf ? 'you' : (c?['title'] as String? ?? 'them');
     final when = (chart?['dateDisplay'] as String?) ?? '';
     final where = (chart?['locationName'] as String?) ?? '';
-    return 'Saved $who${when.isEmpty ? '' : ', born $when'}${where.isEmpty ? '' : ' in $where'}.';
+    return (
+      caseData: c?.cast<String, dynamic>(),
+      message: 'Saved $who${when.isEmpty ? '' : ', born $when'}${where.isEmpty ? '' : ' in $where'}.',
+    );
   }
 
   static String _compatibility(BuildContext context, Map<String, String> q) {
@@ -68,7 +225,7 @@ class VoiceActions {
     // New person spoken with their details: save them first.
     if ((q['details'] ?? '').trim().isNotEmpty) {
       final saved = _addPerson(q['details']!, other, isSelf: false);
-      if (!saved.startsWith('Saved')) return saved;
+      if (!saved.message.startsWith('Saved')) return saved.message;
     }
     final reading = readCompatibility(other, personA: q['person']);
     if (reading.error != null) return reading.error!;

@@ -175,16 +175,79 @@ struct CompatibilityAppIntent: AppIntent {
 @available(iOS 16.0, *)
 struct SaveMomentAppIntent: AppIntent {
   static var title: LocalizedStringResource = "Save This Moment in PARABOLA"
-  static var description = IntentDescription("Name and save the chart of right now, where you are.")
+  static var description = IntentDescription("Name and save the chart of right now, where you are, or any moment you describe.")
   static var openAppWhenRun: Bool = true
 
   @Parameter(title: "Name")
   var name: String?
 
+  @Parameter(title: "When (for example, 4 July 1776 at noon)")
+  var at: String?
+
+  @Parameter(title: "Where")
+  var place: String?
+
   @MainActor
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    openVoiceLink("moment", ["name": name])
+    openVoiceLink("moment", ["name": name, "at": at, "place": place])
     return .result(dialog: "Saving this moment in PARABOLA.")
+  }
+}
+
+@available(iOS 16.0, *)
+struct PublicFigureAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Pull a Public Figure's Chart in PARABOLA"
+  static var description = IntentDescription(
+    "Find a public figure's birth date, time and place, then open their chart in PARABOLA."
+  )
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Name", requestValueDialog: "Who should I pull the chart for?")
+  var name: String
+
+  @Parameter(title: "Birth details")
+  var details: String?
+
+  @MainActor
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    openVoiceLink("figure", ["name": name, "details": details])
+    return .result(dialog: "Pulling the chart for \(name) in PARABOLA.")
+  }
+}
+
+@available(iOS 16.0, *)
+struct OpenSavedChartAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Open a Saved Chart in PARABOLA"
+  static var description = IntentDescription(
+    "Open a chart already saved in PARABOLA, by the person's name."
+  )
+  static var openAppWhenRun: Bool = true
+
+  @Parameter(title: "Name", requestValueDialog: "Whose chart should I open?")
+  var name: String
+
+  @MainActor
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    openVoiceLink("open", ["name": name])
+    return .result(dialog: "Opening \(name)'s chart in PARABOLA.")
+  }
+}
+
+@available(iOS 16.0, *)
+struct OpenHereAndNowAppIntent: AppIntent {
+  static var title: LocalizedStringResource = "Open Here and Now in PARABOLA"
+  static var description = IntentDescription("Open the chart of this moment at your location.")
+  static var openAppWhenRun: Bool = true
+
+  @MainActor
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    if var comps = URLComponents(string: "parabola://v1/open") {
+      comps.queryItems = [URLQueryItem(name: "feature", value: "here_and_now")]
+      if let url = comps.url {
+        _ = ParabolaPlatformManager.shared.handleIncomingURL(url)
+      }
+    }
+    return .result(dialog: "Opening here and now in PARABOLA.")
   }
 }
 
@@ -227,6 +290,33 @@ struct ParabolaAppShortcutsProvider: AppShortcutsProvider {
       ],
       shortTitle: "Save Moment",
       systemImageName: "clock.badge.checkmark"
+    )
+    AppShortcut(
+      intent: PublicFigureAppIntent(),
+      phrases: [
+        "Pull the chart for \(\.$name) in \(.applicationName)",
+        "Pull up the chart for \(\.$name) in \(.applicationName)",
+      ],
+      shortTitle: "Public Figure",
+      systemImageName: "person.text.rectangle"
+    )
+    AppShortcut(
+      intent: OpenSavedChartAppIntent(),
+      phrases: [
+        "Open the chart for \(\.$name) in \(.applicationName)",
+        "Show the chart for \(\.$name) in \(.applicationName)",
+      ],
+      shortTitle: "Open Chart",
+      systemImageName: "chart.bar"
+    )
+    AppShortcut(
+      intent: OpenHereAndNowAppIntent(),
+      phrases: [
+        "Open here and now in \(.applicationName)",
+        "Show me the sky now in \(.applicationName)",
+      ],
+      shortTitle: "Here & Now",
+      systemImageName: "clock"
     )
     AppShortcut(
       intent: CastChartAppIntent(),

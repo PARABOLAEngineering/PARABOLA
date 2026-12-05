@@ -507,7 +507,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Save any preset or craft your own mix of 26 Vedic/Tropical slots or pscript-v1 formulas.',
+                'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.textMuted),
               ),
@@ -690,7 +690,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               ),
               ChoiceChip(
                 key: const Key('custom_mode_script_chip'),
-                label: const Text('Custom pscript-v1 Formula'),
+                label: const Text('Custom PowerGlove Formula'),
                 selected: _customMode == 'pscript',
                 onSelected: (_) {
                   setState(() => _customMode = 'pscript');
@@ -878,7 +878,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             ),
           ] else ...[
             Text(
-              'Sandboxed pscript-v1 Formula (max 512 evaluation steps, offline & deterministic):',
+              'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):',
               style: TextStyle(
                 color: AppTheme.text,
                 fontWeight: FontWeight.w600,

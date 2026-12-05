@@ -3970,7 +3970,7 @@ pub fn save_script_result_to_case_in_dir(
                 cases_root,
                 new_title,
                 "investigation",
-                &format!("PARABOLA Script calculation: {}", exec_res.summary),
+                &format!("PARABOLA PowerGlove calculation: {}", exec_res.summary),
                 vec!["script".to_string(), "custom-calculation".to_string()],
                 None,
                 None,

@@ -64,4 +64,83 @@ void main() {
     expect(spoken.length, 6);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('voice: pull a public figure, open a chart, save any moment',
+      (tester) async {
+    final spoken = <String>[];
+    ParabolaPlatformService.instance.speakOverride = spoken.add;
+    addTearDown(() => ParabolaPlatformService.instance.speakOverride = null);
+
+    late BuildContext ctx;
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.themeData,
+      home: Scaffold(body: Builder(builder: (c) {
+        ctx = c;
+        return const SizedBox();
+      })),
+    ));
+
+    final openedCases = <String>[];
+    final openedCharts = <String?>[];
+    var openedHereAndNow = 0;
+
+    Future<String> say(String link) async {
+      final out = await VoiceActions.handle(
+        ctx,
+        link,
+        openHereAndNow: () => openedHereAndNow++,
+        openCase: (caseId, chartId) {
+          openedCases.add(caseId);
+          openedCharts.add(chartId);
+        },
+      );
+      await tester.pumpAndSettle();
+      return out;
+    }
+
+    // The assistant searched the web and supplies the birth details.
+    final figure = await say(
+        'parabola://v1/voice/figure?name=Alexander%20Hamilton'
+        '&details=${Uri.encodeQueryComponent('born 11 January 1757 in Charlestown, Nevis')}');
+    expect(figure, startsWith('Saved Alexander Hamilton'));
+    expect(figure, endsWith('Opening the chart.'));
+    expect(openedCases, hasLength(1));
+    final figureCase = ParabolaBridge().getCase(openedCases.single)!;
+    expect(figureCase['category'], 'celebrity');
+    expect(figureCase['primaryChartId'], openedCharts.single);
+    final figureChart = (figureCase['charts'] as List).cast<Map>().first;
+    expect(figureChart['year'], 1757);
+    expect(figureChart['locationName'], contains('Charlestown'));
+
+    // Asked again without details, the saved chart opens by name.
+    expect(await say('parabola://v1/voice/figure?name=Alexander'),
+        'Opening Alexander Hamilton.');
+    expect(openedCases, hasLength(2));
+
+    // Here and now, or a chart already in the vault.
+    expect(await say('parabola://v1/voice/open?feature=here_and_now'),
+        'Here and now.');
+    expect(openedHereAndNow, 1);
+    expect(await say('parabola://v1/voice/open?name=Alexander'),
+        'Opening Alexander Hamilton.');
+    expect(await say('parabola://v1/voice/open?name=Nobody%20Here'),
+        contains("couldn't find a chart called Nobody Here"));
+
+    // Any moment by date and place, not just right now.
+    expect(
+        await say(
+            'parabola://v1/voice/moment?name=Boston%20Tea%20Party'
+            '&at=${Uri.encodeQueryComponent('16 December 1773')}'
+            '&place=Boston'),
+        'Saved this moment as Boston Tea Party.');
+    final moment = ParabolaBridge().getCase(openedCases.last)!;
+    expect(moment['category'], 'event');
+    final momentChart = (moment['charts'] as List).cast<Map>().first;
+    expect(momentChart['year'], 1773);
+    expect(momentChart['role'], 'event');
+    expect(momentChart['locationName'], contains('Boston'));
+
+    expect(spoken, hasLength(6));
+    expect(tester.takeException(), isNull);
+  });
 }

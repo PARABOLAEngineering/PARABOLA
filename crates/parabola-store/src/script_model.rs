@@ -1,4 +1,4 @@
-//! Saved PARABOLA Script results (`.pcalc.json`): the data the vault stores and exports.
+//! Saved PARABOLA PowerGlove results (`.pcalc.json`): the data the vault stores and exports.
 
 use std::collections::BTreeMap;
 
@@ -6,7 +6,7 @@ use laminar_one::sidereal::SiderealConfig;
 use serde::{Deserialize, Serialize};
 
 pub const SCRIPT_RESULT_FORMAT: &str = "parabola-calc-v1";
-pub const SCRIPT_LANGUAGE_VERSION: &str = "pscript-v1";
+pub const SCRIPT_LANGUAGE_VERSION: &str = "powerglove-v1";
 pub const DEFAULT_MAX_STEPS: usize = 250_000;
 pub const HARD_MAX_STEPS: usize = 1_000_000;
 pub const DEFAULT_MAX_HITS: usize = 500;

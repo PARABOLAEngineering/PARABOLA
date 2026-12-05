@@ -1280,14 +1280,14 @@ class _AppearanceAndAccessibilityScreenState
               arguments: const {'initialTab': 1},
             ),
             icon: const Icon(PIcons.code_rounded, size: 18),
-            label: const Text('Open PARABOLA Scripting Studio'),
+            label: const Text('Open PARABOLA PowerGlove Studio'),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             key: const Key('dev_open_script_guide_btn'),
             onPressed: () => Navigator.pushNamed(context, '/script_guide'),
             icon: const Icon(PIcons.menu_book_rounded, size: 18),
-            label: const Text('Open PARABOLA Scripting Language Guide'),
+            label: const Text('Open PARABOLA PowerGlove Language Guide'),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(

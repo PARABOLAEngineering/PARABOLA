@@ -39,7 +39,7 @@ any authority it must be checked by an auditor empanelled by DEPwD.
 | Command line with screen readers | Supports | With VoiceOver/Orca on (or `PARABOLA_SCREEN_READER=1`) the CLI strips ASCII art, rules, separators and colour codes; piped output is unchanged (`src/screen_reader.rs` tests) |
 | OS settings followed | Partially supports | Reduce Motion / Remove animations and the screen reader (VoiceOver, TalkBack, Narrator) switch the app's own motion and announcement behaviour on without an in-app toggle; Windows does not pass on "Animation effects", so there the in-app switch is needed |
 | Native surfaces outside Flutter | Partially supports | iOS: Home and Lock Screen widgets, QR scanner, Messages stickers and Siri intents are labelled, scale with Dynamic Type, have 44 pt targets and speak glyphs as words; Android: widgets, QR scanner, notifications and shortcuts (see the Android row in git history); not yet checked on devices |
-| Voice operation | Supports | Siri (App Intents) and Google Assistant (App Actions): add yourself or a person from spoken birth details, hear compatibility, save the moment; answers are spoken in English, Hindi or Tamil |
+| Voice operation | Supports | Siri (App Intents) and Google Assistant (App Actions): add yourself or a person from spoken birth details, pull a public figure's chart from birth details, open a saved chart by name, open here and now, hear compatibility, save this moment or any moment by date, time and place; answers are spoken in English, Hindi or Tamil |
 
 ## Next steps to "Supports" across the board
 

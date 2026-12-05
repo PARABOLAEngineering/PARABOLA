@@ -1397,7 +1397,7 @@ pub fn export_calculation_document(
         DocumentExportFormat::Csv => crate::script_model::script_result_to_csv(&exec_res).into_bytes(),
         DocumentExportFormat::Markdown => {
             let mut s = format!(
-                "# {}\n\n- **Summary:** {}\n- **Executed:** `{}` (`{} ms`, `{}` steps)\n\n```pscript\n{}\n```\n\n",
+                "# {}\n\n- **Summary:** {}\n- **Executed:** `{}` (`{} ms`, `{}` steps)\n\n```powerglove\n{}\n```\n\n",
                 rec.title, rec.summary, rec.updated_utc, rec.duration_ms, rec.steps_evaluated, rec.script_source
             );
             for sec in &rec.sections {
@@ -1441,7 +1441,7 @@ pub fn export_calculation_document(
         }
         DocumentExportFormat::Html => {
             let mut body = format!(
-                "<p><strong>Summary:</strong> {}</p><h2>PARABOLA Script</h2><pre>{}</pre>",
+                "<p><strong>Summary:</strong> {}</p><h2>PARABOLA PowerGlove</h2><pre>{}</pre>",
                 html_escape(&rec.summary),
                 html_escape(&rec.script_source)
             );
@@ -1468,7 +1468,7 @@ pub fn export_calculation_document(
                 }
                 body.push_str("</tbody></table>");
             }
-            wrap_html_report(&rec.title, &format!("PARABOLA Script {} • {}", rec.language_version, rec.updated_utc), &body).into_bytes()
+            wrap_html_report(&rec.title, &format!("PARABOLA PowerGlove {} • {}", rec.language_version, rec.updated_utc), &body).into_bytes()
         }
         DocumentExportFormat::ParabolaBundle => {
             return Err("Use export_case_document() to export a .parabola bundle".to_string());

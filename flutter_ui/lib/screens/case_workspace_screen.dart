@@ -4466,7 +4466,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               ? Center(
                   child: Text(
                     devEnabled
-                        ? 'No `.pcalc.json` calculations in this Case yet. Run a query in Scripting Studio to attach results here.'
+                        ? 'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.'
                         : 'No saved calculations in this Case.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
@@ -4674,7 +4674,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   },
                                   icon: const Icon(PIcons.edit_note_rounded,
                                       size: 16),
-                                  label: const Text('Re-run in Scripting Studio'),
+                                  label: const Text('Re-run in PowerGlove Studio'),
                                 ),
                               ),
                             ],

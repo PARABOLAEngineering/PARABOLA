@@ -1,4 +1,4 @@
-//! PARABOLA Script (`pscript-v1`): High-Speed Multi-Century Astrological Query,
+//! PARABOLA PowerGlove (`powerglove-v1`): High-Speed Multi-Century Astrological Query,
 //! Cross-Time Chart Comparison & Custom `.pcalc.json` Calculation Engine.
 //!
 //! Powered by Laminar One / legacy ephemeris DE441 (`swe_calc_ecl_eq_ut` + Rayon).
@@ -3614,10 +3614,10 @@ pub fn get_script_completions(prefix: &str, context: Option<&str>) -> Vec<Script
             ci("SubscribeChartDashaAlerts", "SubscribeChartDashaAlerts(\"case_id\", \"chart_id\", true, \"vimshottari\", 2)", "function", "SubscribeChartDashaAlerts(case_id, chart_id, enabled?, system?, min_level?)", "Subscribe or unsubscribe proactive notifications for Dasha shifts"),
             ci("GetZrPeriods", "GetZrPeriods(2451545.0, 51.5074, -0.1278, \"W\", 84, Fortune)", "function", "GetZrPeriods(jd_ut, lat, lon, hsys, span_years, lot)", "Zodiacal Releasing L1/L2 periods"),
             ci("GetAcgMapData", "GetAcgMapData(2451545.0, 5.0)", "function", "GetAcgMapData(jd_ut, step_deg)", "AstroCartoGraphy planetary curves"),
-            ci("RunParabolaScript", "RunParabolaScript(\"SCAN FROM 2020-01-01 TO 2030-12-31 STEP 5d WHERE aspect(Saturn, Pluto, 0, 2.0)\")", "snippet", "RunParabolaScript(script)", "Execute a multi-step PARABOLA Script calculation"),
+            ci("RunParabolaScript", "RunParabolaScript(\"SCAN FROM 2020-01-01 TO 2030-12-31 STEP 5d WHERE aspect(Saturn, Pluto, 0, 2.0)\")", "snippet", "RunParabolaScript(script)", "Execute a multi-step PARABOLA PowerGlove calculation"),
             ci("ValidateParabolaScript", "ValidateParabolaScript(\"...\")", "function", "ValidateParabolaScript(script)", "Validate script syntax, referenced bodies & step estimate"),
             ci("RunScriptToCase", "RunScriptToCase(\"TITLE \\\"My Scan\\\" SCAN ...\")", "snippet", "RunScriptToCase(script, case_id?)", "Run script and save .pcalc.json into a Vault Case"),
-            ci("GetScriptLanguageGuide", "GetScriptLanguageGuide", "function", "GetScriptLanguageGuide", "Return structured PARABOLA Script documentation"),
+            ci("GetScriptLanguageGuide", "GetScriptLanguageGuide", "function", "GetScriptLanguageGuide", "Return structured PARABOLA PowerGlove documentation"),
             ci("EvaluateNotificationBus", "EvaluateNotificationBus", "function", "EvaluateNotificationBus", "Run proactive transits & client check-in evaluation"),
             ci("GetVaultSecurityStatus", "GetVaultSecurityStatus", "function", "GetVaultSecurityStatus", "Check Vault & per-item encryption status"),
             ci("GetSiderealCatalog", "GetSiderealCatalog", "function", "GetSiderealCatalog", "List 26 ayanamshas, precession & nutation models"),
@@ -3712,15 +3712,15 @@ fn ci(label: &str, insert: &str, kind: &str, sig: &str, detail: &str) -> ScriptC
 pub fn get_script_language_guide() -> ScriptLanguageGuideDoc {
     let sections = vec![
         ScriptGuideSection {
-            slug: "why-parabola-script".to_string(),
-            title: "1. Why PARABOLA Script?".to_string(),
+            slug: "why-powerglove".to_string(),
+            title: "1. Why PARABOLA PowerGlove?".to_string(),
             summary: "Express multi-century celestial queries & cross-time chart comparisons that no point-and-click form can fit.".to_string(),
-            body: "Standard GUIs excel at inspecting a single chart or pair of charts. PARABOLA Script lets you combine dozens of astrological conditions at once—sidereal or tropical, houses, declinations, Moon phases, retrograde status, Arabic Parts, Fixed Stars, and synastry across centuries—using Laminar One's Rayon-parallel DE441 ephemeris kernel.".to_string(),
+            body: "Standard GUIs excel at inspecting a single chart or pair of charts. PARABOLA PowerGlove lets you combine dozens of astrological conditions at once—sidereal or tropical, houses, declinations, Moon phases, retrograde status, Arabic Parts, Fixed Stars, and synastry across centuries—using Laminar One's Rayon-parallel DE441 ephemeris kernel.".to_string(),
             example: Some("TITLE \"Grand Earth Conjunctions\"\nSCAN FROM 1800 TO 2100 STEP 3d WHERE\n  aspect(Jupiter, Saturn, 0, 1.5) AND in_element(Jupiter, \"Earth\")\nSELECT sign(Jupiter), sign_deg(Jupiter), sep(Jupiter, Saturn)".to_string()),
         },
         ScriptGuideSection {
-            slug: "script-anatomy".to_string(),
-            title: "2. Script Anatomy & Statements".to_string(),
+            slug: "powerglove-anatomy".to_string(),
+            title: "2. PowerGlove Anatomy & Statements".to_string(),
             summary: "Directives (`TITLE`, `CONFIG`, `CHART`, `LET`) plus execution blocks (`SCAN`, `SAMPLE`, `COMPARE`, `INTENT`).".to_string(),
             body: "Comments start with `#` or `//`. Statements can span multiple lines without semicolons. Declare `TITLE`, `CONFIG`, `CHART`, and `LET` constants first, then run one or more `SCAN` (coalesced matching windows), `SAMPLE` (raw series), `COMPARE <a> WITH <b>` (synastry), `COMPARE <c> ACROSS` (transit windows vs natal), or `INTENT` statements.".to_string(),
             example: Some("CONFIG zodiac = \"sidereal:lahiri\", houses = \"W\", location = \"Athens, GR\"\nLET orb_tight = 1.0".to_string()),
@@ -3736,14 +3736,14 @@ pub fn get_script_language_guide() -> ScriptLanguageGuideDoc {
             slug: "custom-pcalc-filetype".to_string(),
             title: "4. Custom `.pcalc.json` Case Filetype & Vault Encryption".to_string(),
             summary: "Results auto-open in a Case's Calculations tab and serialize to `parabola-calc-v1` (`.pcalc.json`).".to_string(),
-            body: "Running a script via `Run & Open in Case` (or `parabola script run --save-case ...`) stores the script source, active `CONFIG`, referenced charts, timing diagnostics, and all result tables as an independent `.pcalc.json` artifact inside `<case_dir>/calculations/`. Like notes and charts, `.pcalc.json` files support selective `Argon2id` + `XChaCha20-Poly1305` encryption, CSV export, `.parabola-backup` inclusion, and Recovery Bin restore.".to_string(),
+            body: "Running a PowerGlove query via `Run & Open in Case` (or `parabola script run --save-case ...`) stores the script source, active `CONFIG`, referenced charts, timing diagnostics, and all result tables as an independent `.pcalc.json` artifact inside `<case_dir>/calculations/`. Like notes and charts, `.pcalc.json` files support selective `Argon2id` + `XChaCha20-Poly1305` encryption, CSV export, `.parabola-backup` inclusion, and Recovery Bin restore.".to_string(),
             example: None,
         },
         ScriptGuideSection {
             slug: "cli-and-sdk-parity".to_string(),
             title: "5. CLI, Intent Bus & Laminar One SDK Parity".to_string(),
-            summary: "Run identical scripts in-app, via `parabola script ...`, over `apheliond` IPC, or embedded in Rust/C/Python/Node.".to_string(),
-            body: "CLI usage:\n  parabola script run scan.pscript --new-case \"Saturn Cycles\" --csv out.csv\n  parabola script run --expr 'SCAN FROM 2020 TO 2030 STEP 3d WHERE retrograde(Venus)'\n  parabola script validate scan.pscript\n  parabola script guide\nEmbedded SDK usage: dispatch `RunParabolaScript` through `LaminarSession` (`laminar-aphelion`) or `laminar_dispatch_intent()` (`laminar-capi`).".to_string(),
+            summary: "Run identical PowerGlove queries in-app, via `parabola script ...`, over `apheliond` IPC, or embedded in Rust/C/Python/Node.".to_string(),
+            body: "CLI usage:\n  parabola script run scan.powerglove --new-case \"Saturn Cycles\" --csv out.csv\n  parabola script run --expr 'SCAN FROM 2020 TO 2030 STEP 3d WHERE retrograde(Venus)'\n  parabola script validate scan.powerglove\n  parabola script guide\nLegacy `.pscript` files still run; the command name stays `parabola script`.\nEmbedded SDK usage: dispatch `RunParabolaScript` through `LaminarSession` (`laminar-aphelion`) or `laminar_dispatch_intent()` (`laminar-capi`).".to_string(),
             example: None,
         },
     ];
@@ -3822,7 +3822,7 @@ pub fn get_script_language_guide() -> ScriptLanguageGuideDoc {
 
     ScriptLanguageGuideDoc {
         version: SCRIPT_LANGUAGE_VERSION.to_string(),
-        title: "PARABOLA Script Language Reference".to_string(),
+        title: "PARABOLA PowerGlove Language Reference".to_string(),
         tagline: "Vectorized multi-century celestial queries, cross-time chart comparisons & `.pcalc.json` case artifacts".to_string(),
         sections,
         functions,

@@ -17,7 +17,7 @@ void main() {
 
   for (final size in [const Size(360, 800), const Size(1280, 800)]) {
     testWidgets(
-      'WidgetStudioScreen renders presets, custom modular slots, pscript & pin/share cleanly at ${size.width.toInt()}x${size.height.toInt()}',
+      'WidgetStudioScreen renders presets, custom modular slots, PowerGlove & pin/share cleanly at ${size.width.toInt()}x${size.height.toInt()}',
       (tester) async {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1.0;
@@ -83,7 +83,7 @@ void main() {
         ).removeCurrentSnackBar();
         await tester.pumpAndSettle();
 
-        // Tab 3: Custom Builder (No-Code Modular Slots & Custom pscript-v1)
+        // Tab 3: Custom Builder (No-Code Modular Slots & Custom PowerGlove)
         final customTab = find.text('Custom Builder');
         await tester.ensureVisible(customTab);
         await tester.tap(customTab);
@@ -110,12 +110,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('My Astro Observatory'), findsWidgets);
 
-        // Return to Custom Builder & switch to pscript-v1 mode
+        // Return to Custom Builder & switch to PowerGlove mode
         await tester.ensureVisible(customTab);
         await tester.tap(customTab);
         await tester.pumpAndSettle();
 
-        // Switch to pscript-v1 mode & evaluate
+        // Switch to PowerGlove mode & evaluate
         final scriptChip = find.byKey(const Key('custom_mode_script_chip'));
         await tester.ensureVisible(scriptChip);
         await tester.tap(scriptChip);

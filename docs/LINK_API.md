@@ -106,6 +106,37 @@ On a headless machine, run the server from the CLI:
 `parabola intent 'link("serveForever")'` (turn Link on first, and make
 tokens with `Link {"action":"createToken"}` through `parabola intent`).
 
+## App actions and assistant links
+
+Siri, Google Assistant, Shortcuts, Tasker or any script can ask PARABOLA to
+save a chart, open a chart, or save a moment. On iOS 16+/macOS 13+ the same
+requests are registered as App Intents and App Shortcuts; on Android they are
+Google Assistant App Actions. All of them arrive as deep links and run through
+the intent bus, so the CLI and the GUI understand them the same way.
+
+| Link | What it does |
+|---|---|
+| `parabola://v1/voice/person?name=Ana&details=born 3 March 1991 at 7:30 pm in Lagos` | Saves a person and opens their chart |
+| `parabola://v1/voice/me?details=born 15 May 1990 at 14:30 in London` | Saves the user's own chart |
+| `parabola://v1/voice/figure?name=Alexander Hamilton&details=born 11 January 1757 in Charlestown, Nevis` | Saves a public figure (`celebrity`) and opens the chart. The assistant supplies the birth details it found; without `details`, an already-saved chart opens by name |
+| `parabola://v1/voice/open?name=Noah Kahan` | Opens a saved chart by the name someone says |
+| `parabola://v1/open?feature=here_and_now` | Opens the chart of this moment at the user's location |
+| `parabola://v1/voice/compat?with=Ana[&details=…]` | Reads a compatibility in plain language |
+| `parabola://v1/voice/moment?name=Our first date` | Saves this moment as a chart |
+| `parabola://v1/voice/moment?name=Declaration&at=4 July 1776&place=Philadelphia` | Saves any moment by date, time and place |
+
+The two intents behind these links are also available over the local API and on
+the command line:
+
+```sh
+parabola intent 'FindCase("Noah Kahan")'
+parabola intent 'SaveMomentFromText("4 July 1776 at 12:00 pm in Philadelphia", "Declaration of Independence")'
+```
+
+`FindCase` matches a case id, title or chart label (exact first, then a prefix
+such as a first name). `SaveMomentFromText` parses free text with the same
+extractor as a shared chart and saves an event case.
+
 ## Toward shared and recorded sessions
 
 Link's event journal is the timeline that collaborative sessions will build on.

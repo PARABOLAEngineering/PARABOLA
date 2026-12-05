@@ -39,7 +39,7 @@ Rather than bloating bottom navigation or app bars with 20+ icons, expose one co
 | 9 | **Panchanga** *(standalone utility + natal compare)* | **Directions & Progressions** (Primary Directions, Secondary, Solar Arc, Returns) | Shared date/location header + ephemeris card |
 | 10 | **Muhurta** *(standalone 7-activity electional search)* | **Fixed Stars & Parans** (52 precessed stars, Heliacal phases) | Existing `fixed_stars.rs` & temporal window cards |
 | 11 | **Varshaphala & KP** (Muntha, Varshesha, Tajika, 249/2193 Sub-Lords, Prashna) | **Modern Expansions** (Composite/Davison, Synastry, Relocation, Local Space, Harmonics) | Shared chart comparison & dual-wheel viewer |
-| 12 | **Research Lab** (Multi-condition Temporal Query Engine + Provenance) | **Research Lab** (Unified `TemporalQueryEngine` + `pscript-v1` + Export) | Shared query builder extending `pattern_search_screen.dart` |
+| 12 | **Research Lab** (Multi-condition Temporal Query Engine + Provenance) | **Research Lab** (Unified `TemporalQueryEngine` + `powerglove-v1` + Export) | Shared query builder extending `pattern_search_screen.dart` |
 
 ---
 

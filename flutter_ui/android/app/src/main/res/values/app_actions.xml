@@ -3,6 +3,8 @@
     <string name="shortcut_here_now">Here &amp; Now</string>
     <string name="shortcut_people">People</string>
     <string name="shortcut_knowledge">Knowledge</string>
+    <string name="shortcut_public_figure">Public figure</string>
+    <string name="shortcut_open_chart">Saved chart</string>
 
     <string-array name="CompatibilityQueries">
         <item>am I compatible with $with</item>
@@ -24,11 +26,34 @@
         <item>add me born $details</item>
         <item>set up my chart born $details</item>
     </string-array>
+    <string-array name="PublicFigureQueries">
+        <item>pull the chart for $name</item>
+        <item>pull up the chart for $name</item>
+        <item>cast the chart for $name</item>
+        <item>pull $name's chart</item>
+        <item>cast $name's birth chart</item>
+        <item>pull the chart for $name born $details</item>
+        <item>cast $name's chart from $details</item>
+    </string-array>
+    <string-array name="OpenChartQueries">
+        <item>open $name's chart</item>
+        <item>open the chart for $name</item>
+        <item>show me $name's chart</item>
+        <item>pull up $name's saved chart</item>
+    </string-array>
+    <string-array name="OpenHereAndNowQueries">
+        <item>open here and now in PARABOLA</item>
+        <item>show me the sky now in PARABOLA</item>
+        <item>show the current sky in PARABOLA</item>
+        <item>open the chart for right now in PARABOLA</item>
+    </string-array>
     <string-array name="SaveMomentQueries">
         <item>save this moment</item>
         <item>save the chart of now</item>
         <item>save this moment as $name</item>
         <item>remember this moment as $name</item>
+        <item>save the moment of $at in $place</item>
+        <item>save the chart for $at in $place</item>
     </string-array>
     <string-array name="HereAndNowSynonyms">
         <item>here and now</item>

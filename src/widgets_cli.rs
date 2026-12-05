@@ -57,7 +57,7 @@ pub enum WidgetSubcommand {
         #[arg(long)]
         json: bool,
     },
-    /// Save a custom widget configuration (modular slots or sandboxed pscript-v1)
+    /// Save a custom widget configuration (modular slots or sandboxed powerglove-v1)
     Save {
         /// Unique widget ID
         #[arg(long)]
@@ -71,7 +71,7 @@ pub enum WidgetSubcommand {
         /// Size: lock_inline | lock_circular | lock_rect | small | medium | large
         #[arg(long, default_value = "medium")]
         size: String,
-        /// Mode: preset | modular_slots | pscript
+        /// Mode: preset | modular_slots | powerglove (legacy `pscript` also accepted)
         #[arg(long, default_value = "modular_slots")]
         mode: String,
         /// Preset ID base (or "custom")
@@ -80,8 +80,8 @@ pub enum WidgetSubcommand {
         /// Comma-separated modular slot IDs (max 6)
         #[arg(long)]
         slots: Option<String>,
-        /// Sandboxed pscript-v1 formula source when mode=pscript
-        #[arg(long)]
+        /// Sandboxed powerglove-v1 formula source when mode=powerglove
+        #[arg(long = "powerglove", alias = "pscript", value_name = "FORMULA")]
         pscript: Option<String>,
         /// Optional linked Case ID
         #[arg(long)]
