@@ -1,262 +1,412 @@
 part of '../../screens/chart_view_screen.dart';
 
-// ─── JD Status Bar ────────────────────────────────────────────────────────────
+// ─── Moment Header ───────────────────────────────────────────────────────────
+//
+// Date, time and place belong together: the first questions a person asks of
+// a chart are "when is this?" and "where is this?" They live in one prominent
+// card at the top, with the technical Julian Day and ephemeris source folded
+// away behind a Details control so they never compete with the answer.
 
-class _JdStatusBar extends StatelessWidget {
+class _JdStatusBar extends StatefulWidget {
   final WindingController controller;
   final bool isInCase;
+  final String title;
+  final String? locationName;
+  final String? caseLabel;
+  final VoidCallback? onSave;
+  final VoidCallback? onManageCase;
   final VoidCallback? onDeriveWoundChart;
   final VoidCallback? onAddWoundAsOuterRing;
   final VoidCallback? onRevertToStart;
 
   const _JdStatusBar({
     required this.controller,
+    required this.title,
     this.isInCase = false,
+    this.locationName,
+    this.caseLabel,
+    this.onSave,
+    this.onManageCase,
     this.onDeriveWoundChart,
     this.onAddWoundAsOuterRing,
     this.onRevertToStart,
   });
 
   @override
+  State<_JdStatusBar> createState() => _JdStatusBarState();
+}
+
+class _JdStatusBarState extends State<_JdStatusBar> {
+  bool _showTechnicalDetails = false;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = l10nOf(context);
-    final dtStr = controller.displayMoment;
-    final jdLabel = 'JD ${controller.currentJd.toStringAsFixed(4)}';
+    final controller = widget.controller;
     final isWound = controller.isWound;
+    final parts = chartMomentParts(
+      controller.currentJd,
+      lat: controller.lat,
+      lon: controller.lon,
+      hasLocation: controller.hasLocation,
+      context: context,
+    );
+    final place = (widget.locationName ?? '').trim();
+    final placeLabel = place.isNotEmpty
+        ? place
+        : (controller.hasLocation
+            ? '${controller.lat.toStringAsFixed(2)}°, ${controller.lon.toStringAsFixed(2)}°'
+            : 'No location — general sky');
+    final statusLabel = controller.isDragging
+        ? l10n.chartStatusWinding
+        : isWound
+            ? l10n.chartStatusWound
+            : l10n.chartStatusNatal;
+    final statusColor = controller.isDragging
+        ? AppTheme.primary
+        : isWound
+            ? AppTheme.secondary
+            : AppTheme.success;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      key: const Key('chart_moment_header'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
       decoration: BoxDecoration(
         color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         border: Border.all(
-            color: isWound
-                ? AppTheme.primary.withValues(alpha: 0.5)
-                : AppTheme.border),
+          color: isWound
+              ? AppTheme.primary.withValues(alpha: 0.5)
+              : AppTheme.border,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Chart name and where it lives.
           Row(
             children: [
               Expanded(
                 child: Text(
-                  dtStr,
+                  widget.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppTheme.text,
-                    fontSize: 12,
+                  style: AppText.caption(context).copyWith(
+                    color: AppTheme.textMuted,
                     fontWeight: FontWeight.w700,
-                    fontFamily: 'monospace',
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
-                  color: (controller.isDragging
-                          ? AppTheme.primary
-                          : isWound
-                              ? AppTheme.secondary
-                              : AppTheme.success)
-                      .withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  controller.isDragging
-                      ? l10n.chartStatusWinding
-                      : isWound
-                          ? l10n.chartStatusWound
-                          : l10n.chartStatusNatal,
-                  softWrap: false,
-                  style: TextStyle(
-                    color: controller.isDragging
-                        ? AppTheme.primaryText
-                        : isWound
-                            ? AppTheme.secondary
-                            : AppTheme.success,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.0,
-                  ),
-                ),
-              ),
-              if (isWound) ...[
-                const SizedBox(width: 6),
-                Tooltip(
-                  message: l10n.chartRevertTooltip(controller.displayNatalMoment),
-                  child: TouchTarget(child: Semantics(
-                    button: true,
-                    label: l10n.chartRevertTooltip(controller.displayNatalMoment),
-                    excludeSemantics: true,
-                    child: InkWell(
-                    key: const Key('chart_revert_start_time_btn'),
-                    onTap: onRevertToStart ??
-                        () => controller.jumpToJd(controller.natalJd),
-                    borderRadius: BorderRadius.circular(6),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primary.withValues(alpha: 0.22),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: AppTheme.primary.withValues(alpha: 0.55),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            PIcons.restore_rounded,
-                            size: 11,
-                            color: AppTheme.primary,
-                          ),
-                          // Icon only on touch: the row has no room for a 48 pt NOW and a label at 360 px.
-                          if (!AppDensity.isTouch(context)) ...[
-                            const SizedBox(width: 3),
-                            Text(
-                              l10n.chartRevertToStart,
-                              softWrap: false,
-                              style: TextStyle(
-                                color: AppTheme.primaryText,
-                                fontSize: 9,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ))),
-                ),
-              ],
-              const SizedBox(width: 6),
-              TouchTarget(child: Semantics(
-                button: true,
-                label: 'Back to now',
-                excludeSemantics: true,
-                child: InkWell(
-                onTap: () => controller.jumpToJd(nowUtcJd()),
-                borderRadius: BorderRadius.circular(6),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: AppTheme.secondary.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    l10n.chartNowButton,
-                    softWrap: false,
-                    style: TextStyle(
-                        color: AppTheme.secondary,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800),
-                  ),
-                ),
-              ))),
+              if (widget.isInCase)
+                _caseChip(context)
+              else
+                _saveButton(context),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpace.sm),
+
+          // The answer: when this chart is, in the largest type on the card.
+          Semantics(
+            label:
+                '${parts.dateLabel}, ${parts.yearLabel}, ${parts.timeLabel}. $placeLabel',
+            excludeSemantics: true,
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpace.sm,
+              runSpacing: 2,
+              children: [
+                Text(
+                  '${parts.dateLabel}, ${parts.yearLabel}',
+                  key: const Key('chart_moment_date'),
+                  style: AppText.title(context).copyWith(
+                    color: AppTheme.text,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+                Text(
+                  parts.timeLabel,
+                  key: const Key('chart_moment_time'),
+                  style: AppText.headline(context).copyWith(
+                    color: AppTheme.secondary,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpace.xs),
+
+          // Where it is, immediately under when it is.
+          Row(
+            children: [
+              Icon(
+                controller.hasLocation
+                    ? PIcons.location_on_rounded
+                    : PIcons.public_rounded,
+                size: 14,
+                color: controller.hasLocation
+                    ? AppTheme.secondary
+                    : AppTheme.textMuted,
+              ),
+              const SizedBox(width: 5),
+              Expanded(
+                child: Text(
+                  placeLabel,
+                  key: const Key('chart_moment_location'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(context).copyWith(
+                    color: AppTheme.text,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (isWound) ...[
+            const SizedBox(height: AppSpace.xs),
+            Text(
+              'Birth: ${controller.displayNatalMoment}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.micro(context).copyWith(
+                color: AppTheme.textMuted,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpace.sm),
+
+          // One predictable row of actions; nothing else competes with it.
           Wrap(
-            spacing: 6,
-            runSpacing: 4,
+            spacing: AppSpace.sm,
+            runSpacing: AppSpace.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                jdLabel,
-                style: TextStyle(
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(AppRadius.chip),
+                ),
+                child: Text(
+                  statusLabel,
+                  softWrap: false,
+                  style: AppText.micro(context).copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+              _momentAction(
+                key: const Key('chart_now_btn'),
+                icon: PIcons.access_time_rounded,
+                label: l10n.chartNowButton,
+                color: AppTheme.secondary,
+                onTap: () => controller.jumpToJd(nowUtcJd()),
+              ),
+              if (isWound)
+                _momentAction(
+                  key: const Key('chart_revert_start_time_btn'),
+                  icon: PIcons.restore_rounded,
+                  label: l10n.chartRevertToStart,
+                  color: AppTheme.primary,
+                  onTap: widget.onRevertToStart ??
+                      () => controller.jumpToJd(controller.natalJd),
+                ),
+              if (isWound &&
+                  !controller.isDragging &&
+                  widget.onAddWoundAsOuterRing != null)
+                _momentAction(
+                  key: const Key('chart_add_wound_outer_ring_btn'),
+                  icon: PIcons.donut_large_rounded,
+                  label: 'Outer ring',
+                  color: AppTheme.secondary,
+                  onTap: widget.onAddWoundAsOuterRing!,
+                ),
+              if (isWound && widget.onDeriveWoundChart != null)
+                _momentAction(
+                  key: const Key('chart_derive_wound_btn'),
+                  icon: PIcons.add_rounded,
+                  label: widget.isInCase ? 'Save as tab' : 'New tab',
+                  color: AppTheme.gold,
+                  onTap: widget.onDeriveWoundChart!,
+                ),
+              _momentAction(
+                key: const Key('chart_moment_details_btn'),
+                icon: _showTechnicalDetails
+                    ? PIcons.expand_less_rounded
+                    : PIcons.expand_more_rounded,
+                label: _showTechnicalDetails ? 'Less' : 'Details',
+                color: AppTheme.textMuted,
+                onTap: () => setState(
+                  () => _showTechnicalDetails = !_showTechnicalDetails,
+                ),
+              ),
+            ],
+          ),
+          if (_showTechnicalDetails) ...[
+            const SizedBox(height: AppSpace.sm),
+            Divider(height: 1, color: AppTheme.border),
+            const SizedBox(height: AppSpace.sm),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'JD ${controller.currentJd.toStringAsFixed(4)}',
+                  style: AppText.mono(context).copyWith(
                     color: AppTheme.textMuted,
                     fontSize: 10,
-                    fontFamily: 'monospace'),
-              ),
-              _miniBadge(
+                  ),
+                ),
+                _miniBadge(
                   !controller.hasHouses
-                      ? 'HOUSELESS'
-                      : (controller.isDayChart ? 'DAY SECT' : 'NIGHT SECT'),
+                      ? 'No houses'
+                      : (controller.isDayChart ? 'Day sect' : 'Night sect'),
                   !controller.hasHouses
                       ? AppTheme.warning
                       : (controller.isDayChart
                           ? AppTheme.gold
-                          : AppTheme.primary)),
-              if (controller.ephemerisSource.isNotEmpty)
-                _miniBadge(controller.ephemerisSource, AppTheme.textMuted),
-              if (isWound &&
-                  !controller.isDragging &&
-                  onAddWoundAsOuterRing != null)
-                Tooltip(
-                  message:
-                      'Add wound chart as outer transit ring on original chart',
-                  child: InkWell(
-                    key: const Key('chart_add_wound_outer_ring_btn'),
-                    onTap: onAddWoundAsOuterRing,
-                    borderRadius: BorderRadius.circular(6),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: AppTheme.secondary.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                            color: AppTheme.secondary.withValues(alpha: 0.55)),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            PIcons.donut_large_rounded,
-                            size: 11,
-                            color: AppTheme.secondary,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            '+ OUTER RING',
-                            softWrap: false,
-                            style: TextStyle(
-                              color: AppTheme.secondary,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                          : AppTheme.primary),
                 ),
-              if (isWound && onDeriveWoundChart != null)
-                InkWell(
-                  key: const Key('chart_derive_wound_btn'),
-                  onTap: onDeriveWoundChart,
-                  borderRadius: BorderRadius.circular(6),
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: AppTheme.gold.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(6),
-                      border:
-                          Border.all(color: AppTheme.gold.withValues(alpha: 0.55)),
-                    ),
-                    child: Text(
-                      isInCase ? '+ SAVE TAB' : '+ NEW TAB',
-                      softWrap: false,
-                      style: TextStyle(
-                        color: AppTheme.gold,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+                if (controller.ephemerisSource.isNotEmpty)
+                  _miniBadge(controller.ephemerisSource, AppTheme.textMuted),
+              ],
+            ),
+          ],
         ],
       ),
     );
   }
+
+  Widget _caseChip(BuildContext context) {
+    final label = (widget.caseLabel ?? '').trim();
+    final spoken = label.isEmpty ? 'Saved chart' : 'Saved in $label';
+    return TouchTarget(
+      child: Tooltip(
+        message: spoken,
+        child: Semantics(
+          button: true,
+          label: '$spoken. Tap to manage.',
+          child: InkWell(
+            key: const Key('chart_case_chip'),
+            onTap: widget.onManageCase,
+            borderRadius: BorderRadius.circular(AppRadius.chip),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppTheme.primary.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(AppRadius.chip),
+                border:
+                    Border.all(color: AppTheme.primary.withValues(alpha: 0.4)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(PIcons.folder_special_rounded,
+                      size: 13, color: AppTheme.primary),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Saved',
+                    style: AppText.micro(context).copyWith(
+                      color: AppTheme.primaryText,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(width: 3),
+                  Semantics(
+                    button: true,
+                    label: 'Manage saved chart',
+                    child: InkWell(
+                      key: const Key('chart_case_manage_btn'),
+                      onTap: widget.onManageCase,
+                      customBorder: const CircleBorder(),
+                      child: Padding(
+                        padding: const EdgeInsets.all(2),
+                        child: Icon(
+                          PIcons.more_horiz_rounded,
+                          size: 13,
+                          color: AppTheme.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _saveButton(BuildContext context) => FilledButton.icon(
+        key: const Key('chart_save_btn'),
+        onPressed: widget.onSave,
+        style: FilledButton.styleFrom(
+          backgroundColor: AppTheme.warning,
+          foregroundColor: AppTheme.background,
+          visualDensity: AppDensity.compact,
+          minimumSize: Size(0, AppDensity.hit(context)),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        ),
+        icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
+        label: Text(
+          MediaQuery.sizeOf(context).width < 340 ? 'Save' : 'Save chart',
+          softWrap: false,
+          style: AppText.micro(context).copyWith(fontWeight: FontWeight.w800),
+        ),
+      );
+
+  Widget _momentAction({
+    required Key key,
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) =>
+      TouchTarget(
+        child: Semantics(
+          button: true,
+          label: label,
+          excludeSemantics: true,
+          child: InkWell(
+            key: key,
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(AppRadius.chip),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(AppRadius.chip),
+                border: Border.all(color: color.withValues(alpha: 0.42)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 13, color: color),
+                  const SizedBox(width: 4),
+                  Text(
+                    label,
+                    softWrap: false,
+                    style: AppText.micro(context).copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 
   Widget _miniBadge(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),

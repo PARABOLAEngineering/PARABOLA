@@ -41,6 +41,7 @@ import '../timeline/timeline_models.dart';
 import '../winding_controller.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
 import '../widgets/astro_info_tooltip.dart';
+import '../widgets/beta_notice.dart';
 import '../widgets/body_tooltip.dart';
 import '../services/keymap.dart';
 import '../widgets/app_shortcuts.dart' show chartMenuHandlers;
@@ -125,6 +126,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   WindingController? _winding;
   TimelineController? _timeline;
   bool _timelineCollapsed = false;
+  bool _betaNoticeDismissed = false;
   bool _biwheelScrubMode = false;
   bool _isNatalTransitContext = false;
   bool _canToggleTransits = false;
@@ -692,98 +694,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
-  Widget _buildSaveOrCaseStrip(WindingController w) {
-    final saved = _isSavedInCase;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: (saved ? AppTheme.primary : AppTheme.warning)
-            .withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: (saved ? AppTheme.primary : AppTheme.warning)
-              .withValues(alpha: 0.45),
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            saved
-                ? PIcons.folder_special_rounded
-                : PIcons.bookmark_border_rounded,
-            size: 16,
-            color: saved ? AppTheme.primary : AppTheme.warning,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: saved
-                ? Text(
-                    'Case: ${_currentCaseTitle ?? _currentCaseId}',
-                    key: const Key('chart_case_chip'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppTheme.primaryText,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  )
-                : Text(
-                    'Unsaved Chart',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppTheme.warning,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-          ),
-          const SizedBox(width: 8),
-          if (!saved)
-            FilledButton.icon(
-              key: const Key('chart_save_btn'),
-              onPressed: () => _openSaveOrAttachSheet(w),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.warning,
-                foregroundColor: AppTheme.background,
-                visualDensity: AppDensity.compact,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              ),
-              icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
-              label: Text(
-                // Short label where the full one would push the row over.
-                MediaQuery.sizeOf(context).width < 340 ? 'Save' : 'Save to Case',
-                softWrap: false,
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
-              ),
-            )
-          else
-            OutlinedButton.icon(
-              key: const Key('chart_case_manage_btn'),
-              onPressed: () => _openSaveOrAttachSheet(w),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppTheme.primary,
-                side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.5)),
-                visualDensity: AppDensity.compact,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              ),
-              icon: const Icon(PIcons.drive_file_move_outlined, size: 15),
-              label: Text(
-                MediaQuery.sizeOf(context).width < 340
-                    ? 'Move'
-                    : 'Move / Unattach',
-                softWrap: false,
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
   void _loadCatalog() {
     if (!ParabolaBridge.isAvailable) return;
     try {
@@ -1297,7 +1207,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final tl = _timeline;
     final w = _winding;
     if (!mounted || tl == null || w == null) return;
-    if (_isNatalTransitContext && !_showTransitsOverlay) return;
+    if (_isNatalTransitContext && !_showTransitsOverlay) {
+      // On a saved chart the timeline is a transit tool. Moving it is an
+      // unambiguous "show me transits" request, so reveal the outer wheel
+      // instead of silently ignoring the scrub.
+      final jd = tl.currentJd;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _showTransitsOverlay || _timeline != tl) return;
+        _revealTransitsForMoment(jd);
+      });
+      return;
+    }
     if (!_biwheelScrubMode) {
       final frame = tl.currentFrame;
       final prev = _lastAppliedTimelineJd;
@@ -1308,6 +1228,18 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       }
     }
     setState(() {});
+  }
+
+  /// Shows the outer transit wheel for a saved/natal chart and parks the
+  /// timeline at [jd] so the wheel matches the moment the person picked.
+  void _revealTransitsForMoment(double jd) {
+    if (!_isNatalTransitContext) return;
+    if (!_showTransitsOverlay) _setShowTransitsOverlay(true);
+    final tl = _timeline;
+    if (tl == null) return;
+    if (jd >= tl.spec.jdStartUt && jd <= tl.spec.jdEndUt) {
+      tl.seekJd(jd);
+    }
   }
 
   void _syncCastStage() {
@@ -2728,6 +2660,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       arguments: arguments,
     );
     if (pickedJd != null && mounted) {
+      // Winding a saved chart is a clear request to see transits, so open the
+      // outer wheel and park the scrubber on the picked moment straight away;
+      // the heavier chart refresh can finish behind it.
+      _revealTransitsForMoment(pickedJd);
       await w.jumpToJd(pickedJd);
     }
   }
@@ -3312,12 +3248,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         ];
   }
 
-  Widget _buildEmbeddedUtilityStrip(
-    WindingController w,
-    List<String> subtitleParts,
-  ) {
+  Widget _buildEmbeddedUtilityStrip(WindingController w) {
+    final parts = chartMomentParts(
+      w.currentJd,
+      lat: w.lat,
+      lon: w.lon,
+      hasLocation: w.hasLocation,
+      context: context,
+    );
+    final loc = ((_caseData?['location'] as String?) ?? '').trim();
     return Container(
-      height: 40,
+      height: 44,
       padding: const EdgeInsets.only(left: 12, right: 6),
       decoration: BoxDecoration(
         color: AppTheme.surface.withValues(alpha: 0.9),
@@ -3326,16 +3267,35 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              subtitleParts.isNotEmpty
-                  ? subtitleParts.join(' • ')
-                  : w.displayMoment,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppTheme.textMuted,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
+            child: Semantics(
+              label:
+                  '${parts.dateLabel}, ${parts.yearLabel}, ${parts.timeLabel}${loc.isNotEmpty ? ', $loc' : ''}',
+              excludeSemantics: true,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${parts.dateLabel}, ${parts.yearLabel} · ${parts.timeLabel}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.micro(context).copyWith(
+                      color: AppTheme.text,
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  if (loc.isNotEmpty)
+                    Text(
+                      loc,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.micro(context).copyWith(
+                        color: AppTheme.textMuted,
+                        fontSize: 10,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
@@ -3510,12 +3470,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   Widget _buildScreen(BuildContext context) {
     final w = _winding;
     final label = resolveChartTitle(_caseData, fallback: 'Natal Chart');
-    final dateStr = (_caseData?['date'] as String?)?.trim() ?? '';
-    final locStr = (_caseData?['location'] as String?)?.trim() ?? '';
-    final subtitleParts = [
-      if (dateStr.isNotEmpty) dateStr,
-      if (locStr.isNotEmpty) locStr,
-    ];
     final screenWidth = MediaQuery.of(context).size.width;
     final size = math.min(screenWidth - 32.0, 420.0);
 
@@ -3565,17 +3519,6 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ],
                     ],
                   ),
-                  if (subtitleParts.isNotEmpty)
-                    Text(
-                      subtitleParts.join(' • '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppTheme.textMuted,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
                 ],
               ),
               actions: _buildAppBarActions(w),
@@ -3587,7 +3530,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             : (widget.embeddedInTabHost
                 ? Column(
                     children: [
-                      _buildEmbeddedUtilityStrip(w, subtitleParts),
+                      _buildEmbeddedUtilityStrip(w),
                       Expanded(child: _buildBody(w, size)),
                     ],
                   )
@@ -3998,6 +3941,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final effectiveVedicLabelStyle = _effectiveVedicLabelStyle;
     final effectiveShowNakshatras = _effectiveShowNakshatras;
     final effectiveNakshatraOffset = _effectiveNakshatraOffset(w);
+    final hoverTooltipsEnabled =
+        AppThemeController.instance.accessibility.chartHoverTooltips;
     _ensureMasterOfNativityLoaded(w);
     final masterPlanetName = _masterOfNativityPlanetName(w);
     final tradLensActive = AppThemeController.instance.isTraditionalLensActive;
@@ -4110,17 +4055,24 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       alignment: Alignment.center,
                       children: [
                         MouseRegion(
-                          cursor: _hoveredWheelHit != null
+                          cursor: hoverTooltipsEnabled &&
+                                  _hoveredWheelHit != null
                               ? SystemMouseCursors.click
                               : MouseCursor.defer,
                           onHover: (evt) {
+                            if (!hoverTooltipsEnabled) {
+                              if (_hoveredWheelHit != null) {
+                                setState(() => _hoveredWheelHit = null);
+                              }
+                              return;
+                            }
                             final hit = hitAt(evt.localPosition);
                             if (hit != _hoveredWheelHit) {
                               setState(() => _hoveredWheelHit = hit);
                             }
                           },
                           onExit: (_) {
-                            if (_hoveredWheelHit != null) {
+                            if (hoverTooltipsEnabled && _hoveredWheelHit != null) {
                               setState(() => _hoveredWheelHit = null);
                             }
                           },
@@ -4131,6 +4083,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             // nothing; signs are reached through each body instead.
                             excludeFromSemantics: true,
                             onTapUp: (details) {
+                              if (!hoverTooltipsEnabled) return;
                               final hit = hitAt(details.localPosition);
                               if (hit == null) return;
                               switch (hit.kind) {
@@ -4225,7 +4178,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           masterOfNativityPlanetName: masterPlanetName,
                           showMasterCrown: _shouldShowMasterOfNativity(w),
                         ),
-                      if (_hoveredWheelHit != null)
+                      if (hoverTooltipsEnabled && _hoveredWheelHit != null)
                         Positioned(
                           bottom: 6,
                           left: 8,
@@ -4887,6 +4840,25 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     };
   }
 
+  /// Small, dismissible beta pill pinned to the wheel's corner. It explains
+  /// the beta and links to the anonymous feedback sheet; it is a real button,
+  /// so keyboard and screen-reader users get the same information as pointers.
+  Widget _withBetaBadge(Widget wheel) {
+    if (_betaNoticeDismissed) return wheel;
+    return Stack(
+      children: [
+        wheel,
+        Positioned(
+          top: 4,
+          right: 4,
+          child: BetaNoticeBadge(
+            onDismiss: () => setState(() => _betaNoticeDismissed = true),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildBody(WindingController w, double size) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -5062,11 +5034,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   : const SizedBox.shrink(),
             ));
         final statusHeaderWidgets = <Widget>[
-          _buildSaveOrCaseStrip(w),
-          const SizedBox(height: 8),
           _live(() => _JdStatusBar(
             controller: w,
-            isInCase: _currentCaseId != null,
+            isInCase: _isSavedInCase,
+            title: resolveChartTitle(_caseData, fallback: 'Chart'),
+            locationName: _caseData?['location'] as String?,
+            onSave: () => _openSaveOrAttachSheet(w),
+            onManageCase: () => _openSaveOrAttachSheet(w),
+            caseLabel: _currentCaseTitle,
             onRevertToStart: () => _revertToStartingEpoch(w),
             onDeriveWoundChart: () => _deriveChartFromMoment(
               w,
@@ -5125,8 +5100,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             ),
                             interactionLocked:
                                 w.isDragging || _draggingPlanetIndex != null,
-                            builder: (effectiveSize) =>
-                                _live(() => _buildWheelView(w, effectiveSize)),
+                            builder: (effectiveSize) => _live(
+                              () => _withBetaBadge(
+                                _buildWheelView(w, effectiveSize),
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -5213,8 +5191,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               maxSize: (constraints.maxWidth - 24.0).clamp(220.0, 560.0),
               interactionLocked:
                   w.isDragging || _draggingPlanetIndex != null,
-              builder: (effectiveSize) =>
-                  _live(() => _buildWheelView(w, effectiveSize)),
+              builder: (effectiveSize) => _live(
+                () => _withBetaBadge(_buildWheelView(w, effectiveSize)),
+              ),
             ),
               const SizedBox(height: 14),
               windingOverlay,
@@ -5240,17 +5219,81 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
+  Widget _buildWheelTooltipsToggleChip() {
+    final enabled = AppThemeController.instance.accessibility.chartHoverTooltips;
+    final color = enabled ? AppTheme.secondary : AppTheme.textMuted;
+    return Tooltip(
+      message: enabled
+          ? 'Wheel notes appear when you point at or tap the wheel — tap to hide them'
+          : 'Wheel notes are hidden — tap to show them',
+      child: Semantics(
+        button: true,
+        toggled: enabled,
+        label: 'Wheel notes',
+        excludeSemantics: true,
+        child: Material(
+          color:
+              enabled ? AppTheme.secondary.withValues(alpha: 0.14) : AppTheme.surface,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
+            key: const Key('chart_tooltips_toggle_btn'),
+            borderRadius: BorderRadius.circular(10),
+            onTap: () {
+              final ctrl = AppThemeController.instance;
+              ctrl.updateAccessibility(
+                ctrl.accessibility
+                    .copyWith(chartHoverTooltips: !enabled),
+              );
+              setState(() => _hoveredWheelHit = null);
+            },
+            child: Container(
+              constraints: BoxConstraints(minHeight: AppDensity.minTap(context)),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: enabled ? AppTheme.secondary : AppTheme.border,
+                  width: enabled ? 1.2 : 0.9,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    enabled
+                        ? PIcons.touch_app_rounded
+                        : PIcons.visibility_off_rounded,
+                    size: 14,
+                    color: color,
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    enabled ? 'Wheel notes' : 'Wheel notes off',
+                    softWrap: false,
+                    style: TextStyle(
+                      color: enabled ? AppTheme.secondary : AppTheme.text,
+                      fontSize: 11,
+                      fontWeight: enabled ? FontWeight.w800 : FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildQuickSettingsRow(WindingController w) {
     final showTransits = _canToggleTransits && _biwheelOuterChartArgs == null;
     final showSourceToggle = _hasReceivedSettings;
-    if (!showTransits && !showSourceToggle) {
-      return _buildQuickSettingsBar(w);
-    }
     return LayoutBuilder(
       builder: (context, constraints) {
         final chips = <Widget>[
           if (showSourceToggle) _buildSettingsSourceToggleChip(),
           if (showTransits) _buildTransitsToggleChip(w),
+          _buildWheelTooltipsToggleChip(),
         ];
         if (constraints.maxWidth >= 460 || chips.length == 1) {
           return Row(
@@ -6172,6 +6215,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       final opening = _selectedPlanetIndex != i;
                       setState(() => _selectedPlanetIndex = opening ? i : null);
                       if (!opening) return hideBodyTooltip();
+                      // The wheel-notes toggle keeps the surface quiet for
+                      // people who only want the chart; the inspector still
+                      // shows this body when it is selected.
+                      if (!AppThemeController
+                          .instance.accessibility.chartHoverTooltips) {
+                        return;
+                      }
                       final box = glyphCtx.findRenderObject() as RenderBox?;
                       if (box == null || !box.attached) return;
                       final w = _winding;

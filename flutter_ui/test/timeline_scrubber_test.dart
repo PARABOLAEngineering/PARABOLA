@@ -79,6 +79,10 @@ void main() {
 
         expect(find.text('HOUSELESS SKY'), findsOneWidget);
 
+        // The readout leads with the year, then date and clock.
+        expect(find.byKey(const Key('timeline_year_value')), findsOneWidget);
+        expect(find.byKey(const Key('timeline_date_value')), findsOneWidget);
+
         // Drag across YouTube track and assert preview pill appears mid-drag
         final trackFinder = find.byKey(const Key('timeline_scrubber_track'));
         expect(trackFinder, findsOneWidget);
@@ -92,6 +96,7 @@ void main() {
           find.byKey(const Key('timeline_scrub_preview_pill')),
           findsOneWidget,
         );
+        expect(find.byKey(const Key('timeline_preview_year')), findsOneWidget);
         await gesture.moveBy(Offset(trackBox.width * 0.35, 0));
         await tester.pump();
         expect(
@@ -277,6 +282,88 @@ void main() {
         await tester.pump(const Duration(milliseconds: 350));
 
         expect(find.byType(ChartViewScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets(
+      '5. Saved natal chart opens the transit wheel when a timeline scrub is applied',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(800, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.themeData,
+            initialRoute: '/chart',
+            onGenerateRoute: (settings) {
+              if (settings.name == '/timeline') {
+                return MaterialPageRoute<double>(
+                  settings: settings,
+                  builder: (_) => const TimeScrubberScreen(),
+                );
+              }
+              return MaterialPageRoute<void>(
+                settings: const RouteSettings(
+                  arguments: {
+                    'label': 'Alice Natal',
+                    'type': 'natal',
+                    'caseId': 'case-alice',
+                    'caseCategory': 'person',
+                    'location': 'London, UK',
+                    'hasLocation': true,
+                    'hasHouses': true,
+                    'hsys': 'W',
+                    'chartData': {
+                      'jdUt': 2449884.0,
+                      'lat': 51.5074,
+                      'lon': -0.1278,
+                      'hsys': 'W',
+                    },
+                  },
+                ),
+                builder: (_) => const ChartViewScreen(),
+              );
+            },
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 350));
+
+        // Saved natal charts open without the transit dock.
+        expect(find.byKey(const Key('chart_timeline_header')), findsNothing);
+
+        final hubBtn = find.byKey(const Key('chart_computation_hub_btn'));
+        await tester.ensureVisible(hubBtn);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(hubBtn);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+
+        await tester.tap(find.text('Timeline Scrubber'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('timeline_span_10y')));
+        await tester.pumpAndSettle();
+        await tester.drag(
+          find.byKey(const Key('timeline_scrubber_track')),
+          const Offset(180, 0),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('timeline_apply_to_chart_btn')));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 400));
+        }
+
+        // Winding a saved chart is a clear request for transits: the dock and
+        // the outer wheel are now visible.
+        expect(find.byType(ChartViewScreen), findsOneWidget);
+        expect(find.byKey(const Key('chart_timeline_header')), findsOneWidget);
+        expect(
+          find.byKey(const Key('chart_embedded_timeline_scrubber')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
       },
     );

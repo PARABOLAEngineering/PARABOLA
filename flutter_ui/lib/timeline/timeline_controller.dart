@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
 
 import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
@@ -170,6 +171,23 @@ class TimelineController extends ChangeNotifier {
   /// timeline's place (the device's when it has none).
   String displayAt(double jd) => formatChartMoment(jd,
       lat: spec.lat, lon: spec.lon, hasLocation: spec.hasLocation);
+
+  /// The same moment split into year / date / clock, so a scrubber can make
+  /// the year the thing you see first.
+  CivilMomentParts momentPartsAt(double jd, {BuildContext? context}) =>
+      chartMomentParts(
+        jd,
+        lat: spec.lat,
+        lon: spec.lon,
+        hasLocation: spec.hasLocation,
+        context: context,
+      );
+
+  CivilMomentParts previewMomentPartsAtProgress(double p, {BuildContext? context}) {
+    final s = spec;
+    final jd = s.jdStartUt + s.spanDays * p.clamp(0.0, 1.0);
+    return momentPartsAt(jd, context: context);
+  }
 
   void loadSpec(
     TimelineSpecModel nextSpec, {

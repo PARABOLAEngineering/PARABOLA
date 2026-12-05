@@ -40,6 +40,9 @@ pub struct AccessibilityPreferences {
     /// "system" (the device's 12/24-hour setting), "h12" or "h24".
     #[serde(default = "default_system")]
     pub clock_format: String,
+    /// Show planet, sign and decan notes when the pointer rests on the wheel.
+    #[serde(default = "default_true_pref")]
+    pub chart_hover_tooltips: bool,
 }
 
 fn default_system() -> String {
@@ -72,6 +75,7 @@ impl Default for AccessibilityPreferences {
             reading_font: default_reading_font(),
             display_scale: 1.0,
             clock_format: default_system(),
+            chart_hover_tooltips: true,
         }
     }
 }

@@ -75,6 +75,40 @@ String formatJdLocal(double jd,
 }
 
 
+/// A wall-clock reading at a place, held in a UTC [DateTime] so the device's
+/// own DST can never shift the fields.
+typedef _PlaceWall = ({DateTime wall, String zone});
+
+/// Resolves the local wall clock at a place. The nearest-city lookup is the
+/// slow part, so each place's zone is cached: scrubbing then only pays for the
+/// fast conversion.
+_PlaceWall? _wallAtPlace(double jd, {double? lat, double? lon, String? timezone}) {
+  if (!ParabolaBridge.isAvailable) return null;
+  final placeKey = lat != null && lon != null
+      ? '${lat.toStringAsFixed(3)},${lon.toStringAsFixed(3)}'
+      : null;
+  if (placeKey == null && timezone == null) return null;
+  final zone = timezone ?? (placeKey == null ? null : _placeZones[placeKey]);
+  Map<String, dynamic>? info;
+  try {
+    info = ParabolaBridge().localTimeAt(jd,
+        timezone: zone,
+        lat: zone == null ? lat : null,
+        lon: zone == null ? lon : null);
+    if (placeKey != null && zone == null && info?['timezone'] is String) {
+      if (_placeZones.length > 256) _placeZones.clear();
+      _placeZones[placeKey] = info!['timezone'] as String;
+    }
+  } catch (_) {
+    return null;
+  }
+  if (info == null) return null;
+  int f(String k) => (info![k] as num?)?.toInt() ?? 0;
+  final wall = DateTime.utc(f('year'), f('month'), f('day'), f('hour'),
+      f('minute'), f('second'));
+  return (wall: wall, zone: '${info['abbreviation'] ?? ''}'.trim());
+}
+
 /// A Julian Day as the wall-clock time *at a place*: the chart's own zone
 /// (or the nearest city's), with its abbreviation, e.g.
 /// "Sat, Jan 1, 2000 · 12:00 PM WET". Falls back to the device's zone
@@ -87,34 +121,134 @@ String formatJdAtPlace(double jd,
     bool? h24,
     bool seconds = false,
     bool weekday = true}) {
-  Map<String, dynamic>? info;
-  // The nearest-city lookup is the slow part; remember each place's zone so
-  // scrubbing only pays for the fast zone conversion.
-  final placeKey = lat != null && lon != null
-      ? '${lat.toStringAsFixed(3)},${lon.toStringAsFixed(3)}'
-      : null;
-  final zone = timezone ?? (placeKey == null ? null : _placeZones[placeKey]);
-  if ((zone != null || placeKey != null) && ParabolaBridge.isAvailable) {
-    try {
-      info = ParabolaBridge().localTimeAt(jd,
-          timezone: zone, lat: zone == null ? lat : null, lon: zone == null ? lon : null);
-      if (placeKey != null && zone == null && info?['timezone'] is String) {
-        if (_placeZones.length > 256) _placeZones.clear();
-        _placeZones[placeKey] = info!['timezone'] as String;
-      }
-    } catch (_) {}
-  }
-  if (info == null) {
+  final at = _wallAtPlace(jd, lat: lat, lon: lon, timezone: timezone);
+  if (at == null) {
     return formatJdLocal(jd,
         context: context, h24: h24, seconds: seconds, weekday: weekday);
   }
-  int f(String k) => (info![k] as num?)?.toInt() ?? 0;
-  // UTC DateTime only as a field holder, so the device's own DST can't shift it.
-  final wall = DateTime.utc(f('year'), f('month'), f('day'), f('hour'),
-      f('minute'), f('second'));
-  return '${formatCivilDateTime(wall, context: context, h24: h24, seconds: seconds, weekday: weekday)}'
-      ' ${info['abbreviation'] ?? ''}'.trimRight();
+  return '${formatCivilDateTime(at.wall, context: context, h24: h24, seconds: seconds, weekday: weekday)}'
+      ' ${at.zone}'.trimRight();
 }
+
+/// A moment split into the three things people read separately: the year,
+/// the weekday + month + day, and the clock time with its zone.
+///
+/// Keeping them apart lets a screen put the year big on a deep-time timeline
+/// while the month/day and clock stay secondary — instead of one long ISO
+/// string nobody parses while scrubbing.
+class CivilMomentParts {
+  final String yearLabel;
+  final String dateLabel;
+  final String timeLabel;
+  final String full;
+
+  const CivilMomentParts({
+    required this.yearLabel,
+    required this.dateLabel,
+    required this.timeLabel,
+    required this.full,
+  });
+}
+
+/// Year, date and clock for a Julian Day, in the same style as
+/// [formatChartMoment]. Deep time (before 1 CE) keeps an astronomical UTC
+/// reading because time zones mean nothing there.
+///
+/// Scrubbing rebuilds this several times per frame (bar readout, preview pill
+/// and the chart header), and resolving a place's clock is a core round-trip,
+/// so identical moments are memoised for the duration of the scrub.
+CivilMomentParts chartMomentParts(double jd,
+    {double? lat,
+    double? lon,
+    bool hasLocation = true,
+    String? timezone,
+    BuildContext? context,
+    bool weekday = true}) {
+  final h24 = use24HourClock(context);
+  final key = '${(jd * 86400000).round()}|'
+      '${lat?.toStringAsFixed(3)}|${lon?.toStringAsFixed(3)}|'
+      '${hasLocation ? 1 : 0}|${timezone ?? ''}|'
+      '${_locale(context)}|${h24 ? 1 : 0}|${weekday ? 1 : 0}|'
+      '${ParabolaBridge.isAvailable ? 1 : 0}';
+  final cached = _momentPartsCache[key];
+  if (cached != null) return cached;
+  final parts = _chartMomentParts(
+    jd,
+    lat: lat,
+    lon: lon,
+    hasLocation: hasLocation,
+    timezone: timezone,
+    context: context,
+    h24: h24,
+    weekday: weekday,
+  );
+  if (_momentPartsCache.length >= 64) _momentPartsCache.clear();
+  _momentPartsCache[key] = parts;
+  return parts;
+}
+
+CivilMomentParts _chartMomentParts(double jd,
+    {double? lat,
+    double? lon,
+    bool hasLocation = true,
+    String? timezone,
+    BuildContext? context,
+    bool h24 = false,
+    bool weekday = true}) {
+  final utc = jdToUtcDateTime(jd);
+  final loc = _locale(context);
+
+  if (utc.year < 1) {
+    final yearNo = 1 - utc.year;
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    const dayNames = [
+      'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun',
+    ];
+    final yearLabel = '$yearNo BCE';
+    String dayMonth;
+    String weekdayName;
+    try {
+      dayMonth = _safe((l) => DateFormat.MMMd(l), loc)
+          .format(DateTime.utc(2000, utc.month, utc.day));
+      weekdayName = _safe((l) => DateFormat.E(l), loc).format(utc);
+    } catch (_) {
+      dayMonth = '${months[utc.month - 1]} ${utc.day}';
+      weekdayName = dayNames[utc.weekday - 1];
+    }
+    final dateLabel = weekday ? '$dayMonth · $weekdayName' : dayMonth;
+    final timeLabel =
+        '${formatClockTime(utc, context: context, h24: true)} UTC';
+    return CivilMomentParts(
+      yearLabel: yearLabel,
+      dateLabel: dateLabel,
+      timeLabel: timeLabel,
+      full: '$yearLabel · $dateLabel · $timeLabel',
+    );
+  }
+
+  final at = hasLocation
+      ? _wallAtPlace(jd, lat: lat, lon: lon, timezone: timezone)
+      : null;
+  final wall = at?.wall ?? utc.toLocal();
+  final zone = at?.zone.isNotEmpty == true
+      ? at!.zone
+      : (at == null ? wall.timeZoneName : '');
+  final yearLabel = _safe((l) => DateFormat.y(l), loc).format(wall);
+  final dateLabel = _safe((l) => DateFormat.MMMEd(l), loc).format(wall);
+  final timeLabel =
+      '${formatClockTime(wall, context: context, h24: h24)}${zone.isEmpty ? '' : ' $zone'}';
+  return CivilMomentParts(
+    yearLabel: yearLabel,
+    dateLabel: dateLabel,
+    timeLabel: timeLabel,
+    full: '$dateLabel $yearLabel · $timeLabel',
+  );
+}
+
+final Map<String, CivilMomentParts> _momentPartsCache = {};
 
 final Map<String, String> _placeZones = {};
 

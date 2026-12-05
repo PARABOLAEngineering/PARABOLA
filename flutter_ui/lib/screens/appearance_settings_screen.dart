@@ -1163,6 +1163,16 @@ class _AppearanceAndAccessibilityScreenState
               ctrl.updateAccessibility(a11y.copyWith(announceTimeWinding: v)),
         ),
         _styledSwitch(
+          key: const Key('a11y_wheel_tooltips_switch'),
+          title: 'Wheel Hover Tooltips',
+          subtitle:
+              'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.',
+          value: a11y.chartHoverTooltips,
+          onChanged: (v) => ctrl.updateAccessibility(
+            a11y.copyWith(chartHoverTooltips: v),
+          ),
+        ),
+        _styledSwitch(
           title: 'Reduce Motion Animations',
           value: a11y.reduceMotion,
           onChanged: (v) =>

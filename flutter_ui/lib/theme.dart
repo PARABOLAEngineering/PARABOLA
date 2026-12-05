@@ -956,6 +956,9 @@ class AccessibilityConfig {
   final double displayScale;
   /// 'system' (the phone's 12/24-hour setting), 'h12' or 'h24'.
   final String clockFormat;
+  /// Planet, sign and decan labels that follow the pointer across the wheel.
+  /// Off keeps the chart clean and stops accidental hover pop-ups.
+  final bool chartHoverTooltips;
 
   static const highVisibilityValues = ['system', 'on', 'off'];
   static const readingFontValues = ['default', 'system', 'intel_one_mono'];
@@ -974,6 +977,7 @@ class AccessibilityConfig {
     this.readingFont = 'default',
     this.displayScale = 1.0,
     this.clockFormat = 'system',
+    this.chartHoverTooltips = true,
   });
 
   factory AccessibilityConfig.fromWire(Map<String, dynamic> j) =>
@@ -999,6 +1003,7 @@ class AccessibilityConfig {
         clockFormat: clockFormatValues.contains(j['clockFormat'])
             ? j['clockFormat'] as String
             : 'system',
+        chartHoverTooltips: j['chartHoverTooltips'] != false,
       );
 
   Map<String, dynamic> toWire() => {
@@ -1013,6 +1018,7 @@ class AccessibilityConfig {
         'readingFont': readingFont,
         'displayScale': displayScale,
         'clockFormat': clockFormat,
+        'chartHoverTooltips': chartHoverTooltips,
       };
 
   AccessibilityConfig copyWith({
@@ -1027,6 +1033,7 @@ class AccessibilityConfig {
     String? readingFont,
     double? displayScale,
     String? clockFormat,
+    bool? chartHoverTooltips,
   }) =>
       AccessibilityConfig(
         screenReaderOptimized:
@@ -1043,6 +1050,7 @@ class AccessibilityConfig {
         readingFont: readingFont ?? this.readingFont,
         displayScale: displayScale ?? this.displayScale,
         clockFormat: clockFormat ?? this.clockFormat,
+        chartHoverTooltips: chartHoverTooltips ?? this.chartHoverTooltips,
       );
 }
 

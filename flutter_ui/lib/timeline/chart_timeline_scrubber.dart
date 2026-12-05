@@ -95,7 +95,8 @@ class ChartTimelineScrubberBar extends StatelessWidget {
             : controller.activeChapterForProgress(controller.progress);
         final previewProgress = controller.hoverProgress ??
             (controller.isScrubbing ? controller.progress : null);
-        final currentDisplay = controller.displayAt(controller.currentJd);
+        final currentParts =
+            controller.momentPartsAt(controller.currentJd, context: context);
         final rawNowP = (nowUtcJd() - controller.spec.jdStartUt) /
             math.max(1.0, controller.spec.spanDays);
         final nowProgress =
@@ -131,7 +132,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
           key: const Key('chart_timeline_scrubber_bar'),
           container: true,
           label:
-              'Orbital timeline scrubber at $currentDisplay, ${(controller.progress * 100).round()} percent across ${manifest?.spanHumanLabel ?? "time span"}',
+              'Orbital timeline scrubber at ${currentParts.full}, ${(controller.progress * 100).round()} percent across ${manifest?.spanHumanLabel ?? "time span"}',
           child: Container(
             padding: EdgeInsets.fromLTRB(
               compact ? 10 : 14,
@@ -160,16 +161,70 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                 Row(
                   children: [
                     Flexible(
-                      child: Text(
-                        currentDisplay,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.text,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          fontFeatures: const [
-                            FontFeature.tabularFigures(),
+                      child: Semantics(
+                        key: const Key('timeline_year_readout'),
+                        label:
+                            '${currentParts.yearLabel}, ${currentParts.dateLabel}, ${currentParts.timeLabel}',
+                        excludeSemantics: true,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            // The year is what you are looking for when you
+                            // scrub a 30,000-year span; it gets the loud type.
+                            Flexible(
+                              child: Text(
+                                currentParts.yearLabel,
+                                key: const Key('timeline_year_value'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                softWrap: false,
+                                style: TextStyle(
+                                  color: AppTheme.text,
+                                  fontSize: compact ? 17 : 21,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.4,
+                                  height: 1,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    currentParts.dateLabel,
+                                    key: const Key('timeline_date_value'),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: AppTheme.text,
+                                      fontSize: compact ? 11 : 12,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                  Text(
+                                    currentParts.timeLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: AppTheme.textMuted,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w600,
+                                      height: 1.2,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -231,7 +286,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                               category: activeChapter?.category,
                               orbDeg: (src?['orbDeg'] as num?)?.toDouble(),
                               isApplying: src?['isApplying'] as bool?,
-                              dateDisplay: currentDisplay,
+                              dateDisplay: currentParts.full,
                               accentColor: activeHeaderColor,
                             );
                           },
@@ -489,7 +544,10 @@ class ChartTimelineScrubberBar extends StatelessWidget {
     final double clampedLeft =
         desiredLeft.clamp(0.0, math.max(0.0, maxWidth - pillWidth)).toDouble();
 
-    final displayUtc = controller.previewDisplayAtProgress(previewProgress);
+    final previewParts = controller.previewMomentPartsAtProgress(
+      previewProgress,
+      context: context,
+    );
     final kf = controller.keyframeForProgress(previewProgress);
     final nearby = showPersonalReadouts
         ? controller.activeChapterForProgressAndLenses(
@@ -554,16 +612,36 @@ class ChartTimelineScrubberBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
                 children: [
+                  Flexible(
+                    child: Text(
+                      previewParts.yearLabel,
+                      key: const Key('timeline_preview_year'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.3,
+                        height: 1,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 7),
                   Expanded(
                     child: Text(
-                      displayUtc,
+                      '${previewParts.dateLabel} · ${previewParts.timeLabel}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppTheme.text,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
+                        color: AppTheme.textMuted,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
