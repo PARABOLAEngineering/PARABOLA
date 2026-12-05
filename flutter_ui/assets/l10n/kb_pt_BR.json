@@ -976,7 +976,7 @@
     "kb://traditions/decans-faces": {
       "title": "Decanatos (Faces / Subdivisões de signo de 10°)",
       "subtitle": "Como cada signo de 30° se divide em três decanatos de 10° — Regentes caldeus e por triplicidade",
-      "astronomy": "Historicamente enraizados nos 36 grupos estelares decanais egípcios cujos nascimentos helíacos marcavam horas calendáricas de 10 dias no céu noturno, dividindo exatamente a eclíptica de 360° em trinta e seis setores uniformes de 10° (0°–10°, 10°–20° e 20°–30° em cada signo).",
+      "astronomy": "Historicamente enraizados nos 36 grupos estelares decanais egípcios cujos nascimentos helíacos marcavam horas calendáricas de 10 dias no céu noturno, dividindo exatamente a eclíptica de 360° em trinta e seis setores uniformes de 10° (0°–9°, 10°–19° e 20°–29° em cada signo).",
       "astrology": "Cada signo de 30° contém três Decanatos de 10° (também chamados Faces ou prosōpa). Na prática clássica helenística e medieval, um planeta em seu próprio Decanato recebe dignidade essencial menor (+1 Face). Os Decanatos clássicos seguem a ordem planetária caldeia descendente iniciando com Marte em 0° Áries (♄ -> ♃ -> ♂ -> ☉ -> ♀ -> ☿ -> ☽): Áries ♂☉♀ • Touro ☿☽♄ • Gêmeos ♃♂☉ • Câncer ♀☿☽ • Leão ♄♃♂ • Virgem ☉♀☿ • Libra ☽♄♃ • Escorpião ♂☉♀ • Sagitário ☿☽♄ • Capricórnio ♃♂☉ • Aquário ♀☿☽ • Peixes ♄♃♂. Já os sistemas modernos e o védico (Drekkana D-3) atribuem os três terços de 10° por triplicidade elemental: 1º decanato = mesmo signo, 2º decanato = 5º signo, 3º decanato = 9º signo do mesmo elemento.",
       "preparationNotes": "Ative divisores de Decanatos e glifos de regentes caldeus diretamente na roda via Configurações padrão -> Geometria da roda -> Estilo do anel zodiacal -> Decanatos (10°).",
       "keywords": [

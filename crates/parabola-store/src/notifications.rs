@@ -1045,6 +1045,52 @@ pub fn evaluate_notification_bus_in_root(
 
     let mut alerts = Vec::new();
     let mut seen_ids = BTreeSet::new();
+
+    // Sky-only Pattern Watch rules have no case or chart to hang off, so they
+    // are collected up front and delivered as global alerts. A rule may watch
+    // any sky-to-sky aspect (Mars trine Saturn), an ingress to a sign cusp, or
+    // an exact fixed degree — with no natal chart involved.
+    let mut case_watch_alerts: Vec<crate::patterns::PatternAlertNotification> = Vec::new();
+    if prefs.enabled
+        && prefs.categories.custom_watches
+        && let Ok(eval) =
+            evaluate_pattern_alerts_in_dir(&cases_root, horizon_f, None, false, Some(check_jd))
+    {
+        for w in eval.alerts {
+            if w.case_id.is_some() {
+                case_watch_alerts.push(w);
+                continue;
+            }
+            let event_dt = jd_to_datetime_utc(w.peak_jd);
+            let notify_dt = event_dt - ChronoDuration::days(prefs.default_lead_days as i64);
+            let eff_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
+            let days_until = calendar_days_between(now_dt, event_dt);
+            let id = format!("watch:sky:{}", w.id);
+            if seen_ids.insert(id.clone()) {
+                alerts.push(AstroAlertItem {
+                    dismissed: state.dismissed_ids.contains(&id),
+                    delivered: state.delivered_ids.contains_key(&id),
+                    id,
+                    category: "custom_watch".to_string(),
+                    audience: "personal".to_string(),
+                    severity: "notable".to_string(),
+                    case_id: String::new(),
+                    chart_id: String::new(),
+                    chart_label: "Sky transit".to_string(),
+                    title: w.title,
+                    body: w.body,
+                    event_utc: event_dt.to_rfc3339(),
+                    event_jd: w.peak_jd,
+                    notify_at_utc: eff_notify.to_rfc3339(),
+                    days_until,
+                    house_number: None,
+                    sign_name: None,
+                    deep_link_uri: w.deep_link_uri,
+                });
+            }
+        }
+    }
+
     let mut push_alert = |id: String,
                           category: &str,
                           audience: &str,
@@ -1718,61 +1764,56 @@ pub fn evaluate_notification_bus_in_root(
         }
     }
 
-    // 5. Custom saved Pattern Watch alerts mapped to monitored cases
-    if prefs.enabled
-        && prefs.categories.custom_watches
-        && !active_targets.is_empty()
-        && let Ok(eval) =
-            evaluate_pattern_alerts_in_dir(&cases_root, horizon_f, None, false, Some(check_jd))
-    {
-        for w in eval.alerts {
-            let target = active_targets
-                .iter()
-                .find(|(c, ch, _, _)| {
-                    w.case_id.as_deref() == Some(c.id.as_str())
-                        && w.chart_id
-                            .as_deref()
-                            .map(|id| id == ch.id.as_str())
-                            .unwrap_or(true)
-                })
-                .copied();
-            let Some((case_ref, ch, is_inv, lead_days)) = target else {
-                continue;
-            };
-            let is_client = !is_inv && ch.subject_designation.eq_ignore_ascii_case("client");
-            let event_dt = jd_to_datetime_utc(w.peak_jd);
-            let notify_dt = event_dt - ChronoDuration::days(lead_days as i64);
-            let eff_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
-            let days_until = calendar_days_between(now_dt, event_dt);
-            let timing = timing_phrase(days_until);
+    // 5. Chart-linked Pattern Watch alerts follow the monitored chart they name.
+    // (Sky-only watches were delivered globally above, so an empty Vault or a
+    // chart-less Vault can still receive any upcoming transit alert.)
+    for w in case_watch_alerts {
+        let target = active_targets
+            .iter()
+            .find(|(c, ch, _, _)| {
+                w.case_id.as_deref() == Some(c.id.as_str())
+                    && w.chart_id
+                        .as_deref()
+                        .map(|id| id == ch.id.as_str())
+                        .unwrap_or(true)
+            })
+            .copied();
+        let Some((case_ref, ch, is_inv, lead_days)) = target else {
+            continue;
+        };
+        let is_client = !is_inv && ch.subject_designation.eq_ignore_ascii_case("client");
+        let event_dt = jd_to_datetime_utc(w.peak_jd);
+        let notify_dt = event_dt - ChronoDuration::days(lead_days as i64);
+        let eff_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
+        let days_until = calendar_days_between(now_dt, event_dt);
+        let timing = timing_phrase(days_until);
 
-            let id = format!("watch:{}:{}:{}", case_ref.id, ch.id, w.id);
-            let (title, body) = if is_client {
-                (
-                    w.title,
-                    format!("{}: pattern watch window peaks {timing}; check in?", ch.label),
-                )
-            } else {
-                (w.title, w.body)
-            };
-            push_alert(
-                id,
-                "custom_watch",
-                if is_client { "client" } else { "personal" },
-                "notable",
-                case_ref,
-                ch,
-                title,
-                body,
-                event_dt,
-                w.peak_jd,
-                eff_notify.to_rfc3339(),
-                days_until,
-                None,
-                None,
-                w.deep_link_uri,
-            );
-        }
+        let id = format!("watch:{}:{}:{}", case_ref.id, ch.id, w.id);
+        let (title, body) = if is_client {
+            (
+                w.title,
+                format!("{}: pattern watch window peaks {timing}; check in?", ch.label),
+            )
+        } else {
+            (w.title, w.body)
+        };
+        push_alert(
+            id,
+            "custom_watch",
+            if is_client { "client" } else { "personal" },
+            "notable",
+            case_ref,
+            ch,
+            title,
+            body,
+            event_dt,
+            w.peak_jd,
+            eff_notify.to_rfc3339(),
+            days_until,
+            None,
+            None,
+            w.deep_link_uri,
+        );
     }
 
     // 6. PARABOLA Link rules (fired when scripts push data, or by transit timers).
@@ -1931,6 +1972,57 @@ mod tests {
         let client_chart_id = client_case.charts[0].id.clone();
 
         (self_case.id, self_chart_id, client_case.id, client_chart_id)
+    }
+
+    #[test]
+    fn chartless_pattern_watch_fires_global_alert_without_any_chart() {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp = std::env::temp_dir().join(format!("parabola_notify_sky_{nanos}"));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let cases_root = tmp.join("cases");
+        fs::create_dir_all(&cases_root).unwrap();
+
+        // Reference 31 Mar 2026: the early-April 2026 Full Moon is 2 days ahead.
+        let reference = unsafe { swe_julday(2026, 3, 31, 0.0, SE_GREG_CAL as i32) };
+        crate::patterns::save_pattern_watch_in_dir(
+            &cases_root,
+            crate::patterns::PatternWatchRule {
+                id: "sky_full_moon".into(),
+                title: "Sky Full Moon".into(),
+                enabled: true,
+                case_id: None,
+                chart_id: None,
+                lookahead_days: 30.0,
+                query: crate::patterns::CelestialPatternQuery {
+                    clauses: vec![crate::patterns::AspectClauseSpec::sky(
+                        SE_MOON as i32,
+                        SE_SUN as i32,
+                        180.0,
+                        2.0,
+                    )],
+                    ..Default::default()
+                },
+                knowledge_slugs: vec!["kb://lunations/full-moon".to_string()],
+                created_utc: "2026-01-01T00:00:00Z".into(),
+            },
+        )
+        .unwrap();
+
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(reference)).unwrap();
+        let alert = snap
+            .alerts
+            .iter()
+            .find(|a| a.category == "custom_watch")
+            .expect("a sky-only watch must alert with no chart in the Vault");
+        assert!(alert.case_id.is_empty());
+        assert!(alert.chart_id.is_empty());
+        assert!(alert.days_until <= 30);
+        assert!(!alert.dismissed);
+        let _ = fs::remove_dir_all(&tmp);
     }
 
     #[test]

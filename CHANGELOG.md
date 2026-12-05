@@ -4,6 +4,13 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Added (chart UX)
+- **Alerts for any upcoming transit, not only chart targets**: the Notification centre now has a transit-watch builder for any transiting body, aspect angle and orb, aimed at another sky body or a fixed zodiac degree. Sky-only watches previously saved through Pattern Search were silently skipped because they had no case or chart; they now evaluate and appear in the alert feed with no Vault chart required, and tapping one opens the sky timeline at the exact event. `parabola patterns watch list|add|remove` gives the CLI the same capability, routed through the existing `ListPatternWatches` / `SavePatternWatch` / `DeletePatternWatch` intents.
+- **Hand-wind haptics and destination tag**: dragging a body around the wheel now gives a light one-per-degree haptic tick on Android and iOS, and a small chip follows the body showing its exact sign glyph and degree (with a matching readout in the winding overlay), so the destination is legible while winding.
+
+### Fixed (chart UX)
+- **Decan labels start at 0°, as astrology does**: decans now read 0°–9°, 10°–19° and 20°–29° (precise spans 0°00′–9°59′ etc.) instead of the off-by-one 0°–10° / 10°–20° / 20°–30° wording, across Rust knowledge articles, the Flutter decan catalog, tooltips and all translated knowledgebase files. The geometric 10° boundaries are unchanged.
+
 ### Fixed (core regressions restored)
 - **Three formal-audit fixes lost in the ΔT rewrite are restored**: IAU 1982 GMST evaluates the 0h-UT1 cubic at the correct midnight and no longer counts the daily excess twice (up to ~1° ARMC under `SEMOD_SIDT_IAU_1976`); the Espenak & Meeus (2006) 1941–1986 pieces use `t/233, t²/2547` / `t/260, t²/718` again (the reverted form jumped +6.3 s at 1941); and the IERS 2010 `L_E` fundamental argument is `1.753470314`. Their regression tests are reinstated, and `formal/scripts/check_data_sync.py` scopes the SMH-2016 table check so the new SMH-2020 table is not read as drift.
 

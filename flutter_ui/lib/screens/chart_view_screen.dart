@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart'
+    show compute, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/services.dart' show HapticFeedback;
 import '../utils/midpoints.dart';
+import '../utils/winding_ticks.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/body_categories.dart';
 import '../utils/civil_time.dart';
@@ -159,6 +162,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   bool _isSettlingRelease = false;
   double? _prevPointerLon;
   double _unwrappedDragDeltaDeg = 0.0;
+  final DegreeTickTracker _degreeTicks = DegreeTickTracker();
 
   int? _selectedPlanetIndex;
   int _activeTab = 0; // 0=Planets, 1=Houses, 2=Lots, 3=Aspects, 4=Midpoints, 5=Stars, 6=Dashas
@@ -2352,6 +2356,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       _prevPointerLon = startPointerLon;
       _unwrappedDragDeltaDeg = 0.0;
     });
+    _degreeTicks.reset();
 
     if (AppThemeController.instance.reduceMotionActive) {
       _dragVisualController.value = 1.0;
@@ -2410,6 +2415,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final w = _winding;
     if (_draggingPlanetIndex == null || w == null) return;
     w.updateDragDelta(_unwrappedDragDeltaDeg);
+    final target = w.dragPlanetLon;
+    if (target != null && _degreeTicks.update(target)) {
+      _tickDegreeHaptic();
+    }
+  }
+
+  /// A light tick as the dragged body crosses a whole degree. Phones and
+  /// tablets buzz; desktop and web have no haptic engine, so they stay silent.
+  void _tickDegreeHaptic() {
+    if (defaultTargetPlatform != TargetPlatform.android &&
+        defaultTargetPlatform != TargetPlatform.iOS) {
+      return;
+    }
+    HapticFeedback.selectionClick();
   }
 
   void _onPlanetDragEnd(DragEndDetails details) {
@@ -4178,6 +4197,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           masterOfNativityPlanetName: masterPlanetName,
                           showMasterCrown: _shouldShowMasterOfNativity(w),
                         ),
+                      _live(
+                        () => _buildWindTargetIndicator(
+                          w,
+                          wheelSize,
+                          wheelAnchorLon: wheelAnchorLon,
+                          baseScreenDeg: baseScreenDeg,
+                          clockwise: isClockwise,
+                          cuspsCount: w.cusps.length,
+                          hasOuter: outerPlanets.isNotEmpty,
+                          extraRingCount: extraRings.length,
+                          zodiacRingStyle: chartDefs.zodiacRingStyle,
+                          showNakshatras: effectiveShowNakshatras,
+                        ),
+                      ),
                       if (hoverTooltipsEnabled && _hoveredWheelHit != null)
                         Positioned(
                           bottom: 6,
@@ -4268,6 +4301,113 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
 
     return wheelAnim;
+  }
+
+  /// Small destination tag during a hand-wind: the exact sign glyph and
+  /// degree the dragged body is being brought to. It follows the body around
+  /// the wheel, and its position is clamped so it never clips at the edge.
+  Widget _buildWindTargetIndicator(
+    WindingController w,
+    double wheelSize, {
+    required double wheelAnchorLon,
+    required double baseScreenDeg,
+    required bool clockwise,
+    required int cuspsCount,
+    required bool hasOuter,
+    required int extraRingCount,
+    required String zodiacRingStyle,
+    required bool showNakshatras,
+  }) {
+    final target = w.dragPlanetLon;
+    if (!w.isDragging || target == null) return const SizedBox.shrink();
+
+    final radius = wheelSize / 2;
+    final geom = ChartWheelGeometry.compute(
+      radius,
+      cuspsCount: cuspsCount,
+      hasOuter: hasOuter,
+      extraRingCount: extraRingCount,
+      zodiacRingStyle: zodiacRingStyle,
+      showNakshatras: showNakshatras,
+    );
+    final rad = wheelLonToRad(
+      target,
+      anchorLon: wheelAnchorLon,
+      baseScreenDeg: baseScreenDeg,
+      clockwise: clockwise,
+    );
+    final s = (radius / 160.0).clamp(0.82, 1.75);
+    // Sit just inside the dragged glyph so the planet itself stays visible.
+    final r = math.max(geom.innerHouse + 12.0, geom.glyphR - 22.0 * s);
+    final cx = radius + r * math.cos(rad);
+    final cy = radius + r * math.sin(rad);
+    final z = lonToZodiacDms(target);
+    final deg = '${z.deg}°${z.min.toString().padLeft(2, '0')}′';
+
+    const chipW = 96.0;
+    const chipH = 28.0;
+    // Guard very small wheels: clamp() throws if its bounds cross.
+    final maxLeft = math.max(2.0, wheelSize - chipW - 2);
+    final maxTop = math.max(2.0, wheelSize - chipH - 2);
+    final left = (cx - chipW / 2).clamp(2.0, maxLeft);
+    final top = (cy - chipH / 2).clamp(2.0, maxTop);
+
+    return Positioned(
+      key: const ValueKey('wind_target_indicator'),
+      left: left,
+      top: top,
+      width: chipW,
+      height: chipH,
+      child: IgnorePointer(
+        child: Center(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: chipW),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: AppTheme.surface.withValues(alpha: 0.94),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(
+                color: AppTheme.primary.withValues(alpha: 0.65),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.28),
+                  blurRadius: 8,
+                ),
+              ],
+            ),
+            // Long sign names or large text scales shrink instead of
+            // overflowing the fixed slot.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    kSignGlyphs[z.signIndex],
+                    style: TextStyle(
+                      fontFamily: 'AstroSymbols',
+                      fontSize: 15,
+                      color: AppTheme.secondary,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    deg,
+                    style: TextStyle(
+                      color: AppTheme.text,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   List<Widget> _buildWheelOverlayBanners(WindingController w) {

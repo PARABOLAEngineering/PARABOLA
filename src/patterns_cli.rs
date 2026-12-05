@@ -97,6 +97,11 @@ pub enum PatternSubcommand {
         #[arg(long)]
         json: bool,
     },
+    /// Manage Transit Watches: alerts for any upcoming aspect, chart optional.
+    Watch {
+        #[command(subcommand)]
+        action: WatchSubcommand,
+    },
     /// Browse or read compiled Knowledgebase articles (kb://...)
     Kb {
         /// Article slug or deep link URI (omit to list catalog)
@@ -111,6 +116,74 @@ pub enum PatternSubcommand {
         #[arg(long)]
         json: bool,
     },
+}
+
+#[derive(Subcommand)]
+pub enum WatchSubcommand {
+    /// List saved transit watches
+    List {
+        /// Output raw JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Add a transit watch: any body/aspect/target, with or without a chart
+    Add {
+        /// Clause in "BodyA:Aspect:BodyB[:Orb]" or "BodyA:Aspect:Deg(lon)[:Orb]" format
+        #[arg(long = "clause", required = true)]
+        clauses: Vec<String>,
+        /// Watch label (defaults to the clause description)
+        #[arg(long)]
+        title: Option<String>,
+        /// Lookahead window in days
+        #[arg(long, default_value_t = 365.0)]
+        lookahead_days: f64,
+        /// Optional Case ID to link the watch to a saved chart
+        #[arg(long)]
+        case: Option<String>,
+        /// Optional Chart ID to link the watch to a saved chart
+        #[arg(long)]
+        chart: Option<String>,
+        /// Save the watch disabled
+        #[arg(long)]
+        disabled: bool,
+        /// Output raw JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Remove a transit watch by ID
+    Remove {
+        /// Watch ID (from `patterns watch list`)
+        id: String,
+        /// Output raw JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+fn print_watches(watches: &[crate::patterns::PatternWatchRule], json: bool) {
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(watches).unwrap_or_default()
+        );
+        return;
+    }
+    println!("=== PARABOLA Transit Watches ({} saved) ===", watches.len());
+    for w in watches {
+        let link = match (&w.case_id, &w.chart_id) {
+            (Some(c), Some(ch)) => format!("case {c} / chart {ch}"),
+            (Some(c), None) => format!("case {c}"),
+            _ => "sky only".to_string(),
+        };
+        println!(
+            "  [{}] {} | {} | lookahead {:.0}d",
+            if w.enabled { "on" } else { "off" },
+            w.title,
+            link,
+            w.lookahead_days
+        );
+        println!("      id: {}", w.id);
+    }
 }
 
 fn parse_cli_clause(spec: &str) -> Result<AspectClauseSpec, String> {
@@ -391,6 +464,66 @@ pub fn handle_patterns_cli(args: PatternArgs) -> RecoveryResult<()> {
             }
             CommandResult::Error { reason } => err_fatal(reason),
             other => err_fatal(format!("Unexpected alerts result: {other:?}")),
+        },
+
+        PatternSubcommand::Watch { action } => match action {
+            WatchSubcommand::List { json } => {
+                match dispatch_intent_traced(&Command::ListPatternWatches) {
+                    CommandResult::PatternWatches { watches } => {
+                        print_watches(&watches, json);
+                        RecoveryResult::Success(())
+                    }
+                    CommandResult::Error { reason } => err_fatal(reason),
+                    other => err_fatal(format!("Unexpected watch list result: {other:?}")),
+                }
+            }
+            WatchSubcommand::Add {
+                clauses,
+                title,
+                lookahead_days,
+                case,
+                chart,
+                disabled,
+                json,
+            } => {
+                let mut query = CelestialPatternQuery::default();
+                for raw in &clauses {
+                    match parse_cli_clause(raw) {
+                        Ok(c) => query.clauses.push(c),
+                        Err(e) => return err_fatal(e),
+                    }
+                }
+                let title = title.unwrap_or_else(|| clauses.join(" • "));
+                let watch = crate::patterns::PatternWatchRule {
+                    id: String::new(),
+                    title,
+                    enabled: !disabled,
+                    case_id: case,
+                    chart_id: chart,
+                    lookahead_days,
+                    query,
+                    knowledge_slugs: Vec::new(),
+                    created_utc: String::new(),
+                };
+                match dispatch_intent_traced(&Command::SavePatternWatch { watch }) {
+                    CommandResult::PatternWatches { watches } => {
+                        print_watches(&watches, json);
+                        RecoveryResult::Success(())
+                    }
+                    CommandResult::Error { reason } => err_fatal(reason),
+                    other => err_fatal(format!("Unexpected watch save result: {other:?}")),
+                }
+            }
+            WatchSubcommand::Remove { id, json } => {
+                match dispatch_intent_traced(&Command::DeletePatternWatch { id }) {
+                    CommandResult::PatternWatches { watches } => {
+                        print_watches(&watches, json);
+                        RecoveryResult::Success(())
+                    }
+                    CommandResult::Error { reason } => err_fatal(reason),
+                    other => err_fatal(format!("Unexpected watch delete result: {other:?}")),
+                }
+            }
         },
 
         PatternSubcommand::Kb {

@@ -436,7 +436,7 @@ class _WindingOverlay extends StatelessWidget {
     final planetName = (idx != null && idx < controller.planets.length)
         ? controller.planets[idx]['name'] as String
         : '—';
-    final targetLon = controller.dragTargetLon;
+    final targetLon = controller.dragPlanetLon;
     final deltaDeg = controller.dragDeltaLon;
     final liveJd = controller.resolvedDragJd ?? controller.currentJd;
     final dtLabel = formatChartMoment(liveJd,
@@ -476,10 +476,44 @@ class _WindingOverlay extends StatelessWidget {
           ]),
           const SizedBox(height: 6),
           if (targetLon != null)
-            Text(
-              'Longitude: ${formatSignDms(targetLon)} (${targetLon.toStringAsFixed(2)}°)',
-              style: TextStyle(color: AppTheme.text, fontSize: 12),
-            ),
+            Builder(builder: (_) {
+              final z = lonToZodiacDms(targetLon);
+              return Row(
+                key: const ValueKey('winding_sign_degree_readout'),
+                children: [
+                  Text(
+                    kSignGlyphs[z.signIndex],
+                    style: TextStyle(
+                      fontFamily: 'AstroSymbols',
+                      fontSize: 18,
+                      color: AppTheme.secondary,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '${z.deg}°${z.min.toString().padLeft(2, '0')}′',
+                    style: TextStyle(
+                      color: AppTheme.text,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      '${z.signName} · ${targetLon.toStringAsFixed(2)}°',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10.5,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }),
           Text(
             '$dtLabel (JD ${liveJd.toStringAsFixed(4)})',
             style: TextStyle(

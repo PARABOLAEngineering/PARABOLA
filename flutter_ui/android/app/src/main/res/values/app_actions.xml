@@ -30,16 +30,15 @@
         <item>pull the chart for $name</item>
         <item>pull up the chart for $name</item>
         <item>cast the chart for $name</item>
-        <item>pull $name's chart</item>
-        <item>cast $name's birth chart</item>
+        <item>pull the birth chart for $name</item>
+        <item>cast the birth chart for $name</item>
         <item>pull the chart for $name born $details</item>
-        <item>cast $name's chart from $details</item>
+        <item>cast the chart for $name from $details</item>
     </string-array>
     <string-array name="OpenChartQueries">
-        <item>open $name's chart</item>
         <item>open the chart for $name</item>
-        <item>show me $name's chart</item>
-        <item>pull up $name's saved chart</item>
+        <item>show me the chart for $name</item>
+        <item>pull up the saved chart for $name</item>
     </string-array>
     <string-array name="OpenHereAndNowQueries">
         <item>open here and now in PARABOLA</item>

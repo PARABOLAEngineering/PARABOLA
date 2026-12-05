@@ -146,6 +146,17 @@ class WindingController extends ChangeNotifier {
         ),
         bodyIds = bodyIds ?? List<int>.from(kPlanetIds);
 
+  /// The dragged body's current longitude, after the core has solved the
+  /// wind. Falls back to the finger-requested target before the first solve.
+  double? get dragPlanetLon {
+    final idx = dragPlanetIndex;
+    if (idx != null && idx >= 0 && idx < planets.length) {
+      final lon = (planets[idx]['lon'] as num?)?.toDouble();
+      if (lon != null && lon.isFinite) return lon;
+    }
+    return dragTargetLon;
+  }
+
   bool get isWound => (currentJd - natalJd).abs() > 1e-6;
 
   // ── Step & Navigation Controls ──────────────────────────────────────────────

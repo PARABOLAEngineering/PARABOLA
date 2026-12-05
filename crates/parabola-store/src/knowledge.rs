@@ -1799,7 +1799,7 @@ const ARTICLES: &[ArticleDef] = &[
         title: "Decans (Faces / 10° Sign Subdivisions)",
         subtitle: "How each 30° sign divides into three 10° decans — Chaldean & Triplicity rulers",
         symbol: "◰",
-        astronomy: "Historically rooted in the 36 Egyptian decanal star groups whose heliacal risings marked 10-day calendar hours across the night sky, dividing the 360° ecliptic cleanly into thirty-six uniform 10° sectors (0°–10°, 10°–20°, and 20°–30° inside each sign).",
+        astronomy: "Historically rooted in the 36 Egyptian decanal star groups whose heliacal risings marked 10-day calendar hours across the night sky, dividing the 360° ecliptic cleanly into thirty-six uniform 10° sectors (0°–9°, 10°–19°, and 20°–29° inside each sign).",
         astrology: "Each 30° sign contains three 10° Decans (also called Faces or prosōpa). In classical Hellenistic and Medieval practice, a planet in its own Decan holds minor essential dignity (+1 Face). Classical Decans cycle in descending Chaldean planetary order starting with Mars at 0° Aries (♄ -> ♃ -> ♂ -> ☉ -> ♀ -> ☿ -> ☽): Aries ♂☉♀ • Taurus ☿☽♄ • Gemini ♃♂☉ • Cancer ♀☿☽ • Leo ♄♃♂ • Virgo ☉♀☿ • Libra ☽♄♃ • Scorpio ♂☉♀ • Sagittarius ☿☽♄ • Capricorn ♃♂☉ • Aquarius ♀☿☽ • Pisces ♄♃♂. Modern & Vedic (Drekkana D-3) systems instead assign the three 10° thirds by element Triplicity: 1st decan = same sign, 2nd decan = 5th sign, 3rd decan = 9th sign of the same element.",
         preparation_notes: "Toggle Decan dividers and Chaldean ruler glyphs directly on the wheel via Chart Defaults -> Wheel Geometry -> Zodiac Ring Style -> Decans (10°).",
         keywords: &["Decans", "Decanates", "Faces", "Chaldean", "Drekkana", "D3", "Sign Subdivisions", "10 degrees"],
@@ -2647,7 +2647,7 @@ fn builtin_traditions_and_factoids(slug: &str, category: &str) -> (Vec<String>, 
                 "hellenistic",
                 "decan-chaldean-faces",
                 "Chaldean Faces (+1 Minor Dignity)",
-                "Starting from Mars at 0°–10° Aries, decan rulers repeat every 70° down the Chaldean sphere ladder (♄ ♃ ♂ ☉ ♀ ☿ ☽), ending with Mars at 20°–30° Pisces.",
+                "Starting from Mars at 0°–9° Aries, decan rulers repeat every 70° down the Chaldean sphere ladder (♄ ♃ ♂ ☉ ♀ ☿ ☽), ending with Mars at 20°–29° Pisces.",
             ));
             factoids.push(bf(
                 "vedic",

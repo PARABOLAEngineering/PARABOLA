@@ -56,10 +56,12 @@ class DecanKbInfo {
 
   ZodiacSignKbMeta get sign => kZodiacSignKbCatalog[signIndex];
   String get roman => const ['I', 'II', 'III'][decan1to3 - 1];
+  /// Decans begin at 0°, so the first covers 0°–9°, the second 10°–19°,
+  /// and the third 20°–29°. The next 10° cusp belongs to the following decan.
   int get startDeg => (decan1to3 - 1) * 10;
-  int get endDeg => startDeg + 10;
+  int get endDeg => startDeg + 9;
   int get absStartDeg => globalIndex * 10;
-  int get absEndDeg => absStartDeg + 10;
+  int get absEndDeg => absStartDeg + 9;
   String get slugUri => 'kb://decans/${sign.slug}-$decan1to3';
 }
 

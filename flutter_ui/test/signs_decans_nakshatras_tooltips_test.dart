@@ -51,6 +51,16 @@ void main() {
       expect(aries1['subtitle'], contains('Mars'));
       expect(resolveKnowledgeArticle('kb://decans/1')!['slug'], 'kb://decans/aries-1');
 
+      // Decans start at 0°: 0°–9°, 10°–19°, 20°–29° (not 0°–10°…).
+      expect(decanInfoFor(0, 1).startDeg, 0);
+      expect(decanInfoFor(0, 1).endDeg, 9);
+      expect(decanInfoFor(0, 2).startDeg, 10);
+      expect(decanInfoFor(0, 2).endDeg, 19);
+      expect(decanInfoFor(0, 3).startDeg, 20);
+      expect(decanInfoFor(0, 3).endDeg, 29);
+      expect(decanInfoFor(11, 3).absStartDeg, 350);
+      expect(decanInfoFor(11, 3).absEndDeg, 359);
+
       final pushya = resolveKnowledgeArticle('kb://naks/pushya')!;
       expect(pushya['slug'], 'kb://nakshatras/pushya');
       expect(pushya['subtitle'], contains('Saturn'));

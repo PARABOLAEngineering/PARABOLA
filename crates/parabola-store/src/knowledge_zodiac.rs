@@ -490,7 +490,7 @@ fn build_sign_article(idx: usize) -> KnowledgeArticle {
             &format!("{key}_med"),
             &format!("Three 10° Chaldean Faces ({dec1}, {dec2}, {dec3})"),
             &format!(
-                "First Decan (0°–10°): {dec1}; Second Decan (10°–20°): {dec2}; Third Decan (20°–30°): {dec3}."
+                "First Decan (0°–9°): {dec1}; Second Decan (10°–19°): {dec2}; Third Decan (20°–29°): {dec3}."
             ),
         ),
         bf(
@@ -573,10 +573,12 @@ fn build_decan_article(idx: usize) -> KnowledgeArticle {
     let chaldean_ruler = CHALDEAN_FACE_RULERS[idx % 7];
     let d3_sign_idx = (sign_idx + dec0 * 4) % 12;
     let d3_sign = SIGN_METAS[d3_sign_idx];
+    // Decans start at 0°: the first spans 0°00′–9°59′, the second 10°00′–19°59′,
+    // and the third 20°00′–29°59′. The upper cusp is exclusive.
     let start_deg = dec0 * 10;
-    let end_deg = start_deg + 10;
+    let end_deg = start_deg + 9;
     let abs_start = idx * 10;
-    let abs_end = abs_start + 10;
+    let abs_end = abs_start + 9;
     let roman = ["I", "II", "III"][dec0];
     let slug = format!("kb://decans/{}-{dec}", sign.slug);
     let prev_idx = if idx == 0 { 35 } else { idx - 1 };
@@ -662,7 +664,7 @@ fn build_decan_article(idx: usize) -> KnowledgeArticle {
         ),
         symbol: sign.glyph.to_string(),
         astronomy: format!(
-            "Uniform 10° ecliptic segment covering {start_deg}°00′–{end_deg}°00′ {} (absolute longitude {abs_start}°–{abs_end}°, Decan #{} of 36).",
+            "Uniform 10° ecliptic segment covering {start_deg}°00′–{end_deg}°59′ {} (absolute longitude {abs_start}°00′–{abs_end}°59′, Decan #{} of 36).",
             sign.name,
             idx + 1
         ),
@@ -1550,6 +1552,24 @@ pub fn zodiac_catalog() -> serde_json::Value {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn decan_spans_start_at_zero_and_stop_at_nine() {
+        let arts = super::decan_articles();
+        for (dec0, expected) in [(0, "0°–9°"), (1, "10°–19°"), (2, "20°–29°")] {
+            let a = &arts[dec0];
+            assert!(a.title.contains(expected), "decan title {:?} missing {expected}", a.title);
+            assert!(
+                a.astronomy.contains(&format!("{}°00′–{}°59′", dec0 * 10, dec0 * 10 + 9)),
+                "decan astronomy {:?} has the wrong span",
+                a.astronomy
+            );
+        }
+        // The last decan of Pisces ends at 359°59′, not at 360°.
+        let last = &arts[35];
+        assert!(last.title.contains("20°–29°"), "last decan title {:?}", last.title);
+        assert!(last.astronomy.contains("350°00′–359°59′"), "last decan astronomy {:?}", last.astronomy);
+    }
+
     /// The Flutter tests read this fixture instead of the native library.
     /// Regenerate: `PARABOLA_WRITE_FIXTURE=1 cargo test -p parabola-store zodiac_catalog_fixture`.
     #[test]
