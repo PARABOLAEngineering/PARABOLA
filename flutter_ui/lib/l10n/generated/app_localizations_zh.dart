@@ -153,6 +153,57 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileWelcomeSubtitle => '设置您的研究者档案、个人本命盘案例及默认星盘校准参数。';
 
   @override
+  String get welcomeSkip => '跳过';
+
+  @override
+  String get welcomeNext => '继续';
+
+  @override
+  String get welcomeBegin => '开启我的旅程';
+
+  @override
+  String get welcomePage1Title => '你降临时的那片天空';
+
+  @override
+  String get welcomePage1Body =>
+      '出生星盘是你出生那一刻、那一地的天空写照。它不是判决。它是一张关于倾向、天赋、张力与时机的地图——一种描述你内在天气的语言。';
+
+  @override
+  String get welcomePage2Title => '一个圆，多重含义';
+
+  @override
+  String get welcomePage2Body =>
+      '黄道是一个 360° 的舞台，被划分为十二个星座：十二种能量风格。十二宫标记人生的各个领域——身份、金钱、家庭、爱情、工作等等。行星是演员。相位是它们之间的对话。';
+
+  @override
+  String get welcomePage3Title => '认识这些角色';
+
+  @override
+  String get welcomePage3Body =>
+      '太阳是你的核心目标。月亮是你的内在天气。水星言说，金星吸引，火星行动。木星扩张，土星教导界限。外行星标记世代潮流。';
+
+  @override
+  String get welcomePage4Title => '天空从不停歇';
+
+  @override
+  String get welcomePage4Body =>
+      '行运将今日的天空与你的出生星盘相比较。推运展示你如何展开。回归标记新的篇章。择时帮助你为重要行动选择时刻。星盘是时钟，不是牢笼。';
+
+  @override
+  String get welcomePage5Title => '多种传统，同一片天空';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA 并置希腊化、中世纪、吠陀、现代与实验性的视角。你选择传统；应用从不强加某一种。每一次解读都显示其来源与假设。';
+
+  @override
+  String get welcomePage6Title => '天生私密';
+
+  @override
+  String get welcomePage6Body =>
+      '一切都在你的设备上运行。没有账户，没有追踪，不依赖云端。你的星盘、笔记与研究都留在你的保险库中——代码免费且开源。';
+
+  @override
   String get profileManageSubtitle => '管理已关联的本命盘案例、主修流派、语言及默认星盘配置。';
 
   @override
@@ -402,6 +453,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => '观测与软件说明';
+
+  @override
+  String get kbSectionClarifyingTerms => '术语澄清';
+
+  @override
+  String get kbSectionInDepth => '深入解读';
 
   @override
   String kbSectionFactoids(int visible, int total) {
@@ -731,6 +788,57 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get profileWelcomeSubtitle => '设置您的研究者档案、个人本命盘案例及默认星盘校准参数。';
 
   @override
+  String get welcomeSkip => '跳过';
+
+  @override
+  String get welcomeNext => '继续';
+
+  @override
+  String get welcomeBegin => '开启我的旅程';
+
+  @override
+  String get welcomePage1Title => '你降临那一刻的天空';
+
+  @override
+  String get welcomePage1Body =>
+      '出生星盘是你出生确切时间与地点那一刻天空的肖像。它不是判决。它是一张关于倾向、天赋、张力与时机的地图——一门解读你内在气象的语言。';
+
+  @override
+  String get welcomePage2Title => '一个圆，多重含义';
+
+  @override
+  String get welcomePage2Body =>
+      '黄道是一个 360° 的舞台，被划分为十二个星座：十二种能量风格。十二宫标示出人生的各个领域——身份、金钱、家庭、爱情、工作等等。行星是演员。相位是它们之间的对话。';
+
+  @override
+  String get welcomePage3Title => '认识这些角色';
+
+  @override
+  String get welcomePage3Body =>
+      '太阳是你的核心目标。月亮是你的内在气象。水星言说，金星吸引，火星行动。木星扩张，土星教导界限。外行星标示世代性的潮汐。';
+
+  @override
+  String get welcomePage4Title => '天空从不停歇';
+
+  @override
+  String get welcomePage4Body =>
+      '行运将今日的天空与你的出生星盘相比较。推运展现你如何展开。回归标记新的篇章。择时帮助你为重要行动选择时刻。星盘是一座时钟，而非牢笼。';
+
+  @override
+  String get welcomePage5Title => '众多传统，同一片天空';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA 将希腊化、中世纪、吠陀、现代与实验性的视角并置呈现。由你选择传统；应用从不强加某一种。每一次解读都会显示其来源与假设。';
+
+  @override
+  String get welcomePage6Title => '天生私密';
+
+  @override
+  String get welcomePage6Body =>
+      '一切都在你的设备上运行。没有账户，没有追踪，不依赖云端。你的星盘、笔记与研究都留在你的保险库中——而且代码是自由开源的。';
+
+  @override
   String get profileManageSubtitle => '管理已关联的本命盘案例、主修流派、语言及默认星盘配置。';
 
   @override
@@ -980,6 +1088,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get kbSectionObsNotes => '观测与软件说明';
+
+  @override
+  String get kbSectionClarifyingTerms => '术语澄清';
+
+  @override
+  String get kbSectionInDepth => '深入解读';
 
   @override
   String kbSectionFactoids(int visible, int total) {
@@ -1309,6 +1423,57 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get profileWelcomeSubtitle => '設定您的研究者個人檔案、個人本命盤案例與預設星盤校準參數。';
 
   @override
+  String get welcomeSkip => '跳過';
+
+  @override
+  String get welcomeNext => '繼續';
+
+  @override
+  String get welcomeBegin => '開始我的旅程';
+
+  @override
+  String get welcomePage1Title => '你降臨那一刻的天空';
+
+  @override
+  String get welcomePage1Body =>
+      '出生星盤是你確切出生時間與地點的天空寫照。它不是判決，而是一張傾向、天賦、張力與時機的地圖——一套描述你內在氣象的語言。';
+
+  @override
+  String get welcomePage2Title => '一個圓，多重意義';
+
+  @override
+  String get welcomePage2Body =>
+      '黃道帶是一個 360° 的舞台，劃分為十二星座：十二種能量風格。十二宮位標示人生的領域——身分、金錢、家庭、愛情、工作等等。行星是演員，相位是它們之間的對話。';
+
+  @override
+  String get welcomePage3Title => '認識這些角色';
+
+  @override
+  String get welcomePage3Body =>
+      '太陽是你的核心目的。月亮是你的內在氣象。水星說話，金星吸引，火星行動。木星擴張，土星教導界限。外行星標示世代潮流。';
+
+  @override
+  String get welcomePage4Title => '天空從不停止移動';
+
+  @override
+  String get welcomePage4Body =>
+      '行運將今日的天空與你的出生星盤相比。推運顯示你如何展開。回歸標示新的篇章。擇時幫助你為重要行動選擇一個時刻。星盤是時鐘，不是牢籠。';
+
+  @override
+  String get welcomePage5Title => '多種傳統，同一片天空';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA 並列呈現希臘化、中世紀、吠陀、現代與實驗性的視角。由你選擇傳統；應用程式從不強加任何一種。每一次解讀都會顯示其來源與假設。';
+
+  @override
+  String get welcomePage6Title => '隱私為本';
+
+  @override
+  String get welcomePage6Body =>
+      '一切都在你的裝置上運行。沒有帳號、沒有追蹤、不依賴雲端。你的星盤、筆記與研究都留在你的保險庫中——而且程式碼免費且開源。';
+
+  @override
   String get profileManageSubtitle => '管理已連結的本命盤案例、主修傳統、語言與預設星盤配置。';
 
   @override
@@ -1558,6 +1723,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get kbSectionObsNotes => '觀測與軟體註記';
+
+  @override
+  String get kbSectionClarifyingTerms => '術語釐清';
+
+  @override
+  String get kbSectionInDepth => '深入解讀';
 
   @override
   String kbSectionFactoids(int visible, int total) {

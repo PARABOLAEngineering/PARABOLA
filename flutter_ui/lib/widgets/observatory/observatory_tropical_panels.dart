@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../ffi_bridge.dart' show asMapList;
+import '../../ffi_bridge.dart' show ParabolaBridge, ParabolaResearchBridge, asMapList;
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
@@ -68,6 +68,10 @@ Widget buildObservatoryTropicalPanel(
       return _buildPrimaryDirectionsPanel(root);
     case 'tropical_charts':
       return _buildHarmonicsAndDialPanel(root);
+    case 'progressions_solar_arc':
+      return _buildProgressionsReturnsPanel(root);
+    case 'electional_lab':
+      return _buildElectionalLabPanel(context, root);
     default:
       return _buildOverviewPanel(context, chartContext, rep);
   }
@@ -717,6 +721,416 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
               ),
           ],
         ),
+      ),
+    ],
+  );
+}
+
+List<List<String>> _chartBodyRows(Map<String, dynamic>? chart) {
+  if (chart == null) return const [];
+  final planets = asMapList(chart['planets']);
+  return planets
+      .where((p) => (p['name'] as String?)?.isNotEmpty ?? false)
+      .map((p) => [
+            '${p['name'] ?? ''}',
+            '${((p['lon'] as num?)?.toDouble() ?? 0).toStringAsFixed(2)}°',
+            '${p['signName'] ?? ''}',
+            '${p['house'] ?? ''}',
+            (p['isRetrograde'] == true) ? 'R' : '',
+            '${p['dignity'] ?? ''}',
+          ])
+      .toList();
+}
+
+Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
+  final prog = (root['progression'] as Map?)?.cast<String, dynamic>();
+  final arc = (root['solarArc'] as Map?)?.cast<String, dynamic>();
+  final sunReturn = (root['sunReturn'] as Map?)?.cast<String, dynamic>();
+  final moonReturn = (root['moonReturn'] as Map?)?.cast<String, dynamic>();
+
+  Widget chartCard({
+    required Key key,
+    required String title,
+    required String subtitle,
+    required Map<String, dynamic>? chart,
+  }) {
+    final rows = _chartBodyRows(chart);
+    return AstroSectionCard(
+      key: key,
+      title: title,
+      subtitle: subtitle,
+      icon: PIcons.timeline_rounded,
+      child: chart == null
+          ? Text(
+              'Unavailable for this chart moment.',
+              style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    AstroMetricTile(
+                      label: 'Epoch (UTC)',
+                      value: '${chart['utcDatetime'] ?? ''}',
+                      detail: chart['zodiacMode']?.toString(),
+                    ),
+                    AstroMetricTile(
+                      label: 'ASC / MC',
+                      value:
+                          '${((chart['asc'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)}° / ${((chart['mc'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)}°',
+                      detail: '${chart['hsys'] ?? ''} houses',
+                    ),
+                  ],
+                ),
+                if (rows.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  AstroScrollableDataTable(
+                    columns: const ['Body', 'Longitude', 'Sign', 'House', 'R', 'Dignity'],
+                    rows: rows,
+                  ),
+                ],
+              ],
+            ),
+    );
+  }
+
+  Widget returnCard({
+    required Key key,
+    required String title,
+    required Map<String, dynamic>? report,
+  }) {
+    if (report == null) {
+      return AstroSectionCard(
+        key: key,
+        title: title,
+        icon: PIcons.event_available_rounded,
+        child: Text(
+          'No return found in the search window.',
+          style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+        ),
+      );
+    }
+    final chart = (report['chart'] as Map?)?.cast<String, dynamic>();
+    return AstroSectionCard(
+      key: key,
+      title: title,
+      subtitle: 'Explicit return instant (not approximate)',
+      icon: PIcons.event_available_rounded,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              AstroMetricTile(
+                label: 'Return UTC',
+                value: '${report['returnUtc'] ?? ''}',
+                detail: 'JD ${((report['returnJdUt'] as num?)?.toDouble() ?? 0).toStringAsFixed(4)}',
+              ),
+              AstroMetricTile(
+                label: 'Natal Target',
+                value:
+                    '${((report['targetLonDeg'] as num?)?.toDouble() ?? 0).toStringAsFixed(3)}°',
+                detail: '${report['bodyName'] ?? 'Sun'}',
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (chart != null)
+            AstroScrollableDataTable(
+              columns: const ['Body', 'Longitude', 'Sign', 'House', 'R', 'Dignity'],
+              rows: _chartBodyRows(chart),
+            ),
+        ],
+      ),
+    );
+  }
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      chartCard(
+        key: const Key('obs_panel_secondary_progression'),
+        title: 'Secondary Progression (day-for-a-year)',
+        subtitle: 'One ephemeris day after birth maps to one year of life',
+        chart: prog,
+      ),
+      const SizedBox(height: 10),
+      chartCard(
+        key: const Key('obs_panel_solar_arc'),
+        title: 'Solar Arc Directions',
+        subtitle: 'Arc of the progressed Sun applied to every body',
+        chart: arc,
+      ),
+      const SizedBox(height: 10),
+      returnCard(
+        key: const Key('obs_panel_solar_return'),
+        title: 'Solar Return',
+        report: sunReturn,
+      ),
+      const SizedBox(height: 10),
+      returnCard(
+        key: const Key('obs_panel_lunar_return'),
+        title: 'Lunar Return',
+        report: moonReturn,
+      ),
+    ],
+  );
+}
+
+Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root) {
+  final elections = (root['elections'] as Map?)?.cast<String, dynamic>();
+  final hours = (root['hours'] as Map?)?.cast<String, dynamic>();
+  final mundane = (root['mundane'] as Map?)?.cast<String, dynamic>();
+  final alerts = asMapList(root['alerts']);
+
+  final candidates = asMapList(elections?['candidates']);
+  final disclaimer = (elections?['disclaimer'] as String?) ?? '';
+  final hourRows = asMapList(hours?['hours']);
+  final ingresses = asMapList(mundane?['ingresses']);
+  final conjunctions = asMapList(mundane?['grandConjunctions']);
+
+  Future<void> saveAlert(int leadMinutes) async {
+    if (candidates.isEmpty) return;
+    final c = candidates.first;
+    final jd = (c['jdUt'] as num?)?.toDouble();
+    if (jd == null) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final label = leadMinutes >= 1440
+        ? '${leadMinutes ~/ 1440}d'
+        : '${leadMinutes ~/ 60}h';
+    await ParabolaBridge().setElectionAlert({
+      'id': 'election-${jd.round()}-$leadMinutes',
+      'title': 'Best election (${elections?['category'] ?? 'general'})',
+      'category': '${elections?['category'] ?? 'general'}',
+      'targetJdUt': jd,
+      'targetUtc': '${c['utc'] ?? ''}',
+      'leadMinutes': leadMinutes,
+      'createdUtc': DateTime.now().toUtc().toIso8601String(),
+      'note': 'Auto-saved from Electional Lab with $label lead time.',
+      'delivered': false,
+      'dismissed': false,
+      'score': (c['score'] as num?)?.toDouble(),
+    });
+    messenger?.showSnackBar(
+      SnackBar(content: Text('Election alert saved ($label lead).')),
+    );
+  }
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      AstroSectionCard(
+        key: const Key('obs_panel_electional_search'),
+        title: 'Electional Search — Fitness-Ranked Windows',
+        subtitle:
+            '${elections?['scannedCharts'] ?? 0} charts scanned • ${candidates.length} candidate(s)',
+        icon: PIcons.event_available_rounded,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (disclaimer.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: SelectableText(
+                  disclaimer,
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 11.5,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
+            if (elections?['thresholdRelaxed'] == true)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: AstroStatusPill(
+                  label:
+                      'No window cleared the 55/100 threshold — showing best available instead',
+                  icon: PIcons.warning_amber_rounded,
+                ),
+              ),
+            if (candidates.isEmpty)
+              Text(
+                'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              )
+            else
+              AstroScrollableDataTable(
+                columns: const [
+                  'UTC',
+                  'Score',
+                  'Grade',
+                  'Day Ruler',
+                  'Hour Ruler',
+                  'Moon',
+                  'Phase',
+                ],
+                highlightColumn: 1,
+                rows: candidates
+                    .map((c) => [
+                          '${c['utc'] ?? ''}',
+                          ((c['score'] as num?)?.toDouble() ?? 0)
+                              .toStringAsFixed(1),
+                          '${c['grade'] ?? ''}',
+                          '${c['planetaryDayRuler'] ?? ''}',
+                          '${c['planetaryHourRuler'] ?? ''}',
+                          '${c['moonSign'] ?? ''}',
+                          '${c['moonPhase'] ?? ''}',
+                        ])
+                    .toList(),
+              ),
+            if (candidates.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ElevatedButton.icon(
+                    key: const Key('election_add_alert_btn'),
+                    onPressed: () => saveAlert(120),
+                    icon: const Icon(PIcons.notifications_active_rounded, size: 16),
+                    label: const Text('Alert 2h before best'),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('election_add_alert_1h_btn'),
+                    onPressed: () => saveAlert(60),
+                    icon: const Icon(PIcons.notifications_none_rounded, size: 16),
+                    label: const Text('Alert 1h before'),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('election_add_alert_1d_btn'),
+                    onPressed: () => saveAlert(1440),
+                    icon: const Icon(PIcons.notifications_none_rounded, size: 16),
+                    label: const Text('Alert 1 day before'),
+                  ),
+                ],
+              ),
+            ],
+            if (asMapList(elections?['notes']).isNotEmpty) ...[
+              const SizedBox(height: 8),
+              ...asMapList(elections?['notes'])
+                  .take(4)
+                  .map((n) => Text(
+                        '• ${n['note'] ?? n}',
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                      )),
+            ],
+          ],
+        ),
+      ),
+      const SizedBox(height: 10),
+      AstroSectionCard(
+        key: const Key('obs_panel_planetary_hours'),
+        title: 'Unequal Planetary Hours',
+        subtitle: hours?['polarRegime'] == true
+            ? '${hours?['statusNote'] ?? 'Polar regime — hours undefined'}'
+            : 'Day ruler: ${hours?['dayRuler'] ?? '—'} • sunrise-anchored',
+        icon: PIcons.access_time_rounded,
+        child: hourRows.isEmpty
+            ? Text(
+                'Planetary hours are undefined at this latitude/date (Sun does not rise or set).',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              )
+            : AstroScrollableDataTable(
+                columns: const ['#', 'Day/Night', 'Ruler', 'Start UTC', 'End UTC'],
+                rows: hourRows
+                    .map((h) => [
+                          '${((h['index'] as num?)?.toInt() ?? 0) + 1}',
+                          h['isDay'] == true ? 'Day' : 'Night',
+                          '${h['ruler'] ?? ''}',
+                          '${h['startUtc'] ?? ''}',
+                          '${h['endUtc'] ?? ''}',
+                        ])
+                    .toList(),
+              ),
+      ),
+      const SizedBox(height: 10),
+      AstroSectionCard(
+        key: const Key('obs_panel_mundane'),
+        title: 'Mundane Cycles',
+        subtitle:
+            '${ingresses.length} Aries ingress(es) • ${conjunctions.length} grand conjunction(s)',
+        icon: PIcons.public_rounded,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (ingresses.isNotEmpty)
+              AstroScrollableDataTable(
+                columns: const ['Year', 'Ingress UTC', 'Ingress Sign'],
+                rows: ingresses
+                    .take(10)
+                    .map((i) => [
+                          '${i['year'] ?? ''}',
+                          '${i['utc'] ?? ''}',
+                          '${i['signName'] ?? ''}',
+                        ])
+                    .toList(),
+              ),
+            if (conjunctions.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              AstroScrollableDataTable(
+                columns: const ['Cycle', 'UTC', 'Sign', 'Trigon Shift'],
+                rows: conjunctions
+                    .take(10)
+                    .map((c) => [
+                          '${c['cycleNumber'] ?? ''}',
+                          '${c['utc'] ?? ''}',
+                          '${c['signName'] ?? ''}',
+                          '${c['trigonShift'] ?? ''}',
+                        ])
+                    .toList(),
+              ),
+            ],
+            if (ingresses.isEmpty && conjunctions.isEmpty)
+              Text(
+                'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 10),
+      AstroSectionCard(
+        key: const Key('obs_panel_election_alerts'),
+        title: 'Saved Election Alerts',
+        subtitle: '${alerts.length} saved • lead time configurable per alert',
+        icon: PIcons.notifications_none_rounded,
+        child: alerts.isEmpty
+            ? Text(
+                'Save a candidate above, or use `parabola elections alert-set` from the CLI.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              )
+            : Column(
+                children: alerts
+                    .map((a) => ListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            '${a['title'] ?? ''}',
+                            style: const TextStyle(
+                                fontSize: 12.5, fontWeight: FontWeight.w600),
+                          ),
+                          subtitle: Text(
+                            '${a['targetUtc'] ?? ''} • lead ${a['leadMinutes'] ?? 0}m • ${a['category'] ?? ''}',
+                            style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                          ),
+                          trailing: IconButton(
+                            tooltip: 'Delete alert',
+                            icon: const Icon(PIcons.delete_outline_rounded, size: 18),
+                            onPressed: () async {
+                              final id = a['id'] as String?;
+                              if (id == null) return;
+                              await ParabolaBridge().deleteElectionAlert(id);
+                            },
+                          ),
+                        ))
+                    .toList(),
+              ),
       ),
     ],
   );

@@ -143,6 +143,9 @@ pub enum Commands {
     Query(crate::research_cli::QueryArgs),
     /// Universal discovery across Observatory features, KB articles, Cases & saved temporal queries
     Find(crate::research_cli::FindArgs),
+    /// Electional search, planetary hours, horary, decumbiture, mundane cycles & alerts
+    #[command(alias = "election")]
+    Elections(crate::research_cli::ElectionArgs),
 }
 
 #[derive(Subcommand)]

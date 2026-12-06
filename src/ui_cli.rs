@@ -804,6 +804,17 @@ pub enum ProfileSubcommand {
         #[arg(long)]
         json: bool,
     },
+    /// First-install welcome tour state (mark seen, or reset to replay it)
+    Welcome {
+        /// Mark the welcome tour as seen/dismissed
+        #[arg(long)]
+        complete: bool,
+        /// Reset so the tour shows again on the next launch
+        #[arg(long)]
+        reset: bool,
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 #[derive(Args, Debug, Clone)]
@@ -987,14 +998,15 @@ pub fn handle_profile_cli(args: ProfileArgs) -> RecoveryResult<()> {
                 print_json_or(json, &profile, |profile| {
                     println!("=== Investigator Profile ===");
                     println!(
-                        "Name: {} | Handle: {} | Tradition: {} | Lang: {} (2nd: {}) | Case ID: {} | Prompt Completed: {}",
+                        "Name: {} | Handle: {} | Tradition: {} | Lang: {} (2nd: {}) | Case ID: {} | Prompt Completed: {} | Welcome Completed: {}",
                         if profile.display_name.is_empty() { "(unset)" } else { &profile.display_name },
                         if profile.handle.is_empty() { "-" } else { &profile.handle },
                         profile.focus_tradition,
                         profile.effective_language(),
                         profile.secondary_language.as_deref().unwrap_or("none"),
                         profile.case_id.as_deref().unwrap_or("(none)"),
-                        profile.prompt_completed
+                        profile.prompt_completed,
+                        profile.welcome_completed
                     );
                 });
             },
@@ -1150,6 +1162,34 @@ pub fn handle_profile_cli(args: ProfileArgs) -> RecoveryResult<()> {
             },
             "Unexpected response dismissing Investigator prompt"
         ),
+        ProfileSubcommand::Welcome {
+            complete,
+            reset,
+            json,
+        } => {
+            if complete == reset {
+                return cli_err("choose exactly one of --complete or --reset");
+            }
+            let CommandResult::InvestigatorProfileResult { mut profile } =
+                dispatch_intent_traced(&Command::GetInvestigatorProfile)
+            else {
+                return cli_err("Failed loading current Investigator Profile");
+            };
+            profile.welcome_completed = complete;
+            ui_dispatch!(
+                &Command::SetInvestigatorProfile { profile },
+                CommandResult::UiPreferences { preferences } => {
+                    let state = preferences.investigator_profile.welcome_completed;
+                    print_json_or(json, &preferences.investigator_profile, |_| {
+                        println!(
+                            "Welcome tour completed: {}",
+                            if state { "yes" } else { "no (will show on next launch)" }
+                        );
+                    });
+                },
+                "Unexpected response updating welcome tour state"
+            )
+        }
     }
 }
 

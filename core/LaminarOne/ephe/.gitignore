@@ -1,1 +1,3 @@
 ephe_blob.bin
+shards/
+*.part-*

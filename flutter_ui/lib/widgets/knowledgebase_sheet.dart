@@ -589,6 +589,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
         final nasaUrl = art['nasaUrl'] as String?;
         final astrologyText = ((art['astrology'] as String?) ?? '').trim();
         final prepNotes = ((art['preparationNotes'] as String?) ?? '').trim();
+        final l10n = l10nOf(context);
         final expansion = (art['expansion'] as Map?)?.cast<String, dynamic>();
         final disambiguation =
             ((expansion?['disambiguation'] as String?) ?? '').trim();
@@ -1141,7 +1142,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             const SizedBox(height: 10),
             _SectionCard(
               key: const Key('kb_section_disambiguation'),
-              title: 'CLARIFYING THE TERMS',
+              title: l10n.kbSectionClarifyingTerms,
               icon: PIcons.menu_book_rounded,
               body: [
                 if (disambiguation.isNotEmpty) disambiguation,
@@ -1158,7 +1159,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             const SizedBox(height: 10),
             _SectionCard(
               key: const Key('kb_section_in_depth'),
-              title: 'IN DEPTH',
+              title: l10n.kbSectionInDepth,
               icon: PIcons.auto_stories_rounded,
               body: inDepth,
             ),

@@ -520,6 +520,182 @@ extension ParabolaResearchBridge on ParabolaBridge {
     }
   }
 
+  Future<Map<String, dynamic>> getSecondaryProgression({
+    required double birthJdUt,
+    required double targetJdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+    int? siderealAyanamsa,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'secondary_progression',
+        'birth_jd_ut': birthJdUt,
+        'target_jd_ut': targetJdUt,
+        'lat': lat,
+        'lon': lon,
+        'hsys': hsys,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+      });
+
+  Future<Map<String, dynamic>> getSolarArcDirections({
+    required double birthJdUt,
+    required double targetJdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+    int? siderealAyanamsa,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'solar_arc_directions',
+        'birth_jd_ut': birthJdUt,
+        'target_jd_ut': targetJdUt,
+        'lat': lat,
+        'lon': lon,
+        'hsys': hsys,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+      });
+
+  Future<Map<String, dynamic>> getPlanetaryReturn({
+    required double birthJdUt,
+    required double afterJdUt,
+    required double lat,
+    required double lon,
+    required int bodyId,
+    String hsys = 'P',
+    int? siderealAyanamsa,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'planetary_return',
+        'birth_jd_ut': birthJdUt,
+        'after_jd_ut': afterJdUt,
+        'lat': lat,
+        'lon': lon,
+        'hsys': hsys,
+        'body_id': bodyId,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+      });
+
+  Future<Map<String, dynamic>> getPlanetaryHours({
+    required double jdUt,
+    required double lat,
+    required double lon,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'planetary_hours',
+        'jd_ut': jdUt,
+        'lat': lat,
+        'lon': lon,
+      });
+
+  Future<Map<String, dynamic>> judgeHorary({
+    required double jdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+    int quesitedHouse = 7,
+    bool includeMinor = false,
+    int? siderealAyanamsa,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'horary_judgment',
+        'jd_ut': jdUt,
+        'lat': lat,
+        'lon': lon,
+        'hsys': hsys,
+        'quesited_house': quesitedHouse,
+        'include_minor_aspects': includeMinor,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+      });
+
+  Future<Map<String, dynamic>> getDecumbiture({
+    required double jdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+    int? siderealAyanamsa,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'decumbiture',
+        'jd_ut': jdUt,
+        'lat': lat,
+        'lon': lon,
+        'hsys': hsys,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+      });
+
+  Future<Map<String, dynamic>> getMundaneReport({
+    required double startJdUt,
+    required double endJdUt,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'mundane_report',
+        'start_jd_ut': startJdUt,
+        'end_jd_ut': endJdUt,
+      });
+
+  Future<Map<String, dynamic>> searchElections({
+    required String category,
+    required double startJdUt,
+    required double endJdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+    int stepMinutes = 60,
+    int maxResults = 10,
+    double minScore = 55.0,
+    bool vetoVoidOfCourse = true,
+    bool includeHoraryJudgment = false,
+    int horaryQuesitedHouse = 7,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'electional_search',
+        'config': {
+          'category': category,
+          'startJdUt': startJdUt,
+          'endJdUt': endJdUt,
+          'lat': lat,
+          'lon': lon,
+          'hsys': hsys,
+          'stepMinutes': stepMinutes,
+          'maxResults': maxResults,
+          'minScore': minScore,
+          'vetoVoidOfCourse': vetoVoidOfCourse,
+          'includeHoraryJudgment': includeHoraryJudgment,
+          'horaryQuesitedHouse': horaryQuesitedHouse,
+        },
+      });
+
+  Future<List<Map<String, dynamic>>> setElectionAlert(
+      Map<String, dynamic> alert) async {
+    final res = await dispatchResearchAsync({
+      'op': 'set_election_alert',
+      'alert': alert,
+    });
+    return asMapList(res['alerts']);
+  }
+
+  Future<List<Map<String, dynamic>>> listElectionAlerts() async {
+    final res = await dispatchResearchAsync({'op': 'list_election_alerts'});
+    return asMapList(res['alerts']);
+  }
+
+  Future<bool> deleteElectionAlert(String id) async {
+    final res = await dispatchResearchAsync({
+      'op': 'delete_election_alert',
+      'id': id,
+    });
+    return res['deleted'] == true;
+  }
+
+  Future<List<Map<String, dynamic>>> dueElectionAlerts(double nowJdUt) async {
+    final res = await dispatchResearchAsync({
+      'op': 'due_election_alerts',
+      'now_jd_ut': nowJdUt,
+    });
+    return asMapList(res['alerts']);
+  }
+
   List<Map<String, dynamic>> evaluatePinnedFeatures({
     required List<Map<String, dynamic>> pins,
     required double jdUt,

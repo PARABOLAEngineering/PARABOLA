@@ -931,6 +931,11 @@ pub struct InvestigatorProfile {
     pub chart_id: Option<String>,
     #[serde(default)]
     pub prompt_completed: bool,
+    /// True once the first-install welcome tour has been seen (or skipped).
+    /// Kept separate from `prompt_completed` so an existing profile can still
+    /// receive the tour on a fresh install.
+    #[serde(default)]
+    pub welcome_completed: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub created_utc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -952,6 +957,7 @@ impl Default for InvestigatorProfile {
             case_id: None,
             chart_id: None,
             prompt_completed: false,
+            welcome_completed: false,
             created_utc: None,
             updated_utc: None,
         }
@@ -3370,6 +3376,7 @@ mod tests {
         assert!(initial.default_chart_settings.promoted_asteroid_body_ids.is_empty());
         assert_eq!(initial.chart_settings_presets.len(), 7);
         assert!(!initial.investigator_profile.prompt_completed);
+        assert!(!initial.investigator_profile.welcome_completed);
 
         // Apply preset & verify odd toggles
         let applied = apply_chart_settings_preset_in_root(&tmp, "astronomer_odd_lab").unwrap();
@@ -3464,17 +3471,20 @@ mod tests {
             case_id: Some("case_ada_1".to_string()),
             chart_id: Some("natal_1".to_string()),
             prompt_completed: true,
+            welcome_completed: true,
             ..Default::default()
         };
         let saved_prof = set_investigator_profile_in_root(&tmp, prof).unwrap();
         assert_eq!(saved_prof.investigator_profile.display_name, "Ada Lovelace");
         assert_eq!(saved_prof.investigator_profile.case_id.as_deref(), Some("case_ada_1"));
+        assert!(saved_prof.investigator_profile.welcome_completed);
 
         let reset = reset_default_chart_settings_in_root(&tmp).unwrap();
         assert_eq!(reset.default_chart_settings, DefaultChartSettings::default());
 
         let reloaded = get_ui_preferences_in_root(&tmp);
         assert_eq!(reloaded.investigator_profile.display_name, "Ada Lovelace");
+        assert!(reloaded.investigator_profile.welcome_completed);
 
         let _ = fs::remove_dir_all(&tmp);
     }

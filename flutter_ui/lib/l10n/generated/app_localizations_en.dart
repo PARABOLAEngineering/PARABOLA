@@ -157,6 +157,57 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set up your Investigator Profile, personal natal case & default chart calibration.';
 
   @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeNext => 'Continue';
+
+  @override
+  String get welcomeBegin => 'Begin my journey';
+
+  @override
+  String get welcomePage1Title => 'Your sky, the moment you arrived';
+
+  @override
+  String get welcomePage1Body =>
+      'A birth chart is a portrait of the sky from your exact time and place. It is not a verdict. It is a map of tendencies, gifts, tensions, and timing — a language for the weather inside you.';
+
+  @override
+  String get welcomePage2Title => 'One circle, many meanings';
+
+  @override
+  String get welcomePage2Body =>
+      'The zodiac is a 360° stage divided into twelve signs: twelve styles of energy. Twelve houses mark the arenas of life — identity, money, home, love, work, and more. Planets are the actors. Aspects are the conversations between them.';
+
+  @override
+  String get welcomePage3Title => 'Meet the characters';
+
+  @override
+  String get welcomePage3Body =>
+      'The Sun is your core purpose. The Moon is your inner weather. Mercury speaks, Venus attracts, Mars acts. Jupiter expands, Saturn teaches limits. Outer planets mark generational tides.';
+
+  @override
+  String get welcomePage4Title => 'The sky never stops moving';
+
+  @override
+  String get welcomePage4Body =>
+      'Transits compare today\'s sky to your birth chart. Progressions show how you unfold. Returns mark new chapters. Elections help you choose a moment for an important act. A chart is a clock, not a cage.';
+
+  @override
+  String get welcomePage5Title => 'Many traditions, one sky';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA holds Hellenistic, Medieval, Vedic, modern, and experimental lenses side by side. You choose the tradition; the app never forces one. Every reading shows its source and its assumptions.';
+
+  @override
+  String get welcomePage6Title => 'Private by design';
+
+  @override
+  String get welcomePage6Body =>
+      'Everything runs on your device. No account, no tracking, no cloud dependency. Your charts, notes, and research stay in your vault — and the code is free and open source.';
+
+  @override
   String get profileManageSubtitle =>
       'Manage your linked natal case, focus tradition, languages & default chart setup.';
 
@@ -412,6 +463,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'OBSERVATION & SOFTWARE NOTES';
+
+  @override
+  String get kbSectionClarifyingTerms => 'CLARIFYING THE TERMS';
+
+  @override
+  String get kbSectionInDepth => 'IN DEPTH';
 
   @override
   String kbSectionFactoids(int visible, int total) {

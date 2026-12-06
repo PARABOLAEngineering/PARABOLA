@@ -326,6 +326,8 @@ void main() {
         180,
         scrollable: sidebarScroll,
       );
+      await tester.ensureVisible(find.byKey(const Key('obs_nav_zr_explorer')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('obs_nav_zr_explorer')));
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.byKey(const Key('obs_panel_zr_bridge')), findsOneWidget);
@@ -336,6 +338,8 @@ void main() {
         -180,
         scrollable: sidebarScroll,
       );
+      await tester.ensureVisible(find.byKey(const Key('obs_nav_dasha_explorer')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('obs_nav_dasha_explorer')));
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.byKey(const Key('obs_panel_dasha')), findsOneWidget);
@@ -346,6 +350,8 @@ void main() {
         180,
         scrollable: sidebarScroll,
       );
+      await tester.ensureVisible(find.byKey(const Key('obs_nav_nakshatra_explorer')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('obs_nav_nakshatra_explorer')));
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.byKey(const Key('obs_panel_nakshatra')), findsOneWidget);

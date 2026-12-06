@@ -59,6 +59,8 @@ const List<_ObservatorySectionDef> _kObservatorySections = [
   _ObservatorySectionDef(id: 'profections_firdaria', title: 'Profections & Firdaria', tradition: 'tropical', minExposure: 'standard', icon: PIcons.rotate_right_rounded, kbSlug: 'kb://traditions/annual-profections'),
   _ObservatorySectionDef(id: 'primary_directions', title: 'Distributions & Directions', tradition: 'tropical', minExposure: 'research', icon: PIcons.explore_rounded, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
   _ObservatorySectionDef(id: 'tropical_charts', title: 'Returns, Harmonics & 90° Dial', tradition: 'tropical', minExposure: 'research', icon: PIcons.donut_large_rounded, kbSlug: 'kb://traditions/uranian-midpoints-90-dial'),
+  _ObservatorySectionDef(id: 'progressions_solar_arc', title: 'Progressions, Solar Arc & Returns', tradition: 'tropical', minExposure: 'standard', icon: PIcons.timeline_rounded, kbSlug: 'kb://traditions/annual-profections'),
+  _ObservatorySectionDef(id: 'electional_lab', title: 'Electional, Horary & Hours', tradition: 'tropical', minExposure: 'advanced', icon: PIcons.event_available_rounded, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
   _ObservatorySectionDef(id: 'temporal_research_lab', title: 'Temporal Query Lab', tradition: 'both', minExposure: 'research', icon: PIcons.query_stats_rounded),
 ];
 
@@ -393,6 +395,109 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           final ls = await b.getLocalSpace(jdUt: _jdUt, lat: _lat, lon: _lon, hsys: _hsys);
           final dial = await b.getUranian90Dial(jdUt: _jdUt, lat: _lat, lon: _lon, hsys: _hsys);
           data = {'harmonics': harm['report'], 'localSpace': ls['report'], 'dial90': dial};
+          break;
+        case 'progressions_solar_arc':
+          final target = nowUtcJd();
+          Map<String, dynamic>? prog;
+          Map<String, dynamic>? arc;
+          Map<String, dynamic>? sunRet;
+          Map<String, dynamic>? moonRet;
+          try {
+            prog = await b.getSecondaryProgression(
+              birthJdUt: _jdUt,
+              targetJdUt: target,
+              lat: _lat,
+              lon: _lon,
+              hsys: _hsys,
+              siderealAyanamsa: _ayanamsa,
+            );
+          } catch (_) {}
+          try {
+            arc = await b.getSolarArcDirections(
+              birthJdUt: _jdUt,
+              targetJdUt: target,
+              lat: _lat,
+              lon: _lon,
+              hsys: _hsys,
+              siderealAyanamsa: _ayanamsa,
+            );
+          } catch (_) {}
+          try {
+            sunRet = await b.getPlanetaryReturn(
+              birthJdUt: _jdUt,
+              afterJdUt: target,
+              lat: _lat,
+              lon: _lon,
+              bodyId: 0,
+              hsys: _hsys,
+              siderealAyanamsa: _ayanamsa,
+            );
+          } catch (_) {}
+          try {
+            moonRet = await b.getPlanetaryReturn(
+              birthJdUt: _jdUt,
+              afterJdUt: target,
+              lat: _lat,
+              lon: _lon,
+              bodyId: 1,
+              hsys: _hsys,
+              siderealAyanamsa: _ayanamsa,
+            );
+          } catch (_) {}
+          data = {
+            'progression': prog?['chart'],
+            'solarArc': arc?['chart'],
+            'sunReturn': sunRet?['report'],
+            'moonReturn': moonRet?['report'],
+          };
+          break;
+        case 'electional_lab':
+          final now = nowUtcJd();
+          Map<String, dynamic>? elections;
+          Map<String, dynamic>? hours;
+          Map<String, dynamic>? mundane;
+          List<Map<String, dynamic>> alerts = const [];
+          try {
+            // Rank the best available windows; the panel labels grades and
+            // warns when nothing clears the traditional 55/100 bar.
+            elections = await b.searchElections(
+              category: 'general',
+              startJdUt: now,
+              endJdUt: now + 21.0,
+              lat: _lat,
+              lon: _lon,
+              hsys: _hsys,
+              stepMinutes: 60,
+              maxResults: 6,
+              minScore: 0.0,
+            );
+            final rep = (elections['report'] as Map?)?.cast<String, dynamic>();
+            final list = rep?['candidates'] as List?;
+            final best = list != null && list.isNotEmpty
+                ? ((list.first as Map)['score'] as num?)?.toDouble()
+                : null;
+            if (rep != null && (best == null || best < 55.0)) {
+              rep['thresholdRelaxed'] = true;
+            }
+          } catch (_) {}
+          try {
+            hours = await b.getPlanetaryHours(jdUt: now, lat: _lat, lon: _lon);
+          } catch (_) {}
+          try {
+            mundane = await b.getMundaneReport(
+              startJdUt: now - 365.0 * 2,
+              endJdUt: now + 365.0 * 2,
+            );
+          } catch (_) {}
+          try {
+            alerts = await b.listElectionAlerts();
+          } catch (_) {}
+          data = {
+            'elections': elections?['report'],
+            'hours': hours?['report'],
+            'mundane': mundane?['report'],
+            'alerts': alerts,
+          };
           break;
         case 'temporal_research_lab':
           final spec = {
@@ -817,6 +922,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
       case 'profections_firdaria':
       case 'primary_directions':
       case 'tropical_charts':
+      case 'progressions_solar_arc':
+      case 'electional_lab':
         return buildObservatoryTropicalPanel(
           context,
           featureId: id,

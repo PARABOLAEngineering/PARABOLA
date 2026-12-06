@@ -159,6 +159,57 @@ class AppLocalizationsFr extends AppLocalizations {
       'Configurez votre profil d\'investigateur, votre dossier natal personnel et le calibrage par défaut du thème.';
 
   @override
+  String get welcomeSkip => 'Passer';
+
+  @override
+  String get welcomeNext => 'Continuer';
+
+  @override
+  String get welcomeBegin => 'Commencer mon parcours';
+
+  @override
+  String get welcomePage1Title => 'Votre ciel, au moment où vous êtes arrivé';
+
+  @override
+  String get welcomePage1Body =>
+      'Un thème natal est un portrait du ciel à votre heure et lieu exacts. Ce n\'est pas un verdict. C\'est une carte de tendances, de dons, de tensions et de temporalités — un langage pour la météo intérieure qui vous habite.';
+
+  @override
+  String get welcomePage2Title => 'Un seul cercle, de multiples significations';
+
+  @override
+  String get welcomePage2Body =>
+      'Le zodiaque est une scène de 360° divisée en douze signes : douze styles d\'énergie. Douze maisons marquent les arènes de la vie — identité, argent, foyer, amour, travail, et plus encore. Les planètes sont les acteurs. Les aspects sont les conversations entre elles.';
+
+  @override
+  String get welcomePage3Title => 'Rencontrez les personnages';
+
+  @override
+  String get welcomePage3Body =>
+      'Le Soleil est votre dessein central. La Lune est votre météo intérieure. Mercure parle, Vénus attire, Mars agit. Jupiter élargit, Saturne enseigne les limites. Les planètes extérieures marquent les marées générationnelles.';
+
+  @override
+  String get welcomePage4Title => 'Le ciel ne cesse jamais de bouger';
+
+  @override
+  String get welcomePage4Body =>
+      'Les transits comparent le ciel d\'aujourd\'hui à votre thème natal. Les progressions montrent comment vous vous déployez. Les retours marquent de nouveaux chapitres. Les élections vous aident à choisir un moment pour un acte important. Un thème est une horloge, non une cage.';
+
+  @override
+  String get welcomePage5Title => 'De nombreuses traditions, un seul ciel';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA tient côte à côte les lentilles hellénistique, médiévale, védique, moderne et expérimentale. Vous choisissez la tradition ; l\'application n\'en impose jamais une. Chaque lecture montre sa source et ses hypothèses.';
+
+  @override
+  String get welcomePage6Title => 'Privé par conception';
+
+  @override
+  String get welcomePage6Body =>
+      'Tout fonctionne sur votre appareil. Aucun compte, aucun suivi, aucune dépendance au cloud. Vos thèmes, notes et recherches restent dans votre coffre — et le code est libre et open source.';
+
+  @override
   String get profileManageSubtitle =>
       'Gérez votre dossier natal lié, votre tradition principale, vos langues et la configuration par défaut du thème.';
 
@@ -418,6 +469,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'NOTES D\'OBSERVATION ET LOGICIEL';
+
+  @override
+  String get kbSectionClarifyingTerms => 'ÉCLAIRCIR LES TERMES';
+
+  @override
+  String get kbSectionInDepth => 'EN PROFONDEUR';
 
   @override
   String kbSectionFactoids(int visible, int total) {

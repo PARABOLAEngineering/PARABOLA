@@ -75,12 +75,19 @@ pub struct UserKnowledgeArticleInput {
     pub factoids: Vec<KnowledgeFactoidInput>,
 }
 
-fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
+pub(crate) fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
     static MAP: OnceLock<HashMap<String, KbExpansion>> = OnceLock::new();
     MAP.get_or_init(|| {
         serde_json::from_str(include_str!("../../../assets/knowledge/kb_expansions.json"))
             .expect("assets/knowledge/kb_expansions.json is valid")
     })
+}
+
+/// Attaches the hand-curated expansion (disambiguation, in-depth notes and
+/// tradition-specific ambiguities) to any article, including the procedurally
+/// generated zodiac articles that do not go through `to_article`.
+pub(crate) fn kb_expansion_for(slug: &str) -> Option<KbExpansion> {
+    kb_expansions().get(slug).cloned()
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -5873,6 +5880,44 @@ mod tests {
             get_knowledge_article("kb://nakshatras/27").unwrap().slug,
             "kb://nakshatras/revati"
         );
+    }
+
+    #[test]
+    fn every_curated_expansion_reaches_its_article() {
+        // The expansions live in one hand-curated file. Static articles pick
+        // them up in `to_article`, but signs, decans, nakshatras and houses are
+        // generated procedurally and used to drop the whole note set.
+        let expansions = kb_expansions();
+        assert_eq!(expansions.len(), 136);
+        for slug in expansions.keys() {
+            let article = get_knowledge_article(slug)
+                .unwrap_or_else(|| panic!("expansion slug {slug} has no article"));
+            assert_eq!(article.slug, *slug);
+            let attached = article
+                .expansion
+                .unwrap_or_else(|| panic!("{slug} lost its curated expansion"));
+            assert!(
+                !attached.disambiguation.trim().is_empty() || !attached.in_depth.trim().is_empty(),
+                "{slug} expansion is empty"
+            );
+        }
+
+        let decan = get_knowledge_article("kb://decans/aries-1").unwrap();
+        let decan_note = decan.expansion.expect("dynamic decan keeps its expansion");
+        assert!(
+            decan_note
+                .sources
+                .iter()
+                .any(|s| s.contains("Austin Coppock")),
+            "decan expansion should cite 36 Faces: {:?}",
+            decan_note.sources
+        );
+        let sign = get_knowledge_article("kb://signs/aries").unwrap();
+        assert!(sign.expansion.is_some(), "dynamic sign keeps its expansion");
+        let house = get_knowledge_article("kb://houses/1").unwrap();
+        assert!(house.expansion.is_some(), "dynamic house keeps its expansion");
+        let naks = get_knowledge_article("kb://nakshatras/ashwini").unwrap();
+        assert!(naks.expansion.is_some(), "dynamic nakshatra keeps its expansion");
     }
 
     #[test]

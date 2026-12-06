@@ -22,7 +22,9 @@ import '../ffi_bridge.dart';
 import '../services/lan_sync_service.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
+import '../services/feature_route_dispatcher.dart';
 import '../services/voice_actions.dart';
+import 'welcome_flow_screen.dart';
 import 'chart_view_screen.dart';
 import '../widgets/moment_save_bar.dart';
 import '../widgets/app_shortcuts.dart';
@@ -76,11 +78,13 @@ Map<String, dynamic> _computeCurrentSkyIsolate(Map<String, dynamic> req) {
 class DashboardScreen extends StatefulWidget {
   final bool debugEmptyVault;
   final bool forceFirstRunPrompt;
+  final bool forceWelcomeFlow;
 
   const DashboardScreen({
     super.key,
     this.debugEmptyVault = false,
     this.forceFirstRunPrompt = false,
+    this.forceWelcomeFlow = false,
   });
 
   @override
@@ -265,6 +269,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
           return;
         }
         final parsedUri = Uri.tryParse(rawShare);
+        if (parsedUri != null &&
+            parsedUri.scheme == 'parabola' &&
+            parsedUri.host == 'v1' &&
+            parsedUri.pathSegments.length >= 2 &&
+            parsedUri.pathSegments.first == 'observatory') {
+          final featureId =
+              Uri.decodeComponent(parsedUri.pathSegments[1]).trim();
+          if (featureId.isNotEmpty) {
+            await FeatureRouteDispatcher.dispatch(
+              context,
+              'observatory:$featureId',
+            );
+            return;
+          }
+        }
         if (parsedUri != null &&
             parsedUri.scheme == 'parabola' &&
             parsedUri.host == 'v1' &&
@@ -718,8 +737,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _maybePromptInvestigatorProfile() {
     if (!mounted || _firstRunPromptTriggered) return;
-    if (Platform.environment.containsKey('FLUTTER_TEST') &&
-        !widget.forceFirstRunPrompt) {
+    final inTest = Platform.environment.containsKey('FLUTTER_TEST');
+    if (inTest && !widget.forceFirstRunPrompt && !widget.forceWelcomeFlow) {
       return;
     }
     final ctrl = AppThemeController.instance;
@@ -729,7 +748,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return;
     }
     _firstRunPromptTriggered = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final showTour = !ctrl.investigatorProfile.welcomeCompleted &&
+          (!inTest || widget.forceWelcomeFlow);
+      if (showTour) {
+        await showWelcomeFlow(context, force: true);
+        if (!mounted) return;
+        ctrl.markWelcomeCompleted();
+      }
       if (!mounted) return;
       _openInvestigatorProfileSheet(isFirstRun: true);
     });

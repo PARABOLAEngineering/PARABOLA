@@ -413,6 +413,96 @@ abstract class AppLocalizations {
   /// **'Set up your Investigator Profile, personal natal case & default chart calibration.'**
   String get profileWelcomeSubtitle;
 
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin my journey'**
+  String get welcomeBegin;
+
+  /// No description provided for @welcomePage1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sky, the moment you arrived'**
+  String get welcomePage1Title;
+
+  /// No description provided for @welcomePage1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A birth chart is a portrait of the sky from your exact time and place. It is not a verdict. It is a map of tendencies, gifts, tensions, and timing — a language for the weather inside you.'**
+  String get welcomePage1Body;
+
+  /// No description provided for @welcomePage2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One circle, many meanings'**
+  String get welcomePage2Title;
+
+  /// No description provided for @welcomePage2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The zodiac is a 360° stage divided into twelve signs: twelve styles of energy. Twelve houses mark the arenas of life — identity, money, home, love, work, and more. Planets are the actors. Aspects are the conversations between them.'**
+  String get welcomePage2Body;
+
+  /// No description provided for @welcomePage3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the characters'**
+  String get welcomePage3Title;
+
+  /// No description provided for @welcomePage3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun is your core purpose. The Moon is your inner weather. Mercury speaks, Venus attracts, Mars acts. Jupiter expands, Saturn teaches limits. Outer planets mark generational tides.'**
+  String get welcomePage3Body;
+
+  /// No description provided for @welcomePage4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky never stops moving'**
+  String get welcomePage4Title;
+
+  /// No description provided for @welcomePage4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Transits compare today\'s sky to your birth chart. Progressions show how you unfold. Returns mark new chapters. Elections help you choose a moment for an important act. A chart is a clock, not a cage.'**
+  String get welcomePage4Body;
+
+  /// No description provided for @welcomePage5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Many traditions, one sky'**
+  String get welcomePage5Title;
+
+  /// No description provided for @welcomePage5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA holds Hellenistic, Medieval, Vedic, modern, and experimental lenses side by side. You choose the tradition; the app never forces one. Every reading shows its source and its assumptions.'**
+  String get welcomePage5Body;
+
+  /// No description provided for @welcomePage6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design'**
+  String get welcomePage6Title;
+
+  /// No description provided for @welcomePage6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything runs on your device. No account, no tracking, no cloud dependency. Your charts, notes, and research stay in your vault — and the code is free and open source.'**
+  String get welcomePage6Body;
+
   /// No description provided for @profileManageSubtitle.
   ///
   /// In en, this message translates to:
@@ -892,6 +982,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OBSERVATION & SOFTWARE NOTES'**
   String get kbSectionObsNotes;
+
+  /// No description provided for @kbSectionClarifyingTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'CLARIFYING THE TERMS'**
+  String get kbSectionClarifyingTerms;
+
+  /// No description provided for @kbSectionInDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'IN DEPTH'**
+  String get kbSectionInDepth;
 
   /// No description provided for @kbSectionFactoids.
   ///

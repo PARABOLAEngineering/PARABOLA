@@ -74,37 +74,48 @@ struct KbPack {
     categories: HashMap<String, String>,
     lenses: HashMap<String, KbLensTrans>,
     articles: HashMap<String, KbArticleTrans>,
+    /// Localized expansion notes (disambiguation + in-depth + ambiguities) keyed
+    /// by the article slug. `sources` stay in the original language.
+    expansions: HashMap<String, crate::knowledge_model::KbExpansion>,
     zodiac: KbZodiacTrans,
 }
 
-static KB_PACKS: OnceLock<HashMap<&'static str, KbPack>> = OnceLock::new();
+static KB_PACKS: OnceLock<HashMap<&'static str, OnceLock<Option<KbPack>>>> = OnceLock::new();
 
-fn kb_packs() -> &'static HashMap<&'static str, KbPack> {
-    KB_PACKS.get_or_init(|| {
-        let raw_entries: &[(&'static str, &'static str)] = &[
-            ("es", include_str!("../../../flutter_ui/assets/l10n/kb_es.json")),
-            ("fr", include_str!("../../../flutter_ui/assets/l10n/kb_fr.json")),
-            ("ja", include_str!("../../../flutter_ui/assets/l10n/kb_ja.json")),
-            ("el", include_str!("../../../flutter_ui/assets/l10n/kb_el.json")),
-            ("ru", include_str!("../../../flutter_ui/assets/l10n/kb_ru.json")),
-            ("ar", include_str!("../../../flutter_ui/assets/l10n/kb_ar.json")),
-            ("pt_BR", include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json")),
-            ("hi", include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")),
-            ("bn", include_str!("../../../flutter_ui/assets/l10n/kb_bn.json")),
-            ("mr", include_str!("../../../flutter_ui/assets/l10n/kb_mr.json")),
-            ("ta", include_str!("../../../flutter_ui/assets/l10n/kb_ta.json")),
-            ("zh_Hans", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json")),
-            ("zh_Hant", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json")),
-            ("ko", include_str!("../../../flutter_ui/assets/l10n/kb_ko.json")),
-        ];
-        let mut map = HashMap::with_capacity(raw_entries.len());
-        for (code, raw) in raw_entries {
-            if let Ok(parsed) = serde_json::from_str::<KbPack>(raw) {
-                map.insert(*code, parsed);
-            }
-        }
-        map
-    })
+/// The raw source of each localized pack. Parsing is deferred per language:
+/// a visitor only pays for the pack they actually read, not every pack the
+/// binary can ship. `include_str!` keeps the JSON in read-only data, so even
+/// the unparsed packs cost nothing on the heap.
+const PACK_SOURCES: &[(&str, &str)] = &[
+    ("es", include_str!("../../../flutter_ui/assets/l10n/kb_es.json")),
+    ("fr", include_str!("../../../flutter_ui/assets/l10n/kb_fr.json")),
+    ("ja", include_str!("../../../flutter_ui/assets/l10n/kb_ja.json")),
+    ("el", include_str!("../../../flutter_ui/assets/l10n/kb_el.json")),
+    ("ru", include_str!("../../../flutter_ui/assets/l10n/kb_ru.json")),
+    ("ar", include_str!("../../../flutter_ui/assets/l10n/kb_ar.json")),
+    ("pt_BR", include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json")),
+    ("hi", include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")),
+    ("bn", include_str!("../../../flutter_ui/assets/l10n/kb_bn.json")),
+    ("mr", include_str!("../../../flutter_ui/assets/l10n/kb_mr.json")),
+    ("ta", include_str!("../../../flutter_ui/assets/l10n/kb_ta.json")),
+    ("zh_Hans", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json")),
+    ("zh_Hant", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json")),
+    ("ko", include_str!("../../../flutter_ui/assets/l10n/kb_ko.json")),
+];
+
+/// Returns the parsed pack for `code`, parsing it on first use and caching it.
+fn kb_pack(code: &str) -> Option<&'static KbPack> {
+    let slots = KB_PACKS.get_or_init(|| {
+        PACK_SOURCES
+            .iter()
+            .map(|(code, _)| (*code, OnceLock::new()))
+            .collect()
+    });
+    let raw = PACK_SOURCES.iter().find(|(c, _)| *c == code)?.1;
+    slots
+        .get(code)?
+        .get_or_init(|| serde_json::from_str::<KbPack>(raw).ok())
+        .as_ref()
 }
 
 /// Resolves an explicit language override or falls back to the Investigator Profile language.
@@ -128,7 +139,7 @@ pub fn localize_tradition_lens(lens: &mut TraditionLensInfo, lang: &str) {
     if norm == "en" {
         return;
     }
-    let Some(pack) = kb_packs().get(norm.as_str()) else {
+    let Some(pack) = kb_pack(norm.as_str()) else {
         return;
     };
     if let Some(tr) = pack.lenses.get(&lens.id) {
@@ -150,9 +161,15 @@ pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
     if norm == "en" {
         return;
     }
-    let Some(pack) = kb_packs().get(norm.as_str()) else {
+    let Some(pack) = kb_pack(norm.as_str()) else {
         return;
     };
+
+    if let Some(expansion) = article.expansion.as_mut()
+        && let Some(tr) = pack.expansions.get(&article.slug)
+    {
+        apply_expansion_translation(expansion, tr);
+    }
 
     if let Some(tr) = pack.articles.get(&article.slug) {
         if !tr.title.trim().is_empty() {
@@ -221,6 +238,31 @@ pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
         }
         if !tr.interpretation.trim().is_empty() {
             article.astrology = tr.interpretation.clone();
+        }
+    }
+}
+
+fn apply_expansion_translation(
+    expansion: &mut crate::knowledge_model::KbExpansion,
+    tr: &crate::knowledge_model::KbExpansion,
+) {
+    if !tr.disambiguation.trim().is_empty() {
+        expansion.disambiguation = tr.disambiguation.clone();
+    }
+    if !tr.in_depth.trim().is_empty() {
+        expansion.in_depth = tr.in_depth.clone();
+    }
+    for (dst, src) in expansion.ambiguities.iter_mut().zip(tr.ambiguities.iter()) {
+        if !src.term.trim().is_empty() {
+            dst.term = src.term.clone();
+        }
+        for (dst_m, src_m) in dst.meanings.iter_mut().zip(src.meanings.iter()) {
+            if !src_m.tradition_or_author.trim().is_empty() {
+                dst_m.tradition_or_author = src_m.tradition_or_author.clone();
+            }
+            if !src_m.meaning.trim().is_empty() {
+                dst_m.meaning = src_m.meaning.clone();
+            }
         }
     }
 }
@@ -301,9 +343,10 @@ mod tests {
     #[test]
     fn every_language_pack_translates_the_same_articles() {
         // Tamil once shipped 64 of 82; a reader then got English mid-browse.
-        let packs = kb_packs();
-        let reference: std::collections::BTreeSet<_> = packs["hi"].articles.keys().collect();
-        for (code, pack) in packs {
+        let reference: std::collections::BTreeSet<_> =
+            kb_pack("hi").unwrap().articles.keys().collect();
+        for code in PACK_SOURCES.iter().map(|(code, _)| *code) {
+            let pack = kb_pack(code).expect("pack parses");
             let have: std::collections::BTreeSet<_> = pack.articles.keys().collect();
             let missing: Vec<_> = reference.difference(&have).collect();
             assert!(missing.is_empty(), "{code} lacks {missing:?}");
@@ -312,8 +355,7 @@ mod tests {
 
     #[test]
     fn all_non_english_kb_packs_load_and_localize_master_of_nativity() {
-        let packs = kb_packs();
-        assert_eq!(packs.len(), 14);
+        assert_eq!(PACK_SOURCES.len(), 14);
 
         for code in SUPPORTED_LANGUAGE_CODES.iter().copied() {
             let art = get_knowledge_article_localized(
@@ -364,6 +406,57 @@ mod tests {
                 .any(|a| a.slug == "kb://traditions/master-of-the-nativity"),
             "Expected Japanese search hit for Master of the Nativity"
         );
+    }
+
+    #[test]
+    fn every_expansion_is_translated_in_every_pack() {
+        // Expansions are the deep reading layer: disambiguation, in-depth notes
+        // and tradition meanings. A half-translated pack would drop a reader
+        // back into English mid-article, so every pack must cover every slug.
+        let expansions = crate::knowledge::kb_expansions();
+        for code in PACK_SOURCES.iter().map(|(code, _)| *code) {
+            let pack = kb_pack(code).expect("pack parses");
+            let missing: Vec<_> = expansions
+                .keys()
+                .filter(|slug| !pack.expansions.contains_key(slug.as_str()))
+                .collect();
+            assert!(
+                missing.is_empty(),
+                "{code} lacks localized expansions for {} slug(s), e.g. {:?}",
+                missing.len(),
+                &missing[..missing.len().min(5)]
+            );
+            for (slug, tr) in &pack.expansions {
+                assert!(
+                    !tr.disambiguation.trim().is_empty() || !tr.in_depth.trim().is_empty(),
+                    "{code} has an empty expansion for {slug}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn localized_expansion_replaces_english_on_a_dynamic_decan() {
+        let en = get_knowledge_article("kb://decans/aries-1").unwrap();
+        let en_exp = en.expansion.expect("English decan expansion");
+        for code in SUPPORTED_LANGUAGE_CODES.iter().copied() {
+            if code == "en" {
+                continue;
+            }
+            let art = get_knowledge_article_localized("kb://decans/aries-1", Some(code))
+                .expect("localized decan");
+            let exp = art.expansion.expect("localized decan keeps expansion");
+            assert_ne!(
+                exp.disambiguation, en_exp.disambiguation,
+                "{code} left the decan disambiguation in English"
+            );
+            assert_ne!(exp.in_depth, en_exp.in_depth, "{code} left in-depth in English");
+            assert_eq!(
+                exp.sources.len(),
+                en_exp.sources.len(),
+                "{code} changed the citation list length"
+            );
+        }
     }
 }
 

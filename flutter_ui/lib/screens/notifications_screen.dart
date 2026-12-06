@@ -873,6 +873,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 cats.dashaShifts,
                 (bool v) => cats.copyWith(dashaShifts: v),
               ),
+              (
+                'notify_cat_elections',
+                'Custom Election Reminders (Electional Lab / CLI)',
+                cats.elections,
+                (bool v) => cats.copyWith(elections: v),
+              ),
             ];
             return [
               for (final (keyName, title, value, updateCat)

@@ -160,6 +160,57 @@ class AppLocalizationsPt extends AppLocalizations {
       'Configure seu perfil de investigador, seu caso natal pessoal e a calibração padrão do mapa.';
 
   @override
+  String get welcomeSkip => 'Pular';
+
+  @override
+  String get welcomeNext => 'Continuar';
+
+  @override
+  String get welcomeBegin => 'Começar minha jornada';
+
+  @override
+  String get welcomePage1Title => 'Seu céu, no momento em que você chegou';
+
+  @override
+  String get welcomePage1Body =>
+      'Um mapa natal é um retrato do céu no seu horário e local exatos. Não é um veredito. É um mapa de tendências, dons, tensões e timing — uma linguagem para o clima dentro de você.';
+
+  @override
+  String get welcomePage2Title => 'Um círculo, muitos significados';
+
+  @override
+  String get welcomePage2Body =>
+      'O zodíaco é um palco de 360° dividido em doze signos: doze estilos de energia. Doze casas marcam as arenas da vida — identidade, dinheiro, lar, amor, trabalho e mais. Os planetas são os atores. Os aspectos são as conversas entre eles.';
+
+  @override
+  String get welcomePage3Title => 'Conheça os personagens';
+
+  @override
+  String get welcomePage3Body =>
+      'O Sol é seu propósito central. A Lua é seu clima interior. Mercúrio fala, Vênus atrai, Marte age. Júpiter expande, Saturno ensina limites. Os planetas externos marcam marés geracionais.';
+
+  @override
+  String get welcomePage4Title => 'O céu nunca para de se mover';
+
+  @override
+  String get welcomePage4Body =>
+      'Os trânsitos comparam o céu de hoje ao seu mapa natal. As progressões mostram como você se desdobra. Os retornos marcam novos capítulos. As eleições ajudam você a escolher um momento para um ato importante. Um mapa é um relógio, não uma jaula.';
+
+  @override
+  String get welcomePage5Title => 'Muitas tradições, um só céu';
+
+  @override
+  String get welcomePage5Body =>
+      'O PARABOLA reúne lado a lado as lentes helenística, medieval, védica, moderna e experimental. Você escolhe a tradição; o aplicativo nunca impõe uma. Toda leitura mostra sua fonte e suas premissas.';
+
+  @override
+  String get welcomePage6Title => 'Privado por concepção';
+
+  @override
+  String get welcomePage6Body =>
+      'Tudo roda no seu dispositivo. Sem conta, sem rastreamento, sem dependência da nuvem. Seus mapas, notas e pesquisas ficam no seu cofre — e o código é livre e de código aberto.';
+
+  @override
   String get profileManageSubtitle =>
       'Gerencie seu caso natal vinculado, tradição principal, idiomas e configuração padrão do mapa.';
 
@@ -417,6 +468,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'NOTAS DE OBSERVAÇÃO E SOFTWARE';
+
+  @override
+  String get kbSectionClarifyingTerms => 'ESCLARECENDO OS TERMOS';
+
+  @override
+  String get kbSectionInDepth => 'EM PROFUNDIDADE';
 
   @override
   String kbSectionFactoids(int visible, int total) {
@@ -768,6 +825,57 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Configure seu perfil de investigador, seu caso natal pessoal e a calibração padrão do mapa.';
 
   @override
+  String get welcomeSkip => 'Pular';
+
+  @override
+  String get welcomeNext => 'Continuar';
+
+  @override
+  String get welcomeBegin => 'Começar minha jornada';
+
+  @override
+  String get welcomePage1Title => 'Seu céu, o momento em que você chegou';
+
+  @override
+  String get welcomePage1Body =>
+      'Um mapa natal é um retrato do céu a partir da sua hora e do seu local exatos. Não é um veredito. É um mapa de tendências, dons, tensões e timing — uma linguagem para o clima dentro de você.';
+
+  @override
+  String get welcomePage2Title => 'Um círculo, muitos significados';
+
+  @override
+  String get welcomePage2Body =>
+      'O zodíaco é um palco de 360° dividido em doze signos: doze estilos de energia. Doze casas marcam as arenas da vida — identidade, dinheiro, lar, amor, trabalho e mais. Os planetas são os atores. Os aspectos são as conversas entre eles.';
+
+  @override
+  String get welcomePage3Title => 'Conheça os personagens';
+
+  @override
+  String get welcomePage3Body =>
+      'O Sol é seu propósito central. A Lua é seu clima interior. Mercúrio fala, Vênus atrai, Marte age. Júpiter expande, Saturno ensina limites. Os planetas exteriores marcam marés geracionais.';
+
+  @override
+  String get welcomePage4Title => 'O céu nunca para de se mover';
+
+  @override
+  String get welcomePage4Body =>
+      'Os trânsitos comparam o céu de hoje ao seu mapa natal. As progressões mostram como você se desdobra. Os retornos marcam novos capítulos. As eleições ajudam você a escolher um momento para um ato importante. Um mapa é um relógio, não uma jaula.';
+
+  @override
+  String get welcomePage5Title => 'Muitas tradições, um só céu';
+
+  @override
+  String get welcomePage5Body =>
+      'O PARABOLA reúne lentes helenísticas, medievais, védicas, modernas e experimentais lado a lado. Você escolhe a tradição; o aplicativo nunca impõe uma. Toda leitura mostra sua fonte e suas premissas.';
+
+  @override
+  String get welcomePage6Title => 'Privado por concepção';
+
+  @override
+  String get welcomePage6Body =>
+      'Tudo roda no seu dispositivo. Sem conta, sem rastreamento, sem dependência da nuvem. Seus mapas, notas e pesquisas ficam no seu cofre — e o código é livre e de código aberto.';
+
+  @override
   String get profileManageSubtitle =>
       'Gerencie seu caso natal vinculado, tradição principal, idiomas e configuração padrão do mapa.';
 
@@ -1025,6 +1133,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get kbSectionObsNotes => 'NOTAS DE OBSERVAÇÃO E SOFTWARE';
+
+  @override
+  String get kbSectionClarifyingTerms => 'ESCLARECENDO OS TERMOS';
+
+  @override
+  String get kbSectionInDepth => 'EM PROFUNDIDADE';
 
   @override
   String kbSectionFactoids(int visible, int total) {

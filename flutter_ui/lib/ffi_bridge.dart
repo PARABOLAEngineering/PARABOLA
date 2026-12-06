@@ -332,6 +332,7 @@ class NotificationCategorySettings {
   final bool dashaShifts;
   final bool stations;
   final bool customWatches;
+  final bool elections;
 
   const NotificationCategorySettings({
     this.lunations = true,
@@ -342,6 +343,7 @@ class NotificationCategorySettings {
     this.dashaShifts = true,
     this.stations = true,
     this.customWatches = true,
+    this.elections = true,
   });
 
   NotificationCategorySettings copyWith({
@@ -353,6 +355,7 @@ class NotificationCategorySettings {
     bool? dashaShifts,
     bool? stations,
     bool? customWatches,
+    bool? elections,
   }) {
     return NotificationCategorySettings(
       lunations: lunations ?? this.lunations,
@@ -363,6 +366,7 @@ class NotificationCategorySettings {
       dashaShifts: dashaShifts ?? this.dashaShifts,
       stations: stations ?? this.stations,
       customWatches: customWatches ?? this.customWatches,
+      elections: elections ?? this.elections,
     );
   }
 
@@ -376,6 +380,7 @@ class NotificationCategorySettings {
       dashaShifts: raw['dashaShifts'] != false,
       stations: raw['stations'] != false,
       customWatches: raw['customWatches'] != false,
+      elections: raw['elections'] != false,
     );
   }
 
@@ -388,6 +393,7 @@ class NotificationCategorySettings {
         'dashaShifts': dashaShifts,
         'stations': stations,
         'customWatches': customWatches,
+        'elections': elections,
       };
 }
 

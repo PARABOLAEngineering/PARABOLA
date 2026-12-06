@@ -183,6 +183,31 @@ pub(crate) const ASPECT_STD: &[(&str, f64, f64)] = &[
     ("Quincunx", 150.0, 3.0),
 ];
 
+/// Full traditional orb radius per classical planet (Demetra George / Lilly,
+/// as corroborated by the `astro-kb` corpus). The doctrine of moiety halves the
+/// sum of the two radii to get the maximum separation from exactness:
+/// `(orb_a + orb_b) / 2`. Returns `0.0` for non-classical bodies so callers
+/// can fall back to the aspect's flat base orb.
+fn classical_moiety_orb(id: i32) -> f64 {
+    if id == SE_SUN as i32 {
+        15.0
+    } else if id == SE_MOON as i32 {
+        12.0
+    } else if id == SE_MERCURY as i32 {
+        7.0
+    } else if id == SE_VENUS as i32 {
+        7.0
+    } else if id == SE_MARS as i32 {
+        8.0
+    } else if id == SE_JUPITER as i32 {
+        9.0
+    } else if id == SE_SATURN as i32 {
+        9.0
+    } else {
+        0.0
+    }
+}
+
 pub fn signed_lon_diff(a: f64, b: f64) -> f64 {
     let mut d = (a - b).rem_euclid(360.0);
     if d > 180.0 {
@@ -900,7 +925,7 @@ pub(crate) fn compute_chart_aspects(
     let orb_scale = opts.map(|o| o.orb_scale).unwrap_or(1.0);
     let applying_only = opts.is_some_and(|o| o.applying_only_aspects);
 
-    let effective_max_orb = |base_orb: f64, a_id: i32, b_id: i32| -> f64 {
+    let effective_max_orb = |base_orb: f64, a_id: i32, b_id: i32, aspect_name: &str| -> f64 {
         let scaled = match orb_profile {
             "tight" => base_orb * 0.6,
             "wide" => base_orb * 1.35,
@@ -914,6 +939,21 @@ pub(crate) fn compute_chart_aspects(
                 if lum { base_orb * 1.25 } else { base_orb }
             }
             "custom" => base_orb * orb_scale,
+            "moiety_classical" => {
+                // The doctrine of moiety governs the five Ptolemaic aspects
+                // only; minor/modern aspects keep their flat base orb.
+                let classical_aspect = matches!(
+                    aspect_name,
+                    "Conjunction" | "Opposition" | "Trine" | "Square" | "Sextile"
+                );
+                let oa = classical_moiety_orb(a_id);
+                let ob = classical_moiety_orb(b_id);
+                if classical_aspect && oa > 0.0 && ob > 0.0 {
+                    (oa + ob) / 2.0
+                } else {
+                    base_orb
+                }
+            }
             _ => base_orb,
         };
         scaled.max(0.1)
@@ -961,7 +1001,7 @@ pub(crate) fn compute_chart_aspects(
             } else {
                 let mut best_asp: Option<(&str, f64, f64, bool)> = None;
                 for &(aspect_name, exact_angle, base_orb) in aspect_defs {
-                    let max_orb = effective_max_orb(base_orb, a.id, b.id);
+                    let max_orb = effective_max_orb(base_orb, a.id, b.id, aspect_name);
                     let orb_deg = (abs_d - exact_angle).abs();
                     if orb_deg <= max_orb {
                         let is_applying = if orb_deg < 1e-4 {
@@ -1031,4 +1071,31 @@ pub(crate) fn compute_chart_aspects(
             .unwrap_or(std::cmp::Ordering::Equal)
     });
     aspects
+}
+
+#[cfg(test)]
+mod moiety_tests {
+    use super::*;
+
+    #[test]
+    fn classical_moiety_orbs_match_tradition() {
+        assert_eq!(classical_moiety_orb(SE_SUN as i32), 15.0);
+        assert_eq!(classical_moiety_orb(SE_MOON as i32), 12.0);
+        assert_eq!(classical_moiety_orb(SE_MERCURY as i32), 7.0);
+        assert_eq!(classical_moiety_orb(SE_VENUS as i32), 7.0);
+        assert_eq!(classical_moiety_orb(SE_MARS as i32), 8.0);
+        assert_eq!(classical_moiety_orb(SE_JUPITER as i32), 9.0);
+        assert_eq!(classical_moiety_orb(SE_SATURN as i32), 9.0);
+        // Non-classical bodies fall back to the flat aspect orb.
+        assert_eq!(classical_moiety_orb(SE_URANUS as i32), 0.0);
+        // Doctrine of moiety: half the sum of the two radii.
+        let sun_moon = (classical_moiety_orb(SE_SUN as i32)
+            + classical_moiety_orb(SE_MOON as i32))
+            / 2.0;
+        assert_eq!(sun_moon, 13.5);
+        let merc_sat = (classical_moiety_orb(SE_MERCURY as i32)
+            + classical_moiety_orb(SE_SATURN as i32))
+            / 2.0;
+        assert_eq!(merc_sat, 8.0);
+    }
 }

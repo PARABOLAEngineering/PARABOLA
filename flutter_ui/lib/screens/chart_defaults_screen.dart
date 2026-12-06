@@ -1106,6 +1106,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               ('tight', 'Tight (0.6×)'),
                               ('wide', 'Wide (1.35×)'),
                               ('luminary_boost', 'Luminary Boost (+2°)'),
+                              ('moiety_classical', 'Classical Moiety (Planetary Orbs)'),
                               ('hellenistic_3deg', 'Hellenistic Flat 3°'),
                               ('uranian_1_5deg', 'Uranian Flat 1.5°'),
                               ('custom', 'Custom Scale'),

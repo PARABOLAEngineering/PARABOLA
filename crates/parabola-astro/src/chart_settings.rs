@@ -418,7 +418,7 @@ impl DefaultChartSettings {
         );
         self.orb_profile = sanitize_choice(
             &self.orb_profile,
-            &["standard", "tight", "wide", "luminary_boost", "hellenistic_3deg", "uranian_1_5deg", "custom"],
+            &["standard", "tight", "wide", "luminary_boost", "hellenistic_3deg", "uranian_1_5deg", "moiety_classical", "custom"],
             default_standard_str,
         );
         self.orb_scale = clamp_finite_or(self.orb_scale, 0.25, 2.5, 1.0);

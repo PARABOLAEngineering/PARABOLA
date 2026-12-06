@@ -1703,7 +1703,7 @@ class DefaultChartSettingsConfig {
   final bool includeUranianTnps;
 
   final String aspectSet; // standard | ptolemaic | modern_minor | kepler_harmonic | whole_sign | uranian_hard
-  final String orbProfile; // standard | tight | wide | luminary_boost | hellenistic_3deg | uranian_1_5deg | custom
+  final String orbProfile; // standard | tight | wide | luminary_boost | moiety_classical | hellenistic_3deg | uranian_1_5deg | custom
   final double orbScale;
   final bool applyingOnlyAspects;
   final bool includeDeclinationAspects;
@@ -2404,6 +2404,7 @@ class InvestigatorProfileConfig {
   final String? caseId;
   final String? chartId;
   final bool promptCompleted;
+  final bool welcomeCompleted;
 
   const InvestigatorProfileConfig({
     this.displayName = '',
@@ -2417,6 +2418,7 @@ class InvestigatorProfileConfig {
     this.caseId,
     this.chartId,
     this.promptCompleted = false,
+    this.welcomeCompleted = false,
   });
 
   bool get hasProfile => displayName.trim().isNotEmpty || caseId != null;
@@ -2460,6 +2462,7 @@ class InvestigatorProfileConfig {
       caseId: j['caseId'] as String?,
       chartId: j['chartId'] as String?,
       promptCompleted: j['promptCompleted'] == true,
+      welcomeCompleted: j['welcomeCompleted'] == true,
     );
   }
 
@@ -2478,6 +2481,7 @@ class InvestigatorProfileConfig {
         if (caseId != null) 'caseId': caseId,
         if (chartId != null) 'chartId': chartId,
         'promptCompleted': promptCompleted,
+        'welcomeCompleted': welcomeCompleted,
       };
 
   InvestigatorProfileConfig copyWith({
@@ -2495,6 +2499,7 @@ class InvestigatorProfileConfig {
     String? chartId,
     bool clearChartId = false,
     bool? promptCompleted,
+    bool? welcomeCompleted,
   }) =>
       InvestigatorProfileConfig(
         displayName: displayName ?? this.displayName,
@@ -2510,6 +2515,7 @@ class InvestigatorProfileConfig {
         caseId: clearCaseId ? null : (caseId ?? this.caseId),
         chartId: clearChartId ? null : (chartId ?? this.chartId),
         promptCompleted: promptCompleted ?? this.promptCompleted,
+        welcomeCompleted: welcomeCompleted ?? this.welcomeCompleted,
       );
 }
 
@@ -3573,6 +3579,7 @@ class AppThemeController extends ChangeNotifier {
       caseId: fallbackCaseId,
       chartId: chart != null ? 'natal_investigator' : _investigatorProfile.chartId,
       promptCompleted: true,
+      welcomeCompleted: _investigatorProfile.welcomeCompleted,
     );
     notifyListeners();
     if (chart != null && fallbackCaseId != null) {
@@ -3592,6 +3599,17 @@ class AppThemeController extends ChangeNotifier {
         _investigatorProfile.copyWith(promptCompleted: true);
     _persistPrefs(
       () => ParabolaBridge().dismissInvestigatorPrompt(),
+      persistToRust: persistToRust,
+    );
+  }
+
+  /// Records that the first-install welcome tour has been seen or skipped.
+  void markWelcomeCompleted({bool persistToRust = true}) {
+    if (_investigatorProfile.welcomeCompleted) return;
+    _investigatorProfile =
+        _investigatorProfile.copyWith(welcomeCompleted: true);
+    _persistPrefs(
+      () => ParabolaBridge().setInvestigatorProfile(_investigatorProfile.toWire()),
       persistToRust: persistToRust,
     );
   }

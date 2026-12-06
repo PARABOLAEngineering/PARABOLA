@@ -29,6 +29,7 @@ pub mod media_production;
 pub mod rival_import;
 pub mod lan_sync;
 pub mod link_store;
+pub mod election_store;
 pub mod cast;
 pub mod feature_registry;
 pub mod datetime_input;

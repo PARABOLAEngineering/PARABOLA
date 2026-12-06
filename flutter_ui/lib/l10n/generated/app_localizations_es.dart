@@ -158,6 +158,57 @@ class AppLocalizationsEs extends AppLocalizations {
       'Configura tu perfil de investigador, tu caso natal personal y la calibración predeterminada de carta.';
 
   @override
+  String get welcomeSkip => 'Omitir';
+
+  @override
+  String get welcomeNext => 'Continuar';
+
+  @override
+  String get welcomeBegin => 'Comenzar mi viaje';
+
+  @override
+  String get welcomePage1Title => 'Tu cielo, en el momento en que llegaste';
+
+  @override
+  String get welcomePage1Body =>
+      'Una carta natal es un retrato del cielo en tu hora y lugar exactos. No es un veredicto. Es un mapa de tendencias, dones, tensiones y tiempos — un lenguaje para el clima dentro de ti.';
+
+  @override
+  String get welcomePage2Title => 'Un círculo, muchos significados';
+
+  @override
+  String get welcomePage2Body =>
+      'El zodiaco es un escenario de 360° dividido en doce signos: doce estilos de energía. Doce casas marcan las arenas de la vida — identidad, dinero, hogar, amor, trabajo y más. Los planetas son los actores. Los aspectos son las conversaciones entre ellos.';
+
+  @override
+  String get welcomePage3Title => 'Conoce a los personajes';
+
+  @override
+  String get welcomePage3Body =>
+      'El Sol es tu propósito central. La Luna es tu clima interior. Mercurio habla, Venus atrae, Marte actúa. Júpiter expande, Saturno enseña límites. Los planetas exteriores marcan las mareas generacionales.';
+
+  @override
+  String get welcomePage4Title => 'El cielo nunca deja de moverse';
+
+  @override
+  String get welcomePage4Body =>
+      'Los tránsitos comparan el cielo de hoy con tu carta natal. Las progresiones muestran cómo te despliegas. Los retornos marcan nuevos capítulos. Las elecciones te ayudan a elegir un momento para un acto importante. Una carta es un reloj, no una jaula.';
+
+  @override
+  String get welcomePage5Title => 'Muchas tradiciones, un solo cielo';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA reúne lado a lado las lentes helenística, medieval, védica, moderna y experimental. Tú eliges la tradición; la aplicación nunca impone una. Cada lectura muestra su fuente y sus supuestos.';
+
+  @override
+  String get welcomePage6Title => 'Privado por diseño';
+
+  @override
+  String get welcomePage6Body =>
+      'Todo se ejecuta en tu dispositivo. Sin cuenta, sin rastreo, sin dependencia de la nube. Tus cartas, notas e investigaciones permanecen en tu bóveda — y el código es libre y de código abierto.';
+
+  @override
   String get profileManageSubtitle =>
       'Gestiona tu caso natal vinculado, tradición principal, idiomas y configuración predeterminada de carta.';
 
@@ -416,6 +467,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'NOTAS DE OBSERVACIÓN Y SOFTWARE';
+
+  @override
+  String get kbSectionClarifyingTerms => 'ACLARANDO LOS TÉRMINOS';
+
+  @override
+  String get kbSectionInDepth => 'EN PROFUNDIDAD';
 
   @override
   String kbSectionFactoids(int visible, int total) {

@@ -54,3 +54,32 @@ one. Until a converter is added, a rebuild from scratch must take
 
 `scripts/fetch_ephemeris_blob.sh` fetches the already-packed mobile blob
 named in `ephe/EPHE_SOURCE` and checks its SHA-256.
+
+## Hosting the packed blob as GitHub shards
+
+`ephe_blob.bin` is larger than GitHub's 100 MB repository-file limit in some
+profiles, and Git LFS is not used for ephemeris data. The release path therefore
+stores it as verified parts:
+
+```sh
+scripts/shard_ephemeris_blob.py --input core/LaminarOne/ephe/ephe_blob.bin
+```
+
+The script emits the smallest number of parts that is both at least **10** and
+keeps each part under **20 MiB**. For the current mobile blob (123.6 MiB) that is
+10 parts of about 12.4 MiB. Every part and the reassembled blob are checked by
+SHA-256. The output lives in `core/LaminarOne/ephe/shards/` (git-ignored) and
+contains `ephe_blob.parts.json`.
+
+`scripts/publish_ephemeris_release.sh TAG` packs, shards, uploads every part
+plus the manifest as GitHub release assets, and pins the manifest in
+`EPHE_SOURCE`. `scripts/fetch_ephemeris_blob.sh` downloads the parts, verifies
+the manifest, each shard, and the final concatenation before installing one
+contiguous `ephe_blob.bin`. Build scripts never need to know about sharding:
+they consume the same single file as before.
+
+Use `--parts N` to force an exact count, or `--max-part-size BYTES` to change
+the ceiling. The default is deliberately conservative: a 10-part floor keeps
+each asset comfortably inside GitHub's per-file guidance, and a flaky download
+only has to retry a ~12 MB part instead of the whole 124 MB blob.
+

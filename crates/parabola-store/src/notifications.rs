@@ -58,6 +58,9 @@ pub struct NotificationCategorySettings {
     pub stations: bool,
     #[serde(default = "default_true")]
     pub custom_watches: bool,
+    /// Custom-election reminders created from the Electional Lab or CLI.
+    #[serde(default = "default_true")]
+    pub elections: bool,
 }
 
 impl Default for NotificationCategorySettings {
@@ -71,6 +74,7 @@ impl Default for NotificationCategorySettings {
             dasha_shifts: true,
             stations: true,
             custom_watches: true,
+            elections: true,
         }
     }
 }
@@ -545,6 +549,9 @@ pub fn subscribe_chart_dasha_alerts_in_root(
         if prefs.categories.custom_watches {
             fallback.push("custom_watch".to_string());
         }
+        if prefs.categories.elections {
+            fallback.push("election".to_string());
+        }
         let entry = prefs.per_chart_overrides.entry(key).or_default();
         let list = entry.categories_override.get_or_insert(fallback);
         list.retain(|c| !c.eq_ignore_ascii_case("dasha_shift") && !c.eq_ignore_ascii_case("dashas"));
@@ -571,7 +578,21 @@ pub fn mark_notifications_delivered_in_root(
             state.delivered_ids.insert(id.clone(), now.clone());
         }
     }
-    save_ledger_state_in_root(vault_root, &state)
+    save_ledger_state_in_root(vault_root, &state)?;
+    // Mirror delivery into the election store so `due_election_alerts` stops
+    // re-reporting an election the user has already been notified about.
+    let mut election_alerts = crate::election_store::list_election_alerts(vault_root);
+    let mut changed = false;
+    for alert in election_alerts.iter_mut() {
+        if ids.iter().any(|id| id == &alert.id) && !alert.delivered {
+            alert.delivered = true;
+            changed = true;
+        }
+    }
+    if changed {
+        let _ = crate::election_store::save_election_alerts(vault_root, &election_alerts);
+    }
+    Ok(())
 }
 
 pub fn dismiss_notification(alert_id: &str) -> Result<(), String> {
@@ -582,7 +603,19 @@ pub fn dismiss_notification_in_root(vault_root: &Path, alert_id: &str) -> Result
     let mut state = load_ledger_state_in_root(vault_root);
     state.dismissed_ids.insert(alert_id.to_string());
     state.snoozed_until_utc.remove(alert_id);
-    save_ledger_state_in_root(vault_root, &state)
+    save_ledger_state_in_root(vault_root, &state)?;
+    let mut election_alerts = crate::election_store::list_election_alerts(vault_root);
+    let mut changed = false;
+    for alert in election_alerts.iter_mut() {
+        if alert.id == alert_id && !alert.dismissed {
+            alert.dismissed = true;
+            changed = true;
+        }
+    }
+    if changed {
+        let _ = crate::election_store::save_election_alerts(vault_root, &election_alerts);
+    }
+    Ok(())
 }
 
 pub fn snooze_notification(alert_id: &str, hours: u32) -> Result<String, String> {
@@ -946,6 +979,7 @@ fn chart_category_allowed(
         "dasha_shift" | "dashas" => prefs.categories.dasha_shifts,
         "station" => prefs.categories.stations,
         "custom_watch" => prefs.categories.custom_watches,
+        "election" | "elections" => prefs.categories.elections,
         _ => true,
     }
 }
@@ -1846,6 +1880,56 @@ pub fn evaluate_notification_bus_in_root(
         }
     }
 
+    // 7. Custom election reminders (Electional Lab / `parabola elections alert-set`).
+    if prefs.enabled && prefs.categories.elections {
+        for ea in crate::election_store::list_election_alerts(vault_root) {
+            if ea.dismissed {
+                continue;
+            }
+            let notify_jd = ea.target_jd_ut - ea.lead_minutes as f64 / 1440.0;
+            // Keep the alert visible for a few days after the moment passes,
+            // but do not resurrect long-expired elections.
+            if ea.target_jd_ut + 3.0 < check_jd || notify_jd > scan_end_jd {
+                continue;
+            }
+            if !seen_ids.insert(ea.id.clone()) {
+                continue;
+            }
+            let notify_dt = jd_to_datetime_utc(notify_jd);
+            let event_dt = jd_to_datetime_utc(ea.target_jd_ut);
+            let mut body = String::new();
+            if let Some(score) = ea.score {
+                body.push_str(&format!("Fitness score {score:.1}. "));
+            }
+            if !ea.note.is_empty() {
+                body.push_str(&ea.note);
+            }
+            if body.trim().is_empty() {
+                body.push_str("Custom election reminder.");
+            }
+            alerts.push(AstroAlertItem {
+                dismissed: state.dismissed_ids.contains(&ea.id),
+                delivered: ea.delivered || state.delivered_ids.contains_key(&ea.id),
+                id: ea.id.clone(),
+                category: "election".into(),
+                audience: "personal".into(),
+                severity: "notable".into(),
+                case_id: String::new(),
+                chart_id: String::new(),
+                chart_label: String::new(),
+                title: ea.title.clone(),
+                body,
+                event_utc: event_dt.to_rfc3339(),
+                event_jd: ea.target_jd_ut,
+                notify_at_utc: notify_dt.to_rfc3339(),
+                days_until: (ea.target_jd_ut - check_jd).round() as i64,
+                house_number: None,
+                sign_name: None,
+                deep_link_uri: "parabola://v1/observatory/electional_lab".into(),
+            });
+        }
+    }
+
     alerts.sort_by(|a, b| {
         a.event_jd
             .partial_cmp(&b.event_jd)
@@ -2255,4 +2339,56 @@ mod tests {
 
         let _ = fs::remove_dir_all(&tmp);
     }
+    #[test]
+    fn election_alert_surfaces_and_is_marked_delivered() {
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_notif_election_test_{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+
+        let target = 2_460_000.0;
+        let alert = crate::election_store::ElectionAlert {
+            id: "election-test".into(),
+            title: "Best marriage election".into(),
+            category: "marriage".into(),
+            target_jd_ut: target,
+            target_utc: "2026-01-01T12:00:00Z".into(),
+            lead_minutes: 120,
+            created_utc: "2025-12-01T00:00:00Z".into(),
+            note: "Auto-saved from the Electional Lab.".into(),
+            delivered: false,
+            dismissed: false,
+            score: Some(78.5),
+        };
+        crate::election_store::upsert_election_alert(&tmp, alert).unwrap();
+
+        // 3 days before the election: the reminder window (2h lead) is clear.
+        let check_jd = target - 3.0;
+        let snap = evaluate_notification_bus_in_root(&tmp, Some(check_jd)).unwrap();
+        let hit = snap
+            .alerts
+            .iter()
+            .find(|a| a.id == "election-test")
+            .expect("election reminder should be in the bus snapshot");
+        assert_eq!(hit.category, "election");
+        assert!(hit.title.contains("marriage"));
+        assert!(hit.body.contains("78.5"));
+        assert!(snap.upcoming_schedule.iter().any(|a| a.id == "election-test"));
+
+        // At the delivery moment it becomes due now.
+        let snap_due = evaluate_notification_bus_in_root(&tmp, Some(target - 1.0 / 24.0)).unwrap();
+        assert!(snap_due.due_now.iter().any(|a| a.id == "election-test"));
+
+        // Marking delivered mirrors into the election store.
+        mark_notifications_delivered_in_root(&tmp, &["election-test".into()]).unwrap();
+        assert!(
+            crate::election_store::due_election_alerts(&tmp, target)
+                .iter()
+                .all(|a| a.id != "election-test")
+        );
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
 }

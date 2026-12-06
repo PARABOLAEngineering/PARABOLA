@@ -84,6 +84,10 @@ parity_bench/reference/
 # Lean build transcripts (formal/scripts/verify.sh writes .lake/verify-*.log)
 formal/.lake-*.log
 
+# Local Knowledgebase translation cache (scripts/build_kb_translations.py)
+build/kb_translation_cache/
+build/kb_en_articles.json
+
 # build outputs and IDE state
 parity_bench/parity_bench
 parity_bench/edge_case_parity

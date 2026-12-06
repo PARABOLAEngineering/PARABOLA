@@ -4082,6 +4082,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 case_id: linked_case_id,
                 chart_id: linked_chart_id,
                 prompt_completed: true,
+                welcome_completed: prev_profile.welcome_completed,
                 created_utc: prev_profile.created_utc,
                 updated_utc: None,
             };

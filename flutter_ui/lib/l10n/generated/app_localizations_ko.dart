@@ -154,6 +154,57 @@ class AppLocalizationsKo extends AppLocalizations {
       '탐구자 프로필, 개인 출생 케이스 및 기본 천궁도 보정값을 설정하세요.';
 
   @override
+  String get welcomeSkip => '건너뛰기';
+
+  @override
+  String get welcomeNext => '계속';
+
+  @override
+  String get welcomeBegin => '나의 여정 시작하기';
+
+  @override
+  String get welcomePage1Title => '당신이 도착한 순간의 하늘';
+
+  @override
+  String get welcomePage1Body =>
+      '출생 차트는 당신의 정확한 시간과 장소의 하늘을 그린 초상화입니다. 그것은 판결이 아닙니다. 그것은 성향, 재능, 긴장, 그리고 타이밍의 지도입니다 — 당신 내면의 날씨를 위한 언어입니다.';
+
+  @override
+  String get welcomePage2Title => '하나의 원, 많은 의미';
+
+  @override
+  String get welcomePage2Body =>
+      '황도대는 열두 별자리로 나뉜 360°의 무대입니다: 에너지의 열두 가지 양식. 열두 하우스는 삶의 영역을 표시합니다 — 정체성, 돈, 가정, 사랑, 일, 그리고 그 이상. 행성은 배우입니다. 애스펙트는 그들 사이의 대화입니다.';
+
+  @override
+  String get welcomePage3Title => '등장인물을 만나보세요';
+
+  @override
+  String get welcomePage3Body =>
+      '태양은 당신의 핵심 목적입니다. 달은 당신의 내면 날씨입니다. 수성은 말하고, 금성은 끌어들이며, 화성은 행동합니다. 목성은 확장하고, 토성은 한계를 가르칩니다. 외행성은 세대적 조류를 표시합니다.';
+
+  @override
+  String get welcomePage4Title => '하늘은 결코 멈추지 않습니다';
+
+  @override
+  String get welcomePage4Body =>
+      '트랜짓은 오늘의 하늘을 당신의 출생 차트와 비교합니다. 프로그레션은 당신이 어떻게 펼쳐지는지를 보여줍니다. 리턴은 새로운 장을 표시합니다. 일렉션은 중요한 행위를 위한 순간을 선택하도록 돕습니다. 차트는 시계이지, 우리가 아닙니다.';
+
+  @override
+  String get welcomePage5Title => '많은 전통, 하나의 하늘';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA는 헬레니즘, 중세, 베다, 현대, 그리고 실험적 렌즈를 나란히 담고 있습니다. 당신이 전통을 선택합니다; 앱은 결코 하나를 강요하지 않습니다. 모든 리딩은 그 출처와 가정을 보여줍니다.';
+
+  @override
+  String get welcomePage6Title => '설계부터 프라이빗';
+
+  @override
+  String get welcomePage6Body =>
+      '모든 것은 당신의 기기에서 실행됩니다. 계정도, 추적도, 클라우드 의존도 없습니다. 당신의 차트, 노트, 그리고 연구는 당신의 보관소에 남습니다 — 그리고 코드는 무료이며 오픈 소스입니다.';
+
+  @override
   String get profileManageSubtitle =>
       '연결된 출생 케이스, 주력 전통, 언어 및 기본 천궁도 설정을 관리합니다.';
 
@@ -407,6 +458,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => '관측 및 소프트웨어 노트';
+
+  @override
+  String get kbSectionClarifyingTerms => '용어 정리';
+
+  @override
+  String get kbSectionInDepth => '심층 해설';
 
   @override
   String kbSectionFactoids(int visible, int total) {

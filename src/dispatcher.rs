@@ -217,6 +217,9 @@ pub fn dispatch(cli: Cli) {
         Commands::Find(args) => benchmark::run("commands::find", move || {
             crate::research_cli::handle_find_cli(args)
         }),
+        Commands::Elections(args) => benchmark::run("commands::elections", move || {
+            crate::research_cli::handle_election_cli(args)
+        }),
         // --------------------------------------------------------
         // LOCATION RESOLUTION (optional future command)
         // Uncomment if your CLI includes this variant:

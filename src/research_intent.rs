@@ -32,11 +32,25 @@ use crate::temporal::{
 use crate::temporal_vault::{delete_temporal_query, list_temporal_queries, save_temporal_query};
 use crate::tropical::antiscia::{AntisciaOrbProfile, AntisciaReport, compute_antiscia_report};
 use crate::tropical::charts::{
-    CompositeChartReport, HarmonicSpectrumReport, ProgressedLunationEvent,
+    CompositeChartReport, HarmonicSpectrumReport, PlanetReturnReport, ProgressedLunationEvent,
     RelocationOrLocalSpaceReport, ReturnChartReport, ReturnKind, Uranian90Entry,
     compute_composite_chart, compute_davison_chart, compute_harmonic_spectrum,
-    compute_local_space_rays, compute_progressed_lunations, compute_solar_or_lunar_return,
+    compute_local_space_rays, compute_planet_return, compute_progressed_lunations,
+    compute_secondary_progression_chart, compute_solar_arc_chart, compute_solar_or_lunar_return,
     compute_uranian_90_dial,
+};
+use crate::tropical::decumbiture::{
+    DecumbitureConfig, DecumbitureReport, compute_decumbiture,
+};
+use crate::tropical::electional::{
+    ElectionConfig, ElectionSearchReport, search_elections,
+};
+use crate::tropical::horary::{HoraryConfig, HoraryJudgment, judge_horary};
+use crate::tropical::mundane::{MundaneReport, compute_mundane_report};
+use crate::tropical::planetary_hours::{PlanetaryHoursReport, compute_planetary_hours};
+use crate::election_store::{
+    ElectionAlert, delete_election_alert, due_election_alerts, list_election_alerts,
+    upsert_election_alert,
 };
 use crate::tropical::dignity::{
     BoundsProfile, TropicalDignityConfig, TropicalDignityReport, evaluate_tropical_dignity,
@@ -75,6 +89,7 @@ crate::define_serde_defaults! {
     default_span_100: f64 = 100.0;
     default_max_age_80: f64 = 80.0;
     default_true_flag: bool = true;
+    default_seventh: u8 = 7;
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -351,6 +366,83 @@ pub enum ResearchCommand {
         #[serde(default = "default_hsys_p")]
         hsys: String,
     },
+    SecondaryProgression {
+        birth_jd_ut: f64,
+        target_jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    SolarArcDirections {
+        birth_jd_ut: f64,
+        target_jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    PlanetaryReturn {
+        birth_jd_ut: f64,
+        after_jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
+        body_id: i32,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    HoraryJudgment {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
+        #[serde(default = "default_seventh")]
+        quesited_house: u8,
+        #[serde(default = "default_true_flag")]
+        include_minor_aspects: bool,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    PlanetaryHours {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+    },
+    Decumbiture {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
+        #[serde(default)]
+        config: DecumbitureConfig,
+        #[serde(default)]
+        sidereal_ayanamsa: Option<i32>,
+    },
+    ElectionalSearch {
+        config: ElectionConfig,
+    },
+    MundaneReport {
+        start_jd_ut: f64,
+        end_jd_ut: f64,
+    },
+    SetElectionAlert {
+        alert: ElectionAlert,
+    },
+    ListElectionAlerts,
+    DeleteElectionAlert {
+        id: String,
+    },
+    DueElectionAlerts {
+        now_jd_ut: f64,
+    },
     RunTemporalQuery {
         spec: TemporalQuerySpec,
     },
@@ -436,6 +528,16 @@ pub enum ResearchResult {
     LocalSpace { report: RelocationOrLocalSpaceReport },
     ProgressedLunations { events: Vec<ProgressedLunationEvent> },
     Uranian90Dial { entries: Vec<Uranian90Entry> },
+    SecondaryProgression { chart: FullChartAnalysis },
+    SolarArcDirections { chart: FullChartAnalysis },
+    PlanetaryReturn { report: PlanetReturnReport },
+    HoraryJudgment { report: HoraryJudgment },
+    PlanetaryHours { report: PlanetaryHoursReport },
+    Decumbiture { report: DecumbitureReport },
+    ElectionalSearch { report: ElectionSearchReport },
+    MundaneReport { report: MundaneReport },
+    ElectionAlerts { alerts: Vec<ElectionAlert> },
+    ElectionAlertDeleted { deleted: bool },
     TemporalQueryResult { report: TemporalQueryReport },
     TemporalQuerySaved { path: String },
     TemporalQueryList { queries: Vec<TemporalQuerySpec> },
@@ -673,6 +775,134 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
             let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, hsys, None)?;
             Ok(ResearchResult::Uranian90Dial {
                 entries: compute_uranian_90_dial(&analysis),
+            })
+        }
+        ResearchCommand::SecondaryProgression {
+            birth_jd_ut,
+            target_jd_ut,
+            lat,
+            lon,
+            hsys,
+            sidereal_ayanamsa,
+        } => {
+            let chart = compute_secondary_progression_chart(
+                *birth_jd_ut,
+                *target_jd_ut,
+                *lat,
+                *lon,
+                hsys,
+                *sidereal_ayanamsa,
+                None,
+            )?;
+            Ok(ResearchResult::SecondaryProgression { chart })
+        }
+        ResearchCommand::SolarArcDirections {
+            birth_jd_ut,
+            target_jd_ut,
+            lat,
+            lon,
+            hsys,
+            sidereal_ayanamsa,
+        } => {
+            let natal = chart_with_ayanamsa(*birth_jd_ut, *lat, *lon, hsys, *sidereal_ayanamsa)?;
+            let chart = compute_solar_arc_chart(
+                &natal,
+                *target_jd_ut,
+                *sidereal_ayanamsa,
+                None,
+            )?;
+            Ok(ResearchResult::SolarArcDirections { chart })
+        }
+        ResearchCommand::PlanetaryReturn {
+            birth_jd_ut,
+            after_jd_ut,
+            lat,
+            lon,
+            hsys,
+            body_id,
+            sidereal_ayanamsa,
+        } => Ok(ResearchResult::PlanetaryReturn {
+            report: compute_planet_return(
+                *birth_jd_ut,
+                *after_jd_ut,
+                *lat,
+                *lon,
+                hsys,
+                *body_id,
+                *sidereal_ayanamsa,
+                None,
+            )?,
+        }),
+        ResearchCommand::HoraryJudgment {
+            jd_ut,
+            lat,
+            lon,
+            hsys,
+            quesited_house,
+            include_minor_aspects,
+            sidereal_ayanamsa,
+        } => {
+            let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, hsys, *sidereal_ayanamsa)?;
+            Ok(ResearchResult::HoraryJudgment {
+                report: judge_horary(
+                    &analysis,
+                    &HoraryConfig {
+                        quesited_house: *quesited_house,
+                        include_minor_aspects: *include_minor_aspects,
+                        ..Default::default()
+                    },
+                )?,
+            })
+        }
+        ResearchCommand::PlanetaryHours { jd_ut, lat, lon } => {
+            Ok(ResearchResult::PlanetaryHours {
+                report: compute_planetary_hours(*jd_ut, *lat, *lon)?,
+            })
+        }
+        ResearchCommand::Decumbiture {
+            jd_ut,
+            lat,
+            lon,
+            hsys,
+            config,
+            sidereal_ayanamsa,
+        } => {
+            let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, hsys, *sidereal_ayanamsa)?;
+            Ok(ResearchResult::Decumbiture {
+                report: compute_decumbiture(&analysis, config)?,
+            })
+        }
+        ResearchCommand::ElectionalSearch { config } => Ok(ResearchResult::ElectionalSearch {
+            report: search_elections(config)?,
+        }),
+        ResearchCommand::MundaneReport {
+            start_jd_ut,
+            end_jd_ut,
+        } => Ok(ResearchResult::MundaneReport {
+            report: compute_mundane_report(*start_jd_ut, *end_jd_ut)?,
+        }),
+        ResearchCommand::SetElectionAlert { alert } => {
+            let root = crate::ui_theme::resolve_vault_root_dir();
+            Ok(ResearchResult::ElectionAlerts {
+                alerts: upsert_election_alert(&root, alert.clone())?,
+            })
+        }
+        ResearchCommand::ListElectionAlerts => {
+            let root = crate::ui_theme::resolve_vault_root_dir();
+            Ok(ResearchResult::ElectionAlerts {
+                alerts: list_election_alerts(&root),
+            })
+        }
+        ResearchCommand::DeleteElectionAlert { id } => {
+            let root = crate::ui_theme::resolve_vault_root_dir();
+            Ok(ResearchResult::ElectionAlertDeleted {
+                deleted: delete_election_alert(&root, id)?,
+            })
+        }
+        ResearchCommand::DueElectionAlerts { now_jd_ut } => {
+            let root = crate::ui_theme::resolve_vault_root_dir();
+            Ok(ResearchResult::ElectionAlerts {
+                alerts: due_election_alerts(&root, *now_jd_ut),
             })
         }
         ResearchCommand::RunTemporalQuery { spec } => {

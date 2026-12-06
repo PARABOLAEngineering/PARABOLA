@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../theme.dart';
+import '../screens/welcome_flow_screen.dart';
 import '../widgets/knowledgebase_sheet.dart';
 
 class ObservatoryRouteArgs {
@@ -54,6 +55,13 @@ class FeatureRouteDispatcher {
 
     if (p.startsWith('kb://') || p.startsWith('parabola://v1/knowledge/')) {
       await showKnowledgebaseArticleSheet(context, slug: p);
+      return;
+    }
+
+    // Scripts, deep links and the GUI can replay the first-install tour without
+    // clearing the profile; the caller decides whether it was already seen.
+    if (p == 'parabola://v1/welcome' || p.startsWith('welcome:')) {
+      await showWelcomeFlow(context, force: true);
       return;
     }
 

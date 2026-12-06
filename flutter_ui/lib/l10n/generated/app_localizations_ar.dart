@@ -157,6 +157,57 @@ class AppLocalizationsAr extends AppLocalizations {
       'اضبط ملف الباحث الخاص بك، وخريطة ميلادك الشخصية، والمعايرة الافتراضية للخريطة.';
 
   @override
+  String get welcomeSkip => 'تخطَّ';
+
+  @override
+  String get welcomeNext => 'متابعة';
+
+  @override
+  String get welcomeBegin => 'ابدأ رحلتي';
+
+  @override
+  String get welcomePage1Title => 'سماؤك في لحظة وصولك';
+
+  @override
+  String get welcomePage1Body =>
+      'خريطة الميلاد صورةٌ للسماء من وقتك ومكانك بدقة. ليست حكمًا، بل خريطة للميول والمواهب والتوترات والتوقيت — لغةٌ للطقس الذي يسكنك.';
+
+  @override
+  String get welcomePage2Title => 'دائرة واحدة، معانٍ كثيرة';
+
+  @override
+  String get welcomePage2Body =>
+      'البرج دائرةٌ من 360° مقسّمة إلى اثني عشر برجًا: اثنا عشر نمطًا من الطاقة. واثنا عشر بيتًا تحدّد ساحات الحياة — الهوية، والمال، والبيت، والحب، والعمل، وغيرها. الكواكب هي الفاعلون، والزوايا هي الحوارات بينها.';
+
+  @override
+  String get welcomePage3Title => 'تعرّف على الشخصيات';
+
+  @override
+  String get welcomePage3Body =>
+      'الشمس غايتك الجوهرية. والقمر طقسك الداخلي. عطارد يتكلّم، والزهرة تجذب، والمريخ يفعل. المشتري يوسّع، وزحل يعلّم الحدود. أما الكواكب الخارجية فترسم مدّ الأجيال.';
+
+  @override
+  String get welcomePage4Title => 'السماء لا تتوقف عن الحركة';
+
+  @override
+  String get welcomePage4Body =>
+      'تقارن العبورات سماء اليوم بخريطة ميلادك. وتُظهر التقدّمات كيف تتكشّف. وتعلّم العودات فصولًا جديدة. وتساعدك الاختيارات على تحديد لحظة لفعلٍ مهم. الخريطة ساعةٌ لا قفص.';
+
+  @override
+  String get welcomePage5Title => 'تقاليد كثيرة، سماء واحدة';
+
+  @override
+  String get welcomePage5Body =>
+      'تجمع PARABOLA بين العدسات الهلنستية والعصور الوسطى والفيدية والحديثة والتجريبية جنبًا إلى جنب. أنت تختار التقليد، ولا يفرض التطبيق تقليدًا بعينه. كل قراءة تُظهر مصدرها وافتراضاتها.';
+
+  @override
+  String get welcomePage6Title => 'خصوصية بالتصميم';
+
+  @override
+  String get welcomePage6Body =>
+      'كل شيء يعمل على جهازك. لا حساب، ولا تتبّع، ولا اعتماد على السحابة. تبقى خرائطك وملاحظاتك وأبحاثك في خزنتك — والشفرة مجانية ومفتوحة المصدر.';
+
+  @override
   String get profileManageSubtitle =>
       'إدارة ملف الميلاد المرتبط، والمنهج الأساسي، واللغات، وإعدادات الخريطة الافتراضية.';
 
@@ -414,6 +465,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'ملاحظات الرصد والبرنامج';
+
+  @override
+  String get kbSectionClarifyingTerms => 'توضيح المصطلحات';
+
+  @override
+  String get kbSectionInDepth => 'تحليل معمّق';
 
   @override
   String kbSectionFactoids(int visible, int total) {

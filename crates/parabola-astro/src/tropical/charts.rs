@@ -2,7 +2,8 @@
 //! Davison (3D Spherical Geodesic Midpoint), Relocation, Local Space, Progressed Lunations, & 90° Uranian Dial.
 
 use laminar_one::bindings::{
-    SE_EQU2HOR, SE_MOON, SE_SUN, SEFLG_SWIEPH, swe_azalt, swe_houses_armc,
+    SE_EQU2HOR, SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN,
+    SE_SUN, SE_URANUS, SE_VENUS, SEFLG_SWIEPH, swe_azalt, swe_houses_armc,
 };
 use laminar_one::geom::{
     brent_root_angle_offset, mod_360, shortest_separation_deg, signed_angle_diff_deg,
@@ -121,6 +122,115 @@ pub fn compute_solar_or_lunar_return_with_options(
         t = t_next;
     }
     Err("Return crossing not found in search window".into())
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlanetReturnReport {
+    pub body_id: i32,
+    pub body_name: String,
+    pub return_jd_ut: f64,
+    pub return_utc: String,
+    pub target_lon_deg: f64,
+    pub chart: FullChartAnalysis,
+}
+
+fn orbital_period_days(body_id: i32) -> f64 {
+    match body_id as u32 {
+        SE_MOON => 27.321582,
+        SE_MERCURY => 87.969,
+        SE_VENUS => 224.701,
+        SE_MARS => 686.980,
+        SE_JUPITER => 4332.589,
+        SE_SATURN => 10759.22,
+        SE_URANUS => 30685.4,
+        SE_NEPTUNE => 60189.0,
+        SE_PLUTO => 90560.0,
+        _ => 365.2422,
+    }
+}
+
+/// Generic planetary return: the next instant after `after_jd_ut` at which
+/// `body_id` returns to its natal longitude. Works for any body (Sun, Moon,
+/// Mercury … Pluto) and is the "solar/other return" primitive.
+#[allow(clippy::too_many_arguments)]
+pub fn compute_planet_return(
+    birth_jd_ut: f64,
+    after_jd_ut: f64,
+    lat: f64,
+    lon: f64,
+    hsys: &str,
+    body_id: i32,
+    sidereal_ayanamsa: Option<i32>,
+    sidereal_config: Option<&SiderealConfig>,
+) -> Result<PlanetReturnReport, String> {
+    let natal = compute_full_chart_analysis_with_options(
+        birth_jd_ut,
+        lat,
+        lon,
+        hsys,
+        sidereal_ayanamsa,
+        sidereal_config,
+        &[body_id],
+        None,
+    )?;
+    let target = natal
+        .planets
+        .iter()
+        .find(|p| p.id == body_id)
+        .map(|p| p.lon)
+        .ok_or_else(|| format!("Missing natal body {body_id} for the return"))?;
+
+    let period = orbital_period_days(body_id);
+    let step = (period / 400.0).clamp(0.25, 30.0);
+    let max_t = after_jd_ut + period * 1.15 + 2.0;
+    let eval_lon = |jd: f64| -> Result<f64, String> {
+        compute_planet_kinematics_with_sidereal(
+            jd,
+            &[body_id],
+            sidereal_ayanamsa,
+            sidereal_config,
+        )?
+        .first()
+        .map(|r| r.2)
+        .ok_or_else(|| format!("Return body ephemeris unavailable at JD {jd:.2}"))
+    };
+
+    let mut t = after_jd_ut;
+    while t < max_t {
+        let t_next = t + step;
+        let e0 = signed_angle_diff_deg(target, eval_lon(t)?);
+        let e1 = signed_angle_diff_deg(target, eval_lon(t_next)?);
+        if e0.abs() < 90.0 && e1.abs() < 90.0 && e0 <= 0.0 && e1 >= 0.0 {
+            if let Some(root) = brent_root_angle_offset(t, 0.0, step, 1e-8, 40, |jd| {
+                signed_angle_diff_deg(target, eval_lon(jd).unwrap_or(target))
+            }) {
+                let chart = compute_full_chart_analysis_with_options(
+                    root,
+                    lat,
+                    lon,
+                    hsys,
+                    sidereal_ayanamsa,
+                    sidereal_config,
+                    &[],
+                    None,
+                )?;
+                return Ok(PlanetReturnReport {
+                    body_id,
+                    body_name: crate::bodies::body_name(body_id),
+                    return_jd_ut: root,
+                    return_utc: jd_to_iso_utc(root),
+                    target_lon_deg: target,
+                    chart,
+                });
+            }
+        }
+        t = t_next;
+    }
+    Err(format!(
+        "No return crossing for body {body_id} found within {:.1} days",
+        period * 1.15
+    ))
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -618,4 +728,43 @@ mod tests {
         let dial = compute_uranian_90_dial_rich(&nyc, 1.5);
         assert!(dial.entries.iter().any(|e| e.body_name == "Ascendant"));
     }
+    #[test]
+    fn explicit_planet_returns_round_trip() {
+        let j2k = 2451545.0;
+        // Sun return lands within a few days of the birthday, at the natal degree.
+        let sun = compute_planet_return(
+            j2k,
+            j2k + 300.0,
+            51.5,
+            -0.1,
+            "P",
+            SE_SUN as i32,
+            None,
+            None,
+        )
+        .unwrap();
+        assert!((sun.return_jd_ut - (j2k + 365.24)).abs() < 2.0);
+        let sun_now = compute_planet_kinematics_with_sidereal(sun.return_jd_ut, &[SE_SUN as i32], None, None)
+            .unwrap()
+            .first()
+            .unwrap()
+            .2;
+        assert!(shortest_separation_deg(sun_now, sun.target_lon_deg) < 0.01);
+
+        // Lunar return within one sidereal month.
+        let moon = compute_planet_return(
+            j2k,
+            j2k + 1.0,
+            51.5,
+            -0.1,
+            "P",
+            SE_MOON as i32,
+            None,
+            None,
+        )
+        .unwrap();
+        assert!(moon.return_jd_ut > j2k + 1.0 && moon.return_jd_ut < j2k + 30.0);
+        assert_eq!(moon.body_name, "Moon");
+    }
+
 }

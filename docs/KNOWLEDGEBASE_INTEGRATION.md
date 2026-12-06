@@ -42,3 +42,36 @@ Every technique subsystem shipped in Phases 1–7 receives dedicated, cross-link
 | `kb://traditions/varshaphala-tajika` | Phase 4 / 7 | 13th–16th c. Indo-Persian heritage (*Tajika Nilakanthi*), Sidereal Solar Return, Muntha, Varshesha, 16 Yogas, 36 Sahams |
 | `kb://traditions/kp-and-prashna` | Phase 4 / 7 | 20th-c. K.S. Krishnamurti 249 Sub-Lords, Placidus cusps, ABCD Significators, Ruling Planets, 1–249 Horary vs Kerala Prashna |
 | `kb://traditions/hellenistic-and-medieval-methods` | Phase 5 / 7 | Egyptian vs Ptolemaic Bounds, Dorothean vs Ptolemaic Triplicity, Sect/Hayz, Bonification/Maltreatment, Distributions through Bounds, Primary Directions |
+
+---
+
+## 4. Curated Expansions, Full Localization & First-Install Welcome
+
+### One expansion source for every article kind
+
+`assets/knowledge/kb_expansions.json` holds the deep layer for 136 slugs: a plain disambiguation paragraph, an in-depth section (origin, calculation, reading, variants and disputes), and tradition-specific ambiguity meanings. Each entry also keeps its citation list in the original language.
+
+The catalog has two article paths, and both must carry the expansion:
+
+- static `ArticleDef` articles attach it in `to_article`;
+- procedurally generated signs, decans, nakshatras and houses call
+  `knowledge::kb_expansion_for(slug)` from `knowledge_zodiac.rs`.
+
+`every_curated_expansion_reaches_its_article` asserts that every expansion slug resolves to an article and keeps its note. Without this, opening a decan or nakshatra showed generic text while the curated note was reachable only from its own slug — the most visible symptom of the split path.
+
+### Localized expansions
+
+`kb_<lang>.json` packs gained an `expansions` map keyed by the same slug. Both localizers apply it:
+
+- `knowledge_i18n.rs` → `apply_expansion_translation` (disambiguation, in-depth, ambiguity terms and meanings; citations untouched);
+- `flutter_ui/lib/l10n/kb_localizer.dart` → `_applyExpansion` before the static-article match.
+
+`every_expansion_is_translated_in_every_pack` requires all fourteen non-English packs to cover all 136 slugs, and `localized_expansion_replaces_english_on_a_dynamic_decan` verifies that a decan's deep note actually changes language. `scripts/build_kb_translations.py` produces both the `expansions` map and any missing article fields, with a per-entry response cache so reruns only translate what changed.
+
+Each pack is parsed lazily, once, the first time a reader asks for that language: the fourteen packs are ~20 MB of JSON together, and a phone should not pay for eleven languages it never opens. Localized KB section headings (`CLARIFYING THE TERMS`, `IN DEPTH`) come from the same ARB packs as the rest of the interface.
+
+### First-install welcome flow
+
+`flutter_ui/lib/screens/welcome_flow_screen.dart` is a six-page, offline tour: the birth-chart portrait, signs/houses/planets/aspects, the planetary characters, timing techniques (transits, progressions, returns, elections), the multi-tradition promise, and local privacy. It is shown once before the Investigator Profile sheet, remembers its state in `InvestigatorProfile::welcome_completed`, honours reduced-motion (no orbit, instant page jumps), supports arrow-key paging, and has a Skip path. Its strings live in every ARB pack.
+
+CLI/GUI parity: `parabola profile welcome --complete|--reset` flips the same `welcomeCompleted` field through the `SetInvestigatorProfile` intent, and `parabola://v1/welcome` (or a `welcome:` payload) replays the tour from the route dispatcher.

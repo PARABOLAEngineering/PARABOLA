@@ -157,6 +157,57 @@ class AppLocalizationsMr extends AppLocalizations {
       'तुमचे संशोधक प्रोफाइल, वैयक्तिक जन्मकुंडली प्रकरण आणि मूलभूत कुंडली मांडणी निश्चित करा.';
 
   @override
+  String get welcomeSkip => 'वगळा';
+
+  @override
+  String get welcomeNext => 'पुढे';
+
+  @override
+  String get welcomeBegin => 'माझा प्रवास सुरू करा';
+
+  @override
+  String get welcomePage1Title => 'तुमचे आकाश, तुम्ही आले त्या क्षणी';
+
+  @override
+  String get welcomePage1Body =>
+      'जन्मकुंडली म्हणजे तुमच्या नेमक्या वेळेच्या आणि स्थळाच्या आकाशाचे चित्र. ती निर्णय नाही. ती प्रवृत्ती, देणग्या, ताणतणाव आणि काळाचे नकाशा आहे — तुमच्यातील हवामानाची भाषा.';
+
+  @override
+  String get welcomePage2Title => 'एक वर्तुळ, अनेक अर्थ';
+
+  @override
+  String get welcomePage2Body =>
+      'राशिचक्र हे ३६०° चे रंगमंच आहे, जे बारा राशींमध्ये विभागलेले आहे: ऊर्जेच्या बारा शैली. बारा भाव जीवनाच्या क्षेत्रांची चिन्हे आहेत — ओळख, पैसा, घर, प्रेम, काम आणि अधिक. ग्रह हे पात्र आहेत. दृष्टी (aspects) ह्या त्यांच्यातील संवाद आहेत.';
+
+  @override
+  String get welcomePage3Title => 'पात्रांना भेटा';
+
+  @override
+  String get welcomePage3Body =>
+      'सूर्य हा तुमचा मुख्य उद्देश आहे. चंद्र हे तुमचे आंतरिक हवामान आहे. बुध बोलतो, शुक्र आकर्षित करतो, मंगळ कृती करतो. गुरु विस्तार देतो, शनि मर्यादा शिकवतो. बाह्य ग्रह पिढीगत भरतीची चिन्हे दर्शवतात.';
+
+  @override
+  String get welcomePage4Title => 'आकाश कधीही थांबत नाही';
+
+  @override
+  String get welcomePage4Body =>
+      'गोचर (transits) आजच्या आकाशाची तुमच्या जन्मकुंडलीशी तुलना करतात. प्रगती (progressions) तुम्ही कसे उलगडता हे दाखवतात. परती (returns) नवीन अध्याय चिन्हांकित करतात. निवड (elections) महत्त्वाच्या कृत्यासाठी क्षण निवडण्यास मदत करतात. कुंडली हे घड्याळ आहे, पिंजरा नाही.';
+
+  @override
+  String get welcomePage5Title => 'अनेक परंपरा, एक आकाश';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA हेलेनिस्टिक, मध्ययुगीन, वैदिक, आधुनिक आणि प्रायोगिक दृष्टिकोन शेजारी शेजारी ठेवते. तुम्ही परंपरा निवडता; ॲप कधीही एकही परंपरा लादत नाही. प्रत्येक वाचन त्याचा स्रोत आणि त्याची गृहीते दर्शवते.';
+
+  @override
+  String get welcomePage6Title => 'रचनेने खाजगी';
+
+  @override
+  String get welcomePage6Body =>
+      'सर्व काही तुमच्या उपकरणावर चालते. खाते नाही, ट्रॅकिंग नाही, क्लाउड अवलंबित्व नाही. तुमच्या कुंडल्या, टिपणे आणि संशोधन तुमच्या तिजोरीत राहतात — आणि कोड मुक्त आणि मुक्त स्रोत आहे.';
+
+  @override
   String get profileManageSubtitle =>
       'तुमचे जोडलेले जन्मकुंडली प्रकरण, मुख्य परंपरा, भाषा आणि मूलभूत कुंडली रचना व्यवस्थापित करा.';
 
@@ -413,6 +464,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'निरीक्षणे व सॉफ्टवेअर नोंदी';
+
+  @override
+  String get kbSectionClarifyingTerms => 'संज्ञांची स्पष्टता';
+
+  @override
+  String get kbSectionInDepth => 'सविस्तर';
 
   @override
   String kbSectionFactoids(int visible, int total) {

@@ -334,6 +334,7 @@ class KbLocalizer {
     if (pack == null) return raw;
     final slug = (raw['slug'] as String?) ?? '';
     final out = Map<String, dynamic>.from(raw);
+    _applyExpansion(out, pack, slug);
 
     // 1. Static built-in article match
     final articles = pack['articles'];
@@ -393,6 +394,75 @@ class KbLocalizer {
     }
 
     return out;
+  }
+
+  static void _applyExpansion(
+    Map<String, dynamic> dst,
+    Map<String, dynamic> pack,
+    String slug,
+  ) {
+    final expansions = pack['expansions'];
+    if (expansions is! Map) return;
+    final tr = expansions[slug];
+    if (tr is! Map) return;
+    final rawExp = dst['expansion'];
+    if (rawExp is! Map) return;
+    final exp = Map<String, dynamic>.from(rawExp.cast<String, dynamic>());
+
+    if (tr['disambiguation'] is String &&
+        (tr['disambiguation'] as String).trim().isNotEmpty) {
+      exp['disambiguation'] = tr['disambiguation'];
+    }
+    if (tr['inDepth'] is String && (tr['inDepth'] as String).trim().isNotEmpty) {
+      exp['inDepth'] = tr['inDepth'];
+    }
+    final trAmb = tr['ambiguities'];
+    final expAmb = exp['ambiguities'];
+    if (trAmb is List && expAmb is List) {
+      final merged = <Map<String, dynamic>>[];
+      for (var i = 0; i < expAmb.length; i++) {
+        final dstAmb = Map<String, dynamic>.from(
+          (expAmb[i] as Map).cast<String, dynamic>(),
+        );
+        if (i < trAmb.length && trAmb[i] is Map) {
+          final srcAmb = (trAmb[i] as Map).cast<String, dynamic>();
+          if (srcAmb['term'] is String &&
+              (srcAmb['term'] as String).trim().isNotEmpty) {
+            dstAmb['term'] = srcAmb['term'];
+          }
+          final srcMeanings = srcAmb['meanings'];
+          final dstMeanings = dstAmb['meanings'];
+          if (srcMeanings is List && dstMeanings is List) {
+            final meanings = <Map<String, dynamic>>[];
+            for (var j = 0; j < dstMeanings.length; j++) {
+              final dstMeaning = Map<String, dynamic>.from(
+                (dstMeanings[j] as Map).cast<String, dynamic>(),
+              );
+              if (j < srcMeanings.length && srcMeanings[j] is Map) {
+                final srcMeaning =
+                    (srcMeanings[j] as Map).cast<String, dynamic>();
+                if (srcMeaning['traditionOrAuthor'] is String &&
+                    (srcMeaning['traditionOrAuthor'] as String)
+                        .trim()
+                        .isNotEmpty) {
+                  dstMeaning['traditionOrAuthor'] =
+                      srcMeaning['traditionOrAuthor'];
+                }
+                if (srcMeaning['meaning'] is String &&
+                    (srcMeaning['meaning'] as String).trim().isNotEmpty) {
+                  dstMeaning['meaning'] = srcMeaning['meaning'];
+                }
+              }
+              meanings.add(dstMeaning);
+            }
+            dstAmb['meanings'] = meanings;
+          }
+        }
+        merged.add(dstAmb);
+      }
+      exp['ambiguities'] = merged;
+    }
+    dst['expansion'] = exp;
   }
 
   static void _applyTextMap(Map<String, dynamic> dst, Map<String, dynamic> tr) {

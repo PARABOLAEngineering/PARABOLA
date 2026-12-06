@@ -6,6 +6,7 @@ use clap::{Args, Subcommand};
 
 use crate::error::{RecoveryResult, cli_err, print_json_or};
 use crate::intent::{Command, CommandResult, dispatch_intent_traced};
+use crate::election_store::ElectionAlert;
 use crate::panchanga::{MuhurtaActivity, PanchangaConfig};
 use crate::research_intent::{ResearchCommand, ResearchResult};
 use crate::tajika::TajikaConfig;
@@ -13,6 +14,7 @@ use crate::temporal::{TemporalPredicate, TemporalQuerySpec};
 use crate::tropical::antiscia::AntisciaOrbProfile;
 use crate::tropical::charts::ReturnKind;
 use crate::tropical::dignity::{BoundsProfile, TropicalDignityConfig};
+use crate::tropical::electional::{ElectionCategory, ElectionConfig};
 use crate::tropical::master::{MasterLens, MasterOfNativityConfig};
 use crate::tropical::timing::{DirectionKey, FirdariaSystem};
 use crate::vedic::varga::{D150Convention, VargaConventions, VargaDivision};
@@ -55,6 +57,21 @@ fn parse_activity(raw: &str) -> Result<MuhurtaActivity, String> {
         "medical" | "ausadha" => Ok(MuhurtaActivity::Medical),
         "general" | "all" => Ok(MuhurtaActivity::GeneralAuspicious),
         other => Err(format!("Unsupported Muhurta activity '{other}'")),
+    }
+}
+
+fn parse_election_category(raw: &str) -> Result<ElectionCategory, String> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "marriage" => Ok(ElectionCategory::Marriage),
+        "business" => Ok(ElectionCategory::Business),
+        "travel" => Ok(ElectionCategory::Travel),
+        "surgery" => Ok(ElectionCategory::Surgery),
+        "legal" => Ok(ElectionCategory::Legal),
+        "real_estate" | "realestate" | "property" => Ok(ElectionCategory::RealEstate),
+        "home_purchase" | "home" | "house" => Ok(ElectionCategory::HomePurchase),
+        "childbirth" | "birth" => Ok(ElectionCategory::Childbirth),
+        "general" | "all" => Ok(ElectionCategory::General),
+        other => Err(format!("Unsupported election category '{other}'")),
     }
 }
 
@@ -550,6 +567,25 @@ pub enum TropicalSubcommand {
         #[arg(long)] jd: f64, #[arg(long)] lat: f64, #[arg(long)] lon: f64,
         #[arg(long)] json: bool,
     },
+    Progressed {
+        #[arg(long)] birth_jd: f64, #[arg(long)] target_jd: f64,
+        #[arg(long)] lat: f64, #[arg(long)] lon: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long)] json: bool,
+    },
+    SolarArc {
+        #[arg(long)] birth_jd: f64, #[arg(long)] target_jd: f64,
+        #[arg(long)] lat: f64, #[arg(long)] lon: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long)] json: bool,
+    },
+    PlanetReturn {
+        #[arg(long)] birth_jd: f64, #[arg(long)] after_jd: f64,
+        #[arg(long)] lat: f64, #[arg(long)] lon: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long, default_value = "Sun")] body: String,
+        #[arg(long)] json: bool,
+    },
 }
 
 pub fn handle_tropical_cli(args: TropicalArgs) -> RecoveryResult<()> {
@@ -661,6 +697,76 @@ pub fn handle_tropical_cli(args: TropicalArgs) -> RecoveryResult<()> {
                 }
             },
         ),
+        TropicalSubcommand::Progressed { birth_jd, target_jd, lat, lon, hsys, json } => run_research(
+            ResearchCommand::SecondaryProgression {
+                birth_jd_ut: birth_jd,
+                target_jd_ut: target_jd,
+                lat,
+                lon,
+                hsys,
+                sidereal_ayanamsa: None,
+            },
+            json,
+            |res| {
+                if let ResearchResult::SecondaryProgression { chart } = res {
+                    println!(
+                        "Secondary Progressed chart: {} (ASC {:.4}°, MC {:.4}°)",
+                        chart.utc_datetime, chart.asc, chart.mc
+                    );
+                    for p in &chart.planets {
+                        println!("  {:10} {:.4}° {}", p.name, p.lon, p.sign_name);
+                    }
+                }
+            },
+        ),
+        TropicalSubcommand::SolarArc { birth_jd, target_jd, lat, lon, hsys, json } => run_research(
+            ResearchCommand::SolarArcDirections {
+                birth_jd_ut: birth_jd,
+                target_jd_ut: target_jd,
+                lat,
+                lon,
+                hsys,
+                sidereal_ayanamsa: None,
+            },
+            json,
+            |res| {
+                if let ResearchResult::SolarArcDirections { chart } = res {
+                    println!(
+                        "Solar Arc directed chart: {} ({})",
+                        chart.utc_datetime, chart.zodiac_mode
+                    );
+                    for p in &chart.planets {
+                        println!("  {:10} {:.4}° {}", p.name, p.lon, p.sign_name);
+                    }
+                }
+            },
+        ),
+        TropicalSubcommand::PlanetReturn { birth_jd, after_jd, lat, lon, hsys, body, json } => {
+            let body_id = match crate::bodies::parse_body_spec(&body) {
+                Ok(v) => v,
+                Err(e) => return cli_err(e),
+            };
+            run_research(
+                ResearchCommand::PlanetaryReturn {
+                    birth_jd_ut: birth_jd,
+                    after_jd_ut: after_jd,
+                    lat,
+                    lon,
+                    hsys,
+                    body_id,
+                    sidereal_ayanamsa: None,
+                },
+                json,
+                |res| {
+                    if let ResearchResult::PlanetaryReturn { report } = res {
+                        println!(
+                            "{} return: {} (target {:.4}°)",
+                            report.body_name, report.return_utc, report.target_lon_deg
+                        );
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -847,4 +953,323 @@ pub fn handle_find_cli(a: FindArgs) -> RecoveryResult<()> {
             }
         },
     )
+}
+
+// ── Electional / Horary / Planetary Hours / Decumbiture / Mundane ───────────
+
+#[derive(Args, Debug, Clone)]
+pub struct ElectionArgs {
+    #[command(subcommand)]
+    pub action: ElectionSubcommand,
+}
+
+#[derive(Subcommand, Debug, Clone)]
+pub enum ElectionSubcommand {
+    /// Search a date range for the best electional windows
+    Search {
+        #[arg(long)] start_jd: f64,
+        #[arg(long)] end_jd: f64,
+        #[arg(long)] lat: f64,
+        #[arg(long)] lon: f64,
+        #[arg(long, default_value = "general")] category: String,
+        #[arg(long, default_value_t = 60)] step_minutes: u32,
+        #[arg(long, default_value_t = 10)] max_results: usize,
+        #[arg(long, default_value_t = 55.0)] min_score: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long)] horary: bool,
+        #[arg(long, default_value_t = 7)] quesited_house: u8,
+        #[arg(long)] json: bool,
+    },
+    /// Unequal planetary hours around a moment
+    Hours {
+        #[arg(long)] jd: f64,
+        #[arg(long)] lat: f64,
+        #[arg(long)] lon: f64,
+        #[arg(long)] json: bool,
+    },
+    /// Classical horary judgment for a question's chart
+    Horary {
+        #[arg(long)] jd: f64,
+        #[arg(long)] lat: f64,
+        #[arg(long)] lon: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long, default_value_t = 7)] quesited_house: u8,
+        #[arg(long)] minor: bool,
+        #[arg(long)] json: bool,
+    },
+    /// Decumbiture (medical crisis) report
+    Decumbiture {
+        #[arg(long)] jd: f64,
+        #[arg(long)] lat: f64,
+        #[arg(long)] lon: f64,
+        #[arg(long, default_value = "P")] hsys: String,
+        #[arg(long)] json: bool,
+    },
+    /// Aries ingresses and Jupiter–Saturn grand conjunctions
+    Mundane {
+        #[arg(long)] start_jd: f64,
+        #[arg(long)] end_jd: f64,
+        #[arg(long)] json: bool,
+    },
+    /// Save a reminder for a custom election, `lead_minutes` before it
+    AlertSet {
+        #[arg(long)] target_jd: f64,
+        #[arg(long, default_value = "Custom election")] title: String,
+        #[arg(long, default_value = "custom")] category: String,
+        #[arg(long, default_value_t = 60)] lead_minutes: u32,
+        #[arg(long, default_value = "")] note: String,
+        #[arg(long)] score: Option<f64>,
+        #[arg(long)] json: bool,
+    },
+    /// List saved election alerts
+    AlertList {
+        #[arg(long)] json: bool,
+    },
+    /// Delete a saved election alert by id
+    AlertDelete {
+        #[arg(long)] id: String,
+        #[arg(long)] json: bool,
+    },
+    /// List election alerts that are currently due
+    AlertDue {
+        #[arg(long)] now_jd: f64,
+        #[arg(long)] json: bool,
+    },
+}
+
+pub fn handle_election_cli(a: ElectionArgs) -> RecoveryResult<()> {
+    match a.action {
+        ElectionSubcommand::Search {
+            start_jd,
+            end_jd,
+            lat,
+            lon,
+            category,
+            step_minutes,
+            max_results,
+            min_score,
+            hsys,
+            horary,
+            quesited_house,
+            json,
+        } => {
+            let cat = match parse_election_category(&category) {
+                Ok(v) => v,
+                Err(e) => return cli_err(e),
+            };
+            run_research(
+                ResearchCommand::ElectionalSearch {
+                    config: ElectionConfig {
+                        category: cat,
+                        start_jd_ut: start_jd,
+                        end_jd_ut: end_jd,
+                        lat,
+                        lon,
+                        hsys,
+                        step_minutes,
+                        max_results,
+                        min_score,
+                        veto_void_of_course: true,
+                        include_horary_judgment: horary,
+                        horary_quesited_house: quesited_house,
+                    },
+                },
+                json,
+                |res| {
+                    if let ResearchResult::ElectionalSearch { report } = res {
+                        println!("{}", report.disclaimer);
+                        println!(
+                            "Scanned {} charts for {}; {} candidate(s).",
+                            report.scanned_charts,
+                            report.category.label(),
+                            report.candidates.len()
+                        );
+                        for c in &report.candidates {
+                            println!(
+                                "  {} score={:.1} ({}) day={} hour={} Moon={} {}",
+                                c.utc,
+                                c.score,
+                                c.grade,
+                                c.planetary_day_ruler,
+                                c.planetary_hour_ruler,
+                                c.moon_sign,
+                                c.moon_phase
+                            );
+                        }
+                    }
+                },
+            )
+        }
+        ElectionSubcommand::Hours { jd, lat, lon, json } => run_research(
+            ResearchCommand::PlanetaryHours { jd_ut: jd, lat, lon },
+            json,
+            |res| {
+                if let ResearchResult::PlanetaryHours { report } = res {
+                    if report.polar_regime {
+                        println!(
+                            "Planetary hours undefined: {}",
+                            report.status_note.as_deref().unwrap_or("polar regime")
+                        );
+                        return;
+                    }
+                    println!("Day ruler: {}", report.day_ruler.as_deref().unwrap_or("?"));
+                    if let (Some(sr), Some(ss)) = (report.sunrise_jd_ut, report.sunset_jd_ut) {
+                        println!("Sunrise JD {sr:.5}, sunset JD {ss:.5}");
+                    }
+                    for h in &report.hours {
+                        println!(
+                            "  {:02} {} {:8} {} → {}",
+                            h.index + 1,
+                            if h.is_day { "day " } else { "night" },
+                            h.ruler,
+                            h.start_utc,
+                            h.end_utc
+                        );
+                    }
+                }
+            },
+        ),
+        ElectionSubcommand::Horary { jd, lat, lon, hsys, quesited_house, minor, json } => {
+            run_research(
+                ResearchCommand::HoraryJudgment {
+                    jd_ut: jd,
+                    lat,
+                    lon,
+                    hsys,
+                    quesited_house,
+                    include_minor_aspects: minor,
+                    sidereal_ayanamsa: None,
+                },
+                json,
+                |res| {
+                    if let ResearchResult::HoraryJudgment { report } = res {
+                        println!(
+                            "Verdict: {} — querent {} / quesited {}",
+                            report.verdict, report.querent.planet, report.quesited.planet
+                        );
+                        if report.moon_void_of_course {
+                            println!("Moon is void of course.");
+                        }
+                        for n in &report.notes {
+                            println!("  • {n}");
+                        }
+                    }
+                },
+            )
+        }
+        ElectionSubcommand::Decumbiture { jd, lat, lon, hsys, json } => run_research(
+            ResearchCommand::Decumbiture {
+                jd_ut: jd,
+                lat,
+                lon,
+                hsys,
+                config: Default::default(),
+                sidereal_ayanamsa: None,
+            },
+            json,
+            |res| {
+                if let ResearchResult::Decumbiture { report } = res {
+                    println!(
+                        "Severity: {} — 6th lord {}, Asc lord {}",
+                        report.severity, report.illness_house_lord, report.ascendant_lord
+                    );
+                    println!("Moon: {} ({})", report.moon_sign, report.moon_phase);
+                    for d in &report.crisis_days {
+                        println!("  day {} {} {} — {}", d.day, d.utc, d.moon_phase, d.note);
+                    }
+                }
+            },
+        ),
+        ElectionSubcommand::Mundane { start_jd, end_jd, json } => run_research(
+            ResearchCommand::MundaneReport { start_jd_ut: start_jd, end_jd_ut: end_jd },
+            json,
+            |res| {
+                if let ResearchResult::MundaneReport { report } = res {
+                    println!(
+                        "{} Aries ingress(es), {} grand conjunction(s)",
+                        report.ingresses.len(),
+                        report.grand_conjunctions.len()
+                    );
+                    for i in &report.ingresses {
+                        println!("  ingress {} at {}", i.year, i.utc);
+                    }
+                    for c in &report.grand_conjunctions {
+                        println!(
+                            "  conjunction #{} {} {} trigon_shift={}",
+                            c.cycle_number, c.utc, c.sign_name, c.trigon_shift
+                        );
+                    }
+                }
+            },
+        ),
+        ElectionSubcommand::AlertSet {
+            target_jd,
+            title,
+            category,
+            lead_minutes,
+            note,
+            score,
+            json,
+        } => {
+            let created = crate::patterns::current_utc_jd();
+            let alert = ElectionAlert {
+                id: format!("election-{}", target_jd.round() as i64),
+                title,
+                category,
+                target_jd_ut: target_jd,
+                target_utc: crate::dasha::jd_to_iso_utc(target_jd),
+                lead_minutes,
+                created_utc: crate::dasha::jd_to_iso_utc(created),
+                note,
+                delivered: false,
+                dismissed: false,
+                score,
+            };
+            run_research(
+                ResearchCommand::SetElectionAlert { alert },
+                json,
+                |res| {
+                    if let ResearchResult::ElectionAlerts { alerts } = res {
+                        println!("Election alerts saved: {}", alerts.len());
+                    }
+                },
+            )
+        }
+        ElectionSubcommand::AlertList { json } => run_research(
+            ResearchCommand::ListElectionAlerts,
+            json,
+            |res| {
+                if let ResearchResult::ElectionAlerts { alerts } = res {
+                    println!("Election alerts: {}", alerts.len());
+                    for a in alerts {
+                        println!(
+                            "  [{}] {} {} (lead {}m, delivered={})",
+                            a.id, a.target_utc, a.title, a.lead_minutes, a.delivered
+                        );
+                    }
+                }
+            },
+        ),
+        ElectionSubcommand::AlertDelete { id, json } => run_research(
+            ResearchCommand::DeleteElectionAlert { id },
+            json,
+            |res| {
+                if let ResearchResult::ElectionAlertDeleted { deleted } = res {
+                    println!("Deleted: {deleted}");
+                }
+            },
+        ),
+        ElectionSubcommand::AlertDue { now_jd, json } => run_research(
+            ResearchCommand::DueElectionAlerts { now_jd_ut: now_jd },
+            json,
+            |res| {
+                if let ResearchResult::ElectionAlerts { alerts } = res {
+                    println!("Due election alerts: {}", alerts.len());
+                    for a in alerts {
+                        println!("  [{}] {} {}", a.id, a.target_utc, a.title);
+                    }
+                }
+            },
+        ),
+    }
 }

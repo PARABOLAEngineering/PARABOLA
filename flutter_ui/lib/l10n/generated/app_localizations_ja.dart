@@ -156,6 +156,57 @@ class AppLocalizationsJa extends AppLocalizations {
       '調査者プロフィール、個人のネイタルケース、およびチャートの初期校正を設定します。';
 
   @override
+  String get welcomeSkip => 'スキップ';
+
+  @override
+  String get welcomeNext => '続ける';
+
+  @override
+  String get welcomeBegin => '旅を始める';
+
+  @override
+  String get welcomePage1Title => 'あなたの空、生まれた瞬間';
+
+  @override
+  String get welcomePage1Body =>
+      '出生図は、あなたの正確な時刻と場所における空の肖像です。それは判決ではありません。傾向、才能、緊張、そしてタイミングの地図であり、あなたの内側の天気を語る言語です。';
+
+  @override
+  String get welcomePage2Title => '一つの円、多くの意味';
+
+  @override
+  String get welcomePage2Body =>
+      '黄道十二宮は360°の舞台を十二のサインに分けたものです。十二のスタイルのエネルギーです。十二のハウスは人生の領域を示します。アイデンティティ、お金、家庭、愛、仕事などです。惑星は俳優です。アスペクトは彼らの間の会話です。';
+
+  @override
+  String get welcomePage3Title => '登場人物たちに会う';
+
+  @override
+  String get welcomePage3Body =>
+      '太陽はあなたの核となる目的です。月はあなたの内なる天気です。水星は語り、金星は引き寄せ、火星は行動します。木星は拡大し、土星は限界を教えます。外惑星は世代の潮流を示します。';
+
+  @override
+  String get welcomePage4Title => '空は決して止まらない';
+
+  @override
+  String get welcomePage4Body =>
+      'トランジットは今日の空をあなたの出生図と比較します。プログレッションはあなたがどう展開するかを示します。リターンは新しい章の始まりを示します。エレクションは重要な行為のための瞬間を選ぶ助けになります。チャートは時計であり、檻ではありません。';
+
+  @override
+  String get welcomePage5Title => '多くの伝統、一つの空';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLAはヘレニズム、中世、ヴェーダ、現代、そして実験的なレンズを並べて保持します。伝統はあなたが選び、アプリが一つを強制することは決してありません。すべてのリーディングはその出典と前提を示します。';
+
+  @override
+  String get welcomePage6Title => '設計からしてプライベート';
+
+  @override
+  String get welcomePage6Body =>
+      'すべてはあなたのデバイス上で動作します。アカウントなし、トラッキングなし、クラウド依存なし。あなたのチャート、ノート、研究はあなたの保管庫に留まり、コードは自由でオープンソースです。';
+
+  @override
   String get profileManageSubtitle => '連携したネイタルケース、主要流派、言語、およびチャートの初期設定を管理します。';
 
   @override
@@ -407,6 +458,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => '観測およびソフトウェア注記';
+
+  @override
+  String get kbSectionClarifyingTerms => '用語の整理';
+
+  @override
+  String get kbSectionInDepth => '詳細解説';
 
   @override
   String kbSectionFactoids(int visible, int total) {

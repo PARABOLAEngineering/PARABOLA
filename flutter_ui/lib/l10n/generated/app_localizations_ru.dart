@@ -158,6 +158,57 @@ class AppLocalizationsRu extends AppLocalizations {
       'Настройте профиль исследователя, личную натальную карту и базовую калибровку.';
 
   @override
+  String get welcomeSkip => 'Пропустить';
+
+  @override
+  String get welcomeNext => 'Продолжить';
+
+  @override
+  String get welcomeBegin => 'Начать мой путь';
+
+  @override
+  String get welcomePage1Title => 'Ваше небо в момент вашего рождения';
+
+  @override
+  String get welcomePage1Body =>
+      'Натальная карта — это портрет неба в точное время и в точном месте вашего рождения. Это не приговор. Это карта склонностей, даров, напряжений и сроков — язык, описывающий погоду внутри вас.';
+
+  @override
+  String get welcomePage2Title => 'Один круг, множество значений';
+
+  @override
+  String get welcomePage2Body =>
+      'Зодиак — это сцена в 360°, разделённая на двенадцать знаков: двенадцать стилей энергии. Двенадцать домов обозначают арены жизни — личность, деньги, дом, любовь, работу и многое другое. Планеты — это действующие лица. Аспекты — это разговоры между ними.';
+
+  @override
+  String get welcomePage3Title => 'Знакомьтесь с персонажами';
+
+  @override
+  String get welcomePage3Body =>
+      'Солнце — ваша глубинная цель. Луна — ваша внутренняя погода. Меркурий говорит, Венера притягивает, Марс действует. Юпитер расширяет, Сатурн учит пределам. Внешние планеты отмечают поколенческие приливы.';
+
+  @override
+  String get welcomePage4Title => 'Небо никогда не останавливается';
+
+  @override
+  String get welcomePage4Body =>
+      'Транзиты сравнивают сегодняшнее небо с вашей натальной картой. Прогрессии показывают, как вы раскрываетесь. Возвращения отмечают новые главы. Элекции помогают выбрать момент для важного действия. Карта — это часы, а не клетка.';
+
+  @override
+  String get welcomePage5Title => 'Много традиций, одно небо';
+
+  @override
+  String get welcomePage5Body =>
+      'PARABOLA объединяет эллинистическую, средневековую, ведическую, современную и экспериментальную оптику. Вы выбираете традицию; приложение никогда не навязывает одну. Каждое прочтение показывает свой источник и свои допущения.';
+
+  @override
+  String get welcomePage6Title => 'Приватность по замыслу';
+
+  @override
+  String get welcomePage6Body =>
+      'Всё работает на вашем устройстве. Никакого аккаунта, никакого отслеживания, никакой зависимости от облака. Ваши карты, заметки и исследования остаются в вашем хранилище — а код бесплатен и открыт.';
+
+  @override
   String get profileManageSubtitle =>
       'Управляйте связанной натальной картой, основной традицией, языками и настройками карты.';
 
@@ -417,6 +468,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kbSectionObsNotes => 'НАБЛЮДЕНИЯ И ПРОГРАММНЫЕ ЗАМЕТКИ';
+
+  @override
+  String get kbSectionClarifyingTerms => 'ПОЯСНЕНИЕ ТЕРМИНОВ';
+
+  @override
+  String get kbSectionInDepth => 'ПОДРОБНО';
 
   @override
   String kbSectionFactoids(int visible, int total) {

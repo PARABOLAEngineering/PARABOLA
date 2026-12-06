@@ -84,6 +84,22 @@ Elevation policy: `SeaLevelZero` (`0.0 m`, standard Drik/JHora) vs `TopographicS
 | **Master / Strength** | Shadbala, Vimsopaka, Ashtakavarga | Swami & Rashi Bala, 7/8 Chara Karakas | **Panchavargeeya Bala**, Varshesha | ABCD Significators & CSL | **Oikodespotes & Kurios** | **Almuten Figuris** (Ibn Ezra) | Chart Ruler / Final Dispositor |
 | **Timing** | Vimshottari (L1–5), Ashtottari, Kalachakra, Yogini | Chara, Narayana, Sthira, Shoola | Muntha, Mudda, Patyayini | Vimshottari Star/Sub/Sub-Sub + RP | **ZR (L1–8)**, Profections, Distributions | Firdaria, Profections, Primary Directions | Progressions, Solar Arc, Returns |
 
+### 5.1 Aspect orb profiles (`DefaultChartSettings.orb_profile`)
+
+Flat per-aspect orbs (`ASPECT_STD`: conj/opp 8°, trine/square 6°, sextile 4°, quincunx 3°) remain the default for modern work. Traditional work should select the **planetary moiety** profile, where each classical planet has a full orb radius and the aspect's maximum separation from exactness is half the sum of the two radii.
+
+| Planet | Full orb radius | Moiety pair example |
+| :--- | :---: | :--- |
+| Sun | 15° | Sun–Moon → (15+12)/2 = **13.5°** |
+| Moon | 12° | Mercury–Saturn → (7+9)/2 = **8°** |
+| Mercury | 7° | Mars–Jupiter → (8+9)/2 = **8.5°** |
+| Venus | 7° | Sun–Saturn → (15+9)/2 = **12°** |
+| Mars | 8° | |
+| Jupiter | 9° | |
+| Saturn | 9° | |
+
+Profiles: `standard`, `tight` (×0.6), `wide` (×1.35), `luminary_boost` (×1.25 for Sun/Moon aspects), `hellenistic_3deg` (uniform 3° cap), `uranian_1_5deg` (uniform 1.5°), `moiety_classical` (five Ptolemaic aspects only, classical planets only; minor aspects and non-classical bodies fall back to the flat base orb), `custom` (×`orb_scale`). Radii follow Demetra George / Lilly as corroborated by `astro-kb` notes. See [CORPUS_CONVENTIONS_AUDIT.md](CORPUS_CONVENTIONS_AUDIT.md) §2.1.
+
 ---
 
 ## 6. Serializable `parabola-profile-v1` Schema & Provenance (`PPROF-v1`)
@@ -142,6 +158,75 @@ Stored as open human-readable JSON/TOML under `$PARABOLA_VAULT/profiles/<id>.jso
   }
 }
 ```
+
+## 7. Progressions, returns, and the electional suite
+
+Every item below is exposed three ways: as a Rust engine function, as a
+`ResearchCommand` intent (`Command::Research` on the Aphelion intent bus), and
+as a CLI subcommand and Observatory panel.
+
+### 7.1 Secondary progressions and solar arc
+- **Secondary progression** (`compute_secondary_progression_chart`): the
+  day-for-a-year key, 1 ephemeris day after birth = 1 tropical year of life
+  (`age_days = (target_jd − birth_jd) / 365.24219878`). Houses are recomputed at
+  the progressed moment for the birthplace. Intent `secondary_progression`;
+  CLI `parabola tropical progressed`.
+- **Solar arc directions** (`compute_solar_arc_chart`): the progressed Sun's
+  day-for-a-year displacement is added to every natal body; natal houses and
+  angles are retained so directed bodies can be read against the radix.
+- **Explicit returns** (`compute_planet_return`): a root find on the body's
+  longitude against its natal value, backed off by a body-specific orbital
+  period. Works for Sun, Moon, Mercury … Pluto, not just the luminaries. Intent
+  `planetary_return`; CLI `parabola tropical planet-return --body Jupiter`.
+  The dedicated solar/lunar path (`compute_solar_or_lunar_return`) remains the
+  fast default for the two luminaries.
+
+### 7.2 Planetary hours
+`compute_planetary_hours` divides the **computed** sunrise-to-sunset arc into
+twelve unequal day hours and sunset-to-next-sunrise into twelve unequal night
+hours, then walks the Chaldean sequence from the planetary day ruler. At
+latitudes where the Sun neither rises nor sets the function returns
+`polar_regime: true` with a status note rather than inventing hours.
+
+### 7.3 Horary judgment
+`judge_horary` assigns the Ascendant ruler to the querent and the ruler of the
+chosen quesited house to the matter. It reports applying/separating contacts,
+translation of light, refranation, prohibition, reception, essential dignity,
+and Moon void-of-course. The verdict string (`perfects`, `translation`,
+`refranation`, `prohibition`, `no perfection`) is heuristic guidance over these
+factors, never a deterministic prediction.
+
+### 7.4 Decumbiture and mundane cycles
+- **Decumbiture** (`compute_decumbiture`) reads the 6th lord and Ascendant lord
+  and flags the classical crisis days (7, 14, 21, 28) from the Moon's phase.
+- **Mundane** (`compute_mundane_report`) lists Aries ingresses and
+  Jupiter–Saturn grand conjunctions in a window, marking trigon shifts.
+
+### 7.5 Electional search and alerts
+`search_elections` scans moments at a configurable step and scores six weighted
+components: planetary day/hour rulers, Moon sign and phase, Ascendant lord
+condition, essential dignity of the category significators, aspect contacts,
+and a void-of-course veto. Category significators:
+
+| Category | Primary | Secondary |
+| :--- | :--- | :--- |
+| Marriage | Venus | Moon |
+| Business / Legal | Mercury | Jupiter |
+| Travel | Moon | Mercury |
+| Surgery | Moon | Saturn *(watched as hazard, inverted)* |
+| Real estate / Home / Childbirth | Moon | Venus |
+| General | Sun | Moon |
+
+Optional `include_horary_judgment` applies the horary verdict as an extra
+filter. Results carry `ELECTION_DISCLAIMER`: traditional heuristic guidance,
+not deterministic prediction or professional advice.
+
+Custom elections are stored in `<vault>/election_alerts.json`. An alert becomes
+due when `target_jd_ut − lead_minutes/(24·60)` is reached; the notification bus
+surfaces it under category `election`, honours the `elections` preference
+toggle, and mirrors delivery/dismissal back into the election store. CLI:
+`parabola elections search|hours|horary|decumbiture|mundane|alert-set|
+alert-list|alert-delete|alert-due`.
 
 ### Canonical Provenance Separation
 - **`L1SID-v1-<128bit>`** (`LaminarOne/src/sidereal/diagnostics.rs`): Covers Stage 1–5 astronomical frame & ayanamsha transform **unchanged** — guarantees zero breakage of existing tests and exports.
