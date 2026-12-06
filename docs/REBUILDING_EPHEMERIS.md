@@ -53,7 +53,8 @@ one. Until a converter is added, a rebuild from scratch must take
 ## If you can't download 4 GB
 
 `scripts/fetch_ephemeris_blob.sh` fetches the already-packed mobile blob
-named in `ephe/EPHE_SOURCE` and checks its SHA-256.
+named in `ephe/EPHE_SOURCE` (as verified shards, or as one file if the pin names
+`url=`) and checks its SHA-256.
 
 ## Hosting the packed blob as GitHub shards
 
@@ -70,6 +71,11 @@ keeps each part under **20 MiB**. For the current mobile blob (123.6 MiB) that i
 10 parts of about 12.4 MiB. Every part and the reassembled blob are checked by
 SHA-256. The output lives in `core/LaminarOne/ephe/shards/` (git-ignored) and
 contains `ephe_blob.parts.json`.
+
+The current mobile blob is published as the `ephemeris-mobile-2` release
+(whole-blob SHA `fe19e4e1…aedc0`), and `EPHE_SOURCE` pins its manifest. A
+download of that release through `fetch_ephemeris_blob.sh` was verified
+end-to-end: ten part checks, one concatenation, one final SHA.
 
 `scripts/publish_ephemeris_release.sh TAG` packs, shards, uploads every part
 plus the manifest as GitHub release assets, and pins the manifest in

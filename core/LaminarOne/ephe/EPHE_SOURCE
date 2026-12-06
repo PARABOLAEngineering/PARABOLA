@@ -1,5 +1,7 @@
 # Packed ephemeris for source builds that cannot regenerate it (F-Droid).
 # Written by scripts/publish_ephemeris_release.sh; read by scripts/fetch_ephemeris_blob.sh.
 profile=mobile
-url=https://github.com/PARABOLAEngineering/PARABOLA/releases/download/ephemeris-mobile-1/ephe_blob_mobile.bin
-sha256=82e5467631a83024edae2859d40317ff0caedd76e6c89604d69ef62e98ad0a84
+manifest_url=https://github.com/PARABOLAEngineering/PARABOLA/releases/download/ephemeris-mobile-2/ephe_blob.parts.json
+manifest_sha256=499bc52a4e1b0a880631d312ed8209282922e3d2512ef9a8828822b23bc2b147
+sha256=fe19e4e1c691a42354b899d30e1a2115a67c185ad31624f1b2e7bcb14e9aedc0
+part_count=10
