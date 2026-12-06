@@ -6,18 +6,32 @@
 # Needs the JPL inputs in core/LaminarOne/ephe unless a packed file is given.
 set -euo pipefail
 
+# Every temp directory we create is removed on exit, including when an upload
+# fails halfway; the parts can be hundreds of megabytes.
+WORK_DIRS=()
+cleanup() {
+  if [ "${#WORK_DIRS[@]}" -gt 0 ]; then
+    rm -rf "${WORK_DIRS[@]}"
+  fi
+}
+trap cleanup EXIT
+
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TAG="${1:?usage: $0 TAG [packed-blob]}"
 REPO="${PARABOLA_RELEASE_REPO:-PARABOLAEngineering/PARABOLA}"
 PROFILE="${PARABOLA_EPHE_PROFILE:-mobile}"
 BLOB="${2:-}"
 if [ -z "$BLOB" ]; then
-  BLOB="$(mktemp -d)/ephe_blob.bin"
+  PACK_DIR="$(mktemp -d)"
+  WORK_DIRS+=("$PACK_DIR")
+  BLOB="$PACK_DIR/ephe_blob.bin"
   python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" \
     --profile "$PROFILE" --output "$BLOB"
 fi
 
-PARTS_DIR="$(mktemp -d)/ephe_blob.parts"
+PARTS_ROOT="$(mktemp -d)"
+WORK_DIRS+=("$PARTS_ROOT")
+PARTS_DIR="$PARTS_ROOT/ephe_blob.parts"
 python3 "$ROOT_DIR/scripts/shard_ephemeris_blob.py" \
   --input "$BLOB" \
   --output-dir "$PARTS_DIR" \
