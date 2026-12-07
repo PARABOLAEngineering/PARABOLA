@@ -2,8 +2,8 @@
 
 **Scope:** The `astro-kb` note corpus (227 read books, including 36 Faces and 31 OCR-recovered scans) checked against the astrology code in `crates/parabola-astro` and `crates/parabola-store`. The goal is to confirm that implemented conventions match the primary sources, and to surface techniques the corpus describes that the app does not yet implement.
 
-**Date:** 2026-12-06  
-**Corpus snapshot:** 78,841 compiled notes; 36 Faces (438 notes) fully read and OCR-complete. Seven books remain skip-only for documented extraction reasons (see §6).
+**Date:** 2026-12-07
+**Corpus snapshot:** 116,521 compiled notes from 224 books (227 books read, 7 skip-only for documented extraction reasons); 36 Faces (438 notes) fully read and OCR-complete. Every figure/page review item has been resolved (§6).
 
 ---
 
@@ -176,4 +176,4 @@ Every new public function has an intent-bus entry, a CLI subcommand, and a
 
 - The BPHS `L` line spans are unreliable because the PDF extracts two-column text out of order; conclusions above rest on the note text and canonical values (337 SAV, 49/52 BAV, exaltation degrees), not on line refs.
 - A full local OCR pass (300 dpi + Tesseract) recovered 31 scanned books that had no text layer, including Lilly *Christian Astrology*, Gadbury's *Doctrine of Nativities*, Al-Buruni's *India*, Crowley, Partridge, Sepharial, Culpepper and Volguine. Those books are now read into the corpus, so the horary, electional and medical sections rest on primary sources rather than secondary summaries. Three Internet Archive epubs (Krishnamurti Padhdhati, Adawal's *Yogas*, Raman's *Hindu Predictive Astrology*) remain skip-only: their automatic OCR is ~35 % accurate and they carry no page images to re-OCR. A corrupt composite-chart scan and a 3-page symbol-font fragment are also unrecoverable.
-- 7,455 figure/page items sit in `review/QUEUE.md`; they need a vision reviewer and do not affect the numeric conventions audited here.
+- All 7,472 figure/page review items are resolved (0 open). A vision pass with `deepseek-v4-flash-vision-exp` added 36,349 figure/page notes; 36,356 notes are tagged `#needs-check` because glyphs, degrees and low-accuracy OCR tables deserve a second look. A duplicate review-ID collision was repaired during the pass: 27 notes were reassigned to their correct books and the queue now has unique IDs. These figure notes do not change the numeric conventions audited here.
