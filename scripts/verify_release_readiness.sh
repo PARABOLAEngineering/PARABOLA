@@ -229,7 +229,7 @@ for wf in .github/workflows/ci.yml .github/workflows/release.yml; do
   check_grep -F "run_legacy_parity_suite.sh" "$wf enforces run_legacy_parity_suite.sh" "$wf must run scripts/run_legacy_parity_suite.sh" "$wf"
 done
 
-for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release; do
+for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release publish-snap-store publish-flathub; do
   check_grep -E "^  ${job}:" ".github/workflows/release.yml includes job $job" ".github/workflows/release.yml missing job $job" .github/workflows/release.yml
 done
 
