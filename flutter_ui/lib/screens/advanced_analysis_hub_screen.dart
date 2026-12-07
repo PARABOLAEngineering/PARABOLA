@@ -456,6 +456,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           Map<String, dynamic>? elections;
           Map<String, dynamic>? hours;
           Map<String, dynamic>? mundane;
+          Map<String, dynamic>? decumbiture;
           List<Map<String, dynamic>> alerts = const [];
           try {
             // Rank the best available windows; the panel labels grades and
@@ -490,12 +491,22 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
             );
           } catch (_) {}
           try {
+            decumbiture = await b.getDecumbiture(
+              jdUt: now,
+              lat: _lat,
+              lon: _lon,
+              hsys: _hsys,
+              siderealAyanamsa: _ayanamsa,
+            );
+          } catch (_) {}
+          try {
             alerts = await b.listElectionAlerts();
           } catch (_) {}
           data = {
             'elections': elections?['report'],
             'hours': hours?['report'],
             'mundane': mundane?['report'],
+            'decumbiture': decumbiture?['report'],
             'alerts': alerts,
           };
           break;

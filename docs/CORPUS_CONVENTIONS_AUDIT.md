@@ -61,7 +61,7 @@ Current profiles (`tight`, `wide`, `hellenistic_3deg`, `uranian_1_5deg`, `lumina
 
 **Recommendation:** Add a `moiety` orb profile (`moiety_classical`) with per-planet orb radii (Sun 15, Moon 12, Mercury 7, Venus 7, Mars 8, Jupiter 9, Saturn 9; optionally a Browne variant). Keep the existing profiles for modern work. The moiety profile should be selectable per chart profile and exposed in `CALCULATION_CONVENTIONS.md`. This is the single highest-value correctness fix.
 
-**Status:** Implemented in `chart_calc.rs` (`classical_moiety_orb` + `moiety_classical` branch) and registered in `chart_settings.rs`; the five Ptolemaic aspects use `(orb_a + orb_b)/2`, non-classical bodies fall back to the flat base orb.
+**Status:** Implemented in `chart_calc.rs` (`classical_moiety_orb` + `moiety_classical` branch) and registered in `chart_settings.rs`; the five Ptolemaic aspects use `(orb_a + orb_b)/2`, non-classical bodies fall back to the flat base orb. End-to-end test `moiety_profile_accepts_jupiter_saturn_trine_at_nine_degrees_only` proves a Jupiter–Saturn trine is in orb at a 9° separation and out of orb at 10°.
 
 ### 2.2 `hellenistic_3deg` equals a modern tight orb, not Hellenistic practice
 
@@ -106,15 +106,18 @@ Corpus: 43 notes. The junction zones at Pisces–Aries, Cancer–Leo and Scorpio
 
 ### 3.4 Medical astrology / decumbiture (medium value)
 
-Corpus: 38 decumbiture notes, 138 medical notes. No decumbiture chart or medical significator module exists. This is a whole sub-tradition (the 6th/12th/8th houses, the Moon and the ascendant for the body, the Lord of the 6th for illness).
-
-Recommendation: a decumbiture report reusing existing dignity/lots/house machinery, not a new engine.
+**Status:** ✅ Implemented in `tropical/decumbiture.rs`. The report reads the
+6th-house (illness) lord and Ascendant lord, and also reports the 8th-house
+(death) and 12th-house (confinement / end of the illness) lords, together with
+the Moon's condition and the septenary crisis days. It is advisory, never
+medical advice.
 
 ### 3.5 Mundane ingress and grand conjunction timeline (medium value)
 
-Corpus: grand conjunction 2 notes, mundane ingress 1. The app has ingress-related code in `lunations.rs`/planner but no dedicated mundane module for Aries ingresses, eclipse cycles, or the Jupiter–Saturn conjunction series (the 20-year cycle and the trigon shift).
-
-Recommendation: a mundane timeline built on existing lunation/eclipse primitives.
+**Status:** ✅ Implemented in `tropical/mundane.rs`. `compute_mundane_report`
+lists Aries ingresses and the Jupiter–Saturn grand conjunction series in a
+window, marking trigon shifts. CLI `parabola elections mundane`; surfaced in the
+Electional Lab panel.
 
 ### 3.6 Vedic items — status
 
@@ -154,7 +157,7 @@ This satisfies the requirement that 36 Faces content enrich the canonical `Knowl
 2. ✅ **Planetary hours + electional scorer** — `tropical/planetary_hours.rs` (unequal hours, Chaldean sequence, local-day resolution, polar guard) and `tropical/electional.rs` (six weighted components, category significators, optional horary filter, void-of-course veto, disclaimer). CLI `parabola elections search|hours`.
 3. ✅ **Horary judgment module** — `tropical/horary.rs`: applying/separating contacts, translation (Sun included), collection of light, refranation attributed to the applying body, prohibition, besiegement, five-dignity mutual reception, and Moon void-of-course; unit-tested against raw charts.
 4. ✅ **Secondary progressions, solar arc, explicit returns** — `compute_secondary_progression_chart`, `compute_solar_arc_chart` and the generic `compute_planet_return` are wired through the intent bus, CLI and Observatory panels. See `CALCULATION_CONVENTIONS.md` §7.
-5. ✅ **Decumbiture report** — `tropical/decumbiture.rs` (6th/Asc lord, crisis days 7/14/21/28).
+5. ✅ **Decumbiture report** — `tropical/decumbiture.rs` (6th/Asc, 8th and 12th lords, crisis days 7/14/21/28).
 6. ✅ **Mundane ingress/grand conjunction timeline** — `tropical/mundane.rs`.
 7. ✅ **Custom-election alerts** — `election_store.rs` + notification-bus category `election`, with configurable lead time and delivery mirroring.
 8. ✅ **Gandanta flag** — `vedic/gandanta.rs` computes the three junctions, Ganda Moola and Abhukta Mula with a configurable orb, carried on `NakshatraAdvInfo` and surfaced in the CLI and Nakshatra panel.

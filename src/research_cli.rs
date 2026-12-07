@@ -1184,8 +1184,12 @@ pub fn handle_election_cli(a: ElectionArgs) -> RecoveryResult<()> {
             |res| {
                 if let ResearchResult::Decumbiture { report } = res {
                     println!(
-                        "Severity: {} — 6th lord {}, Asc lord {}",
-                        report.severity, report.illness_house_lord, report.ascendant_lord
+                        "Severity: {} — 6th lord {}, Asc lord {}, 8th lord {}, 12th lord {}",
+                        report.severity,
+                        report.illness_house_lord,
+                        report.ascendant_lord,
+                        report.death_house_lord,
+                        report.twelfth_house_lord
                     );
                     println!("Moon: {} ({})", report.moon_sign, report.moon_phase);
                     for d in &report.crisis_days {

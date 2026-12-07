@@ -1077,6 +1077,42 @@ pub(crate) fn compute_chart_aspects(
 mod moiety_tests {
     use super::*;
 
+    fn probe_body(id: i32, name: &str, lon: f64) -> AnalyzedPlanet {
+        AnalyzedPlanet {
+            id,
+            name: name.to_string(),
+            lon,
+            lat: 0.0,
+            dist: 1.0,
+            speed_lon: 1.0,
+            ra: lon,
+            dec: 0.0,
+            is_retrograde: false,
+            is_out_of_bounds: false,
+            sign_index: ((lon / 30.0) as u8) % 12,
+            sign_name: "Aries".to_string(),
+            deg: 0,
+            min: 0,
+            sec: 0,
+            house: 1,
+            dignity: None,
+            nakshatra: None,
+            nakshatra_index: None,
+            nakshatra_pada: None,
+            nakshatra_lord: None,
+            antiscion_lon: 0.0,
+            contra_antiscion_lon: 0.0,
+            d1_sign_index: None,
+            varga_part_index: None,
+            is_vargottama: None,
+            is_pushkara_navamsa: None,
+            is_pushkara_bhaga: None,
+            d60_deity: None,
+            d60_is_benefic: None,
+            constellation: None,
+        }
+    }
+
     #[test]
     fn classical_moiety_orbs_match_tradition() {
         assert_eq!(classical_moiety_orb(SE_SUN as i32), 15.0);
@@ -1097,5 +1133,28 @@ mod moiety_tests {
             + classical_moiety_orb(SE_SATURN as i32))
             / 2.0;
         assert_eq!(merc_sat, 8.0);
+    }
+
+    #[test]
+    fn moiety_profile_accepts_jupiter_saturn_trine_at_nine_degrees_only() {
+        let mut settings = DefaultChartSettings::default();
+        settings.aspect_set = "ptolemaic".to_string();
+        settings.orb_profile = "moiety_classical".to_string();
+
+        let accepts_trine = |sep: f64| {
+            let planets = [
+                probe_body(SE_JUPITER as i32, "Jupiter", 0.0),
+                probe_body(SE_SATURN as i32, "Saturn", sep),
+            ];
+            compute_chart_aspects(&planets, &[1.0, 1.0], Some(&settings))
+                .iter()
+                .any(|a| a.aspect_name == "Trine")
+        };
+
+        // Jupiter 9° + Saturn 9° half-sum to 9°: a 9° trine is in orb.
+        assert!(accepts_trine(129.0));
+        // Just past the moiety the trine drops out; the modern flat 6° would
+        // already have rejected it, so this proves the profile is active.
+        assert!(!accepts_trine(130.0));
     }
 }

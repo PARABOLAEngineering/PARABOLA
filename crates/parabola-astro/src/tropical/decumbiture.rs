@@ -43,6 +43,10 @@ pub struct CrisisDay {
 pub struct DecumbitureReport {
     pub illness_house_lord: String,
     pub ascendant_lord: String,
+    /// Lord of the 8th (death) sign — the classical mortality significator.
+    pub death_house_lord: String,
+    /// Lord of the 12th (confinement / end of the illness) sign.
+    pub twelfth_house_lord: String,
     pub moon_sign: String,
     pub moon_phase: String,
     /// "crisis" | "guarded" | "hopeful".
@@ -137,8 +141,12 @@ pub fn compute_decumbiture(
 
     let illness_sign = house_sign(analysis, 6);
     let asc_sign = house_sign(analysis, 1);
+    let death_sign = house_sign(analysis, 8);
+    let twelfth_sign = house_sign(analysis, 12);
     let illness_house_lord = sign_domicile_lord(illness_sign).name().to_string();
     let ascendant_lord = sign_domicile_lord(asc_sign).name().to_string();
+    let death_house_lord = sign_domicile_lord(death_sign).name().to_string();
+    let twelfth_house_lord = sign_domicile_lord(twelfth_sign).name().to_string();
 
     let (moon_lon, sun_lon) = natal_lunation(analysis)?;
     let moon_sign = raw_sign(moon_lon);
@@ -233,6 +241,11 @@ pub fn compute_decumbiture(
             "The 6th-house lord is {illness_house_lord}; the Ascendant lord is {ascendant_lord}."
         ),
         format!(
+            "The 8th-house (death) sign is {} ruled by {death_house_lord}; the 12th-house (confinement and the illness's end) sign is {} ruled by {twelfth_house_lord}.",
+            sign_name(death_sign),
+            sign_name(twelfth_sign)
+        ),
+        format!(
             "The Moon is in {} at the decumbiture, {}.",
             sign_name(moon_sign),
             moon_phase
@@ -260,6 +273,8 @@ pub fn compute_decumbiture(
     Ok(DecumbitureReport {
         illness_house_lord,
         ascendant_lord,
+        death_house_lord,
+        twelfth_house_lord,
         moon_sign: sign_name(moon_sign).to_string(),
         moon_phase: moon_phase.to_string(),
         severity: severity.to_string(),
@@ -292,6 +307,8 @@ mod tests {
             "crisis" | "guarded" | "hopeful"
         ));
         assert!(!report.illness_house_lord.is_empty());
+        assert!(!report.death_house_lord.is_empty());
+        assert!(!report.twelfth_house_lord.is_empty());
         assert!(!report.notes.is_empty());
         assert!(report.crisis_days.iter().all(|c| c.jd_ut.is_finite()));
     }

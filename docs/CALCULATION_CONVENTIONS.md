@@ -207,8 +207,11 @@ mechanism. The verdict string (`perfects`, `translation`, `collection`,
 factors, never a deterministic prediction.
 
 ### 7.4 Decumbiture and mundane cycles
-- **Decumbiture** (`compute_decumbiture`) reads the 6th lord and Ascendant lord
-  and flags the classical crisis days (7, 14, 21, 28) from the Moon's phase.
+- **Decumbiture** (`compute_decumbiture`) reads the 6th-house (illness) lord and
+  Ascendant lord as the primary significators, and reports the 8th-house (death)
+  and 12th-house (confinement / end of the illness) lords alongside them. It
+  flags the classical crisis days (7, 14, 21, 28) from the Moon's phase. These
+  are advisory notes, never medical advice.
 - **Mundane** (`compute_mundane_report`) lists Aries ingresses and
   Jupiter–Saturn grand conjunctions in a window, marking trigon shifts.
 

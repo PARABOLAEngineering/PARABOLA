@@ -886,6 +886,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
   final elections = (root['elections'] as Map?)?.cast<String, dynamic>();
   final hours = (root['hours'] as Map?)?.cast<String, dynamic>();
   final mundane = (root['mundane'] as Map?)?.cast<String, dynamic>();
+  final decumbiture = (root['decumbiture'] as Map?)?.cast<String, dynamic>();
   final alerts = asMapList(root['alerts']);
 
   final candidates = asMapList(elections?['candidates']);
@@ -1011,12 +1012,12 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
                 ],
               ),
             ],
-            if (asMapList(elections?['notes']).isNotEmpty) ...[
+            if (((elections?['notes'] as List?) ?? const []).isNotEmpty) ...[
               const SizedBox(height: 8),
-              ...asMapList(elections?['notes'])
+              ...((elections?['notes'] as List?) ?? const [])
                   .take(4)
                   .map((n) => Text(
-                        '• ${n['note'] ?? n}',
+                        '• $n',
                         style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                       )),
             ],
@@ -1093,6 +1094,47 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
               ),
           ],
         ),
+      ),
+      const SizedBox(height: 10),
+      AstroSectionCard(
+        key: const Key('obs_panel_decumbiture'),
+        title: 'Decumbiture — Crisis Days',
+        subtitle: decumbiture == null
+            ? 'No decumbiture report for this moment'
+            : 'Severity: ${decumbiture['severity'] ?? '—'} • 6th lord ${decumbiture['illnessHouseLord'] ?? '—'} • 8th lord ${decumbiture['deathHouseLord'] ?? '—'} • 12th lord ${decumbiture['twelfthHouseLord'] ?? '—'}',
+        icon: PIcons.hourglass_bottom_rounded,
+        child: decumbiture == null
+            ? Text(
+                'Cast a chart to read the illness significators and the septenary crisis days.',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (asMapList(decumbiture['crisisDays']).isNotEmpty)
+                    AstroScrollableDataTable(
+                      columns: const ['Day', 'UTC', 'Phase', 'Note'],
+                      rows: asMapList(decumbiture['crisisDays'])
+                          .map((c) => [
+                                '${c['day'] ?? ''}',
+                                '${c['utc'] ?? ''}',
+                                '${c['moonPhase'] ?? ''}',
+                                '${c['note'] ?? ''}',
+                              ])
+                          .toList(),
+                    ),
+                  ...((decumbiture['notes'] as List?) ?? const [])
+                      .take(4)
+                      .map((n) => Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              '• $n',
+                              style: TextStyle(
+                                  color: AppTheme.textMuted, fontSize: 11.5),
+                            ),
+                          )),
+                ],
+              ),
       ),
       const SizedBox(height: 10),
       AstroSectionCard(
