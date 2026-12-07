@@ -46,6 +46,7 @@ const RAW_CATALOG: &[(&str, &str, &str, &str, &str, &str, &[&str], Option<&str>)
     entry("dasha_explorer", "Dasha Explorer (Vimshottari L1–L5)", "dasha_or_timing_widget", "jyotish", "standard", "Exact u128 Vimshottari L1–L5, Yogini, Ashtottari, Dwisaptati, Shattrimshat & Kalachakra", &["dasha", "vimshottari", "yogini", "ashtottari", "dwisaptati", "shattrimshat", "kalachakra", "mahadasha", "prana"], Some("kb://traditions/dasha-systems")),
     entry("jaimini", "Jaimini Sutras Observatory", "observatory_page", "jyotish", "advanced", "7/8 Chara Karakas, Karakamsa/Svamsa, AL/UL/A2–12, Rashi Drishti, Argala & Chara/Narayana Dashas", &["jaimini", "atmakaraka", "karakamsa", "arudha", "upapada", "argala", "rashi drishti", "chara dasha", "narayana"], Some("kb://traditions/jaimini-sutras")),
     entry("nakshatra_explorer", "Nakshatra & Compatibility Explorer", "observatory_page", "jyotish", "standard", "27 Lunar Mansions + Intercalary Abhijit, Navatara, Tara/Chandra Bala, Gandanta junctions & 36-pt Ashtakoota", &["nakshatra", "abhijit", "tara bala", "chandra bala", "vedha", "ashtakoota", "koota", "gandanta", "ganda moola", "abhukta mula"], Some("kb://traditions/nakshatras-lunar-mansions")),
+    entry("sudarshana_chakra", "Sudarshana Chakra (Three-Frame Overlay)", "special_point_or_overlay", "jyotish", "advanced", "Lagna, Chandra and Surya reference frames of the same grahas, marking consistently strong or dusthana placements", &["sudarshana", "sudarshana chakra", "chandra chakra", "surya chakra", "three frame"], Some("kb://traditions/nakshatras-lunar-mansions")),
     entry("yogas_explorer", "Classical Yogas & Neecha Bhanga", "observatory_page", "jyotish", "advanced", "5-State Strength Qualification: Pancha Mahapurusha, Neecha Bhanga, Rajayogas, Sunapha/Anapha/Durudhara, Adhi, Amala, Kamala & Arishtas", &["yoga", "ruchaka", "shasha", "gajakesari", "neecha bhanga", "rajayoga", "vipareeta", "kala sarpa", "sunapha", "anapha", "durudhara", "adhi yoga", "amala", "kamala", "abja"], Some("kb://traditions/shadbala-and-avasthas")),
     entry("panchanga", "Daily Panchanga (5 Limbs)", "observatory_page", "jyotish", "standard", "Tithi, Vara, Nakshatra, Yoga, Karana, Rahu/Yamaganda/Gulika Kalam, Choghadiya & Hora", &["panchanga", "tithi", "vara", "karana", "rahu kalam", "choghadiya", "hora", "panchaka"], Some("kb://traditions/panchanga-muhurta")),
     entry("muhurta", "Electional Muhurta Finder", "observatory_page", "jyotish", "advanced", "7-Activity Muhurta Filter: Travel, Marriage, House Entry, Business, Learning & Medical", &["muhurta", "abhijit muhurta", "election", "griha pravesha", "vivaha"], Some("kb://traditions/panchanga-muhurta")),
@@ -244,6 +245,16 @@ pub fn evaluate_pinned_features(
                 "panchanga" => crate::panchanga::compute_panchanga_report(jd_ut, lat, lon, &Default::default()).map(|p| {
                     (format!("{} • {}", p.tithi_name, p.nakshatra_name), format!("{} | Hora {}", p.vara_name, p.hora_lord))
                 }).unwrap_or_else(|_| ("Daily Panchanga".into(), "5 Limbs & Muhurta".into())),
+                "sudarshana_chakra" => chart_sid.as_ref().map(|a| {
+                    let mut lons = [f64::NAN; 7];
+                    for g in crate::vedic::Graha::ALL {
+                        if let Some(p) = a.planets.iter().find(|p| p.id == g.body_id()) {
+                            lons[g.idx()] = p.lon;
+                        }
+                    }
+                    let rep = crate::vedic::sudarshana::compute_sudarshana(&lons, a.asc, None);
+                    (format!("Lagna {} • Moon {} • Sun {}", rep.lagna_sign, rep.chandra_sign, rep.surya_sign), "Three-frame Sudarshana overlay".into())
+                }).unwrap_or_else(|| ("Sudarshana Chakra".into(), "Three-frame overlay".into())),
                 _ => (meta.map(|m| m.title.clone()).unwrap_or_else(|| pin.id.clone()), meta.map(|m| m.subtitle.clone()).unwrap_or_default()),
             };
             PinnedFeatureEvaluation {

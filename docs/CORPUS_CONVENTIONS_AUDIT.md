@@ -133,8 +133,11 @@ Electional Lab panel.
   Kshobhita, with Saturn/benefic company folded into Kshudhita/Mudita.
 - **Shayanadi avasthas** (12-state star/ghati formula, 1 BPHS note) — still open;
   low user-facing value and ambiguous in the extracted text.
-- **Sudarshana chakra** (16 notes / 3 slugs) and **Sarvatobhadra** (4 / 2) —
-  still open; multi-chart overlays, moderate effort.
+- **Sudarshana chakra** — ✅ implemented in `vedic/sudarshana.rs`: the Lagna,
+  Chandra and Surya reference frames with strong/mixed/weak composite flags;
+  CLI `parabola jyotish sudarshana`, feature-registry entry `sudarshana_chakra`.
+- **Sarvatobhadra** (4 notes / 2 slugs) — still open; the 9×9 transit/vedha
+  grid is a substantial separate layout, low user-facing value.
 - **Ashtakoota** — ✅ implemented (36-point matching in `nakshatra_adv.rs`).
 
 ---
@@ -161,7 +164,7 @@ This satisfies the requirement that 36 Faces content enrich the canonical `Knowl
 6. ✅ **Mundane ingress/grand conjunction timeline** — `tropical/mundane.rs`.
 7. ✅ **Custom-election alerts** — `election_store.rs` + notification-bus category `election`, with configurable lead time and delivery mirroring.
 8. ✅ **Gandanta flag** — `vedic/gandanta.rs` computes the three junctions, Ganda Moola and Abhukta Mula with a configurable orb, carried on `NakshatraAdvInfo` and surfaced in the CLI and Nakshatra panel.
-9. ✅ **Vedic Moon and solar yogas** — Sunapha/Anapha/Durudhara, Adhi, Amala and Kamala/Abja added to `vedic/yogas.rs`; the Lajjitadi avastha set completed with Trushita and Kshobhita in `vedic/shadbala.rs`. Shayanadi avasthas, Sudarshana and Sarvatobhadra remain open (see §3.6).
+9. ✅ **Vedic Moon and solar yogas** — Sunapha/Anapha/Durudhara, Adhi, Amala and Kamala/Abja added to `vedic/yogas.rs`; the Lajjitadi avastha set completed with Trushita and Kshobhita in `vedic/shadbala.rs`; Sudarshana Chakra added in `vedic/sudarshana.rs`. Shayanadi avasthas and Sarvatobhadra remain open (see §3.6).
 
 Every new public function has an intent-bus entry, a CLI subcommand, and a
 `feature_registry` entry (`progressions_solar_arc`, `electional_lab`), per

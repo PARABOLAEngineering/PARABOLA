@@ -122,7 +122,7 @@ pub enum Commands {
     Dasha(DashaArgs),
     /// Cross-platform OS widgets (Vedic/Tropical/Hybrid presets, Custom modular & powerglove-v1)
     Widget(WidgetArgs),
-    /// Advanced Jyotish suite (Vargas D1-D150, Shadbala, Ashtakavarga, Yogas, Specials, Nakshatra, Kalachakra)
+    /// Advanced Jyotish suite (Vargas D1-D150, Shadbala, Ashtakavarga, Yogas, Specials, Sudarshana, Nakshatra, Kalachakra)
     Jyotish(crate::research_cli::JyotishArgs),
     /// Jaimini Sutras (Karakas, Karakamsa/Svamsa, Arudhas, Rashi Drishti, Argala, Chara/Narayana Dashas)
     Jaimini(crate::research_cli::JaiminiArgs),

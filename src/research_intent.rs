@@ -160,6 +160,13 @@ pub enum ResearchCommand {
         #[serde(default)]
         gulika_mandi_profile: GulikaMandiProfile,
     },
+    Sudarshana {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_lahiri_opt")]
+        ayanamsa: Option<i32>,
+    },
     Ashtakavarga {
         jd_ut: f64,
         lat: f64,
@@ -493,6 +500,7 @@ pub enum ResearchResult {
     VargaSquareText { text: String, division: VargaDivision },
     Shadbala { report: ShadbalaSuiteReport },
     JyotishSpecialPoints { report: JyotishSpecialPointsReport },
+    Sudarshana { report: crate::vedic::sudarshana::SudarshanaReport },
     Ashtakavarga {
         report: AshtakavargaReport,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -638,6 +646,27 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
             let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, "W", aya)?;
             Ok(ResearchResult::Yogas {
                 report: evaluate_yogas_from_analysis(&analysis)?,
+            })
+        }
+        ResearchCommand::Sudarshana { jd_ut, lat, lon, ayanamsa } => {
+            let aya = Some(ayanamsa.unwrap_or(SE_SIDM_LAHIRI as i32));
+            let analysis = chart_with_ayanamsa(*jd_ut, *lat, *lon, "W", aya)?;
+            let mut lons = [f64::NAN; 7];
+            for g in Graha::ALL {
+                let p = analysis
+                    .planets
+                    .iter()
+                    .find(|p| p.id == g.body_id())
+                    .ok_or_else(|| format!("{} absent from chart", g.name()))?;
+                lons[g.idx()] = p.lon;
+            }
+            let rahu = analysis
+                .planets
+                .iter()
+                .find(|p| p.id == laminar_one::bindings::SE_TRUE_NODE as i32)
+                .map(|p| p.lon);
+            Ok(ResearchResult::Sudarshana {
+                report: crate::vedic::sudarshana::compute_sudarshana(&lons, analysis.asc, rahu),
             })
         }
         ResearchCommand::Jaimini { jd_ut, lat, lon, ayanamsa, config } => {

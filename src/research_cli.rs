@@ -214,6 +214,14 @@ pub enum JyotishSubcommand {
         #[arg(long, default_value_t = 1)] ayanamsa: i32,
         #[arg(long)] json: bool,
     },
+    /// Sudarshana Chakra: Lagna, Chandra and Surya three-frame overlay
+    Sudarshana {
+        #[arg(long)] jd: f64,
+        #[arg(long)] lat: f64,
+        #[arg(long)] lon: f64,
+        #[arg(long, default_value_t = 1)] ayanamsa: i32,
+        #[arg(long)] json: bool,
+    },
     /// Kalachakra Dasha (Savya/Apasavya, Deha & Jeeva Rashi)
     Kalachakra {
         #[arg(long)] jd: f64,
@@ -337,6 +345,29 @@ pub fn handle_jyotish_cli(args: JyotishArgs) -> RecoveryResult<()> {
                     println!("=== Jyotish Special Points (JD {:.5}) ===", report.jd_ut);
                     for pt in &report.special_lagnas.points {
                         println!("  {:18}: {:?} ({})", pt.name, pt.sign_name, pt.rule_summary);
+                    }
+                }
+            },
+        ),
+        JyotishSubcommand::Sudarshana { jd, lat, lon, ayanamsa, json } => run_research(
+            ResearchCommand::Sudarshana { jd_ut: jd, lat, lon, ayanamsa: Some(ayanamsa) },
+            json,
+            |res| {
+                if let ResearchResult::Sudarshana { report } = res {
+                    println!(
+                        "=== Sudarshana Chakra (Lagna {}, Moon {}, Sun {}) ===",
+                        report.lagna_sign, report.chandra_sign, report.surya_sign
+                    );
+                    for b in &report.bodies {
+                        println!(
+                            "  {:8} {:10} L{:2} C{:2} S{:2} — {}",
+                            b.name,
+                            b.sign_name,
+                            b.lagna_house,
+                            b.chandra_house,
+                            b.surya_house,
+                            b.composite
+                        );
                     }
                 }
             },

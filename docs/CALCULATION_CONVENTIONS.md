@@ -271,6 +271,15 @@ in the same sign), and treats Saturn's company as a Kshudhita condition and
 benefic company as a Mudita condition. These are descriptive avasthas, not
 predictions.
 
+### 7.8 Sudarshana Chakra
+`compute_sudarshana` reads the same seven grahas through three reference frames
+— Lagna, Chandra (Moon's sign as the 1st) and Surya (Sun's sign as the 1st) —
+and lists each body's house in each frame. A body auspicious in all three frames
+(1, 2, 4, 5, 7, 9, 10, 11) is marked `strong`; one in dusthanas (3, 6, 8, 12) in
+all three is `weak`; the rest are `mixed`. Optional Rahu/Ketu are included when
+supplied. It is a multi-frame reading, not a separate chart or a prediction.
+Intent `sudarshana`; CLI `parabola jyotish sudarshana`.
+
 ### Canonical Provenance Separation
 - **`L1SID-v1-<128bit>`** (`LaminarOne/src/sidereal/diagnostics.rs`): Covers Stage 1–5 astronomical frame & ayanamsha transform **unchanged** — guarantees zero breakage of existing tests and exports.
 - **`PPROF-v1-<128bit>`** *(new Stage-6 metadata field)*: Canonical BLAKE3 digest over serialized sorted keys of `parabola-profile-v1` parameters active for a given chart or temporal query, guaranteeing exact reproducibility across Linux, Android, macOS, Windows, Flatpak, Snap, F-Droid, CLI, and GUI.

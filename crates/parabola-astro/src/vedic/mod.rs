@@ -9,6 +9,7 @@ pub mod gandanta;
 pub mod nakshatra_adv;
 pub mod nakshatras;
 pub mod shadbala;
+pub mod sudarshana;
 pub mod varga;
 pub mod yogas;
 
