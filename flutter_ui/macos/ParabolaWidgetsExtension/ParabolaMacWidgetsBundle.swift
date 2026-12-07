@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-private let parabolaAppGroupId = "group.org.deptoftheunseen.PARABOLA"
+private let parabolaAppGroupId = "group.science.deptoftheunseen.parabola"
 
 struct ParabolaMacWidgetEntry: TimelineEntry {
     let date: Date

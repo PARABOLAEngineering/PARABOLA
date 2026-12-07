@@ -17,7 +17,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.deptoftheunseen.PARABOLA.bundle</string>
+				<string>science.deptoftheunseen.parabola.bundle</string>
 			</array>
 		</dict>
 	</array>
@@ -41,7 +41,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>org.deptoftheunseen.PARABOLA</string>
+			<string>science.deptoftheunseen.parabola</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>parabola</string>
@@ -79,7 +79,7 @@
 			<key>UTTypeDescription</key>
 			<string>PARABOLA Portable Chart or Case Bundle</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.deptoftheunseen.PARABOLA.bundle</string>
+			<string>science.deptoftheunseen.parabola.bundle</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

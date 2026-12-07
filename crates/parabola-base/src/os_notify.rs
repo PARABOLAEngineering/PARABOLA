@@ -13,7 +13,7 @@
 use std::process::{Command, Stdio};
 
 pub const APP_NAME: &str = "PARABOLA";
-pub const DESKTOP_ENTRY: &str = "org.deptoftheunseen.PARABOLA";
+pub const DESKTOP_ENTRY: &str = "science.deptoftheunseen.parabola";
 
 /// Shows one notification now. Returns true when the OS accepted it.
 pub fn post(title: &str, body: &str, deep_link: Option<&str>) -> bool {

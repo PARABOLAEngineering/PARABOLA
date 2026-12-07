@@ -43,7 +43,7 @@ void main() {
         environment: {'PATH': '${bin.path}:/usr/bin:/bin'});
     expect(run.exitCode, 0, reason: run.stderr.toString());
     final args = out.readAsStringSync().split('\u0000')..removeLast();
-    expect(args, ['-a', 'PARABOLA', '-i', 'org.deptoftheunseen.PARABOLA', '--', nasty, nasty]);
+    expect(args, ['-a', 'PARABOLA', '-i', 'science.deptoftheunseen.parabola', '--', nasty, nasty]);
   });
 
   test('generated Windows PowerShell scripts parse cleanly (needs pwsh)',

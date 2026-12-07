@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.Manifest
 import android.app.Activity

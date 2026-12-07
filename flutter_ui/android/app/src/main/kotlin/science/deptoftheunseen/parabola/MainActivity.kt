@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.Manifest
 import android.app.AlarmManager
@@ -65,7 +65,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
     companion object {
-        private const val CHANNEL = "org.deptoftheunseen.PARABOLA/platform"
+        private const val CHANNEL = "science.deptoftheunseen.parabola/platform"
         private const val REQ_PICK_FILES = 3001
         private const val REQ_SCAN_QR = 3002
         private const val REQ_POST_NOTIFICATIONS = 3003

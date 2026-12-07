@@ -30,7 +30,7 @@ No CocoaPods (`pod install`) are required when Swift Package Manager is enabled 
   ```
 - **Physical iPhone (USB/Wi-Fi)**:
   1. Open `flutter_ui/ios/Runner.xcworkspace` in Xcode.
-  2. Select target **Runner** -> **Signing & Capabilities** -> pick your **Team** (`org.deptoftheunseen.PARABOLA` is preconfigured as the bundle identifier; change it only if your Apple Developer account requires a unique bundle ID).
+  2. Select target **Runner** -> **Signing & Capabilities** -> pick your **Team** (`science.deptoftheunseen.parabola` is preconfigured as the bundle identifier; change it only if your Apple Developer account requires a unique bundle ID).
   3. Run from Xcode or CLI:
      ```bash
      cd flutter_ui && flutter run --release

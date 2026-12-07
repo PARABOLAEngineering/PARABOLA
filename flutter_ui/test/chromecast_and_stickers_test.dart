@@ -350,7 +350,7 @@ void main() {
             const MessagingCapabilities(
               platform: 'android',
               googleMessagesAvailable: true,
-              stickerPackAuthority: 'org.deptoftheunseen.PARABOLA.stickers',
+              stickerPackAuthority: 'science.deptoftheunseen.parabola.stickers',
               stagingDir: '/tmp/parabola_test_stickers',
             );
         ParabolaPlatformService.instance.shareRichStickerOverride = ({

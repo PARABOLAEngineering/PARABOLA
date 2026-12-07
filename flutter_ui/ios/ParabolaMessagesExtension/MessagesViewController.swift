@@ -2,7 +2,7 @@ import UIKit
 import Messages
 
 /// Shared App Group identifier linking the main PARABOLA iOS app and the iMessage Extension.
-private let parabolaAppGroupId = "group.org.deptoftheunseen.PARABOLA"
+private let parabolaAppGroupId = "group.science.deptoftheunseen.parabola"
 
 // Same spoken-form table as ParabolaWidgetsExtension/ParabolaWidgetsBundle.swift (separate target); keep in step.
 /// VoiceOver reads astrology glyphs as symbol names ("black sun with rays") or not at all,

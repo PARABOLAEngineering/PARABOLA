@@ -10,7 +10,7 @@
 }
 
 # PARABOLA Android runner, Presentation display & platform channel classes
--keep class org.deptoftheunseen.PARABOLA.** { *; }
+-keep class science.deptoftheunseen.parabola.** { *; }
 
 # Keep AndroidX / Play rules optional so F-Droid (GMS-free) builds shrink cleanly under R8 full mode
 -dontwarn androidx.room.**

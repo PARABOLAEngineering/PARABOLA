@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -99,7 +99,7 @@ object ParabolaWidgetStore {
     fun scheduleNextWindowAlarm(context: Context) {
         val alarm = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val intent = Intent(context, ParabolaWidgetAlarmReceiver::class.java).apply {
-            action = "org.deptoftheunseen.PARABOLA.ACTION_REFRESH_WIDGETS"
+            action = "science.deptoftheunseen.parabola.ACTION_REFRESH_WIDGETS"
         }
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

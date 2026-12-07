@@ -420,10 +420,10 @@ class ParabolaPlatformService {
       ParabolaPlatformService._internal();
 
   static const MethodChannel _channel = MethodChannel(
-    'org.deptoftheunseen.PARABOLA/platform',
+    'science.deptoftheunseen.parabola/platform',
   );
   static const MethodChannel _externalStageChannel = MethodChannel(
-    'org.deptoftheunseen.PARABOLA/external_stage',
+    'science.deptoftheunseen.parabola/external_stage',
   );
 
   final StreamController<IncomingPlatformPayload> _incomingController =
@@ -2280,7 +2280,7 @@ end if
       proc = await Process.start('secret-tool', [
         'lookup',
         'service',
-        'org.deptoftheunseen.PARABOLA',
+        'science.deptoftheunseen.parabola',
         'key_id',
         cleanId,
       ]);
@@ -2322,7 +2322,7 @@ end if
         final res = await Process.run('secret-tool', [
           'clear',
           'service',
-          'org.deptoftheunseen.PARABOLA',
+          'science.deptoftheunseen.parabola',
           'key_id',
           keyId,
         ]).timeout(const Duration(seconds: 3));

@@ -1465,7 +1465,7 @@ pub fn stage_sticker_pack(
     })?;
 
     let manifest = StickerPackManifest {
-        pack_id: "org.deptoftheunseen.PARABOLA.stickers".to_string(),
+        pack_id: "science.deptoftheunseen.parabola.stickers".to_string(),
         title: title.unwrap_or("PARABOLA Celestial Pack").to_string(),
         output_dir: dir.to_string_lossy().to_string(),
         tray_icon_path: tray_path.to_string_lossy().to_string(),

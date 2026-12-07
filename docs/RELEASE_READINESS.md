@@ -35,7 +35,7 @@ disagrees. Do not hand-edit derived versions.
 | iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | iOS/iPadOS 15+; TestFlight upload when ASC API key exists |
 | ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
 | Snap Store | `release.yml` → `publish-snap-store` | `snapcraft upload --release=stable` | `parabola_<ver>_amd64.snap`, `parabola_<ver>_arm64.snap` | amd64 + arm64 released to the `stable` channel; gated on `SNAPCRAFT_STORE_CREDENTIALS` |
-| Flathub | `release.yml` → `publish-flathub` | `flatpak-builder` + PR to `flathub/org.deptoftheunseen.PARABOLA` | `org.deptoftheunseen.PARABOLA` flatpak | Manifest validated in CI; PR triggers Flathub CI to build and publish; gated on `FLATHUB_PAT` and on the app being onboarded to Flathub |
+| Flathub | `release.yml` → `publish-flathub` | `flatpak-builder` + PR to `flathub/science.deptoftheunseen.parabola` | `science.deptoftheunseen.parabola` flatpak | Manifest validated in CI; PR triggers Flathub CI to build and publish; gated on `FLATHUB_PAT` and on the app being onboarded to Flathub |
 | Web / PWA | not shipped | — | — | `dart:ffi` bridge makes a web build impossible until a remote core exists |
 
 ---
@@ -50,7 +50,7 @@ disagrees. Do not hand-edit derived versions.
 | `IOS_API_KEY_ID`, `IOS_API_ISSUER_ID`, `IOS_API_PRIVATE_KEY_BASE64` | TestFlight upload | `ios_release.yml` |
 | `PARABOLA_MACOS_SIGN_IDENTITY`, `PARABOLA_APPLE_ID`, `PARABOLA_APPLE_TEAM_ID`, `PARABOLA_APPLE_APP_PASSWORD` | Developer ID signing + notarization | `release.yml`, `build_macos_release.sh` |
 | `SNAPCRAFT_STORE_CREDENTIALS` | Snap Store upload (amd64 + arm64 → `stable`) | `release.yml` → `publish-snap-store` |
-| `FLATHUB_PAT` | Classic GitHub PAT (`repo` scope) with push access to `flathub/org.deptoftheunseen.PARABOLA`; opens the Flathub update PR | `release.yml` → `publish-flathub` |
+| `FLATHUB_PAT` | Classic GitHub PAT (`repo` scope) with push access to `flathub/science.deptoftheunseen.parabola`; opens the Flathub update PR | `release.yml` → `publish-flathub` |
 
 None of these are required for the FOSS/F-Droid path. Without them the
 workflows still produce unsigned, installable artifacts.
@@ -162,9 +162,9 @@ on hardware before the first production rollout.
   `snapcraft export-login --snaps parabola` and store them in
   `SNAPCRAFT_STORE_CREDENTIALS`; exported credentials rotate yearly and must be
   refreshed in the repository secrets.
-* Flathub: `org.deptoftheunseen.PARABOLA` must be onboarded as a Flathub app
+* Flathub: `science.deptoftheunseen.parabola` must be onboarded as a Flathub app
   (flathub-infra repository request) and the `FLATHUB_PAT` holder must be a
-  collaborator on `flathub/org.deptoftheunseen.PARABOLA` before
+  collaborator on `flathub/science.deptoftheunseen.parabola` before
   `publish-flathub` can open update PRs. Until then the job still validates the
   manifest in CI on every tag.
 * Flathub: the manifest ships a prebuilt x86_64 Linux bundle, so Flathub CI

@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.app.Presentation
 import android.content.Context
@@ -25,7 +25,7 @@ class ParabolaTvPresentation(
 ) : Presentation(outerContext, display) {
 
     companion object {
-        const val STAGE_CHANNEL = "org.deptoftheunseen.PARABOLA/external_stage"
+        const val STAGE_CHANNEL = "science.deptoftheunseen.parabola/external_stage"
     }
 
     private var flutterEngine: FlutterEngine? = null

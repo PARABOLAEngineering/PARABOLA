@@ -15,7 +15,7 @@ namespace {
 
 using Microsoft::WRL::ComPtr;
 
-constexpr wchar_t kAumid[] = L"org.deptoftheunseen.PARABOLA";
+constexpr wchar_t kAumid[] = L"science.deptoftheunseen.parabola";
 constexpr wchar_t kShortcutName[] = L"PARABOLA.lnk";
 
 // System.AppUserModel.ID, defined here so no extra import library is needed.

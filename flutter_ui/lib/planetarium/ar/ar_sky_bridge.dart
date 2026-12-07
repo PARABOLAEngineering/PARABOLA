@@ -57,9 +57,9 @@ class ArSkyBridge {
   static final ArSkyBridge instance = ArSkyBridge._();
 
   static const MethodChannel _channel =
-      MethodChannel('org.deptoftheunseen.PARABOLA/ar_sky');
+      MethodChannel('science.deptoftheunseen.parabola/ar_sky');
   static const EventChannel _attitudeChannel =
-      EventChannel('org.deptoftheunseen.PARABOLA/ar_sky/attitude');
+      EventChannel('science.deptoftheunseen.parabola/ar_sky/attitude');
 
   /// Test & desktop simulation hook to bypass native hardware channels cleanly.
   static bool debugForceSimulatedCamera = false;

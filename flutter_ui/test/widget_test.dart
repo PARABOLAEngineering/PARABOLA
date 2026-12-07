@@ -1629,7 +1629,7 @@ lon = -85.18383
     testWidgets(
         'PlatformService MethodChannel wire protocol handles pick, share, open, incoming intents & QR rqrr fallback',
         (WidgetTester tester) async {
-      const channel = MethodChannel('org.deptoftheunseen.PARABOLA/platform');
+      const channel = MethodChannel('science.deptoftheunseen.parabola/platform');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final recordedCalls = <MethodCall>[];

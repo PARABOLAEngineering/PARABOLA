@@ -68,7 +68,7 @@ The floors correspond to real, still-common hardware:
    to a Debian bullseye Rust container (glibc 2.31) when the host glibc is newer.
 5. **Runtime capability map + camera gate.** Android reports SDK level, camera,
    touchscreen, TV mode, low-RAM state, and supported ABIs through the existing
-   `org.deptoftheunseen.PARABOLA/platform` channel. The Dart layer hides the
+   `science.deptoftheunseen.parabola/platform` channel. The Dart layer hides the
    live camera QR button on a device that reports no camera (for example an
    Android TV box) while keeping image-file QR import, paste, and `.parabola`
    import available. Unknown/old shells default to the permissive mobile

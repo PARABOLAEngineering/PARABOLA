@@ -6,7 +6,7 @@ source "$ROOT_DIR/scripts/lib/build_common.sh"
 
 REUSE_BUNDLE=0
 USE_BUILDER=0
-APP_ID="org.deptoftheunseen.PARABOLA"
+APP_ID="science.deptoftheunseen.parabola"
 VERSION="1.0.0"
 FLATPAK_ARCH="$(uname -m)"  # x86_64 or aarch64: the bundle is built natively
 

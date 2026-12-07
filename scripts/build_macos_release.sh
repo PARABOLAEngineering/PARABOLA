@@ -26,7 +26,7 @@ MACOS_SIGN_IDENTITY="${PARABOLA_MACOS_SIGN_IDENTITY:-}"
 MACOS_TEAM_ID="${PARABOLA_APPLE_TEAM_ID:-}"
 MACOS_APPLE_ID="${PARABOLA_APPLE_ID:-}"
 MACOS_APP_PASSWORD="${PARABOLA_APPLE_APP_PASSWORD:-}"
-MACOS_BUNDLE_ID="${PARABOLA_MACOS_BUNDLE_ID:-org.deptoftheunseen.PARABOLA}"
+MACOS_BUNDLE_ID="${PARABOLA_MACOS_BUNDLE_ID:-science.deptoftheunseen.parabola}"
 
 ensure_cargo_on_path
 # The Flutter app is universal, so the Rust core must be too: a host-only build shipped an

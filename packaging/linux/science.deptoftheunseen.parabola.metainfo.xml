@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.deptoftheunseen.PARABOLA</id>
+  <id>science.deptoftheunseen.parabola</id>
   <name>PARABOLA</name>
   <summary>Offline FOSS astrology suite with JPL DE441 ephemeris, case vault &amp; library</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
-  <developer id="org.deptoftheunseen">
+  <developer id="science.deptoftheunseen">
     <name>Department of the Unseen</name>
   </developer>
   <description>
@@ -17,7 +17,7 @@
       <li>Companion Rust CLI (parabola-cli) and intent bus daemon (apheliond).</li>
     </ul>
   </description>
-  <launchable type="desktop-id">org.deptoftheunseen.PARABOLA.desktop</launchable>
+  <launchable type="desktop-id">science.deptoftheunseen.parabola.desktop</launchable>
   <url type="homepage">https://github.com/deptoftheunseen/PARABOLA</url>
   <url type="bugtracker">https://github.com/deptoftheunseen/PARABOLA/issues</url>
   <provides>
