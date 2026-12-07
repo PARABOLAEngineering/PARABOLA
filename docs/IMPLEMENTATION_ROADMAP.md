@@ -44,3 +44,28 @@
 | **Phase 6: Unified Temporal Query Engine & Research Persistence** | `IntervalSet<E>` sweep-line algebra, Smith's-rule cost-based lazy pushdown planner, Cubic Hermite trajectory spline cache (`< 0.01"` error vs DE441), unified `TemporalQuerySpec` JSON/TOML + `powerglove-v1` extensions (`$PARABOLA_VAULT/queries/`), CSV/JSON/Markdown exports, `backup.rs` & `lan_sync.rs` integration. | Phases 4 & 5 | Vector `T8` (Saturn triple-pass + grazing), `T13` boolean laws, `T14` Saros spline accuracy (`< 0.01"`), both 5-condition Jyotish (`<= 0.5 ms`) & Tropical (`<= 0.3 ms`) benchmark budgets met |
 | **Phase 7: Adaptive UI, Pinning, Search & Knowledgebase** | Extend `DashboardScreen` with equal-status Pinned Features bar, `Standard/Advanced/Research` exposure selector, Universal Feature Registry & Search (`GetFeatureCatalog`, `SearchUniversal`), Contextual Intent Bus bottom sheets (`<= 3` transitions), Jyotish (12) + Tropical (11) Observatory views inside Advanced Analysis gateway, configurable chart overlays, mobile `360×800` & desktop `1280×800` layouts, copy cleanup (`dashboard_screen.dart:2643`), and full Technique Knowledgebase entries (Antiscia, Master of Nativity, Vargas/D150, Shadbala, Ashtakavarga, Jaimini, Dashas, Panchanga, Tajika, KP, Hellenistic) + tooltip links. | Phase 6 (KB entries can track incrementally alongside Phases 2–6) | `flutter analyze --fatal-warnings`, all `360×800` & `1280×800` widget tests (0 overflow, accessibility semantics), Okabe–Ito & WCAG AA/AAA contrast checks |
 | **Phase 8: Final Validation & Release Verification** | Full cross-software calculation parity (legacy engine / JHora / Maitreya / Drik), 15+ benchmark suite regression verification, memory/CPU profiling (verify lazy L5 & 30-kyr wave streaming), zero-new-dependency & `Apache-2.0` license audit, `src/ffi.rs == 14` invariant, `./scripts/verify_release_readiness.sh`, F-Droid / signed APK / Flatpak / Snap / Desktop / CLI multi-platform validation. | Phase 7 | 100% Rust & Flutter tests pass, 0 analyzer/compiler warnings, benchmark budgets met, `verify_release_readiness.sh` 0 fail / 0 warn |
+
+---
+
+## Post-Phase-8: Corpus-driven additions (2026-12-06)
+
+The convention audit (`CORPUS_CONVENTIONS_AUDIT.md`) surfaced techniques the corpus
+uses that were outside the original phase tables. These are now landed, each with
+an intent-bus entry, a CLI command and a feature-registry entry:
+
+| Addition | Module | Corpus support | Verification |
+| :--- | :--- | :--- | :--- |
+| Classical moiety orbs (`moiety_classical`) | `chart_calc.rs` / `chart_settings.rs` | Ptolemy, Lilly | per-planet radii + end-to-end Jupiter–Saturn trine test (9° in, 10° out) |
+| Unequal planetary hours, local-day resolution | `tropical/planetary_hours.rs` | 87 notes | day/night thirds, polar guard, afternoon-chart test |
+| Electional search + custom-election alerts | `tropical/electional.rs`, `election_store.rs` | electional recurring in 36 Faces | six weighted components, VOC veto, alert store |
+| Classical horary judgment | `tropical/horary.rs` | translation 23, prohibition 19, besiegement 9, refranation 6 notes | translation, collection, refranation (applying body), prohibition, besiegement, five-dignity reception |
+| Decumbiture crisis days + 8th/12th lords | `tropical/decumbiture.rs` | 38 decumbiture, 138 medical notes | crisis days 7/14/21/28, 6th/Asc/8th/12th significators |
+| Mundane ingresses & grand conjunctions | `tropical/mundane.rs` | grand conjunction / ingress notes | Aries ingress, Jupiter–Saturn series, trigon shift |
+| Gandanta junctions | `vedic/gandanta.rs` | 43 notes | three knots, Ganda Moola, Abhukta Mula, configurable orb |
+| Sudarshana Chakra | `vedic/sudarshana.rs` | 16 notes / 3 slugs | Lagna/Chandra/Surya frames, strong/mixed/weak |
+| Sunapha/Anapha/Durudhara, Adhi, Amala, Kamala | `vedic/yogas.rs` | 74 / 41 / 2, 20 / 11 / 3 notes | 5-state qualified yogas |
+| Complete Lajjitadi avasthas | `vedic/shadbala.rs` | BPHS | Trushita, Kshobhita, Saturn/benefic company |
+
+Still open by design: Shayanadi avasthas (ambiguous in the extracted BPHS text) and
+Sarvatobhadra (a separate 9×9 transit/vedha grid). The 7,455 figure/page items in
+`review/QUEUE.md` need a vision reviewer and do not affect these calculations.

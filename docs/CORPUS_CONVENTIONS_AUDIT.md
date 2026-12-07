@@ -1,9 +1,9 @@
 # Corpus-vs-Code Convention Audit
 
-**Scope:** The `astro-kb` note corpus (194 read books + 36 Faces) checked against the astrology code in `crates/parabola-astro` and `crates/parabola-store`. The goal is to confirm that implemented conventions match the primary sources, and to surface techniques the corpus describes that the app does not yet implement.
+**Scope:** The `astro-kb` note corpus (227 read books, including 36 Faces and 31 OCR-recovered scans) checked against the astrology code in `crates/parabola-astro` and `crates/parabola-store`. The goal is to confirm that implemented conventions match the primary sources, and to surface techniques the corpus describes that the app does not yet implement.
 
 **Date:** 2026-12-06  
-**Corpus snapshot:** 67,337 compiled notes; 36 Faces (438 notes) fully read and OCR-complete.
+**Corpus snapshot:** 78,841 compiled notes; 36 Faces (438 notes) fully read and OCR-complete. Seven books remain skip-only for documented extraction reasons (see §6).
 
 ---
 
@@ -175,5 +175,5 @@ Every new public function has an intent-bus entry, a CLI subcommand, and a
 ## 6. Notes on evidence quality
 
 - The BPHS `L` line spans are unreliable because the PDF extracts two-column text out of order; conclusions above rest on the note text and canonical values (337 SAV, 49/52 BAV, exaltation degrees), not on line refs.
-- 38 scanned/no-text books remain unread (including Lilly *Christian Astrology*, Al-Buruni, Prasna Tantra, Gadbury, Crowley). The orb and horary findings above already have enough corroboration from the read books, but a future OCR pass would strengthen the horary and electional sections.
-- 6,837 figure/page items sit in `review/QUEUE.md`; they do not affect the numeric conventions audited here.
+- A full local OCR pass (300 dpi + Tesseract) recovered 31 scanned books that had no text layer, including Lilly *Christian Astrology*, Gadbury's *Doctrine of Nativities*, Al-Buruni's *India*, Crowley, Partridge, Sepharial, Culpepper and Volguine. Those books are now read into the corpus, so the horary, electional and medical sections rest on primary sources rather than secondary summaries. Three Internet Archive epubs (Krishnamurti Padhdhati, Adawal's *Yogas*, Raman's *Hindu Predictive Astrology*) remain skip-only: their automatic OCR is ~35 % accurate and they carry no page images to re-OCR. A corrupt composite-chart scan and a 3-page symbol-font fragment are also unrecoverable.
+- 7,455 figure/page items sit in `review/QUEUE.md`; they need a vision reviewer and do not affect the numeric conventions audited here.
