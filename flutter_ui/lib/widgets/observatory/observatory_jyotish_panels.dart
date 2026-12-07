@@ -422,6 +422,8 @@ Widget _buildNakshatraAshtakootaCard(
   final kootas = asMapList(ashta['kootas']);
   final total = (ashta['totalPoints'] as num?)?.toDouble();
   final maxPts = (ashta['maxPoints'] as num?)?.toDouble() ?? 36.0;
+  final natal = (rep['natal'] as Map?)?.cast<String, dynamic>() ?? const {};
+  final gandanta = (natal['gandanta'] as Map?)?.cast<String, dynamic>();
   final vaultChoices = listVaultChartContexts(maxCases: 20);
 
   return AstroSectionCard(
@@ -441,8 +443,22 @@ Widget _buildNakshatraAshtakootaCard(
             AstroMetricTile(
               label: 'Active Sidereal Moon',
               value: '${activeMoonLonSid.toStringAsFixed(2)}°',
-              detail: '${ashta['moonANak'] ?? rep['nakshatraName'] ?? 'Nakshatra'}',
+              detail: '${natal['name'] ?? ashta['moonANak'] ?? rep['nakshatraName'] ?? 'Nakshatra'}',
             ),
+            if (gandanta != null &&
+                (gandanta['inGandanta'] == true ||
+                    gandanta['gandaMoola'] == true))
+              AstroMetricTile(
+                label: 'Gandanta',
+                value: gandanta['inGandanta'] == true
+                    ? '${(gandanta['distanceDeg'] as num?)?.toStringAsFixed(2) ?? '?'}°'
+                    : 'Ganda Moola',
+                detail: gandanta['inGandanta'] == true
+                    ? '${gandanta['rashiJunction']} • '
+                        '${gandanta['side'] == 'water' ? 'water side' : 'fire side'}'
+                        '${gandanta['abhuktaMula'] == true ? ' • Abhukta Mula' : ''}'
+                    : '${natal['name'] ?? 'Nakshatra'} (outside junction orb)',
+              ),
             if (total != null)
               AstroMetricTile(
                 label: 'Ashtakoota Score',

@@ -183,6 +183,18 @@ pub fn bphs_drik_base(theta_deg: f64) -> f64 {
     }
 }
 
+/// Whole-sign Parashari drishti: Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10,
+/// every other graha the 7th. Used for the sign-level avastha tests.
+fn parashari_sign_aspect(g: Graha, src_sign: usize, target_sign: usize) -> bool {
+    let h = ((target_sign as i32 - src_sign as i32).rem_euclid(12) as usize) + 1;
+    match g {
+        Graha::Mars => matches!(h, 4 | 7 | 8),
+        Graha::Jupiter => matches!(h, 5 | 7 | 9),
+        Graha::Saturn => matches!(h, 3 | 7 | 10),
+        _ => h == 7,
+    }
+}
+
 pub fn planet_drishti_virupas(src: Graha, src_lon: f64, target_lon: f64, cap_60: bool) -> f64 {
     let theta = mod_360(target_lon - src_lon);
     let mut val = bphs_drik_base(theta);
@@ -534,10 +546,47 @@ pub fn compute_shadbala_raw(input: &ShadbalaRawInput, cfg: &ShadbalaConfig) -> S
         if g.exalt_sign() == d1_signs[i] || g.is_moolatrikona_d1(lon) {
             laj.push("Garvita".to_string());
         }
-        if p_lord_score < 0 {
+
+        // BPHS Lajjitadi set: Kshudhita (enemy sign or Saturn's company),
+        // Mudita (friendly sign or benefic company), Trushita (a watery sign
+        // receiving only malefic rays) and Kshobhita (Sun with a malefic).
+        let malefic_company = (0..7).any(|o| {
+            o != i
+                && d1_signs[o] == d1_signs[i]
+                && matches!(Graha::ALL[o], Graha::Sun | Graha::Mars | Graha::Saturn)
+        });
+        let benefic_company = (0..7).any(|o| {
+            o != i
+                && d1_signs[o] == d1_signs[i]
+                && matches!(Graha::ALL[o], Graha::Moon | Graha::Mercury | Graha::Jupiter | Graha::Venus)
+        });
+        let malefic_drishti = [Graha::Sun, Graha::Mars, Graha::Saturn]
+            .iter()
+            .any(|&m| m != g && parashari_sign_aspect(m, d1_signs[m.idx()], d1_signs[i]));
+        let benefic_drishti = [Graha::Moon, Graha::Mercury, Graha::Jupiter, Graha::Venus]
+            .iter()
+            .any(|&b| b != g && parashari_sign_aspect(b, d1_signs[b.idx()], d1_signs[i]));
+        let saturn_company = g != Graha::Saturn && d1_signs[Graha::Saturn.idx()] == d1_signs[i];
+        if p_lord_score < 0 || saturn_company {
             laj.push("Kshudhita".to_string());
-        } else if p_lord_score > 0 {
+        }
+        if p_lord_score > 0 || benefic_company {
             laj.push("Mudita".to_string());
+        }
+        let watery = matches!(d1_signs[i], 3 | 7 | 11);
+        if watery && (malefic_drishti || malefic_company) && !benefic_drishti && !benefic_company {
+            laj.push("Trushita".to_string());
+        }
+        let sun_malefic_company = g != Graha::Sun
+            && d1_signs[Graha::Sun.idx()] == d1_signs[i]
+            && (0..7).any(|o| {
+                o != i
+                    && o != Graha::Sun.idx()
+                    && d1_signs[o] == d1_signs[i]
+                    && matches!(Graha::ALL[o], Graha::Mars | Graha::Saturn)
+            });
+        if sun_malefic_company {
+            laj.push("Kshobhita".to_string());
         }
 
         let u_val = uchcha[i].clamp(0.0, 60.0);
@@ -864,6 +913,54 @@ mod tests {
         assert!((rep.grahas[2].uchcha_bala - 60.0).abs() < 1e-6);
         assert!(rep.grahas[4].uchcha_bala < 1e-6);
         assert!((rep.grahas[6].uchcha_bala - 60.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn lajjitadi_extended_avasthas_trushita_kshobhita_and_kshudhita() {
+        let input = |lons: [f64; 7]| ShadbalaRawInput {
+            lons,
+            decs: [0.0; 7],
+            speeds: [1.0, 13.0, 0.5, 1.2, 0.08, 1.1, 0.03],
+            lats: [0.0; 7],
+            asc: 0.0,
+            mc: 270.0,
+            dsc: 180.0,
+            ic: 90.0,
+            bhava_madhyas_12: [245.0, 275.0, 305.0, 290.0, 5.0, 35.0, 65.0, 95.0, 125.0, 155.0, 185.0, 215.0],
+            is_day: true,
+            u_hours_from_midnight: 7.0,
+            year_lord: Graha::Sun,
+            month_lord: Graha::Moon,
+            vara_lord: Graha::Mercury,
+            hora_lord: Graha::Saturn,
+            obliquity_deg: 23.44,
+            span_fraction_0_to_1: Some(0.1),
+            jd_ut: None,
+            ayanamsa_deg: None,
+            rahu_ketu_lons: None,
+        };
+        let rep = |lons: [f64; 7]| compute_shadbala_raw(&input(lons), &ShadbalaConfig::default());
+
+        // Moon in Cancer receives only malefic rays (Mars 4th, Sun 7th): Trushita.
+        let t = rep([300.0, 100.0, 10.0, 50.0, 130.0, 70.0, 200.0]);
+        assert!(t.grahas[Graha::Moon.idx()]
+            .lajjitadi_avasthas
+            .iter()
+            .any(|a| a == "Trushita"));
+
+        // Moon with the Sun and Mars in Aries: Kshobhita.
+        let k = rep([15.0, 10.0, 20.0, 50.0, 130.0, 70.0, 200.0]);
+        assert!(k.grahas[Graha::Moon.idx()]
+            .lajjitadi_avasthas
+            .iter()
+            .any(|a| a == "Kshobhita"));
+
+        // Mercury joins Saturn in Aquarius: Kshudhita, even without an enemy sign.
+        let s = rep([300.0, 100.0, 10.0, 310.0, 130.0, 70.0, 315.0]);
+        assert!(s.grahas[Graha::Mercury.idx()]
+            .lajjitadi_avasthas
+            .iter()
+            .any(|a| a == "Kshudhita"));
     }
 
     #[test]

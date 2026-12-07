@@ -75,28 +75,34 @@ These are present in the notes but absent (or only partially present) in the cod
 
 ### 3.1 Classical horary judgment primitives (high value, high corpus support)
 
-The app has KP Prashna (`kp.rs`) and Moon void-of-course, but **not** the standard Lilly-style horary test set. Corpus frequency: translation of light 23 notes, prohibition 19, refranation 6, besiegement 9 (besieged is implemented as a dignity flag but not as a horary perfection/denial test).
-
-Missing:
-- **Translation of light** — a third planet carries the light between significators.
-- **Refranation** — a significator retrogrades before completing the aspect.
-- **Prohibition** — a third planet perfects first / interposes.
-- **Reception-based perfection** — aspect plus mutual reception by domicile/exaltation/triplicity/bound/face.
-- **Besiegement as a horary denial test** (already available as a dignity bool, needs to be surfaced in horary judgment).
-
-Recommendation: a `horary.rs` module producing a structured judgment report (significators, perfection/denial flags, translation/refranation/prohibition, reception) wrapped in an intent.
+**Status:** ✅ Implemented in `crates/parabola-astro/src/tropical/horary.rs`.
+The module now covers applying/separating contacts, translation of light
+(including the Sun as a translator), **collection of light** (a third planet
+applying to both significators), refranation (attributed to the faster applying
+significator, so a slow retrograde body cannot refranate a direct application),
+prohibition, **besiegement** (separating from one malefic and applying to the
+other within 7°), mutual reception across **all five essential dignities**
+(domicile, exaltation, triplicity, bound and face), and Moon void-of-course.
+The verdict string adds `collection` alongside `perfects`, `translation`,
+`refranation`, `prohibition` and `no perfection`. It is heuristic guidance, not
+a deterministic prediction.
 
 ### 3.2 Planetary hours and electional timing (high value)
 
-Corpus: 87 notes mention planetary hours; electional is a recurring theme in 36 Faces (talisman timing by day and hour). No planetary-hour or unequal-hour calculation exists (the `hora` hits are the D2 varga, not hours). Muhurta windows exist for panchanga, but Western electional (planetary day/hour, Moon not VOC, fortifying the decan ruler) is absent.
-
-Recommendation: `planetary_hours.rs` — sunrise/sunset-based unequal day/night hours, Chaldean sequence (reuse `CHALDEAN_ORDER`), day ruler, hour ruler; then a small electional scorer that combines it with Moon VOC, dignity, and decan-ruler fortification.
+**Status:** ✅ Implemented. `tropical/planetary_hours.rs` computes unequal
+sunrise/sunset day and night hours, the Chaldean sequence, the planetary day
+ruler and a polar guard. The planetary day is now resolved to the local
+sunrise-to-sunrise day **containing** the chart moment (the sunrise already
+passed is preferred), fixing an earlier roll-forward where afternoon charts
+reported the next day's ruler. `tropical/electional.rs` combines six weighted
+components with a void-of-course veto, and the custom-election alert store is
+wired through the notification bus. CLI: `parabola elections search|hours`.
 
 ### 3.3 Gandanta (Vedic) (medium value)
 
-Corpus: 33 notes. No `gandanta` detection exists. The junction zones at Cancer–Leo, Scorpio–Sagittarius, and Pisces–Aries (last/first degrees, water-to-fire) are a standard Jyotish affliction and appear in marriage/longevity judgments.
+Corpus: 43 notes. The junction zones at Pisces–Aries, Cancer–Leo and Scorpio–Sagittarius (water-to-fire) are a standard Jyotish affliction and appear in marriage, longevity and muhurta judgments. The sources give the same three knots but disagree on width: BPHS describes the lagna junction as the last and first *half ghatika* (≈3° each side), while other passages speak of last/first ghatikas of the nakshatra padas.
 
-Recommendation: add a gandanta flag with configurable orb width (common 3°20′ or one degree on either side) to the Vedic dignity/analysis report.
+**Status:** ✅ Implemented in `crates/parabola-astro/src/vedic/gandanta.rs`. `compute_gandanta(lon, orb_deg)` reports the nearest knot, rashi/nakshatra junction names, water/fire side, distance, the six `Ganda Moola` nakshatras, and the narrower `Abhukta Mula` extreme at Jyeshtha–Mula. The default radius is one pada (3°20′), exposed as a parameter rather than hard-coded so a source-specific width can be selected; the dispute is documented in the module. The flag is attached to `NakshatraAdvInfo`, printed by `parabola jyotish nakshatra`, shown as a metric in the Nakshatra & Ashtakoota panel, and covered by unit tests.
 
 ### 3.4 Medical astrology / decumbiture (medium value)
 
@@ -110,11 +116,23 @@ Corpus: grand conjunction 2 notes, mundane ingress 1. The app has ingress-relate
 
 Recommendation: a mundane timeline built on existing lunation/eclipse primitives.
 
-### 3.6 Minor Vedic items not implemented
+### 3.6 Vedic items — status
 
-- **Chara dasha** (1 note) — Jaimini rasi dasha; the code has Jaimini arudha/karakas but not the full chara dasha sequence.
-- **Narayana dasha** (0 notes) — not in this corpus; skip.
-- **Ashtakoota** — 0 notes; not needed.
+- **Chara / Narayana / Sthira / Shoola / Niryana-Shoola dasha** — ✅ implemented
+  in `crates/parabola-astro/src/jaimini/dasha.rs`; the earlier claim that only
+  arudha/karakas existed was stale.
+- **Sunapha, Anapha, Durudhara** — ✅ implemented in `vedic/yogas.rs` (the 2nd,
+  12th and both sides of the Moon, Sun excluded; Durudhara supersedes the single
+  side forms). Corpus: 74 / 41 / 2 notes.
+- **Adhi, Amala, Kamala/Abja** — ✅ implemented in `vedic/yogas.rs`; corpus
+  20 / 11 / 3 notes.
+- **Lajjitadi avasthas** — ✅ the full six-state set now includes Trushita and
+  Kshobhita, with Saturn/benefic company folded into Kshudhita/Mudita.
+- **Shayanadi avasthas** (12-state star/ghati formula, 1 BPHS note) — still open;
+  low user-facing value and ambiguous in the extracted text.
+- **Sudarshana chakra** (16 notes / 3 slugs) and **Sarvatobhadra** (4 / 2) —
+  still open; multi-chart overlays, moderate effort.
+- **Ashtakoota** — ✅ implemented (36-point matching in `nakshatra_adv.rs`).
 
 ---
 
@@ -133,13 +151,14 @@ This satisfies the requirement that 36 Faces content enrich the canonical `Knowl
 ## 5. Prioritized roadmap
 
 1. ✅ **Moiety orb profile** (`moiety_classical`) — implemented in `chart_calc.rs` (helper + branch), registered in `chart_settings.rs`, selectable in `flutter_ui/lib/screens/chart_defaults_screen.dart`, documented in `CALCULATION_CONVENTIONS.md` §5.1, unit-tested. Full `parabola-astro` suite after the electional additions: 126 passed.
-2. ✅ **Planetary hours + electional scorer** — `tropical/planetary_hours.rs` (unequal hours, Chaldean sequence, polar guard) and `tropical/electional.rs` (six weighted components, category significators, optional horary filter, void-of-course veto, disclaimer). CLI `parabola elections search|hours`.
-3. ✅ **Horary judgment module** — `tropical/horary.rs`: applying/separating contacts, translation, refranation, prohibition, reception, Moon void-of-course; unit-tested against raw charts.
+2. ✅ **Planetary hours + electional scorer** — `tropical/planetary_hours.rs` (unequal hours, Chaldean sequence, local-day resolution, polar guard) and `tropical/electional.rs` (six weighted components, category significators, optional horary filter, void-of-course veto, disclaimer). CLI `parabola elections search|hours`.
+3. ✅ **Horary judgment module** — `tropical/horary.rs`: applying/separating contacts, translation (Sun included), collection of light, refranation attributed to the applying body, prohibition, besiegement, five-dignity mutual reception, and Moon void-of-course; unit-tested against raw charts.
 4. ✅ **Secondary progressions, solar arc, explicit returns** — `compute_secondary_progression_chart`, `compute_solar_arc_chart` and the generic `compute_planet_return` are wired through the intent bus, CLI and Observatory panels. See `CALCULATION_CONVENTIONS.md` §7.
 5. ✅ **Decumbiture report** — `tropical/decumbiture.rs` (6th/Asc lord, crisis days 7/14/21/28).
 6. ✅ **Mundane ingress/grand conjunction timeline** — `tropical/mundane.rs`.
 7. ✅ **Custom-election alerts** — `election_store.rs` + notification-bus category `election`, with configurable lead time and delivery mirroring.
-8. **Gandanta flag** — small Vedic addition still open.
+8. ✅ **Gandanta flag** — `vedic/gandanta.rs` computes the three junctions, Ganda Moola and Abhukta Mula with a configurable orb, carried on `NakshatraAdvInfo` and surfaced in the CLI and Nakshatra panel.
+9. ✅ **Vedic Moon and solar yogas** — Sunapha/Anapha/Durudhara, Adhi, Amala and Kamala/Abja added to `vedic/yogas.rs`; the Lajjitadi avastha set completed with Trushita and Kshobhita in `vedic/shadbala.rs`. Shayanadi avasthas, Sudarshana and Sarvatobhadra remain open (see §3.6).
 
 Every new public function has an intent-bus entry, a CLI subcommand, and a
 `feature_registry` entry (`progressions_solar_arc`, `electional_lab`), per

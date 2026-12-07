@@ -184,15 +184,25 @@ as a CLI subcommand and Observatory panel.
 ### 7.2 Planetary hours
 `compute_planetary_hours` divides the **computed** sunrise-to-sunset arc into
 twelve unequal day hours and sunset-to-next-sunrise into twelve unequal night
-hours, then walks the Chaldean sequence from the planetary day ruler. At
-latitudes where the Sun neither rises nor sets the function returns
+hours, then walks the Chaldean sequence from the planetary day ruler. The
+planetary day is the local sunrise-to-sunrise day containing `jd_ut`: the
+function prefers the sunrise already passed (probing one day back), so an
+afternoon or pre-dawn chart is not silently rolled into the next day's ruler.
+At latitudes where the Sun neither rises nor sets the function returns
 `polar_regime: true` with a status note rather than inventing hours.
 
 ### 7.3 Horary judgment
 `judge_horary` assigns the Ascendant ruler to the querent and the ruler of the
 chosen quesited house to the matter. It reports applying/separating contacts,
-translation of light, refranation, prohibition, reception, essential dignity,
-and Moon void-of-course. The verdict string (`perfects`, `translation`,
+translation of light, **collection of light**, refranation, prohibition,
+besiegement, mutual reception, essential dignity, and Moon void-of-course.
+Reception is checked across all five essential dignities (domicile, exaltation,
+triplicity, bound and face), not only domicile/exaltation. Refranation is
+attributed to the **faster** significator — the body that applies — so a slower
+retrograde planet in the same aspect does not falsely refranate a direct
+application. Besiegement (separating from one malefic and applying to the other
+within 7°) is reported as an affliction without overriding the perfection
+mechanism. The verdict string (`perfects`, `translation`, `collection`,
 `refranation`, `prohibition`, `no perfection`) is heuristic guidance over these
 factors, never a deterministic prediction.
 
@@ -204,9 +214,10 @@ factors, never a deterministic prediction.
 
 ### 7.5 Electional search and alerts
 `search_elections` scans moments at a configurable step and scores six weighted
-components: planetary day/hour rulers, Moon sign and phase, Ascendant lord
-condition, essential dignity of the category significators, aspect contacts,
-and a void-of-course veto. Category significators:
+components — Moon condition (benefic/malefic contacts and phase), planetary
+day/hour rulers, Ascendant lord condition, essential dignity of the category
+significators, malefic contacts (inverted for surgery) and benefic contacts —
+then applies a void-of-course veto as a separate gate. Category significators:
 
 | Category | Primary | Secondary |
 | :--- | :--- | :--- |
@@ -227,6 +238,35 @@ surfaces it under category `election`, honours the `elections` preference
 toggle, and mirrors delivery/dismissal back into the election store. CLI:
 `parabola elections search|hours|horary|decumbiture|mundane|alert-set|
 alert-list|alert-delete|alert-due`.
+
+### 7.6 Gandanta junctions
+`compute_gandanta(sidereal_lon_deg, orb_deg)` tests a longitude against the
+three water-to-fire knots: 0° Aries (Pisces–Aries / Revati–Ashwini), 0° Leo
+(Cancer–Leo / Ashlesha–Magha) and 0° Sagittarius (Scorpio–Sagittarius /
+Jyeshtha–Mula). It returns the nearest junction, its rashi and nakshatra names,
+which side of the knot the point falls on, the distance, whether the nakshatra
+is one of the six `Ganda Moola` mansions, and whether the point falls in the
+narrow `Abhukta Mula` extreme at Jyeshtha–Mula. The radius is an argument; the
+documented default is one pada (3°20′), because sources disagree (BPHS gives a
+half-ghatika lagna zone). The flag is attached to `NakshatraAdvInfo`, so it is
+available through the `nakshatra_adv` intent, `parabola jyotish nakshatra`,
+and the Nakshatra & Ashtakoota Observatory panel. It is heuristic guidance,
+not a prediction.
+
+### 7.7 Vedic yogas and avasthas
+`evaluate_yogas_raw` now includes the lunar pair-yogas **Sunapha** (planets in
+the 2nd from the Moon), **Anapha** (12th from the Moon) and **Durudhara** (both
+sides, which supersedes the two single-side forms), alongside the existing
+Kemadruma absence test. It also evaluates **Adhi** (the three natural benefics
+in the 6th–8th from the Moon or Lagna), **Amala** (a benefic in the 10th from
+the Moon or Lagna) and **Kamala/Abja** (all seven grahas in kendras). All carry
+the usual five-state strength qualification and classical citations.
+
+`compute_shadbala_raw` completes the BPHS Lajjitadi set with **Trushita** (a
+watery sign receiving only malefic rays) and **Kshobhita** (Sun with a malefic
+in the same sign), and treats Saturn's company as a Kshudhita condition and
+benefic company as a Mudita condition. These are descriptive avasthas, not
+predictions.
 
 ### Canonical Provenance Separation
 - **`L1SID-v1-<128bit>`** (`LaminarOne/src/sidereal/diagnostics.rs`): Covers Stage 1–5 astronomical frame & ayanamsha transform **unchanged** — guarantees zero breakage of existing tests and exports.

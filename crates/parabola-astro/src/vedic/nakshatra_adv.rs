@@ -4,6 +4,7 @@
 use laminar_one::geom::{TICKS_PER_NAKSHATRA, CircleTicks, mod_360};
 use serde::{Deserialize, Serialize};
 
+use crate::vedic::gandanta::{GANDANTA_DEFAULT_ORB_DEG, GandantaInfo, compute_gandanta};
 use crate::vedic::nakshatras::NAKSHATRA_METAS;
 use crate::vedic::Graha;
 use crate::zodiac::SIGN_NAMES;
@@ -33,6 +34,8 @@ pub struct NakshatraAdvInfo {
     pub in_abhijit_intercalary: bool,
     pub muhurta_gana: MuhurtaGana,
     pub pushya_marriage_warning: bool,
+    /// Junction (`gandanta`) status for this longitude, one pada on each side.
+    pub gandanta: GandantaInfo,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -105,6 +108,7 @@ pub fn analyze_nakshatra_adv(sidereal_lon: f64) -> NakshatraAdvInfo {
         in_abhijit_intercalary: (ABHIJIT_START_DEG..ABHIJIT_END_DEG).contains(&norm),
         muhurta_gana: muhurta_gana_for(idx),
         pushya_marriage_warning: idx == 7,
+        gandanta: compute_gandanta(norm, GANDANTA_DEFAULT_ORB_DEG),
     }
 }
 
@@ -319,6 +323,11 @@ mod tests {
         let ash = analyze_nakshatra_adv(5.0);
         assert!(!ash.in_abhijit_intercalary);
         assert_eq!(ash.muhurta_gana, MuhurtaGana::Kshipra);
+        assert!(ash.gandanta.ganda_moola && !ash.gandanta.in_gandanta);
+
+        let revati = analyze_nakshatra_adv(358.0);
+        assert!(revati.gandanta.in_gandanta);
+        assert_eq!(revati.gandanta.nakshatra_junction, "Revati–Ashwini");
 
         // Chandra Bala: H1 blocked by 5th-house planet, never by Mercury
         let cb = eval_chandra_bala(0, 0, &[4]);

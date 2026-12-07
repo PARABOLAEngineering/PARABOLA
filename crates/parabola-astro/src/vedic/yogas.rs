@@ -257,8 +257,63 @@ pub fn evaluate_yogas_raw(
     });
 
     // 6. Sunapha / Anapha / Durudhara / Kemadruma (houses 2 & 12 from Moon, excluding Sun)
-    let non_sun_2nd = [2usize, 3, 4, 5, 6].iter().any(|&i| signs[i] == (moon_sign + 1) % 12);
-    let non_sun_12th = [2usize, 3, 4, 5, 6].iter().any(|&i| signs[i] == (moon_sign + 11) % 12);
+    let in_2nd_from_moon: Vec<String> = [2usize, 3, 4, 5, 6]
+        .iter()
+        .filter(|&&i| signs[i] == (moon_sign + 1) % 12)
+        .map(|&i| Graha::ALL[i].name().to_string())
+        .collect();
+    let in_12th_from_moon: Vec<String> = [2usize, 3, 4, 5, 6]
+        .iter()
+        .filter(|&&i| signs[i] == (moon_sign + 11) % 12)
+        .map(|&i| Graha::ALL[i].name().to_string())
+        .collect();
+    let non_sun_2nd = !in_2nd_from_moon.is_empty();
+    let non_sun_12th = !in_12th_from_moon.is_empty();
+    let both_sides = non_sun_2nd && non_sun_12th;
+
+    // Sunapha (2nd from Moon), Anapha (12th from Moon), Durudhara (both).
+    // The three are mutually exclusive: when both houses are occupied the
+    // combination is Durudhara, not Sunapha and Anapha at once.
+    let moon_side_yogas: [(&str, &str, bool, Vec<String>, &str); 3] = [
+        (
+            "sunapha",
+            "Sunapha Yoga",
+            non_sun_2nd && !both_sides,
+            in_2nd_from_moon.clone(),
+            "Planets other than the Sun occupy the 2nd from the Moon: gains through one's own effort.",
+        ),
+        (
+            "anapha",
+            "Anapha Yoga",
+            non_sun_12th && !both_sides,
+            in_12th_from_moon.clone(),
+            "Planets other than the Sun occupy the 12th from the Moon: renunciation, refinement and expenditure.",
+        ),
+        (
+            "durudhara",
+            "Durudhara Yoga",
+            both_sides,
+            in_2nd_from_moon.iter().chain(in_12th_from_moon.iter()).cloned().collect(),
+            "Planets occupy both the 2nd and 12th from the Moon: comforts, resources and support on both sides.",
+        ),
+    ];
+    for (id, name, hit, participants, meaning) in moon_side_yogas {
+        yogas.push(YogaEvaluation {
+            id: id.into(),
+            name: name.into(),
+            category: "Chandra Yoga".into(),
+            status: if hit {
+                YogaStatus::StrictlySatisfied
+            } else {
+                YogaStatus::NotSatisfied
+            },
+            classical_citation: "BPHS Ch. 36 / Brihat Jataka Ch. 13 / Horasara".into(),
+            participants,
+            rationale: meaning.into(),
+            clauses: Vec::new(),
+            rajayoga_promoted: false,
+        });
+    }
     let kemadruma_status = if !non_sun_2nd && !non_sun_12th {
         let kendra_support = (0..7).any(|i| i != 1 && (matches!(house_delta(asc_sign, signs[i]), 1 | 4 | 7 | 10) || matches!(house_delta(moon_sign, signs[i]), 1 | 4 | 7 | 10)));
         if kendra_support { YogaStatus::Cancelled } else { YogaStatus::StrictlySatisfied }
@@ -275,6 +330,103 @@ pub fn evaluate_yogas_raw(
         rationale: format!("2nd from Moon occupied={non_sun_2nd}, 12th={non_sun_12th}"),
         clauses: Vec::new(),
         rajayoga_promoted: false,
+    });
+
+    // 6b. Adhi Yoga — the three natural benefics in the 6th, 7th or 8th from
+    // the Moon or from the Lagna (BPHS; Bepin Behari).
+    let benefics = [Graha::Mercury, Graha::Jupiter, Graha::Venus];
+    let benefic_houses = |from_sign: usize| -> Vec<String> {
+        benefics
+            .iter()
+            .filter(|g| matches!(house_delta(from_sign, signs[g.idx()]), 6 | 7 | 8))
+            .map(|g| g.name().to_string())
+            .collect()
+    };
+    let adhi_from_moon = benefic_houses(moon_sign);
+    let adhi_from_asc = benefic_houses(asc_sign);
+    let adhi_best = if adhi_from_moon.len() >= adhi_from_asc.len() {
+        adhi_from_moon
+    } else {
+        adhi_from_asc
+    };
+    let adhi_status = match adhi_best.len() {
+        3 => YogaStatus::StrictlySatisfied,
+        2 => YogaStatus::PartiallySatisfied,
+        _ => YogaStatus::NotSatisfied,
+    };
+    yogas.push(YogaEvaluation {
+        id: "adhi".into(),
+        name: "Adhi Yoga".into(),
+        category: "Rajayoga".into(),
+        status: adhi_status,
+        classical_citation: "BPHS Ch. 36 / Bepin Behari".into(),
+        participants: adhi_best.clone(),
+        rationale: if adhi_best.is_empty() {
+            "No natural benefic in the 6th–8th from Moon or Lagna".into()
+        } else {
+            format!(
+                "{} benefic(s) in the 6th–8th from the stronger of Moon/Lagna",
+                adhi_best.len()
+            )
+        },
+        clauses: Vec::new(),
+        rajayoga_promoted: adhi_status == YogaStatus::StrictlySatisfied,
+    });
+
+    // 6c. Amala Yoga — a natural benefic in the 10th from the Moon or Lagna.
+    let amala_hits: Vec<String> = benefics
+        .iter()
+        .filter(|g| {
+            let s = signs[g.idx()];
+            house_delta(moon_sign, s) == 10 || house_delta(asc_sign, s) == 10
+        })
+        .map(|g| g.name().to_string())
+        .collect();
+    yogas.push(YogaEvaluation {
+        id: "amala".into(),
+        name: "Amala Yoga".into(),
+        category: "Rajayoga".into(),
+        status: if amala_hits.is_empty() {
+            YogaStatus::NotSatisfied
+        } else {
+            YogaStatus::StrictlySatisfied
+        },
+        classical_citation: "BPHS / Saravali".into(),
+        participants: amala_hits.clone(),
+        rationale: if amala_hits.is_empty() {
+            "No benefic in the 10th from Moon or Lagna".into()
+        } else {
+            format!("{} in the 10th from Moon or Lagna gives lasting fame", amala_hits.join(", "))
+        },
+        clauses: Vec::new(),
+        rajayoga_promoted: !amala_hits.is_empty(),
+    });
+
+    // 6d. Kamala (Abja) Yoga — all seven grahas in the four kendras.
+    let all_in_kendras = (0..7).all(|i| matches!(house_delta(asc_sign, signs[i]), 1 | 4 | 7 | 10));
+    let kendra_count = (0..7)
+        .filter(|&i| matches!(house_delta(asc_sign, signs[i]), 1 | 4 | 7 | 10))
+        .count();
+    yogas.push(YogaEvaluation {
+        id: "kamala".into(),
+        name: "Kamala (Abja) Yoga".into(),
+        category: "Rajayoga".into(),
+        status: if all_in_kendras {
+            YogaStatus::StrictlySatisfied
+        } else if kendra_count >= 5 {
+            YogaStatus::PartiallySatisfied
+        } else {
+            YogaStatus::NotSatisfied
+        },
+        classical_citation: "Saravali / Brihat Jataka".into(),
+        participants: if all_in_kendras {
+            Graha::ALL.iter().map(|g| g.name().to_string()).collect()
+        } else {
+            Vec::new()
+        },
+        rationale: format!("{kendra_count} of 7 grahas in kendras from the Lagna"),
+        clauses: Vec::new(),
+        rajayoga_promoted: all_in_kendras,
     });
 
     // 7. Vipareeta Raja Yogas (Phaladeepika Ch. 6.63-67: 6th lord in 6th, 8th lord in 8th, 12th lord in 12th)
@@ -449,8 +601,47 @@ mod tests {
     }
 
     #[test]
+    fn moon_side_adhi_amala_and_kamala_yogas() {
+        let retro = [false; 7];
+        let eval = |lons: [f64; 7]| evaluate_yogas_raw(2451545.5, 0, &lons, 0.0, 180.0, &retro);
+        let find = |rep: &YogasReport, id: &str| {
+            rep.yogas.iter().find(|y| y.id == id).unwrap().status
+        };
+
+        // Moon 44° Taurus; Mercury 70° Gemini is 2nd from the Moon, 12th empty.
+        let sunapha = eval([190.0, 44.0, 298.0, 70.0, 275.0, 219.0, 200.0]);
+        assert_eq!(find(&sunapha, "sunapha"), YogaStatus::StrictlySatisfied);
+        assert_eq!(find(&sunapha, "anapha"), YogaStatus::NotSatisfied);
+        assert_eq!(find(&sunapha, "durudhara"), YogaStatus::NotSatisfied);
+
+        // Venus 10° Aries joins the 12th, so only Durudhara is formed.
+        let durudhara = eval([190.0, 44.0, 298.0, 70.0, 275.0, 10.0, 200.0]);
+        assert_eq!(find(&durudhara, "sunapha"), YogaStatus::NotSatisfied);
+        assert_eq!(find(&durudhara, "anapha"), YogaStatus::NotSatisfied);
+        assert_eq!(find(&durudhara, "durudhara"), YogaStatus::StrictlySatisfied);
+
+        // All three benefics in the 6th–8th from the Moon: Mercury 185,
+        // Venus 219, Jupiter 245.
+        let adhi = eval([190.0, 44.0, 298.0, 185.0, 245.0, 219.0, 200.0]);
+        assert_eq!(find(&adhi, "adhi"), YogaStatus::StrictlySatisfied);
+        assert!(adhi
+            .yogas
+            .iter()
+            .find(|y| y.id == "adhi")
+            .unwrap()
+            .rajayoga_promoted);
+
+        // Jupiter 275° Capricorn is the 10th from an Aries Lagna: Amala.
+        let amala = eval([190.0, 44.0, 298.0, 185.0, 275.0, 219.0, 200.0]);
+        assert_eq!(find(&amala, "amala"), YogaStatus::StrictlySatisfied);
+
+        // Every graha in a kendra from Aries: Kamala / Abja.
+        let kamala = eval([190.0, 100.0, 290.0, 185.0, 275.0, 200.0, 200.0]);
+        assert_eq!(find(&kamala, "kamala"), YogaStatus::StrictlySatisfied);
+    }
+
+    #[test]
     fn batch_d_yogas_vipareeta_kala_sarpa_and_node_lookup_regression() {
-        // Strict Vipareeta: H6 lord in H8 should NOT satisfy Harsha; H6 lord in H6 DOES.
         // Asc=Aries(0) -> H6=Virgo(Mercury), H8=Scorpio(Mars), H12=Pisces(Jupiter).
         // Put Mercury in H6 (Virgo=160°), Mars in H6 (not H8 -> 165°), Jupiter in H12 (345°).
         let lons = [190.0, 44.0, 165.0, 160.0, 345.0, 219.0, 100.0];

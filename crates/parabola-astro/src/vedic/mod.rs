@@ -5,6 +5,7 @@
 //! Jaimini rules strictly isolated inside `crate::jaimini`.
 
 pub mod ashtakavarga;
+pub mod gandanta;
 pub mod nakshatra_adv;
 pub mod nakshatras;
 pub mod shadbala;

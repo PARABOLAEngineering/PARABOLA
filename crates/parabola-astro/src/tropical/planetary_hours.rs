@@ -74,8 +74,8 @@ fn rise_or_set(jd_start: f64, lat: f64, lon: f64, is_rise: bool) -> Option<f64> 
 }
 
 /// Compute the twelve day and twelve night planetary hours around `jd_ut`.
-/// `jd_ut` should fall on the local day of interest; the first sunrise at or
-/// after it is used.
+/// The sunrise that begins the local planetary day containing `jd_ut` is used:
+/// a moment after sunrise belongs to that day, not to the next one.
 pub fn compute_planetary_hours(
     jd_ut: f64,
     lat: f64,
@@ -85,7 +85,13 @@ pub fn compute_planetary_hours(
         return Err("Julian Date and coordinates must be finite".to_string());
     }
 
-    let sunrise = rise_or_set(jd_ut, lat, lon, true);
+    // Prefer the sunrise already passed on the local day. `rise_or_set` always
+    // returns the next event after its start, so probing one day back finds
+    // today's sunrise whenever `jd_ut` is after it; otherwise the next sunrise
+    // is the correct start of the planetary day.
+    let previous_day_sunrise = rise_or_set(jd_ut - 1.0, lat, lon, true).filter(|sr| *sr <= jd_ut);
+    let next_sunrise_after_jd = rise_or_set(jd_ut, lat, lon, true);
+    let sunrise = previous_day_sunrise.or(next_sunrise_after_jd);
     let sunset = sunrise.and_then(|sr| rise_or_set(sr, lat, lon, false));
     let next_sunrise = sunset.and_then(|ss| rise_or_set(ss, lat, lon, true));
 
@@ -176,8 +182,9 @@ mod tests {
 
     #[test]
     fn saturday_2000_01_01_day_ruler_is_saturn() {
-        // 2000-01-01 was a Saturday; NYC coordinates.
-        let rep = compute_planetary_hours(2451544.5, 40.7128, -74.0060).unwrap();
+        // 2000-01-01 14:24 UT is 09:24 Saturday morning in New York, after
+        // sunrise; the planetary day is Saturday.
+        let rep = compute_planetary_hours(2451544.5 + 0.6, 40.7128, -74.0060).unwrap();
         assert!(!rep.polar_regime);
         assert_eq!(rep.day_ruler.as_deref(), Some("Saturn"));
         assert_eq!(rep.hours.len(), 24);
@@ -189,6 +196,19 @@ mod tests {
         let last = rep.hours[23].end_jd_ut;
         assert!((last - *rep.next_sunrise_jd_ut.as_ref().unwrap()).abs() < 1e-6);
         assert!((first - *rep.sunrise_jd_ut.as_ref().unwrap()).abs() < 1e-6);
+    }
+
+    #[test]
+    fn afternoon_chart_uses_the_same_local_planetary_day() {
+        // 2000-01-01 18:00 UT is 13:00 in New York, after sunrise but before
+        // sunset. The planetary day must still be Saturday, not roll forward
+        // to Sunday's sunrise.
+        let rep = compute_planetary_hours(2451544.5 + 0.75, 40.7128, -74.0060).unwrap();
+        assert!(!rep.polar_regime);
+        assert_eq!(rep.day_ruler.as_deref(), Some("Saturn"));
+        let sr = *rep.sunrise_jd_ut.as_ref().unwrap();
+        assert!(sr <= 2451544.5 + 0.75);
+        assert!(rep.next_sunrise_jd_ut.unwrap() > 2451544.5 + 0.75);
     }
 
     #[test]

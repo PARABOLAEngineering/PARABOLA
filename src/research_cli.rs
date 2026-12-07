@@ -357,6 +357,20 @@ pub fn handle_jyotish_cli(args: JyotishArgs) -> RecoveryResult<()> {
             |res| {
                 if let ResearchResult::NakshatraAdv { natal, tara_bala, .. } = res {
                     println!("Natal: {} P{} (Dasha lord: {}, Abhijit: {})", natal.name, natal.pada, natal.dasha_lord, natal.in_abhijit_intercalary);
+                    let g = &natal.gandanta;
+                    if g.in_gandanta {
+                        println!(
+                            "Gandanta: {} / {} — {} side, {:.2}° from the knot{}{}",
+                            g.rashi_junction,
+                            g.nakshatra_junction,
+                            g.side,
+                            g.distance_deg,
+                            if g.abhukta_mula { " [Abhukta Mula]" } else { "" },
+                            if g.ganda_moola { " [Ganda Moola]" } else { "" },
+                        );
+                    } else if g.ganda_moola {
+                        println!("Ganda Moola nakshatra (outside the junction orb)");
+                    }
                     if let Some(tb) = tara_bala {
                         println!("Tara Bala: {} (#{}) favorable={}", tb.tara_name, tb.tara_number, tb.favorable);
                     }
