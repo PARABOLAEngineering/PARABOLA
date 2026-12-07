@@ -79,13 +79,12 @@ def main() -> int:
           f"rust {len(rust_rows)}, lean {len(lean_rows)}")
     check("every coefficient identical", rust_rows == lean_rows)
 
-    # The SMH fits share one evaluator (`fit.lt_c + fit.lt_k * u * u`); the 2016 constants live
-    # in SMH2016_FIT.
-    fit = time_rs[time_rs.index("const SMH2016_FIT") : time_rs.index("};", time_rs.index("const SMH2016_FIT"))]
-    evaluator = rust_fn_body(time_rs, "eval_smh_spline")
+    # The SMH 2016 long-term parabola and the cubic-Hermite evaluator are inline in
+    # eval_smh2016_spline (the old SMH2016_FIT struct was folded back into the function).
+    fit = rust_fn_body(time_rs, "eval_smh2016_spline")
     check("long-term parabola constant -499.7337208 (DeltaT.lean smh_longterm_join)",
-          "lt_c: -499.733_7208," in fit and "lt_k: 32.5," in fit
-          and "return fit.lt_c + fit.lt_k * u * u;" in evaluator
+          "-499.733_7208 + 32.5 * u * u" in fit
+          and "r[2] + t * (r[3] + t * (r[4] + t * r[5]))" in fit
           and "(-499.7337208 : ℚ)" in deltat_lean)
 
     print("==> Espenak & Meeus (2006) polynomial pieces")
