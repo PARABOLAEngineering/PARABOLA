@@ -68,5 +68,5 @@ an intent-bus entry, a CLI command and a feature-registry entry:
 
 Still open by design: Shayanadi avasthas (ambiguous in the extracted BPHS text) and
 Sarvatobhadra (a separate 9×9 transit/vedha grid). The 7,472 figure/page items in
-`review/QUEUE.md` are now fully resolved (0 open) by the vision pass; 36,349 figure
-notes were extracted and 36,356 notes are tagged `#needs-check` for verification.
+`review/QUEUE.md` are now fully resolved (0 open) by the vision pass; 36,568 figure
+notes were extracted and 36,575 notes are tagged `#needs-check` for verification.
