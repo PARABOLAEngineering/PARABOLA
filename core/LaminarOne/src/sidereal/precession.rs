@@ -14,8 +14,8 @@
 //! - [`PrecessionModel::Laskar1986`]: Laskar (1986) / Bretagnon-Francou 10th-order polynomial (±10 kyr).
 //! - [`PrecessionModel::Custom`]: User-defined polynomial precession with explicit epoch bounds.
 //!
-//! Note: Owen (1990) is intentionally omitted until independently validated reference test vectors
-//! are incorporated.
+//! Owen (1990) is not a variant here yet; the core frame pipeline has it as `SEMOD_PREC_OWEN_1990`
+//! (`frames::owen_1990_angles`), validated against JPL Horizons.
 
 use serde::{Deserialize, Serialize};
 

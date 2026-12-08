@@ -4,6 +4,13 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Changed (ephemeris: Swiss Ephemeris 3.00 parity and NASA accuracy)
+- **Owen (1990) long-term precession, matched to JPL Horizons**: new `SEMOD_PREC_OWEN_1990` (10), built from Owen's published dissertation tables (clean-room). The default precession now follows Swiss Ephemeris 3.00: Vondrák (2011) for the years 0–4000, a smooth 200-year transition, and Owen beyond. Apparent positions in the remote past and future now agree with NASA/JPL Horizons to ≤ 0.13″, down from up to 35″ (4500 BC); dates between 0 and 4000 are unchanged.
+- **Sidereal time no longer jumps at 1850 and 2050**: the long-term model's continuity offsets were re-derived, removing a 0.125 s step at 2050 and a 0.007 s step at 1850 (matches upstream's 2026-12-02 fix; houses and ARMC outside 1850–2050 move by the same amount).
+
+### Added (ephemeris API)
+- **`swe_deltat()` is exported**: the classic ΔT entry point (default ephemeris) joins `swe_deltat_ex()`, so callers written for the Swiss Ephemeris ABI link unchanged.
+
 ### Added (Knowledgebase, first install & hosting)
 - **Curated notes reach every article and every language**: the 136 hand-written expansion notes (disambiguation, in-depth reading, tradition meanings) were previously attached only to the static catalog, so generated signs, decans, nakshatras and houses opened without them. Both article builders now resolve the note, both localizers translate it, and all fourteen non-English Knowledgebase packs carry the full layered text while citations stay in the language of their sources. Each pack is parsed lazily on first use, so a visitor only pays for their own language. `scripts/build_kb_translations.py` regenerates the packs from the English source with a resumable per-entry cache, and tests fail if a pack drops a slug.
 - **A first-install welcome tour for newcomers**: six offline pages explain the birth-chart portrait, the zodiac/ houses/planets/aspects vocabulary, the planetary characters, timing techniques (transits, progressions, returns, elections), the multi-tradition promise and local-only privacy. It appears once before the Investigator Profile sheet, supports skip, keyboard paging, reduced motion and every UI language; `parabola profile welcome --complete|--reset` and `parabola://v1/welcome` reach the same state through the intent bus.

@@ -25,6 +25,7 @@ pub mod spk;
 pub mod time;
 pub mod time_tables;
 pub mod vondrak_tables;
+pub mod owen1990_tables;
 
 pub use bindings::*;
 

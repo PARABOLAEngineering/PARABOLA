@@ -14,7 +14,7 @@ use std::f64::consts::{PI, TAU};
 use crate::bindings::{
     SEFLG_NONUT, SEMOD_BIAS_IAU2000, SEMOD_BIAS_IAU2006, SEMOD_BIAS_NONE, SEMOD_NUT_IAU_1980,
     SEMOD_NUT_IAU_2000A, SEMOD_NUT_IAU_2000B, SEMOD_PREC_IAU_1976, SEMOD_PREC_IAU_2000,
-    SEMOD_PREC_IAU_2006, SEMOD_PREC_LASKAR_1986, SEMOD_PREC_NEWCOMB, SEMOD_PREC_VONDRAK_2011,
+    SEMOD_PREC_IAU_2006, SEMOD_PREC_LASKAR_1986, SEMOD_PREC_NEWCOMB, SEMOD_PREC_OWEN_1990, SEMOD_PREC_VONDRAK_2011,
     SE_SIDBIT_ECL_DATE,
     SE_SIDBIT_ECL_T0, SE_SIDBIT_NO_PREC_OFFSET, SE_SIDBIT_SSY_PLANE, SE_SIDBIT_USER_UT,
     SE_SIDM_USER,
@@ -177,6 +177,44 @@ pub fn frame_bias_matrix(bias_code: i32) -> Mat3 {
     }
 }
 
+/// Owen (1990) precession angles `[eps_A, psi_A, omega_A, chi_A]` in radians, or `None` outside
+/// the tabulated span (T = -120..+120 Julian centuries, about 10000 BC to AD 14000).
+///
+/// shortcut: only Table 4-2 intervals 62-64 are transcribed, enough for the DE441 span; callers
+/// fall back to Vondrak (2011) beyond. Add more intervals if ephemerides past +/-12000 yr appear.
+pub fn owen_1990_angles(jd_tt: f64) -> Option<[f64; 4]> {
+    let t = (jd_tt - J2000) / DAYS_PER_JULIAN_CENTURY;
+    if !(-120.0..=120.0).contains(&t) {
+        return None;
+    }
+    // Owen eq. (4-70)..(4-73): interval i = floor((T + 5080) / 80), Tc = 80 i - 5040.
+    let i = (((t + 5_080.0) / 80.0).floor() as i64).clamp(62, 64);
+    let tau = (t - (80 * i - 5_040) as f64) / 40.0;
+    let block = &crate::owen1990_tables::OWEN_1990_CHEB[(i - 62) as usize];
+    let mut out = [0.0; 4];
+    for (o, c) in out.iter_mut().zip(block.iter()) {
+        let (mut b1, mut b2) = (0.0, 0.0); // Clenshaw recurrence
+        for &ck in c[1..].iter().rev() {
+            (b1, b2) = (2.0 * tau * b1 - b2 + ck, b1);
+        }
+        *o = (c[0] + tau * b1 - b2).to_radians();
+    }
+    Some(out)
+}
+
+/// Weight of Owen (1990) in the default precession (Swiss Ephemeris 3.00 manual, App. "Precession"):
+/// Vondrak (2011) for the years 0..4000, Owen beyond, with a smooth transition across the 200
+/// years on either side.
+///
+/// shortcut: the manual does not give the transition curve; smoothstep (C1) is assumed. Confirm
+/// black-box once the SE 3.00 library is tagged upstream.
+pub fn default_prec_owen_weight(jd_tt: f64) -> f64 {
+    let year = 2000.0 + (jd_tt - J2000) / 365.25;
+    let x = if year < 0.0 { -year / 200.0 } else if year > 4000.0 { (year - 4000.0) / 200.0 } else { 0.0 };
+    let x = x.min(1.0);
+    x * x * (3.0 - 2.0 * x)
+}
+
 /// Mean obliquity of the ecliptic `eps_A(jd_tt)` in radians for the given precession model.
 pub fn mean_obliquity_rad(jd_tt: f64, prec_code: i32) -> f64 {
     let t = (jd_tt - J2000) / DAYS_PER_JULIAN_CENTURY;
@@ -216,7 +254,16 @@ pub fn mean_obliquity_rad(jd_tt: f64, prec_code: i32) -> f64 {
             let s = 84_451.68 - 46.837 * tn - 0.008_5 * tn * tn + 0.001_7 * tn * tn * tn;
             s * ASEC2RAD
         }
-        0 | SEMOD_PREC_VONDRAK_2011 | _ => {
+        SEMOD_PREC_OWEN_1990 => match owen_1990_angles(jd_tt) {
+            Some(a) => a[0],
+            None => mean_obliquity_rad(jd_tt, SEMOD_PREC_VONDRAK_2011 as i32),
+        },
+        0 => {
+            let w = default_prec_owen_weight(jd_tt);
+            let v = mean_obliquity_rad(jd_tt, SEMOD_PREC_VONDRAK_2011 as i32);
+            if w == 0.0 { v } else { v + w * (mean_obliquity_rad(jd_tt, SEMOD_PREC_OWEN_1990 as i32) - v) }
+        }
+        SEMOD_PREC_VONDRAK_2011 | _ => {
             // Vondrak, Capitaine & Wallace (2011) A&A 534, A22 Eq. (10) & Table 3
             let t = (jd_tt - J2000) / DAYS_PER_JULIAN_CENTURY;
             let mut eps_arcsec = 0.0;
@@ -400,7 +447,31 @@ pub fn precession_j2000_to_date_matrix(jd_tt: f64, prec_code: i32) -> Mat3 {
             let (zeta, z, theta) = newcomb_precession_angles(jd_tt);
             mat3_mul(&rot_z(-z), &mat3_mul(&rot_y(theta), &rot_z(-zeta)))
         }
-        0 | SEMOD_PREC_VONDRAK_2011 | _ => {
+        SEMOD_PREC_OWEN_1990 => match owen_1990_angles(jd_tt) {
+            // Lieske et al. (1977) four-rotation form with Owen's angles; eps0 = 84381.448".
+            Some([_, psi, omega, chi]) => mat3_mul(
+                &rot_z(chi),
+                &mat3_mul(&rot_x(-omega), &mat3_mul(&rot_z(-psi), &rot_x(84_381.448 * ASEC2RAD))),
+            ),
+            None => precession_j2000_to_date_matrix(jd_tt, SEMOD_PREC_VONDRAK_2011 as i32),
+        },
+        0 => {
+            let w = default_prec_owen_weight(jd_tt);
+            let v = precession_j2000_to_date_matrix(jd_tt, SEMOD_PREC_VONDRAK_2011 as i32);
+            if w == 0.0 {
+                return v;
+            }
+            let o = precession_j2000_to_date_matrix(jd_tt, SEMOD_PREC_OWEN_1990 as i32);
+            if w == 1.0 {
+                return o;
+            }
+            // Element-wise blend, re-orthonormalised (the models differ by arcseconds only).
+            let m: Mat3 = std::array::from_fn(|r| std::array::from_fn(|c| v[r][c] + w * (o[r][c] - v[r][c])));
+            let z = normalize3(m[2]);
+            let x = normalize3(cross3(cross3(z, m[0]), z));
+            [x, cross3(z, x), z]
+        }
+        SEMOD_PREC_VONDRAK_2011 | _ => {
             let (pecl, pequ) = vondrak_ecliptic_and_equator_poles(jd_tt);
             // Vondrak (2011) Eq. 17: x = norm(pequ x pecl), z = pequ, y = z x x
             let x_axis = normalize3(cross3(pequ, pecl));
@@ -1084,6 +1155,62 @@ pub fn sidereal_ecliptic_info(
 
 #[cfg(test)]
 mod tests {
+    /// Default precession (SE 3.00): pure Vondrak in 0..4000, pure Owen beyond the 200-year
+    /// transitions, orthonormal and continuous across them.
+    #[test]
+    fn default_precession_blends_vondrak_into_owen() {
+        let jd = |y: f64| J2000 + (y - 2000.0) * 365.25;
+        let p = |y: f64, m: u32| precession_j2000_to_date_matrix(jd(y), m as i32);
+        assert_eq!(p(1000.0, 0), p(1000.0, SEMOD_PREC_VONDRAK_2011));
+        assert_eq!(p(-500.0, 0), p(-500.0, SEMOD_PREC_OWEN_1990));
+        assert_eq!(p(4500.0, 0), p(4500.0, SEMOD_PREC_OWEN_1990));
+        // Across each transition, 0.5-yr steps move ~25" (general precession); a jump would show.
+        for (a, b) in [(-210.0, 10.0), (3990.0, 4210.0)] {
+            let mut y = a;
+            let mut prev = p(y, 0);
+            while y < b {
+                y += 0.5;
+                let m = p(y, 0);
+                for r in 0..3 {
+                    let n: f64 = m[r].iter().map(|v| v * v).sum();
+                    assert!((n - 1.0).abs() < 1e-14, "row {r} not unit at {y}");
+                }
+                let d = (0..3).flat_map(|r| (0..3).map(move |c| (r, c)))
+                    .map(|(r, c)| (m[r][c] - prev[r][c]).abs()).fold(0.0, f64::max) / ASEC2RAD;
+                assert!(d < 30.0, "jump {d}\" at {y}");
+                prev = m;
+            }
+        }
+    }
+
+    /// Owen (1990) reproduces IAU 1976 near J2000 (it is constructed to), and its matrix and
+    /// obliquity are continuous where the Chebyshev intervals meet (T = +/-40 cy).
+    #[test]
+    fn owen_1990_matches_iau1976_near_j2000_and_is_continuous() {
+        let owen = SEMOD_PREC_OWEN_1990 as i32;
+        let iau = SEMOD_PREC_IAU_1976 as i32;
+        let max_dev = |a: Mat3, b: Mat3| {
+            (0..3).flat_map(|r| (0..3).map(move |c| (r, c)))
+                .map(|(r, c)| (a[r][c] - b[r][c]).abs())
+                .fold(0.0, f64::max) / ASEC2RAD
+        };
+        for t in [-2.0, -0.5, 0.0, 0.25, 1.0, 2.0] {
+            let jd = J2000 + t * DAYS_PER_JULIAN_CENTURY;
+            let d = max_dev(precession_j2000_to_date_matrix(jd, owen), precession_j2000_to_date_matrix(jd, iau));
+            assert!(d < 0.05, "T={t}: Owen vs IAU 1976 matrix differs by {d}\"");
+            let de = (mean_obliquity_rad(jd, owen) - mean_obliquity_rad(jd, iau)).abs() / ASEC2RAD;
+            assert!(de < 0.05, "T={t}: obliquity differs by {de}\"");
+        }
+        for t in [-40.0, 40.0] {
+            let (a, b) = (J2000 + (t - 1e-9) * DAYS_PER_JULIAN_CENTURY, J2000 + (t + 1e-9) * DAYS_PER_JULIAN_CENTURY);
+            let d = max_dev(precession_j2000_to_date_matrix(a, owen), precession_j2000_to_date_matrix(b, owen));
+            assert!(d < 1e-4, "T={t}: matrix jump {d}\"");
+        }
+        // Beyond the transcribed span it falls back to Vondrak (2011) rather than extrapolating.
+        let far = J2000 + 200.0 * DAYS_PER_JULIAN_CENTURY;
+        assert_eq!(mean_obliquity_rad(far, owen), mean_obliquity_rad(far, SEMOD_PREC_VONDRAK_2011 as i32));
+    }
+
     use super::*;
 
     #[test]

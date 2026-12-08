@@ -62,7 +62,7 @@ Before implementing custom components, Laminar One audited the legacy engine's d
 | `Laskar1986` | Laskar, *A&A* 157, 59–70 (1986); Bretagnon & Francou (1988) | `-8,000 .. +12,000` CE | `Iau2006` | 10th-degree secular polynomial over ±10 kyr around J2000 |
 | `Custom` | User-supplied Horner polynomials `(zeta_A, z_A, theta_A, eps_A)` | Explicit `valid_from_year .. valid_until_year` | `Iau2006` | Must declare explicit bounds |
 
-> **Deferred Model Note:** An Owen (1990) precession option is intentionally **not** exposed until independently verified reference expressions and validation vectors are established.
+> **Owen (1990):** available in the core frame pipeline as `SEMOD_PREC_OWEN_1990` (10), from Owen's published Table 4-2 and validated against JPL Horizons (≤ 0.12″, 4500 BC–AD 9000); the default precession blends into it outside the years 0–4000 as Swiss Ephemeris 3.00 documents. It is not yet a `PrecessionModel` variant of this sidereal engine.
 
 ### 3.2 Nutation Models (`NutationModel`) & Strict Compatibility
 

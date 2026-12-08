@@ -889,10 +889,12 @@ pub fn gmst_longterm_hours(jd_ut1: f64, jd_tt: f64) -> f64 {
     let v_eq_d = crate::frames::mat3_apply(&p_mat, v_j2k_eq);
     let v_ecl_d = crate::frames::mat3_apply(&crate::frames::rot_x(eps_m), v_eq_d);
     let l_date_deg = (v_ecl_d[1].atan2(v_ecl_d[0]) * (180.0 / PI)).rem_euclid(360.0);
+    // Offsets make the long-term model meet IAU 2006 exactly at 1850 and 2050 (no jump);
+    // matches upstream Swiss Ephemeris after 2026-12-02 (black-box).
     let ofs_h = if jd_ut1 <= 2_396_758.5 {
-        0.000_378_172 / 15.0
+        0.000_407_148 / 15.0
     } else {
-        0.001_385_646 / 15.0
+        0.000_863_603 / 15.0
     };
     (l_date_deg / 15.0 + 12.0 + (jd_ut1 + 0.5).rem_euclid(1.0) * 24.0 - ofs_h).rem_euclid(24.0)
 }
@@ -987,6 +989,20 @@ mod tests {
                 assert!(d.abs() < 0.05, "jd {t}: IAU1982 - IAU2006 = {d} s");
             }
             jd += 3_652.5 + 0.37;
+        }
+    }
+
+    /// The default (long-term) model must not jump where it hands over to IAU 2006 at 1850/2050.
+    #[test]
+    fn gmst_longterm_continuous_at_1850_and_2050() {
+        for jd_b in [2_396_758.5, 2_469_807.5] {
+            let h = 1e-4;
+            let tt = |j: f64| j + deltat_days(j, 0, 2);
+            let a = gmst_hours(jd_b - h, tt(jd_b - h), 0);
+            let b = gmst_hours(jd_b + h, tt(jd_b + h), 0);
+            let expected = 2.0 * h * 24.0 * 1.002_737_909_350_795;
+            let jump_s = ((b - a - expected + 12.0).rem_euclid(24.0) - 12.0) * 3600.0;
+            assert!(jump_s.abs() < 0.001, "jd {jd_b}: jump {jump_s} s");
         }
     }
 
@@ -1213,3 +1229,4 @@ mod tests {
         );
     }
 }
+

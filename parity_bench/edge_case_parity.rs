@@ -5,7 +5,7 @@ use std::env;
 use std::ffi::{CStr, CString};
 use std::os::raw::{c_char, c_int, c_void};
 use std::ptr;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use std::thread;
 
 const RTLD_NOW: c_int = 0x2;
@@ -480,15 +480,30 @@ impl SuiteReport {
     }
 }
 
+/// Precession slot for NEW's model string. A pre-3.00 reference uses Vondrak (2011) at every
+/// date; Laminar One's default follows SE 3.00 (Owen outside 0..4000, checked against JPL
+/// Horizons by parity_bench/fetch_horizons_longterm.py), so against a 2.x reference NEW is
+/// pinned to pure Vondrak (9) and every other difference stays visible.
+static NEW_PREC_SLOT: OnceLock<u32> = OnceLock::new();
+
+fn new_models(deltat_model: u32) -> CString {
+    let prec = *NEW_PREC_SLOT.get().unwrap_or(&0);
+    if deltat_model == 0 && prec == 0 {
+        return CString::new("").unwrap();
+    }
+    CString::new(format!("{deltat_model},{prec},0,0,0,0,0,0")).unwrap()
+}
+
 fn reset_both(old: &Api, new: &Api) {
     let empty = CString::new("").unwrap();
+    let new_spec = new_models(0);
     unsafe {
         (old.swe_set_sid_mode)(SE_SIDM_LAHIRI, 0.0, 0.0);
         (new.swe_set_sid_mode)(SE_SIDM_LAHIRI, 0.0, 0.0);
         (old.swe_set_topo)(0.0, 0.0, 0.0);
         (new.swe_set_topo)(0.0, 0.0, 0.0);
         (old.swe_set_astro_models)(empty.as_ptr(), 0);
-        (new.swe_set_astro_models)(empty.as_ptr(), 0);
+        (new.swe_set_astro_models)(new_spec.as_ptr(), 0);
     }
 }
 
@@ -1706,9 +1721,10 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
     // the default, so a model that silently aliases another cannot hide.
     for model in 1..=6 {
         let spec = CString::new(format!("{model},0,0,0,0,0,0,0")).unwrap();
+        let new_spec = new_models(model as u32);
         unsafe {
             (old.swe_set_astro_models)(spec.as_ptr(), 0);
-            (new.swe_set_astro_models)(spec.as_ptr(), 0);
+            (new.swe_set_astro_models)(new_spec.as_ptr(), 0);
         }
         for &yr in &[-500, 1000, 1600, 1800, 1950] {
             let jd = julday_both(old, yr, 6, 15, 0.0);
@@ -1724,9 +1740,10 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
         }
     }
     let empty_models = CString::new("").unwrap();
+    let new_default = new_models(0);
     unsafe {
         (old.swe_set_astro_models)(empty_models.as_ptr(), 0);
-        (new.swe_set_astro_models)(empty_models.as_ptr(), 0);
+        (new.swe_set_astro_models)(new_default.as_ptr(), 0);
     }
 
     // Station / slow speed + 360 boundary checks
@@ -1892,6 +1909,23 @@ fn suite_selected(n: usize) -> bool {
     }
 }
 
+/// `swe_version()` of the reference library ("" if it does not export one).
+fn reference_version(so_path: &str) -> String {
+    type FnVersion = unsafe extern "C" fn(*mut c_char) -> *mut c_char;
+    unsafe extern "C" fn none(_: *mut c_char) -> *mut c_char { ptr::null_mut() }
+    let cs = CString::new(so_path).unwrap();
+    let mut buf = [0 as c_char; 256];
+    unsafe {
+        let h = dlopen(cs.as_ptr(), RTLD_NOW | RTLD_LOCAL);
+        if h.is_null() {
+            return String::new();
+        }
+        let f: FnVersion = sym_or(h, "swe_version", none as FnVersion);
+        f(buf.as_mut_ptr());
+        CStr::from_ptr(buf.as_ptr()).to_string_lossy().into_owned()
+    }
+}
+
 fn main() {
     let new_so = env::var("PARABOLA_NEW_SO").unwrap_or_else(|_| DEFAULT_NEW_SO.to_string());
     let old_so = env::var("PARABOLA_OLD_SO").unwrap_or_else(|_| {
@@ -1907,6 +1941,12 @@ fn main() {
 
     let new = Arc::new(Api::load(&new_so, &new_ephe));
     let old = Arc::new(Api::load(&old_so, &old_ephe));
+
+    let ref_version = reference_version(&old_so);
+    let pre3 = ref_version.starts_with("2.") || ref_version.starts_with("1.");
+    NEW_PREC_SLOT.set(if pre3 { 9 } else { 0 }).unwrap();
+    println!("Reference version: {ref_version}{}", if pre3 { " (pre-3.00: NEW precession pinned to Vondrak 2011)" } else { "" });
+    reset_both(&old, &new);
 
     if let Ok(filter) = env::var("PARABOLA_SUITE") {
         if !filter.trim().is_empty() {

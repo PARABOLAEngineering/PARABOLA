@@ -2883,6 +2883,12 @@ pub unsafe extern "C" fn swe_deltat_ex(tjd: f64, ephe_flag: c_int, serr: *mut c_
     deltat_sec_with_model(tjd, snap.deltat_model, ephe_flag) / SEC_PER_DAY
 }
 
+/// `swe_deltat`: ΔT in days for the default (SWIEPH) ephemeris; part of the classic ABI.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_deltat(tjd: f64) -> f64 {
+    unsafe { swe_deltat_ex(tjd, SEFLG_SWIEPH as c_int, std::ptr::null_mut()) }
+}
+
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swe_get_ayanamsa_ex_ut(
     tjd_ut: f64,

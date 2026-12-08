@@ -12,16 +12,18 @@
 #   * The pinned commit makes every parity run reproducible.
 #
 # Usage: scripts/fetch_reference_swisseph.sh [--force]
-# Env:   PARABOLA_SWE_REF   tag to fetch      (default below)
+# Env:   PARABOLA_SWE_REF   tag or full commit SHA to fetch (default below)
 #        PARABOLA_SWE_SHA   expected commit   (default below; checked)
+# The default pins upstream master after 2.10.04 (2026-12-07): it carries the
+# 2026-12-02 sidereal-time continuity fix that 3.00 documents; no 3.00 tag yet.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REF_DIR="$ROOT_DIR/parity_bench/reference"
 SRC_DIR="$REF_DIR/swisseph"
 REPO_URL="https://github.com/aloistr/swisseph.git"
-SWE_REF="${PARABOLA_SWE_REF:-v2.10.04}"
-SWE_SHA="${PARABOLA_SWE_SHA:-bbdf98be1df7996c9147ebba6c3e13c5743a881b}"
+SWE_REF="${PARABOLA_SWE_REF:-e28c26536716e03c4530c93d08996e8d1fbb6a23}"
+SWE_SHA="${PARABOLA_SWE_SHA:-e28c26536716e03c4530c93d08996e8d1fbb6a23}"
 LIB="$REF_DIR/libswe_reference.so"
 STAMP="$REF_DIR/.built-$SWE_SHA"
 
@@ -32,11 +34,15 @@ fi
 
 mkdir -p "$REF_DIR"
 if [ ! -d "$SRC_DIR/.git" ]; then
-  git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$SWE_REF" "$REPO_URL" "$SRC_DIR"
+  git init --quiet "$SRC_DIR"
+  git -C "$SRC_DIR" remote add origin "$REPO_URL"
+fi
+if [[ "$SWE_REF" =~ ^[0-9a-f]{40}$ ]]; then
+  git -C "$SRC_DIR" fetch --quiet --depth 1 origin "$SWE_REF"
 else
   git -C "$SRC_DIR" fetch --quiet --depth 1 origin "refs/tags/$SWE_REF:refs/tags/$SWE_REF"
-  git -C "$SRC_DIR" -c advice.detachedHead=false checkout --quiet --force "$SWE_REF"
 fi
+git -C "$SRC_DIR" -c advice.detachedHead=false checkout --quiet --force FETCH_HEAD
 HEAD_SHA="$(git -C "$SRC_DIR" rev-parse HEAD)"
 if [ -n "$SWE_SHA" ] && [ "$HEAD_SHA" != "$SWE_SHA" ]; then
   echo "error: $SWE_REF resolved to $HEAD_SHA, expected $SWE_SHA" >&2
