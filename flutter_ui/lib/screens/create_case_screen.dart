@@ -137,6 +137,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   bool _applyingInitialArgs = false;
   bool _userEditedLocation = false;
   bool _hasCaseRecentLocation = false;
+  bool _busy = false;
 
   // Live city autocomplete state
   Timer? _cityDebounce;
@@ -304,10 +305,20 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       if (caseLoc != null) {
         _hasCaseRecentLocation = true;
         _applyCityPrefillWithoutDirty(caseLoc);
-      } else if (UserLocationService.instance.hasDetectedLocation) {
-        _applyCityPrefillWithoutDirty(
-          UserLocationService.instance.currentLocation.toCityMap(),
+      } else {
+        // Ensure location detection has run so new charts default to the
+        // user's current location (or their manual override if set).
+        // Don't await — didChangeDependencies is synchronous. Detection
+        // results are cached and applied on the next build.
+        UserLocationService.instance.ensureDetected(
+          forceRefresh: false,
+          promptPermission: true,
         );
+        if (!mounted || _applyingInitialArgs) return;
+        final loc = UserLocationService.instance.currentLocation;
+        if (!loc.isFallback && _locationController.text.trim().isEmpty) {
+          _applyCityPrefillWithoutDirty(loc.toCityMap());
+        }
       }
     }
     _applyingInitialArgs = false;
@@ -376,6 +387,34 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       _selectedCity = city;
       _citySuggestions = const [];
       _locationError = null;
+    });
+  }
+
+  /// Detects (or re-detects) the user's current location and applies it to the
+  /// location field. Respects any manual override the user has set in settings.
+  Future<void> _useCurrentLocation() async {
+    setState(() => _locationError = null);
+    final loc = await UserLocationService.instance.ensureDetected(
+      forceRefresh: true,
+      promptPermission: true,
+    );
+    if (!mounted) return;
+    if (loc.isFallback) {
+      setState(() {
+        _locationError = 'Could not detect your location. Try setting it manually in Settings.';
+      });
+      return;
+    }
+    _suppressCitySearch = true;
+    _selectedCity = loc.toCityMap();
+    _locationController.text = loc.locationName;
+    _locationController.selection =
+        TextSelection.collapsed(offset: loc.locationName.length);
+    setState(() {
+      _citySuggestions = const [];
+      _locationError = null;
+      _userEditedLocation = false;
+      _hasCaseRecentLocation = false;
     });
   }
 
@@ -977,6 +1016,37 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                   ),
                 ],
                 const SizedBox(height: 8),
+                if (!_isEditing && !_isAddingToCase) ...[
+                  // Prominent "Use My Current Location" button when creating
+                  // a brand-new chart (not adding to a case or editing).
+                  OutlinedButton.icon(
+                    key: const Key('create_case_use_current_location_btn'),
+                    onPressed: _busy ? null : _useCurrentLocation,
+                    icon: Icon(
+                      UserLocationService.instance.hasManualOverride
+                          ? PIcons.my_location_rounded
+                          : PIcons.my_location_rounded,
+                      size: 17,
+                      color: UserLocationService.instance.hasManualOverride
+                          ? AppTheme.success
+                          : AppTheme.secondary,
+                    ),
+                    label: Text(
+                      UserLocationService.instance.hasManualOverride
+                          ? 'Use Manual Location (${_selectedCity != null ? _selectedCity!['name'] : 'set'})'
+                          : 'Use My Current Location',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color: UserLocationService.instance.hasManualOverride
+                            ? AppTheme.success.withValues(alpha: 0.6)
+                            : AppTheme.border,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 Text(
                   _datePrecision == 'year_only'
                       ? 'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.'

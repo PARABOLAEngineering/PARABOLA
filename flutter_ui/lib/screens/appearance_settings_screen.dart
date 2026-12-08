@@ -7,6 +7,7 @@ import '../accessibility/display_scale.dart';
 import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
+import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 import 'chart_wheel_painter.dart';
@@ -1327,8 +1328,368 @@ class _AppearanceAndAccessibilityScreenState
             ],
           ),
         ),
+        const SizedBox(height: 14),
+        _buildLocationCard(context, ctrl),
       ],
     );
+  }
+
+  Widget _buildLocationCard(
+    BuildContext context,
+    AppThemeController ctrl,
+  ) {
+    final loc = UserLocationService.instance.currentLocation;
+    final svc = UserLocationService.instance;
+    final isFallback = loc.isFallback;
+    final src = loc.source.isNotEmpty ? loc.source : 'auto';
+    final sourceLabel = 'Source: ${src[0].toUpperCase()}${src.substring(1)}';
+
+    return Card(
+      key: const Key('advanced_location_card'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _sectionHeader('LOCATION & TIMEZONE', color: AppTheme.textMuted),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Current Location',
+                            style: TextStyle(
+                              color: AppTheme.text,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            loc.locationName.isNotEmpty
+                                ? loc.locationName
+                                : 'Location not available',
+                            style: TextStyle(
+                              color: AppTheme.primaryText,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${loc.lat.toStringAsFixed(4)}°, ${loc.lon.toStringAsFixed(4)}°  •  ${loc.timezone}',
+                            style: TextStyle(
+                              color: AppTheme.textMuted,
+                              fontSize: 11,
+                            ),
+                          ),
+                          Text(
+                            '$sourceLabel${isFallback ? ' (fallback)' : ''}${svc.hasManualOverride ? ' • Manual override active' : ''}',
+                            style: TextStyle(
+                              color: svc.hasManualOverride
+                                  ? AppTheme.success
+                                  : AppTheme.textMuted,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (svc.isDetecting)
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      key: const Key('location_use_current_btn'),
+                      onPressed: svc.isDetecting
+                          ? null
+                          : () async {
+                              await svc.ensureDetected(
+                                forceRefresh: true,
+                                promptPermission: true,
+                              );
+                              if (!context.mounted) return;
+                              if (svc.currentLocation.isFallback) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Could not detect location. Try setting it manually below.',
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
+                      icon: const Icon(PIcons.my_location_rounded, size: 17),
+                      label: Text(
+                        svc.isDetecting ? 'Detecting…' : 'Use Current Location',
+                      ),
+                    ),
+                    if (svc.hasManualOverride)
+                      OutlinedButton.icon(
+                        key: const Key('location_clear_override_btn'),
+                        onPressed: () async {
+                          final reset = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              backgroundColor: AppTheme.surface,
+                              title: Text(
+                                'Reset Location to Auto-Detect?',
+                                style: TextStyle(
+                                    color: AppTheme.text, fontSize: 16),
+                              ),
+                              content: Text(
+                                'This will clear your manual location override and '
+                                'let PARABOLA detect your location automatically again.',
+                                style: TextStyle(
+                                    color: AppTheme.textMuted, fontSize: 13),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: Text('Cancel',
+                                      style: TextStyle(
+                                          color: AppTheme.textMuted)),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () => Navigator.pop(ctx, true),
+                                  child: const Text('Reset'),
+                                ),
+                              ],
+                            ),
+                          );
+                          if (reset == true && context.mounted) {
+                            UserLocationService.instance.clearManualLocation();
+                          }
+                        },
+                        icon: const Icon(PIcons.clear_rounded, size: 17),
+                        label: const Text(
+                          'Reset to Auto-Detect',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ElevatedButton.icon(
+                      key: const Key('location_set_manual_btn'),
+                      onPressed: svc.isDetecting
+                          ? null
+                          : () => _showManualLocationDialog(context, ctrl),
+                      icon: const Icon(PIcons.edit_outlined, size: 17),
+                      label: Text(
+                        svc.hasManualOverride
+                            ? 'Edit Manual Location'
+                            : 'Set Manual Location',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'The manual override is used for “Here & Now” skies and as the '
+                  'default location when creating new charts. Auto-detection is '
+                  'resumed when you clear the override.',
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showManualLocationDialog(
+    BuildContext context,
+    AppThemeController ctrl,
+  ) async {
+    final current = UserLocationService.instance.currentLocation;
+    final nameCtrl = TextEditingController(text: current.locationName);
+    final latCtrl = TextEditingController(text: current.lat.toStringAsFixed(6));
+    final lonCtrl = TextEditingController(text: current.lon.toStringAsFixed(6));
+    final tzCtrl = TextEditingController(text: current.timezone);
+    bool _busy = false;
+    String? _dialogError;
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          backgroundColor: AppTheme.surface,
+          title: Text(
+            'Set Manual Location',
+            style: TextStyle(color: AppTheme.text, fontSize: 16),
+          ),
+          content: SizedBox(
+            width: 320,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Enter your location coordinates. PARABOLA will use this '
+                    'instead of auto-detected GPS for “Here & Now” charts.',
+                    style: TextStyle(
+                        color: AppTheme.textMuted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: nameCtrl,
+                    style: TextStyle(color: AppTheme.text),
+                    decoration: const InputDecoration(
+                      labelText: 'Location Name (e.g. Brooklyn, NY)',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: latCtrl,
+                          keyboardType:
+                              TextInputType.numberWithOptions(decimal: true),
+                          style: TextStyle(color: AppTheme.text),
+                          decoration: const InputDecoration(
+                            labelText: 'Latitude',
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: lonCtrl,
+                          keyboardType:
+                              TextInputType.numberWithOptions(decimal: true),
+                          style: TextStyle(color: AppTheme.text),
+                          decoration: const InputDecoration(
+                            labelText: 'Longitude',
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: tzCtrl,
+                    style: TextStyle(color: AppTheme.text),
+                    decoration: const InputDecoration(
+                      labelText: 'Timezone (e.g. America/New_York)',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  if (_dialogError != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      _dialogError!,
+                      style: TextStyle(color: AppTheme.error, fontSize: 12),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: _busy ? null : () => Navigator.pop(ctx, false),
+              child: Text('Cancel', style: TextStyle(color: AppTheme.textMuted)),
+            ),
+            ElevatedButton(
+              onPressed: _busy
+                  ? null
+                  : () async {
+                      final name = nameCtrl.text.trim();
+                      final lat = double.tryParse(latCtrl.text.trim());
+                      final lon = double.tryParse(lonCtrl.text.trim());
+                      final tz = tzCtrl.text.trim();
+
+                      if (name.isEmpty) {
+                        setDialogState(() => _dialogError = 'Please enter a location name.');
+                        return;
+                      }
+                      if (lat == null || lat < -90 || lat > 90) {
+                        setDialogState(() => _dialogError = 'Enter a valid latitude (-90 to 90).');
+                        return;
+                      }
+                      if (lon == null || lon < -180 || lon > 180) {
+                        setDialogState(() => _dialogError = 'Enter a valid longitude (-180 to 180).');
+                        return;
+                      }
+                      if (tz.isEmpty) {
+                        setDialogState(() => _dialogError = 'Please enter a timezone.');
+                        return;
+                      }
+
+                      setDialogState(() {
+                        _busy = true;
+                        _dialogError = null;
+                      });
+
+                      try {
+                        final manual = DetectedUserLocationConfig(
+                          lat: lat,
+                          lon: lon,
+                          locationName: name,
+                          timezone: tz,
+                          source: 'manual',
+                          detectedAtUtc: DateTime.now().toUtc().toIso8601String(),
+                          autoDetectEnabled: false,
+                        );
+                        UserLocationService.instance.setManualLocation(manual);
+                        if (context.mounted) Navigator.pop(ctx, true);
+                      } catch (e) {
+                        if (context.mounted) {
+                          setDialogState(() {
+                            _busy = false;
+                            _dialogError = 'Failed to set location: $e';
+                          });
+                        }
+                      }
+                    },
+              child: _busy
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    nameCtrl.dispose();
+    latCtrl.dispose();
+    lonCtrl.dispose();
+    tzCtrl.dispose();
+
+    if (ok == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Manual location saved.'),
+        ),
+      );
+    }
   }
 
   Widget _swatchDot(Color c, double size) => Container(
