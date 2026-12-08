@@ -9,9 +9,12 @@ import '../l10n/parabola_l10n.dart';
 import '../services/assistant_extract_service.dart';
 import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
+import '../services/report_service.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/import_case_disposition_dialog.dart';
+import '../widgets/report_problem_sheet.dart';
 
 /// Universal Rival Chart Mass Importer & AI/Webpage Birth Data Extractor.
 /// Supports:
@@ -453,6 +456,46 @@ class _MassImportScreenState extends State<MassImportScreen>
     );
   }
 
+  /// Opens the report-a-problem sheet pre-filled with import context so the
+  /// maintainer can tell which program the chart came from and, if the user
+  /// is comfortable, receive the source file. Import details are copied to the
+  /// clipboard so they can be pasted into the report message.
+  Future<void> _reportImportIssue() async {
+    final entries = _previewEntries;
+    final sourceLabel = _previewSourceLabel ?? 'Import';
+    final formats = <String>{};
+    for (final e in entries) {
+      final f = e['sourceFormat'] as String?;
+      if (f != null && f.isNotEmpty) formats.add(f);
+    }
+    final firstPath =
+        _batchFilePaths.isNotEmpty ? _batchFilePaths.first : _lastFilePath;
+
+    final details = StringBuffer(
+      'Chart import issue\n'
+      'Source: $sourceLabel\n'
+      'Format(s): ${formats.isNotEmpty ? formats.join(", ") : "unknown"}\n'
+      'Charts: ${entries.length}\n'
+      '${firstPath != null ? 'File: $firstPath\n' : ''}',
+    );
+    await Clipboard.setData(ClipboardData(text: details.toString()));
+
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Import details copied. Describe the issue and send the report.',
+        ),
+        duration: Duration(seconds: 3),
+      ),
+    );
+    await showReportProblemSheet(
+      context,
+      initialKind: ReportKind.problem,
+      includeErrors: true,
+    );
+  }
+
   Future<void> _commitImport() async {
     if (_previewEntries.isEmpty) return;
 
@@ -462,6 +505,25 @@ class _MassImportScreenState extends State<MassImportScreen>
         (_targetCaseId == null || _commitMode != 'existing_case')) {
       _openSingleDraftUnsaved(_previewEntries.first);
       return;
+    }
+
+    // Multi-chart imports: ask how the user wants to file the charts into cases.
+    ImportDisposition? disposition;
+    if (_previewEntries.length > 1 && _commitMode != 'existing_case') {
+      disposition = await showImportCaseDispositionDialog(
+        context: context,
+        entries: _previewEntries,
+        existingCases: _existingCases,
+        initialMode: _commitMode == 'one_case_per_chart'
+            ? ImportDispositionMode.onePerChart
+            : (_commitMode == 'inbox'
+                ? ImportDispositionMode.dumpAll
+                : ImportDispositionMode.chooseCharts),
+      );
+      if (disposition == null) {
+        // User cancelled the disposition dialog — stay on the preview panel.
+        return;
+      }
     }
 
     setState(() {
@@ -493,60 +555,124 @@ class _MassImportScreenState extends State<MassImportScreen>
         return false;
       }
 
-      if (_batchFilePaths.isNotEmpty) {
-        final effectiveMode =
-            (_batchFilePaths.length == 1 && _commitMode == 'smart')
-                ? 'smart'
-                : (_commitMode == 'smart' ? 'inbox' : _commitMode);
-        for (final path in _batchFilePaths) {
-          final stepMode = (firstInboxCaseId != null &&
-                  (effectiveMode == 'inbox' || effectiveMode == 'smart'))
-              ? 'existing_case'
-              : effectiveMode;
+      final effDisposition = disposition ??
+          (_commitMode == 'one_case_per_chart'
+              ? const ImportDisposition(
+                  mode: ImportDispositionMode.onePerChart,
+                )
+              : (_commitMode == 'inbox'
+                  ? ImportDisposition(
+                      mode: ImportDispositionMode.dumpAll,
+                      dumpAllTitle: _inboxTitleCtrl.text.trim().isNotEmpty
+                          ? _inboxTitleCtrl.text.trim()
+                          : 'Import Inbox',
+                    )
+                  : null));
+
+      if (effDisposition != null) {
+        switch (effDisposition.mode) {
+          case ImportDispositionMode.onePerChart:
+            // Every chart gets its own new case.
+            if (_batchFilePaths.isNotEmpty) {
+              for (final path in _batchFilePaths) {
+                final report = ParabolaBridge().commitChartImport(
+                  filePath: path,
+                  formatHint: _lastFormatHint,
+                  mode: 'one_case_per_chart',
+                  inboxTitle: null,
+                );
+                if (applyReport(report)) return;
+              }
+            } else {
+              final report = ParabolaBridge().commitChartImport(
+                filePath: _lastFilePath,
+                rawText: _lastRawText,
+                formatHint: _lastFormatHint,
+                mode: 'one_case_per_chart',
+              );
+              if (applyReport(report)) return;
+            }
+            break;
+
+          case ImportDispositionMode.dumpAll:
+            // All charts into one inbox case.
+            if (_batchFilePaths.isNotEmpty) {
+              for (final path in _batchFilePaths) {
+                final report = ParabolaBridge().commitChartImport(
+                  filePath: path,
+                  formatHint: _lastFormatHint,
+                  mode: 'inbox',
+                  targetCaseId: firstInboxCaseId,
+                  inboxTitle: effDisposition.dumpAllTitle,
+                );
+                if (applyReport(report)) return;
+              }
+            } else {
+              final report = ParabolaBridge().commitChartImport(
+                filePath: _lastFilePath,
+                rawText: _lastRawText,
+                formatHint: _lastFormatHint,
+                mode: 'inbox',
+                targetCaseId: firstInboxCaseId,
+                inboxTitle: effDisposition.dumpAllTitle,
+              );
+              if (applyReport(report)) return;
+            }
+            break;
+
+          case ImportDispositionMode.chooseCharts:
+            await _commitChooseCharts(effDisposition.perChart);
+            break;
+        }
+      } else {
+        // existing_case mode (no disposition dialog shown): add all to target.
+        if (_batchFilePaths.isNotEmpty) {
+          for (final path in _batchFilePaths) {
+            final report = ParabolaBridge().commitChartImport(
+              filePath: path,
+              formatHint: _lastFormatHint,
+              mode: 'existing_case',
+              targetCaseId: _targetCaseId,
+              inboxTitle: _inboxTitleCtrl.text.trim().isNotEmpty
+                  ? _inboxTitleCtrl.text.trim()
+                  : null,
+            );
+            if (applyReport(report)) return;
+          }
+        } else {
           final report = ParabolaBridge().commitChartImport(
-            filePath: path,
+            filePath: _lastFilePath,
+            rawText: _lastRawText,
             formatHint: _lastFormatHint,
-            mode: stepMode,
-            targetCaseId: firstInboxCaseId ??
-                (_commitMode == 'existing_case' ? _targetCaseId : null),
+            mode: 'existing_case',
+            targetCaseId: _targetCaseId,
             inboxTitle: _inboxTitleCtrl.text.trim().isNotEmpty
                 ? _inboxTitleCtrl.text.trim()
                 : null,
           );
           if (applyReport(report)) return;
         }
-      } else {
-        final effectiveMode = _commitMode;
-        final report = ParabolaBridge().commitChartImport(
-          filePath: _lastFilePath,
-          rawText: _lastRawText,
-          formatHint: _lastFormatHint,
-          mode: effectiveMode,
-          targetCaseId:
-              effectiveMode == 'existing_case' ? _targetCaseId : null,
-          inboxTitle: _inboxTitleCtrl.text.trim().isNotEmpty
-              ? _inboxTitleCtrl.text.trim()
-              : null,
-        );
-        if (applyReport(report)) return;
       }
 
       if (!mounted) return;
+      final inboxId = firstInboxCaseId;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Imported $totalImported chart(s)${firstInboxCaseId != null ? " into Inbox for sorting" : ""}',
+            'Imported $totalImported chart(s)${inboxId != null ? " into Inbox for sorting" : ''}',
           ),
         ),
       );
-      final inboxId = firstInboxCaseId;
+
+      // Navigate to the most relevant destination.
       if (inboxId != null && inboxId.isNotEmpty) {
         Navigator.pushReplacementNamed(
           context,
           '/case_workspace',
           arguments: {'caseId': inboxId},
         );
-      } else if (_targetCaseId != null && _commitMode == 'existing_case') {
+      } else if (_targetCaseId != null &&
+          _commitMode == 'existing_case') {
         Navigator.pushReplacementNamed(
           context,
           '/case_workspace',
@@ -560,6 +686,224 @@ class _MassImportScreenState extends State<MassImportScreen>
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Per-chart destination commit for the "Choose which charts get a case"
+  /// disposition. Creates a case for each chart marked 'new', adds joined
+  /// charts to another chart's new case, adds charts to existing cases, and
+  /// opens unchecked charts as unsaved drafts.
+  Future<void> _commitChooseCharts(Map<int, String> perChart) async {
+    // Map chart index -> case id for charts that got their own new case.
+    final Map<int, String> newCaseByIndex = <int, String>{};
+    final List<String> draftTabIds = <String>[];
+    String? lastCaseId;
+
+    // Pass 1: create a case for every chart marked 'new'.
+    for (var i = 0; i < _previewEntries.length; i++) {
+      if (!mounted) return;
+      final dest = perChart[i];
+      if (dest != 'new') continue;
+      final entry = _previewEntries[i];
+      final chartInput = _buildChartInputFromEntry(entry);
+      final label = (entry['label'] as String?) ??
+          (entry['subjectName'] as String?) ??
+          'Chart';
+      final created = ParabolaBridge().createCase(
+        title: label,
+        category: (entry['category'] as String?) ?? 'person',
+        initialChart: chartInput,
+      );
+      final caseId = (created?['id'] as String?) ??
+          'local_case_${DateTime.now().millisecondsSinceEpoch}';
+      final charts = (created?['charts'] as List?) ?? const [];
+      final chartId = charts.isNotEmpty
+          ? (charts.last as Map)['id'] as String?
+          : null;
+      newCaseByIndex[i] = caseId;
+      lastCaseId = caseId;
+      if (chartId != null) {
+        draftTabIds.add(_openDraftTab(entry, caseId: caseId, chartId: chartId, label: label));
+      }
+    }
+
+    // Pass 2: handle charts that join another chart's new case.
+    for (var i = 0; i < _previewEntries.length; i++) {
+      if (!mounted) return;
+      final dest = perChart[i];
+      if (dest == null || !dest.startsWith('join:')) continue;
+      final other = int.tryParse(dest.substring('join:'.length)) ?? -1;
+      final targetCaseId = newCaseByIndex[other];
+      if (targetCaseId == null) continue;
+      final entry = _previewEntries[i];
+      final chartInput = _buildChartInputFromEntry(entry);
+      ParabolaBridge().upsertCaseChart(
+        caseId: targetCaseId,
+        chart: chartInput,
+      );
+      lastCaseId = targetCaseId;
+    }
+
+    // Pass 3: add charts to existing cases.
+    for (var i = 0; i < _previewEntries.length; i++) {
+      if (!mounted) return;
+      final dest = perChart[i];
+      if (dest == null || !dest.startsWith('existing:')) continue;
+      final targetCaseId = dest.substring('existing:'.length);
+      final entry = _previewEntries[i];
+      final chartInput = _buildChartInputFromEntry(entry);
+      ParabolaBridge().upsertCaseChart(
+        caseId: targetCaseId,
+        chart: chartInput,
+      );
+      lastCaseId = targetCaseId;
+    }
+
+    // Pass 4: open unchecked/draft charts as unsaved tabs.
+    for (var i = 0; i < _previewEntries.length; i++) {
+      if (!mounted) return;
+      final dest = perChart[i];
+      if (dest != 'none') continue;
+      final entry = _previewEntries[i];
+      draftTabIds.add(_openDraftTab(entry, caseId: null, chartId: null, label: null));
+    }
+
+    if (!mounted) return;
+
+    // Navigate: to the last case workspace if we created any case, otherwise
+    // to the tabbed charts workspace for drafts.
+    if (lastCaseId != null) {
+      Navigator.pushReplacementNamed(
+        context,
+        '/case_workspace',
+        arguments: {'caseId': lastCaseId},
+      );
+    } else if (draftTabIds.isNotEmpty) {
+      Navigator.pushReplacementNamed(
+        context,
+        '/tabbed_charts',
+        arguments: {'focusTabId': draftTabIds.last},
+      );
+    } else {
+      Navigator.pop(context, true);
+    }
+  }
+
+  /// Build a case chart input map from a previewed import entry.
+  Map<String, dynamic> _buildChartInputFromEntry(Map<String, dynamic> e) {
+    final y = (e['year'] as num?)?.toInt() ?? 2000;
+    final m = (e['month'] as num?)?.toInt() ?? 1;
+    final d = (e['day'] as num?)?.toInt() ?? 1;
+    final timeStr = e['timeStr'] as String?;
+    final off = (e['utcOffsetHours'] as num?)?.toDouble() ?? 0.0;
+    double jd;
+    if (timeStr != null && timeStr.isNotEmpty) {
+      final parts = timeStr.split(':');
+      final hh = int.tryParse(parts[0]) ?? 12;
+      final mm = int.tryParse(parts[1]) ?? 0;
+      final ss = parts.length >= 3 ? (int.tryParse(parts[2]) ?? 0) : 0;
+      jd = utcDateTimeToJd(
+          DateTime.utc(y, m, d, hh, mm, ss)
+              .subtract(Duration(seconds: (off * 3600).round())));
+    } else {
+      jd = utcDateTimeToJd(DateTime.utc(y, m, d, 12, 0, 0));
+    }
+    return {
+      'label': (e['label'] as String?) ??
+          (e['subjectName'] as String?) ??
+          'Chart',
+      'role': (e['role'] as String?) ?? 'natal',
+      'year': y,
+      'month': m,
+      'day': d,
+      'timeType': (e['timeType'] as String?) ?? 'EXACT',
+      if (timeStr != null && timeStr.isNotEmpty) 'timeStr': timeStr,
+      if ((e['locationName'] as String?) != null &&
+          (e['locationName'] as String).trim().isNotEmpty)
+        'locationName': (e['locationName'] as String).trim(),
+      'timezone': (e['timezone'] as String?) ?? 'UTC',
+      if (e['lat'] is num) 'lat': (e['lat'] as num).toDouble(),
+      if (e['lon'] is num) 'lon': (e['lon'] as num).toDouble(),
+      'hsys': (e['hsys'] as String?) ?? 'W',
+      'jdUtOverride': jd,
+      if (e['utcOffsetHours'] != null)
+        'utcOffsetHours': (e['utcOffsetHours'] as num).toDouble(),
+      if (e['roddenRating'] != null) 'roddenRating': e['roddenRating'],
+      if (e['sourceFormat'] != null) 'sourceFormat': e['sourceFormat'],
+    };
+  }
+
+  /// Open a chart entry as an unsaved draft tab without navigating.
+  /// Returns the tab id of the opened tab.
+  String _openDraftTab(Map<String, dynamic> ch, {
+    String? caseId,
+    String? chartId,
+    String? label,
+  }) {
+    final lab = label ??
+        (ch['label'] as String?) ??
+        (ch['subjectName'] as String?) ??
+        'Imported Chart';
+    final year = (ch['year'] as num?)?.toInt() ?? 2000;
+    final month = (ch['month'] as num?)?.toInt();
+    final day = (ch['day'] as num?)?.toInt();
+    final timeStr = ch['timeStr'] as String?;
+    final lat = (ch['lat'] as num?)?.toDouble();
+    final lon = (ch['lon'] as num?)?.toDouble();
+    final hasLoc = lat != null && lon != null;
+
+    double jd = (ch['jdUtOverride'] as num?)?.toDouble() ??
+        utcDateTimeToJd(
+          DateTime.utc(year, month ?? 6, day ?? 15, 12, 0, 0),
+        );
+    if (ch['jdUtOverride'] == null && timeStr != null) {
+      final parts = timeStr.split(':');
+      if (parts.length >= 2) {
+        final hh = int.tryParse(parts[0]) ?? 12;
+        final mm = int.tryParse(parts[1]) ?? 0;
+        final ss = parts.length >= 3 ? (int.tryParse(parts[2]) ?? 0) : 0;
+        final off = (ch['utcOffsetHours'] as num?)?.toDouble() ?? 0.0;
+        jd = utcDateTimeToJd(
+          DateTime.utc(year, month ?? 6, day ?? 15, hh, mm, ss)
+              .subtract(Duration(seconds: (off * 3600).round())),
+        );
+      }
+    }
+
+    final chartArgs = <String, dynamic>{
+      'label': lab,
+      'subjectName': ch['subjectName'],
+      'type': ch['role'] ?? 'natal',
+      'year': year,
+      'month': ?month,
+      'day': ?day,
+      'timeType': ch['timeType'] ?? 'EXACT',
+      'timeStr': ?timeStr,
+      if (ch['locationName'] != null) 'location': ch['locationName'],
+      'hasLocation': hasLoc,
+      'hsys': ch['hsys'] ?? 'W',
+      if (ch['timezone'] != null) 'timezone': ch['timezone'],
+      if (ch['utcOffsetHours'] != null)
+        'utcOffsetHours': ch['utcOffsetHours'],
+      if (ch['roddenRating'] != null) 'roddenRating': ch['roddenRating'],
+      if (ch['sourceFormat'] != null) 'sourceFormat': ch['sourceFormat'],
+      'chartData': {
+        'jdUt': jd,
+        if (hasLoc) 'lat': lat,
+        if (hasLoc) 'lon': lon,
+        'hsys': ch['hsys'] ?? 'W',
+        if (ch['locationName'] != null) 'location': ch['locationName'],
+      },
+    };
+
+    final entry = CaseTabSessionManager.instance.openOrFocusTab(
+      caseId: caseId,
+      chartArgs: chartArgs,
+      label: lab,
+      chartId: chartId,
+      isSaved: caseId != null && chartId != null,
+      forceNewTab: true,
+    );
+    return entry.tabId;
   }
 
   void _openSingleDraftUnsaved(Map<String, dynamic> draft) {
@@ -1174,6 +1518,16 @@ class _MassImportScreenState extends State<MassImportScreen>
             (isSingle && _commitMode == 'smart')
                 ? 'Open Chart Now (Unsaved Tab)'
                 : 'Import ${_previewEntries.length} Chart(s)',
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('mass_import_report_issue_btn'),
+          onPressed: _busy ? null : _reportImportIssue,
+          icon: const Icon(PIcons.bug_report_outlined, size: 17),
+          label: const Text(
+            'Report an Import Issue',
+            overflow: TextOverflow.ellipsis,
           ),
         ),
         const SizedBox(height: 14),
