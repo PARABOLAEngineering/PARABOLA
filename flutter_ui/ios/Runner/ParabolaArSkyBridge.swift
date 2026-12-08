@@ -10,14 +10,14 @@ final class ParabolaArSkyBridge: NSObject,
     FlutterStreamHandler,
     AVCaptureVideoDataOutputSampleBufferDelegate
 {
-    static let methodChannelName = "org.deptoftheunseen.PARABOLA/ar_sky"
-    static let eventChannelName = "org.deptoftheunseen.PARABOLA/ar_sky/attitude"
+    static let methodChannelName = "science.deptoftheunseen.parabola/ar_sky"
+    static let eventChannelName = "science.deptoftheunseen.parabola/ar_sky/attitude"
 
     private weak var textureRegistry: FlutterTextureRegistry?
     private var textureId: Int64 = -1
 
     private var captureSession: AVCaptureSession?
-    private let videoQueue = DispatchQueue(label: "org.deptoftheunseen.PARABOLA.arvideo")
+    private let videoQueue = DispatchQueue(label: "science.deptoftheunseen.parabola.arvideo")
     private let lock = NSLock()
     private var latestPixelBuffer: CVPixelBuffer?
 

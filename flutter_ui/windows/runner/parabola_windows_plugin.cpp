@@ -27,7 +27,7 @@
 
 namespace {
 
-constexpr char kChannelName[] = "org.deptoftheunseen.PARABOLA/platform";
+constexpr char kChannelName[] = "science.deptoftheunseen.parabola/platform";
 
 std::wstring Utf8ToWide(const std::string& utf8) {
   if (utf8.empty()) return std::wstring();

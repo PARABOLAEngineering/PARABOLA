@@ -11,7 +11,7 @@ import UserNotifications
 import WidgetKit
 #endif
 
-/// Native macOS integration manager for `org.deptoftheunseen.PARABOLA/platform`:
+/// Native macOS integration manager for `science.deptoftheunseen.parabola/platform`:
 /// AirDrop (`NSSharingService(.sendViaAirDrop)`), Share Sheet (`NSSharingServicePicker`),
 /// `NSOpenPanel`, `.parabola` / `parabola://` incoming URLs, external display detection,
 /// Touch ID/Keychain vault security, notifications, Contacts, and Vault storage setup.
@@ -20,7 +20,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
     FlutterAppLifecycleDelegate,
     UNUserNotificationCenterDelegate
 {
-    static let channelName = "org.deptoftheunseen.PARABOLA/platform"
+    static let channelName = "science.deptoftheunseen.parabola/platform"
     static let shared = ParabolaMacPlatformPlugin()
 
     private var channel: FlutterMethodChannel?
@@ -366,7 +366,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
 
         case "getWidgetCapabilities":
             let hasAppGroup = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+                forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
             ) != nil
             result([
                 "supported": true,
@@ -375,7 +375,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
                 "supportsLockScreen": false,
                 "setupSummary": hasAppGroup
                     ? "App Group linked. Click date/time -> Edit Widgets -> PARABOLA."
-                    : "Staged in Application Support; link group.org.deptoftheunseen.PARABOLA for Notification Center WidgetKit.",
+                    : "Staged in Application Support; link group.science.deptoftheunseen.parabola for Notification Center WidgetKit.",
             ])
 
         case "syncWidgetTimeline":
@@ -407,7 +407,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
                     } else if m == "text/plain" {
                         allowed.append(.plainText)
                     } else if m.contains("parabola") {
-                        if let pb = UTType("org.deptoftheunseen.PARABOLA.bundle") {
+                        if let pb = UTType("science.deptoftheunseen.parabola.bundle") {
                             allowed.append(pb)
                         }
                     } else if let ut = UTType(mimeType: m) {
@@ -581,7 +581,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
 
     private func resolveMacICloudBackupDir() -> URL? {
         let fm = FileManager.default
-        if let container = fm.url(forUbiquityContainerIdentifier: "iCloud.org.deptoftheunseen.PARABOLA")
+        if let container = fm.url(forUbiquityContainerIdentifier: "iCloud.science.deptoftheunseen.parabola")
             ?? fm.url(forUbiquityContainerIdentifier: nil)
         {
             return container.appendingPathComponent("Documents/Backups", isDirectory: true)
@@ -748,7 +748,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
     private func resolveOrCreateKeychainPlatformKey(keyId: String) -> String? {
         let account = keyId.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveAccount = account.isEmpty ? "parabola_vault_default" : account
-        let service = "org.deptoftheunseen.PARABOLA.vaultkey"
+        let service = "science.deptoftheunseen.parabola.vaultkey"
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -792,7 +792,7 @@ final class ParabolaMacPlatformPlugin: NSObject,
         let effectiveAccount = account.isEmpty ? "parabola_vault_default" : account
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "org.deptoftheunseen.PARABOLA.vaultkey",
+            kSecAttrService as String: "science.deptoftheunseen.parabola.vaultkey",
             kSecAttrAccount as String: effectiveAccount,
         ]
         let status = SecItemDelete(query as CFDictionary)
@@ -1118,7 +1118,7 @@ private func writeMacWidgetTimelineBundle(payload: [String: Any]) -> Bool {
     }
     let fm = FileManager.default
     let baseDir = fm.containerURL(
-        forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+        forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
     ) ?? fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
     guard let root = baseDir else { return false }
     let widgetsDir = root.appendingPathComponent("Widgets", isDirectory: true)

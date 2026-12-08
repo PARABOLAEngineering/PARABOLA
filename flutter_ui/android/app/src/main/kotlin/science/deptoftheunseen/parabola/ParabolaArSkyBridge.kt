@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -35,8 +35,8 @@ class ParabolaArSkyBridge(
 ) : SensorEventListener {
 
     companion object {
-        private const val METHOD_CHANNEL = "org.deptoftheunseen.PARABOLA/ar_sky"
-        private const val EVENT_CHANNEL = "org.deptoftheunseen.PARABOLA/ar_sky/attitude"
+        private const val METHOD_CHANNEL = "science.deptoftheunseen.parabola/ar_sky"
+        private const val EVENT_CHANNEL = "science.deptoftheunseen.parabola/ar_sky/attitude"
         private const val REQ_AR_CAMERA = 4101
     }
 

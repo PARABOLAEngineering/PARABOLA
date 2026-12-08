@@ -18,15 +18,20 @@ class UserLocationService extends ChangeNotifier {
 
   DetectedUserLocationConfig? _cached;
   DetectedUserLocationConfig? _overrideForTest;
+  DetectedUserLocationConfig? _manualOverride;
   bool _detecting = false;
   bool _attempted = false;
   Future<DetectedUserLocationConfig>? _inflight;
 
   DetectedUserLocationConfig get currentLocation =>
       _overrideForTest ??
+      _manualOverride ??
       _cached ??
       AppThemeController.instance.userLocation ??
       const DetectedUserLocationConfig();
+
+  /// True when the user has manually set a location that overrides auto-detection.
+  bool get hasManualOverride => _manualOverride != null;
 
   bool get hasDetectedLocation => !currentLocation.isFallback;
   bool get isDetecting => _detecting;
@@ -35,9 +40,32 @@ class UserLocationService extends ChangeNotifier {
   void resetForTest() {
     _cached = null;
     _overrideForTest = null;
+    _manualOverride = null;
     _detecting = false;
     _attempted = false;
     _inflight = null;
+  }
+
+  /// Sets a manual location override that takes precedence over auto-detection.
+  /// Pass [notify] false to update state without rebuilding listeners.
+  void setManualLocation(
+    DetectedUserLocationConfig location, {
+    bool notify = true,
+  }) {
+    _manualOverride = location;
+    _cached = location; // also prime the cache so detection won't clobber it
+    AppThemeController.instance.setUserLocationConfig(location, notify: false);
+    if (notify) notifyListeners();
+  }
+
+  /// Clears the manual override so auto-detection resumes.
+  void clearManualLocation({bool notify = true}) {
+    _manualOverride = null;
+    AppThemeController.instance.setUserLocationConfig(
+      const DetectedUserLocationConfig(),
+      notify: false,
+    );
+    if (notify) notifyListeners();
   }
 
   Future<DetectedUserLocationConfig> ensureDetected({

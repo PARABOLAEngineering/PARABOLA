@@ -63,7 +63,7 @@ android {
     androidResources {
         noCompress += listOf("ephe", "bin")
     }
-    namespace = "org.deptoftheunseen.PARABOLA"
+    namespace = "science.deptoftheunseen.parabola"
     compileSdk = flutter.compileSdkVersion
     if (customNdkDir != null && customNdkRevision != null) {
         ndkVersion = customNdkRevision
@@ -78,7 +78,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.deptoftheunseen.PARABOLA"
+        applicationId = "science.deptoftheunseen.parabola"
         // Android 7.0 (API 24) is the oldest platform Flutter 3.50 supports.
         // Keep this explicit so a future Flutter default can never silently
         // raise the floor without a documented compatibility review; if the

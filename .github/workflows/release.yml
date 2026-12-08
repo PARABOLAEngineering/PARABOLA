@@ -24,6 +24,8 @@ env:
   HAS_PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD != '' }}
   HAS_PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS != '' }}
   HAS_PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD != '' }}
+  HAS_SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+  HAS_FLATHUB_PAT: ${{ secrets.FLATHUB_PAT != '' }}
 
 jobs:
   verify-parity-and-tests:
@@ -207,7 +209,7 @@ jobs:
           export ANDROID_NDK_HOME="$NDK_DIR"
           python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a,armeabi-v7a,x86_64
-          ./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk
+          ./scripts/verify_release_readiness.sh --apk dist/fdroid/science.deptoftheunseen.parabola-fdroid-arm64-v8a-*-release.apk
 
       - name: Upload F-Droid Android artifacts
         uses: actions/upload-artifact@v4
@@ -240,7 +242,7 @@ jobs:
           mkdir -p dist/android-signed
           APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)"
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            src="$(ls dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-${abi}-*-release.apk)"
+            src="$(ls dist/fdroid/science.deptoftheunseen.parabola-fdroid-${abi}-*-release.apk)"
             dst="dist/android-signed/$(basename "$src" -release.apk | sed 's/^org\.deptoftheunseen\.PARABOLA-fdroid-/PARABOLA-android-/')-signed.apk"
             cp -f "$src" "$dst"
             "$APKSIGNER" verify --print-certs "$dst"
@@ -615,9 +617,104 @@ jobs:
             - **Linux x64** (`PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz`, `.flatpak`, `.snap`) — **Tested**
             - **Linux arm64** (`PARABOLA-linux-arm64.tar.xz`, `PARABOLA-cli-linux-arm64.tar.xz`, `aarch64` `.flatpak`, `arm64` `.snap`; Raspberry Pi 4/5 and ARM laptops) — **CI-built, currently untested on hardware**
             - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
-            - **Android Pure-FOSS Audit APKs** (`org.deptoftheunseen.PARABOLA-fdroid-*.apk`) — **Unsigned, Google-free build for auditing**
+            - **Android Pure-FOSS Audit APKs** (`science.deptoftheunseen.parabola-fdroid-*.apk`) — **Unsigned, Google-free build for auditing**
             - **Android Play AAB** (`PARABOLA-play-*-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
             - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
             - **Windows ARM64** (`PARABOLA-Windows-arm64-Portable.zip`, `.msix`; Snapdragon and other ARM laptops) — **CI-built, currently untested on hardware**
             - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, notarized when Apple credentials are configured; currently untested on hardware**
             - **iOS Unsigned IPA** (`PARABOLA-ios-arm64-unsigned.ipa`) — **CI-built, currently untested on hardware**
+
+  publish-snap-store:
+    name: Publish Snap to the Snap Store
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') &&
+      env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
+    needs: [publish-github-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_staging
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Authenticate with the Snap Store
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: snapcraft whoami
+
+      - name: Upload every architecture snap and release it to the stable channel
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          shopt -s nullglob
+          snaps=(release_staging/*/parabola_*_amd64.snap release_staging/*/parabola_*_arm64.snap)
+          [ "${#snaps[@]}" -gt 0 ] || { echo "ERROR: no snap artifacts found in release artifacts" >&2; exit 1; }
+          for snap in "${snaps[@]}"; do
+            echo "==> Uploading $snap to the Snap Store (stable channel)"
+            snapcraft upload "$snap" --release=stable
+          done
+
+  publish-flathub:
+    name: Publish Flatpak to Flathub
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [publish-github-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install Flatpak tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+
+      - name: Add the Flathub runtime repository
+        run: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Rebuild the Linux bundle and validate the Flatpak manifest end-to-end
+        run: |
+          ./scripts/build_linux_bundle.sh
+          flatpak-builder --repo=flathub-repo --force-clean --install-deps-from=flathub \
+            packaging/flatpak/science.deptoftheunseen.parabola.yml
+
+      - name: Stage the Flathub app repository update
+        if: env.HAS_FLATHUB_PAT == 'true'
+        env:
+          FLATHUB_PAT: ${{ secrets.FLATHUB_PAT }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          rm -rf flathub-staging
+          git clone "https://x-access-token:${FLATHUB_PAT}@github.com/flathub/science.deptoftheunseen.parabola.git" flathub-staging
+          cp packaging/flatpak/science.deptoftheunseen.parabola.yml flathub-staging/
+          cp packaging/linux/science.deptoftheunseen.parabola.desktop \
+             packaging/linux/science.deptoftheunseen.parabola.metainfo.xml \
+             packaging/linux/science.deptoftheunseen.parabola.png \
+             flathub-staging/
+          cd flathub-staging
+          git config user.name "parabola-release"
+          git config user.email "parabola-release@users.noreply.github.com"
+          git add -A
+          git commit -m "Release PARABOLA ${VERSION}" || true
+          git push origin HEAD:update/v${VERSION} || true
+
+      - name: Open a Flathub update PR (Flathub CI builds and publishes it)
+        if: env.HAS_FLATHUB_PAT == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.FLATHUB_PAT }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh pr create --repo flathub/science.deptoftheunseen.parabola \
+            --base master --head "update/v${VERSION}" \
+            --title "Release PARABOLA v${VERSION}" \
+            --body "Automated PARABOLA release v${VERSION}. Flatpak manifest validated in CI (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})." \
+            || true

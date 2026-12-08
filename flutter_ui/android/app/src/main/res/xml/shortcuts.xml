@@ -10,8 +10,8 @@
         app:queryPatterns="@array/CompatibilityQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/compat{?with,details}" />
             <parameter android:name="with" android:key="with"
                 android:mimeType="https://schema.org/Text" android:required="true" />
@@ -26,8 +26,8 @@
         app:queryPatterns="@array/AddPersonQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/person{?name,details}" />
             <parameter android:name="name" android:key="name"
                 android:mimeType="https://schema.org/Text" android:required="true" />
@@ -42,8 +42,8 @@
         app:queryPatterns="@array/AddMeQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/me{?details}" />
             <parameter android:name="details" android:key="details"
                 android:mimeType="https://schema.org/Text" android:required="true" />
@@ -56,8 +56,8 @@
         app:queryPatterns="@array/PublicFigureQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/figure{?name,details}" />
             <parameter android:name="name" android:key="name"
                 android:mimeType="https://schema.org/Text" android:required="true" />
@@ -72,8 +72,8 @@
         app:queryPatterns="@array/OpenHereAndNowQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/open?feature=here_and_now" />
         </intent>
     </capability>
@@ -84,8 +84,8 @@
         app:queryPatterns="@array/OpenChartQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/open{?name}" />
             <parameter android:name="name" android:key="name"
                 android:mimeType="https://schema.org/Text" android:required="true" />
@@ -99,8 +99,8 @@
         app:queryPatterns="@array/SaveMomentQueries">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/voice/moment{?name,at,place}" />
             <parameter android:name="name" android:key="name"
                 android:mimeType="https://schema.org/Text" android:required="false" />
@@ -115,8 +115,8 @@
     <capability android:name="actions.intent.OPEN_APP_FEATURE">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="org.deptoftheunseen.PARABOLA"
-            android:targetClass="org.deptoftheunseen.PARABOLA.MainActivity">
+            android:targetPackage="science.deptoftheunseen.parabola"
+            android:targetClass="science.deptoftheunseen.parabola.MainActivity">
             <url-template android:value="parabola://v1/open{?feature}" />
             <parameter android:name="feature" android:key="feature" />
         </intent>

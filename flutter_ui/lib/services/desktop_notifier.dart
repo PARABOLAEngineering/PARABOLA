@@ -29,8 +29,8 @@ class DesktopNotifier {
   static final DesktopNotifier instance = DesktopNotifier._();
 
   static const String appName = 'PARABOLA';
-  static const String desktopEntry = 'org.deptoftheunseen.PARABOLA';
-  static const String defaultWindowsAumid = 'org.deptoftheunseen.PARABOLA';
+  static const String desktopEntry = 'science.deptoftheunseen.parabola';
+  static const String defaultWindowsAumid = 'science.deptoftheunseen.parabola';
 
   /// Set by the platform layer once the Windows runner reports the identity
   /// it registered (differs from the default for MSIX-packaged installs).

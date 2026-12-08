@@ -22,7 +22,7 @@ use crate::cases::{
     upsert_case_chart_in_dir, upsert_case_note_in_dir,
 };
 
-pub const RECON_NATIVE_HOST_NAME: &str = "org.deptoftheunseen.parabola.recon";
+pub const RECON_NATIVE_HOST_NAME: &str = "science.deptoftheunseen.parabola.recon";
 pub const RECON_FIREFOX_EXT_ID: &str = "parabola-recon@deptoftheunseen.org";
 const MAX_NATIVE_MESSAGE_BYTES: usize = 32 * 1024 * 1024;
 

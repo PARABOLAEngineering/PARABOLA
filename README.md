@@ -114,7 +114,7 @@ PARABOLA is a ground-up, zero-telemetry astrological research workbench engineer
 
 ### Cross-Browser Recon Tool Extension
 - **Three-Browser MV3 WebExtension ([`browser_extension/`](browser_extension/README.md))**: Packaged for **Chromium** (Chrome, Edge, Brave, Vivaldi, Opera, Arc), **Firefox / LibreWolf**, and **Safari macOS**.
-- **1-Keystroke Web-to-Vault Research (`Alt+Shift+R`)**: Clips selected birth data, Rodden ratings, source URLs, page images, `<canvas>` wheels, and full-tab screenshots, resolves cities offline via the Aphelion Native Messaging host (`org.deptoftheunseen.parabola.recon`), persists locally in extension storage/IndexedDB to prevent data loss, and syncs idempotently directly into PARABOLA Desktop Cases (`SaveReconDossier`) or exports standalone `.parabola` dossiers.
+- **1-Keystroke Web-to-Vault Research (`Alt+Shift+R`)**: Clips selected birth data, Rodden ratings, source URLs, page images, `<canvas>` wheels, and full-tab screenshots, resolves cities offline via the Aphelion Native Messaging host (`science.deptoftheunseen.parabola.recon`), persists locally in extension storage/IndexedDB to prevent data loss, and syncs idempotently directly into PARABOLA Desktop Cases (`SaveReconDossier`) or exports standalone `.parabola` dossiers.
 
 ### NASA Knowledgebase, Tradition Lenses & Offline Classical Library
 - **NASA-Grounded Knowledgebase ([`src/knowledge.rs`](src/knowledge.rs))**: Ships **67** built-in reference articles plus **121** dynamically generated *Years of Life (`Age 0–120`)* Profection/Firdaria/Transit dossiers, enriched with **16** bundled NASA public-domain photographs and astronomical telemetry tables.
@@ -248,7 +248,7 @@ Tagging `v*` triggers [`.github/workflows/release.yml`](.github/workflows/releas
 | Platform | Artifact(s) | Status |
 | :--- | :--- | :--- |
 | **Linux x64** | `PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz` | **Tested** |
-| **Android (Pure-FOSS, Google-free)** | `org.deptoftheunseen.PARABOLA-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
+| **Android (Pure-FOSS, Google-free)** | `science.deptoftheunseen.parabola-fdroid-*.apk` (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | **Tested** |
 | **Android Play + ChromeOS** | `PARABOLA-play-<version>-release.aab` (`arm64-v8a` phones, `x86_64` Chromebooks) | **CI-built — upload to Play Console** |
 | **Windows x64** | `PARABOLA-Windows-x64-Portable.zip`, `PARABOLA-Windows-x64-Store.msix` | **CI-built — currently untested on physical hardware** |
 | **macOS** | `PARABOLA-macos-arm64.zip` (notarized when Apple secrets exist) | **CI-built — currently untested on physical hardware** |
@@ -261,8 +261,8 @@ cd flutter_ui && flutter test --no-pub && flutter build linux --release
 ./build/linux/x64/release/bundle/flutter_ui
 ```
 
-### 3. Android (`org.deptoftheunseen.PARABOLA`)
-Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android NDK and outputs APKs under application ID `org.deptoftheunseen.PARABOLA`:
+### 3. Android (`science.deptoftheunseen.parabola`)
+Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android NDK and outputs APKs under application ID `science.deptoftheunseen.parabola`:
 ```bash
 # Signed pure-FOSS Android split APKs:
 ./scripts/build_android_apk.sh
@@ -277,7 +277,7 @@ Builds `libparabola.so` for `armeabi-v7a`, `arm64-v8a`, and `x86_64` via Android
 ./scripts/build_android_apk.sh --fdroid --profile modern
 
 # Verify release compliance + audit built APK:
-./scripts/verify_release_readiness.sh --apk dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-release.apk
+./scripts/verify_release_readiness.sh --apk dist/fdroid/science.deptoftheunseen.parabola-fdroid-arm64-v8a-release.apk
 ```
 Store listing text and assets live in [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/title.txt). The Play AAB reuses that listing for phones and Chromebooks.
 

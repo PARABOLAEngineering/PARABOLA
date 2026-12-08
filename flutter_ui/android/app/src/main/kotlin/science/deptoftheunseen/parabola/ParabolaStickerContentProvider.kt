@@ -1,4 +1,4 @@
-package org.deptoftheunseen.PARABOLA
+package science.deptoftheunseen.parabola
 
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -40,7 +40,7 @@ class ParabolaStickerContentProvider : ContentProvider() {
         sortOrder: String?
     ): Cursor {
         val ctx = context
-        val authority = "${ctx?.packageName ?: "org.deptoftheunseen.PARABOLA"}.stickers"
+        val authority = "${ctx?.packageName ?: "science.deptoftheunseen.parabola"}.stickers"
         val segs = uri.pathSegments
 
         if (segs.firstOrNull() == "packs") {
@@ -94,8 +94,8 @@ class ParabolaStickerContentProvider : ContentProvider() {
             path.endsWith(".png") -> "image/png"
             path.endsWith(".json") -> "application/json"
             uri.pathSegments.firstOrNull() == "packs" ->
-                "vnd.android.cursor.dir/vnd.org.deptoftheunseen.parabola.stickerpack"
-            else -> "vnd.android.cursor.dir/vnd.org.deptoftheunseen.parabola.sticker"
+                "vnd.android.cursor.dir/vnd.science.deptoftheunseen.parabola.stickerpack"
+            else -> "vnd.android.cursor.dir/vnd.science.deptoftheunseen.parabola.sticker"
         }
     }
 

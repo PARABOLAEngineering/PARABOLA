@@ -48,7 +48,7 @@ private final class ParabolaAirDropItemSource: NSObject, UIActivityItemSource {
     }
 }
 
-/// Native iOS integration manager for PARABOLA's `org.deptoftheunseen.PARABOLA/platform`
+/// Native iOS integration manager for PARABOLA's `science.deptoftheunseen.parabola/platform`
 /// MethodChannel: Photo Library & Files document picking, AVFoundation+CoreImage
 /// QR scanner, OS Share Sheet & AirDrop (`.parabola` bundles), QuickLook viewer,
 /// external AirPlay/HDMI wide-display secondary FlutterEngine, and incoming
@@ -63,8 +63,8 @@ final class ParabolaPlatformManager: NSObject,
     UNUserNotificationCenterDelegate
 {
     static let shared = ParabolaPlatformManager()
-    static let channelName = "org.deptoftheunseen.PARABOLA/platform"
-    static let externalStageChannelName = "org.deptoftheunseen.PARABOLA/external_stage"
+    static let channelName = "science.deptoftheunseen.parabola/platform"
+    static let externalStageChannelName = "science.deptoftheunseen.parabola/external_stage"
 
     private var channel: FlutterMethodChannel?
     private var initialIncomingPayload: [String: Any]?
@@ -367,7 +367,7 @@ final class ParabolaPlatformManager: NSObject,
         case "getMessagingCapabilities":
             let dir = resolveStickerStagingDirectory()
             let hasAppGroup = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+                forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
             ) != nil
             result([
                 "platform": "ios",
@@ -375,7 +375,7 @@ final class ParabolaPlatformManager: NSObject,
                 "supportsStickerPacks": true,
                 "googleMessagesAvailable": false,
                 "iMessageExtensionAvailable": hasAppGroup,
-                "appGroupIdentifier": "group.org.deptoftheunseen.PARABOLA",
+                "appGroupIdentifier": "group.science.deptoftheunseen.parabola",
                 "stagingDir": dir.path,
             ])
 
@@ -443,7 +443,7 @@ final class ParabolaPlatformManager: NSObject,
 
         case "getWidgetCapabilities":
             let hasAppGroup = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+                forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
             ) != nil
             result([
                 "supported": true,
@@ -454,7 +454,7 @@ final class ParabolaPlatformManager: NSObject,
                     OperatingSystemVersion(majorVersion: 16, minorVersion: 0, patchVersion: 0)),
                 "setupSummary": hasAppGroup
                     ? "App Group linked. Long-press iOS Home/Lock Screen -> '+' -> PARABOLA."
-                    : "Staged in local App Support; link App Group group.org.deptoftheunseen.PARABOLA for Home/Lock Screen WidgetKit.",
+                    : "Staged in local App Support; link App Group group.science.deptoftheunseen.parabola for Home/Lock Screen WidgetKit.",
             ])
 
         case "syncWidgetTimeline":
@@ -1064,7 +1064,7 @@ final class ParabolaPlatformManager: NSObject,
 
     private func icloudBackupsDirectory() -> URL? {
         let fm = FileManager.default
-        let container = fm.url(forUbiquityContainerIdentifier: "iCloud.org.deptoftheunseen.PARABOLA")
+        let container = fm.url(forUbiquityContainerIdentifier: "iCloud.science.deptoftheunseen.parabola")
             ?? fm.url(forUbiquityContainerIdentifier: nil)
         return container?.appendingPathComponent("Documents/Backups", isDirectory: true)
     }
@@ -1217,7 +1217,7 @@ final class ParabolaPlatformManager: NSObject,
     private func resolveStickerStagingDirectory() -> URL {
         let base: URL
         if let container = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+            forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
         ) {
             base = container.appendingPathComponent("Stickers", isDirectory: true)
         } else {
@@ -1324,7 +1324,7 @@ final class ParabolaPlatformManager: NSObject,
     private func resolveOrCreateKeychainPlatformKey(keyId: String) -> String? {
         let account = keyId.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveAccount = account.isEmpty ? "parabola_vault_default" : account
-        let service = "org.deptoftheunseen.PARABOLA.vaultkey"
+        let service = "science.deptoftheunseen.parabola.vaultkey"
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -1369,7 +1369,7 @@ final class ParabolaPlatformManager: NSObject,
         let effectiveAccount = account.isEmpty ? "parabola_vault_default" : account
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "org.deptoftheunseen.PARABOLA.vaultkey",
+            kSecAttrService as String: "science.deptoftheunseen.parabola.vaultkey",
             kSecAttrAccount as String: effectiveAccount,
         ]
         let status = SecItemDelete(query as CFDictionary)
@@ -1686,7 +1686,7 @@ private final class ParabolaLocationRequester: NSObject, CLLocationManagerDelega
 private func writeWidgetWallpaper(_ png: Data?) -> Bool {
     let fm = FileManager.default
     guard let root = fm.containerURL(
-        forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+        forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
     ) else { return false }
     let dir = root.appendingPathComponent("Widgets", isDirectory: true)
     let url = dir.appendingPathComponent("wallpaper.png")
@@ -1713,7 +1713,7 @@ private func writeWidgetTimelineBundle(payload: [String: Any]) -> Bool {
     }
     let fm = FileManager.default
     let baseDir = fm.containerURL(
-        forSecurityApplicationGroupIdentifier: "group.org.deptoftheunseen.PARABOLA"
+        forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
     ) ?? fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
     guard let root = baseDir else { return false }
     let widgetsDir = root.appendingPathComponent("Widgets", isDirectory: true)

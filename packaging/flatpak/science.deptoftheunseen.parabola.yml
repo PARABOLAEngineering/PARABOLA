@@ -1,4 +1,4 @@
-app-id: org.deptoftheunseen.PARABOLA
+app-id: science.deptoftheunseen.parabola
 runtime: org.gnome.Platform
 runtime-version: '49'
 sdk: org.gnome.Sdk
@@ -30,12 +30,12 @@ modules:
         if [ -f /app/lib/parabola/apheliond ]; then
           ln -sf ../lib/parabola/apheliond /app/bin/apheliond
         fi
-        install -Dm644 org.deptoftheunseen.PARABOLA.desktop \
-          /app/share/applications/org.deptoftheunseen.PARABOLA.desktop
-        install -Dm644 org.deptoftheunseen.PARABOLA.metainfo.xml \
-          /app/share/metainfo/org.deptoftheunseen.PARABOLA.metainfo.xml
-        install -Dm644 org.deptoftheunseen.PARABOLA.png \
-          /app/share/icons/hicolor/512x512/apps/org.deptoftheunseen.PARABOLA.png
+        install -Dm644 science.deptoftheunseen.parabola.desktop \
+          /app/share/applications/science.deptoftheunseen.parabola.desktop
+        install -Dm644 science.deptoftheunseen.parabola.metainfo.xml \
+          /app/share/metainfo/science.deptoftheunseen.parabola.metainfo.xml
+        install -Dm644 science.deptoftheunseen.parabola.png \
+          /app/share/icons/hicolor/512x512/apps/science.deptoftheunseen.parabola.png
     sources:
       - type: dir
         path: ../../dist/linux-bundle
@@ -43,8 +43,8 @@ modules:
       - type: file
         path: ../linux/parabola-launcher.sh
       - type: file
-        path: ../linux/org.deptoftheunseen.PARABOLA.desktop
+        path: ../linux/science.deptoftheunseen.parabola.desktop
       - type: file
-        path: ../linux/org.deptoftheunseen.PARABOLA.metainfo.xml
+        path: ../linux/science.deptoftheunseen.parabola.metainfo.xml
       - type: file
-        path: ../linux/org.deptoftheunseen.PARABOLA.png
+        path: ../linux/science.deptoftheunseen.parabola.png

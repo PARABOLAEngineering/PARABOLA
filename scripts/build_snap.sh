@@ -57,10 +57,10 @@ exec "$SNAP/bin/parabola" "$@"
 EOF
   chmod 755 "$PRIME/bin/parabola-snap-launch"
 
-  install_file 0644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/icon.png"
-  install_file 0644 "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.png" "$PRIME/meta/gui/parabola.png"
+  install_file 0644 "$ROOT_DIR/packaging/linux/science.deptoftheunseen.parabola.png" "$PRIME/meta/gui/icon.png"
+  install_file 0644 "$ROOT_DIR/packaging/linux/science.deptoftheunseen.parabola.png" "$PRIME/meta/gui/parabola.png"
   sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/parabola.png|' \
-    "$ROOT_DIR/packaging/linux/org.deptoftheunseen.PARABOLA.desktop" \
+    "$ROOT_DIR/packaging/linux/science.deptoftheunseen.parabola.desktop" \
     > "$PRIME/meta/gui/parabola.desktop"
 
   cat > "$PRIME/meta/snap.yaml" <<EOF

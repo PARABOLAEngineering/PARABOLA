@@ -25,7 +25,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -z "$APK_PATH" ]; then
-  for _apk in "$ROOT_DIR"/dist/fdroid/org.deptoftheunseen.PARABOLA-fdroid-arm64-v8a-*-release.apk; do
+  for _apk in "$ROOT_DIR"/dist/fdroid/science.deptoftheunseen.parabola-fdroid-arm64-v8a-*-release.apk; do
     [ -f "$_apk" ] && APK_PATH="$_apk"
   done
 fi
@@ -46,7 +46,7 @@ for check_desc in \
   "apheliond/Cargo.toml|^version = \"$EXPECTED_VERSION\"\$" \
   "flutter_ui/pubspec.yaml|^version: $EXPECTED_VERSION\\+1\$" \
   "snap/snapcraft.yaml|^version: '$EXPECTED_VERSION'\$" \
-  "packaging/linux/org.deptoftheunseen.PARABOLA.metainfo.xml|<release version=\"$EXPECTED_VERSION\""
+  "packaging/linux/science.deptoftheunseen.parabola.metainfo.xml|<release version=\"$EXPECTED_VERSION\""
 do
   file="${check_desc%%|*}"
   pat="${check_desc#*|}"
@@ -59,7 +59,7 @@ check_ok "Flavor switcher script eliminated" "scripts/configure_flavor.sh still 
 check_ok "Ad service Dart module eliminated" "flutter_ui/lib/services/ad_service.dart still exists" test ! -e flutter_ui/lib/services/ad_service.dart
 check_ok "Ad banner Dart widget eliminated" "flutter_ui/lib/widgets/parabola_ad_banner.dart still exists" test ! -e flutter_ui/lib/widgets/parabola_ad_banner.dart
 check_ok "GMA adapter Dart stub eliminated" "flutter_ui/lib/services/gma_adapter.dart still exists" test ! -e flutter_ui/lib/services/gma_adapter.dart
-check_ok "Android store share target eliminated" "AndroidShareTarget.kt still exists" test ! -e flutter_ui/android/app/src/main/kotlin/org/deptoftheunseen/PARABOLA/AndroidShareTarget.kt
+check_ok "Android store share target eliminated" "AndroidShareTarget.kt still exists" test ! -e flutter_ui/android/app/src/main/kotlin/science/deptoftheunseen/parabola/AndroidShareTarget.kt
 
 LIVE_PUBSPEC="flutter_ui/pubspec.yaml"
 LIVE_MANIFEST="flutter_ui/android/app/src/main/AndroidManifest.xml"
@@ -87,7 +87,7 @@ for required_mime in "application/epub+zip" "application/pdf" "text/html"; do
   check_grep -F "$required_mime" "AndroidManifest.xml preserves <queries> for $required_mime" "AndroidManifest.xml is missing <queries> for $required_mime" "$LIVE_MANIFEST"
 done
 
-check_no_grep -F "com.google.android.apps.messaging" "MainActivity.kt contains zero hardcoded Google Messages package" "MainActivity.kt contains forbidden Google Messages package reference" flutter_ui/android/app/src/main/kotlin/org/deptoftheunseen/PARABOLA/MainActivity.kt
+check_no_grep -F "com.google.android.apps.messaging" "MainActivity.kt contains zero hardcoded Google Messages package" "MainActivity.kt contains forbidden Google Messages package reference" flutter_ui/android/app/src/main/kotlin/science/deptoftheunseen/parabola/MainActivity.kt
 check_no_grep -F 'signingConfigs.getByName("debug")' "build.gradle.kts refuses silent debug-keystore fallback on release builds" "build.gradle.kts must never fall back to debug keystore on release builds" flutter_ui/android/app/build.gradle.kts
 check_no_grep -F "ADMOB_IOS_APP_ID" "iOS ParabolaRust.xcconfig omits hardcoded test ADMOB_IOS_APP_ID" "iOS ParabolaRust.xcconfig must not hardcode ADMOB_IOS_APP_ID" flutter_ui/ios/Flutter/ParabolaRust.xcconfig
 check_no_grep -F "GADApplicationIdentifier" "iOS Info.plist omits GADApplicationIdentifier in default FOSS tree" "iOS Info.plist must omit GADApplicationIdentifier by default" flutter_ui/ios/Runner/Info.plist
@@ -164,9 +164,9 @@ if [ -n "$APK_PATH" ]; then
 
     if [ -n "$AAPT2_BIN" ] && [ -x "$AAPT2_BIN" ]; then
       BADGING="$("$AAPT2_BIN" dump badging "$APK_PATH")"
-      if echo "$BADGING" | grep "package: name='org.deptoftheunseen.PARABOLA'" >/dev/null && \
+      if echo "$BADGING" | grep "package: name='science.deptoftheunseen.parabola'" >/dev/null && \
          echo "$BADGING" | grep "versionName='$EXPECTED_VERSION'" >/dev/null; then
-        pass "aapt2 badging confirms org.deptoftheunseen.PARABOLA v$EXPECTED_VERSION"
+        pass "aapt2 badging confirms science.deptoftheunseen.parabola v$EXPECTED_VERSION"
       else
         fail "aapt2 badging mismatch in $APK_PATH"
       fi
@@ -229,7 +229,7 @@ for wf in .github/workflows/ci.yml .github/workflows/release.yml; do
   check_grep -F "run_legacy_parity_suite.sh" "$wf enforces run_legacy_parity_suite.sh" "$wf must run scripts/run_legacy_parity_suite.sh" "$wf"
 done
 
-for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release; do
+for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-android-play build-windows-x64 build-macos build-ios publish-github-release publish-snap-store publish-flathub; do
   check_grep -E "^  ${job}:" ".github/workflows/release.yml includes job $job" ".github/workflows/release.yml missing job $job" .github/workflows/release.yml
 done
 
@@ -265,12 +265,12 @@ check_ok "All shell scripts pass bash -n syntax check" "bash -n syntax check fai
   bash -n scripts/*.sh scripts/lib/*.sh packaging/linux/parabola-launcher.sh
 
 check_ok "Flatpak & Snap manifests exist" "Missing Flatpak or Snap packaging manifest" \
-  test -f packaging/flatpak/org.deptoftheunseen.PARABOLA.yml -a -f snap/snapcraft.yaml
+  test -f packaging/flatpak/science.deptoftheunseen.parabola.yml -a -f snap/snapcraft.yaml
 if command -v desktop-file-validate >/dev/null 2>&1; then
-  check_ok "Freedesktop .desktop entry validates" "desktop-file-validate failed" desktop-file-validate packaging/linux/org.deptoftheunseen.PARABOLA.desktop
+  check_ok "Freedesktop .desktop entry validates" "desktop-file-validate failed" desktop-file-validate packaging/linux/science.deptoftheunseen.parabola.desktop
 fi
 if command -v appstreamcli >/dev/null 2>&1; then
-  check_ok "AppStream metainfo.xml validates" "appstreamcli validate failed" appstreamcli validate --no-net packaging/linux/org.deptoftheunseen.PARABOLA.metainfo.xml
+  check_ok "AppStream metainfo.xml validates" "appstreamcli validate failed" appstreamcli validate --no-net packaging/linux/science.deptoftheunseen.parabola.metainfo.xml
 fi
 
 if python3 - "$ROOT_DIR" <<'PY'

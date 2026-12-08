@@ -11,7 +11,7 @@ description: |
 license: Apache-2.0
 grade: stable
 confinement: strict
-icon: packaging/linux/org.deptoftheunseen.PARABOLA.png
+icon: packaging/linux/science.deptoftheunseen.parabola.png
 
 apps:
   parabola:
@@ -42,7 +42,7 @@ parts:
     organize:
       dist/linux-bundle: lib/parabola
       packaging/linux/parabola-launcher.sh: bin/parabola
-      packaging/linux/org.deptoftheunseen.PARABOLA.png: meta/gui/parabola.png
+      packaging/linux/science.deptoftheunseen.parabola.png: meta/gui/parabola.png
     stage:
       - lib/parabola
       - bin/parabola
@@ -54,5 +54,5 @@ parts:
       cp -f "$CRAFT_PRIME/lib/parabola/apheliond" "$CRAFT_PRIME/bin/apheliond"
       chmod +x "$CRAFT_PRIME/bin/parabola" "$CRAFT_PRIME/bin/parabola-cli" "$CRAFT_PRIME/bin/apheliond"
       sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/parabola.png|' \
-        "$CRAFT_PART_SRC/packaging/linux/org.deptoftheunseen.PARABOLA.desktop" \
+        "$CRAFT_PART_SRC/packaging/linux/science.deptoftheunseen.parabola.desktop" \
         > "$CRAFT_PRIME/meta/gui/parabola.desktop"

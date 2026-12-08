@@ -1,5 +1,5 @@
 PARABOLA v1.0.0 — Public GitHub & F-Droid release:
-- org.deptoftheunseen.PARABOLA (--fdroid, zero GMS/ads)
+- science.deptoftheunseen.parabola (--fdroid, zero GMS/ads)
 - Embedded JPL DE441 ephemeris & GeoNames built from source
 - Case Vault, Timeline Scrubber, Chart Winding & 7-Lot ZR
 - Multi-tab browser mode & default-off natal transits toggle

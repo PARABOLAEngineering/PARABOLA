@@ -186,7 +186,7 @@ elif [ "$FDROID_MODE" -eq 1 ]; then
   FDROID_DIST="$ROOT_DIR/dist/fdroid"
   mkdir -p "$FDROID_DIST"
   rm -f "$FDROID_DIST"/*.apk "$FDROID_DIST/SHA256SUMS.txt"
-  copy_split_apks "$FDROID_DIST" "org.deptoftheunseen.PARABOLA-fdroid-" "-release"
+  copy_split_apks "$FDROID_DIST" "science.deptoftheunseen.parabola-fdroid-" "-release"
   (cd "$FDROID_DIST" && write_sha256_file . "SHA256SUMS.txt" ./*.apk)
   echo "==> Built F-Droid GMS-free release APKs in $FDROID_DIST:"
   ls -lh "$FDROID_DIST"/*.apk "$FDROID_DIST/SHA256SUMS.txt" 2>/dev/null || true
