@@ -116,7 +116,10 @@ fn snake_to_camel(key: &str) -> String {
 }
 
 pub fn get_cast_stage_state() -> CastStageState {
-    state_lock().lock().unwrap_or_else(|e| e.into_inner()).clone()
+    state_lock()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .clone()
 }
 
 pub fn update_cast_stage_state(patch: &Value) -> Result<CastStageState, String> {
@@ -124,8 +127,8 @@ pub fn update_cast_stage_state(patch: &Value) -> Result<CastStageState, String> 
         .as_object()
         .ok_or_else(|| "UpdateCastStageState requires a JSON object patch".to_string())?;
     let mut guard = state_lock().lock().unwrap_or_else(|e| e.into_inner());
-    let mut base_val = serde_json::to_value(&*guard)
-        .map_err(|e| format!("Serialize stage state failed: {e}"))?;
+    let mut base_val =
+        serde_json::to_value(&*guard).map_err(|e| format!("Serialize stage state failed: {e}"))?;
     let base_map: &mut Map<String, Value> = base_val
         .as_object_mut()
         .ok_or_else(|| "Internal stage state serialization error".to_string())?;

@@ -13,9 +13,9 @@ use std::path::Path;
 
 use chrono::{DateTime, Duration as ChronoDuration, NaiveDate, Timelike, Utc};
 use laminar_one::bindings::{
-    SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_CHIRON, SE_GREG_CAL, SE_JUPITER, SE_MARS,
-    SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
-    SE_VENUS, swe_calc_ut, swe_revjul, swe_set_sid_mode,
+    SE_CHIRON, SE_GREG_CAL, SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO,
+    SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SEFLG_SIDEREAL, SEFLG_SPEED,
+    SEFLG_SWIEPH, swe_calc_ut, swe_revjul, swe_set_sid_mode,
 };
 use laminar_one::sidereal::{ScopedStateGuard, SiderealConfig, calculate_planets_sidereal};
 use serde::{Deserialize, Serialize};
@@ -133,10 +133,18 @@ pub struct NotificationPreferences {
 use crate::serde_defaults::default_true;
 
 /// Natal points outer-planet transit alerts always watch; users add more.
-const BASE_TRANSIT_TARGETS: &[i32] = &[SE_SUN as i32, SE_MOON as i32, SE_VENUS as i32, SE_MARS as i32];
+const BASE_TRANSIT_TARGETS: &[i32] = &[
+    SE_SUN as i32,
+    SE_MOON as i32,
+    SE_VENUS as i32,
+    SE_MARS as i32,
+];
 /// Angles that outer-planet transit alerts watch when the birth time is known.
-const NATAL_ANGLE_TARGETS: &[i32] =
-    &[crate::points::ASC_ID, crate::points::MC_ID, crate::points::VERTEX_ID];
+const NATAL_ANGLE_TARGETS: &[i32] = &[
+    crate::points::ASC_ID,
+    crate::points::MC_ID,
+    crate::points::VERTEX_ID,
+];
 
 crate::define_serde_defaults! {
     default_lead_days: u32 = 7;
@@ -554,7 +562,9 @@ pub fn subscribe_chart_dasha_alerts_in_root(
         }
         let entry = prefs.per_chart_overrides.entry(key).or_default();
         let list = entry.categories_override.get_or_insert(fallback);
-        list.retain(|c| !c.eq_ignore_ascii_case("dasha_shift") && !c.eq_ignore_ascii_case("dashas"));
+        list.retain(|c| {
+            !c.eq_ignore_ascii_case("dasha_shift") && !c.eq_ignore_ascii_case("dashas")
+        });
     }
 
     save_notification_preferences_in_root(vault_root, prefs)
@@ -690,18 +700,34 @@ fn ordinal_house(house: u8) -> &'static str {
 
 fn personal_house_guidance(house: u8) -> &'static str {
     match house {
-        1 => "selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.",
-        2 => "finances, possessions, and personal values come to the forefront — review commitments calmly.",
-        3 => "messages, siblings, neighbors, and short trips may pick up — double-check details and tone.",
+        1 => {
+            "selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions."
+        }
+        2 => {
+            "finances, possessions, and personal values come to the forefront — review commitments calmly."
+        }
+        3 => {
+            "messages, siblings, neighbors, and short trips may pick up — double-check details and tone."
+        }
         4 => "home, family, roots, and quiet grounding take priority — carve out restorative rest.",
         5 => "creativity, romance, children, and playfulness come forward — make room for joy.",
-        6 => "work, chores, health, or pets may come to the forefront. Make sure to drink enough water.",
+        6 => {
+            "work, chores, health, or pets may come to the forefront. Make sure to drink enough water."
+        }
         7 => "partnerships, close allies, and agreements come into view — listen with patience.",
         8 => "shared resources, obligations, or deeper transitions emerge — move thoughtfully.",
-        9 => "study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.",
-        10 => "career, public visibility, and key responsibilities take center stage — pace your energy.",
-        11 => "friends, communities, networks, and future hopes light up — reconnect intentionally.",
-        12 => "solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.",
+        9 => {
+            "study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans."
+        }
+        10 => {
+            "career, public visibility, and key responsibilities take center stage — pace your energy."
+        }
+        11 => {
+            "friends, communities, networks, and future hopes light up — reconnect intentionally."
+        }
+        12 => {
+            "solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours."
+        }
         _ => "notable themes come into focus — stay grounded and observant.",
     }
 }
@@ -778,7 +804,12 @@ pub fn sample_body_lon_speed(
     sidereal_config: Option<&SiderealConfig>,
 ) -> Option<(f64, f64)> {
     if let Some(cfg) = sidereal_config {
-        let map = calculate_planets_sidereal(laminar_one::sidereal::JulianDate::from_f64(jd_ut), &[ipl], cfg).ok()?;
+        let map = calculate_planets_sidereal(
+            laminar_one::sidereal::JulianDate::from_f64(jd_ut),
+            &[ipl],
+            cfg,
+        )
+        .ok()?;
         let (_, state) = map.into_iter().find(|(id, _)| *id == ipl)?;
         let deg = state.to_degrees();
         return Some((normalize_deg(deg[0]), deg[3]));
@@ -827,12 +858,16 @@ fn scan_stations_window(
 
     for ipl in station_bodies {
         let mut prev_t = jd_start;
-        let Some((_, mut prev_v)) = sample_body_lon_speed(prev_t, ipl, sidereal_ayanamsa, sidereal_config) else {
+        let Some((_, mut prev_v)) =
+            sample_body_lon_speed(prev_t, ipl, sidereal_ayanamsa, sidereal_config)
+        else {
             continue;
         };
         for i in 1..=steps {
             let cur_t = (jd_start + i as f64).min(jd_end);
-            let Some((_, cur_v)) = sample_body_lon_speed(cur_t, ipl, sidereal_ayanamsa, sidereal_config) else {
+            let Some((_, cur_v)) =
+                sample_body_lon_speed(cur_t, ipl, sidereal_ayanamsa, sidereal_config)
+            else {
                 prev_t = cur_t;
                 continue;
             };
@@ -842,7 +877,9 @@ fn scan_stations_window(
                 let lo_pos = prev_v > 0.0;
                 for _ in 0..16 {
                     let mid = 0.5 * (lo + hi);
-                    let Some((_, mv)) = sample_body_lon_speed(mid, ipl, sidereal_ayanamsa, sidereal_config) else {
+                    let Some((_, mv)) =
+                        sample_body_lon_speed(mid, ipl, sidereal_ayanamsa, sidereal_config)
+                    else {
                         break;
                     };
                     if (mv > 0.0) == lo_pos {
@@ -852,8 +889,9 @@ fn scan_stations_window(
                     }
                 }
                 let exact_jd = 0.5 * (lo + hi);
-                let (lon, _) = sample_body_lon_speed(exact_jd, ipl, sidereal_ayanamsa, sidereal_config)
-                    .unwrap_or((0.0, 0.0));
+                let (lon, _) =
+                    sample_body_lon_speed(exact_jd, ipl, sidereal_ayanamsa, sidereal_config)
+                        .unwrap_or((0.0, 0.0));
                 out.push(CachedStation {
                     body_id: ipl,
                     body_name: body_display_name(ipl),
@@ -1097,7 +1135,11 @@ pub fn evaluate_notification_bus_in_root(
             }
             let event_dt = jd_to_datetime_utc(w.peak_jd);
             let notify_dt = event_dt - ChronoDuration::days(prefs.default_lead_days as i64);
-            let eff_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
+            let eff_notify = if notify_dt < now_dt {
+                now_dt
+            } else {
+                notify_dt
+            };
             let days_until = calendar_days_between(now_dt, event_dt);
             let id = format!("watch:sky:{}", w.id);
             if seen_ids.insert(id.clone()) {
@@ -1194,7 +1236,13 @@ pub fn evaluate_notification_bus_in_root(
             SE_CHIRON as i32,
         ]
         .into_iter()
-        .chain(ch.has_houses.then_some(NATAL_ANGLE_TARGETS).into_iter().flatten().copied())
+        .chain(
+            ch.has_houses
+                .then_some(NATAL_ANGLE_TARGETS)
+                .into_iter()
+                .flatten()
+                .copied(),
+        )
         .chain(prefs.midpoint_targets.iter().copied())
         .fold(Vec::<i32>::new(), |mut v, id| {
             if !v.contains(&id) {
@@ -1227,7 +1275,11 @@ pub fn evaluate_notification_bus_in_root(
         let make_notify_at = |event_dt: DateTime<Utc>, jd_ev: f64| -> (String, i64, String) {
             let notify_dt = event_dt - ChronoDuration::days(lead_days as i64);
             let days_until = calendar_days_between(now_dt, event_dt);
-            let effective_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
+            let effective_notify = if notify_dt < now_dt {
+                now_dt
+            } else {
+                notify_dt
+            };
             let _ = jd_ev;
             (
                 effective_notify.to_rfc3339(),
@@ -1260,7 +1312,11 @@ pub fn evaluate_notification_bus_in_root(
                 if lun.jd < check_jd - 0.25 || lun.jd > scan_end_jd {
                     continue;
                 }
-                let cat = if lun.is_eclipse { "eclipse" } else { "lunation" };
+                let cat = if lun.is_eclipse {
+                    "eclipse"
+                } else {
+                    "lunation"
+                };
                 if !chart_category_allowed(&prefs, ov, cat) {
                     continue;
                 }
@@ -1291,10 +1347,7 @@ pub fn evaluate_notification_bus_in_root(
                             "{lun_name} {timing} in {sign_name} — take a quiet moment to note what is shifting."
                         ),
                     };
-                    (
-                        format!("{lun_name} in {sign_name}"),
-                        body_txt,
-                    )
+                    (format!("{lun_name} in {sign_name}"), body_txt)
                 };
 
                 let id = format!(
@@ -1320,7 +1373,10 @@ pub fn evaluate_notification_bus_in_root(
                     days_until,
                     house_num,
                     Some(sign_name),
-                    format!("parabola://v1/cases/{}/charts/{}?jd={:.5}", case_ref.id, ch.id, lun.jd),
+                    format!(
+                        "parabola://v1/cases/{}/charts/{}?jd={:.5}",
+                        case_ref.id, ch.id, lun.jd
+                    ),
                 );
             }
         }
@@ -1347,7 +1403,10 @@ pub fn evaluate_notification_bus_in_root(
                         None => format!("in {sign_name}"),
                     };
                     (
-                        format!("{display_name} • {} Stations {}", st.body_name, st.direction),
+                        format!(
+                            "{display_name} • {} Stations {}",
+                            st.body_name, st.direction
+                        ),
                         format!(
                             "{display_name}'s chart sees {} station {} {loc} {timing}; check in?",
                             st.body_name, st.direction
@@ -1368,7 +1427,11 @@ pub fn evaluate_notification_bus_in_root(
                 };
 
                 let id = format!("sta:{}:{}:{}:{:.2}", case_ref.id, ch.id, st.body_id, st.jd);
-                let sev = if st.body_id == SE_MERCURY as i32 { "notable" } else { "major" };
+                let sev = if st.body_id == SE_MERCURY as i32 {
+                    "notable"
+                } else {
+                    "major"
+                };
                 push_alert(
                     id,
                     "station",
@@ -1384,16 +1447,19 @@ pub fn evaluate_notification_bus_in_root(
                     days_until,
                     house_num,
                     Some(sign_name),
-                    format!("parabola://v1/cases/{}/charts/{}?jd={:.5}", case_ref.id, ch.id, st.jd),
+                    format!(
+                        "parabola://v1/cases/{}/charts/{}?jd={:.5}",
+                        case_ref.id, ch.id, st.jd
+                    ),
                 );
             }
         }
 
         // 3. Lifecycle Returns & Major Outer Transits (fast cached outer longitude table)
-        let want_ret = chart_category_allowed(&prefs, ov, "lifecycle_return")
-            && check_jd > ch.jd_ut + 120.0;
-        let want_tr = chart_category_allowed(&prefs, ov, "major_transit")
-            && check_jd > ch.jd_ut + 30.0;
+        let want_ret =
+            chart_category_allowed(&prefs, ov, "lifecycle_return") && check_jd > ch.jd_ut + 120.0;
+        let want_tr =
+            chart_category_allowed(&prefs, ov, "major_transit") && check_jd > ch.jd_ut + 30.0;
         if (want_ret || want_tr)
             && let Some(ref analysis) = analysis_opt
         {
@@ -1463,8 +1529,8 @@ pub fn evaluate_notification_bus_in_root(
                             {
                                 let sign_idx = ((tgt_lon / 30.0).floor() as u8) % 12;
                                 let sign_name = sign_title_name(sign_idx);
-                                let house_num = asc_sign_idx
-                                    .map(|asc_s| ((12 + sign_idx - asc_s) % 12) + 1);
+                                let house_num =
+                                    asc_sign_idx.map(|asc_s| ((12 + sign_idx - asc_s) % 12) + 1);
                                 let event_dt = jd_to_datetime_utc(exact_jd);
                                 let (notify_at_utc, days_until, timing) =
                                     make_notify_at(event_dt, exact_jd);
@@ -1480,9 +1546,8 @@ pub fn evaluate_notification_bus_in_root(
                                         format!("{display_name}'s {ret_name} {tail}"),
                                     )
                                 } else {
-                                    let house_phrase = house_num
-                                        .map(ordinal_house)
-                                        .unwrap_or("natal chart");
+                                    let house_phrase =
+                                        house_num.map(ordinal_house).unwrap_or("natal chart");
                                     (
                                         format!("Your {ret_name} ({sign_name})"),
                                         format!(
@@ -1529,12 +1594,12 @@ pub fn evaluate_notification_bus_in_root(
                 if want_tr && ipl != SE_TRUE_NODE as i32 && ipl != SE_CHIRON as i32 {
                     // Personal planets, angles (when the time is known) and chosen midpoints.
                     let natal_pts: Vec<(String, f64)> = BASE_TRANSIT_TARGETS
-                    .iter()
-                    .chain(NATAL_ANGLE_TARGETS)
-                    .chain(&prefs.midpoint_targets)
-                    .filter_map(|&pid| analysis.planets.iter().find(|p| p.id == pid))
-                    .map(|np| (np.name.clone(), np.lon))
-                    .collect();
+                        .iter()
+                        .chain(NATAL_ANGLE_TARGETS)
+                        .chain(&prefs.midpoint_targets)
+                        .filter_map(|&pid| analysis.planets.iter().find(|p| p.id == pid))
+                        .map(|np| (np.name.clone(), np.lon))
+                        .collect();
 
                     let aspects = [
                         (0.0, "conjunct"),
@@ -1557,17 +1622,15 @@ pub fn evaluate_notification_bus_in_root(
                             {
                                 let sign_idx = ((tgt_lon / 30.0).floor() as u8) % 12;
                                 let sign_name = sign_title_name(sign_idx);
-                                let house_num = asc_sign_idx
-                                    .map(|asc_s| ((12 + sign_idx - asc_s) % 12) + 1);
+                                let house_num =
+                                    asc_sign_idx.map(|asc_s| ((12 + sign_idx - asc_s) % 12) + 1);
                                 let event_dt = jd_to_datetime_utc(exact_jd);
                                 let (notify_at_utc, days_until, timing) =
                                     make_notify_at(event_dt, exact_jd);
 
                                 let (title, body) = if is_client {
                                     (
-                                        format!(
-                                            "{display_name} • {t_name} {asp_word} {pt_name}"
-                                        ),
+                                        format!("{display_name} • {t_name} {asp_word} {pt_name}"),
                                         format!(
                                             "{display_name} has transiting {t_name} {asp_word} natal {pt_name} {timing}; check in?"
                                         ),
@@ -1605,7 +1668,10 @@ pub fn evaluate_notification_bus_in_root(
                                     days_until,
                                     house_num,
                                     Some(sign_name),
-                                    format!("parabola://v1/cases/{}/charts/{}?jd={:.5}", case_ref.id, ch.id, exact_jd),
+                                    format!(
+                                        "parabola://v1/cases/{}/charts/{}?jd={:.5}",
+                                        case_ref.id, ch.id, exact_jd
+                                    ),
                                 );
                             }
                         }
@@ -1648,12 +1714,20 @@ pub fn evaluate_notification_bus_in_root(
                         let house_num =
                             asc_sign_idx.map(|asc_s| ((12 + sign_idx - asc_s) % 12) + 1);
                         let event_dt = p.start.and_utc();
-                        let (notify_at_utc, days_until, timing) = make_notify_at(event_dt, p.start_jd);
-                        let lb_note = if p.is_lob { " (Loosing of the Bond)" } else { "" };
+                        let (notify_at_utc, days_until, timing) =
+                            make_notify_at(event_dt, p.start_jd);
+                        let lb_note = if p.is_lob {
+                            " (Loosing of the Bond)"
+                        } else {
+                            ""
+                        };
 
                         let (title, body) = if is_client {
                             (
-                                format!("{display_name} • ZR {lot_name} L{} ({sign_name})", p.level),
+                                format!(
+                                    "{display_name} • ZR {lot_name} L{} ({sign_name})",
+                                    p.level
+                                ),
                                 format!(
                                     "{display_name} enters a new ZR {lot_name} L{} period in {sign_name}{lb_note} {timing}; check in?",
                                     p.level
@@ -1676,7 +1750,11 @@ pub fn evaluate_notification_bus_in_root(
                             "zr:{}:{}:{}:l{}:{:.2}",
                             case_ref.id, ch.id, lot_idx, p.level, p.start_jd
                         );
-                        let sev = if p.level == 1 || p.is_lob { "major" } else { "notable" };
+                        let sev = if p.level == 1 || p.is_lob {
+                            "major"
+                        } else {
+                            "notable"
+                        };
                         push_alert(
                             id,
                             "zr_shift",
@@ -1692,7 +1770,10 @@ pub fn evaluate_notification_bus_in_root(
                             days_until,
                             house_num,
                             Some(sign_name),
-                            format!("parabola://v1/cases/{}/charts/{}?tab=zr&lot={}", case_ref.id, ch.id, lot_idx),
+                            format!(
+                                "parabola://v1/cases/{}/charts/{}?tab=zr&lot={}",
+                                case_ref.id, ch.id, lot_idx
+                            ),
                         );
                     }
                 }
@@ -1709,9 +1790,8 @@ pub fn evaluate_notification_bus_in_root(
                 ],
                 _ => vec![crate::dasha::DashaSystem::Vimshottari],
             };
-            let year_basis =
-                crate::dasha::DashaYearBasis::parse_loose(&prefs.dasha_year_basis)
-                    .unwrap_or(crate::dasha::DashaYearBasis::Tropical3652422);
+            let year_basis = crate::dasha::DashaYearBasis::parse_loose(&prefs.dasha_year_basis)
+                .unwrap_or(crate::dasha::DashaYearBasis::Tropical3652422);
             for sys in systems {
                 if let Ok(transitions) = crate::dasha::collect_dasha_transitions_in_window(
                     ch.jd_ut,
@@ -1818,7 +1898,11 @@ pub fn evaluate_notification_bus_in_root(
         let is_client = !is_inv && ch.subject_designation.eq_ignore_ascii_case("client");
         let event_dt = jd_to_datetime_utc(w.peak_jd);
         let notify_dt = event_dt - ChronoDuration::days(lead_days as i64);
-        let eff_notify = if notify_dt < now_dt { now_dt } else { notify_dt };
+        let eff_notify = if notify_dt < now_dt {
+            now_dt
+        } else {
+            notify_dt
+        };
         let days_until = calendar_days_between(now_dt, event_dt);
         let timing = timing_phrase(days_until);
 
@@ -1826,7 +1910,10 @@ pub fn evaluate_notification_bus_in_root(
         let (title, body) = if is_client {
             (
                 w.title,
-                format!("{}: pattern watch window peaks {timing}; check in?", ch.label),
+                format!(
+                    "{}: pattern watch window peaks {timing}; check in?",
+                    ch.label
+                ),
             )
         } else {
             (w.title, w.body)
@@ -2113,25 +2200,44 @@ mod tests {
     fn per_chart_alert_categories_override_and_reset() {
         let tmp = std::env::temp_dir().join(format!(
             "parabola_notify_cats_{}",
-            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
         ));
         fs::create_dir_all(&tmp).unwrap();
         let prefs = set_chart_alert_categories_in_root(
             &tmp,
             "c1",
             "ch1",
-            Some(vec!["Eclipse".into(), "major_transit".into(), "eclipse".into()]),
+            Some(vec![
+                "Eclipse".into(),
+                "major_transit".into(),
+                "eclipse".into(),
+            ]),
         )
         .unwrap();
-        let ov = prefs.per_chart_overrides.get(&chart_key("c1", "ch1")).unwrap();
-        assert_eq!(ov.categories_override.as_deref(), Some(&["eclipse".to_string(), "major_transit".to_string()][..]));
+        let ov = prefs
+            .per_chart_overrides
+            .get(&chart_key("c1", "ch1"))
+            .unwrap();
+        assert_eq!(
+            ov.categories_override.as_deref(),
+            Some(&["eclipse".to_string(), "major_transit".to_string()][..])
+        );
         assert!(chart_category_allowed(&prefs, Some(ov), "eclipse"));
         assert!(!chart_category_allowed(&prefs, Some(ov), "lunation"));
 
-        assert!(set_chart_alert_categories_in_root(&tmp, "c1", "ch1", Some(vec!["bogus".into()])).is_err());
+        assert!(
+            set_chart_alert_categories_in_root(&tmp, "c1", "ch1", Some(vec!["bogus".into()]))
+                .is_err()
+        );
 
         let prefs = set_chart_alert_categories_in_root(&tmp, "c1", "ch1", None).unwrap();
-        let ov = prefs.per_chart_overrides.get(&chart_key("c1", "ch1")).unwrap();
+        let ov = prefs
+            .per_chart_overrides
+            .get(&chart_key("c1", "ch1"))
+            .unwrap();
         assert!(ov.categories_override.is_none());
         let _ = fs::remove_dir_all(&tmp);
     }
@@ -2169,14 +2275,23 @@ mod tests {
             .find(|m| m.chart_id == client_chid)
             .unwrap();
         assert!(!client_mon.alerts_enabled);
-        assert!(snap_default.alerts.iter().all(|a| a.chart_id != client_chid));
+        assert!(
+            snap_default
+                .alerts
+                .iter()
+                .all(|a| a.chart_id != client_chid)
+        );
 
         // Verify self chart has a Libra 6th House Full Moon alert with the health/water personal copy
         // (Let's check exact Ascendant sign for self chart first if Taurus: sign 1 -> Libra (sign 6) is house 6!)
         let libra_fm = snap_default
             .alerts
             .iter()
-            .find(|a| a.chart_id == self_chid && a.category == "lunation" && a.sign_name.as_deref() == Some("Libra"))
+            .find(|a| {
+                a.chart_id == self_chid
+                    && a.category == "lunation"
+                    && a.sign_name.as_deref() == Some("Libra")
+            })
             .expect("Expected Libra Full Moon alert for self chart");
         assert_eq!(libra_fm.audience, "personal");
         assert_eq!(libra_fm.house_number, Some(6));
@@ -2200,7 +2315,10 @@ mod tests {
             })
             .expect("Expected opted-in client Saturn Return alert");
         assert_eq!(sat_ret.audience, "client");
-        assert_eq!(sat_ret.body, "Morgan's Saturn Return is coming up; check in?");
+        assert_eq!(
+            sat_ret.body,
+            "Morgan's Saturn Return is coming up; check in?"
+        );
 
         // Opt OUT self chart -> no more alerts for self
         set_chart_alert_subscription_in_root(&tmp, &self_cid, &self_chid, false, None).unwrap();
@@ -2247,15 +2365,33 @@ mod tests {
         // Device B once switched this chart off: its local file says "off".
         set_chart_alert_subscription_in_root(&tmp, &client_cid, &client_chid, false, None).unwrap();
         // Device A switches it on; only the chart file arrives here via sync.
-        update_chart_metadata_in_dir(&tmp.join("cases"), &client_cid, &client_chid, None, Some(Some(true)), None, None)
-            .unwrap();
+        update_chart_metadata_in_dir(
+            &tmp.join("cases"),
+            &client_cid,
+            &client_chid,
+            None,
+            Some(Some(true)),
+            None,
+            None,
+        )
+        .unwrap();
 
         let key = chart_key(&client_cid, &client_chid);
         let prefs = load_notification_preferences_in_root(&tmp);
-        assert_eq!(prefs.per_chart_overrides.get(&key).and_then(|o| o.enabled), Some(true));
+        assert_eq!(
+            prefs.per_chart_overrides.get(&key).and_then(|o| o.enabled),
+            Some(true)
+        );
         let snap = evaluate_notification_bus_in_root(&tmp, None).unwrap();
-        let mon = snap.monitored_charts.iter().find(|m| m.chart_id == client_chid).unwrap();
-        assert!(mon.alerts_enabled, "chart enabled on another device must be monitored here");
+        let mon = snap
+            .monitored_charts
+            .iter()
+            .find(|m| m.chart_id == client_chid)
+            .unwrap();
+        assert!(
+            mon.alerts_enabled,
+            "chart enabled on another device must be monitored here"
+        );
         let _ = fs::remove_dir_all(&tmp);
     }
 
@@ -2375,7 +2511,11 @@ mod tests {
         assert_eq!(hit.category, "election");
         assert!(hit.title.contains("marriage"));
         assert!(hit.body.contains("78.5"));
-        assert!(snap.upcoming_schedule.iter().any(|a| a.id == "election-test"));
+        assert!(
+            snap.upcoming_schedule
+                .iter()
+                .any(|a| a.id == "election-test")
+        );
 
         // At the delivery moment it becomes due now.
         let snap_due = evaluate_notification_bus_in_root(&tmp, Some(target - 1.0 / 24.0)).unwrap();
@@ -2390,5 +2530,4 @@ mod tests {
         );
         let _ = fs::remove_dir_all(&tmp);
     }
-
 }

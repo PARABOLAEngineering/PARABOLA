@@ -113,7 +113,8 @@ class _AstroStickerSheetContentState extends State<_AstroStickerSheetContent> {
 
   List<Map<String, dynamic>> _templates = _fallbackTemplates;
   String _selectedTemplate = 'natal_wheel';
-  bool _transparentDieCut = true;
+  bool _transparentDieCut =
+      AppThemeController.instance.workspacePreferences.shareDefaults.stickerDieCut;
   bool _loading = false;
   bool _sharing = false;
   bool _syncingPack = false;

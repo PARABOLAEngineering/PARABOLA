@@ -317,7 +317,8 @@ void main() {
     test('Rust FFI sticker & stage PNG bridge works when native lib is loaded', () {
       if (!ParabolaBridge.isAvailable) return;
       final templates = ParabolaBridge().listStickerTemplates();
-      expect(templates.length, 5);
+      expect(templates.length, 16);
+      expect(templates.map((t) => t['id']), contains('mercury_retrograde'));
 
       final sticker = ParabolaBridge().renderAstroSticker({
         'template': 'natal_wheel',

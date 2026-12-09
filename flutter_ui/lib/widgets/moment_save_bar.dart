@@ -18,10 +18,13 @@ String defaultMomentName(DateTime local, String place) {
       '${two(local.hour)}:${two(local.minute)}$at';
 }
 
-/// Offers to save the chart of this moment: it saves itself after a few
-/// seconds unless cancelled, and the name can be changed first. With a screen
-/// reader on there is no timer; it waits for Save or Cancel.
-void showMomentSaveBar(BuildContext context, {double? jdUt, void Function(Map<String, dynamic> saved)? onSaved}) {
+/// Offers to save the chart of this moment, and the name can be changed first.
+/// With [autoSave] (an explicit "save moment" request) it saves itself after a
+/// few seconds unless cancelled; without it (just opening Here & Now) the offer
+/// goes away unsaved. With a screen reader on there is no timer; it waits for
+/// Save or Cancel.
+void showMomentSaveBar(BuildContext context,
+    {double? jdUt, bool autoSave = true, void Function(Map<String, dynamic> saved)? onSaved}) {
   hideMomentSaveBar();
   final overlay = Overlay.of(context, rootOverlay: true);
   final loc = UserLocationService.instance.currentLocation;
@@ -29,6 +32,7 @@ void showMomentSaveBar(BuildContext context, {double? jdUt, void Function(Map<St
     builder: (ctx) => _MomentSaveBar(
       initialName: defaultMomentName(DateTime.now(), loc.isFallback ? '' : loc.locationName),
       timed: !(MediaQuery.maybeAccessibleNavigationOf(ctx) ?? false),
+      autoSave: autoSave,
       onDone: (name) {
         hideMomentSaveBar();
         if (name == null) return;
@@ -52,9 +56,11 @@ void hideMomentSaveBar() {
 class _MomentSaveBar extends StatefulWidget {
   final String initialName;
   final bool timed;
+  /// Whether the countdown ends in a save (true) or a quiet dismissal.
+  final bool autoSave;
   /// The name to save under, or null when cancelled.
   final void Function(String? name) onDone;
-  const _MomentSaveBar({required this.initialName, required this.timed, required this.onDone});
+  const _MomentSaveBar({required this.initialName, required this.timed, this.autoSave = true, required this.onDone});
 
   @override
   State<_MomentSaveBar> createState() => _MomentSaveBarState();
@@ -66,7 +72,7 @@ class _MomentSaveBarState extends State<_MomentSaveBar> with SingleTickerProvide
   late final _focus = FocusNode()..addListener(_onFocus);
   late final _timer = AnimationController(vsync: this, duration: _wait)
     ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) _save();
+      if (s == AnimationStatus.completed) widget.autoSave ? _save() : _cancel();
     });
   bool _done = false;
 
@@ -145,7 +151,7 @@ class _MomentSaveBarState extends State<_MomentSaveBar> with SingleTickerProvide
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    labelText: 'Saving this moment as',
+                    labelText: widget.autoSave ? 'Saving this moment as' : 'Save this moment as?',
                     labelStyle: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                   ),
                 ),

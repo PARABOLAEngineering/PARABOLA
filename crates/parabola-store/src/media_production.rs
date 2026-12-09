@@ -9,10 +9,10 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io::{BufReader, Read, Write};
-#[cfg(unix)]
-use std::os::unix::net::{UnixListener, UnixStream};
 #[cfg(windows)]
 use std::net::TcpListener;
+#[cfg(unix)]
+use std::os::unix::net::{UnixListener, UnixStream};
 
 /// Transport to the Flutter render worker. The worker protocol runs over a
 /// Unix domain socket on Linux/macOS and a localhost TCP socket on Windows
@@ -59,7 +59,9 @@ impl Default for FrameRate {
 impl FrameRate {
     pub fn new(num: u32, den: u32) -> Result<Self, String> {
         if num == 0 || den == 0 {
-            return Err(format!("Invalid frame rate {num}/{den}; num and den must be > 0"));
+            return Err(format!(
+                "Invalid frame rate {num}/{den}; num and den must be > 0"
+            ));
         }
         Ok(Self { num, den })
     }
@@ -70,7 +72,9 @@ impl FrameRate {
 }
 
 /// Exact presentation timestamp in nanoseconds independent of wall-clock render time.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Default,
+)]
 #[serde(rename_all = "camelCase")]
 pub struct MediaTime {
     pub ticks_ns: i128,
@@ -338,6 +342,19 @@ pub enum OverlayAnimationKind {
     ScalePop,
 }
 
+/// What an overlay is. A `Tooltip` pins itself to a body on the wheel and, unless
+/// it carries its own `text`, shows that body's live `fields` (resolved per frame
+/// by the renderer, so a time-lapse keeps it true).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum OverlayKind {
+    #[default]
+    Card,
+    Caption,
+    Title,
+    Tooltip,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MediaOverlaySpec {
@@ -375,20 +392,55 @@ pub struct MediaOverlaySpec {
     pub exit_duration_sec: f64,
     #[serde(default)]
     pub animation: OverlayAnimationKind,
+    #[serde(default)]
+    pub kind: OverlayKind,
+    /// Body the tooltip points at ("Mars", "Sun", ...).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<String>,
+    /// Second body: the tooltip is about the aspect between `anchor` and this.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub anchor_b: Option<String>,
+    /// Live facts to show when `text` is empty: name, sign, degree, house, rx, speed, aspect, orb.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fields: Vec<String>,
 }
 
-fn default_overlay_x() -> f64 { 0.05 }
-fn default_overlay_y() -> f64 { 0.78 }
-fn default_overlay_w() -> f64 { 0.42 }
-fn default_overlay_font_size() -> f64 { 18.0 }
-fn default_overlay_font_weight() -> i32 { 700 }
-fn default_text_argb() -> i64 { 0xFFEDF2FA }
-fn default_bg_argb() -> i64 { 0xD90F1623 }
-fn default_border_argb() -> i64 { 0x997CE0F4 }
-fn default_one() -> f64 { 1.0 }
-fn default_z() -> i32 { 1 }
-fn default_end_sec() -> f64 { 60.0 }
-fn default_anim_sec() -> f64 { 0.35 }
+fn default_overlay_x() -> f64 {
+    0.05
+}
+fn default_overlay_y() -> f64 {
+    0.78
+}
+fn default_overlay_w() -> f64 {
+    0.42
+}
+fn default_overlay_font_size() -> f64 {
+    18.0
+}
+fn default_overlay_font_weight() -> i32 {
+    700
+}
+fn default_text_argb() -> i64 {
+    0xFFEDF2FA
+}
+fn default_bg_argb() -> i64 {
+    0xD90F1623
+}
+fn default_border_argb() -> i64 {
+    0x997CE0F4
+}
+fn default_one() -> f64 {
+    1.0
+}
+fn default_z() -> i32 {
+    1
+}
+fn default_end_sec() -> f64 {
+    60.0
+}
+fn default_anim_sec() -> f64 {
+    0.35
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
@@ -465,16 +517,39 @@ pub struct MediaProductionSpec {
     pub overlays: Vec<MediaOverlaySpec>,
     #[serde(default)]
     pub encode_video: bool,
+    /// Scripted productions own highlights and theme: no demo auto-cycling.
+    #[serde(default)]
+    pub script_driven: bool,
+    /// `[seconds, sky_progress]` keyframes, piecewise-linear and ascending: lets the
+    /// sky hold still, then time-lapse, then hold. Empty = sky moves evenly.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub time_warp: Vec<[f64; 2]>,
 }
 
-fn default_w() -> u32 { 1280 }
-fn default_h() -> u32 { 720 }
-fn default_duration_sec() -> f64 { 2.0 }
-fn default_j2000() -> f64 { 2451545.0 }
-fn default_span_days() -> f64 { 14.0 }
-fn default_lat() -> f64 { 40.7128 }
-fn default_lon() -> f64 { -74.0060 }
-fn default_hsys() -> String { "W".to_string() }
+fn default_w() -> u32 {
+    1280
+}
+fn default_h() -> u32 {
+    720
+}
+fn default_duration_sec() -> f64 {
+    2.0
+}
+fn default_j2000() -> f64 {
+    2451545.0
+}
+fn default_span_days() -> f64 {
+    14.0
+}
+fn default_lat() -> f64 {
+    40.7128
+}
+fn default_lon() -> f64 {
+    -74.0060
+}
+fn default_hsys() -> String {
+    "W".to_string()
+}
 
 impl Default for MediaProductionSpec {
     fn default() -> Self {
@@ -498,6 +573,8 @@ impl Default for MediaProductionSpec {
             audio: AudioTrackSpec::None,
             overlays: Vec::new(),
             encode_video: true,
+            script_driven: false,
+            time_warp: Vec::new(),
         }
     }
 }
@@ -884,7 +961,15 @@ impl EphemerisTimelineCache {
         let anchors_res: Vec<Result<FullChartAnalysis, String>> = anchor_jds
             .par_iter()
             .map(|&jd| {
-                compute_full_chart_analysis_with_sidereal(jd, lat, lon, &hsys_owned, None, None, &[])
+                compute_full_chart_analysis_with_sidereal(
+                    jd,
+                    lat,
+                    lon,
+                    &hsys_owned,
+                    None,
+                    None,
+                    &[],
+                )
             })
             .collect();
 
@@ -921,7 +1006,10 @@ impl EphemerisTimelineCache {
 
     /// Evaluates interpolated planetary positions at normalized timeline ratio `progress in [0, 1]`
     /// without invoking legacy ephemeris.
-    pub fn evaluate_at_progress(&self, progress: f64) -> (f64, Vec<AnalyzedPlanet>, Vec<AnalyzedAspect>) {
+    pub fn evaluate_at_progress(
+        &self,
+        progress: f64,
+    ) -> (f64, Vec<AnalyzedPlanet>, Vec<AnalyzedAspect>) {
         let p = progress.clamp(0.0, 1.0);
         let jd = self.jd_start_ut + self.jd_span_days * p;
         if self.anchors.len() <= 1 || p <= 0.0 {
@@ -1017,7 +1105,11 @@ fn recompute_lightweight_aspects(planets: &[AnalyzedPlanet]) -> Vec<AnalyzedAspe
 }
 
 /// Deterministic ACG globe camera matching `evaluateDeterministicAcgCamera` in Dart.
-fn deterministic_acg_camera(time_sec: f64, lon_offset: f64, zoom_override: Option<f64>) -> (f64, f64, f64) {
+fn deterministic_acg_camera(
+    time_sec: f64,
+    lon_offset: f64,
+    zoom_override: Option<f64>,
+) -> (f64, f64, f64) {
     let raw_lon = (-35.0 + lon_offset + time_sec * 18.0 + 180.0).rem_euclid(360.0) - 180.0;
     let lat_osc = (22.0 + 10.0 * (time_sec * 0.7).sin()).clamp(-80.0, 80.0);
     let zoom = zoom_override
@@ -1046,6 +1138,10 @@ fn default_demo_overlays() -> Vec<MediaOverlaySpec> {
             entry_duration_sec: 0.25,
             exit_duration_sec: 0.25,
             animation: OverlayAnimationKind::SlideUp,
+            kind: OverlayKind::Card,
+            anchor: None,
+            anchor_b: None,
+            fields: Vec::new(),
         },
         MediaOverlaySpec {
             id: "callout_aspect".to_string(),
@@ -1066,6 +1162,10 @@ fn default_demo_overlays() -> Vec<MediaOverlaySpec> {
             entry_duration_sec: 0.35,
             exit_duration_sec: 0.35,
             animation: OverlayAnimationKind::ScalePop,
+            kind: OverlayKind::Card,
+            anchor: None,
+            anchor_b: None,
+            fields: Vec::new(),
         },
         MediaOverlaySpec {
             id: "badge_layer".to_string(),
@@ -1086,6 +1186,10 @@ fn default_demo_overlays() -> Vec<MediaOverlaySpec> {
             entry_duration_sec: 0.30,
             exit_duration_sec: 0.30,
             animation: OverlayAnimationKind::Fade,
+            kind: OverlayKind::Card,
+            anchor: None,
+            anchor_b: None,
+            fields: Vec::new(),
         },
     ]
 }
@@ -1116,8 +1220,16 @@ fn find_in_path(bin: &str) -> Option<PathBuf> {
     if !out.status.success() {
         return None;
     }
-    let s = String::from_utf8_lossy(&out.stdout).lines().next()?.trim().to_string();
-    if s.is_empty() { None } else { Some(PathBuf::from(s)) }
+    let s = String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .next()?
+        .trim()
+        .to_string();
+    if s.is_empty() {
+        None
+    } else {
+        Some(PathBuf::from(s))
+    }
 }
 
 struct FlutterSdkPaths {
@@ -1150,9 +1262,7 @@ fn resolve_flutter_sdk_paths() -> Option<FlutterSdkPaths> {
         "frontend_server_aot.dart.snapshot",
     );
 
-    let engine_dir = sdk_root
-        .join("bin/cache/artifacts/engine")
-        .join(engine_dir);
+    let engine_dir = sdk_root.join("bin/cache/artifacts/engine").join(engine_dir);
     let dart_bin = sdk_root.join("bin/cache/dart-sdk/bin");
     let flutter_tester = engine_dir.join(tester_name);
     let dartaotruntime = dart_bin.join(format!("dartaotruntime{exe}"));
@@ -1219,8 +1329,14 @@ fn read_proc_cpu_ticks(pid: u32) -> u64 {
     let rest = &raw[close_paren + 1..];
     let fields: Vec<&str> = rest.split_whitespace().collect();
     // After ')': field[0]=state(2), field[11]=utime(13), field[12]=stime(14)
-    let utime = fields.get(11).and_then(|s| s.parse::<u64>().ok()).unwrap_or(0);
-    let stime = fields.get(12).and_then(|s| s.parse::<u64>().ok()).unwrap_or(0);
+    let utime = fields
+        .get(11)
+        .and_then(|s| s.parse::<u64>().ok())
+        .unwrap_or(0);
+    let stime = fields
+        .get(12)
+        .and_then(|s| s.parse::<u64>().ok())
+        .unwrap_or(0);
     utime + stime
 }
 
@@ -1285,7 +1401,10 @@ pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
 
     let ffmpeg_version = ffmpeg_path.as_ref().and_then(|p| {
         let out = Command::new(p).arg("-version").output().ok()?;
-        let line = String::from_utf8_lossy(&out.stdout).lines().next()?.to_string();
+        let line = String::from_utf8_lossy(&out.stdout)
+            .lines()
+            .next()?
+            .to_string();
         Some(line)
     });
 
@@ -1308,8 +1427,12 @@ pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
         .unwrap_or_default();
 
     let display_env = std::env::var("DISPLAY").ok().filter(|s| !s.is_empty());
-    let wayland_display_env = std::env::var("WAYLAND_DISPLAY").ok().filter(|s| !s.is_empty());
-    let xdg_session_type = std::env::var("XDG_SESSION_TYPE").ok().filter(|s| !s.is_empty());
+    let wayland_display_env = std::env::var("WAYLAND_DISPLAY")
+        .ok()
+        .filter(|s| !s.is_empty());
+    let xdg_session_type = std::env::var("XDG_SESSION_TYPE")
+        .ok()
+        .filter(|s| !s.is_empty());
 
     let release_bundle_exists = release_bundle.exists();
     // On Windows an invisible top-level window can be realised without any
@@ -1320,7 +1443,8 @@ pub fn probe_media_capabilities() -> MediaCapabilitiesReport {
     #[cfg(not(target_os = "windows"))]
     let invisible_window_supported =
         release_bundle_exists && (display_env.is_some() || wayland_display_env.is_some());
-    let headless_offscreen_supported = sdk.is_some() && root.join("flutter_ui/build/flutter_assets").exists();
+    let headless_offscreen_supported =
+        sdk.is_some() && root.join("flutter_ui/build/flutter_assets").exists();
 
     let minimal_ffmpeg_profile = MinimalFfmpegProfile {
         resolved_binary: configured_ffmpeg,
@@ -1643,10 +1767,8 @@ impl FlutterRenderWorker {
     #[cfg(unix)]
     fn spawn_unix(surface: RenderSurfaceMode) -> Result<Self, String> {
         let seq = NEXT_SOCK_SEQ.fetch_add(1, Ordering::Relaxed);
-        let sock_path = std::env::temp_dir().join(format!(
-            "parabola_media_{}_{seq}.sock",
-            std::process::id()
-        ));
+        let sock_path =
+            std::env::temp_dir().join(format!("parabola_media_{}_{seq}.sock", std::process::id()));
         let _ = fs::remove_file(&sock_path);
         let token = new_worker_token()?;
 
@@ -1747,8 +1869,8 @@ impl FlutterRenderWorker {
     }
 
     fn init_static_scene(&mut self, data: &WireSceneStaticData) -> Result<(), String> {
-        let payload = serde_json::to_vec(data)
-            .map_err(|e| format!("Serialize WireSceneStaticData: {e}"))?;
+        let payload =
+            serde_json::to_vec(data).map_err(|e| format!("Serialize WireSceneStaticData: {e}"))?;
         self.send_packet(1, &payload)?;
         let mut ack = [0u8; 5];
         self.stream
@@ -2035,7 +2157,12 @@ impl FfmpegVideoSink {
                 ]);
             }
             VideoOutputFormat::MovAlphaQtrle => {
-                args.extend(["-c:v".into(), "qtrle".into(), "-pix_fmt".into(), "argb".into()]);
+                args.extend([
+                    "-c:v".into(),
+                    "qtrle".into(),
+                    "-pix_fmt".into(),
+                    "argb".into(),
+                ]);
             }
             VideoOutputFormat::WebmAlphaVp9 => {
                 args.extend([
@@ -2208,6 +2335,26 @@ struct FrameRenderSpec<'a> {
     cache: &'a EphemerisTimelineCache,
     overlays: &'a [MediaOverlaySpec],
     patch: Option<&'a MediaScenePatch>,
+    script_driven: bool,
+    time_warp: &'a [[f64; 2]],
+}
+
+/// Sky progress at `t` seconds under `warp` keyframes; `linear` when there are none.
+pub fn warp_sky_progress(t: f64, warp: &[[f64; 2]], linear: f64) -> f64 {
+    let (Some(first), Some(last)) = (warp.first(), warp.last()) else {
+        return linear;
+    };
+    if t <= first[0] {
+        return first[1].clamp(0.0, 1.0);
+    }
+    for k in warp.windows(2) {
+        let ([t0, p0], [t1, p1]) = (k[0], k[1]);
+        if t <= t1 {
+            let f = if t1 > t0 { (t - t0) / (t1 - t0) } else { 1.0 };
+            return (p0 + (p1 - p0) * f).clamp(0.0, 1.0);
+        }
+    }
+    last[1].clamp(0.0, 1.0)
 }
 
 fn render_cached_frame(
@@ -2221,7 +2368,8 @@ fn render_cached_frame(
     } else {
         (spec.frame_index as f64 / (total - 1) as f64).clamp(0.0, 1.0)
     };
-    let (jd_ut, planets, aspects) = spec.cache.evaluate_at_progress(progress);
+    let sky = warp_sky_progress(spec.time_sec, spec.time_warp, progress);
+    let (jd_ut, planets, aspects) = spec.cache.evaluate_at_progress(sky);
     let cmd = build_frame_payload(
         spec.scene,
         spec.frame_index,
@@ -2240,7 +2388,7 @@ fn render_cached_frame(
         &aspects,
         spec.overlays,
         spec.patch,
-        spec.cache.natal_anchor().planets.len(),
+        if spec.script_driven { 0 } else { spec.cache.natal_anchor().planets.len() },
     );
     worker.render_frame_into(&cmd, dest)
 }
@@ -2273,7 +2421,11 @@ fn build_frame_payload<'a>(
     };
     if transparent_background || spec_scene == MediaSceneKind::TransparencyAlpha {
         theme = MediaThemePreset::TransparentStage;
-    } else if spec_scene == MediaSceneKind::StandardChart && progress >= 0.5 && patch.is_none() {
+    } else if spec_scene == MediaSceneKind::StandardChart
+        && progress >= 0.5
+        && patch.is_none()
+        && planet_count > 0
+    {
         theme = MediaThemePreset::HelioGold;
     }
 
@@ -2288,22 +2440,20 @@ fn build_frame_payload<'a>(
     let city_count = cache.acg_map.cities.len();
     let paran_count = cache.acg_map.parans.len();
 
-    let highlighted_planet_index = patch
-        .and_then(|p| p.highlighted_planet_index)
-        .or_else(|| {
-            if planet_count > 0
-                && matches!(
-                    spec_scene,
-                    MediaSceneKind::AnimatedChart
-                        | MediaSceneKind::CombinedScene
-                        | MediaSceneKind::StandardChart
-                )
-            {
-                Some((frame_index / 10) as usize % planet_count.min(7))
-            } else {
-                None
-            }
-        });
+    let highlighted_planet_index = patch.and_then(|p| p.highlighted_planet_index).or_else(|| {
+        if planet_count > 0
+            && matches!(
+                spec_scene,
+                MediaSceneKind::AnimatedChart
+                    | MediaSceneKind::CombinedScene
+                    | MediaSceneKind::StandardChart
+            )
+        {
+            Some((frame_index / 10) as usize % planet_count.min(7))
+        } else {
+            None
+        }
+    });
 
     let acg2d_blend = patch
         .and_then(|p| p.acg2d_blend_override)
@@ -2430,7 +2580,9 @@ fn max_channel_diff(a: &[u8], b: &[u8]) -> u8 {
 // 9. Public Production Pipeline, Benchmark Suite & Determinism Verification
 // ─────────────────────────────────────────────────────────────────────────────
 
-pub fn render_media_production(spec: &MediaProductionSpec) -> Result<MediaProductionResult, String> {
+pub fn render_media_production(
+    spec: &MediaProductionSpec,
+) -> Result<MediaProductionResult, String> {
     let ctx = ExecCtx::root(OperationType::Other("MediaProduction"));
     let res = render_media_production_inner(spec);
     match &res {
@@ -2466,9 +2618,9 @@ fn render_media_production_inner(
     let static_wire = cache.to_wire_static_data(1, &format!("PARABOLA • {}", spec.scene.code()));
     worker.init_static_scene(&static_wire)?;
 
-    let out_fmt = spec
-        .output_format
-        .unwrap_or_else(|| VideoOutputFormat::infer_from_path(&spec.output_path, spec.transparent_background));
+    let out_fmt = spec.output_format.unwrap_or_else(|| {
+        VideoOutputFormat::infer_from_path(&spec.output_path, spec.transparent_background)
+    });
 
     let ffmpeg_bin = resolve_ffmpeg_bin();
     let audio_duration_sec = (total_frames as f64 / fps.fps_f64()).max(0.1);
@@ -2529,6 +2681,8 @@ fn render_media_production_inner(
             cache: &cache,
             overlays: &overlays,
             patch: None,
+            script_driven: spec.script_driven,
+            time_warp: &spec.time_warp,
         };
 
         let mut buf = if let Some(s) = sink.as_mut() {
@@ -2595,8 +2749,8 @@ fn render_media_production_inner(
     sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
     let avg_frame_ms = frame_times_ms.iter().sum::<f64>() / total_frames as f64;
 
-    let cpu_ticks_delta = cpu_self_end.saturating_sub(cpu_self_start)
-        + cpu_child_end.saturating_sub(cpu_child_start);
+    let cpu_ticks_delta =
+        cpu_self_end.saturating_sub(cpu_self_start) + cpu_child_end.saturating_sub(cpu_child_start);
     let cpu_utilization_pct = (cpu_ticks_delta as f64 / 100.0) / total_render_sec * 100.0;
     let gpu_utilization_pct = if gpu_samples.is_empty() {
         None
@@ -2831,10 +2985,10 @@ pub fn run_determinism_and_reliability_suite(
     worker.init_static_scene(&static_wire)?;
 
     let render_at = |w: &mut FlutterRenderWorker,
-                         clk: &mut VirtualMediaClock,
-                         fidx: u64,
-                         scene: MediaSceneKind,
-                         ovs: &[MediaOverlaySpec]|
+                     clk: &mut VirtualMediaClock,
+                     fidx: u64,
+                     scene: MediaSceneKind,
+                     ovs: &[MediaOverlaySpec]|
      -> Result<Vec<u8>, String> {
         clk.seek_frame(fidx);
         let ts = clk.now();
@@ -2853,6 +3007,8 @@ pub fn run_determinism_and_reliability_suite(
             cache: &cache,
             overlays: ovs,
             patch: None,
+            script_driven: false,
+            time_warp: &[],
         };
         let mut buf = Vec::new();
         render_cached_frame(w, &frame_spec, &mut buf)?;
@@ -2860,39 +3016,112 @@ pub fn run_determinism_and_reliability_suite(
     };
 
     // 1. Repeated identical timestamp (frame 12 twice)
-    let f12_a = render_at(&mut worker, &mut clock, 12, MediaSceneKind::AcgGlobe, &overlays)?;
-    let f12_b = render_at(&mut worker, &mut clock, 12, MediaSceneKind::AcgGlobe, &overlays)?;
+    let f12_a = render_at(
+        &mut worker,
+        &mut clock,
+        12,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let f12_b = render_at(
+        &mut worker,
+        &mut clock,
+        12,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
     let rep_diff = max_channel_diff(&f12_a, &f12_b);
     let rep_exact = rep_diff == 0;
 
     // 2. Forward & backward seek (0 -> 24 -> 7 -> 0 -> 24)
-    let f0_first = render_at(&mut worker, &mut clock, 0, MediaSceneKind::AcgGlobe, &overlays)?;
-    let f24_first = render_at(&mut worker, &mut clock, 24, MediaSceneKind::AcgGlobe, &overlays)?;
-    let _f7 = render_at(&mut worker, &mut clock, 7, MediaSceneKind::AcgGlobe, &overlays)?;
-    let f0_back = render_at(&mut worker, &mut clock, 0, MediaSceneKind::AcgGlobe, &overlays)?;
-    let f24_fwd = render_at(&mut worker, &mut clock, 24, MediaSceneKind::AcgGlobe, &overlays)?;
-    let seek_diff = max_channel_diff(&f0_first, &f0_back).max(max_channel_diff(&f24_first, &f24_fwd));
+    let f0_first = render_at(
+        &mut worker,
+        &mut clock,
+        0,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let f24_first = render_at(
+        &mut worker,
+        &mut clock,
+        24,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let _f7 = render_at(
+        &mut worker,
+        &mut clock,
+        7,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let f0_back = render_at(
+        &mut worker,
+        &mut clock,
+        0,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let f24_fwd = render_at(
+        &mut worker,
+        &mut clock,
+        24,
+        MediaSceneKind::AcgGlobe,
+        &overlays,
+    )?;
+    let seek_diff =
+        max_channel_diff(&f0_first, &f0_back).max(max_channel_diff(&f24_first, &f24_fwd));
     let seek_exact = seek_diff == 0;
 
     // 3. Live overlay edit without restarting worker
-    let ov_before = render_at(&mut worker, &mut clock, 10, MediaSceneKind::OverlaysDemo, &overlays)?;
+    let ov_before = render_at(
+        &mut worker,
+        &mut clock,
+        10,
+        MediaSceneKind::OverlaysDemo,
+        &overlays,
+    )?;
     overlays[0].text = "LIVE MODIFIED OVERLAY TEXT".to_string();
-    let ov_after = render_at(&mut worker, &mut clock, 10, MediaSceneKind::OverlaysDemo, &overlays)?;
+    let ov_after = render_at(
+        &mut worker,
+        &mut clock,
+        10,
+        MediaSceneKind::OverlaysDemo,
+        &overlays,
+    )?;
     let ov_changed = max_channel_diff(&ov_before, &ov_after) > 0;
-    let _ov_seek_away = render_at(&mut worker, &mut clock, 20, MediaSceneKind::OverlaysDemo, &overlays)?;
-    let ov_after_seek_back =
-        render_at(&mut worker, &mut clock, 10, MediaSceneKind::OverlaysDemo, &overlays)?;
+    let _ov_seek_away = render_at(
+        &mut worker,
+        &mut clock,
+        20,
+        MediaSceneKind::OverlaysDemo,
+        &overlays,
+    )?;
+    let ov_after_seek_back = render_at(
+        &mut worker,
+        &mut clock,
+        10,
+        MediaSceneKind::OverlaysDemo,
+        &overlays,
+    )?;
     let ov_preserved = max_channel_diff(&ov_after, &ov_after_seek_back) == 0;
 
     // 4. Raw alpha & FFmpeg alpha MOV encode + decode round-trip check
-    let alpha_buf = render_at(&mut worker, &mut clock, 0, MediaSceneKind::TransparencyAlpha, &[])?;
+    let alpha_buf = render_at(
+        &mut worker,
+        &mut clock,
+        0,
+        MediaSceneKind::TransparencyAlpha,
+        &[],
+    )?;
     let alpha_info = inspect_alpha(&alpha_buf);
     let raw_alpha_preserved = alpha_info.has_fully_transparent_pixels
         && alpha_info.has_translucent_pixels
         && alpha_info.has_opaque_pixels;
 
     let ffmpeg_bin = resolve_ffmpeg_bin();
-    let alpha_mov = std::env::temp_dir().join(format!("parabola_alpha_check_{}.mov", std::process::id()));
+    let alpha_mov =
+        std::env::temp_dir().join(format!("parabola_alpha_check_{}.mov", std::process::id()));
     let mov_sink = FfmpegVideoSink::spawn_with_bin(
         &ffmpeg_bin,
         640,
@@ -2953,14 +3182,33 @@ pub fn run_determinism_and_reliability_suite(
 
     // 6. Worker crash/surface loss detection + clean respawn recovery
     worker.force_kill();
-    let failed_after_kill = render_at(&mut worker, &mut clock, 1, MediaSceneKind::StandardChart, &[]).is_err();
+    let failed_after_kill = render_at(
+        &mut worker,
+        &mut clock,
+        1,
+        MediaSceneKind::StandardChart,
+        &[],
+    )
+    .is_err();
     drop(worker);
     let mut recovered_worker = FlutterRenderWorker::spawn(surface_mode)?;
     recovered_worker.init_static_scene(&static_wire)?;
-    let recovered_ok =
-        render_at(&mut recovered_worker, &mut clock, 12, MediaSceneKind::AcgGlobe, &initial_overlays)
-            .map(|b| max_channel_diff(&f12_a, &b) <= if surface_mode == RenderSurfaceMode::HeadlessOffscreen { 0 } else { 2 })
-            .unwrap_or(false);
+    let recovered_ok = render_at(
+        &mut recovered_worker,
+        &mut clock,
+        12,
+        MediaSceneKind::AcgGlobe,
+        &initial_overlays,
+    )
+    .map(|b| {
+        max_channel_diff(&f12_a, &b)
+            <= if surface_mode == RenderSurfaceMode::HeadlessOffscreen {
+                0
+            } else {
+                2
+            }
+    })
+    .unwrap_or(false);
 
     Ok(MediaDeterminismSuiteResult {
         surface: surface_mode,
@@ -3014,7 +3262,8 @@ impl ActiveMediaSession {
 
     fn render_current_frame(&mut self) -> Result<MediaFrameResult, String> {
         let t0 = Instant::now();
-        let total_frames = ((self.config.duration_sec * self.clock.frame_rate().fps_f64()).round() as u64).max(1);
+        let total_frames =
+            ((self.config.duration_sec * self.clock.frame_rate().fps_f64()).round() as u64).max(1);
         let fidx = self.clock.frame_index();
         let ts = self.clock.now();
         let width = self.patch.width.unwrap_or(self.config.width);
@@ -3037,6 +3286,8 @@ impl ActiveMediaSession {
             cache: &self.cache,
             overlays: &self.overlays,
             patch: Some(&self.patch),
+            script_driven: false,
+            time_warp: &[],
         };
         let mut buf = Vec::new();
         let hdr = render_cached_frame(&mut self.worker, &frame_spec, &mut buf)?;
@@ -3243,8 +3494,9 @@ mod tests {
     #[test]
     fn ephemeris_timeline_cache_precomputes_and_interpolates_without_c_calls() {
         // Choose Spring Equinox 2026 window where Sun wraps ~359° -> ~1° cleanly across 0° Aries
-        let cache = EphemerisTimelineCache::precompute(2461119.5, 4.0, 40.7128, -74.0060, "W", true)
-            .expect("precompute should succeed");
+        let cache =
+            EphemerisTimelineCache::precompute(2461119.5, 4.0, 40.7128, -74.0060, "W", true)
+                .expect("precompute should succeed");
         assert!(cache.anchors.len() >= 2);
         assert!(!cache.acg_map.curves.is_empty());
 
@@ -3254,7 +3506,10 @@ mod tests {
         assert!(!aspects_mid.is_empty());
 
         // Sun at 0.5 progress must be near 0° Aries / 360°, not near 180° Libra!
-        let sun = planets_mid.iter().find(|p| p.name == "Sun").expect("Sun present");
+        let sun = planets_mid
+            .iter()
+            .find(|p| p.name == "Sun")
+            .expect("Sun present");
         assert!(
             sun.lon < 5.0 || sun.lon > 355.0,
             "Shortest-arc interpolation must preserve 0° Aries crossing, got {}",
@@ -3268,7 +3523,10 @@ mod tests {
         // 44-byte RIFF/WAVE header + 0.25 s * 48,000 Hz * 2 bytes/sample = 44 + 24,000
         assert_eq!(wav.len(), 44 + 24_000);
         assert_eq!(&wav[0..4], b"RIFF");
-        assert_eq!(u32::from_le_bytes(wav[4..8].try_into().unwrap()), 36 + 24_000);
+        assert_eq!(
+            u32::from_le_bytes(wav[4..8].try_into().unwrap()),
+            36 + 24_000
+        );
         assert_eq!(&wav[8..12], b"WAVE");
         assert_eq!(&wav[12..16], b"fmt ");
         assert_eq!(u16::from_le_bytes(wav[20..22].try_into().unwrap()), 1); // PCM
@@ -3285,6 +3543,9 @@ mod tests {
             min_s = min_s.min(s);
             max_s = max_s.max(s);
         }
-        assert!(max_s > 4000 && min_s < -4000, "Expected ~8192 amplitude, got [{min_s}, {max_s}]");
+        assert!(
+            max_s > 4000 && min_s < -4000,
+            "Expected ~8192 amplitude, got [{min_s}, {max_s}]"
+        );
     }
 }

@@ -554,10 +554,8 @@ mod tests {
         assert!(!p1.is_event);
         assert_eq!(p1.case_links, vec!["math", "computing"]);
 
-        let p2 = parse_line_fuzzy(
-            "Nikola Tesla\tJuly 10, 1856 00:05 AM\tSmiljan, Croatia --event",
-        )
-        .unwrap();
+        let p2 = parse_line_fuzzy("Nikola Tesla\tJuly 10, 1856 00:05 AM\tSmiljan, Croatia --event")
+            .unwrap();
         assert_eq!(p2.name, "Nikola Tesla");
         assert_eq!(p2.date, "July 10, 1856");
         assert_eq!(p2.time, "00:05 AM");

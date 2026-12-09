@@ -569,7 +569,9 @@ fn format_acg_parans_txt(parans: &[&crate::acg::AcgParan]) -> String {
 
 fn format_acg_parans_csv(parans: &[&crate::acg::AcgParan]) -> String {
     let mut s = String::new();
-    s.push_str("PlanetA,AngleA,PlanetB,AngleB,Lat,Lon,NearestCity,Country,DistanceKm,MajorCities,KbSlug\n");
+    s.push_str(
+        "PlanetA,AngleA,PlanetB,AngleB,Lat,Lon,NearestCity,Country,DistanceKm,MajorCities,KbSlug\n",
+    );
     for p in parans {
         s.push_str(&format!(
             "\"{}\",\"{}\",\"{}\",\"{}\",{:.5},{:.5},\"{}\",\"{}\",{:.1},\"{}\",\"{}\"\n",
@@ -704,7 +706,11 @@ fn csv_esc(raw: &str) -> String {
 
 fn clean_doc_title<'a>(title: &'a str, fallback: &'a str) -> &'a str {
     let trimmed = title.trim();
-    if trimmed.is_empty() { fallback } else { trimmed }
+    if trimmed.is_empty() {
+        fallback
+    } else {
+        trimmed
+    }
 }
 
 fn fmt_dms<D: Into<u32>>(deg: D, min: D, sec: D) -> String {
@@ -785,7 +791,8 @@ fn finalize_payload(
         {
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
-        fs::write(&p, &bytes).map_err(|e| format!("Failed writing export '{}': {e}", p.display()))?;
+        fs::write(&p, &bytes)
+            .map_err(|e| format!("Failed writing export '{}': {e}", p.display()))?;
         Some(p.to_string_lossy().to_string())
     } else {
         None
@@ -825,7 +832,9 @@ pub fn export_chart_analysis_document(
         }))
         .map_err(|e| e.to_string())?,
         DocumentExportFormat::Csv => {
-            let mut s = String::from("Section,Name,LongitudeDeg,Sign,Position,House,SpeedDegDay,Dignity,Extra\n");
+            let mut s = String::from(
+                "Section,Name,LongitudeDeg,Sign,Position,House,SpeedDegDay,Dignity,Extra\n",
+            );
             if let Some(ref vm) = analysis.varga_meta {
                 write_csv_row(
                     &mut s,
@@ -856,7 +865,11 @@ pub fn export_chart_analysis_document(
                         &p.house.to_string(),
                         &format!("{:.5}", p.speed_lon),
                         p.dignity.as_deref().unwrap_or(""),
-                        if p.is_retrograde { "Retrograde" } else { "Direct" },
+                        if p.is_retrograde {
+                            "Retrograde"
+                        } else {
+                            "Direct"
+                        },
                     ],
                 );
             }
@@ -872,7 +885,11 @@ pub fn export_chart_analysis_document(
                         "",
                         "",
                         &format!("{:.3}", a.orb_deg),
-                        if a.is_applying { "Applying" } else { "Separating" },
+                        if a.is_applying {
+                            "Applying"
+                        } else {
+                            "Separating"
+                        },
                     ],
                 );
             }
@@ -934,12 +951,18 @@ pub fn export_chart_analysis_document(
                 analysis.lon,
                 analysis.hsys,
                 analysis.zodiac_mode,
-                if analysis.is_day_chart { "Day" } else { "Night" },
+                if analysis.is_day_chart {
+                    "Day"
+                } else {
+                    "Night"
+                },
                 analysis.ephemeris_source,
             );
             write_md_table(
                 &mut s,
-                &["Body", "Sign", "Position", "Lon (°)", "House", "Speed", "Dignity"],
+                &[
+                    "Body", "Sign", "Position", "Lon (°)", "House", "Speed", "Dignity",
+                ],
                 analysis.planets.iter().map(|p| {
                     vec![
                         format!("{}{}", p.name, if p.is_retrograde { " (Rx)" } else { "" }),
@@ -978,7 +1001,14 @@ pub fn export_chart_analysis_document(
                 ));
                 write_md_table(
                     &mut s,
-                    &["Lord", "Sanskrit", "Start (UTC)", "End (UTC)", "Years", "Notes"],
+                    &[
+                        "Lord",
+                        "Sanskrit",
+                        "Start (UTC)",
+                        "End (UTC)",
+                        "Years",
+                        "Notes",
+                    ],
                     ds.mahadashas.iter().map(|md| {
                         let notes = match (md.is_active, md.is_birth_balance) {
                             (true, true) => "ACTIVE (Balance)",
@@ -1004,7 +1034,12 @@ pub fn export_chart_analysis_document(
                 .varga_meta
                 .as_ref()
                 .filter(|vm| vm.code != "D1")
-                .map(|vm| format!("\nVarga: {} ({} - {} / {})", vm.code, vm.sanskrit_name, vm.english_name, vm.domain))
+                .map(|vm| {
+                    format!(
+                        "\nVarga: {} ({} - {} / {})",
+                        vm.code, vm.sanskrit_name, vm.english_name, vm.domain
+                    )
+                })
                 .unwrap_or_default();
             let mut s = format!(
                 "=== {clean_title} ===\nUTC: {} (JD {:.5})\nLat/Lon: {:.4}, {:.4} | Houses: {} | Zodiac: {}{varga_txt}\n\nPLANETS\n",
@@ -1074,7 +1109,9 @@ pub fn export_chart_analysis_document(
                     )
                 })
                 .unwrap_or_default();
-            let mut body = format!("{varga_banner}<h2>Planetary Placements</h2><table><thead><tr><th>Body</th><th>Sign</th><th>Position</th><th>House</th><th>Speed</th><th>Dignity</th></tr></thead><tbody>");
+            let mut body = format!(
+                "{varga_banner}<h2>Planetary Placements</h2><table><thead><tr><th>Body</th><th>Sign</th><th>Position</th><th>House</th><th>Speed</th><th>Dignity</th></tr></thead><tbody>"
+            );
             for p in &analysis.planets {
                 body.push_str(&format!(
                     "<tr><td>{}{}</td><td>{}</td><td>{:02}°{:02}'{:02}\"</td><td>{}</td><td>{:.4}°/d</td><td>{}</td></tr>",
@@ -1097,7 +1134,11 @@ pub fn export_chart_analysis_document(
                     html_escape(&a.aspect_name),
                     html_escape(&a.body_b),
                     a.orb_deg,
-                    if a.is_applying { "Applying" } else { "Separating" }
+                    if a.is_applying {
+                        "Applying"
+                    } else {
+                        "Separating"
+                    }
                 ));
             }
             body.push_str("</tbody></table>");
@@ -1137,10 +1178,17 @@ pub fn export_chart_analysis_document(
             return Err(format!(
                 "Format '{}' is not valid for a chart report",
                 format.extension()
-            ))
+            ));
         }
     };
-    finalize_payload("chart", clean_title, "parabola_chart", format, bytes, output_path)
+    finalize_payload(
+        "chart",
+        clean_title,
+        "parabola_chart",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_zr_document(
@@ -1177,7 +1225,9 @@ pub fn export_zr_document(
             s.into_bytes()
         }
         DocumentExportFormat::Markdown => {
-            let mut s = format!("# {clean_title} (Lot of {lot_name})\n\n| Level | Sign | Ruler | Start (UTC) | End (UTC) | Notes |\n|---|---|---|---|---|---|\n");
+            let mut s = format!(
+                "# {clean_title} (Lot of {lot_name})\n\n| Level | Sign | Ruler | Start (UTC) | End (UTC) | Notes |\n|---|---|---|---|---|---|\n"
+            );
             for p in &combined {
                 s.push_str(&format!(
                     "| L{} | {:?} | {:?} | {} | {} | {} |\n",
@@ -1208,7 +1258,14 @@ pub fn export_zr_document(
         }
         DocumentExportFormat::Html => {
             let body = html_table(
-                &["Level", "Sign", "Ruler", "Start (UTC)", "End (UTC)", "Notes"],
+                &[
+                    "Level",
+                    "Sign",
+                    "Ruler",
+                    "Start (UTC)",
+                    "End (UTC)",
+                    "Notes",
+                ],
                 combined.iter().map(|p| {
                     vec![
                         format!("L{}", p.level),
@@ -1220,10 +1277,19 @@ pub fn export_zr_document(
                     ]
                 }),
             );
-            wrap_html_report(clean_title, &format!("Zodiacal Releasing from Lot of {lot_name}"), &body)
-                .into_bytes()
+            wrap_html_report(
+                clean_title,
+                &format!("Zodiacal Releasing from Lot of {lot_name}"),
+                &body,
+            )
+            .into_bytes()
         }
-        _ => return Err(format!("Unsupported format '{}' for ZR export", format.extension())),
+        _ => {
+            return Err(format!(
+                "Unsupported format '{}' for ZR export",
+                format.extension()
+            ));
+        }
     };
     finalize_payload("zr", clean_title, "parabola_zr", format, bytes, output_path)
 }
@@ -1240,7 +1306,8 @@ pub fn export_acg_document(
             serde_json::to_vec_pretty(map_data).map_err(|e| e.to_string())?
         }
         DocumentExportFormat::Csv => {
-            let mut s = String::from("Planet,Angle,City,Country,Lat,Lon,OrbDeg,DistanceKm,Population\n");
+            let mut s =
+                String::from("Planet,Angle,City,Country,Lat,Lon,OrbDeg,DistanceKm,Population\n");
             for c in &map_data.cities {
                 s.push_str(&format!(
                     "{},{},{},{},{:.4},{:.4},{:.3},{:.1},{}\n",
@@ -1258,7 +1325,10 @@ pub fn export_acg_document(
             s.into_bytes()
         }
         DocumentExportFormat::Markdown => {
-            let mut s = format!("# {clean_title}\n\nJD UT: `{:.5}` • Max Orb: `{:.1}°`\n\n## Cities Under Planetary Lines\n\n| Planet | Angle | City | Country | Orb (°) | Dist (km) |\n|---|---|---|---|---:|---:|\n", map_data.jd_ut, map_data.max_orb_deg);
+            let mut s = format!(
+                "# {clean_title}\n\nJD UT: `{:.5}` • Max Orb: `{:.1}°`\n\n## Cities Under Planetary Lines\n\n| Planet | Angle | City | Country | Orb (°) | Dist (km) |\n|---|---|---|---|---:|---:|\n",
+                map_data.jd_ut, map_data.max_orb_deg
+            );
             for c in &map_data.cities {
                 s.push_str(&format!(
                     "| {} | {} | {} | {} | {:.2}° | {:.0} |\n",
@@ -1295,9 +1365,21 @@ pub fn export_acg_document(
             wrap_html_report(clean_title, &format!("JD UT {:.5}", map_data.jd_ut), &body)
                 .into_bytes()
         }
-        _ => return Err(format!("Unsupported format '{}' for ACG export", format.extension())),
+        _ => {
+            return Err(format!(
+                "Unsupported format '{}' for ACG export",
+                format.extension()
+            ));
+        }
     };
-    finalize_payload("acg", clean_title, "parabola_acg", format, bytes, output_path)
+    finalize_payload(
+        "acg",
+        clean_title,
+        "parabola_acg",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_ephemeris_document(
@@ -1309,7 +1391,9 @@ pub fn export_ephemeris_document(
     let default_title = format!("Year Ephemeris {}", ephem.year);
     let clean_title = clean_doc_title(title, &default_title);
     let bytes = match format {
-        DocumentExportFormat::Json => serde_json::to_vec_pretty(ephem).map_err(|e| e.to_string())?,
+        DocumentExportFormat::Json => {
+            serde_json::to_vec_pretty(ephem).map_err(|e| e.to_string())?
+        }
         DocumentExportFormat::Csv => {
             let mut s = String::from("Month,UTCDate,JdUT,Category,Body,Sign,Title,Detail\n");
             for m in &ephem.months {
@@ -1334,7 +1418,10 @@ pub fn export_ephemeris_document(
             for m in &ephem.months {
                 s.push_str(&format!("## {}\n\n", m.month_name));
                 for ev in &m.events {
-                    s.push_str(&format!("- `{}` **{}** — {}\n", ev.utc_date, ev.title, ev.detail));
+                    s.push_str(&format!(
+                        "- `{}` **{}** — {}\n",
+                        ev.utc_date, ev.title, ev.detail
+                    ));
                 }
                 s.push('\n');
             }
@@ -1353,18 +1440,32 @@ pub fn export_ephemeris_document(
         DocumentExportFormat::Html => {
             let body = html_table(
                 &["Date", "Category", "Event", "Detail"],
-                ephem.months.iter().flat_map(|m| m.events.iter()).map(|ev| vec![
-                    ev.utc_date.clone(),
-                    ev.category.clone(),
-                    ev.title.clone(),
-                    ev.detail.clone(),
-                ]),
+                ephem.months.iter().flat_map(|m| m.events.iter()).map(|ev| {
+                    vec![
+                        ev.utc_date.clone(),
+                        ev.category.clone(),
+                        ev.title.clone(),
+                        ev.detail.clone(),
+                    ]
+                }),
             );
             wrap_html_report(clean_title, &ephem.zodiac_mode, &body).into_bytes()
         }
-        _ => return Err(format!("Unsupported format '{}' for ephemeris export", format.extension())),
+        _ => {
+            return Err(format!(
+                "Unsupported format '{}' for ephemeris export",
+                format.extension()
+            ));
+        }
     };
-    finalize_payload("ephemeris", clean_title, "parabola_ephemeris", format, bytes, output_path)
+    finalize_payload(
+        "ephemeris",
+        clean_title,
+        "parabola_ephemeris",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_calculation_document(
@@ -1373,7 +1474,10 @@ pub fn export_calculation_document(
     output_path: Option<&str>,
 ) -> Result<ExportedDocumentPayload, String> {
     if rec.is_locked {
-        return Err(format!("Calculation '{}' is locked; unlock before exporting", rec.title));
+        return Err(format!(
+            "Calculation '{}' is locked; unlock before exporting",
+            rec.title
+        ));
     }
     let exec_res = crate::script_model::ScriptExecutionResult {
         format: rec.format.clone(),
@@ -1394,11 +1498,18 @@ pub fn export_calculation_document(
         DocumentExportFormat::Pcalc | DocumentExportFormat::Json => {
             serde_json::to_vec_pretty(rec).map_err(|e| e.to_string())?
         }
-        DocumentExportFormat::Csv => crate::script_model::script_result_to_csv(&exec_res).into_bytes(),
+        DocumentExportFormat::Csv => {
+            crate::script_model::script_result_to_csv(&exec_res).into_bytes()
+        }
         DocumentExportFormat::Markdown => {
             let mut s = format!(
                 "# {}\n\n- **Summary:** {}\n- **Executed:** `{}` (`{} ms`, `{}` steps)\n\n```powerglove\n{}\n```\n\n",
-                rec.title, rec.summary, rec.updated_utc, rec.duration_ms, rec.steps_evaluated, rec.script_source
+                rec.title,
+                rec.summary,
+                rec.updated_utc,
+                rec.duration_ms,
+                rec.steps_evaluated,
+                rec.script_source
             );
             for sec in &rec.sections {
                 s.push_str(&format!("## {}\n\n", sec.heading));
@@ -1412,7 +1523,9 @@ pub fn export_calculation_document(
                     s.push_str(&format!(
                         "- **{}** {}{}{}\n",
                         r.peak_utc.as_deref().or(r.label.as_deref()).unwrap_or("-"),
-                        r.tightest_orb_deg.map(|o| format!("(orb {o:.3}°) ")).unwrap_or_default(),
+                        r.tightest_orb_deg
+                            .map(|o| format!("(orb {o:.3}°) "))
+                            .unwrap_or_default(),
                         if cells_str.is_empty() { "" } else { "— " },
                         cells_str
                     ));
@@ -1462,19 +1575,36 @@ pub fn export_calculation_document(
                         "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
                         html_escape(r.peak_utc.as_deref().or(r.label.as_deref()).unwrap_or("-")),
                         html_escape(&win),
-                        r.tightest_orb_deg.map(|o| format!("{o:.3}°")).unwrap_or_default(),
+                        r.tightest_orb_deg
+                            .map(|o| format!("{o:.3}°"))
+                            .unwrap_or_default(),
                         html_escape(&vals)
                     ));
                 }
                 body.push_str("</tbody></table>");
             }
-            wrap_html_report(&rec.title, &format!("PARABOLA PowerGlove {} • {}", rec.language_version, rec.updated_utc), &body).into_bytes()
+            wrap_html_report(
+                &rec.title,
+                &format!(
+                    "PARABOLA PowerGlove {} • {}",
+                    rec.language_version, rec.updated_utc
+                ),
+                &body,
+            )
+            .into_bytes()
         }
         DocumentExportFormat::ParabolaBundle => {
             return Err("Use export_case_document() to export a .parabola bundle".to_string());
         }
     };
-    finalize_payload("calculation", &rec.title, "parabola_calc", format, bytes, output_path)
+    finalize_payload(
+        "calculation",
+        &rec.title,
+        "parabola_calc",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_case_document(
@@ -1483,14 +1613,20 @@ pub fn export_case_document(
     output_path: Option<&str>,
 ) -> Result<ExportedDocumentPayload, String> {
     if case_rec.is_locked {
-        return Err(format!("Case '{}' is locked; unlock before exporting", case_rec.title));
+        return Err(format!(
+            "Case '{}' is locked; unlock before exporting",
+            case_rec.title
+        ));
     }
     let bytes = match format {
         DocumentExportFormat::Json => {
             serde_json::to_vec_pretty(case_rec).map_err(|e| e.to_string())?
         }
         DocumentExportFormat::ParabolaBundle => {
-            let tmp = std::env::temp_dir().join(format!("parabola_bundle_{}.parabola", crate::cases::slugify_filename(&case_rec.id, "case")));
+            let tmp = std::env::temp_dir().join(format!(
+                "parabola_bundle_{}.parabola",
+                crate::cases::slugify_filename(&case_rec.id, "case")
+            ));
             let (_, _, _) = crate::share::export_share_bundle_file(
                 Some(&case_rec.id),
                 None,
@@ -1516,27 +1652,68 @@ pub fn export_case_document(
                 ));
             }
             for n in &case_rec.notes {
-                s.push_str(&format!("Note,{},{},{},{}\n", csv_esc(&n.id), csv_esc(&n.title), csv_esc(&n.content), csv_esc(&n.updated_utc)));
+                s.push_str(&format!(
+                    "Note,{},{},{},{}\n",
+                    csv_esc(&n.id),
+                    csv_esc(&n.title),
+                    csv_esc(&n.content),
+                    csv_esc(&n.updated_utc)
+                ));
             }
             for c in &case_rec.calculations {
-                s.push_str(&format!("Calculation,{},{},{},{}\n", csv_esc(&c.id), csv_esc(&c.title), csv_esc(&c.summary), csv_esc(&c.updated_utc)));
+                s.push_str(&format!(
+                    "Calculation,{},{},{},{}\n",
+                    csv_esc(&c.id),
+                    csv_esc(&c.title),
+                    csv_esc(&c.summary),
+                    csv_esc(&c.updated_utc)
+                ));
             }
             s.into_bytes()
         }
         DocumentExportFormat::Markdown => {
-            let mut s = format!("# {}\n\n- Category: `{}`\n- Charts: {} | Notes: {} | ZR Pages: {} | Calculations: {}\n\n", case_rec.title, case_rec.category, case_rec.charts.len(), case_rec.notes.len(), case_rec.zr_pages.len(), case_rec.calculations.len());
+            let mut s = format!(
+                "# {}\n\n- Category: `{}`\n- Charts: {} | Notes: {} | ZR Pages: {} | Calculations: {}\n\n",
+                case_rec.title,
+                case_rec.category,
+                case_rec.charts.len(),
+                case_rec.notes.len(),
+                case_rec.zr_pages.len(),
+                case_rec.calculations.len()
+            );
             for ch in &case_rec.charts {
-                s.push_str(&format!("- **{}** ({}) — {} {}\n", ch.label, ch.role, ch.date_display, ch.location_name.as_deref().unwrap_or("")));
+                s.push_str(&format!(
+                    "- **{}** ({}) — {} {}\n",
+                    ch.label,
+                    ch.role,
+                    ch.date_display,
+                    ch.location_name.as_deref().unwrap_or("")
+                ));
             }
             for c in &case_rec.calculations {
-                s.push_str(&format!("- **Calculation `{}`** (`.pcalc.json`): {}\n", c.title, c.summary));
+                s.push_str(&format!(
+                    "- **Calculation `{}`** (`.pcalc.json`): {}\n",
+                    c.title, c.summary
+                ));
             }
             s.into_bytes()
         }
         DocumentExportFormat::Txt => {
-            let mut s = format!("=== CASE: {} ===\nSummary: {}\nCharts: {}, Notes: {}, Calculations: {}\n", case_rec.title, case_rec.summary, case_rec.charts.len(), case_rec.notes.len(), case_rec.calculations.len());
+            let mut s = format!(
+                "=== CASE: {} ===\nSummary: {}\nCharts: {}, Notes: {}, Calculations: {}\n",
+                case_rec.title,
+                case_rec.summary,
+                case_rec.charts.len(),
+                case_rec.notes.len(),
+                case_rec.calculations.len()
+            );
             for ch in &case_rec.charts {
-                s.push_str(&format!("  * [Chart] {} — {} {}\n", ch.label, ch.date_display, ch.location_name.as_deref().unwrap_or("")));
+                s.push_str(&format!(
+                    "  * [Chart] {} — {} {}\n",
+                    ch.label,
+                    ch.date_display,
+                    ch.location_name.as_deref().unwrap_or("")
+                ));
             }
             for c in &case_rec.calculations {
                 s.push_str(&format!("  * [.pcalc.json] {} — {}\n", c.title, c.summary));
@@ -1544,22 +1721,47 @@ pub fn export_case_document(
             s.into_bytes()
         }
         DocumentExportFormat::Html => {
-            let mut body = format!("<p>{}</p><h2>Charts</h2><ul>", html_escape(&case_rec.summary));
+            let mut body = format!(
+                "<p>{}</p><h2>Charts</h2><ul>",
+                html_escape(&case_rec.summary)
+            );
             for ch in &case_rec.charts {
-                body.push_str(&format!("<li><strong>{}</strong> ({}) — {} {}</li>", html_escape(&ch.label), html_escape(&ch.role), html_escape(&ch.date_display), html_escape(ch.location_name.as_deref().unwrap_or(""))));
+                body.push_str(&format!(
+                    "<li><strong>{}</strong> ({}) — {} {}</li>",
+                    html_escape(&ch.label),
+                    html_escape(&ch.role),
+                    html_escape(&ch.date_display),
+                    html_escape(ch.location_name.as_deref().unwrap_or(""))
+                ));
             }
             body.push_str("</ul><h2>Custom Calculations (.pcalc.json)</h2><ul>");
             for c in &case_rec.calculations {
-                body.push_str(&format!("<li><strong>{}</strong> — {}</li>", html_escape(&c.title), html_escape(&c.summary)));
+                body.push_str(&format!(
+                    "<li><strong>{}</strong> — {}</li>",
+                    html_escape(&c.title),
+                    html_escape(&c.summary)
+                ));
             }
             body.push_str("</ul>");
-            wrap_html_report(&case_rec.title, &format!("PARABOLA Investigation Case ({})", case_rec.category), &body).into_bytes()
+            wrap_html_report(
+                &case_rec.title,
+                &format!("PARABOLA Investigation Case ({})", case_rec.category),
+                &body,
+            )
+            .into_bytes()
         }
         DocumentExportFormat::Pcalc => {
             return Err("Select a specific calculation item to export as .pcalc.json".to_string());
         }
     };
-    finalize_payload("case", &case_rec.title, "parabola_case", format, bytes, output_path)
+    finalize_payload(
+        "case",
+        &case_rec.title,
+        "parabola_case",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_arabic_parts_document(
@@ -1570,7 +1772,9 @@ pub fn export_arabic_parts_document(
 ) -> Result<ExportedDocumentPayload, String> {
     let clean_title = clean_doc_title(title, "Arabic Parts");
     let bytes = match format {
-        DocumentExportFormat::Json => serde_json::to_vec_pretty(parts).map_err(|e| e.to_string())?,
+        DocumentExportFormat::Json => {
+            serde_json::to_vec_pretty(parts).map_err(|e| e.to_string())?
+        }
         DocumentExportFormat::Csv => {
             let mut s = String::from("ID,Name,Category,Sign,Degree,House,Formula\n");
             for pt in &parts.parts {
@@ -1633,12 +1837,28 @@ pub fn export_arabic_parts_document(
                     ]
                 }),
             );
-            wrap_html_report(clean_title, &format!("{} Arabic Parts", parts.parts.len()), &body)
-                .into_bytes()
+            wrap_html_report(
+                clean_title,
+                &format!("{} Arabic Parts", parts.parts.len()),
+                &body,
+            )
+            .into_bytes()
         }
-        _ => return Err(format!("Unsupported format '{}' for Arabic Parts", format.extension())),
+        _ => {
+            return Err(format!(
+                "Unsupported format '{}' for Arabic Parts",
+                format.extension()
+            ));
+        }
     };
-    finalize_payload("parts", clean_title, "arabic_parts", format, bytes, output_path)
+    finalize_payload(
+        "parts",
+        clean_title,
+        "arabic_parts",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 pub fn export_fixed_stars_document(
@@ -1649,9 +1869,12 @@ pub fn export_fixed_stars_document(
 ) -> Result<ExportedDocumentPayload, String> {
     let clean_title = clean_doc_title(title, "Fixed Stars");
     let bytes = match format {
-        DocumentExportFormat::Json => serde_json::to_vec_pretty(stars).map_err(|e| e.to_string())?,
+        DocumentExportFormat::Json => {
+            serde_json::to_vec_pretty(stars).map_err(|e| e.to_string())?
+        }
         DocumentExportFormat::Csv => {
-            let mut s = String::from("ID,Name,Bayer,Constellation,Mag,Sign,Position,House,Nature\n");
+            let mut s =
+                String::from("ID,Name,Bayer,Constellation,Mag,Sign,Position,House,Nature\n");
             for st in &stars.stars {
                 write_csv_row(
                     &mut s,
@@ -1674,7 +1897,9 @@ pub fn export_fixed_stars_document(
             let mut s = format!("# {clean_title} ({} stars)\n\n", stars.stars.len());
             write_md_table(
                 &mut s,
-                &["Star", "Const", "Mag", "Sign", "Position", "House", "Nature"],
+                &[
+                    "Star", "Const", "Mag", "Sign", "Position", "House", "Nature",
+                ],
                 stars.stars.iter().map(|st| {
                     vec![
                         st.name.clone(),
@@ -1706,7 +1931,15 @@ pub fn export_fixed_stars_document(
         }
         DocumentExportFormat::Html => {
             let body = html_table(
-                &["Star", "Constellation", "Mag", "Sign", "Position", "House", "Nature"],
+                &[
+                    "Star",
+                    "Constellation",
+                    "Mag",
+                    "Sign",
+                    "Position",
+                    "House",
+                    "Nature",
+                ],
                 stars.stars.iter().map(|st| {
                     vec![
                         st.name.clone(),
@@ -1719,12 +1952,28 @@ pub fn export_fixed_stars_document(
                     ]
                 }),
             );
-            wrap_html_report(clean_title, &format!("{} Fixed Stars", stars.stars.len()), &body)
-                .into_bytes()
+            wrap_html_report(
+                clean_title,
+                &format!("{} Fixed Stars", stars.stars.len()),
+                &body,
+            )
+            .into_bytes()
         }
-        _ => return Err(format!("Unsupported format '{}' for Fixed Stars", format.extension())),
+        _ => {
+            return Err(format!(
+                "Unsupported format '{}' for Fixed Stars",
+                format.extension()
+            ));
+        }
     };
-    finalize_payload("stars", clean_title, "fixed_stars", format, bytes, output_path)
+    finalize_payload(
+        "stars",
+        clean_title,
+        "fixed_stars",
+        format,
+        bytes,
+        output_path,
+    )
 }
 
 struct ResolvedChartExportTarget {
@@ -1750,7 +1999,11 @@ fn resolve_chart_export_target_in_dir(
 ) -> Result<ResolvedChartExportTarget, String> {
     if let (Some(cid), Some(chid)) = (case_id, item_id) {
         let c = crate::cases::get_case_in_dir(cases_root, cid).ok_or("Case not found")?;
-        let ch = c.charts.iter().find(|x| x.id == chid).ok_or("Chart not found")?;
+        let ch = c
+            .charts
+            .iter()
+            .find(|x| x.id == chid)
+            .ok_or("Chart not found")?;
         Ok(ResolvedChartExportTarget {
             chart_label: Some(ch.label.clone()),
             jd_ut: jd_ut.unwrap_or(ch.jd_ut),
@@ -1799,15 +2052,15 @@ pub fn export_artifact_document(
     match kind.as_str() {
         "case" => {
             let cid = case_id.ok_or("case_id is required for case export")?;
-            let case_rec = crate::cases::get_case(cid)
-                .ok_or_else(|| format!("Case '{cid}' not found"))?;
+            let case_rec =
+                crate::cases::get_case(cid).ok_or_else(|| format!("Case '{cid}' not found"))?;
             export_case_document(&case_rec, format, output_path)
         }
         "calculation" => {
             let cid = case_id.ok_or("case_id is required for calculation export")?;
             let calc_id = item_id.ok_or("item_id (calc_id) is required for calculation export")?;
-            let case_rec = crate::cases::get_case(cid)
-                .ok_or_else(|| format!("Case '{cid}' not found"))?;
+            let case_rec =
+                crate::cases::get_case(cid).ok_or_else(|| format!("Case '{cid}' not found"))?;
             let calc = case_rec
                 .calculations
                 .iter()
@@ -1849,7 +2102,14 @@ pub fn export_artifact_document(
                 &[],
             )?;
             let doc_title = title.unwrap_or("Zodiacal Releasing Report");
-            export_zr_document(doc_title, &format!("{lot:?}"), &l1, &l2, format, output_path)
+            export_zr_document(
+                doc_title,
+                &format!("{lot:?}"),
+                &l1,
+                &l2,
+                format,
+                output_path,
+            )
         }
         "acg" => {
             let eff_jd = jd_ut.unwrap_or_else(crate::ops::utc_now_jd);
@@ -1959,7 +2219,8 @@ pub fn export_artifact_document(
             )?;
             if let Some(div) = eff_varga {
                 let conv = t.varga_conventions.unwrap_or_default();
-                analysis = crate::vedic::varga::project_analysis_to_varga(&analysis, div, &conv, None);
+                analysis =
+                    crate::vedic::varga::project_analysis_to_varga(&analysis, div, &conv, None);
             }
             let parts = crate::arabic_parts::compute_arabic_parts(
                 t.jd_ut,
@@ -2059,12 +2320,14 @@ mod tests {
             None,
         )
         .unwrap();
-        let md = String::from_utf8(
-            crate::codec::decode_base64_standard(&doc.content_base64).unwrap(),
-        )
-        .unwrap();
+        let md =
+            String::from_utf8(crate::codec::decode_base64_standard(&doc.content_base64).unwrap())
+                .unwrap();
         let expected_pair = format!("| {:.4}° | {} |", sun.lon, sun.house);
-        assert!(md.contains(&expected_pair), "missing `{expected_pair}` in markdown:\n{md}");
+        assert!(
+            md.contains(&expected_pair),
+            "missing `{expected_pair}` in markdown:\n{md}"
+        );
     }
 
     #[test]

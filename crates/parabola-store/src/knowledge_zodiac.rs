@@ -279,7 +279,10 @@ pub(crate) use crate::sabian::CHALDEAN_FACE_RULERS;
 /// `knowledge::make_knowledge_deep_link` for the canonical `kb://` slugs built here
 /// (checked against it in `knowledge`'s tests).
 fn zodiac_deep_link(slug: &str) -> String {
-    format!("parabola://v1/knowledge/{}", slug.strip_prefix("kb://").unwrap_or(slug))
+    format!(
+        "parabola://v1/knowledge/{}",
+        slug.strip_prefix("kb://").unwrap_or(slug)
+    )
 }
 
 fn body_slug_for_name(name: &str) -> &'static str {
@@ -377,8 +380,8 @@ pub fn parse_decan_slug_index(raw: &str) -> Option<usize> {
 
 pub fn parse_nakshatra_slug_index(raw: &str) -> Option<usize> {
     let mut buf = String::new();
-    let clean =
-        strip_kb_prefix(raw, &["nakshatras/", "nakshatra/", "naks/"], &mut buf)?.replace(['_', ' '], "-");
+    let clean = strip_kb_prefix(raw, &["nakshatras/", "nakshatra/", "naks/"], &mut buf)?
+        .replace(['_', ' '], "-");
     if let Ok(num) = clean.parse::<usize>()
         && (1..=27).contains(&num)
     {
@@ -496,7 +499,10 @@ fn build_sign_article(idx: usize) -> KnowledgeArticle {
         bf(
             "vedic",
             &format!("{key}_vedic"),
-            &format!("Sidereal {} Rashi & Overlapping Nakshatras", m.sanskrit_name),
+            &format!(
+                "Sidereal {} Rashi & Overlapping Nakshatras",
+                m.sanskrit_name
+            ),
             &format!(
                 "Called {} in Jyotisha ({} Rashi). Houses the sidereal Nakshatra quarters of {}.",
                 m.sanskrit_name,
@@ -519,7 +525,13 @@ fn build_sign_article(idx: usize) -> KnowledgeArticle {
         astronomy: m.astronomy_note.to_string(),
         astrology: format!(
             "{}\n\nDomicile Ruler: {}{}. Exaltation: {}. Detriment: {}. Fall: {}. Polarity: {}.",
-            m.overview, m.traditional_ruler, mod_note, m.exaltation, m.detriment, m.fall, m.polarity
+            m.overview,
+            m.traditional_ruler,
+            mod_note,
+            m.exaltation,
+            m.detriment,
+            m.fall,
+            m.polarity
         ),
         preparation_notes: format!(
             "Click any {} sector or degree badge on PARABOLA's Circular Wheel or Vedic Square to inspect its sign rulerships, overlapping Decans ({dec1}/{dec2}/{dec3}), and Nakshatras ({}).",
@@ -621,7 +633,10 @@ fn build_decan_article(idx: usize) -> KnowledgeArticle {
         bf(
             "hellenistic",
             &format!("{key}_face"),
-            &format!("Chaldean Face Ruler: {chaldean_ruler} (Face #{}/36)", idx + 1),
+            &format!(
+                "Chaldean Face Ruler: {chaldean_ruler} (Face #{}/36)",
+                idx + 1
+            ),
             &format!(
                 "{} Decan {dec} spans {start_deg}°–{end_deg}° {}. Under descending Chaldean planetary speed (♄ ♃ ♂ ☉ ♀ ☿ ☽ starting at 0° Aries with Mars), a planet positioned here receives minor essential dignity (+1 Face) when it is {chaldean_ruler}.",
                 sign.name, sign.name
@@ -630,7 +645,10 @@ fn build_decan_article(idx: usize) -> KnowledgeArticle {
         bf(
             "vedic",
             &format!("{key}_d3"),
-            &format!("Drekkana (D-3) Harmonic: {} ({})", d3_sign.name, d3_sign.sanskrit_name),
+            &format!(
+                "Drekkana (D-3) Harmonic: {} ({})",
+                d3_sign.name, d3_sign.sanskrit_name
+            ),
             &format!(
                 "In Vedic Parashari Drekkana (D-3) and modern element-triplicity decanates, the {roman} decan of {} ({}) projects harmonically into {} ({}, governed by {}).",
                 sign.name,
@@ -736,7 +754,11 @@ fn build_nakshatra_article(idx: usize) -> KnowledgeArticle {
     let end_min = (idx + 1) * 800;
     let start_deg = start_min as f64 / 60.0;
     let end_deg = end_min as f64 / 60.0;
-    let span_label = format!("{} – {}", format_nak_degree(start_min), format_nak_degree(end_min));
+    let span_label = format!(
+        "{} – {}",
+        format_nak_degree(start_min),
+        format_nak_degree(end_min)
+    );
     let sign_start = (start_min / 1800) % 12;
     let sign_end = ((end_min - 1) / 1800) % 12;
 
@@ -766,10 +788,7 @@ fn build_nakshatra_article(idx: usize) -> KnowledgeArticle {
         },
         ScienceFact {
             label: "Absolute Sidereal Arc".to_string(),
-            value: format!(
-                "{start_deg:.2}°–{end_deg:.2}° (Mansion #{}/27)",
-                idx + 1
-            ),
+            value: format!("{start_deg:.2}°–{end_deg:.2}° (Mansion #{}/27)", idx + 1),
         },
         ScienceFact {
             label: "Vimshottari Lord".to_string(),
@@ -929,7 +948,22 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Eastern Horizon (In Whole Sign, straddles the rising degree; in quadrant divisions, begins at the mathematical Ascendant descending ~0–2h below the eastern horizon).",
         overview: "Signifies the living body, vitality, physical constitution, temperament, head, self-direction, dignity, and overall trajectory of the nativity. Because Bhāva 1 is simultaneously a Kendra (pillar of action) and a Trikoṇa (grace), fortifying the Lagna and its lord supports every other house (BPHS Ch. 11; Phaladīpikā 1.11).",
         modern_warning: "Modern astrology reads the 1st as embodied persona and existential orientation, while strictly distinguishing it from Aries/Mars ('Alphabet' conflation falsely assumes every Ascendant acts fiery).",
-        aliases: &["tanu", "tanu-bhava", "lagna", "kalpa", "udaya", "murti", "adya", "hora", "deha", "horoskopos", "oiax", "vita", "asc", "ascendant"],
+        aliases: &[
+            "tanu",
+            "tanu-bhava",
+            "lagna",
+            "kalpa",
+            "udaya",
+            "murti",
+            "adya",
+            "hora",
+            "deha",
+            "horoskopos",
+            "oiax",
+            "vita",
+            "asc",
+            "ascendant",
+        ],
     },
     HouseMeta {
         number: 2,
@@ -958,7 +992,18 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Lower-East quadrant below the eastern horizon (~2–4h prior to rising; diurnal motion carries bodies here upward into the 1st house).",
         overview: "Governs accumulated liquid wealth (Dhana), sustenance and diet, speech (Vāk), early family lineage (Kuṭumba), face/right eye, and movable possessions. In Hellenistic astrology its aversion (+30°) to the Ascendant earned the title Gate of Hades yet supports bodily sustenance (Bios) of the 1st.",
         modern_warning: "Modern readings emphasize self-worth, material values, and embodied resources without conflating the 2nd House itself with Taurus/Venus.",
-        aliases: &["dhana", "dhana-bhava", "kutumba", "vak", "vani", "vitta", "kosha", "bios", "gate-of-hades", "lucrum"],
+        aliases: &[
+            "dhana",
+            "dhana-bhava",
+            "kutumba",
+            "vak",
+            "vani",
+            "vitta",
+            "kosha",
+            "bios",
+            "gate-of-hades",
+            "lucrum",
+        ],
     },
     HouseMeta {
         number: 3,
@@ -987,7 +1032,19 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Lower-East celestial sphere (~4–6h before rising, between the Gate of Hades and the Imum Coeli nadir).",
         overview: "Signifies courage (Parākrama), younger siblings (Bhrātṛ), self-initiative, short journeys, manual arts, writing, throat/arms/shoulders, and sacred ritual habit. Because the Moon rejoices here (Valens, Firmicus) and aspects the Ascendant by sextile, cadency softens into supportive motion; as an Upacaya house, malefics here build grit over time.",
         modern_warning: "Modern readings explore perception, daily environment, and learning style without reducing the 3rd House to Gemini or Hermes-Mercury alone.",
-        aliases: &["sahaja", "sahaja-bhava", "bhratri", "bhratr", "parakrama", "vikrama", "dushchikya", "virya", "thea", "goddess", "dea"],
+        aliases: &[
+            "sahaja",
+            "sahaja-bhava",
+            "bhratri",
+            "bhratr",
+            "parakrama",
+            "vikrama",
+            "dushchikya",
+            "virya",
+            "thea",
+            "goddess",
+            "dea",
+        ],
     },
     HouseMeta {
         number: 4,
@@ -1016,7 +1073,21 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Lower Meridian (Nadir / IC = MC + 180°, midnight point beneath the earth where stars culminate invisibly before beginning their ascent toward the east).",
         overview: "Governs ancestral roots, landed property, dwelling (Gṛha), vehicles (Vāhana), formal learning, inner peace/heart (Sukha, Hṛdaya), and final resting conditions. Classical tradition highlights a genuine cross-cultural distinction: Hellenistic/Medieval authors assign the 4th primarily to Father and patrimony (with Mother often on the 10th), whereas Jyotisha canonically assigns Mother (Mātṛ) to the 4th (BPHS 11.5; Phaladīpikā 1.15).",
         modern_warning: "Modern psychological astrology calls the 4th the deep psychological root and private haven; avoid flattening it into 'Cancer'—a Saturn-ruled IC behaves structurally differently.",
-        aliases: &["sukha", "sukha-bhava", "bandhu", "matri", "matr", "griha", "hibuka", "patala", "vahana", "hypogeion", "imum-coeli", "ic", "nadir"],
+        aliases: &[
+            "sukha",
+            "sukha-bhava",
+            "bandhu",
+            "matri",
+            "matr",
+            "griha",
+            "hibuka",
+            "patala",
+            "vahana",
+            "hypogeion",
+            "imum-coeli",
+            "ic",
+            "nadir",
+        ],
     },
     HouseMeta {
         number: 5,
@@ -1045,7 +1116,19 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Lower-West celestial quadrant (~2–4h after setting at the Descendant, sinking toward the Imum Coeli nadir).",
         overview: "Signifies progeny (Putra/Suta), discerning intellect (Buddhi/Dhī), mantra and sacred counsel, creative generation, romance, and past-life merit (Pūrvapuṇya). Casting an unbroken trine to the Ascendant and hosting Venus's nocturnal Joy (Good Fortune), it represents delight in enduring creation.",
         modern_warning: "Modern practice highlights play, creative expression, and romance without reducing the 5th House to solar Leo.",
-        aliases: &["putra", "putra-bhava", "suta", "buddhi", "dhi", "mantra", "purvapunya", "atmaja", "agathe-tyche", "good-fortune", "bona-fortuna"],
+        aliases: &[
+            "putra",
+            "putra-bhava",
+            "suta",
+            "buddhi",
+            "dhi",
+            "mantra",
+            "purvapunya",
+            "atmaja",
+            "agathe-tyche",
+            "good-fortune",
+            "bona-fortuna",
+        ],
     },
     HouseMeta {
         number: 6,
@@ -1074,7 +1157,21 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Sub-horizon western descent (~0–2h immediately after setting beneath the western horizon).",
         overview: "Governs acute illness (Roga), adversaries and litigation (Ripu/Śatru), debts (Ṛṇa), daily labor and subordinates (Sevā), and small animals. Cadent and in aversion (+150°) to the Ascendant—where Mars has its nocturnal Joy—this Duḥsthāna is simultaneously an Upacaya house whose difficulties yield mastery over enemies and disciplined service.",
         modern_warning: "Modern astrology emphasizes health maintenance, routines, craft discipline, and daily work without reducing the 6th to Virgo.",
-        aliases: &["ripu", "ripu-bhava", "ari", "ari-bhava", "shatru", "satru", "roga", "rina", "rna", "seva", "kake-tyche", "bad-fortune", "mala-fortuna"],
+        aliases: &[
+            "ripu",
+            "ripu-bhava",
+            "ari",
+            "ari-bhava",
+            "shatru",
+            "satru",
+            "roga",
+            "rina",
+            "rna",
+            "seva",
+            "kake-tyche",
+            "bad-fortune",
+            "mala-fortuna",
+        ],
     },
     HouseMeta {
         number: 7,
@@ -1103,7 +1200,22 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Western Horizon (Descendant = ASC + 180°, setting pivot where diurnal celestial motion carries bodies downward below the western horizon).",
         overview: "Signifies marriage and committed partnerships (Kalatra/Jāyā), contractual alliances, public rivals/opponents, trade, travel/residence abroad, and physical desire (Kāma). Literally 'Setting' (Dysis / Astamana) directly opposite the rising Self, making it a primary pivot alongside its secondary Māraka status (12th from 8th).",
         modern_warning: "Modern psychology reads the 7th as interpersonal projection and contractual reciprocity; avoid equating the 7th directly with Libra/Venus.",
-        aliases: &["kalatra", "kalatra-bhava", "yuvati", "yuvati-bhava", "jaya", "dara", "dyuna", "jamitra", "astamana", "dysis", "occasus", "dsc", "dc", "descendant"],
+        aliases: &[
+            "kalatra",
+            "kalatra-bhava",
+            "yuvati",
+            "yuvati-bhava",
+            "jaya",
+            "dara",
+            "dyuna",
+            "jamitra",
+            "astamana",
+            "dysis",
+            "occasus",
+            "dsc",
+            "dc",
+            "descendant",
+        ],
     },
     HouseMeta {
         number: 8,
@@ -1132,7 +1244,20 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Upper-West diurnal arc (~2–4h prior to setting at the western horizon, descending after culminating).",
         overview: "Governs span of life and longevity (Āyuḥ), abrupt vulnerability or fissures (Randhra/Chidra), death and manner of passing (Nidhana), inheritance, hidden research, occult depth, and spouse's resources (Māṅgalya / 2nd from 7th). Because it stands in aversion (-150°) to the rising degree—literally declining toward the setting edge—classical texts treat it seriously while counting Saturn here as protective of lifespan.",
         modern_warning: "Modern astrology examines shared finances, deep psychological transformation, and taboo; do NOT conflate the 8th House with Scorpio/Pluto.",
-        aliases: &["randhra", "randhra-bhava", "ayu", "ayus", "ayuh", "mrityu", "nidhana", "chidra", "mangalya", "argos", "epikataphora", "mors"],
+        aliases: &[
+            "randhra",
+            "randhra-bhava",
+            "ayu",
+            "ayus",
+            "ayuh",
+            "mrityu",
+            "nidhana",
+            "chidra",
+            "mangalya",
+            "argos",
+            "epikataphora",
+            "mors",
+        ],
     },
     HouseMeta {
         number: 9,
@@ -1161,7 +1286,21 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Upper-West diurnal arc immediately past culmination (~0–2h west of the Midheaven, 'falling away' / cadent from the zenith).",
         overview: "Signifies righteous law and ethics (Dharma), fortune and providence (Bhāgya), philosophical/scriptural wisdom, teachers (Guru), father in Jyotisha (Pitṛ — note the classical contrast with Hellenistic 4th-house Father), pilgrimage, long voyages, and divination. Despite cadency from the MC, its overcoming dexter trine (-120°) to the Ascendant and Sun's diurnal Joy make it the supreme fortune house alongside the 5th.",
         modern_warning: "Modern practice explores meaning-making, higher education, publishing, and worldviews without equating the 9th House to Sagittarius.",
-        aliases: &["dharma", "dharma-bhava", "bhagya", "bhagya-bhava", "guru", "pitri", "pitr", "tapas", "shubha", "daiva", "theos", "god", "deus"],
+        aliases: &[
+            "dharma",
+            "dharma-bhava",
+            "bhagya",
+            "bhagya-bhava",
+            "guru",
+            "pitri",
+            "pitr",
+            "tapas",
+            "shubha",
+            "daiva",
+            "theos",
+            "god",
+            "deus",
+        ],
     },
     HouseMeta {
         number: 10,
@@ -1190,7 +1329,22 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Upper Meridian (Midheaven / MC, highest diurnal intersection of the ecliptic with the local meridian; varies in sign relative to the Ascendant at high latitudes).",
         overview: "Governs public vocation (Karma/Vṛtti), authority and rank (Rājya/Ājñā), reputation and renown (Kīrti/Māna), and decisive deeds in the world. Standing at the diurnal zenith and overcoming the Ascendant by a dexter square (-90°), its Sanskrit synonym Meṣūraṇa preserves a historic loan directly from Hellenistic Mesouranema.",
         modern_warning: "Modern astrology focuses on public calling and societal contribution while separating the 10th House (sign/angle) from Capricorn/Saturn.",
-        aliases: &["karma", "karma-bhava", "ajna", "rajya", "meshurana", "vyoma", "vritti", "kirti", "mana", "mesouranema", "midheaven", "medium-coeli", "mc", "praxis"],
+        aliases: &[
+            "karma",
+            "karma-bhava",
+            "ajna",
+            "rajya",
+            "meshurana",
+            "vyoma",
+            "vritti",
+            "kirti",
+            "mana",
+            "mesouranema",
+            "midheaven",
+            "medium-coeli",
+            "mc",
+            "praxis",
+        ],
     },
     HouseMeta {
         number: 11,
@@ -1219,7 +1373,18 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Upper-East celestial quadrant (~2–4h east of the Midheaven, ascending steadily toward culmination).",
         overview: "Signifies income, gains and revenue (Lābha/Āya), realization of ambitions (Siddhi/Prāpti), patrons and trusted friends (Mitra), and elder siblings (Jyeṣṭha). Hosting Jupiter's diurnal Joy ('Good Spirit') while ascending toward the Midheaven and overcoming the Ascendant by sextile (-60°), it rewards sustained effort as the strongest Upacaya house.",
         modern_warning: "Modern astrology reads the 11th as communities, collective networks, and future hopes without reducing it to Aquarius/Uranus.",
-        aliases: &["labha", "labha-bhava", "aya", "prapti", "siddhi", "jyeshtha", "mitra", "agathos-daimon", "good-spirit", "bonus-genius"],
+        aliases: &[
+            "labha",
+            "labha-bhava",
+            "aya",
+            "prapti",
+            "siddhi",
+            "jyeshtha",
+            "mitra",
+            "agathos-daimon",
+            "good-spirit",
+            "bonus-genius",
+        ],
     },
     HouseMeta {
         number: 12,
@@ -1248,7 +1413,19 @@ pub const HOUSE_METAS: [HouseMeta; 12] = [
         diurnal_zone: "Upper-East cadent sector immediately above the Eastern Horizon (~0–2h after having risen above the Ascendant).",
         overview: "Governs expenditure and loss (Vyaya), renunciation and final liberation (Mokṣa), secluded places (retreats, hospitals, confinement/Bandhana), sleep and bed pleasures (Śayana), and distant exile. Standing cadent and in aversion (-30°) to the Ascendant—where Saturn has its diurnal Joy—its classical Sanskrit alias Rihpha directly transliterates Hellenistic vocabulary.",
         modern_warning: "Modern psychological readings explore dreams, unconscious patterns, compassion, and retreat without conflating the 12th House with Pisces/Neptune.",
-        aliases: &["vyaya", "vyaya-bhava", "rihpha", "rippha", "antya", "moksha", "shayana", "bandhana", "kakos-daimon", "bad-spirit", "malus-genius"],
+        aliases: &[
+            "vyaya",
+            "vyaya-bhava",
+            "rihpha",
+            "rippha",
+            "antya",
+            "moksha",
+            "shayana",
+            "bandhana",
+            "kakos-daimon",
+            "bad-spirit",
+            "malus-genius",
+        ],
     },
 ];
 
@@ -1385,7 +1562,10 @@ fn build_house_article(idx: usize) -> KnowledgeArticle {
         bf(
             "modern",
             &format!("{key}_mod"),
-            &format!("Modern Psychological Lens & Anti-Alphabet Boundary ({})", m.ordinal),
+            &format!(
+                "Modern Psychological Lens & Anti-Alphabet Boundary ({})",
+                m.ordinal
+            ),
             m.modern_warning,
         ),
     ];
@@ -1442,8 +1622,10 @@ fn build_house_article(idx: usize) -> KnowledgeArticle {
         nasa_url: Some(plate.image_source_url.to_string()),
         science_facts,
         sources: vec![
-            "Bṛhat Parāśara Horā Śāstra (Ch. 11 Bhāva Viveka, Ch. 32 Kārakas, Ch. 44 Mārakas)".to_string(),
-            "Mantreśvara — Phaladīpikā (Ch. 1 & 15) • Varāhamihira — Bṛhat Jātaka (1.15–16)".to_string(),
+            "Bṛhat Parāśara Horā Śāstra (Ch. 11 Bhāva Viveka, Ch. 32 Kārakas, Ch. 44 Mārakas)"
+                .to_string(),
+            "Mantreśvara — Phaladīpikā (Ch. 1 & 15) • Varāhamihira — Bṛhat Jātaka (1.15–16)"
+                .to_string(),
             "Vettius Valens — Anthology • Firmicus Maternus — Mathesis (Topoi & Joys)".to_string(),
             "Abraham Ibn Ezra — Beginning of Wisdom (Domus Strengths & Angularity)".to_string(),
         ],
@@ -1557,28 +1739,48 @@ mod tests {
         let arts = super::decan_articles();
         for (dec0, expected) in [(0, "0°–9°"), (1, "10°–19°"), (2, "20°–29°")] {
             let a = &arts[dec0];
-            assert!(a.title.contains(expected), "decan title {:?} missing {expected}", a.title);
             assert!(
-                a.astronomy.contains(&format!("{}°00′–{}°59′", dec0 * 10, dec0 * 10 + 9)),
+                a.title.contains(expected),
+                "decan title {:?} missing {expected}",
+                a.title
+            );
+            assert!(
+                a.astronomy
+                    .contains(&format!("{}°00′–{}°59′", dec0 * 10, dec0 * 10 + 9)),
                 "decan astronomy {:?} has the wrong span",
                 a.astronomy
             );
         }
         // The last decan of Pisces ends at 359°59′, not at 360°.
         let last = &arts[35];
-        assert!(last.title.contains("20°–29°"), "last decan title {:?}", last.title);
-        assert!(last.astronomy.contains("350°00′–359°59′"), "last decan astronomy {:?}", last.astronomy);
+        assert!(
+            last.title.contains("20°–29°"),
+            "last decan title {:?}",
+            last.title
+        );
+        assert!(
+            last.astronomy.contains("350°00′–359°59′"),
+            "last decan astronomy {:?}",
+            last.astronomy
+        );
     }
 
     /// The Flutter tests read this fixture instead of the native library.
     /// Regenerate: `PARABOLA_WRITE_FIXTURE=1 cargo test -p parabola-store zodiac_catalog_fixture`.
     #[test]
     fn zodiac_catalog_fixture_matches_core() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../flutter_ui/test/fixtures/zodiac_catalog.json");
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../flutter_ui/test/fixtures/zodiac_catalog.json"
+        );
         let json = serde_json::to_string_pretty(&super::zodiac_catalog()).unwrap() + "\n";
         if std::env::var_os("PARABOLA_WRITE_FIXTURE").is_some() {
             std::fs::write(path, &json).unwrap();
         }
-        assert_eq!(std::fs::read_to_string(path).unwrap(), json, "stale fixture; regenerate (see doc comment)");
+        assert_eq!(
+            std::fs::read_to_string(path).unwrap(),
+            json,
+            "stale fixture; regenerate (see doc comment)"
+        );
     }
 }

@@ -1154,7 +1154,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       };
   }
 
-  /// Opens the chart of this moment and offers to save it (cancellable).
+  /// Opens the chart of this moment and offers to save it. Only an offer:
+  /// arriving here (tab, shortcut, voice, link) must never save by itself.
   void _openLiveSkyChart() {
     final jdNow = (_skyData?['jdUt'] as num?)?.toDouble() ?? nowUtcJd();
     if (_homeIsNow) {
@@ -1165,7 +1166,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     } else {
       Navigator.pushNamed(context, '/chart_view', arguments: _liveSkyArgs(jdNow));
     }
-    showMomentSaveBar(context, jdUt: jdNow, onSaved: (_) => _loadCases());
+    showMomentSaveBar(context, jdUt: jdNow, autoSave: false, onSaved: (_) => _loadCases());
   }
 
   /// Opens a saved case, optionally straight to one of its charts.
@@ -1354,7 +1355,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       showCastConnectSheet(context);
                       break;
                     case 'media_studio':
-                      Navigator.pushNamed(context, '/media_studio');
+                      Navigator.pushNamed(context, '/content_studio');
                       break;
                     case 'report_problem':
                       showReportProblemSheet(context);
@@ -1406,7 +1407,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     value: 'media_studio',
                     icon: PIcons.auto_awesome_rounded,
                     iconColor: AppTheme.primary,
-                    label: 'Media Studio: Make a Post',
+                    label: 'Create & Share: Stickers, Videos, Posts',
                   ),
                   themedMenuItem(
                     value: 'report_problem',
@@ -1933,6 +1934,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   arguments: ctx.toObservatoryArgs(),
                 );
               },
+            ),
+            IosGroupedRow(
+              key: const Key('tools_content_studio_row'),
+              icon: PIcons.auto_awesome_rounded,
+              iconBgColor: const Color(0xFFBF5AF2),
+              title: 'Create & Share',
+              subtitle: 'Sticker Studio, scripted chart videos, carousels & share defaults',
+              onTap: () => Navigator.pushNamed(context, '/content_studio'),
             ),
             IosGroupedRow(
               key: const Key('tools_widget_studio_row'),

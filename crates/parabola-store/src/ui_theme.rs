@@ -317,10 +317,21 @@ impl ChartAppearancePreferences {
         };
         let preset_norm = self.wallpaper_preset_id.trim().to_ascii_lowercase();
         self.wallpaper_preset_id = match preset_norm.as_str() {
-            "deep_sky" | "galactic_center" | "lunar_eclipse" | "solar_eclipse" | "saturn"
-            | "earth_orbit" | "midnight_aurora" | "desert_joshua_tree" | "canyon_grand_canyon"
-            | "moonset_yellowstone" | "lake_mcdonald" | "aurora_moon_glacier_bay"
-            | "star_trails_arches" | "prairie_glacier" | "aurora_boreal_forest" => preset_norm,
+            "deep_sky"
+            | "galactic_center"
+            | "lunar_eclipse"
+            | "solar_eclipse"
+            | "saturn"
+            | "earth_orbit"
+            | "midnight_aurora"
+            | "desert_joshua_tree"
+            | "canyon_grand_canyon"
+            | "moonset_yellowstone"
+            | "lake_mcdonald"
+            | "aurora_moon_glacier_bay"
+            | "star_trails_arches"
+            | "prairie_glacier"
+            | "aurora_boreal_forest" => preset_norm,
             _ => "none".to_string(),
         };
         self.custom_wallpaper_path = self
@@ -601,9 +612,17 @@ fn sanitize_pinned_features(items: Vec<PinnedFeatureRef>, max_len: usize) -> Vec
         if item.kind.is_empty() {
             item.kind = "observatory_page".to_string();
         }
-        item.label = item.label.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
-        item.target_arg = item.target_arg.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
-        if out.iter().any(|existing: &PinnedFeatureRef| existing.id == item.id && existing.target_arg == item.target_arg) {
+        item.label = item
+            .label
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+        item.target_arg = item
+            .target_arg
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+        if out.iter().any(|existing: &PinnedFeatureRef| {
+            existing.id == item.id && existing.target_arg == item.target_arg
+        }) {
             continue;
         }
         out.push(item);
@@ -661,6 +680,56 @@ pub struct WorkspacePreferences {
     /// the user's location opens first, with cases on their own tab.
     #[serde(default = "default_home_page")]
     pub home_page: String,
+    #[serde(default)]
+    pub share_defaults: ShareDefaults,
+    /// Sticker Studio designs, rendered into the Gboard / iMessage pack at the
+    /// pack's moment. Validated when rendered.
+    #[serde(default)]
+    pub custom_stickers: Vec<CustomStickerSpec>,
+}
+
+/// What the share sheets start with.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareDefaults {
+    /// QR visual theme id; None = the app default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub qr_theme_id: Option<String>,
+    #[serde(default = "default_true_flag")]
+    pub include_notes: bool,
+    #[serde(default = "default_true_flag")]
+    pub include_zr: bool,
+    /// Show the short chart code before the QR when both are possible.
+    #[serde(default = "default_true_flag")]
+    pub prefer_chart_code: bool,
+    #[serde(default = "default_true_flag")]
+    pub sticker_die_cut: bool,
+}
+
+impl Default for ShareDefaults {
+    fn default() -> Self {
+        Self {
+            qr_theme_id: None,
+            include_notes: true,
+            include_zr: true,
+            prefer_chart_code: true,
+            sticker_die_cut: true,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomStickerSpec {
+    pub template: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tagline: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accent_argb: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
 }
 
 fn default_home_page() -> String {
@@ -681,6 +750,8 @@ impl Default for WorkspacePreferences {
             exposure_level: default_exposure_level(),
             pinned_dashboard_features: Vec::new(),
             recent_dashboard_features: Vec::new(),
+            share_defaults: ShareDefaults::default(),
+            custom_stickers: Vec::new(),
         }
     }
 }
@@ -743,6 +814,8 @@ impl WorkspacePreferences {
             sanitize_pinned_features(self.pinned_dashboard_features, 24);
         self.recent_dashboard_features =
             sanitize_pinned_features(self.recent_dashboard_features, 12);
+        self.custom_stickers.retain(|c| !c.template.trim().is_empty());
+        self.custom_stickers.truncate(48);
         self
     }
 }
@@ -853,42 +926,48 @@ pub fn builtin_chart_settings_presets() -> Vec<ChartSettingsPresetInfo> {
         ChartSettingsPresetInfo {
             id: "hellenistic_purist".to_string(),
             name: "Hellenistic Purist".to_string(),
-            subtitle: "Whole Sign, Classical 7 + Nodes, Whole-Sign Aspects, Egyptian Bounds".to_string(),
+            subtitle: "Whole Sign, Classical 7 + Nodes, Whole-Sign Aspects, Egyptian Bounds"
+                .to_string(),
             badge: "ANCIENT".to_string(),
             settings: hellenistic,
         },
         ChartSettingsPresetInfo {
             id: "vedic_jyotish".to_string(),
             name: "Jyotish / Sidereal".to_string(),
-            subtitle: "Lahiri Ayanamsa, North/South Vedic Square, Rahu/Ketu & Vimshottari Dashas".to_string(),
+            subtitle: "Lahiri Ayanamsa, North/South Vedic Square, Rahu/Ketu & Vimshottari Dashas"
+                .to_string(),
             badge: "SIDEREAL".to_string(),
             settings: vedic,
         },
         ChartSettingsPresetInfo {
             id: "modern_psychological".to_string(),
             name: "Modern Psychological".to_string(),
-            subtitle: "Placidus, Outers + Chiron + True Lilith + Asteroids + Minor Aspects".to_string(),
+            subtitle: "Placidus, Outers + Chiron + True Lilith + Asteroids + Minor Aspects"
+                .to_string(),
             badge: "MODERN".to_string(),
             settings: modern,
         },
         ChartSettingsPresetInfo {
             id: "uranian_cosmobiology".to_string(),
             name: "Uranian & Cosmobiology".to_string(),
-            subtitle: "Meridian houses, 8 Hamburg TNPs, 4th Harmonic dial, 1.5° hard aspects".to_string(),
+            subtitle: "Meridian houses, 8 Hamburg TNPs, 4th Harmonic dial, 1.5° hard aspects"
+                .to_string(),
             badge: "URANIAN".to_string(),
             settings: uranian,
         },
         ChartSettingsPresetInfo {
             id: "astronomer_odd_lab".to_string(),
             name: "Astronomer Odd Lab".to_string(),
-            subtitle: "Topocentric, True Geometric, MC Top, Declination Parallels, Decimal °".to_string(),
+            subtitle: "Topocentric, True Geometric, MC Top, Declination Parallels, Decimal °"
+                .to_string(),
             badge: "ODD / LAB".to_string(),
             settings: astronomer,
         },
         ChartSettingsPresetInfo {
             id: "draconic_mystic".to_string(),
             name: "Draconic & Harmonic".to_string(),
-            subtitle: "Draconic 0°♈ = North Node, H5 Quintile Harmonics, Selena, South-Up".to_string(),
+            subtitle: "Draconic 0°♈ = North Node, H5 Quintile Harmonics, Selena, South-Up"
+                .to_string(),
             badge: "DRACONIC".to_string(),
             settings: draconic,
         },
@@ -985,8 +1064,9 @@ impl InvestigatorProfile {
         };
         self.bio = self.bio.trim().to_string();
         self.primary_language = normalize_language_code(&self.primary_language);
-        self.secondary_language = normalize_optional_language_code(self.secondary_language.as_deref())
-            .filter(|sec| sec != &self.primary_language);
+        self.secondary_language =
+            normalize_optional_language_code(self.secondary_language.as_deref())
+                .filter(|sec| sec != &self.primary_language);
         let raw_active = self.active_language.trim();
         self.active_language = if raw_active.is_empty() {
             self.primary_language.clone()
@@ -1000,8 +1080,14 @@ impl InvestigatorProfile {
                 self.primary_language.clone()
             }
         };
-        self.case_id = self.case_id.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
-        self.chart_id = self.chart_id.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+        self.case_id = self
+            .case_id
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+        self.chart_id = self
+            .chart_id
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
         self
     }
 }
@@ -1240,9 +1326,8 @@ pub fn builtin_themes() -> Vec<ThemePalette> {
         ThemePalette {
             id: "high_contrast_aaa".to_string(),
             name: "WCAG AAA High Contrast".to_string(),
-            subtitle:
-                "Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision"
-                    .to_string(),
+            subtitle: "Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision"
+                .to_string(),
             is_builtin: true,
             is_dark: true,
             is_colorblind_safe: true,
@@ -1454,7 +1539,8 @@ pub fn builtin_themes() -> Vec<ThemePalette> {
         ThemePalette {
             id: "gentle_violet".to_string(),
             name: "Gentle Violet".to_string(),
-            subtitle: "Soft lavender dusk, low-glare violet surfaces & warm moonlit accents".to_string(),
+            subtitle: "Soft lavender dusk, low-glare violet surfaces & warm moonlit accents"
+                .to_string(),
             is_builtin: true,
             is_dark: true,
             is_colorblind_safe: false,
@@ -1696,8 +1782,8 @@ pub fn parse_hex_rgba(hex: &str) -> Result<(u8, u8, u8, u8), String> {
     let raw = hex.trim().trim_start_matches('#');
     match raw.len() {
         6 => {
-            let v = u32::from_str_radix(raw, 16)
-                .map_err(|_| format!("Invalid hex color '{hex}'"))?;
+            let v =
+                u32::from_str_radix(raw, 16).map_err(|_| format!("Invalid hex color '{hex}'"))?;
             Ok((
                 255,
                 ((v >> 16) & 0xFF) as u8,
@@ -1706,8 +1792,8 @@ pub fn parse_hex_rgba(hex: &str) -> Result<(u8, u8, u8, u8), String> {
             ))
         }
         8 => {
-            let v = u32::from_str_radix(raw, 16)
-                .map_err(|_| format!("Invalid hex color '{hex}'"))?;
+            let v =
+                u32::from_str_radix(raw, 16).map_err(|_| format!("Invalid hex color '{hex}'"))?;
             Ok((
                 ((v >> 24) & 0xFF) as u8,
                 ((v >> 16) & 0xFF) as u8,
@@ -1729,18 +1815,17 @@ fn normalize_hex(hex: &str) -> Result<String, String> {
 }
 
 fn validate_and_normalize_theme(mut t: ThemePalette) -> Result<ThemePalette, String> {
-    let clean_id: String = t
-        .id
-        .trim()
-        .chars()
-        .map(|c| {
-            if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
-                c.to_ascii_lowercase()
-            } else {
-                '_'
-            }
-        })
-        .collect();
+    let clean_id: String =
+        t.id.trim()
+            .chars()
+            .map(|c| {
+                if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
+                    c.to_ascii_lowercase()
+                } else {
+                    '_'
+                }
+            })
+            .collect();
     if clean_id.is_empty() {
         t.id = format!(
             "custom_{}",
@@ -1894,7 +1979,9 @@ fn load_store_file_in_root(vault_root: &Path) -> UiPreferencesStoreFile {
         parsed.investigator_profile = parsed.investigator_profile.sanitized();
         parsed.workspace = parsed.workspace.sanitized();
         parsed.user_location = parsed.user_location.map(DetectedUserLocation::sanitized);
-        parsed.unlocked_experiments.retain(|e| HIDDEN_EXPERIMENTS.contains(&e.as_str()));
+        parsed
+            .unlocked_experiments
+            .retain(|e| HIDDEN_EXPERIMENTS.contains(&e.as_str()));
         return parsed;
     }
     UiPreferencesStoreFile::default()
@@ -1904,8 +1991,7 @@ fn save_store_file_in_root(
     vault_root: &Path,
     store: &UiPreferencesStoreFile,
 ) -> Result<(), String> {
-    fs::create_dir_all(vault_root)
-        .map_err(|e| format!("Could not create vault directory: {e}"))?;
+    fs::create_dir_all(vault_root).map_err(|e| format!("Could not create vault directory: {e}"))?;
     let json = serde_json::to_string_pretty(store)
         .map_err(|e| format!("Failed to serialize UI preferences: {e}"))?;
     crate::vault_crypto::write_vault_file_bytes(
@@ -1913,7 +1999,7 @@ fn save_store_file_in_root(
         &prefs_path_in_root(vault_root),
         json.as_bytes(),
     )
-        .map_err(|e| format!("Failed to write UI preferences: {e}"))
+    .map_err(|e| format!("Failed to write UI preferences: {e}"))
 }
 
 fn materialize_payload(store: &UiPreferencesStoreFile) -> UiPreferencesPayload {
@@ -2126,9 +2212,7 @@ pub(crate) fn set_timeline_lenses_in_root(
     Ok(materialize_payload(&store))
 }
 
-pub fn set_timeline_lenses(
-    enabled_lenses: Vec<String>,
-) -> Result<UiPreferencesPayload, String> {
+pub fn set_timeline_lenses(enabled_lenses: Vec<String>) -> Result<UiPreferencesPayload, String> {
     set_timeline_lenses_in_root(&resolve_vault_root_dir(), enabled_lenses)
 }
 
@@ -2226,11 +2310,14 @@ pub(crate) fn import_chart_wallpaper_in_root(
     {
         existing.label = Some(stem.clone());
     } else {
-        store.chart_appearance.custom_wallpapers.push(CustomWallpaper {
-            id: wallpaper_id_for_path(&rel_path),
-            path: rel_path.clone(),
-            label: Some(stem.clone()),
-        });
+        store
+            .chart_appearance
+            .custom_wallpapers
+            .push(CustomWallpaper {
+                id: wallpaper_id_for_path(&rel_path),
+                path: rel_path.clone(),
+                label: Some(stem.clone()),
+            });
     }
     store.chart_appearance.wallpaper_kind = "custom_file".to_string();
     store.chart_appearance.custom_wallpaper_path = Some(rel_path);
@@ -2350,18 +2437,15 @@ fn normalize_glyph_raster(bytes: &[u8]) -> Result<Vec<u8>, String> {
         (0, height - 1),
         (width - 1, height - 1),
     ];
-    let opaque_corners = corners
-        .iter()
-        .all(|&(x, y)| rgba.get_pixel(x, y)[3] >= 250);
+    let opaque_corners = corners.iter().all(|&(x, y)| rgba.get_pixel(x, y)[3] >= 250);
     // `Some(255)` = white paper, `Some(0)` = black paper, `None` = real alpha.
     let mut paper: Option<u8> = None;
     if opaque_corners {
         let mut luma_sum = 0.0f64;
         for &(x, y) in &corners {
             let px = rgba.get_pixel(x, y);
-            luma_sum += 0.299 * f64::from(px[0])
-                + 0.587 * f64::from(px[1])
-                + 0.114 * f64::from(px[2]);
+            luma_sum +=
+                0.299 * f64::from(px[0]) + 0.587 * f64::from(px[1]) + 0.114 * f64::from(px[2]);
         }
         let avg = luma_sum / corners.len() as f64;
         if avg >= 200.0 {
@@ -2385,11 +2469,7 @@ fn normalize_glyph_raster(bytes: &[u8]) -> Result<Vec<u8>, String> {
                     let luma = 0.299 * f64::from(px[0])
                         + 0.587 * f64::from(px[1])
                         + 0.114 * f64::from(px[2]);
-                    let raw = if backdrop == 255 {
-                        255.0 - luma
-                    } else {
-                        luma
-                    };
+                    let raw = if backdrop == 255 { 255.0 - luma } else { luma };
                     raw.clamp(0.0, 255.0) as u8
                 }
                 None => px[3],
@@ -2453,8 +2533,8 @@ pub(crate) fn import_glyph_image_in_root(
     body: &str,
     label: Option<&str>,
 ) -> Result<UiPreferencesPayload, String> {
-    let body_key = normalize_glyph_body(body)
-        .ok_or_else(|| format!("Invalid glyph body name '{body}'"))?;
+    let body_key =
+        normalize_glyph_body(body).ok_or_else(|| format!("Invalid glyph body name '{body}'"))?;
     let src = Path::new(source_path.trim());
     if !src.is_file() {
         return Err(format!("Glyph image not found at '{}'", src.display()));
@@ -2512,7 +2592,7 @@ pub(crate) fn import_glyph_image_in_root(
         other => {
             return Err(format!(
                 "Unsupported glyph format '.{other}' (expected png, jpg, webp or svg)"
-            ))
+            ));
         }
     };
 
@@ -2524,8 +2604,7 @@ pub(crate) fn import_glyph_image_in_root(
     } else {
         safe_stem
     };
-    let filename = format!("{stem}_{body_key}_{hash8}.{out_ext}")
-        .replace(' ', "_");
+    let filename = format!("{stem}_{body_key}_{hash8}.{out_ext}").replace(' ', "_");
     let dest = glyphs_dir.join(&filename);
     crate::fsutil::write_atomic(&dest, &payload)
         .map_err(|e| format!("Failed writing glyph into Vault: {e}"))?;
@@ -2562,7 +2641,8 @@ pub(crate) fn set_default_chart_settings_in_root(
     settings: DefaultChartSettings,
 ) -> Result<UiPreferencesPayload, String> {
     let mut store = load_store_file_in_root(vault_root);
-    store.default_chart_settings = lock_chart_settings(settings.sanitized(), &store.unlocked_experiments);
+    store.default_chart_settings =
+        lock_chart_settings(settings.sanitized(), &store.unlocked_experiments);
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
 }
@@ -2696,7 +2776,10 @@ pub(crate) fn reset_default_chart_settings_in_root(
 pub const HIDDEN_EXPERIMENTS: &[&str] = &["actual_sky", "human_design"];
 
 pub fn is_experiment_unlocked_in_root(vault_root: &Path, id: &str) -> bool {
-    load_store_file_in_root(vault_root).unlocked_experiments.iter().any(|e| e == id)
+    load_store_file_in_root(vault_root)
+        .unlocked_experiments
+        .iter()
+        .any(|e| e == id)
 }
 
 pub fn is_experiment_unlocked(id: &str) -> bool {
@@ -2716,7 +2799,8 @@ pub(crate) fn set_experiment_unlocked_in_root(
     if unlocked {
         store.unlocked_experiments.push(id.to_string());
     } else {
-        store.default_chart_settings = lock_chart_settings(store.default_chart_settings, &store.unlocked_experiments);
+        store.default_chart_settings =
+            lock_chart_settings(store.default_chart_settings, &store.unlocked_experiments);
     }
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
@@ -2767,7 +2851,9 @@ pub(crate) fn detect_or_resolve_user_location_in_root(
     let store = load_store_file_in_root(vault_root);
     let now_utc = chrono::Utc::now().to_rfc3339();
     let resolved = match (lat, lon) {
-        (Some(la), Some(lo)) if la.is_finite() && lo.is_finite() && la.abs() <= 90.0 && lo.abs() <= 180.0 => {
+        (Some(la), Some(lo))
+            if la.is_finite() && lo.is_finite() && la.abs() <= 90.0 && lo.abs() <= 180.0 =>
+        {
             let nearest = crate::location::nearest_city(la, lo);
             let name = nearest
                 .as_ref()
@@ -2839,7 +2925,8 @@ pub(crate) fn detect_or_resolve_user_location_in_root(
     }
     .sanitized();
 
-    if persist && resolved.source != "fallback"
+    if persist
+        && resolved.source != "fallback"
         && let Ok((saved, payload)) = set_user_location_in_root(vault_root, resolved.clone())
     {
         return (saved, payload);
@@ -3163,7 +3250,11 @@ mod tests {
         let lenses_updated = set_knowledge_lenses_in_root(
             &tmp,
             false,
-            vec!["Hellenistic".to_string(), "astronomy".to_string(), "astronomy".to_string()],
+            vec![
+                "Hellenistic".to_string(),
+                "astronomy".to_string(),
+                "astronomy".to_string(),
+            ],
         )
         .unwrap();
         assert!(!lenses_updated.knowledge_lenses.show_all_lenses);
@@ -3174,14 +3265,15 @@ mod tests {
 
         let sample_png = tmp.join("sky_photo.png");
         fs::write(&sample_png, b"\x89PNG\r\n\x1a\nfake_png_bytes").unwrap();
-        let with_wp = import_chart_wallpaper_in_root(
-            &tmp,
-            sample_png.to_str().unwrap(),
-            Some("Obs Night"),
-        )
-        .unwrap();
+        let with_wp =
+            import_chart_wallpaper_in_root(&tmp, sample_png.to_str().unwrap(), Some("Obs Night"))
+                .unwrap();
         assert_eq!(with_wp.chart_appearance.wallpaper_kind, "custom_file");
-        let rel = with_wp.chart_appearance.custom_wallpaper_path.clone().unwrap();
+        let rel = with_wp
+            .chart_appearance
+            .custom_wallpaper_path
+            .clone()
+            .unwrap();
         assert!(rel.starts_with("wallpapers/obs_night_"));
         assert!(tmp.join(&rel).is_file());
 
@@ -3194,7 +3286,10 @@ mod tests {
         assert!(saved_app.chart_appearance.wheel_frosted_glass);
         assert!((saved_app.chart_appearance.wheel_blur_sigma - 18.0).abs() < 1e-6);
 
-        assert_eq!(initial.timeline_lenses.enabled_lenses, vec!["transits".to_string()]);
+        assert_eq!(
+            initial.timeline_lenses.enabled_lenses,
+            vec!["transits".to_string()]
+        );
         let saved_tl = set_timeline_lenses_in_root(
             &tmp,
             vec![
@@ -3210,7 +3305,10 @@ mod tests {
             vec!["zr_spirit".to_string(), "progressions".to_string()]
         );
         let reloaded = get_ui_preferences_in_root(&tmp);
-        assert_eq!(reloaded.timeline_lenses.enabled_lenses, saved_tl.timeline_lenses.enabled_lenses);
+        assert_eq!(
+            reloaded.timeline_lenses.enabled_lenses,
+            saved_tl.timeline_lenses.enabled_lenses
+        );
 
         let _ = fs::remove_dir_all(&tmp);
     }
@@ -3220,7 +3318,11 @@ mod tests {
         assert_eq!(normalize_glyph_pack("emoji_paired"), "emoji_paired");
         assert_eq!(normalize_glyph_pack("Emoji-Paired"), "emoji_paired");
         assert_eq!(normalize_glyph_pack("nonsense"), "classic");
-        assert!(builtin_themes().iter().any(|t| t.id == "gentle_violet" && t.is_dark));
+        assert!(
+            builtin_themes()
+                .iter()
+                .any(|t| t.id == "gentle_violet" && t.is_dark)
+        );
     }
 
     #[test]
@@ -3252,16 +3354,28 @@ mod tests {
         let prefs = get_ui_preferences_in_root(&tmp);
         let app = &prefs.chart_appearance;
         assert_eq!(app.wallpaper_kind, "custom_file");
-        assert_eq!(app.custom_wallpaper_path.as_deref(), Some("wallpapers/legacy_shot.png"));
+        assert_eq!(
+            app.custom_wallpaper_path.as_deref(),
+            Some("wallpapers/legacy_shot.png")
+        );
         assert_eq!(app.custom_wallpapers.len(), 1);
         assert_eq!(app.custom_wallpapers[0].path, "wallpapers/legacy_shot.png");
         assert!(!app.custom_wallpapers[0].id.is_empty());
 
-        let ids = app.custom_wallpapers.iter().map(|w| w.id.clone()).collect::<Vec<_>>();
+        let ids = app
+            .custom_wallpapers
+            .iter()
+            .map(|w| w.id.clone())
+            .collect::<Vec<_>>();
         let second_load = get_ui_preferences_in_root(&tmp);
         assert_eq!(
             ids,
-            second_load.chart_appearance.custom_wallpapers.iter().map(|w| w.id.clone()).collect::<Vec<_>>()
+            second_load
+                .chart_appearance
+                .custom_wallpapers
+                .iter()
+                .map(|w| w.id.clone())
+                .collect::<Vec<_>>()
         );
 
         let _ = fs::remove_dir_all(&tmp);
@@ -3277,9 +3391,13 @@ mod tests {
 
         let img_a = tmp.join("alpha.png");
         fs::write(&img_a, b"\x89PNG\r\n\x1a\nalpha_bytes").unwrap();
-        let first = import_chart_wallpaper_in_root(&tmp, img_a.to_str().unwrap(), Some("Alpha"))
+        let first =
+            import_chart_wallpaper_in_root(&tmp, img_a.to_str().unwrap(), Some("Alpha")).unwrap();
+        let first_path = first
+            .chart_appearance
+            .custom_wallpaper_path
+            .clone()
             .unwrap();
-        let first_path = first.chart_appearance.custom_wallpaper_path.clone().unwrap();
         let first_id = first
             .chart_appearance
             .custom_wallpapers
@@ -3292,9 +3410,13 @@ mod tests {
 
         let img_b = tmp.join("beta.png");
         fs::write(&img_b, b"\x89PNG\r\n\x1a\nbeta_bytes").unwrap();
-        let second = import_chart_wallpaper_in_root(&tmp, img_b.to_str().unwrap(), Some("Beta"))
+        let second =
+            import_chart_wallpaper_in_root(&tmp, img_b.to_str().unwrap(), Some("Beta")).unwrap();
+        let second_path = second
+            .chart_appearance
+            .custom_wallpaper_path
+            .clone()
             .unwrap();
-        let second_path = second.chart_appearance.custom_wallpaper_path.clone().unwrap();
         let second_id = second
             .chart_appearance
             .custom_wallpapers
@@ -3307,8 +3429,17 @@ mod tests {
         assert_ne!(first_path, second_path);
         assert_eq!(second.chart_appearance.custom_wallpapers.len(), 2);
         assert_eq!(second.chart_appearance.wallpaper_kind, "custom_file");
-        assert_eq!(second.chart_appearance.custom_wallpaper_path.as_deref(), Some(second_path.as_str()));
-        assert!(second.chart_appearance.custom_wallpapers.iter().any(|w| w.path == first_path && w.id == first_id));
+        assert_eq!(
+            second.chart_appearance.custom_wallpaper_path.as_deref(),
+            Some(second_path.as_str())
+        );
+        assert!(
+            second
+                .chart_appearance
+                .custom_wallpapers
+                .iter()
+                .any(|w| w.path == first_path && w.id == first_id)
+        );
         assert!(tmp.join(&first_path).is_file());
         assert!(tmp.join(&second_path).is_file());
 
@@ -3316,9 +3447,15 @@ mod tests {
         // only the vault-owned file it referenced.
         let removed_second = remove_chart_wallpaper_in_root(&tmp, &second_id).unwrap();
         assert_eq!(removed_second.chart_appearance.custom_wallpapers.len(), 1);
-        assert_eq!(removed_second.chart_appearance.wallpaper_kind, "custom_file");
         assert_eq!(
-            removed_second.chart_appearance.custom_wallpaper_path.as_deref(),
+            removed_second.chart_appearance.wallpaper_kind,
+            "custom_file"
+        );
+        assert_eq!(
+            removed_second
+                .chart_appearance
+                .custom_wallpaper_path
+                .as_deref(),
             Some(first_path.as_str())
         );
         assert!(!tmp.join(&second_path).exists());
@@ -3340,7 +3477,9 @@ mod tests {
         assert!(outside.is_file());
 
         // Removing the last wallpaper clears the active selection.
-        let first_id_after = after_outside.chart_appearance.custom_wallpapers[0].id.clone();
+        let first_id_after = after_outside.chart_appearance.custom_wallpapers[0]
+            .id
+            .clone();
         let empty = remove_chart_wallpaper_in_root(&tmp, &first_id_after).unwrap();
         assert!(empty.chart_appearance.custom_wallpapers.is_empty());
         assert_eq!(empty.chart_appearance.wallpaper_kind, "none");
@@ -3362,18 +3501,48 @@ mod tests {
         assert_eq!(initial.default_chart_settings.house_system, "W");
         assert_eq!(initial.default_chart_settings.zodiac_mode, "tropical");
         assert!(!initial.default_chart_settings.show_arabic_parts_default);
-        assert!(initial.default_chart_settings.pinned_arabic_part_ids.is_empty());
+        assert!(
+            initial
+                .default_chart_settings
+                .pinned_arabic_part_ids
+                .is_empty()
+        );
         assert!(!initial.default_chart_settings.show_fixed_stars_default);
-        assert_eq!(initial.default_chart_settings.fixed_star_catalog, "behenian_15");
+        assert_eq!(
+            initial.default_chart_settings.fixed_star_catalog,
+            "behenian_15"
+        );
         assert!((initial.default_chart_settings.fixed_star_orb_deg - 1.5).abs() < 1e-6);
         assert!(initial.default_chart_settings.fixed_star_conjunctions_only);
-        assert!(initial.default_chart_settings.pinned_fixed_star_ids.is_empty());
-        assert!(!initial.default_chart_settings.show_asteroids_overlay_default);
-        assert_eq!(initial.default_chart_settings.asteroid_catalog_tier, "goddess_4");
+        assert!(
+            initial
+                .default_chart_settings
+                .pinned_fixed_star_ids
+                .is_empty()
+        );
+        assert!(
+            !initial
+                .default_chart_settings
+                .show_asteroids_overlay_default
+        );
+        assert_eq!(
+            initial.default_chart_settings.asteroid_catalog_tier,
+            "goddess_4"
+        );
         assert!((initial.default_chart_settings.asteroid_orb_deg - 1.5).abs() < 1e-6);
         assert!(initial.default_chart_settings.asteroid_conjunctions_only);
-        assert!(initial.default_chart_settings.pinned_asteroid_ids.is_empty());
-        assert!(initial.default_chart_settings.promoted_asteroid_body_ids.is_empty());
+        assert!(
+            initial
+                .default_chart_settings
+                .pinned_asteroid_ids
+                .is_empty()
+        );
+        assert!(
+            initial
+                .default_chart_settings
+                .promoted_asteroid_body_ids
+                .is_empty()
+        );
         assert_eq!(initial.chart_settings_presets.len(), 7);
         assert!(!initial.investigator_profile.prompt_completed);
         assert!(!initial.investigator_profile.welcome_completed);
@@ -3381,11 +3550,20 @@ mod tests {
         // Apply preset & verify odd toggles
         let applied = apply_chart_settings_preset_in_root(&tmp, "astronomer_odd_lab").unwrap();
         assert_eq!(applied.default_chart_settings.house_system, "M");
-        assert_eq!(applied.default_chart_settings.coordinate_center, "topocentric");
-        assert_eq!(applied.default_chart_settings.position_mode, "true_geometric");
+        assert_eq!(
+            applied.default_chart_settings.coordinate_center,
+            "topocentric"
+        );
+        assert_eq!(
+            applied.default_chart_settings.position_mode,
+            "true_geometric"
+        );
         assert!(applied.default_chart_settings.include_declination_aspects);
         assert_eq!(applied.default_chart_settings.wheel_orientation, "mc_top");
-        assert_eq!(applied.default_chart_settings.degree_label_precision, "decimal");
+        assert_eq!(
+            applied.default_chart_settings.degree_label_precision,
+            "decimal"
+        );
 
         // Clamping & invalid fallback checks
         let mut odd = applied.default_chart_settings.clone();
@@ -3431,14 +3609,25 @@ mod tests {
             ]
         );
         assert!(saved_odd.default_chart_settings.show_fixed_stars_default);
-        assert_eq!(saved_odd.default_chart_settings.fixed_star_catalog, "royal_4");
+        assert_eq!(
+            saved_odd.default_chart_settings.fixed_star_catalog,
+            "royal_4"
+        );
         assert!((saved_odd.default_chart_settings.fixed_star_orb_deg - 3.0).abs() < 1e-6);
-        assert!(!saved_odd.default_chart_settings.fixed_star_conjunctions_only);
+        assert!(
+            !saved_odd
+                .default_chart_settings
+                .fixed_star_conjunctions_only
+        );
         assert_eq!(
             saved_odd.default_chart_settings.pinned_fixed_star_ids,
             vec!["regulus".to_string(), "spica".to_string()]
         );
-        assert!(saved_odd.default_chart_settings.show_asteroids_overlay_default);
+        assert!(
+            saved_odd
+                .default_chart_settings
+                .show_asteroids_overlay_default
+        );
         assert_eq!(
             saved_odd.default_chart_settings.asteroid_catalog_tier,
             "modern_archetypes_24"
@@ -3449,7 +3638,13 @@ mod tests {
             saved_odd.default_chart_settings.pinned_asteroid_ids,
             vec![17, 10433]
         );
-        assert_eq!(saved_odd.default_chart_settings.promoted_asteroid_body_ids.len(), 16);
+        assert_eq!(
+            saved_odd
+                .default_chart_settings
+                .promoted_asteroid_body_ids
+                .len(),
+            16
+        );
         let eff_ids = saved_odd.default_chart_settings.effective_body_ids();
         assert!(eff_ids.contains(&SOUTH_NODE_ID));
         assert!(eff_ids.contains(&(SE_WHITE_MOON as i32)));
@@ -3476,11 +3671,17 @@ mod tests {
         };
         let saved_prof = set_investigator_profile_in_root(&tmp, prof).unwrap();
         assert_eq!(saved_prof.investigator_profile.display_name, "Ada Lovelace");
-        assert_eq!(saved_prof.investigator_profile.case_id.as_deref(), Some("case_ada_1"));
+        assert_eq!(
+            saved_prof.investigator_profile.case_id.as_deref(),
+            Some("case_ada_1")
+        );
         assert!(saved_prof.investigator_profile.welcome_completed);
 
         let reset = reset_default_chart_settings_in_root(&tmp).unwrap();
-        assert_eq!(reset.default_chart_settings, DefaultChartSettings::default());
+        assert_eq!(
+            reset.default_chart_settings,
+            DefaultChartSettings::default()
+        );
 
         let reloaded = get_ui_preferences_in_root(&tmp);
         assert_eq!(reloaded.investigator_profile.display_name, "Ada Lovelace");
@@ -3626,7 +3827,10 @@ mod tests {
         assert!((gps_loc.lat - 37.7749).abs() < 1e-4);
         assert!((gps_loc.lon - (-122.4194)).abs() < 1e-4);
         assert!(gps_loc.location_name.contains("San Francisco"));
-        assert_eq!(payload.user_location.as_ref().unwrap().source, "corelocation");
+        assert_eq!(
+            payload.user_location.as_ref().unwrap().source,
+            "corelocation"
+        );
 
         let reloaded = get_ui_preferences_in_root(&tmp);
         assert_eq!(
@@ -3646,12 +3850,21 @@ mod tests {
         let _ = fs::create_dir_all(&tmp);
 
         // Backward compatibility: legacy store without new keys deserializes with "standard" defaults
-        fs::write(tmp.join("ui_preferences.json"), r#"{"activeThemeId":"cupertino_dark"}"#).unwrap();
+        fs::write(
+            tmp.join("ui_preferences.json"),
+            r#"{"activeThemeId":"cupertino_dark"}"#,
+        )
+        .unwrap();
         let initial = get_ui_preferences_in_root(&tmp);
         assert_eq!(initial.exposure_level, "standard");
         assert_eq!(initial.workspace.exposure_level, "standard");
         assert!(initial.pinned_dashboard_features.is_empty());
-        assert!(!initial.default_chart_settings.chart_overlays.antiscia_mirrors);
+        assert!(
+            !initial
+                .default_chart_settings
+                .chart_overlays
+                .antiscia_mirrors
+        );
 
         // Chart overlay defaults persistence
         let mut settings = get_ui_preferences_in_root(&tmp).default_chart_settings;
@@ -3659,12 +3872,32 @@ mod tests {
         settings.chart_overlays.special_lagnas = true;
         settings.chart_overlays.bounds_terms_ring = true;
         let saved_settings = set_default_chart_settings_in_root(&tmp, settings).unwrap();
-        assert!(saved_settings.default_chart_settings.chart_overlays.antiscia_mirrors);
-        assert!(saved_settings.default_chart_settings.chart_overlays.special_lagnas);
-        assert!(!saved_settings.default_chart_settings.chart_overlays.arudha_padas);
+        assert!(
+            saved_settings
+                .default_chart_settings
+                .chart_overlays
+                .antiscia_mirrors
+        );
+        assert!(
+            saved_settings
+                .default_chart_settings
+                .chart_overlays
+                .special_lagnas
+        );
+        assert!(
+            !saved_settings
+                .default_chart_settings
+                .chart_overlays
+                .arudha_padas
+        );
 
         let reloaded = get_ui_preferences_in_root(&tmp);
-        assert!(reloaded.default_chart_settings.chart_overlays.bounds_terms_ring);
+        assert!(
+            reloaded
+                .default_chart_settings
+                .chart_overlays
+                .bounds_terms_ring
+        );
 
         let _ = fs::remove_dir_all(&tmp);
     }
@@ -3704,7 +3937,10 @@ mod tests {
 
         // Toggle back and forth between primary & secondary
         let toggled1 = toggle_secondary_language_in_root(&tmp).unwrap();
-        assert_eq!(toggled1.investigator_profile.effective_language(), "zh_Hant");
+        assert_eq!(
+            toggled1.investigator_profile.effective_language(),
+            "zh_Hant"
+        );
         let toggled2 = toggle_secondary_language_in_root(&tmp).unwrap();
         assert_eq!(toggled2.investigator_profile.effective_language(), "pt_BR");
 
@@ -3719,7 +3955,10 @@ mod tests {
     fn glyph_colors_accept_common_hex_forms() {
         assert_eq!(normalize_glyph_color("#abc").as_deref(), Some("#AABBCC"));
         assert_eq!(normalize_glyph_color("ff8800").as_deref(), Some("#FF8800"));
-        assert_eq!(normalize_glyph_color("#FF880080").as_deref(), Some("#FF8800"));
+        assert_eq!(
+            normalize_glyph_color("#FF880080").as_deref(),
+            Some("#FF8800")
+        );
         assert_eq!(normalize_glyph_color("#12").as_deref(), None);
         assert_eq!(normalize_glyph_color("nope").as_deref(), None);
     }
@@ -3821,5 +4060,4 @@ mod tests {
         assert!(!back.dynamic_sun_moon);
         assert_eq!(back.overrides[0].text.as_deref(), Some("J"));
     }
-
 }

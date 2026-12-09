@@ -98,7 +98,12 @@ fn sign_dms_from_lon(lon_deg: f64) -> (&'static str, u8, u8, u8) {
     let sign_idx = (total_sec / (30 * 3600)) as usize;
     let in_sign = total_sec % (30 * 3600);
     let rem = in_sign % 3600;
-    (SIGN_NAMES[sign_idx], (in_sign / 3600) as u8, (rem / 60) as u8, (rem % 60) as u8)
+    (
+        SIGN_NAMES[sign_idx],
+        (in_sign / 3600) as u8,
+        (rem / 60) as u8,
+        (rem % 60) as u8,
+    )
 }
 
 fn format_spoken_lon(lon_deg: f64, verbosity: NarrationVerbosity) -> String {
@@ -312,7 +317,11 @@ fn build_aspect_sentences(
         .into_iter()
         .take(limit)
         .map(|a| {
-            let motion = if a.is_applying { "applying" } else { "separating" };
+            let motion = if a.is_applying {
+                "applying"
+            } else {
+                "separating"
+            };
             format!(
                 "{} {} {}, orb {}, {}",
                 a.body_a,
@@ -325,7 +334,11 @@ fn build_aspect_sentences(
         .collect()
 }
 
-fn build_lot_sentences(lots: &[AnalyzedLot], has_houses: bool, verbosity: NarrationVerbosity) -> Vec<String> {
+fn build_lot_sentences(
+    lots: &[AnalyzedLot],
+    has_houses: bool,
+    verbosity: NarrationVerbosity,
+) -> Vec<String> {
     lots.iter()
         .map(|l| {
             let pos =
@@ -352,7 +365,8 @@ fn format_luminary_brief(
         .iter()
         .find(|p| p.name == name)
         .map(|p| {
-            let pos = format_spoken_sign_position(p.lon, &p.sign_name, p.deg, p.min, p.sec, verbosity);
+            let pos =
+                format_spoken_sign_position(p.lon, &p.sign_name, p.deg, p.min, p.sec, verbosity);
             if p.house > 0 {
                 format!("{name} at {pos} in the {}", ordinal_house(p.house))
             } else {
@@ -481,8 +495,14 @@ pub fn build_chart_narration(
     let angular_axes = vec![
         format!("Ascendant (9 o'clock horizon) at {asc_pos}"),
         format!("Midheaven (upper meridian near 12 o'clock) at {mc_pos}"),
-        format!("Descendant (3 o'clock setting horizon) at {}", format_spoken_lon(analysis.dsc, verbosity)),
-        format!("Imum Coeli (lower meridian near 6 o'clock) at {}", format_spoken_lon(analysis.ic, verbosity)),
+        format!(
+            "Descendant (3 o'clock setting horizon) at {}",
+            format_spoken_lon(analysis.dsc, verbosity)
+        ),
+        format!(
+            "Imum Coeli (lower meridian near 6 o'clock) at {}",
+            format_spoken_lon(analysis.ic, verbosity)
+        ),
     ];
 
     let planet_narrations: Vec<String> = analysis
@@ -527,11 +547,20 @@ pub fn build_chart_narration(
         headline,
         big_three_summary,
         angular_axes,
-        analysis.planets.iter().take(10).map(|p| p.sign_name.as_str()),
+        analysis
+            .planets
+            .iter()
+            .take(10)
+            .map(|p| p.sign_name.as_str()),
         analysis.planets.iter().map(|p| {
             let rx = if p.is_retrograde { " Retrograde" } else { "" };
             let pos = format_spoken_sign_position(
-                p.lon, &p.sign_name, p.deg, p.min, p.sec, NarrationVerbosity::Concise,
+                p.lon,
+                &p.sign_name,
+                p.deg,
+                p.min,
+                p.sec,
+                NarrationVerbosity::Concise,
             );
             (format!("{}{} ({pos})", p.name, rx), p.lon)
         }),
@@ -594,7 +623,14 @@ pub fn build_sparse_chart_narration(
                 } else {
                     format!(
                         "Moon near {}",
-                        format_spoken_sign_position(m.lon, &m.sign_name, m.deg, m.min, m.sec, verbosity)
+                        format_spoken_sign_position(
+                            m.lon,
+                            &m.sign_name,
+                            m.deg,
+                            m.min,
+                            m.sec,
+                            verbosity
+                        )
                     )
                 }
             })
@@ -607,14 +643,23 @@ pub fn build_sparse_chart_narration(
     let angular_axes = if sparse.has_houses {
         let mut axes = Vec::new();
         if let Some(asc) = sparse.asc {
-            axes.push(format!("Ascendant (9 o'clock horizon) at {}", format_spoken_lon(asc, verbosity)));
+            axes.push(format!(
+                "Ascendant (9 o'clock horizon) at {}",
+                format_spoken_lon(asc, verbosity)
+            ));
         }
         if let Some(mc) = sparse.mc {
-            axes.push(format!("Midheaven (near 12 o'clock) at {}", format_spoken_lon(mc, verbosity)));
+            axes.push(format!(
+                "Midheaven (near 12 o'clock) at {}",
+                format_spoken_lon(mc, verbosity)
+            ));
         }
         axes
     } else {
-        vec!["Houses unavailable: dial oriented naturally with Zero degrees Aries at 9 o'clock.".to_string()]
+        vec![
+            "Houses unavailable: dial oriented naturally with Zero degrees Aries at 9 o'clock."
+                .to_string(),
+        ]
     };
 
     let planet_narrations: Vec<String> = sparse
@@ -627,7 +672,8 @@ pub fn build_sparse_chart_narration(
             } else {
                 p.name.clone()
             };
-            let pos = format_spoken_sign_position(p.lon, &p.sign_name, p.deg, p.min, p.sec, verbosity);
+            let pos =
+                format_spoken_sign_position(p.lon, &p.sign_name, p.deg, p.min, p.sec, verbosity);
             if p.uncertainty_span_deg > 0.8 && !p.possible_signs.is_empty() {
                 parts.push(format!(
                     "{title} centered near {pos}, with {:.1} degrees of time uncertainty across {}",
@@ -682,7 +728,12 @@ pub fn build_sparse_chart_narration(
         sparse.planets.iter().take(10).map(|p| p.sign_name.as_str()),
         sparse.planets.iter().map(|p| {
             let pos = format_spoken_sign_position(
-                p.lon, &p.sign_name, p.deg, p.min, p.sec, NarrationVerbosity::Concise,
+                p.lon,
+                &p.sign_name,
+                p.deg,
+                p.min,
+                p.sec,
+                NarrationVerbosity::Concise,
             );
             (format!("{} ({pos})", p.name), p.lon)
         }),
@@ -736,8 +787,8 @@ pub(crate) fn narrate_case_chart_in_dir(
     verbosity: NarrationVerbosity,
     include_clock_face: bool,
 ) -> Result<ChartScreenReaderNarration, String> {
-    let case_data = get_case_in_dir(cases_dir, case_id)
-        .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+    let case_data =
+        get_case_in_dir(cases_dir, case_id).ok_or_else(|| format!("Case '{case_id}' not found"))?;
     let chart = if let Some(cid) = chart_id {
         case_data
             .charts
@@ -827,7 +878,8 @@ mod tests {
         )
         .unwrap();
         let back: AccessibilityPreferences =
-            serde_json::from_str(&serde_json::to_string(&good.clone().sanitized()).unwrap()).unwrap();
+            serde_json::from_str(&serde_json::to_string(&good.clone().sanitized()).unwrap())
+                .unwrap();
         assert_eq!(back, good);
     }
 
@@ -872,7 +924,11 @@ mod tests {
             );
         }
         assert!(narration.full_spoken_script.contains("Sun at"));
-        assert!(narration.full_spoken_script.contains("o'clock on the wheel"));
+        assert!(
+            narration
+                .full_spoken_script
+                .contains("o'clock on the wheel")
+        );
     }
 
     #[test]

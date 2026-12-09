@@ -594,6 +594,11 @@ pub enum Command {
     RenderMediaProduction {
         spec: crate::media_production::MediaProductionSpec,
     },
+    /// Motion Studio script → MediaProductionSpec (errors name the line).
+    CompileMotionScript {
+        source: String,
+        options: crate::motion_script::MotionCompileOptions,
+    },
     RunMediaFeasibilitySuite {
         options: crate::media_production::MediaBenchmarkOptions,
     },
@@ -1161,6 +1166,9 @@ pub enum Command {
         request: crate::stickers::RenderStickerRequest,
     },
     StageStickerPack {
+        /// Sticker Studio creations appended to the pack.
+        #[serde(default)]
+        custom: Vec<crate::stickers::RenderStickerRequest>,
         output_dir: String,
         jd_ut: f64,
         #[serde(default = "default_true")]
@@ -2133,6 +2141,9 @@ pub enum CommandResult {
     },
     MediaProduction {
         result: crate::media_production::MediaProductionResult,
+    },
+    MotionScriptCompiled {
+        compiled: crate::motion_script::CompiledMotionScript,
     },
     MediaFeasibilitySuite {
         suite: crate::media_production::MediaFeasibilitySuiteResult,
@@ -3689,6 +3700,10 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::media_production::render_media_production(spec),
             MediaProduction { result }
         ),
+        Command::CompileMotionScript { source, options } => ok_res!(
+            crate::motion_script::compile_motion_script(source, options),
+            MotionScriptCompiled { compiled }
+        ),
 
         Command::RunMediaFeasibilitySuite { options } => ok_res!(
             crate::media_production::run_media_feasibility_suite(options),
@@ -4663,6 +4678,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             lon,
             hsys,
             title,
+            custom,
         } => ok_res!(
             crate::stickers::stage_sticker_pack(
                 output_dir,
@@ -4672,6 +4688,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 *lon,
                 hsys,
                 title.as_deref(),
+                custom,
             ),
             StickerPackStaged { manifest }
         ),
@@ -7584,6 +7601,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
                 lon,
                 hsys,
                 title: d.opt_str(6, &["title"]),
+                custom: Vec::new(),
             })
         }
 

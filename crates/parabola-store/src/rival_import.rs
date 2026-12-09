@@ -371,7 +371,11 @@ pub fn parse_import_bytes(
     // 1. Binary Janus CHD check
     let is_chd_hint = matches!(hint.as_deref(), Some("chd" | "chd_binary" | "janus"))
         || ext.as_deref() == Some("chd");
-    if is_chd_hint || (bytes.len() >= CHD_RECORD_SIZE && bytes.len() % CHD_RECORD_SIZE == 0 && looks_like_chd(bytes)) {
+    if is_chd_hint
+        || (bytes.len() >= CHD_RECORD_SIZE
+            && bytes.len() % CHD_RECORD_SIZE == 0
+            && looks_like_chd(bytes))
+    {
         return parse_chd_bytes(bytes, &source_name);
     }
 
@@ -398,7 +402,8 @@ pub fn parse_import_file(
     file_path: &str,
     format_hint: Option<&str>,
 ) -> Result<ParsedImportBatch, String> {
-    let bytes = std::fs::read(file_path).map_err(|e| format!("Failed to read '{file_path}': {e}"))?;
+    let bytes =
+        std::fs::read(file_path).map_err(|e| format!("Failed to read '{file_path}': {e}"))?;
     let name = Path::new(file_path)
         .file_name()
         .and_then(|s| s.to_str())
@@ -483,7 +488,9 @@ pub fn parse_import_text(
     }
 
     // 3. AAF (#A93: / #B93:)
-    if hint.as_deref() == Some("aaf") || trimmed.lines().any(|l| l.trim_start().starts_with("#A93:")) {
+    if hint.as_deref() == Some("aaf")
+        || trimmed.lines().any(|l| l.trim_start().starts_with("#A93:"))
+    {
         return parse_aaf(trimmed, &name);
     }
 
@@ -503,9 +510,7 @@ pub fn parse_import_text(
     }
 
     // 6. ZET 9 (.zbs / semicolon delimited)
-    if matches!(hint.as_deref(), Some("zet" | "zet_zbs" | "zbs"))
-        || looks_like_zet_zbs(trimmed)
-    {
+    if matches!(hint.as_deref(), Some("zet" | "zet_zbs" | "zbs")) || looks_like_zet_zbs(trimmed) {
         return parse_zet_zbs(trimmed, &name);
     }
 
@@ -520,8 +525,10 @@ pub fn parse_import_text(
     }
 
     // 8. Solar Fire / Astro Gold key-value share blocks
-    if matches!(hint.as_deref(), Some("solarfire_astrogold" | "solarfire" | "astrogold"))
-        || looks_like_key_value_chart(trimmed)
+    if matches!(
+        hint.as_deref(),
+        Some("solarfire_astrogold" | "solarfire" | "astrogold")
+    ) || looks_like_key_value_chart(trimmed)
     {
         let batch = parse_solar_fire_key_values(trimmed, &name);
         if !batch.entries.is_empty() || hint.is_some() {
@@ -694,10 +701,7 @@ pub(crate) fn commit_import_batch_in_dir(
                         batch.source_name,
                         batch.entries.len()
                     ),
-                    vec![
-                        "import-inbox".to_string(),
-                        batch.format_detected.clone(),
-                    ],
+                    vec!["import-inbox".to_string(), batch.format_detected.clone()],
                     None,
                     None,
                 )?;
@@ -761,12 +765,19 @@ fn save_draft_as_new_case(
             case_obj = updated;
         }
     }
-    if let Some(notes) = draft.notes_markdown.as_deref().filter(|s| !s.trim().is_empty()) {
+    if let Some(notes) = draft
+        .notes_markdown
+        .as_deref()
+        .filter(|s| !s.trim().is_empty())
+    {
         if let Ok(updated) = upsert_case_note_in_dir(
             cases_root,
             &case_obj.id,
             None,
-            &format!("{} — Source Notes", draft.source_format.to_ascii_uppercase()),
+            &format!(
+                "{} — Source Notes",
+                draft.source_format.to_ascii_uppercase()
+            ),
             notes,
             Some(primary_rec.id.clone()),
             false,
@@ -811,7 +822,11 @@ fn append_drafts_to_case(
                     location_name: rec.location_name.clone(),
                     is_new_case,
                 });
-                if let Some(n) = draft.notes_markdown.as_deref().filter(|s| !s.trim().is_empty()) {
+                if let Some(n) = draft
+                    .notes_markdown
+                    .as_deref()
+                    .filter(|s| !s.trim().is_empty())
+                {
                     bio_notes.push(format!("### {}\n{}", draft.label, n.trim()));
                 }
             }
@@ -869,10 +884,18 @@ fn looks_like_chd(bytes: &[u8]) -> bool {
     if bytes.len() < CHD_RECORD_SIZE || bytes.len() % CHD_RECORD_SIZE != 0 {
         return false;
     }
-    let Some(day) = read_le_i32(bytes, 0xd6) else { return false };
-    let Some(month) = read_le_i32(bytes, 0xda) else { return false };
-    let Some(year) = read_le_i32(bytes, 0xde) else { return false };
-    let Some(jd) = read_le_f64(bytes, 0x15d) else { return false };
+    let Some(day) = read_le_i32(bytes, 0xd6) else {
+        return false;
+    };
+    let Some(month) = read_le_i32(bytes, 0xda) else {
+        return false;
+    };
+    let Some(year) = read_le_i32(bytes, 0xde) else {
+        return false;
+    };
+    let Some(jd) = read_le_f64(bytes, 0x15d) else {
+        return false;
+    };
     (1..=31).contains(&day)
         && (1..=12).contains(&month)
         && (-5000..=5000).contains(&year)
@@ -1046,7 +1069,12 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
             break;
         }
         let k_start = i;
-        while i < n && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_' || bytes[i] == b'-' || bytes[i] == b':') {
+        while i < n
+            && (bytes[i].is_ascii_alphanumeric()
+                || bytes[i] == b'_'
+                || bytes[i] == b'-'
+                || bytes[i] == b':')
+        {
             i += 1;
         }
         let key = attr_str[k_start..i].trim().to_string();
@@ -1082,10 +1110,8 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
             if bytes[i] == quote {
                 // Closing quote if followed by EOF or whitespace+[ident=]|> or > or /
                 let after = attr_str[i + 1..].trim_start();
-                let is_closing = after.is_empty()
-                    || after.starts_with('>')
-                    || after.starts_with("/>")
-                    || {
+                let is_closing =
+                    after.is_empty() || after.starts_with('>') || after.starts_with("/>") || {
                         // check if next token is `attr=`
                         let mut k = 0usize;
                         let ab = after.as_bytes();
@@ -1162,7 +1188,10 @@ fn find_all_xml_elements<'a>(src: &'a str, tag: &str) -> Vec<(BTreeMap<String, S
     out
 }
 
-fn find_first_xml_element<'a>(src: &'a str, tag: &str) -> Option<(BTreeMap<String, String>, &'a str)> {
+fn find_first_xml_element<'a>(
+    src: &'a str,
+    tag: &str,
+) -> Option<(BTreeMap<String, String>, &'a str)> {
     find_all_xml_elements(src, tag).into_iter().next()
 }
 
@@ -1319,14 +1348,24 @@ impl<'a> AdbElem<'a> {
         (y, m, d, julian)
     }
 
-    fn parse_sbtime(&self) -> (String, Option<String>, Option<f64>, Option<String>, Option<f64>) {
+    fn parse_sbtime(
+        &self,
+    ) -> (
+        String,
+        Option<String>,
+        Option<f64>,
+        Option<String>,
+        Option<f64>,
+    ) {
         let Some(st) = self.child("sbtime") else {
             return ("UNKNOWN".to_string(), None, None, None, None);
         };
         let unknown = st
             .attr("time_unknown")
             .is_some_and(|v| v == "t" || v == "1" || v.eq_ignore_ascii_case("true"))
-            || st.attr("ctimetype").is_some_and(|c| c.eq_ignore_ascii_case("u"));
+            || st
+                .attr("ctimetype")
+                .is_some_and(|c| c.eq_ignore_ascii_case("u"));
         let jd = st
             .attr("jd_ut")
             .and_then(|s| s.trim().parse::<f64>().ok())
@@ -1335,7 +1374,9 @@ impl<'a> AdbElem<'a> {
             .attr("sznabbr")
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty());
-        let off = st.attr("stmerid").and_then(|s| parse_adb_meridian_hours(&s));
+        let off = st
+            .attr("stmerid")
+            .and_then(|s| parse_adb_meridian_hours(&s));
         let clean_t = st.text();
         if unknown || clean_t.is_empty() {
             ("UNKNOWN".to_string(), None, jd, tz, off)
@@ -1349,8 +1390,10 @@ impl<'a> AdbElem<'a> {
             .map(|pl| {
                 (
                     pl.text(),
-                    pl.attr("slati").and_then(|v| parse_compass_dms(&v, ('n', 's'))),
-                    pl.attr("slong").and_then(|v| parse_compass_dms(&v, ('e', 'w'))),
+                    pl.attr("slati")
+                        .and_then(|v| parse_compass_dms(&v, ('n', 's'))),
+                    pl.attr("slong")
+                        .and_then(|v| parse_compass_dms(&v, ('e', 'w'))),
                 )
             })
             .unwrap_or_default()
@@ -1415,9 +1458,8 @@ fn parse_adb_entry(entry: &AdbElem<'_>) -> ImportedChartDraft {
     let (time_type, time_str, jd_override, tz_abbr, off_hrs) = bdata.parse_sbtime();
     let (place_name, lat, lon) = bdata.parse_place();
     let country = bdata.child_opt_text("country");
-    let final_jd = jd_override.or_else(|| {
-        julian_jd_fallback(is_julian, year, month, day, time_str.as_deref(), off_hrs)
-    });
+    let final_jd = jd_override
+        .or_else(|| julian_jd_fallback(is_julian, year, month, day, time_str.as_deref(), off_hrs));
 
     let mut alternate_charts = Vec::new();
     for alt in pub_el.children("bdata_alt") {
@@ -1458,7 +1500,10 @@ fn parse_adb_entry(entry: &AdbElem<'_>) -> ImportedChartDraft {
     if let Some(ds) = dt.as_ref().and_then(|d| d.attr("sdatasource")) {
         note_lines.push(format!("Source: {ds}"));
     }
-    if let Some(td) = entry.child("text_data").or_else(|| pub_el.child("text_data")) {
+    if let Some(td) = entry
+        .child("text_data")
+        .or_else(|| pub_el.child("text_data"))
+    {
         if let Some(b) = td.child_opt_text("shortbiography") {
             note_lines.push(format!("\n{b}"));
         }
@@ -1588,7 +1633,10 @@ fn parse_adb_xml(xml: &str, source_name: &str) -> Result<ParsedImportBatch, Stri
 
 fn join_city_country(city: &str, country: Option<&str>) -> Option<String> {
     let c = city.trim();
-    match (c.is_empty(), country.map(str::trim).filter(|s| !s.is_empty())) {
+    match (
+        c.is_empty(),
+        country.map(str::trim).filter(|s| !s.is_empty()),
+    ) {
         (false, Some(k)) if !c.to_ascii_lowercase().contains(&k.to_ascii_lowercase()) => {
             Some(format!("{c}, {k}"))
         }
@@ -1699,7 +1747,10 @@ fn parse_signed_offset_hhmm(raw: &str) -> Option<f64> {
     let unsigned = clean.trim_start_matches(['+', '-']);
     let parts: Vec<&str> = unsigned.split(':').collect();
     let hh = parts.first()?.trim().parse::<f64>().ok()?;
-    let mm = parts.get(1).and_then(|p| p.trim().parse::<f64>().ok()).unwrap_or(0.0);
+    let mm = parts
+        .get(1)
+        .and_then(|p| p.trim().parse::<f64>().ok())
+        .unwrap_or(0.0);
     Some(sign * (hh + mm / 60.0))
 }
 
@@ -1709,7 +1760,10 @@ fn parse_qck_date(raw: &str) -> Option<(i32, u32, u32)> {
     let parts: Vec<&str> = clean.split_whitespace().collect();
     if parts.len() >= 3 {
         let m = parse_month_name(parts[0])?;
-        let d = parts[1].parse::<u32>().ok().filter(|&v| (1..=31).contains(&v))?;
+        let d = parts[1]
+            .parse::<u32>()
+            .ok()
+            .filter(|&v| (1..=31).contains(&v))?;
         let y = parts[2].parse::<i32>().ok()?;
         return Some((y, m, d));
     }
@@ -1732,7 +1786,14 @@ fn parse_qck(text: &str, source_name: &str) -> Result<ParsedImportBatch, String>
         }
         total += 1;
         if let Some(b_name) = line.get(0..23) {
-            if let (Some(b_date), Some(b_time), Some(b_tz_abbr), Some(b_tz_off), Some(b_lon), Some(b_lat)) = (
+            if let (
+                Some(b_date),
+                Some(b_time),
+                Some(b_tz_abbr),
+                Some(b_tz_off),
+                Some(b_lon),
+                Some(b_lat),
+            ) = (
                 line.get(23..35),
                 line.get(35..47),
                 line.get(47..50),
@@ -1869,7 +1930,11 @@ fn parse_aaf(text: &str, source_name: &str) -> Result<ParsedImportBatch, String>
         } else if let Some(rest) = line.strip_prefix("#B93:") {
             if let Some(d) = current.as_mut() {
                 let cols: Vec<&str> = rest.split(',').map(str::trim).collect();
-                if let Some(jd) = cols.first().and_then(|s| s.parse::<f64>().ok()).filter(|&v| v > 1_000_000.0 && v < 4_000_000.0) {
+                if let Some(jd) = cols
+                    .first()
+                    .and_then(|s| s.parse::<f64>().ok())
+                    .filter(|&v| v > 1_000_000.0 && v < 4_000_000.0)
+                {
                     d.jd_ut_override = Some(jd);
                 }
                 if let Some(lat) = cols.get(1).and_then(|s| parse_compass_dms(s, ('n', 's'))) {
@@ -1945,7 +2010,10 @@ fn parse_astrolog_zone(tok: &str) -> Option<f64> {
         let unsigned = clean.trim_start_matches(['+', '-']);
         let parts: Vec<&str> = unsigned.split(':').collect();
         let h = parts.first()?.parse::<f64>().ok()?;
-        let m = parts.get(1).and_then(|p| p.parse::<f64>().ok()).unwrap_or(0.0);
+        let m = parts
+            .get(1)
+            .and_then(|p| p.parse::<f64>().ok())
+            .unwrap_or(0.0);
         // Astrolog zone is West-positive, so East-positive = -(sign * (h + m/60))
         return Some(-(sign * (h + m / 60.0)));
     }
@@ -2015,14 +2083,15 @@ fn parse_astrolog_as(text: &str, source_name: &str) -> Result<ParsedImportBatch,
                             draft.utc_offset_hours =
                                 parse_astrolog_zone(&tokens[i + 6]).map(|z| z + dst_adj);
                             // Astrolog West lon is positive by default when unsigned or marked W
-                            draft.lon = parse_astrolog_lonlat(&tokens[i + 7], ('e', 'w')).map(|v| {
-                                let low = tokens[i + 7].to_ascii_lowercase();
-                                if !low.contains('e') && !low.contains('w') {
-                                    -v
-                                } else {
-                                    v
-                                }
-                            });
+                            draft.lon =
+                                parse_astrolog_lonlat(&tokens[i + 7], ('e', 'w')).map(|v| {
+                                    let low = tokens[i + 7].to_ascii_lowercase();
+                                    if !low.contains('e') && !low.contains('w') {
+                                        -v
+                                    } else {
+                                        v
+                                    }
+                                });
                             draft.lat = parse_astrolog_lonlat(&tokens[i + 8], ('n', 's'));
                         }
                         pending_draft = Some(draft);
@@ -2096,7 +2165,8 @@ fn parse_zet_zbs(text: &str, source_name: &str) -> Result<ParsedImportBatch, Str
         } else {
             cols[0].to_string()
         };
-        let (time_type, time_str) = if cols[2].is_empty() || cols[2].eq_ignore_ascii_case("unknown") {
+        let (time_type, time_str) = if cols[2].is_empty() || cols[2].eq_ignore_ascii_case("unknown")
+        {
             ("UNKNOWN".to_string(), None)
         } else {
             ("EXACT".to_string(), normalize_time_to_24h(cols[2]))
@@ -2190,12 +2260,16 @@ fn parse_solar_fire_key_values(text: &str, source_name: &str) -> ParsedImportBat
             let lat = cur
                 .get("lat")
                 .or_else(|| cur.get("latitude"))
-                .and_then(|s| parse_compass_dms(s, ('n', 's')).or_else(|| s.trim().parse::<f64>().ok()));
+                .and_then(|s| {
+                    parse_compass_dms(s, ('n', 's')).or_else(|| s.trim().parse::<f64>().ok())
+                });
             let lon = cur
                 .get("lon")
                 .or_else(|| cur.get("long"))
                 .or_else(|| cur.get("longitude"))
-                .and_then(|s| parse_compass_dms(s, ('e', 'w')).or_else(|| s.trim().parse::<f64>().ok()));
+                .and_then(|s| {
+                    parse_compass_dms(s, ('e', 'w')).or_else(|| s.trim().parse::<f64>().ok())
+                });
             let (r_lat, r_lon) = if lat.is_some() && lon.is_some() {
                 (lat, lon)
             } else {
@@ -2307,7 +2381,8 @@ fn parse_sfcht_bytes(bytes: &[u8], source_name: &str) -> Result<ParsedImportBatc
     }
     smart.format_detected = "solarfire_astrogold".to_string();
     if smart.entries.is_empty() {
-        kv.warnings.push("No readable chart dates found inside .sfcht binary stream.".to_string());
+        kv.warnings
+            .push("No readable chart dates found inside .sfcht binary stream.".to_string());
         return Ok(kv);
     }
     Ok(smart)
@@ -2324,23 +2399,61 @@ fn try_parse_astro_urls(text: &str, source_name: &str) -> Option<ParsedImportBat
         let query = token.split('?').nth(1).unwrap_or(token);
         let params = parse_query_params(query);
         if let Some(y_str) = params.get("narozeni_rok") {
-            let Ok(year) = y_str.parse::<i32>() else { continue };
-            let month = params.get("narozeni_mesic").and_then(|s| s.parse::<u32>().ok());
-            let day = params.get("narozeni_den").and_then(|s| s.parse::<u32>().ok());
-            let hh = params.get("narozeni_hodina").and_then(|s| s.parse::<u32>().ok());
-            let mm = params.get("narozeni_minuta").and_then(|s| s.parse::<u32>().ok());
+            let Ok(year) = y_str.parse::<i32>() else {
+                continue;
+            };
+            let month = params
+                .get("narozeni_mesic")
+                .and_then(|s| s.parse::<u32>().ok());
+            let day = params
+                .get("narozeni_den")
+                .and_then(|s| s.parse::<u32>().ok());
+            let hh = params
+                .get("narozeni_hodina")
+                .and_then(|s| s.parse::<u32>().ok());
+            let mm = params
+                .get("narozeni_minuta")
+                .and_then(|s| s.parse::<u32>().ok());
             let (time_type, time_str) = match (hh, mm) {
-                (Some(h), Some(m)) if h < 24 && m < 60 => ("EXACT".to_string(), Some(format!("{h:02}:{m:02}:00"))),
+                (Some(h), Some(m)) if h < 24 && m < 60 => {
+                    ("EXACT".to_string(), Some(format!("{h:02}:{m:02}:00")))
+                }
                 _ => ("UNKNOWN".to_string(), None),
             };
-            let lat_d = params.get("narozeni_sirka_stupne").and_then(|s| s.parse::<f64>().ok());
-            let lat_m = params.get("narozeni_sirka_minuty").and_then(|s| s.parse::<f64>().ok()).unwrap_or(0.0);
-            let lat_dir = if params.get("narozeni_sirka_smer").map(|s| s == "1").unwrap_or(false) { -1.0 } else { 1.0 };
+            let lat_d = params
+                .get("narozeni_sirka_stupne")
+                .and_then(|s| s.parse::<f64>().ok());
+            let lat_m = params
+                .get("narozeni_sirka_minuty")
+                .and_then(|s| s.parse::<f64>().ok())
+                .unwrap_or(0.0);
+            let lat_dir = if params
+                .get("narozeni_sirka_smer")
+                .map(|s| s == "1")
+                .unwrap_or(false)
+            {
+                -1.0
+            } else {
+                1.0
+            };
             let lat = lat_d.map(|d| lat_dir * (d + lat_m / 60.0));
 
-            let lon_d = params.get("narozeni_delka_stupne").and_then(|s| s.parse::<f64>().ok());
-            let lon_m = params.get("narozeni_delka_minuty").and_then(|s| s.parse::<f64>().ok()).unwrap_or(0.0);
-            let lon_dir = if params.get("narozeni_delka_smer").map(|s| s == "1").unwrap_or(false) { -1.0 } else { 1.0 };
+            let lon_d = params
+                .get("narozeni_delka_stupne")
+                .and_then(|s| s.parse::<f64>().ok());
+            let lon_m = params
+                .get("narozeni_delka_minuty")
+                .and_then(|s| s.parse::<f64>().ok())
+                .unwrap_or(0.0);
+            let lon_dir = if params
+                .get("narozeni_delka_smer")
+                .map(|s| s == "1")
+                .unwrap_or(false)
+            {
+                -1.0
+            } else {
+                1.0
+            };
             let lon = lon_d.map(|d| lon_dir * (d + lon_m / 60.0));
 
             let place = params
@@ -2430,21 +2543,33 @@ fn try_parse_parabola_deeplinks(text: &str, source_name: &str) -> Option<ParsedI
                         tt = explicit_tt.trim().to_ascii_uppercase();
                     }
                 }
-                let loc = p.get("location").or_else(|| p.get("place")).cloned().filter(|s| !s.is_empty());
+                let loc = p
+                    .get("location")
+                    .or_else(|| p.get("place"))
+                    .cloned()
+                    .filter(|s| !s.is_empty());
                 let mut lat = p.get("lat").and_then(|s| s.parse::<f64>().ok());
                 let mut lon = p.get("lon").and_then(|s| s.parse::<f64>().ok());
                 if lat.is_none() || lon.is_none() {
-                    if let (Some(cl), Some(co)) = resolve_city_coords(loc.as_deref().unwrap_or("")) {
+                    if let (Some(cl), Some(co)) = resolve_city_coords(loc.as_deref().unwrap_or(""))
+                    {
                         lat = Some(cl);
                         lon = Some(co);
                     }
                 }
-                let role = p.get("role").cloned().unwrap_or_else(|| "natal".to_string());
+                let role = p
+                    .get("role")
+                    .cloned()
+                    .unwrap_or_else(|| "natal".to_string());
                 let cat = p.get("category").cloned().unwrap_or_else(|| {
                     if role == "event" { "event" } else { "person" }.to_string()
                 });
                 entries.push(ImportedChartDraft {
-                    label: if role == "event" { name.clone() } else { format!("{name} — Natal") },
+                    label: if role == "event" {
+                        name.clone()
+                    } else {
+                        format!("{name} — Natal")
+                    },
                     subject_name: name,
                     role,
                     category: cat,
@@ -2462,7 +2587,10 @@ fn try_parse_parabola_deeplinks(text: &str, source_name: &str) -> Option<ParsedI
                     lon,
                     jd_ut_override: None,
                     hsys: p.get("hsys").cloned().unwrap_or_else(|| "W".to_string()),
-                    sidereal_ayanamsa: p.get("ayanamsa").or_else(|| p.get("sidereal")).and_then(|s| s.parse::<i32>().ok().or_else(|| parse_imported_ayanamsa(s))),
+                    sidereal_ayanamsa: p
+                        .get("ayanamsa")
+                        .or_else(|| p.get("sidereal"))
+                        .and_then(|s| s.parse::<i32>().ok().or_else(|| parse_imported_ayanamsa(s))),
                     source_format: "parabola_deeplink".to_string(),
                     notes_markdown: p.get("notes").cloned(),
                     tags: vec!["ai-assistant".to_string()],
@@ -2472,7 +2600,11 @@ fn try_parse_parabola_deeplinks(text: &str, source_name: &str) -> Option<ParsedI
         } else if let Some(pos) = token.find("parabola://v1/extract?") {
             let query = &token[pos + "parabola://v1/extract?".len()..];
             let p = parse_query_params(query);
-            if let Some(raw) = p.get("text").or_else(|| p.get("raw")).or_else(|| p.get("q")) {
+            if let Some(raw) = p
+                .get("text")
+                .or_else(|| p.get("raw"))
+                .or_else(|| p.get("q"))
+            {
                 if !raw.trim().is_empty() && !raw.contains("parabola://v1/extract") {
                     if let Ok(sub) = parse_import_text(raw, Some(source_name), None) {
                         entries.extend(sub.entries);
@@ -2549,7 +2681,11 @@ pub fn decode_base64url(input: &str) -> Option<Vec<u8>> {
 // ── 10. CSV / TSV & JSON (parabola-extract-v1 + generic) ─────────────────────
 
 fn looks_like_csv_or_tsv(text: &str) -> bool {
-    let lines: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).take(3).collect();
+    let lines: Vec<&str> = text
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .take(3)
+        .collect();
     if lines.len() < 2 {
         return false;
     }
@@ -2593,7 +2729,9 @@ fn parse_csv_or_tsv(text: &str, source_name: &str) -> ParsedImportBatch {
             warnings: vec!["CSV requires a header row and at least 1 data row.".into()],
         };
     }
-    let delim = if lines[0].matches('\t').count() >= lines[0].matches(',').count() && lines[0].contains('\t') {
+    let delim = if lines[0].matches('\t').count() >= lines[0].matches(',').count()
+        && lines[0].contains('\t')
+    {
         '\t'
     } else if lines[0].matches(';').count() > lines[0].matches(',').count() {
         ';'
@@ -2638,7 +2776,9 @@ fn parse_parabola_extract_json(val: &Value, source_name: &str) -> Option<ParsedI
     let arr: Vec<&Value> = if let Some(a) = val.get("charts").and_then(|c| c.as_array()) {
         a.iter().collect()
     } else if val.is_array() {
-        val.as_array().map(|a| a.iter().collect()).unwrap_or_default()
+        val.as_array()
+            .map(|a| a.iter().collect())
+            .unwrap_or_default()
     } else if val.is_object() {
         vec![val]
     } else {
@@ -2746,28 +2886,71 @@ fn object_to_chart_draft(
     let date_raw = get_obj_str(obj, &["date", "birth_date", "birthdate", "dob", "bdate"]);
 
     let (year, month, day) = if let Some(y) = year_num {
-        (y, month_num.filter(|&m| (1..=12).contains(&m)), day_num.filter(|&d| (1..=31).contains(&d)))
+        (
+            y,
+            month_num.filter(|&m| (1..=12).contains(&m)),
+            day_num.filter(|&d| (1..=31).contains(&d)),
+        )
     } else if let Some(d_str) = date_raw {
         parse_flexible_date(&d_str)?
     } else {
         return None;
     };
 
-    let subject_name = get_obj_str(obj, &["subjectName", "name", "subject", "title", "label", "full_name"])
-        .unwrap_or_else(|| format!("{year:04}-{:02}-{:02}", month.unwrap_or(1), day.unwrap_or(1)));
+    let subject_name = get_obj_str(
+        obj,
+        &[
+            "subjectName",
+            "name",
+            "subject",
+            "title",
+            "label",
+            "full_name",
+        ],
+    )
+    .unwrap_or_else(|| {
+        format!(
+            "{year:04}-{:02}-{:02}",
+            month.unwrap_or(1),
+            day.unwrap_or(1)
+        )
+    });
     let label = get_obj_str(obj, &["label"]).unwrap_or_else(|| format!("{subject_name} — Natal"));
-    let time_raw = get_obj_str(obj, &["time", "timeStr", "time_str", "birth_time", "birthtime", "tob"]).unwrap_or_default();
+    let time_raw = get_obj_str(
+        obj,
+        &[
+            "time",
+            "timeStr",
+            "time_str",
+            "birth_time",
+            "birthtime",
+            "tob",
+        ],
+    )
+    .unwrap_or_default();
     let (mut time_type, time_str) = classify_imported_time(&time_raw);
     if let Some(explicit_tt) = get_obj_str(obj, &["timeType", "time_type"]) {
         time_type = explicit_tt.to_ascii_uppercase();
     }
-    let place = get_obj_str(obj, &["location", "locationName", "location_name", "place", "city", "birthplace", "birth_place"]);
+    let place = get_obj_str(
+        obj,
+        &[
+            "location",
+            "locationName",
+            "location_name",
+            "place",
+            "city",
+            "birthplace",
+            "birth_place",
+        ],
+    );
     let country = get_obj_str(obj, &["country", "nation"]);
     let lat = get_obj_f64(obj, &["lat", "latitude"]).or_else(|| {
         get_obj_str(obj, &["lat", "latitude"]).and_then(|s| parse_compass_dms(&s, ('n', 's')))
     });
     let lon = get_obj_f64(obj, &["lon", "lng", "long", "longitude"]).or_else(|| {
-        get_obj_str(obj, &["lon", "lng", "long", "longitude"]).and_then(|s| parse_compass_dms(&s, ('e', 'w')))
+        get_obj_str(obj, &["lon", "lng", "long", "longitude"])
+            .and_then(|s| parse_compass_dms(&s, ('e', 'w')))
     });
     let (r_lat, r_lon) = if lat.is_some() && lon.is_some() {
         (lat, lon)
@@ -2775,11 +2958,22 @@ fn object_to_chart_draft(
         resolve_city_coords(place.as_deref().unwrap_or(""))
     };
     let tz = get_obj_str(obj, &["timezone", "tz", "iana_tz"]);
-    let off = get_obj_f64(obj, &["utcOffsetHours", "utc_offset_hours", "offset", "zone"])
-        .or_else(|| tz.as_deref().and_then(|s| parse_signed_offset_hhmm(s).or_else(|| lookup_tz_abbr_offset(s))));
+    let off = get_obj_f64(
+        obj,
+        &["utcOffsetHours", "utc_offset_hours", "offset", "zone"],
+    )
+    .or_else(|| {
+        tz.as_deref()
+            .and_then(|s| parse_signed_offset_hhmm(s).or_else(|| lookup_tz_abbr_offset(s)))
+    });
     let role = get_obj_str(obj, &["role", "chart_type"]).unwrap_or_else(|| "natal".to_string());
     let category = get_obj_str(obj, &["category"]).unwrap_or_else(|| {
-        if role.eq_ignore_ascii_case("event") { "event" } else { "person" }.to_string()
+        if role.eq_ignore_ascii_case("event") {
+            "event"
+        } else {
+            "person"
+        }
+        .to_string()
     });
     let notes = get_obj_str(obj, &["notes", "note", "comments", "summary", "bio"]);
     let hsys = get_obj_str(obj, &["hsys", "houseSystem", "house_system"])
@@ -2804,18 +2998,28 @@ fn object_to_chart_draft(
         .or_else(|| obj.get("chartSettings"))
         .or_else(|| obj.get("chart_settings"))
         .and_then(|v| serde_json::from_value(v.clone()).ok());
-    let explicit_ayanamsa = get_obj_f64(obj, &["siderealAyanamsa", "sidereal_ayanamsa", "ayanamsa"])
-        .map(|v| v.round() as i32)
-        .or_else(|| {
-            get_obj_str(obj, &["siderealAyanamsa", "sidereal_ayanamsa", "ayanamsa", "zodiacMode", "zodiac_mode"])
+    let explicit_ayanamsa =
+        get_obj_f64(obj, &["siderealAyanamsa", "sidereal_ayanamsa", "ayanamsa"])
+            .map(|v| v.round() as i32)
+            .or_else(|| {
+                get_obj_str(
+                    obj,
+                    &[
+                        "siderealAyanamsa",
+                        "sidereal_ayanamsa",
+                        "ayanamsa",
+                        "zodiacMode",
+                        "zodiac_mode",
+                    ],
+                )
                 .and_then(|s| parse_imported_ayanamsa(&s))
-        })
-        .or_else(|| {
-            explicit_received_settings
-                .as_ref()
-                .filter(|s| s.zodiac_mode == "sidereal")
-                .and_then(|s| s.sidereal_ayanamsa)
-        });
+            })
+            .or_else(|| {
+                explicit_received_settings
+                    .as_ref()
+                    .filter(|s| s.zodiac_mode == "sidereal")
+                    .and_then(|s| s.sidereal_ayanamsa)
+            });
     let explicit_chart_style = get_obj_str(obj, &["chartStyle", "chart_style"]);
     let received_settings = explicit_received_settings.or_else(|| {
         if explicit_ayanamsa.is_some() || explicit_chart_style.is_some() {
@@ -2870,7 +3074,9 @@ fn strip_html_tags(html: &str) -> String {
         loop {
             let low = clean.to_ascii_lowercase();
             let Some(s) = low.find(&open) else { break };
-            let Some(rel_e) = low[s..].find(&close) else { break };
+            let Some(rel_e) = low[s..].find(&close) else {
+                break;
+            };
             clean.replace_range(s..s + rel_e + close.len(), " ");
         }
     }
@@ -2894,7 +3100,14 @@ fn strip_html_tags(html: &str) -> String {
 }
 
 pub fn extract_charts_from_unstructured_text(raw: &str, source_name: &str) -> ParsedImportBatch {
-    let plain = if raw.contains('<') && (raw.contains("</") || raw.contains("<html") || raw.contains("<p") || raw.contains("<td") || raw.contains("<tr") || raw.contains("<br")) {
+    let plain = if raw.contains('<')
+        && (raw.contains("</")
+            || raw.contains("<html")
+            || raw.contains("<p")
+            || raw.contains("<td")
+            || raw.contains("<tr")
+            || raw.contains("<br"))
+    {
         strip_html_tags(raw)
     } else {
         raw.to_string()
@@ -2904,7 +3117,13 @@ pub fn extract_charts_from_unstructured_text(raw: &str, source_name: &str) -> Pa
     let blocks: Vec<String> = if plain.contains("\n\n") {
         plain
             .split("\n\n")
-            .map(|b| b.lines().map(str::trim).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" • "))
+            .map(|b| {
+                b.lines()
+                    .map(str::trim)
+                    .filter(|l| !l.is_empty())
+                    .collect::<Vec<_>>()
+                    .join(" • ")
+            })
             .filter(|b| !b.is_empty())
             .collect()
     } else {
@@ -2975,13 +3194,29 @@ fn extract_single_chart_from_text_block(block: &str, idx: usize) -> Option<Impor
     let mut lon: Option<f64> = None;
     for tok in block.split_whitespace() {
         let clean = tok.trim_matches(|c: char| c == ',' || c == ';');
-        if lat.is_none() && (clean.contains('N') || clean.contains('S') || clean.contains('n') || clean.contains('s')) && clean.chars().any(|c| c.is_ascii_digit()) {
-            if let Some(v) = parse_compass_dms(clean, ('n', 's')).filter(|v| (-90.0..=90.0).contains(v)) {
+        if lat.is_none()
+            && (clean.contains('N')
+                || clean.contains('S')
+                || clean.contains('n')
+                || clean.contains('s'))
+            && clean.chars().any(|c| c.is_ascii_digit())
+        {
+            if let Some(v) =
+                parse_compass_dms(clean, ('n', 's')).filter(|v| (-90.0..=90.0).contains(v))
+            {
                 lat = Some(v);
             }
         }
-        if lon.is_none() && (clean.contains('E') || clean.contains('W') || clean.contains('e') || clean.contains('w')) && clean.chars().any(|c| c.is_ascii_digit()) {
-            if let Some(v) = parse_compass_dms(clean, ('e', 'w')).filter(|v| (-180.0..=180.0).contains(v)) {
+        if lon.is_none()
+            && (clean.contains('E')
+                || clean.contains('W')
+                || clean.contains('e')
+                || clean.contains('w'))
+            && clean.chars().any(|c| c.is_ascii_digit())
+        {
+            if let Some(v) =
+                parse_compass_dms(clean, ('e', 'w')).filter(|v| (-180.0..=180.0).contains(v))
+            {
                 lon = Some(v);
             }
         }
@@ -3005,7 +3240,11 @@ fn extract_single_chart_from_text_block(block: &str, idx: usize) -> Option<Impor
                 continue;
             }
             // Try progressively shorter tail phrases (last 1..=3 comma chunks)
-            let commas: Vec<&str> = trimmed_seg.split(',').map(str::trim).filter(|s| !s.is_empty()).collect();
+            let commas: Vec<&str> = trimmed_seg
+                .split(',')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .collect();
             for start in 0..commas.len() {
                 let query = commas[start..].join(", ");
                 if query.len() < 3 {
@@ -3013,7 +3252,10 @@ fn extract_single_chart_from_text_block(block: &str, idx: usize) -> Option<Impor
                 }
                 let hits = search_cities(&query, 1);
                 if let Some(city) = hits.first() {
-                    if query.to_ascii_lowercase().contains(&city.name.to_ascii_lowercase()) {
+                    if query
+                        .to_ascii_lowercase()
+                        .contains(&city.name.to_ascii_lowercase())
+                    {
                         location_name = Some(format!("{}, {}", city.name, city.country));
                         if lat.is_none() {
                             lat = Some(city.lat as f64);
@@ -3048,12 +3290,11 @@ fn extract_single_chart_from_text_block(block: &str, idx: usize) -> Option<Impor
         }
     }
 
-    let tz_abbr = block
-        .split_whitespace()
-        .find_map(|tok| {
-            let clean = tok.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '+' && c != '-' && c != ':');
-            lookup_tz_abbr_offset(clean).map(|off| (clean.to_string(), off))
-        });
+    let tz_abbr = block.split_whitespace().find_map(|tok| {
+        let clean = tok
+            .trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '+' && c != '-' && c != ':');
+        lookup_tz_abbr_offset(clean).map(|off| (clean.to_string(), off))
+    });
 
     Some(ImportedChartDraft {
         label: format!("{subject_name} — Natal"),
@@ -3087,12 +3328,26 @@ fn parse_imported_ayanamsa(raw: &str) -> Option<i32> {
     if low.is_empty() || low.contains("tropical") || low.contains("sayana") {
         return None;
     }
-    if low.contains("raman") { return Some(3); }
-    if low.contains("krishnamurti") || low == "kp" || low.contains("kp ") { return Some(5); }
-    if low.contains("fagan") || low.contains("bradley") { return Some(0); }
-    if low.contains("yukteshwar") { return Some(7); }
-    if low.contains("true citra") || low.contains("true chitra") { return Some(27); }
-    if low.contains("lahiri") || low.contains("chitra") || low.contains("nirayana") || low.contains("sidereal") {
+    if low.contains("raman") {
+        return Some(3);
+    }
+    if low.contains("krishnamurti") || low == "kp" || low.contains("kp ") {
+        return Some(5);
+    }
+    if low.contains("fagan") || low.contains("bradley") {
+        return Some(0);
+    }
+    if low.contains("yukteshwar") {
+        return Some(7);
+    }
+    if low.contains("true citra") || low.contains("true chitra") {
+        return Some(27);
+    }
+    if low.contains("lahiri")
+        || low.contains("chitra")
+        || low.contains("nirayana")
+        || low.contains("sidereal")
+    {
         return Some(1);
     }
     None
@@ -3147,12 +3402,22 @@ fn parse_jhd_decimal_deg(tok: &str) -> Option<f64> {
 }
 
 fn parse_jhd_text(text: &str, source_name: &str) -> Option<ParsedImportBatch> {
-    let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+    let lines: Vec<&str> = text
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .collect();
     if lines.len() < 7 {
         return None;
     }
-    let month = lines[0].parse::<u32>().ok().filter(|&m| (1..=12).contains(&m))?;
-    let day = lines[1].parse::<u32>().ok().filter(|&d| (1..=31).contains(&d))?;
+    let month = lines[0]
+        .parse::<u32>()
+        .ok()
+        .filter(|&m| (1..=12).contains(&m))?;
+    let day = lines[1]
+        .parse::<u32>()
+        .ok()
+        .filter(|&d| (1..=31).contains(&d))?;
     let year = lines[2].parse::<i32>().ok()?;
     let (th, tm, ts) = parse_jhd_packed_hms(lines[3])?;
     let time_str = Some(format!("{:02}:{:02}:{:02}", th.rem_euclid(24), tm, ts));
@@ -3237,8 +3502,14 @@ fn parse_iso_like_ymd(s: &str) -> Option<(i32, Option<u32>, Option<u32>)> {
     if let Some(after_sign) = first_tok.strip_prefix('-') {
         let p: Vec<&str> = after_sign.split('-').collect();
         let y = -p[0].parse::<i32>().ok()?;
-        let m = p.get(1).and_then(|v| v.parse::<u32>().ok()).filter(|&v| (1..=12).contains(&v));
-        let d = p.get(2).and_then(|v| v.parse::<u32>().ok()).filter(|&v| (1..=31).contains(&v));
+        let m = p
+            .get(1)
+            .and_then(|v| v.parse::<u32>().ok())
+            .filter(|&v| (1..=12).contains(&v));
+        let d = p
+            .get(2)
+            .and_then(|v| v.parse::<u32>().ok())
+            .filter(|&v| (1..=31).contains(&v));
         return Some((y, m, d));
     }
     let p: Vec<&str> = first_tok.split('-').collect();
@@ -3274,13 +3545,18 @@ fn parse_iso_like_ymd(s: &str) -> Option<(i32, Option<u32>, Option<u32>)> {
 fn find_date_in_text(text: &str) -> Option<(i32, Option<u32>, Option<u32>, usize)> {
     // 1. Scan tokens for YYYY-MM-DD / YYYY/MM/DD / DD.MM.YYYY / MM/DD/YYYY
     for (byte_idx, tok) in split_tokens_with_offsets(text) {
-        let clean = tok.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '-' && c != '/' && c != '.');
+        let clean = tok
+            .trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '-' && c != '/' && c != '.');
         if clean.contains('-') || clean.contains('/') || clean.contains('.') {
             if clean.chars().filter(|c| c.is_ascii_digit()).count() >= 5 {
                 if clean.contains('.') {
                     let dots: Vec<&str> = clean.split('.').collect();
                     if dots.len() == 3 {
-                        if let (Ok(d), Ok(m), Ok(y)) = (dots[0].parse::<u32>(), dots[1].parse::<u32>(), dots[2].parse::<i32>()) {
+                        if let (Ok(d), Ok(m), Ok(y)) = (
+                            dots[0].parse::<u32>(),
+                            dots[1].parse::<u32>(),
+                            dots[2].parse::<i32>(),
+                        ) {
                             if (1..=31).contains(&d) && (1..=12).contains(&m) {
                                 return Some((y, Some(m), Some(d), byte_idx));
                             }
@@ -3412,7 +3688,9 @@ fn find_time_in_text(text: &str) -> (String, Option<String>) {
         if clean.contains(':') && clean.chars().any(|c| c.is_ascii_digit()) {
             let mut candidate = clean.to_string();
             if let Some((_, next)) = toks.get(idx + 1) {
-                let nu = next.trim_matches(|c: char| !c.is_alphabetic()).to_ascii_uppercase();
+                let nu = next
+                    .trim_matches(|c: char| !c.is_alphabetic())
+                    .to_ascii_uppercase();
                 if nu == "AM" || nu == "PM" {
                     candidate.push(' ');
                     candidate.push_str(&nu);
@@ -3618,7 +3896,8 @@ mod tests {
         let cases_root = tmp.join("cases");
         fs::create_dir_all(&cases_root).unwrap();
 
-        let single_rep = commit_import_batch_in_dir(&cases_root, &bq, "smart", None, None, false).unwrap();
+        let single_rep =
+            commit_import_batch_in_dir(&cases_root, &bq, "smart", None, None, false).unwrap();
         assert!(single_rep.opened_directly);
         assert_eq!(single_rep.imported_count, 0);
         assert!(list_cases_in_dir(&cases_root).is_empty());
@@ -3627,7 +3906,8 @@ mod tests {
         let aaf = "#A93:Lovelace,Ada,F,10.12.1815,13:00,London,UK\n#B93:2384318.041667,51n30,0w07,0\n#COM:First programmer";
         assert_eq!(parse_import_text(aaf, None, None).unwrap().entries.len(), 1);
 
-        let as_src = "-qb 12 10 1815 13:00 0 0:00 0:08W 51:30N\n-zi \"Ada Lovelace\" \"London, UK\"";
+        let as_src =
+            "-qb 12 10 1815 13:00 0 0:00 0:08W 51:30N\n-zi \"Ada Lovelace\" \"London, UK\"";
         let bas = parse_import_text(as_src, None, None).unwrap();
         assert_eq!(bas.format_detected, "astrolog_as");
         assert_eq!(bas.entries[0].subject_name, "Ada Lovelace");
@@ -3653,13 +3933,15 @@ mod tests {
         assert_eq!(bhtml.entries.len(), 2);
 
         // Multi-chart smart commit -> creates Import Inbox case with both charts!
-        let inbox_rep = commit_import_batch_in_dir(&cases_root, &bhtml, "smart", None, None, false).unwrap();
+        let inbox_rep =
+            commit_import_batch_in_dir(&cases_root, &bhtml, "smart", None, None, false).unwrap();
         assert!(!inbox_rep.opened_directly);
         assert_eq!(inbox_rep.imported_count, 2);
         assert!(inbox_rep.inbox_case_id.is_some());
 
         // .jhd Jagannatha Hora import preserves Vedic / Sidereal Lahiri received_settings
-        let jhd_raw = "8\n15\n1947\n0.000000\n-5.300000\n-77.120000\n28.360000\n0\nNew Delhi\nIndia\n";
+        let jhd_raw =
+            "8\n15\n1947\n0.000000\n-5.300000\n-77.120000\n28.360000\n0\nNew Delhi\nIndia\n";
         let bjhd = parse_import_text(jhd_raw, Some("india_1947.jhd"), Some("jhd")).unwrap();
         assert_eq!(bjhd.format_detected, "jhd");
         assert_eq!(bjhd.entries.len(), 1);
@@ -3670,7 +3952,9 @@ mod tests {
             jhd_input.settings_source_label.as_deref(),
             Some("Imported (.jhd / JHora)")
         );
-        let rs = jhd_input.received_settings.expect("jhd must preserve received_settings");
+        let rs = jhd_input
+            .received_settings
+            .expect("jhd must preserve received_settings");
         assert_eq!(rs.zodiac_mode, "sidereal");
         assert_eq!(rs.chart_style, "vedic_north");
 

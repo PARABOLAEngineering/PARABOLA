@@ -33,9 +33,9 @@ use crate::codec::{decode_base64_standard, encode_base64_standard};
 use crate::share::QrFrameOut;
 use crate::ui_theme::resolve_vault_root_dir;
 use crate::vault_crypto::{
-    EncryptedEnvelope, VaultIoError, get_active_vault_key_in_root,
-    load_security_manifest_in_root, open_envelope, random_bytes, read_vault_file_bytes,
-    seal_envelope_with_raw_key, write_vault_file_bytes,
+    EncryptedEnvelope, VaultIoError, get_active_vault_key_in_root, load_security_manifest_in_root,
+    open_envelope, random_bytes, read_vault_file_bytes, seal_envelope_with_raw_key,
+    write_vault_file_bytes,
 };
 
 pub const LAN_CONFIG_FILENAME: &str = "lan_peers.json";
@@ -506,8 +506,7 @@ pub fn build_pair_request_in_root(
     let cfg = load_lan_config_in_root(vault_root)?;
     let nonce = random_bytes::<24>()?;
     let nonce_b64 = encode_base64_standard(&*nonce);
-    let proof_tag =
-        compute_pairing_proof(&secret, &parsed.session_id, &cfg.device_id, &nonce_b64);
+    let proof_tag = compute_pairing_proof(&secret, &parsed.session_id, &cfg.device_id, &nonce_b64);
     let req = PairRequestPayload {
         session_id: parsed.session_id.clone(),
         code: parsed.code.clone(),
@@ -533,11 +532,17 @@ pub fn handle_pair_request_in_root(
     let session = {
         let mut guard = pairing_sessions().lock().unwrap_or_else(|e| e.into_inner());
         let Some(active) = guard.get(&key) else {
-            return Err("PAIRING_CLOSED: No active pairing window is open on this PARABOLA instance".to_string());
+            return Err(
+                "PAIRING_CLOSED: No active pairing window is open on this PARABOLA instance"
+                    .to_string(),
+            );
         };
         if active.expires_utc <= Utc::now() {
             guard.remove(&key);
-            return Err("PAIRING_EXPIRED: The pairing window expired; generate a new pairing code".to_string());
+            return Err(
+                "PAIRING_EXPIRED: The pairing window expired; generate a new pairing code"
+                    .to_string(),
+            );
         }
         if active.session_id != req.session_id || active.code != req.code.trim() {
             return Err("PAIRING_REJECTED: Invalid pairing session or 6-digit code".to_string());
@@ -726,9 +731,7 @@ pub fn create_auth_challenge() -> Result<String, String> {
 
 fn auth_tag(key: &[u8; 32], domain: &str, ch1: &str, ch2: &str) -> String {
     let msg = format!("{domain}|{ch1}|{ch2}");
-    blake3::keyed_hash(key, msg.as_bytes())
-        .to_hex()
-        .to_string()
+    blake3::keyed_hash(key, msg.as_bytes()).to_hex().to_string()
 }
 
 fn load_peer_and_key(
@@ -942,7 +945,10 @@ pub fn build_lan_vault_snapshot_in_root(
     if manifest.vault_encrypted && get_active_vault_key_in_root(vault_root).is_none() {
         return Err("VAULT_LOCKED: Unlock vault before syncing with paired devices".to_string());
     }
-    let tmp = std::env::temp_dir().join(format!("parabola_lan_snap_{}.parabola-backup", new_random_hex(8)));
+    let tmp = std::env::temp_dir().join(format!(
+        "parabola_lan_snap_{}.parabola-backup",
+        new_random_hex(8)
+    ));
     let scope = if case_ids.is_empty() {
         None
     } else {
@@ -980,7 +986,10 @@ pub fn apply_lan_vault_snapshot_in_root(
     archive_b64: &str,
 ) -> Result<BackupRestoreReport, String> {
     let bytes = decode_base64_standard(archive_b64)?;
-    let tmp = std::env::temp_dir().join(format!("parabola_lan_recv_{}.parabola-backup", new_random_hex(8)));
+    let tmp = std::env::temp_dir().join(format!(
+        "parabola_lan_recv_{}.parabola-backup",
+        new_random_hex(8)
+    ));
     std::fs::write(&tmp, &bytes).map_err(|e| e.to_string())?;
     let res = restore_vault_backup_with_auth_in_root(
         vault_root,
@@ -1033,7 +1042,11 @@ pub fn ingest_lan_document_handoff_in_root(
                 let created = create_case_in_dir(
                     &cases_root,
                     ctitle,
-                    if ch.role == "event" { "event" } else { "person" },
+                    if ch.role == "event" {
+                        "event"
+                    } else {
+                        "person"
+                    },
                     "Received via PARABOLA LAN Handoff",
                     vec!["lan-handoff".to_string()],
                     ch.pronouns.clone(),
@@ -1102,7 +1115,9 @@ pub fn ingest_lan_document_handoff_in_root(
                 chart_id: None,
                 calc_id: newest_id,
                 saved_path: None,
-                message: format!("Saved calculation '{ctitle}' (`.{CALCULATION_FILE_EXTENSION}`) to Case"),
+                message: format!(
+                    "Saved calculation '{ctitle}' (`.{CALCULATION_FILE_EXTENSION}`) to Case"
+                ),
             })
         }
         "case_handoff" => {
@@ -1118,7 +1133,11 @@ pub fn ingest_lan_document_handoff_in_root(
                     return Err("Incomplete share payload in case_handoff".to_string());
                 }
             };
-            let imported = import_shared_payload_into_cases(&cases_root, payload, handoff.target_case_id.as_deref())?;
+            let imported = import_shared_payload_into_cases(
+                &cases_root,
+                payload,
+                handoff.target_case_id.as_deref(),
+            )?;
             Ok(LanHandoffIngestResult {
                 kind,
                 open_immediately: handoff.open_immediately,
@@ -1141,11 +1160,21 @@ pub fn ingest_lan_document_handoff_in_root(
                 .as_deref()
                 .unwrap_or("lan_export.txt")
                 .chars()
-                .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') { c } else { '_' })
+                .map(|c| {
+                    if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') {
+                        c
+                    } else {
+                        '_'
+                    }
+                })
                 .collect();
             let dir = vault_root.join("inbox_exports");
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            let dest = dir.join(if safe_name.is_empty() { "lan_export.txt" } else { &safe_name });
+            let dest = dir.join(if safe_name.is_empty() {
+                "lan_export.txt"
+            } else {
+                &safe_name
+            });
             std::fs::write(&dest, &bytes).map_err(|e| e.to_string())?;
             Ok(LanHandoffIngestResult {
                 kind,
@@ -1178,7 +1207,11 @@ fn import_shared_payload_into_cases(
                 create_case_in_dir(
                     cases_root,
                     &title,
-                    if chart.role == "event" { "event" } else { "person" },
+                    if chart.role == "event" {
+                        "event"
+                    } else {
+                        "person"
+                    },
                     "Received via PARABOLA LAN",
                     vec!["lan-handoff".to_string()],
                     chart.pronouns.clone(),
@@ -1279,7 +1312,12 @@ fn ws_accept_header(key: &str) -> String {
     encode_base64_standard(&sha1_digest(input.as_bytes()))
 }
 
-fn write_ws_frame(stream: &mut TcpStream, opcode: u8, payload: &[u8], mask: bool) -> std::io::Result<()> {
+fn write_ws_frame(
+    stream: &mut TcpStream,
+    opcode: u8,
+    payload: &[u8],
+    mask: bool,
+) -> std::io::Result<()> {
     let mut header = Vec::with_capacity(14);
     header.push(0x80 | (opcode & 0x0F));
     let mask_bit = if mask { 0x80 } else { 0 };
@@ -1331,7 +1369,9 @@ fn read_bounded_http_line<R: std::io::BufRead>(reader: &mut R) -> Result<String,
     Ok(line)
 }
 
-fn read_http_headers<R: std::io::BufRead>(reader: &mut R) -> Result<(String, Vec<(String, String)>), String> {
+fn read_http_headers<R: std::io::BufRead>(
+    reader: &mut R,
+) -> Result<(String, Vec<(String, String)>), String> {
     let start_line = read_bounded_http_line(reader)?;
     let mut headers = Vec::new();
     loop {
@@ -1354,7 +1394,11 @@ fn write_ws_text(stream: &mut TcpStream, text: &str, mask: bool) -> std::io::Res
     write_ws_frame(stream, 0x1, text.as_bytes(), mask)
 }
 
-fn write_ws_json(stream: &mut TcpStream, val: &serde_json::Value, mask: bool) -> Result<(), String> {
+fn write_ws_json(
+    stream: &mut TcpStream,
+    val: &serde_json::Value,
+    mask: bool,
+) -> Result<(), String> {
     write_ws_text(stream, &val.to_string(), mask).map_err(|e| e.to_string())
 }
 
@@ -1363,7 +1407,10 @@ fn write_ws_error(stream: &mut TcpStream, reason: &str, mask: bool) {
     let _ = write_ws_text(stream, &err.to_string(), mask);
 }
 
-fn read_ws_frame<R: Read>(reader: &mut R, max_payload_bytes: usize) -> std::io::Result<(u8, Vec<u8>)> {
+fn read_ws_frame<R: Read>(
+    reader: &mut R,
+    max_payload_bytes: usize,
+) -> std::io::Result<(u8, Vec<u8>)> {
     let mut b2 = [0u8; 2];
     reader.read_exact(&mut b2)?;
     let opcode = b2[0] & 0x0F;
@@ -1523,7 +1570,9 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
     let resp = format!(
         "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n"
     );
-    stream.write_all(resp.as_bytes()).map_err(|e| e.to_string())?;
+    stream
+        .write_all(resp.as_bytes())
+        .map_err(|e| e.to_string())?;
     stream.flush().map_err(|e| e.to_string())?;
 
     // Send initial auth challenge
@@ -1573,15 +1622,23 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                         }
                         Err(e) => serde_json::json!({ "op": "error", "reason": e }),
                     },
-                    Err(e) => serde_json::json!({ "op": "error", "reason": format!("Invalid pair_request: {e}") }),
+                    Err(e) => {
+                        serde_json::json!({ "op": "error", "reason": format!("Invalid pair_request: {e}") })
+                    }
                 };
                 let _ = write_ws_json(&mut stream, &reply, false);
                 break;
             }
             "auth" => {
                 let pid = val.get("peerId").and_then(|v| v.as_str()).unwrap_or("");
-                let cch = val.get("clientChallengeB64").and_then(|v| v.as_str()).unwrap_or("");
-                let tag = val.get("clientAuthTag").and_then(|v| v.as_str()).unwrap_or("");
+                let cch = val
+                    .get("clientChallengeB64")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("");
+                let tag = val
+                    .get("clientAuthTag")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("");
                 match verify_client_auth_in_root(vault_root, pid, &srv_ch, tag, cch) {
                     Ok(ver) => {
                         authed_peer_id = Some(pid.to_string());
@@ -1641,7 +1698,10 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                 let resp_msg: (String, serde_json::Value) = match opened.msg_type.as_str() {
                     "document_handoff" => {
                         if !peer_perms.allow_receive_documents {
-                            ("error".to_string(), serde_json::json!({"reason": "Peer lacks permission to send documents"}))
+                            (
+                                "error".to_string(),
+                                serde_json::json!({"reason": "Peer lacks permission to send documents"}),
+                            )
                         } else {
                             match serde_json::from_value::<LanDocumentHandoff>(opened.payload) {
                                 Ok(mut hd) => {
@@ -1649,27 +1709,44 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                                         hd.open_immediately = false;
                                     }
                                     match ingest_lan_document_handoff_in_root(vault_root, &hd) {
-                                        Ok(res) => ("handoff_ack".to_string(), serde_json::to_value(res).unwrap_or_default()),
-                                        Err(e) => ("error".to_string(), serde_json::json!({"reason": e})),
+                                        Ok(res) => (
+                                            "handoff_ack".to_string(),
+                                            serde_json::to_value(res).unwrap_or_default(),
+                                        ),
+                                        Err(e) => {
+                                            ("error".to_string(), serde_json::json!({"reason": e}))
+                                        }
                                     }
                                 }
-                                Err(e) => ("error".to_string(), serde_json::json!({"reason": format!("Invalid handoff payload: {e}")})),
+                                Err(e) => (
+                                    "error".to_string(),
+                                    serde_json::json!({"reason": format!("Invalid handoff payload: {e}")}),
+                                ),
                             }
                         }
                     }
                     "vault_pull" => {
                         if !peer_perms.allow_vault_sync {
-                            ("error".to_string(), serde_json::json!({"reason": "Peer lacks Vault sync permission"}))
+                            (
+                                "error".to_string(),
+                                serde_json::json!({"reason": "Peer lacks Vault sync permission"}),
+                            )
                         } else {
                             match build_lan_vault_snapshot_in_root(vault_root, Vec::new(), true) {
-                                Ok(snap) => ("vault_snapshot".to_string(), serde_json::to_value(snap).unwrap_or_default()),
+                                Ok(snap) => (
+                                    "vault_snapshot".to_string(),
+                                    serde_json::to_value(snap).unwrap_or_default(),
+                                ),
                                 Err(e) => ("error".to_string(), serde_json::json!({"reason": e})),
                             }
                         }
                     }
                     "vault_push" => {
                         if !peer_perms.allow_vault_sync {
-                            ("error".to_string(), serde_json::json!({"reason": "Peer lacks Vault sync permission"}))
+                            (
+                                "error".to_string(),
+                                serde_json::json!({"reason": "Peer lacks Vault sync permission"}),
+                            )
                         } else {
                             let ab64 = opened
                                 .payload
@@ -1677,7 +1754,10 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                                 .and_then(|v| v.as_str())
                                 .unwrap_or("");
                             match apply_lan_vault_snapshot_in_root(vault_root, ab64) {
-                                Ok(rep) => ("vault_sync_ack".to_string(), serde_json::to_value(rep).unwrap_or_default()),
+                                Ok(rep) => (
+                                    "vault_sync_ack".to_string(),
+                                    serde_json::to_value(rep).unwrap_or_default(),
+                                ),
                                 Err(e) => ("error".to_string(), serde_json::json!({"reason": e})),
                             }
                         }
@@ -1709,7 +1789,9 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
     Ok(())
 }
 
-fn ws_client_connect(ws_url: &str) -> Result<(TcpStream, BufReader<TcpStream>, serde_json::Value), String> {
+fn ws_client_connect(
+    ws_url: &str,
+) -> Result<(TcpStream, BufReader<TcpStream>, serde_json::Value), String> {
     let stripped = ws_url
         .trim()
         .strip_prefix("ws://")
@@ -1727,7 +1809,9 @@ fn ws_client_connect(ws_url: &str) -> Result<(TcpStream, BufReader<TcpStream>, s
     let req = format!(
         "GET {path} HTTP/1.1\r\nHost: {host_port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {ws_key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
     );
-    stream.write_all(req.as_bytes()).map_err(|e| e.to_string())?;
+    stream
+        .write_all(req.as_bytes())
+        .map_err(|e| e.to_string())?;
     stream.flush().map_err(|e| e.to_string())?;
 
     let cloned = stream.try_clone().map_err(|e| e.to_string())?;
@@ -1745,12 +1829,15 @@ fn ws_client_connect(ws_url: &str) -> Result<(TcpStream, BufReader<TcpStream>, s
     }
 
     let first_txt = read_ws_text(&mut reader, MAX_PREAUTH_WS_FRAME_BYTES)?;
-    let ch_val: serde_json::Value = serde_json::from_str(&first_txt)
-        .map_err(|e| format!("Invalid server challenge: {e}"))?;
+    let ch_val: serde_json::Value =
+        serde_json::from_str(&first_txt).map_err(|e| format!("Invalid server challenge: {e}"))?;
     Ok((stream, reader, ch_val))
 }
 
-pub fn ws_client_pair_in_root(vault_root: &Path, pair_uri: &str) -> Result<PublicPeerSummary, String> {
+pub fn ws_client_pair_in_root(
+    vault_root: &Path,
+    pair_uri: &str,
+) -> Result<PublicPeerSummary, String> {
     let (parsed, req) = build_pair_request_in_root(vault_root, pair_uri)?;
     let (mut stream, mut reader, _ch) = ws_client_connect(&parsed.ws_url)?;
     let mut val = serde_json::to_value(&req).map_err(|e| e.to_string())?;
@@ -1758,7 +1845,8 @@ pub fn ws_client_pair_in_root(vault_root: &Path, pair_uri: &str) -> Result<Publi
         m.insert("op".to_string(), serde_json::json!("pair_request"));
     }
     write_ws_json(&mut stream, &val, true)?;
-    let resp_val = read_ws_json_checked(&mut reader, MAX_PREAUTH_WS_FRAME_BYTES, "Pairing rejected")?;
+    let resp_val =
+        read_ws_json_checked(&mut reader, MAX_PREAUTH_WS_FRAME_BYTES, "Pairing rejected")?;
     let acc: PairAcceptedPayload =
         serde_json::from_value(resp_val).map_err(|e| format!("Invalid pair_accepted: {e}"))?;
     complete_client_pairing_in_root(vault_root, pair_uri, &acc)
@@ -1830,10 +1918,9 @@ fn ws_client_exchange_sealed(
     let out = serde_json::json!({ "op": "sealed", "envelope": env });
     write_ws_json(stream, &out, true)?;
     let resp_val = read_ws_json_checked(reader, MAX_AUTHED_WS_FRAME_BYTES, "Remote error")?;
-    let reply_env: EncryptedEnvelope = serde_json::from_value(
-        resp_val.get("envelope").cloned().unwrap_or_default(),
-    )
-    .map_err(|e| format!("Invalid encrypted reply: {e}"))?;
+    let reply_env: EncryptedEnvelope =
+        serde_json::from_value(resp_val.get("envelope").cloned().unwrap_or_default())
+            .map_err(|e| format!("Invalid encrypted reply: {e}"))?;
     let frame = open_peer_message_in_root(vault_root, peer_id, &reply_env)?;
     if frame.seq != seq + 1 {
         return Err(format!(
@@ -1948,7 +2035,12 @@ mod tests {
         for idx in 0..12 {
             let cv = tmp_vault(&format!("client_{idx}"));
             set_device_config_in_root(&cv, Some(&format!("Device-{idx}")), None, None).unwrap();
-            let offer = open_pairing_session_in_root(&host, Some("ws://127.0.0.1:47470/parabola-sync"), Some(60)).unwrap();
+            let offer = open_pairing_session_in_root(
+                &host,
+                Some("ws://127.0.0.1:47470/parabola-sync"),
+                Some(60),
+            )
+            .unwrap();
             let (_, req) = build_pair_request_in_root(&cv, &offer.pair_uri).unwrap();
             let accepted = handle_pair_request_in_root(&host, &req).unwrap();
             complete_client_pairing_in_root(&cv, &offer.pair_uri, &accepted).unwrap();
@@ -2058,32 +2150,36 @@ mod tests {
         .unwrap();
 
         let server = spawn_lan_ws_server_in_root(desktop.clone(), "127.0.0.1:0").unwrap();
-        let offer = open_pairing_session_in_root(&desktop, Some(&server.ws_url), Some(120)).unwrap();
+        let offer =
+            open_pairing_session_in_root(&desktop, Some(&server.ws_url), Some(120)).unwrap();
 
         // 1. Pair phone over live WebSocket
-        let paired_host = ws_client_pair_in_root(&phone, &offer.pair_uri).expect("ws pair succeeds");
+        let paired_host =
+            ws_client_pair_in_root(&phone, &offer.pair_uri).expect("ws pair succeeds");
 
         // 2. Unpaired attacker rejected on send / auth
-        assert!(ws_client_send_document_in_root(
-            &unpaired,
-            &paired_host.peer_id,
-            Some(&server.ws_url),
-            &LanDocumentHandoff {
-                kind: "chart_handoff".to_string(),
-                open_immediately: true,
-                target_case_id: None,
-                title: Some("Attacker Inject".to_string()),
-                filename: None,
-                chart: Some(CaseChartInput {
-                    label: "Rogue".to_string(),
-                    ..Default::default()
-                }),
-                calculation: None,
-                bundle_inputs: None,
-                content_base64: None,
-            },
-        )
-        .is_err());
+        assert!(
+            ws_client_send_document_in_root(
+                &unpaired,
+                &paired_host.peer_id,
+                Some(&server.ws_url),
+                &LanDocumentHandoff {
+                    kind: "chart_handoff".to_string(),
+                    open_immediately: true,
+                    target_case_id: None,
+                    title: Some("Attacker Inject".to_string()),
+                    filename: None,
+                    chart: Some(CaseChartInput {
+                        label: "Rogue".to_string(),
+                        ..Default::default()
+                    }),
+                    calculation: None,
+                    bundle_inputs: None,
+                    content_base64: None,
+                },
+            )
+            .is_err()
+        );
 
         // 3. Phone remotely sends a chart with openImmediately=true to Desktop!
         let handoff_ack = ws_client_send_document_in_root(
@@ -2133,7 +2229,9 @@ mod tests {
         );
         let desktop_cases = list_cases_in_dir(&desktop.join("cases"));
         assert!(
-            desktop_cases.iter().any(|c| c.title == "Phone Travel Chart"),
+            desktop_cases
+                .iter()
+                .any(|c| c.title == "Phone Travel Chart"),
             "Desktop must receive Phone's case; got: {desktop_cases:?}"
         );
         let _ = desktop_calc;

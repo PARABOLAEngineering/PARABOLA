@@ -791,6 +791,13 @@ dynamic _dispatchIntentPayloadInIsolate(String payloadJson) {
   }
 }
 
+/// Runs one intent payload on a fresh isolate. Top-level on purpose: a closure
+/// built inside a ParabolaBridge method can share a context that holds `this`,
+/// and the bridge's DynamicLibrary can't be sent to another isolate (JIT/debug
+/// builds then fail every async intent: the Vedic "Computation Notice").
+Future<dynamic> dispatchIntentInIsolate(String payload) =>
+    Isolate.run(() => _dispatchIntentPayloadInIsolate(payload));
+
 class ParabolaBridge {
   static final ParabolaBridge _instance = ParabolaBridge._internal();
   factory ParabolaBridge() => _instance;
@@ -898,7 +905,7 @@ class ParabolaBridge {
     if (Platform.environment['FLUTTER_TEST'] == 'true') {
       return Future<dynamic>.microtask(() => dispatchIntent(payload));
     }
-    return Isolate.run(() => _dispatchIntentPayloadInIsolate(payload));
+    return dispatchIntentInIsolate(payload);
   }
 
   // ─── Body & System Registry ─────────────────────────────────────────────────
@@ -3043,6 +3050,46 @@ class ParabolaBridge {
         'payload',
       );
 
+  /// Compiles a motion script (see Motion Studio) into `{title, spec, warnings}`;
+  /// `spec` is a MediaProductionSpec. Throws-free: errors come back as
+  /// `{'error': 'line N: ...'}`.
+  Map<String, dynamic>? compileMotionScript(
+    String source, {
+    required double jdNow,
+    double? lat,
+    double? lon,
+    String? outputPath,
+  }) {
+    try {
+      return _dispatchMap(
+        {
+          'CompileMotionScript': {
+            'source': source,
+            'options': {
+              'jdNow': jdNow,
+              'lat': lat,
+              'lon': lon,
+              'outputPath': outputPath,
+            },
+          },
+        },
+        'MotionScriptCompiled',
+        'compiled',
+      );
+    } on StateError catch (e) {
+      return {'error': e.message};
+    }
+  }
+
+  /// Renders a MediaProductionSpec to a video file (desktop: needs ffmpeg and
+  /// the Flutter render worker). Returns the MediaProductionResult.
+  Map<String, dynamic>? renderMediaProduction(Map<String, dynamic> spec) =>
+      _dispatchMap(
+        {'RenderMediaProduction': {'spec': spec}},
+        'MediaProduction',
+        'result',
+      );
+
   Map<String, dynamic>? stageStickerPack({
     required String outputDir,
     required double jdUt,
@@ -3051,10 +3098,12 @@ class ParabolaBridge {
     double lon = -0.0015,
     String hsys = 'W',
     String? title,
+    List<Map<String, dynamic>> custom = const [],
   }) =>
       _dispatchMap(
         {
           'StageStickerPack': {
+            'custom': custom,
             'output_dir': outputDir,
             'jd_ut': jdUt,
             'has_location': hasLocation,

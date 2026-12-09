@@ -42,7 +42,7 @@ pub enum StickerSubcommand {
         #[arg(long)]
         json: bool,
     },
-    /// Stage a full 5-sticker pack + 96x96 tray icon + manifest.json
+    /// Stage the full sticker pack + 96x96 tray icon + manifest.json
     Pack {
         #[arg(long, default_value = "/tmp/parabola_stickers")]
         out_dir: String,
@@ -154,6 +154,7 @@ pub fn handle_stickers_cli(args: StickerArgs) -> RecoveryResult<()> {
                 lon,
                 hsys,
                 title,
+                custom: Vec::new(),
             }) {
                 CommandResult::StickerPackStaged { manifest } => {
                     if json {

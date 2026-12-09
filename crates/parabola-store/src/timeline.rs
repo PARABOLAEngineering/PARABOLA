@@ -21,14 +21,14 @@ use crate::analysis::{
 };
 use crate::bodies::{DEFAULT_BODY_IDS, body_name};
 use crate::cases::{get_case, record_to_chart_input};
-use crate::tropical::timing::{
-    DIURNAL_FIRDARIA, NOCTURNAL_FIRDARIA, PROFECTION_HOUSES, compute_firdaria_for_year,
-};
 use crate::patterns::{
     DE441_SEARCH_MAX_JD, DE441_SEARCH_MIN_JD, build_preset_pattern_query, current_utc_jd,
     find_celestial_patterns, format_deep_time_jd, gregorian_year_to_jd,
 };
 use crate::serde_defaults::{default_hsys, default_true};
+use crate::tropical::timing::{
+    DIURNAL_FIRDARIA, NOCTURNAL_FIRDARIA, PROFECTION_HOUSES, compute_firdaria_for_year,
+};
 use crate::zodiac::{Sign, sign_name};
 use crate::zr::{ZRPeriod, compute_l1, compute_subperiods};
 
@@ -407,8 +407,16 @@ pub fn parse_flexible_timeline_date(raw: &str) -> Result<f64, String> {
             .parse()
             .map_err(|_| format!("Invalid historical year '{trimmed}'"))?;
         let astro_year = if is_bce { 1 - raw_yr } else { raw_yr };
-        let month: i32 = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1).clamp(1, 12);
-        let day: i32 = parts.get(2).and_then(|s| s.parse().ok()).unwrap_or(1).clamp(1, 31);
+        let month: i32 = parts
+            .get(1)
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(1)
+            .clamp(1, 12);
+        let day: i32 = parts
+            .get(2)
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(1)
+            .clamp(1, 31);
         let jd = unsafe { swe_julday(astro_year, month, day, 0.0, SE_GREG_CAL as i32) };
         return Ok(jd.clamp(DE441_SEARCH_MIN_JD, DE441_SEARCH_MAX_JD));
     }
@@ -486,7 +494,9 @@ fn phase_name_from_elong(phase_deg: f64) -> String {
 }
 
 fn moon_phase_from_planets(jd_ut: f64, planets: &[AnalyzedPlanet]) -> (f64, String) {
-    let sun = planets.iter().find(|p| p.id == SE_SUN as i32 || p.name == "Sun");
+    let sun = planets
+        .iter()
+        .find(|p| p.id == SE_SUN as i32 || p.name == "Sun");
     let moon = planets
         .iter()
         .find(|p| p.id == SE_MOON as i32 || p.name == "Moon");
@@ -597,15 +607,23 @@ fn extract_ring_lot_lons(
             .iter()
             .find(|l| {
                 l.name.eq_ignore_ascii_case(needle)
-                    || l.name.to_ascii_lowercase().contains(&needle.to_ascii_lowercase())
+                    || l.name
+                        .to_ascii_lowercase()
+                        .contains(&needle.to_ascii_lowercase())
             })
             .map(|l| l.lon.rem_euclid(360.0))
     };
     let mut fortune = find_lot("Fortune");
     let mut spirit = find_lot("Spirit");
     if fortune.is_none() || spirit.is_none() {
-        let sun = analysis.planets.iter().find(|p| p.id == SE_SUN as i32 || p.name == "Sun");
-        let moon = analysis.planets.iter().find(|p| p.id == SE_MOON as i32 || p.name == "Moon");
+        let sun = analysis
+            .planets
+            .iter()
+            .find(|p| p.id == SE_SUN as i32 || p.name == "Sun");
+        let moon = analysis
+            .planets
+            .iter()
+            .find(|p| p.id == SE_MOON as i32 || p.name == "Moon");
         if let (Some(s), Some(m)) = (sun, moon) {
             let (f_lon, s_lon) = if analysis.is_day_chart {
                 (
@@ -628,8 +646,16 @@ fn extract_ring_lot_lons(
 fn resolve_reference_rings(spec: &TimelineSpec, bodies: &[i32]) -> Vec<TimelineReferenceRing> {
     let evaluate_ref = |rc: &TimelineReferenceChart| -> Option<TimelineReferenceRing> {
         let jd = rc.jd_ut.clamp(DE441_SEARCH_MIN_JD, DE441_SEARCH_MAX_JD);
-        let eff_lat = if rc.has_location { rc.lat.clamp(-89.9, 89.9) } else { 0.0 };
-        let eff_lon = if rc.has_location { rc.lon.clamp(-180.0, 180.0) } else { 0.0 };
+        let eff_lat = if rc.has_location {
+            rc.lat.clamp(-89.9, 89.9)
+        } else {
+            0.0
+        };
+        let eff_lon = if rc.has_location {
+            rc.lon.clamp(-180.0, 180.0)
+        } else {
+            0.0
+        };
         let eff_hsys = if rc.has_location && !rc.hsys.trim().is_empty() {
             rc.hsys.as_str()
         } else {
@@ -671,7 +697,11 @@ fn resolve_reference_rings(spec: &TimelineSpec, bodies: &[i32]) -> Vec<TimelineR
             has_houses: rc.has_location,
             asc: if rc.has_location { analysis.asc } else { 0.0 },
             mc: if rc.has_location { analysis.mc } else { 0.0 },
-            cusps: if rc.has_location { analysis.cusps } else { Vec::new() },
+            cusps: if rc.has_location {
+                analysis.cusps
+            } else {
+                Vec::new()
+            },
             planets,
             is_day_chart: analysis.is_day_chart,
             fortune_lon,
@@ -681,9 +711,17 @@ fn resolve_reference_rings(spec: &TimelineSpec, bodies: &[i32]) -> Vec<TimelineR
 
     if !spec.reference_charts.is_empty() {
         if spec.reference_charts.len() > 1 {
-            return spec.reference_charts.par_iter().filter_map(evaluate_ref).collect();
+            return spec
+                .reference_charts
+                .par_iter()
+                .filter_map(evaluate_ref)
+                .collect();
         }
-        return spec.reference_charts.iter().filter_map(evaluate_ref).collect();
+        return spec
+            .reference_charts
+            .iter()
+            .filter_map(evaluate_ref)
+            .collect();
     }
 
     if let Some(ref_jd) = spec.reference_jd_ut {
@@ -911,8 +949,14 @@ fn score_bucket_activity(
             if tw <= 0.0 {
                 continue;
             }
-            let mut per_ring_best: Vec<(&TimelineReferenceRing, f64, String, String, String, bool)> =
-                Vec::new();
+            let mut per_ring_best: Vec<(
+                &TimelineReferenceRing,
+                f64,
+                String,
+                String,
+                String,
+                bool,
+            )> = Vec::new();
             let mut planet_ring_sum = 0.0_f64;
 
             for ring in rings {
@@ -924,7 +968,9 @@ fn score_bucket_activity(
 
                 for base in &ring.planets {
                     for (asp_name, asp_glyph, exact, max_orb, asp_w) in ASPECT_WEIGHTS {
-                        if let Some((orb, tight_sq)) = eval_aspect_orb(p.lon, base.lon, *exact, *max_orb) {
+                        if let Some((orb, tight_sq)) =
+                            eval_aspect_orb(p.lon, base.lon, *exact, *max_orb)
+                        {
                             let is_same = p.id == base.id;
                             let personal_pair = is_personal_transit_pair(p.id, base.id, asp_name);
                             let return_mult = if is_same && *asp_name == "Conjunction" {
@@ -939,14 +985,20 @@ fn score_bucket_activity(
                                 * *asp_w
                                 * tight_sq
                                 * return_mult;
-                            let val = if personal_pair { raw_val } else { raw_val * 0.15 };
+                            let val = if personal_pair {
+                                raw_val
+                            } else {
+                                raw_val * 0.15
+                            };
                             planet_ring_sum += val;
 
                             if personal_pair && val > ring_max_w {
                                 ring_max_w = val;
                                 let p_glyph = planet_glyph_for_id(p.id);
                                 let b_glyph = planet_glyph_for_id(base.id);
-                                if is_same && (*asp_name == "Conjunction" || *asp_name == "Opposition") {
+                                if is_same
+                                    && (*asp_name == "Conjunction" || *asp_name == "Opposition")
+                                {
                                     let kind = if *asp_name == "Conjunction" {
                                         "Return"
                                     } else {
@@ -964,7 +1016,8 @@ fn score_bucket_activity(
                                         "{p_glyph}{asp_glyph}{b_glyph} {} {asp_name} {} ({:.1}°)",
                                         p.name, base.name, orb
                                     );
-                                    ring_best_title = format!("{} {asp_name} {}", p.name, base.name);
+                                    ring_best_title =
+                                        format!("{} {asp_name} {}", p.name, base.name);
                                     ring_best_glyph = format!("{p_glyph}{asp_glyph}{b_glyph}");
                                     ring_best_return = false;
                                 }
@@ -978,7 +1031,9 @@ fn score_bucket_activity(
                 if ring.has_houses {
                     for (angle_name, angle_lon) in [("ASC", ring.asc), ("MC", ring.mc)] {
                         for (asp_name, asp_glyph, exact, max_orb, asp_w) in ASPECT_WEIGHTS {
-                            if let Some((orb, tight_sq)) = eval_aspect_orb(p.lon, angle_lon, *exact, *max_orb) {
+                            if let Some((orb, tight_sq)) =
+                                eval_aspect_orb(p.lon, angle_lon, *exact, *max_orb)
+                            {
                                 let major_angle = *asp_name != "Quincunx";
                                 let raw_val = tw * 1.60 * *asp_w * tight_sq;
                                 let val = if major_angle { raw_val } else { raw_val * 0.15 };
@@ -1058,12 +1113,14 @@ fn score_bucket_activity(
                     continue;
                 }
                 for (asp_name, asp_glyph, exact, max_orb, asp_w) in ASPECT_WEIGHTS {
-                    if let Some((orb, tight_sq)) = eval_aspect_orb(pa.lon, pb.lon, *exact, *max_orb) {
-                        let synodic_mult = if is_outer_synodic_body(pa.id) && is_outer_synodic_body(pb.id) {
-                            1.45
-                        } else {
-                            1.0
-                        };
+                    if let Some((orb, tight_sq)) = eval_aspect_orb(pa.lon, pb.lon, *exact, *max_orb)
+                    {
+                        let synodic_mult =
+                            if is_outer_synodic_body(pa.id) && is_outer_synodic_body(pb.id) {
+                                1.45
+                            } else {
+                                1.0
+                            };
                         let val = (wa * wb).sqrt() * *asp_w * tight_sq * synodic_mult;
                         total_score += val;
                         if val > best_weight {
@@ -1134,10 +1191,7 @@ fn score_bucket_activity(
     }
 }
 
-pub fn evaluate_timeline_frame(
-    spec: &TimelineSpec,
-    jd_ut: f64,
-) -> Result<TimelineFrame, String> {
+pub fn evaluate_timeline_frame(spec: &TimelineSpec, jd_ut: f64) -> Result<TimelineFrame, String> {
     let norm = spec.clone().normalized();
     let clamped_jd = jd_ut.clamp(DE441_SEARCH_MIN_JD, DE441_SEARCH_MAX_JD);
     let span = (norm.jd_end_ut - norm.jd_start_ut).max(1.0 / 1440.0);
@@ -1188,7 +1242,11 @@ pub fn evaluate_timeline_frame(
     );
 
     let mut planets = analysis.planets;
-    let (armc, vertex) = if norm.has_location { (analysis.armc, analysis.vertex) } else { (0.0, 0.0) };
+    let (armc, vertex) = if norm.has_location {
+        (analysis.armc, analysis.vertex)
+    } else {
+        (0.0, 0.0)
+    };
     let (has_houses, cusps, lots, asc, mc, dsc, ic, is_day_chart, location_name) =
         if norm.has_location {
             (
@@ -1308,9 +1366,8 @@ fn build_chapters_from_samples(
     // Filter to [start, end], prioritize return/peak/custom markers, deduplicate close markers, cap at 64, and sort chronologically
     raw.retain(|c| c.jd_ut >= spec.jd_start_ut && c.jd_ut <= spec.jd_end_ut);
 
-    let is_priority = |c: &TimelineChapterMarker| {
-        matches!(c.category.as_str(), "custom" | "return" | "peak")
-    };
+    let is_priority =
+        |c: &TimelineChapterMarker| matches!(c.category.as_str(), "custom" | "return" | "peak");
     let mut priority: Vec<TimelineChapterMarker> =
         raw.iter().filter(|c| is_priority(c)).cloned().collect();
     let mut normal: Vec<TimelineChapterMarker> =
@@ -1412,7 +1469,13 @@ fn append_mundane_chapters(
 ) {
     let span_days = (spec.jd_end_ut - spec.jd_start_ut).max(1.0 / 1440.0);
     let tracked_ingress_bodies: Vec<i32> = if span_days <= 45.0 {
-        vec![SE_SUN as i32, SE_MOON as i32, SE_MERCURY as i32, SE_VENUS as i32, SE_MARS as i32]
+        vec![
+            SE_SUN as i32,
+            SE_MOON as i32,
+            SE_MERCURY as i32,
+            SE_VENUS as i32,
+            SE_MARS as i32,
+        ]
     } else if span_days <= 450.0 {
         vec![
             SE_SUN as i32,
@@ -1432,7 +1495,12 @@ fn append_mundane_chapters(
             SE_PLUTO as i32,
         ]
     } else {
-        vec![SE_SATURN as i32, SE_URANUS as i32, SE_NEPTUNE as i32, SE_PLUTO as i32]
+        vec![
+            SE_SATURN as i32,
+            SE_URANUS as i32,
+            SE_NEPTUNE as i32,
+            SE_PLUTO as i32,
+        ]
     };
 
     for win in samples.windows(2) {
@@ -1470,7 +1538,11 @@ fn append_mundane_chapters(
                     jd_ut: exact_jd,
                     progress: 0.0,
                     display_utc: String::new(),
-                    title: format!("{} enters {}", body_name(bid), sign_short_name(pb.sign_index)),
+                    title: format!(
+                        "{} enters {}",
+                        body_name(bid),
+                        sign_short_name(pb.sign_index)
+                    ),
                     category: "ingress".to_string(),
                     glyph: planet_glyph_for_id(bid).to_string(),
                     lens_id: None,
@@ -1515,7 +1587,13 @@ fn append_mundane_chapters(
 
         // 3. Stations retrograde / direct on medium windows
         if (14.0..=4500.0).contains(&span_days) {
-            for &bid in &[SE_MERCURY as i32, SE_VENUS as i32, SE_MARS as i32, SE_JUPITER as i32, SE_SATURN as i32] {
+            for &bid in &[
+                SE_MERCURY as i32,
+                SE_VENUS as i32,
+                SE_MARS as i32,
+                SE_JUPITER as i32,
+                SE_SATURN as i32,
+            ] {
                 let Some(pa) = pa_list.iter().find(|p| p.id == bid) else {
                     continue;
                 };
@@ -1528,7 +1606,11 @@ fn append_mundane_chapters(
                             .map(|r| r.1)
                             .unwrap_or(0.0)
                     });
-                    let dir_label = if pb.is_retrograde { "Stations Rx" } else { "Stations Direct" };
+                    let dir_label = if pb.is_retrograde {
+                        "Stations Rx"
+                    } else {
+                        "Stations Direct"
+                    };
                     raw.push(TimelineChapterMarker {
                         id: format!("sta_{bid}_{}", exact_jd.round() as i64),
                         jd_ut: exact_jd,
@@ -1618,10 +1700,10 @@ fn sign_short_abbrev(s: Sign) -> &'static str {
 fn zr_angularity_tier(sign: Sign, fortune_sign: Sign) -> u8 {
     let dist = ((sign as i32) - (fortune_sign as i32)).rem_euclid(12);
     match dist {
-        0 | 9 => 2,  // 1st or 10th from Fortune (highest angular stakes)
-        3 | 6 => 1,  // 4th or 7th from Fortune (angular pivot)
+        0 | 9 => 2,          // 1st or 10th from Fortune (highest angular stakes)
+        3 | 6 => 1,          // 4th or 7th from Fortune (angular pivot)
         1 | 4 | 7 | 10 => 3, // Succedent
-        _ => 4,      // Cadent
+        _ => 4,              // Cadent
     }
 }
 
@@ -1643,7 +1725,10 @@ fn normalize_activity_scores(raw_scores: &[f64]) -> Vec<f64> {
         .iter()
         .map(|&s| {
             if range > 1e-6 {
-                let n = ((s - min_s) / range).clamp(0.0, 1.0).powf(0.85).clamp(0.0, 1.0);
+                let n = ((s - min_s) / range)
+                    .clamp(0.0, 1.0)
+                    .powf(0.85)
+                    .clamp(0.0, 1.0);
                 (n * 1000.0).round() / 1000.0
             } else {
                 0.0
@@ -1690,7 +1775,9 @@ where
             continue;
         };
         if let Some(tgap) = dedupe_title_gap
-            && chosen.iter().any(|(cp, ct)| ct == &title && (*cp - p).abs() < tgap)
+            && chosen
+                .iter()
+                .any(|(cp, ct)| ct == &title && (*cp - p).abs() < tgap)
         {
             continue;
         }
@@ -1775,7 +1862,11 @@ fn normalize_and_extract_track_peaks(
         }
     }
     chapters.retain(|c| c.jd_ut >= spec.jd_start_ut && c.jd_ut <= spec.jd_end_ut);
-    chapters.sort_by(|a, b| a.jd_ut.partial_cmp(&b.jd_ut).unwrap_or(std::cmp::Ordering::Equal));
+    chapters.sort_by(|a, b| {
+        a.jd_ut
+            .partial_cmp(&b.jd_ut)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
     chapters.truncate(peak_cap);
 
     TimelineActivityTrack {
@@ -1811,7 +1902,11 @@ fn build_zr_activity_track(
 ) -> TimelineActivityTrack {
     let start_sign = Sign::from_index((lot_lon.rem_euclid(360.0) / 30.0).floor() as usize);
     let fortune_sign = Sign::from_index((fortune_lon.rem_euclid(360.0) / 30.0).floor() as usize);
-    let lot_tag = if id == "zr_spirit" { "Spirit" } else { "Fortune" };
+    let lot_tag = if id == "zr_spirit" {
+        "Spirit"
+    } else {
+        "Fortune"
+    };
 
     let mut raw_scores = vec![0.0_f64; sample_jds.len()];
     let mut labels: Vec<Option<String>> = vec![None; sample_jds.len()];
@@ -1827,7 +1922,9 @@ fn build_zr_activity_track(
         let l2 = compute_subperiods(&l1, 2);
         let l2_overlap: Vec<ZRPeriod> = l2
             .iter()
-            .filter(|p| p.end_jd >= spec.jd_start_ut - 365.0 && p.start_jd <= spec.jd_end_ut + 365.0)
+            .filter(|p| {
+                p.end_jd >= spec.jd_start_ut - 365.0 && p.start_jd <= spec.jd_end_ut + 365.0
+            })
             .cloned()
             .collect();
         let l3 = compute_subperiods(&l2_overlap, 3);
@@ -1848,7 +1945,9 @@ fn build_zr_activity_track(
             };
 
             let p2 = find_zr_active(&l2, jd);
-            let t2 = p2.map(|p| zr_angularity_tier(p.sign, fortune_sign)).unwrap_or(4);
+            let t2 = p2
+                .map(|p| zr_angularity_tier(p.sign, fortune_sign))
+                .unwrap_or(4);
             if let Some(p2) = p2 {
                 s += match t2 {
                     2 => 3.2,
@@ -1865,7 +1964,9 @@ fn build_zr_activity_track(
             }
 
             let p3 = find_zr_active(&l3, jd);
-            let t3 = p3.map(|p| zr_angularity_tier(p.sign, fortune_sign)).unwrap_or(4);
+            let t3 = p3
+                .map(|p| zr_angularity_tier(p.sign, fortune_sign))
+                .unwrap_or(4);
             if let Some(p3) = p3 {
                 s += match t3 {
                     2 => 1.5,
@@ -1900,7 +2001,9 @@ fn build_zr_activity_track(
                 continue;
             }
             let p1_opt = p2.parent.and_then(|pi| l1.get(pi));
-            let t1 = p1_opt.map(|p| zr_angularity_tier(p.sign, fortune_sign)).unwrap_or(4);
+            let t1 = p1_opt
+                .map(|p| zr_angularity_tier(p.sign, fortune_sign))
+                .unwrap_or(4);
             let t2 = zr_angularity_tier(p2.sign, fortune_sign);
             if p2.is_lob || (t1 <= 2 && t2 <= 2) || t2 == 2 {
                 let rank = if p2.is_lob {
@@ -1974,7 +2077,10 @@ fn build_zr_activity_track(
     let min_jd_gap = (span_days * 0.03).max(2.0);
     let mut picked: Vec<TimelineChapterMarker> = Vec::new();
     for (_, ch) in structural_chapters {
-        if picked.iter().any(|e| (e.jd_ut - ch.jd_ut).abs() < min_jd_gap) {
+        if picked
+            .iter()
+            .any(|e| (e.jd_ut - ch.jd_ut).abs() < min_jd_gap)
+        {
             continue;
         }
         picked.push(ch);
@@ -2002,7 +2108,11 @@ fn build_zr_activity_track(
         0.45,
         0.04,
         10,
-        if picked.is_empty() { None } else { Some(picked) },
+        if picked.is_empty() {
+            None
+        } else {
+            Some(picked)
+        },
     )
 }
 
@@ -2107,7 +2217,8 @@ fn build_progressions_and_solar_arc_tracks(
 
             // Secondary Progressed Mercury/Venus/Mars stations & sign ingresses
             for bp in pos {
-                if bp.id == SE_MERCURY as i32 || bp.id == SE_VENUS as i32 || bp.id == SE_MARS as i32 {
+                if bp.id == SE_MERCURY as i32 || bp.id == SE_VENUS as i32 || bp.id == SE_MARS as i32
+                {
                     let rx_flip = i > 0
                         && prog_positions[i - 1]
                             .as_ref()
@@ -2167,7 +2278,8 @@ fn build_progressions_and_solar_arc_tracks(
                         if is_moon && asp_name == "Trine" {
                             continue;
                         }
-                        if let Some((_, t_sq)) = eval_aspect_orb(bp.lon, natal.lon, exact, max_orb) {
+                        if let Some((_, t_sq)) = eval_aspect_orb(bp.lon, natal.lon, exact, max_orb)
+                        {
                             let val = (if is_moon { 1.6 } else { 2.6 }) * asp_w * t_sq;
                             score += val;
                             if val > best_w {
@@ -2180,8 +2292,12 @@ fn build_progressions_and_solar_arc_tracks(
                 }
                 if primary.has_houses {
                     for (ang_name, ang_lon) in [("ASC", primary.asc), ("MC", primary.mc)] {
-                        for (asp_g, exact, asp_w) in [("☌", 0.0, 1.55), ("☍", 180.0, 1.3), ("□", 90.0, 1.2)] {
-                            if let Some((_, t_sq)) = eval_aspect_orb(bp.lon, ang_lon, exact, max_orb) {
+                        for (asp_g, exact, asp_w) in
+                            [("☌", 0.0, 1.55), ("☍", 180.0, 1.3), ("□", 90.0, 1.2)]
+                        {
+                            if let Some((_, t_sq)) =
+                                eval_aspect_orb(bp.lon, ang_lon, exact, max_orb)
+                            {
                                 let val = (if is_moon { 1.5 } else { 2.5 }) * asp_w * t_sq;
                                 score += val;
                                 if val > best_w {
@@ -2436,7 +2552,11 @@ fn build_profection_firdaria_track(
         0.40,
         0.04,
         10,
-        if chapters.is_empty() { None } else { Some(chapters) },
+        if chapters.is_empty() {
+            None
+        } else {
+            Some(chapters)
+        },
     )
 }
 
@@ -2527,9 +2647,8 @@ fn build_personal_activity_tracks(
     let want_prog = wants("progressions");
     let want_sa = wants("solar_arc");
     if want_prog || want_sa {
-        let (prog_t, sa_t) = build_progressions_and_solar_arc_tracks(
-            want_prog, want_sa, primary, sample_jds, spec,
-        );
+        let (prog_t, sa_t) =
+            build_progressions_and_solar_arc_tracks(want_prog, want_sa, primary, sample_jds, spec);
         if let Some(t) = prog_t {
             tracks.push(t);
         }
@@ -2720,10 +2839,12 @@ pub fn build_timeline_manifest(spec: TimelineSpec) -> Result<TimelineManifest, S
     }
 
     let keyframes: Vec<TimelineKeyframe> = pending.into_iter().map(|e| e.kf).collect();
-    let chapters = build_chapters_from_samples(&spec, &chapter_samples, extra_peaks, &activity_mode);
+    let chapters =
+        build_chapters_from_samples(&spec, &chapter_samples, extra_peaks, &activity_mode);
     let activity_tracks = if activity_mode == "transits" && !reference_rings.is_empty() {
         let t_scores: Vec<f64> = keyframes.iter().map(|k| k.activity_score).collect();
-        let t_labels: Vec<Option<String>> = keyframes.iter().map(|k| k.activity_label.clone()).collect();
+        let t_labels: Vec<Option<String>> =
+            keyframes.iter().map(|k| k.activity_label.clone()).collect();
         build_personal_activity_tracks(
             &spec,
             &reference_rings,
@@ -2819,7 +2940,9 @@ pub fn generate_auto_timeline(req: &AutoTimelineRequest) -> Result<TimelineManif
     }
 
     let base_jd = case_jd.unwrap_or(now_jd);
-    let base_year = req.year.unwrap_or_else(|| format_deep_time_jd(base_jd).year);
+    let base_year = req
+        .year
+        .unwrap_or_else(|| format_deep_time_jd(base_jd).year);
     let mut auto_keyframes = DEFAULT_TIMELINE_KEYFRAMES;
 
     let (title, jd_start, jd_end, ref_jd, custom_chapters) = match kind_norm.as_str() {
@@ -3161,8 +3284,14 @@ mod tests {
             .iter()
             .map(|k| k.activity_normalized)
             .fold(1.0_f64, f64::min);
-        assert!(max_norm > 0.8, "Expected strong activity peaks, got max {max_norm}");
-        assert!(min_norm < 0.4, "Expected clear valleys between peaks, got min {min_norm}");
+        assert!(
+            max_norm > 0.8,
+            "Expected strong activity peaks, got max {max_norm}"
+        );
+        assert!(
+            min_norm < 0.4,
+            "Expected clear valleys between peaks, got min {min_norm}"
+        );
 
         let peaks: Vec<&TimelineKeyframe> = manifest
             .keyframes
@@ -3221,11 +3350,17 @@ mod tests {
         let mid_frame = evaluate_timeline_frame(&manifest.spec, 0.5 * (start + end)).unwrap();
         assert!(mid_frame.activity_score > 0.0);
         assert!(
-            mid_frame.cross_aspects.iter().any(|a| a.body_b.contains("(Natal)")),
+            mid_frame
+                .cross_aspects
+                .iter()
+                .any(|a| a.body_b.contains("(Natal)")),
             "Expected cross aspects tagged with (Natal)"
         );
         assert!(
-            mid_frame.cross_aspects.iter().any(|a| a.body_b.contains("(Partner)")),
+            mid_frame
+                .cross_aspects
+                .iter()
+                .any(|a| a.body_b.contains("(Partner)")),
             "Expected cross aspects tagged with (Partner)"
         );
     }
@@ -3419,7 +3554,12 @@ mod tests {
                 !track.chapters.is_empty(),
                 "Expected promoted peak chapters for {expected_id} across 120Y lifespan"
             );
-            assert!(track.chapters.iter().all(|c| c.lens_id.as_deref() == Some(expected_id)));
+            assert!(
+                track
+                    .chapters
+                    .iter()
+                    .all(|c| c.lens_id.as_deref() == Some(expected_id))
+            );
         }
 
         // Mundane timeline without natal reference keeps personal tracks empty
@@ -3492,7 +3632,9 @@ mod tests {
         let venus_ing = ven_rx
             .chapters
             .iter()
-            .find(|c| c.category == "ingress" && c.title.contains("Venus") && c.title.contains("Pis"))
+            .find(|c| {
+                c.category == "ingress" && c.title.contains("Venus") && c.title.contains("Pis")
+            })
             .expect("Expected Venus retrograde ingress into Pisces");
         let expected_rx_jd = unsafe { swe_julday(2025, 3, 27, 8.67, SE_GREG_CAL as i32) };
         assert!(

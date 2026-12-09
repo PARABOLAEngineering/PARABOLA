@@ -71,8 +71,18 @@ pub struct ParsedDateTime {
 }
 
 const MONTHS: [&str; 12] = [
-    "january", "february", "march", "april", "may", "june", "july", "august",
-    "september", "october", "november", "december",
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
 ];
 
 fn month_from_word(w: &str) -> Option<u32> {
@@ -82,12 +92,22 @@ fn month_from_word(w: &str) -> Option<u32> {
     }
     MONTHS
         .iter()
-        .position(|m| m.starts_with(w) || (w.len() >= 4 && m.get(..4).is_some_and(|p| w.starts_with(p))))
+        .position(|m| {
+            m.starts_with(w) || (w.len() >= 4 && m.get(..4).is_some_and(|p| w.starts_with(p)))
+        })
         .map(|i| i as u32 + 1)
         .or(if w == "sept" { Some(9) } else { None })
 }
 
-const WEEKDAYS: [&str; 7] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+const WEEKDAYS: [&str; 7] = [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+];
 
 fn is_weekday(w: &str) -> bool {
     let w = w.trim_end_matches('.');
@@ -133,7 +153,10 @@ fn parse_offset(s: &str) -> Option<i32> {
     let (h, m) = if let Some((h, m)) = rest.split_once(':') {
         (h.parse::<i32>().ok()?, m.parse::<i32>().ok()?)
     } else if rest.len() == 4 {
-        (rest[..2].parse::<i32>().ok()?, rest[2..].parse::<i32>().ok()?)
+        (
+            rest[..2].parse::<i32>().ok()?,
+            rest[2..].parse::<i32>().ok()?,
+        )
     } else {
         (rest.parse::<i32>().ok()?, 0)
     };
@@ -163,9 +186,17 @@ fn parse_time_token(tok: &str, next: Option<&str>) -> Option<(TimeOfDay, bool)> 
     }
     let (body, mut meridiem, consumed_next) = {
         let lower = tok;
-        if let Some(b) = lower.strip_suffix("am").or_else(|| lower.strip_suffix("a.m.")).or_else(|| lower.strip_suffix('a')) {
+        if let Some(b) = lower
+            .strip_suffix("am")
+            .or_else(|| lower.strip_suffix("a.m."))
+            .or_else(|| lower.strip_suffix('a'))
+        {
             (b, Some(false), false)
-        } else if let Some(b) = lower.strip_suffix("pm").or_else(|| lower.strip_suffix("p.m.")).or_else(|| lower.strip_suffix('p')) {
+        } else if let Some(b) = lower
+            .strip_suffix("pm")
+            .or_else(|| lower.strip_suffix("p.m."))
+            .or_else(|| lower.strip_suffix('p'))
+        {
             (b, Some(true), false)
         } else {
             match next {
@@ -178,7 +209,10 @@ fn parse_time_token(tok: &str, next: Option<&str>) -> Option<(TimeOfDay, bool)> 
     if body.is_empty() || !body.chars().next()?.is_ascii_digit() {
         return None;
     }
-    let parts: Vec<&str> = body.split([':', '.', 'h']).filter(|p| !p.is_empty()).collect();
+    let parts: Vec<&str> = body
+        .split([':', '.', 'h'])
+        .filter(|p| !p.is_empty())
+        .collect();
     // A bare number is a time only with am/pm ("6pm"), or "18h".
     if parts.len() == 1 && meridiem.is_none() && !body.ends_with('h') {
         return None;
@@ -208,18 +242,33 @@ fn parse_time_token(tok: &str, next: Option<&str>) -> Option<(TimeOfDay, bool)> 
         None if h > 23 => return None,
         None => {}
     }
-    Some((TimeOfDay::Exact { hour: h, minute: m, second: s }, consumed_next))
+    Some((
+        TimeOfDay::Exact {
+            hour: h,
+            minute: m,
+            second: s,
+        },
+        consumed_next,
+    ))
 }
 
 fn expand_two_digit_year(y: i32, today: NaiveDate) -> i32 {
     let this = today.year() % 100;
     let century = today.year() - this;
-    if y <= this + 10 { century + y } else { century - 100 + y }
+    if y <= this + 10 {
+        century + y
+    } else {
+        century - 100 + y
+    }
 }
 
 /// Parses free text into calendar fields. [today] anchors words like
 /// "tomorrow" and two-digit years.
-pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Result<ParsedDateTime, String> {
+pub fn parse_datetime_input(
+    raw: &str,
+    order: DateOrder,
+    today: NaiveDate,
+) -> Result<ParsedDateTime, String> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return Err("Type a date, like Dec 2 2026 6:12 pm".to_string());
@@ -227,19 +276,44 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
     let lower = trimmed.to_lowercase();
     let mut notes = Vec::new();
     let mk = |year, month, day, time, zone, jd_ut, is_now, notes| ParsedDateTime {
-        year, month, day, time, zone, jd_ut, is_now, notes,
+        year,
+        month,
+        day,
+        time,
+        zone,
+        jd_ut,
+        is_now,
+        notes,
     };
 
     // Julian Days and epochs.
     if lower == "j2000" || lower == "j2000.0" {
-        return Ok(mk(2000, Some(1), Some(1), TimeOfDay::Noon, Some(ZoneSpec::Offset(0)), Some(2451545.0), false, notes));
+        return Ok(mk(
+            2000,
+            Some(1),
+            Some(1),
+            TimeOfDay::Noon,
+            Some(ZoneSpec::Offset(0)),
+            Some(2451545.0),
+            false,
+            notes,
+        ));
     }
     for prefix in ["jd:", "jd ", "jd"] {
         if let Some(rest) = lower.strip_prefix(prefix)
             && let Ok(jd) = rest.trim().parse::<f64>()
             && jd.is_finite()
         {
-            return Ok(mk(0, None, None, TimeOfDay::Unknown, None, Some(jd), false, notes));
+            return Ok(mk(
+                0,
+                None,
+                None,
+                TimeOfDay::Unknown,
+                None,
+                Some(jd),
+                false,
+                notes,
+            ));
         }
     }
     if let Ok(v) = lower.parse::<f64>()
@@ -247,7 +321,16 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
         && ((lower.contains('.') && v.abs() >= 10_000.0) || v.abs() >= 100_000.0)
     {
         notes.push("Read as a Julian Day".to_string());
-        return Ok(mk(0, None, None, TimeOfDay::Unknown, None, Some(v), false, notes));
+        return Ok(mk(
+            0,
+            None,
+            None,
+            TimeOfDay::Unknown,
+            None,
+            Some(v),
+            false,
+            notes,
+        ));
     }
 
     // ISO 8601 with T separator.
@@ -255,14 +338,27 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
         let off = dt.offset().fix().local_minus_utc() / 60;
         let n = dt.naive_local();
         return Ok(mk(
-            n.year(), Some(n.month()), Some(n.day()),
-            TimeOfDay::Exact { hour: n.hour(), minute: n.minute(), second: n.second() },
-            Some(ZoneSpec::Offset(off)), None, false, notes,
+            n.year(),
+            Some(n.month()),
+            Some(n.day()),
+            TimeOfDay::Exact {
+                hour: n.hour(),
+                minute: n.minute(),
+                second: n.second(),
+            },
+            Some(ZoneSpec::Offset(off)),
+            None,
+            false,
+            notes,
         ));
     }
 
     // Tokenize: commas, "at", "on" and "of" are noise; "T" between date and time splits.
-    let cleaned = lower.replace(',', " ").replace(" at ", " ").replace(" on ", " ").replace(" of ", " ");
+    let cleaned = lower
+        .replace(',', " ")
+        .replace(" at ", " ")
+        .replace(" on ", " ")
+        .replace(" of ", " ");
     let cleaned = if let Some((d, t)) = cleaned.split_once('t')
         && d.len() == 10
         && d.chars().filter(|c| *c == '-').count() == 2
@@ -277,8 +373,13 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
     let mut bce = false;
     if let Some(last) = toks.last().cloned() {
         match last.trim_end_matches('.') {
-            "bce" | "bc" | "b.c" => { bce = true; toks.pop(); }
-            "ce" | "ad" | "a.d" => { toks.pop(); }
+            "bce" | "bc" | "b.c" => {
+                bce = true;
+                toks.pop();
+            }
+            "ce" | "ad" | "a.d" => {
+                toks.pop();
+            }
             _ => {}
         }
     }
@@ -287,12 +388,21 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
     let mut zone = None;
     if let Some(last) = toks.last().cloned() {
         if last.contains('/') && last.chars().next().is_some_and(|c| c.is_alphabetic()) {
-            let canonical: String = last.split('/').map(|p| {
-                p.split('_').map(|w| {
-                    let mut c = w.chars();
-                    c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
-                }).collect::<Vec<_>>().join("_")
-            }).collect::<Vec<_>>().join("/");
+            let canonical: String = last
+                .split('/')
+                .map(|p| {
+                    p.split('_')
+                        .map(|w| {
+                            let mut c = w.chars();
+                            c.next()
+                                .map(|f| f.to_uppercase().collect::<String>() + c.as_str())
+                                .unwrap_or_default()
+                        })
+                        .collect::<Vec<_>>()
+                        .join("_")
+                })
+                .collect::<Vec<_>>()
+                .join("/");
             if canonical.parse::<Tz>().is_ok() {
                 zone = Some(ZoneSpec::Iana(canonical));
                 toks.pop();
@@ -302,7 +412,11 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
             toks.pop();
         } else if let Some(m) = parse_offset(&last) {
             // "-4" alone could be a date part; only take it after a time or utc/gmt.
-            if last.starts_with("utc") || last.starts_with("gmt") || last.contains(':') || last.len() >= 3 {
+            if last.starts_with("utc")
+                || last.starts_with("gmt")
+                || last.contains(':')
+                || last.len() >= 3
+            {
                 zone = Some(ZoneSpec::Offset(m));
                 toks.pop();
             }
@@ -341,10 +455,23 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
     let mut base: Option<NaiveDate> = None;
     toks.retain(|t| {
         match t.as_str() {
-            "now" | "current" => { is_now = true; base = Some(today); false }
-            "today" | "tonight" => { base = Some(today); false }
-            "tomorrow" => { base = today.succ_opt(); false }
-            "yesterday" => { base = today.pred_opt(); false }
+            "now" | "current" => {
+                is_now = true;
+                base = Some(today);
+                false
+            }
+            "today" | "tonight" => {
+                base = Some(today);
+                false
+            }
+            "tomorrow" => {
+                base = today.succ_opt();
+                false
+            }
+            "yesterday" => {
+                base = today.pred_opt();
+                false
+            }
             w if is_weekday(w) => false, // "Wed, Dec 2": the weekday is decoration
             _ => true,
         }
@@ -354,7 +481,16 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
         if !toks.is_empty() {
             return Err(format!("Couldn't read \"{}\"", toks.join(" ")));
         }
-        return Ok(mk(d.year(), Some(d.month()), Some(d.day()), time, zone, None, is_now, notes));
+        return Ok(mk(
+            d.year(),
+            Some(d.month()),
+            Some(d.day()),
+            time,
+            zone,
+            None,
+            is_now,
+            notes,
+        ));
     }
 
     // Date.
@@ -369,17 +505,28 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
             continue;
         }
         // Compound numeric dates: 2026-12-02, 12/2/2026, 2.12.2026.
-        if t.contains(['-', '/', '.']) && t.chars().next().is_some_and(|c| c.is_ascii_digit() || c == '-') {
+        if t.contains(['-', '/', '.'])
+            && t.chars()
+                .next()
+                .is_some_and(|c| c.is_ascii_digit() || c == '-')
+        {
             let neg = t.starts_with('-');
             let body = if neg { &t[1..] } else { t };
             let parts: Vec<&str> = body.split(['-', '/', '.']).collect();
-            if parts.iter().any(|p| p.is_empty() || !p.chars().all(|c| c.is_ascii_digit())) {
+            if parts
+                .iter()
+                .any(|p| p.is_empty() || !p.chars().all(|c| c.is_ascii_digit()))
+            {
                 return Err(format!("Couldn't read the date \"{t}\""));
             }
             let nums: Vec<i64> = parts.iter().map(|p| p.parse().unwrap_or(0)).collect();
             if parts[0].len() >= 3 || neg {
                 // Year first: YYYY-MM-DD
-                year = Some(if neg { -(nums[0] as i32) } else { nums[0] as i32 });
+                year = Some(if neg {
+                    -(nums[0] as i32)
+                } else {
+                    nums[0] as i32
+                });
                 month = nums.get(1).map(|&v| v as u32);
                 day = nums.get(2).map(|&v| v as u32);
             } else {
@@ -390,7 +537,10 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
             continue;
         }
         if t.chars().all(|c| c.is_ascii_digit()) && !t.is_empty() {
-            numbers.push((t.to_string(), t.parse().map_err(|_| format!("Couldn't read \"{t}\""))?));
+            numbers.push((
+                t.to_string(),
+                t.parse().map_err(|_| format!("Couldn't read \"{t}\""))?,
+            ));
             continue;
         }
         return Err(format!("Couldn't read \"{t}\""));
@@ -431,7 +581,11 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
             if a <= 12 && b <= 12 && a != b {
                 notes.push(format!(
                     "Read as {} (day {d}, month {m})",
-                    if (m, d) == (a, b) { "month/day" } else { "day/month" }
+                    if (m, d) == (a, b) {
+                        "month/day"
+                    } else {
+                        "day/month"
+                    }
                 ));
             }
             month = Some(m);
@@ -483,7 +637,10 @@ pub fn parse_datetime_input(raw: &str, order: DateOrder, today: NaiveDate) -> Re
     if let (Some(m), Some(d)) = (month, day)
         && NaiveDate::from_ymd_opt(year, m, d).is_none()
     {
-        return Err(format!("That date doesn't exist ({} {d})", MONTHS[m as usize - 1][..3].to_string()));
+        return Err(format!(
+            "That date doesn't exist ({} {d})",
+            MONTHS[m as usize - 1][..3].to_string()
+        ));
     }
     Ok(mk(year, month, day, time, zone, None, false, notes))
 }
@@ -534,7 +691,10 @@ fn zone_for_place(ctx: &DateTimeInputContext) -> Option<String> {
     {
         return Some(tz.clone());
     }
-    if let Some(name) = ctx.location_name.as_deref().filter(|n| !n.trim().is_empty())
+    if let Some(name) = ctx
+        .location_name
+        .as_deref()
+        .filter(|n| !n.trim().is_empty())
         && let Some(c) = crate::analysis::search_cities(name, 1).into_iter().next()
     {
         return Some(c.timezone);
@@ -597,7 +757,11 @@ pub fn resolve_datetime_input(
     }
 
     let (hour, minute, second, kind) = match p.time {
-        TimeOfDay::Exact { hour, minute, second } => (hour, minute, second, "exact"),
+        TimeOfDay::Exact {
+            hour,
+            minute,
+            second,
+        } => (hour, minute, second, "exact"),
         TimeOfDay::Noon => (12, 0, 0, "noon"),
         TimeOfDay::Midnight => (0, 0, 0, "midnight"),
         // Charts with unknown or sunrise times are computed at local noon
@@ -665,9 +829,18 @@ pub struct LocalTimeInfo {
 
 /// The wall-clock time at a place for a UT Julian Day. The zone is
 /// [timezone] if valid, else the nearest city to [lat]/[lon], else UTC.
-pub fn local_time_at(jd_ut: f64, timezone: Option<&str>, lat: Option<f64>, lon: Option<f64>) -> LocalTimeInfo {
+pub fn local_time_at(
+    jd_ut: f64,
+    timezone: Option<&str>,
+    lat: Option<f64>,
+    lon: Option<f64>,
+) -> LocalTimeInfo {
     // Display only: keep the calendar maths inside the range it can handle.
-    let jd_ut = if jd_ut.is_finite() { jd_ut.clamp(DE441_SEARCH_MIN_JD, DE441_SEARCH_MAX_JD) } else { 2451545.0 };
+    let jd_ut = if jd_ut.is_finite() {
+        jd_ut.clamp(DE441_SEARCH_MIN_JD, DE441_SEARCH_MAX_JD)
+    } else {
+        2451545.0
+    };
     let utc: NaiveDateTime = crate::ops::jd_to_utc_precise(jd_ut);
     let tz_name = timezone
         .filter(|t| t.parse::<Tz>().is_ok())
@@ -734,14 +907,25 @@ mod tests {
     #[test]
     fn reads_everyday_dates() {
         for s in [
-            "2026-12-02", "12/2/2026", "12-2-2026", "Dec 2 2026", "December 2nd, 2026",
-            "2 December 2026", "2 dec 2026", "Wed, Dec 2, 2026", "dec. 2 2026", "the 2nd of December 2026",
+            "2026-12-02",
+            "12/2/2026",
+            "12-2-2026",
+            "Dec 2 2026",
+            "December 2nd, 2026",
+            "2 December 2026",
+            "2 dec 2026",
+            "Wed, Dec 2, 2026",
+            "dec. 2 2026",
+            "the 2nd of December 2026",
         ] {
             let s2 = s.replace("the ", "");
             assert_eq!(ymd(&p(&s2)), (2026, Some(12), Some(2)), "{s}");
         }
         assert_eq!(ymd(&p("2.12.2026")).1, Some(2)); // mdy preference on ambiguous dots
-        assert_eq!(ymd(&parse_datetime_input("2.12.2026", DateOrder::Dmy, today()).unwrap()), (2026, Some(12), Some(2)));
+        assert_eq!(
+            ymd(&parse_datetime_input("2.12.2026", DateOrder::Dmy, today()).unwrap()),
+            (2026, Some(12), Some(2))
+        );
         assert_eq!(ymd(&p("25/12/2026")), (2026, Some(12), Some(25))); // only a day can be 25
         assert_eq!(ymd(&p("12/2/98")), (1998, Some(12), Some(2)));
         assert_eq!(ymd(&p("12/2/26")), (2026, Some(12), Some(2)));
@@ -770,11 +954,23 @@ mod tests {
 
     #[test]
     fn reads_zones_and_julian_days() {
-        assert_eq!(p("Dec 2 2026 6pm EST").zone, Some(ZoneSpec::Iana("America/New_York".into())));
+        assert_eq!(
+            p("Dec 2 2026 6pm EST").zone,
+            Some(ZoneSpec::Iana("America/New_York".into()))
+        );
         assert_eq!(p("Dec 2 2026 6pm UTC").zone, Some(ZoneSpec::Offset(0)));
-        assert_eq!(p("Dec 2 2026 18:00 +05:30").zone, Some(ZoneSpec::Offset(330)));
-        assert_eq!(p("Dec 2 2026 18:00 utc-4").zone, Some(ZoneSpec::Offset(-240)));
-        assert_eq!(p("Dec 2 2026 6pm america/new_york").zone, Some(ZoneSpec::Iana("America/New_York".into())));
+        assert_eq!(
+            p("Dec 2 2026 18:00 +05:30").zone,
+            Some(ZoneSpec::Offset(330))
+        );
+        assert_eq!(
+            p("Dec 2 2026 18:00 utc-4").zone,
+            Some(ZoneSpec::Offset(-240))
+        );
+        assert_eq!(
+            p("Dec 2 2026 6pm america/new_york").zone,
+            Some(ZoneSpec::Iana("America/New_York".into()))
+        );
         assert_eq!(p("2026-12-02T18:12:00Z").zone, Some(ZoneSpec::Offset(0)));
         assert_eq!(p("JD 2451545.0").jd_ut, Some(2451545.0));
         assert_eq!(p("2451545.0").jd_ut, Some(2451545.0));
@@ -784,16 +980,45 @@ mod tests {
     #[test]
     fn rejects_nonsense_kindly() {
         for s in ["", "banana", "Feb 30 2026", "13/13/2026", "6pm"] {
-            assert!(parse_datetime_input(s, DateOrder::Mdy, today()).is_err(), "{s}");
+            assert!(
+                parse_datetime_input(s, DateOrder::Mdy, today()).is_err(),
+                "{s}"
+            );
         }
     }
 
     #[test]
     fn never_panics_on_junk() {
         for s in [
-            "−", "+", "+1ä1", "jd", "jd:", "12/", "/12", "--", "utc+", "a.m.", "18h", "h", "1/2/3/4",
-            "ﾐ", "🙂 dec 2", "0/0/0", "99999999999999999999", "-", "t", "2026-13-40", "may", "pm 6",
-            "12:61", "25:00", "dec 32", "feb 29 2025", "feb 29 2024 25pm", "  ,,, ", "noon noon",
+            "−",
+            "+",
+            "+1ä1",
+            "jd",
+            "jd:",
+            "12/",
+            "/12",
+            "--",
+            "utc+",
+            "a.m.",
+            "18h",
+            "h",
+            "1/2/3/4",
+            "ﾐ",
+            "🙂 dec 2",
+            "0/0/0",
+            "99999999999999999999",
+            "-",
+            "t",
+            "2026-13-40",
+            "may",
+            "pm 6",
+            "12:61",
+            "25:00",
+            "dec 32",
+            "feb 29 2025",
+            "feb 29 2024 25pm",
+            "  ,,, ",
+            "noon noon",
         ] {
             let _ = parse_datetime_input(s, DateOrder::Mdy, today());
             let _ = resolve_datetime_input(s, &DateTimeInputContext::default(), today());
@@ -805,7 +1030,10 @@ mod tests {
     #[test]
     fn resolves_in_the_right_zone() {
         // 6 PM in New York on Dec 2 2026 is 23:00 UT.
-        let ny = DateTimeInputContext { timezone: Some("America/New_York".into()), ..Default::default() };
+        let ny = DateTimeInputContext {
+            timezone: Some("America/New_York".into()),
+            ..Default::default()
+        };
         let r = resolve_datetime_input("Dec 2 2026 6pm", &ny, today()).unwrap();
         let utc = crate::ops::jd_to_utc_precise(r.jd_ut);
         assert_eq!((utc.day(), utc.hour()), (2, 23));
@@ -815,7 +1043,10 @@ mod tests {
         let r = resolve_datetime_input("Dec 2 2026 6pm UTC", &ny, today()).unwrap();
         assert_eq!(crate::ops::jd_to_utc_precise(r.jd_ut).hour(), 18);
         // Device offset when nothing else is known.
-        let dev = DateTimeInputContext { device_offset_minutes: Some(60), ..Default::default() };
+        let dev = DateTimeInputContext {
+            device_offset_minutes: Some(60),
+            ..Default::default()
+        };
         let r = resolve_datetime_input("2026-12-02 13:00", &dev, today()).unwrap();
         assert_eq!(crate::ops::jd_to_utc_precise(r.jd_ut).hour(), 12);
         assert_eq!(r.timezone, "UTC+01:00");
@@ -828,7 +1059,10 @@ mod tests {
     fn local_time_at_a_place() {
         // J2000 = 2000-01-01 12:00 UT = 07:00 EST in New York, 12:00 WET in Lisbon.
         let ny = local_time_at(2451545.0, Some("America/New_York"), None, None);
-        assert_eq!((ny.hour, ny.abbreviation.as_str(), ny.utc_offset_minutes), (7, "EST", -300));
+        assert_eq!(
+            (ny.hour, ny.abbreviation.as_str(), ny.utc_offset_minutes),
+            (7, "EST", -300)
+        );
         let lis = local_time_at(2451545.0, Some("Europe/Lisbon"), None, None);
         assert_eq!((lis.hour, lis.weekday), (12, 5)); // Saturday
         let bad = local_time_at(2451545.0, Some("Not/AZone"), None, None);

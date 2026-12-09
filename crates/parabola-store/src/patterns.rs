@@ -68,7 +68,14 @@ pub fn format_deep_time_jd(jd_ut: f64) -> DeepTimeStamp {
     let mut d: i32 = 0;
     let mut h_dec: f64 = 0.0;
     unsafe {
-        swe_revjul(rounded_jd, SE_GREG_CAL as i32, &mut y, &mut m, &mut d, &mut h_dec);
+        swe_revjul(
+            rounded_jd,
+            SE_GREG_CAL as i32,
+            &mut y,
+            &mut m,
+            &mut d,
+            &mut h_dec,
+        );
     }
     let total_mins = (h_dec.max(0.0) * 60.0).floor() as u32;
     let hour = (total_mins / 60).min(23);
@@ -140,7 +147,11 @@ pub fn parse_aspect_angle_loose(raw: &str) -> Result<(f64, String), String> {
                     return Err("Aspect angle must be finite".to_string());
                 }
                 let folded = normalize_deg(deg);
-                let folded = if folded > 180.0 { 360.0 - folded } else { folded };
+                let folded = if folded > 180.0 {
+                    360.0 - folded
+                } else {
+                    folded
+                };
                 return Ok((folded, aspect_label_for_angle(folded)));
             }
             Err(format!("Unknown aspect '{raw}'"))
@@ -209,7 +220,11 @@ pub enum PatternTarget {
         #[serde(alias = "lon_deg")]
         lon_deg: f64,
         label: String,
-        #[serde(default, alias = "natal_body_id", skip_serializing_if = "Option::is_none")]
+        #[serde(
+            default,
+            alias = "natal_body_id",
+            skip_serializing_if = "Option::is_none"
+        )]
         natal_body_id: Option<i32>,
     },
 }
@@ -588,16 +603,32 @@ fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<Body
         let get = |id: i32| {
             sample_body(jd_ut, id, mode)
                 .ok()
-                .map(|b| crate::points::PointState { lon: b.lon, lat: b.lat, dist: 0.0, speed: b.speed_lon, eq: None })
+                .map(|b| crate::points::PointState {
+                    lon: b.lon,
+                    lat: b.lat,
+                    dist: 0.0,
+                    speed: b.speed_lon,
+                    eq: None,
+                })
         };
-        let p = crate::points::derive(body_id, &get, None, 0.0)
-            .ok_or_else(|| format!("{} has no sky position on its own", crate::bodies::body_name(body_id)))?;
-        return Ok(BodySample { lon: p.lon, lat: p.lat, speed_lon: p.speed });
+        let p = crate::points::derive(body_id, &get, None, 0.0).ok_or_else(|| {
+            format!(
+                "{} has no sky position on its own",
+                crate::bodies::body_name(body_id)
+            )
+        })?;
+        return Ok(BodySample {
+            lon: p.lon,
+            lat: p.lat,
+            speed_lon: p.speed,
+        });
     }
     match mode {
         EvalCoordMode::CustomSidereal(cfg) => {
             let states = calculate_planets_sidereal(JulianDate::from_f64(jd_ut), &[body_id], cfg)
-                .map_err(|e| format!("Sidereal pattern evaluation failed at jd={jd_ut}: {e}"))?;
+                .map_err(|e| {
+                format!("Sidereal pattern evaluation failed at jd={jd_ut}: {e}")
+            })?;
             let (_, st) = states
                 .first()
                 .ok_or_else(|| format!("Missing state for body {body_id} at jd={jd_ut}"))?;
@@ -618,9 +649,8 @@ fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<Body
             }
             let mut xx = [0.0f64; 6];
             let mut serr = [0 as c_char; 256];
-            let rc = unsafe {
-                swe_calc_ut(jd_ut, body_id, iflag, xx.as_mut_ptr(), serr.as_mut_ptr())
-            };
+            let rc =
+                unsafe { swe_calc_ut(jd_ut, body_id, iflag, xx.as_mut_ptr(), serr.as_mut_ptr()) };
             if rc < 0 {
                 return Err(format!("Ephemeris error at jd={jd_ut} body={body_id}"));
             }
@@ -633,7 +663,10 @@ fn sample_body(jd_ut: f64, body_id: i32, mode: EvalCoordMode<'_>) -> Result<Body
     }
 }
 
-fn moon_sun_state(jd_ut: f64, mode: EvalCoordMode<'_>) -> Result<(f64, MoonPhaseOctant, f64, f64), String> {
+fn moon_sun_state(
+    jd_ut: f64,
+    mode: EvalCoordMode<'_>,
+) -> Result<(f64, MoonPhaseOctant, f64, f64), String> {
     let sun = sample_body(jd_ut, SE_SUN as i32, mode)?;
     let moon = sample_body(jd_ut, SE_MOON as i32, mode)?;
     let elong = normalize_deg(moon.lon - sun.lon);
@@ -659,14 +692,20 @@ fn eval_clause_raw(
     let (target_lon, target_speed) = match clause.channel {
         AspectChannel::Zodiacal => (raw_lon, raw_speed),
         AspectChannel::Antiscia => (laminar_one::geom::antiscia_deg(raw_lon), -raw_speed),
-        AspectChannel::ContraAntiscia => (laminar_one::geom::contra_antiscia_deg(raw_lon), -raw_speed),
+        AspectChannel::ContraAntiscia => {
+            (laminar_one::geom::contra_antiscia_deg(raw_lon), -raw_speed)
+        }
     };
 
     let signed_rel = signed_angular_dist(target_lon, sa.lon); // (-180, 180]
     let sep = signed_rel.abs();
     let err = (sep - clause.angle_deg).abs();
     let rel_speed = sa.speed_lon - target_speed;
-    let d_sep_dt = if signed_rel >= 0.0 { rel_speed } else { -rel_speed };
+    let d_sep_dt = if signed_rel >= 0.0 {
+        rel_speed
+    } else {
+        -rel_speed
+    };
     let is_applying = if err < 0.02 {
         true
     } else {
@@ -677,7 +716,13 @@ fn eval_clause_raw(
 }
 
 #[inline]
-fn clause_filters_pass(clause: &AspectClauseSpec, sa: BodySample, sb_opt: Option<BodySample>, is_applying: bool, err: f64) -> bool {
+fn clause_filters_pass(
+    clause: &AspectClauseSpec,
+    sa: BodySample,
+    sb_opt: Option<BodySample>,
+    is_applying: bool,
+    err: f64,
+) -> bool {
     if clause.applying_only && !is_applying && err >= 0.02 {
         return false;
     }
@@ -990,7 +1035,11 @@ fn find_exact_passes_in_window(
         }
     }
 
-    out.sort_by(|a, b| a.jd_ut.partial_cmp(&b.jd_ut).unwrap_or(std::cmp::Ordering::Equal));
+    out.sort_by(|a, b| {
+        a.jd_ut
+            .partial_cmp(&b.jd_ut)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
     Ok(out)
 }
 
@@ -1014,8 +1063,7 @@ fn scan_chunk_windows(
             let t = (chunk_start + i as f64 * step).min(chunk_end);
             eval_count += 1;
             let (_, oct, _, _) = moon_sun_state(t, mode)?;
-            let matches_phase =
-                query.moon_phases.is_empty() || query.moon_phases.contains(&oct);
+            let matches_phase = query.moon_phases.is_empty() || query.moon_phases.contains(&oct);
             if matches_phase && !in_run {
                 run_start = t;
                 in_run = true;
@@ -1123,7 +1171,11 @@ fn scan_chunk_windows(
         .iter()
         .map(clause_max_relative_speed)
         .fold(0.05f64, f64::max);
-    let min_orb = query.clauses.iter().map(|c| c.orb_deg).fold(3.0_f64, f64::min);
+    let min_orb = query
+        .clauses
+        .iter()
+        .map(|c| c.orb_deg)
+        .fold(3.0_f64, f64::min);
     let dt_fine: f64 = if has_moon_clause {
         (min_orb * 0.45 / global_vmax).clamp(0.04, 1.0 / 8.0)
     } else {
@@ -1144,7 +1196,12 @@ fn scan_chunk_windows(
             let t_clamped = t.min(iv_end);
             eval_count += 1;
             let (ok, ratio) = evaluate_query_geometry_at(t_clamped, query, mode)?;
-            if !ok && !prev_ok && ratio < 1.35 && prev_ratio < 1.35 && t_clamped > prev_t + dt_sub * 1.5 {
+            if !ok
+                && !prev_ok
+                && ratio < 1.35
+                && prev_ratio < 1.35
+                && t_clamped > prev_t + dt_sub * 1.5
+            {
                 let mut st = prev_t + dt_sub;
                 while st < t_clamped {
                     eval_count += 1;
@@ -1293,11 +1350,12 @@ fn finalize_window(
     };
 
     let (elong, oct, illum, _) = moon_sun_state(peak_jd, mode)?;
-    let (is_eclipse, eclipse_kind) = if oct == MoonPhaseOctant::NewMoon || oct == MoonPhaseOctant::FullMoon {
-        check_syzygy_eclipse(w_start, w_end, oct, mode)?
-    } else {
-        (false, None)
-    };
+    let (is_eclipse, eclipse_kind) =
+        if oct == MoonPhaseOctant::NewMoon || oct == MoonPhaseOctant::FullMoon {
+            check_syzygy_eclipse(w_start, w_end, oct, mode)?
+        } else {
+            (false, None)
+        };
 
     let mut max_orb = 0.0f64;
     let mut sum_sq = 0.0f64;
@@ -1349,7 +1407,11 @@ fn finalize_window(
     let exact_passes = find_exact_passes_in_window(w_start, w_end, query, mode)?;
 
     // Knowledgebase links (deduplicated)
-    let extra: &[&str] = if is_eclipse { &["kb://lunations/eclipses"] } else { &[] };
+    let extra: &[&str] = if is_eclipse {
+        &["kb://lunations/eclipses"]
+    } else {
+        &[]
+    };
     let k_links = collect_knowledge_links(
         query.preset_kb_slug.as_deref(),
         &query.clauses,
@@ -1447,8 +1509,14 @@ pub fn find_celestial_patterns(
         }
     }
 
-    let jd_start = query.jd_start.unwrap_or(DE441_SEARCH_MIN_JD).max(DE441_SEARCH_MIN_JD);
-    let jd_end = query.jd_end.unwrap_or(DE441_SEARCH_MAX_JD).min(DE441_SEARCH_MAX_JD);
+    let jd_start = query
+        .jd_start
+        .unwrap_or(DE441_SEARCH_MIN_JD)
+        .max(DE441_SEARCH_MIN_JD);
+    let jd_end = query
+        .jd_end
+        .unwrap_or(DE441_SEARCH_MAX_JD)
+        .min(DE441_SEARCH_MAX_JD);
     if jd_end <= jd_start {
         return Err("jd_end must be greater than jd_start".to_string());
     }
@@ -1535,9 +1603,8 @@ pub fn find_celestial_patterns(
     let wave_size = n_threads;
     let total_evals = AtomicU64::new(0);
     let mut raw_windows: Vec<(f64, f64)> = Vec::new();
-    let need_phase_split = query.separate_by_moon_phase
-        || !query.moon_phases.is_empty()
-        || query.eclipse_only;
+    let need_phase_split =
+        query.separate_by_moon_phase || !query.moon_phases.is_empty() || query.eclipse_only;
 
     for wave in chunks.chunks(wave_size) {
         let wave_res: Result<Vec<Vec<(f64, f64)>>, String> = wave
@@ -1591,7 +1658,10 @@ pub fn find_celestial_patterns(
     for (ws, we) in merged {
         if need_phase_split {
             for (ss, se, oct) in split_window_by_moon_phase(ws, we, coord_mode)? {
-                if query.eclipse_only && oct != MoonPhaseOctant::NewMoon && oct != MoonPhaseOctant::FullMoon {
+                if query.eclipse_only
+                    && oct != MoonPhaseOctant::NewMoon
+                    && oct != MoonPhaseOctant::FullMoon
+                {
                     continue;
                 }
                 if !query.moon_phases.is_empty() && !query.moon_phases.contains(&oct) {
@@ -1785,7 +1855,10 @@ pub fn extract_chart_pattern(
             })
             .collect();
         return Ok(CelestialPatternQuery {
-            label: Some(format!("Chart Transit Fingerprint @ {}", format_deep_time_jd(jd_ut).display_utc)),
+            label: Some(format!(
+                "Chart Transit Fingerprint @ {}",
+                format_deep_time_jd(jd_ut).display_utc
+            )),
             clauses,
             match_mode: PatternMatchMode::All,
             sidereal_ayanamsa,
@@ -1806,8 +1879,8 @@ pub fn extract_chart_pattern(
                 let err = (sep - ang).abs();
                 if err <= orb.max(3.5) {
                     // Weight outer planets higher cleanly so rare cycle locks aren't crowded out
-                    let speed_bonus =
-                        1.0 / (body_max_speed_deg_per_day(a.ipl) + body_max_speed_deg_per_day(b.ipl));
+                    let speed_bonus = 1.0
+                        / (body_max_speed_deg_per_day(a.ipl) + body_max_speed_deg_per_day(b.ipl));
                     let score = err - speed_bonus * 0.05;
                     ranked.push((score, i + j, a.ipl, b.ipl, ang));
                 }
@@ -1850,12 +1923,20 @@ pub fn extract_chart_pattern(
         }
         fallback_pairs.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap_or(std::cmp::Ordering::Equal));
         if let Some((err, a, b, ang)) = fallback_pairs.first() {
-            clauses.push(AspectClauseSpec::sky(*a, *b, *ang, err.max(orb).clamp(1.0, 10.0)));
+            clauses.push(AspectClauseSpec::sky(
+                *a,
+                *b,
+                *ang,
+                err.max(orb).clamp(1.0, 10.0),
+            ));
         }
     }
 
     Ok(CelestialPatternQuery {
-        label: Some(format!("Similar Sky Pattern @ {}", format_deep_time_jd(jd_ut).display_utc)),
+        label: Some(format!(
+            "Similar Sky Pattern @ {}",
+            format_deep_time_jd(jd_ut).display_utc
+        )),
         clauses,
         match_mode: PatternMatchMode::All,
         sidereal_ayanamsa,
@@ -1872,8 +1953,8 @@ fn resolve_reference_jd_and_label(
     reference_jd_ut: Option<f64>,
 ) -> Result<(f64, String, Option<i32>, Option<SiderealConfig>), String> {
     if let Some(cid) = case_id {
-        let case = get_case_in_dir(cases_root, cid)
-            .ok_or_else(|| format!("Case '{cid}' not found"))?;
+        let case =
+            get_case_in_dir(cases_root, cid).ok_or_else(|| format!("Case '{cid}' not found"))?;
         let chart = if let Some(chid) = chart_id {
             case.charts
                 .iter()
@@ -1946,17 +2027,32 @@ pub(crate) fn build_preset_pattern_query_in_dir(
     match key.as_str() {
         "great_conjunction" => sky_preset(
             "Great Conjunction (Jupiter ☌ Saturn)",
-            vec![AspectClauseSpec::sky(SE_JUPITER as i32, SE_SATURN as i32, 0.0, 3.0)],
+            vec![AspectClauseSpec::sky(
+                SE_JUPITER as i32,
+                SE_SATURN as i32,
+                0.0,
+                3.0,
+            )],
             "kb://cycles/great-conjunction",
         ),
         "saturn_pluto_conjunction" => sky_preset(
             "Saturn–Pluto Conjunction (♄ ☌ ♇)",
-            vec![AspectClauseSpec::sky(SE_SATURN as i32, SE_PLUTO as i32, 0.0, 3.0)],
+            vec![AspectClauseSpec::sky(
+                SE_SATURN as i32,
+                SE_PLUTO as i32,
+                0.0,
+                3.0,
+            )],
             "kb://cycles/saturn-pluto",
         ),
         "uranus_pluto_square" => sky_preset(
             "Uranus–Pluto Square (♅ □ ♇)",
-            vec![AspectClauseSpec::sky(SE_URANUS as i32, SE_PLUTO as i32, 90.0, 3.0)],
+            vec![AspectClauseSpec::sky(
+                SE_URANUS as i32,
+                SE_PLUTO as i32,
+                90.0,
+                3.0,
+            )],
             "kb://cycles/uranus-pluto",
         ),
         "outer_triple_conjunction" => sky_preset(
@@ -1969,7 +2065,12 @@ pub(crate) fn build_preset_pattern_query_in_dir(
         ),
         "full_moon_t_square" => Ok(CelestialPatternQuery {
             label: Some("Full Moon Mars–Saturn Tension (♂ □ ♄ during 🌕)".to_string()),
-            clauses: vec![AspectClauseSpec::sky(SE_MARS as i32, SE_SATURN as i32, 90.0, 4.0)],
+            clauses: vec![AspectClauseSpec::sky(
+                SE_MARS as i32,
+                SE_SATURN as i32,
+                90.0,
+                4.0,
+            )],
             moon_phases: vec![MoonPhaseOctant::FullMoon],
             separate_by_moon_phase: true,
             sidereal_ayanamsa,
@@ -1985,7 +2086,8 @@ pub(crate) fn build_preset_pattern_query_in_dir(
                 resolve_reference_jd_and_label(cases_root, case_id, chart_id, reference_jd_ut)?;
             let eff_ayan = sidereal_ayanamsa.or(ch_ayan);
             let eff_cfg = sidereal_config.or(ch_cfg);
-            let pls = sample_bodies_with_sidereal(ref_jd, &[mon.body_id], eff_ayan, eff_cfg.as_ref())?;
+            let pls =
+                sample_bodies_with_sidereal(ref_jd, &[mon.body_id], eff_ayan, eff_cfg.as_ref())?;
             let natal_pos = pls
                 .first()
                 .ok_or_else(|| format!("Could not resolve natal {}", body_name(mon.body_id)))?;
@@ -2115,15 +2217,114 @@ struct LifecycleMonitorDef {
 }
 
 const LIFECYCLE_MONITORS: &[LifecycleMonitorDef] = &[
-    LifecycleMonitorDef { preset_key: "saturn_return", preset_title: "Saturn Return", source_kind: "saturn_return", title_label: "Saturn Return", body_id: SE_SATURN as i32, angle_deg: 0.0, orb_deg: 5.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/saturn-return" },
-    LifecycleMonitorDef { preset_key: "saturn_return_approaching", preset_title: "Saturn Return Approaching (5° Applying)", source_kind: "saturn_return", title_label: "Saturn Return", body_id: SE_SATURN as i32, angle_deg: 0.0, orb_deg: 5.0, applying_only: true, monitor_in_alerts: false, kb_slug: "kb://transits/saturn-return" },
-    LifecycleMonitorDef { preset_key: "saturn_opposition", preset_title: "Saturn Opposition", source_kind: "lifecycle_return", title_label: "Saturn Opposition", body_id: SE_SATURN as i32, angle_deg: 180.0, orb_deg: 3.5, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/saturn-opposition" },
-    LifecycleMonitorDef { preset_key: "saturn_square", preset_title: "Saturn Square", source_kind: "lifecycle_return", title_label: "Saturn Square", body_id: SE_SATURN as i32, angle_deg: 90.0, orb_deg: 3.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/saturn-square" },
-    LifecycleMonitorDef { preset_key: "jupiter_return", preset_title: "Jupiter Return", source_kind: "lifecycle_return", title_label: "Jupiter Return", body_id: SE_JUPITER as i32, angle_deg: 0.0, orb_deg: 4.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/jupiter-return" },
-    LifecycleMonitorDef { preset_key: "uranus_opposition", preset_title: "Uranus Opposition", source_kind: "lifecycle_return", title_label: "Uranus Opposition", body_id: SE_URANUS as i32, angle_deg: 180.0, orb_deg: 3.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/uranus-opposition" },
-    LifecycleMonitorDef { preset_key: "nodal_return", preset_title: "Nodal Return", source_kind: "lifecycle_return", title_label: "Nodal Return", body_id: SE_TRUE_NODE as i32, angle_deg: 0.0, orb_deg: 3.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/nodal-return" },
-    LifecycleMonitorDef { preset_key: "nodal_reversal", preset_title: "Inverse Nodal Return", source_kind: "lifecycle_return", title_label: "Inverse Nodal Return", body_id: SE_TRUE_NODE as i32, angle_deg: 180.0, orb_deg: 3.0, applying_only: false, monitor_in_alerts: false, kb_slug: "kb://transits/nodal-reversal" },
-    LifecycleMonitorDef { preset_key: "chiron_return", preset_title: "Chiron Return", source_kind: "lifecycle_return", title_label: "Chiron Return", body_id: SE_CHIRON as i32, angle_deg: 0.0, orb_deg: 3.0, applying_only: false, monitor_in_alerts: true, kb_slug: "kb://transits/chiron-return" },
+    LifecycleMonitorDef {
+        preset_key: "saturn_return",
+        preset_title: "Saturn Return",
+        source_kind: "saturn_return",
+        title_label: "Saturn Return",
+        body_id: SE_SATURN as i32,
+        angle_deg: 0.0,
+        orb_deg: 5.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/saturn-return",
+    },
+    LifecycleMonitorDef {
+        preset_key: "saturn_return_approaching",
+        preset_title: "Saturn Return Approaching (5° Applying)",
+        source_kind: "saturn_return",
+        title_label: "Saturn Return",
+        body_id: SE_SATURN as i32,
+        angle_deg: 0.0,
+        orb_deg: 5.0,
+        applying_only: true,
+        monitor_in_alerts: false,
+        kb_slug: "kb://transits/saturn-return",
+    },
+    LifecycleMonitorDef {
+        preset_key: "saturn_opposition",
+        preset_title: "Saturn Opposition",
+        source_kind: "lifecycle_return",
+        title_label: "Saturn Opposition",
+        body_id: SE_SATURN as i32,
+        angle_deg: 180.0,
+        orb_deg: 3.5,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/saturn-opposition",
+    },
+    LifecycleMonitorDef {
+        preset_key: "saturn_square",
+        preset_title: "Saturn Square",
+        source_kind: "lifecycle_return",
+        title_label: "Saturn Square",
+        body_id: SE_SATURN as i32,
+        angle_deg: 90.0,
+        orb_deg: 3.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/saturn-square",
+    },
+    LifecycleMonitorDef {
+        preset_key: "jupiter_return",
+        preset_title: "Jupiter Return",
+        source_kind: "lifecycle_return",
+        title_label: "Jupiter Return",
+        body_id: SE_JUPITER as i32,
+        angle_deg: 0.0,
+        orb_deg: 4.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/jupiter-return",
+    },
+    LifecycleMonitorDef {
+        preset_key: "uranus_opposition",
+        preset_title: "Uranus Opposition",
+        source_kind: "lifecycle_return",
+        title_label: "Uranus Opposition",
+        body_id: SE_URANUS as i32,
+        angle_deg: 180.0,
+        orb_deg: 3.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/uranus-opposition",
+    },
+    LifecycleMonitorDef {
+        preset_key: "nodal_return",
+        preset_title: "Nodal Return",
+        source_kind: "lifecycle_return",
+        title_label: "Nodal Return",
+        body_id: SE_TRUE_NODE as i32,
+        angle_deg: 0.0,
+        orb_deg: 3.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/nodal-return",
+    },
+    LifecycleMonitorDef {
+        preset_key: "nodal_reversal",
+        preset_title: "Inverse Nodal Return",
+        source_kind: "lifecycle_return",
+        title_label: "Inverse Nodal Return",
+        body_id: SE_TRUE_NODE as i32,
+        angle_deg: 180.0,
+        orb_deg: 3.0,
+        applying_only: false,
+        monitor_in_alerts: false,
+        kb_slug: "kb://transits/nodal-reversal",
+    },
+    LifecycleMonitorDef {
+        preset_key: "chiron_return",
+        preset_title: "Chiron Return",
+        source_kind: "lifecycle_return",
+        title_label: "Chiron Return",
+        body_id: SE_CHIRON as i32,
+        angle_deg: 0.0,
+        orb_deg: 3.0,
+        applying_only: false,
+        monitor_in_alerts: true,
+        kb_slug: "kb://transits/chiron-return",
+    },
 ];
 
 fn classify_alert_stage(
@@ -2175,7 +2376,9 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
 
     if include_natal_returns {
         let cases_to_scan = if let Some(cid) = case_id {
-            get_case_in_dir(cases_root, cid).into_iter().collect::<Vec<_>>()
+            get_case_in_dir(cases_root, cid)
+                .into_iter()
+                .collect::<Vec<_>>()
         } else {
             list_cases_in_dir(cases_root)
                 .into_iter()
@@ -2257,7 +2460,12 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                             .find(|p| p.jd_ut >= check_jd)
                             .map(|p| p.jd_ut)
                             .or_else(|| w.exact_passes.first().map(|p| p.jd_ut));
-                        let stage = classify_alert_stage(check_jd, w.start_jd, first_exact_after, w.peak_jd);
+                        let stage = classify_alert_stage(
+                            check_jd,
+                            w.start_jd,
+                            first_exact_after,
+                            w.peak_jd,
+                        );
                         let days_until_start = w.start_jd - check_jd;
                         let days_until_peak = (first_exact_after.unwrap_or(w.peak_jd)) - check_jd;
                         let kb_path = mon.kb_slug.strip_prefix("kb://").unwrap_or(mon.kb_slug);
@@ -2272,11 +2480,17 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                             ),
                             "about_to_begin" => format!(
                                 "{} for {} has entered {:.1}° approaching orb ({:.0} days to first exact)",
-                                mon.title_label, c.title, mon.orb_deg, days_until_peak.max(0.0)
+                                mon.title_label,
+                                c.title,
+                                mon.orb_deg,
+                                days_until_peak.max(0.0)
                             ),
                             "exact_imminent" => format!(
                                 "{} for {} hits exact pass in {:.0} days ({})",
-                                mon.title_label, c.title, days_until_peak.max(0.0), w.peak_date_utc
+                                mon.title_label,
+                                c.title,
+                                days_until_peak.max(0.0),
+                                w.peak_date_utc
                             ),
                             _ => format!(
                                 "{} for {} is currently active through {}",
@@ -2288,7 +2502,12 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                             .unwrap_or_default();
 
                         alerts.push(PatternAlertNotification {
-                            id: format!("alert_{}_{}_{}", c.id, mon.source_kind, (w.peak_jd * 100.0).round() as i64),
+                            id: format!(
+                                "alert_{}_{}_{}",
+                                c.id,
+                                mon.source_kind,
+                                (w.peak_jd * 100.0).round() as i64
+                            ),
                             source_kind: mon.source_kind.to_string(),
                             stage: stage.to_string(),
                             title: format!("{} • {}", mon.title_label, c.title),
@@ -2359,10 +2578,16 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                 let deep_link = links
                     .first()
                     .map(|l| l.deep_link_uri.clone())
-                    .unwrap_or_else(|| "parabola://v1/knowledge/cycles/pattern-resonance".to_string());
+                    .unwrap_or_else(|| {
+                        "parabola://v1/knowledge/cycles/pattern-resonance".to_string()
+                    });
 
                 alerts.push(PatternAlertNotification {
-                    id: format!("watch_alert_{}_{}", watch.id, (w.peak_jd * 100.0).round() as i64),
+                    id: format!(
+                        "watch_alert_{}_{}",
+                        watch.id,
+                        (w.peak_jd * 100.0).round() as i64
+                    ),
                     source_kind: "custom_watch".to_string(),
                     stage: stage.to_string(),
                     title: format!("Pattern Watch: {}", watch.title),
@@ -2428,10 +2653,17 @@ mod tests {
         let anchor_2020 = gregorian_year_to_jd(2020, 12, 1) + 20.76;
         let q = CelestialPatternQuery {
             label: Some("All-Time Great Conjunctions".to_string()),
-            clauses: vec![AspectClauseSpec::sky(SE_JUPITER as i32, SE_SATURN as i32, 0.0, 1.5)],
+            clauses: vec![AspectClauseSpec::sky(
+                SE_JUPITER as i32,
+                SE_SATURN as i32,
+                0.0,
+                1.5,
+            )],
             jd_start: None, // full DE441: -13,199 BCE .. +17,191 CE
             jd_end: None,
-            scan_direction: PatternScanDirection::NearestTo { anchor_jd: anchor_2020 },
+            scan_direction: PatternScanDirection::NearestTo {
+                anchor_jd: anchor_2020,
+            },
             max_results: 24,
             ..Default::default()
         };
@@ -2471,7 +2703,10 @@ mod tests {
         };
         let triple = find_celestial_patterns(&triple_q).expect("Full DE441 triple search");
         assert!(triple.full_de441_all_time);
-        assert!(!triple.matches.is_empty(), "Expected outer triple conjunctions in DE441");
+        assert!(
+            !triple.matches.is_empty(),
+            "Expected outer triple conjunctions in DE441"
+        );
         assert!(
             triple.matches.iter().any(|m| m.peak_year < 0),
             "Expected BCE matches when scanning from 13,199 BCE forward"
@@ -2482,7 +2717,12 @@ mod tests {
     fn separate_by_moon_phase_splits_multi_month_window_cleanly_across_octants() {
         // Saturn-Pluto conjunction peak Jan 12, 2020: spans several weeks with 3 deg orb
         let q = CelestialPatternQuery {
-            clauses: vec![AspectClauseSpec::sky(SE_SATURN as i32, SE_PLUTO as i32, 0.0, 3.0)],
+            clauses: vec![AspectClauseSpec::sky(
+                SE_SATURN as i32,
+                SE_PLUTO as i32,
+                0.0,
+                3.0,
+            )],
             separate_by_moon_phase: true,
             jd_start: Some(gregorian_year_to_jd(2019, 11, 1)),
             jd_end: Some(gregorian_year_to_jd(2020, 4, 1)),
@@ -2498,12 +2738,23 @@ mod tests {
             res.matches.len()
         );
         assert_eq!(res.moon_phase_groups.len(), 8);
-        let nonzero_groups = res.moon_phase_groups.iter().filter(|g| g.match_count > 0).count();
-        assert!(nonzero_groups >= 6, "Expected distinct lunar phases populated");
+        let nonzero_groups = res
+            .moon_phase_groups
+            .iter()
+            .filter(|g| g.match_count > 0)
+            .count();
+        assert!(
+            nonzero_groups >= 6,
+            "Expected distinct lunar phases populated"
+        );
         for grp in &res.moon_phase_groups {
             for m in &grp.matches {
                 assert_eq!(m.moon_phase, grp.phase);
-                assert!(m.knowledge_links.iter().any(|k| k.slug.starts_with("kb://lunations/")));
+                assert!(
+                    m.knowledge_links
+                        .iter()
+                        .any(|k| k.slug.starts_with("kb://lunations/"))
+                );
             }
         }
     }
@@ -2512,9 +2763,8 @@ mod tests {
     fn extract_chart_pattern_rediscovers_source_epoch_and_historical_twins() {
         // Exact moment of 2020-12-21 Great Conjunction
         let jd_2020 = gregorian_year_to_jd(2020, 12, 21) + 18.0 / 24.0;
-        let extracted =
-            extract_chart_pattern(jd_2020, "mundane_sky", 2, 2.5, false, None, None)
-                .expect("extract_chart_pattern");
+        let extracted = extract_chart_pattern(jd_2020, "mundane_sky", 2, 2.5, false, None, None)
+            .expect("extract_chart_pattern");
         assert!(!extracted.clauses.is_empty());
 
         let mut search_q = extracted;
@@ -2534,7 +2784,10 @@ mod tests {
 
     #[test]
     fn saturn_return_about_to_begin_push_alert_and_custom_watch_in_isolated_vault() {
-        let tmp = std::env::temp_dir().join(format!("parabola_pattern_alert_test_{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!(
+            "parabola_pattern_alert_test_{}",
+            std::process::id()
+        ));
         let cases_root = tmp.join("cases");
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(&cases_root).unwrap();
@@ -2559,7 +2812,10 @@ mod tests {
             ..Default::default()
         };
         let probe_res = find_celestial_patterns(&probe_q).unwrap();
-        let ret = probe_res.matches.first().expect("First Saturn Return must exist");
+        let ret = probe_res
+            .matches
+            .first()
+            .expect("First Saturn Return must exist");
         let simulated_now = ret.start_jd - 25.0; // 25 days before entering 5° orb!
 
         let case_dir = cases_root.join("Saturn Return Subject");
@@ -2626,7 +2882,12 @@ mod tests {
             chart_id: None,
             lookahead_days: 45.0,
             query: CelestialPatternQuery {
-                clauses: vec![AspectClauseSpec::sky(SE_MOON as i32, SE_SUN as i32, 180.0, 2.0)],
+                clauses: vec![AspectClauseSpec::sky(
+                    SE_MOON as i32,
+                    SE_SUN as i32,
+                    180.0,
+                    2.0,
+                )],
                 ..Default::default()
             },
             knowledge_slugs: vec!["kb://lunations/full-moon".to_string()],
@@ -2635,14 +2896,9 @@ mod tests {
         let saved = save_pattern_watch_in_dir(&cases_root, custom_watch).unwrap();
         assert_eq!(saved.len(), 1);
 
-        let eval = evaluate_pattern_alerts_in_dir(
-            &cases_root,
-            180.0,
-            None,
-            true,
-            Some(simulated_now),
-        )
-        .expect("Alert evaluation succeeds");
+        let eval =
+            evaluate_pattern_alerts_in_dir(&cases_root, 180.0, None, true, Some(simulated_now))
+                .expect("Alert evaluation succeeds");
 
         let sat_alert = eval
             .alerts
@@ -2651,13 +2907,17 @@ mod tests {
             .expect("Expected Saturn Return alert");
         assert_eq!(sat_alert.stage, "about_to_begin");
         assert!((sat_alert.days_until_start - 25.0).abs() < 0.1);
-        assert!(sat_alert
-            .knowledge_links
-            .iter()
-            .any(|k| k.slug == "kb://transits/saturn-return"));
-        assert!(sat_alert
-            .deep_link_uri
-            .starts_with("parabola://v1/knowledge/transits/saturn-return"));
+        assert!(
+            sat_alert
+                .knowledge_links
+                .iter()
+                .any(|k| k.slug == "kb://transits/saturn-return")
+        );
+        assert!(
+            sat_alert
+                .deep_link_uri
+                .starts_with("parabola://v1/knowledge/transits/saturn-return")
+        );
         assert!(
             eval.alerts.iter().any(|a| a.source_kind == "custom_watch"),
             "Expected custom watch alert"
@@ -2683,15 +2943,29 @@ mod tests {
                     5.0,
                 ),
             ],
-            scan_direction: PatternScanDirection::NearestTo { anchor_jd: 2459205.5 },
+            scan_direction: PatternScanDirection::NearestTo {
+                anchor_jd: 2459205.5,
+            },
             ..Default::default()
         };
 
         let wire = serde_json::to_string(&query).unwrap();
-        assert!(wire.contains("\"bodyB\":9"), "expected camelCase bodyB in {wire}");
-        assert!(wire.contains("\"lonDeg\":123.45"), "expected camelCase lonDeg in {wire}");
-        assert!(wire.contains("\"natalBodyId\":6"), "expected camelCase natalBodyId in {wire}");
-        assert!(wire.contains("\"anchorJd\":2459205.5"), "expected camelCase anchorJd in {wire}");
+        assert!(
+            wire.contains("\"bodyB\":9"),
+            "expected camelCase bodyB in {wire}"
+        );
+        assert!(
+            wire.contains("\"lonDeg\":123.45"),
+            "expected camelCase lonDeg in {wire}"
+        );
+        assert!(
+            wire.contains("\"natalBodyId\":6"),
+            "expected camelCase natalBodyId in {wire}"
+        );
+        assert!(
+            wire.contains("\"anchorJd\":2459205.5"),
+            "expected camelCase anchorJd in {wire}"
+        );
 
         let from_camel: CelestialPatternQuery = serde_json::from_str(&wire).unwrap();
         assert_eq!(from_camel, query);
@@ -2709,11 +2983,16 @@ mod tests {
         // Antiscia channel test: Sun at 0° Ari (equinox ~2451624.0) antiscion = 180° Lib
         let mut ant_clause = AspectClauseSpec::fixed(0, 0.0, "0 Ari", Some(0), 0.0, 2.0);
         ant_clause.channel = AspectChannel::Antiscia;
-        let (err, _, _, _) = eval_clause_raw(2451624.3, &ant_clause, EvalCoordMode::Tropical).unwrap();
+        let (err, _, _, _) =
+            eval_clause_raw(2451624.3, &ant_clause, EvalCoordMode::Tropical).unwrap();
         // At ~2451624.3 Sun is ~180° from 0° Ari antiscion (180° Lib) -> err near 180°; test contra-antiscion at 0° Ari = 0° err!
         assert!(err > 170.0);
         ant_clause.channel = AspectChannel::ContraAntiscia;
-        let (err_ca, _, _, _) = eval_clause_raw(2451624.3, &ant_clause, EvalCoordMode::Tropical).unwrap();
-        assert!(err_ca < 2.0, "Contra-antiscion at 0 Ari near Vernal Equinox should hit <2°, got {err_ca}");
+        let (err_ca, _, _, _) =
+            eval_clause_raw(2451624.3, &ant_clause, EvalCoordMode::Tropical).unwrap();
+        assert!(
+            err_ca < 2.0,
+            "Contra-antiscion at 0 Ari near Vernal Equinox should hit <2°, got {err_ca}"
+        );
     }
 }

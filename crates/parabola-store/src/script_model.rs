@@ -151,13 +151,20 @@ pub fn script_result_to_csv(res: &ScriptExecutionResult) -> String {
                 let s = match c.as_str() {
                     "label" => row.label.clone().unwrap_or_default(),
                     "peak_utc" => row.peak_utc.clone().unwrap_or_default(),
-                    "peak_jd_ut" => row.peak_jd_ut.map(|j| format!("{j:.6}")).unwrap_or_default(),
+                    "peak_jd_ut" => row
+                        .peak_jd_ut
+                        .map(|j| format!("{j:.6}"))
+                        .unwrap_or_default(),
                     "start_utc" => row.start_utc.clone().unwrap_or_default(),
                     "end_utc" => row.end_utc.clone().unwrap_or_default(),
-                    "duration_days" => row.duration_days.map(|d| format!("{d:.2}")).unwrap_or_default(),
-                    "tightest_orb_deg" => {
-                        row.tightest_orb_deg.map(|o| format!("{o:.4}")).unwrap_or_default()
-                    }
+                    "duration_days" => row
+                        .duration_days
+                        .map(|d| format!("{d:.2}"))
+                        .unwrap_or_default(),
+                    "tightest_orb_deg" => row
+                        .tightest_orb_deg
+                        .map(|o| format!("{o:.4}"))
+                        .unwrap_or_default(),
                     other => row
                         .cells
                         .get(other)

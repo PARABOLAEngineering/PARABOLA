@@ -84,6 +84,21 @@ enum OverlayAnimationKind {
   }
 }
 
+/// What an overlay is; `tooltip` pins itself to a body on the chart wheel.
+enum OverlayKind {
+  card,
+  caption,
+  title,
+  tooltip;
+
+  static OverlayKind fromWire(String? raw) => switch (raw) {
+        'caption' => OverlayKind.caption,
+        'title' => OverlayKind.title,
+        'tooltip' => OverlayKind.tooltip,
+        _ => OverlayKind.card,
+      };
+}
+
 @immutable
 class MediaOverlaySpec {
   final String id;
@@ -104,6 +119,15 @@ class MediaOverlaySpec {
   final double entryDurationSec;
   final double exitDurationSec;
   final OverlayAnimationKind animation;
+  final OverlayKind kind;
+
+  /// Body a tooltip points at ("Mars"); [anchorB] makes it about their aspect.
+  final String? anchor;
+  final String? anchorB;
+
+  /// Live facts shown when [text] is empty: name, sign, degree, house, rx,
+  /// speed, aspect, orb.
+  final List<String> fields;
 
   const MediaOverlaySpec({
     required this.id,
@@ -124,6 +148,10 @@ class MediaOverlaySpec {
     this.entryDurationSec = 0.35,
     this.exitDurationSec = 0.35,
     this.animation = OverlayAnimationKind.slideUp,
+    this.kind = OverlayKind.card,
+    this.anchor,
+    this.anchorB,
+    this.fields = const [],
   });
 
   factory MediaOverlaySpec.fromJson(Map<String, dynamic> m) {
@@ -149,8 +177,19 @@ class MediaOverlaySpec {
       exitDurationSec:
           ((m['exitDurationSec'] as num?)?.toDouble() ?? 0.35).clamp(0.0, 5.0),
       animation: OverlayAnimationKind.fromWire(m['animation']?.toString()),
+      kind: OverlayKind.fromWire(m['kind']?.toString()),
+      anchor: _nonEmpty(m['anchor']),
+      anchorB: _nonEmpty(m['anchorB']),
+      fields: [
+        for (final f in (m['fields'] as List?) ?? const []) f.toString(),
+      ],
     );
   }
+}
+
+String? _nonEmpty(Object? v) {
+  final s = v?.toString().trim() ?? '';
+  return s.isEmpty ? null : s;
 }
 
 /// Static scene geometry & cached ACG/natal payload sent once per scene setup.

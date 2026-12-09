@@ -10,8 +10,7 @@ use std::sync::OnceLock;
 use serde::Deserialize;
 
 use crate::knowledge::{
-    KnowledgeArticle, TraditionLensInfo, get_knowledge_article,
-    list_knowledge_articles_filtered,
+    KnowledgeArticle, TraditionLensInfo, get_knowledge_article, list_knowledge_articles_filtered,
 };
 use crate::ui_theme::normalize_language_code;
 
@@ -87,20 +86,62 @@ static KB_PACKS: OnceLock<HashMap<&'static str, OnceLock<Option<KbPack>>>> = Onc
 /// binary can ship. `include_str!` keeps the JSON in read-only data, so even
 /// the unparsed packs cost nothing on the heap.
 const PACK_SOURCES: &[(&str, &str)] = &[
-    ("es", include_str!("../../../flutter_ui/assets/l10n/kb_es.json")),
-    ("fr", include_str!("../../../flutter_ui/assets/l10n/kb_fr.json")),
-    ("ja", include_str!("../../../flutter_ui/assets/l10n/kb_ja.json")),
-    ("el", include_str!("../../../flutter_ui/assets/l10n/kb_el.json")),
-    ("ru", include_str!("../../../flutter_ui/assets/l10n/kb_ru.json")),
-    ("ar", include_str!("../../../flutter_ui/assets/l10n/kb_ar.json")),
-    ("pt_BR", include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json")),
-    ("hi", include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")),
-    ("bn", include_str!("../../../flutter_ui/assets/l10n/kb_bn.json")),
-    ("mr", include_str!("../../../flutter_ui/assets/l10n/kb_mr.json")),
-    ("ta", include_str!("../../../flutter_ui/assets/l10n/kb_ta.json")),
-    ("zh_Hans", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json")),
-    ("zh_Hant", include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json")),
-    ("ko", include_str!("../../../flutter_ui/assets/l10n/kb_ko.json")),
+    (
+        "es",
+        include_str!("../../../flutter_ui/assets/l10n/kb_es.json"),
+    ),
+    (
+        "fr",
+        include_str!("../../../flutter_ui/assets/l10n/kb_fr.json"),
+    ),
+    (
+        "ja",
+        include_str!("../../../flutter_ui/assets/l10n/kb_ja.json"),
+    ),
+    (
+        "el",
+        include_str!("../../../flutter_ui/assets/l10n/kb_el.json"),
+    ),
+    (
+        "ru",
+        include_str!("../../../flutter_ui/assets/l10n/kb_ru.json"),
+    ),
+    (
+        "ar",
+        include_str!("../../../flutter_ui/assets/l10n/kb_ar.json"),
+    ),
+    (
+        "pt_BR",
+        include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json"),
+    ),
+    (
+        "hi",
+        include_str!("../../../flutter_ui/assets/l10n/kb_hi.json"),
+    ),
+    (
+        "bn",
+        include_str!("../../../flutter_ui/assets/l10n/kb_bn.json"),
+    ),
+    (
+        "mr",
+        include_str!("../../../flutter_ui/assets/l10n/kb_mr.json"),
+    ),
+    (
+        "ta",
+        include_str!("../../../flutter_ui/assets/l10n/kb_ta.json"),
+    ),
+    (
+        "zh_Hans",
+        include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json"),
+    ),
+    (
+        "zh_Hant",
+        include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json"),
+    ),
+    (
+        "ko",
+        include_str!("../../../flutter_ui/assets/l10n/kb_ko.json"),
+    ),
 ];
 
 /// Returns the parsed pack for `code`, parsing it on first use and caching it.
@@ -290,14 +331,16 @@ pub fn list_knowledge_articles_filtered_localized(
     let mut out = Vec::with_capacity(articles.len());
     for mut art in articles {
         let orig_hay = if query.is_some() {
-            Some(format!(
-                "{} {} {} {}",
-                art.slug,
-                art.title,
-                art.keywords.join(" "),
-                art.user_tags.join(" "),
+            Some(
+                format!(
+                    "{} {} {} {}",
+                    art.slug,
+                    art.title,
+                    art.keywords.join(" "),
+                    art.user_tags.join(" "),
+                )
+                .to_lowercase(),
             )
-            .to_lowercase())
         } else {
             None
         };
@@ -364,28 +407,43 @@ mod tests {
             )
             .expect("master-of-the-nativity exists");
             assert!(!art.title.trim().is_empty(), "empty title for {code}");
-            assert!(!art.astrology.trim().is_empty(), "empty astrology for {code}");
+            assert!(
+                !art.astrology.trim().is_empty(),
+                "empty astrology for {code}"
+            );
             if code != "en" {
-                let en_art = get_knowledge_article("kb://traditions/master-of-the-nativity").unwrap();
+                let en_art =
+                    get_knowledge_article("kb://traditions/master-of-the-nativity").unwrap();
                 assert_ne!(art.title, en_art.title, "untranslated title for {code}");
-                assert_ne!(art.astrology, en_art.astrology, "untranslated body for {code}");
+                assert_ne!(
+                    art.astrology, en_art.astrology,
+                    "untranslated body for {code}"
+                );
             }
         }
     }
 
     #[test]
     fn marathi_distinct_from_hindi_and_chinese_scripts_distinct() {
-        let hi = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("hi"))
-            .unwrap();
-        let mr = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("mr"))
-            .unwrap();
+        let hi =
+            get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("hi"))
+                .unwrap();
+        let mr =
+            get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("mr"))
+                .unwrap();
         assert_ne!(hi.astronomy, mr.astronomy);
         assert_ne!(hi.astrology, mr.astrology);
 
-        let hans = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("zh_Hans"))
-            .unwrap();
-        let hant = get_knowledge_article_localized("kb://traditions/master-of-the-nativity", Some("zh_Hant"))
-            .unwrap();
+        let hans = get_knowledge_article_localized(
+            "kb://traditions/master-of-the-nativity",
+            Some("zh_Hans"),
+        )
+        .unwrap();
+        let hant = get_knowledge_article_localized(
+            "kb://traditions/master-of-the-nativity",
+            Some("zh_Hant"),
+        )
+        .unwrap();
         assert_ne!(hans.title, hant.title);
         assert_ne!(hans.astrology, hant.astrology);
     }
@@ -450,7 +508,10 @@ mod tests {
                 exp.disambiguation, en_exp.disambiguation,
                 "{code} left the decan disambiguation in English"
             );
-            assert_ne!(exp.in_depth, en_exp.in_depth, "{code} left in-depth in English");
+            assert_ne!(
+                exp.in_depth, en_exp.in_depth,
+                "{code} left in-depth in English"
+            );
             assert_eq!(
                 exp.sources.len(),
                 en_exp.sources.len(),
@@ -469,9 +530,15 @@ mod english_source {
     #[test]
     #[ignore]
     fn dump_english_kb_pack() {
-        let Ok(out) = std::env::var("PARABOLA_KB_EN_OUT") else { return };
-        let hi: Value = serde_json::from_str(include_str!("../../../flutter_ui/assets/l10n/kb_hi.json")).unwrap();
-        let art = |slug: &str| crate::knowledge::get_knowledge_article(slug).unwrap_or_else(|| panic!("{slug}"));
+        let Ok(out) = std::env::var("PARABOLA_KB_EN_OUT") else {
+            return;
+        };
+        let hi: Value =
+            serde_json::from_str(include_str!("../../../flutter_ui/assets/l10n/kb_hi.json"))
+                .unwrap();
+        let art = |slug: &str| {
+            crate::knowledge::get_knowledge_article(slug).unwrap_or_else(|| panic!("{slug}"))
+        };
         let keys = |v: &Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
         let mut articles = Map::new();
         for slug in keys(&hi["articles"]) {
@@ -483,22 +550,36 @@ mod english_source {
         let mut signs = Map::new();
         for slug in keys(&z["signs"]) {
             let a = art(&slug);
-            signs.insert(slug, json!({"name": a.title, "overview": a.astrology, "astronomyNote": a.astronomy}));
+            signs.insert(
+                slug,
+                json!({"name": a.title, "overview": a.astrology, "astronomyNote": a.astronomy}),
+            );
         }
         let mut houses = Map::new();
         for slug in keys(&z["houses"]) {
             let a = art(&slug);
-            houses.insert(slug, json!({"title": a.title, "overview": a.astrology, "diurnalZone": a.astronomy}));
+            houses.insert(
+                slug,
+                json!({"title": a.title, "overview": a.astrology, "diurnalZone": a.astronomy}),
+            );
         }
         let mut naks = Map::new();
         for slug in keys(&z["nakshatras"]) {
             let a = art(&slug);
-            let (deity, shakti) = a.subtitle.split_once(" • ").unwrap_or((a.subtitle.as_str(), ""));
+            let (deity, shakti) = a
+                .subtitle
+                .split_once(" • ")
+                .unwrap_or((a.subtitle.as_str(), ""));
             naks.insert(slug, json!({"name": a.title, "deity": deity, "shakti": shakti, "interpretation": a.astrology}));
         }
         let lenses: Map<String, Value> = crate::knowledge::list_tradition_lenses()
             .into_iter()
-            .map(|l| (l.id, json!({"label": l.label, "description": l.description})))
+            .map(|l| {
+                (
+                    l.id,
+                    json!({"label": l.label, "description": l.description}),
+                )
+            })
             .collect();
         let pack = json!({
             "categories": hi["categories"].as_object().unwrap().keys().map(|k| (k.clone(), json!(k))).collect::<Map<_, _>>(),

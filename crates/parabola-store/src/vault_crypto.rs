@@ -19,9 +19,9 @@ use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use serde::{Deserialize, Serialize};
 use zeroize::{Zeroize, Zeroizing};
 
-use crate::fsutil::write_atomic;
 use crate::codec::{decode_base64_standard, encode_base64_standard};
 use crate::fsutil::resolve_vault_root_dir;
+use crate::fsutil::write_atomic;
 
 pub const ENVELOPE_FORMAT: &str = "parabola-enc-v1";
 pub const SECURITY_MANIFEST_FILENAME: &str = "vault_security.json";
@@ -468,7 +468,10 @@ pub fn load_security_manifest_in_root(vault_root: &Path) -> VaultSecurityManifes
         // Fail closed: a corrupt manifest must never read as "not encrypted", or new
         // sensitive writes would land in plaintext. Keep the bytes for manual key recovery.
         let _ = fs::copy(&path, path.with_extension("json.corrupt"));
-        VaultSecurityManifest { vault_encrypted: true, ..Default::default() }
+        VaultSecurityManifest {
+            vault_encrypted: true,
+            ..Default::default()
+        }
     })
 }
 
@@ -478,7 +481,10 @@ pub fn save_security_manifest_in_root(
 ) -> Result<(), String> {
     fs::create_dir_all(vault_root).map_err(|e| e.to_string())?;
     let json = serde_json::to_string_pretty(manifest).map_err(|e| e.to_string())?;
-    write_atomic(&vault_root.join(SECURITY_MANIFEST_FILENAME), json.as_bytes())
+    write_atomic(
+        &vault_root.join(SECURITY_MANIFEST_FILENAME),
+        json.as_bytes(),
+    )
 }
 
 pub fn make_scope_key(scope_kind: &str, case_id: &str, item_id: Option<&str>) -> String {
@@ -503,10 +509,7 @@ pub fn get_active_item_key_in_root(
 ) -> Option<Zeroizing<[u8; 32]>> {
     let norm = normalize_vault_key(vault_root);
     let guard = VAULT_KEYRING.read().unwrap_or_else(|e| e.into_inner());
-    guard
-        .item_keys
-        .get(&(norm, scope_key.to_string()))
-        .cloned()
+    guard.item_keys.get(&(norm, scope_key.to_string())).cloned()
 }
 
 pub fn set_active_vault_key_in_root(vault_root: &Path, key: Zeroizing<[u8; 32]>) {
@@ -515,11 +518,7 @@ pub fn set_active_vault_key_in_root(vault_root: &Path, key: Zeroizing<[u8; 32]>)
     guard.vault_keys.insert(norm, key);
 }
 
-pub fn set_active_item_key_in_root(
-    vault_root: &Path,
-    scope_key: &str,
-    key: Zeroizing<[u8; 32]>,
-) {
+pub fn set_active_item_key_in_root(vault_root: &Path, scope_key: &str, key: Zeroizing<[u8; 32]>) {
     let norm = normalize_vault_key(vault_root);
     let mut guard = VAULT_KEYRING.write().unwrap_or_else(|e| e.into_inner());
     guard.item_keys.insert((norm, scope_key.to_string()), key);
@@ -540,8 +539,15 @@ pub fn get_vault_security_status_in_root(vault_root: &Path) -> VaultSecurityStat
         .iter()
         .map(|it| {
             let unlocked = match it.auth_mode.as_str() {
-                "vault_key" => vault_unlocked || guard.item_keys.contains_key(&(norm.clone(), it.scope_key.clone())),
-                _ => guard.item_keys.contains_key(&(norm.clone(), it.scope_key.clone())),
+                "vault_key" => {
+                    vault_unlocked
+                        || guard
+                            .item_keys
+                            .contains_key(&(norm.clone(), it.scope_key.clone()))
+                }
+                _ => guard
+                    .item_keys
+                    .contains_key(&(norm.clone(), it.scope_key.clone())),
             };
             ProtectedItemStatus {
                 scope_key: it.scope_key.clone(),
@@ -657,9 +663,7 @@ fn build_wrapped_slots(
     let clean_pass = passphrase.filter(|s| !s.is_empty());
     let clean_plat = platform_key_b64.map(str::trim).filter(|s| !s.is_empty());
     if clean_pass.is_none() && clean_plat.is_none() {
-        return Err(
-            "Provide either a platform screen-lock key or a custom passphrase".to_string(),
-        );
+        return Err("Provide either a platform screen-lock key or a custom passphrase".to_string());
     }
 
     let platform_wrapped = if let Some(pk_b64) = clean_plat {
@@ -709,7 +713,13 @@ fn build_wrapped_slots(
         &format!("{context_label}:key_check"),
     )?;
 
-    Ok((auth_mode, alias, platform_wrapped, passphrase_wrapped, check))
+    Ok((
+        auth_mode,
+        alias,
+        platform_wrapped,
+        passphrase_wrapped,
+        check,
+    ))
 }
 
 fn rel_path_in_vault(vault_root: &Path, abs_path: &Path) -> Option<String> {
@@ -903,7 +913,9 @@ pub fn scope_files_in_vault(
             let cid = item_id
                 .filter(|s| !s.trim().is_empty())
                 .ok_or_else(|| "calc_id is required".to_string())?;
-            let p = case_dir.join("calculations").join(format!("{cid}.pcalc.json"));
+            let p = case_dir
+                .join("calculations")
+                .join(format!("{cid}.pcalc.json"));
             if !p.is_file() {
                 return Err(format!("Calculation '{cid}' not found in case '{case_id}'"));
             }
@@ -944,7 +956,10 @@ pub fn scope_files_in_vault(
                     .ok_or_else(|| format!("Media item '{mid}' not found in case '{case_id}'"))?;
                 let target = case_dir.join(&matched.rel_path);
                 if !target.is_file() {
-                    return Err(format!("Media file '{}' not found on disk", matched.rel_path));
+                    return Err(format!(
+                        "Media file '{}' not found on disk",
+                        matched.rel_path
+                    ));
                 }
                 files.push(target);
             }
@@ -1233,7 +1248,10 @@ pub fn change_vault_passphrase_in_root(
     if clear_platform_lock {
         manifest.platform_wrapped_key = None;
         manifest.platform_key_alias = None;
-    } else if let Some(pk_b64) = new_platform_key_b64.map(str::trim).filter(|s| !s.is_empty()) {
+    } else if let Some(pk_b64) = new_platform_key_b64
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    {
         let pk = decode_platform_key_b64(pk_b64)?;
         manifest.platform_wrapped_key = Some(seal_envelope_with_raw_key(
             &pk,
@@ -1327,8 +1345,9 @@ pub fn encrypt_vault_item_in_root(
     let (scope_key, files) = scope_files_in_vault(vault_root, scope_kind, case_id, item_id)?;
 
     let (auth_mode, item_key, entry) = if use_vault_key {
-        let mk = get_active_vault_key_in_root(vault_root)
-            .ok_or_else(|| "Vault master key is unavailable (unlock or enable vault encryption first)".to_string())?;
+        let mk = get_active_vault_key_in_root(vault_root).ok_or_else(|| {
+            "Vault master key is unavailable (unlock or enable vault encryption first)".to_string()
+        })?;
         let entry = ProtectedItemEntry {
             scope_key: scope_key.clone(),
             scope_kind: scope_kind.to_string(),
@@ -1385,7 +1404,9 @@ pub fn encrypt_vault_item_in_root(
         write_atomic(&path, &sealed)?;
     }
 
-    manifest.protected_items.retain(|it| it.scope_key != scope_key);
+    manifest
+        .protected_items
+        .retain(|it| it.scope_key != scope_key);
     manifest.protected_items.push(entry);
     save_security_manifest_in_root(vault_root, &manifest)?;
     if auth_mode != "vault_key" {
@@ -1425,7 +1446,10 @@ fn unwrap_item_key(
         return Ok(active);
     }
     let _ = manifest;
-    Err(format!("Unlock required for protected item '{}'", entry.scope_key))
+    Err(format!(
+        "Unlock required for protected item '{}'",
+        entry.scope_key
+    ))
 }
 
 pub fn unlock_vault_item(
@@ -1543,7 +1567,10 @@ pub fn decrypt_vault_item_in_root(
             .iter()
             .filter_map(|p| fs::read(p).ok())
             .find_map(|raw| blob_item_scope_key(vault_root, &manifest, &raw))
-        && let Some(found) = manifest.protected_items.iter().find(|p| p.scope_key == hdr_sk)
+        && let Some(found) = manifest
+            .protected_items
+            .iter()
+            .find(|p| p.scope_key == hdr_sk)
     {
         scope_key = hdr_sk;
         entry = Some(found.clone());
@@ -1593,7 +1620,9 @@ pub fn decrypt_vault_item_in_root(
         }
     }
 
-    manifest.protected_items.retain(|it| it.scope_key != scope_key);
+    manifest
+        .protected_items
+        .retain(|it| it.scope_key != scope_key);
     save_security_manifest_in_root(vault_root, &manifest)?;
     let _ = lock_vault_item_in_root(vault_root, scope_kind, case_id, item_id);
     if scope_key != make_scope_key(scope_kind, case_id, item_id) {
@@ -1677,14 +1706,20 @@ pub fn write_vault_file_bytes(
         if !is_encrypted_blob(&raw) {
             None
         } else if let Some(sk) = blob_item_scope_key(vault_root, &manifest, &raw) {
-            manifest.protected_items.iter().find(|p| p.scope_key == sk).cloned()
+            manifest
+                .protected_items
+                .iter()
+                .find(|p| p.scope_key == sk)
+                .cloned()
         } else if get_active_vault_key_in_root(vault_root)
             .is_some_and(|vk| open_bytes(&raw, &vk).is_ok())
         {
             None
         } else {
             // Sealed under a key that isn't unlocked: never overwrite it, least of all with plaintext.
-            return Err("This file is encrypted with a locked key; unlock it before modifying".to_string());
+            return Err(
+                "This file is encrypted with a locked key; unlock it before modifying".to_string(),
+            );
         }
     } else {
         None
@@ -1692,11 +1727,16 @@ pub fn write_vault_file_bytes(
 
     if let Some(entry) = match_protected_item(&manifest, &rel).or(header_entry.as_ref()) {
         let key = if entry.auth_mode == "vault_key" {
-            get_active_vault_key_in_root(vault_root)
-                .ok_or_else(|| "Vault is locked; unlock before modifying protected item".to_string())?
+            get_active_vault_key_in_root(vault_root).ok_or_else(|| {
+                "Vault is locked; unlock before modifying protected item".to_string()
+            })?
         } else {
-            get_active_item_key_in_root(vault_root, &entry.scope_key)
-                .ok_or_else(|| format!("Protected item '{}' is locked; unlock before modifying", entry.scope_key))?
+            get_active_item_key_in_root(vault_root, &entry.scope_key).ok_or_else(|| {
+                format!(
+                    "Protected item '{}' is locked; unlock before modifying",
+                    entry.scope_key
+                )
+            })?
         };
         let sealed = seal_vault_file(&key, plaintext)?;
         return write_atomic(abs_path, &sealed);
@@ -1732,9 +1772,13 @@ fn entry_lock_state(
         "vault_key" => {
             !manifest.vault_encrypted
                 || guard.vault_keys.contains_key(&norm)
-                || guard.item_keys.contains_key(&(norm, entry.scope_key.clone()))
+                || guard
+                    .item_keys
+                    .contains_key(&(norm, entry.scope_key.clone()))
         }
-        _ => guard.item_keys.contains_key(&(norm, entry.scope_key.clone())),
+        _ => guard
+            .item_keys
+            .contains_key(&(norm, entry.scope_key.clone())),
     };
     (true, !unlocked)
 }
@@ -1752,7 +1796,11 @@ pub fn is_item_locked_in_root(
     }
     if scope_kind != "case" {
         let case_sk = make_scope_key("case", case_id, None);
-        if let Some(entry) = manifest.protected_items.iter().find(|p| p.scope_key == case_sk) {
+        if let Some(entry) = manifest
+            .protected_items
+            .iter()
+            .find(|p| p.scope_key == case_sk)
+        {
             return entry_lock_state(vault_root, &manifest, entry);
         }
     }
@@ -1794,7 +1842,10 @@ mod tests {
         let msg = b"case:abc123 Sensitive astrological birth data & session notes";
         let blob = seal_vault_file(&key, msg).expect("seal succeeds");
         assert!(is_encrypted_blob(&blob));
-        assert_eq!(open_bytes(&blob, &key).expect("open succeeds").as_slice(), msg);
+        assert_eq!(
+            open_bytes(&blob, &key).expect("open succeeds").as_slice(),
+            msg
+        );
         assert!(!blob.windows(6).any(|w| w == b"abc123"), "plaintext leaked");
 
         assert!(open_bytes(&blob, &random_bytes::<32>().unwrap()).is_err());
@@ -1817,7 +1868,11 @@ mod tests {
 
         fs::write(&case_toml, b"id = \"alice_client\"\ntitle = \"Alice\"\n").unwrap();
         fs::write(&chart_toml, b"id = \"natal\"\nlabel = \"Alice Natal\"\n").unwrap();
-        fs::write(&note_toml, b"id = \"session_1\"\ntitle = \"Private Note\"\ncontent = \"Top secret\"\n").unwrap();
+        fs::write(
+            &note_toml,
+            b"id = \"session_1\"\ntitle = \"Private Note\"\ncontent = \"Top secret\"\n",
+        )
+        .unwrap();
 
         let platform_key = encode_base64_standard(&[0x5Au8; 32]);
 
@@ -1847,8 +1902,26 @@ mod tests {
             Err(VaultIoError::Locked { .. })
         ));
         // Wrong pass rejected, right pass unlocks
-        assert!(unlock_vault_item_in_root(&root, "note", "alice_client", Some("session_1"), Some("bad"), None).is_err());
-        unlock_vault_item_in_root(&root, "note", "alice_client", Some("session_1"), Some("note-only-pass"), None).unwrap();
+        assert!(
+            unlock_vault_item_in_root(
+                &root,
+                "note",
+                "alice_client",
+                Some("session_1"),
+                Some("bad"),
+                None
+            )
+            .is_err()
+        );
+        unlock_vault_item_in_root(
+            &root,
+            "note",
+            "alice_client",
+            Some("session_1"),
+            Some("note-only-pass"),
+            None,
+        )
+        .unwrap();
         let plain_note = read_vault_file_bytes(&root, &note_toml).unwrap();
         assert!(String::from_utf8_lossy(&plain_note).contains("Top secret"));
 
@@ -1876,7 +1949,8 @@ mod tests {
             Err(VaultIoError::Locked { .. })
         ));
 
-        let st4 = unlock_vault_in_root(&root, None, Some(&platform_key)).expect("platform unlock works");
+        let st4 =
+            unlock_vault_in_root(&root, None, Some(&platform_key)).expect("platform unlock works");
         assert!(st4.unlocked);
         let chart_bytes = read_vault_file_bytes(&root, &chart_toml).unwrap();
         assert!(String::from_utf8_lossy(&chart_bytes).contains("Alice Natal"));
@@ -1893,7 +1967,8 @@ mod tests {
         .unwrap();
 
         // Disable vault encryption -> decrypts vault files back to plaintext
-        let st5 = disable_vault_encryption_in_root(&root, Some("VaultMasterPass!99"), None).unwrap();
+        let st5 =
+            disable_vault_encryption_in_root(&root, Some("VaultMasterPass!99"), None).unwrap();
         assert!(!st5.vault_encrypted);
         assert!(!is_encrypted_blob(&fs::read(&case_toml).unwrap()));
         assert!(!is_encrypted_blob(&fs::read(&note_toml).unwrap()));
@@ -1936,16 +2011,7 @@ mod tests {
 
         // Clearing platform lock leaves passphrase-only intact, and rejecting clearing both!
         let st3 = change_vault_passphrase_in_root(
-            &root,
-            None,
-            None,
-            None,
-            None,
-            None,
-            false,
-            true,
-            None,
-            None,
+            &root, None, None, None, None, None, false, true, None, None,
         )
         .unwrap();
         assert!(!st3.has_platform_unlock);
@@ -1954,16 +2020,7 @@ mod tests {
 
         assert!(
             change_vault_passphrase_in_root(
-                &root,
-                None,
-                None,
-                None,
-                None,
-                None,
-                true,
-                false,
-                None,
-                None,
+                &root, None, None, None, None, None, true, false, None, None,
             )
             .is_err()
         );
@@ -1976,7 +2033,8 @@ mod tests {
     }
 
     #[test]
-    fn disable_encryption_aborts_without_losing_key_on_corrupted_vault_file_and_handles_extra_json_files() {
+    fn disable_encryption_aborts_without_losing_key_on_corrupted_vault_file_and_handles_extra_json_files()
+     {
         let root = temp_vault_dir("abort_disable");
         let inv_profile = root.join("investigator_profile.json");
         let lan_peers = root.join("lan_peers.json");
@@ -2003,7 +2061,11 @@ mod tests {
         assert!(st.vault_encrypted);
         assert!(st.unlocked);
         assert!(is_encrypted_blob(&fs::read(&inv_profile).unwrap()));
-        assert!(read_vault_file_bytes(&root, &inv_profile).unwrap().starts_with(b"{\"displayName\""));
+        assert!(
+            read_vault_file_bytes(&root, &inv_profile)
+                .unwrap()
+                .starts_with(b"{\"displayName\"")
+        );
 
         let _ = fs::remove_dir_all(&root);
     }
@@ -2017,7 +2079,10 @@ mod tests {
         assert!(load_security_manifest_in_root(&root).vault_encrypted);
         let prefs = root.join("ui_preferences.json");
         let err = write_vault_file_bytes(&root, &prefs, b"{\"secret\":1}");
-        assert!(err.is_err() || is_encrypted_blob(&fs::read(&prefs).unwrap()), "plaintext written");
+        assert!(
+            err.is_err() || is_encrypted_blob(&fs::read(&prefs).unwrap()),
+            "plaintext written"
+        );
         assert!(root.join("vault_security.json.corrupt").exists());
         let _ = fs::remove_dir_all(&root);
     }
@@ -2035,7 +2100,10 @@ mod tests {
             nonce_b64: encode_base64_standard(&[0x22u8; 24]),
             aad_context: "vault".to_string(),
         };
-        let env = EncryptedEnvelope { header, ciphertext_b64: encode_base64_standard(&[0u8; 32]) };
+        let env = EncryptedEnvelope {
+            header,
+            ciphertext_b64: encode_base64_standard(&[0u8; 32]),
+        };
         let err = open_envelope(&env, None, Some("Pass123")).unwrap_err();
         assert!(err.contains("outside allowed bounds"));
     }
@@ -2051,9 +2119,12 @@ mod tests {
         assert!(unlock_vault_in_root(&root, Some("pass with space "), None).is_ok());
         // Legacy trimmed-secret envelope still opens when user enters trimmed input
         let mk = random_bytes::<32>().unwrap();
-        let legacy_wrapped = seal_envelope_with_passphrase("trimmed", mk.as_ref(), "compat").unwrap();
+        let legacy_wrapped =
+            seal_envelope_with_passphrase("trimmed", mk.as_ref(), "compat").unwrap();
         assert_eq!(
-            open_passphrase_envelope_compat(&legacy_wrapped, " trimmed ").unwrap().as_slice(),
+            open_passphrase_envelope_compat(&legacy_wrapped, " trimmed ")
+                .unwrap()
+                .as_slice(),
             mk.as_slice()
         );
         let _ = fs::remove_dir_all(&root);
@@ -2097,8 +2168,15 @@ mod tests {
         assert!(read_vault_file_bytes(&root, &img_path).is_err());
         assert!(read_vault_file_bytes(&root, &trash_copy).is_err());
 
-        unlock_vault_item_in_root(&root, "media", "c1", Some("media_1"), Some("MediaPass!"), None)
-            .unwrap();
+        unlock_vault_item_in_root(
+            &root,
+            "media",
+            "c1",
+            Some("media_1"),
+            Some("MediaPass!"),
+            None,
+        )
+        .unwrap();
         assert_eq!(read_vault_file_bytes(&root, &img_path).unwrap(), b"PNG!");
         assert_eq!(read_vault_file_bytes(&root, &trash_copy).unwrap(), b"PNG!");
 
@@ -2113,7 +2191,11 @@ mod tests {
         )
         .unwrap();
         assert_eq!(fs::read(&img_path).unwrap(), b"PNG!");
-        assert!(load_security_manifest_in_root(&root).protected_items.is_empty());
+        assert!(
+            load_security_manifest_in_root(&root)
+                .protected_items
+                .is_empty()
+        );
 
         let _ = fs::remove_dir_all(&root);
     }

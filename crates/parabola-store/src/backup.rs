@@ -442,7 +442,8 @@ impl BackupArchiveEnvelope {
             media_file_count: counts.map_or(self.media_file_count, |c| c.media_file_count),
             custom_theme_count: counts.map_or(self.custom_theme_count, |c| c.custom_theme_count),
             pattern_watch_count: counts.map_or(self.pattern_watch_count, |c| c.pattern_watch_count),
-            user_knowledge_count: counts.map_or(self.user_knowledge_count, |c| c.user_knowledge_count),
+            user_knowledge_count: counts
+                .map_or(self.user_knowledge_count, |c| c.user_knowledge_count),
             user_factoid_count: counts.map_or(self.user_factoid_count, |c| c.user_factoid_count),
             encrypted: self.encrypted,
             encryption_mode: self.encryption_mode.clone(),
@@ -494,8 +495,7 @@ pub fn save_backup_settings_in_root(
     settings: BackupSettings,
 ) -> Result<BackupSettings, String> {
     let clean = settings.sanitized();
-    fs::create_dir_all(vault_root)
-        .map_err(|e| format!("Failed creating vault directory: {e}"))?;
+    fs::create_dir_all(vault_root).map_err(|e| format!("Failed creating vault directory: {e}"))?;
     let json = serde_json::to_string_pretty(&clean)
         .map_err(|e| format!("Failed serializing backup settings: {e}"))?;
     crate::vault_crypto::write_vault_file_bytes(
@@ -511,14 +511,14 @@ pub fn is_safe_backup_rel_path(rel: &str) -> bool {
     if rel.is_empty() || rel.starts_with('/') || rel.contains('\\') {
         return false;
     }
-    if rel
-        .chars()
-        .any(|c| c.is_control() || c == ':' || c == '\0')
-    {
+    if rel.chars().any(|c| c.is_control() || c == ':' || c == '\0') {
         return false;
     }
     let parts: Vec<&str> = rel.split('/').collect();
-    if parts.iter().any(|p| p.is_empty() || *p == "." || *p == "..") {
+    if parts
+        .iter()
+        .any(|p| p.is_empty() || *p == "." || *p == "..")
+    {
         return false;
     }
     VAULT_ROOT_CONFIG_FILES.contains(&rel)
@@ -629,7 +629,10 @@ where
                 counts.note_count += 1;
             } else if parts.len() == 4 && parts[2] == "zr" {
                 counts.zr_page_count += 1;
-            } else if parts.len() == 4 && parts[2] == "calculations" && parts[3].ends_with(".pcalc.json") {
+            } else if parts.len() == 4
+                && parts[2] == "calculations"
+                && parts[3].ends_with(".pcalc.json")
+            {
                 counts.calculation_count += 1;
             } else if parts.len() == 4 && parts[2] == "media" && parts[3] != "manifest.toml" {
                 counts.media_file_count += 1;
@@ -672,11 +675,10 @@ fn path_matches_scope(rel: &str, scope: &BackupScope) -> bool {
     if !scope.case_ids.is_empty() && !scope.case_ids.iter().any(|c| c == cid) {
         return false;
     }
-    let has_item_filters =
-        !scope.chart_ids.is_empty()
-            || !scope.note_ids.is_empty()
-            || !scope.zr_ids.is_empty()
-            || !scope.calculation_ids.is_empty();
+    let has_item_filters = !scope.chart_ids.is_empty()
+        || !scope.note_ids.is_empty()
+        || !scope.zr_ids.is_empty()
+        || !scope.calculation_ids.is_empty();
     if !has_item_filters {
         return true;
     }
@@ -802,9 +804,8 @@ fn collect_vault_entries_scoped_in_root(
             Err(crate::vault_crypto::VaultIoError::Locked { scope_key, .. })
                 if scope_key != "vault" =>
             {
-                let raw = fs::read(&abs).map_err(|e| {
-                    format!("Cannot read locked item '{}' for backup: {e}", rel)
-                })?;
+                let raw = fs::read(&abs)
+                    .map_err(|e| format!("Cannot read locked item '{}' for backup: {e}", rel))?;
                 if !crate::vault_crypto::is_encrypted_blob(&raw) {
                     return Err(format!(
                         "Locked item '{}' is not valid encrypted ciphertext",
@@ -822,7 +823,10 @@ fn collect_vault_entries_scoped_in_root(
                 raw
             }
             Err(e) => {
-                return Err(format!("Cannot include '{}' in backup (unlock first): {e}", rel));
+                return Err(format!(
+                    "Cannot include '{}' in backup (unlock first): {e}",
+                    rel
+                ));
             }
         };
         let digest = blake3::hash(&bytes).to_hex().to_string();
@@ -978,57 +982,56 @@ pub fn create_vault_backup_with_options_in_root(
             .as_deref()
             .filter(|s| !s.trim().is_empty());
 
-        let (enc_mode, sealed_payload, plat_wrap, pass_wrap) =
-            if pass.is_some() || plat.is_some() {
-                let archive_key = crate::vault_crypto::random_bytes::<32>()?;
-                let p_wrap = match plat {
-                    Some(pb64) => {
-                        let pk = crate::vault_crypto::decode_platform_key_b64(pb64)?;
-                        Some(crate::vault_crypto::seal_envelope_with_raw_key(
-                            &pk,
-                            archive_key.as_slice(),
-                            "parabola-backup-key-platform",
-                        )?)
-                    }
-                    None => None,
-                };
-                let pw_wrap = match pass {
-                    Some(pw) => Some(crate::vault_crypto::seal_envelope_with_passphrase(
-                        pw,
+        let (enc_mode, sealed_payload, plat_wrap, pass_wrap) = if pass.is_some() || plat.is_some() {
+            let archive_key = crate::vault_crypto::random_bytes::<32>()?;
+            let p_wrap = match plat {
+                Some(pb64) => {
+                    let pk = crate::vault_crypto::decode_platform_key_b64(pb64)?;
+                    Some(crate::vault_crypto::seal_envelope_with_raw_key(
+                        &pk,
                         archive_key.as_slice(),
-                        "parabola-backup-key-passphrase",
-                    )?),
-                    None => None,
-                };
-                let mode = match (p_wrap.is_some(), pw_wrap.is_some()) {
-                    (true, true) => "platform_and_passphrase",
-                    (true, false) => "platform_lock",
-                    _ => "passphrase",
-                };
-                let sealed = crate::vault_crypto::seal_envelope_with_raw_key(
-                    &archive_key,
-                    &compressed,
-                    "parabola-backup-v1",
-                )?;
-                (mode.to_string(), sealed, p_wrap, pw_wrap)
-            } else if eff_enc.use_vault_key {
-                let vk = crate::vault_crypto::get_active_vault_key_in_root(vault_root)
-                    .ok_or_else(|| {
-                        "Vault master key unavailable (unlock vault or specify a backup passphrase)"
-                            .to_string()
-                    })?;
-                let sealed = crate::vault_crypto::seal_envelope_with_raw_key(
-                    &vk,
-                    &compressed,
-                    "parabola-backup-vault-v1",
-                )?;
-                ("vault_key".to_string(), sealed, None, None)
-            } else {
-                return Err(
-                    "Encrypted backup requires a passphrase, platform key, or --use-vault-key"
-                        .to_string(),
-                );
+                        "parabola-backup-key-platform",
+                    )?)
+                }
+                None => None,
             };
+            let pw_wrap = match pass {
+                Some(pw) => Some(crate::vault_crypto::seal_envelope_with_passphrase(
+                    pw,
+                    archive_key.as_slice(),
+                    "parabola-backup-key-passphrase",
+                )?),
+                None => None,
+            };
+            let mode = match (p_wrap.is_some(), pw_wrap.is_some()) {
+                (true, true) => "platform_and_passphrase",
+                (true, false) => "platform_lock",
+                _ => "passphrase",
+            };
+            let sealed = crate::vault_crypto::seal_envelope_with_raw_key(
+                &archive_key,
+                &compressed,
+                "parabola-backup-v1",
+            )?;
+            (mode.to_string(), sealed, p_wrap, pw_wrap)
+        } else if eff_enc.use_vault_key {
+            let vk =
+                crate::vault_crypto::get_active_vault_key_in_root(vault_root).ok_or_else(|| {
+                    "Vault master key unavailable (unlock vault or specify a backup passphrase)"
+                        .to_string()
+                })?;
+            let sealed = crate::vault_crypto::seal_envelope_with_raw_key(
+                &vk,
+                &compressed,
+                "parabola-backup-vault-v1",
+            )?;
+            ("vault_key".to_string(), sealed, None, None)
+        } else {
+            return Err(
+                "Encrypted backup requires a passphrase, platform key, or --use-vault-key"
+                    .to_string(),
+            );
+        };
 
         let outer_b3 = blake3::hash(sealed_payload.ciphertext_b64.as_bytes())
             .to_hex()
@@ -1158,7 +1161,10 @@ fn decode_and_verify_backup_file_with_auth(
     let meta = fs::metadata(archive_path)
         .map_err(|e| format!("Cannot read backup '{}': {e}", archive_path.display()))?;
     if !meta.is_file() {
-        return Err(format!("'{}' is not a regular file", archive_path.display()));
+        return Err(format!(
+            "'{}' is not a regular file",
+            archive_path.display()
+        ));
     }
     let raw = fs::read(archive_path)
         .map_err(|e| format!("Failed reading backup '{}': {e}", archive_path.display()))?;
@@ -1235,7 +1241,8 @@ fn decode_and_verify_backup_file_with_auth(
             .map_err(|e| format!("Invalid backup payload encoding: {e}"))?
     };
 
-    let mut decoder = DeflateDecoder::new(&compressed[..]).take(MAX_BACKUP_DECOMPRESSED_BYTES as u64 + 1);
+    let mut decoder =
+        DeflateDecoder::new(&compressed[..]).take(MAX_BACKUP_DECOMPRESSED_BYTES as u64 + 1);
     let mut payload_bytes = Vec::new();
     decoder
         .read_to_end(&mut payload_bytes)
@@ -1279,10 +1286,7 @@ fn decode_and_verify_backup_file_with_auth(
         }
         let item_hex = blake3::hash(&data).to_hex().to_string();
         if !item_hex.eq_ignore_ascii_case(&entry.blake3_hex) {
-            return Err(format!(
-                "File checksum mismatch for '{}'",
-                entry.rel_path
-            ));
+            return Err(format!("File checksum mismatch for '{}'", entry.rel_path));
         }
         verified_files.push((entry.rel_path.clone(), data));
     }
@@ -1326,7 +1330,8 @@ pub fn inspect_vault_backup_with_auth_in_root(
         .unwrap_or("backup.parabola-backup")
         .to_string();
 
-    match decode_and_verify_backup_file_with_auth(p, Some(vault_root), passphrase, platform_key_b64) {
+    match decode_and_verify_backup_file_with_auth(p, Some(vault_root), passphrase, platform_key_b64)
+    {
         Ok((env, files, counts, _)) => Ok(BackupInspection {
             summary: env.to_summary(p, file_name, file_size, Some(&counts)),
             case_titles: counts.case_titles,
@@ -1335,17 +1340,21 @@ pub fn inspect_vault_backup_with_auth_in_root(
             locked: false,
         }),
         Err(err) if err.starts_with("BACKUP_LOCKED:") => {
-            let raw = fs::read(p)
-                .map_err(|e| format!("Failed reading backup '{}': {e}", p.display()))?;
+            let raw =
+                fs::read(p).map_err(|e| format!("Failed reading backup '{}': {e}", p.display()))?;
             let mut env: BackupArchiveEnvelope = serde_json::from_slice(&raw)
                 .map_err(|e| format!("Invalid PARABOLA backup envelope: {e}"))?;
             // Verify outer ciphertext integrity before returning locked summary.
             if let Some(pe) = env.payload_encrypted.as_ref() {
-                let outer = blake3::hash(pe.ciphertext_b64.as_bytes()).to_hex().to_string();
+                let outer = blake3::hash(pe.ciphertext_b64.as_bytes())
+                    .to_hex()
+                    .to_string();
                 if !outer.eq_ignore_ascii_case(&env.blake3_hex)
                     || !outer[..8].eq_ignore_ascii_case(&env.hash8)
                 {
-                    return Err("Encrypted backup archive failed outer integrity verification".to_string());
+                    return Err(
+                        "Encrypted backup archive failed outer integrity verification".to_string(),
+                    );
                 }
             }
             env.encrypted = true;
@@ -1365,10 +1374,7 @@ fn rewrite_case_toml_id(bytes: &[u8], new_id: &str) -> Option<Vec<u8>> {
     let txt = std::str::from_utf8(bytes).ok()?;
     let mut val = toml::from_str::<toml::Value>(txt).ok()?;
     if let Some(tbl) = val.as_table_mut() {
-        tbl.insert(
-            "id".to_string(),
-            toml::Value::String(new_id.to_string()),
-        );
+        tbl.insert("id".to_string(), toml::Value::String(new_id.to_string()));
         return toml::to_string_pretty(&val).ok().map(String::into_bytes);
     }
     None
@@ -1471,17 +1477,15 @@ fn merge_user_knowledge_bytes(
     existing_path: &Path,
     incoming_bytes: &[u8],
 ) -> Result<(usize, usize), String> {
-    let incoming: UserKnowledgeStore =
-        serde_json::from_slice(incoming_bytes).unwrap_or_default();
+    let incoming: UserKnowledgeStore = serde_json::from_slice(incoming_bytes).unwrap_or_default();
     if !existing_path.exists() {
         crate::vault_crypto::write_vault_file_bytes(vault_root, existing_path, incoming_bytes)
             .map_err(|e| format!("Failed restoring knowledge_user.json: {e}"))?;
         return Ok((incoming.articles.len(), incoming.factoid_additions.len()));
     }
-    let existing_raw = crate::vault_crypto::read_vault_file_bytes(vault_root, existing_path)
-        .unwrap_or_default();
-    let mut merged: UserKnowledgeStore =
-        serde_json::from_slice(&existing_raw).unwrap_or_default();
+    let existing_raw =
+        crate::vault_crypto::read_vault_file_bytes(vault_root, existing_path).unwrap_or_default();
+    let mut merged: UserKnowledgeStore = serde_json::from_slice(&existing_raw).unwrap_or_default();
     let mut seen_slugs: BTreeSet<String> = merged
         .articles
         .iter()
@@ -1501,7 +1505,11 @@ fn merge_user_knowledge_bytes(
         .collect();
     let mut added_factoids = 0usize;
     for fac in incoming.factoid_additions {
-        let key = format!("{}::{}", fac.target_slug.to_ascii_lowercase(), fac.factoid.id);
+        let key = format!(
+            "{}::{}",
+            fac.target_slug.to_ascii_lowercase(),
+            fac.factoid.id
+        );
         if seen_factoids.insert(key) {
             merged.factoid_additions.push(fac);
             added_factoids += 1;
@@ -1526,8 +1534,8 @@ fn merge_pattern_watches_bytes(
             .map_err(|e| format!("Failed restoring pattern_watches.json: {e}"))?;
         return Ok(incoming.len());
     }
-    let existing_raw = crate::vault_crypto::read_vault_file_bytes(vault_root, existing_path)
-        .unwrap_or_default();
+    let existing_raw =
+        crate::vault_crypto::read_vault_file_bytes(vault_root, existing_path).unwrap_or_default();
     let mut merged: Vec<PatternWatchRule> =
         serde_json::from_slice(&existing_raw).unwrap_or_default();
     let mut seen: BTreeSet<String> = merged.iter().map(|w| w.id.clone()).collect();
@@ -1590,8 +1598,7 @@ pub fn restore_vault_backup_with_auth_in_root(
         passphrase,
         platform_key_b64,
     )?;
-    fs::create_dir_all(vault_root)
-        .map_err(|e| format!("Failed creating vault directory: {e}"))?;
+    fs::create_dir_all(vault_root).map_err(|e| format!("Failed creating vault directory: {e}"))?;
 
     let cases_root = vault_root.join("cases");
     let mut pre_restore_snapshot_path: Option<String> = None;
@@ -1628,18 +1635,21 @@ pub fn restore_vault_backup_with_auth_in_root(
         }
 
         if cases_root.exists() {
-            fs::remove_dir_all(&cases_root)
-                .map_err(|e| format!("Failed clearing existing cases before replace restore: {e}"))?;
+            fs::remove_dir_all(&cases_root).map_err(|e| {
+                format!("Failed clearing existing cases before replace restore: {e}")
+            })?;
         }
         let wallpapers_root = vault_root.join("wallpapers");
         if wallpapers_root.exists() {
-            fs::remove_dir_all(&wallpapers_root)
-                .map_err(|e| format!("Failed clearing existing wallpapers before replace restore: {e}"))?;
+            fs::remove_dir_all(&wallpapers_root).map_err(|e| {
+                format!("Failed clearing existing wallpapers before replace restore: {e}")
+            })?;
         }
         let glyphs_root = vault_root.join("glyphs");
         if glyphs_root.exists() {
-            fs::remove_dir_all(&glyphs_root)
-                .map_err(|e| format!("Failed clearing existing glyphs before replace restore: {e}"))?;
+            fs::remove_dir_all(&glyphs_root).map_err(|e| {
+                format!("Failed clearing existing glyphs before replace restore: {e}")
+            })?;
         }
         fs::create_dir_all(&cases_root)
             .map_err(|e| format!("Failed recreating cases directory: {e}"))?;
@@ -1694,13 +1704,14 @@ pub fn restore_vault_backup_with_auth_in_root(
     }
 
     // Merge mode: remap conflicting case IDs whose existing title differs
-    fs::create_dir_all(&cases_root)
-        .map_err(|e| format!("Failed creating cases directory: {e}"))?;
+    fs::create_dir_all(&cases_root).map_err(|e| format!("Failed creating cases directory: {e}"))?;
 
     let mut incoming_titles: BTreeMap<String, String> = BTreeMap::new();
     for (rel, data) in &files {
         let parts: Vec<&str> = rel.split('/').collect();
-        if parts.len() == 3 && parts[0] == "cases" && parts[2] == "case.toml"
+        if parts.len() == 3
+            && parts[0] == "cases"
+            && parts[2] == "case.toml"
             && let Some(t) = extract_toml_title(data)
         {
             incoming_titles.insert(parts[1].to_string(), t);
@@ -1732,10 +1743,7 @@ pub fn restore_vault_backup_with_auth_in_root(
                 if same_case {
                     case_remap.insert(cid.to_string(), cid.to_string());
                 } else {
-                    case_remap.insert(
-                        cid.to_string(),
-                        non_colliding_case_id(&cases_root, cid),
-                    );
+                    case_remap.insert(cid.to_string(), non_colliding_case_id(&cases_root, cid));
                 }
             } else {
                 case_remap.insert(cid.to_string(), cid.to_string());
@@ -1749,13 +1757,19 @@ pub fn restore_vault_backup_with_auth_in_root(
     let mut restored_user_factoids = 0usize;
     for (rel, data) in &files {
         if rel == "ui_preferences.json" {
-            restored_custom_themes =
-                merge_ui_preferences_bytes(vault_root, &vault_root.join("ui_preferences.json"), data)?;
+            restored_custom_themes = merge_ui_preferences_bytes(
+                vault_root,
+                &vault_root.join("ui_preferences.json"),
+                data,
+            )?;
             continue;
         }
         if rel == "pattern_watches.json" {
-            restored_pattern_watches =
-                merge_pattern_watches_bytes(vault_root, &vault_root.join("pattern_watches.json"), data)?;
+            restored_pattern_watches = merge_pattern_watches_bytes(
+                vault_root,
+                &vault_root.join("pattern_watches.json"),
+                data,
+            )?;
             continue;
         }
         if rel == KB_USER_STORE_FILENAME {
@@ -1806,7 +1820,9 @@ pub fn restore_vault_backup_with_auth_in_root(
                 fs::create_dir_all(parent)
                     .map_err(|e| format!("Failed creating '{}': {e}", parent.display()))?;
             }
-            if target_cid != orig_cid && parts.len() == 3 && parts[2] == "case.toml"
+            if target_cid != orig_cid
+                && parts.len() == 3
+                && parts[2] == "case.toml"
                 && let Some(rewritten) = rewrite_case_toml_id(data, target_cid)
             {
                 crate::vault_crypto::write_vault_file_bytes(vault_root, &dest, &rewritten)
@@ -1981,7 +1997,11 @@ pub fn detect_desktop_cloud_folders() -> Vec<DetectedCloudFolder> {
     if let Ok(env_ic) = std::env::var("PARABOLA_ICLOUD_DIR") {
         let trimmed = env_ic.trim();
         if !trimmed.is_empty() {
-            push_if_exists("icloud", "iCloud Drive (Configured)".to_string(), PathBuf::from(trimmed));
+            push_if_exists(
+                "icloud",
+                "iCloud Drive (Configured)".to_string(),
+                PathBuf::from(trimmed),
+            );
         }
     }
     if let Ok(env_gd) = std::env::var("PARABOLA_GDRIVE_DIR") {
@@ -2202,12 +2222,20 @@ mod tests {
         )
         .unwrap();
         fs::write(case_a.join("notes/n1.md"), "# Note 1\nBody").unwrap();
-        fs::write(case_a.join("zr/zr_fortune.toml"), "lot_name = \"Fortune\"\n").unwrap();
+        fs::write(
+            case_a.join("zr/zr_fortune.toml"),
+            "lot_name = \"Fortune\"\n",
+        )
+        .unwrap();
         fs::write(case_a.join("media/manifest.toml"), "items = []\n").unwrap();
         fs::write(case_a.join("media/photo.png"), b"\x89PNG\r\n\x1a\nFAKEPNG").unwrap();
 
         fs::create_dir_all(root.join("wallpapers")).unwrap();
-        fs::write(root.join("wallpapers/obs_night.png"), b"\x89PNG\r\n\x1a\nWALL").unwrap();
+        fs::write(
+            root.join("wallpapers/obs_night.png"),
+            b"\x89PNG\r\n\x1a\nWALL",
+        )
+        .unwrap();
 
         fs::write(
             root.join(KB_USER_STORE_FILENAME),
@@ -2221,7 +2249,11 @@ mod tests {
         )
         .unwrap();
         fs::write(root.join("pattern_watches.json"), "[]").unwrap();
-        fs::write(root.join("backup_settings.json"), r#"{"preferredProvider":"none"}"#).unwrap();
+        fs::write(
+            root.join("backup_settings.json"),
+            r#"{"preferredProvider":"none"}"#,
+        )
+        .unwrap();
     }
 
     #[test]
@@ -2306,7 +2338,11 @@ mod tests {
         assert_eq!(merge_report.restored_user_knowledge, 1);
         assert_eq!(merge_report.restored_user_factoids, 1);
         assert!(vault_c.join("cases/case_alpha/case.toml").is_file());
-        assert!(vault_c.join("cases/case_alpha_imported/case.toml").is_file());
+        assert!(
+            vault_c
+                .join("cases/case_alpha_imported/case.toml")
+                .is_file()
+        );
         assert!(vault_c.join("wallpapers/obs_night.png").is_file());
         let merged_ui = fs::read_to_string(vault_c.join("ui_preferences.json")).unwrap();
         assert!(merged_ui.contains("local_only"));
@@ -2323,8 +2359,7 @@ mod tests {
 
     #[test]
     fn tampered_checksum_and_path_traversal_are_rejected() {
-        let tmp =
-            std::env::temp_dir().join(format!("parabola_backup_sec_{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("parabola_backup_sec_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         let vault = tmp.join("vault");
         seed_test_vault(&vault);
@@ -2505,7 +2540,10 @@ mod tests {
         assert!(locked_insp.locked);
         assert!(!locked_insp.verified);
         assert!(locked_insp.case_titles.is_empty());
-        assert_eq!(locked_insp.summary.key_hint.as_deref(), Some("Favorite star"));
+        assert_eq!(
+            locked_insp.summary.key_hint.as_deref(),
+            Some("Favorite star")
+        );
 
         // Wrong passphrase must fail cleanly
         assert!(
@@ -2528,7 +2566,10 @@ mod tests {
         .unwrap();
         assert!(ok_insp.verified);
         assert!(!ok_insp.locked);
-        assert_eq!(ok_insp.case_titles, vec!["Alpha Subject", "Beta Secret Case"]);
+        assert_eq!(
+            ok_insp.case_titles,
+            vec!["Alpha Subject", "Beta Secret Case"]
+        );
 
         // Selective encrypted single-note backup -> restores ONLY case_beta & secret_note into an encrypted vault!
         let sel_archive = tmp.join("selective_note.parabola-backup");
@@ -2588,9 +2629,14 @@ mod tests {
         assert_eq!(report.restored_cases, 1);
         assert_eq!(report.restored_notes, 1);
         assert!(!target_vault.join("cases/case_alpha").exists());
-        assert!(target_vault.join("cases/case_beta/notes/secret_note.toml").is_file());
+        assert!(
+            target_vault
+                .join("cases/case_beta/notes/secret_note.toml")
+                .is_file()
+        );
         // Restored file must be encrypted on disk inside the encrypted target vault!
-        let restored_raw = fs::read(target_vault.join("cases/case_beta/notes/secret_note.toml")).unwrap();
+        let restored_raw =
+            fs::read(target_vault.join("cases/case_beta/notes/secret_note.toml")).unwrap();
         assert!(crate::vault_crypto::is_encrypted_blob(&restored_raw));
 
         let _ = fs::remove_dir_all(&tmp);
@@ -2607,8 +2653,11 @@ mod tests {
         let src_vault = tmp.join("src_vault");
         let case_dir = src_vault.join("cases").join("private_case");
         fs::create_dir_all(case_dir.join("charts")).unwrap();
-        fs::write(case_dir.join("case.toml"), b"id = \"private_case\"\ntitle = \"Client One\"\n")
-            .unwrap();
+        fs::write(
+            case_dir.join("case.toml"),
+            b"id = \"private_case\"\ntitle = \"Client One\"\n",
+        )
+        .unwrap();
         fs::write(
             case_dir.join("charts/natal.toml"),
             b"id = \"natal\"\nlabel = \"Confidential Natal Secret\"\n",
@@ -2664,7 +2713,9 @@ mod tests {
         assert_eq!(rep.restored_charts, 1);
 
         let dst_chart = dst_vault.join("cases/private_case/charts/natal.toml");
-        assert!(crate::vault_crypto::is_encrypted_blob(&fs::read(&dst_chart).unwrap()));
+        assert!(crate::vault_crypto::is_encrypted_blob(
+            &fs::read(&dst_chart).unwrap()
+        ));
         assert!(matches!(
             crate::vault_crypto::read_vault_file_bytes(&dst_vault, &dst_chart),
             Err(crate::vault_crypto::VaultIoError::Locked { .. })

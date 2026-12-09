@@ -16,6 +16,9 @@ import 'chart/glyph_assets.dart';
 import 'ffi_bridge.dart';
 import 'media/media_worker.dart';
 import 'screens/media_studio_screen.dart';
+import 'screens/content_studio_screen.dart';
+import 'screens/sticker_studio_screen.dart';
+import 'screens/motion_studio_screen.dart';
 import 'screens/aphelion_console_screen.dart';
 import 'screens/appearance_settings_screen.dart';
 import 'screens/backup_sync_screen.dart';
@@ -136,6 +139,15 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/widget_studio':
       builder = (_) => const WidgetStudioScreen();
+      break;
+    case '/content_studio':
+      builder = (_) => const ContentStudioScreen();
+      break;
+    case '/sticker_studio':
+      builder = (_) => const StickerStudioScreen();
+      break;
+    case '/motion_studio':
+      builder = (_) => const MotionStudioScreen();
       break;
     case '/observatory':
       builder = (_) => const AdvancedAnalysisHubScreen();

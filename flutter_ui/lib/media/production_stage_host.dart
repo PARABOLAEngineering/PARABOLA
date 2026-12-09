@@ -10,6 +10,7 @@ import '../screens/acg_view_screen.dart' show AcgWorldMapPainter;
 import '../screens/chart_wheel_painter.dart';
 import '../theme.dart';
 import 'production_models.dart';
+import 'motion/tooltip_text.dart';
 import '../icons/parabola_icons.dart';
 
 /// Deterministic production host reusing PARABOLA's actual ChartWheelPainter,
@@ -19,10 +20,15 @@ class ProductionStageHost extends StatelessWidget {
   final ValueListenable<MediaFrameCommand> frameListenable;
   final ValueListenable<MediaSceneStaticData> staticListenable;
 
+  /// Called with a body's name when its glyph on the wheel is tapped (Motion
+  /// Studio record mode). Null in the video worker: no tap targets are built.
+  final void Function(String bodyName)? onBodyTap;
+
   const ProductionStageHost({
     super.key,
     required this.frameListenable,
     required this.staticListenable,
+    this.onBodyTap,
   });
 
   @override
@@ -39,9 +45,13 @@ class ProductionStageHost extends StatelessWidget {
               return ValueListenableBuilder<MediaFrameCommand>(
                 valueListenable: frameListenable,
                 builder: (context, cmd, _) {
-                  return _ProductionStageViewport(
+                  return _StageScope(
                     cmd: cmd,
-                    staticData: staticData,
+                    onBodyTap: onBodyTap,
+                    child: _ProductionStageViewport(
+                      cmd: cmd,
+                      staticData: staticData,
+                    ),
                   );
                 },
               );
@@ -51,6 +61,26 @@ class ProductionStageHost extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Hands the current frame and tap callback to the chart wheels deep in the
+/// scene layouts without threading them through every layout widget.
+class _StageScope extends InheritedWidget {
+  final MediaFrameCommand cmd;
+  final void Function(String bodyName)? onBodyTap;
+
+  const _StageScope({
+    required this.cmd,
+    required this.onBodyTap,
+    required super.child,
+  });
+
+  static _StageScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_StageScope>();
+
+  @override
+  bool updateShouldNotify(_StageScope old) =>
+      old.cmd != cmd || old.onBodyTap != onBodyTap;
 }
 
 class _ProductionStageViewport extends StatelessWidget {
@@ -121,6 +151,9 @@ class _ProductionStageViewport extends StatelessWidget {
                 overlays: cmd.overlays,
                 stageSize: size,
                 timeSec: cmd.timestampSec,
+                // Tooltips draw on the wheel; the globe-only scene has none.
+                tooltipsAsCards: cmd.sceneKind == MediaSceneKind.acgGlobe,
+                accent: _accentColor,
               ),
           ],
         ),
@@ -263,6 +296,35 @@ class _WheelWithBadges extends StatelessWidget {
     final innerCore = innerHouse - 4.0;
     final glyphR = math.max(24.0, innerCore - (hasOuter ? 24.0 : 28.0));
 
+    Offset glyphPos(int i) {
+      final rad = ((180.0 + ascLon - spreadLons[i]) % 360.0) * math.pi / 180.0;
+      return Offset(
+          radius + glyphR * math.cos(rad), radius + glyphR * math.sin(rad));
+    }
+
+    int? indexOf(String? name) {
+      if (name == null) return null;
+      final n = name.toLowerCase();
+      final i = normalized.indexWhere(
+          (p) => (p['name'] ?? '').toString().toLowerCase() == n);
+      return i < 0 ? null : i;
+    }
+
+    final scope = _StageScope.maybeOf(context);
+    final timeSec = scope?.cmd.timestampSec ?? pulsePhase;
+    final tips = <(MediaOverlaySpec, double, int)>[];
+    for (final ov in scope?.cmd.overlays ?? const <MediaOverlaySpec>[]) {
+      if (ov.kind != OverlayKind.tooltip) continue;
+      final i = indexOf(ov.anchor);
+      final env = _overlayEnvelope(ov, timeSec);
+      if (i != null && env > 0) tips.add((ov, env, i));
+    }
+    tips.sort((a, b) => a.$1.zIndex.compareTo(b.$1.zIndex));
+    // Script-driven frames carry no highlight; tooltips highlight their body.
+    final highlighted =
+        highlightedIndex ?? (tips.isEmpty ? null : tips.first.$3);
+    final onTap = scope?.onBodyTap;
+
     return SizedBox(
       width: side,
       height: side,
@@ -283,7 +345,7 @@ class _WheelWithBadges extends StatelessWidget {
               showAspects: true,
               showLots: lots.isNotEmpty,
               showDegreeIndicators: false,
-              selectedPlanetIndex: highlightedIndex,
+              selectedPlanetIndex: highlighted,
             ),
           ),
           for (var i = 0; i < normalized.length; i++)
@@ -291,7 +353,7 @@ class _WheelWithBadges extends StatelessWidget {
               final p = normalized[i];
               final rad =
                   ((180.0 + ascLon - spreadLons[i]) % 360.0) * math.pi / 180.0;
-              final isSel = highlightedIndex == i;
+              final isSel = highlighted == i;
               final badgeRadius = isSel ? 16.0 : 13.0;
               final x = radius + glyphR * math.cos(rad) - badgeRadius;
               final y = radius + glyphR * math.sin(rad) - badgeRadius;
@@ -357,10 +419,278 @@ class _WheelWithBadges extends StatelessWidget {
                 ),
               );
             }(),
+          for (final (ov, env, i) in tips)
+            Positioned.fill(
+              child: _TooltipCallout(
+                overlay: ov,
+                envelope: env,
+                timeSec: timeSec,
+                side: side,
+                a: glyphPos(i),
+                b: indexOf(ov.anchorB) == null
+                    ? null
+                    : glyphPos(indexOf(ov.anchorB)!),
+                text: resolveTooltipText(ov, planets: planets, aspects: aspects),
+                glyph: bodyGlyph((normalized[i]['name'] ?? '').toString()),
+              ),
+            ),
+          if (onTap != null)
+            for (var i = 0; i < normalized.length; i++)
+              () {
+                final name = (normalized[i]['name'] ?? '').toString();
+                final c = glyphPos(i);
+                return Positioned(
+                  left: c.dx - 22,
+                  top: c.dy - 22,
+                  width: 44,
+                  height: 44,
+                  child: Semantics(
+                    button: true,
+                    label: '$name, '
+                        '${formatSignDms(rawLons[i], includeSeconds: false)}',
+                    hint: 'Adds a tooltip on $name',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onTap(name),
+                    ),
+                  ),
+                );
+              }(),
         ],
       ),
     );
   }
+}
+
+/// 0 when [ov] is not on screen at [t], else its eased entry/exit envelope.
+double _overlayEnvelope(MediaOverlaySpec ov, double t) {
+  if (t < ov.startSec || t > ov.endSec) return 0.0;
+  final inA = ov.entryDurationSec > 1e-6
+      ? ((t - ov.startSec) / ov.entryDurationSec).clamp(0.0, 1.0)
+      : 1.0;
+  final outA = ov.exitDurationSec > 1e-6
+      ? ((ov.endSec - t) / ov.exitDurationSec).clamp(0.0, 1.0)
+      : 1.0;
+  return Curves.easeOutCubic.transform(math.min(inA, outA));
+}
+
+/// Applies an overlay's fade / slide-up / scale-pop at envelope [env].
+Widget _animateOverlay(MediaOverlaySpec ov, double env, Widget child,
+    {Alignment origin = Alignment.topLeft, double slide = 18.0}) {
+  Widget w = child;
+  if (ov.animation == OverlayAnimationKind.scalePop) {
+    w = Transform.scale(scale: 0.88 + 0.12 * env, alignment: origin, child: w);
+  } else if (ov.animation == OverlayAnimationKind.slideUp) {
+    w = Transform.translate(offset: Offset(0, (1.0 - env) * slide), child: w);
+  }
+  return Opacity(opacity: (ov.opacity * env).clamp(0.0, 1.0), child: w);
+}
+
+TextStyle _overlayTextStyle(MediaOverlaySpec ov, double fontSize) => TextStyle(
+      fontFamily: 'AstroSymbols',
+      color: Color(ov.textColorArgb),
+      fontSize: fontSize,
+      fontWeight: FontWeight.values[((ov.fontWeight ~/ 100) - 1).clamp(0, 8)],
+      height: 1.2,
+    );
+
+/// A callout bubble pinned to a planet glyph (or the chord between two),
+/// laid out inside the wheel square, flipping sides to stay on stage.
+class _TooltipCallout extends StatelessWidget {
+  final MediaOverlaySpec overlay;
+  final double envelope;
+  final double timeSec;
+  final double side;
+  final Offset a;
+  final Offset? b;
+  final TooltipText text;
+  final String glyph;
+
+  const _TooltipCallout({
+    required this.overlay,
+    required this.envelope,
+    required this.timeSec,
+    required this.side,
+    required this.a,
+    required this.b,
+    required this.text,
+    required this.glyph,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ov = overlay;
+    final scale = (side / 420.0).clamp(0.7, 2.6);
+    final pad = 10.0 * scale;
+    final gap = 26.0 * scale;
+    final w = math.min(side * 0.62, 250.0 * scale);
+    final headline = b == null ? '$glyph  ${text.headline}' : text.headline;
+    final headStyle = _overlayTextStyle(ov, 15.0 * scale);
+    final detailStyle = headStyle.copyWith(
+      fontSize: 12.5 * scale,
+      fontWeight: FontWeight.w600,
+      color: Color(ov.textColorArgb).withAlpha(210),
+    );
+
+    // Measured up front (deterministically) so the leader line can meet the
+    // bubble's edge and the bubble can be clamped inside the square.
+    double measure(String s, TextStyle st, int lines) {
+      if (s.isEmpty) return 0.0;
+      final tp = TextPainter(
+        text: TextSpan(text: s, style: st),
+        textDirection: TextDirection.ltr,
+        maxLines: lines,
+        ellipsis: '…',
+      )..layout(maxWidth: w - 2 * pad);
+      final h = tp.height;
+      tp.dispose();
+      return h;
+    }
+
+    final detailH = measure(text.detail, detailStyle, 3);
+    final h = 2 * pad +
+        measure(headline, headStyle, 2) +
+        (detailH > 0 ? 4.0 * scale + detailH : 0.0);
+
+    final p = b == null ? a : Offset((a.dx + b!.dx) / 2, (a.dy + b!.dy) / 2);
+    final roomRight = side - (p.dx + gap) - 4;
+    final roomLeft = p.dx - gap - 4;
+    final goRight = roomRight >= w || (roomLeft < w && roomRight >= roomLeft);
+    final left = (goRight ? p.dx + gap : p.dx - gap - w)
+        .clamp(4.0, math.max(4.0, side - w - 4))
+        .toDouble();
+    final top =
+        (p.dy - h / 2).clamp(4.0, math.max(4.0, side - h - 4)).toDouble();
+    final rect = Rect.fromLTWH(left, top, w, h);
+    final line = Color(ov.borderColorArgb).withAlpha(255);
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned.fill(
+          child: CustomPaint(
+            painter: _CalloutPainter(
+              a: a,
+              b: b,
+              anchor: p,
+              bubble: rect,
+              color: line,
+              env: (envelope * ov.opacity).clamp(0.0, 1.0),
+              pulse: 0.5 + 0.5 * math.sin(timeSec * 4.0),
+              scale: scale,
+            ),
+          ),
+        ),
+        Positioned(
+          left: rect.left,
+          top: rect.top,
+          width: w,
+          child: _animateOverlay(
+            ov,
+            envelope,
+            origin: goRight ? Alignment.centerLeft : Alignment.centerRight,
+            slide: 10.0 * scale,
+            Container(
+              padding: EdgeInsets.all(pad),
+              decoration: BoxDecoration(
+                color: Color(ov.bgColorArgb),
+                borderRadius: BorderRadius.circular(12.0 * scale),
+                border: Border.all(color: line, width: 1.4),
+                boxShadow: [
+                  BoxShadow(color: line.withAlpha(70), blurRadius: 14 * scale),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(headline,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: headStyle),
+                  if (text.detail.isNotEmpty) ...[
+                    SizedBox(height: 4.0 * scale),
+                    Text(text.detail,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: detailStyle),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CalloutPainter extends CustomPainter {
+  final Offset a;
+  final Offset? b;
+  final Offset anchor;
+  final Rect bubble;
+  final Color color;
+  final double env;
+  final double pulse;
+  final double scale;
+
+  const _CalloutPainter({
+    required this.a,
+    required this.b,
+    required this.anchor,
+    required this.bubble,
+    required this.color,
+    required this.env,
+    required this.pulse,
+    required this.scale,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (env <= 0.01) return;
+    final alpha = (255 * env).round();
+    final solid = Paint()
+      ..color = color.withAlpha(alpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0 * scale
+      ..strokeCap = StrokeCap.round;
+    final glow = Paint()
+      ..color = color.withAlpha((110 * env).round())
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 7.0 * scale
+      ..strokeCap = StrokeCap.round
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 5.0 * scale);
+
+    if (b != null) {
+      canvas.drawLine(a, b!, glow);
+      canvas.drawLine(a, b!, solid);
+    }
+    final ringR = 19.0 + 3.0 * pulse;
+    for (final c in [a, ?b]) {
+      canvas.drawCircle(c, ringR, glow);
+      canvas.drawCircle(c, ringR, solid);
+    }
+
+    // Leader: from the ring (or chord midpoint) to the nearest bubble edge.
+    final q = Offset(anchor.dx.clamp(bubble.left, bubble.right),
+        anchor.dy.clamp(bubble.top, bubble.bottom));
+    final d = q - anchor;
+    if (d.distance < 2) return;
+    final start = b == null ? anchor + d / d.distance * ringR : anchor;
+    canvas.drawLine(start, q, solid);
+    canvas.drawCircle(start, 2.6 * scale, solid..style = PaintingStyle.fill);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CalloutPainter o) =>
+      o.a != a ||
+      o.b != b ||
+      o.bubble != bubble ||
+      o.color != color ||
+      o.env != env ||
+      o.pulse != pulse ||
+      o.scale != scale;
 }
 
 class _ChartStageLayout extends StatelessWidget {
@@ -442,7 +772,10 @@ class _ChartStageLayout extends StatelessWidget {
             ),
           const SizedBox(height: 10),
           Expanded(
+            // A video frame: never scrolls, so it can't steal the page's swipes.
             child: ListView(
+              physics: const NeverScrollableScrollPhysics(),
+              primary: false,
               children: [
                 for (var i = 0; i < math.min(planets.length, 8); i++)
                   _PlanetRowTile(
@@ -1023,78 +1356,162 @@ class _MediaOverlayLayer extends StatelessWidget {
   final List<MediaOverlaySpec> overlays;
   final Size stageSize;
   final double timeSec;
+  final bool tooltipsAsCards;
+  final Color accent;
 
   const _MediaOverlayLayer({
     required this.overlays,
     required this.stageSize,
     required this.timeSec,
+    required this.tooltipsAsCards,
+    required this.accent,
   });
 
   @override
   Widget build(BuildContext context) {
     final sorted = [...overlays]..sort((a, b) => a.zIndex.compareTo(b.zIndex));
+    final frame = _StageScope.maybeOf(context)?.cmd;
+    // Captions and titles scale with the stage; a 1080x1920 export needs
+    // bigger type than the 720p the defaults were tuned for.
+    final k = stageSize.shortestSide / 720.0;
     final children = <Widget>[];
     for (final ov in sorted) {
-      if (timeSec < ov.startSec || timeSec > ov.endSec) continue;
-      final inAlpha = ov.entryDurationSec > 1e-6
-          ? ((timeSec - ov.startSec) / ov.entryDurationSec).clamp(0.0, 1.0)
-          : 1.0;
-      final outAlpha = ov.exitDurationSec > 1e-6
-          ? ((ov.endSec - timeSec) / ov.exitDurationSec).clamp(0.0, 1.0)
-          : 1.0;
-      final env = Curves.easeOutCubic.transform(math.min(inAlpha, outAlpha));
-      final effectiveOpacity = (ov.opacity * env).clamp(0.0, 1.0);
-      if (effectiveOpacity <= 0.01) continue;
+      if (ov.kind == OverlayKind.tooltip && !tooltipsAsCards) continue;
+      final env = _overlayEnvelope(ov, timeSec);
+      if (ov.opacity * env <= 0.01) continue;
+      final textColor = Color(ov.textColorArgb);
 
-      final dyOffset = ov.animation == OverlayAnimationKind.slideUp
-          ? (1.0 - env) * 18.0
-          : 0.0;
-      final scale = ov.animation == OverlayAnimationKind.scalePop
-          ? 0.88 + 0.12 * env
-          : 1.0;
-
-      final left = ov.xNorm * stageSize.width;
-      final top = ov.yNorm * stageSize.height + dyOffset;
-      final maxW = ov.widthNorm * stageSize.width;
-
-      children.add(
-        Positioned(
-          left: left,
-          top: top,
-          width: maxW,
-          child: Opacity(
-            opacity: effectiveOpacity,
-            child: Transform.scale(
-              scale: scale,
-              alignment: Alignment.topLeft,
-              child: Container(
+      switch (ov.kind) {
+        case OverlayKind.caption:
+          children.add(Positioned(
+            left: stageSize.width * 0.06,
+            right: stageSize.width * 0.06,
+            bottom: stageSize.height * 0.07,
+            child: Center(
+              child: _animateOverlay(
+                ov,
+                env,
+                origin: Alignment.bottomCenter,
+                Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: 20 * k, vertical: 12 * k),
+                  decoration: BoxDecoration(
+                    color: Color(ov.bgColorArgb),
+                    borderRadius: BorderRadius.circular(14 * k),
+                    border: Border(
+                        bottom: BorderSide(
+                            color: Color(ov.borderColorArgb).withAlpha(255),
+                            width: 3 * k)),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(ov.text,
+                          textAlign: TextAlign.center,
+                          style: _overlayTextStyle(ov, ov.fontSize * 1.15 * k)),
+                      if (ov.subtitle.isNotEmpty)
+                        Text(ov.subtitle,
+                            textAlign: TextAlign.center,
+                            style: _overlayTextStyle(ov, ov.fontSize * 0.8 * k)
+                                .copyWith(
+                                    color: textColor.withAlpha(200),
+                                    fontWeight: FontWeight.w500)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ));
+        case OverlayKind.title:
+          children.add(Positioned(
+            left: stageSize.width * 0.05,
+            right: stageSize.width * 0.05,
+            top: stageSize.height * 0.06,
+            child: _animateOverlay(
+              ov,
+              env,
+              origin: Alignment.topCenter,
+              Container(
+                padding:
+                    EdgeInsets.symmetric(horizontal: 18 * k, vertical: 14 * k),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18 * k),
+                  gradient: RadialGradient(
+                    radius: 1.4,
+                    colors: [
+                      AppTheme.background.withAlpha(215),
+                      AppTheme.background.withAlpha(0),
+                    ],
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      ov.text,
+                      textAlign: TextAlign.center,
+                      style: _overlayTextStyle(ov, ov.fontSize * 2.1 * k)
+                          .copyWith(
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5 * k,
+                        shadows: [
+                          Shadow(color: accent.withAlpha(150), blurRadius: 18 * k),
+                        ],
+                      ),
+                    ),
+                    if (ov.subtitle.isNotEmpty) ...[
+                      SizedBox(height: 6 * k),
+                      Text(
+                        ov.subtitle,
+                        textAlign: TextAlign.center,
+                        style: _overlayTextStyle(ov, ov.fontSize * 1.0 * k)
+                            .copyWith(
+                                color: AppTheme.gold,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 2.0 * k),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ));
+        case OverlayKind.card:
+        case OverlayKind.tooltip:
+          final text = ov.kind == OverlayKind.tooltip
+              ? resolveTooltipText(ov,
+                  planets: frame?.planets ?? const [],
+                  aspects: frame?.aspects ?? const [])
+              : TooltipText(ov.text, ov.subtitle);
+          children.add(Positioned(
+            left: ov.xNorm * stageSize.width,
+            top: ov.yNorm * stageSize.height,
+            width: ov.widthNorm * stageSize.width,
+            child: _animateOverlay(
+              ov,
+              env,
+              Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: Color(ov.bgColorArgb),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: Color(ov.borderColorArgb), width: 1.2),
+                  border:
+                      Border.all(color: Color(ov.borderColorArgb), width: 1.2),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      ov.text,
-                      style: TextStyle(
-                        fontFamily: 'AstroSymbols',
-                        color: Color(ov.textColorArgb),
-                        fontSize: ov.fontSize,
-                        fontWeight: FontWeight.values[
-                            ((ov.fontWeight ~/ 100) - 1).clamp(0, 8)],
-                      ),
-                    ),
-                    if (ov.subtitle.isNotEmpty) ...[
+                    Text(text.headline,
+                        style: _overlayTextStyle(ov, ov.fontSize)
+                            .copyWith(height: null)),
+                    if (text.detail.isNotEmpty) ...[
                       const SizedBox(height: 3),
                       Text(
-                        ov.subtitle,
+                        text.detail,
                         style: TextStyle(
-                          color: Color(ov.textColorArgb).withAlpha(200),
+                          color: textColor.withAlpha(200),
                           fontSize: math.max(10.0, ov.fontSize * 0.68),
                           fontWeight: FontWeight.w500,
                         ),
@@ -1104,9 +1521,8 @@ class _MediaOverlayLayer extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-        ),
-      );
+          ));
+      }
     }
     return Stack(fit: StackFit.expand, children: children);
   }

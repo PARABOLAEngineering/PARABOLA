@@ -432,6 +432,10 @@ pub fn handle_media_cli(args: MediaArgs) -> RecoveryResult<()> {
                 entry_duration_sec: 0.05,
                 exit_duration_sec: 0.05,
                 animation: OverlayAnimationKind::ScalePop,
+                kind: Default::default(),
+                anchor: None,
+                anchor_b: None,
+                fields: Vec::new(),
             };
 
             let upsert_res = dispatch_intent_traced(&Command::UpsertMediaOverlay {

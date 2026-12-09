@@ -61,7 +61,10 @@ struct Gf {
 fn gf() -> &'static Gf {
     static T: std::sync::OnceLock<Gf> = std::sync::OnceLock::new();
     T.get_or_init(|| {
-        let mut g = Gf { exp: [0; 126], log: [0; 64] };
+        let mut g = Gf {
+            exp: [0; 126],
+            log: [0; 64],
+        };
         let mut x: u8 = 1;
         for i in 0..63 {
             g.exp[i] = x;
@@ -231,13 +234,14 @@ fn pack(d: &ChartCodeData) -> Result<u64, String> {
         ),
         _ => (NO_PLACE, 0),
     };
-    let h = d.hsys.chars().next().and_then(|c| HSYS.iter().position(|&x| x == c.to_ascii_uppercase())).unwrap_or(0);
+    let h = d
+        .hsys
+        .chars()
+        .next()
+        .and_then(|c| HSYS.iter().position(|&x| x == c.to_ascii_uppercase()))
+        .unwrap_or(0);
     // 28 minutes | 15 lat | 16 lon | 1 time known | 3 hsys = 63 bits (+3 version bits in the symbols).
-    Ok((minutes as u64) << 35
-        | lat << 20
-        | lon << 4
-        | (d.time_known as u64) << 3
-        | h as u64)
+    Ok((minutes as u64) << 35 | lat << 20 | lon << 4 | (d.time_known as u64) << 3 | h as u64)
 }
 
 fn unpack(bits: u64, version: u8) -> Option<ChartCodeData> {
@@ -320,7 +324,8 @@ pub fn decode_levels(levels: &[Option<u8>]) -> Result<ChartCodeData, String> {
     for (s, chunk) in bits[..N * 6].chunks(6).enumerate() {
         word[s] = chunk.iter().fold(0, |a, &b| a << 1 | b);
     }
-    let sym = rs_decode(&word).ok_or("That code could not be read. Try a straighter, sharper photo.")?;
+    let sym =
+        rs_decode(&word).ok_or("That code could not be read. Try a straighter, sharper photo.")?;
     let (version, payload) = from_symbols(&sym);
     unpack(payload, version).ok_or_else(|| "This Chart Code is from a newer PARABOLA.".into())
 }
@@ -329,9 +334,21 @@ pub fn decode_levels(levels: &[Option<u8>]) -> Result<ChartCodeData, String> {
 /// night-to-gold sweep, from the notch round to it again.
 fn sweep(t: f64, dark: bool) -> (u8, u8, u8) {
     let stops: [[f64; 3]; 5] = if dark {
-        [[143., 166., 255.], [170., 160., 255.], [210., 190., 220.], [240., 210., 140.], [255., 233., 69.]]
+        [
+            [143., 166., 255.],
+            [170., 160., 255.],
+            [210., 190., 220.],
+            [240., 210., 140.],
+            [255., 233., 69.],
+        ]
     } else {
-        [[0., 32., 76.], [49., 68., 107.], [90., 80., 110.], [140., 95., 40.], [176., 122., 0.]]
+        [
+            [0., 32., 76.],
+            [49., 68., 107.],
+            [90., 80., 110.],
+            [140., 95., 40.],
+            [176., 122., 0.],
+        ]
     };
     let x = t.clamp(0.0, 1.0) * 4.0;
     let i = (x.floor() as usize).min(3);
@@ -355,14 +372,19 @@ pub fn to_svg(code: &ChartCode, size: f64, dark: bool, caption: Option<&str>) ->
     let mut s = format!(
         r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {h}" width="{size}" height="{h}" role="img" aria-label="PARABOLA Chart Code{cap}"><rect width="100%" height="100%" rx="{rx}" fill="{bg}"/>"##,
         h = if caption.is_some() { size * 1.18 } else { size },
-        cap = caption.map(|c| format!(": {}", xml_escape(c))).unwrap_or_default(),
+        cap = caption
+            .map(|c| format!(": {}", xml_escape(c)))
+            .unwrap_or_default(),
         rx = size * 0.08,
     );
     let w = RAY_WIDTH * r * 0.92;
     for (k, l) in code.levels.iter().enumerate() {
         let Some(l) = l else { continue };
         let a = slot_angle(k);
-        let (x0, y0) = (cx + RAY_IN * 0.92 * r * a.cos(), cy - RAY_IN * 0.92 * r * a.sin());
+        let (x0, y0) = (
+            cx + RAY_IN * 0.92 * r * a.cos(),
+            cy - RAY_IN * 0.92 * r * a.sin(),
+        );
         let len = (RAY_IN + (*l as f64 + 1.0) * RAY_STEP) * 0.92 * r;
         let (x1, y1) = (cx + len * a.cos(), cy - len * a.sin());
         let (cr, cg, cb) = sweep(k as f64 / 35.0, dark);
@@ -379,7 +401,10 @@ pub fn to_svg(code: &ChartCode, size: f64, dark: bool, caption: Option<&str>) ->
         let (x, y) = p(-1.0 + i as f64 / 12.0);
         path += &format!("{}{x:.2},{y:.2} ", if i == 0 { "M" } else { "L" });
     }
-    s += &format!(r#"<path d="{path}" fill="none" stroke="{bg}" stroke-width="{:.2}" stroke-linecap="round"/>"#, d * 0.16);
+    s += &format!(
+        r#"<path d="{path}" fill="none" stroke="{bg}" stroke-width="{:.2}" stroke-linecap="round"/>"#,
+        d * 0.16
+    );
     if let Some(c) = caption {
         s += &format!(
             r#"<text x="{cx}" y="{:.1}" text-anchor="middle" font-family="Varela Round, system-ui, sans-serif" font-size="{:.1}" fill="{fg}">{}</text>"#,
@@ -392,7 +417,10 @@ pub fn to_svg(code: &ChartCode, size: f64, dark: bool, caption: Option<&str>) ->
 }
 
 fn xml_escape(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// Rasterises the code (rays and disc only) to an 8-bit luma image, for PNG
@@ -407,8 +435,16 @@ pub fn rasterize(code: &ChartCode, size: u32, dark: bool) -> image::GrayImage {
         .filter_map(|(k, l)| {
             let l = (*l)? as f64;
             let a = slot_angle(k);
-            let (r0, r1) = (RAY_IN * 0.92 * r, (RAY_IN + (l + 1.0) * RAY_STEP) * 0.92 * r);
-            Some((r + r0 * a.cos(), r - r0 * a.sin(), r + r1 * a.cos(), r - r1 * a.sin()))
+            let (r0, r1) = (
+                RAY_IN * 0.92 * r,
+                (RAY_IN + (l + 1.0) * RAY_STEP) * 0.92 * r,
+            );
+            Some((
+                r + r0 * a.cos(),
+                r - r0 * a.sin(),
+                r + r1 * a.cos(),
+                r - r1 * a.sin(),
+            ))
         })
         .collect();
     let half_w = RAY_WIDTH * r * 0.92 / 2.0;
@@ -416,7 +452,9 @@ pub fn rasterize(code: &ChartCode, size: u32, dark: bool) -> image::GrayImage {
     image::GrayImage::from_fn(size, size, |x, y| {
         let (px, py) = (x as f64 + 0.5, y as f64 + 0.5);
         let in_disc = ((px - r).powi(2) + (py - r).powi(2)).sqrt() <= disc;
-        let on_ray = segs.iter().any(|&(x0, y0, x1, y1)| dist_to_segment(px, py, x0, y0, x1, y1) <= half_w);
+        let on_ray = segs
+            .iter()
+            .any(|&(x0, y0, x1, y1)| dist_to_segment(px, py, x0, y0, x1, y1) <= half_w);
         image::Luma([if in_disc || on_ray { fg } else { bg }])
     })
 }
@@ -442,8 +480,12 @@ pub fn data_from_record(r: &crate::cases::CaseChartRecord) -> ChartCodeData {
 
 /// The code for a saved chart (the case's primary chart when `chart_id` is
 /// omitted).
-pub fn data_for_case(case_id: &str, chart_id: Option<&str>) -> Result<(ChartCodeData, String), String> {
-    let case = crate::cases::get_case(case_id.trim()).ok_or_else(|| format!("Case '{case_id}' not found"))?;
+pub fn data_for_case(
+    case_id: &str,
+    chart_id: Option<&str>,
+) -> Result<(ChartCodeData, String), String> {
+    let case = crate::cases::get_case(case_id.trim())
+        .ok_or_else(|| format!("Case '{case_id}' not found"))?;
     let want = chart_id.or(case.primary_chart_id.as_deref());
     let rec = case
         .charts
@@ -456,14 +498,20 @@ pub fn data_for_case(case_id: &str, chart_id: Option<&str>) -> Result<(ChartCode
 
 /// A decoded code as a chart ready to save: local time and place name from
 /// the nearest known city.
-pub fn to_chart_input(d: &ChartCodeData, label: &str) -> Result<crate::cases::CaseChartInput, String> {
+pub fn to_chart_input(
+    d: &ChartCodeData,
+    label: &str,
+) -> Result<crate::cases::CaseChartInput, String> {
     use chrono::{Datelike, Timelike};
     let utc = crate::ops::jd_to_utc_precise(d.jd_ut + 0.5 / 86_400.0).and_utc();
     let city = match (d.lat, d.lon) {
         (Some(lat), Some(lon)) => crate::location::nearest_city(lat, lon),
         _ => None,
     };
-    let tz = city.as_ref().map(|c| c.timezone.clone()).unwrap_or_else(|| "UTC".to_string());
+    let tz = city
+        .as_ref()
+        .map(|c| c.timezone.clone())
+        .unwrap_or_else(|| "UTC".to_string());
     let local = utc.with_timezone(&tz.parse::<chrono_tz::Tz>().unwrap_or(chrono_tz::UTC));
     serde_json::from_value(serde_json::json!({
         "label": label,
@@ -513,7 +561,12 @@ fn blobs(img: &image::GrayImage, thresh: u8, dark_fg: bool) -> Vec<Blob> {
             let mut px = Vec::new();
             while let Some((x, y)) = stack.pop() {
                 px.push((x as f64, y as f64));
-                for (nx, ny) in [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)] {
+                for (nx, ny) in [
+                    (x.wrapping_sub(1), y),
+                    (x + 1, y),
+                    (x, y.wrapping_sub(1)),
+                    (x, y + 1),
+                ] {
                     if nx < w && ny < h {
                         let j = (ny * w + nx) as usize;
                         if !seen[j] && fg(nx, ny) {
@@ -540,9 +593,23 @@ fn blobs(img: &image::GrayImage, thresh: u8, dark_fg: bool) -> Vec<Blob> {
             let det = sxx * syy - sxy * sxy;
             let disc = (tr * tr / 4.0 - det).max(0.0).sqrt();
             let (l1, l2) = (tr / 2.0 + disc, (tr / 2.0 - disc).max(1e-9));
-            let (ax, ay) = if sxy.abs() > 1e-9 { (l1 - syy, sxy) } else if sxx >= syy { (1.0, 0.0) } else { (0.0, 1.0) };
+            let (ax, ay) = if sxy.abs() > 1e-9 {
+                (l1 - syy, sxy)
+            } else if sxx >= syy {
+                (1.0, 0.0)
+            } else {
+                (0.0, 1.0)
+            };
             let norm = (ax * ax + ay * ay).sqrt();
-            out.push(Blob { cx, cy, ax: ax / norm, ay: ay / norm, sd_major: l1.sqrt(), sd_minor: l2.sqrt(), pixels: px });
+            out.push(Blob {
+                cx,
+                cy,
+                ax: ax / norm,
+                ay: ay / norm,
+                sd_major: l1.sqrt(),
+                sd_minor: l2.sqrt(),
+                pixels: px,
+            });
         }
     }
     out
@@ -614,7 +681,10 @@ pub fn decode_image(img: &image::DynamicImage) -> Result<ChartCodeData, String> 
 }
 
 fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
-    let mut rays: Vec<&Blob> = all.iter().filter(|b| b.sd_major / b.sd_minor > 1.6).collect();
+    let mut rays: Vec<&Blob> = all
+        .iter()
+        .filter(|b| b.sd_major / b.sd_minor > 1.6)
+        .collect();
     if rays.len() < 20 {
         return Err("No Chart Code found in that picture.".into());
     }
@@ -625,11 +695,19 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
             .iter()
             .map(|r| {
                 let (nx, ny) = (-r.ay, r.ax);
-                ((nx * (center.0 - r.cx) + ny * (center.1 - r.cy)).abs() / r.sd_major.max(1.0), *r)
+                (
+                    (nx * (center.0 - r.cx) + ny * (center.1 - r.cy)).abs() / r.sd_major.max(1.0),
+                    *r,
+                )
             })
             .collect();
         scored.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let keep = scored.iter().take_while(|(d, _)| *d < 1.2).count().max(20).min(scored.len());
+        let keep = scored
+            .iter()
+            .take_while(|(d, _)| *d < 1.2)
+            .count()
+            .max(20)
+            .min(scored.len());
         rays = scored[..keep].iter().map(|(_, r)| *r).collect();
         center = axis_center(&rays).ok_or("No Chart Code found in that picture.")?;
     }
@@ -648,7 +726,10 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
     let unsquash = ellipse_to_circle(&inner_ends).unwrap_or([[1.0, 0.0], [0.0, 1.0]]);
     let map = |x: f64, y: f64| {
         let (dx, dy) = (x - center.0, y - center.1);
-        (unsquash[0][0] * dx + unsquash[0][1] * dy, unsquash[1][0] * dx + unsquash[1][1] * dy)
+        (
+            unsquash[0][0] * dx + unsquash[0][1] * dy,
+            unsquash[1][0] * dx + unsquash[1][1] * dy,
+        )
     };
     // Radial extent and angle of each ray around the centre.
     let mut measured: Vec<(f64, f64, f64, f64)> = rays
@@ -679,7 +760,11 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
     let n = measured.len();
     let (gap_i, _) = (0..n)
         .map(|i| {
-            let next = if i + 1 < n { measured[i + 1].0 } else { measured[0].0 + std::f64::consts::TAU };
+            let next = if i + 1 < n {
+                measured[i + 1].0
+            } else {
+                measured[0].0 + std::f64::consts::TAU
+            };
             (i, next - measured[i].0)
         })
         .max_by(|a, b| a.1.total_cmp(&b.1))
@@ -689,11 +774,16 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
     for dir in [1.0f64, -1.0] {
         let mut slots: Vec<Option<(f64, f64)>> = vec![None; SLOTS];
         for m in &measured {
-            let k = ((dir * (m.0 - notch)).rem_euclid(std::f64::consts::TAU) / 10f64.to_radians()).round() as usize % SLOTS;
+            let k = ((dir * (m.0 - notch)).rem_euclid(std::f64::consts::TAU) / 10f64.to_radians())
+                .round() as usize
+                % SLOTS;
             slots[k] = Some((m.1, m.2));
         }
         // The ruler: slots 1 and 35 are full length.
-        let rulers: Vec<f64> = [1, SLOTS - 1].iter().filter_map(|&k| slots[k].map(|(lo, hi)| hi - lo)).collect();
+        let rulers: Vec<f64> = [1, SLOTS - 1]
+            .iter()
+            .filter_map(|&k| slots[k].map(|(lo, hi)| hi - lo))
+            .collect();
         if rulers.is_empty() {
             errors.push("The code's edge rays are hidden; frame the whole code.".to_string());
             continue;
@@ -702,14 +792,18 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
         let step = ((full - width) / 8.0).max(1e-6);
         let levels: Vec<Option<u8>> = slots
             .iter()
-            .map(|s| s.map(|(lo, hi)| (((hi - lo - width) / step - 1.0).round().clamp(0.0, 7.0)) as u8))
+            .map(|s| {
+                s.map(|(lo, hi)| (((hi - lo - width) / step - 1.0).round().clamp(0.0, 7.0)) as u8)
+            })
             .collect();
         match decode_levels(&levels) {
             Ok(d) => return Ok(d),
             Err(e) => errors.push(e),
         }
     }
-    Err(errors.pop().unwrap_or_else(|| "That code could not be read.".into()))
+    Err(errors
+        .pop()
+        .unwrap_or_else(|| "That code could not be read.".into()))
 }
 
 /// The symmetric map taking the centred ellipse through `pts` to a circle of
@@ -731,7 +825,8 @@ fn ellipse_to_circle(pts: &[(f64, f64)]) -> Option<[[f64; 2]; 2]> {
         }
     }
     let det3 = |m: &[[f64; 3]; 3]| {
-        m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+        m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+            - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
             + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
     };
     let d = det3(&m);
@@ -753,7 +848,13 @@ fn ellipse_to_circle(pts: &[(f64, f64)]) -> Option<[[f64; 2]; 2]> {
     if l1 <= 0.0 || l2 <= 0.0 {
         return None;
     }
-    let (vx, vy) = if b.abs() > 1e-12 { (l1 - c, b) } else if a >= c { (1.0, 0.0) } else { (0.0, 1.0) };
+    let (vx, vy) = if b.abs() > 1e-12 {
+        (l1 - c, b)
+    } else if a >= c {
+        (1.0, 0.0)
+    } else {
+        (0.0, 1.0)
+    };
     let n = vx.hypot(vy);
     let (vx, vy) = (vx / n, vy / n);
     // sqrt(conic) scaled so the mapped circle keeps the ellipse's mean radius.
@@ -775,13 +876,30 @@ mod tests {
     use super::*;
 
     fn sample() -> ChartCodeData {
-        ChartCodeData { jd_ut: 2447954.1458333335, time_known: true, lat: Some(9.93), lon: Some(78.12), hsys: "W".into() }
+        ChartCodeData {
+            jd_ut: 2447954.1458333335,
+            time_known: true,
+            lat: Some(9.93),
+            lon: Some(78.12),
+            hsys: "W".into(),
+        }
     }
 
     fn same(a: &ChartCodeData, b: &ChartCodeData) {
-        assert!((a.jd_ut - b.jd_ut).abs() * 1440.0 < 0.51, "{} vs {}", a.jd_ut, b.jd_ut);
-        assert_eq!((a.time_known, a.hsys.as_str()), (b.time_known, b.hsys.as_str()));
-        assert!((a.lat.unwrap() - b.lat.unwrap()).abs() < 0.006 && (a.lon.unwrap() - b.lon.unwrap()).abs() < 0.006);
+        assert!(
+            (a.jd_ut - b.jd_ut).abs() * 1440.0 < 0.51,
+            "{} vs {}",
+            a.jd_ut,
+            b.jd_ut
+        );
+        assert_eq!(
+            (a.time_known, a.hsys.as_str()),
+            (b.time_known, b.hsys.as_str())
+        );
+        assert!(
+            (a.lat.unwrap() - b.lat.unwrap()).abs() < 0.006
+                && (a.lon.unwrap() - b.lon.unwrap()).abs() < 0.006
+        );
     }
 
     #[test]
@@ -805,18 +923,37 @@ mod tests {
 
     #[test]
     fn unknown_place_and_edges_of_range() {
-        let d = ChartCodeData { lat: None, lon: None, time_known: false, ..sample() };
+        let d = ChartCodeData {
+            lat: None,
+            lon: None,
+            time_known: false,
+            ..sample()
+        };
         let back = decode_levels(&encode(&d).unwrap().levels).unwrap();
         assert_eq!((back.lat, back.lon, back.time_known), (None, None, false));
-        assert!(encode(&ChartCodeData { jd_ut: 2_000_000.0, ..sample() }).is_err());
-        let far = ChartCodeData { lat: Some(-89.99), lon: Some(179.99), ..sample() };
+        assert!(
+            encode(&ChartCodeData {
+                jd_ut: 2_000_000.0,
+                ..sample()
+            })
+            .is_err()
+        );
+        let far = ChartCodeData {
+            lat: Some(-89.99),
+            lon: Some(179.99),
+            ..sample()
+        };
         same(&decode_levels(&encode(&far).unwrap().levels).unwrap(), &far);
     }
 
     #[test]
     fn every_code_differs_visibly() {
         let a = encode(&sample()).unwrap();
-        let b = encode(&ChartCodeData { jd_ut: sample().jd_ut + 1.0 / 1440.0, ..sample() }).unwrap();
+        let b = encode(&ChartCodeData {
+            jd_ut: sample().jd_ut + 1.0 / 1440.0,
+            ..sample()
+        })
+        .unwrap();
         assert_ne!(a.levels, b.levels, "a minute later must look different");
     }
 
@@ -840,7 +977,10 @@ mod tests {
         let (a, sq) = (23f64.to_radians(), 0.88);
         let out = image::GrayImage::from_fn(760, 700, |x, y| {
             let (dx, dy) = (x as f64 - 380.0, (y as f64 - 350.0) / sq);
-            let (sx, sy) = (dx * a.cos() + dy * a.sin() + 250.0, -dx * a.sin() + dy * a.cos() + 250.0);
+            let (sx, sy) = (
+                dx * a.cos() + dy * a.sin() + 250.0,
+                -dx * a.sin() + dy * a.cos() + 250.0,
+            );
             if (0.0..500.0).contains(&sx) && (0.0..500.0).contains(&sy) {
                 *src.get_pixel(sx as u32, sy as u32)
             } else {
@@ -848,7 +988,10 @@ mod tests {
             }
         });
         let blurred = image::imageops::blur(&out, 1.4);
-        same(&decode_image(&image::DynamicImage::ImageLuma8(blurred)).unwrap(), &sample());
+        same(
+            &decode_image(&image::DynamicImage::ImageLuma8(blurred)).unwrap(),
+            &sample(),
+        );
     }
 
     #[test]
@@ -856,15 +999,25 @@ mod tests {
         let input = to_chart_input(&sample(), "Meena").unwrap();
         let v = serde_json::to_value(&input).unwrap();
         // 1990-03-03 15:30 UT is 21:00 in Madurai (IST).
-        assert_eq!((v["year"].as_i64(), v["month"].as_i64(), v["day"].as_i64()), (Some(1990), Some(3), Some(3)));
+        assert_eq!(
+            (v["year"].as_i64(), v["month"].as_i64(), v["day"].as_i64()),
+            (Some(1990), Some(3), Some(3))
+        );
         assert_eq!(v["timeStr"], "21:00");
         assert_eq!(v["timezone"], "Asia/Kolkata");
     }
 
     #[test]
     fn svg_is_labelled_for_screen_readers() {
-        let svg = to_svg(&encode(&sample()).unwrap(), 400.0, true, Some("Meena & Arun <3"));
-        assert!(svg.contains(r#"role="img" aria-label="PARABOLA Chart Code: Meena &amp; Arun &lt;3""#));
+        let svg = to_svg(
+            &encode(&sample()).unwrap(),
+            400.0,
+            true,
+            Some("Meena & Arun <3"),
+        );
+        assert!(
+            svg.contains(r#"role="img" aria-label="PARABOLA Chart Code: Meena &amp; Arun &lt;3""#)
+        );
         assert_eq!(svg.matches("<line").count(), 35);
     }
 }

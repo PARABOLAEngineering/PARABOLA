@@ -41,6 +41,17 @@ void main() {
     expect(find.byKey(const Key('moment_save_bar')), findsNothing);
   });
 
+  testWidgets('an offer (opening Here & Now) goes away unsaved', (t) async {
+    final (ctx, saved) = await host(t);
+    showMomentSaveBar(ctx, autoSave: false, onSaved: saved.add);
+    await t.pump();
+    expect(find.byKey(const Key('moment_save_bar')), findsOneWidget);
+    await t.pump(const Duration(seconds: 7));
+    await t.pump();
+    expect(saved, isEmpty);
+    expect(find.byKey(const Key('moment_save_bar')), findsNothing);
+  });
+
   testWidgets('Cancel saves nothing', (t) async {
     final (ctx, saved) = await host(t);
     showMomentSaveBar(ctx, onSaved: saved.add);

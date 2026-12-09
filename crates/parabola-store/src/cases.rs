@@ -90,9 +90,9 @@ pub struct CaseChartRecord {
     pub is_locked: bool,
 }
 
-use crate::serde_defaults::default_hsys;
 pub use crate::fsutil::resolve_vault_cases_dir;
 pub(crate) use crate::fsutil::write_atomic;
+use crate::serde_defaults::default_hsys;
 
 fn default_subject_designation() -> String {
     "personal".to_string()
@@ -215,11 +215,9 @@ mod sparse_chart_settings_opt {
             Some(cfg) => {
                 let def_val = serde_json::to_value(DefaultChartSettings::default())
                     .map_err(serde::ser::Error::custom)?;
-                let cur_val =
-                    serde_json::to_value(cfg).map_err(serde::ser::Error::custom)?;
+                let cur_val = serde_json::to_value(cfg).map_err(serde::ser::Error::custom)?;
                 let mut diff = serde_json::Map::new();
-                if let (JsonValue::Object(def_map), JsonValue::Object(cur_map)) =
-                    (def_val, cur_val)
+                if let (JsonValue::Object(def_map), JsonValue::Object(cur_map)) = (def_val, cur_val)
                 {
                     for (k, v) in cur_map {
                         if def_map.get(&k) != Some(&v) {
@@ -232,9 +230,7 @@ mod sparse_chart_settings_opt {
         }
     }
 
-    pub fn deserialize<'de, D>(
-        deserializer: D,
-    ) -> Result<Option<DefaultChartSettings>, D::Error>
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<DefaultChartSettings>, D::Error>
     where
         D: Deserializer<'de>,
     {
@@ -604,7 +600,14 @@ fn parse_legacy_date_ymd(raw: &str) -> Option<(i32, Option<u32>, Option<u32>)> {
             }
         }
     }
-    for fmt in ["%Y-%m-%d", "%B %d, %Y", "%B %e, %Y", "%b %d, %Y", "%b %e, %Y", "%m/%d/%Y"] {
+    for fmt in [
+        "%Y-%m-%d",
+        "%B %d, %Y",
+        "%B %e, %Y",
+        "%b %d, %Y",
+        "%b %e, %Y",
+        "%m/%d/%Y",
+    ] {
         if let Ok(d) = NaiveDate::parse_from_str(t, fmt) {
             return Some((d.year(), Some(d.month()), Some(d.day())));
         }
@@ -687,8 +690,12 @@ fn parse_legacy_chart_toml(
         .map(str::trim)
         .filter(|s| !s.is_empty())
         .map(str::to_string);
-    let lat = birth.get("lat").and_then(|v| v.as_float().or_else(|| v.as_integer().map(|i| i as f64)));
-    let lon = birth.get("lon").and_then(|v| v.as_float().or_else(|| v.as_integer().map(|i| i as f64)));
+    let lat = birth
+        .get("lat")
+        .and_then(|v| v.as_float().or_else(|| v.as_integer().map(|i| i as f64)));
+    let lon = birth
+        .get("lon")
+        .and_then(|v| v.as_float().or_else(|| v.as_integer().map(|i| i as f64)));
     let stored_jd = birth
         .get("jd_ut")
         .and_then(|v| v.as_float().or_else(|| v.as_integer().map(|i| i as f64)));
@@ -880,7 +887,8 @@ fn load_case_items_dir<T>(
                 }
             }
             Err(crate::vault_crypto::VaultIoError::Locked { .. }) => {
-                let lbl = locked_label_hint(manifest, scope_kind, case_id, Some(stem), locked_fallback);
+                let lbl =
+                    locked_label_hint(manifest, scope_kind, case_id, Some(stem), locked_fallback);
                 out.push(on_locked(stem.to_string(), lbl));
             }
             Err(crate::vault_crypto::VaultIoError::Io(_)) => {}
@@ -1007,9 +1015,11 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
             "event" => 2,
             _ => 3,
         };
-        rank(&a.role)
-            .cmp(&rank(&b.role))
-            .then_with(|| a.jd_ut.partial_cmp(&b.jd_ut).unwrap_or(std::cmp::Ordering::Equal))
+        rank(&a.role).cmp(&rank(&b.role)).then_with(|| {
+            a.jd_ut
+                .partial_cmp(&b.jd_ut)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
     });
 
     // If neither `case.toml` nor any charts/notes/media exist, still skip empty non-case dirs.
@@ -1017,10 +1027,8 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
     let zr_dir = case_dir.join("zr");
     let calculations_dir = case_dir.join("calculations");
     let media_dir = case_dir.join("media");
-    let has_extra = notes_dir.is_dir()
-        || zr_dir.is_dir()
-        || calculations_dir.is_dir()
-        || media_dir.is_dir();
+    let has_extra =
+        notes_dir.is_dir() || zr_dir.is_dir() || calculations_dir.is_dir() || media_dir.is_dir();
     if meta_opt.is_none() && charts.is_empty() && !has_extra {
         return None;
     }
@@ -1152,64 +1160,89 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
 
     // 6. Media items
     let manifest_path = media_dir.join("manifest.toml");
-    let mut media: Vec<CaseMediaItem> = crate::vault_crypto::read_vault_file_bytes(&vault_root, &manifest_path)
-        .ok()
-        .and_then(|b| String::from_utf8(b).ok())
-        .and_then(|s| toml::from_str::<MediaManifestFile>(&s).ok())
-        .map(|m| m.items)
-        .unwrap_or_default();
+    let mut media: Vec<CaseMediaItem> =
+        crate::vault_crypto::read_vault_file_bytes(&vault_root, &manifest_path)
+            .ok()
+            .and_then(|b| String::from_utf8(b).ok())
+            .and_then(|s| toml::from_str::<MediaManifestFile>(&s).ok())
+            .map(|m| m.items)
+            .unwrap_or_default();
     for item in &mut media {
         item.abs_path = case_dir.join(&item.rel_path).to_string_lossy().to_string();
         let fname = Path::new(&item.rel_path)
             .file_name()
             .and_then(|s| s.to_str());
         let (by_name_enc, by_name_locked) = fname
-            .map(|f| crate::vault_crypto::is_item_locked_in_root(&vault_root, "media", &dir_name, Some(f)))
+            .map(|f| {
+                crate::vault_crypto::is_item_locked_in_root(
+                    &vault_root,
+                    "media",
+                    &dir_name,
+                    Some(f),
+                )
+            })
             .unwrap_or((false, false));
-        let (by_id_enc, by_id_locked) =
-            crate::vault_crypto::is_item_locked_in_root(&vault_root, "media", &dir_name, Some(&item.id));
+        let (by_id_enc, by_id_locked) = crate::vault_crypto::is_item_locked_in_root(
+            &vault_root,
+            "media",
+            &dir_name,
+            Some(&item.id),
+        );
         item.is_encrypted = by_name_enc || by_id_enc;
         item.is_locked = by_name_locked || by_id_locked;
     }
 
-    let (title, category, summary, tags, subject_pronouns, primary_chart_id, created_utc, updated_utc) =
-        if let Some(m) = meta_opt {
-            (
-                m.title,
-                normalize_category(&m.category),
-                m.summary,
-                m.tags,
-                m.subject_pronouns,
-                m.primary_chart_id,
-                m.created_utc,
-                m.updated_utc,
-            )
+    let (
+        title,
+        category,
+        summary,
+        tags,
+        subject_pronouns,
+        primary_chart_id,
+        created_utc,
+        updated_utc,
+    ) = if let Some(m) = meta_opt {
+        (
+            m.title,
+            normalize_category(&m.category),
+            m.summary,
+            m.tags,
+            m.subject_pronouns,
+            m.primary_chart_id,
+            m.created_utc,
+            m.updated_utc,
+        )
+    } else {
+        let inferred_title = charts
+            .iter()
+            .find(|c| c.role == "natal")
+            .map(|c| c.label.clone())
+            .unwrap_or_else(|| dir_name.clone());
+        let inferred_cat = if !charts.is_empty() && charts.iter().all(|c| c.role == "event") {
+            "event".to_string()
+        } else if charts
+            .iter()
+            .filter(|c| c.role == "natal" || c.role == "partner")
+            .count()
+            >= 2
+        {
+            "relationship".to_string()
         } else {
-            let inferred_title = charts
-                .iter()
-                .find(|c| c.role == "natal")
-                .map(|c| c.label.clone())
-                .unwrap_or_else(|| dir_name.clone());
-            let inferred_cat = if !charts.is_empty() && charts.iter().all(|c| c.role == "event") {
-                "event".to_string()
-            } else if charts.iter().filter(|c| c.role == "natal" || c.role == "partner").count() >= 2 {
-                "relationship".to_string()
-            } else {
-                "person".to_string()
-            };
-            let inferred_pronouns = charts.first().and_then(|c| c.pronouns.clone());
-            let primary_id = charts.first().map(|c| c.id.clone());
-            (
-                inferred_title,
-                inferred_cat,
-                String::new(),
-                Vec::new(),
-                inferred_pronouns,
-                primary_id,
-                now_iso(),
-                now_iso(),
-            )
+            "person".to_string()
         };
+        let inferred_pronouns = charts.first().and_then(|c| c.pronouns.clone());
+        let primary_id = charts.first().map(|c| c.id.clone());
+        (
+            inferred_title,
+            inferred_cat,
+            String::new(),
+            Vec::new(),
+            inferred_pronouns,
+            primary_id,
+            now_iso(),
+            now_iso(),
+        )
+    };
 
     Some(InvestigationCase {
         id: dir_name,
@@ -1312,15 +1345,33 @@ struct ExampleNote {
 
 /// Adds the example case (assets/example_vault/ada_lovelace.json) to `cases_root`.
 pub(crate) fn seed_example_case_in_dir(cases_root: &Path) -> Result<InvestigationCase, String> {
-    let ex: ExampleCase = serde_json::from_str(include_str!("../../../assets/example_vault/ada_lovelace.json"))
-        .map_err(|e| format!("example case data: {e}"))?;
+    let ex: ExampleCase = serde_json::from_str(include_str!(
+        "../../../assets/example_vault/ada_lovelace.json"
+    ))
+    .map_err(|e| format!("example case data: {e}"))?;
     let mut charts = ex.charts.into_iter();
-    let mut case = create_case_in_dir(cases_root, &ex.title, &ex.category, &ex.summary, ex.tags, ex.pronouns, charts.next())?;
+    let mut case = create_case_in_dir(
+        cases_root,
+        &ex.title,
+        &ex.category,
+        &ex.summary,
+        ex.tags,
+        ex.pronouns,
+        charts.next(),
+    )?;
     for chart in charts {
         case = upsert_case_chart_in_dir(cases_root, &case.id, chart)?;
     }
     for note in ex.notes {
-        case = upsert_case_note_in_dir(cases_root, &case.id, None, &note.title, &note.content, None, note.pinned)?;
+        case = upsert_case_note_in_dir(
+            cases_root,
+            &case.id,
+            None,
+            &note.title,
+            &note.content,
+            None,
+            note.pinned,
+        )?;
     }
     Ok(case)
 }
@@ -1369,7 +1420,10 @@ pub fn get_case_in_dir(root: &Path, case_id: &str) -> Option<InvestigationCase> 
     load_investigation_case_from_dir(&dir)
 }
 
-fn ensure_case_meta(case_dir: &Path, existing: Option<&InvestigationCase>) -> Result<CaseMetaFile, String> {
+fn ensure_case_meta(
+    case_dir: &Path,
+    existing: Option<&InvestigationCase>,
+) -> Result<CaseMetaFile, String> {
     let vault_root = vault_root_from_case_dir(case_dir);
     let meta_path = case_dir.join("case.toml");
     if meta_path.is_file() {
@@ -1426,10 +1480,7 @@ fn ensure_case_meta(case_dir: &Path, existing: Option<&InvestigationCase>) -> Re
 fn save_chart_record_toml(path: &Path, rec: &CaseChartRecord) -> Result<(), String> {
     let val = TomlValue::try_from(rec).map_err(|e| e.to_string())?;
     let txt = toml::to_string_pretty(&val).map_err(|e| e.to_string())?;
-    let case_dir = path
-        .parent()
-        .and_then(|p| p.parent())
-        .unwrap_or(path);
+    let case_dir = path.parent().and_then(|p| p.parent()).unwrap_or(path);
     let vault_root = vault_root_from_case_dir(case_dir);
     crate::vault_crypto::write_vault_file_bytes(&vault_root, path, txt.as_bytes())
 }
@@ -1448,7 +1499,10 @@ fn parse_clock_hours_hms(raw: &str) -> Option<f64> {
     }
     let mut h: f64 = parts[0].trim().parse().ok()?;
     let m: f64 = parts[1].trim().parse().ok()?;
-    let s: f64 = parts.get(2).and_then(|p| p.trim().parse().ok()).unwrap_or(0.0);
+    let s: f64 = parts
+        .get(2)
+        .and_then(|p| p.trim().parse().ok())
+        .unwrap_or(0.0);
     if !h.is_finite() || !m.is_finite() || !s.is_finite() {
         return None;
     }
@@ -1461,9 +1515,12 @@ fn parse_clock_hours_hms(raw: &str) -> Option<f64> {
 }
 
 fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseChartRecord, String> {
-    let sidereal_ayanamsa = input
-        .sidereal_ayanamsa
-        .or_else(|| input.sidereal_config.as_ref().map(|c| c.ayanamsha.preset_id()));
+    let sidereal_ayanamsa = input.sidereal_ayanamsa.or_else(|| {
+        input
+            .sidereal_config
+            .as_ref()
+            .map(|c| c.ayanamsha.preset_id())
+    });
     let q = SparseChartQuery {
         year: input.year,
         month: input.month,
@@ -1491,7 +1548,10 @@ fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseCh
     if loc_name.is_none() && analyzed.has_location {
         loc_name = Some(analyzed.location_name.clone());
     } else if loc_name.is_some() && !analyzed.has_location {
-        if let Some(c) = search_cities(loc_name.as_deref().unwrap_or(""), 1).into_iter().next() {
+        if let Some(c) = search_cities(loc_name.as_deref().unwrap_or(""), 1)
+            .into_iter()
+            .next()
+        {
             loc_name = Some(format!("{}, {}", c.name, c.country));
         }
     }
@@ -1501,41 +1561,56 @@ fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseCh
         None => unique_item_id(charts_dir, &input.label, "chart"),
     };
 
-    let (jd_ut, jd_min, jd_max, has_houses) =
-        if let Some(jd) = input.jd_ut_override.filter(|v| v.is_finite() && *v > 0.0) {
-            let (jmin, jmax) = if analyzed.time_type == "UNKNOWN" {
-                (analyzed.jd_min, analyzed.jd_max)
+    let (jd_ut, jd_min, jd_max, has_houses) = if let Some(jd) =
+        input.jd_ut_override.filter(|v| v.is_finite() && *v > 0.0)
+    {
+        let (jmin, jmax) = if analyzed.time_type == "UNKNOWN" {
+            (analyzed.jd_min, analyzed.jd_max)
+        } else {
+            (jd, jd)
+        };
+        let hh = analyzed.has_houses
+            || (analyzed.lat.is_some()
+                && analyzed.lon.is_some()
+                && analyzed.time_type != "UNKNOWN");
+        (jd, jmin, jmax, hh)
+    } else if let (Some(off_h), Some(m), Some(d)) = (
+        input.utc_offset_hours.filter(|v| v.is_finite()),
+        analyzed.month,
+        analyzed.day,
+    ) {
+        if analyzed.time_type == "EXACT" {
+            if let Some(loc_h) = input.time_str.as_deref().and_then(parse_clock_hours_hms) {
+                let ut_h = loc_h - off_h;
+                let jd = unsafe {
+                    swe_julday(analyzed.year, m as i32, d as i32, ut_h, SE_GREG_CAL as i32)
+                };
+                let hh = analyzed.has_houses || (analyzed.lat.is_some() && analyzed.lon.is_some());
+                (jd, jd, jd, hh)
             } else {
-                (jd, jd)
-            };
-            let hh = analyzed.has_houses
-                || (analyzed.lat.is_some()
-                    && analyzed.lon.is_some()
-                    && analyzed.time_type != "UNKNOWN");
-            (jd, jmin, jmax, hh)
-        } else if let (Some(off_h), Some(m), Some(d)) = (
-            input.utc_offset_hours.filter(|v| v.is_finite()),
-            analyzed.month,
-            analyzed.day,
-        ) {
-            if analyzed.time_type == "EXACT" {
-                if let Some(loc_h) = input.time_str.as_deref().and_then(parse_clock_hours_hms) {
-                    let ut_h = loc_h - off_h;
-                    let jd = unsafe {
-                        swe_julday(analyzed.year, m as i32, d as i32, ut_h, SE_GREG_CAL as i32)
-                    };
-                    let hh = analyzed.has_houses
-                        || (analyzed.lat.is_some() && analyzed.lon.is_some());
-                    (jd, jd, jd, hh)
-                } else {
-                    (analyzed.jd_ut, analyzed.jd_min, analyzed.jd_max, analyzed.has_houses)
-                }
-            } else {
-                (analyzed.jd_ut, analyzed.jd_min, analyzed.jd_max, analyzed.has_houses)
+                (
+                    analyzed.jd_ut,
+                    analyzed.jd_min,
+                    analyzed.jd_max,
+                    analyzed.has_houses,
+                )
             }
         } else {
-            (analyzed.jd_ut, analyzed.jd_min, analyzed.jd_max, analyzed.has_houses)
-        };
+            (
+                analyzed.jd_ut,
+                analyzed.jd_min,
+                analyzed.jd_max,
+                analyzed.has_houses,
+            )
+        }
+    } else {
+        (
+            analyzed.jd_ut,
+            analyzed.jd_min,
+            analyzed.jd_max,
+            analyzed.has_houses,
+        )
+    };
 
     let source_format = input.source_format.filter(|s| !s.trim().is_empty());
     let settings_source_label = input
@@ -1593,7 +1668,9 @@ fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseCh
         ),
         alerts_opt_in: input.alerts_opt_in,
         contact_info: input.contact_info.and_then(|c| c.sanitized().into_opt()),
-        calculation_profile_id: input.calculation_profile_id.filter(|s| !s.trim().is_empty()),
+        calculation_profile_id: input
+            .calculation_profile_id
+            .filter(|s| !s.trim().is_empty()),
         received_settings: input.received_settings.clone(),
         settings_source_label,
         prefer_user_defaults: input.prefer_user_defaults.unwrap_or(false),
@@ -1676,7 +1753,8 @@ pub fn create_case_in_dir(
         meta_txt.as_bytes(),
     )?;
 
-    get_case_in_dir(cases_root, &case_id).ok_or_else(|| "Failed to load newly created case".to_string())
+    get_case_in_dir(cases_root, &case_id)
+        .ok_or_else(|| "Failed to load newly created case".to_string())
 }
 
 pub fn update_case_meta(
@@ -1711,7 +1789,9 @@ fn open_mutable_case(
     let existing = load_investigation_case_from_dir(&case_dir)
         .ok_or_else(|| format!("Case '{case_id}' not found"))?;
     if existing.is_locked {
-        return Err(format!("Case '{case_id}' is locked; unlock before {lock_verb}"));
+        return Err(format!(
+            "Case '{case_id}' is locked; unlock before {lock_verb}"
+        ));
     }
     let meta = ensure_case_meta(&case_dir, Some(&existing))?;
     Ok((case_dir, vault_root, existing, meta))
@@ -1806,7 +1886,10 @@ pub(crate) fn delete_case_in_dir(cases_root: &Path, case_id: &str) -> Result<(),
     write_trash_entry_toml(&entry_dir, &entry)
 }
 
-pub fn upsert_case_chart(case_id: &str, input: CaseChartInput) -> Result<InvestigationCase, String> {
+pub fn upsert_case_chart(
+    case_id: &str,
+    input: CaseChartInput,
+) -> Result<InvestigationCase, String> {
     upsert_case_chart_in_dir(&resolve_vault_cases_dir(), case_id, input)
 }
 
@@ -1821,9 +1904,14 @@ pub fn upsert_case_chart_in_dir(
     fs::create_dir_all(&charts_dir).map_err(|e| e.to_string())?;
 
     if let Some(ref existing_id) = input.id
-        && existing.charts.iter().any(|c| c.id == *existing_id && c.is_locked)
+        && existing
+            .charts
+            .iter()
+            .any(|c| c.id == *existing_id && c.is_locked)
     {
-        return Err(format!("Chart '{existing_id}' is locked; unlock before updating"));
+        return Err(format!(
+            "Chart '{existing_id}' is locked; unlock before updating"
+        ));
     }
 
     let prev_chart = input
@@ -1929,7 +2017,9 @@ pub(crate) fn delete_case_chart_in_dir(
             .find(|c| c.id == chart_id)
             .is_some_and(|c| c.is_locked)
     {
-        return Err(format!("Chart '{chart_id}' is locked; unlock before deleting"));
+        return Err(format!(
+            "Chart '{chart_id}' is locked; unlock before deleting"
+        ));
     }
     let item_label = existing
         .charts
@@ -1972,7 +2062,8 @@ pub(crate) fn delete_case_chart_in_dir(
         }
 
         let trash_root = trash_dir_for_cases_dir(cases_root);
-        let (trash_id, entry_dir) = create_trash_entry_dir(&trash_root, &format!("chart_{chart_id}"))?;
+        let (trash_id, entry_dir) =
+            create_trash_entry_dir(&trash_root, &format!("chart_{chart_id}"))?;
         let payload_dir = entry_dir.join("payload");
         let mut size_bytes = 0u64;
         let mut original_rel_path = String::new();
@@ -2053,8 +2144,7 @@ pub fn upsert_case_note_in_dir(
     linked_chart_id: Option<String>,
     pinned: bool,
 ) -> Result<InvestigationCase, String> {
-    let (case_dir, vault_root, _, mut meta) =
-        open_mutable_case(cases_root, case_id, "editing")?;
+    let (case_dir, vault_root, _, mut meta) = open_mutable_case(cases_root, case_id, "editing")?;
     let notes_dir = case_dir.join("notes");
     fs::create_dir_all(&notes_dir).map_err(|e| e.to_string())?;
 
@@ -2130,7 +2220,8 @@ pub(crate) fn move_chart_between_cases_in_dir(
     to_case_id: &str,
     copy: bool,
 ) -> Result<MoveChartResult, String> {
-    if !is_safe_segment(from_case_id) || !is_safe_segment(chart_id) || !is_safe_segment(to_case_id) {
+    if !is_safe_segment(from_case_id) || !is_safe_segment(chart_id) || !is_safe_segment(to_case_id)
+    {
         return Err("Invalid case or chart identifier".to_string());
     }
     if from_case_id == to_case_id && !copy {
@@ -2162,7 +2253,11 @@ pub(crate) fn move_chart_between_cases_in_dir(
     input.id = None;
     let target_case_before = get_case_in_dir(cases_root, to_case_id)
         .ok_or_else(|| format!("Target case '{to_case_id}' not found"))?;
-    let before_ids: Vec<String> = target_case_before.charts.iter().map(|c| c.id.clone()).collect();
+    let before_ids: Vec<String> = target_case_before
+        .charts
+        .iter()
+        .map(|c| c.id.clone())
+        .collect();
     let target_case = upsert_case_chart_in_dir(cases_root, to_case_id, input)?;
     let new_chart = target_case
         .charts
@@ -2175,7 +2270,11 @@ pub(crate) fn move_chart_between_cases_in_dir(
     let source_case = if copy {
         Some(src_case)
     } else {
-        Some(delete_case_chart_in_dir(cases_root, from_case_id, chart_id)?)
+        Some(delete_case_chart_in_dir(
+            cases_root,
+            from_case_id,
+            chart_id,
+        )?)
     };
 
     Ok(MoveChartResult {
@@ -2272,7 +2371,10 @@ pub(crate) fn attach_chart_to_new_case_in_dir(
 
     let source_case = if remove_from_source {
         if let (Some(fid), Some(cid)) = (from_case_id, chart_id) {
-            if is_safe_segment(fid) && is_safe_segment(cid) && get_case_in_dir(cases_root, fid).is_some() {
+            if is_safe_segment(fid)
+                && is_safe_segment(cid)
+                && get_case_in_dir(cases_root, fid).is_some()
+            {
                 Some(delete_case_chart_in_dir(cases_root, fid, cid)?)
             } else {
                 None
@@ -2310,7 +2412,9 @@ fn delete_case_item_to_trash(
     let (_, is_case_locked) =
         crate::vault_crypto::is_item_locked_in_root(&vault_root, "case", case_id, None);
     if is_case_locked {
-        return Err(format!("Case '{case_id}' is locked; unlock before modifying"));
+        return Err(format!(
+            "Case '{case_id}' is locked; unlock before modifying"
+        ));
     }
     let (_, is_item_locked) =
         crate::vault_crypto::is_item_locked_in_root(&vault_root, kind, case_id, Some(item_id));
@@ -2357,12 +2461,20 @@ pub(crate) fn delete_case_note_in_dir(
     note_id: &str,
 ) -> Result<InvestigationCase, String> {
     let rel = format!("notes/{note_id}.toml");
-    delete_case_item_to_trash(cases_root, case_id, note_id, "note", "note", &rel, |plain| {
-        String::from_utf8(plain.to_vec())
-            .ok()
-            .and_then(|s| toml::from_str::<CaseNote>(&s).ok())
-            .map(|n| n.title)
-    })
+    delete_case_item_to_trash(
+        cases_root,
+        case_id,
+        note_id,
+        "note",
+        "note",
+        &rel,
+        |plain| {
+            String::from_utf8(plain.to_vec())
+                .ok()
+                .and_then(|s| toml::from_str::<CaseNote>(&s).ok())
+                .map(|n| n.title)
+        },
+    )
 }
 
 pub fn save_case_zr_page(
@@ -2377,8 +2489,7 @@ pub fn save_case_zr_page(
     notes: &str,
 ) -> Result<InvestigationCase, String> {
     let cases_root = resolve_vault_cases_dir();
-    let (case_dir, vault_root, _, mut meta) =
-        open_mutable_case(&cases_root, case_id, "editing")?;
+    let (case_dir, vault_root, _, mut meta) = open_mutable_case(&cases_root, case_id, "editing")?;
     let zr_dir = case_dir.join("zr");
     fs::create_dir_all(&zr_dir).map_err(|e| e.to_string())?;
 
@@ -2573,7 +2684,9 @@ pub fn list_saved_sidereal_presets() -> Vec<SiderealPresetEntry> {
         .unwrap_or_default()
 }
 
-pub fn save_sidereal_preset(mut entry: SiderealPresetEntry) -> Result<Vec<SiderealPresetEntry>, String> {
+pub fn save_sidereal_preset(
+    mut entry: SiderealPresetEntry,
+) -> Result<Vec<SiderealPresetEntry>, String> {
     entry.config.validate(None).map_err(|e| e.to_string())?;
     if entry.id.trim().is_empty() {
         entry.id = slugify_filename(&entry.label, "custom_preset");
@@ -2652,12 +2765,18 @@ pub(crate) fn attach_case_media_with_name_in_dir(
         .filter(|s| !s.is_empty())
         .unwrap_or(fallback_name);
 
-    write_case_media_record_in_dir(cases_root, case_id, raw_name, caption, |vault_root, dest| {
-        let bytes = fs::read(src).map_err(|e| e.to_string())?;
-        let sz = bytes.len() as u64;
-        crate::vault_crypto::write_vault_file_bytes(vault_root, dest, &bytes)?;
-        Ok(sz)
-    })
+    write_case_media_record_in_dir(
+        cases_root,
+        case_id,
+        raw_name,
+        caption,
+        |vault_root, dest| {
+            let bytes = fs::read(src).map_err(|e| e.to_string())?;
+            let sz = bytes.len() as u64;
+            crate::vault_crypto::write_vault_file_bytes(vault_root, dest, &bytes)?;
+            Ok(sz)
+        },
+    )
 }
 
 pub fn attach_case_media_bytes(
@@ -2686,7 +2805,12 @@ pub fn attach_case_media_bytes_in_dir(
     let trimmed = data_base64.trim();
     let (inferred_ext, payload) = if let Some(rest) = trimmed.strip_prefix("data:") {
         if let Some((header, body)) = rest.split_once(',') {
-            let mime = header.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+            let mime = header
+                .split(';')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase();
             let ext = match mime.as_str() {
                 "image/jpeg" | "image/jpg" => Some("jpg"),
                 "image/webp" => Some("webp"),
@@ -2705,7 +2829,10 @@ pub fn attach_case_media_bytes_in_dir(
         (None, trimmed)
     };
 
-    let clean_b64: String = payload.chars().filter(|c| !c.is_ascii_whitespace()).collect();
+    let clean_b64: String = payload
+        .chars()
+        .filter(|c| !c.is_ascii_whitespace())
+        .collect();
     if clean_b64.is_empty() {
         return Err("Media base64 payload cannot be empty".to_string());
     }
@@ -2732,10 +2859,16 @@ pub fn attach_case_media_bytes_in_dir(
         base_name.to_string()
     };
 
-    write_case_media_record_in_dir(cases_root, case_id, &final_name, caption, |vault_root, dest| {
-        crate::vault_crypto::write_vault_file_bytes(vault_root, dest, &bytes)?;
-        Ok(bytes.len() as u64)
-    })
+    write_case_media_record_in_dir(
+        cases_root,
+        case_id,
+        &final_name,
+        caption,
+        |vault_root, dest| {
+            crate::vault_crypto::write_vault_file_bytes(vault_root, dest, &bytes)?;
+            Ok(bytes.len() as u64)
+        },
+    )
 }
 
 fn write_case_media_record_in_dir(
@@ -2750,9 +2883,7 @@ fn write_case_media_record_in_dir(
     let media_dir = case_dir.join("media");
     fs::create_dir_all(&media_dir).map_err(|e| e.to_string())?;
 
-    let orig_name = raw_name
-        .replace(['/', '\\', '\0'], "_")
-        .replace("..", "_");
+    let orig_name = raw_name.replace(['/', '\\', '\0'], "_").replace("..", "_");
     let orig_name = if orig_name.is_empty() {
         "attachment".to_string()
     } else {
@@ -2778,8 +2909,13 @@ fn write_case_media_record_in_dir(
         .unwrap_or(0)
         .max(manifest.items.len())
         + 1;
-    while manifest.items.iter().any(|m| m.id == format!("media_{next_num}"))
-        || media_dir.join(format!("media_{next_num}_{orig_name}")).exists()
+    while manifest
+        .items
+        .iter()
+        .any(|m| m.id == format!("media_{next_num}"))
+        || media_dir
+            .join(format!("media_{next_num}_{orig_name}"))
+            .exists()
     {
         next_num += 1;
     }
@@ -2825,7 +2961,9 @@ pub(crate) fn delete_case_media_in_dir(
     let (_, is_case_locked) =
         crate::vault_crypto::is_item_locked_in_root(&vault_root, "case", case_id, None);
     if is_case_locked {
-        return Err(format!("Case '{case_id}' is locked; unlock before modifying"));
+        return Err(format!(
+            "Case '{case_id}' is locked; unlock before modifying"
+        ));
     }
     let media_dir = case_dir.join("media");
     let manifest_path = media_dir.join("manifest.toml");
@@ -2949,10 +3087,7 @@ fn load_case_title_for_trash(case_dir: &Path, fallback: &str) -> String {
 fn create_trash_entry_dir(trash_root: &Path, prefix: &str) -> Result<(String, PathBuf), String> {
     fs::create_dir_all(trash_root).map_err(|e| e.to_string())?;
     let ts = Utc::now().format("%Y%m%dT%H%M%SZ").to_string();
-    let short_prefix: String = slugify_filename(prefix, "item")
-        .chars()
-        .take(36)
-        .collect();
+    let short_prefix: String = slugify_filename(prefix, "item").chars().take(36).collect();
     let mut idx = 1usize;
     loop {
         let tid = format!("{ts}_{short_prefix}_{idx:03}");
@@ -2978,8 +3113,7 @@ fn archive_chart_revision_bytes(
     chart_label: &str,
     bytes: &[u8],
 ) -> Result<(), String> {
-    let (trash_id, entry_dir) =
-        create_trash_entry_dir(trash_root, &format!("rev_{chart_id}"))?;
+    let (trash_id, entry_dir) = create_trash_entry_dir(trash_root, &format!("rev_{chart_id}"))?;
     let rel = format!("charts/{chart_id}.toml");
     write_atomic(&entry_dir.join("payload").join(&rel), bytes)?;
     let entry = TrashEntry {
@@ -3141,7 +3275,11 @@ fn bump_case_meta_on_restore(
 }
 
 fn has_chart_id_conflict(case_dir: &Path, chart_id: &str) -> bool {
-    if case_dir.join("charts").join(format!("{chart_id}.toml")).exists() {
+    if case_dir
+        .join("charts")
+        .join(format!("{chart_id}.toml"))
+        .exists()
+    {
         return true;
     }
     load_investigation_case_from_dir(case_dir)
@@ -3247,13 +3385,20 @@ fn restore_trashed_chart(
     let structured_rel = if entry.original_rel_path.starts_with("charts/") {
         Some(payload_dir.join(&entry.original_rel_path))
     } else {
-        let cand = payload_dir.join("charts").join(format!("{}.toml", entry.item_id));
+        let cand = payload_dir
+            .join("charts")
+            .join(format!("{}.toml", entry.item_id));
         if cand.is_file() { Some(cand) } else { None }
     };
 
     if let Some(src_toml) = structured_rel.filter(|p| p.is_file()) {
-        let raw_bytes =
-            read_case_trash_payload_bytes(&vault_root, &case_id, "chart", &entry.item_id, &src_toml)?;
+        let raw_bytes = read_case_trash_payload_bytes(
+            &vault_root,
+            &case_id,
+            "chart",
+            &entry.item_id,
+            &src_toml,
+        )?;
         let raw = String::from_utf8(raw_bytes)
             .map_err(|e| format!("Invalid UTF-8 in trashed chart: {e}"))?;
         let base_id = toml::from_str::<CaseChartRecord>(&raw)
@@ -3300,9 +3445,13 @@ fn restore_trashed_chart(
         for extra in &entry.extra_rel_paths {
             let ep = payload_dir.join(extra);
             if ep.is_file() {
-                if let Ok(eb) =
-                    read_case_trash_payload_bytes(&vault_root, &case_id, "chart", &entry.item_id, &ep)
-                {
+                if let Ok(eb) = read_case_trash_payload_bytes(
+                    &vault_root,
+                    &case_id,
+                    "chart",
+                    &entry.item_id,
+                    &ep,
+                ) {
                     let _ = crate::vault_crypto::write_vault_file_bytes(
                         &vault_root,
                         &case_dir.join(extra),
@@ -3322,8 +3471,10 @@ fn restore_trashed_chart(
     }
 
     let final_id = make_unique_chart_restore_id(&case_dir, &entry.item_id);
-    let mut rec = parse_legacy_chart_toml(&vault_root, &src_legacy, &entry.case_title)
-        .ok_or_else(|| "Failed to parse legacy chart payload for collision-safe restore".to_string())?;
+    let mut rec =
+        parse_legacy_chart_toml(&vault_root, &src_legacy, &entry.case_title).ok_or_else(|| {
+            "Failed to parse legacy chart payload for collision-safe restore".to_string()
+        })?;
     rec.id = final_id.clone();
     let dest = charts_dir.join(format!("{final_id}.toml"));
     save_chart_record_toml(&dest, &rec)?;
@@ -3345,34 +3496,50 @@ trait TrashedStructuredItem: Sized {
 }
 
 impl TrashedStructuredItem for CaseNote {
-    fn item_id(&self) -> &str { &self.id }
-    fn set_item_id(&mut self, id: String) { self.id = id; }
+    fn item_id(&self) -> &str {
+        &self.id
+    }
+    fn set_item_id(&mut self, id: String) {
+        self.id = id;
+    }
     fn decode(bytes: &[u8]) -> Result<Self, String> {
         let raw = String::from_utf8(bytes.to_vec())
             .map_err(|e| format!("Invalid UTF-8 in trashed note: {e}"))?;
         toml::from_str(&raw).map_err(|e| e.to_string())
     }
     fn encode(&self) -> Result<Vec<u8>, String> {
-        toml::to_string_pretty(self).map(|s| s.into_bytes()).map_err(|e| e.to_string())
+        toml::to_string_pretty(self)
+            .map(|s| s.into_bytes())
+            .map_err(|e| e.to_string())
     }
 }
 
 impl TrashedStructuredItem for SavedZrPage {
-    fn item_id(&self) -> &str { &self.id }
-    fn set_item_id(&mut self, id: String) { self.id = id; }
+    fn item_id(&self) -> &str {
+        &self.id
+    }
+    fn set_item_id(&mut self, id: String) {
+        self.id = id;
+    }
     fn decode(bytes: &[u8]) -> Result<Self, String> {
         let raw = String::from_utf8(bytes.to_vec())
             .map_err(|e| format!("Invalid UTF-8 in trashed ZR page: {e}"))?;
         toml::from_str(&raw).map_err(|e| e.to_string())
     }
     fn encode(&self) -> Result<Vec<u8>, String> {
-        toml::to_string_pretty(self).map(|s| s.into_bytes()).map_err(|e| e.to_string())
+        toml::to_string_pretty(self)
+            .map(|s| s.into_bytes())
+            .map_err(|e| e.to_string())
     }
 }
 
 impl TrashedStructuredItem for SavedCalculationRecord {
-    fn item_id(&self) -> &str { &self.id }
-    fn set_item_id(&mut self, id: String) { self.id = id; }
+    fn item_id(&self) -> &str {
+        &self.id
+    }
+    fn set_item_id(&mut self, id: String) {
+        self.id = id;
+    }
     fn decode(bytes: &[u8]) -> Result<Self, String> {
         serde_json::from_slice(bytes)
             .map_err(|e| format!("Invalid trashed .pcalc.json calculation: {e}"))
@@ -3440,7 +3607,8 @@ fn restore_trashed_media(
     let media_dir = case_dir.join("media");
     fs::create_dir_all(&media_dir).map_err(|e| e.to_string())?;
 
-    let item_raw = fs::read_to_string(payload_dir.join("media_item.toml")).map_err(|e| e.to_string())?;
+    let item_raw =
+        fs::read_to_string(payload_dir.join("media_item.toml")).map_err(|e| e.to_string())?;
     let mut item = toml::from_str::<CaseMediaItem>(&item_raw).map_err(|e| e.to_string())?;
 
     let manifest_path = media_dir.join("manifest.toml");
@@ -3459,7 +3627,11 @@ fn restore_trashed_media(
     if manifest.items.iter().any(|m| m.id == item.id) {
         let mut idx = 2usize;
         let base_id = item.id.clone();
-        while manifest.items.iter().any(|m| m.id == format!("{base_id}_r{idx}")) {
+        while manifest
+            .items
+            .iter()
+            .any(|m| m.id == format!("{base_id}_r{idx}"))
+        {
             idx += 1;
         }
         item.id = format!("{base_id}_r{idx}");
@@ -3480,13 +3652,8 @@ fn restore_trashed_media(
     }
     let dest_blob = media_dir.join(&dest_name);
     if src_blob.is_file() {
-        let bytes = read_case_trash_payload_bytes(
-            &vault_root,
-            &case_id,
-            "media",
-            src_fname,
-            &src_blob,
-        )?;
+        let bytes =
+            read_case_trash_payload_bytes(&vault_root, &case_id, "media", src_fname, &src_blob)?;
         item.size_bytes = bytes.len() as u64;
         crate::vault_crypto::write_vault_file_bytes(&vault_root, &dest_blob, &bytes)?;
     }
@@ -3528,10 +3695,22 @@ pub fn restore_trash_item_in_cases_dir(
         "case" => restore_trashed_case(cases_root, &entry, &payload_dir)?,
         "chart" | "chart_revision" => restore_trashed_chart(cases_root, &entry, &payload_dir)?,
         "note" => restore_trashed_structured_item::<CaseNote>(
-            cases_root, &entry, &payload_dir, "note", "notes", "note", "toml",
+            cases_root,
+            &entry,
+            &payload_dir,
+            "note",
+            "notes",
+            "note",
+            "toml",
         )?,
         "zr_page" => restore_trashed_structured_item::<SavedZrPage>(
-            cases_root, &entry, &payload_dir, "zr_page", "zr", "zr", "toml",
+            cases_root,
+            &entry,
+            &payload_dir,
+            "zr_page",
+            "zr",
+            "zr",
+            "toml",
         )?,
         "calculation" => restore_trashed_structured_item::<SavedCalculationRecord>(
             cases_root,
@@ -3550,7 +3729,10 @@ pub fn restore_trash_item_in_cases_dir(
     Ok(res)
 }
 
-pub(crate) fn purge_trash_item_in_cases_dir(cases_root: &Path, trash_id: &str) -> Result<(), String> {
+pub(crate) fn purge_trash_item_in_cases_dir(
+    cases_root: &Path,
+    trash_id: &str,
+) -> Result<(), String> {
     if !is_safe_segment(trash_id) {
         return Err("Invalid trash_id".to_string());
     }
@@ -3596,7 +3778,9 @@ fn mutate_chart_record_in_dir(
     let existing = load_investigation_case_from_dir(&case_dir)
         .ok_or_else(|| format!("Case '{case_id}' not found"))?;
     if existing.is_locked {
-        return Err(format!("Case '{case_id}' is locked; unlock before updating"));
+        return Err(format!(
+            "Case '{case_id}' is locked; unlock before updating"
+        ));
     }
     let chart_path = case_dir.join("charts").join(format!("{chart_id}.toml"));
     let mut rec: CaseChartRecord = if chart_path.is_file() {
@@ -3604,7 +3788,9 @@ fn mutate_chart_record_in_dir(
             .map_err(|e| format!("Failed reading chart '{chart_id}': {e}"))?
     } else if let Some(found) = existing.charts.iter().find(|c| c.id == chart_id) {
         if found.is_locked {
-            return Err(format!("Chart '{chart_id}' is locked; unlock before updating"));
+            return Err(format!(
+                "Chart '{chart_id}' is locked; unlock before updating"
+            ));
         }
         found.clone()
     } else {
@@ -3690,7 +3876,10 @@ pub(crate) fn read_case_media_bytes_in_dir(
         .find(|m| m.id == media_id)
         .ok_or_else(|| format!("Media item '{media_id}' not found"))?;
     if item.is_locked {
-        return Err(format!("Media item '{}' is locked; unlock to view", item.filename));
+        return Err(format!(
+            "Media item '{}' is locked; unlock to view",
+            item.filename
+        ));
     }
     let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
     let abs = cases_root.join(case_id).join(&item.rel_path);
@@ -3861,8 +4050,7 @@ pub(crate) fn save_case_calculation_in_dir(
     case_id: &str,
     mut calculation: SavedCalculationRecord,
 ) -> Result<InvestigationCase, String> {
-    let (case_dir, vault_root, _, mut meta) =
-        open_mutable_case(cases_root, case_id, "editing")?;
+    let (case_dir, vault_root, _, mut meta) = open_mutable_case(cases_root, case_id, "editing")?;
     let calc_dir = case_dir.join("calculations");
     fs::create_dir_all(&calc_dir).map_err(|e| e.to_string())?;
 
@@ -3943,7 +4131,6 @@ pub fn save_script_result_to_case_in_dir(
     calc_title: Option<&str>,
     notes: Option<&str>,
 ) -> Result<(InvestigationCase, SavedCalculationRecord, bool), String> {
-
     let effective_calc_title = calc_title
         .map(str::trim)
         .filter(|s| !s.is_empty())
@@ -4045,7 +4232,10 @@ pub fn export_case_calculation_in_dir(
         .find(|c| c.id == calc_id)
         .ok_or_else(|| format!("Calculation '{calc_id}' not found in case '{case_id}'"))?;
     if rec.is_locked {
-        return Err(format!("Calculation '{}' is locked; unlock before exporting", rec.title));
+        return Err(format!(
+            "Calculation '{}' is locked; unlock before exporting",
+            rec.title
+        ));
     }
     let bytes = serde_json::to_vec_pretty(&rec).map_err(|e| e.to_string())?;
     let p = PathBuf::from(output_path);
@@ -4058,7 +4248,10 @@ pub fn export_case_calculation_in_dir(
     Ok((p.to_string_lossy().to_string(), bytes.len()))
 }
 
-pub fn import_case_calculation(case_id: &str, input_path: &str) -> Result<InvestigationCase, String> {
+pub fn import_case_calculation(
+    case_id: &str,
+    input_path: &str,
+) -> Result<InvestigationCase, String> {
     import_case_calculation_in_dir(&resolve_vault_cases_dir(), case_id, input_path)
 }
 
@@ -4091,7 +4284,6 @@ mod tests {
         assert_eq!(case.charts.iter().filter(|c| c.role == "event").count(), 6);
         let _ = fs::remove_dir_all(&root);
     }
-
 
     #[test]
     fn celebrity_and_alias_categories_normalize() {
@@ -4132,8 +4324,17 @@ mod tests {
         // Point PARABOLA_VAULT_DIR to tmp cleanly in-test using direct helper test on load_investigation_case_from_dir
         let legacy = load_investigation_case_from_dir(&legacy_dir).expect("Legacy case loads");
         assert_eq!(legacy.charts.len(), 2);
-        assert!(legacy.charts.iter().any(|c| c.label == "Sample Legacy" && c.has_houses));
-        let enc = legacy.charts.iter().find(|c| c.label == "Encounter").unwrap();
+        assert!(
+            legacy
+                .charts
+                .iter()
+                .any(|c| c.label == "Sample Legacy" && c.has_houses)
+        );
+        let enc = legacy
+            .charts
+            .iter()
+            .find(|c| c.label == "Encounter")
+            .unwrap();
         assert!(!enc.has_houses);
         assert_eq!((enc.year, enc.month, enc.day), (2021, Some(5), Some(6)));
 
@@ -4151,7 +4352,11 @@ mod tests {
             is_encrypted: false,
             is_locked: false,
         };
-        fs::write(notes_dir.join("note_1.toml"), toml::to_string_pretty(&note).unwrap()).unwrap();
+        fs::write(
+            notes_dir.join("note_1.toml"),
+            toml::to_string_pretty(&note).unwrap(),
+        )
+        .unwrap();
         let reloaded = load_investigation_case_from_dir(&legacy_dir).unwrap();
         assert_eq!(reloaded.notes.len(), 1);
         assert_eq!(reloaded.notes[0].title, "Hypothesis");
@@ -4163,7 +4368,8 @@ mod tests {
     fn case_vault_persists_advanced_sidereal_config_toml_roundtrip() {
         use laminar_one::sidereal::{Ayanamsha, SiderealConfig, SiderealPreset};
 
-        let tmp = std::env::temp_dir().join(format!("parabola_sidereal_toml_{}", std::process::id()));
+        let tmp =
+            std::env::temp_dir().join(format!("parabola_sidereal_toml_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         let charts_dir = tmp.join("charts");
         fs::create_dir_all(&charts_dir).unwrap();
@@ -4316,15 +4522,16 @@ mod tests {
             .find(|t| t.kind == "chart_revision")
             .unwrap()
             .clone();
-        let rev_res =
-            restore_trash_item_in_cases_dir(&cases_root, &rev_entry.trash_id).unwrap();
+        let rev_res = restore_trash_item_in_cases_dir(&cases_root, &rev_entry.trash_id).unwrap();
         assert!(rev_res.renamed_due_to_conflict);
         assert_ne!(rev_res.restored_item_id, "natal_orig");
         let loaded = get_case_in_dir(&cases_root, "alpha_subject").unwrap();
-        assert!(loaded
-            .charts
-            .iter()
-            .any(|c| c.id == rev_res.restored_item_id));
+        assert!(
+            loaded
+                .charts
+                .iter()
+                .any(|c| c.id == rev_res.restored_item_id)
+        );
 
         // Soft-delete note + zr + chart + whole case, verify restore & purge & empty.
         let note = CaseNote {
@@ -4343,7 +4550,8 @@ mod tests {
             toml::to_string_pretty(&note).unwrap().as_bytes(),
         )
         .unwrap();
-        let after_del_note = delete_case_note_in_dir(&cases_root, "alpha_subject", "note_1").unwrap();
+        let after_del_note =
+            delete_case_note_in_dir(&cases_root, "alpha_subject", "note_1").unwrap();
         assert!(after_del_note.notes.is_empty());
 
         let trash_with_note = list_trash_in_cases_dir(&cases_root);
@@ -4413,7 +4621,8 @@ mod tests {
         .unwrap();
         assert_eq!(src.charts.len(), 1);
         let c0 = &src.charts[0];
-        let expected_jd = unsafe { swe_julday(1971, 11, 19, 19.0 + 1.0 / 60.0, SE_GREG_CAL as i32) };
+        let expected_jd =
+            unsafe { swe_julday(1971, 11, 19, 19.0 + 1.0 / 60.0, SE_GREG_CAL as i32) };
         assert!((c0.jd_ut - expected_jd).abs() < 1e-6);
         assert_eq!(c0.source_format.as_deref(), Some("qck"));
         assert_eq!(c0.rodden_rating.as_deref(), Some("AA"));
@@ -4430,14 +4639,8 @@ mod tests {
         .unwrap();
 
         // Move chart from Inbox into Sorted Subjects -> Recovery Bin preserves deleted source copy
-        let moved = move_chart_between_cases_in_dir(
-            &cases_root,
-            &src.id,
-            &c0.id,
-            &dst.id,
-            false,
-        )
-        .unwrap();
+        let moved =
+            move_chart_between_cases_in_dir(&cases_root, &src.id, &c0.id, &dst.id, false).unwrap();
         assert_eq!(moved.source_case.as_ref().unwrap().charts.len(), 0);
         assert_eq!(moved.target_case.charts.len(), 1);
         assert!((moved.chart.jd_ut - c0.jd_ut).abs() < 1e-6);
@@ -4498,22 +4701,14 @@ mod tests {
         assert_eq!(updated.media[0].media_kind, "image");
         assert!(Path::new(&updated.media[0].abs_path).exists());
 
-        assert!(attach_case_media_bytes_in_dir(
-            &cases_root,
-            "../escape",
-            "clip.png",
-            tiny_png_b64,
-            "",
-        )
-        .is_err());
-        assert!(attach_case_media_bytes_in_dir(
-            &cases_root,
-            &created.id,
-            "clip.png",
-            "   ",
-            "",
-        )
-        .is_err());
+        assert!(
+            attach_case_media_bytes_in_dir(&cases_root, "../escape", "clip.png", tiny_png_b64, "",)
+                .is_err()
+        );
+        assert!(
+            attach_case_media_bytes_in_dir(&cases_root, &created.id, "clip.png", "   ", "",)
+                .is_err()
+        );
 
         let _ = fs::remove_dir_all(&tmp);
     }
@@ -4586,16 +4781,12 @@ mod tests {
         let note_id = with_note.notes[0].id.clone();
 
         // vCard export + import round-trip
-        let vcf = export_chart_vcard_in_dir(&cases_root, &created.id, &created.charts[0].id).unwrap();
+        let vcf =
+            export_chart_vcard_in_dir(&cases_root, &created.id, &created.charts[0].id).unwrap();
         assert!(vcf.contains("EMAIL"));
         assert!(vcf.contains("ada@analyticalengine.org"));
-        let imported = import_contacts_vcf_to_cases_in_dir(
-            &cases_root,
-            &vcf,
-            Some("client"),
-            None,
-        )
-        .unwrap();
+        let imported =
+            import_contacts_vcf_to_cases_in_dir(&cases_root, &vcf, Some("client"), None).unwrap();
         assert_eq!(imported.len(), 1);
         assert_eq!(imported[0].charts[0].subject_designation, "client");
 
@@ -4612,7 +4803,12 @@ mod tests {
             Some("Session Note"),
         )
         .unwrap();
-        crate::vault_crypto::lock_vault_item_in_root(&vault_root, "note", &created.id, Some(&note_id));
+        crate::vault_crypto::lock_vault_item_in_root(
+            &vault_root,
+            "note",
+            &created.id,
+            Some(&note_id),
+        );
 
         let partially_locked = get_case_in_dir(&cases_root, &created.id).unwrap();
         assert!(!partially_locked.is_locked);
@@ -4632,7 +4828,10 @@ mod tests {
         .unwrap();
         let unlocked_again = get_case_in_dir(&cases_root, &created.id).unwrap();
         assert!(!unlocked_again.notes[0].is_locked);
-        assert_eq!(unlocked_again.notes[0].content, "Confidential reading notes");
+        assert_eq!(
+            unlocked_again.notes[0].content,
+            "Confidential reading notes"
+        );
 
         // Full vault encryption + lock + unlock
         crate::vault_crypto::enable_vault_encryption_in_root(
@@ -4762,10 +4961,8 @@ mod tests {
 
     #[test]
     fn imported_chart_preserves_received_settings_and_toggles_non_destructively() {
-        let tmp = std::env::temp_dir().join(format!(
-            "parabola_received_defaults_{}",
-            std::process::id()
-        ));
+        let tmp =
+            std::env::temp_dir().join(format!("parabola_received_defaults_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         let cases_root = tmp.join("cases");
         let vedic = crate::ui_theme::chart_settings_for_preset("vedic_jyotish").unwrap();
@@ -4797,7 +4994,10 @@ mod tests {
         .unwrap();
         let ch = &created.charts[0];
         assert_eq!(ch.received_settings.as_ref(), Some(&vedic));
-        assert_eq!(ch.settings_source_label.as_deref(), Some("Imported (.jhd / JHora)"));
+        assert_eq!(
+            ch.settings_source_label.as_deref(),
+            Some("Imported (.jhd / JHora)")
+        );
         assert!(!ch.prefer_user_defaults);
 
         let toggled = update_chart_metadata_in_dir(
@@ -4833,10 +5033,7 @@ mod tests {
 
     #[test]
     fn editing_chart_via_upsert_preserves_received_settings_and_archives_revision() {
-        let tmp = std::env::temp_dir().join(format!(
-            "parabola_edit_chart_{}",
-            std::process::id()
-        ));
+        let tmp = std::env::temp_dir().join(format!("parabola_edit_chart_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         let cases_root = tmp.join("cases");
         let vedic = crate::ui_theme::chart_settings_for_preset("vedic_jyotish").unwrap();
@@ -4900,7 +5097,10 @@ mod tests {
         // Preserved imported defaults & provenance
         assert_eq!(edited.received_settings.as_ref(), Some(&vedic));
         assert_eq!(edited.source_format.as_deref(), Some("jhd"));
-        assert_eq!(edited.settings_source_label.as_deref(), Some("Imported (.jhd / JHora)"));
+        assert_eq!(
+            edited.settings_source_label.as_deref(),
+            Some("Imported (.jhd / JHora)")
+        );
         assert!(!edited.prefer_user_defaults);
 
         let _ = fs::remove_dir_all(&tmp);

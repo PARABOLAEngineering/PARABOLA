@@ -323,9 +323,11 @@ class _QrShareSheetContent extends StatefulWidget {
 }
 
 class _QrShareSheetContentState extends State<_QrShareSheetContent> {
-  bool _includeNotes = true;
-  bool _includeZr = true;
-  bool _showCode = true;
+  // Start from the saved share defaults (Content Studio → Share defaults).
+  final _defaults = AppThemeController.instance.workspacePreferences.shareDefaults;
+  late bool _includeNotes = _defaults.includeNotes;
+  late bool _includeZr = _defaults.includeZr;
+  late bool _showCode = _defaults.preferChartCode;
   Map<String, dynamic>? _bundle;
   String? _error;
 
@@ -345,7 +347,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
   void initState() {
     super.initState();
     _selectedTheme = QrVisualTheme.byId(
-      widget.initialThemeId ?? _lastSelectedQrThemeId,
+      widget.initialThemeId ?? _defaults.qrThemeId ?? _lastSelectedQrThemeId,
     );
     if (widget.initialBundle != null) {
       _bundle = widget.initialBundle;

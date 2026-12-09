@@ -15,8 +15,8 @@ use chrono::Utc;
 use flate2::Compression;
 use flate2::read::DeflateDecoder;
 use flate2::write::DeflateEncoder;
-use image::{DynamicImage, GrayImage, Rgba, RgbaImage};
 use image::imageops::FilterType;
+use image::{DynamicImage, GrayImage, Rgba, RgbaImage};
 use qrcode::{EcLevel, QrCode, types::Color};
 use rqrr::PreparedImage;
 use serde::{Deserialize, Serialize};
@@ -137,7 +137,19 @@ pub enum ShareInspection {
     },
 }
 
-fn payload_summary_fields(payload: &SharedPayload) -> (String, String, String, String, usize, usize, usize, usize, Vec<String>) {
+fn payload_summary_fields(
+    payload: &SharedPayload,
+) -> (
+    String,
+    String,
+    String,
+    String,
+    usize,
+    usize,
+    usize,
+    usize,
+    Vec<String>,
+) {
     match payload {
         SharedPayload::Chart { chart, .. } => {
             let date = match (chart.month, chart.day) {
@@ -177,9 +189,17 @@ fn payload_summary_fields(payload: &SharedPayload) -> (String, String, String, S
             omitted_media_count,
             ..
         } => {
-            let mut parts = vec![format!("{} chart{}", charts.len(), if charts.len() == 1 { "" } else { "s" })];
+            let mut parts = vec![format!(
+                "{} chart{}",
+                charts.len(),
+                if charts.len() == 1 { "" } else { "s" }
+            )];
             if !notes.is_empty() {
-                parts.push(format!("{} note{}", notes.len(), if notes.len() == 1 { "" } else { "s" }));
+                parts.push(format!(
+                    "{} note{}",
+                    notes.len(),
+                    if notes.len() == 1 { "" } else { "s" }
+                ));
             }
             if !zr_pages.is_empty() {
                 parts.push(format!("{} ZR", zr_pages.len()));
@@ -313,7 +333,8 @@ pub fn encode_payload_to_qr_bundle(payload: &SharedPayload) -> Result<ShareQrBun
         frames.push(build_qr_frame(i + 1, total, uri.clone())?);
     }
 
-    let (kind, title, subtitle, _, _, _, _, omitted_media_count, _) = payload_summary_fields(payload);
+    let (kind, title, subtitle, _, _, _, _, omitted_media_count, _) =
+        payload_summary_fields(payload);
     let primary_uri = uris.first().cloned().unwrap_or_default();
     let all_uris_text = uris.join("\n");
 
@@ -624,8 +645,8 @@ pub fn extract_parabola_uris(inputs: &[String]) -> Vec<String> {
 }
 
 fn decode_and_verify_payload(expected_hash8: &str, encoded: &str) -> Result<SharedPayload, String> {
-    let compressed = decode_base64_url_nopad(encoded)
-        .map_err(|e| format!("Invalid base64url payload: {e}"))?;
+    let compressed =
+        decode_base64_url_nopad(encoded).map_err(|e| format!("Invalid base64url payload: {e}"))?;
 
     let decoder = DeflateDecoder::new(compressed.as_slice());
     let mut limited = decoder.take((MAX_DECOMPRESSED_BYTES + 1) as u64);
@@ -695,7 +716,10 @@ pub fn inspect_share_payload(raw_inputs: &[String]) -> Result<ShareInspection, S
 
     let uris = extract_parabola_uris(raw_inputs);
     if uris.is_empty() {
-        return Err("No valid 'parabola://v1/' share code or '.parabola' bundle found in input.".to_string());
+        return Err(
+            "No valid 'parabola://v1/' share code or '.parabola' bundle found in input."
+                .to_string(),
+        );
     }
 
     let mut parsed_list = Vec::with_capacity(uris.len());
@@ -859,14 +883,7 @@ pub fn import_share_payload(
 
             if let Some(p_idx) = primary_chart_index {
                 if let Some(pid) = created_chart_ids.get(p_idx).cloned() {
-                    current = update_case_meta(
-                        &current.id,
-                        None,
-                        None,
-                        None,
-                        None,
-                        Some(pid),
-                    )?;
+                    current = update_case_meta(&current.id, None, None, None, None, Some(pid))?;
                 }
             }
 
@@ -1032,33 +1049,147 @@ pub struct QrThemeSpec {
 
 /// Returns all built-in QR visual themes (Technical/Observatory, Mystical, Kawaii, Sophisticated, Botanical, Cyber).
 pub fn get_qr_themes() -> Vec<QrThemeSpec> {
-    const SPECS: &[(&str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str)] = &[
-        ("observatory", "Aphelion Observatory", "technical", "Obsidian telemetry & orbital reticle", "#070B12", "#0E1726", "#7CE0F4", "#EDF2FA", "#8E9BB5", "#F5FAFF", "#071326", "#102B5C", "#0D2554", "rounded", "rounded"),
-        ("mystical", "Astral Grimoire", "mystical", "Burnished gold sigils & celestial vault", "#0E0818", "#1B1030", "#E4BE6A", "#F9F1DF", "#C7B69C", "#FBF6EA", "#1C0E33", "#311652", "#240F3D", "faceted", "faceted"),
-        ("kawaii", "Starlight Kawaii", "kawaii", "Pastel clouds, sparkles & boba pearls", "#FFE4F2", "#E8DFFF", "#FF5C9E", "#4A153B", "#8A4F7D", "#FFFBFD", "#3B102B", "#591842", "#4A1235", "dots", "cushion"),
-        ("sophisticated", "Atelier Ivory", "sophisticated", "Warm gallery rag & champagne bronze hairline", "#F5EFE4", "#EAE0CE", "#8C6D3F", "#1C1917", "#575049", "#FCFBF7", "#181615", "#262220", "#122B23", "classic", "classic"),
-        ("celestial_botanical", "Solar Herbarium", "botanical", "Pressed laurels, sage & amber foil", "#10211A", "#1A3328", "#DDA15E", "#F6F1E3", "#B6C4B6", "#FBF7EE", "#10281E", "#1D3D2E", "#3D1E10", "organic", "leaf"),
-        ("cyber_prism", "Hyperion Synth", "cyber", "Neon prism HUD & synthwave vector grid", "#070512", "#160A2E", "#FF4FD8", "#F2EEFF", "#58F0FF", "#F7F5FF", "#120A3A", "#2B1061", "#1B0947", "cyber", "octagon"),
+    const SPECS: &[(
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+        &str,
+    )] = &[
+        (
+            "observatory",
+            "Aphelion Observatory",
+            "technical",
+            "Obsidian telemetry & orbital reticle",
+            "#070B12",
+            "#0E1726",
+            "#7CE0F4",
+            "#EDF2FA",
+            "#8E9BB5",
+            "#F5FAFF",
+            "#071326",
+            "#102B5C",
+            "#0D2554",
+            "rounded",
+            "rounded",
+        ),
+        (
+            "mystical",
+            "Astral Grimoire",
+            "mystical",
+            "Burnished gold sigils & celestial vault",
+            "#0E0818",
+            "#1B1030",
+            "#E4BE6A",
+            "#F9F1DF",
+            "#C7B69C",
+            "#FBF6EA",
+            "#1C0E33",
+            "#311652",
+            "#240F3D",
+            "faceted",
+            "faceted",
+        ),
+        (
+            "kawaii",
+            "Starlight Kawaii",
+            "kawaii",
+            "Pastel clouds, sparkles & boba pearls",
+            "#FFE4F2",
+            "#E8DFFF",
+            "#FF5C9E",
+            "#4A153B",
+            "#8A4F7D",
+            "#FFFBFD",
+            "#3B102B",
+            "#591842",
+            "#4A1235",
+            "dots",
+            "cushion",
+        ),
+        (
+            "sophisticated",
+            "Atelier Ivory",
+            "sophisticated",
+            "Warm gallery rag & champagne bronze hairline",
+            "#F5EFE4",
+            "#EAE0CE",
+            "#8C6D3F",
+            "#1C1917",
+            "#575049",
+            "#FCFBF7",
+            "#181615",
+            "#262220",
+            "#122B23",
+            "classic",
+            "classic",
+        ),
+        (
+            "celestial_botanical",
+            "Solar Herbarium",
+            "botanical",
+            "Pressed laurels, sage & amber foil",
+            "#10211A",
+            "#1A3328",
+            "#DDA15E",
+            "#F6F1E3",
+            "#B6C4B6",
+            "#FBF7EE",
+            "#10281E",
+            "#1D3D2E",
+            "#3D1E10",
+            "organic",
+            "leaf",
+        ),
+        (
+            "cyber_prism",
+            "Hyperion Synth",
+            "cyber",
+            "Neon prism HUD & synthwave vector grid",
+            "#070512",
+            "#160A2E",
+            "#FF4FD8",
+            "#F2EEFF",
+            "#58F0FF",
+            "#F7F5FF",
+            "#120A3A",
+            "#2B1061",
+            "#1B0947",
+            "cyber",
+            "octagon",
+        ),
     ];
     SPECS
         .iter()
         .map(
-            |(id, name, cat, tag, bgs, bge, acc, txt, sub, plate, ms, me, fin, msh, fst)| QrThemeSpec {
-                id: (*id).to_string(),
-                name: (*name).to_string(),
-                category: (*cat).to_string(),
-                tagline: (*tag).to_string(),
-                card_bg_start_hex: (*bgs).to_string(),
-                card_bg_end_hex: (*bge).to_string(),
-                card_accent_hex: (*acc).to_string(),
-                card_text_hex: (*txt).to_string(),
-                card_subtext_hex: (*sub).to_string(),
-                plate_bg_hex: (*plate).to_string(),
-                module_start_hex: (*ms).to_string(),
-                module_end_hex: (*me).to_string(),
-                finder_hex: (*fin).to_string(),
-                module_shape: (*msh).to_string(),
-                finder_style: (*fst).to_string(),
+            |(id, name, cat, tag, bgs, bge, acc, txt, sub, plate, ms, me, fin, msh, fst)| {
+                QrThemeSpec {
+                    id: (*id).to_string(),
+                    name: (*name).to_string(),
+                    category: (*cat).to_string(),
+                    tagline: (*tag).to_string(),
+                    card_bg_start_hex: (*bgs).to_string(),
+                    card_bg_end_hex: (*bge).to_string(),
+                    card_accent_hex: (*acc).to_string(),
+                    card_text_hex: (*txt).to_string(),
+                    card_subtext_hex: (*sub).to_string(),
+                    plate_bg_hex: (*plate).to_string(),
+                    module_start_hex: (*ms).to_string(),
+                    module_end_hex: (*me).to_string(),
+                    finder_hex: (*fin).to_string(),
+                    module_shape: (*msh).to_string(),
+                    finder_style: (*fst).to_string(),
+                }
             },
         )
         .collect()
@@ -1067,10 +1198,14 @@ pub fn get_qr_themes() -> Vec<QrThemeSpec> {
 /// Resolves a theme by id or category (case-insensitive), falling back to `"observatory"`.
 pub fn resolve_qr_theme(theme_id: Option<&str>) -> QrThemeSpec {
     let all = get_qr_themes();
-    if let Some(raw) = theme_id.map(|s| s.trim().to_ascii_lowercase()).filter(|s| !s.is_empty()) {
-        if let Some(found) = all.iter().find(|t| {
-            t.id.eq_ignore_ascii_case(&raw) || t.category.eq_ignore_ascii_case(&raw)
-        }) {
+    if let Some(raw) = theme_id
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty())
+    {
+        if let Some(found) = all
+            .iter()
+            .find(|t| t.id.eq_ignore_ascii_case(&raw) || t.category.eq_ignore_ascii_case(&raw))
+        {
             return found.clone();
         }
     }
@@ -1188,7 +1323,16 @@ fn stroke_rounded_rect_rgba(
     }
 }
 
-fn draw_line_rgba(img: &mut RgbaImage, x0: f32, y0: f32, x1: f32, y1: f32, thickness: f32, rgb: [u8; 3], alpha: u8) {
+fn draw_line_rgba(
+    img: &mut RgbaImage,
+    x0: f32,
+    y0: f32,
+    x1: f32,
+    y1: f32,
+    thickness: f32,
+    rgb: [u8; 3],
+    alpha: u8,
+) {
     let steps = ((x1 - x0).hypot(y1 - y0) * 1.5).ceil().max(1.0) as i32;
     let r = (thickness * 0.5).max(0.5);
     for i in 0..=steps {
@@ -1216,7 +1360,15 @@ fn fill_circle_rgba(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, rgb: [u8; 3],
     }
 }
 
-fn draw_ring_rgba(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, thickness: f32, rgb: [u8; 3], alpha: u8) {
+fn draw_ring_rgba(
+    img: &mut RgbaImage,
+    cx: f32,
+    cy: f32,
+    r: f32,
+    thickness: f32,
+    rgb: [u8; 3],
+    alpha: u8,
+) {
     let outer = r + thickness * 0.5;
     let inner = (r - thickness * 0.5).max(0.0);
     let x0 = (cx - outer).floor().max(0.0) as i32;
@@ -1252,7 +1404,12 @@ fn draw_sparkle_rgba(img: &mut RgbaImage, cx: f32, cy: f32, r: f32, rgb: [u8; 3]
 }
 
 /// Renders a QR frame with 24-bit ANSI truecolor styling and theme-specific Unicode frame ornaments.
-pub fn render_qr_unicode_themed(frame: &QrFrameOut, title: &str, hash8: &str, theme_id: Option<&str>) -> String {
+pub fn render_qr_unicode_themed(
+    frame: &QrFrameOut,
+    title: &str,
+    hash8: &str,
+    theme_id: Option<&str>,
+) -> String {
     let theme = resolve_qr_theme(theme_id);
     let accent = parse_hex_rgb(&theme.card_accent_hex);
     let mod_rgb = parse_hex_rgb(&theme.module_start_hex);
@@ -1285,7 +1442,10 @@ pub fn render_qr_unicode_themed(frame: &QrFrameOut, title: &str, hash8: &str, th
     let matrix_ascii = render_qr_unicode(frame);
     if use_ansi {
         let fg_seq = format!("\x1b[38;2;{};{};{}m", mod_rgb[0], mod_rgb[1], mod_rgb[2]);
-        let bg_seq = format!("\x1b[48;2;{};{};{}m", plate_rgb[0], plate_rgb[1], plate_rgb[2]);
+        let bg_seq = format!(
+            "\x1b[48;2;{};{};{}m",
+            plate_rgb[0], plate_rgb[1], plate_rgb[2]
+        );
         for line in matrix_ascii.lines() {
             out.push_str(&bg_seq);
             out.push_str(&fg_seq);
@@ -1405,8 +1565,22 @@ pub fn render_qr_themed_png_with_spec(
         "celestial_botanical" => {
             fill_circle_rgba(&mut img, 480.0, 62.0, 11.0, accent, 210);
             for dx in [-46.0, -24.0, 24.0, 46.0] {
-                fill_circle_rgba(&mut img, 480.0 + dx, 62.0 + (dx.abs() * 0.08), 7.0, accent, 180);
-                fill_circle_rgba(&mut img, 480.0 + dx, 972.0 - (dx.abs() * 0.08), 7.0, accent, 180);
+                fill_circle_rgba(
+                    &mut img,
+                    480.0 + dx,
+                    62.0 + (dx.abs() * 0.08),
+                    7.0,
+                    accent,
+                    180,
+                );
+                fill_circle_rgba(
+                    &mut img,
+                    480.0 + dx,
+                    972.0 - (dx.abs() * 0.08),
+                    7.0,
+                    accent,
+                    180,
+                );
             }
             for (cx, cy) in [(70.0, 62.0), (890.0, 62.0), (70.0, 974.0), (890.0, 974.0)] {
                 fill_rounded_rect_rgba(&mut img, cx - 10.0, cy - 5.0, 20.0, 10.0, 5.0, accent, 190);
@@ -1415,7 +1589,16 @@ pub fn render_qr_themed_png_with_spec(
         "cyber_prism" => {
             for col in 0..10 {
                 let bx = 88.0 + col as f32 * 87.0;
-                draw_line_rgba(&mut img, bx, 938.0, 480.0 + (bx - 480.0) * 1.45, 1010.0, 1.5, subtext, 125);
+                draw_line_rgba(
+                    &mut img,
+                    bx,
+                    938.0,
+                    480.0 + (bx - 480.0) * 1.45,
+                    1010.0,
+                    1.5,
+                    subtext,
+                    125,
+                );
             }
             draw_line_rgba(&mut img, 64.0, 960.0, 896.0, 960.0, 1.5, accent, 140);
             draw_line_rgba(&mut img, 64.0, 984.0, 896.0, 984.0, 1.5, accent, 140);
@@ -1435,8 +1618,19 @@ pub fn render_qr_themed_png_with_spec(
     let plate_x = 80.0f32;
     let plate_y = 112.0f32;
     let plate_side = 800.0f32;
-    fill_rounded_rect_rgba(&mut img, plate_x - 3.0, plate_y - 3.0, plate_side + 6.0, plate_side + 6.0, 28.0, accent, 70);
-    fill_rounded_rect_rgba(&mut img, plate_x, plate_y, plate_side, plate_side, 24.0, plate_rgb, 255);
+    fill_rounded_rect_rgba(
+        &mut img,
+        plate_x - 3.0,
+        plate_y - 3.0,
+        plate_side + 6.0,
+        plate_side + 6.0,
+        28.0,
+        accent,
+        70,
+    );
+    fill_rounded_rect_rgba(
+        &mut img, plate_x, plate_y, plate_side, plate_side, 24.0, plate_rgb, 255,
+    );
 
     let dim = frame.size;
     let cell = (plate_side / (dim as f32 + 8.0)).floor().max(4.0);
@@ -1457,11 +1651,17 @@ pub fn render_qr_themed_png_with_spec(
     };
 
     let is_finder_cell = |gx: usize, gy: usize| -> bool {
-        (gx < 7 && gy < 7) || (gx >= dim.saturating_sub(7) && gy < 7) || (gx < 7 && gy >= dim.saturating_sub(7))
+        (gx < 7 && gy < 7)
+            || (gx >= dim.saturating_sub(7) && gy < 7)
+            || (gx < 7 && gy >= dim.saturating_sub(7))
     };
 
     // Paint the 3 finder eyes with symmetrical outer corners so quirc/rqrr homography stays locked
-    let finders = [(0usize, 0usize), (dim.saturating_sub(7), 0usize), (0usize, dim.saturating_sub(7))];
+    let finders = [
+        (0usize, 0usize),
+        (dim.saturating_sub(7), 0usize),
+        (0usize, dim.saturating_sub(7)),
+    ];
     for (fx, fy) in finders {
         let ex0 = ox + fx as f32 * cell;
         let ey0 = oy + fy as f32 * cell;
@@ -1488,8 +1688,10 @@ pub fn render_qr_themed_png_with_spec(
                         "cushion" => dx > 1.65 && dy > 1.65 && (dx - 1.65).hypot(dy - 1.65) > 0.85,
                         "faceted" | "octagon" => (dx + dy) > 4.45,
                         "leaf" => {
-                            let inner_leaf_tl = lx < 2.45 && ly < 2.45 && (lx - 2.45).hypot(ly - 2.45) > 1.45;
-                            let inner_leaf_br = lx > 4.55 && ly > 4.55 && (lx - 4.55).hypot(ly - 4.55) > 1.45;
+                            let inner_leaf_tl =
+                                lx < 2.45 && ly < 2.45 && (lx - 2.45).hypot(ly - 2.45) > 1.45;
+                            let inner_leaf_br =
+                                lx > 4.55 && ly > 4.55 && (lx - 4.55).hypot(ly - 4.55) > 1.45;
                             inner_leaf_tl || inner_leaf_br
                         }
                         _ => false,
@@ -1502,15 +1704,21 @@ pub fn render_qr_themed_png_with_spec(
                         "rounded" => (dx - 1.15).max(0.0).hypot((dy - 1.15).max(0.0)) <= 0.35,
                         "cushion" => (dx - 1.05).max(0.0).hypot((dy - 1.05).max(0.0)) <= 0.45,
                         "faceted" | "octagon" => (dx + dy) <= 2.65,
-                        "leaf" => !((lx < 2.55 && ly < 2.55 && (lx - 2.55).hypot(ly - 2.55) > 0.48)
-                            || (lx > 4.45 && ly > 4.45 && (lx - 4.45).hypot(ly - 4.45) > 0.48)),
+                        "leaf" => {
+                            !((lx < 2.55 && ly < 2.55 && (lx - 2.55).hypot(ly - 2.55) > 0.48)
+                                || (lx > 4.45 && ly > 4.45 && (lx - 4.45).hypot(ly - 4.45) > 0.48))
+                        }
                         _ => true,
                     }
                 } else {
                     false
                 };
                 if in_ring || in_core {
-                    img.put_pixel(px as u32, py as u32, Rgba([finder_rgb[0], finder_rgb[1], finder_rgb[2], 255]));
+                    img.put_pixel(
+                        px as u32,
+                        py as u32,
+                        Rgba([finder_rgb[0], finder_rgb[1], finder_rgb[2], 255]),
+                    );
                 }
             }
         }
@@ -1540,20 +1748,37 @@ pub fn render_qr_themed_png_with_spec(
             }
             let u = (gx_f - gx as f32) - 0.5;
             let has_bridge = |hw: f32, hh: f32| {
-                let bh = v.abs() <= hw && ((u < 0.0 && is_dark_cell(gx - 1, gy)) || (u > 0.0 && is_dark_cell(gx + 1, gy)));
-                let bv = u.abs() <= hh && ((v < 0.0 && is_dark_cell(gx, gy - 1)) || (v > 0.0 && is_dark_cell(gx, gy + 1)));
+                let bh = v.abs() <= hw
+                    && ((u < 0.0 && is_dark_cell(gx - 1, gy))
+                        || (u > 0.0 && is_dark_cell(gx + 1, gy)));
+                let bv = u.abs() <= hh
+                    && ((v < 0.0 && is_dark_cell(gx, gy - 1))
+                        || (v > 0.0 && is_dark_cell(gx, gy + 1)));
                 bh || bv
             };
             let filled = match theme.module_shape.as_str() {
-                "dots" => ((u.abs() - 0.22).max(0.0).hypot((v.abs() - 0.22).max(0.0)) <= 0.26) || has_bridge(0.42, 0.42),
-                "rounded" => ((u.abs() - 0.22).max(0.0).hypot((v.abs() - 0.22).max(0.0)) <= 0.26) || has_bridge(0.44, 0.44),
-                "faceted" => (u.abs() <= 0.48 && v.abs() <= 0.48 && (u.abs() + v.abs()) <= 0.88) || has_bridge(0.28, 0.28),
+                "dots" => {
+                    ((u.abs() - 0.22).max(0.0).hypot((v.abs() - 0.22).max(0.0)) <= 0.26)
+                        || has_bridge(0.42, 0.42)
+                }
+                "rounded" => {
+                    ((u.abs() - 0.22).max(0.0).hypot((v.abs() - 0.22).max(0.0)) <= 0.26)
+                        || has_bridge(0.44, 0.44)
+                }
+                "faceted" => {
+                    (u.abs() <= 0.48 && v.abs() <= 0.48 && (u.abs() + v.abs()) <= 0.88)
+                        || has_bridge(0.28, 0.28)
+                }
                 "organic" => {
                     let round_tl = u < -0.18 && v < -0.18 && (u + 0.18).hypot(v + 0.18) > 0.30;
                     let round_br = u > 0.18 && v > 0.18 && (u - 0.18).hypot(v - 0.18) > 0.30;
-                    (u.abs() <= 0.47 && v.abs() <= 0.47 && !round_tl && !round_br) || has_bridge(0.26, 0.26)
+                    (u.abs() <= 0.47 && v.abs() <= 0.47 && !round_tl && !round_br)
+                        || has_bridge(0.26, 0.26)
                 }
-                "cyber" => (u.abs() <= 0.46 && v.abs() <= 0.44 && (u.abs() + v.abs()) <= 0.84) || has_bridge(0.36, 0.32),
+                "cyber" => {
+                    (u.abs() <= 0.46 && v.abs() <= 0.44 && (u.abs() + v.abs()) <= 0.84)
+                        || has_bridge(0.36, 0.32)
+                }
                 _ => true,
             };
             if filled {
@@ -1566,7 +1791,8 @@ pub fn render_qr_themed_png_with_spec(
 
     if let Some(parent) = std::path::Path::new(trimmed_out).parent() {
         if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent).map_err(|e| format!("Failed to create PNG directory: {e}"))?;
+            std::fs::create_dir_all(parent)
+                .map_err(|e| format!("Failed to create PNG directory: {e}"))?;
         }
     }
     img.save(trimmed_out)
@@ -1583,11 +1809,23 @@ mod tests {
     #[test]
     fn photo_import_reads_chart_codes_like_qr_codes() {
         // Chart-code sample: 1990-03-03 15:30 UT, Madurai.
-        let chart_code_sample = || crate::chart_code::ChartCodeData { jd_ut: 2447954.1458333335, time_known: true, lat: Some(9.93), lon: Some(78.12), hsys: "W".into() };
+        let chart_code_sample = || crate::chart_code::ChartCodeData {
+            jd_ut: 2447954.1458333335,
+            time_known: true,
+            lat: Some(9.93),
+            lon: Some(78.12),
+            hsys: "W".into(),
+        };
         let dir = std::env::temp_dir().join(format!("parabola_cc_{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("code.png");
-        crate::chart_code::rasterize(&crate::chart_code::encode(&chart_code_sample()).unwrap(), 480, true).save(&path).unwrap();
+        crate::chart_code::rasterize(
+            &crate::chart_code::encode(&chart_code_sample()).unwrap(),
+            480,
+            true,
+        )
+        .save(&path)
+        .unwrap();
         let uris = decode_qr_image_file(path.to_str().unwrap()).unwrap();
         let insp = inspect_share_payload(&uris).unwrap();
         let v = serde_json::to_value(&insp).unwrap().to_string();
@@ -1619,8 +1857,12 @@ mod tests {
 
     #[test]
     fn single_chart_qr_image_and_import_round_trip() {
-        let _guard = VAULT_TEST_LOCK.get_or_init(|| Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner());
-        let tmp = std::env::temp_dir().join(format!("parabola_share_single_{}", std::process::id()));
+        let _guard = VAULT_TEST_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let tmp =
+            std::env::temp_dir().join(format!("parabola_share_single_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(tmp.join("cases")).unwrap();
         unsafe {
@@ -1680,7 +1922,10 @@ mod tests {
 
     #[test]
     fn multipart_case_qr_reassembly_tamper_and_vault_import() {
-        let _guard = VAULT_TEST_LOCK.get_or_init(|| Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner());
+        let _guard = VAULT_TEST_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let tmp = std::env::temp_dir().join(format!("parabola_share_multi_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(tmp.join("cases")).unwrap();
@@ -1705,7 +1950,8 @@ mod tests {
         let payload = SharedPayload::Case {
             title: "Multipart Synastry Dossier".to_string(),
             category: "relationship".to_string(),
-            summary: "Full case sharing verification with linked charts, notes, and ZR pages".to_string(),
+            summary: "Full case sharing verification with linked charts, notes, and ZR pages"
+                .to_string(),
             tags: vec!["synastry".to_string(), "research".to_string()],
             subject_pronouns: None,
             primary_chart_index: Some(1),
@@ -1820,8 +2066,12 @@ mod tests {
 
     #[test]
     fn all_six_qr_themes_render_and_decode_round_trip() {
-        let _guard = VAULT_TEST_LOCK.get_or_init(|| Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner());
-        let tmp = std::env::temp_dir().join(format!("parabola_share_themes_{}", std::process::id()));
+        let _guard = VAULT_TEST_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let tmp =
+            std::env::temp_dir().join(format!("parabola_share_themes_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(&tmp).unwrap();
 
@@ -1850,18 +2100,19 @@ mod tests {
 
         let mut failures = Vec::new();
         for theme in &themes {
-            let ansi = render_qr_unicode_themed(&bundle.frames[0], &bundle.title, &bundle.hash8, Some(&theme.id));
+            let ansi = render_qr_unicode_themed(
+                &bundle.frames[0],
+                &bundle.title,
+                &bundle.hash8,
+                Some(&theme.id),
+            );
             assert!(ansi.contains(&theme.name));
             assert!(ansi.contains('█') || ansi.contains('▀'));
 
             let out_png = tmp.join(format!("qr_{}.png", theme.id));
-            let saved = render_qr_themed_png_file(
-                &bundle,
-                0,
-                Some(&theme.id),
-                out_png.to_str().unwrap(),
-            )
-            .unwrap();
+            let saved =
+                render_qr_themed_png_file(&bundle, 0, Some(&theme.id), out_png.to_str().unwrap())
+                    .unwrap();
             match decode_qr_image_file(&saved) {
                 Ok(decoded) => {
                     assert!(
@@ -1876,14 +2127,21 @@ mod tests {
                 }
             }
         }
-        assert!(failures.is_empty(), "Theme decode failures: {:#?}", failures);
+        assert!(
+            failures.is_empty(),
+            "Theme decode failures: {:#?}",
+            failures
+        );
 
         let _ = fs::remove_dir_all(&tmp);
     }
 
     #[test]
     fn parabola_bundle_file_round_trip_and_blake3_verification() {
-        let _guard = VAULT_TEST_LOCK.get_or_init(|| Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner());
+        let _guard = VAULT_TEST_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let tmp = std::env::temp_dir().join(format!("parabola_bundle_file_{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(tmp.join("cases")).unwrap();
@@ -1973,7 +2231,12 @@ mod tests {
         assert_eq!(frame.uri, "http://192.168.1.10:43123/");
         assert!(frame.size >= 21);
         assert_eq!(frame.rows.len(), frame.size);
-        assert!(frame.rows.iter().all(|r| r.len() == frame.size && r.chars().all(|c| c == '0' || c == '1')));
+        assert!(
+            frame
+                .rows
+                .iter()
+                .all(|r| r.len() == frame.size && r.chars().all(|c| c == '0' || c == '1'))
+        );
         assert!(encode_text_qr_matrix("   ").is_err());
     }
 }

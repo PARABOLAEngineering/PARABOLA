@@ -37,24 +37,85 @@ const CENTRES: [(&str, &[u8]); 9] = [
 
 /// I Ching hexagram names, index = hexagram number − 1.
 const HEXAGRAM_NAMES: [&str; 64] = [
-    "The Creative", "The Receptive", "Difficulty at the Beginning", "Youthful Folly", "Waiting",
-    "Conflict", "The Army", "Holding Together", "The Taming Power of the Small", "Treading",
-    "Peace", "Standstill", "Fellowship with Men", "Possession in Great Measure", "Modesty",
-    "Enthusiasm", "Following", "Work on What Has Been Spoiled", "Approach", "Contemplation",
-    "Biting Through", "Grace", "Splitting Apart", "Return", "Innocence",
-    "The Taming Power of the Great", "The Corners of the Mouth", "Preponderance of the Great",
-    "The Abysmal", "The Clinging", "Influence", "Duration", "Retreat", "The Power of the Great",
-    "Progress", "Darkening of the Light", "The Family", "Opposition", "Obstruction", "Deliverance",
-    "Decrease", "Increase", "Break-through", "Coming to Meet", "Gathering Together",
-    "Pushing Upward", "Oppression", "The Well", "Revolution", "The Caldron", "The Arousing",
-    "Keeping Still", "Development", "The Marrying Maiden", "Abundance", "The Wanderer",
-    "The Gentle", "The Joyous", "Dispersion", "Limitation", "Inner Truth",
-    "Preponderance of the Small", "After Completion", "Before Completion",
+    "The Creative",
+    "The Receptive",
+    "Difficulty at the Beginning",
+    "Youthful Folly",
+    "Waiting",
+    "Conflict",
+    "The Army",
+    "Holding Together",
+    "The Taming Power of the Small",
+    "Treading",
+    "Peace",
+    "Standstill",
+    "Fellowship with Men",
+    "Possession in Great Measure",
+    "Modesty",
+    "Enthusiasm",
+    "Following",
+    "Work on What Has Been Spoiled",
+    "Approach",
+    "Contemplation",
+    "Biting Through",
+    "Grace",
+    "Splitting Apart",
+    "Return",
+    "Innocence",
+    "The Taming Power of the Great",
+    "The Corners of the Mouth",
+    "Preponderance of the Great",
+    "The Abysmal",
+    "The Clinging",
+    "Influence",
+    "Duration",
+    "Retreat",
+    "The Power of the Great",
+    "Progress",
+    "Darkening of the Light",
+    "The Family",
+    "Opposition",
+    "Obstruction",
+    "Deliverance",
+    "Decrease",
+    "Increase",
+    "Break-through",
+    "Coming to Meet",
+    "Gathering Together",
+    "Pushing Upward",
+    "Oppression",
+    "The Well",
+    "Revolution",
+    "The Caldron",
+    "The Arousing",
+    "Keeping Still",
+    "Development",
+    "The Marrying Maiden",
+    "Abundance",
+    "The Wanderer",
+    "The Gentle",
+    "The Joyous",
+    "Dispersion",
+    "Limitation",
+    "Inner Truth",
+    "Preponderance of the Small",
+    "After Completion",
+    "Before Completion",
 ];
 
 const SIGNS: [&str; 12] = [
-    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius",
-    "Capricorn", "Aquarius", "Pisces",
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces",
 ];
 
 fn centre_of(gate: u8) -> &'static str {
@@ -79,9 +140,7 @@ fn format_zodiac(lon: f64) -> String {
 }
 
 fn gates_table() -> String {
-    let mut lines = vec![
-        "Gate · I Ching hexagram · centre · tropical span starts at".to_string(),
-    ];
+    let mut lines = vec!["Gate · I Ching hexagram · centre · tropical span starts at".to_string()];
     for (i, gate) in GATE_ORDER.iter().enumerate() {
         let start = FIRST_GATE_START_DEG + i as f64 * GATE_WIDTH_DEG;
         let glyph = char::from_u32(0x4DC0 + u32::from(*gate) - 1).unwrap_or(' ');
@@ -232,14 +291,26 @@ mod tests {
         let mut seen = GATE_ORDER.to_vec();
         seen.sort_unstable();
         assert_eq!(seen, (1..=64).collect::<Vec<u8>>());
-        let mut in_centres: Vec<u8> = CENTRES.iter().flat_map(|(_, g)| g.iter().copied()).collect();
+        let mut in_centres: Vec<u8> = CENTRES
+            .iter()
+            .flat_map(|(_, g)| g.iter().copied())
+            .collect();
         in_centres.sort_unstable();
         assert_eq!(in_centres, (1..=64).collect::<Vec<u8>>());
         let table = gates_table();
-        assert!(table.contains("41 · ䷨ 41 Decrease · Root · 2°00′00″ Aquarius"), "{table}");
+        assert!(
+            table.contains("41 · ䷨ 41 Decrease · Root · 2°00′00″ Aquarius"),
+            "{table}"
+        );
         // The March equinox (0° Aries) falls inside gate 25.
-        assert!(table.contains("25 · ䷘ 25 Innocence · G · 28°15′00″ Pisces"), "{table}");
-        assert!(table.contains("17 · ䷐ 17 Following · Ajna · 3°52′30″ Aries"), "{table}");
+        assert!(
+            table.contains("25 · ䷘ 25 Innocence · G · 28°15′00″ Pisces"),
+            "{table}"
+        );
+        assert!(
+            table.contains("17 · ䷐ 17 Following · Ajna · 3°52′30″ Aries"),
+            "{table}"
+        );
         assert_eq!(articles().len(), 7);
         assert!(articles().iter().all(|a| is_hidden_slug(&a.slug)));
     }

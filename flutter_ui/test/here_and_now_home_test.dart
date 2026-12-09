@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_ui/screens/chart_view_screen.dart';
 import 'package:flutter_ui/screens/dashboard_screen.dart';
 import 'package:flutter_ui/theme.dart';
-import 'package:flutter_ui/widgets/moment_save_bar.dart';
 
 void main() {
   setUp(AppThemeController.instance.resetForTest);
@@ -27,13 +26,17 @@ void main() {
       }
       expect(t.takeException(), isNull);
       expect(find.byType(ChartViewScreen), findsOneWidget);
-      // Cases is its own tab; tapping Here & Now recasts and offers to save.
+      // Cases is its own tab; tapping Here & Now recasts and offers (never forces) a save.
       expect(find.byKey(const Key('nav_tab_cases')), findsOneWidget);
       await t.tap(find.byKey(const Key('nav_tab_here_and_now')));
       await t.pump();
       expect(find.byKey(const Key('moment_save_bar')), findsOneWidget);
-      hideMomentSaveBar();
+      // Regression: arriving here used to save the moment after 6 s.
+      final before = find.byKey(const Key('moment_save_bar'));
+      await t.pump(const Duration(seconds: 7));
       await t.pump();
+      expect(before, findsNothing);
+      expect(find.textContaining('Saved'), findsNothing);
     });
   }
 }

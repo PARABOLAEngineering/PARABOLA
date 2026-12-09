@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'desktop_notifier.dart';
 
 import '../ffi_bridge.dart';
+import '../theme.dart';
 
 class PickedMediaFile {
   final String path;
@@ -2157,6 +2158,11 @@ end if
       lon: lon,
       hsys: hsys,
       title: title,
+      // Sticker Studio designs, rendered at this pack's moment.
+      custom: [
+        for (final c in AppThemeController.instance.workspacePreferences.customStickers)
+          {...c, 'jdUt': jdUt, 'hasLocation': hasLocation, 'lat': lat, 'lon': lon, 'hsys': hsys},
+      ],
     );
     if (manifest != null && useNativeChannel) {
       try {

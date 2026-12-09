@@ -7,11 +7,13 @@
 use std::os::raw::c_char;
 
 use laminar_one::bindings::{
-    SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SE_CHIRON, SE_JUPITER, SE_MARS, SE_MEAN_APOG,
-    SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE,
-    SE_URANUS, SE_VENUS, swe_calc_ut,
+    SE_CHIRON, SE_JUPITER, SE_MARS, SE_MEAN_APOG, SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE,
+    SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SEFLG_SIDEREAL, SEFLG_SPEED,
+    SEFLG_SWIEPH, swe_calc_ut,
 };
-use laminar_one::sidereal::{JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal};
+use laminar_one::sidereal::{
+    JulianDate, ScopedStateGuard, SiderealConfig, calculate_planets_sidereal,
+};
 use laminar_one::swe_set_sid_mode_if_changed;
 use serde::{Deserialize, Serialize};
 
@@ -100,7 +102,13 @@ fn single_body_lon_and_speed_raw(
         let get = |id: i32| {
             single_body_lon_and_speed_raw(jd_ut, id, sidereal_ayanamsa, sidereal_config)
                 .ok()
-                .map(|(lon, speed)| crate::points::PointState { lon, lat: 0.0, dist: 0.0, speed, eq: None })
+                .map(|(lon, speed)| crate::points::PointState {
+                    lon,
+                    lat: 0.0,
+                    dist: 0.0,
+                    speed,
+                    eq: None,
+                })
         };
         let p = crate::points::derive(planet_id, &get, None, 0.0)
             .ok_or_else(|| format!("{} has no position without a chart", body_name(planet_id)))?;
@@ -134,7 +142,9 @@ fn single_body_lon_and_speed_raw(
         let msg = unsafe { std::ffi::CStr::from_ptr(serr.as_ptr()) }
             .to_string_lossy()
             .to_string();
-        return Err(format!("swe_calc_ut failed for body {planet_id} at JD {jd_ut}: {msg}"));
+        return Err(format!(
+            "swe_calc_ut failed for body {planet_id} at JD {jd_ut}: {msg}"
+        ));
     }
     Ok((xx[0].rem_euclid(360.0), xx[3]))
 }
@@ -224,14 +234,8 @@ pub fn compute_winding_rate_deg_per_day(
             if span < 60.0 {
                 return Ok(0.524033);
             }
-            let delta = unwrapped_lon_span(
-                lo,
-                hi,
-                24,
-                planet_id,
-                sidereal_ayanamsa,
-                sidereal_config,
-            )?;
+            let delta =
+                unwrapped_lon_span(lo, hi, 24, planet_id, sidereal_ayanamsa, sidereal_config)?;
             let rate = delta / span;
             Ok(if rate.abs() > 0.05 { rate } else { 0.524033 })
         }
@@ -243,15 +247,9 @@ pub fn compute_winding_rate_deg_per_day(
             if span < 60.0 {
                 return Ok(fallback_positive_rate(other));
             }
-            let Some(delta) = unwrapped_lon_span(
-                lo,
-                hi,
-                12,
-                other,
-                sidereal_ayanamsa,
-                sidereal_config,
-            )
-            .ok() else {
+            let Some(delta) =
+                unwrapped_lon_span(lo, hi, 12, other, sidereal_ayanamsa, sidereal_config).ok()
+            else {
                 return Ok(fallback_positive_rate(other));
             };
             let rate = delta / span;
@@ -301,7 +299,8 @@ fn track_finger_jd(
     min_jd: f64,
     max_jd: f64,
 ) -> Result<Option<f64>, String> {
-    let eval = |jd: f64| single_body_lon_and_speed_raw(jd, planet_id, sidereal_ayanamsa, sidereal_config);
+    let eval =
+        |jd: f64| single_body_lon_and_speed_raw(jd, planet_id, sidereal_ayanamsa, sidereal_config);
     let (lon0, _) = eval(prev_jd)?;
     let want = signed_angle_diff(lon0, target_lon);
     if want.abs() < 1e-9 {
@@ -329,7 +328,11 @@ fn track_finger_jd(
             let (mut b, mut fb) = (t_hi, u_hi - want);
             let mut side = 0i8;
             for _ in 0..40 {
-                let m = if fb != fa { b - fb * (b - a) / (fb - fa) } else { 0.5 * (a + b) };
+                let m = if fb != fa {
+                    b - fb * (b - a) / (fb - fa)
+                } else {
+                    0.5 * (a + b)
+                };
                 let (lm, _) = eval(m)?;
                 let um = ua + signed_angle_diff(la, lm);
                 let fm = um - want;
@@ -338,11 +341,15 @@ fn track_finger_jd(
                 }
                 if reached(um) {
                     (b, fb) = (m, fm);
-                    if side == -1 { fa *= 0.5; }
+                    if side == -1 {
+                        fa *= 0.5;
+                    }
                     side = -1;
                 } else {
                     (a, ua, la, fa) = (m, um, lm, fm);
-                    if side == 1 { fb *= 0.5; }
+                    if side == 1 {
+                        fb *= 0.5;
+                    }
                     side = 1;
                 }
                 if (b - a).abs() < 1e-10 {
@@ -423,7 +430,9 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
     const MEAN_APOG: i32 = SE_MEAN_APOG as i32;
 
     let mut exact_finger_locked = false;
-    let prev_hint = req.prev_jd_ut.filter(|p| p.is_finite() && (min_jd..=max_jd).contains(p));
+    let prev_hint = req
+        .prev_jd_ut
+        .filter(|p| p.is_finite() && (min_jd..=max_jd).contains(p));
     if let Some(prev) = prev_hint.filter(|_| in_bounds && req.delta_lon_deg.abs() >= 1e-12) {
         let _guard = ScopedStateGuard::reset_on_drop();
         let (start_lon, _) = single_body_lon_and_speed_raw(
@@ -448,8 +457,10 @@ pub fn wind_chart_by_angle(req: &WindChartRequest) -> Result<WindChartResult, St
         }
     }
     if !exact_finger_locked
-        && (matches!(req.planet_id, SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG)
-            || req.planet_id == SE_TRUE_NODE as i32)
+        && (matches!(
+            req.planet_id,
+            SUN | MOON | MEAN_NODE | SOUTH_NODE_ID | MEAN_APOG
+        ) || req.planet_id == SE_TRUE_NODE as i32)
     {
         if in_bounds && req.delta_lon_deg.abs() >= 1e-12 {
             let _guard = ScopedStateGuard::reset_on_drop();
@@ -584,7 +595,9 @@ pub fn build_transit_ring(req: &TransitRingRequest) -> Result<TransitRingResult,
         || req.transit_lat.is_some_and(|v| !v.is_finite())
         || req.transit_lon.is_some_and(|v| !v.is_finite())
     {
-        return Err("TransitRingRequest coordinates and Julian Dates must all be finite".to_string());
+        return Err(
+            "TransitRingRequest coordinates and Julian Dates must all be finite".to_string(),
+        );
     }
 
     let min_jd = DE441_SEARCH_MIN_JD + 1.0;
@@ -755,15 +768,21 @@ mod tests {
             let sense = base.effective_rate_deg_per_day.signum();
             let mut prev = start_jd;
             // Forward a full turn, then back half a turn.
-            let deltas = (1..=180).map(|k| k as f64 * 2.0).chain((0..90).rev().map(|k| 180.0 + k as f64 * 2.0));
+            let deltas = (1..=180)
+                .map(|k| k as f64 * 2.0)
+                .chain((0..90).rev().map(|k| 180.0 + k as f64 * 2.0));
             let mut last_d = 0.0;
             for d in deltas {
                 req.delta_lon_deg = d;
                 req.prev_jd_ut = Some(prev);
                 let r = wind_chart_by_angle(&req).unwrap();
                 let jd = r.analysis.jd_ut;
-                let err = signed_angle_diff((start_lon + d).rem_euclid(360.0), find_body_lon(&r, pid));
-                assert!(err.abs() < 1e-5, "body {pid} delta {d}: finger error {err} deg");
+                let err =
+                    signed_angle_diff((start_lon + d).rem_euclid(360.0), find_body_lon(&r, pid));
+                assert!(
+                    err.abs() < 1e-5,
+                    "body {pid} delta {d}: finger error {err} deg"
+                );
                 assert!(r.exact_finger_locked);
                 assert!(
                     (jd - prev) * (d - last_d) * sense >= 0.0,
@@ -1009,7 +1028,11 @@ mod tests {
         assert!(ring.has_houses);
         assert_eq!(ring.base_analysis.cusps.len(), 13);
         assert!(!ring.transit_in_base_houses.is_empty());
-        assert!(ring.transit_in_base_houses.iter().all(|h| (1..=12).contains(&h.house)));
+        assert!(
+            ring.transit_in_base_houses
+                .iter()
+                .all(|h| (1..=12).contains(&h.house))
+        );
         assert!(!ring.cross_aspects.is_empty());
 
         // Verify houseless transit ring clears cusps and house placements cleanly

@@ -2582,9 +2582,14 @@ class WorkspacePreferencesConfig {
   /// 'cases' or 'here_and_now'.
   final String homePage;
   bool get homeIsHereAndNow => homePage == 'here_and_now';
+  final ShareDefaultsConfig shareDefaults;
+  /// Sticker Studio designs: `{template, banner?, tagline?, accentArgb?, icon?}`.
+  final List<Map<String, dynamic>> customStickers;
 
   const WorkspacePreferencesConfig({
     this.homePage = 'cases',
+    this.shareDefaults = const ShareDefaultsConfig(),
+    this.customStickers = const [],
     this.multiTabEnabled = false,
     this.multiWindowEnabled = true,
     this.reopenTabsOnStartup = true,
@@ -2637,6 +2642,12 @@ class WorkspacePreferencesConfig {
       pinnedDashboardFeatures: _parsePins(j['pinnedDashboardFeatures']),
       recentDashboardFeatures: _parsePins(j['recentDashboardFeatures']),
       homePage: j['homePage'] == 'here_and_now' ? 'here_and_now' : 'cases',
+      shareDefaults: ShareDefaultsConfig.fromWire(
+          (j['shareDefaults'] as Map?)?.cast<String, dynamic>() ?? const {}),
+      customStickers: ((j['customStickers'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((m) => m.cast<String, dynamic>())
+          .toList(),
     );
   }
 
@@ -2654,6 +2665,8 @@ class WorkspacePreferencesConfig {
         'recentDashboardFeatures':
             recentDashboardFeatures.map((p) => p.toWire()).toList(),
         'homePage': homePage,
+        'shareDefaults': shareDefaults.toWire(),
+        'customStickers': customStickers,
       };
 
   WorkspacePreferencesConfig copyWith({
@@ -2668,9 +2681,13 @@ class WorkspacePreferencesConfig {
     List<PinnedFeatureRefConfig>? pinnedDashboardFeatures,
     List<PinnedFeatureRefConfig>? recentDashboardFeatures,
     String? homePage,
+    ShareDefaultsConfig? shareDefaults,
+    List<Map<String, dynamic>>? customStickers,
   }) =>
       WorkspacePreferencesConfig(
         homePage: homePage ?? this.homePage,
+        shareDefaults: shareDefaults ?? this.shareDefaults,
+        customStickers: customStickers ?? this.customStickers,
         multiTabEnabled: multiTabEnabled ?? this.multiTabEnabled,
         multiWindowEnabled: multiWindowEnabled ?? this.multiWindowEnabled,
         reopenTabsOnStartup: reopenTabsOnStartup ?? this.reopenTabsOnStartup,
@@ -2683,6 +2700,54 @@ class WorkspacePreferencesConfig {
             pinnedDashboardFeatures ?? this.pinnedDashboardFeatures,
         recentDashboardFeatures:
             recentDashboardFeatures ?? this.recentDashboardFeatures,
+      );
+}
+
+/// What the share sheets start with (persisted in workspace preferences).
+class ShareDefaultsConfig {
+  final String? qrThemeId;
+  final bool includeNotes;
+  final bool includeZr;
+  final bool preferChartCode;
+  final bool stickerDieCut;
+
+  const ShareDefaultsConfig({
+    this.qrThemeId,
+    this.includeNotes = true,
+    this.includeZr = true,
+    this.preferChartCode = true,
+    this.stickerDieCut = true,
+  });
+
+  factory ShareDefaultsConfig.fromWire(Map<String, dynamic> j) => ShareDefaultsConfig(
+        qrThemeId: j['qrThemeId'] as String?,
+        includeNotes: j['includeNotes'] != false,
+        includeZr: j['includeZr'] != false,
+        preferChartCode: j['preferChartCode'] != false,
+        stickerDieCut: j['stickerDieCut'] != false,
+      );
+
+  Map<String, dynamic> toWire() => {
+        if (qrThemeId != null) 'qrThemeId': qrThemeId,
+        'includeNotes': includeNotes,
+        'includeZr': includeZr,
+        'preferChartCode': preferChartCode,
+        'stickerDieCut': stickerDieCut,
+      };
+
+  ShareDefaultsConfig copyWith({
+    String? qrThemeId,
+    bool? includeNotes,
+    bool? includeZr,
+    bool? preferChartCode,
+    bool? stickerDieCut,
+  }) =>
+      ShareDefaultsConfig(
+        qrThemeId: qrThemeId ?? this.qrThemeId,
+        includeNotes: includeNotes ?? this.includeNotes,
+        includeZr: includeZr ?? this.includeZr,
+        preferChartCode: preferChartCode ?? this.preferChartCode,
+        stickerDieCut: stickerDieCut ?? this.stickerDieCut,
       );
 }
 

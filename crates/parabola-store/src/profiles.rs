@@ -17,12 +17,12 @@ pub const PROFILE_SCHEMA: &str = "parabola-profile-v1";
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AstronomicalProfileConfig {
-    pub zodiac_mode: String,        // "tropical" | "sidereal" | "draconic" | "custom_offset"
-    pub sidereal_preset: String,    // persisted ids: "swiss_eph_default" (legacy default) | "modern_iau_2006a" | ...
-    pub ayanamsha_key: String,      // "lahiri" | "krishnamurti_vp291" | "true_citra" | ...
-    pub node_type: String,          // "mean" | "true"
-    pub coordinate_center: String,  // "geocentric" | "topocentric" | "heliocentric" | "barycentric"
-    pub position_mode: String,      // "apparent" | "true_geometric" | "astrometric"
+    pub zodiac_mode: String, // "tropical" | "sidereal" | "draconic" | "custom_offset"
+    pub sidereal_preset: String, // persisted ids: "swiss_eph_default" (legacy default) | "modern_iau_2006a" | ...
+    pub ayanamsha_key: String,   // "lahiri" | "krishnamurti_vp291" | "true_citra" | ...
+    pub node_type: String,       // "mean" | "true"
+    pub coordinate_center: String, // "geocentric" | "topocentric" | "heliocentric" | "barycentric"
+    pub position_mode: String,   // "apparent" | "true_geometric" | "astrometric"
     pub sunrise_convention: String, // "upper_limb_apparent" | "disc_center_apparent" | "disc_center_geometric"
     pub house_system: String,       // "W" | "P" | "S" | "V" | ...
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -310,7 +310,10 @@ pub fn list_calculation_profiles_in_root(vault_root: &Path) -> Vec<CalculationPr
     map.into_values().collect()
 }
 
-pub fn get_calculation_profile_in_root(vault_root: &Path, id: &str) -> Result<CalculationProfile, String> {
+pub fn get_calculation_profile_in_root(
+    vault_root: &Path,
+    id: &str,
+) -> Result<CalculationProfile, String> {
     let clean = sanitize_profile_id(id)?;
     let path = profiles_dir_in_root(vault_root).join(format!("{clean}.json"));
     if path.exists() {
@@ -352,7 +355,9 @@ pub fn save_calculation_profile_in_root(
 pub fn delete_calculation_profile_in_root(vault_root: &Path, id: &str) -> Result<bool, String> {
     let clean = sanitize_profile_id(id)?;
     if builtin_calculation_profiles().iter().any(|p| p.id == clean)
-        && !profiles_dir_in_root(vault_root).join(format!("{clean}.json")).exists()
+        && !profiles_dir_in_root(vault_root)
+            .join(format!("{clean}.json"))
+            .exists()
     {
         return Err("Built-in calculation profiles cannot be deleted".to_string());
     }

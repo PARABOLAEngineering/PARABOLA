@@ -63,7 +63,11 @@ pub fn normalize_binding(raw: &str) -> Result<String, String> {
 
 /// Stores `bindings` (merged into the current overrides, or replacing them).
 pub fn set_in_root(root: &Path, bindings: &Bindings, merge: bool) -> Result<Bindings, String> {
-    let mut next = if merge { load_in_root(root) } else { Bindings::new() };
+    let mut next = if merge {
+        load_in_root(root)
+    } else {
+        Bindings::new()
+    };
     for (action, keys) in bindings {
         let action = action.trim();
         if action.is_empty() {
@@ -91,7 +95,10 @@ mod tests {
     #[test]
     fn bindings_normalize_store_merge_and_reset() {
         assert_eq!(normalize_binding("Shift+Ctrl+S").unwrap(), "ctrl+shift+s");
-        assert_eq!(normalize_binding(" cmd + option + arrowleft ").unwrap(), "alt+meta+arrowleft");
+        assert_eq!(
+            normalize_binding(" cmd + option + arrowleft ").unwrap(),
+            "alt+meta+arrowleft"
+        );
         assert_eq!(normalize_binding("shift++").unwrap(), "shift++");
         assert_eq!(normalize_binding("?").unwrap(), "?");
         assert!(normalize_binding("ctrl+").is_err());
@@ -100,7 +107,10 @@ mod tests {
 
         let root = std::env::temp_dir().join(format!("parabola_keymap_{}", std::process::id()));
         let mut b = Bindings::new();
-        b.insert("chart.wind_forward".into(), vec!["L".into(), "shift+arrowright".into()]);
+        b.insert(
+            "chart.wind_forward".into(),
+            vec!["L".into(), "shift+arrowright".into()],
+        );
         set_in_root(&root, &b, false).unwrap();
         let mut more = Bindings::new();
         more.insert("app.help".into(), vec![]);
@@ -108,7 +118,11 @@ mod tests {
         assert_eq!(merged["chart.wind_forward"], vec!["l", "shift+arrowright"]);
         assert_eq!(merged["app.help"], Vec::<String>::new());
         assert_eq!(load_in_root(&root), merged);
-        assert!(set_in_root(&root, &Bindings::new(), false).unwrap().is_empty());
+        assert!(
+            set_in_root(&root, &Bindings::new(), false)
+                .unwrap()
+                .is_empty()
+        );
         std::fs::remove_dir_all(&root).ok();
     }
 }
