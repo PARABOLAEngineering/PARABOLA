@@ -36,6 +36,7 @@ class BackupAndSyncScreen extends StatefulWidget {
 
 class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     with SingleTickerProviderStateMixin {
+  AppLocalizations get _l => l10nOf(context);
   late final TabController _tabCtrl;
   late final TextEditingController _clientIdCtrl;
 
@@ -242,26 +243,26 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final opts = await _prepareWriteBackupOptions();
     if (opts == null || !mounted) return;
     await _runBusy(
-      'Packaging & computing BLAKE3 digest...',
-      'Manual backup export failed',
+      _l.setBkPackaging,
+      _l.setBkExportFailed,
       () async {
         final result = await CloudBackupService.instance.exportManualBackupToFile(
           options: opts,
           onNeedManualPath: (suggestedPath, fileName) async {
             if (!mounted) return null;
             return _promptManualPathDialog(
-              title: 'Save Backup Archive',
-              label: 'Destination .parabola-backup File Path',
+              title: _l.setBkSaveArchive,
+              label: _l.setBkDestPath,
               initialPath: suggestedPath,
-              confirmText: 'Save Backup',
+              confirmText: _l.setBkSaveBackup,
             );
           },
         );
         final hash8 = result.summary['hash8'] ?? '';
         final dest = result.exportedDestination;
         return (dest != null && dest.isNotEmpty)
-            ? 'Exported backup (BLAKE3 $hash8) to $dest'
-            : 'Local snapshot saved (BLAKE3 $hash8); external Save-As cancelled.';
+            ? _l.setBkExported('$hash8', '$dest')
+            : _l.setBkSnapshotSavedCancelled('$hash8');
       },
     );
   }
@@ -270,11 +271,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final opts =
         existingPath == null ? await _prepareWriteBackupOptions() : null;
     if (existingPath == null && (opts == null || !mounted)) return;
-    await _runBusy('Preparing shareable archive...', 'Share failed', () async {
+    await _runBusy(_l.setBkPreparingShare, _l.setBkShareFailed, () async {
       var path = existingPath;
       if (path == null && opts != null) {
         final snap = await CloudBackupService.instance.createLocalSnapshot(
-          label: 'Shared Backup',
+          label: _l.setBkSharedBackup,
           options: opts,
         );
         path = snap['path'] as String?;
@@ -283,11 +284,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final ok = await ParabolaPlatformService.instance.shareNearby(
         path,
         mimeType: 'application/vnd.parabola.backup+json',
-        title: 'Share PARABOLA Vault Backup',
+        title: _l.setBkShareTitle,
       );
       return ok
-          ? 'Opened OS share sheet for backup archive.'
-          : 'Saved snapshot at $path';
+          ? _l.setBkShareOpened
+          : _l.setBkSavedSnapshotAt(path);
     });
   }
 
@@ -300,10 +301,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       path = picked.first.path;
     } else if (mounted) {
       path = await _promptManualPathDialog(
-        title: 'Open Backup File',
-        label: 'Path to .parabola-backup archive',
+        title: _l.setBkOpenFile,
+        label: _l.setBkArchivePath,
         initialPath: '',
-        confirmText: 'Inspect Backup',
+        confirmText: _l.setBkInspect,
       );
     }
     if (path == null || path.trim().isEmpty) return;
@@ -313,7 +314,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
   Future<void> _previewAndRestoreFile(String archivePath) async {
     setState(() {
       _busy = true;
-      _busyMessage = 'Verifying BLAKE3 checksum & archive structure...';
+      _busyMessage = _l.setBkVerifying;
     });
     Map<String, dynamic> inspected;
     String? restorePassphrase;
@@ -324,7 +325,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       );
     } catch (e) {
       if (mounted) setState(() => _busy = false);
-      _showMessage('Backup verification failed: $e', isError: true);
+      _showMessage(_l.setBkVerifyFailed('$e'), isError: true);
       return;
     }
     if (!mounted) return;
@@ -341,7 +342,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       restorePlatformKeyB64 = auth.platformKeyB64;
       setState(() {
         _busy = true;
-        _busyMessage = 'Decrypting and verifying encrypted backup...';
+        _busyMessage = _l.setBkDecrypting;
       });
       try {
         inspected = await CloudBackupService.instance.inspectBackupFileAsync(
@@ -380,7 +381,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Verified Vault Backup',
+                  _l.setBkVerified,
                   style: TextStyle(color: AppTheme.text, fontSize: 16),
                 ),
               ),
@@ -431,13 +432,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 if (caseTitles.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'Cases included: ${caseTitles.take(8).join(', ')}${caseTitles.length > 8 ? '…' : ''}',
+                    _l.setBkCasesIncluded('${caseTitles.take(8).join(', ')}${caseTitles.length > 8 ? '…' : ''}'),
                     style: TextStyle(color: AppTheme.text, fontSize: 12),
                   ),
                 ],
                 const SizedBox(height: 12),
                 Text(
-                  'Restore Strategy',
+                  _l.setBkStrategy,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -451,13 +452,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   children: [
                     ChoiceChip(
                       key: const Key('restore_mode_merge_chip'),
-                      label: const Text('Merge (Safe)'),
+                      label: Text(_l.setBkMerge),
                       selected: selectedMode == 'merge',
                       onSelected: (_) => setDlgState(() => selectedMode = 'merge'),
                     ),
                     ChoiceChip(
                       key: const Key('restore_mode_replace_chip'),
-                      label: const Text('Replace All (Snapshots First)'),
+                      label: Text(_l.setBkReplace),
                       selected: selectedMode == 'replace',
                       onSelected: (_) => setDlgState(() => selectedMode = 'replace'),
                     ),
@@ -466,8 +467,8 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 const SizedBox(height: 6),
                 Text(
                   selectedMode == 'merge'
-                      ? 'Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.'
-                      : 'Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.',
+                      ? _l.setBkMergeSub
+                      : _l.setBkReplaceSub,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
               ],
@@ -476,13 +477,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(_l.actionCancel),
             ),
             ElevatedButton.icon(
               key: const Key('backup_confirm_restore_btn'),
               onPressed: () => Navigator.pop(ctx, selectedMode),
               icon: const Icon(PIcons.restore_rounded, size: 17),
-              label: const Text('Restore Vault'),
+              label: Text(_l.setBkRestoreVault),
             ),
           ],
         ),
@@ -492,7 +493,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     if (confirmedMode == null) return;
     setState(() {
       _busy = true;
-      _busyMessage = 'Restoring Vault data ($confirmedMode mode)...';
+      _busyMessage = _l.setBkRestoring(confirmedMode);
     });
     try {
       final report = await CloudBackupService.instance.restoreFromBackupFileAsync(
@@ -509,10 +510,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final chCount = report['restoredCharts'] ?? 0;
       final kbCount = report['restoredUserKnowledge'] ?? 0;
       _showMessage(
-        'Restored $cCount cases, $chCount charts & $kbCount custom KB entries ($confirmedMode mode).',
+        _l.setBkRestored('$cCount', '$chCount', '$kbCount', confirmedMode),
       );
     } catch (e) {
-      _showMessage('Restore failed: $e', isError: true);
+      _showMessage(_l.setBkRestoreFailed('$e'), isError: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -521,7 +522,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
   Future<void> _createLocalSnapshot() async {
     final opts = await _prepareWriteBackupOptions();
     if (opts == null || !mounted) return;
-    await _runBusy('Creating local Vault snapshot...', 'Snapshot failed',
+    await _runBusy(_l.setBkCreatingSnapshot, _l.setBkSnapshotFailed,
         () async {
       final snap = await CloudBackupService.instance.createLocalSnapshot(
         options: opts,
@@ -534,17 +535,17 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final opts = await _prepareWriteBackupOptions();
     if (opts == null || !mounted) return;
     await _runBusy(
-        'Uploading Vault backup to iCloud...', 'iCloud backup unavailable',
+        _l.setBkUploadingIcloud, _l.setBkIcloudUnavailable,
         () async {
       await CloudBackupService.instance.backupToICloud(options: opts);
-      return 'Backed up Vault to Apple iCloud.';
+      return _l.setBkBackedUpIcloud;
     });
   }
 
   Future<void> _restoreICloudItem(CloudBackupItem item) async {
     setState(() {
       _busy = true;
-      _busyMessage = 'Fetching "${item.name}" from iCloud...';
+      _busyMessage = _l.setBkFetchingIcloud(item.name);
     });
     try {
       final localPath = await CloudBackupService.instance
@@ -553,7 +554,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       await _previewAndRestoreFile(localPath);
     } catch (e) {
       if (mounted) setState(() => _busy = false);
-      _showMessage('Could not download iCloud backup: $e', isError: true);
+      _showMessage(_l.setBkIcloudDownloadFailed('$e'), isError: true);
     }
   }
 
@@ -573,13 +574,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         cloudFolderPath: chosen,
       );
       await _refreshAll();
-      _showMessage('Linked sync folder: $chosen');
+      _showMessage(_l.setBkLinkedFolder(chosen));
     } else if (mounted) {
       final manual = await _promptManualPathDialog(
-        title: 'Set Google Drive Sync Folder',
-        label: 'Local Google Drive / Sync Directory Path',
+        title: _l.setBkSetDriveFolder,
+        label: _l.setBkDriveFolderPath,
         initialPath: '',
-        confirmText: 'Link Folder',
+        confirmText: _l.setBkLinkFolder,
       );
       if (manual != null && manual.isNotEmpty) {
         _saveSettingsPatch(
@@ -595,14 +596,14 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final opts = await _prepareWriteBackupOptions();
     if (opts == null || !mounted) return;
     await _runBusy(
-        'Writing backup to Drive sync folder...', 'Folder sync failed',
+        _l.setBkWritingFolder, _l.setBkFolderSyncFailed,
         () async {
       if (ParabolaPlatformService.instance.isAndroid &&
           _safStatus['configured'] == true) {
         await CloudBackupService.instance.backupToAndroidSafCloudFolder(
           options: opts,
         );
-        return 'Saved backup to Android Storage Access Framework folder.';
+        return _l.setBkSavedSaf;
       }
       if (opts.encrypt || _selectiveScope) {
         final folder =
@@ -639,7 +640,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final cid = _clientIdCtrl.text.trim();
     if (cid.isEmpty) {
       _showMessage(
-        'Enter your Google OAuth 2.0 Client ID or use "Paste OAuth Token" / Sync Folder.',
+        _l.setBkEnterClientId,
         isError: true,
       );
       return;
@@ -648,22 +649,22 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       googleDriveClientId: cid,
       googleDriveUseAppData: _gdriveAppData,
     );
-    await _runBusy('Waiting for Google Drive browser authorization...',
-        'Google Drive sign-in failed', () async {
+    await _runBusy(_l.setBkWaitingGoogle,
+        _l.setBkGoogleSignInFailed, () async {
       await CloudBackupService.instance.googleDrive.signInWithLoopbackPkce(
         clientId: cid,
         useAppDataFolder: _gdriveAppData,
       );
-      return 'Connected Google Drive via OAuth 2.0 PKCE.';
+      return _l.setBkGoogleConnected;
     });
   }
 
   Future<void> _connectGoogleDriveManualToken() async {
     final tok = await _promptManualPathDialog(
-      title: 'Paste Google Drive OAuth Access Token',
-      label: 'Bearer Access Token (ya29...)',
+      title: _l.setBkPasteTokenTitle,
+      label: _l.setBkBearerToken,
       initialPath: '',
-      confirmText: 'Connect',
+      confirmText: _l.setBkConnect,
     );
     if (tok == null || tok.isEmpty) return;
     CloudBackupService.instance.googleDrive.connectWithAccessToken(
@@ -672,25 +673,25 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       useAppDataFolder: _gdriveAppData,
     );
     await _refreshAll();
-    _showMessage('Connected Google Drive session token.');
+    _showMessage(_l.setBkTokenConnected);
   }
 
   Future<void> _uploadToGoogleDriveApi() async {
     final opts = await _prepareWriteBackupOptions();
     if (opts == null || !mounted) return;
     await _runBusy(
-        'Uploading Vault backup to Google Drive...', 'Google Drive upload failed',
+        _l.setBkUploadingDrive, _l.setBkDriveUploadFailed,
         () async {
       final uploaded = await CloudBackupService.instance
           .uploadBackupToGoogleDriveApi(options: opts);
-      return 'Uploaded ${uploaded.name} to Google Drive (${uploaded.blake3Hash8 ?? "verified"}).';
+      return _l.setBkUploadedDrive(uploaded.name, uploaded.blake3Hash8 ?? _l.setBkVerifiedWord);
     });
   }
 
   Future<void> _restoreFromGoogleDriveApi(CloudBackupItem item) async {
     setState(() {
       _busy = true;
-      _busyMessage = 'Downloading "${item.name}" from Google Drive...';
+      _busyMessage = _l.setBkDownloadingDrive(item.name);
     });
     try {
       final tmpPath = await CloudBackupService.instance.googleDrive
@@ -699,7 +700,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       await _previewAndRestoreFile(tmpPath);
     } catch (e) {
       if (mounted) setState(() => _busy = false);
-      _showMessage('Google Drive download failed: $e', isError: true);
+      _showMessage(_l.setBkDriveDownloadFailed('$e'), isError: true);
     }
   }
 
@@ -745,7 +746,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             Semantics(
               header: true,
               child: Text(
-                'PARABOLA VAULT INVENTORY',
+                _l.setBkInventory,
                 style: TextStyle(
                   color: AppTheme.secondary,
                   fontSize: 11,
@@ -759,23 +760,23 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               spacing: 6,
               runSpacing: 6,
               children: [
-                _pillBadge('$cases Cases', AppTheme.primary),
-                _pillBadge('$charts Charts', AppTheme.secondary),
-                _pillBadge('$notes Notes', AppTheme.success),
-                _pillBadge('$media Media Files', AppTheme.gold),
-                _pillBadge('$themes Themes • $watches Watches', AppTheme.textMuted),
-                _pillBadge('$customKb Custom KB • $customFactoids KB Notes', AppTheme.primary),
+                _pillBadge(_l.setBkPillCases(cases), AppTheme.primary),
+                _pillBadge(_l.setBkPillCharts(charts), AppTheme.secondary),
+                _pillBadge(_l.setBkPillNotes(notes), AppTheme.success),
+                _pillBadge(_l.setBkPillMedia(media), AppTheme.gold),
+                _pillBadge(_l.setBkPillThemes('$themes', '$watches'), AppTheme.textMuted),
+                _pillBadge(_l.setBkPillKb('$customKb', '$customFactoids'), AppTheme.primary),
               ],
             ),
             const SizedBox(height: 6),
             Text(
-              'Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.',
+              _l.setBkIncludes,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
             ),
             if (lastUtc != null && lastUtc.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                'Last backup: $lastUtc (${lastProvider ?? "local"})',
+                _l.setBkLastBackup('$lastUtc', lastProvider ?? 'local'),
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
               ),
             ],
@@ -784,7 +785,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               key: const Key('backup_include_media_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                'Include Case Media Attachments',
+                _l.setBkIncludeMedia,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -792,7 +793,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 ),
               ),
               subtitle: Text(
-                'Turn off for fast chart/theme-only archives.',
+                _l.setBkIncludeMediaSub,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
               ),
               value: _includeMedia,
@@ -828,7 +829,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'OFFLINE MANUAL FILE BACKUP',
+                    _l.setBkOfflineHeader,
                     style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 11,
@@ -838,7 +839,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.',
+                    _l.setBkOfflineIntro,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                   ),
                   const SizedBox(height: 12),
@@ -850,13 +851,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         key: const Key('manual_export_file_btn'),
                         onPressed: _busy ? null : _exportManualBackupFile,
                         icon: const Icon(PIcons.save_alt_rounded, size: 18),
-                        label: const Text('Export Backup to File'),
+                        label: Text(_l.setBkExportFile),
                       ),
                       OutlinedButton.icon(
                         key: const Key('manual_import_file_btn'),
                         onPressed: _busy ? null : _pickAndRestoreManualFile,
                         icon: const Icon(PIcons.restore_page_rounded, size: 18),
-                        label: const Text('Restore from File'),
+                        label: Text(_l.setBkRestoreFile),
                       ),
                       OutlinedButton.icon(
                         key: const Key('manual_share_file_btn'),
@@ -868,7 +869,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         key: const Key('local_snapshot_create_btn'),
                         onPressed: _busy ? null : _createLocalSnapshot,
                         icon: const Icon(PIcons.inventory_2_outlined, size: 18),
-                        label: const Text('Quick Local Snapshot'),
+                        label: Text(_l.setBkQuickSnapshot),
                       ),
                     ],
                   ),
@@ -886,14 +887,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               key: const Key('backup_open_lan_sync_card'),
               leading: Icon(PIcons.devices_rounded, color: AppTheme.primary),
               title: Text(
-                'LAN Sync & Unlimited Device Pairing',
+                _l.setBkLanTitle,
                 style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
               ),
               subtitle: Text(
-                'Pair any number of devices with PARABOLA installed — phones, '
-                'tablets, desktops and servers — over local WebSocket for remote '
-                'chart open and two-way Vault sync. Coming next: live '
-                'collaboration and integrated content creation across paired devices.',
+                _l.setBkLanBlurb,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               trailing: const Icon(PIcons.chevron_right_rounded),
@@ -904,7 +902,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         Semantics(
           header: true,
           child: Text(
-            'LOCAL SNAPSHOTS (${locals.length})',
+            _l.setBkLocalSnapshots(locals.length),
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 11,
@@ -919,7 +917,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Text(
-                'No local snapshots yet. Tap "Export Backup to File" or "Quick Local Snapshot".',
+                _l.setBkNoSnapshots,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             ),
@@ -969,12 +967,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         OutlinedButton.icon(
                           onPressed: _busy ? null : () => _previewAndRestoreFile(path),
                           icon: const Icon(PIcons.restore_rounded, size: 15),
-                          label: const Text('Restore'),
+                          label: Text(_l.setBkRestore),
                         ),
                         OutlinedButton.icon(
                           onPressed: _busy ? null : () => _shareBackupArchiveFile(path),
                           icon: const Icon(PIcons.share_rounded, size: 15),
-                          label: const Text('Share'),
+                          label: Text(_l.setBkShare),
                         ),
                         TextButton.icon(
                           onPressed: _busy
@@ -985,10 +983,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                   final confirmed =
                                       await confirmDestructiveAction(
                                     context,
-                                    title: 'Delete Local Snapshot?',
+                                    title: _l.setBkDeleteSnapshotTitle,
                                     message:
-                                        'Permanently delete backup archive "$name"?',
-                                    confirmLabel: 'Delete Permanently',
+                                        _l.setBkDeleteSnapshotBody(name),
+                                    confirmLabel: _l.setBkDeletePermanently,
                                     isPermanent: true,
                                   );
                                   if (!confirmed) return;
@@ -996,7 +994,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                   await _refreshAll();
                                 },
                           icon: Icon(PIcons.delete_outline, color: AppTheme.error, size: 16),
-                          label: Text('Delete', style: TextStyle(color: AppTheme.error)),
+                          label: Text(_l.setBkDelete, style: TextStyle(color: AppTheme.error)),
                         ),
                       ],
                     ),
@@ -1031,7 +1029,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'APPLE ICLOUD DRIVE',
+                        _l.setBkIcloudHeader,
                         style: TextStyle(
                           color: AppTheme.secondary,
                           fontSize: 11,
@@ -1042,10 +1040,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     ),
                     _pillBadge(
                       signedIn || _icloudBackups.isNotEmpty
-                          ? 'Available'
+                          ? _l.setBkAvailable
                           : (ParabolaPlatformService.instance.isApple
-                              ? 'Picker Fallback'
-                              : 'Apple Devices / Sync Folder'),
+                              ? _l.setBkPickerFallback
+                              : _l.setBkAppleOrFolder),
                       available ? AppTheme.success : AppTheme.warning,
                     ),
                   ],
@@ -1054,9 +1052,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 Text(
                   ParabolaPlatformService.instance.isApple
                       ? (containerPath.isNotEmpty
-                          ? 'Private iCloud container active ($containerPath). Backups sync automatically across your signed-in iPhone, iPad, and Mac.'
-                          : 'On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.')
-                      : 'On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.',
+                          ? _l.setBkIcloudActive('$containerPath')
+                          : _l.setBkIcloudNoEntitlement)
+                      : _l.setBkIcloudNonApple,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
@@ -1064,7 +1062,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   key: const Key('icloud_auto_backup_switch'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    'Prefer iCloud as Auto-Backup Destination',
+                    _l.setBkPreferIcloud,
                     style: TextStyle(color: AppTheme.text, fontSize: 13),
                   ),
                   value: _autoIcloudBackup,
@@ -1081,7 +1079,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   key: const Key('icloud_backup_now_btn'),
                   onPressed: _busy ? null : _runICloudBackup,
                   icon: const Icon(PIcons.cloud_upload_rounded, size: 18),
-                  label: const Text('Back Up Vault to iCloud Now'),
+                  label: Text(_l.setBkBackupIcloudNow),
                 ),
               ],
             ),
@@ -1091,7 +1089,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         Semantics(
           header: true,
           child: Text(
-            'ICLOUD ARCHIVES (${_icloudBackups.length})',
+            _l.setBkIcloudArchives(_icloudBackups.length),
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 11,
@@ -1106,7 +1104,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Text(
-                'No iCloud backups listed yet.',
+                _l.setBkNoIcloud,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             ),
@@ -1136,23 +1134,23 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   children: [
                     IconButton(
                       key: Key('icloud_restore_$i'),
-                      tooltip: 'Download & Restore',
+                      tooltip: _l.setBkDownloadRestore,
                       icon: Icon(PIcons.restore_rounded, color: AppTheme.success),
                       onPressed: _busy ? null : () => _restoreICloudItem(item),
                     ),
                     IconButton(
                       key: Key('icloud_delete_$i'),
-                      tooltip: 'Delete iCloud Archive',
+                      tooltip: _l.setBkDeleteIcloud,
                       icon: Icon(PIcons.delete_outline, color: AppTheme.error),
                       onPressed: _busy
                           ? null
                           : () async {
                               final confirmed = await confirmDestructiveAction(
                                 context,
-                                title: 'Delete iCloud Archive?',
+                                title: _l.setBkDeleteIcloudTitle,
                                 message:
-                                    'Permanently delete "${item.name}" from iCloud Drive?',
-                                confirmLabel: 'Delete Permanently',
+                                    _l.setBkDeleteIcloudBody(item.name),
+                                confirmLabel: _l.setBkDeletePermanently,
                                 isPermanent: true,
                               );
                               if (!confirmed) return;
@@ -1193,7 +1191,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)',
+                  _l.setBkSyncFolderHeader,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -1204,8 +1202,8 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 const SizedBox(height: 6),
                 Text(
                   ParabolaPlatformService.instance.isAndroid
-                      ? 'Uses standard Android Storage Access Framework (F-Droid compliant). Select "My Drive" in Google Drive or any cloud provider folder.'
-                      : 'Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.',
+                      ? _l.setBkSafSub
+                      : _l.setBkDesktopFolderSub,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
                 const SizedBox(height: 8),
@@ -1216,7 +1214,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   )
                 else if (configuredFolder.isNotEmpty)
                   Text(
-                    'Linked Folder: $configuredFolder',
+                    _l.setBkLinkedFolderLabel('$configuredFolder'),
                     style: TextStyle(color: AppTheme.success, fontSize: 12),
                   )
                 else if (detected.isNotEmpty)
@@ -1233,13 +1231,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                       key: const Key('gdrive_pick_folder_btn'),
                       onPressed: _busy ? null : _pickDriveSyncFolder,
                       icon: const Icon(PIcons.folder_open_rounded, size: 17),
-                      label: const Text('Choose Drive / Sync Folder'),
+                      label: Text(_l.setBkChooseFolder),
                     ),
                     ElevatedButton.icon(
                       key: const Key('gdrive_folder_backup_btn'),
                       onPressed: _busy ? null : _syncToDriveFolder,
                       icon: const Icon(PIcons.sync_rounded, size: 17),
-                      label: const Text('Sync to Folder Now'),
+                      label: Text(_l.setBkSyncNow),
                     ),
                   ],
                 ),
@@ -1270,7 +1268,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                   await _previewAndRestoreFile(staged);
                                 }
                               },
-                        child: const Text('Restore'),
+                        child: Text(_l.setBkRestore),
                       ),
                     );
                   }),
@@ -1296,7 +1294,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)',
+                          _l.setBkGdriveHeader,
                           style: TextStyle(
                             color: AppTheme.secondary,
                             fontSize: 11,
@@ -1306,7 +1304,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                         ),
                       ),
                       _pillBadge(
-                        gdClient.isSignedIn ? 'Connected' : 'Disconnected',
+                        gdClient.isSignedIn ? _l.setBkConnected : _l.setBkDisconnected,
                         gdClient.isSignedIn
                             ? AppTheme.success
                             : AppTheme.textMuted,
@@ -1318,9 +1316,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     key: const Key('gdrive_client_id_field'),
                     controller: _clientIdCtrl,
                     style: TextStyle(color: AppTheme.text, fontSize: 12),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText:
-                          'Google OAuth 2.0 Client ID (Desktop / Loopback)',
+                          _l.setBkClientId,
                       hintText: 'xxxxxxx.apps.googleusercontent.com',
                     ),
                   ),
@@ -1329,11 +1327,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     key: const Key('gdrive_appdata_switch'),
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      'Use Hidden App Data Folder (drive.appdata)',
+                      _l.setBkAppData,
                       style: TextStyle(color: AppTheme.text, fontSize: 12),
                     ),
                     subtitle: Text(
-                      'Off = stores inside visible "PARABOLA Backups" Drive folder (drive.file).',
+                      _l.setBkAppDataSub,
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                     ),
                     value: _gdriveAppData,
@@ -1352,14 +1350,14 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                           key: const Key('gdrive_oauth_connect_btn'),
                           onPressed: _busy ? null : _connectGoogleDriveOAuth,
                           icon: const Icon(PIcons.login_rounded, size: 17),
-                          label: const Text('Connect Google Drive'),
+                          label: Text(_l.setBkConnectDrive),
                         ),
                         OutlinedButton.icon(
                           key: const Key('gdrive_manual_token_btn'),
                           onPressed:
                               _busy ? null : _connectGoogleDriveManualToken,
                           icon: const Icon(PIcons.key_rounded, size: 17),
-                          label: const Text('Paste OAuth Token'),
+                          label: Text(_l.setBkPasteToken),
                         ),
                       ],
                     )
@@ -1373,12 +1371,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                           onPressed: _busy ? null : _uploadToGoogleDriveApi,
                           icon:
                               const Icon(PIcons.cloud_upload_rounded, size: 17),
-                          label: const Text('Upload Vault to Google Drive'),
+                          label: Text(_l.setBkUploadDrive),
                         ),
                         OutlinedButton.icon(
                           onPressed: _busy ? null : _refreshAll,
                           icon: const Icon(PIcons.refresh_rounded, size: 17),
-                          label: const Text('Refresh List'),
+                          label: Text(_l.setBkRefreshList),
                         ),
                         TextButton(
                           key: const Key('gdrive_sign_out_btn'),
@@ -1389,7 +1387,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                   _refreshAll();
                                 },
                           child: Text(
-                            'Disconnect',
+                            _l.setBkDisconnect,
                             style: TextStyle(color: AppTheme.error),
                           ),
                         ),
@@ -1397,7 +1395,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'REMOTE GOOGLE DRIVE BACKUPS (${_gdriveBackups.length})',
+                      _l.setBkRemoteBackups(_gdriveBackups.length),
                       style: TextStyle(
                         color: AppTheme.secondary,
                         fontSize: 10,
@@ -1408,7 +1406,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     const SizedBox(height: 6),
                     if (_gdriveBackups.isEmpty)
                       Text(
-                        'No remote backups found yet.',
+                        _l.setBkNoRemote,
                         style:
                             TextStyle(color: AppTheme.textMuted, fontSize: 12),
                       )
@@ -1438,7 +1436,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                             children: [
                               IconButton(
                                 key: Key('gdrive_restore_${item.id}'),
-                                tooltip: 'Download & Restore',
+                                tooltip: _l.setBkDownloadRestore,
                                 icon: Icon(PIcons.restore_rounded,
                                     color: AppTheme.success),
                                 onPressed: _busy
@@ -1447,7 +1445,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                               ),
                               IconButton(
                                 key: Key('gdrive_delete_${item.id}'),
-                                tooltip: 'Delete Remote Backup',
+                                tooltip: _l.setBkDeleteRemote,
                                 icon: Icon(PIcons.delete_outline,
                                     color: AppTheme.error),
                                 onPressed: _busy
@@ -1456,10 +1454,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                                         final confirmed =
                                             await confirmDestructiveAction(
                                           context,
-                                          title: 'Delete Remote Backup?',
+                                          title: _l.setBkDeleteRemoteTitle,
                                           message:
-                                              'Permanently delete "${item.name}" from Google Drive?',
-                                          confirmLabel: 'Delete Permanently',
+                                              _l.setBkDeleteRemoteBody(item.name),
+                                          confirmLabel: _l.setBkDeletePermanently,
                                           isPermanent: true,
                                         );
                                         if (!confirmed) return;
@@ -1484,17 +1482,17 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
   String _formatTrashKindLabel(String kind) {
     switch (kind) {
       case 'case':
-        return 'CASE';
+        return _l.setBkKindCase;
       case 'chart':
-        return 'CHART';
+        return _l.setBkKindChart;
       case 'chart_revision':
-        return 'REVISION';
+        return _l.setBkKindRevision;
       case 'note':
-        return 'NOTE';
+        return _l.setBkKindNote;
       case 'zr_page':
-        return 'ZR';
+        return _l.setBkKindZr;
       case 'media':
-        return 'MEDIA';
+        return _l.setBkKindMedia;
       default:
         return kind.toUpperCase();
     }
@@ -1540,12 +1538,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final renamed = res?['renamedDueToConflict'] == true;
       final msg = renamed
           ? 'Restored "$label" as a new copy (${res?['restoredItemId']}) to preserve existing data.'
-          : 'Restored "$label" back into the Vault.';
+          : _l.setBkRestoredItem(label);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Restore failed: $e')));
+          .showSnackBar(SnackBar(content: Text(_l.setBkRestoreFailed('$e'))));
     }
   }
 
@@ -1581,11 +1579,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final label = (item['itemLabel'] as String?) ?? 'Item';
     if (trashId.isEmpty || !ParabolaBridge.isAvailable) return;
     await _confirmAndRun(
-      title: 'Delete "$label" Permanently?',
+      title: _l.setBkPurgeTitle(label),
       message:
-          'This removes "$label" from the Recovery Bin permanently and cannot be undone.',
-      confirmLabel: 'Delete Permanently',
-      errorPrefix: 'Purge failed',
+          _l.setBkPurgeBody(label),
+      confirmLabel: _l.setBkDeletePermanently,
+      errorPrefix: _l.setBkPurgeFailed,
       run: () {
         ParabolaBridge().purgeTrashItem(trashId);
         return null;
@@ -1596,14 +1594,14 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
   Future<void> _emptyAllTrash() async {
     if (_trashItems.isEmpty || !ParabolaBridge.isAvailable) return;
     await _confirmAndRun(
-      title: 'Empty Recovery Bin permanently?',
+      title: _l.setBkEmptyBinTitle,
       message:
-          'Permanently erase all ${_trashItems.length} item(s) currently stored in the Recovery Bin? This cannot be undone.',
-      confirmLabel: 'Empty Permanently',
-      errorPrefix: 'Empty Bin failed',
+          _l.setBkEmptyBinBody(_trashItems.length),
+      confirmLabel: _l.setBkEmptyPermanently,
+      errorPrefix: _l.setBkEmptyBinFailed,
       run: () {
         final count = ParabolaBridge().emptyTrash();
-        return 'Emptied Recovery Bin ($count item(s)).';
+        return _l.setBkBinEmptied(count);
       },
     );
   }
@@ -1630,7 +1628,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Vault Recovery Bin',
+                        _l.setBkBinTitle,
                         style: TextStyle(
                           color: AppTheme.text,
                           fontSize: 15,
@@ -1650,7 +1648,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                             : AppTheme.error,
                       ),
                       label: Text(
-                        'Empty Bin',
+                        _l.setBkEmptyBin,
                         style: TextStyle(
                           color: _trashItems.isEmpty
                               ? AppTheme.textMuted
@@ -1662,7 +1660,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.',
+                  _l.setBkBinIntro,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 12,
@@ -1688,7 +1686,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Recovery Bin is Empty',
+                    _l.setBkBinEmpty,
                     style: TextStyle(
                       color: AppTheme.text,
                       fontWeight: FontWeight.w700,
@@ -1696,7 +1694,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.',
+                    _l.setBkBinEmptySub,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
                   ),
@@ -1760,11 +1758,11 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     Text(
                       [
                         if (caseTitle.isNotEmpty && kind != 'case')
-                          'Case: $caseTitle',
+                          _l.setBkCaseLabel(caseTitle),
                         if (reason == 'overwritten')
-                          'Prior revision snapshot'
+                          _l.setBkPriorRevision
                         else
-                          'Soft-deleted',
+                          _l.setBkSoftDeleted,
                         _formatBytesCompact(sizeBytes),
                         if (deletedUtc.isNotEmpty) deletedUtc,
                       ].join(' • '),
@@ -1784,7 +1782,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                             size: 16,
                             color: AppTheme.success,
                           ),
-                          label: const Text('Restore'),
+                          label: Text(_l.setBkRestore),
                         ),
                         TextButton.icon(
                           key: Key('trash_purge_$i'),
@@ -1795,7 +1793,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                             color: AppTheme.error,
                           ),
                           label: Text(
-                            'Purge',
+                            _l.setBkPurge,
                             style: TextStyle(color: AppTheme.error),
                           ),
                         ),
@@ -1815,24 +1813,24 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     return Scaffold(
       key: const Key('backup_sync_screen'),
       appBar: AppBar(
-        title: const Text('BACKUP & CLOUD SYNC'),
+        title: Text(_l.setBkTitle),
         actions: const [LanguageQuickToggleButton()],
         bottom: TabBar(
           controller: _tabCtrl,
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           tabs: [
-            const Tab(text: 'Manual File'),
+            Tab(text: _l.setBkTabManual),
             const Tab(text: 'iCloud'),
             Tab(
               text: ParabolaFeatureGates.directCloudOAuthEnabled
                   ? 'Google Drive'
-                  : 'Sync Folder',
+                  : _l.setBkTabSyncFolder,
             ),
             Tab(
               text: _trashItems.isEmpty
-                  ? 'Recovery Bin'
-                  : 'Recovery Bin (${_trashItems.length})',
+                  ? _l.setBkRecoveryBin
+                  : _l.setBkRecoveryBinCount(_trashItems.length),
             ),
           ],
         ),
@@ -1876,14 +1874,14 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final s = _secStatus;
     final encrypted = s.vaultEncrypted;
     final platDisplayLabel =
-        _platSecCaps.supported ? _platSecCaps.label : 'Platform Lock';
+        _platSecCaps.supported ? _platSecCaps.label : _l.setBkPlatformLock;
     final authSummary = !encrypted
-        ? 'Unencrypted (Plaintext Vault)'
+        ? _l.setBkUnencrypted
         : s.hasPlatformUnlock && s.hasPassphraseUnlock
-            ? '$platDisplayLabel + Custom Passphrase'
+            ? _l.setBkPlatformPlusPassphrase(platDisplayLabel)
             : s.hasPlatformUnlock
                 ? platDisplayLabel
-                : 'Custom Passphrase (Argon2id + XChaCha20)';
+                : _l.setBkCustomPassphrase;
 
     return Card(
       key: const Key('vault_security_card'),
@@ -1904,7 +1902,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'VAULT ENCRYPTION & SECURITY',
+                    _l.setBkSecurityHeader,
                     style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 11,
@@ -1914,21 +1912,23 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   ),
                 ),
                 _pillBadge(
-                  encrypted ? (s.unlocked ? 'UNLOCKED' : 'LOCKED') : 'OFF',
+                  encrypted ? (s.unlocked ? _l.setBkUnlocked : _l.setBkLocked) : _l.setBkOff,
                   encrypted ? AppTheme.success : AppTheme.textMuted,
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
-              'Mode: $authSummary • Auto-lock: ${s.autoLockMinutes == 0 ? "Off" : "${s.autoLockMinutes}m"}',
+              s.autoLockMinutes == 0
+                  ? _l.setBkModeAutoLockOff(authSummary)
+                  : _l.setBkModeAutoLock(authSummary, s.autoLockMinutes),
               style: TextStyle(color: AppTheme.text, fontSize: 12.5),
             ),
             const SizedBox(height: 4),
             Text(
               _platSecCaps.supported
-                  ? 'Encrypt the full Vault using ${_platSecCaps.label} and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.'
-                  : 'Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.',
+                  ? _l.setBkEncryptWithPlatform(_platSecCaps.label)
+                  : _l.setBkEncryptPassphraseOnly,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             const SizedBox(height: 12),
@@ -1941,7 +1941,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     key: const Key('enable_vault_encryption_btn'),
                     onPressed: _busy ? null : _showEnableVaultEncryptionDialog,
                     icon: const Icon(PIcons.lock_outline_rounded, size: 17),
-                    label: const Text('Enable Vault Encryption'),
+                    label: Text(_l.setBkEnableEncryption),
                   )
                 else ...[
                   ElevatedButton.icon(
@@ -1956,13 +1956,13 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                             if (mounted) setState(() => _secStatus = locked);
                           },
                     icon: const Icon(PIcons.lock_clock_outlined, size: 17),
-                    label: const Text('Lock Vault Now'),
+                    label: Text(_l.setBkLockNow),
                   ),
                   OutlinedButton.icon(
                     key: const Key('change_vault_passphrase_btn'),
                     onPressed: _busy ? null : _showChangePassphraseDialog,
                     icon: const Icon(PIcons.key_rounded, size: 17),
-                    label: const Text('Change Passphrase / Mode'),
+                    label: Text(_l.setBkChangePassphrase),
                   ),
                   OutlinedButton.icon(
                     key: const Key('disable_vault_encryption_btn'),
@@ -1970,7 +1970,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     icon: Icon(PIcons.lock_open_rounded,
                         size: 17, color: AppTheme.error),
                     label: Text(
-                      'Disable Encryption',
+                      _l.setBkDisableEncryption,
                       style: TextStyle(color: AppTheme.error),
                     ),
                   ),
@@ -1980,7 +1980,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
             if (s.protectedItems.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                'Selectively Encrypted Items (${s.protectedItems.length})',
+                _l.setBkEncryptedItems(s.protectedItems.length),
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 12,
@@ -2002,7 +2002,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     style: TextStyle(color: AppTheme.text, fontSize: 12.5),
                   ),
                   subtitle: Text(
-                    '${item.scopeKind} • ${item.authMode} • ${item.unlocked ? "Unlocked in session" : "Locked"}',
+                    '${item.scopeKind} • ${item.authMode} • ${item.unlocked ? _l.setBkUnlockedInSession : _l.setBkLockedWord}',
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                   ),
                   trailing: TextButton(
@@ -2021,7 +2021,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                               await _unlockProtectedItemFlow(item);
                             }
                           },
-                    child: Text(item.unlocked ? 'Lock' : 'Unlock'),
+                    child: Text(item.unlocked ? _l.setBkLock : _l.setBkUnlock),
                   ),
                 );
               }),
@@ -2051,7 +2051,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE',
+              _l.setBkArchiveHeader,
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 11,
@@ -2064,7 +2064,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               key: const Key('backup_encrypt_archive_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                'Encrypt Created Backups (.parabola-backup)',
+                _l.setBkEncryptBackups,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -2072,7 +2072,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 ),
               ),
               subtitle: Text(
-                'Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.',
+                _l.setBkEncryptBackupsSub,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
               ),
               value: _encryptArchive,
@@ -2087,7 +2087,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                   if (canUseVaultKey)
                     ChoiceChip(
                       key: const Key('backup_auth_vault_chip'),
-                      label: const Text('Use Vault Key'),
+                      label: Text(_l.setBkUseVaultKey),
                       selected: safeAuthSource == 'vault_key',
                       onSelected: (_) =>
                           setState(() => _archiveAuthSource = 'vault_key'),
@@ -2102,7 +2102,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                     ),
                   ChoiceChip(
                     key: const Key('backup_auth_passphrase_chip'),
-                    label: const Text('Backup Passphrase'),
+                    label: Text(_l.setBkBackupPassphrase),
                     selected: safeAuthSource == 'passphrase',
                     onSelected: (_) =>
                         setState(() => _archiveAuthSource = 'passphrase'),
@@ -2116,13 +2116,15 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 Row(
                   children: [
                     Text(
-                      'Passphrase set (${_archiveKeyHint != null && _archiveKeyHint!.isNotEmpty ? "hint: $_archiveKeyHint" : "no hint"})',
+                      _archiveKeyHint != null && _archiveKeyHint!.isNotEmpty
+                          ? _l.setBkPassphraseSetHint(_archiveKeyHint!)
+                          : _l.setBkPassphraseSetNoHint,
                       style: TextStyle(color: AppTheme.success, fontSize: 11.5),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: _promptSetArchivePassphraseDialog,
-                      child: const Text('Change'),
+                      child: Text(_l.setBkChange),
                     ),
                   ],
                 ),
@@ -2133,7 +2135,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               key: const Key('backup_selective_scope_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                'Selective Backup (Specific Cases, Charts, Notes or ZR)',
+                _l.setBkSelective,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -2142,8 +2144,8 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               ),
               subtitle: Text(
                 _selectiveScope
-                    ? '${_selectedCaseIds.length} cases, ${_selectedChartIds.length} charts, ${_selectedNoteIds.length} notes, ${_selectedZrIds.length} ZR selected'
-                    : 'Currently backing up the complete Vault.',
+                    ? _l.setBkSelectedSummary('${_selectedCaseIds.length}', '${_selectedChartIds.length}', '${_selectedNoteIds.length}', '${_selectedZrIds.length}')
+                    : _l.setBkFullVault,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
               ),
               value: _selectiveScope,
@@ -2154,7 +2156,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 title: Text(
-                  'Include UI themes, knowledge & pattern watches',
+                  _l.setBkIncludeThemes,
                   style: TextStyle(color: AppTheme.text, fontSize: 12.5),
                 ),
                 value: _includePrefsInSelective,
@@ -2163,7 +2165,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
               ),
               if (_vaultCases.isEmpty)
                 Text(
-                  'No unlocked cases available for selection.',
+                  _l.setBkNoUnlockedCases,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 )
               else
@@ -2214,7 +2216,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
-            'Unlock case to select individual charts/notes/ZR pages.',
+            _l.setBkUnlockToSelect,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
           ),
         ),
@@ -2236,7 +2238,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     return [
       ..._buildSelectiveCheckboxes('Chart', charts, 'label', _selectedChartIds),
       ..._buildSelectiveCheckboxes('Note', notes, 'title', _selectedNoteIds),
-      ..._buildSelectiveCheckboxes('ZR', zrs, 'title', _selectedZrIds),
+      ..._buildSelectiveCheckboxes(_l.setBkKindZr, zrs, 'title', _selectedZrIds),
     ];
   }
 
@@ -2274,7 +2276,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         _selectedNoteIds.isEmpty &&
         _selectedZrIds.isEmpty) {
       _showMessage(
-        'Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).',
+        _l.setBkSelectAtLeastOne,
         isError: true,
       );
       return null;
@@ -2296,10 +2298,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         platformKeyB64 = await ParabolaPlatformService.instance
             .authenticateAndGetPlatformKey(
           keyId: keyId,
-          reason: 'Authenticate to encrypt this PARABOLA backup archive',
+          reason: _l.setBkAuthEncrypt,
         );
         if (platformKeyB64 == null || platformKeyB64.isEmpty) {
-          _showMessage('Device lock authentication was cancelled.',
+          _showMessage(_l.setBkDeviceLockCancelled,
               isError: true);
           return null;
         }
@@ -2339,9 +2341,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
   Future<bool> _promptSetArchivePassphraseDialog() async {
     final res = await showPassphrasePromptDialog(
       context,
-      title: 'Backup Passphrase',
-      fieldLabel: 'Passphrase',
-      submitLabel: 'Use Passphrase',
+      title: _l.setBkBackupPassphrase,
+      fieldLabel: _l.setBkPassphrase,
+      submitLabel: _l.setBkUsePassphrase,
       fieldKey: const Key('backup_create_passphrase_field'),
       submitKey: const Key('backup_create_passphrase_confirm_btn'),
       hintFieldKey: const Key('backup_create_hint_field'),
@@ -2366,10 +2368,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final res = await showPassphrasePromptDialog(
         context,
         dialogKey: const Key('backup_unlock_dialog'),
-        title: 'Unlock Encrypted Backup',
+        title: _l.setBkUnlockEncrypted,
         keyHint: keyHint,
-        fieldLabel: 'Backup Passphrase',
-        submitLabel: 'Decrypt Archive',
+        fieldLabel: _l.setBkBackupPassphrase,
+        submitLabel: _l.setBkDecryptArchive,
         fieldKey: const Key('backup_unlock_passphrase_field'),
         submitKey: const Key('backup_unlock_passphrase_btn'),
         platformBtnKey: const Key('backup_unlock_platform_btn'),
@@ -2386,12 +2388,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final k = await ParabolaPlatformService.instance
           .authenticateAndGetPlatformKey(
         keyId: keyId,
-        reason: 'Decrypt PARABOLA backup archive',
+        reason: _l.setBkDecryptReason,
       );
       if (k != null && k.isNotEmpty) {
         return (passphrase: null, platformKeyB64: k);
       }
-      _showMessage('Device authentication was cancelled.', isError: true);
+      _showMessage(_l.setBkDeviceAuthWasCancelled, isError: true);
     }
     return null;
   }
@@ -2410,18 +2412,18 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       platKey = await ParabolaPlatformService.instance
           .authenticateAndGetPlatformKey(
         keyId: alias,
-        reason: 'Bind PARABOLA Vault encryption key to your device lock',
+        reason: _l.setBkBindReason,
       );
       if (!mounted) return;
       if (platKey == null || platKey.isEmpty) {
-        _showMessage('Device authentication cancelled.', isError: true);
+        _showMessage(_l.setBkDeviceAuthCancelled, isError: true);
         return;
       }
     }
 
     setState(() {
       _busy = true;
-      _busyMessage = 'Encrypting PARABOLA Vault at rest...';
+      _busyMessage = _l.setBkEncrypting;
     });
     try {
       final updated = await ParabolaBridge().enableVaultEncryptionAsync(
@@ -2437,9 +2439,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       VaultSecurityController.instance.setStatus(updated);
       _encryptArchive = dlgRes.encryptBackupsByDefault;
       await _refreshAll();
-      _showMessage('Full-Vault encryption enabled.');
+      _showMessage(_l.setBkEncryptionEnabled);
     } catch (e) {
-      _showMessage('Failed enabling Vault encryption: $e', isError: true);
+      _showMessage(_l.setBkEnableFailed('$e'), isError: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -2457,7 +2459,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final oldAlias = _secStatus.platformKeyAlias;
     setState(() {
       _busy = true;
-      _busyMessage = 'Updating Vault passphrase & policy...';
+      _busyMessage = _l.setBkUpdatingPolicy;
     });
     try {
       final updated = await ParabolaBridge().changeVaultPassphraseAsync(
@@ -2475,9 +2477,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       if (!mounted) return;
       VaultSecurityController.instance.setStatus(updated);
       await _refreshAll();
-      _showMessage('Updated Vault security settings.');
+      _showMessage(_l.setBkUpdatedSecurity);
     } catch (e) {
-      _showMessage('Update failed: $e', isError: true);
+      _showMessage(_l.setBkUpdateFailed('$e'), isError: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -2496,7 +2498,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final passphrase = dlgRes.passphrase;
     if (_secStatus.hasPassphraseUnlock) {
       if (passphrase == null || passphrase.isEmpty) {
-        _showMessage('Vault passphrase is required to decrypt.', isError: true);
+        _showMessage(_l.setBkPassphraseRequired, isError: true);
         return;
       }
     } else if (_secStatus.hasPlatformUnlock) {
@@ -2507,12 +2509,12 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         platKey = await ParabolaPlatformService.instance
             .authenticateAndGetPlatformKey(
           keyId: alias,
-          reason: 'Verify device lock to disable Vault encryption',
+          reason: _l.setBkVerifyDisable,
         );
         if (!mounted) return;
         if (platKey == null || platKey.isEmpty) {
           _showMessage(
-            'Device authentication cancelled; Vault remains encrypted.',
+            _l.setBkStillEncrypted,
             isError: true,
           );
           return;
@@ -2523,7 +2525,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
         if (!mounted) return;
         if ((platKey == null || platKey.isEmpty) && !_secStatus.unlocked) {
           _showMessage(
-            'No Linux Keyring key found and Vault session is locked.',
+            _l.setBkNoKeyring,
             isError: true,
           );
           return;
@@ -2534,7 +2536,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     final oldAlias = _secStatus.platformKeyAlias;
     setState(() {
       _busy = true;
-      _busyMessage = 'Verifying & decrypting Vault files to plaintext...';
+      _busyMessage = _l.setBkDecryptingFiles;
     });
     try {
       final updated = await ParabolaBridge().disableVaultEncryptionAsync(
@@ -2549,10 +2551,10 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       VaultSecurityController.instance.setStatus(updated);
       _encryptArchive = updated.encryptBackupsByDefault;
       await _refreshAll();
-      _showMessage('Disabled Vault encryption.');
+      _showMessage(_l.setBkEncryptionDisabled);
     } catch (e) {
       _showMessage(
-        'Could not disable encryption: ${e.toString().replaceFirst("Bad state: ", "")}',
+        _l.setBkDisableFailed(e.toString().replaceFirst('Bad state: ', '')),
         isError: true,
       );
     } finally {
@@ -2569,7 +2571,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       platKey =
           await ParabolaPlatformService.instance.authenticateAndGetPlatformKey(
         keyId: item.platformKeyAlias ?? 'parabola_item_${item.scopeKey}',
-        reason: 'Unlock ${item.labelHint ?? item.scopeKey}',
+        reason: _l.setBkUnlockItem(item.labelHint ?? item.scopeKey),
       );
       if (!mounted) return;
     } else if (item.supportsPlatformAuth &&
@@ -2586,9 +2588,9 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       final res = await showPassphrasePromptDialog(
         context,
         dialogKey: const Key('unlock_item_dialog'),
-        title: 'Unlock ${item.labelHint ?? item.scopeKind}',
-        fieldLabel: 'Item Passphrase',
-        submitLabel: 'Unlock',
+        title: _l.setBkUnlockItem(item.labelHint ?? item.scopeKind),
+        fieldLabel: _l.setBkItemPassphrase,
+        submitLabel: _l.setBkUnlock,
         fieldKey: const Key('unlock_item_passphrase_field'),
         submitKey: const Key('unlock_item_passphrase_btn'),
       );
@@ -2599,7 +2601,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
     if ((platKey == null || platKey.isEmpty) &&
         (passphrase == null || passphrase.isEmpty)) {
       _showMessage(
-        'Authentication unavailable or cancelled for ${item.labelHint ?? item.scopeKind}.',
+        _l.setBkAuthUnavailable(item.labelHint ?? item.scopeKind),
         isError: true,
       );
       return;
@@ -2607,7 +2609,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
 
     setState(() {
       _busy = true;
-      _busyMessage = 'Decrypting ${item.labelHint ?? item.scopeKind}...';
+      _busyMessage = _l.setBkDecryptingItem(item.labelHint ?? item.scopeKind);
     });
     try {
       final st = await ParabolaBridge().unlockVaultItemAsync(
@@ -2622,7 +2624,7 @@ class _BackupAndSyncScreenState extends State<BackupAndSyncScreen>
       await _refreshAll();
     } catch (e) {
       _showMessage(
-        'Unlock failed: ${e.toString().replaceFirst("Bad state: ", "")}',
+        _l.setBkUnlockFailed(e.toString().replaceFirst('Bad state: ', '')),
         isError: true,
       );
     } finally {

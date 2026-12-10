@@ -13,6 +13,13 @@ void main() {
     final templateFile = File('${dir.path}/app_en.arb');
     final template =
         jsonDecode(templateFile.readAsStringSync()) as Map<String, dynamic>;
+    // Keys from lib/l10n/fragments/ ship in English and Spanish only (the merge
+    // script checks Spanish); other locales fall back to English for them.
+    final fragmentKeys = <String>{
+      for (final f in Directory('${dir.path}/fragments').listSync().whereType<File>())
+        if (f.path.endsWith('.en.json'))
+          ...(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>).keys.where((k) => !k.startsWith('@')),
+    };
     final messageKeys =
         template.keys.where((k) => !k.startsWith('@')).toSet();
 
@@ -27,7 +34,8 @@ void main() {
     for (final file in locales) {
       final name = file.uri.pathSegments.last;
       final pack = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-      final missing = messageKeys.where((k) => !pack.containsKey(k)).toList();
+      final required = name == 'app_es.arb' ? messageKeys : messageKeys.difference(fragmentKeys);
+      final missing = required.where((k) => !pack.containsKey(k)).toList();
       expect(
         missing,
         isEmpty,

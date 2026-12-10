@@ -91,10 +91,9 @@ scratch dir, apply the overlay, `flutter pub get --offline`, and
 4. **Version source of truth.** `pubspec.yaml` drives Android/iOS/macOS; the
    MSIX quad is derived from it; the readiness gate checks Snap/AppStream/
    F-Droid metadata.
-5. **Sponsor message.** Review the policy mapping table in
-   `editions/store/README.md` before the first store submission: interstitial
-   rather than rewarded, no incentive language, UMP-gated, no gated content.
-   `AdBridge.debugSponsorOverride` is the only test seam and defaults to null.
+5. **Sponsor message removed.** The `b94be0b` "watch a sponsor message"
+   button is gone (AdMob forbids asking users to view ads to support the
+   developer). Do not re-add interstitial, rewarded or app-open formats.
 6. **Readiness script changes.** The AGPL grep skips `docs/*_HANDOFF.md` (they
    legitimately describe provenance) and now validates the Android manifest as
    XML and the Apple privacy manifests as plists.

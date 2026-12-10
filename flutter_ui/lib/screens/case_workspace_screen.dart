@@ -11,6 +11,8 @@ import '../models/case_categories.dart';
 import '../widgets/case_alerts_sheet.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import 'create_case_screen.dart';
@@ -26,6 +28,7 @@ import '../timeline/timeline_models.dart';
 import '../widgets/astro_info_tooltip.dart';
 import '../widgets/astro_primitives.dart';
 import '../widgets/cast_remote_sheet.dart';
+import '../widgets/chart_avatar.dart';
 import '../widgets/chart_case_actions_sheet.dart';
 import '../widgets/contact_info_form.dart';
 import '../widgets/export_and_send_sheet.dart';
@@ -38,6 +41,9 @@ import '../widgets/vault_security_dialogs.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/case/family_tree_view.dart';
+import '../widgets/case/case_sheets_view.dart';
+import '../widgets/case/case_document_editor.dart';
 
 class CaseWorkspaceScreen extends StatefulWidget {
   final Map<String, dynamic>? initialCase;
@@ -107,7 +113,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       AppThemeController.instance.developerOptionsEnabled ||
       _calculations.isNotEmpty;
 
-  int get _desiredTabLength => _showCalculationsTab ? 6 : 5;
+  int get _desiredTabLength => _showCalculationsTab ? 8 : 7;
 
   void _onThemePrefsChanged() {
     if (!mounted) return;
@@ -173,7 +179,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _comparison = widget.initialComparison;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 5 : null,
+        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
       );
       _pendingInitialTab = null;
     } else if (initialArgData != null && !ParabolaBridge.isAvailable) {
@@ -181,7 +187,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _caseId ??= _caseData?['id'] as String?;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 5 : null,
+        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
       );
       _pendingInitialTab = null;
     } else if (_caseId != null) {
@@ -189,7 +195,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         _caseData = initialArgData;
         _seedCompareSelections();
         _syncTabController(
-          forceIndex: _pendingInitialTab == 'calculations' ? 5 : null,
+          forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
         );
       }
       _loadCase();
@@ -224,7 +230,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     if (!ParabolaBridge.isAvailable) {
       if (_caseData == null) {
         setState(() {
-          _error = 'Parabola native library is unavailable.';
+          _error = l10nOf(context).caseWsNativeUnavailable;
         });
       }
       return;
@@ -240,7 +246,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     if (loaded == null) {
       setState(() {
         _loading = false;
-        _error = 'Could not load case "$_caseId".';
+        _error = l10nOf(context).caseWsLoadFailed('$_caseId');
       });
       return;
     }
@@ -250,7 +256,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _loading = false;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 5 : null,
+        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
       );
       _pendingInitialTab = null;
     });
@@ -348,7 +354,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       context,
       title: title,
       message: message,
-      confirmLabel: 'Move to Recovery Bin',
+      confirmLabel: l10nOf(context).caseWsMoveToBin,
     );
     if (!confirmed || !mounted) return;
 
@@ -372,11 +378,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     final caseId = _caseId!;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Moved "$itemLabel" to Recovery Bin.'),
+        content: Text(l10nOf(context).caseWsMovedToBin(itemLabel)),
         action: trashId == null
             ? null
             : SnackBarAction(
-                label: 'UNDO',
+                label: l10nOf(context).caseWsUndo,
                 onPressed: () {
                   try {
                     ParabolaBridge().restoreTrashItem(trashId!);
@@ -841,7 +847,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: AppTheme.surface,
-          title: Text('Edit Case Metadata',
+          title: Text(l10nOf(context).caseEditMetadataButton,
               style: TextStyle(color: AppTheme.text, fontSize: 16)),
           content: SingleChildScrollView(
             child: Column(
@@ -850,7 +856,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 TextField(
                   controller: titleCtrl,
                   style: TextStyle(color: AppTheme.text),
-                  decoration: const InputDecoration(labelText: 'Case Title'),
+                  decoration: InputDecoration(labelText: l10nOf(context).caseWsCaseTitleLabel),
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
@@ -858,7 +864,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   isExpanded: true,
                   dropdownColor: AppTheme.surfaceHighlight,
                   style: TextStyle(color: AppTheme.text),
-                  decoration: const InputDecoration(labelText: 'Category'),
+                  decoration: InputDecoration(labelText: l10nOf(context).caseWsCategoryLabel),
                   items: categories
                       .map((c) => DropdownMenuItem(
                             value: c,
@@ -874,9 +880,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 TextField(
                   controller: tagsCtrl,
                   style: TextStyle(color: AppTheme.text),
-                  decoration: const InputDecoration(
-                    labelText: 'Tags (comma separated)',
-                    hintText: 'client, synastry, career',
+                  decoration: InputDecoration(
+                    labelText: l10nOf(context).caseWsTagsLabel,
+                    hintText: l10nOf(context).caseWsTagsHint,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -884,8 +890,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   controller: summaryCtrl,
                   maxLines: 3,
                   style: TextStyle(color: AppTheme.text),
-                  decoration: const InputDecoration(
-                    labelText: 'Summary / Research Question',
+                  decoration: InputDecoration(
+                    labelText: l10nOf(context).caseWsSummaryLabel,
                   ),
                 ),
               ],
@@ -894,12 +900,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Cancel',
+              child: Text(l10nOf(context).actionCancel,
                   style: TextStyle(color: AppTheme.textMuted)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Save'),
+              child: Text(l10nOf(context).actionSave),
             ),
           ],
         ),
@@ -931,125 +937,48 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     }
   }
 
-  Future<void> _openNoteDialog([Map<String, dynamic>? existing]) async {
+  /// A dated journal entry that opens with the sky at the moment of writing: the
+  /// Sun, Moon and phase, and any station, ingress or lunation within a day.
+  Future<void> _openJournalEntry() async {
     if (_caseId == null) return;
-    final titleCtrl = TextEditingController(
-      text: (existing?['title'] as String?) ?? '',
-    );
-    final contentCtrl = TextEditingController(
-      text: (existing?['content'] as String?) ?? '',
-    );
-    var pinned = existing?['pinned'] == true;
-    String? linkedChartId = existing?['linkedChartId'] as String?;
-
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          backgroundColor: AppTheme.surface,
-          title: Text(
-            existing == null ? 'New Case Note' : 'Edit Case Note',
-            style: TextStyle(color: AppTheme.text, fontSize: 16),
-          ),
-          content: SizedBox(
-            width: 440,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    controller: titleCtrl,
-                    style: TextStyle(color: AppTheme.text),
-                    decoration: const InputDecoration(
-                      labelText: 'Note Title',
-                      hintText: 'e.g. Saturn Return Observations',
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  if (_charts.isNotEmpty) ...[
-                    DropdownButtonFormField<String?>(
-                      initialValue: _charts.any((c) => c['id'] == linkedChartId)
-                          ? linkedChartId
-                          : null,
-                      isExpanded: true,
-                      dropdownColor: AppTheme.surfaceHighlight,
-                      style: TextStyle(color: AppTheme.text),
-                      decoration: const InputDecoration(
-                        labelText: 'Linked Chart (Optional)',
-                      ),
-                      items: [
-                        const DropdownMenuItem<String?>(
-                          value: null,
-                          child: Text('General Case Note',
-                              overflow: TextOverflow.ellipsis),
-                        ),
-                        ..._charts.map(
-                          (c) => DropdownMenuItem<String?>(
-                            value: c['id'] as String,
-                            child: Text(c['label'] as String? ?? 'Chart',
-                                overflow: TextOverflow.ellipsis),
-                          ),
-                        ),
-                      ],
-                      onChanged: (v) => setDialogState(() => linkedChartId = v),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text('Pin note to top',
-                        style: TextStyle(color: AppTheme.text, fontSize: 13)),
-                    value: pinned,
-                    activeColor: AppTheme.secondary,
-                    onChanged: (v) => setDialogState(() => pinned = v),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
-                    controller: contentCtrl,
-                    maxLines: 6,
-                    style: TextStyle(color: AppTheme.text, fontSize: 13),
-                    decoration: const InputDecoration(
-                      labelText: 'Markdown / Notes',
-                      alignLabelWithHint: true,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Cancel',
-                  style: TextStyle(color: AppTheme.textMuted)),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Save Note'),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    final t = titleCtrl.text.trim();
-    final c = contentCtrl.text.trim();
-    titleCtrl.dispose();
-    contentCtrl.dispose();
-
-    if (ok == true && (t.isNotEmpty || c.isNotEmpty) && ParabolaBridge.isAvailable) {
-      final updated = ParabolaBridge().upsertCaseNote(
-        caseId: _caseId!,
-        noteId: existing?['id'] as String?,
-        title: t.isNotEmpty ? t : 'Untitled Note',
-        content: c,
-        linkedChartId: linkedChartId,
-        pinned: pinned,
-      );
-      if (updated != null && mounted) {
-        setState(() => _caseData = updated);
+    final now = DateTime.now();
+    final lines = <String>[];
+    if (ParabolaBridge.isAvailable) {
+      final r = ParabolaBridge().dispatchIntent('GetCurrentSky');
+      final sky = r is Map && r['CurrentSky'] is Map ? (r['CurrentSky'] as Map)['summary'] : null;
+      if (sky != null) lines.add('> Sky as I write: $sky');
+      final jd = julianDay(now.toUtc());
+      try {
+        final ev = await ParabolaBridge().getSkyEvents(jdStart: jd - 1, jdEnd: jd + 1);
+        lines.addAll(ev.map((e) => '> ${formatJdDate((e['jdUt'] as num).toDouble())}: ${e['label']}'));
+      } on StateError {
+        // The entry still opens without today's events.
       }
     }
+    String two(int v) => v.toString().padLeft(2, '0');
+    final stamp = '${now.year}-${two(now.month)}-${two(now.day)} ${two(now.hour)}:${two(now.minute)}';
+    if (!mounted) return;
+    await _openNoteDialog({
+      'title': 'Journal · $stamp',
+      'content': lines.isEmpty ? '' : '${lines.join('\n')}\n\n',
+    });
+  }
+
+  /// Opens a note as a full document (Markdown, live preview, chart and sheet embeds).
+  Future<void> _openNoteDialog([Map<String, dynamic>? existing]) async {
+    if (_caseId == null) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => CaseDocumentEditor(
+        caseId: _caseId!,
+        note: existing,
+        charts: _caseList('charts'),
+        sheets: _caseList('sheets'),
+        notes: _notes,
+        onCaseChanged: (c) {
+          if (mounted) setState(() => _caseData = c);
+        },
+      ),
+    ));
   }
 
   Future<void> _attachMediaDialog() async {
@@ -1065,7 +994,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: AppTheme.surface,
-          title: Text('Attach Case Media / Document',
+          title: Text(l10nOf(context).caseWsAttachMediaTitle,
               style: TextStyle(color: AppTheme.text, fontSize: 16)),
           content: SizedBox(
             width: 440,
@@ -1089,7 +1018,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       });
                     },
                     icon: const Icon(PIcons.folder_open_rounded, size: 18),
-                    label: const Text('Choose Files from Device'),
+                    label: Text(l10nOf(context).caseWsChooseFiles),
                   ),
                   if (pickedFiles.isNotEmpty) ...[
                     const SizedBox(height: 10),
@@ -1130,7 +1059,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ),
                             ),
                             IconButton(
-                              tooltip: 'Remove attachment',
+                              tooltip: l10nOf(context).caseWsRemoveAttachment,
                               visualDensity: AppDensity.compact,
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),
@@ -1148,9 +1077,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   TextField(
                     controller: captionCtrl,
                     style: TextStyle(color: AppTheme.text, fontSize: 13),
-                    decoration: const InputDecoration(
-                      labelText: 'Caption / Description',
-                      hintText: 'e.g. Birth certificate scan',
+                    decoration: InputDecoration(
+                      labelText: l10nOf(context).caseWsCaptionLabel,
+                      hintText: l10nOf(context).caseWsCaptionHint,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -1165,8 +1094,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           () => showManualPath = !showManualPath),
                       child: Text(
                         showManualPath
-                            ? 'Hide manual path'
-                            : 'Or enter local file path manually',
+                            ? l10nOf(context).caseWsHideManualPath
+                            : l10nOf(context).caseWsShowManualPath,
                         style: TextStyle(
                             color: AppTheme.textMuted, fontSize: 11),
                       ),
@@ -1177,8 +1106,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       controller: pathCtrl,
                       style:
                           TextStyle(color: AppTheme.text, fontSize: 13),
-                      decoration: const InputDecoration(
-                        labelText: 'Source File Path',
+                      decoration: InputDecoration(
+                        labelText: l10nOf(context).caseWsSourcePathLabel,
                         hintText: '/path/to/chart_scan.png',
                       ),
                     ),
@@ -1195,7 +1124,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Cancel',
+              child: Text(l10nOf(context).actionCancel,
                   style: TextStyle(color: AppTheme.textMuted)),
             ),
             ElevatedButton(
@@ -1204,18 +1133,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 if (pickedFiles.isEmpty) {
                   if (manual.isEmpty) {
                     setDialogState(
-                        () => localErr = 'Select a file or enter a path.');
+                        () => localErr = l10nOf(context).caseWsSelectFileOrPath);
                     return;
                   }
                   if (!File(manual).existsSync()) {
                     setDialogState(
-                        () => localErr = 'File does not exist on disk.');
+                        () => localErr = l10nOf(context).caseWsFileMissing);
                     return;
                   }
                 }
                 Navigator.pop(ctx, true);
               },
-              child: const Text('Attach'),
+              child: Text(l10nOf(context).caseWsAttach),
             ),
           ],
         ),
@@ -1270,7 +1199,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         actions: [
           const LanguageQuickToggleButton(),
           IconButton(
-            tooltip: 'Open in Planetarium',
+            tooltip: l10nOf(context).caseWsOpenPlanetarium,
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.padded,
               minimumSize: Size.square(40),
@@ -1286,7 +1215,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               AppThemeController.instance.multiWindowEnabled)
             IconButton(
               key: const Key('case_popout_window_btn'),
-              tooltip: 'Open Case in New Window',
+              tooltip: l10nOf(context).caseWsOpenNewWindow,
               style: IconButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.padded,
                 minimumSize: Size.square(40),
@@ -1305,7 +1234,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             ),
           PopupMenuButton<String>(
             key: const Key('workspace_more_menu_btn'),
-            tooltip: 'Share, Wallpaper & Lenses',
+            tooltip: l10nOf(context).caseWsShareMenuTooltip,
             padding: const EdgeInsets.symmetric(horizontal: 4),
             constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             color: AppTheme.surface,
@@ -1394,18 +1323,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               }
             },
             itemBuilder: (ctx) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'share_case',
-                child: Text('Share Case (QR / Quick Share / AirDrop)'),
+                child: Text(l10nOf(context).caseWsMenuShareCase),
               ),
-              const PopupMenuItem(
-                key: Key('workspace_menu_export_send'),
+              PopupMenuItem(
+                key: const Key('workspace_menu_export_send'),
                 value: 'export_send_case',
-                child: Text('Export Case / Send to Drive / LAN'),
+                child: Text(l10nOf(context).caseWsMenuExportCase),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'import_qr',
-                child: Text('Import QR or .parabola Bundle'),
+                child: Text(l10nOf(context).caseWsMenuImportQr),
               ),
               PopupMenuItem(
                 key: const Key('workspace_menu_mass_import'),
@@ -1415,7 +1344,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(PIcons.auto_awesome_rounded,
                       color: AppTheme.primary),
-                  title: Text('Mass Import Rival Charts',
+                  title: Text(l10nOf(context).caseWsMenuMassImport,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1428,7 +1357,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(PIcons.auto_awesome_rounded,
                       color: AppTheme.primary),
-                  title: Text('Make a Post (Media Studio)',
+                  title: Text(l10nOf(context).caseWsMenuMakePost,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1440,7 +1369,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(PIcons.notifications_active_rounded,
                       color: AppTheme.primary),
-                  title: Text('Alerts for People in This Case',
+                  title: Text(l10nOf(context).caseWsMenuAlerts,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1452,7 +1381,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(PIcons.cast_rounded, color: AppTheme.primary),
-                    title: Text('Cast to Wide Display',
+                    title: Text(l10nOf(context).caseWsMenuCast,
                         style: TextStyle(color: AppTheme.text)),
                   ),
                 ),
@@ -1464,7 +1393,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading:
                       Icon(PIcons.wallpaper_rounded, color: AppTheme.primary),
-                  title: Text('Wallpaper & Glass',
+                  title: Text(l10nOf(context).caseWsMenuWallpaper,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1476,7 +1405,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(PIcons.filter_alt_outlined,
                       color: AppTheme.secondary),
-                  title: Text('Tradition Lenses',
+                  title: Text(l10nOf(context).caseWsMenuLenses,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1488,7 +1417,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(PIcons.contacts_outlined, color: AppTheme.primary),
-                  title: Text('Import Contact / .vcf Card',
+                  title: Text(l10nOf(context).caseWsMenuImportContact,
                       style: TextStyle(color: AppTheme.text)),
                 ),
               ),
@@ -1509,9 +1438,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   title: Text(
                     _caseData?['isEncrypted'] == true
                         ? (_caseData?['isLocked'] == true
-                            ? 'Unlock Encrypted Case'
-                            : 'Manage Case Encryption / Lock')
-                        : 'Encrypt Case Alone',
+                            ? l10nOf(context).caseWsMenuUnlockCase
+                            : l10nOf(context).caseWsMenuManageEncryption)
+                        : l10nOf(context).caseWsMenuEncryptCase,
                     style: TextStyle(color: AppTheme.text),
                   ),
                 ),
@@ -1519,7 +1448,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             ],
           ),
           IconButton(
-            tooltip: 'Edit Case Details',
+            tooltip: l10nOf(context).caseWsEditDetailsTooltip,
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.padded,
               minimumSize: Size.square(40),
@@ -1540,7 +1469,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               icon: Icon(PIcons.add_circle_outline_rounded,
                   size: 16, color: AppTheme.secondary),
               label: Text(
-                'ADD CHART',
+                l10nOf(context).caseWsAddChartButton,
                 softWrap: false,
                 style: TextStyle(
                   color: AppTheme.secondary,
@@ -1560,15 +1489,17 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           labelStyle:
               const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           tabs: [
-            Tab(text: 'Charts (${_charts.length})'),
-            const Tab(text: 'Compare'),
-            Tab(text: 'Notes (${_notes.length})'),
-            Tab(text: 'ZR Pages (${_zrPages.length})'),
-            Tab(text: 'Media (${_media.length})'),
+            Tab(text: '${l10nOf(context).caseWorkspaceChartsTab} (${_charts.length})'),
+            Tab(text: l10nOf(context).caseWsTabCompare),
+            Tab(text: l10nOf(context).caseWsTabNotes(_notes.length)),
+            Tab(text: l10nOf(context).caseWsTabZr(_zrPages.length)),
+            Tab(text: l10nOf(context).caseWsTabMedia(_media.length)),
+            Tab(key: const Key('case_tab_family'), text: l10nOf(context).caseWsTabFamily),
+            Tab(key: const Key('case_tab_sheets'), text: l10nOf(context).caseWsTabSheets(_caseList('sheets').length)),
             if (_showCalculationsTab)
               Tab(
                 key: const Key('case_tab_calculations'),
-                text: 'Calculations (${_calculations.length})',
+                text: l10nOf(context).caseWsTabCalculations(_calculations.length),
               ),
           ],
         ),
@@ -1657,6 +1588,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           _buildNotesTab(),
                           _buildZrPagesTab(),
                           _buildMediaTab(),
+                          FamilyTreeView(
+                            caseId: _caseId ?? '',
+                            charts: _charts,
+                            links: _caseList('familyLinks'),
+                            onCaseChanged: (c) => setState(() => _caseData = c),
+                            onOpenChart: _openChart,
+                          ),
+                          CaseSheetsView(
+                            caseId: _caseId ?? '',
+                            sheets: _caseList('sheets'),
+                            onCaseChanged: (c) => setState(() => _caseData = c),
+                          ),
                           if (_showCalculationsTab) _buildCalculationsTab(),
                         ],
                       ),
@@ -1763,7 +1706,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 ),
                               ),
                               subtitle: Text(
-                                '$category • ${charts.length} chart(s)',
+                                l10nOf(context).caseWsCategoryChartCount(category, charts.length),
                                 style: TextStyle(
                                     color: AppTheme.textMuted, fontSize: 11.5),
                               ),
@@ -1899,9 +1842,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         key: const Key('workspace_locked_case_card'),
         scopeKind: 'case',
         caseId: _caseId ?? '',
-        title: '${_caseData?['title'] ?? 'This Case'} is Encrypted & Locked',
-        subtitle:
-            'Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.',
+        title: l10nOf(context).caseWsLockedTitle('${_caseData?['title'] ?? l10nOf(context).caseWsThisCase}'),
+        subtitle: l10nOf(context).caseWsLockedSubtitle,
       );
     }
     if (_charts.isEmpty) {
@@ -1915,19 +1857,19 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   color: AppTheme.textMuted, size: 42),
               const SizedBox(height: 12),
               Text(
-                'This case does not have any charts yet.',
+                l10nOf(context).caseWsNoCharts,
                 style: TextStyle(color: AppTheme.text, fontSize: 15),
               ),
               const SizedBox(height: 6),
               Text(
-                'Add a natal chart, partner chart, event, or year-only profile.',
+                l10nOf(context).caseWsNoChartsHint,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
               ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: _addChartToCase,
                 icon: const Icon(PIcons.add_rounded, size: 18),
-                label: const Text('Add First Chart'),
+                label: Text(l10nOf(context).caseWsAddFirstChart),
               ),
             ],
           ),
@@ -1945,7 +1887,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             children: [
               Expanded(
                 child: Text(
-                  '${_charts.length} chart(s)',
+                  l10nOf(context).caseWsChartCount(_charts.length),
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 12,
@@ -1985,7 +1927,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         horizontal: 10, vertical: 6),
                   ),
                   icon: const Icon(PIcons.drive_file_move_rounded, size: 15),
-                  label: Text('Move (${_bulkSelectedChartIds.length})'),
+                  label: Text(l10nOf(context).caseWsMoveSelected(_bulkSelectedChartIds.length)),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -2010,7 +1952,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       : PIcons.checklist_rounded,
                   size: 15,
                 ),
-                label: Text(_bulkSortMode ? 'Done' : 'Bulk Sort'),
+                label: Text(_bulkSortMode ? l10nOf(context).actionDone : l10nOf(context).caseWsBulkSort),
               ),
             ],
           ),
@@ -2056,7 +1998,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   label: label,
                   title: label,
                   subtitle:
-                      'Encrypted chart — unlock to view chart wheel or details.',
+                      l10nOf(context).caseWsEncryptedChartSubtitle,
                   buttonIcon: PIcons.lock_open_rounded,
                   margin: const EdgeInsets.only(bottom: 12),
                 );
@@ -2115,8 +2057,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ],
                               IconButton(
                           tooltip: isPrimary
-                              ? 'Primary Chart'
-                              : 'Set as Primary Chart',
+                              ? l10nOf(context).caseWsPrimaryChart
+                              : l10nOf(context).caseWsSetPrimaryChart,
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(),
                           icon: Icon(
@@ -2139,6 +2081,16 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           },
                         ),
                         const SizedBox(width: 8),
+                        ChartAvatar(
+                          key: Key('case_chart_avatar_$cid'),
+                          caseId: _caseId,
+                          chart: ch,
+                          media: _media,
+                          size: 32,
+                          excludeSemantics: true,
+                          fallback: const SizedBox.shrink(),
+                        ),
+                        if (ChartPhotoRef.of(ch) != null) const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             label,
@@ -2208,7 +2160,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              'HOUSELESS',
+                              l10nOf(context).caseWsHouseless,
                               style: TextStyle(
                                 color: AppTheme.warning,
                                 fontSize: 10,
@@ -2225,19 +2177,19 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       runSpacing: 4,
                       children: [
                         Text(
-                          'Date: $dateDisp ($precision)',
+                          l10nOf(context).caseWsDateLine('$dateDisp', '$precision'),
                           style: TextStyle(
                               color: AppTheme.textMuted, fontSize: 12),
                         ),
                         Text(
-                          'Time: ${timeStr ?? timeType}',
+                          l10nOf(context).caseWsTimeLine('${timeStr ?? timeType}'),
                           style: TextStyle(
                               color: AppTheme.textMuted, fontSize: 12),
                         ),
                         Text(
                           hasLoc
-                              ? 'Location: ${locName ?? "Coordinates"}'
-                              : 'Location: Unknown',
+                              ? l10nOf(context).caseWsLocationLine('${locName ?? l10nOf(context).caseWsCoordinates}')
+                              : l10nOf(context).caseWsLocationUnknown,
                           style: TextStyle(
                               color: AppTheme.textMuted, fontSize: 12),
                         ),
@@ -2286,14 +2238,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       children: [
                         _chartActionButton(
                           icon: PIcons.donut_large_rounded,
-                          label: 'Chart Wheel',
+                          label: l10nOf(context).caseWsActionChartWheel,
                           onPressed: () => _openTabbedCharts(ch),
                         ),
                         if (AppThemeController.instance.multiTabEnabled)
                           _chartActionButton(
                             key: Key('case_chart_browser_tab_$cid'),
                             icon: PIcons.tab_rounded,
-                            label: 'In Tab',
+                            label: l10nOf(context).caseWsActionInTab,
                             foregroundColor: AppTheme.primary,
                             borderColor:
                                 AppTheme.primary.withValues(alpha: 0.45),
@@ -2310,7 +2262,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           _chartActionButton(
                             key: Key('case_chart_year_ephem_$cid'),
                             icon: PIcons.calendar_month_rounded,
-                            label: 'Year Ephemeris',
+                            label: l10nOf(context).caseWsActionYearEphemeris,
                             foregroundColor: AppTheme.secondary,
                             borderColor:
                                 AppTheme.secondary.withValues(alpha: 0.4),
@@ -2318,7 +2270,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           ),
                         _chartActionButton(
                           icon: PIcons.timeline_rounded,
-                          label: 'ZR',
+                          label: l10nOf(context).caseWsActionZr,
                           foregroundColor: AppTheme.primary,
                           borderColor: AppTheme.primary.withValues(alpha: 0.4),
                           onPressed: () {
@@ -2364,13 +2316,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           ),
                         _chartActionButton(
                           icon: PIcons.auto_awesome_rounded,
-                          label: 'Sky',
+                          label: l10nOf(context).caseWsActionSky,
                           foregroundColor: AppTheme.secondary,
                           onPressed: () => _openPlanetarium(ch),
                         ),
                         _chartActionButton(
                           icon: PIcons.saved_search_rounded,
-                          label: 'Pattern Search & Returns',
+                          label: l10nOf(context).caseWsActionPatternSearch,
                           foregroundColor: AppTheme.secondary,
                           borderColor:
                               AppTheme.secondary.withValues(alpha: 0.45),
@@ -2413,7 +2365,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         _chartActionButton(
                           key: Key('case_chart_move_$cid'),
                           icon: PIcons.drive_file_move_outlined,
-                          label: 'Move / New Case',
+                          label: l10nOf(context).caseWsActionMove,
                           foregroundColor: AppTheme.primary,
                           onPressed: () {
                             showSaveOrAttachChartSheet(
@@ -2434,10 +2386,10 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ? PIcons.notifications_active_outlined
                               : PIcons.badge_outlined,
                           label: desig == 'client'
-                              ? (alertsOptIn ? 'Client • Alerts ON' : 'Client')
+                              ? (alertsOptIn ? l10nOf(context).caseWsClientAlertsOn : l10nOf(context).caseWsClient)
                               : (alertsOptIn
-                                  ? 'Alerts ON'
-                                  : 'Designation & Alerts'),
+                                  ? l10nOf(context).caseWsAlertsOn
+                                  : l10nOf(context).caseWsDesignationAlerts),
                           foregroundColor: desig == 'client'
                               ? AppTheme.gold
                               : AppTheme.secondary,
@@ -2450,8 +2402,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             key: Key('case_chart_contact_btn_$cid'),
                             icon: PIcons.contacts_outlined,
                             label: contactInfo != null && !contactInfo.isEmpty
-                                ? 'Contact'
-                                : 'Add Contact',
+                                ? l10nOf(context).caseWsContact
+                                : l10nOf(context).caseWsAddContact,
                             onPressed: _caseId == null
                                 ? null
                                 : () => _showChartContactEditorDialog(ch),
@@ -2461,7 +2413,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           icon: isChartEncrypted
                               ? PIcons.enhanced_encryption_rounded
                               : PIcons.lock_outline_rounded,
-                          label: isChartEncrypted ? 'Lock / Decrypt' : 'Encrypt',
+                          label: isChartEncrypted ? l10nOf(context).caseWsLockDecrypt : l10nOf(context).caseWsEncrypt,
                           foregroundColor: isChartEncrypted
                               ? AppTheme.success
                               : AppTheme.textMuted,
@@ -2477,6 +2429,22 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   ),
                         ),
                         if (!isChartLocked && _caseId != null)
+                          Tooltip(
+                            message: l10nOf(context).photoOptionsFor(label),
+                            child: _chartActionButton(
+                              key: Key('case_chart_photo_btn_$cid'),
+                              icon: PIcons.photo_camera_outlined,
+                              label: ChartPhotoRef.of(ch) == null
+                                  ? l10nOf(context).photoAdd
+                                  : l10nOf(context).photoChange,
+                              onPressed: () async {
+                                final up = await showChartPhotoActions(context,
+                                    caseId: _caseId!, chart: ch);
+                                if (up != null && mounted) setState(() => _caseData = up);
+                              },
+                            ),
+                          ),
+                        if (!isChartLocked && _caseId != null)
                           IconButton(
                             key: Key('edit_chart_$cid'),
                             tooltip: l10nOf(context).chartEditTooltip,
@@ -2486,16 +2454,16 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           ),
                         IconButton(
                           key: Key('delete_chart_$cid'),
-                          tooltip: 'Delete Chart',
+                          tooltip: l10nOf(context).caseWsDeleteChartTooltip,
                           icon: Icon(PIcons.delete_outline_rounded,
                               color: AppTheme.error, size: 19),
                           onPressed: () => _confirmAndSoftDelete(
                             kind: 'chart',
                             itemId: cid,
                             itemLabel: label,
-                            title: 'Move chart "$label" to Recovery Bin?',
+                            title: l10nOf(context).caseWsDeleteChartTitle(label),
                             message:
-                                'You can restore this chart or any of its earlier revisions from the Recovery Bin.',
+                                l10nOf(context).caseWsDeleteChartMessage,
                             performDelete: () =>
                                 ParabolaBridge().deleteCaseChart(
                               caseId: _caseId!,
@@ -2525,14 +2493,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Add at least one chart to run Bi-Wheel comparison.',
+              l10nOf(context).caseWsCompareNeedsChart,
               style: TextStyle(color: AppTheme.textMuted),
             ),
             const SizedBox(height: 12),
             ElevatedButton.icon(
               onPressed: _addChartToCase,
               icon: const Icon(PIcons.add_rounded, size: 18),
-              label: const Text('Add Chart'),
+              label: Text(l10nOf(context).caseAddChartButton),
             ),
           ],
         ),
@@ -2541,7 +2509,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
 
     final options = [
       ..._charts.map((c) => (c['id'] as String, c['label'] as String)),
-      (_liveSkyCompareId, 'Current Sky (Live Transits)'),
+      (_liveSkyCompareId, l10nOf(context).caseWsCurrentSkyLive),
     ];
 
     final chartA = _comparison?['chartA'] as Map<String, dynamic>?;
@@ -2623,7 +2591,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)',
+                l10nOf(context).caseWsMultiWheelHeading,
                 style: TextStyle(
                   color: AppTheme.secondary,
                   fontSize: 10,
@@ -2643,6 +2611,16 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   return FilterChip(
                     key: Key('case_compare_chart_chip_$cid'),
                     selected: selected,
+                    avatar: ChartPhotoRef.of(c) == null
+                        ? null
+                        : ChartAvatar(
+                            caseId: _caseId,
+                            chart: c,
+                            media: _media,
+                            size: 20,
+                            excludeSemantics: true,
+                            fallback: const SizedBox.shrink(),
+                          ),
                     label: Text(
                       selected ? '${idx + 1}. $clabel' : clabel,
                       style: TextStyle(
@@ -2694,7 +2672,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       isExpanded: true,
                       dropdownColor: AppTheme.surfaceHighlight,
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
-                      decoration: const InputDecoration(labelText: 'Inner Wheel (A)'),
+                      decoration: InputDecoration(labelText: l10nOf(context).caseWsInnerWheel),
                       items: options
                           .map((o) => DropdownMenuItem(
                                 value: o.$1,
@@ -2716,7 +2694,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                       isExpanded: true,
                       dropdownColor: AppTheme.surfaceHighlight,
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
-                      decoration: const InputDecoration(labelText: 'Outer Wheel (B)'),
+                      decoration: InputDecoration(labelText: l10nOf(context).caseWsOuterWheel),
                       items: options
                           .map((o) => DropdownMenuItem(
                                 value: o.$1,
@@ -2732,7 +2710,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   ElevatedButton.icon(
                     onPressed: _comparing ? null : _runComparison,
                     icon: const Icon(PIcons.compare_arrows_rounded, size: 17),
-                    label: Text(_comparing ? 'Comparing...' : 'Compare'),
+                    label: Text(_comparing ? l10nOf(context).caseWsComparing : l10nOf(context).caseWsTabCompare),
                   ),
                 ],
               ),
@@ -2752,16 +2730,17 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 children: [
                   _ringLegendPill(
                     manifestRings.isNotEmpty
-                        ? 'Inner: ${manifestRings.first.label}'
-                        : 'Inner Wheel (A)',
+                        ? l10nOf(context).caseWsInnerLegend(manifestRings.first.label)
+                        : l10nOf(context).caseWsInnerWheel,
                     AppTheme.primary,
                   ),
                   for (final r in extraRings)
-                    _ringLegendPill('Ring: ${r.label}', r.color),
+                    _ringLegendPill(l10nOf(context).caseWsRingLegend(r.label), r.color),
                   _ringLegendPill(
                     hasLiveScrubOuter
-                        ? 'Outer Transit: ${formatChartMoment(tlFrame.jdUt, lat: tlFrame.lat, lon: tlFrame.lon, hasLocation: tlFrame.hasLocation)}'
-                        : 'Outer Wheel (B)',
+                        ? l10nOf(context).caseWsOuterTransitLegend(formatChartMoment(tlFrame.jdUt,
+                            lat: tlFrame.lat, lon: tlFrame.lon, hasLocation: tlFrame.hasLocation))
+                        : l10nOf(context).caseWsOuterWheel,
                     AppTheme.secondary,
                   ),
                 ],
@@ -2842,18 +2821,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         runSpacing: 6,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          for (final item in const [
-                            ('10Y', '±5Y Horizon', 'case_compare_span_10y'),
+                          for (final item in [
+                            ('10Y', l10nOf(context).caseWsSpanHorizon, 'case_compare_span_10y'),
                             ('1Y', '±6M', 'case_compare_span_1y'),
                             ('30Y', '±15Y', 'case_compare_span_30y'),
-                            ('LIFE', 'Cycle Map 120Y', 'case_compare_span_life'),
-                            ('FULL', 'Full Ephem', 'case_compare_span_full'),
+                            ('LIFE', l10nOf(context).caseWsSpanCycleMap, 'case_compare_span_life'),
+                            ('FULL', l10nOf(context).caseWsSpanFull, 'case_compare_span_full'),
                           ])
                             ChoiceChip(
                               key: Key(item.$3),
                               label: Text(
                                 item.$1 == 'LIFE'
-                                    ? 'Cycle Map ${_compareLifeYears.round()}Y'
+                                    ? l10nOf(context).caseWsSpanCycleMapYears(_compareLifeYears.round())
                                     : item.$2,
                                 style: const TextStyle(fontSize: 11),
                               ),
@@ -2888,9 +2867,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           ],
           const SizedBox(height: 16),
           _buildCompareSectionCard(
-            'CROSS-ASPECTS (${activeCrossAspects.length})',
+            l10nOf(context).caseWsCrossAspects(activeCrossAspects.length),
             activeCrossAspects.isEmpty
-                ? Text('No exact cross-aspects within orb.',
+                ? Text(l10nOf(context).caseWsNoCrossAspects,
                     style: TextStyle(color: AppTheme.textMuted))
                 : Column(
                     children: List<Widget>.generate(
@@ -2921,9 +2900,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             onTap: () => showTransitTooltipDialog(
                               context,
                               title:
-                                  '${bodyGlyph(bodyA)} $bodyA ${kAspectGlyphs[name] ?? name} ${bodyGlyph(bodyB)} $bodyB$ringTag',
+                                  '${bodyGlyph(bodyA)} ${localizeAstroName(l10nOf(context), bodyA)} ${kAspectGlyphs[name] ?? name} ${bodyGlyph(bodyB)} ${localizeAstroName(l10nOf(context), bodyB)}$ringTag',
                               subtitle:
-                                  '$bodyA ${name.toLowerCase()} $bodyB$ringTag',
+                                  '${localizeAstroName(l10nOf(context), bodyA)} ${localizeAstroName(l10nOf(context), name).toLowerCase()} ${localizeAstroName(l10nOf(context), bodyB)}$ringTag',
                               bodyA: bodyA,
                               bodyB: bodyB,
                               aspectName: name,
@@ -2950,7 +2929,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '${bodyGlyph(bodyA)} $bodyA ${kAspectGlyphs[name] ?? name} ${bodyGlyph(bodyB)} $bodyB$ringTag',
+                                    '${bodyGlyph(bodyA)} ${localizeAstroName(l10nOf(context), bodyA)} ${kAspectGlyphs[name] ?? name} ${bodyGlyph(bodyB)} ${localizeAstroName(l10nOf(context), bodyB)}$ringTag',
                                     style: TextStyle(
                                       color: AppTheme.text,
                                       fontSize: 13.5,
@@ -2966,7 +2945,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                         WrapCrossAlignment.center,
                                     children: [
                                       Text(
-                                        '$name (${orb.toStringAsFixed(2)}°)',
+                                        '${localizeAstroName(l10nOf(context), name)} (${formatDecimal(orb, 2)}°)',
                                         style: TextStyle(
                                           color: col,
                                           fontSize: 11.5,
@@ -2985,7 +2964,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                               BorderRadius.circular(5),
                                         ),
                                         child: Text(
-                                          certain ? 'CERTAIN' : 'TIME-DEP',
+                                          certain ? l10nOf(context).caseWsCertain : l10nOf(context).caseWsTimeDependent,
                                           style: TextStyle(
                                             color: certain
                                                 ? AppTheme.success
@@ -3052,13 +3031,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           const SizedBox(height: 12),
           if (bInA.isNotEmpty)
             _buildCompareSectionCard(
-              'OUTER (B) PLANETS IN INNER (A) HOUSES',
+              l10nOf(context).caseWsOuterInInner,
               _buildOverlayList(bInA),
             ),
           if (aInB.isNotEmpty) ...[
             const SizedBox(height: 12),
             _buildCompareSectionCard(
-              'INNER (A) PLANETS IN OUTER (B) HOUSES',
+              l10nOf(context).caseWsInnerInOuter,
               _buildOverlayList(aInB),
             ),
           ],
@@ -3075,15 +3054,15 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
         key: const Key('cycle_map_framing_dialog'),
-        title: const Text('Orbital Cycle Map'),
+        title: Text(l10nOf(context).caseWsCycleMapTitle),
         content: Text(
-          'Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.',
+          l10nOf(context).caseWsCycleMapBody,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12, height: 1.4),
         ),
         actions: [
           CupertinoDialogAction(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10nOf(context).actionCancel),
           ),
           CupertinoDialogAction(
             isDefaultAction: true,
@@ -3097,7 +3076,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               });
               _syncCompareTimeline(forceImmediate: true);
             },
-            child: const Text('Open Cycle Map'),
+            child: Text(l10nOf(context).caseWsOpenCycleMap),
           ),
         ],
       ),
@@ -3135,8 +3114,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       return _buildLockedPlaceholderCard(
         scopeKind: 'case',
         caseId: _caseId ?? '',
-        title: 'Case Notes are Locked',
-        subtitle: 'Unlock this encrypted case to read or add notes.',
+        title: l10nOf(context).caseWsNotesLockedTitle,
+        subtitle: l10nOf(context).caseWsNotesLockedSubtitle,
       );
     }
     final sorted = List<Map<String, dynamic>>.from(_notes)
@@ -3156,7 +3135,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             children: [
               Expanded(
                 child: Text(
-                  'INVESTIGATION NOTES & SYNTHESIS',
+                  l10nOf(context).caseWsNotesHeading,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 11,
@@ -3168,7 +3147,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               ElevatedButton.icon(
                 onPressed: () => _openNoteDialog(),
                 icon: const Icon(PIcons.note_add_rounded, size: 16),
-                label: const Text('New Note'),
+                label: Text(l10nOf(context).caseWsNewDocument),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                key: const Key('case_journal_entry'),
+                onPressed: _openJournalEntry,
+                icon: const Icon(Icons.auto_stories_outlined, size: 16),
+                label: Text(l10nOf(context).caseWsJournalEntry),
               ),
             ],
           ),
@@ -3177,7 +3163,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           child: sorted.isEmpty
               ? Center(
                   child: Text(
-                    'No notes saved in this case yet.',
+                    l10nOf(context).caseWsNoNotes,
                     style: TextStyle(color: AppTheme.textMuted),
                   ),
                 )
@@ -3197,7 +3183,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         scopeKind: 'note',
                         itemId: noteId,
                         label: noteTitle,
-                        title: '$noteTitle (Encrypted Note)',
+                        title: l10nOf(context).caseWsEncryptedNote('$noteTitle'),
                       );
                     }
                     return Container(
@@ -3239,19 +3225,19 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 label: noteTitle,
                                 isEncrypted: noteEncrypted,
                                 isLocked: noteLocked,
-                                encryptTooltip: 'Encrypt Note Alone',
-                                manageTooltip: 'Manage Note Encryption / Lock',
+                                encryptTooltip: l10nOf(context).caseWsEncryptNote,
+                                manageTooltip: l10nOf(context).caseWsManageNoteEncryption,
                                 size: 18,
                                 compact: false,
                               ),
                               IconButton(
-                                tooltip: 'Edit Note',
+                                tooltip: l10nOf(context).caseWsEditNote,
                                 icon: Icon(PIcons.edit_outlined,
                                     size: 18, color: AppTheme.textMuted),
                                 onPressed: () => _openNoteDialog(n),
                               ),
                               IconButton(
-                                tooltip: 'Delete Note',
+                                tooltip: l10nOf(context).caseWsDeleteNote,
                                 icon: Icon(PIcons.delete_outline_rounded,
                                     size: 18, color: AppTheme.error),
                                 onPressed: () {
@@ -3263,9 +3249,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                     itemId: noteId,
                                     itemLabel: noteTitle,
                                     title:
-                                        'Move note "$noteTitle" to Recovery Bin?',
+                                        l10nOf(context).caseWsDeleteNoteTitle('$noteTitle'),
                                     message:
-                                        'The note will be kept safely in the Recovery Bin until you restore or purge it.',
+                                        l10nOf(context).caseWsDeleteNoteMessage,
                                     performDelete: () =>
                                         ParabolaBridge().deleteCaseNote(
                                       caseId: _caseId!,
@@ -3300,8 +3286,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       return _buildLockedPlaceholderCard(
         scopeKind: 'case',
         caseId: _caseId ?? '',
-        title: 'Saved ZR Sessions are Locked',
-        subtitle: 'Unlock this encrypted case to view Zodiacal Releasing studies.',
+        title: l10nOf(context).caseWsZrLockedTitle,
+        subtitle: l10nOf(context).caseWsZrLockedSubtitle,
       );
     }
     if (_zrPages.isEmpty) {
@@ -3309,7 +3295,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap "SAVE TO CASE".',
+            l10nOf(context).caseWsNoZr,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
           ),
@@ -3333,7 +3319,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             scopeKind: 'zr_page',
             itemId: zrId,
             label: zrTitle,
-            title: '$zrTitle (Encrypted ZR Study)',
+            title: l10nOf(context).caseWsEncryptedZr('$zrTitle'),
           );
         }
         final chartId = zp['chartId'] as String?;
@@ -3400,11 +3386,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     label: zrTitle,
                     isEncrypted: zrEncrypted,
                     isLocked: zrLocked,
-                    encryptTooltip: 'Encrypt ZR Study Alone',
-                    manageTooltip: 'Manage ZR Encryption / Lock',
+                    encryptTooltip: l10nOf(context).caseWsEncryptZr,
+                    manageTooltip: l10nOf(context).caseWsManageZrEncryption,
                   ),
                   IconButton(
-                    tooltip: 'Delete ZR Page',
+                    tooltip: l10nOf(context).caseWsDeleteZr,
                     icon: Icon(PIcons.delete_outline_rounded,
                         color: AppTheme.error),
                     onPressed: () {
@@ -3415,9 +3401,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         kind: 'zr_page',
                         itemId: zrId,
                         itemLabel: zrTitle,
-                        title: 'Move ZR page "$zrTitle" to Recovery Bin?',
+                        title: l10nOf(context).caseWsDeleteZrTitle('$zrTitle'),
                         message:
-                            'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.',
+                            l10nOf(context).caseWsDeleteZrMessage,
                         performDelete: () => ParabolaBridge().deleteCaseZrPage(
                           caseId: _caseId!,
                           zrId: zrId,
@@ -3441,7 +3427,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(
-                'No viewer found for "$filename" — try Share to send to another app.')),
+                l10nOf(context).caseWsNoViewer(filename))),
       );
     }
   }
@@ -3461,8 +3447,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       return _buildLockedPlaceholderCard(
         scopeKind: 'case',
         caseId: _caseId ?? '',
-        title: 'Case Media is Locked',
-        subtitle: 'Unlock this encrypted case to view encrypted attachments.',
+        title: l10nOf(context).caseWsMediaLockedTitle,
+        subtitle: l10nOf(context).caseWsMediaLockedSubtitle,
       );
     }
     return Column(
@@ -3478,7 +3464,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               runSpacing: 8,
               children: [
                 Text(
-                  'CASE EVIDENCE, DOCUMENTS & IMAGES',
+                  l10nOf(context).caseWsMediaHeading,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 11,
@@ -3489,7 +3475,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ElevatedButton.icon(
                   onPressed: _attachMediaDialog,
                   icon: const Icon(PIcons.attach_file_rounded, size: 16),
-                  label: const Text('Attach File'),
+                  label: Text(l10nOf(context).caseWsAttachFile),
                 ),
               ],
             ),
@@ -3499,7 +3485,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           child: _media.isEmpty
               ? Center(
                   child: Text(
-                    'No media files attached to this case yet.',
+                    l10nOf(context).caseWsNoMedia,
                     style: TextStyle(color: AppTheme.textMuted),
                   ),
                 )
@@ -3522,7 +3508,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                         scopeKind: 'media',
                         itemId: mediaId,
                         label: filename,
-                        title: '$filename (Encrypted Media)',
+                        title: l10nOf(context).caseWsEncryptedMedia('$filename'),
                       );
                     }
 
@@ -3593,7 +3579,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 fontWeight: FontWeight.w700),
                           ),
                           subtitle: Text(
-                            '${caption?.isNotEmpty == true ? '$caption • ' : ''}$kb KB${isMediaEncrypted ? " • Encrypted" : ""}',
+                            '${caption?.isNotEmpty == true ? '$caption • ' : ''}$kb KB${isMediaEncrypted ? l10nOf(context).caseWsEncryptedSuffix : ''}',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -3644,7 +3630,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                                   icon: const Icon(
                                                       PIcons.share_rounded,
                                                       size: 16),
-                                                  label: const Text('Share'),
+                                                  label: Text(l10nOf(context).caseWsShare),
                                                 ),
                                                 OutlinedButton.icon(
                                                   onPressed: () =>
@@ -3653,12 +3639,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                                   icon: const Icon(
                                                       PIcons.open_in_new_rounded,
                                                       size: 16),
-                                                  label: const Text('Open'),
+                                                  label: Text(l10nOf(context).actionOpen),
                                                 ),
                                                 TextButton(
                                                   onPressed: () =>
                                                       Navigator.pop(ctx),
-                                                  child: const Text('Close'),
+                                                  child: Text(l10nOf(context).actionClose),
                                                 ),
                                               ],
                                             ),
@@ -3681,13 +3667,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 label: filename,
                                 isEncrypted: isMediaEncrypted,
                                 isLocked: isMediaLocked,
-                                encryptTooltip: 'Encrypt Media Alone',
-                                manageTooltip: 'Manage Media Encryption / Lock',
+                                encryptTooltip: l10nOf(context).caseWsEncryptMedia,
+                                manageTooltip: l10nOf(context).caseWsManageMediaEncryption,
                               ),
                               if (absPath.isNotEmpty || isMediaEncrypted)
                                 IconButton(
                                   visualDensity: AppDensity.compact,
-                                  tooltip: 'Share File',
+                                  tooltip: l10nOf(context).caseWsShareFile,
                                   icon: Icon(PIcons.share_rounded,
                                       color: AppTheme.secondary, size: 19),
                                   onPressed: () => _shareMediaItem(
@@ -3695,7 +3681,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 ),
                               IconButton(
                                 visualDensity: AppDensity.compact,
-                                tooltip: 'Remove Media',
+                                tooltip: l10nOf(context).caseWsRemoveMedia,
                                 icon: Icon(PIcons.delete_outline_rounded,
                                     color: AppTheme.error, size: 20),
                                 onPressed: () {
@@ -3705,9 +3691,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                     itemId: mediaId,
                                     itemLabel: filename,
                                     title:
-                                        'Move media "$filename" to Recovery Bin?',
+                                        l10nOf(context).caseWsDeleteMediaTitle(filename),
                                     message:
-                                        'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.',
+                                        l10nOf(context).caseWsDeleteMediaMessage,
                                     performDelete: () =>
                                         ParabolaBridge().deleteCaseMedia(
                                       caseId: _caseId!,
@@ -3861,13 +3847,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               key: buttonKey,
               onPressed: onUnlock,
               icon: Icon(buttonIcon, size: 16),
-              label: const Text('Unlock'),
+              label: Text(l10nOf(context).caseWsUnlock),
             )
           else
             ElevatedButton(
               key: buttonKey,
               onPressed: onUnlock,
-              child: const Text('Unlock'),
+              child: Text(l10nOf(context).caseWsUnlock),
             ),
         ],
       ),
@@ -3923,7 +3909,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     isLocked: true,
                   ),
                   icon: const Icon(PIcons.lock_open_rounded),
-                  label: const Text('Unlock Item'),
+                  label: Text(l10nOf(context).caseWsUnlockItem),
                 ),
               ],
             ),
@@ -3964,9 +3950,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         if (!mounted) return;
         if (platKey == null || platKey.isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text(
-                'No legacy Linux Keyring key found for this item.',
+                l10nOf(context).caseWsNoKeyringKey,
               ),
             ),
           );
@@ -3987,7 +3973,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         } catch (e) {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Unlock failed: $e')),
+              SnackBar(content: Text(l10nOf(context).caseWsUnlockFailed('$e'))),
             );
           }
         }
@@ -3999,9 +3985,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       final res = await showPassphrasePromptDialog(
         context,
         dialogKey: const Key('unlock_item_dialog'),
-        title: 'Unlock $label',
-        fieldLabel: 'Item Passphrase',
-        submitLabel: 'Unlock',
+        title: l10nOf(context).caseWsUnlockTitle(label),
+        fieldLabel: l10nOf(context).caseWsItemPassphrase,
+        submitLabel: l10nOf(context).caseWsUnlock,
         fieldKey: const Key('unlock_item_passphrase_field'),
         submitKey: const Key('unlock_item_passphrase_btn'),
         platformBtnKey: const Key('unlock_item_platform_btn'),
@@ -4017,7 +4003,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         platKey = await ParabolaPlatformService.instance
             .authenticateAndGetPlatformKey(
           keyId: keyId,
-          reason: 'Unlock "$label"',
+          reason: l10nOf(context).caseWsUnlockReason(label),
         );
         if (!mounted || platKey == null || platKey.isEmpty) return;
       }
@@ -4037,7 +4023,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Unlock failed: $e')),
+            SnackBar(content: Text(l10nOf(context).caseWsUnlockFailed('$e'))),
           );
         }
       }
@@ -4061,7 +4047,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         platKey = await ParabolaPlatformService.instance
             .authenticateAndGetPlatformKey(
           keyId: alias,
-          reason: 'Protect "$label" with your device lock',
+          reason: l10nOf(context).caseWsProtectReason(label),
         );
         if (!mounted || platKey == null || platKey.isEmpty) return;
       }
@@ -4083,7 +4069,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Encryption failed: $e')),
+            SnackBar(content: Text(l10nOf(context).caseWsEncryptionFailed('$e'))),
           );
         }
       }
@@ -4094,10 +4080,10 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
-        title: Text('Security: $label',
+        title: Text(l10nOf(context).caseWsSecurityTitle(label),
             style: TextStyle(color: AppTheme.text, fontSize: 16)),
         content: Text(
-          'This $scopeKind is encrypted and currently unlocked in memory.',
+          l10nOf(context).caseWsSecurityBody(scopeKind),
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
         ),
         actions: [
@@ -4105,17 +4091,17 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             isDefaultAction: true,
             key: const Key('item_lock_now_btn'),
             onPressed: () => Navigator.pop(ctx, 'lock'),
-            child: const Text('Lock Now'),
+            child: Text(l10nOf(context).caseWsLockNow),
           ),
           CupertinoDialogAction(
             isDestructiveAction: true,
             key: const Key('item_decrypt_perm_btn'),
             onPressed: () => Navigator.pop(ctx, 'decrypt'),
-            child: const Text('Remove Encryption'),
+            child: Text(l10nOf(context).caseWsRemoveEncryption),
           ),
           CupertinoDialogAction(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel')),
+              child: Text(l10nOf(context).actionCancel)),
         ],
       ),
     );
@@ -4148,7 +4134,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Could not remove encryption: $e')),
+            SnackBar(content: Text(l10nOf(context).caseWsRemoveEncryptionFailed('$e'))),
           );
         }
       }
@@ -4188,14 +4174,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   desig == 'client'
-                      ? 'Opt-in to Client Check-In Alerts'
-                      : 'Enable Proactive Alerts for this Chart',
+                      ? l10nOf(context).caseWsClientAlertsOptIn
+                      : l10nOf(context).caseWsChartAlertsOptIn,
                   style: TextStyle(color: AppTheme.text, fontSize: 13),
                 ),
                 subtitle: Text(
                   desig == 'client'
                       ? 'Prompts e.g. "${ch['label']}\'s Saturn Return is coming up; check in?"'
-                      : 'Sends upcoming lunations, transits & lifecycle returns.',
+                      : l10nOf(context).caseWsAlertsDescription,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 value: alertsOptIn,
@@ -4206,11 +4192,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+                child: Text(l10nOf(context).actionCancel)),
             ElevatedButton(
               key: const Key('chart_designation_save_btn'),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Save'),
+              child: Text(l10nOf(context).actionSave),
             ),
           ],
         ),
@@ -4275,7 +4261,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   formCtrl.populateFromSystemContact(picked));
                             },
                             icon: const Icon(PIcons.contacts_outlined, size: 15),
-                            label: const Text('Import OS Contact'),
+                            label: Text(l10nOf(context).caseWsImportOsContact),
                           ),
                         if (_contactsCaps.canExport)
                           OutlinedButton.icon(
@@ -4293,22 +4279,22 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 ScaffoldMessenger.of(ctx).showSnackBar(
                                   SnackBar(
                                     content: Text(ok
-                                        ? 'Exported contact to device Contacts.'
-                                        : 'Could not export contact to device.'),
+                                        ? l10nOf(context).caseWsContactExported
+                                        : l10nOf(context).caseWsContactExportFailed),
                                   ),
                                 );
                               }
                             },
                             icon: const Icon(PIcons.person_add_alt_1_outlined,
                                 size: 15),
-                            label: const Text('Export to Contacts'),
+                            label: Text(l10nOf(context).caseWsExportToContacts),
                           ),
                         OutlinedButton.icon(
                           key: const Key('contact_export_vcf_btn'),
                           onPressed: () => Navigator.pop(ctx, 'export_vcf'),
                           icon:
                               const Icon(PIcons.contact_page_outlined, size: 15),
-                          label: const Text('Export .vcf'),
+                          label: Text(l10nOf(context).caseWsExportVcf),
                         ),
                       ],
                     ),
@@ -4324,11 +4310,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancel')),
+                  child: Text(l10nOf(context).actionCancel)),
               ElevatedButton(
                 key: const Key('contact_editor_save_btn'),
                 onPressed: () => Navigator.pop(ctx, 'save'),
-                child: const Text('Save Contact'),
+                child: Text(l10nOf(context).caseWsSaveContact),
               ),
             ],
           ),
@@ -4416,9 +4402,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       return _buildLockedPlaceholderCard(
         scopeKind: 'case',
         caseId: _caseId ?? '',
-        title: 'Case Calculations are Locked',
+        title: l10nOf(context).caseWsCalcLockedTitle,
         subtitle:
-            'Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.',
+            l10nOf(context).caseWsCalcLockedSubtitle,
       );
     }
     final devEnabled = AppThemeController.instance.developerOptionsEnabled;
@@ -4431,7 +4417,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
             children: [
               Expanded(
                 child: Text(
-                  'SAVED `.pcalc.json` SCRIPT CALCULATIONS (${calcs.length})',
+                  l10nOf(context).caseWsCalcHeading(calcs.length),
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 11,
@@ -4456,7 +4442,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                     });
                   },
                   icon: const Icon(PIcons.code_rounded, size: 16),
-                  label: const Text('New Calculation'),
+                  label: Text(l10nOf(context).caseWsNewCalculation),
                 ),
             ],
           ),
@@ -4466,8 +4452,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               ? Center(
                   child: Text(
                     devEnabled
-                        ? 'No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.'
-                        : 'No saved calculations in this Case.',
+                        ? l10nOf(context).caseWsNoCalcsPowerGlove
+                        : l10nOf(context).caseWsNoCalcs,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
                   ),
@@ -4493,8 +4479,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           leading:
                               Icon(PIcons.lock_rounded, color: AppTheme.warning),
                           title: Text('${calc['title']}'),
-                          subtitle: const Text(
-                            'Encrypted `.pcalc.json` item is locked.',
+                          subtitle: Text(
+                            l10nOf(context).caseWsCalcLocked,
                           ),
                           trailing: ElevatedButton(
                             onPressed: () => _showItemSecurityDialog(
@@ -4505,7 +4491,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               isEncrypted: true,
                               isLocked: true,
                             ),
-                            child: const Text('Unlock'),
+                            child: Text(l10nOf(context).caseWsUnlock),
                           ),
                         ),
                       );
@@ -4560,14 +4546,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   label: '${calc['title']}',
                                   isEncrypted: encrypted,
                                   isLocked: false,
-                                  encryptTooltip: 'Encrypt Calculation',
-                                  manageTooltip: 'Manage Encryption',
+                                  encryptTooltip: l10nOf(context).caseWsEncryptCalc,
+                                  manageTooltip: l10nOf(context).caseWsManageEncryption,
                                   iconColor: AppTheme.secondary,
                                   size: 18,
                                   compact: false,
                                 ),
                                 IconButton(
-                                  tooltip: 'Export / Send Calculation',
+                                  tooltip: l10nOf(context).caseWsExportCalc,
                                   icon: Icon(PIcons.ios_share_rounded,
                                       size: 18, color: AppTheme.primary),
                                   onPressed: () => showExportAndSendSheet(
@@ -4580,7 +4566,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: 'Move Calculation to Recovery Bin',
+                                  tooltip: l10nOf(context).caseWsMoveCalcToBin,
                                   icon: Icon(PIcons.delete_outline,
                                       size: 18, color: AppTheme.error),
                                   onPressed: () {
@@ -4674,7 +4660,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   },
                                   icon: const Icon(PIcons.edit_note_rounded,
                                       size: 16),
-                                  label: const Text('Re-run in PowerGlove Studio'),
+                                  label: Text(l10nOf(context).caseWsRerunPowerGlove),
                                 ),
                               ),
                             ],

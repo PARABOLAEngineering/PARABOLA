@@ -95,6 +95,7 @@ class _TabbedChartWorkspaceScreenState
   }
 
   Future<void> _showAddTabSheet() async {
+    final l10n = l10nOf(context);
     final caseCharts = <Map<String, dynamic>>[];
     if (_sessionCaseId != null && ParabolaBridge.isAvailable) {
       try {
@@ -128,7 +129,7 @@ class _TabbedChartWorkspaceScreenState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Open New Chart Tab',
+                    l10n.chartTabsOpenNewTitle,
                     style: TextStyle(
                       color: AppTheme.text,
                       fontSize: 15,
@@ -139,11 +140,11 @@ class _TabbedChartWorkspaceScreenState
                   ListTile(
                     key: const Key('tab_add_now_sky_btn'),
                     leading: Icon(PIcons.public_rounded, color: AppTheme.primary),
-                    title: const Text('Current Sky (Now)'),
+                    title: Text(l10n.chartTabsCurrentSkyNow),
                     subtitle: Text(
                       _sessionCaseId != null
-                          ? 'Opens unsaved transit/moment tab or save into case'
-                          : 'Opens in a new unsaved scratch tab',
+                          ? l10n.chartTabsCurrentSkyCaseHint
+                          : l10n.chartTabsCurrentSkyScratchHint,
                       style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                     ),
                     onTap: () {
@@ -178,9 +179,9 @@ class _TabbedChartWorkspaceScreenState
                     key: const Key('tab_add_mass_import_btn'),
                     leading: Icon(PIcons.auto_awesome_rounded,
                         color: AppTheme.secondary),
-                    title: const Text('Mass Import / Paste / AI Extract'),
+                    title: Text(l10n.chartTabsMassImport),
                     subtitle: Text(
-                      'Import from rival apps, URLs, or text into tabs',
+                      l10n.chartTabsMassImportHint,
                       style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                     ),
                     onTap: () {
@@ -202,7 +203,7 @@ class _TabbedChartWorkspaceScreenState
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Text(
-                        'CHARTS IN THIS CASE',
+                        l10n.chartTabsChartsInCase,
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 11,
@@ -287,6 +288,7 @@ class _TabbedChartWorkspaceScreenState
   }
 
   Future<void> _showTabSwitcherSheet(List<ChartTabEntry> tabs, int activeIdx) {
+    final l10n = l10nOf(context);
     return showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppTheme.surface,
@@ -306,7 +308,7 @@ class _TabbedChartWorkspaceScreenState
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Open Chart Tabs (${tabs.length})',
+                      l10n.chartTabsOpenTabsTitle(tabs.length),
                       style: TextStyle(
                         color: AppTheme.text,
                         fontSize: 15,
@@ -340,14 +342,14 @@ class _TabbedChartWorkspaceScreenState
                       title: Text(t.label, overflow: TextOverflow.ellipsis),
                       subtitle: Text(
                         t.isSaved
-                            ? 'Saved in ${t.caseTitle ?? t.caseId ?? "Case"}'
-                            : 'Unsaved chart tab',
+                            ? l10n.chartTabsSavedIn(t.caseTitle ?? t.caseId ?? l10n.chartTabsCaseFallback)
+                            : l10n.chartTabsUnsavedTab,
                         style:
                             TextStyle(fontSize: 11, color: AppTheme.textMuted),
                         overflow: TextOverflow.ellipsis,
                       ),
                       trailing: IconButton(
-                        tooltip: 'Close tab',
+                        tooltip: l10n.chartTabsCloseTab,
                         icon: const Icon(PIcons.close_rounded, size: 18),
                         onPressed: () {
                           _session.closeTab(_sessionCaseId, t.tabId);
@@ -375,6 +377,7 @@ class _TabbedChartWorkspaceScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final tabs = _session.tabsFor(_sessionCaseId);
     final activeIdx = _session.activeIndexFor(_sessionCaseId);
     final activeTab = tabs.isNotEmpty ? tabs[activeIdx] : null;
@@ -390,14 +393,14 @@ class _TabbedChartWorkspaceScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              activeTab?.label ?? (_sessionCaseTitle ?? 'Chart Tabs'),
+              activeTab?.label ?? (_sessionCaseTitle ?? l10n.chartTabsTitle),
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
               overflow: TextOverflow.ellipsis,
             ),
             Text(
               _sessionCaseId != null
-                  ? 'Case: ${_sessionCaseTitle ?? _sessionCaseId}'
-                  : 'Unsaved Scratch Workspace',
+                  ? l10n.chartTabsCaseSubtitle('${_sessionCaseTitle ?? _sessionCaseId}')
+                  : l10n.chartTabsScratchWorkspace,
               style: TextStyle(fontSize: 10, color: AppTheme.textMuted),
               overflow: TextOverflow.ellipsis,
             ),
@@ -409,8 +412,8 @@ class _TabbedChartWorkspaceScreenState
             IconButton(
               key: const Key('tab_workspace_attach_btn'),
               tooltip: activeTab.isSaved
-                  ? 'Move / Attach / Unattach'
-                  : 'Save Chart to Case',
+                  ? l10n.chartTabsMoveAttach
+                  : l10n.chartTabsSaveToCase,
               icon: Icon(
                 activeTab.isSaved
                     ? PIcons.folder_shared_rounded
@@ -450,7 +453,7 @@ class _TabbedChartWorkspaceScreenState
             ),
           IconButton(
             key: const Key('case_chart_tab_switcher_btn'),
-            tooltip: 'Switch open chart tabs (${tabs.length})',
+            tooltip: l10n.chartTabsSwitchTooltip(tabs.length),
             icon: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -483,7 +486,7 @@ class _TabbedChartWorkspaceScreenState
           ),
           IconButton(
             key: const Key('case_chart_add_tab_btn'),
-            tooltip: 'Open new chart tab',
+            tooltip: l10n.chartTabsOpenNewTooltip,
             icon: const Icon(PIcons.add_box_outlined),
             onPressed: _showAddTabSheet,
           ),
@@ -610,14 +613,14 @@ class _TabbedChartWorkspaceScreenState
                       size: 42, color: AppTheme.textMuted),
                   const SizedBox(height: 10),
                   Text(
-                    'No chart tabs open.',
+                    l10n.chartTabsNoneOpen,
                     style: TextStyle(color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
                     onPressed: _showAddTabSheet,
                     icon: const Icon(PIcons.add_rounded, size: 18),
-                    label: const Text('Open Chart Tab'),
+                    label: Text(l10n.chartTabsOpenTab),
                   ),
                 ],
               ),

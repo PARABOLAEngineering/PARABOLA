@@ -35,6 +35,58 @@ pub struct TraditionLensInfo {
     pub is_builtin: bool,
     pub article_count: usize,
     pub factoid_count: usize,
+    /// "astrological", or "adjacent" for a neighbouring system (Human Design, tarot, …)
+    /// that the user switches on and that is labelled as separate from astrology.
+    #[serde(default = "default_lens_kind")]
+    pub kind: String,
+}
+
+fn default_lens_kind() -> String {
+    "astrological".to_string()
+}
+
+/// A neighbouring system that plugs into the knowledge base as an optional lens:
+/// hidden articles under its own slug prefix, plus factoids it adds to built-in
+/// articles. Off until the user turns on the experiment with the same id. New
+/// systems (numerology, …) join by adding a module and a row here, a lens row in
+/// `BUILTIN_TRADITION_LENSES`, and the id in `ui_theme::HIDDEN_EXPERIMENTS`.
+pub struct AdjacentSystem {
+    pub id: &'static str,
+    pub slug_prefix: &'static str,
+    pub articles: fn() -> &'static [KnowledgeArticle],
+    pub factoids_for: fn(&str) -> Vec<TraditionFactoid>,
+}
+
+pub const ADJACENT_SYSTEMS: &[AdjacentSystem] = &[
+    AdjacentSystem {
+        id: crate::knowledge_human_design::EXPERIMENT_ID,
+        slug_prefix: crate::knowledge_human_design::SLUG_PREFIX,
+        articles: crate::knowledge_human_design::articles,
+        factoids_for: |_| Vec::new(),
+    },
+    AdjacentSystem {
+        id: crate::knowledge_tarot::EXPERIMENT_ID,
+        slug_prefix: crate::knowledge_tarot::SLUG_PREFIX,
+        articles: crate::knowledge_tarot::articles,
+        factoids_for: crate::knowledge_tarot::factoids_for,
+    },
+    AdjacentSystem {
+        id: crate::numerology::EXPERIMENT_ID,
+        slug_prefix: crate::numerology::SLUG_PREFIX,
+        articles: crate::numerology::articles,
+        factoids_for: crate::numerology::factoids_for,
+    },
+];
+
+fn adjacent_system(id: &str) -> Option<&'static AdjacentSystem> {
+    ADJACENT_SYSTEMS.iter().find(|a| a.id == id)
+}
+
+fn unlocked_adjacent_systems(vault_root: &Path) -> Vec<&'static AdjacentSystem> {
+    ADJACENT_SYSTEMS
+        .iter()
+        .filter(|a| crate::ui_theme::is_experiment_unlocked_in_root(vault_root, a.id))
+        .collect()
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -921,7 +973,7 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "Orbital overtaking parallax • Stationary inflection points (dλ/dt = 0)",
         symbol: "℞",
         astronomy: "Planets never physically reverse in their heliocentric orbits. Apparent retrograde motion occurs purely from relative Earth–planet parallax as a faster inner orbit overtakes a slower outer orbit: just as a faster car passing another on a highway makes the slower car briefly appear to drift backward against distant mountains, Earth overtaking Mars, Jupiter, or Saturn reverses their apparent westward-to-eastward track against background constellations. Superior planets always reach minimum Earth distance and peak visual brilliance squarely around retrograde midpoint (solar opposition).",
-        astrology: "Retrograde stations (S℞ / SD) mark inflection zeros of ecliptic speed (dλ/dt = 0) along the synodic cycle, emphasized in classical planetary visibility doctrines as peaks of brightness (acronychal rising) for outer planets and unseen interior passes for Venus and Mercury.",
+        astrology: "Retrograde stations (S℞ / SD) mark inflection zeros of ecliptic speed (dλ/dt = 0) along the synodic cycle, emphasized in classical planetary visibility doctrines as peaks of brightness (acronychal rising) for outer planets and unseen interior passes for Venus and Mercury. Interpretively, a station emphasises the planet's significations, and tradition reads retrograde planets as working inward or with delays, which suits review, revision and finishing old business.",
         preparation_notes: "Drag any planet smoothly in PARABOLA's Watch-Hand Winding mode to watch superior planets reverse cleanly across oppositions and inferior planets loop around conjunctions.",
         keywords: &[
             "Retrograde",
@@ -1161,8 +1213,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "~29.46-year sidereal/tropical orbital period return",
         symbol: "♄",
         astronomy: "Saturn completes one heliocentric orbit in ~29.457 Julian years (~10,759 days). Because Earth overtakes Saturn roughly every 378 days, a Saturn Return commonly manifests as either a single clean direct transit or a three-pass retrograde sequence spanning 8 to 11 months. Approaching alerts fire at a 5° applying orb—roughly 3 to 6 months before first exact conjunction—when transiting Saturn enters the active return corridor.",
-        astrology: "Historically studied around ~29.5, ~59, and ~88.5 years of age as Saturn returns to the ecliptic longitude it held at birth.",
-        preparation_notes: "Audit where time, labor, and obligations are overextended. When Saturn enters the 5° applying pre-exact shadow ('about to begin'), document existing commitments before the first exact station clarifies what remains sustainable.",
+        astrology: "Historically studied around ~29.5, ~59, and ~88.5 years of age as Saturn returns to the ecliptic longitude it held at birth. Tradition treats it as a demanding passage: Saturn's significations of limits, duty, time and consequence come due, so what rests on shaky ground tends to show its cracks while what is sound is confirmed. It is time-limited (roughly a year across its passes) and is often remembered afterwards as the point where adult structure and self-respect took shape.",
+        preparation_notes: "Audit where time, labor, and obligations are overextended. When Saturn enters the 5° applying pre-exact shadow ('about to begin'), document existing commitments before the first exact station clarifies what remains sustainable. People traditionally work with this period by simplifying, keeping promises small and real, asking for help early, and choosing one or two long-term commitments to build on. See kb://transits/challenging-periods for how PARABOLA frames hard periods.",
         keywords: &[
             "Saturn Return",
             "Age 29",
@@ -1177,6 +1229,7 @@ const ARTICLES: &[ArticleDef] = &[
             "kb://transits/saturn-opposition",
             "kb://transits/saturn-square",
             "kb://cycles/saturn-pluto",
+            "kb://transits/challenging-periods",
         ],
         preset_query_key: Some("saturn_return_approaching"),
         image_asset: Some("assets/knowledge/nasa/saturn.jpg"),
@@ -1197,8 +1250,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "~14.7-year half-cycle culmination & polarity check",
         symbol: "♄",
         astronomy: "Occurs halfway between Saturn Returns (~14.5–15 years after birth or previous return) when transiting Saturn stands 180° opposite natal Saturn's ecliptic longitude, often involving up to three exact passes across retrograde motion.",
-        astrology: "Illuminates outward results and relational counterweights to the foundations laid at the prior Saturn Return or birth. External pressures mirror whether chosen responsibilities match inner purpose.",
-        preparation_notes: "Compare current obligations against commitments started ~7 or ~14 years ago; adjust unsustainable workloads before pruning becomes involuntary.",
+        astrology: "Illuminates outward results and relational counterweights to the foundations laid at the prior Saturn Return or birth. External pressures mirror whether chosen responsibilities match inner purpose. Traditionally it is felt as pressure from outside (other people, institutions, deadlines) asking you to account for your choices.",
+        preparation_notes: "Compare current obligations against commitments started ~7 or ~14 years ago and renegotiate what has become unsustainable while you still have room to choose. The pressure eases as Saturn moves on, and what you rebalance now tends to hold.",
         keywords: &[
             "Saturn Opposition",
             "Half Return",
@@ -1226,8 +1279,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "Opening (~7.3y) & closing (~22.1y) quarter-cycle pivots",
         symbol: "♄",
         astronomy: "Occurs at ±90° (~7.3 years and ~22.1 years into the 29.46-year Saturn cycle) when Saturn forms an exact quadrature to its natal longitude.",
-        astrology: "Acts as a structural stress test: the waxing square demands assertive action to build real form, while the waning square clears obsolete obligations ahead of the upcoming Saturn Return.",
-        preparation_notes: "Focus on bottleneck elimination and skill consolidation rather than sweeping overexpansion.",
+        astrology: "Acts as a structural stress test: the waxing square demands assertive action to build real form, while the waning square clears obsolete obligations ahead of the upcoming Saturn Return. It is traditionally uncomfortable, and the friction is informative: it shows where effort is needed.",
+        preparation_notes: "Focus on bottleneck elimination and skill consolidation rather than sweeping overexpansion. Work on one stuck point at a time; the pressure peaks around the exact passes and then lifts.",
         keywords: &[
             "Saturn Square",
             "Crisis in Action",
@@ -1248,6 +1301,43 @@ const ARTICLES: &[ArticleDef] = &[
         nasa_url: Some("https://science.nasa.gov/saturn/"),
         science_facts: &[],
         sources: &["NASA Saturn Fact Sheet"],
+    },
+    ArticleDef {
+        slug: "kb://transits/challenging-periods",
+        category: "transits",
+        title: "Challenging Periods: How PARABOLA Frames Them",
+        subtitle: "Honest about hard significations, framed around what you can do",
+        symbol: "♄",
+        astronomy: "Every timing technique PARABOLA uses (transits, returns, eclipses, stations, dashas, profections) measures a finite window: an orb that opens and closes, or a period with a start and an end date. Nothing in the sky stays exact forever.",
+        astrology: "Tradition is clear that some configurations are hard: Saturn returns, squares and oppositions; Saturn, Mars, Rahu and Ketu dashas and sub-periods; Sade Sati; eclipses on natal points; combust, debilitated or stationing planets; malefics in the 6th, 8th or 12th. PARABOLA names these plainly instead of softening them away. It also follows the older teaching that a difficult significator shows where effort, discipline and attention are needed, not a fixed outcome: results depend on the whole chart, and the same Saturn that delays also builds. PARABOLA does not predict illness, accidents, money or legal outcomes, and it does not promise that everything will turn out fine.",
+        preparation_notes: "When a hard period shows up: 1. Read what it traditionally signifies, in plain words. 2. Check its window: when it starts, peaks and ends. 3. Ask what it asks of you (patience, structure, honesty, rest, or a decision). 4. Pick one concrete step. 5. Talk it through with people you trust; for health, money or legal matters, consult a qualified professional.",
+        keywords: &[
+            "Challenging Periods",
+            "Hard Aspects",
+            "Malefics",
+            "Saturn Return",
+            "Sade Sati",
+            "Dasha",
+            "Eclipses",
+        ],
+        related_slugs: &[
+            "kb://transits/saturn-return",
+            "kb://transits/saturn-square",
+            "kb://aspects/square",
+            "kb://aspects/opposition",
+            "kb://lunations/eclipses",
+            "kb://traditions/vimshottari-dasha",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[],
+        sources: &[
+            "Vettius Valens — Anthologies",
+            "Brihat Parashara Hora Shastra",
+        ],
     },
     ArticleDef {
         slug: "kb://transits/jupiter-return",
@@ -1289,8 +1379,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "~42-year half-orbit opposition across Uranus's 84.02-year path",
         symbol: "♅",
         astronomy: "Because Uranus orbits in ~84.02 years with noticeable orbital eccentricity (perihelion 1966 / aphelion 2009), the exact Uranus Opposition falls anywhere between ages ~38 and ~45 and typically executes 3 to 5 passes.",
-        astrology: "Halfway cycle (~180° longitude difference) relative to birth position along Uranus's slow 84-year revolution.",
-        preparation_notes: "Inspect exact multi-pass dates across consecutive ~155-day Uranian retrogrades.",
+        astrology: "Halfway cycle (~180° longitude difference) relative to birth position along Uranus's slow 84-year revolution. Often called the midlife transit, it is traditionally associated with restlessness, sudden change and a sharp wish for freedom. Met consciously it frees what was held back; met in reaction it can unsettle what you value.",
+        preparation_notes: "Inspect exact multi-pass dates across consecutive ~155-day Uranian retrogrades. Make big changes on purpose and in steps, and talk them through with people you trust before acting.",
         keywords: &[
             "Uranus Opposition",
             "Midlife",
@@ -1479,8 +1569,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "360° / 8 octile angular separation",
         symbol: "∠",
         astronomy: "45° separation (360° / 8), bisecting the 90° square.",
-        astrology: "Eighth-harmonic octile separation.",
-        preparation_notes: "Effective with tight orbs (1.5°–2.5°).",
+        astrology: "Eighth-harmonic octile separation; a minor hard aspect of irritation and friction, milder than the square.",
+        preparation_notes: "Effective with tight orbs (1.5°–2.5°). Read it as small, persistent friction worth addressing early.",
         keywords: &["Semisquare", "45 deg", "Octile", "8th Harmonic"],
         related_slugs: &["kb://aspects/sesquiquadrate", "kb://aspects/square"],
         preset_query_key: None,
@@ -1536,10 +1626,14 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "360° / 4 orthogonal separation (First/Last Quarter)",
         symbol: "□",
         astronomy: "90° quadrature (360° / 4), corresponding geometrically to First Quarter (dichotomy) and Last Quarter in a synodic phase cycle.",
-        astrology: "Fourth-harmonic perpendicular aspect.",
-        preparation_notes: "Distinguish waxing vs. waning phase and check which planet is retrograde.",
+        astrology: "Fourth-harmonic perpendicular aspect. Traditionally a hard aspect of friction and contrary aims; Hellenistic and medieval authors call it harsh, especially when a malefic is involved. Modern practice reads the same friction as the pressure that gets things built.",
+        preparation_notes: "Distinguish waxing vs. waning phase and check which planet is retrograde. In a reading, name the conflict plainly, then ask what concrete action it is pushing for.",
         keywords: &["Square", "90 deg", "Quadrature", "4th Harmonic"],
-        related_slugs: &["kb://cycles/uranus-pluto", "kb://transits/saturn-square"],
+        related_slugs: &[
+            "kb://cycles/uranus-pluto",
+            "kb://transits/saturn-square",
+            "kb://transits/challenging-periods",
+        ],
         preset_query_key: None,
         image_asset: None,
         nasa_id: None,
@@ -1574,8 +1668,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "3 × 45° eighth-harmonic separation",
         symbol: "⚼",
         astronomy: "135° ecliptic separation (3 × 45°).",
-        astrology: "Supplementary octile separation.",
-        preparation_notes: "Helpful with tight orbs inside broader transit windows.",
+        astrology: "Supplementary octile separation; a minor hard aspect of agitation, milder than the square.",
+        preparation_notes: "Helpful with tight orbs inside broader transit windows. Treat it as a nudge to adjust, not a crisis.",
         keywords: &["Sesquiquadrate", "135 deg", "8th Harmonic"],
         related_slugs: &["kb://aspects/semisquare", "kb://aspects/square"],
         preset_query_key: None,
@@ -1612,8 +1706,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "5-sign ecliptic separation (5 × 30°)",
         symbol: "⚻",
         astronomy: "150° separation (5 signs apart, 5/12 of the ecliptic circle).",
-        astrology: "Non-Ptolemaic ecliptic separation.",
-        preparation_notes: "Use tight 1°–2.5° orbs.",
+        astrology: "Non-Ptolemaic ecliptic separation. Classically the two signs are in aversion and do not see each other; modern practice reads the contact as awkwardness that calls for ongoing adjustment.",
+        preparation_notes: "Use tight 1°–2.5° orbs. It rarely resolves by force; small, regular adjustments work better.",
         keywords: &["Quincunx", "Inconjunct", "150 deg"],
         related_slugs: &["kb://aspects/semisextile", "kb://aspects/opposition"],
         preset_query_key: None,
@@ -1631,13 +1725,14 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "180° ecliptic elongation (Full phase for Sun–outer planets)",
         symbol: "☍",
         astronomy: "180° ecliptic elongation across complementary points (such as Full Moon and superior planet oppositions at closest Earth approach).",
-        astrology: "Maximum angular separation in ecliptic longitude; superior planets always peak in brightness and retrofit backward near 180° solar opposition.",
-        preparation_notes: "Inspect live Earth-distance AU and apparent magnitude at opposition.",
+        astrology: "Maximum angular separation in ecliptic longitude; superior planets always peak in brightness and retrograde near 180° solar opposition. In interpretation it is traditionally a hard aspect of polarity, showing tension between two people, needs or directions; it is usually worked with through awareness and negotiation rather than by picking a side.",
+        preparation_notes: "Inspect live Earth-distance AU and apparent magnitude at opposition. In a reading, describe both ends fairly: the task is balance, not victory.",
         keywords: &["Opposition", "180 deg", "Syzygy", "Brightness Peak"],
         related_slugs: &[
             "kb://astronomy/syzygy",
             "kb://transits/saturn-opposition",
             "kb://lunations/full-moon",
+            "kb://transits/challenging-periods",
         ],
         preset_query_key: None,
         image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
@@ -1855,8 +1950,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "Ecliptic-latitude alignment within ±1.5° lunar latitude",
         symbol: "🌑",
         astronomy: "Occurs when New or Full Moon takes place sufficiently close to the Moon's orbital nodes (eclipse limit reflected in low geocentric ecliptic latitude). Total vs annular solar eclipses depend directly on whether the Moon lies near Perigee or Apogee.",
-        astrology: "Occurs exclusively at syzygies tightly aligned to the nodal axis.",
-        preparation_notes: "Toggle 'Eclipse Only' in pattern search to isolate nodal syzygies.",
+        astrology: "Occurs exclusively at syzygies tightly aligned to the nodal axis. Eclipses were traditionally feared as omens; an eclipse on a natal planet or angle is read as a turning point that can unsettle the matters it touches, often over the following months. PARABOLA treats it as a time to observe and let things surface, not as a prediction of events.",
+        preparation_notes: "Toggle 'Eclipse Only' in pattern search to isolate nodal syzygies. When an eclipse falls on a natal planet or angle, note what is shifting and give big decisions a little more time.",
         keywords: &[
             "Solar Eclipse",
             "Lunar Eclipse",
@@ -1868,6 +1963,7 @@ const ARTICLES: &[ArticleDef] = &[
             "kb://astronomy/syzygy",
             "kb://astronomy/perigee-apogee-apsides",
             "kb://transits/nodal-return",
+            "kb://transits/challenging-periods",
         ],
         preset_query_key: None,
         image_asset: Some("assets/knowledge/nasa/lunar_eclipse.jpg"),
@@ -2457,8 +2553,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "120-year lunar Nakshatra Mahadasha–Pranadasha hierarchy & 36-year Yogini cycle",
         symbol: "⏳",
         astronomy: "Anchors strictly to the Moon's (or Lagna's) true sidereal longitude across the 27 equal 13°20′ Nakshatras. The fraction remaining inside the birth Nakshatra sets the exact birth Mahadasha balance, while all 9×9×9 sub-periods partition unclipped parent durations via exact rational planetary year ratios.",
-        astrology: "In Brihat Parashara Hora Shastra (BPHS), Vimshottari spans 120 years across Ketu (7y), Venus (20y), Sun (6y), Moon (10y), Mars (7y), Rahu (18y), Jupiter (16y), Saturn (19y), and Mercury (17y), drilling cleanly through Mahadasha (L1), Antardasha (L2), Pratyantardasha (L3), Sookshmadasha (L4), and Pranadasha (L5). PARABOLA also computes the 36-year Yogini Dasha cycle (Mangala 1y -> Pingala 2y -> Dhanya 3y -> Bhramari 4y -> Bhadrika 5y -> Ulka 6y -> Siddha 7y -> Sankata 8y) and supports 365.2422d solar, 365.25d Julian, 365.2564d sidereal, and 360d Savana year bases.",
-        preparation_notes: "Sidereal charts automatically bake Vimshottari Dasha telemetry into Chart View and exports. Subscribe to upcoming L1/L2/L3 Dasha Shift alerts from the Chart Dashas banner, Dasha Explorer, or Notification Bus.",
+        astrology: "In Brihat Parashara Hora Shastra (BPHS), Vimshottari spans 120 years across Ketu (7y), Venus (20y), Sun (6y), Moon (10y), Mars (7y), Rahu (18y), Jupiter (16y), Saturn (19y), and Mercury (17y), drilling cleanly through Mahadasha (L1), Antardasha (L2), Pratyantardasha (L3), Sookshmadasha (L4), and Pranadasha (L5). PARABOLA also computes the 36-year Yogini Dasha cycle (Mangala 1y -> Pingala 2y -> Dhanya 3y -> Bhramari 4y -> Bhadrika 5y -> Ulka 6y -> Siddha 7y -> Sankata 8y) and supports 365.2422d solar, 365.25d Julian, 365.2564d sidereal, and 360d Savana year bases. Periods of the natural malefics (Saturn, Mars, Rahu, Ketu, and to a lesser degree the Sun) are traditionally read as more demanding, though results depend on the lord's dignity, house and aspects in the natal chart: a well-placed Saturn dasha can be among the most productive of a life.",
+        preparation_notes: "Sidereal charts automatically bake Vimshottari Dasha telemetry into Chart View and exports. Subscribe to upcoming L1/L2/L3 Dasha Shift alerts from the Chart Dashas banner, Dasha Explorer, or Notification Bus. When a demanding period begins, classical practice favours steady routine, service and patience over force; every period ends on a known date.",
         keywords: &[
             "Vimshottari",
             "Dasha",
@@ -2470,6 +2566,7 @@ const ARTICLES: &[ArticleDef] = &[
             "Nakshatra",
         ],
         related_slugs: &[
+            "kb://transits/challenging-periods",
             "kb://traditions/nakshatras-lunar-mansions",
             "kb://traditions/vedic-square-charts",
             "kb://traditions/ayanamsa-sidereal-zodiac",
@@ -2811,6 +2908,14 @@ const ARTICLES: &[ArticleDef] = &[
         related_slugs: &[
             "kb://traditions/dasha-systems",
             "kb://traditions/shodashavarga",
+            "kb://traditions/karaka-atmakaraka",
+            "kb://traditions/karaka-amatyakaraka",
+            "kb://traditions/karaka-bhratrikaraka",
+            "kb://traditions/karaka-matrikaraka",
+            "kb://traditions/karaka-pitrikaraka",
+            "kb://traditions/karaka-putrakaraka",
+            "kb://traditions/karaka-gnatikaraka",
+            "kb://traditions/karaka-darakaraka",
         ],
         preset_query_key: Some("observatory:jaimini"),
         image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
@@ -2836,6 +2941,366 @@ const ARTICLES: &[ArticleDef] = &[
         sources: &[
             "Maharishi Jaimini — Upadesha Sutras",
             "K.N. Rao & P.V.R. Narasimha Rao — Jaimini Chara & Narayana Dasha Frameworks",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-atmakaraka",
+        category: "traditions",
+        title: "Atmakaraka (AK) — The Soul Significator",
+        subtitle: "Highest degree in its sign • King of the chart • Karakamsa as the soul's own navamsa chart",
+        symbol: "◈",
+        astronomy: "Selection is purely by rank of the degrees already travelled inside the sign: the planet with the largest degree-and-minute count becomes Atmakaraka, and the Chara Karaka ladder continues downward from that maximum. In the 8-Karaka scheme Rahu joins the ranking and is counted retrogressively as 30° − (longitude mod 30°), so Rahu at 5° of a sign ranks as 25°; in the 7-Karaka scheme only Sun through Saturn are ranked. Ties are first separated by minutes and seconds of arc, and where an exact tie survives schools differ — some prefer the earlier natural order of the planets, others the stronger Shadbala.",
+        astrology: "The Atmakaraka is the king and the other karakas its ministers: it shows the soul itself and the lesson it has come to work through. The AK's planet colours that lesson — Saturn as AK brings discipline, service and slow endurance, the Moon emotional attachment and public care, Mars the training of will and conflict — and its sign, house and navamsa show where the soul's attention is poured. Karakamsa, the navamsa sign held by the AK, is read as a chart of the soul in its own right: the 12th from it is examined for moksha and renunciation, the 5th for mantra and poorva punya, the 4th for inner happiness and home. A clean AK supports steady self-knowledge; a heavily afflicted one is read as ego friction with the soul's purpose, and the AK's dispositor and Karakamsa are used to judge the remedy. In Jaimini practice the AK also anchors the reading of every other karaka, since each is interpreted from its relation to the AK.",
+        preparation_notes: "Open the Jaimini Sutras panel to read the eight Chara Karakas in rank order, then compare the top row with the optional karaka badges drawn on the chart wheel; both read the same degree table, so the badge labelled AK must always be the same planet as the first row. Switch between the 7- and 8-Karaka schemes there to see how adding Rahu can change the title holder.",
+        keywords: &[
+            "Atmakaraka",
+            "Chara Karaka",
+            "Karakamsa",
+            "Navamsa",
+            "Soul",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-amatyakaraka",
+            "kb://traditions/karaka-darakaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Highest degrees inside the sign = Atmakaraka (AK)",
+            ),
+            FactPair(
+                "Karakamsa",
+                "Navamsa sign of the AK, read as the soul's own chart",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-amatyakaraka",
+        category: "traditions",
+        title: "Amatyakaraka (AmK) — The Minister Significator",
+        subtitle: "Second-highest degree in its sign • Career, counsel & means of livelihood",
+        symbol: "◈",
+        astronomy: "The planet holding the next lower degree count after the Atmakaraka becomes Amatyakaraka, and the ladder continues down to the minimum. Because the title is relative rather than absolute, including Rahu (counted backwards as 30° − (longitude mod 30°)) in the 8-Karaka scheme can insert a new rung and shift every rank below the AK. Near-equal degrees are separated by minutes and seconds, with residual ties left to the school's preference of natural order or Shadbala.",
+        astrology: "The Amatyakaraka is the king's minister: it shows the counsel the soul keeps, the profession that sustains the life, and the practical means of livelihood. Its planet and sign describe the style of work — Mercury as AmK for commerce and communication, Saturn for labour and administration, Venus for art and negotiation — while its house, navamsa and the 10th house from Karakamsa show where that work bears fruit. A strong AmK supports the AK's purposes and is read as a capable advisor; an afflicted AmK is discussed as misdirected counsel, poor advice or unstable income. AK and AmK together in one sign, or in mutual aspect or exchange, is a combination Jaimini authors treat as a source of position and royal support in the chart.",
+        preparation_notes: "Open the Jaimini Sutras panel and read the karaka ladder down from Atmakaraka; the second row is AmK. The optional karaka badges on the chart wheel mark the same planet, so the AmK badge and the second panel row should agree, and the house it occupies can be compared with the career reading elsewhere in the app.",
+        keywords: &[
+            "Amatyakaraka",
+            "Chara Karaka",
+            "Career",
+            "Livelihood",
+            "Minister",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-atmakaraka",
+            "kb://traditions/karaka-bhratrikaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Second-highest degrees inside the sign = Amatyakaraka (AmK)",
+            ),
+            FactPair(
+                "Relative Rank",
+                "Adding Rahu in the 8-Karaka scheme can shift every rung below the AK",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-bhratrikaraka",
+        category: "traditions",
+        title: "Bhratrikaraka (BK) — The Sibling Significator",
+        subtitle: "Third-highest degree in its sign • Siblings, courage & the guru in some schools",
+        symbol: "◈",
+        astronomy: "Third from the top of the degree ranking: the planet with the third-largest count of degrees inside its sign. Rahu is ranked only in the 8-Karaka scheme, where it is measured as 30° − (longitude mod 30°); omitting it in the 7-Karaka scheme promotes the fourth planet into this rung. Ties between neighbouring degrees are settled first by minutes and seconds, then — where exact — by the school's natural-order or Shadbala convention.",
+        astrology: "The Bhratrikaraka governs brethren and the courage with which one meets life (sahasa), and it is read from the third house and the third from the Karakamsa. Its planet and sign show the flavour of sibling relations — a benefic and well-placed BK is read as supportive brothers and sisters, an afflicted one as distance, rivalry or a sibling who needs help. Because the rung also carries valour and initiative, a strong BK is discussed as the significator of enterprise and of standing up for oneself. In several schools the third karaka is additionally taken as the karaka of the guru and of preceptors, so the same planet is examined for teachers and initiation. Its condition relative to the AK indicates whether that courage serves the soul's purpose or fights it.",
+        preparation_notes: "Read the third row of the Chara Karaka ladder in the Jaimini Sutras panel, then check the optional karaka badges on the chart wheel for the same planet labelled BK. Note that toggling the 8-Karaka scheme in that panel can move this rung to another planet entirely, which is worth seeing before concluding anything about siblings or teachers.",
+        keywords: &[
+            "Bhratrikaraka",
+            "Chara Karaka",
+            "Siblings",
+            "Courage",
+            "Guru",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-amatyakaraka",
+            "kb://traditions/karaka-matrikaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Third-highest degrees inside the sign = Bhratrikaraka (BK)",
+            ),
+            FactPair(
+                "Dual Role",
+                "Brethren and courage; also the guru karaka in several schools",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-matrikaraka",
+        category: "traditions",
+        title: "Matrikaraka (MK) — The Mother Significator",
+        subtitle: "Fourth-highest degree in its sign • Mother, home, education & happiness",
+        symbol: "◈",
+        astronomy: "Occupies the fourth rung of the degree ranking, holding the fourth-largest count of degrees inside its sign. Rahu, ranked only in the 8-Karaka scheme and counted retrogressively as 30° − (longitude mod 30°), can occupy this rung and push the classical planets down. Ambiguous degrees are resolved by minutes and seconds first, and by the school's natural-order or Shadbala rule if the tie is exact.",
+        astrology: "The Matrikaraka signifies the mother, the home one grows up in, early education and the capacity for happiness — it is read from the fourth house and the fourth from the Karakamsa. Its planet and sign describe the mother's temperament and the tone of the household: Venus as MK for comfort and affection, Saturn for duty and deprivation, the Moon for a nurturing but emotionally variable home. A benefic, unafflicted MK is read as a settled childhood and a supportive mother; an afflicted one as disruption at home, interrupted schooling or a mother whose care carried a cost. Because the rung also carries happiness and inner contentment, its strength is examined whenever emotional foundations are in question, and its relation to the AK shows whether that foundation supports the soul's work.",
+        preparation_notes: "Read the fourth row of the Chara Karaka ladder in the Jaimini Sutras panel and confirm it against the optional karaka badges on the chart wheel, where the same planet carries the MK label. Comparing that planet's house with the fourth-house reading elsewhere in the app gives a quick cross-check of the matrikaraka testimony.",
+        keywords: &[
+            "Matrikaraka",
+            "Chara Karaka",
+            "Mother",
+            "Home",
+            "Education",
+            "Happiness",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-bhratrikaraka",
+            "kb://traditions/karaka-pitrikaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Fourth-highest degrees inside the sign = Matrikaraka (MK)",
+            ),
+            FactPair(
+                "Domain",
+                "Mother, home, early education and happiness (4th house)",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-pitrikaraka",
+        category: "traditions",
+        title: "Pitrikaraka (PiK) — The Father Significator",
+        subtitle: "Appears only in the 8-Karaka scheme with Rahu • Father, paternal line & inheritance",
+        symbol: "◈",
+        astronomy: "The Pitrikaraka exists only in the 8-Karaka scheme, which ranks Rahu together with the seven classical planets; it holds one of the middle rungs of that ladder and disappears entirely when Rahu is dropped. Rahu enters the ranking retrogressively as 30° − (longitude mod 30°), so its apparent low degree can place it high in the ladder, and near-equal degrees are otherwise resolved by minutes and seconds and then by the school's tie convention. Because the rung depends on Rahu being counted at all, the 7- and 8-Karaka schemes can give different father significators for the same chart.",
+        astrology: "In the 8-Karaka scheme the Pitrikaraka signifies the father, the paternal line and what is inherited from it — authority, family duty and the model of the father one carries. Its planet and sign describe the father's character and the shape of his influence: a strong, well-supported PiK is read as a present and capable father, an afflicted one as absence, severity or a father whose burden the native takes up. Where the rung is unavailable, as in the 7-Karaka scheme, the father is judged instead from the Sun and the ninth house and the 9th from the Karakamsa, so the same testimony is recovered by a different route. The PiK's relation to the AK is examined for whether paternal inheritance helps or obstructs the soul's own direction.",
+        preparation_notes: "Switch the Jaimini Sutras panel to the 8-Karaka scheme to see whether a Pitrikaraka appears at all, and read its rung there; the optional karaka badges on the chart wheel only show PiK when that scheme is active. In the 7-Karaka scheme use the Sun and ninth-house testimony instead and treat the missing badge as information rather than a fault.",
+        keywords: &[
+            "Pitrikaraka",
+            "Chara Karaka",
+            "Father",
+            "Rahu",
+            "8-Karaka Scheme",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-matrikaraka",
+            "kb://traditions/karaka-putrakaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Scheme Dependence",
+                "Exists only when Rahu is ranked (8-Karaka scheme)",
+            ),
+            FactPair(
+                "Fallback",
+                "Without PiK the father is read from the Sun and the 9th house",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-putrakaraka",
+        category: "traditions",
+        title: "Putrakaraka (PK) — The Children & Creativity Significator",
+        subtitle: "Middle rung of the ladder • Children, students, creative output & intelligence",
+        symbol: "◈",
+        astronomy: "Selected purely by degree rank inside the sign, the Putrakaraka sits among the middle rungs of the ladder — the fifth when the Pitrikaraka is omitted in the 7-Karaka scheme. Rahu is ranked only in the 8-Karaka scheme, counted as 30° − (longitude mod 30°), and its presence reshuffles the rungs above and below. Ties are first split by minutes and seconds of arc and then, if exact, by the school's natural-order or Shadbala preference.",
+        astrology: "The Putrakaraka signifies children, pupils, creative output and the intelligence that produces them, and is read from the fifth house and the fifth from the Karakamsa. Its planet and sign describe the kind of creativity at work — Jupiter as PK for teaching and generous expansion, Mercury for cleverness and quick learning, Venus for artistic form — and its affliction is traditionally examined when children, students or fertility are in difficulty. The 5th from the Karakamsa is also read for mantra, poorva punya and the merit carried into this life, so the same rung is used for spiritual as well as biological progeny. A PK that is strong and well related to the AK is read as talent that serves the soul's purpose; a troubled one as creative energy that finds no sanctioned outlet.",
+        preparation_notes: "Find the Putrakaraka rung in the Jaimini Sutras panel and confirm it with the optional PK badge on the chart wheel; both come from the same degree table, so they cannot disagree unless the karaka scheme was toggled between the two views. Try both the 7- and 8-Karaka schemes there to see which planet holds the rung in each.",
+        keywords: &[
+            "Putrakaraka",
+            "Chara Karaka",
+            "Children",
+            "Creativity",
+            "Intelligence",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-pitrikaraka",
+            "kb://traditions/karaka-gnatikaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Middle rung of the degree ladder (fifth in the 7-Karaka scheme)",
+            ),
+            FactPair(
+                "Domain",
+                "Children, students, creative output and mantra (5th house)",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-gnatikaraka",
+        category: "traditions",
+        title: "Gnatikaraka (GK) — The Relative & Rival Significator",
+        subtitle: "Second-lowest degree in its sign • Kin, rivals, disease, obstacles & litigation",
+        symbol: "◈",
+        astronomy: "The Gnatikaraka is the second-lowest rung of the degree ranking and gives way to the Darakaraka only at the minimum. Rahu takes part only in the 8-Karaka scheme, counted retrogressively as 30° − (longitude mod 30°), and its inclusion can displace the planet that would otherwise hold this rung; ties at the bottom of the ladder are resolved by minutes and seconds and then by the school's tie rule.",
+        astrology: "Gnati means kinsmen, and the Gnatikaraka covers relatives and cousins as well as rivals, obstacles, disease and litigation — the sixth house and the sixth from the Karakamsa are read with it. Its planet and sign describe the kind of opposition life supplies: Mars as GK for open conflict and injury, Saturn for chronic obstruction and long disputes, Rahu for enemies that appear through deception or foreign ground. Because the same rung carries illness, an afflicted GK is examined in health questions and in the timing of disputes, debts and court matters. A GK that is strong but well disposed towards the AK is read as rivals who end up serving one's purpose, while one that is both strong and hostile marks contests that must be met rather than avoided.",
+        preparation_notes: "Read the Gnatikaraka rung in the Jaimini Sutras panel together with the optional GK badge on the chart wheel, and check which house each places it in before forming a view on rivals, debts or illness. The scheme toggle in that panel matters here, since Rahu as GK produces quite different testimony from a classical planet.",
+        keywords: &[
+            "Gnatikaraka",
+            "Chara Karaka",
+            "Rivals",
+            "Disease",
+            "Litigation",
+            "Obstacles",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-putrakaraka",
+            "kb://traditions/karaka-darakaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Second-lowest degrees inside the sign = Gnatikaraka (GK)",
+            ),
+            FactPair(
+                "Domain",
+                "Kin, rivals, disease, obstacles and litigation (6th house)",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/karaka-darakaraka",
+        category: "traditions",
+        title: "Darakaraka (DK) — The Spouse Significator",
+        subtitle: "Lowest degree in its sign • Spouse, partners & business associates",
+        symbol: "◈",
+        astronomy: "The Darakaraka is the last rung of the ladder: the planet with the smallest count of degrees inside its sign. In the 8-Karaka scheme Rahu competes for the rung too, measured retrogressively as 30° − (longitude mod 30°), and because a retrograde measure flips the ordering, a Rahu near the start of a sign can end up at the very bottom. Exact ties between the two lowest planets are settled by minutes and seconds and then by the school's natural-order or Shadbala convention.",
+        astrology: "The Darakaraka signifies the spouse and, in modern Jaimini practice, business partners and the people one formally joins fortunes with; it is read from the seventh house and the seventh from the Karakamsa. The nature of the DK planet and its sign is taken to describe the partner — Venus as DK for charm and a partner of artistic or luxurious temperament, Saturn for age, seriousness or duty, Mars for energy and friction, Rahu where the 8-Karaka scheme is used for a partner outside the familiar mould. An afflicted DK is read as difficulty in marriage or partnership, and the DK's relation to the AK shows whether the union supports or consumes the soul's direction. Some authors also compare the DK with the Upapada (UL) to check the public face of marriage against the private reality.",
+        preparation_notes: "Confirm the last row of the Chara Karaka ladder in the Jaimini Sutras panel against the optional DK badge on the chart wheel; the lowest-degree planet must be the same in both places. Compare that planet and its sign with the seventh-house reading elsewhere in the app, and try the 7- and 8-Karaka schemes there to see how Rahu changes the spouse testimony.",
+        keywords: &[
+            "Darakaraka",
+            "Chara Karaka",
+            "Spouse",
+            "Marriage",
+            "Partnership",
+            "Jaimini",
+        ],
+        related_slugs: &[
+            "kb://traditions/jaimini-sutras",
+            "kb://traditions/karaka-gnatikaraka",
+            "kb://traditions/karaka-atmakaraka",
+        ],
+        preset_query_key: Some("observatory:jaimini"),
+        image_asset: Some("assets/knowledge/sabian/cellarius_zodiac_wheel.jpg"),
+        nasa_id: Some("PD-1660 • Harmonia Macrocosmica"),
+        nasa_credit: Some(
+            "Andreas Cellarius, Harmonia Macrocosmica (Amsterdam, 1660) — Public Domain",
+        ),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg"),
+        science_facts: &[
+            FactPair(
+                "Rank Rule",
+                "Lowest degrees inside the sign = Darakaraka (DK)",
+            ),
+            FactPair(
+                "Spouse Nature",
+                "DK planet and sign describe the partner's temperament",
+            ),
+        ],
+        sources: &[
+            "Maharishi Jaimini — Upadesha Sutras 1.1.10–1.1.20",
+            "Sanjay Rath — Jaimini Maharishi's Upadesa Sutras",
+            "K.N. Rao — Predicting Through Jaimini's Chara Dasha",
         ],
     },
     ArticleDef {
@@ -3247,6 +3712,92 @@ const ARTICLES: &[ArticleDef] = &[
             "Lynda Bunnell & Ra Uru Hu — The Definitive Book of Human Design (2011), for the system's own rules",
         ],
     },
+    // Entrance to the tarot lens: always listed; the correspondence tables
+    // (knowledge_tarot.rs) appear only once the user turns the lens on.
+    ArticleDef {
+        slug: "kb://traditions/tarot",
+        category: "traditions",
+        title: "Tarot and astrology (an adjacent system)",
+        subtitle: "How the 78 cards were matched to the planets, signs and 36 decans",
+        symbol: "🂠",
+        astronomy: "Tarot cards appear in fifteenth-century Italy as a card game. Their astrological correspondences are much later: they were worked out by the Hermetic Order of the Golden Dawn in late nineteenth-century London and written down in its manual Book T. In that scheme the 22 trumps follow the 22 Hebrew letters (three elements, seven planets, twelve signs), the numbered cards from Two to Ten fill the 36 ten-degree decans in order, each with the decan's Chaldean face lord, and the court cards cover thirty-degree spans that start at 20° of a sign. Waite and Smith's deck of 1909 and Crowley and Harris's Thoth deck both follow it, as do most modern books on the subject.",
+        astrology: "Because the numbered cards follow the same face lords that PARABOLA already shows for decans, the tarot lens can tell you, for any decan, planet or sign in a chart, which card the Golden Dawn attached to it. That is the extent of it: PARABOLA cross-references the correspondences and does not draw cards, lay out spreads or interpret readings. Tarot is shown as a neighbouring system with its own history, not as part of astrology.",
+        preparation_notes: "The tarot lens stays off until you switch it on here. Once it is on, the knowledge base gains tables of the Major Arcana, the 36 decan cards and the court cards, and articles on decans, signs and planets show the matching card under the Tarot lens. Switch it off again here at any time.",
+        keywords: &[
+            "tarot",
+            "Tarot",
+            "Golden Dawn",
+            "Book T",
+            "Major Arcana",
+            "Minor Arcana",
+            "court cards",
+            "decans",
+            "Rider-Waite-Smith",
+            "Thoth",
+            "correspondences",
+            "adjacent system",
+        ],
+        related_slugs: &["kb://traditions/decans-faces", "kb://traditions/human-design"],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Cards", "78: 22 trumps, 40 numbered (Ace–Ten), 16 courts"),
+            FactPair("Scheme", "Hermetic Order of the Golden Dawn, Book T (c. 1888–1893)"),
+            FactPair("Decan cards", "Two to Ten of each suit, by Chaldean face lord"),
+        ],
+        sources: &[
+            "Hermetic Order of the Golden Dawn — Book T (c. 1888–1893)",
+            "A. E. Waite — The Pictorial Key to the Tarot (1910)",
+            "T. Susan Chang & M. M. Meleen — Tarot Deciphered (2021)",
+        ],
+    },
+    // Entrance to the numerology lens: always listed, carries the disclaimer; the
+    // number articles (numerology.rs) appear only once the user turns the lens on.
+    ArticleDef {
+        slug: "kb://traditions/numerology",
+        category: "traditions",
+        title: "Numerology (an adjacent system)",
+        subtitle: "Number meanings for birth dates and names, Pythagorean and Indian, offered as symbols rather than predictions",
+        symbol: "№",
+        astronomy: "Number symbolism is old: Pythagorean and later Platonic writers gave numbers qualities, and astrologers still read aspects through the number that divides the circle. Birth-date and name numerology as it is practised today is much newer. The Western, so-called Pythagorean system took shape in the early twentieth century with L. Dow Balliett and later Juno Jordan; it borrows Pythagoras's name, not his methods. The Indian system of Mulank and Bhagyank grew from Cheiro's Book of Numbers (1926), with Rahu and Ketu put in place of the outer planets Cheiro gave to 4 and 7. It is not the number lore of classical Jyotisha: Prasna Marga's Ashtamangala numbers, for example, give 1 to 8 to the Sun, Mars, Jupiter, Mercury, Venus, Saturn, the Moon and Rahu in that order, and B. V. Raman contrasted Hindu number science with the Western habit of assigning numbers to English letters. Some jyotishis reject date numerology outright, pointing out that the calendar date of a birth is a human convention with no astronomical meaning.",
+        astrology: "PARABOLA computes a few numbers from a chart's birth date, and from a name only if you type one in. Western (Pythagorean): the Life Path reduces the month, the day and the year separately (keeping 11, 22 and 33), then adds them and reduces again, keeping 11, 22 and 33; adding every digit at once would give different master numbers, so 9 November 2000 is 11 + 9 + 2 = 22 here, not 13 → 4. The birthday number is the day reduced the same way, and a name number totals the letters at A=1 to I=9, starting again at J. Hindu (Indian): the Mulank is the day reduced to one digit, the Bhagyank adds every digit of the full date and reduces it to one digit, master numbers are not kept, and a name number uses the Chaldean letter values, which run from 1 to 8 with no letter worth 9. Each number 1 to 9 has a classical ruler: 1 Sun, 2 Moon, 3 Jupiter, 4 Rahu, 5 Mercury, 6 Venus, 7 Ketu, 8 Saturn, 9 Mars. A chart that records only a year, or a year and month, has no Life Path, and PARABOLA says so rather than guessing. Sidereal charts start on the Hindu numbers and tropical charts on the Western ones; you can switch on the card.",
+        preparation_notes: "Please read this before you switch the lens on. Numbers are everywhere, and if you look for patterns in them you will always find some; that is how attention works, not a sign that they mean something. Numerology is a symbolic, cultural practice. It is not a science and it cannot predict anything. Don't make decisions about health, money, relationships or safety from numbers alone. If numbers start to feel like they are sending you messages, or you find yourself checking them and hard to stop, step away from them and talk to someone you trust or to a professional. The lens stays off until you turn it on here and accept this note; it never sends notifications or daily numbers, and you can turn it off at any time.",
+        keywords: &[
+            "numerology",
+            "Numerology",
+            "life path",
+            "birthday number",
+            "name number",
+            "Pythagorean",
+            "Chaldean",
+            "Mulank",
+            "Bhagyank",
+            "master numbers",
+            "adjacent system",
+        ],
+        related_slugs: &["kb://traditions/tarot", "kb://bodies/sun", "kb://bodies/lunar-nodes"],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Western", "Pythagorean letters A=1 … I=9; masters 11, 22, 33"),
+            FactPair("Hindu", "Chaldean letters 1–8; Mulank and Bhagyank, 1–9"),
+            FactPair("Status", "Symbolic practice; no predictive evidence"),
+        ],
+        sources: &[
+            "L. Dow Balliett — The Philosophy of Numbers (1908)",
+            "Cheiro — Cheiro's Book of Numbers (1926)",
+            "Prasna Marga, ch. 7 (Ashtamangala), tr. B. V. Raman",
+            "Baldev Bhatia — Microscopy of Astrology, ch. 11 'Numerology'",
+            "Robert Hand — Horoscope Symbols (1981), ch. 1 and table of number symbolism",
+            "Chiraan, 'Numerology?' (Jyotish blog, 2008), a jyotishi's critique",
+        ],
+    },
 ];
 
 pub const KB_USER_STORE_FILENAME: &str = "knowledge_user.json";
@@ -3365,6 +3916,20 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         label: "Human Design (modern synthesis)",
         symbol: "⬡",
         description: "A 1987 system combining the I Ching, the Tree of Life, chakras and Western astrology; shown for exploration, not as a traditional technique.",
+    },
+    // Listed only while the tarot lens is on.
+    BuiltinLensDef {
+        id: "tarot",
+        label: "Tarot correspondences",
+        symbol: "🂠",
+        description: "The Golden Dawn's links between the 78 cards and the planets, signs and decans; an adjacent system, cross-referenced rather than practised.",
+    },
+    // Listed only while the numerology lens is on.
+    BuiltinLensDef {
+        id: "numerology",
+        label: "Numerology",
+        symbol: "№",
+        description: "Pythagorean and Indian number meanings for birth dates and names; a symbolic adjacent system, not a predictive one.",
     },
 ];
 
@@ -3525,7 +4090,7 @@ fn builtin_traditions_and_factoids(
             );
             factoids.push(bf("astronomy", "saturn", "29.457-Year Ringed Chronokrator", "26.73° ring-plane tilt cycles edge-on ~twice per orbit; ~30-year return to birth longitude."));
             factoids.push(bf("hellenistic", "saturn", "Kronos (Outermost Classical Boundary)", "Belongs to the diurnal sect; traditionally linked to endurance, bounds, and slow timekeeping."));
-            factoids.push(bf("vedic", "saturn", "Shani", "Casts full 3rd & 10th Graha Drishti; Sade Sati tracks Saturn transiting ±1 sign of natal Chandra."));
+            factoids.push(bf("vedic", "saturn", "Shani", "Casts full 3rd & 10th Graha Drishti; Sade Sati tracks Saturn transiting ±1 sign of natal Chandra: a traditionally demanding ~7½-year stretch that rewards patience, discipline and simpler commitments, and then ends."));
             factoids.push(bf(
                 "medieval",
                 "saturn",
@@ -3813,7 +4378,8 @@ fn builtin_traditions_and_factoids(
 }
 
 fn to_article(def: &ArticleDef) -> KnowledgeArticle {
-    let (traditions, factoids) = builtin_traditions_and_factoids(def.slug, def.category);
+    let (traditions, mut factoids) = builtin_traditions_and_factoids(def.slug, def.category);
+    factoids.extend(crate::knowledge_gemstones::factoids_for(def.slug));
     KnowledgeArticle {
         expansion: kb_expansions().get(def.slug).cloned(),
         slug: def.slug.to_string(),
@@ -4454,6 +5020,22 @@ fn build_year_of_life_article(age: u32) -> KnowledgeArticle {
         "1. Open your natal chart (whole-sign houses recommended) and locate the {} House and its domicile ruler (Lord of the Year).\n2. Confirm birth sect (Sun above horizon = Day / below horizon = Night): trace transits and natal aspects involving the active Firdaria Lord(s) — Day: {}, Night: {}.\n3. Pull the Solar Return chart for Birthday #{age} and mark active recurring transits listed above.",
         prof.ordinal, day_fird.short_label, night_fird.short_label,
     );
+    let hard_badges: Vec<&str> = hits
+        .iter()
+        .map(|h| h.badge.as_str())
+        .filter(|b| {
+            *b == "Saturn Return"
+                || (["Saturn ", "Uranus ", "Neptune ", "Pluto "].iter().any(|p| b.starts_with(p))
+                    && (b.ends_with("Square") || b.ends_with("Opp.")))
+        })
+        .collect();
+    let mut preparation_notes = preparation_notes;
+    if !hard_badges.is_empty() {
+        preparation_notes.push_str(&format!(
+            "\n4. This year includes {}, traditionally demanding cycles. They are time-limited and tend to reward honest review, realistic commitments and steady effort (see kb://transits/challenging-periods).",
+            hard_badges.join(", ")
+        ));
+    }
 
     let active_compact = hits
         .iter()
@@ -5356,11 +5938,9 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
     for u in store.articles.iter().rev() {
         out.push(stored_user_article_to_public(u, &store.factoid_additions));
     }
-    let human_design: &[KnowledgeArticle] = if human_design_unlocked(vault_root) {
-        crate::knowledge_human_design::articles()
-    } else {
-        &[]
-    };
+    let adjacent = unlocked_adjacent_systems(vault_root);
+    let adjacent_articles: Vec<KnowledgeArticle> =
+        adjacent.iter().flat_map(|a| (a.articles)().iter().cloned()).collect();
     let builtins = ARTICLES
         .iter()
         .map(to_article)
@@ -5370,8 +5950,12 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
         .chain(houses.iter().cloned())
         .chain(years.iter().cloned())
         .chain(sabians.iter().cloned())
-        .chain(human_design.iter().cloned());
-    for art in builtins {
+        .chain(crate::knowledge_gemstones::articles().iter().cloned())
+        .chain(adjacent_articles);
+    for mut art in builtins {
+        for a in &adjacent {
+            art.factoids.extend((a.factoids_for)(&art.slug));
+        }
         out.push(attach_user_factoids_to_builtin(
             art,
             &store.factoid_additions,
@@ -5386,9 +5970,9 @@ pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionL
     let mut factoid_counts: BTreeMap<String, usize> = BTreeMap::new();
     let mut discovered_order: Vec<String> = Vec::new();
 
-    let hd_unlocked = human_design_unlocked(vault_root);
+    let unlocked: Vec<&str> = unlocked_adjacent_systems(vault_root).iter().map(|a| a.id).collect();
     for def in BUILTIN_TRADITION_LENSES {
-        if def.id != crate::knowledge_human_design::EXPERIMENT_ID || hd_unlocked {
+        if adjacent_system(def.id).is_none() || unlocked.contains(&def.id) {
             discovered_order.push(def.id.to_string());
         }
     }
@@ -5431,6 +6015,7 @@ pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionL
                     is_builtin: true,
                     article_count: *article_counts.get(def.id).unwrap_or(&0),
                     factoid_count: *factoid_counts.get(def.id).unwrap_or(&0),
+                    kind: if adjacent_system(def.id).is_some() { "adjacent" } else { "astrological" }.to_string(),
                 }
             } else {
                 let mut chars = id.chars();
@@ -5446,18 +6031,13 @@ pub(crate) fn list_tradition_lenses_in_root(vault_root: &Path) -> Vec<TraditionL
                     is_builtin: false,
                     article_count: *article_counts.get(&id).unwrap_or(&0),
                     factoid_count: *factoid_counts.get(&id).unwrap_or(&0),
+                    kind: default_lens_kind(),
                 }
             }
         })
         .collect()
 }
 
-fn human_design_unlocked(vault_root: &Path) -> bool {
-    crate::ui_theme::is_experiment_unlocked_in_root(
-        vault_root,
-        crate::knowledge_human_design::EXPERIMENT_ID,
-    )
-}
 
 pub fn list_tradition_lenses() -> Vec<TraditionLensInfo> {
     list_tradition_lenses_in_root(&resolve_vault_root_dir())
@@ -5609,6 +6189,9 @@ fn resolve_builtin_by_canonical(canonical: &str) -> Option<KnowledgeArticle> {
             .get(house_idx)
             .cloned();
     }
+    if let Some(gem) = crate::knowledge_gemstones::get(canonical) {
+        return Some(gem);
+    }
     None
 }
 
@@ -5619,11 +6202,12 @@ pub(crate) fn get_knowledge_article_in_root(
     let canonical = normalize_knowledge_slug(slug_or_uri);
     let store = load_user_knowledge_store_in_root(vault_root);
 
-    if crate::knowledge_human_design::is_hidden_slug(&canonical) {
-        if !human_design_unlocked(vault_root) {
+    let lower = canonical.to_ascii_lowercase();
+    if let Some(sys) = ADJACENT_SYSTEMS.iter().find(|a| lower.starts_with(a.slug_prefix)) {
+        if !crate::ui_theme::is_experiment_unlocked_in_root(vault_root, sys.id) {
             return None;
         }
-        return crate::knowledge_human_design::articles()
+        return (sys.articles)()
             .iter()
             .find(|a| a.slug.eq_ignore_ascii_case(&canonical))
             .map(|a| attach_user_factoids_to_builtin(a.clone(), &store.factoid_additions));
@@ -5638,7 +6222,10 @@ pub(crate) fn get_knowledge_article_in_root(
             &store.factoid_additions,
         ));
     }
-    if let Some(builtin) = resolve_builtin_by_canonical(&canonical) {
+    if let Some(mut builtin) = resolve_builtin_by_canonical(&canonical) {
+        for a in unlocked_adjacent_systems(vault_root) {
+            builtin.factoids.extend((a.factoids_for)(&builtin.slug));
+        }
         return Some(attach_user_factoids_to_builtin(
             builtin,
             &store.factoid_additions,
@@ -7353,6 +7940,8 @@ mod tests {
         assert!(age29.subtitle.contains("Day: Mercury–Sun -> Mercury–Venus"));
         assert!(age29.subtitle.contains("Night: Jupiter–Moon"));
         assert!(age29.subtitle.contains("Saturn Return"));
+        assert!(age29.preparation_notes.contains("kb://transits/challenging-periods"));
+        assert!(get_knowledge_article("kb://transits/challenging-periods").is_some());
         assert!(
             age29
                 .related_slugs

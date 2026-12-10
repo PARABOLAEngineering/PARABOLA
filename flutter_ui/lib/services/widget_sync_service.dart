@@ -85,11 +85,45 @@ class WidgetSyncService {
       'generatedAtUtc': DateTime.now().toUtc().toIso8601String(),
       'widgets': bundles,
       'adaptiveCard': adaptiveCard,
+      'watch': ?_watchSnapshot(),
     };
     await ParabolaPlatformService.instance.setWidgetWallpaper(
       await _wallpaperPng(firstSnap['wallpaperId']?.toString()),
     );
     return ParabolaPlatformService.instance.syncWidgetTimeline(payload);
+  }
+
+  /// The `parabola-watch-v1` snapshot for Wear OS / Apple Watch, computed by
+  /// the core (src/watch.rs; schema in docs/WATCH_INTEGRATIONS.md).
+  static Map<String, dynamic>? _watchSnapshot() {
+    try {
+      return ParabolaBridge().computeWatchSnapshot();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Starts handling commands from a paired watch (refresh, open on phone,
+  /// follow a chart) and applies any that arrived while the app was closed.
+  Future<void> attachWatch() async {
+    ParabolaPlatformService.instance.onWatchCommands = drainWatchCommands;
+    await drainWatchCommands();
+  }
+
+  Future<void> drainWatchCommands() async {
+    final commands = await ParabolaPlatformService.instance.consumeWatchCommands();
+    var resync = false;
+    for (final json in commands) {
+      try {
+        final out = ParabolaBridge().applyWatchCommand(json);
+        if (out['action'] == 'resync') resync = true;
+        final link = out['deepLink']?.toString();
+        if (out['action'] == 'open' && link != null) {
+          ParabolaPlatformService.instance.deliverIncomingLink(link);
+        }
+      } catch (_) {}
+    }
+    if (resync) await syncAllActiveWidgets();
   }
 
   /// The wallpaper photo downscaled to 720 px wide, as PNG; null for none

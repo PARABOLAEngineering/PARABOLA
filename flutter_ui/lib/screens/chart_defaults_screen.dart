@@ -1,5 +1,7 @@
+import '../widgets/asteroid_catalog_card.dart';
 import 'package:flutter/material.dart';
 
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/investigator_profile_sheet.dart';
@@ -84,6 +86,7 @@ class ChartDefaultsScreen extends StatefulWidget {
 }
 
 class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
+  AppLocalizations get _l => l10nOf(context);
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
 
@@ -307,7 +310,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
   ) async {
     final chosen = await _pickSearchableSheet<({String code, String label}), String>(
       context: context,
-      hintText: 'Filter 22 house systems...',
+      hintText: _l.setCdFilterHouses,
       source: kBuiltinHouseSystems,
       matchesQuery: (h, q) =>
           h.label.toLowerCase().contains(q) || h.code.toLowerCase().contains(q),
@@ -342,7 +345,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
   ) async {
     final chosen = await _pickSearchableSheet<({int id, String label}), int>(
       context: context,
-      hintText: 'Filter 47 ayanamsas (Lahiri, Fagan, Valens...)',
+      hintText: _l.setCdFilterAyanamsas,
       source: kBuiltinAyanamsas,
       matchesQuery: (a, q) =>
           a.label.toLowerCase().contains(q) || a.id.toString().contains(q),
@@ -373,7 +376,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
         builder: (ctx, setDlgState) => AlertDialog(
           backgroundColor: AppTheme.surface,
           title: Text(
-            'Custom Celestial Body Set',
+            _l.setCdCustomBodySet,
             style: TextStyle(color: AppTheme.text, fontSize: 16),
           ),
           content: SizedBox(
@@ -428,7 +431,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, working.toList()),
-              child: const Text('Apply'),
+              child: Text(_l.setCdApply),
             ),
           ],
         ),
@@ -452,14 +455,14 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
         return Scaffold(
           key: const Key('chart_defaults_screen'),
           appBar: AppBar(
-            title: const Text('DEFAULT CHART SETTINGS'),
+            title: Text(_l.setCdTitle),
             actions: [
               const LanguageQuickToggleButton(),
               TextButton.icon(
                 onPressed: () => ctrl.resetDefaultChartSettings(),
                 icon: Icon(PIcons.restart_alt_rounded,
                     size: 16, color: AppTheme.secondary),
-                label: Text('Reset',
+                label: Text(_l.setCdReset,
                     style: TextStyle(color: AppTheme.secondary, fontSize: 12)),
               ),
             ],
@@ -551,11 +554,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 _MiniTag('H${defs.harmonicNumber}', AppTheme.primary),
                                 _MiniTag(
                                     defs.coordinateCenter, AppTheme.secondary),
-                                _MiniTag('$effCount bodies', AppTheme.gold),
+                                _MiniTag(_l.setCdTagBodies(effCount), AppTheme.gold),
                                 if (defs.wheelDirection == 'clockwise')
-                                  _MiniTag('Clockwise', AppTheme.warning),
+                                  _MiniTag(_l.setCdTagClockwise, AppTheme.warning),
                                 if (defs.includeDeclinationAspects)
-                                  _MiniTag('Declinations', AppTheme.success),
+                                  _MiniTag(_l.setCdTagDeclinations, AppTheme.success),
                               ],
                             ),
                           ],
@@ -613,11 +616,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                 style: TextStyle(color: AppTheme.text, fontSize: 14),
                 decoration: InputDecoration(
                   hintText:
-                      'Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...',
+                      _l.setCdFilterOptions,
                   prefixIcon: const Icon(PIcons.search_rounded, size: 18),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
-                          tooltip: 'Clear search',
+                          tooltip: _l.setCdClearSearch,
                           icon: const Icon(PIcons.clear_rounded, size: 18),
                           onPressed: () {
                             _searchCtrl.clear();
@@ -639,32 +642,32 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'house system placid whole sign morinus sripati krusinski zodiac tropical sidereal ayanamsa draconic offset')) ...[
                 IosGroupedCard(
-                  header: '1. HOUSES & ZODIAC SYSTEM',
+                  header: _l.setCdSecHouses,
                   children: [
                     IosGroupedRow(
                       key: const Key('chart_defaults_hsys_row'),
                       icon: PIcons.pie_chart_outline_rounded,
                       iconBgColor: AppTheme.primary,
-                      title: 'House System (22 Systems)',
+                      title: _l.setCdHouseSystem,
                       subtitle:
                           '${defs.houseSystem} — ${DefaultChartSettingsConfig.houseSystemLabel(defs.houseSystem)}',
                       onTap: () => _pickHouseSystem(context, defs),
                     ),
                     _chipGroup<String>(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-                      title: 'Zodiac Mode',
+                      title: _l.setCdZodiacMode,
                       titleSize: 13.5,
                       spacing: 8,
                       labelFontSize: 12,
                       selectedValue: defs.zodiacMode,
                       keyOf: (v) => Key('chart_defaults_zodiac_$v'),
                       options: [
-                        ('tropical', 'Tropical'),
-                        ('sidereal', 'Sidereal'),
-                        ('draconic', 'Draconic (0°♈ = Node)'),
-                        ('custom_offset', 'Custom Offset °'),
+                        ('tropical', _l.setCdTropical),
+                        ('sidereal', _l.setCdSidereal),
+                        ('draconic', _l.setCdDraconic),
+                        ('custom_offset', _l.setCdCustomOffset),
                         if (ctrl.isExperimentUnlocked('actual_sky'))
-                          ('actual_sky', 'Actual sky (experimental)'),
+                          ('actual_sky', _l.setCdActualSky),
                       ],
                       onSelected: (v) => _update(defs.copyWith(zodiacMode: v)),
                     ),
@@ -673,7 +676,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         key: const Key('chart_defaults_ayanamsa_row'),
                         icon: PIcons.stars_rounded,
                         iconBgColor: AppTheme.secondary,
-                        title: 'Ayanamsa (47 Built-in Choices)',
+                        title: _l.setCdAyanamsa,
                         subtitle: kBuiltinAyanamsas
                             .where((a) => a.id == (defs.siderealAyanamsa ?? 1))
                             .firstOrNull
@@ -683,7 +686,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       ),
                       _chipGroup<String>(
                         padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-                        title: 'Precession & Reference Frame Preset',
+                        title: _l.setCdPrecessionPreset,
                         selectedValue: defs.siderealPreset,
                         options: [
                           for (final sp in kBuiltinSiderealPresets)
@@ -697,7 +700,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       _labeledSlider(
                         padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
                         title:
-                            'Custom Zodiac Shift: ${defs.customZodiacOffsetDeg.toStringAsFixed(2)}°',
+                            _l.setCdCustomShift(formatDecimal(defs.customZodiacOffsetDeg, 2)),
                         titleSize: 13,
                         value: defs.customZodiacOffsetDeg,
                         min: -180.0,
@@ -714,20 +717,20 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'astronomical frame odd geocentric topocentric heliocentric barycentric elevation true geometric astrometric equatorial nutation harmonic parallax moon')) ...[
                 IosGroupedCard(
-                  header: '2. ASTRONOMICAL FRAME & ODD MECHANICS',
+                  header: _l.setCdSecFrame,
                   children: [
                     _chipGroup<String>(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-                      title: 'Observer Coordinate Center',
+                      title: _l.setCdObserverCenter,
                       titleSize: 13.5,
                       labelFontSize: 11.5,
                       selectedValue: defs.coordinateCenter,
                       keyOf: (v) => Key('chart_defaults_center_$v'),
-                      options: const [
-                        ('geocentric', 'Geocentric'),
-                        ('topocentric', 'Topocentric (Surface)'),
-                        ('heliocentric', 'Heliocentric (Sun Center)'),
-                        ('barycentric', 'Solar Barycentric'),
+                      options: [
+                        ('geocentric', _l.setCdGeocentric),
+                        ('topocentric', _l.setCdTopocentric),
+                        ('heliocentric', _l.setCdHeliocentric),
+                        ('barycentric', _l.setCdBarycentric),
                       ],
                       onSelected: (v) =>
                           _update(defs.copyWith(coordinateCenter: v)),
@@ -737,7 +740,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       _labeledSlider(
                         padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
                         title:
-                            'Observer Elevation Above Sea Level: ${defs.observerElevationM.round()} m',
+                            _l.setCdElevation('${defs.observerElevationM.round()}'),
                         value: defs.observerElevationM,
                         min: -500.0,
                         max: 10000.0,
@@ -750,12 +753,12 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Position Calculation & Plane',
+                            title: _l.setCdPositionCalc,
                             selectedValue: defs.positionMode,
-                            options: const [
-                              ('apparent', 'Apparent (Light-Time + Aberr)'),
-                              ('true_geometric', 'True Geometric (SEFLG_TRUEPOS)'),
-                              ('astrometric', 'Astrometric J2000-style'),
+                            options: [
+                              ('apparent', _l.setCdApparent),
+                              ('true_geometric', _l.setCdTrueGeometric),
+                              ('astrometric', _l.setCdAstrometric),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(positionMode: v)),
@@ -763,9 +766,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           const SizedBox(height: 6),
                           _chipGroup<String>(
                             selectedValue: defs.planeMode,
-                            options: const [
-                              ('ecliptic', 'Ecliptic Longitude'),
-                              ('equatorial_ra', 'Equatorial Right Ascension'),
+                            options: [
+                              ('ecliptic', _l.setCdEclipticLon),
+                              ('equatorial_ra', _l.setCdEquatorialRa),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(planeMode: v)),
@@ -782,7 +785,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Harmonic Chart Multiplier: H${defs.harmonicNumber}',
+                                  _l.setCdHarmonic('${defs.harmonicNumber}'),
                                   style: TextStyle(
                                     color: AppTheme.text,
                                     fontSize: 13.5,
@@ -791,7 +794,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 ),
                               ),
                               IconButton(
-                                tooltip: 'Decrease harmonic number',
+                                tooltip: _l.setCdDecreaseHarmonic,
                                 visualDensity: AppDensity.compact,
                                 icon: const Icon(PIcons.remove_circle_outline,
                                     size: 18),
@@ -802,7 +805,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                     : null,
                               ),
                               IconButton(
-                                tooltip: 'Increase harmonic number',
+                                tooltip: _l.setCdIncreaseHarmonic,
                                 visualDensity: AppDensity.compact,
                                 icon: const Icon(PIcons.add_circle_outline,
                                     size: 18),
@@ -817,7 +820,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           _chipGroup<int>(
                             selectedValue: defs.harmonicNumber,
                             keyOf: (h) => Key('chart_defaults_harmonic_$h'),
-                            options: const [
+                            options: [
                               (1, 'H1'),
                               (4, 'H4'),
                               (5, 'H5'),
@@ -834,16 +837,16 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       ),
                     ),
                     _switchRow(
-                      title: 'Include Nutation (True Equinox)',
-                      subtitle: 'Disable for Mean Equinox (SEFLG_NONUT)',
+                      title: _l.setCdNutation,
+                      subtitle: _l.setCdNutationSub,
                       value: defs.nutationEnabled,
                       onChanged: (v) =>
                           _update(defs.copyWith(nutationEnabled: v)),
                     ),
                     _switchRow(
-                      title: 'Topocentric Lunar Parallax',
+                      title: _l.setCdLunarParallax,
                       subtitle:
-                          'Adjust Moon longitude for surface parallax (Jyotish/Observatory)',
+                          _l.setCdLunarParallaxSub,
                       value: defs.parallaxMoonCorrection,
                       onChanged: (v) =>
                           _update(defs.copyWith(parallaxMoonCorrection: v)),
@@ -856,7 +859,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'celestial bodies nodes south node ketu lilith asteroids pholus selena white moon uranian tnp cupido hades kronos')) ...[
                 IosGroupedCard(
-                  header: '3. CELESTIAL BODIES & ODD POINTS ($effCount ACTIVE)',
+                  header: _l.setCdSecBodies(effCount),
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -864,17 +867,17 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Default Body Collection',
+                            title: _l.setCdBodyCollection,
                             titleSize: 13.5,
                             selectedValue: defs.bodyPreset,
                             keyOf: (v) => Key('chart_defaults_body_preset_$v'),
-                            options: const [
-                              ('standard', 'Standard (Sun–Pluto + Chiron)'),
-                              ('classical_7', 'Classical 7 Only'),
-                              ('modern_full', 'Modern + 4 Asteroids'),
-                              ('uranian_tnp', 'Uranian (8 Hamburg TNPs)'),
-                              ('maximalist', 'Maximalist (28 Points)'),
-                              ('custom', 'Custom Checklist...'),
+                            options: [
+                              ('standard', _l.setCdBodiesStandard),
+                              ('classical_7', _l.setCdBodiesClassical),
+                              ('modern_full', _l.setCdBodiesModern),
+                              ('uranian_tnp', _l.setCdBodiesUranian),
+                              ('maximalist', _l.setCdBodiesMax),
+                              ('custom', _l.setCdBodiesCustom),
                             ],
                             onSelected: (v) {
                               if (v == 'custom') {
@@ -886,7 +889,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Lunar Nodes & Black Moon Lilith Flavor',
+                            _l.setCdNodesLilith,
                             style: TextStyle(
                               color: AppTheme.text,
                               fontSize: 13,
@@ -898,9 +901,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             spacing: 6,
                             runSpacing: 6,
                             children: [
-                              for (final nt in const [
-                                ('true', 'True Node'),
-                                ('mean', 'Mean Node'),
+                              for (final nt in [
+                                ('true', _l.setCdTrueNode),
+                                ('mean', _l.setCdMeanNode),
                               ])
                                 ChoiceChip(
                                   label: Text(nt.$2,
@@ -909,11 +912,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                   onSelected: (_) =>
                                       _update(defs.copyWith(nodeType: nt.$1)),
                                 ),
-                              for (final lt in const [
-                                ('none', 'No Lilith'),
-                                ('mean', 'Mean Lilith'),
-                                ('true_osculating', 'True/Osc. Lilith'),
-                                ('interpolated', 'Interp. Lilith'),
+                              for (final lt in [
+                                ('none', _l.setCdNoLilith),
+                                ('mean', _l.setCdMeanLilith),
+                                ('true_osculating', _l.setCdTrueLilith),
+                                ('interpolated', _l.setCdInterpLilith),
                               ])
                                 ChoiceChip(
                                   label: Text(lt.$2,
@@ -935,7 +938,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            'Midpoints',
+                            _l.setCdMidpoints,
                             style: TextStyle(
                                 color: AppTheme.text, fontSize: 13.5),
                           ),
@@ -952,7 +955,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           ActionChip(
                             key: const Key('chart_defaults_add_midpoint'),
                             avatar: const Icon(PIcons.add, size: 16),
-                            label: const Text('Add'),
+                            label: Text(_l.setCdAdd),
                             onPressed: () async {
                               final id = await showMidpointPicker(context,
                                   exclude: defs.midpointBodyIds.toSet());
@@ -968,7 +971,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_south_node_switch'),
-                      title: 'Include South Node (Ketu ☋)',
+                      title: _l.setCdSouthNode,
                       value: defs.includeSouthNode,
                       onChanged: (v) =>
                           _update(defs.copyWith(includeSouthNode: v)),
@@ -976,21 +979,21 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     _switchRow(
                       key: const Key('chart_defaults_asteroids_switch'),
                       title:
-                          'Include Major Asteroids (Ceres, Pallas, Juno, Vesta)',
+                          _l.setCdMajorAsteroids,
                       value: defs.includeMajorAsteroids,
                       onChanged: (v) =>
                           _update(defs.copyWith(includeMajorAsteroids: v)),
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_pholus_switch'),
-                      title: 'Include Centaur Pholus (Φ)',
+                      title: _l.setCdPholus,
                       value: defs.includePholus,
                       onChanged: (v) =>
                           _update(defs.copyWith(includePholus: v)),
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_selena_switch'),
-                      title: 'Include White Moon Selena (☾)',
+                      title: _l.setCdSelena,
                       value: defs.includeWhiteMoonSelena,
                       onChanged: (v) =>
                           _update(defs.copyWith(includeWhiteMoonSelena: v)),
@@ -998,7 +1001,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     _switchRow(
                       key: const Key('chart_defaults_uranian_switch'),
                       title:
-                          'Include All 8 Hamburg School TNPs (Cupido..Poseidon)',
+                          _l.setCdTnps,
                       value: defs.includeUranianTnps,
                       onChanged: (v) =>
                           _update(defs.copyWith(includeUranianTnps: v)),
@@ -1006,40 +1009,42 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     const Divider(height: 1),
                     _switchRow(
                       key: const Key('chart_defaults_ast300_overlay_switch'),
-                      title: 'Show NASA 300-Asteroid Rim Overlay by Default',
+                      title: _l.setCdAsteroidRim,
                       subtitle:
-                          'Computes minor planet positions from NAIF codes_300ast_20100725.',
+                          _l.setCdAsteroidRimSub,
                       value: defs.showAsteroidsOverlayDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showAsteroidsOverlayDefault: v)),
                     ),
+                    const Divider(height: 1),
+                    const AsteroidCatalogCard(),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'NASA 300-Asteroid Tier',
+                            title: _l.setCdAsteroidTier,
                             titleSize: 12.5,
                             selectedValue: defs.asteroidCatalogTier,
                             keyOf: (v) => Key('chart_defaults_ast_tier_$v'),
-                            options: const [
-                              ('goddess_4', 'Goddess 4'),
-                              ('classic_16', 'Classic 16'),
-                              ('extended_50', 'Extended 50'),
-                              ('all_300', 'All 300'),
+                            options: [
+                              ('goddess_4', _l.setCdTierGoddess),
+                              ('classic_16', _l.setCdTierClassic),
+                              ('extended_50', _l.setCdTierExtended),
+                              ('all_300', _l.setCdTierAll),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(asteroidCatalogTier: v)),
                           ),
                           const SizedBox(height: 8),
                           _chipGroup<double>(
-                            title: 'Asteroid Orb',
+                            title: _l.setCdAsteroidOrb,
                             titleSize: 12.5,
                             selectedValue: defs.asteroidOrbDeg,
                             keyOf: (v) =>
                                 Key('chart_defaults_ast_orb_${v.toStringAsFixed(1)}'),
-                            options: const [
+                            options: [
                               (0.5, '0.5°'),
                               (1.0, '1.0°'),
                               (1.5, '1.5°'),
@@ -1053,8 +1058,8 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             key: const Key('chart_defaults_ast_conj_switch'),
                             dense: true,
                             contentPadding: EdgeInsets.zero,
-                            title: const Text(
-                              'Conjunctions Only for Rim Asteroids',
+                            title: Text(
+                              _l.setCdAsteroidConjOnly,
                               style: TextStyle(fontSize: 12.5),
                             ),
                             value: defs.asteroidConjunctionsOnly,
@@ -1073,7 +1078,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'aspects orb ptolemaic whole sign kepler harmonic uranian applying declination parallel')) ...[
                 IosGroupedCard(
-                  header: '4. ASPECTS, ORBS & DECLINATIONS',
+                  header: _l.setCdSecAspects,
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -1081,35 +1086,35 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Aspect Tradition Set',
+                            title: _l.setCdAspectSet,
                             titleSize: 13.5,
                             selectedValue: defs.aspectSet,
                             keyOf: (v) => Key('chart_defaults_aspect_set_$v'),
-                            options: const [
-                              ('ptolemaic', 'Ptolemaic (5 Major)'),
-                              ('standard', 'Standard (+ Quincunx)'),
-                              ('modern_minor', 'Modern (+ 30°/45°/135°)'),
-                              ('kepler_harmonic', 'Kepler Harmonics (Q/S/N/D)'),
-                              ('whole_sign', 'Whole-Sign Hellenistic'),
-                              ('uranian_hard', 'Uranian Hard (8th Harmonic)'),
+                            options: [
+                              ('ptolemaic', _l.setCdAspPtolemaic),
+                              ('standard', _l.setCdAspStandard),
+                              ('modern_minor', _l.setCdAspModern),
+                              ('kepler_harmonic', _l.setCdAspKepler),
+                              ('whole_sign', _l.setCdAspWholeSign),
+                              ('uranian_hard', _l.setCdAspUranian),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(aspectSet: v)),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'Orb Tolerance Profile',
+                            title: _l.setCdOrbProfile,
                             selectedValue: defs.orbProfile,
                             keyOf: (v) => Key('chart_defaults_orb_profile_$v'),
-                            options: const [
-                              ('standard', 'Standard'),
-                              ('tight', 'Tight (0.6×)'),
-                              ('wide', 'Wide (1.35×)'),
-                              ('luminary_boost', 'Luminary Boost (+2°)'),
-                              ('moiety_classical', 'Classical Moiety (Planetary Orbs)'),
-                              ('hellenistic_3deg', 'Hellenistic Flat 3°'),
-                              ('uranian_1_5deg', 'Uranian Flat 1.5°'),
-                              ('custom', 'Custom Scale'),
+                            options: [
+                              ('standard', _l.setCdOrbStandard),
+                              ('tight', _l.setCdOrbTight),
+                              ('wide', _l.setCdOrbWide),
+                              ('luminary_boost', _l.setCdOrbLuminary),
+                              ('moiety_classical', _l.setCdOrbMoiety),
+                              ('hellenistic_3deg', _l.setCdOrbHellenistic),
+                              ('uranian_1_5deg', _l.setCdOrbUranian),
+                              ('custom', _l.setCdOrbCustom),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(orbProfile: v)),
@@ -1120,7 +1125,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     if (defs.orbProfile == 'custom')
                       _labeledSlider(
                         title:
-                            'Custom Orb Multiplier: ${defs.orbScale.toStringAsFixed(2)}×',
+                            _l.setCdOrbMultiplier(formatDecimal(defs.orbScale, 2)),
                         value: defs.orbScale,
                         min: 0.25,
                         max: 2.5,
@@ -1129,8 +1134,8 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       ),
                     _switchRow(
                       key: const Key('chart_defaults_applying_only_switch'),
-                      title: 'Applying Aspects Only',
-                      subtitle: 'Hide separating aspects in list & analysis',
+                      title: _l.setCdApplyingOnly,
+                      subtitle: _l.setCdApplyingOnlySub,
                       value: defs.applyingOnlyAspects,
                       onChanged: (v) =>
                           _update(defs.copyWith(applyingOnlyAspects: v)),
@@ -1138,9 +1143,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     _switchRow(
                       key: const Key('chart_defaults_declinations_switch'),
                       title:
-                          'Include Parallel & Contra-Parallel (Declination)',
+                          _l.setCdParallels,
                       subtitle:
-                          'Detects declination matches within ±${defs.declinationOrbDeg.toStringAsFixed(1)}°',
+                          _l.setCdParallelsSub(formatDecimal(defs.declinationOrbDeg, 1)),
                       value: defs.includeDeclinationAspects,
                       onChanged: (v) =>
                           _update(defs.copyWith(includeDeclinationAspects: v)),
@@ -1163,7 +1168,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'doctrine lots hermetic ptolemy sect twilight dignity traditional modern firdaria bonatti dasha vimshottari yogini savana master nativity uranus neptune pluto outer')) ...[
                 IosGroupedCard(
-                  header: '5. TRADITIONAL DOCTRINES & TIME-LORDS',
+                  header: _l.setCdSecDoctrines,
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -1171,30 +1176,30 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Hermetic Lots Sect Rule',
+                            title: _l.setCdLotsSect,
                             selectedValue: defs.lotPolarityMode,
-                            options: const [
-                              ('day_night', 'Day / Night Reverse (Valens)'),
-                              ('always_day', 'Always Day Formula (Ptolemy)'),
-                              ('always_night', 'Always Night Formula'),
+                            options: [
+                              ('day_night', _l.setCdLotsDayNight),
+                              ('always_day', _l.setCdLotsAlwaysDay),
+                              ('always_night', _l.setCdLotsAlwaysNight),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(lotPolarityMode: v)),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'Sect Day / Night Boundary',
+                            title: _l.setCdSectBoundary,
                             selectedValue: defs.sectDayBoundary,
-                            options: const [
-                              ('horizon', 'True Horizon (ASC/DSC)'),
-                              ('twilight_civil', 'Civil Twilight (-6°)'),
-                              ('whole_sign_above', 'Whole-Sign 7H–12H Above'),
+                            options: [
+                              ('horizon', _l.setCdSectHorizon),
+                              ('twilight_civil', _l.setCdSectCivil),
+                              ('whole_sign_above', _l.setCdSectWholeSign),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(sectDayBoundary: v)),
                           ),
                           const SizedBox(height: 10),
-                          Text('Planetary Dignities & Night Firdaria Rule',
+                          Text(_l.setCdDignitiesFirdaria,
                               style: TextStyle(
                                   color: AppTheme.text,
                                   fontSize: 13,
@@ -1204,10 +1209,10 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             spacing: 6,
                             runSpacing: 6,
                             children: [
-                              for (final dt in const [
-                                ('traditional', 'Traditional Rulers (7)'),
-                                ('modern', 'Modern Outers First'),
-                                ('both', 'Co-Rulership (Both)'),
+                              for (final dt in [
+                                ('traditional', _l.setCdRulersTraditional),
+                                ('modern', _l.setCdRulersModern),
+                                ('both', _l.setCdRulersBoth),
                               ])
                                 ChoiceChip(
                                   label: Text(dt.$2,
@@ -1216,9 +1221,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                   onSelected: (_) => _update(
                                       defs.copyWith(dignityTradition: dt.$1)),
                                 ),
-                              for (final fr in const [
-                                ('abu_mashar', 'Firdaria: Abu Ma\'shar Nodes'),
-                                ('bonatti', 'Firdaria: Bonatti Variant'),
+                              for (final fr in [
+                                ('abu_mashar', _l.setCdFirdariaAbuMashar),
+                                ('bonatti', _l.setCdFirdariaBonatti),
                               ])
                                 ChoiceChip(
                                   label: Text(fr.$2,
@@ -1230,7 +1235,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Text('Vedic Dasha System & Year Length Basis',
+                          Text(_l.setCdDashaYear,
                               style: TextStyle(
                                   color: AppTheme.text,
                                   fontSize: 13,
@@ -1240,9 +1245,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             spacing: 6,
                             runSpacing: 6,
                             children: [
-                              for (final ds in const [
-                                ('vimshottari', 'Vimshottari (120y)'),
-                                ('yogini', 'Yogini (36y)'),
+                              for (final ds in [
+                                ('vimshottari', _l.setCdVimshottari),
+                                ('yogini', _l.setCdYogini),
                               ])
                                 ChoiceChip(
                                   key: Key('chart_defaults_dasha_${ds.$1}'),
@@ -1252,11 +1257,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                   onSelected: (_) => _update(
                                       defs.copyWith(dashaSystem: ds.$1)),
                                 ),
-                              for (final yb in const [
-                                ('tropical_365_2422', '365.2422d Solar'),
-                                ('julian_365_25', '365.25d Julian'),
-                                ('sidereal_365_2564', '365.2564d Sidereal'),
-                                ('savana_360', '360d Savana'),
+                              for (final yb in [
+                                ('tropical_365_2422', _l.setCdYearSolar),
+                                ('julian_365_25', _l.setCdYearJulian),
+                                ('sidereal_365_2564', _l.setCdYearSidereal),
+                                ('savana_360', _l.setCdYearSavana),
                               ])
                                 ChoiceChip(
                                   key:
@@ -1279,12 +1284,12 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             dense: true,
                             contentPadding: EdgeInsets.zero,
                             title: Text(
-                              'Allow modern outer planets as Master of the Nativity',
+                              _l.setCdModernMaster,
                               style:
                                   TextStyle(color: AppTheme.text, fontSize: 13),
                             ),
                             subtitle: Text(
-                              'Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.',
+                              _l.setCdModernMasterSub,
                               style: TextStyle(
                                   color: AppTheme.textMuted, fontSize: 11.5),
                             ),
@@ -1303,7 +1308,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               icon: Icon(PIcons.menu_book_rounded,
                                   size: 14, color: AppTheme.secondary),
                               label: Text(
-                                'Read Knowledgebase: Vimshottari & Yogini Dashas',
+                                _l.setCdReadDashas,
                                 style: TextStyle(
                                     color: AppTheme.secondary, fontSize: 11.5),
                               ),
@@ -1320,7 +1325,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'wheel geometry orientation aries left mc top south up clockwise rotation degrees decimal egyptian bounds decans faces spread retrograde oob transits arabic parts fixed stars royal behenian orb vedic square north south style')) ...[
                 IosGroupedCard(
-                  header: '6. WHEEL GEOMETRY & VISUAL QUIRKS',
+                  header: _l.setCdSecWheel,
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
@@ -1328,35 +1333,35 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Chart Layout Style',
+                            title: _l.setCdLayoutStyle,
                             titleSize: 13.5,
                             selectedValue: defs.chartStyle,
                             keyOf: (v) => Key('chart_defaults_style_$v'),
-                            options: const [
-                              ('western_wheel', 'Circular Wheel'),
-                              ('vedic_north', 'North Indian Square'),
-                              ('vedic_south', 'South Indian 4×4'),
+                            options: [
+                              ('western_wheel', _l.setCdLayoutWheel),
+                              ('vedic_north', _l.setCdLayoutNorth),
+                              ('vedic_south', _l.setCdLayoutSouth),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(chartStyle: v)),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'Vedic Planet Symbols',
+                            title: _l.setCdVedicSymbols,
                             titleSize: 12.5,
                             selectedValue: defs.vedicPlanetLabelStyle,
                             keyOf: (v) => Key('chart_defaults_vedic_label_$v'),
-                            options: const [
-                              ('vedic_abbr', 'Jyotish Codes (Su, Mo)'),
-                              ('western_glyphs', 'Western Symbols (☉, ☽)'),
-                              ('both', 'Both (☉Su, ☽Mo)'),
+                            options: [
+                              ('vedic_abbr', _l.setCdVedicAbbr),
+                              ('western_glyphs', _l.setCdWesternGlyphs),
+                              ('both', _l.setCdBothGlyphs),
                             ],
                             onSelected: (v) => _update(
                                 defs.copyWith(vedicPlanetLabelStyle: v)),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'Default Vedic Varga Division (D1–D150)',
+                            title: _l.setCdVargaDefault,
                             titleSize: 12.5,
                             selectedValue: defs.vargaDivision,
                             keyOf: (v) => Key('chart_defaults_varga_$v'),
@@ -1377,7 +1382,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                               icon: Icon(PIcons.menu_book_rounded,
                                   size: 14, color: AppTheme.secondary),
                               label: Text(
-                                'Read Knowledgebase: North & South Indian Square Charts',
+                                _l.setCdReadSquare,
                                 style: TextStyle(
                                     color: AppTheme.secondary, fontSize: 11.5),
                               ),
@@ -1388,17 +1393,17 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _chipGroup<String>(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-                      title: 'Wheel Anchor Orientation',
+                      title: _l.setCdAnchor,
                       titleSize: 13.5,
                       selectedValue: defs.wheelOrientation,
                       keyOf: (v) => Key('chart_defaults_orientation_$v'),
-                      options: const [
-                        ('asc_left', 'ASC at Left (Standard)'),
-                        ('aries_left', '0° Aries at Left'),
-                        ('mc_top', 'MC at 12 O\'Clock'),
-                        ('asc_top', 'ASC at Top'),
-                        ('south_up', 'Astronomical South-Up'),
-                        ('custom', 'Custom Rotation °'),
+                      options: [
+                        ('asc_left', _l.setCdAscLeft),
+                        ('aries_left', _l.setCdAriesLeft),
+                        ('mc_top', _l.setCdMcTop),
+                        ('asc_top', _l.setCdAscTop),
+                        ('south_up', _l.setCdSouthUp),
+                        ('custom', _l.setCdCustomRotation),
                       ],
                       onSelected: (v) =>
                           _update(defs.copyWith(wheelOrientation: v)),
@@ -1406,7 +1411,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     if (defs.wheelOrientation == 'custom')
                       _labeledSlider(
                         title:
-                            'Custom Wheel Offset: ${defs.wheelRotationOffsetDeg.round()}°',
+                            _l.setCdWheelOffset('${defs.wheelRotationOffsetDeg.round()}'),
                         value: defs.wheelRotationOffsetDeg,
                         min: 0.0,
                         max: 359.0,
@@ -1415,9 +1420,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       ),
                     _switchRow(
                       key: const Key('chart_defaults_clockwise_switch'),
-                      title: 'Clockwise Zodiac Direction',
+                      title: _l.setCdClockwise,
                       subtitle:
-                          'Invert wheel progression so signs advance clockwise',
+                          _l.setCdClockwiseSub,
                       value: defs.wheelDirection == 'clockwise',
                       onChanged: (v) => _update(defs.copyWith(
                           wheelDirection:
@@ -1429,15 +1434,15 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Zodiac Ring Subdivisions & Style',
+                            title: _l.setCdRingStyle,
                             selectedValue: defs.zodiacRingStyle,
                             keyOf: (v) => Key('chart_defaults_ring_$v'),
-                            options: const [
-                              ('standard', 'Standard 5° Ticks'),
-                              ('element_tint', 'Element Tints'),
-                              ('decans', '36 Decans (10°)'),
-                              ('bounds_egyptian', 'Egyptian Terms / Bounds'),
-                              ('nakshatras', '27 Nakshatras (13°20\')'),
+                            options: [
+                              ('standard', _l.setCdRingStandard),
+                              ('element_tint', _l.setCdRingElement),
+                              ('decans', _l.setCdRingDecans),
+                              ('bounds_egyptian', _l.setCdRingBounds),
+                              ('nakshatras', _l.setCdRingNakshatras),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(zodiacRingStyle: v)),
@@ -1456,20 +1461,20 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                 ),
                                 icon: const Icon(PIcons.menu_book_outlined,
                                     size: 15),
-                                label: const Text('What are Decans?'),
+                                label: Text(_l.setCdWhatDecans),
                               ),
                             ),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'On-Chart Degree Format',
+                            title: _l.setCdDegreeFormat,
                             selectedValue: defs.degreeLabelPrecision,
                             keyOf: (v) => Key('chart_defaults_degfmt_$v'),
-                            options: const [
+                            options: [
                               ('deg_min', '15°30\''),
-                              ('deg_only', '15° Whole'),
+                              ('deg_only', _l.setCdDegWhole),
                               ('deg_sign_min', '15°♉30\''),
-                              ('decimal', '15.50° Decimal'),
+                              ('decimal', _l.setCdDegDecimal),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(degreeLabelPrecision: v)),
@@ -1479,7 +1484,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _labeledSlider(
                       title:
-                          'Planet Anti-Collision Spread: ${defs.planetGlyphSpreadDeg.toStringAsFixed(1)}°',
+                          _l.setCdSpread(formatDecimal(defs.planetGlyphSpreadDeg, 1)),
                       value: defs.planetGlyphSpreadDeg,
                       min: 5.0,
                       max: 16.0,
@@ -1488,29 +1493,29 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           _update(defs.copyWith(planetGlyphSpreadDeg: v)),
                     ),
                     _switchRow(
-                      title: 'Show Aspect Lines on New Charts',
+                      title: _l.setCdShowAspectLines,
                       value: defs.showAspectsDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showAspectsDefault: v)),
                     ),
                     _switchRow(
-                      title: 'Show Hermetic Lots on New Charts',
+                      title: _l.setCdShowLots,
                       value: defs.showLotsDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showLotsDefault: v)),
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_show_transits_switch'),
-                      title: 'Show Transits by Default on Natal Charts',
+                      title: _l.setCdShowTransits,
                       subtitle:
-                          'Off by default so natal charts open clean; toggle Transits anytime on the chart.',
+                          _l.setCdShowTransitsSub,
                       subtitleSize: 11,
                       value: defs.showTransitsDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showTransitsDefault: v)),
                     ),
                     _switchRow(
-                      title: 'Show On-Chart Degree Indicators & Ruler',
+                      title: _l.setCdShowDegreeRuler,
                       value: defs.showDegreeIndicatorsDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showDegreeIndicatorsDefault: v)),
@@ -1524,9 +1529,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             ? AppTheme.gold
                             : AppTheme.textMuted,
                       ),
-                      title: 'Show 27 Nakshatra Boundaries & Pictograms',
+                      title: _l.setCdShowNakshatras,
                       subtitle:
-                          'Draws exact 13°20\' Nakshatra sectors and pictograms on Circular, North, and South charts.',
+                          _l.setCdShowNakshatrasSub,
                       subtitleSize: 11,
                       value: defs.showNakshatrasDefault,
                       onChanged: (v) =>
@@ -1534,22 +1539,31 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_rx_badge_switch'),
-                      title: 'Show Retrograde (℞) Badge on Wheel',
+                      title: _l.setCdShowRetro,
                       value: defs.showRetrogradeBadge,
                       onChanged: (v) =>
                           _update(defs.copyWith(showRetrogradeBadge: v)),
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_oob_badge_switch'),
-                      title: 'Show Out-of-Bounds (⁺) Badge on Wheel',
+                      title: _l.setCdShowOob,
                       value: defs.showOobBadge,
                       onChanged: (v) => _update(defs.copyWith(showOobBadge: v)),
                     ),
                     _switchRow(
-                      key: const Key('chart_defaults_arabic_parts_switch'),
-                      title: 'Show Arabic Parts Catalog by Default',
+                      key: const Key('chart_defaults_karaka_badge_switch'),
+                      title: _l.setCdShowKarakas,
                       subtitle:
-                          'Off by default so charts stay clean; toggle per chart anytime in Lots.',
+                          _l.setCdShowKarakasSub,
+                      subtitleSize: 11,
+                      value: defs.showKarakaBadges,
+                      onChanged: (v) => _update(defs.copyWith(showKarakaBadges: v)),
+                    ),
+                    _switchRow(
+                      key: const Key('chart_defaults_arabic_parts_switch'),
+                      title: _l.setCdShowArabicParts,
+                      subtitle:
+                          _l.setCdShowArabicPartsSub,
                       subtitleSize: 11,
                       value: defs.showArabicPartsDefault,
                       onChanged: (v) =>
@@ -1557,9 +1571,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_fixed_stars_switch'),
-                      title: 'Show Fixed Stars on New Charts',
+                      title: _l.setCdShowStars,
                       subtitle:
-                          'Off by default; enable Fixed Stars anytime from the Stars tab or menu.',
+                          _l.setCdShowStarsSub,
                       subtitleSize: 11,
                       value: defs.showFixedStarsDefault,
                       onChanged: (v) =>
@@ -1571,14 +1585,14 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Default Fixed Star Catalog',
+                            title: _l.setCdStarCatalog,
                             selectedValue: defs.fixedStarCatalog,
                             keyOf: (v) => Key('chart_defaults_star_catalog_$v'),
-                            options: const [
-                              ('royal_4', 'Royal 4'),
-                              ('behenian_15', 'Behenian 15'),
-                              ('major_30', 'Major 30'),
-                              ('all', 'All Stars'),
+                            options: [
+                              ('royal_4', _l.setCdStarsRoyal),
+                              ('behenian_15', _l.setCdStarsBehenian),
+                              ('major_30', _l.setCdStarsMajor),
+                              ('all', _l.setCdStarsAll),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(fixedStarCatalog: v)),
@@ -1587,7 +1601,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                           _labeledSlider(
                             padding: EdgeInsets.zero,
                             title:
-                                'Fixed Star Orb: ${defs.fixedStarOrbDeg.toStringAsFixed(2)}°',
+                                _l.setCdStarOrb(formatDecimal(defs.fixedStarOrbDeg, 2)),
                             value: defs.fixedStarOrbDeg.clamp(0.5, 3.0),
                             min: 0.5,
                             max: 3.0,
@@ -1600,9 +1614,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_star_conj_switch'),
-                      title: 'Fixed Stars: Conjunctions Only by Default',
+                      title: _l.setCdStarsConjOnly,
                       subtitle:
-                          'Show only stars tightly conjunct a natal planet or angle within orb.',
+                          _l.setCdStarsConjOnlySub,
                       subtitleSize: 11,
                       value: defs.fixedStarConjunctionsOnly,
                       onChanged: (v) =>
@@ -1616,7 +1630,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
               if (_matches(
                   'workflow time precision timeline span investigator profile reset')) ...[
                 IosGroupedCard(
-                  header: '7. WORKFLOW & INVESTIGATOR PROFILE',
+                  header: _l.setCdSecWorkflow,
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -1624,26 +1638,26 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _chipGroup<String>(
-                            title: 'Default Birth Time Precision',
+                            title: _l.setCdTimePrecision,
                             selectedValue: defs.defaultTimePrecision,
-                            options: const [
-                              ('EXACT', 'EXACT'),
-                              ('NOON', 'NOON'),
-                              ('SUNRISE', 'SUNRISE'),
-                              ('UNKNOWN', 'UNKNOWN'),
+                            options: [
+                              ('EXACT', _l.setCdPrecExact),
+                              ('NOON', _l.setCdPrecNoon),
+                              ('SUNRISE', _l.setCdPrecSunrise),
+                              ('UNKNOWN', _l.setCdPrecUnknown),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(defaultTimePrecision: v)),
                           ),
                           const SizedBox(height: 10),
                           _chipGroup<String>(
-                            title: 'Default Embedded Timeline Span',
+                            title: _l.setCdTimelineSpan,
                             selectedValue: defs.defaultTimelineSpan,
-                            options: const [
+                            options: [
                               ('rolling_1y', '±1Y'),
-                              ('rolling_5y', '±5Y Horizon'),
+                              ('rolling_5y', _l.setCdSpan5y),
                               ('rolling_10y', '±10Y'),
-                              ('life_120y', '120Y Cycle Map'),
+                              ('life_120y', _l.setCdSpan120y),
                             ],
                             onSelected: (v) =>
                                 _update(defs.copyWith(defaultTimelineSpan: v)),
@@ -1655,11 +1669,11 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       icon: PIcons.badge_outlined,
                       iconBgColor: const Color(0xFF5E5CE6),
                       title: prof.hasProfile
-                          ? 'Investigator: ${prof.displayName}'
-                          : 'Set Up Investigator Profile',
+                          ? _l.setCdInvestigator(prof.displayName)
+                          : _l.setCdSetupProfile,
                       subtitle: prof.hasProfile
-                          ? 'Tradition: ${prof.focusTradition}'
-                          : 'Link or create your personal natal chart case',
+                          ? _l.setCdTradition(prof.focusTradition)
+                          : _l.setCdLinkNatal,
                       onTap: () => showInvestigatorProfileSheet(
                         context,
                         isFirstRun: !prof.promptCompleted,
@@ -1671,7 +1685,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                         key: const Key('chart_defaults_reset_btn'),
                         onPressed: () => ctrl.resetDefaultChartSettings(),
                         icon: const Icon(PIcons.restore_rounded, size: 18),
-                        label: const Text('Reset All Chart Defaults to Standard'),
+                        label: Text(_l.setCdResetAll),
                       ),
                     ),
                   ],

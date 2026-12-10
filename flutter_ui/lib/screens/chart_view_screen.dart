@@ -1,4 +1,6 @@
 import 'dart:io';
+import '../widgets/transit_calendar_sheet.dart';
+import '../widgets/chart/twilight_card.dart';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart'
     show compute, defaultTargetPlatform, TargetPlatform;
@@ -21,6 +23,8 @@ import '../monetization/edition.dart';
 import '../accessibility/astro_semantics.dart';
 import '../data/zodiac_kb_catalog.dart';
 import '../feature_gates.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../monetization/ad_bridge.dart' show AdEditionPolicy;
@@ -49,12 +53,14 @@ import '../widgets/body_tooltip.dart';
 import '../services/keymap.dart';
 import '../widgets/app_shortcuts.dart' show chartMenuHandlers;
 import '../widgets/cast_remote_sheet.dart';
+import '../widgets/chart_avatar.dart';
 import '../widgets/chart_case_actions_sheet.dart';
 import '../widgets/chart_zoom_resize_frame.dart';
 import '../widgets/export_and_send_sheet.dart';
 import '../widgets/ios_chrome.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
+import '../widgets/numerology_card.dart';
 import '../widgets/qr_share_sheet.dart';
 import '../widgets/varga_accordion_sheet.dart';
 import '../widgets/vedic_square_chart.dart';
@@ -92,7 +98,7 @@ bool isPersonNatalChartData(
       ((data['subjectDesignation'] as String?) ?? '').trim().toLowerCase();
   if (desig == 'event') return false;
   final type = ((data['type'] as String?) ?? '').trim().toLowerCase();
-  if (type == 'event' || type == 'mundane') return false;
+  if (type == 'event' || type == 'mundane' || type == 'election') return false;
   final role = ((data['role'] as String?) ?? '').trim().toLowerCase();
   const nonPersonRoles = {'event', 'transit', 'horary', 'year_profile'};
   if (nonPersonRoles.contains(role)) return false;
@@ -212,6 +218,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   Set<int> _pinnedAsteroidIds = {};
   List<Map<String, dynamic>> _asteroids = const [];
   int _asteroidsTotalCatalog = 300;
+  List<Map<String, dynamic>> _asteroidCatalogHits = const [];
 
   static const List<_StepOption> _stepOptions = [
     _StepOption('1H', 1 / 24),
@@ -296,6 +303,45 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final v = (_caseData?['chartId'] as String?)?.trim();
     return (v != null && v.isNotEmpty) ? v : null;
   }
+
+  String? _savedChartKey;
+  Map<String, dynamic>? _savedChart;
+
+  /// The saved chart record (for its photo), loaded once per case/chart pair.
+  Map<String, dynamic>? get _savedChartRecord {
+    final cid = _currentCaseId, chid = _currentChartId;
+    final key = '$cid/$chid';
+    if (key != _savedChartKey) {
+      _savedChartKey = key;
+      _savedChart = cid == null || chid == null || !ParabolaBridge.isAvailable
+          ? null
+          : asMapList(ParabolaBridge().getCase(cid)?['charts'])
+              .where((c) => c['id'] == chid)
+              .firstOrNull;
+    }
+    return _savedChart;
+  }
+
+  Future<void> _openChartPhotoActions() async {
+    final cid = _currentCaseId, chid = _currentChartId;
+    if (cid == null || chid == null) return;
+    final chart = _savedChartRecord ??
+        {'id': chid, 'label': resolveChartTitle(_caseData, fallback: 'Chart')};
+    final up = await showChartPhotoActions(context, caseId: cid, chart: chart);
+    if (up == null || !mounted) return;
+    setState(() {
+      _savedChart = asMapList(up['charts']).where((c) => c['id'] == chid).firstOrNull;
+    });
+  }
+
+  Widget _headerAvatar({required bool excludeSemantics}) => ChartAvatar(
+        key: const Key('chart_view_avatar'),
+        caseId: _currentCaseId,
+        chart: _savedChartRecord,
+        size: 28,
+        excludeSemantics: excludeSemantics,
+        fallback: const SizedBox.shrink(),
+      );
 
   String? get _currentCaseTitle {
     final v = (_caseData?['caseTitle'] as String?)?.trim();
@@ -427,7 +473,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       'id': ?chartId,
       'label': resolveChartTitle(data, fallback: 'Natal Chart'),
       'role': (data['role'] as String?) ??
-          ((data['type'] as String?) == 'event' ? 'event' : 'natal'),
+          (const {'event', 'election'}.contains(data['type']) ? 'event' : 'natal'),
       if (data['subjectDesignation'] != null)
         'subjectDesignation': data['subjectDesignation'],
       if (data['alertsOptIn'] != null) 'alertsOptIn': data['alertsOptIn'],
@@ -862,7 +908,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   String get _settingsSourceLabel {
     final raw = (_caseData?['settingsSourceLabel'] as String?)?.trim() ?? '';
-    return raw.isNotEmpty ? raw : 'Received Defaults';
+    return raw.isNotEmpty ? raw : _l.chartSettingsReceivedDefaults;
   }
 
   DefaultChartSettingsConfig get _effectiveBaseSettings {
@@ -990,7 +1036,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       height: math.min(size * 0.62, 380.0),
       child: frame == null
           ? Center(
-              child: Text('The actual sky is not available for this chart.',
+              child: Text(_l.chartActualSkyUnavailable,
                   style: TextStyle(color: AppTheme.textMuted)),
             )
           : ClipRRect(
@@ -1104,15 +1150,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         SnackBar(
           content: Text(
             next
-                ? 'Subscribed to ${defs.dashaSystem} Dasha alerts for this chart.'
-                : 'Unsubscribed from Dasha alerts for this chart.',
+                ? _l.chartDashaAlertsSubscribed(defs.dashaSystem)
+                : _l.chartDashaAlertsUnsubscribed,
           ),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not update Dasha alert subscription: $e')),
+        SnackBar(content: Text(_l.chartDashaAlertsError('$e'))),
       );
     }
   }
@@ -1359,7 +1405,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       chartInput: {
         'label': w?.isWound == true ? '$label (Wound)' : label,
         'role': (data['role'] as String?) ??
-            ((data['type'] as String?) == 'event' ? 'event' : 'natal'),
+            (const {'event', 'election'}.contains(data['type']) ? 'event' : 'natal'),
         if (data['pronouns'] is String && (data['pronouns'] as String).isNotEmpty)
           'pronouns': data['pronouns'],
         'jdUt': jd,
@@ -1692,12 +1738,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Added $woundUtc as outer transit ring on original chart',
+          _l.chartOuterRingAdded(woundUtc),
           overflow: TextOverflow.ellipsis,
         ),
         action: ringIdx >= 0
             ? SnackBarAction(
-                label: nextRing.isSaved ? 'Saved' : 'Save',
+                label: nextRing.isSaved ? _l.chartSaved : _l.actionSave,
                 onPressed: () {
                   if (!nextRing.isSaved && mounted) {
                     _savePinnedTransitRing(w, ringIdx);
@@ -1745,7 +1791,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Saved outer transit ring "${ring.label}" to Case',
+            _l.chartOuterRingSaved(ring.label),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -2098,6 +2144,23 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     }
   }
 
+  /// Filters the computed list and, from three letters, looks the query up among every
+  /// minor planet the core knows (all 1.6 million when the catalogue is installed).
+  void _searchAsteroidCatalog(String q) {
+    final shown = {for (final a in _asteroids) (a['bodyId'] as num?)?.toInt()};
+    final hits = q.trim().length < 3 || !ParabolaBridge.isAvailable
+        ? const <Map<String, dynamic>>[]
+        : ParabolaBridge()
+            .getAsteroidCatalog(query: q, tier: 'all_300', limit: 20)
+            .asteroids
+            .where((h) => !shown.contains((h['bodyId'] as num?)?.toInt()))
+            .toList();
+    setState(() {
+      _asteroidsQuery = q;
+      _asteroidCatalogHits = hits;
+    });
+  }
+
   void _toggleAsteroidPin(int sweId) {
     setState(() {
       if (_pinnedAsteroidIds.contains(sweId)) {
@@ -2152,7 +2215,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Saved ${normalizeVargaCode(division)} ${vargaMetaForCode(division).sanskrit} to chart',
+                _l.chartVargaSaved('${normalizeVargaCode(division)} ${vargaMetaForCode(division).sanskrit}'),
               ),
               behavior: SnackBarBehavior.floating,
             ),
@@ -2692,7 +2755,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final themeCtrl = AppThemeController.instance;
     final canPopOut = ParabolaPlatformService.instance.supportsMultiWindow &&
         themeCtrl.multiWindowEnabled;
-    final chartTitle = resolveChartTitle(_caseData, fallback: 'Chart');
+    final chartTitle = resolveChartTitle(_caseData, fallback: _l.chartFallbackChart);
     final isCompactBar = MediaQuery.sizeOf(context).width < 540;
     return [
           const LanguageQuickToggleButton(),
@@ -2715,7 +2778,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             _barIconBtn(
               key: const Key('chart_popout_window_btn'),
               icon: PIcons.open_in_new_rounded,
-              tooltip: 'Open in New Desktop Window',
+              tooltip: _l.chartOpenDesktopWindow,
               onPressed: () {
                 ParabolaPlatformService.instance.openNewDesktopWindow(
                   route: '/chart_view',
@@ -2729,7 +2792,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           _barIconBtn(
             key: const Key('chart_a11y_briefing_btn'),
             icon: PIcons.record_voice_over_rounded,
-            tooltip: 'Spoken Chart Briefing & Clock-Face Wheel',
+            tooltip: _l.chartSpokenBriefingTooltip,
             onPressed: _openSpokenChartBriefing,
           ),
           // Under 400 dp the bar can't take another icon; Cast moves into
@@ -2739,7 +2802,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             _barIconBtn(
               key: const Key('chart_cast_btn'),
               icon: PIcons.cast_rounded,
-              tooltip: 'Cast / Wide TV Stage',
+              tooltip: _l.chartCastTooltip,
               onPressed: () {
                 _syncCastStage();
                 showCastConnectSheet(context);
@@ -2759,7 +2822,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
           PopupMenuButton<String>(
             key: const Key('chart_techniques_menu_btn'),
-            tooltip: 'Astrological Techniques',
+            tooltip: _l.chartTechniquesTooltip,
             padding: const EdgeInsets.symmetric(horizontal: 6),
             color: AppTheme.surface,
             shape: RoundedRectangleBorder(
@@ -2818,6 +2881,19 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   await Navigator.pushNamed(context, '/pattern_search',
                       arguments: baseArgs);
                   break;
+                case 'transit_calendar':
+                  if (_currentCaseId == null || _currentChartId == null) break;
+                  await showTransitCalendarSheet(
+                    context,
+                    caseId: _currentCaseId!,
+                    chartId: _currentChartId!,
+                    chartName: _currentCaseTitle ?? '',
+                    natalJd: w.natalJd,
+                    lat: w.hasLocation ? w.lat : null,
+                    lon: w.hasLocation ? w.lon : null,
+                    hsys: w.hsys,
+                  );
+                  break;
                 case 'timeline':
                   await _openTimelineScrubber(
                     w,
@@ -2864,78 +2940,86 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   value: 'cast',
                   icon: PIcons.cast_rounded,
                   iconColor: AppTheme.secondary,
-                  label: 'Cast / Wide TV Stage',
+                  label: _l.chartCastTooltip,
                 ),
               themedMenuItem(
                 key: const Key('chart_tech_zr'),
                 value: 'zr',
                 icon: PIcons.timelapse_rounded,
                 iconColor: AppTheme.primary,
-                label: 'Zodiacal Releasing',
+                label: _l.chartTechZr,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_dashas'),
                 value: 'dashas',
                 icon: PIcons.auto_graph_rounded,
                 iconColor: AppTheme.gold,
-                label: 'Vedic Dashas (Vimshottari)',
+                label: _l.chartTechDashas,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_acg'),
                 value: 'acg',
                 icon: PIcons.public_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Astrocartography',
+                label: _l.chartTechAcg,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_lunations'),
                 value: 'lunations',
                 icon: PIcons.brightness_3_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Lunations & Eclipses',
+                label: _l.chartTechLunations,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_planetarium'),
                 value: 'planetarium',
                 icon: PIcons.travel_explore_rounded,
                 iconColor: AppTheme.primary,
-                label: 'Live Planetarium',
+                label: _l.chartTechPlanetarium,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_patterns'),
                 value: 'patterns',
                 icon: PIcons.manage_search_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Pattern & Aspect Search',
+                label: _l.chartTechPatterns,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_timeline'),
                 value: 'timeline',
                 icon: PIcons.linear_scale_rounded,
                 iconColor: AppTheme.primary,
-                label: 'Full Timeline Scrubber',
+                label: _l.chartTechTimeline,
               ),
+              if (_currentCaseId != null && _currentChartId != null)
+                themedMenuItem(
+                  key: const Key('chart_tech_transit_calendar'),
+                  value: 'transit_calendar',
+                  icon: PIcons.event_available_rounded,
+                  iconColor: AppTheme.primary,
+                  label: l10nOf(context).calTransitsMenu,
+                ),
               const PopupMenuDivider(),
               themedMenuItem(
                 key: const Key('chart_tech_sidereal'),
                 value: 'sidereal',
                 icon: PIcons.auto_awesome_rounded,
                 iconColor: AppTheme.textMuted,
-                label: 'Sidereal Observatory',
+                label: _l.chartTechSidereal,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_year'),
                 value: 'year_ephemeris',
                 icon: PIcons.calendar_month_outlined,
                 iconColor: AppTheme.textMuted,
-                label: 'Year Ephemeris (Last Resort)',
+                label: _l.chartTechYearEphemeris,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_export_send'),
                 value: 'export_send',
                 icon: PIcons.ios_share_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Export / Send to Drive or LAN',
+                label: _l.chartTechExport,
               ),
               if (AppThemeController.instance
                   .isExperimentUnlocked('human_design'))
@@ -2944,7 +3028,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   value: 'human_design',
                   icon: PIcons.hub_rounded,
                   iconColor: AppTheme.textMuted,
-                  label: 'Human Design',
+                  label: _l.chartTechHumanDesign,
                 ),
             ],
             child: Container(
@@ -2970,7 +3054,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     )
                   else
                     Text(
-                      'Techniques',
+                      _l.chartTechniquesShort,
                       style: AppText.micro(context).copyWith(
                         color: AppTheme.text,
                         fontWeight: FontWeight.w700,
@@ -2985,7 +3069,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ),
           PopupMenuButton<String>(
             key: const Key('chart_more_menu_btn'),
-            tooltip: 'Chart Style, Lenses & Options',
+            tooltip: _l.chartMoreMenuTooltip,
             padding: EdgeInsets.zero,
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.padded,
@@ -3104,6 +3188,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'client_alerts':
                   _openChartAlertsAndContactDialog();
                   break;
+                case 'photo':
+                  _openChartPhotoActions();
+                  break;
               }
             },
             itemBuilder: (context) => [
@@ -3112,21 +3199,21 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 value: 'wallpaper',
                 icon: PIcons.wallpaper_rounded,
                 iconColor: AppTheme.primary,
-                label: 'Wallpaper & Frosted Glass',
+                label: _l.chartMenuWallpaper,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_lenses'),
                 value: 'lenses',
                 icon: PIcons.filter_alt_outlined,
                 iconColor: AppTheme.secondary,
-                label: 'Tradition Lenses',
+                label: _l.kbTraditionLensesTitle,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_contribute'),
                 value: 'contribute',
                 icon: PIcons.edit_note_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Contribute to KB',
+                label: _l.chartMenuContributeKb,
               ),
               const PopupMenuDivider(),
               themedMenuItem(
@@ -3137,8 +3224,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     : PIcons.brightness_7_outlined,
                 iconColor: _showLots ? AppTheme.gold : AppTheme.textMuted,
                 label: _showLots
-                    ? 'Hide Lots (Fortune/Spirit)'
-                    : 'Show Lots (Fortune/Spirit)',
+                    ? _l.chartMenuHideLots
+                    : _l.chartMenuShowLots,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_arabic_parts'),
@@ -3149,8 +3236,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 iconColor:
                     _arabicPartsEnabled ? AppTheme.gold : AppTheme.textMuted,
                 label: _arabicPartsEnabled
-                    ? 'Hide Arabic Parts Catalog'
-                    : 'Arabic Parts Catalog (150+)',
+                    ? _l.chartMenuHideArabicParts
+                    : _l.chartMenuShowArabicParts,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_fixed_stars'),
@@ -3161,8 +3248,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 iconColor:
                     _showFixedStarsOnWheel ? AppTheme.gold : AppTheme.textMuted,
                 label: _showFixedStarsOnWheel
-                    ? 'Hide Fixed Stars on Wheel'
-                    : 'Show Fixed Stars on Wheel',
+                    ? _l.chartMenuHideFixedStars
+                    : _l.chartMenuShowFixedStars,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_asteroids'),
@@ -3185,8 +3272,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ? AppTheme.secondary
                     : AppTheme.textMuted,
                 label: _showMidpointsOnWheel
-                    ? 'Hide All Midpoints'
-                    : 'Show All Midpoints',
+                    ? _l.chartMenuHideMidpoints
+                    : _l.chartMenuShowMidpoints,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_aspects'),
@@ -3194,7 +3281,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 icon: _showAspects ? PIcons.hub_rounded : PIcons.hub_outlined,
                 iconColor:
                     _showAspects ? AppTheme.secondary : AppTheme.textMuted,
-                label: _showAspects ? 'Hide Aspect Lines' : 'Show Aspect Lines',
+                label: _showAspects ? _l.chartMenuHideAspectLines : _l.chartMenuShowAspectLines,
               ),
               if (_canToggleTransits && _biwheelOuterChartArgs == null)
                 themedMenuItem(
@@ -3207,7 +3294,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ? AppTheme.secondary
                       : AppTheme.textMuted,
                   label:
-                      _showTransitsOverlay ? 'Hide Transits' : 'Show Transits',
+                      _showTransitsOverlay ? _l.chartHideTransits : _l.chartShowTransits,
                 ),
               if (w != null && w.isWound) ...[
                 themedMenuItem(
@@ -3215,14 +3302,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   value: 'add_wound_outer_ring',
                   icon: PIcons.donut_large_rounded,
                   iconColor: AppTheme.secondary,
-                  label: 'Add Wound as Outer Transit Ring',
+                  label: _l.chartMenuAddWoundRing,
                 ),
                 themedMenuItem(
                   key: const Key('chart_menu_save_wound_chart'),
                   value: 'save_wound_chart',
                   icon: PIcons.bookmark_add_rounded,
                   iconColor: AppTheme.gold,
-                  label: 'Save Wound Chart to Case / Tab',
+                  label: _l.chartMenuSaveWound,
                 ),
               ],
               themedMenuItem(
@@ -3230,14 +3317,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 value: 'qr',
                 icon: PIcons.qr_code_2_rounded,
                 iconColor: AppTheme.text,
-                label: 'Share via QR',
+                label: _l.chartMenuShareQr,
               ),
               themedMenuItem(
                 key: const Key('chart_menu_settings'),
                 value: 'settings',
                 icon: PIcons.tune_rounded,
                 iconColor: AppTheme.text,
-                label: 'House & Zodiac Settings',
+                label: _l.chartMenuHouseZodiac,
               ),
               if (themeCtrl.multiTabEnabled && w != null)
                 themedMenuItem(
@@ -3245,22 +3332,32 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   value: 'duplicate_tab',
                   icon: PIcons.tab_rounded,
                   iconColor: AppTheme.primary,
-                  label: 'Open in New Tab',
+                  label: _l.chartMenuOpenNewTab,
                 ),
               themedMenuItem(
                 key: const Key('chart_menu_chart_defaults'),
                 value: 'chart_defaults',
                 icon: PIcons.settings_suggest_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Default Chart Settings (35+)',
+                label: _l.chartMenuDefaultSettings,
               ),
+              if (_currentCaseId != null && _currentChartId != null)
+                themedMenuItem(
+                  key: const Key('chart_menu_photo'),
+                  value: 'photo',
+                  icon: PIcons.photo_camera_outlined,
+                  iconColor: AppTheme.primary,
+                  label: ChartPhotoRef.of(_savedChartRecord) == null
+                      ? _l.photoAdd
+                      : _l.photoChange,
+                ),
               if (_currentCaseId != null && _currentChartId != null)
                 themedMenuItem(
                   key: const Key('chart_menu_client_alerts'),
                   value: 'client_alerts',
                   icon: PIcons.notifications_active_outlined,
                   iconColor: AppTheme.gold,
-                  label: 'Alerts, Client Role & Contact',
+                  label: _l.chartMenuAlertsRole,
                 ),
             ],
           ),
@@ -3285,6 +3382,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       child: Row(
         children: [
+          if (ChartPhotoRef.of(_savedChartRecord) != null) ...[
+            _headerAvatar(excludeSemantics: false),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Semantics(
               label:
@@ -3323,6 +3424,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
     );
   }
+
+  AppLocalizations get _l => l10nOf(context);
 
   @override
   void deactivate() {
@@ -3374,7 +3477,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     showBodyTooltip(
       context,
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
-          aspects: w.aspects, hasHouses: w.hasHouses),
+          aspects: w.aspects,
+          hasHouses: w.hasHouses,
+          karaka: w.karakaRoles[w.planets[i]['name']]),
       anchor: Rect.fromCenter(center: c, width: 2, height: 2),
     );
   }
@@ -3394,7 +3499,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (!mounted || i >= w.planets.length) return;
     final p = w.planets[i];
     announceForAccessibility(
-        context, '${p['name']} ${formatSignDms((p['lon'] as num).toDouble(), includeSeconds: false)}');
+        context, '${localizeAstroName(_l, '${p['name']}')} ${formatSignDms((p['lon'] as num).toDouble(), includeSeconds: false)}');
   }
 
   void _semanticWind(int i, double deg) {
@@ -3426,7 +3531,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   void _keyToggle(String what, bool Function() flip) {
     final on = flip();
-    announceForAccessibility(context, '$what ${on ? 'shown' : 'hidden'}');
+    announceForAccessibility(context, on ? _l.chartToggleShown(what) : _l.chartToggleHidden(what));
   }
 
   Map<String, VoidCallback> _chartShortcuts() {
@@ -3458,27 +3563,27 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       'chart.now': () async {
         await _winding?.jumpToJd(nowUtcJd());
         _syncCastStage();
-        if (mounted) announceForAccessibility(context, 'Now');
+        if (mounted) announceForAccessibility(context, _l.chartAnnounceNow);
       },
-      'chart.toggle_aspects': () => _keyToggle('Aspects', () {
+      'chart.toggle_aspects': () => _keyToggle(_l.inspectorAspectsHeading, () {
             setState(() => _showAspects = !_showAspects);
             return _showAspects;
           }),
-      'chart.toggle_lots': () => _keyToggle('Lots', () {
+      'chart.toggle_lots': () => _keyToggle(_l.chartToggleLots, () {
             setState(() => _showLots = !_showLots);
             return _showLots;
           }),
-      'chart.toggle_asteroids': () => _keyToggle('Asteroids', () {
+      'chart.toggle_asteroids': () => _keyToggle(_l.chartToggleAsteroids, () {
             setState(() => _showAsteroidsOnWheel = !_showAsteroidsOnWheel);
             if (_showAsteroidsOnWheel) _refreshAsteroids();
             return _showAsteroidsOnWheel;
           }),
-      'chart.toggle_stars': () => _keyToggle('Fixed stars', () {
+      'chart.toggle_stars': () => _keyToggle(_l.chartToggleFixedStars, () {
             setState(() => _showFixedStarsOnWheel = !_showFixedStarsOnWheel);
             if (_showFixedStarsOnWheel) _refreshFixedStars();
             return _showFixedStarsOnWheel;
           }),
-      'chart.toggle_midpoints': () => _keyToggle('Midpoints', () {
+      'chart.toggle_midpoints': () => _keyToggle(_l.chartToggleMidpoints, () {
             setState(() => _showMidpointsOnWheel = !_showMidpointsOnWheel);
             return _showMidpointsOnWheel;
           }),
@@ -3508,6 +3613,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (ChartPhotoRef.of(_savedChartRecord) != null) ...[
+                        _headerAvatar(excludeSemantics: true),
+                        const SizedBox(width: 8),
+                      ],
                       Flexible(
                         child: Text(
                           label,
@@ -3527,7 +3636,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            'CLIENT',
+                            _l.chartClientBadge,
                             style: TextStyle(
                               color: AppTheme.gold,
                               fontSize: 9,
@@ -3584,8 +3693,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               children: [
                 Text(
                   w.hasHouses
-                      ? 'TIME UNCERTAINTY WINDOW (±${(w.windowHours / 2).toStringAsFixed(1)}h)'
-                      : 'HOUSELESS CHART • ±${(w.windowHours / 2).toStringAsFixed(1)}h WINDOW',
+                      ? _l.chartUncertaintyWindow(formatDecimal(w.windowHours / 2, 1))
+                      : _l.chartHouselessWindow(formatDecimal(w.windowHours / 2, 1)),
                   style: TextStyle(
                     color: AppTheme.warning,
                     fontSize: 11,
@@ -3612,8 +3721,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   }
 
   Widget _buildComparisonBiwheelBanner(WindingController w) {
-    final innerTitle = resolveChartTitle(_caseData, fallback: 'Inner');
-    final outerTitle = resolveChartTitle(_biwheelOuterChartArgs, fallback: 'Outer');
+    final innerTitle = resolveChartTitle(_caseData, fallback: _l.chartFallbackInner);
+    final outerTitle = resolveChartTitle(_biwheelOuterChartArgs, fallback: _l.chartRingOuter);
     return Container(
       key: const Key('chart_biwheel_comparison_banner'),
       margin: const EdgeInsets.only(bottom: 8),
@@ -3629,7 +3738,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              'BIWHEEL: $innerTitle × $outerTitle',
+              _l.chartBiwheelBanner(innerTitle, outerTitle),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -3647,7 +3756,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             ),
             icon: const Icon(PIcons.swap_horiz_rounded, size: 15),
-            label: const Text('Swap', style: TextStyle(fontSize: 11)),
+            label: Text(_l.chartSwap, style: const TextStyle(fontSize: 11)),
           ),
           TextButton(
             key: const Key('chart_biwheel_clear_btn'),
@@ -3663,7 +3772,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               visualDensity: AppDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             ),
-            child: Text('Clear',
+            child: Text(_l.actionClear,
                 style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
           ),
         ],
@@ -3675,7 +3784,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     WindingController w, {
     String? liveTransitUtc,
   }) {
-    final innerTitle = resolveChartTitle(_caseData, fallback: 'Natal Chart');
+    final innerTitle = resolveChartTitle(_caseData, fallback: _l.chartFallbackNatal);
     final newest = _pinnedTransitRings.last;
     return Container(
       key: const Key('chart_pinned_transit_rings_banner'),
@@ -3698,8 +3807,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               Expanded(
                 child: Text(
                   _pinnedTransitRings.length == 1
-                      ? 'OUTER TRANSIT RING: $innerTitle × ${newest.utcDatetime}'
-                      : '${_pinnedTransitRings.length} OUTER RINGS • $innerTitle',
+                      ? _l.chartOuterRingBanner(innerTitle, newest.utcDatetime)
+                      : _l.chartOuterRingsBanner(_pinnedTransitRings.length, innerTitle),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -3718,7 +3827,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     child: Text(
-                      'Clear All',
+                      _l.chartClearAll,
                       style: TextStyle(
                         color: AppTheme.textMuted,
                         fontSize: 10.5,
@@ -3737,8 +3846,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 final ring = _pinnedTransitRings[i];
                 final isOutermost = i == _pinnedTransitRings.length - 1;
                 final roleTag = _pinnedTransitRings.length == 1
-                    ? 'Outer'
-                    : (isOutermost ? 'Outer' : 'Ring ${i + 1}');
+                    ? _l.chartRingOuter
+                    : (isOutermost ? _l.chartRingOuter : _l.chartRingN(i + 1));
                 return Row(
                   key: Key('chart_pinned_ring_row_$i'),
                   children: [
@@ -3800,7 +3909,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             ),
                             const SizedBox(width: 3),
                             Text(
-                              ring.isSaved ? 'Saved' : 'Save',
+                              ring.isSaved ? _l.chartSaved : _l.actionSave,
                               style: TextStyle(
                                 color: ring.isSaved
                                     ? AppTheme.success
@@ -3815,7 +3924,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                     const SizedBox(width: 4),
                     Tooltip(
-                      message: 'Open transit ring in standalone tab',
+                      message: _l.chartRingOpenTooltip,
                       child: InkWell(
                         key: Key('chart_pinned_ring_open_btn_$i'),
                         onTap: () => _openPinnedTransitRingInTab(w, i),
@@ -3831,7 +3940,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ),
                     ),
                     Tooltip(
-                      message: 'Remove outer transit ring',
+                      message: _l.chartRingRemoveTooltip,
                       child: InkWell(
                         key: Key('chart_pinned_ring_remove_btn_$i'),
                         onTap: () => _removePinnedTransitRing(i),
@@ -3860,7 +3969,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 const SizedBox(width: 5),
                 Expanded(
                   child: Text(
-                    'Live Transits Ring: $liveTransitUtc',
+                    _l.chartLiveTransitsRing(liveTransitUtc),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -3878,7 +3987,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                     child: Text(
-                      'Hide Live',
+                      _l.chartHideLive,
                       style: TextStyle(
                         color: AppTheme.primaryText,
                         fontSize: 10,
@@ -3931,7 +4040,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       if (showScrubBiwheel && priorPinned.length < 3) {
         priorPinned.add(
           ChartWheelRing(
-            label: 'Live ${formatChartMoment(tlFrame.jdUt, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)}',
+            label: _l.chartRingLive(formatChartMoment(tlFrame.jdUt, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)),
             planets: tlFrame.planets,
             color: AppTheme.primary,
           ),
@@ -4163,6 +4272,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                 showRetrogradeBadge:
                                     chartDefs.showRetrogradeBadge,
                                 showOobBadge: chartDefs.showOobBadge,
+                                karakaRoles: chartDefs.showKarakaBadges
+                                    ? w.karakaRoles
+                                    : const {},
                                 arabicParts: _pinnedArabicPartOverlays,
                                 showArabicPartsOnWheel: _showArabicPartsOnWheel &&
                                     _pinnedArabicPartOverlays.isNotEmpty,
@@ -4494,7 +4606,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Computation Hub',
+                      _l.chartHubTitle,
                       style: AppText.headline(context).copyWith(
                         color: AppTheme.text,
                         fontWeight: FontWeight.w700,
@@ -4502,7 +4614,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris',
+                      _l.chartHubSubtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.caption(context).copyWith(
@@ -4529,7 +4641,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   Future<void> _openComputationHub(WindingController w) {
     return showComputationHubSheet(
       context,
-      chartTitle: resolveChartTitle(_caseData, fallback: 'Chart'),
+      chartTitle: resolveChartTitle(_caseData, fallback: _l.chartFallbackChart),
       actions: _hubActions(w),
     );
   }
@@ -4543,38 +4655,38 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return [
       ComputationHubAction(
         icon: PIcons.timeline_rounded,
-        title: 'Zodiacal Releasing',
-        subtitle: 'L1–L8 periods, loosing of the bond and peak years',
+        title: _l.chartTechZr,
+        subtitle: _l.chartHubZrSubtitle,
         onTap: () => Navigator.pushNamed(context, '/zr_view',
             arguments: _natalNavArgs()),
       ),
       ComputationHubAction(
         icon: PIcons.account_tree_rounded,
-        title: 'Dashas',
-        subtitle: 'Vimshottari and other life-period timelines',
+        title: _l.chartHubDashas,
+        subtitle: _l.chartHubDashasSubtitle,
         accent: AppTheme.gold,
         onTap: () => _openDashaView(w),
       ),
       if (w.hasLocation)
         ComputationHubAction(
           icon: PIcons.public_rounded,
-          title: 'Astrocartography',
-          subtitle: 'MC/IC/ASC/DSC lines and spherical parans',
+          title: _l.chartTechAcg,
+          subtitle: _l.chartHubAcgSubtitle,
           accent: AppTheme.success,
           onTap: () => Navigator.pushNamed(context, '/acg_view',
               arguments: _natalNavArgs()),
         ),
       ComputationHubAction(
         icon: PIcons.brightness_2_rounded,
-        title: 'Lunations',
-        subtitle: 'New and full moons, eclipses, void-of-course windows',
+        title: _l.chartHubLunations,
+        subtitle: _l.chartHubLunationsSubtitle,
         onTap: () => Navigator.pushNamed(context, '/lunations_view',
             arguments: _natalNavArgs()),
       ),
       ComputationHubAction(
         icon: PIcons.auto_awesome_rounded,
-        title: 'Planetarium',
-        subtitle: 'Local sky dome and 3D heliocentric orbit view',
+        title: _l.chartHubPlanetarium,
+        subtitle: _l.chartHubPlanetariumSubtitle,
         onTap: () {
           Navigator.pushNamed(
             context,
@@ -4594,8 +4706,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       if (showYearEphemeris)
         ComputationHubAction(
           icon: PIcons.calendar_month_rounded,
-          title: 'Year Ephemeris',
-          subtitle: 'Twelve months of positions for this location',
+          title: _l.chartHubYearEphemeris,
+          subtitle: _l.chartHubYearEphemerisSubtitle,
           onTap: () {
             final dt = jdToUtcDateTime(w.currentJd);
             Navigator.pushNamed(
@@ -4619,8 +4731,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         ),
       ComputationHubAction(
         icon: PIcons.manage_search_rounded,
-        title: 'Pattern Search',
-        subtitle: 'Multi-condition temporal research queries',
+        title: _l.chartHubPatternSearch,
+        subtitle: _l.chartHubPatternSearchSubtitle,
         accent: AppTheme.warning,
         onTap: () => Navigator.pushNamed(
           context,
@@ -4640,8 +4752,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       ComputationHubAction(
         icon: PIcons.linear_scale_rounded,
-        title: 'Timeline Scrubber',
-        subtitle: 'Scrub epochs and broadcast them across linked tabs',
+        title: _l.chartHubTimeline,
+        subtitle: _l.chartHubTimelineSubtitle,
         onTap: () => _openTimelineScrubber(
           w,
           arguments: {
@@ -4748,13 +4860,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in [
-            if (!sky) ...const [
-              ('western_wheel', 'Wheel', PIcons.adjust_rounded, 'Wheel chart'),
-              ('vedic_north', 'North Sq', PIcons.grid_view_rounded, 'North Indian square chart'),
-              ('vedic_south', 'South Sq', PIcons.apps_rounded, 'South Indian square chart'),
+            if (!sky) ...[
+              ('western_wheel', _l.chartStyleWheel, PIcons.adjust_rounded, _l.chartStyleWheelSemantic),
+              ('vedic_north', _l.chartStyleNorthSq, PIcons.grid_view_rounded, _l.chartStyleNorthSqSemantic),
+              ('vedic_south', _l.chartStyleSouthSq, PIcons.apps_rounded, _l.chartStyleSouthSqSemantic),
             ],
             if (sky || AppThemeController.instance.isExperimentUnlocked('actual_sky'))
-              ('actual_sky', 'Sky', PIcons.public_rounded, 'Actual sky, constellations along the ecliptic'),
+              ('actual_sky', _l.chartStyleSky, PIcons.public_rounded, _l.chartStyleSkySemantic),
           ])
             _switcherPill(
               semanticLabel: opt.$4,
@@ -4786,15 +4898,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               size: 12,
               color: showNakshatras ? AppTheme.gold : AppTheme.textMuted,
             ),
-            label: 'Nakshatras',
+            label: _l.chartNakshatras,
             onTap: () =>
                 setState(() => _showNakshatrasOverride = !showNakshatras),
           ),
           if (style.startsWith('vedic_'))
-            for (final vs in const [
-              ('vedic_abbr', 'Ab', 'Planet abbreviations'),
-              ('western_glyphs', '☉', 'Planet glyphs'),
-              ('both', '☉Ab', 'Glyphs and abbreviations'),
+            for (final vs in [
+              ('vedic_abbr', 'Ab', _l.chartVedicLabelAbbr),
+              ('western_glyphs', '☉', _l.chartVedicLabelGlyphs),
+              ('both', '☉Ab', _l.chartVedicLabelBoth),
             ])
               _switcherPill(
                 semanticLabel: vs.$3,
@@ -4814,7 +4926,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               activeColor: AppTheme.gold,
               inactiveBorderColor: AppTheme.gold.withValues(alpha: 0.65),
               label: '× D1',
-              semanticLabel: 'Back to the birth chart, D1',
+              semanticLabel: _l.chartVargaBackToD1,
               onTap: () => _setChartVarga(w, 'D1'),
             ),
         ],
@@ -4837,8 +4949,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       ),
       label: isDivisional ? '${w.vargaDivision} ${meta.sanskrit}' : 'D1–D150',
       semanticLabel: isDivisional
-          ? 'Divisional chart ${w.vargaDivision}, ${meta.sanskrit}. Choose another'
-          : 'Choose a divisional chart, D1 to D150',
+          ? _l.chartVargaCurrentSemantic(w.vargaDivision, meta.sanskrit)
+          : _l.chartVargaChooseSemantic,
       onTap: () => _openVargaAccordion(w),
     );
   }
@@ -4923,8 +5035,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                     if (isFallback || (d['birthBalanceDisplay'] != null))
                       Text(
-                        'Balance: ${d['birthBalanceDisplay'] ?? '—'}'
-                        '${isFallback ? ' • Lahiri Sidereal' : ''}',
+                        _l.chartDashaBalance('${d['birthBalanceDisplay'] ?? '—'}') +
+                        (isFallback ? ' • ${_l.chartLahiriSidereal}' : ''),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -4947,7 +5059,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
             onPressed: () => _openDashaView(w),
             child: Text(
-              'Explorer',
+              _l.chartDashaExplorer,
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 11,
@@ -5128,6 +5240,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             pinnedIds: _pinnedAsteroidIds,
             asteroids: _asteroids,
             totalCatalog: _asteroidsTotalCatalog,
+            catalogHits: _asteroidCatalogHits,
             onToggleOnWheel: (v) {
               setState(() => _showAsteroidsOnWheel = v);
               _refreshAsteroids();
@@ -5144,7 +5257,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               setState(() => _asteroidConjunctionsOnly = v);
               _refreshAsteroids();
             },
-            onQueryChanged: (q) => setState(() => _asteroidsQuery = q),
+            onQueryChanged: _searchAsteroidCatalog,
             onTogglePin: _toggleAsteroidPin,
           ),
           dashas: _DashaTabConfig(
@@ -5177,7 +5290,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           _live(() => _JdStatusBar(
             controller: w,
             isInCase: _isSavedInCase,
-            title: resolveChartTitle(_caseData, fallback: 'Chart'),
+            title: resolveChartTitle(_caseData, fallback: _l.chartFallbackChart),
             locationName: _caseData?['location'] as String?,
             onSave: () => _openSaveOrAttachSheet(w),
             onManageCase: () => _openSaveOrAttachSheet(w),
@@ -5302,6 +5415,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         _buildActiveTransitsPanel(w),
                         const SizedBox(height: 14),
                         analysisPanel,
+                        ..._numerologySection(w),
                       ],
                     ),
                   ),
@@ -5351,6 +5465,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               _buildActiveTransitsPanel(w),
               const SizedBox(height: 16),
               analysisPanel,
+              ..._numerologySection(w),
               const SizedBox(height: 16),
             ],
           ),
@@ -5359,17 +5474,44 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
+  /// Numerology card, only while that lens is on. Date fallbacks match the edit
+  /// sheet's; a saved chart's own record overrides them inside the card.
+  List<Widget> _numerologySection(WindingController w) {
+    if (!AppThemeController.instance.isExperimentUnlocked(kNumerologyExperiment)) {
+      return const [];
+    }
+    final data = _caseData ?? const <String, dynamic>{};
+    final sq = (data['sparseQuery'] as Map?)?.cast<String, dynamic>();
+    final dt = jdToUtcDateTime(w.natalJd);
+    int part(String k, int fallback) =>
+        (data[k] as num?)?.toInt() ?? (sq?[k] as num?)?.toInt() ?? fallback;
+    final cid = _currentCaseId, chid = _currentChartId;
+    return [
+      const SizedBox(height: 16),
+      NumerologyCard(
+        key: ValueKey('numerology_${cid}_${chid}_${w.natalJd}'),
+        caseId: chid == null ? null : cid,
+        chartId: cid == null ? null : chid,
+        year: part('year', dt.year),
+        month: part('month', dt.month),
+        day: part('day', dt.day),
+        datePrecision: (data['datePrecision'] as String?) ?? 'exact_date',
+        zodiacMode: w.zodiacMode,
+      ),
+    ];
+  }
+
   Widget _buildWheelTooltipsToggleChip() {
     final enabled = AppThemeController.instance.accessibility.chartHoverTooltips;
     final color = enabled ? AppTheme.secondary : AppTheme.textMuted;
     return Tooltip(
       message: enabled
-          ? 'Wheel notes appear when you point at or tap the wheel — tap to hide them'
-          : 'Wheel notes are hidden — tap to show them',
+          ? _l.chartWheelNotesOnTooltip
+          : _l.chartWheelNotesOffTooltip,
       child: Semantics(
         button: true,
         toggled: enabled,
-        label: 'Wheel notes',
+        label: _l.chartWheelNotes,
         excludeSemantics: true,
         child: Material(
           color:
@@ -5408,7 +5550,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   ),
                   const SizedBox(width: 5),
                   Text(
-                    enabled ? 'Wheel notes' : 'Wheel notes off',
+                    enabled ? _l.chartWheelNotes : _l.chartWheelNotesOff,
                     softWrap: false,
                     style: TextStyle(
                       color: enabled ? AppTheme.secondary : AppTheme.text,
@@ -5469,8 +5611,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final color = usingReceived ? AppTheme.gold : AppTheme.primary;
     return Tooltip(
       message: usingReceived
-          ? '$sourceLabel active — tap to preview with My Defaults'
-          : 'Using My Defaults — tap to restore $sourceLabel',
+          ? _l.chartSettingsSourceReceivedTooltip(sourceLabel)
+          : _l.chartSettingsSourceMineTooltip(sourceLabel),
       child: Material(
         color: color.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(10),
@@ -5496,7 +5638,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  usingReceived ? 'Received' : 'My Defaults',
+                  usingReceived ? _l.chartSettingsReceived : _l.chartSettingsMyDefaults,
                   style: TextStyle(
                     color: color,
                     fontSize: 11,
@@ -5515,12 +5657,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final active = _showTransitsOverlay;
     return Tooltip(
       message: active
-          ? 'Hide transits to view clean primary chart'
-          : 'Show transits on natal chart',
+          ? _l.chartTransitsHideTooltip
+          : _l.chartTransitsShowTooltip,
       child: Semantics(
         button: true,
         toggled: active,
-        label: 'Transits',
+        label: _l.chartTransits,
         child: Material(
         color: active
             ? AppTheme.secondary.withValues(alpha: 0.18)
@@ -5550,7 +5692,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  'Transits',
+                  _l.chartTransits,
                   style: TextStyle(
                     color: active ? AppTheme.secondary : AppTheme.text,
                     fontSize: 11,
@@ -5579,7 +5721,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   Widget _buildQuickSettingsBar(WindingController w) {
     return Semantics(
       button: true,
-      label: 'Chart settings: ${_houseSystemLabel(w.hsys)} houses, ${w.zodiacMode}, ${w.bodyIds.length} bodies',
+      label: _l.chartQuickSettingsSemantic(_houseSystemLabel(w.hsys), w.zodiacMode, w.bodyIds.length),
       excludeSemantics: true,
       child: InkWell(
       onTap: _openSettingsSheet,
@@ -5607,7 +5749,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             ),
             Flexible(
               child: Text(
-                '${w.bodyIds.length} bodies',
+                _l.chartBodiesCount(w.bodyIds.length),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
@@ -5656,22 +5798,22 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
     if (hasStaticBiwheel) {
       rawList = _comparisonCrossAspects;
-      panelHeading = 'BIWHEEL CROSS-ASPECTS';
-      dateStr = resolveChartTitle(_biwheelOuterChartArgs, fallback: 'Outer');
+      panelHeading = _l.chartPanelBiwheelCrossAspects;
+      dateStr = resolveChartTitle(_biwheelOuterChartArgs, fallback: _l.chartRingOuter);
     } else if (hasPinnedRing) {
       rawList = _pinnedTransitRings.last.crossAspects;
-      panelHeading = 'OUTER TRANSIT RING ASPECTS';
+      panelHeading = _l.chartPanelOuterRingAspects;
       dateStr = _pinnedTransitRings.last.utcDatetime;
     } else if (isLiveBiwheel && tlFrame.crossAspects.isNotEmpty) {
       rawList = tlFrame.crossAspects;
-      panelHeading = 'RELEVANT TRANSITS & CYCLES';
+      panelHeading = _l.chartPanelRelevantTransits;
       dateStr = formatChartMoment(tlFrame.jdUt,
           lat: w.lat, lon: w.lon, hasLocation: w.hasLocation);
     } else {
       rawList = w.aspects;
       panelHeading = isLiveBiwheel
-          ? 'RELEVANT TRANSITS & CYCLES'
-          : 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+          ? _l.chartPanelRelevantTransits
+          : _l.chartPanelActiveAspects;
       dateStr = isLiveBiwheel
           ? formatChartMoment(tlFrame.jdUt,
               lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)
@@ -5735,7 +5877,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ),
                     ),
                     child: Text(
-                      '+ Transits',
+                      _l.chartPanelAddTransits,
                       style: TextStyle(
                         color: AppTheme.secondary,
                         fontSize: 10,
@@ -5746,7 +5888,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 )
               else
                 Text(
-                  'Tap card or link',
+                  _l.chartPanelTapCardHint,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 10),
                 ),
             ],
@@ -5757,11 +5899,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               key: const Key('chart_transit_tooltip_0'),
               compact: true,
               title: isBiwheel
-                  ? 'No tight cross-aspects within orb ($dateStr)'
-                  : 'Clear geometric horizon ($dateStr)',
-              subtitle:
-                  'Scrub across highlighted spikes on the timeline or explore planetary cycles below.',
-              headline: tlFrame?.activityLabel ?? 'Planetary Cycles',
+                  ? _l.chartPanelNoCrossAspects(dateStr)
+                  : _l.chartPanelClearHorizon(dateStr),
+              subtitle: _l.chartPanelScrubHint,
+              headline: tlFrame?.activityLabel ?? _l.chartPanelPlanetaryCycles,
               dateDisplay: dateStr,
               accentColor: AppTheme.secondary,
             )
@@ -5778,17 +5919,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   final applying = asp['isApplying'] as bool?;
                   final aspectGlyph = kAspectGlyphs[aspName] ?? aspName;
                   final col = kAspectColors[aspName] ?? AppTheme.secondary;
+                  final nameA = localizeAstroName(_l, bodyA);
+                  final nameB = localizeAstroName(_l, bodyB);
+                  final aspLocal = localizeAstroName(_l, aspName).toLowerCase();
                   final cardTitle = isBiwheel
-                      ? '${bodyGlyph(bodyA)} $bodyA (T) $aspectGlyph ${bodyGlyph(bodyB)} $bodyB (N)'
-                      : '${bodyGlyph(bodyA)} $bodyA $aspectGlyph ${bodyGlyph(bodyB)} $bodyB';
+                      ? '${bodyGlyph(bodyA)} $nameA (T) $aspectGlyph ${bodyGlyph(bodyB)} $nameB (N)'
+                      : '${bodyGlyph(bodyA)} $nameA $aspectGlyph ${bodyGlyph(bodyB)} $nameB';
                   final chartTag = asp['chartLabel'] as String?;
                   return TransitTooltipCard(
                     key: Key('chart_transit_tooltip_$i'),
                     compact: true,
                     title: cardTitle,
                     subtitle: isBiwheel
-                        ? 'Transiting $bodyA ${aspName.toLowerCase()} natal $bodyB • $dateStr'
-                        : '$bodyA ${aspName.toLowerCase()} $bodyB • $dateStr',
+                        ? _l.chartTransitingToNatal(nameA, aspLocal, nameB, dateStr)
+                        : '$nameA $aspLocal $nameB • $dateStr',
                     bodyA: bodyA,
                     bodyB: bodyB,
                     aspectName: aspName,
@@ -5846,8 +5990,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           child: Text(
                             key: const Key('chart_timeline_header'),
                             _biwheelScrubMode
-                                ? 'BIWHEEL TRANSIT TIMELINE • ${tl.spec.title}'
-                                : 'EPHEMERIS TIMELINE • ${tl.spec.title}',
+                                ? _l.chartTimelineBiwheelHeader('${tl.spec.title}')
+                                : _l.chartTimelineEphemerisHeader('${tl.spec.title}'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -5861,15 +6005,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         TouchTarget(child: Semantics(
                           button: true,
                           label: _currentCaseId != null
-                              ? 'Save this moment to the case'
-                              : 'Open this moment in a new tab',
+                              ? _l.chartTimelineSaveMomentSemantic
+                              : _l.chartTimelineOpenMomentSemantic,
                           excludeSemantics: true,
                           child: InkWell(
                           key: const Key('timeline_derive_chart_btn'),
                           onTap: () => _deriveChartFromMoment(
                             w,
                             jdUt: tl.currentJd,
-                            label: 'Timeline ${formatChartMoment(tl.currentJd, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)}',
+                            label: _l.chartTimelineMomentLabel(formatChartMoment(tl.currentJd, lat: w.lat, lon: w.lon, hasLocation: w.hasLocation)),
                             sourceFormat: 'parabola_derived_timeline',
                           ),
                           borderRadius: BorderRadius.circular(6),
@@ -5884,7 +6028,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               ),
                             ),
                             child: Text(
-                              _currentCaseId != null ? '+ Save Moment' : '+ Tab',
+                              _currentCaseId != null ? _l.chartTimelineSaveMoment : _l.chartTimelineAddTab,
                               softWrap: false,
                               style: TextStyle(
                                 color: AppTheme.text,
@@ -5898,7 +6042,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         if (_canToggleTransits && _showTransitsOverlay)
                           IconButton(
                             key: const Key('chart_timeline_hide_transits_btn'),
-                            tooltip: 'Hide Transits',
+                            tooltip: _l.chartHideTransits,
                             style: IconButton.styleFrom(
                               tapTargetSize: MaterialTapTargetSize.padded,
                               minimumSize: const Size.square(36),
@@ -5914,8 +6058,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         IconButton(
                           key: const Key('chart_timeline_toggle_btn'),
                           tooltip: _timelineCollapsed
-                              ? 'Expand Timeline Scrubber'
-                              : 'Collapse Timeline Scrubber',
+                              ? _l.chartTimelineExpand
+                              : _l.chartTimelineCollapse,
                           style: IconButton.styleFrom(
                             tapTargetSize: MaterialTapTargetSize.padded,
                             minimumSize: const Size.square(36),
@@ -5945,7 +6089,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           children: [
                             _TimelineDockChip(
                               key: const Key('chart_timeline_span_rolling'),
-                              label: '±${_rollingHalfYears.round()}Y Horizon',
+                              label: _l.chartTimelineHorizonChip(_rollingHalfYears.round()),
                               active: isRolling,
                               onTap: () {
                                 if (!isRolling) {
@@ -5963,14 +6107,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             const SizedBox(width: 6),
                             _TimelineDockChip(
                               key: const Key('chart_timeline_span_life'),
-                              label: '${_lifeSpanYears.round()}Y Cycle Map ▾',
+                              label: _l.chartTimelineCycleMapChip(_lifeSpanYears.round()),
                               active: isCycleMap,
                               onTap: () => _openCycleMapFlow(w),
                             ),
                             const SizedBox(width: 6),
                             _TimelineDockChip(
                               key: const Key('chart_timeline_span_full'),
-                              label: 'Full Ephemeris',
+                              label: _l.chartTimelineFullEphemeris,
                               active: isFullSpan,
                               onTap: () => tl.loadFullEphemeris(
                                 anchorJd:
@@ -5982,8 +6126,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             _TimelineDockChip(
                               key: const Key('chart_timeline_biwheel_toggle'),
                               label: _biwheelScrubMode
-                                  ? 'Biwheel Transits'
-                                  : 'Direct Wheel',
+                                  ? _l.chartTimelineBiwheelTransits
+                                  : _l.chartTimelineDirectWheel,
                               active: _biwheelScrubMode,
                               onTap: () {
                                 setState(() {
@@ -6055,13 +6199,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialog) => AlertDialog(
           backgroundColor: AppTheme.surface,
-          title: const Text('Transit Horizon Window'),
+          title: Text(_l.chartHorizonDialogTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Center the symmetric orbital track around today with your chosen half-width.',
+                _l.chartHorizonDialogBody,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               const SizedBox(height: 12),
@@ -6081,7 +6225,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(_l.actionCancel),
             ),
             ElevatedButton(
               onPressed: () {
@@ -6094,7 +6238,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 );
                 Navigator.pop(ctx);
               },
-              child: const Text('Apply'),
+              child: Text(_l.chartApply),
             ),
           ],
         ),
@@ -6142,8 +6286,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           backgroundColor: AppTheme.surface,
           title: Text(
             requireConfirmFraming
-                ? 'Orbital Cycle Map'
-                : 'Adjust Orbital Cycle Map',
+                ? _l.chartCycleMapTitle
+                : _l.chartCycleMapAdjustTitle,
           ),
           content: SingleChildScrollView(
             child: Column(
@@ -6151,7 +6295,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.',
+                  _l.chartCycleMapBody,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 12,
@@ -6178,9 +6322,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 TextField(
                   controller: customCtrl,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Custom Years (1 - 200)',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: _l.chartCycleMapCustomYears,
+                    border: const OutlineInputBorder(),
                   ),
                   onChanged: (v) {
                     final parsed = double.tryParse(v.trim());
@@ -6195,7 +6339,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(_l.actionCancel),
             ),
             ElevatedButton(
               key: const Key('cycle_map_confirm_btn'),
@@ -6212,7 +6356,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 Navigator.pop(ctx);
               },
               child: Text(
-                requireConfirmFraming ? 'Open Cycle Map' : 'Apply',
+                requireConfirmFraming ? _l.chartCycleMapOpen : _l.chartApply,
               ),
             ),
           ],
@@ -6313,34 +6457,33 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           label: isMaster
               ? '$spokenLabel — ${l10n.inspectorMasterCrownBadge}'
               : spokenLabel,
-          hint: 'Double tap for its card. Swipe up or down to wind it one degree; '
-              'more winding in the actions rotor.',
+          hint: l10n.chartGlyphSemanticHint,
           excludeSemantics: true,
           onTap: () => _openBodyCard(i),
           // Adjustable, like a slider: each step winds the sky by a degree.
           onIncrease: () => _semanticWind(i, 1),
           onDecrease: () => _semanticWind(i, -1),
           customSemanticsActions: {
-            const CustomSemanticsAction(label: 'Wind forward 10 degrees'): () => _semanticWind(i, 10),
-            const CustomSemanticsAction(label: 'Wind back 10 degrees'): () => _semanticWind(i, -10),
-            const CustomSemanticsAction(label: 'Wind into the next sign'): () {
+            CustomSemanticsAction(label: l10n.chartActionWindForward10): () => _semanticWind(i, 10),
+            CustomSemanticsAction(label: l10n.chartActionWindBack10): () => _semanticWind(i, -10),
+            CustomSemanticsAction(label: l10n.chartActionWindNextSign): () {
               _selectedPlanetIndex = i;
               _keyWindSign(1);
             },
-            const CustomSemanticsAction(label: 'Wind into the previous sign'): () {
+            CustomSemanticsAction(label: l10n.chartActionWindPrevSign): () {
               _selectedPlanetIndex = i;
               _keyWindSign(-1);
             },
-            const CustomSemanticsAction(label: 'Back to now'): () => _chartShortcuts()['chart.now']!(),
-            const CustomSemanticsAction(label: 'Read the whole chart'): _openSpokenChartBriefing,
+            CustomSemanticsAction(label: l10n.chartActionBackToNow): () => _chartShortcuts()['chart.now']!(),
+            CustomSemanticsAction(label: l10n.chartActionReadChart): _openSpokenChartBriefing,
           },
           child: Center(
             // Desktop hover previews the body; a click or tap opens its card.
             child: Tooltip(
               triggerMode: TooltipTriggerMode.manual,
               waitDuration: const Duration(milliseconds: 350),
-              message: '${p['name']} · ${formatChartDegreeLabel((p['lon'] as num).toDouble(), includeSignGlyph: true)}'
-                  '${p['house'] != null && (w0?.hasHouses ?? false) ? ' · house ${p['house']}' : ''}'
+              message: '${localizeAstroName(l10n, '${p['name']}')} · ${formatChartDegreeLabel((p['lon'] as num).toDouble(), includeSignGlyph: true)}'
+                  '${p['house'] != null && (w0?.hasHouses ?? false) ? ' · ${l10n.chartHouseLower('${p['house']}')}' : ''}'
                   '${p['isRetrograde'] == true ? ' · ℞' : ''}',
               textStyle: const TextStyle(fontFamily: 'AstroSymbols', fontSize: 12, color: Colors.white),
               child: Builder(builder: (glyphCtx) => RawGestureDetector(
@@ -6371,6 +6514,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           w != null ? _inspectorPlanet(w, p) : p,
                           aspects: w?.aspects ?? const [],
                           hasHouses: w?.hasHouses ?? false,
+                          karaka: w?.karakaRoles[p['name']],
                         ),
                         anchor: box.localToGlobal(Offset.zero) & box.size,
                       );
@@ -6553,7 +6697,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           key: const Key('chart_view_alerts_contact_dialog'),
           backgroundColor: AppTheme.surface,
           title: Text(
-            'Chart Role, Alerts & Contact',
+            _l.chartRoleDialogTitle,
             style: TextStyle(color: AppTheme.text, fontSize: 16),
           ),
           content: SingleChildScrollView(
@@ -6565,11 +6709,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    for (final d in const [
-                      ('self', 'Self (Investigator)'),
-                      ('personal', 'Personal'),
-                      ('client', 'Client'),
-                      ('event', 'Event'),
+                    for (final d in [
+                      ('self', _l.chartRoleSelf),
+                      ('personal', _l.chartRolePersonal),
+                      ('client', _l.chartRoleClient),
+                      ('event', _l.chartRoleEvent),
                     ])
                       ChoiceChip(
                         label: Text(d.$2),
@@ -6586,8 +6730,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     desig == 'client'
-                        ? 'Opt-in to Client Check-In Alerts'
-                        : 'Enable Alerts for this Chart',
+                        ? _l.chartRoleClientAlerts
+                        : _l.chartRoleEnableAlerts,
                     style: TextStyle(color: AppTheme.text, fontSize: 13),
                   ),
                   value: alertsOptIn,
@@ -6596,7 +6740,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 if (contactInfo != null && !contactInfo.isEmpty) ...[
                   const Divider(),
                   Text(
-                    'Contact Info',
+                    _l.chartRoleContactInfo,
                     style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 11,
@@ -6605,13 +6749,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   ),
                   const SizedBox(height: 4),
                   if ((contactInfo.phone ?? '').isNotEmpty)
-                    Text('Phone: ${contactInfo.phone}',
+                    Text(_l.chartRolePhone('${contactInfo.phone}'),
                         style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
                   if ((contactInfo.email ?? '').isNotEmpty)
-                    Text('Email: ${contactInfo.email}',
+                    Text(_l.chartRoleEmail('${contactInfo.email}'),
                         style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
                   if (contactInfo.formattedAddress.isNotEmpty)
-                    Text('Address: ${contactInfo.formattedAddress}',
+                    Text(_l.chartRoleAddress(contactInfo.formattedAddress),
                         style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
                 ],
               ],
@@ -6636,15 +6780,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   );
                 }
               },
-              child: const Text('Export .vcf'),
+              child: Text(_l.chartRoleExportVcf),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: Text(_l.actionCancel),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Save'),
+              child: Text(_l.actionSave),
             ),
           ],
         ),

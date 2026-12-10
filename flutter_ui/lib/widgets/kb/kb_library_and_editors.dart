@@ -36,12 +36,12 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final lenses = resolveTraditionLensCatalog();
+    final lenses = resolveTraditionLensCatalog().map((l) => KbLocalizer.localizeLens(l, AppThemeController.instance.activeLanguageCode)).toList();
     return AlertDialog(
       key: const Key('kb_factoid_editor_dialog'),
       backgroundColor: AppTheme.surface,
       title: Text(
-        'Add Factoid or Note',
+        l10nOf(context).toolKbAddFactoidTitle,
         style: TextStyle(color: AppTheme.text, fontSize: 16),
       ),
       content: ConstrainedBox(
@@ -52,7 +52,7 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Tag this note under a tradition lens so users can filter by it.',
+                l10nOf(context).toolKbAddFactoidIntro,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
               ),
               const SizedBox(height: 8),
@@ -79,9 +79,9 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
               TextField(
                 key: const Key('kb_factoid_custom_trad_field'),
                 controller: _customTradCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Or Custom Tradition Tag (optional)',
-                  hintText: 'e.g. horary, electional',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolKbCustomTradLabel,
+                  hintText: l10nOf(context).toolKbCustomTradHint,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -89,9 +89,9 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
               TextField(
                 key: const Key('kb_factoid_term_field'),
                 controller: _termCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Term / Header (optional)',
-                  hintText: 'e.g. Almuten, Nakshatra Lord, 90° Axis',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolKbTermLabel,
+                  hintText: l10nOf(context).toolKbTermHint,
                 ),
               ),
               const SizedBox(height: 8),
@@ -99,19 +99,19 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
                 key: const Key('kb_factoid_text_field'),
                 controller: _textCtrl,
                 maxLines: 4,
-                decoration: const InputDecoration(
-                  labelText: 'Factoid / Knowledge Note *',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolKbFactoidTextLabel,
                   hintText:
-                      'Historical definition, geometric formula, or study note...',
+                            l10nOf(context).toolKbFactoidTextHint,
                 ),
               ),
               const SizedBox(height: 8),
               TextField(
                 key: const Key('kb_factoid_tags_field'),
                 controller: _tagsCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Tags (comma separated)',
-                  hintText: 'research, historical',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolKbTagsLabel,
+                  hintText: l10nOf(context).toolKbTagsHint,
                 ),
               ),
             ],
@@ -121,7 +121,7 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10nOf(context).actionCancel),
         ),
         ElevatedButton(
           key: const Key('kb_factoid_save_btn'),
@@ -147,7 +147,7 @@ class _AddFactoidDialogState extends State<_AddFactoidDialog> {
             );
             Navigator.pop(context, res);
           },
-          child: const Text('Save Factoid'),
+          child: Text(l10nOf(context).toolKbSaveFactoid),
         ),
       ],
     );
@@ -284,8 +284,8 @@ class _KnowledgeEntryEditorSheetState
             const SizedBox(height: 12),
             Text(
               isEditing
-                  ? 'Edit Knowledgebase Entry'
-                  : 'Contribute to Knowledgebase',
+                  ? l10nOf(context).toolKbEditEntryTitle
+                  : l10nOf(context).toolKbContributeTitle,
               style: TextStyle(
                 color: AppTheme.text,
                 fontSize: 17,
@@ -294,7 +294,7 @@ class _KnowledgeEntryEditorSheetState
             ),
             const SizedBox(height: 3),
             Text(
-              'Stored in your Vault (knowledge_user.json) and included automatically in all PARABOLA backups.',
+              l10nOf(context).toolKbStoredInVault,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             const SizedBox(height: 12),
@@ -308,7 +308,7 @@ class _KnowledgeEntryEditorSheetState
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                         fontFamily: 'AstroSymbols', fontSize: 18),
-                    decoration: const InputDecoration(labelText: 'Sym'),
+                    decoration: InputDecoration(labelText: l10nOf(context).toolKbSymbolLabel),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -316,9 +316,9 @@ class _KnowledgeEntryEditorSheetState
                   child: TextField(
                     key: const Key('kb_editor_title_field'),
                     controller: _titleCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Custom Title *',
-                      hintText: 'e.g. Egyptian Bounds / Profection Notes',
+                    decoration: InputDecoration(
+                      labelText: l10nOf(context).toolKbCustomTitleLabel,
+                      hintText: l10nOf(context).toolKbCustomTitleHint,
                     ),
                   ),
                 ),
@@ -328,14 +328,14 @@ class _KnowledgeEntryEditorSheetState
             TextField(
               key: const Key('kb_editor_subtitle_field'),
               controller: _subtitleCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Subtitle (optional)',
-                hintText: 'Short summary line',
+              decoration: InputDecoration(
+                labelText: l10nOf(context).toolKbSubtitleLabel,
+                hintText: l10nOf(context).toolKbSubtitleHint,
               ),
             ),
             const SizedBox(height: 10),
             Text(
-              'CATEGORY',
+              l10nOf(context).toolKbCategoryHeading,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 10.5,
@@ -351,7 +351,7 @@ class _KnowledgeEntryEditorSheetState
                   .map(
                     (c) => ChoiceChip(
                       key: Key('kb_editor_cat_${c.$1}'),
-                      label: Text(c.$2, style: const TextStyle(fontSize: 11)),
+                      label: Text(KbLocalizer.localizeCategory(c.$1, c.$2, AppThemeController.instance.activeLanguageCode), style: const TextStyle(fontSize: 11)),
                       visualDensity: AppDensity.compact,
                       selected: _category == c.$1,
                       onSelected: (_) => setState(() => _category = c.$1),
@@ -361,7 +361,7 @@ class _KnowledgeEntryEditorSheetState
             ),
             const SizedBox(height: 12),
             Text(
-              'TRADITION LENSES (SELECT ALL THAT APPLY)',
+              l10nOf(context).toolKbLensesHeading,
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 10.5,
@@ -397,18 +397,18 @@ class _KnowledgeEntryEditorSheetState
             TextField(
               key: const Key('kb_editor_custom_tradition_field'),
               controller: _customTradCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Custom Tradition Tag(s) (optional, comma-separated)',
-                hintText: 'e.g. horary, electional, cosmobiology',
+              decoration: InputDecoration(
+                labelText: l10nOf(context).toolKbCustomTradsLabel,
+                hintText: l10nOf(context).toolKbCustomTradsHint,
               ),
             ),
             const SizedBox(height: 10),
             TextField(
               key: const Key('kb_editor_tags_field'),
               controller: _tagsCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Keywords / Custom Tags (comma-separated)',
-                hintText: 'e.g. dignity, reception, midterm',
+              decoration: InputDecoration(
+                labelText: l10nOf(context).toolKbKeywordsLabel,
+                hintText: l10nOf(context).toolKbKeywordsHint,
               ),
             ),
             const SizedBox(height: 10),
@@ -416,10 +416,10 @@ class _KnowledgeEntryEditorSheetState
               key: const Key('kb_editor_body_field'),
               controller: _bodyCtrl,
               maxLines: 5,
-              decoration: const InputDecoration(
-                labelText: 'Article Content / Notes *',
+              decoration: InputDecoration(
+                labelText: l10nOf(context).toolKbArticleBodyLabel,
                 hintText:
-                    'Document definitions, formulas, primary historical citations, or observation notes...',
+                    l10nOf(context).toolKbArticleBodyHint,
               ),
             ),
             const SizedBox(height: 10),
@@ -427,8 +427,8 @@ class _KnowledgeEntryEditorSheetState
               key: const Key('kb_editor_notes_field'),
               controller: _notesCtrl,
               maxLines: 2,
-              decoration: const InputDecoration(
-                labelText: 'Study / Reference Notes (optional)',
+              decoration: InputDecoration(
+                labelText: l10nOf(context).toolKbStudyNotesLabel,
               ),
             ),
             if (_errorMsg != null) ...[
@@ -442,7 +442,7 @@ class _KnowledgeEntryEditorSheetState
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child: Text(l10nOf(context).actionCancel),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -455,7 +455,7 @@ class _KnowledgeEntryEditorSheetState
                       final body = _bodyCtrl.text.trim();
                       if (title.isEmpty || body.isEmpty) {
                         setState(() =>
-                            _errorMsg = 'Title and article content are required.');
+                            _errorMsg = l10nOf(context).toolKbTitleBodyRequired);
                         return;
                       }
                       final customTrads = _customTradCtrl.text
@@ -489,7 +489,7 @@ class _KnowledgeEntryEditorSheetState
                     },
                     icon: const Icon(PIcons.check_rounded, size: 18),
                     label: Text(
-                        isEditing ? 'Update Entry' : 'Save Contribution'),
+                        isEditing ? l10nOf(context).toolKbUpdateEntry : l10nOf(context).toolKbSaveContribution),
                   ),
                 ),
               ],
@@ -509,7 +509,9 @@ Future<({bool opened, String usedFormat, String? path, String message})>
     openLibraryBookInSystemViewer(
   Map<String, dynamic> book, {
   String preferredFormat = 'auto',
+  AppLocalizations? l10n,
 }) async {
+  final l = l10n ?? lookupAppLocalizations(const Locale('en'));
   final id = ((book['id'] as String?) ?? 'book').trim();
   final title = ((book['title'] as String?) ?? 'Classical Source').trim();
   final author = ((book['author'] as String?) ?? '').trim();
@@ -523,7 +525,7 @@ Future<({bool opened, String usedFormat, String? path, String message})>
         opened: false,
         usedFormat: 'url',
         path: null,
-        message: 'No external archival URL registered for $title.',
+        message: l.toolLibNoArchiveUrl(title),
       );
     }
     final ok = await ParabolaPlatformService.instance.openExternalUrl(srcUrl);
@@ -532,8 +534,8 @@ Future<({bool opened, String usedFormat, String? path, String message})>
       usedFormat: 'url',
       path: srcUrl,
       message: ok
-          ? 'Opened archival reference for "$title" in browser.'
-          : 'Could not launch external browser for $srcUrl.',
+          ? l.toolLibOpenedArchiveRef(title)
+          : l.toolLibBrowserFailed(srcUrl),
     );
   }
 
@@ -631,16 +633,16 @@ Future<({bool opened, String usedFormat, String? path, String message})>
         .openFile(stagedPath, mimeType: mime);
     if (opened) {
       final viewerLabel = switch (fmt) {
-        'epub' => 'EPUB Reader',
-        'pdf' => 'PDF / Drive Viewer',
-        'html' => 'System Browser',
+        'epub' => l.toolLibViewerEpub,
+        'pdf' => l.toolLibViewerPdf,
+        'html' => l.toolLibViewerBrowser,
         _ => fmt.toUpperCase(),
       };
       return (
         opened: true,
         usedFormat: fmt,
         path: stagedPath,
-        message: 'Opened "$title" ($author) in $viewerLabel.',
+        message: l.toolLibOpenedIn(title, author, viewerLabel),
       );
     }
   }
@@ -652,7 +654,7 @@ Future<({bool opened, String usedFormat, String? path, String message})>
         opened: true,
         usedFormat: 'url',
         path: srcUrl,
-        message: 'Opened Internet Archive record for "$title" in browser.',
+        message: l.toolLibOpenedIaRecord(title),
       );
     }
   }
@@ -662,7 +664,7 @@ Future<({bool opened, String usedFormat, String? path, String message})>
     usedFormat: formatOrder.first,
     path: lastStagedPath,
     message:
-        'No configured ebook, PDF, or browser viewer handled "$title" (staged at ${lastStagedPath ?? targetBookLabel(title)}).',
+        l.toolLibNoViewer(title, lastStagedPath ?? targetBookLabel(title)),
   );
 }
 
@@ -796,6 +798,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
     final res = await openLibraryBookInSystemViewer(
       book,
       preferredFormat: forceFormat ?? _preferredFormat,
+      l10n: l10nOf(context),
     );
     if (!mounted) return;
     setState(() => _openingBookId = null);
@@ -851,13 +854,15 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
   }
 
   String _traditionLabel(String key) {
+    final l10n = l10nOf(context);
     return switch (key) {
-      'jyotish_sidereal' => 'Jyotish & Sidereal',
-      'hellenistic' => 'Hellenistic',
-      'medieval_renaissance' => 'Medieval & Ren.',
-      'astronomy' => 'Astronomy',
-      'modern' => 'Early Modern',
-      _ => 'Classical',
+      'jyotish_sidereal' => l10n.toolLibJyotishSidereal,
+      'hellenistic' => l10n.toolLibHellenistic,
+      'medieval_renaissance' => l10n.toolLibMedievalRen,
+      'astronomy' => l10n.toolLibAstronomy,
+      'modern' => l10n.toolLibEarlyModern,
+      'all' => l10n.obsFilterAll,
+      _ => l10n.toolLibClassical,
     };
   }
 
@@ -908,7 +913,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Public-Domain Classical, Jyotish & Sidereal Library',
+                            l10nOf(context).toolLibTitle,
                             style: TextStyle(
                               color: AppTheme.text,
                               fontSize: 13,
@@ -917,7 +922,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'Opens directly in your configured ebook reader, Google Drive / PDF viewer, or desktop browser (${allBooks.where((b) => b['bundledLocally'] == true).length} offline EPUBs bundled).',
+                            l10nOf(context).toolLibIntro(allBooks.where((b) => b['bundledLocally'] == true).length),
                             style: TextStyle(
                               color: AppTheme.textMuted,
                               fontSize: 11.5,
@@ -938,7 +943,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
                           key: Key('lib_filter_${tab.$1}'),
-                          label: Text(tab.$2,
+                          label: Text(_traditionLabel(tab.$1),
                               style: const TextStyle(fontSize: 11.5)),
                           visualDensity: AppDensity.compact,
                           selected: _traditionFilter == tab.$1,
@@ -955,7 +960,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                 child: Row(
                   children: [
                     Text(
-                      'VIEWER:',
+                      l10nOf(context).toolLibViewerHeading,
                       style: TextStyle(
                         color: AppTheme.textMuted,
                         fontSize: 10.5,
@@ -969,7 +974,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
                           key: Key('lib_fmt_${fmt.$1}'),
-                          label: Text(fmt.$2,
+                          label: Text(fmt.$1 == 'auto' ? l10nOf(context).toolLibFormatAuto : fmt.$1 == 'html' ? l10nOf(context).toolLibFormatBrowserHtml : fmt.$2,
                               style: const TextStyle(fontSize: 11)),
                           visualDensity: AppDensity.compact,
                           selected: _preferredFormat == fmt.$1,
@@ -1030,7 +1035,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                             ),
                           ),
                           child: Text(
-                            bundled ? 'OFFLINE EPUB' : 'CATALOG REF',
+                            bundled ? l10nOf(context).toolLibOfflineEpub : l10nOf(context).toolLibCatalogRef,
                             style: TextStyle(
                               color:
                                   bundled ? AppTheme.success : AppTheme.gold,
@@ -1070,7 +1075,7 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Edition & License: ${b['editionNote']} (${b['license']})',
+                  l10nOf(context).toolLibEditionLicense('${b['editionNote']}', '${b['license']}'),
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 const SizedBox(height: 10),
@@ -1094,18 +1099,18 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                                   : PIcons.public_rounded,
                               size: 16,
                             ),
-                      label: Text(bundled ? 'Open in Viewer' : 'Open Archive'),
+                      label: Text(bundled ? l10nOf(context).toolLibOpenInViewer : l10nOf(context).toolLibOpenArchive),
                     ),
                     if (srcUrl.isNotEmpty && bundled)
                       OutlinedButton.icon(
                         onPressed: () =>
                             ParabolaPlatformService.instance.openExternalUrl(srcUrl),
                         icon: const Icon(PIcons.archive_outlined, size: 15),
-                        label: const Text('Archive'),
+                        label: Text(l10nOf(context).toolKbArchive),
                       ),
                     PopupMenuButton<String>(
                       key: Key('book_menu_$bid'),
-                      tooltip: 'Viewer Format & Share Options',
+                      tooltip: l10nOf(context).toolLibMenuTooltip,
                       icon: Icon(PIcons.more_horiz_rounded,
                           color: AppTheme.secondary),
                       color: AppTheme.surface,
@@ -1133,27 +1138,27 @@ class _PublicDomainLibraryViewState extends State<PublicDomainLibraryView> {
                       },
                       itemBuilder: (_) => [
                         if (bundled) ...[
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'epub',
-                            child: Text('Open as EPUB (Ebook App)'),
+                            child: Text(l10nOf(context).toolLibOpenAsEpub),
                           ),
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'pdf',
-                            child: Text('Open as PDF (Google Drive / Preview)'),
+                            child: Text(l10nOf(context).toolLibOpenAsPdf),
                           ),
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'html',
-                            child: Text('Open in Browser (HTML)'),
+                            child: Text(l10nOf(context).toolLibOpenInBrowser),
                           ),
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'share_epub',
-                            child: Text('Share / Send EPUB File'),
+                            child: Text(l10nOf(context).toolLibShareEpub),
                           ),
                         ],
                         if (srcUrl.isNotEmpty)
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'archive',
-                            child: Text('Open Archive.org Source Page'),
+                            child: Text(l10nOf(context).toolLibOpenArchiveOrg),
                           ),
                       ],
                     ),

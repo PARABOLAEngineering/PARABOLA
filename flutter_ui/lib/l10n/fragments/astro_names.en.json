@@ -1,0 +1,115 @@
+{
+  "astroBodySun": "Sun",
+  "astroBodyMoon": "Moon",
+  "astroBodyMercury": "Mercury",
+  "astroBodyVenus": "Venus",
+  "astroBodyMars": "Mars",
+  "astroBodyJupiter": "Jupiter",
+  "astroBodySaturn": "Saturn",
+  "astroBodyUranus": "Uranus",
+  "astroBodyNeptune": "Neptune",
+  "astroBodyPluto": "Pluto",
+  "astroBodyEarth": "Earth",
+  "astroBodyChiron": "Chiron",
+  "astroBodyCeres": "Ceres",
+  "astroBodyPallas": "Pallas",
+  "astroBodyJuno": "Juno",
+  "astroBodyVesta": "Vesta",
+  "astroBodyNorthNode": "North Node",
+  "astroBodySouthNode": "South Node",
+  "astroBodyTrueNode": "True Node",
+  "astroBodyMeanNode": "Mean Node",
+  "astroBodyLilith": "Lilith",
+  "astroBodyAscendant": "Ascendant",
+  "astroBodyMidheaven": "Midheaven",
+  "astroBodyDescendant": "Descendant",
+  "astroBodyImumCoeli": "Imum Coeli",
+  "astroBodyVertex": "Vertex",
+  "astroBodyFortune": "Part of Fortune",
+  "astroSignAries": "Aries",
+  "astroSignTaurus": "Taurus",
+  "astroSignGemini": "Gemini",
+  "astroSignCancer": "Cancer",
+  "astroSignLeo": "Leo",
+  "astroSignVirgo": "Virgo",
+  "astroSignLibra": "Libra",
+  "astroSignScorpio": "Scorpio",
+  "astroSignSagittarius": "Sagittarius",
+  "astroSignCapricorn": "Capricorn",
+  "astroSignAquarius": "Aquarius",
+  "astroSignPisces": "Pisces",
+  "astroAspectConjunction": "Conjunction",
+  "astroAspectOpposition": "Opposition",
+  "astroAspectTrine": "Trine",
+  "astroAspectSquare": "Square",
+  "astroAspectSextile": "Sextile",
+  "astroAspectQuincunx": "Quincunx",
+  "astroAspectSemisextile": "Semisextile",
+  "astroAspectSemisquare": "Semisquare",
+  "astroAspectSesquiquadrate": "Sesquiquadrate",
+  "astroAspectQuintile": "Quintile",
+  "astroAspectBiquintile": "Biquintile",
+  "astroEventStation": "{body} stations {direction} at {degree}° {sign}",
+  "@astroEventStation": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "degree": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "astroEventIngress": "{body} enters {sign}",
+  "@astroEventIngress": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "astroEventIngressRx": "{body} enters {sign} (retrograde)",
+  "@astroEventIngressRx": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "astroEventNewMoon": "New Moon in {sign}",
+  "@astroEventNewMoon": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "astroEventFullMoon": "Full Moon in {sign}",
+  "@astroEventFullMoon": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "astroEventStationDirection": "{direction, select, retrograde{retrograde} other{direct}}",
+  "@astroEventStationDirection": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  }
+}

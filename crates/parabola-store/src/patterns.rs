@@ -572,7 +572,7 @@ fn body_max_speed_deg_per_day(id: i32) -> f64 {
         } else {
             0.95
         }
-    } else if let Some(ast) = crate::asteroids::lookup_asteroid_by_body_id(id) {
+    } else if let Some(ast) = crate::asteroids::asteroid_info(id) {
         (ast.max_geo_speed_deg_day * 1.15).max(0.85)
     } else {
         1.25
@@ -2511,7 +2511,10 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
                             source_kind: mon.source_kind.to_string(),
                             stage: stage.to_string(),
                             title: format!("{} • {}", mon.title_label, c.title),
-                            body: format!("{stage_headline}. {kb_note}"),
+                            body: format!(
+                                "{stage_headline} — {} {kb_note}",
+                                crate::notifications::lifecycle_working_line(mon.kb_slug)
+                            ),
                             case_id: Some(c.id.clone()),
                             case_title: Some(c.title.clone()),
                             chart_id: Some(ch.id.clone()),
@@ -2866,6 +2869,8 @@ mod tests {
             varga_conventions: None,
             is_encrypted: false,
             is_locked: false,
+            photo: None,
+            numerology: None,
         };
         fs::write(
             charts_dir.join("natal.toml"),

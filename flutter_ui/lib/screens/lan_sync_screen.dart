@@ -99,13 +99,13 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
             LanSyncService.defaultWsPort;
         final boundPort = await LanSyncService.instance.startServer(port: desired);
         _statusMessage =
-            'LAN WebSocket listening on port $boundPort (${LanSyncService.instance.advertisedWsUrl})';
+            l10nOf(context).setLanListening('$boundPort', '${LanSyncService.instance.advertisedWsUrl}');
       } else {
         await LanSyncService.instance.stopServer();
-        _statusMessage = 'LAN WebSocket server stopped.';
+        _statusMessage = l10nOf(context).setLanServerStopped;
       }
     } catch (e) {
-      _error = 'Server error: $e';
+      _error = l10nOf(context).setLanServerError('$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -121,9 +121,9 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
       final offer = await LanSyncService.instance.openPairingWindow(ttlSecs: 120);
       _startTtlTicker(offer['expiresUtc'] as String?);
       _statusMessage =
-          'Pairing window open for 120s — verification code ${offer['code']}';
+          l10nOf(context).setLanPairingOpen('${offer['code']}');
     } catch (e) {
-      _error = 'Could not open pairing window: $e';
+      _error = l10nOf(context).setLanPairingOpenFailed('$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -132,7 +132,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
   Future<void> _pairWithHostUri() async {
     final uri = _pairUriController.text.trim();
     if (uri.isEmpty) {
-      setState(() => _error = 'Paste a parabola-pair://v1 URI or scan the host QR.');
+      setState(() => _error = l10nOf(context).setLanPastePairUri);
       return;
     }
     setState(() {
@@ -144,9 +144,9 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
       final peer = await LanSyncService.instance.pairWithUri(uri);
       _pairUriController.clear();
       _statusMessage =
-          'Paired with ${peer['deviceName']} (${peer['fingerprint']})';
+          l10nOf(context).setLanPairedWith('${peer['deviceName']}', '${peer['fingerprint']}');
     } catch (e) {
-      _error = 'Pairing failed: $e';
+      _error = l10nOf(context).setLanPairingFailed('$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -172,9 +172,9 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
     try {
       final res = await LanSyncService.instance.twoWaySyncWithPeer(peerId: peerId);
       _statusMessage =
-          '2-Way Sync with $name complete (local +${res.localMerge['restoredCases'] ?? 0} cases, remote +${res.remoteMerge['restoredCases'] ?? 0} cases)';
+          l10nOf(context).setLanSyncComplete(name, '${res.localMerge['restoredCases'] ?? 0}', '${res.remoteMerge['restoredCases'] ?? 0}');
     } catch (e) {
-      _error = 'Vault sync failed: $e';
+      _error = l10nOf(context).setLanSyncFailed('$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -190,14 +190,15 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
             ?.map((e) => '$e')
             .toList() ??
         const <String>[];
+    final l10n = l10nOf(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LAN Sync & Unlimited Device Pairing'),
+        title: Text(l10n.setLanTitle),
         actions: [
           const LanguageQuickToggleButton(),
           IconButton(
-            tooltip: 'Refresh LAN Status',
+            tooltip: l10n.setLanRefreshTooltip,
             icon: const Icon(PIcons.refresh_rounded),
             onPressed: _refresh,
           ),
@@ -244,7 +245,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Local-Network WebSocket Server',
+                          l10n.setLanServerTitle,
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
@@ -261,8 +262,8 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                   ),
                   Text(
                     lan.isServerRunning
-                        ? 'Listening on ${lan.advertisedWsUrl}'
-                        : 'Server stopped. Paired devices require this server running to push charts or sync Vaults.',
+                        ? l10n.setLanListeningOn('${lan.advertisedWsUrl}')
+                        : l10n.setLanServerStoppedHint,
                     style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 12),
@@ -272,8 +273,8 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                         flex: 2,
                         child: TextField(
                           controller: _deviceNameController,
-                          decoration: const InputDecoration(
-                            labelText: 'This Device Name',
+                          decoration: InputDecoration(
+                            labelText: l10n.setLanDeviceName,
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -284,8 +285,8 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                         child: TextField(
                           controller: _portController,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'WS Port',
+                          decoration: InputDecoration(
+                            labelText: l10n.setLanWsPort,
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -299,9 +300,9 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                             deviceName: _deviceNameController.text.trim(),
                             listenPort: port,
                           );
-                          setState(() => _statusMessage = 'Saved LAN device settings.');
+                          setState(() => _statusMessage = l10n.setLanSettingsSaved);
                         },
-                        child: const Text('Save'),
+                        child: Text(l10n.actionSave),
                       ),
                     ],
                   ),
@@ -309,7 +310,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                     SwitchListTile.adaptive(
                       contentPadding: EdgeInsets.zero,
                       dense: true,
-                      title: const Text('Auto-start WebSocket server on desktop launch'),
+                      title: Text(l10n.setLanAutoStart),
                       value: status['autoStartOnDesktop'] != false,
                       onChanged: (v) => lan.setDeviceConfig(autoStartOnDesktop: v),
                     ),
@@ -330,7 +331,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Intentional Zero-Trust Device Pairing',
+                          l10n.setLanPairingTitle,
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
@@ -342,7 +343,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.',
+                    l10n.setLanPairingClosedHint,
                     style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 12),
@@ -353,7 +354,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                         key: const Key('lan_open_pairing_btn'),
                         onPressed: _busy ? null : _openPairingSession,
                         icon: const Icon(PIcons.qr_code_2_rounded),
-                        label: const Text('Pair New Device (Open Temporary Window)'),
+                        label: Text(l10n.setLanPairNewDevice),
                       ),
                     )
                   else ...[
@@ -377,7 +378,9 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                             ),
                           const SizedBox(height: 10),
                           Text(
-                            'Code: ${offer['code']} • ${_remainingSeconds > 0 ? '${_remainingSeconds}s left' : 'Open'}',
+                            _remainingSeconds > 0
+                                ? l10n.setLanCodeLeft('${offer['code']}', _remainingSeconds)
+                                : l10n.setLanCodeOpen('${offer['code']}'),
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -402,10 +405,10 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                               Clipboard.setData(
                                 ClipboardData(text: '${offer['pairUri']}'),
                               );
-                              setState(() => _statusMessage = 'Copied pairing URI');
+                              setState(() => _statusMessage = l10n.setLanCopiedUri);
                             },
                             icon: const Icon(PIcons.copy_rounded, size: 16),
-                            label: const Text('Copy URI'),
+                            label: Text(l10n.setLanCopyUri),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -416,7 +419,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                               lan.cancelPairingWindow();
                             },
                             icon: const Icon(PIcons.close_rounded, size: 16),
-                            label: const Text('Close Window'),
+                            label: Text(l10n.setLanCloseWindow),
                           ),
                         ),
                       ],
@@ -426,7 +429,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                   const Divider(),
                   const SizedBox(height: 8),
                   Text(
-                    'Pair This Instance as Client',
+                    l10n.setLanPairAsClient,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -449,14 +452,14 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       ),
                       const SizedBox(width: 6),
                       IconButton(
-                        tooltip: 'Scan Host QR',
+                        tooltip: l10n.setLanScanQrTooltip,
                         icon: const Icon(PIcons.qr_code_scanner_rounded),
                         onPressed: _scanPairingQr,
                       ),
                       ElevatedButton(
                         key: const Key('lan_pair_connect_btn'),
                         onPressed: _busy ? null : _pairWithHostUri,
-                        child: const Text('Pair'),
+                        child: Text(l10n.setLanPair),
                       ),
                     ],
                   ),
@@ -475,19 +478,21 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                     children: [
                       Icon(PIcons.devices_other_rounded, color: AppTheme.primary),
                       const SizedBox(width: 8),
-                      Text(
-                        'Paired PARABOLA Instances (${peers.length})',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.text,
+                      Expanded(
+                        child: Text(
+                          l10n.setLanPairedInstances(peers.length),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.text,
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.',
+                    l10n.setLanUnlimitedHint,
                     style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 10),
@@ -495,7 +500,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
-                        'No paired instances yet.',
+                        l10n.setLanNoPeers,
                         style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
                       ),
                     )
@@ -529,7 +534,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                         ),
                                       ),
                                       Text(
-                                        'Key Fingerprint: ${p['fingerprint']} • ${p['wsUrl'] ?? 'incoming client'}',
+                                        l10n.setLanKeyFingerprint('${p['fingerprint']}', '${p['wsUrl'] ?? l10n.setLanIncomingClient}'),
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: AppTheme.textMuted,
@@ -540,7 +545,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                 ),
                                 IconButton(
                                   key: Key('lan_revoke_$pid'),
-                                  tooltip: 'Revoke Device',
+                                  tooltip: l10n.setLanRevokeDevice,
                                   icon: Icon(PIcons.link_off_rounded, color: AppTheme.error),
                                   onPressed: () => lan.revokePeer(pid),
                                 ),
@@ -549,7 +554,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                             SwitchListTile.adaptive(
                               dense: true,
                               contentPadding: EdgeInsets.zero,
-                              title: const Text('Allow remote open on this screen'),
+                              title: Text(l10n.setLanAllowRemoteOpen),
                               value: p['allowOpenRemote'] != false,
                               onChanged: (v) => lan.updatePeerPermissions(
                                 peerId: pid,
@@ -559,7 +564,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                             SwitchListTile.adaptive(
                               dense: true,
                               contentPadding: EdgeInsets.zero,
-                              title: const Text('Allow Vault synchronization'),
+                              title: Text(l10n.setLanAllowVaultSync),
                               value: p['allowVaultSync'] != false,
                               onChanged: (v) => lan.updatePeerPermissions(
                                 peerId: pid,
@@ -573,7 +578,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                   key: Key('lan_sync_now_$pid'),
                                   onPressed: _busy ? null : () => _twoWaySync(pid, name),
                                   icon: const Icon(PIcons.sync_rounded, size: 16),
-                                  label: const Text('2-Way Vault Sync'),
+                                  label: Text(l10n.setLanTwoWaySync),
                                 ),
                               ),
                           ],
@@ -599,7 +604,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'On the roadmap: live collaboration',
+                          l10n.setLanRoadmapTitle,
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
@@ -608,11 +613,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Paired devices already exchange sealed chart handoffs and '
-                          'Vault snapshots over this session channel. Next it grows '
-                          'into shared live charts, co-edited notes and research '
-                          'boards, and integrated content creation — your '
-                          'observatory, occupied.',
+                          l10n.setLanRoadmapBody,
                           style: TextStyle(
                             fontSize: 12,
                             color: AppTheme.textMuted,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../icons/parabola_icons.dart';
+import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/qr_themes.dart';
 
@@ -16,7 +17,7 @@ class ContentStudioScreen extends StatelessWidget {
     return Scaffold(
       key: const Key('content_studio_screen'),
       backgroundColor: AppTheme.background,
-      appBar: AppBar(title: const Text('Create & Share')),
+      appBar: AppBar(title: Text(l10nOf(context).toolStudioCreateShare)),
       body: ListenableBuilder(
         listenable: ctrl,
         builder: (context, _) {
@@ -26,73 +27,80 @@ class ContentStudioScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
-              const _Header('MAKE'),
+              _Header(l10nOf(context).toolStudioMake),
               _Tool(
                 key: const Key('studio_stickers_row'),
                 icon: PIcons.emoji_emotions_rounded,
-                title: 'Sticker Studio',
-                subtitle: 'Retrograde, aspect and vibe stickers with your own words, icon and colour',
+                title: l10nOf(context).toolStudioStickerStudio,
+                subtitle: l10nOf(context).toolStudioRetrogradeAspectAndVibeStickersWithYourOwnWo,
                 route: '/sticker_studio',
               ),
               _Tool(
                 key: const Key('studio_motion_row'),
                 icon: PIcons.videocam_rounded,
-                title: 'Motion Studio',
-                subtitle: 'Script or record chart videos: tooltips pop up on the planets you pick',
+                title: l10nOf(context).toolStudioMotionStudio,
+                subtitle: l10nOf(context).toolStudioScriptOrRecordChartVideosTooltipsPopUpOnTheP,
                 route: '/motion_studio',
               ),
               _Tool(
                 key: const Key('studio_carousel_row'),
                 icon: PIcons.collections_bookmark_rounded,
-                title: 'Carousel Studio',
-                subtitle: 'Turn a chart into a 9:16 slide carousel to post',
+                title: l10nOf(context).toolStudioCarouselStudio,
+                subtitle: l10nOf(context).toolStudioTurnAChartIntoA916SlideCarouselToPost,
                 route: '/media_studio',
+              ),
+              _Tool(
+                key: const Key('studio_audio_row'),
+                icon: PIcons.volume_up_rounded,
+                title: l10nOf(context).toolStudioAudioStudio,
+                subtitle: l10nOf(context).toolStudioCutFadeAndMixNarrationMusicBedsAndPlanetaryT,
+                route: '/audio_studio',
               ),
               _Tool(
                 key: const Key('studio_widgets_row'),
                 icon: PIcons.widgets_rounded,
-                title: 'Widgets & Cards',
-                subtitle: 'Home-screen widgets and PNG cards',
+                title: l10nOf(context).toolStudioWidgetsCards,
+                subtitle: l10nOf(context).toolStudioHomeScreenWidgetsAndPngCards,
                 route: '/widget_studio',
               ),
-              const _Header('SHARE DEFAULTS'),
-              Text('Every share sheet starts with these. You can still change them each time.',
+              _Header(l10nOf(context).toolStudioShareDefaults),
+              Text(l10nOf(context).toolStudioEveryShareSheetStartsWithTheseYouCanStillCha,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
               const SizedBox(height: 8),
               SwitchListTile.adaptive(
                 key: const Key('share_default_code'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Show the chart code first'),
-                subtitle: const Text('A short code people can type, before the QR'),
+                title: Text(l10nOf(context).toolStudioShowTheChartCodeFirst),
+                subtitle: Text(l10nOf(context).toolStudioAShortCodePeopleCanTypeBeforeTheQr),
                 value: d.preferChartCode,
                 onChanged: (v) => set(d.copyWith(preferChartCode: v)),
               ),
               SwitchListTile.adaptive(
                 key: const Key('share_default_notes'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Include notes'),
+                title: Text(l10nOf(context).toolStudioIncludeNotes),
                 value: d.includeNotes,
                 onChanged: (v) => set(d.copyWith(includeNotes: v)),
               ),
               SwitchListTile.adaptive(
                 key: const Key('share_default_zr'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Include Zodiacal Releasing pages'),
+                title: Text(l10nOf(context).toolStudioIncludeZodiacalReleasingPages),
                 value: d.includeZr,
                 onChanged: (v) => set(d.copyWith(includeZr: v)),
               ),
               SwitchListTile.adaptive(
                 key: const Key('share_default_diecut'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Die-cut stickers'),
-                subtitle: const Text('Transparent background with a white peel-off edge'),
+                title: Text(l10nOf(context).toolStudioDieCutStickers),
+                subtitle: Text(l10nOf(context).toolStudioTransparentBackgroundWithAWhitePeelOffEdge),
                 value: d.stickerDieCut,
                 onChanged: (v) => set(d.copyWith(stickerDieCut: v)),
               ),
               const SizedBox(height: 8),
               Semantics(
                 header: true,
-                child: Text('QR style', style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
+                child: Text(l10nOf(context).toolStudioQrStyle, style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
               ),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: [

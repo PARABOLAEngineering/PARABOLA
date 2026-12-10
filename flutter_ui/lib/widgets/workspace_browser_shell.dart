@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../services/workspace_tab_manager.dart';
@@ -89,7 +90,11 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
     }
   }
 
+  AppLocalizations get _l10n => l10nOf(context);
+  String _title(WorkspaceTab t) => WorkspaceTabManager.displayTitle(_l10n, t.title);
+
   Future<void> _showGroupPickerDialog(WorkspaceTab tab) async {
+    final l10n = _l10n;
     final ctrl = TextEditingController(text: tab.groupLabel ?? '');
     String selectedColor =
         tab.groupColorHex ?? WorkspaceTabManager.kGroupColorPalette.first;
@@ -98,16 +103,16 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) => AlertDialog(
-          title: const Text('Assign Tab Group'),
+          title: Text(l10n.shellAssignTabGroupTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               TextField(
                 controller: ctrl,
-                decoration: const InputDecoration(
-                  labelText: 'Group Name (leave blank to clear)',
-                  hintText: 'e.g. Case Study, Transits, Synod',
+                decoration: InputDecoration(
+                  labelText: l10n.shellGroupNameLabel,
+                  hintText: l10n.shellGroupNameHint,
                 ),
               ),
               const SizedBox(height: 12),
@@ -140,15 +145,15 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, ('', null)),
-              child: const Text('Clear Group'),
+              child: Text(l10n.shellClearGroup),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(l10n.actionCancel),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, (ctrl.text, selectedColor)),
-              child: const Text('Apply'),
+              child: Text(l10n.shellApply),
             ),
           ],
         ),
@@ -171,8 +176,8 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
     if (others.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Open another chart tab first to compare in a Biwheel.'),
+          SnackBar(
+            content: Text(_l10n.shellBiwheelNeedsAnotherTab),
           ),
         );
       }
@@ -193,7 +198,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Compare "${sourceTab.title}" with...',
+                _l10n.shellCompareWith(_title(sourceTab)),
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 15,
@@ -210,7 +215,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                     return ListTile(
                       leading: Icon(PIcons.donut_large_rounded,
                           color: AppTheme.secondary),
-                      title: Text(target.title, overflow: TextOverflow.ellipsis),
+                      title: Text(_title(target), overflow: TextOverflow.ellipsis),
                       subtitle: Text(target.route,
                           style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
                       onTap: () {
@@ -303,7 +308,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        tab.title,
+                        _title(tab),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -342,7 +347,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 key: const Key('ws_ctx_duplicate'),
                 icon: PIcons.control_point_duplicate_rounded,
                 iconColor: AppTheme.primary,
-                label: 'Duplicate Tab',
+                label: _l10n.shellDuplicateTab,
                 onTap: () => _mgr.duplicateTab(tab.id),
               ),
               _ctxSheetTile(
@@ -350,7 +355,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 key: const Key('ws_ctx_pin'),
                 icon: tab.pinned ? PIcons.push_pin : PIcons.push_pin_outlined,
                 iconColor: AppTheme.secondary,
-                label: tab.pinned ? 'Unpin Tab' : 'Pin Tab',
+                label: tab.pinned ? _l10n.shellUnpinTab : _l10n.shellPinTab,
                 onTap: () => _mgr.togglePinTab(tab.id),
               ),
               _ctxSheetTile(
@@ -358,7 +363,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 key: const Key('ws_ctx_group'),
                 icon: PIcons.label_outline_rounded,
                 iconColor: AppTheme.gold,
-                label: 'Assign / Edit Tab Group',
+                label: _l10n.shellEditTabGroup,
                 onTap: () => _showGroupPickerDialog(tab),
               ),
               if (tab.isChartLike)
@@ -371,10 +376,9 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                   iconColor:
                       tab.linkedTime ? AppTheme.success : AppTheme.textMuted,
                   label: tab.linkedTime
-                      ? 'Unlink Epoch Time Sync'
-                      : 'Link Epoch Time Across Panes',
-                  subtitle:
-                      'Scrubbing/winding one linked chart updates sibling linked charts',
+                      ? _l10n.shellUnlinkEpochSync
+                      : _l10n.shellLinkEpochSync,
+                  subtitle: _l10n.shellLinkEpochSyncHint,
                   onTap: () => _mgr.toggleTabLinkedTime(tab.id),
                 ),
               _ctxSheetTile(
@@ -382,7 +386,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 key: const Key('ws_ctx_split'),
                 icon: PIcons.vertical_split_rounded,
                 iconColor: AppTheme.secondary,
-                label: 'Open Alongside in Split View',
+                label: _l10n.shellOpenInSplitView,
                 onTap: () {
                   if (index == _mgr.activeIndex) {
                     _mgr.toggleSplitView();
@@ -397,7 +401,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                   key: const Key('ws_ctx_biwheel'),
                   icon: PIcons.donut_large_rounded,
                   iconColor: AppTheme.primary,
-                  label: 'Compare in Biwheel...',
+                  label: _l10n.shellCompareInBiwheel,
                   onTap: () => _showBiwheelComparePicker(tab),
                 ),
               if (canPopOut)
@@ -406,7 +410,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                   key: const Key('ws_ctx_popout'),
                   icon: PIcons.open_in_new_rounded,
                   iconColor: AppTheme.secondary,
-                  label: 'Pop Out to New Desktop Window',
+                  label: _l10n.shellPopOutWindow,
                   onTap: () => _mgr.popOutTabToNewWindow(tab.id),
                 ),
               if (index > 0 || index < _mgr.tabs.length - 1)
@@ -414,7 +418,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                   ctx,
                   icon: PIcons.swap_horiz_rounded,
                   iconColor: AppTheme.textMuted,
-                  label: index > 0 ? 'Move Tab Left' : 'Move Tab Right',
+                  label: index > 0 ? _l10n.shellMoveTabLeft : _l10n.shellMoveTabRight,
                   onTap: () => _mgr.moveTab(
                     index,
                     index > 0 ? index - 1 : index + 1,
@@ -426,7 +430,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 key: const Key('ws_ctx_close'),
                 icon: PIcons.close_rounded,
                 iconColor: AppTheme.error,
-                label: 'Close Tab',
+                label: _l10n.shellCloseTab,
                 textColor: AppTheme.error,
                 onTap: () => _mgr.closeTab(tab.id, force: true),
               ),
@@ -436,7 +440,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                   key: const Key('ws_ctx_close_others'),
                   icon: PIcons.clear_all_rounded,
                   iconColor: AppTheme.textMuted,
-                  label: 'Close Other Unpinned Tabs',
+                  label: _l10n.shellCloseOtherTabs,
                   onTap: () => _mgr.closeOtherTabs(tab.id),
                 ),
             ],
@@ -471,7 +475,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Workspace Tabs (${_mgr.tabs.length})',
+                        _l10n.shellWorkspaceTabsCount(_mgr.tabs.length),
                         style: TextStyle(
                           color: AppTheme.text,
                           fontSize: 15.5,
@@ -485,7 +489,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                         _mgr.openNewStartTab();
                       },
                       icon: const Icon(PIcons.add_rounded, size: 17),
-                      label: const Text('New Tab'),
+                      label: Text(_l10n.shellTabNewTab),
                     ),
                   ],
                 ),
@@ -523,7 +527,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                 ],
                                 Expanded(
                                   child: Text(
-                                    t.title,
+                                    _title(t),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -558,7 +562,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 IconButton(
-                                  tooltip: 'Tab options',
+                                  tooltip: _l10n.shellTabOptions,
                                   icon: const Icon(PIcons.more_horiz_rounded,
                                       size: 18),
                                   onPressed: () {
@@ -567,7 +571,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                   },
                                 ),
                                 IconButton(
-                                  tooltip: 'Close tab',
+                                  tooltip: _l10n.shellCloseTabTooltip,
                                   icon: const Icon(PIcons.close_rounded, size: 17),
                                   onPressed: () {
                                     Navigator.pop(ctx);
@@ -589,7 +593,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           child: Text(
-                            'RECENTLY CLOSED',
+                            _l10n.shellRecentlyClosedHeading,
                             style: TextStyle(
                               color: AppTheme.textMuted,
                               fontSize: 10.5,
@@ -603,7 +607,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                             dense: true,
                             leading: Icon(PIcons.history_rounded,
                                 size: 18, color: AppTheme.textMuted),
-                            title: Text(closed.title,
+                            title: Text(_title(closed),
                                 maxLines: 1, overflow: TextOverflow.ellipsis),
                             subtitle: Text(closed.route,
                                 style: TextStyle(
@@ -619,7 +623,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                   forceNew: true,
                                 );
                               },
-                              child: const Text('Reopen'),
+                              child: Text(_l10n.shellReopen),
                             ),
                           ),
                       ],
@@ -759,7 +763,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                                 maxWidth: tab.pinned ? 82 : 136,
                               ),
                               child: Text(
-                                tab.title,
+                                _title(tab),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -799,13 +803,13 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
             ),
             _compactBarIcon(
               key: const Key('workspace_new_tab_btn'),
-              tooltip: 'New Tab',
+              tooltip: _l10n.shellTabNewTab,
               icon: Icon(PIcons.add_rounded, color: AppTheme.text, size: 19),
               onPressed: _mgr.openNewStartTab,
             ),
             _compactBarIcon(
               key: const Key('workspace_split_view_btn'),
-              tooltip: 'Toggle Split View',
+              tooltip: _l10n.shellToggleSplitView,
               icon: Icon(
                 PIcons.vertical_split_rounded,
                 color: _mgr.splitViewEnabled
@@ -817,7 +821,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
             ),
             _compactBarIcon(
               key: const Key('workspace_tab_overview_btn'),
-              tooltip: 'All Tabs & Recently Closed (${tabs.length})',
+              tooltip: _l10n.shellAllTabsTooltip(tabs.length),
               onPressed: _showTabOverviewSheet,
               icon: Stack(
                 clipBehavior: Clip.none,
@@ -850,13 +854,13 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
             if (canPopOut)
               _compactBarIcon(
                 key: const Key('workspace_new_window_btn'),
-                tooltip: 'Open New Desktop Window',
+                tooltip: _l10n.shellOpenNewWindow,
                 icon: Icon(PIcons.open_in_new_rounded,
                     color: AppTheme.secondary, size: 17),
                 onPressed: () {
                   ParabolaPlatformService.instance.openNewDesktopWindow(
                     route: '/new_tab',
-                    title: 'New Window',
+                    title: _l10n.shellNewWindow,
                   );
                 },
               ),
@@ -949,7 +953,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              'Split: ${leftTab.title}  |  ${rightTab.title}',
+              _l10n.shellSplitBanner(_title(leftTab), _title(rightTab)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -969,11 +973,11 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
                 padding: const EdgeInsets.symmetric(horizontal: 6),
               ),
               icon: const Icon(PIcons.donut_large_rounded, size: 13),
-              label: const Text('Biwheel', style: TextStyle(fontSize: 11)),
+              label: Text(_l10n.shellBiwheel, style: const TextStyle(fontSize: 11)),
             ),
             _compactBarIcon(
               key: const Key('workspace_split_link_time_btn'),
-              tooltip: 'Sync epoch winding across both panes',
+              tooltip: _l10n.shellSyncPanesTooltip,
               mini: true,
               icon: Icon(
                 (leftTab.linkedTime && rightTab.linkedTime)
@@ -997,14 +1001,14 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
           ],
           _compactBarIcon(
             key: const Key('workspace_split_swap_btn'),
-            tooltip: 'Swap Left & Right Panes',
+            tooltip: _l10n.shellSwapPanes,
             mini: true,
             icon: Icon(PIcons.swap_horiz_rounded, size: 16, color: AppTheme.text),
             onPressed: _mgr.swapSplitPanes,
           ),
           _compactBarIcon(
             key: const Key('workspace_split_close_btn'),
-            tooltip: 'Exit Split View',
+            tooltip: _l10n.shellExitSplitView,
             mini: true,
             icon: Icon(PIcons.close_rounded, size: 15, color: AppTheme.textMuted),
             onPressed: () => _mgr.toggleSplitView(),
@@ -1154,7 +1158,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
             AppThemeController.instance.multiWindowEnabled) {
           ParabolaPlatformService.instance.openNewDesktopWindow(
             route: '/new_tab',
-            title: 'New Window',
+            title: _l10n.shellNewWindow,
           );
         }
       },
@@ -1240,6 +1244,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mgr = WorkspaceTabManager.instance;
+    final l10n = l10nOf(context);
     final canPopOut = ParabolaPlatformService.instance.supportsMultiWindow &&
         AppThemeController.instance.multiWindowEnabled;
 
@@ -1253,8 +1258,8 @@ class WorkspaceNewTabScreen extends StatelessWidget {
     })>[
       (
         key: const Key('new_tab_tile_live_sky'),
-        title: 'Live Sky Chart',
-        subtitle: 'Current UTC sky wheel & transits',
+        title: l10n.shellNewTabLiveSky,
+        subtitle: l10n.shellNewTabLiveSkySub,
         icon: PIcons.track_changes_rounded,
         color: AppTheme.secondary,
         onTap: () {
@@ -1286,24 +1291,24 @@ class WorkspaceNewTabScreen extends StatelessWidget {
       ),
       (
         key: const Key('new_tab_tile_create_case'),
-        title: 'Cast New Chart',
-        subtitle: 'Natal, event, horary or sparse date',
+        title: l10n.shellNewTabCastChart,
+        subtitle: l10n.shellNewTabCastChartSub,
         icon: PIcons.add_circle_outline_rounded,
         color: AppTheme.primary,
         onTap: () => Navigator.pushReplacementNamed(context, '/create_case'),
       ),
       (
         key: const Key('new_tab_tile_cases'),
-        title: 'Cases Vault',
-        subtitle: 'Browse all saved subjects & files',
+        title: l10n.shellNewTabCasesVault,
+        subtitle: l10n.shellNewTabCasesVaultSub,
         icon: PIcons.auto_awesome_mosaic_rounded,
         color: AppTheme.gold,
         onTap: () => Navigator.pushReplacementNamed(context, '/'),
       ),
       (
         key: const Key('new_tab_tile_planetarium'),
-        title: 'Live Planetarium',
-        subtitle: 'Local horizon, alt/az & bodies',
+        title: l10n.shellNewTabPlanetarium,
+        subtitle: l10n.shellNewTabPlanetariumSub,
         icon: PIcons.public_rounded,
         color: AppTheme.success,
         onTap: () {
@@ -1326,40 +1331,48 @@ class WorkspaceNewTabScreen extends StatelessWidget {
       ),
       (
         key: const Key('new_tab_tile_timeline'),
-        title: 'Timeline Scrubber',
-        subtitle: 'Peak ZR, transits & progressions',
+        title: l10n.shellNewTabTimeline,
+        subtitle: l10n.shellNewTabTimelineSub,
         icon: PIcons.linear_scale_rounded,
         color: AppTheme.primary,
         onTap: () => Navigator.pushReplacementNamed(context, '/timeline'),
       ),
       (
+        key: const Key('new_tab_tile_sky_calendar'),
+        title: l10n.shellTabSkyCalendar,
+        subtitle: l10n.shellNewTabSkyCalendarSub,
+        icon: PIcons.calendar_month_rounded,
+        color: AppTheme.gold,
+        onTap: () => Navigator.pushReplacementNamed(context, '/sky_calendar'),
+      ),
+      (
         key: const Key('new_tab_tile_patterns'),
-        title: 'Pattern Search',
-        subtitle: 'Exact synods, stations & signatures',
+        title: l10n.shellTabPatternSearch,
+        subtitle: l10n.shellNewTabPatternsSub,
         icon: PIcons.manage_search_rounded,
         color: AppTheme.secondary,
         onTap: () => Navigator.pushReplacementNamed(context, '/pattern_search'),
       ),
       (
         key: const Key('new_tab_tile_mass_import'),
-        title: 'Mass Import',
-        subtitle: 'Import AAF, Astro.com, Solar Fire, URLs',
+        title: l10n.shellTabMassImport,
+        subtitle: l10n.shellNewTabMassImportSub,
         icon: PIcons.upload_file_rounded,
         color: AppTheme.warning,
         onTap: () => Navigator.pushReplacementNamed(context, '/mass_import'),
       ),
       (
         key: const Key('new_tab_tile_knowledgebase'),
-        title: 'Knowledgebase',
-        subtitle: 'Houses, dignities, profections & firdaria',
+        title: l10n.navKnowledgebase,
+        subtitle: l10n.shellNewTabKbSub,
         icon: PIcons.menu_book_rounded,
         color: AppTheme.gold,
         onTap: () => Navigator.pushReplacementNamed(context, '/knowledgebase'),
       ),
       (
         key: const Key('new_tab_tile_sidereal'),
-        title: 'Sidereal Lab',
-        subtitle: 'Precession, ayanamsha & benchmarks',
+        title: l10n.shellTabSiderealLab,
+        subtitle: l10n.shellNewTabSiderealSub,
         icon: PIcons.auto_awesome_rounded,
         color: AppTheme.secondary,
         onTap: () =>
@@ -1388,7 +1401,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'PARABOLA WORKSPACE • NEW TAB',
+                  l10n.shellNewTabHeading,
                   style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 15,
@@ -1403,11 +1416,11 @@ class WorkspaceNewTabScreen extends StatelessWidget {
                   onPressed: () {
                     ParabolaPlatformService.instance.openNewDesktopWindow(
                       route: '/new_tab',
-                      title: 'New Window',
+                      title: l10n.shellNewWindow,
                     );
                   },
                   icon: const Icon(PIcons.open_in_new_rounded, size: 15),
-                  label: const Text('New Window'),
+                  label: Text(l10n.shellNewWindow),
                   style: OutlinedButton.styleFrom(
                     visualDensity: AppDensity.compact,
                   ),
@@ -1494,7 +1507,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
           if (mgr.recentlyClosed.isNotEmpty) ...[
             const SizedBox(height: 22),
             Text(
-              'RECENTLY CLOSED TABS',
+              l10n.shellRecentlyClosedTabsHeading,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 11,
@@ -1510,7 +1523,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
                 return ActionChip(
                   avatar: Icon(PIcons.history_rounded,
                       size: 15, color: AppTheme.secondary),
-                  label: Text(closed.title),
+                  label: Text(WorkspaceTabManager.displayTitle(l10n, closed.title)),
                   onPressed: () => Navigator.pushReplacementNamed(
                     context,
                     closed.route,
@@ -1523,7 +1536,7 @@ class WorkspaceNewTabScreen extends StatelessWidget {
           if (recentCases.isNotEmpty) ...[
             const SizedBox(height: 22),
             Text(
-              'RECENT CASES',
+              l10n.shellRecentCasesHeading,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 11,
@@ -1542,12 +1555,12 @@ class WorkspaceNewTabScreen extends StatelessWidget {
                       color: AppTheme.primary),
                   title: Text(title, overflow: TextOverflow.ellipsis),
                   subtitle: Text(
-                    '${c['category'] ?? 'case'} • ${(c['chartCount'] ?? 1)} chart(s)',
+                    l10n.shellRecentCaseSubtitle('${c['category'] ?? 'case'}', (c['chartCount'] as num? ?? 1).toInt()),
                     style: TextStyle(fontSize: 11.5, color: AppTheme.textMuted),
                   ),
                   trailing: canPopOut
                       ? IconButton(
-                          tooltip: 'Open Case in New Window',
+                          tooltip: l10n.shellOpenCaseInNewWindow,
                           icon: const Icon(PIcons.open_in_new_rounded, size: 18),
                           onPressed: () => ParabolaPlatformService.instance
                               .openNewDesktopWindow(

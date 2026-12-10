@@ -103,6 +103,8 @@ class _AsteroidsTabConfig {
   final Set<int> pinnedIds;
   final List<Map<String, dynamic>> asteroids;
   final int totalCatalog;
+  /// Matches for the query among every minor planet in the catalogue.
+  final List<Map<String, dynamic>> catalogHits;
   final ValueChanged<bool> onToggleOnWheel;
   final ValueChanged<String> onTierChanged;
   final ValueChanged<double> onOrbChanged;
@@ -119,6 +121,7 @@ class _AsteroidsTabConfig {
     required this.pinnedIds,
     required this.asteroids,
     required this.totalCatalog,
+    this.catalogHits = const [],
     required this.onToggleOnWheel,
     required this.onTierChanged,
     required this.onOrbChanged,
@@ -193,6 +196,7 @@ class _AnalysisTabPanel extends StatelessWidget {
     required Key key,
     required bool isPinned,
     required String pinTooltip,
+    required String unpinTooltip,
     required VoidCallback onPressed,
   }) =>
       IconButton(
@@ -202,7 +206,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           padding: EdgeInsets.zero,
           minimumSize: const Size.square(36),
         ),
-        tooltip: isPinned ? 'Unpin from wheel' : pinTooltip,
+        tooltip: isPinned ? unpinTooltip : pinTooltip,
         icon: Icon(
           isPinned ? PIcons.push_pin_rounded : PIcons.push_pin_outlined,
           size: 16,
@@ -213,25 +217,26 @@ class _AnalysisTabPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final tabDefs = <({int idx, String label, Key? key})>[
-      (idx: 0, label: 'Planets (${controller.planets.length})', key: null),
-      (idx: 1, label: 'Houses', key: null),
-      (idx: 2, label: 'Lots (${controller.lots.length})', key: null),
-      (idx: 3, label: 'Aspects (${controller.aspects.length})', key: null),
-      (idx: 4, label: 'Midpoints (${controller.midpoints.length})', key: null),
+      (idx: 0, label: l10n.chartTabPlanets(controller.planets.length), key: null),
+      (idx: 1, label: l10n.chartTabHouses, key: null),
+      (idx: 2, label: l10n.chartTabLots(controller.lots.length), key: null),
+      (idx: 3, label: l10n.chartTabAspects(controller.aspects.length), key: null),
+      (idx: 4, label: l10n.chartTabMidpoints(controller.midpoints.length), key: null),
       (
         idx: 5,
         label: fixedStars.stars.isNotEmpty
-            ? 'Stars (${fixedStars.stars.length})'
-            : 'Stars',
+            ? l10n.chartTabStarsCount(fixedStars.stars.length)
+            : l10n.chartTabStars,
         key: const Key('chart_tab_fixed_stars'),
       ),
-      if (dashas.showTab) (idx: 6, label: 'Dashas', key: null),
+      if (dashas.showTab) (idx: 6, label: l10n.chartHubDashas, key: null),
       (
         idx: 7,
         label: asteroids.asteroids.isNotEmpty
-            ? 'Asteroids (${asteroids.asteroids.length})'
-            : 'Asteroids',
+            ? l10n.chartTabAsteroidsCount(asteroids.asteroids.length)
+            : l10n.chartToggleAsteroids,
         key: const Key('chart_tab_asteroids'),
       ),
     ];
@@ -276,19 +281,19 @@ class _AnalysisTabPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          if (effectiveTab == 0) _buildPlanetsTab(),
+          if (effectiveTab == 0) _buildPlanetsTab(l10n),
           if (effectiveTab == 1) _buildHousesTab(context),
           if (controller.isActualSky && (effectiveTab == 2 || effectiveTab == 6))
             Text(
               effectiveTab == 2
-                  ? 'Lots are not defined in Actual-Sky mode: they are read by 30° sign.'
-                  : 'Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.',
+                  ? l10n.chartLotsNotInActualSky
+                  : l10n.chartDashasNotInActualSky,
               key: const Key('actual_sky_tab_not_defined'),
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             )
           else if (effectiveTab == 2) _buildLotsTab(context),
           if (effectiveTab == 3) _buildAspectsTab(context),
-          if (effectiveTab == 4) _buildMidpointsTab(),
+          if (effectiveTab == 4) _buildMidpointsTab(l10n),
           if (effectiveTab == 5) _buildFixedStarsTab(context),
           if (effectiveTab == 6 && dashas.showTab && !controller.isActualSky)
             _buildDashasTab(context),
@@ -299,6 +304,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _buildDashasTab(BuildContext context) {
+    final l10n = l10nOf(context);
     final d = dashas.data;
     if (dashas.loading && d == null) {
       return const Padding(
@@ -312,7 +318,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.',
+            l10n.chartDashaTabEmpty,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
           const SizedBox(height: 10),
@@ -321,7 +327,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             onPressed: dashas.onOpenFull,
             icon: Icon(PIcons.auto_graph_rounded, size: 16, color: AppTheme.gold),
             label: Text(
-              'Open Dasha Explorer (L1–L5)',
+              l10n.chartOpenDashaExplorer,
               style: TextStyle(color: AppTheme.secondary, fontSize: 12),
             ),
           ),
@@ -352,7 +358,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              'BAKED ${((d['system'] as String?) ?? 'vimshottari').toUpperCase()} DASHA',
+              l10n.chartBakedDasha(((d['system'] as String?) ?? 'vimshottari').toUpperCase()),
               style: TextStyle(
                 color: AppTheme.primaryText,
                 fontSize: 10.5,
@@ -388,8 +394,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                     ),
                     label: Text(
                       dashas.subscribed
-                          ? 'Dasha Alerts Active'
-                          : 'Subscribe Dasha Alerts',
+                          ? l10n.chartDashaAlertsActive
+                          : l10n.chartDashaAlertsSubscribe,
                       style: TextStyle(
                         color: dashas.subscribed
                             ? AppTheme.gold
@@ -400,7 +406,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     ),
                   ),
                 IconButton(
-                  tooltip: 'Vimshottari Dasha Guide',
+                  tooltip: l10n.chartDashaGuideTooltip,
                   style: IconButton.styleFrom(
                     tapTargetSize: MaterialTapTargetSize.padded,
                     minimumSize: const Size.square(36),
@@ -437,7 +443,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 return Tooltip(
                   message: nakIdx != null
                       ? nakshatraHoverSummary(nakIdx, pada: pada)
-                      : '$nakName (Pada $pada) • Lord: $nakLord',
+                      : l10n.chartNakshatraPadaLord(nakName, '$pada', localizeAstroName(l10n, nakLord)),
                   child: InkWell(
                     key: const Key('chart_dasha_nak_kb_tap'),
                     borderRadius: BorderRadius.circular(6),
@@ -462,7 +468,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                           ],
                           Expanded(
                             child: Text(
-                              '$nakName (Pada $pada) • Lord: $nakLord • Ayanamsa: $ayanamsaName',
+                              l10n.chartNakshatraPadaLordAyanamsa(nakName, '$pada', localizeAstroName(l10n, nakLord), ayanamsaName),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -485,7 +491,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               }),
               const SizedBox(height: 3),
               Text(
-                'Birth Balance: $balanceStr • Active: $summaryLine',
+                l10n.chartBirthBalanceActive(balanceStr, localizeAstroPhrase(l10n, summaryLine)),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -499,7 +505,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         for (final md in mahadashas) ...[
-          _buildChartDashaMdRow(md),
+          _buildChartDashaMdRow(l10n, md),
         ],
         const SizedBox(height: 6),
         OutlinedButton.icon(
@@ -508,7 +514,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           icon: Icon(PIcons.open_in_new_rounded,
               size: 15, color: AppTheme.secondary),
           label: Text(
-            'Open Full Dasha Explorer (L1–L5)',
+            l10n.chartOpenFullDashaExplorer,
             style: TextStyle(color: AppTheme.secondary, fontSize: 12),
           ),
         ),
@@ -516,7 +522,7 @@ class _AnalysisTabPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildChartDashaMdRow(Map<String, dynamic> md) {
+  Widget _buildChartDashaMdRow(AppLocalizations l10n, Map<String, dynamic> md) {
     final path = (md['path'] as String?) ?? '${md['lord']}';
     final lord = (md['lord'] as String?) ?? '?';
     final glyph = (md['lordGlyph'] as String?) ?? '•';
@@ -571,7 +577,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                '${dashaLevelName(1)}: $lord${isBalance ? " (bal)" : ""}',
+                                '${dashaLevelName(1)}: ${localizeAstroName(l10n, lord)}${isBalance ? l10n.chartDashaBalanceSuffix : ""}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -585,7 +591,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                             ),
                             if (isActive)
                               Text(
-                                'ACTIVE',
+                                l10n.chartActiveBadge,
                                 style: TextStyle(
                                   color: AppTheme.secondary,
                                   fontSize: 9.5,
@@ -665,9 +671,9 @@ class _AnalysisTabPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanetsTab() {
+  Widget _buildPlanetsTab(AppLocalizations l10n) {
     if (controller.planets.isEmpty) {
-      return Text('No planetary data.',
+      return Text(l10n.chartNoPlanetaryData,
           style: TextStyle(color: AppTheme.textMuted));
     }
     final sky = controller.isActualSky;
@@ -678,8 +684,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             key: const Key('actual_sky_not_defined_note'),
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
-              'Actual sky: each body is in the IAU constellation it appears in. '
-              'Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.',
+              l10n.chartActualSkyPlanetsNote,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
             ),
           ),
@@ -711,7 +716,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         final con = p['constellation'];
         final neighbour = con is Map ? con['nearestNeighbour'] : null;
         final skyNote = neighbour is Map
-            ? ' • ${((con['boundaryDistDeg'] as num?) ?? 0).toStringAsFixed(1)}° from ${neighbour['name']}'
+            ? ' • ${l10n.chartDegFrom(formatDecimal((con['boundaryDistDeg'] as num?) ?? 0, 1), '${neighbour['name']}')}'
             : '';
 
         return Semantics(
@@ -761,7 +766,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                               runSpacing: 2,
                               children: [
                                 Text(
-                                  p['name'] as String,
+                                  localizeAstroName(l10n, p['name'] as String),
                                   style: TextStyle(
                                       color: AppTheme.text,
                                       fontSize: 13,
@@ -849,7 +854,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                               .clamp(0, 11)
                                           : null);
                               final fmtText = Text(
-                                p['formatted'] as String,
+                                localizeAstroPhrase(l10n, p['formatted'] as String),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   color: AppTheme.text,
@@ -881,8 +886,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${houseNum > 0 ? "H$houseNum" : "Houseless"} • ${speed >= 0 ? "+" : ""}${speed.toStringAsFixed(3)}°/d$skyNote'
-                        '${p['crossesSignBoundary'] == true && possibleSigns.isNotEmpty ? " • Signs: ${possibleSigns.join("/")}" : ""}',
+                        '${houseNum > 0 ? "H$houseNum" : l10n.chartStageHouseless} • ${speed >= 0 ? "+" : ""}${formatDecimal(speed, 3)}°/d$skyNote'
+                        '${p['crossesSignBoundary'] == true && possibleSigns.isNotEmpty ? " • ${l10n.chartSignsList(possibleSigns.map((s) => localizeAstroName(l10n, s)).join("/"))}" : ""}',
                         style: TextStyle(
                             color: AppTheme.textMuted, fontSize: 10),
                       ),
@@ -927,6 +932,7 @@ class _AnalysisTabPanel extends StatelessWidget {
       );
 
   Widget _buildHousesTab(BuildContext context) {
+    final l10n = l10nOf(context);
     if (!controller.hasHouses) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -935,13 +941,13 @@ class _AnalysisTabPanel extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _metaBox('Houses', 'Omitted (Houseless)'),
-              _metaBox('Zodiac', controller.zodiacMode),
+              _metaBox(l10n.chartTabHouses, l10n.chartHousesOmitted),
+              _metaBox(l10n.chartMetaZodiac, controller.zodiacMode),
               if (controller.ayanamsaDeg != 0)
                 _metaBox(
-                    'Ayanamsa', '${controller.ayanamsaDeg.toStringAsFixed(4)}°'),
-              _metaBox('Obliquity',
-                  '${controller.trueObliquityDeg.toStringAsFixed(4)}°'),
+                    l10n.chartMetaAyanamsa, '${formatDecimal(controller.ayanamsaDeg, 4)}°'),
+              _metaBox(l10n.chartMetaObliquity,
+                  '${formatDecimal(controller.trueObliquityDeg, 4)}°'),
             ],
           ),
           if (controller.reproducibilityFingerprint != null) ...[
@@ -950,7 +956,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           Text(
-            'House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.',
+            l10n.chartHouselessNote,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
         ],
@@ -959,12 +965,12 @@ class _AnalysisTabPanel extends StatelessWidget {
 
     final cusps = controller.cusps;
     final angles = [
-      ('Ascendant (ASC)', controller.asc, AppTheme.secondary),
-      ('Midheaven (MC)', controller.mc, AppTheme.primary),
-      ('Descendant (DSC)', controller.dsc, AppTheme.secondary),
-      ('Imum Coeli (IC)', controller.ic, AppTheme.primary),
+      (l10n.chartAngleAsc, controller.asc, AppTheme.secondary),
+      (l10n.chartAngleMc, controller.mc, AppTheme.primary),
+      (l10n.chartAngleDsc, controller.dsc, AppTheme.secondary),
+      (l10n.chartAngleIc, controller.ic, AppTheme.primary),
       ('ARMC', controller.armc, AppTheme.textMuted),
-      ('Vertex', controller.vertex, AppTheme.textMuted),
+      (l10n.astroBodyVertex, controller.vertex, AppTheme.textMuted),
     ];
 
     return Column(
@@ -974,22 +980,27 @@ class _AnalysisTabPanel extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _metaBox('House System', controller.hsys),
-            _metaBox('Zodiac', controller.zodiacMode),
+            _metaBox(l10n.chartHouseSystemLabel, controller.hsys),
+            _metaBox(l10n.chartMetaZodiac, controller.zodiacMode),
             if (controller.ayanamsaDeg != 0)
-              _metaBox('Ayanamsa', '${controller.ayanamsaDeg.toStringAsFixed(4)}°'),
+              _metaBox(l10n.chartMetaAyanamsa, '${formatDecimal(controller.ayanamsaDeg, 4)}°'),
             _metaBox(
-                'Obliquity', '${controller.trueObliquityDeg.toStringAsFixed(4)}°'),
-            _metaBox('Sect', controller.isDayChart ? 'Day' : 'Night'),
+                l10n.chartMetaObliquity, '${formatDecimal(controller.trueObliquityDeg, 4)}°'),
+            _metaBox(l10n.chartMetaSect, controller.isDayChart ? l10n.chartSectDay : l10n.chartSectNight),
           ],
         ),
+        if (controller.hasLocation)
+          Builder(builder: (_) {
+            final r = TwilightCard.reportFor(controller.currentJd, controller.lat, controller.lon);
+            return r == null ? const SizedBox.shrink() : TwilightCard(report: r);
+          }),
         if (controller.reproducibilityFingerprint != null) ...[
           const SizedBox(height: 10),
           _siderealProvenanceBar(context),
         ],
         const SizedBox(height: 12),
         Text(
-          'CARDINAL ANGLES',
+          l10n.chartCardinalAngles,
           style: TextStyle(
               color: AppTheme.primaryText,
               fontSize: 10,
@@ -1070,7 +1081,7 @@ class _AnalysisTabPanel extends StatelessWidget {
         if (cusps.length >= 13) ...[
           const SizedBox(height: 12),
           Text(
-            'HOUSE CUSPS',
+            l10n.chartHouseCusps,
             style: TextStyle(
                 color: AppTheme.primaryText,
                 fontSize: 10,
@@ -1092,7 +1103,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4),
                       onTap: () => showHouseTooltipPopover(context, house),
                       child: Text(
-                        'House $house',
+                        l10n.chartHouseN('$house'),
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 12,
@@ -1118,6 +1129,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _siderealProvenanceBar(BuildContext context) {
+    final l10n = l10nOf(context);
     final fp = controller.reproducibilityFingerprint ?? '';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -1135,7 +1147,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'SIDEREAL REPRODUCIBILITY FINGERPRINT',
+                  l10n.chartSiderealFingerprint,
                   style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 9,
@@ -1163,7 +1175,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 'ayanamshaId': controller.siderealAyanamsa ?? 1,
               },
             ),
-            child: const Text('OBSERVATORY', style: TextStyle(fontSize: 10)),
+            child: Text(l10n.chartObservatoryButton, style: const TextStyle(fontSize: 10)),
           ),
         ],
       ),
@@ -1184,12 +1196,13 @@ class _AnalysisTabPanel extends StatelessWidget {
       );
 
   Widget _buildLotsTab(BuildContext context) {
+    final l10n = l10nOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (controller.lots.isEmpty)
           Text(
-            'Hermetic Lots unavailable (requires Sun & classical planets).',
+            l10n.chartLotsUnavailable,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           )
         else
@@ -1227,7 +1240,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Lot of $name (H$house)',
+                          Text(l10n.chartLotOf(_lotName(l10n, name), '$house'),
                               style: TextStyle(
                                   color: AppTheme.text,
                                   fontSize: 13,
@@ -1239,7 +1252,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" $sign',
+                      '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" ${localizeAstroName(l10n, sign)}',
                       style: TextStyle(
                           color: AppTheme.secondary,
                           fontSize: 12,
@@ -1257,6 +1270,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _buildArabicPartsCatalogSection(BuildContext context) {
+    final l10n = l10nOf(context);
     const categories = [
       'All',
       'Hermetic',
@@ -1273,7 +1287,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           key: const Key('chart_arabic_parts_enable_switch'),
           dense: true,
           title: Text(
-            'Arabic Parts Catalog (150+ Parts)',
+            l10n.chartArabicPartsTitle,
             style: TextStyle(
               color: AppTheme.text,
               fontSize: 13,
@@ -1281,7 +1295,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             ),
           ),
           subtitle: Text(
-            'Off by default to keep charts uncluttered; browse & pin parts to the wheel.',
+            l10n.chartArabicPartsSubtitle,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
           ),
           value: arabicParts.enabled,
@@ -1293,7 +1307,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             key: const Key('chart_arabic_parts_wheel_switch'),
             dense: true,
             title: Text(
-              'Plot Pinned Parts on Wheel (${arabicParts.pinnedIds.length})',
+              l10n.chartArabicPartsPlotPinned(arabicParts.pinnedIds.length),
               style: TextStyle(
                 color: AppTheme.text,
                 fontSize: 12.5,
@@ -1301,7 +1315,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               ),
             ),
             subtitle: Text(
-              'Tap any pin icon below to toggle its ◇ diamond marker on the chart.',
+              l10n.chartArabicPartsPinHint,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
             ),
             value: arabicParts.showOnWheel,
@@ -1316,7 +1330,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   key: const Key('chart_arabic_parts_search'),
                   initialValue: arabicParts.query,
                   onChanged: arabicParts.onQueryChanged,
-                  hintText: 'Search Arabic parts, formulas, topics...',
+                  hintText: l10n.chartArabicPartsSearchHint,
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -1325,8 +1339,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                   children: [
                     FilterChip(
                       key: const Key('chart_arabic_parts_traditional_chip'),
-                      label: const Text('Traditional',
-                          style: TextStyle(fontSize: 10.5)),
+                      label: Text(l10n.chartArabicPartsTraditional,
+                          style: const TextStyle(fontSize: 10.5)),
                       selected: arabicParts.traditionalOnly,
                       onSelected: arabicParts.onToggleTraditionalOnly,
                     ),
@@ -1335,7 +1349,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                         key: Key(
                             'chart_arabic_parts_cat_${cat.toLowerCase().replaceAll(RegExp(r"[^a-z0-9]+"), "_")}'),
                         label:
-                            Text(cat, style: const TextStyle(fontSize: 10.5)),
+                            Text(_arabicCategoryLabel(l10n, cat), style: const TextStyle(fontSize: 10.5)),
                         selected: arabicParts.category == cat,
                         onSelected: (_) => arabicParts.onCategoryChanged(cat),
                       ),
@@ -1343,7 +1357,10 @@ class _AnalysisTabPanel extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Showing ${arabicParts.parts.length}${arabicParts.totalCatalog > 0 ? ' of ${arabicParts.totalCatalog}' : ''} parts • ${arabicParts.effectiveDay ? 'Day' : 'Night'} formulas',
+                  (arabicParts.totalCatalog > 0
+                          ? l10n.chartArabicPartsShowingOf(arabicParts.parts.length, arabicParts.totalCatalog)
+                          : l10n.chartArabicPartsShowing(arabicParts.parts.length)) +
+                      (arabicParts.effectiveDay ? l10n.chartArabicPartsDayFormulas : l10n.chartArabicPartsNightFormulas),
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 10.5,
@@ -1355,7 +1372,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      'No Arabic parts match this filter.',
+                      l10n.chartArabicPartsNoMatch,
                       style: TextStyle(
                           color: AppTheme.textMuted, fontSize: 11.5),
                     ),
@@ -1405,7 +1422,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                       CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '$name (H$house)',
+                                      '${localizeAstroName(l10n, name)} (H$house)',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -1421,7 +1438,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                           WrapCrossAlignment.center,
                                       children: [
                                         Text(
-                                          '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign',
+                                          '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' ${localizeAstroName(l10n, sign)}',
                                           style: TextStyle(
                                             color: AppTheme.secondary,
                                             fontSize: 10.5,
@@ -1447,7 +1464,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                               _wheelPinButton(
                                 key: Key('arabic_part_pin_$id'),
                                 isPinned: isPinned,
-                                pinTooltip: 'Pin onto wheel',
+                                pinTooltip: l10n.chartPinOntoWheel,
+                                unpinTooltip: l10n.chartUnpinFromWheel,
                                 onPressed: () => arabicParts.onTogglePin(id),
                               ),
                             ],
@@ -1465,6 +1483,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _buildFixedStarsTab(BuildContext context) {
+    final l10n = l10nOf(context);
     final q = fixedStars.query.trim().toLowerCase();
     final filtered = fixedStars.stars.where((s) {
       if (q.isEmpty) return true;
@@ -1487,7 +1506,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               key: const Key('chart_fixed_stars_wheel_switch'),
               dense: true,
               title: Text(
-                'Show Fixed Stars on Wheel',
+                l10n.chartMenuShowFixedStars,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -1495,7 +1514,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                'Precessed J2000 catalog (${fixedStars.totalCatalog > 0 ? fixedStars.totalCatalog : fixedStars.stars.length} stars); off by default.',
+                l10n.chartStarsCatalogSubtitle(fixedStars.totalCatalog > 0 ? fixedStars.totalCatalog : fixedStars.stars.length),
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
               ),
               value: fixedStars.showOnWheel,
@@ -1508,7 +1527,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Star Catalog Preset',
+                    l10n.chartStarsPreset,
                     style: TextStyle(
                       color: AppTheme.textMuted,
                       fontSize: 11,
@@ -1520,11 +1539,11 @@ class _AnalysisTabPanel extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      for (final cat in const [
+                      for (final cat in [
                         ('royal_4', 'Royal 4'),
                         ('behenian_15', 'Behenian 15'),
                         ('major_30', 'Major 30'),
-                        ('all', 'All Stars'),
+                        ('all', l10n.chartStarsAll),
                       ])
                         ChoiceChip(
                           key: Key('chart_star_catalog_${cat.$1}'),
@@ -1537,7 +1556,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Conjunction Orb',
+                    l10n.chartStarsConjunctionOrb,
                     style: TextStyle(
                       color: AppTheme.textMuted,
                       fontSize: 11,
@@ -1566,7 +1585,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               key: const Key('chart_star_conj_only_switch'),
               dense: true,
               title: Text(
-                'Conjunctions Only (≤ ${fixedStars.orbDeg.toStringAsFixed(1)}°)',
+                l10n.chartConjunctionsOnly(formatDecimal(fixedStars.orbDeg, 1)),
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 12.5,
@@ -1574,7 +1593,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                'Pinned stars remain visible even without a tight contact.',
+                l10n.chartStarsPinnedHint,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
               ),
               value: fixedStars.conjunctionsOnly,
@@ -1586,7 +1605,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 key: const Key('chart_fixed_stars_search'),
                 initialValue: fixedStars.query,
                 onChanged: fixedStars.onQueryChanged,
-                hintText: 'Filter stars, Bayer designation, nature...',
+                hintText: l10n.chartStarsFilterHint,
               ),
             ),
           ],
@@ -1595,8 +1614,8 @@ class _AnalysisTabPanel extends StatelessWidget {
         if (filtered.isEmpty)
           Text(
             fixedStars.conjunctionsOnly
-                ? 'No fixed stars within ${fixedStars.orbDeg.toStringAsFixed(1)}° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.'
-                : 'No fixed stars match the current search.',
+                ? l10n.chartStarsNoneWithinOrb(formatDecimal(fixedStars.orbDeg, 1))
+                : l10n.chartStarsNoMatch,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           )
         else
@@ -1659,7 +1678,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign (H$house)',
+                                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' ${localizeAstroName(l10n, sign)} (H$house)',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -1675,14 +1694,15 @@ class _AnalysisTabPanel extends StatelessWidget {
                           _wheelPinButton(
                             key: Key('fixed_star_pin_$id'),
                             isPinned: isPinned,
-                            pinTooltip: 'Pin star onto wheel',
+                            pinTooltip: l10n.chartPinStar,
+                            unpinTooltip: l10n.chartUnpinFromWheel,
                             onPressed: () => fixedStars.onTogglePin(id),
                           ),
                         ],
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${isRoyal ? 'Royal Star • ' : ''}Mag ${mag.toStringAsFixed(2)} • $nature',
+                        '${isRoyal ? l10n.chartRoyalStarPrefix : ''}${l10n.chartMag(formatDecimal(mag, 2))} • $nature',
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 10.5,
@@ -1718,7 +1738,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                   ),
                                 ),
                                 child: Text(
-                                  '☌ ${c['targetName']} ${((c['orbDeg'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
+                                  '☌ ${localizeAstroName(l10n, '${c['targetName']}')} ${formatDecimal((c['orbDeg'] as num?)?.toDouble() ?? 0.0, 2)}°',
                                   style: TextStyle(
                                     color: AppTheme.gold,
                                     fontSize: 10.5,
@@ -1740,8 +1760,9 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _buildAspectsTab(BuildContext context) {
+    final l10n = l10nOf(context);
     if (controller.aspects.isEmpty) {
-      return Text('No major aspects within orb.',
+      return Text(l10n.chartNoAspectsWithinOrb,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12));
     }
     return Column(
@@ -1749,6 +1770,9 @@ class _AnalysisTabPanel extends StatelessWidget {
         final a = asp['bodyA'] as String? ?? '';
         final b = asp['bodyB'] as String? ?? '';
         final name = asp['aspectName'] as String? ?? '';
+        final aL = localizeAstroName(l10n, a);
+        final bL = localizeAstroName(l10n, b);
+        final nameL = localizeAstroName(l10n, name);
         final orb = (asp['orbDeg'] as num).toDouble();
         final applying = asp['isApplying'] == true;
         final color = kAspectColors[name] ?? AppTheme.textMuted;
@@ -1770,9 +1794,9 @@ class _AnalysisTabPanel extends StatelessWidget {
               onTap: () => showTransitTooltipDialog(
                 context,
                 title:
-                    '${bodyGlyph(a)} $a ${kAspectGlyphs[name] ?? name} ${bodyGlyph(b)} $b',
+                    '${bodyGlyph(a)} $aL ${kAspectGlyphs[name] ?? nameL} ${bodyGlyph(b)} $bL',
                 subtitle:
-                    '$a ${name.toLowerCase()} $b • $orbDeg°${orbMin.toString().padLeft(2, '0')}\' ${applying ? "Applying" : "Separating"}',
+                    '$aL ${nameL.toLowerCase()} $bL • $orbDeg°${orbMin.toString().padLeft(2, '0')}\' ${applying ? l10n.chartApplying : l10n.chartSeparating}',
                 bodyA: a,
                 bodyB: b,
                 aspectName: name,
@@ -1793,7 +1817,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${bodyGlyph(a)} $a  ${kAspectGlyphs[name] ?? ""}  ${bodyGlyph(b)} $b',
+                        '${bodyGlyph(a)} $aL  ${kAspectGlyphs[name] ?? ""}  ${bodyGlyph(b)} $bL',
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: AppTheme.text,
@@ -1803,7 +1827,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '$name $orbDeg°${orbMin.toString().padLeft(2, '0')}\'',
+                      '$nameL $orbDeg°${orbMin.toString().padLeft(2, '0')}\'',
                       style: TextStyle(
                           color: color,
                           fontSize: 11.5,
@@ -1811,7 +1835,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Tooltip(
-                      message: '$name angle geometry & astronomy info',
+                      message: l10n.chartAspectInfoTooltip(nameL),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
@@ -1853,8 +1877,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                   ),
                   child: Text(
                     certain
-                        ? 'CERTAIN'
-                        : 'TIME-DEP ${(activeFrac * 100).round()}%',
+                        ? l10n.chartAspectCertain
+                        : l10n.chartAspectTimeDependent((activeFrac * 100).round()),
                     style: TextStyle(
                       color: certain
                           ? AppTheme.success
@@ -1874,7 +1898,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  applying ? 'APP' : 'SEP',
+                  applying ? l10n.chartApplyingShort : l10n.chartSeparatingShort,
                   style: TextStyle(
                     color: applying ? AppTheme.success : AppTheme.textMuted,
                     fontSize: 9,
@@ -1892,9 +1916,9 @@ class _AnalysisTabPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildMidpointsTab() {
+  Widget _buildMidpointsTab(AppLocalizations l10n) {
     if (controller.midpoints.isEmpty) {
-      return Text('No midpoints available.',
+      return Text(l10n.chartNoMidpoints,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12));
     }
     return Column(
@@ -1905,18 +1929,18 @@ class _AnalysisTabPanel extends StatelessWidget {
         final min = (mp['min'] as num).toInt();
         final sec = (mp['sec'] as num).toInt();
         return Semantics(
-          label: '$pair midpoint at $deg degrees $min minutes $sign',
+          label: l10n.chartMidpointSemantic(localizeAstroPhrase(l10n, pair), deg, min, localizeAstroName(l10n, sign)),
           excludeSemantics: true,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(pair,
+                Text(localizeAstroPhrase(l10n, pair),
                     style: TextStyle(
                         color: AppTheme.textMuted, fontSize: 12)),
                 Text(
-                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" $sign',
+                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\'${sec.toString().padLeft(2, '0')}" ${localizeAstroName(l10n, sign)}',
                   style: TextStyle(
                       color: AppTheme.text,
                       fontSize: 12,
@@ -1931,6 +1955,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 
   Widget _buildAsteroidsTab(BuildContext context) {
+    final l10n = l10nOf(context);
     final q = asteroids.query.trim().toLowerCase();
     final filtered = asteroids.asteroids.where((a) {
       if (q.isEmpty) return true;
@@ -1953,7 +1978,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               key: const Key('chart_asteroids_wheel_switch'),
               dense: true,
               title: Text(
-                'Show Asteroids on Wheel',
+                l10n.chartAsteroidsShowOnWheel,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -1961,7 +1986,9 @@ class _AnalysisTabPanel extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                'NASA/JPL NAIF 300-Asteroid Ephemeris (${asteroids.totalCatalog > 0 ? asteroids.totalCatalog : 300} bodies).',
+                asteroids.totalCatalog > 300
+                    ? l10n.chartAsteroidsFullCatalog(asteroids.totalCatalog)
+                    : l10n.chartAsteroids300Catalog,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
               ),
               value: asteroids.showOnWheel,
@@ -1974,7 +2001,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Asteroid Catalog Tier',
+                    l10n.chartAsteroidsTier,
                     style: TextStyle(
                       color: AppTheme.textMuted,
                       fontSize: 11,
@@ -1986,11 +2013,11 @@ class _AnalysisTabPanel extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      for (final t in const [
+                      for (final t in [
                         ('goddess_4', 'Goddess 4'),
                         ('classic_16', 'Classic 16'),
                         ('extended_50', 'Extended 50'),
-                        ('all_300', 'All 300'),
+                        ('all_300', l10n.chartAsteroidsAll300),
                       ])
                         ChoiceChip(
                           key: Key('chart_asteroid_tier_${t.$1}'),
@@ -2003,7 +2030,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Aspect Orb (${asteroids.orbDeg.toStringAsFixed(1)}°)',
+                    l10n.chartAsteroidsAspectOrb(formatDecimal(asteroids.orbDeg, 1)),
                     style: TextStyle(
                       color: AppTheme.textMuted,
                       fontSize: 11,
@@ -2029,7 +2056,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      'Conjunctions Only (≤ ${asteroids.orbDeg.toStringAsFixed(1)}°)',
+                      l10n.chartConjunctionsOnly(formatDecimal(asteroids.orbDeg, 1)),
                       style: TextStyle(color: AppTheme.text, fontSize: 12),
                     ),
                     value: asteroids.conjunctionsOnly,
@@ -2040,7 +2067,9 @@ class _AnalysisTabPanel extends StatelessWidget {
                     key: const Key('chart_asteroids_search_field'),
                     initialValue: asteroids.query,
                     onChanged: asteroids.onQueryChanged,
-                    hintText: 'Filter by name, MPC number, or orbit class...',
+                    hintText: asteroids.totalCatalog > 300
+                        ? l10n.chartAsteroidsSearchAll(asteroids.totalCatalog)
+                        : l10n.chartAsteroidsFilterHint,
                   ),
                 ],
               ),
@@ -2048,11 +2077,40 @@ class _AnalysisTabPanel extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
+        if (asteroids.catalogHits.isNotEmpty) ...[
+          Text(l10n.chartAsteroidsAddFromCatalogue,
+              style: TextStyle(color: AppTheme.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          for (final hit in asteroids.catalogHits)
+            Builder(builder: (context) {
+              final id = (hit['bodyId'] as num).toInt();
+              final a = (hit['semiMajorAu'] as num?)?.toDouble();
+              return ListTile(
+                key: Key('asteroid_catalog_hit_$id'),
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                title: Text('${hit['name']}', style: TextStyle(color: AppTheme.text, fontSize: 12.5)),
+                subtitle: Text(
+                  [hit['glyph'], hit['orbitClass'], if (a != null) 'a ${a.toStringAsFixed(2)} AU']
+                      .whereType<Object>()
+                      .join(' · '),
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                ),
+                trailing: _wheelPinButton(
+                  key: Key('asteroid_pin_$id'),
+                  isPinned: asteroids.pinnedIds.contains(id),
+                  pinTooltip: l10n.chartPinNamed('${hit['name']}'),
+                  unpinTooltip: l10n.chartUnpinFromWheel,
+                  onPressed: () => asteroids.onTogglePin(id),
+                ),
+              );
+            }),
+          const SizedBox(height: 10),
+        ],
         if (filtered.isEmpty)
           Text(
             asteroids.conjunctionsOnly
-                ? 'No asteroid conjunctions within ${asteroids.orbDeg.toStringAsFixed(1)}°. Turn off Conjunctions Only or widen orb to browse.'
-                : 'Enable asteroids or widen catalog tier to inspect positions.',
+                ? l10n.chartAsteroidsNoneWithinOrb(formatDecimal(asteroids.orbDeg, 1))
+                : l10n.chartAsteroidsEnableHint,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           )
         else
@@ -2060,7 +2118,7 @@ class _AnalysisTabPanel extends StatelessWidget {
             final id = (ast['sweId'] as num?)?.toInt() ??
                 (ast['id'] as num?)?.toInt() ??
                 0;
-            final name = (ast['name'] as String?) ?? 'Asteroid';
+            final name = localizeAstroName(l10n, (ast['name'] as String?) ?? l10n.chartAsteroid);
             final numStr = ast['mpcNumber'] ?? ast['number'];
             final orbClass = (ast['orbitClass'] as String?) ?? '';
             final sign = (ast['signName'] as String?) ?? '';
@@ -2112,7 +2170,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign (H$house)${orbClass.isNotEmpty ? ' • $orbClass' : ''}',
+                              '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' ${localizeAstroName(l10n, sign)} (H$house)${orbClass.isNotEmpty ? ' • $orbClass' : ''}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -2128,7 +2186,8 @@ class _AnalysisTabPanel extends StatelessWidget {
                       _wheelPinButton(
                         key: Key('asteroid_pin_$id'),
                         isPinned: isPinned,
-                        pinTooltip: 'Pin asteroid onto wheel',
+                        pinTooltip: l10n.chartPinAsteroid,
+                        unpinTooltip: l10n.chartUnpinFromWheel,
                         onPressed: () => asteroids.onTogglePin(id),
                       ),
                     ],
@@ -2141,7 +2200,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                       children: contacts.take(3).whereType<Map>().map((c) {
                         final orb = (c['orbDeg'] as num?)?.toDouble() ?? 0.0;
                         return _tag(
-                          '${c['aspectName'] ?? ''} ${c['bodyName'] ?? ''} (${orb.toStringAsFixed(2)}°)',
+                          '${localizeAstroName(l10n, '${c['aspectName'] ?? ''}')} ${localizeAstroName(l10n, '${c['bodyName'] ?? ''}')} (${formatDecimal(orb, 2)}°)',
                           AppTheme.gold,
                         );
                       }).toList(),
@@ -2156,3 +2215,29 @@ class _AnalysisTabPanel extends StatelessWidget {
   }
 }
 
+
+/// Lot names from the core ("Fortune", "Spirit"…) as used in [AppLocalizations.chartLotOf]
+/// (Spanish carries the preposition: "de la Fortuna").
+String _lotName(AppLocalizations l, String name) => switch (name) {
+      'Fortune' => l.chartLotFortune,
+      'Spirit' => l.chartLotSpirit,
+      'Eros' => l.chartLotEros,
+      'Necessity' => l.chartLotNecessity,
+      'Courage' => l.chartLotCourage,
+      'Victory' => l.chartLotVictory,
+      'Nemesis' => l.chartLotNemesis,
+      _ => name,
+    };
+
+/// Display label for an Arabic-parts category filter value (the value stays English).
+String _arabicCategoryLabel(AppLocalizations l, String cat) => switch (cat) {
+      'All' => l.chartArabicCatAll,
+      'Hermetic' => l.chartArabicCatHermetic,
+      'Love & Family' => l.chartArabicCatLove,
+      'Career & Wealth' => l.chartArabicCatCareer,
+      'Mind & Spirit' => l.chartArabicCatMind,
+      'Health & Crisis' => l.chartArabicCatHealth,
+      'Travel & Destiny' => l.chartArabicCatTravel,
+      'General' => l.chartArabicCatGeneral,
+      _ => cat,
+    };

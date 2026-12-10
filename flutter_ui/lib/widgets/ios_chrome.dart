@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
@@ -1067,7 +1068,12 @@ class TraditionLensChipBar extends StatelessWidget {
       listenable: AppThemeController.instance,
       builder: (context, _) {
         final cfg = AppThemeController.instance.knowledgeLenses;
-        final items = lenses ?? resolveTraditionLensCatalog();
+        final l10n = l10nOf(context);
+        final lang = AppThemeController.instance.activeLanguageCode;
+        final items = [
+          for (final l in lenses ?? resolveTraditionLensCatalog())
+            KbLocalizer.localizeLens(l, lang),
+        ];
         final allIds = items.map((e) => (e['id'] as String?) ?? '').toList();
 
         return SingleChildScrollView(
@@ -1081,7 +1087,7 @@ class TraditionLensChipBar extends StatelessWidget {
                   key: const Key('kb_lens_all'),
                   selected: cfg.showAllLenses,
                   avatar: const Text('✦', style: TextStyle(fontSize: 12)),
-                  label: const Text('All Lenses', style: TextStyle(fontSize: 11)),
+                  label: Text(l10n.shellAllLenses, style: const TextStyle(fontSize: 11)),
                   visualDensity: AppDensity.compact,
                   onSelected: (selected) {
                     if (selected) {
@@ -1105,7 +1111,7 @@ class TraditionLensChipBar extends StatelessWidget {
                 ActionChip(
                   avatar: Icon(PIcons.tune_rounded,
                       size: 14, color: AppTheme.secondary),
-                  label: const Text('Customize', style: TextStyle(fontSize: 11)),
+                  label: Text(l10n.shellCustomize, style: const TextStyle(fontSize: 11)),
                   visualDensity: AppDensity.compact,
                   onPressed: onOpenSheet,
                 ),
@@ -1294,8 +1300,8 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                 runSpacing: 6,
                 children: [
                   ActionChip(
-                    label: const Text('Astronomy Only',
-                        style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.shellLensAstronomyOnly,
+                        style: const TextStyle(fontSize: 11)),
                     onPressed: () =>
                         AppThemeController.instance.setKnowledgeLenses(
                       showAllLenses: false,
@@ -1303,8 +1309,8 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                     ),
                   ),
                   ActionChip(
-                    label: const Text('Hellenistic + Astronomy',
-                        style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.shellLensHellenistic,
+                        style: const TextStyle(fontSize: 11)),
                     onPressed: () =>
                         AppThemeController.instance.setKnowledgeLenses(
                       showAllLenses: false,
@@ -1317,8 +1323,8 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                     ),
                   ),
                   ActionChip(
-                    label: const Text('Vedic + Astronomy',
-                        style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.shellLensVedic,
+                        style: const TextStyle(fontSize: 11)),
                     onPressed: () =>
                         AppThemeController.instance.setKnowledgeLenses(
                       showAllLenses: false,
@@ -1326,8 +1332,8 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                     ),
                   ),
                   ActionChip(
-                    label: const Text('Modern + Uranian',
-                        style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.shellLensModern,
+                        style: const TextStyle(fontSize: 11)),
                     onPressed: () =>
                         AppThemeController.instance.setKnowledgeLenses(
                       showAllLenses: false,
@@ -1343,10 +1349,17 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                 ],
               ),
               const SizedBox(height: 14),
-              IosGroupedCard(
-                header: 'Individual Tradition Lenses',
-                children: [
-                  for (final l in lenses)
+              for (final (adjacent, group) in [
+                (false, lenses.where((l) => l['kind'] != 'adjacent').toList()),
+                (true, lenses.where((l) => l['kind'] == 'adjacent').toList()),
+              ])
+                if (group.isNotEmpty || adjacent) ...[
+                  if (adjacent) const SizedBox(height: 14),
+                  IosGroupedCard(
+                    key: Key('lenses_group_${adjacent ? 'adjacent' : 'tradition'}'),
+                    header: adjacent ? l10n.shellAdjacentSystems : l10n.kbIndividualLensesHeader,
+                    children: [
+                      for (final l in group)
                     Builder(
                       builder: (_) {
                         final id = (l['id'] as String?) ?? '';
@@ -1368,7 +1381,7 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                             ),
                           ),
                           subtitle: Text(
-                            '$desc ($artCount entries • $facCount notes)',
+                            l10n.shellLensCounts(desc, artCount, facCount),
                             style: TextStyle(
                               color: AppTheme.textMuted,
                               fontSize: 11,
@@ -1380,8 +1393,17 @@ Future<void> showTraditionLensesSheet(BuildContext context) {
                         );
                       },
                     ),
+                      if (adjacent)
+                        Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Text(
+                            l10n.shellAdjacentSystemsNote,
+                            style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
-              ),
             ];
           },
     );
@@ -1395,7 +1417,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
       sheetKey: const Key('chart_wallpaper_sheet'),
       minChildSize: 0.48,
       icon: PIcons.wallpaper_rounded,
-      title: 'Chart Wallpaper & Frosted Glass',
+      title: l10nOf(context).shellWallpaperSheetTitle,
       trailingBuilder: (_, ctrl) {
         final app = ctrl.chartAppearance;
         if (!app.hasWallpaper) return null;
@@ -1408,11 +1430,12 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
               wheelFrostedGlass: false,
             ),
           ),
-          child: const Text('Reset'),
+          child: Text(l10nOf(context).shellReset),
         );
       },
       childrenBuilder: (ctx, ctrl) {
         final app = ctrl.chartAppearance;
+        final l10n = l10nOf(ctx);
         Future<void> pickCustomPhoto() async {
           String? pickedPath;
           String? pickedName;
@@ -1436,7 +1459,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
         return [
               const SizedBox(height: 4),
               Text(
-                'Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.',
+                l10n.shellWallpaperIntro,
                 style: TextStyle(
                   color: AppTheme.textMuted,
                   fontSize: 12,
@@ -1445,7 +1468,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
               ),
               const SizedBox(height: 14),
               Text(
-                'COSMIC & STUDIO PRESETS',
+                l10n.shellWallpaperPresets,
                 style: TextStyle(
                   color: AppTheme.textMuted,
                   fontSize: 10.5,
@@ -1535,7 +1558,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
               if (app.customWallpapers.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 Text(
-                  'YOUR WALLPAPERS',
+                  l10n.shellYourWallpapers,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 10.5,
@@ -1604,10 +1627,9 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                                     onTap: () async {
                                       final ok = await confirmDestructiveAction(
                                         ctx,
-                                        title: 'Remove wallpaper',
-                                        message:
-                                            'Remove "$name" from your wallpaper library?',
-                                        confirmLabel: 'Remove',
+                                        title: l10n.shellRemoveWallpaperTitle,
+                                        message: l10n.shellRemoveWallpaperMessage(name),
+                                        confirmLabel: l10n.shellRemove,
                                         isPermanent: true,
                                       );
                                       if (ok) ctrl.removeChartWallpaper(w.id);
@@ -1653,16 +1675,16 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                 key: const Key('wallpaper_pick_custom_btn'),
                 onPressed: pickCustomPhoto,
                 icon: const Icon(PIcons.add_photo_alternate_rounded, size: 18),
-                label: const Text('Add wallpaper'),
+                label: Text(l10n.shellAddWallpaper),
               ),
               const SizedBox(height: 14),
               IosGroupedCard(
-                header: 'Frosted Glass Wheel & Readability',
+                header: l10n.shellFrostedGlassHeader,
                 children: [
                   SwitchListTile.adaptive(
                     key: const Key('wallpaper_frosted_switch'),
                     title: Text(
-                      'Frosted Glass Wheel Blur',
+                      l10n.shellFrostedGlassBlur,
                       style: TextStyle(
                         color: AppTheme.text,
                         fontWeight: FontWeight.w700,
@@ -1670,7 +1692,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                       ),
                     ),
                     subtitle: Text(
-                      'Applies live Gaussian glass blur behind chart wheel geometry',
+                      l10n.shellFrostedGlassBlurSub,
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                     ),
                     value: app.wheelFrostedGlass,
@@ -1684,7 +1706,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _sliderRow(
-                          'Glass Blur Radius',
+                          l10n.shellGlassBlurRadius,
                           '${app.wheelBlurSigma.toStringAsFixed(0)} px',
                           app.wheelBlurSigma,
                           0.0,
@@ -1694,7 +1716,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                           ),
                         ),
                         _sliderRow(
-                          'Wheel Surface Tint',
+                          l10n.shellWheelSurfaceTint,
                           '${(app.wheelGlassOpacity * 100).round()}%',
                           app.wheelGlassOpacity,
                           0.25,
@@ -1704,7 +1726,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                           ),
                         ),
                         _sliderRow(
-                          'Wallpaper Dimming',
+                          l10n.shellWallpaperDimming,
                           '${(app.wallpaperDim * 100).round()}%',
                           app.wallpaperDim,
                           0.0,
@@ -1804,22 +1826,21 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
       sheetKey: const Key('chart_glyph_sheet'),
       minChildSize: 0.55,
       icon: PIcons.palette_rounded,
-      title: 'Planet Glyphs & Colors',
+      title: l10nOf(context).shellGlyphSheetTitle,
       trailingBuilder: (_, ctrl) {
         if (ctrl.chartAppearance.glyphs.overrides.isEmpty) return null;
         return TextButton(
           key: const Key('glyph_reset_all_btn'),
           onPressed: () => ctrl.resetGlyphOverrides(),
-          child: const Text('Reset all'),
+          child: Text(l10nOf(context).shellResetAll),
         );
       },
       childrenBuilder: (ctx, ctrl) {
         final style = ctrl.chartAppearance.glyphs;
+        final l10n = l10nOf(ctx);
         return [
           Text(
-            'Keep the classic symbols, type any Unicode or emoji character, or '
-            'import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and '
-            'sunrise/sunset stay live on the wheel; glyph hit targets never move.',
+            l10n.shellGlyphIntro,
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 12,
@@ -1828,29 +1849,29 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
           ),
           const SizedBox(height: 10),
           IosGroupedCard(
-            header: 'GLYPH PACK',
+            header: l10n.shellGlyphPackHeader,
             children: [
               _glyphPackRow(
                 ctx,
                 ctrl,
-                'Classic Symbols',
-                'Unicode planets, aspects and nodes',
+                l10n.shellGlyphClassic,
+                l10n.shellGlyphClassicSub,
                 GlyphPack.classic,
                 const Key('glyph_pack_classic_btn'),
               ),
               _glyphPackRow(
                 ctx,
                 ctrl,
-                'Emoji Pack',
-                '🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu',
+                l10n.shellGlyphEmojiPack,
+                l10n.shellGlyphEmojiPackSub,
                 GlyphPack.emoji,
                 const Key('glyph_pack_emoji_btn'),
               ),
               _glyphPackRow(
                 ctx,
                 ctrl,
-                'Emoji + Glyphs',
-                'Classic symbols in their emoji\'s colour, emoji beside them',
+                l10n.shellGlyphEmojiPaired,
+                l10n.shellGlyphEmojiPairedSub,
                 GlyphPack.emojiPaired,
                 const Key('glyph_pack_emoji_paired_btn'),
               ),
@@ -1858,13 +1879,13 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
           ),
           const SizedBox(height: 14),
           IosGroupedCard(
-            header: 'DYNAMIC SUN & MOON',
+            header: l10n.shellDynamicSunMoonHeader,
             children: [
               SwitchListTile.adaptive(
                 key: const Key('glyph_dynamic_sun_moon_switch'),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 title: Text(
-                  'Phase-aware Moon · horizon-aware Sun',
+                  l10n.shellDynamicSunMoon,
                   style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 13.5,
@@ -1872,8 +1893,7 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
                   ),
                 ),
                 subtitle: Text(
-                  'Moon waxes and wanes from the true Sun–Moon angle. The Sun '
-                  'shows sunrise/sunset glyphs within ±6° of the horizon.',
+                  l10n.shellDynamicSunMoonSub,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                 ),
                 value: style.dynamicSunMoon,
@@ -1883,7 +1903,7 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
           ),
           const SizedBox(height: 14),
           IosGroupedCard(
-            header: 'CELESTIAL BODY GLYPHS',
+            header: l10n.shellBodyGlyphsHeader,
             children: [
               for (final entry in _kGlyphBodies)
                 _glyphBodyRow(ctx, ctrl, entry.body, entry.glyph),
@@ -1891,8 +1911,7 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
           ),
           const SizedBox(height: 14),
           Text(
-            'Sunrise and sunset glyphs © Icons8 (icons8.com), used under the '
-            'Icons8 free licence with attribution in Open Source Licenses.',
+            l10n.shellIcons8Credit,
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 10.5,
@@ -1925,10 +1944,11 @@ Widget _glyphBodyRow(
       style.pack == GlyphPack.emoji
           ? (emojiPackGlyph(body) ?? fallbackGlyph)
           : fallbackGlyph;
+  final l10n = l10nOf(ctx);
   final subtitleParts = <String>[];
-  if (override?.text != null) subtitleParts.add('Symbol ${override!.text}');
-  if (asset != null) subtitleParts.add('Custom artwork');
-  if (override?.color != null) subtitleParts.add('Custom colour');
+  if (override?.text != null) subtitleParts.add(l10n.shellGlyphSymbolValue(override!.text!));
+  if (asset != null) subtitleParts.add(l10n.shellGlyphCustomArtwork);
+  if (override?.color != null) subtitleParts.add(l10n.shellGlyphCustomColour);
 
   Widget preview() {
     if (file != null) {
@@ -1994,7 +2014,7 @@ Widget _glyphBodyRow(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                body,
+                localizeAstroName(l10n, body),
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 13,
@@ -2004,9 +2024,9 @@ Widget _glyphBodyRow(
               Text(
                 subtitleParts.isEmpty
                     ? switch (style.pack) {
-                        GlyphPack.classic => 'Classic glyph',
-                        GlyphPack.emoji => 'Emoji pack',
-                        GlyphPack.emojiPaired => 'Glyph + emoji',
+                        GlyphPack.classic => l10n.shellGlyphClassicOne,
+                        GlyphPack.emoji => l10n.shellGlyphEmojiOne,
+                        GlyphPack.emojiPaired => l10n.shellGlyphPairedOne,
                       }
                     : subtitleParts.join(' • '),
                 maxLines: 1,
@@ -2019,7 +2039,7 @@ Widget _glyphBodyRow(
         _glyphIconButton(
           key: Key('glyph_color_btn_$key'),
           icon: PIcons.palette_outlined,
-          tooltip: 'Custom colour',
+          tooltip: l10n.shellGlyphCustomColour,
           onPressed: () async {
             final choice = await _showGlyphColorDialog(ctx, previewColor);
             if (choice != null) ctrl.setGlyphColor(body, choice.color);
@@ -2028,7 +2048,7 @@ Widget _glyphBodyRow(
         _glyphIconButton(
           key: Key('glyph_text_btn_$key'),
           icon: PIcons.text_fields_rounded,
-          tooltip: 'Type a symbol or emoji',
+          tooltip: l10n.shellGlyphTypeSymbol,
           onPressed: () async {
             final text = await _showGlyphTextDialog(ctx, override?.text);
             if (text != null) ctrl.setGlyphText(body, text);
@@ -2037,13 +2057,13 @@ Widget _glyphBodyRow(
         _glyphIconButton(
           key: Key('glyph_image_btn_$key'),
           icon: PIcons.add_photo_alternate_outlined,
-          tooltip: 'Import PNG or SVG',
+          tooltip: l10n.shellGlyphImport,
           onPressed: () => _pickGlyphArtwork(ctx, ctrl, body),
         ),
         _glyphIconButton(
           key: Key('glyph_clear_btn_$key'),
           icon: PIcons.undo_rounded,
-          tooltip: 'Reset this body',
+          tooltip: l10n.shellGlyphResetBody,
           onPressed: override == null ? null : () => ctrl.clearGlyphOverride(body),
         ),
       ],
@@ -2077,7 +2097,7 @@ Future<_GlyphColorChoice?> _showGlyphColorDialog(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: AppTheme.surface,
-      title: const Text('Glyph Colour'),
+      title: Text(l10nOf(ctx).shellGlyphColourTitle),
       content: SizedBox(
         width: 300,
         child: SingleChildScrollView(
@@ -2122,7 +2142,7 @@ Future<_GlyphColorChoice?> _showGlyphColorDialog(
                 onPressed: () =>
                     Navigator.pop(ctx, const _GlyphColorChoice(null)),
                 icon: const Icon(PIcons.format_color_reset_rounded, size: 17),
-                label: const Text('Use theme colour'),
+                label: Text(l10nOf(ctx).shellUseThemeColour),
               ),
             ],
           ),
@@ -2131,7 +2151,7 @@ Future<_GlyphColorChoice?> _showGlyphColorDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: Text(l10nOf(ctx).actionCancel),
         ),
       ],
     ),
@@ -2144,31 +2164,31 @@ Future<String?> _showGlyphTextDialog(BuildContext context, String? current) {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: AppTheme.surface,
-      title: const Text('Glyph Symbol'),
+      title: Text(l10nOf(ctx).shellGlyphSymbolTitle),
       content: TextField(
         key: const Key('glyph_text_field'),
         controller: controller,
         autofocus: true,
         maxLength: 8,
-        decoration: const InputDecoration(
-          labelText: 'Unicode character, emoji or short text',
+        decoration: InputDecoration(
+          labelText: l10nOf(ctx).shellGlyphSymbolLabel,
           hintText: 'e.g. ☉  🌞  SUN',
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: Text(l10nOf(ctx).actionCancel),
         ),
         TextButton(
           key: const Key('glyph_text_clear_btn'),
           onPressed: () => Navigator.pop(ctx, ''),
-          child: const Text('Clear'),
+          child: Text(l10nOf(ctx).actionClear),
         ),
         ElevatedButton(
           key: const Key('glyph_text_apply_btn'),
           onPressed: () => Navigator.pop(ctx, controller.text),
-          child: const Text('Apply'),
+          child: Text(l10nOf(ctx).shellApply),
         ),
       ],
     ),
@@ -2224,23 +2244,23 @@ class _ManualGlyphPathDialogState extends State<_ManualGlyphPathDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: AppTheme.surface,
-      title: const Text('Glyph Artwork Path'),
+      title: Text(l10nOf(context).shellGlyphArtworkPathTitle),
       content: TextField(
         key: const Key('glyph_manual_path_field'),
         controller: _pathCtrl,
-        decoration: const InputDecoration(
-          labelText: 'Path to .png / .jpg / .webp / .svg artwork',
+        decoration: InputDecoration(
+          labelText: l10nOf(context).shellGlyphArtworkPathLabel,
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10nOf(context).actionCancel),
         ),
         ElevatedButton(
           key: const Key('glyph_manual_path_apply_btn'),
           onPressed: () => Navigator.pop(context, _pathCtrl.text.trim()),
-          child: const Text('Use Artwork'),
+          child: Text(l10nOf(context).shellUseArtwork),
         ),
       ],
     );
@@ -2310,23 +2330,23 @@ class _ManualWallpaperPathDialogState extends State<_ManualWallpaperPathDialog> 
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: AppTheme.surface,
-      title: const Text('Custom Wallpaper Image Path'),
+      title: Text(l10nOf(context).shellWallpaperPathTitle),
       content: TextField(
         key: const Key('wallpaper_manual_path_field'),
         controller: _pathCtrl,
-        decoration: const InputDecoration(
-          labelText: 'Path to .jpg / .png / .webp image',
+        decoration: InputDecoration(
+          labelText: l10nOf(context).shellWallpaperPathLabel,
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10nOf(context).actionCancel),
         ),
         ElevatedButton(
           key: const Key('wallpaper_manual_path_apply_btn'),
           onPressed: () => Navigator.pop(context, _pathCtrl.text.trim()),
-          child: const Text('Use Photo'),
+          child: Text(l10nOf(context).shellUsePhoto),
         ),
       ],
     );
@@ -2337,8 +2357,8 @@ Future<bool> confirmDestructiveAction(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Move to Recovery Bin',
-  String cancelLabel = 'Cancel',
+  String? confirmLabel,
+  String? cancelLabel,
   bool isPermanent = false,
   String? secondaryDetail,
 }) async {
@@ -2406,13 +2426,13 @@ Future<bool> confirmDestructiveAction(
         CupertinoDialogAction(
           isDefaultAction: true,
           onPressed: () => Navigator.pop(ctx, false),
-          child: Text(cancelLabel),
+          child: Text(cancelLabel ?? l10nOf(ctx).actionCancel),
         ),
         CupertinoDialogAction(
           key: const Key('confirm_destructive_action_btn'),
           isDestructiveAction: true,
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? l10nOf(ctx).shellMoveToRecoveryBin),
         ),
       ],
     ),

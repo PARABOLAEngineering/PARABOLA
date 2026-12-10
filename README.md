@@ -307,7 +307,7 @@ See [`WINDOWS_RELEASE.md`](WINDOWS_RELEASE.md) for Windows 10/11 toolchain setup
 .\scripts\build_windows_release.ps1 -Msix -CertPfxPath .\store.pfx -CertPassword '…' -VersionQuad 1.0.0.0
 ```
 
-Full artifact/version/secret matrix: [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). Optional store editions (AdMob on mobile, house placements on desktop) are applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md). Store builds may also offer one purely optional "watch a sponsor message" button in the Support sheet — no unlock, no paywall, nothing gated, and it does not exist in the FOSS build.
+Full artifact/version/secret matrix: [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). Optional store editions (AdMob on mobile, house placements on desktop) are applied and reverted by [`scripts/apply_store_edition.sh`](scripts/apply_store_edition.sh); see [`editions/store/README.md`](editions/store/README.md). Ads are opt-in in every store build; the FOSS build has no ad code.
 
 ### 6. Browser Recon WebExtension ([`browser_extension/`](browser_extension/README.md))
 ```bash

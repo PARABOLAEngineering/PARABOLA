@@ -88,6 +88,23 @@ pub struct CaseChartRecord {
     pub is_encrypted: bool,
     #[serde(default)]
     pub is_locked: bool,
+    /// Profile photo: an image in this case's media, with its spoken description.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<ChartPhoto>,
+    /// Numerology lens (adjacent system, opt-in): numbers stored with the chart.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub numerology: Option<crate::numerology::NumerologyProfile>,
+}
+
+/// A chart's profile photo. `media_id` names a `CaseMediaItem` of the same case,
+/// so photos are backed up, synced and encrypted like the rest of the case media.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChartPhoto {
+    pub media_id: String,
+    /// What a screen reader says for the photo; empty means "Photo of <label>".
+    #[serde(default)]
+    pub alt_text: String,
 }
 
 pub use crate::fsutil::resolve_vault_cases_dir;
@@ -301,6 +318,68 @@ pub struct CaseNote {
     pub is_locked: bool,
 }
 
+/// How two charts in a case are related; `Parent` means `from` is a parent of `to`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FamilyLinkKind {
+    Parent,
+    Partner,
+    Sibling,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FamilyLink {
+    pub from_chart_id: String,
+    pub to_chart_id: String,
+    pub kind: FamilyLinkKind,
+}
+
+/// A spreadsheet stored in the case (`sheets/<id>.toml`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CaseSheet {
+    pub id: String,
+    pub title: String,
+    #[serde(default)]
+    pub columns: Vec<String>,
+    #[serde(default)]
+    pub rows: Vec<Vec<String>>,
+    pub created_utc: String,
+    pub updated_utc: String,
+    #[serde(default)]
+    pub is_encrypted: bool,
+    #[serde(default)]
+    pub is_locked: bool,
+    /// Where the rows come from when the sheet is connected to an outside feed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<SheetSource>,
+}
+
+/// A feed a sheet refreshes from. The app fetches it; the core only stores it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SheetSource {
+    pub url: String,
+    /// "csv" | "rss" | "json"
+    pub format: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_fetched_utc: Option<String>,
+}
+
+impl SheetSource {
+    fn validate(&self) -> Result<(), String> {
+        let u = self.url.trim();
+        if !(u.starts_with("https://") || u.starts_with("http://")) || u.len() > 2048 || u.contains(char::is_whitespace) {
+            return Err("A sheet's source must be an http(s) address".into());
+        }
+        if !["csv", "rss", "json"].contains(&self.format.as_str()) {
+            return Err(format!("Unknown source format '{}': use csv, rss or json", self.format));
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SavedZrPage {
@@ -428,6 +507,10 @@ pub struct InvestigationCase {
     #[serde(default)]
     pub calculations: Vec<SavedCalculationRecord>,
     pub media: Vec<CaseMediaItem>,
+    #[serde(default)]
+    pub sheets: Vec<CaseSheet>,
+    #[serde(default)]
+    pub family_links: Vec<FamilyLink>,
     pub created_utc: String,
     pub updated_utc: String,
     #[serde(default)]
@@ -478,12 +561,18 @@ struct CaseMetaFile {
     primary_chart_id: Option<String>,
     created_utc: String,
     updated_utc: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    family_links: Vec<FamilyLink>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 struct MediaManifestFile {
     #[serde(default)]
     items: Vec<CaseMediaItem>,
+    /// Highest media number ever issued, so a deleted item's id is never reused
+    /// (a chart photo pointing at it must not start showing a different image).
+    #[serde(default)]
+    last_media_num: usize,
 }
 
 pub(crate) fn trash_dir_for_cases_dir(cases_dir: &Path) -> PathBuf {
@@ -791,6 +880,8 @@ fn parse_legacy_chart_toml(
         varga_conventions: None,
         is_encrypted: false,
         is_locked: false,
+        photo: None,
+        numerology: None,
     })
 }
 
@@ -854,6 +945,8 @@ fn redacted_locked_chart(id: &str, label: String) -> CaseChartRecord {
         varga_conventions: None,
         is_encrypted: true,
         is_locked: true,
+        photo: None,
+        numerology: None,
     }
 }
 
@@ -928,6 +1021,8 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
                     zr_pages: Vec::new(),
                     calculations: Vec::new(),
                     media: Vec::new(),
+                    sheets: Vec::new(),
+                    family_links: Vec::new(),
                     created_utc: String::new(),
                     updated_utc: String::new(),
                     is_encrypted: true,
@@ -1027,8 +1122,43 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
     let zr_dir = case_dir.join("zr");
     let calculations_dir = case_dir.join("calculations");
     let media_dir = case_dir.join("media");
-    let has_extra =
-        notes_dir.is_dir() || zr_dir.is_dir() || calculations_dir.is_dir() || media_dir.is_dir();
+    let sheets_dir = case_dir.join("sheets");
+    let has_extra = notes_dir.is_dir()
+        || zr_dir.is_dir()
+        || calculations_dir.is_dir()
+        || media_dir.is_dir()
+        || sheets_dir.is_dir();
+    let family_links = meta_opt.as_ref().map(|m| m.family_links.clone()).unwrap_or_default();
+    let mut sheets = load_case_items_dir(
+        &sheets_dir,
+        &vault_root,
+        &manifest,
+        "sheet",
+        &dir_name,
+        ".toml",
+        |bytes, _| {
+            let s = String::from_utf8(bytes).ok()?;
+            let mut sh = toml::from_str::<CaseSheet>(&s).ok()?;
+            let (enc, locked) =
+                crate::vault_crypto::is_item_locked_in_root(&vault_root, "sheet", &dir_name, Some(&sh.id));
+            sh.is_encrypted = enc;
+            sh.is_locked = locked;
+            Some(sh)
+        },
+        "Locked Sheet",
+        |stem, title| CaseSheet {
+            id: stem,
+            title,
+            columns: Vec::new(),
+            rows: Vec::new(),
+            created_utc: String::new(),
+            updated_utc: String::new(),
+            is_encrypted: true,
+            is_locked: true,
+            source: None,
+        },
+    );
+    sheets.sort_by(|a, b| b.updated_utc.cmp(&a.updated_utc));
     if meta_opt.is_none() && charts.is_empty() && !has_extra {
         return None;
     }
@@ -1257,6 +1387,8 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
         zr_pages,
         calculations,
         media,
+        sheets,
+        family_links,
         created_utc,
         updated_utc,
         is_encrypted: case_enc,
@@ -1458,6 +1590,7 @@ fn ensure_case_meta(
             primary_chart_id: c.primary_chart_id.clone(),
             created_utc: c.created_utc.clone(),
             updated_utc: now,
+            family_links: c.family_links.clone(),
         }
     } else {
         CaseMetaFile {
@@ -1470,6 +1603,7 @@ fn ensure_case_meta(
             primary_chart_id: None,
             created_utc: now.clone(),
             updated_utc: now,
+            family_links: Vec::new(),
         }
     };
     let txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
@@ -1683,6 +1817,8 @@ fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseCh
         varga_conventions: input.varga_conventions.clone(),
         is_encrypted: false,
         is_locked: false,
+        photo: None,
+        numerology: None,
     })
 }
 
@@ -1744,6 +1880,7 @@ pub fn create_case_in_dir(
         primary_chart_id,
         created_utc: now.clone(),
         updated_utc: now,
+        family_links: Vec::new(),
     };
     let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
     let meta_txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
@@ -1946,7 +2083,19 @@ pub fn upsert_case_chart_in_dir(
     }
 
     let prev_created_utc = prev_chart.map(|p| p.created_utc.clone());
+    // Chart inputs never carry the photo, so an edit keeps the existing one.
+    let prev_photo = prev_chart.and_then(|p| p.photo.clone());
     let mut rec = build_chart_record(&charts_dir, input)?;
+    if rec.photo.is_none() {
+        rec.photo = prev_photo;
+    }
+    // Stored numerology survives an edit unless the birth date itself changed.
+    if let Some(prev) = prev_chart
+        && (prev.year, prev.month, prev.day, &prev.date_precision)
+            == (rec.year, rec.month, rec.day, &rec.date_precision)
+    {
+        rec.numerology = prev.numerology.clone();
+    }
     if let Some(created_utc) = prev_created_utc
         && !created_utc.trim().is_empty()
     {
@@ -2113,6 +2262,7 @@ pub(crate) fn delete_case_chart_in_dir(
     if meta.primary_chart_id.as_deref() == Some(chart_id) {
         meta.primary_chart_id = None;
     }
+    meta.family_links.retain(|l| l.from_chart_id != chart_id && l.to_chart_id != chart_id);
     commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
 }
 
@@ -2258,14 +2408,28 @@ pub(crate) fn move_chart_between_cases_in_dir(
         .iter()
         .map(|c| c.id.clone())
         .collect();
-    let target_case = upsert_case_chart_in_dir(cases_root, to_case_id, input)?;
-    let new_chart = target_case
+    let mut target_case = upsert_case_chart_in_dir(cases_root, to_case_id, input)?;
+    let mut new_chart = target_case
         .charts
         .iter()
         .find(|c| !before_ids.contains(&c.id))
         .or_else(|| target_case.charts.last())
         .cloned()
         .ok_or_else(|| "Moved chart missing from target case".to_string())?;
+    // The photo comes along. Done before the source chart is deleted.
+    if let Some(photo) = src_rec.photo.as_ref() {
+        let updated = if from_case_id == to_case_id {
+            set_chart_photo_in_dir(cases_root, to_case_id, &new_chart.id, Some(&photo.media_id), &photo.alt_text)?
+        } else if let Some(shared) = export_chart_photo_in_dir(cases_root, from_case_id, chart_id)? {
+            apply_shared_chart_photo_in_dir(cases_root, to_case_id, &new_chart.id, &shared)?
+        } else {
+            target_case.clone()
+        };
+        if let Some(c) = updated.charts.iter().find(|c| c.id == new_chart.id) {
+            new_chart = c.clone();
+        }
+        target_case = updated;
+    }
 
     let source_case = if copy {
         Some(src_case)
@@ -2908,6 +3072,7 @@ fn write_case_media_record_in_dir(
         .max()
         .unwrap_or(0)
         .max(manifest.items.len())
+        .max(manifest.last_media_num)
         + 1;
     while manifest
         .items
@@ -2919,6 +3084,7 @@ fn write_case_media_record_in_dir(
     {
         next_num += 1;
     }
+    manifest.last_media_num = next_num;
     let id = format!("media_{next_num}");
     let dest_name = format!("{id}_{orig_name}");
     let dest = media_dir.join(&dest_name);
@@ -3019,6 +3185,16 @@ pub(crate) fn delete_case_media_in_dir(
     manifest.items = next_items;
     let mtxt = toml::to_string_pretty(&manifest).map_err(|e| e.to_string())?;
     crate::vault_crypto::write_vault_file_bytes(&vault_root, &manifest_path, mtxt.as_bytes())?;
+
+    // A deleted image stops being any chart's photo (the charts fall back to initials).
+    // shortcut: locked charts are redacted here, so a locked chart keeps a dangling id; its avatar falls back.
+    if let Some(case) = get_case_in_dir(cases_root, case_id) {
+        for chart in case.charts.iter().filter(|c| {
+            !c.is_locked && c.photo.as_ref().is_some_and(|p| p.media_id == media_id)
+        }) {
+            mutate_chart_record_in_dir(cases_root, case_id, &chart.id, |rec| rec.photo = None)?;
+        }
+    }
 
     get_case_in_dir(cases_root, case_id).ok_or_else(|| "Case not found".to_string())
 }
@@ -3242,6 +3418,7 @@ fn ensure_parent_case_for_restore(
             primary_chart_id: None,
             created_utc: now.clone(),
             updated_utc: now,
+            family_links: Vec::new(),
         };
         let txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
         crate::vault_crypto::write_vault_file_bytes(
@@ -3495,6 +3672,25 @@ trait TrashedStructuredItem: Sized {
     fn encode(&self) -> Result<Vec<u8>, String>;
 }
 
+impl TrashedStructuredItem for CaseSheet {
+    fn item_id(&self) -> &str {
+        &self.id
+    }
+    fn set_item_id(&mut self, id: String) {
+        self.id = id;
+    }
+    fn decode(bytes: &[u8]) -> Result<Self, String> {
+        let raw = String::from_utf8(bytes.to_vec())
+            .map_err(|e| format!("Invalid UTF-8 in trashed sheet: {e}"))?;
+        toml::from_str(&raw).map_err(|e| e.to_string())
+    }
+    fn encode(&self) -> Result<Vec<u8>, String> {
+        toml::to_string_pretty(self)
+            .map(|s| s.into_bytes())
+            .map_err(|e| e.to_string())
+    }
+}
+
 impl TrashedStructuredItem for CaseNote {
     fn item_id(&self) -> &str {
         &self.id
@@ -3721,6 +3917,15 @@ pub fn restore_trash_item_in_cases_dir(
             "calc",
             CALCULATION_FILE_EXTENSION,
         )?,
+        "sheet" => restore_trashed_structured_item::<CaseSheet>(
+            cases_root,
+            &entry,
+            &payload_dir,
+            "sheet",
+            "sheets",
+            "sheet",
+            "toml",
+        )?,
         "media" => restore_trashed_media(cases_root, &entry, &payload_dir)?,
         other => return Err(format!("Unsupported Recovery Bin entry kind: {other}")),
     };
@@ -3848,6 +4053,215 @@ pub(crate) fn set_chart_varga_in_dir(
             rec.varga_conventions = Some(conv.clone());
         }
     })
+}
+
+/// Longest spoken description a chart photo may carry.
+pub const MAX_CHART_PHOTO_ALT_CHARS: usize = 300;
+
+fn checked_photo_alt(alt_text: &str) -> Result<String, String> {
+    let alt = alt_text.trim();
+    if alt.chars().count() > MAX_CHART_PHOTO_ALT_CHARS {
+        return Err(format!(
+            "Photo description is too long (max {MAX_CHART_PHOTO_ALT_CHARS} characters)"
+        ));
+    }
+    Ok(alt.to_string())
+}
+
+pub fn set_chart_photo(
+    case_id: &str,
+    chart_id: &str,
+    media_id: Option<&str>,
+    alt_text: &str,
+) -> Result<InvestigationCase, String> {
+    set_chart_photo_in_dir(&resolve_vault_cases_dir(), case_id, chart_id, media_id, alt_text)
+}
+
+/// Sets (`media_id` = an image of the same case) or clears (`None`) a chart's photo.
+pub(crate) fn set_chart_photo_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+    media_id: Option<&str>,
+    alt_text: &str,
+) -> Result<InvestigationCase, String> {
+    let photo = match media_id.map(str::trim).filter(|s| !s.is_empty()) {
+        None => None,
+        Some(mid) => {
+            let alt_text = checked_photo_alt(alt_text)?;
+            let case = get_case_in_dir(cases_root, case_id)
+                .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+            if case.is_locked {
+                return Err(format!("Case '{case_id}' is locked; unlock before updating"));
+            }
+            let item = case
+                .media
+                .iter()
+                .find(|m| m.id == mid)
+                .ok_or_else(|| format!("Media item '{mid}' not found in case '{case_id}'"))?;
+            if item.media_kind != "image" {
+                return Err(format!("'{}' is not an image", item.filename));
+            }
+            Some(ChartPhoto { media_id: mid.to_string(), alt_text })
+        }
+    };
+    mutate_chart_record_in_dir(cases_root, case_id, chart_id, |rec| rec.photo = photo)
+}
+
+pub fn import_chart_photo(
+    case_id: &str,
+    chart_id: &str,
+    source_path: &str,
+    display_name: Option<&str>,
+    alt_text: &str,
+) -> Result<InvestigationCase, String> {
+    import_chart_photo_in_dir(
+        &resolve_vault_cases_dir(),
+        case_id,
+        chart_id,
+        source_path,
+        display_name,
+        alt_text,
+    )
+}
+
+/// Copies an image file into the case's media and makes it the chart's photo.
+pub(crate) fn import_chart_photo_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+    source_path: &str,
+    display_name: Option<&str>,
+    alt_text: &str,
+) -> Result<InvestigationCase, String> {
+    let alt_text = checked_photo_alt(alt_text)?;
+    let name = display_name
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| Path::new(source_path.trim()).file_name().and_then(|s| s.to_str()))
+        .unwrap_or("");
+    if infer_media_kind(name) != "image" {
+        return Err(format!("'{name}' is not an image"));
+    }
+    let before = get_case_in_dir(cases_root, case_id)
+        .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+    if !before.charts.iter().any(|c| c.id == chart_id) {
+        return Err(format!("Chart '{chart_id}' not found in case '{case_id}'"));
+    }
+    let after =
+        attach_case_media_with_name_in_dir(cases_root, case_id, source_path, &alt_text, display_name)?;
+    let new_id = after
+        .media
+        .iter()
+        .find(|m| !before.media.iter().any(|b| b.id == m.id))
+        .map(|m| m.id.clone())
+        .ok_or_else(|| "Imported photo missing from case media".to_string())?;
+    set_chart_photo_in_dir(cases_root, case_id, chart_id, Some(&new_id), &alt_text).inspect_err(
+        |_| {
+            let _ = delete_case_media_in_dir(cases_root, case_id, &new_id);
+        },
+    )
+}
+
+/// A chart's photo travelling with the chart outside its case: a move or copy to
+/// another case, a `.parabola` bundle (Quick Share, AirDrop, Files) or a LAN
+/// handoff. Never put in QR codes or chart codes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SharedChartPhoto {
+    pub filename: String,
+    #[serde(default)]
+    pub alt_text: String,
+    pub data_base64: String,
+}
+
+/// The chart's photo as bytes, or `None` when it has none. Fails when the case
+/// is locked, so a locked image never leaves the vault.
+pub fn export_chart_photo_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+) -> Result<Option<SharedChartPhoto>, String> {
+    let case = get_case_in_dir(cases_root, case_id)
+        .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+    let Some(photo) = case
+        .charts
+        .iter()
+        .find(|c| c.id == chart_id)
+        .and_then(|c| c.photo.clone())
+    else {
+        return Ok(None);
+    };
+    let (item, bytes) = match read_case_media_bytes_in_dir(cases_root, case_id, &photo.media_id) {
+        Ok(v) => v,
+        // A photo whose image is gone just isn't sent.
+        Err(_) if !case.is_locked => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    Ok(Some(SharedChartPhoto {
+        filename: item.filename,
+        alt_text: photo.alt_text,
+        data_base64: crate::codec::encode_base64_standard(&bytes),
+    }))
+}
+
+/// Adds a received photo to the case's media and sets it on the chart.
+pub fn apply_shared_chart_photo_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+    photo: &SharedChartPhoto,
+) -> Result<InvestigationCase, String> {
+    let alt_text = checked_photo_alt(&photo.alt_text)?;
+    let name = Path::new(photo.filename.trim())
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .to_string();
+    if infer_media_kind(&name) != "image" {
+        return Err(format!("'{name}' is not an image"));
+    }
+    let before = get_case_in_dir(cases_root, case_id)
+        .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+    let after = attach_case_media_bytes_in_dir(cases_root, case_id, &name, &photo.data_base64, &alt_text)?;
+    let new_id = after
+        .media
+        .iter()
+        .find(|m| !before.media.iter().any(|b| b.id == m.id))
+        .map(|m| m.id.clone())
+        .ok_or_else(|| "Received photo missing from case media".to_string())?;
+    set_chart_photo_in_dir(cases_root, case_id, chart_id, Some(&new_id), &alt_text).inspect_err(|_| {
+        let _ = delete_case_media_in_dir(cases_root, case_id, &new_id);
+    })
+}
+
+/// The media items holding the photos of `chart_ids` in a case, with a media
+/// manifest listing only those items (for chart-scoped backups, so a shared
+/// chart brings its photo but none of the case's other files).
+pub(crate) fn chart_photo_media_for_backup(
+    cases_root: &Path,
+    case_id: &str,
+    chart_ids: &[String],
+) -> Option<(Vec<CaseMediaItem>, String)> {
+    let case = get_case_in_dir(cases_root, case_id)?;
+    if case.is_locked {
+        return None;
+    }
+    let items: Vec<CaseMediaItem> = case
+        .charts
+        .iter()
+        .filter(|c| chart_ids.iter().any(|id| id == &c.id))
+        .filter_map(|c| c.photo.as_ref())
+        .filter_map(|p| case.media.iter().find(|m| m.id == p.media_id).cloned())
+        .collect();
+    if items.is_empty() {
+        return None;
+    }
+    let manifest = MediaManifestFile {
+        items: items.iter().cloned().map(|mut m| { m.abs_path.clear(); m }).collect(),
+        last_media_num: 0,
+    };
+    toml::to_string_pretty(&manifest).ok().map(|t| (items, t))
 }
 
 pub fn read_case_media_bytes(
@@ -4271,6 +4685,238 @@ pub fn import_case_calculation_in_dir(
     save_case_calculation_in_dir(cases_root, case_id, rec)
 }
 
+
+// ── Family trees ─────────────────────────────────────────────────────────────
+
+pub fn set_case_family_links(case_id: &str, links: Vec<FamilyLink>) -> Result<InvestigationCase, String> {
+    set_case_family_links_in_dir(&resolve_vault_cases_dir(), case_id, links)
+}
+
+/// Replaces the case's family links after validating them as a whole.
+pub fn set_case_family_links_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    links: Vec<FamilyLink>,
+) -> Result<InvestigationCase, String> {
+    let (case_dir, vault_root, existing, mut meta) = open_mutable_case(cases_root, case_id, "editing")?;
+    validate_family_links(&existing, &links)?;
+    meta.family_links = links;
+    commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
+}
+
+fn validate_family_links(case: &InvestigationCase, links: &[FamilyLink]) -> Result<(), String> {
+    let label = |id: &str| case.charts.iter().find(|c| c.id == id).map(|c| c.label.clone());
+    let mut seen = std::collections::HashSet::new();
+    for l in links {
+        let a = label(&l.from_chart_id).ok_or_else(|| format!("Unknown chart '{}'", l.from_chart_id))?;
+        let b = label(&l.to_chart_id).ok_or_else(|| format!("Unknown chart '{}'", l.to_chart_id))?;
+        if l.from_chart_id == l.to_chart_id {
+            return Err(format!("{a} cannot be linked to themselves"));
+        }
+        let key = match l.kind {
+            FamilyLinkKind::Parent => (l.from_chart_id.clone(), l.to_chart_id.clone(), l.kind),
+            _ => {
+                let (x, y) = if l.from_chart_id < l.to_chart_id {
+                    (l.from_chart_id.clone(), l.to_chart_id.clone())
+                } else {
+                    (l.to_chart_id.clone(), l.from_chart_id.clone())
+                };
+                (x, y, l.kind)
+            }
+        };
+        if !seen.insert(key) {
+            return Err(format!("{a} and {b} are already linked that way"));
+        }
+    }
+    for c in &case.charts {
+        let parents = links.iter().filter(|l| l.kind == FamilyLinkKind::Parent && l.to_chart_id == c.id).count();
+        if parents > 2 {
+            return Err(format!("{} cannot have more than two parents", c.label));
+        }
+    }
+    // A parent chain must never lead back to where it started.
+    let children = |id: &str| -> Vec<String> {
+        links
+            .iter()
+            .filter(|l| l.kind == FamilyLinkKind::Parent && l.from_chart_id == id)
+            .map(|l| l.to_chart_id.clone())
+            .collect()
+    };
+    for start in case.charts.iter().map(|c| c.id.as_str()) {
+        let mut stack = children(start);
+        let mut visited = std::collections::HashSet::new();
+        while let Some(n) = stack.pop() {
+            if n == start {
+                return Err(format!(
+                    "{} cannot be their own ancestor",
+                    label(start).unwrap_or_default()
+                ));
+            }
+            if visited.insert(n.clone()) {
+                stack.extend(children(&n));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Generation per linked chart: 0 for the eldest; a child sits one below its
+/// lowest parent; partners and siblings without parents share their relative's row.
+pub fn family_generations(case: &InvestigationCase) -> Vec<(String, u32)> {
+    let links = &case.family_links;
+    let mut ids: Vec<String> = Vec::new();
+    for l in links {
+        for id in [&l.from_chart_id, &l.to_chart_id] {
+            if !ids.contains(id) {
+                ids.push(id.clone());
+            }
+        }
+    }
+    let mut level: BTreeMap<String, u32> = ids.iter().map(|i| (i.clone(), 0)).collect();
+    // Relax until stable; links are acyclic for parents, and depth is bounded by the chart count.
+    for _ in 0..=ids.len() {
+        let mut changed = false;
+        for l in links {
+            let (a, b) = (level[&l.from_chart_id], level[&l.to_chart_id]);
+            match l.kind {
+                FamilyLinkKind::Parent if b < a + 1 => {
+                    level.insert(l.to_chart_id.clone(), a + 1);
+                    changed = true;
+                }
+                FamilyLinkKind::Partner | FamilyLinkKind::Sibling if a != b => {
+                    let m = a.max(b);
+                    level.insert(l.from_chart_id.clone(), m);
+                    level.insert(l.to_chart_id.clone(), m);
+                    changed = true;
+                }
+                _ => {}
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    ids.into_iter().map(|i| { let g = level[&i]; (i, g) }).collect()
+}
+
+// ── Spreadsheets ─────────────────────────────────────────────────────────────
+
+pub fn upsert_case_sheet(
+    case_id: &str,
+    sheet_id: Option<String>,
+    title: &str,
+    columns: Vec<String>,
+    rows: Vec<Vec<String>>,
+    source: Option<SheetSource>,
+) -> Result<InvestigationCase, String> {
+    upsert_case_sheet_in_dir(&resolve_vault_cases_dir(), case_id, sheet_id, title, columns, rows, source)
+}
+
+pub fn upsert_case_sheet_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    sheet_id: Option<String>,
+    title: &str,
+    columns: Vec<String>,
+    rows: Vec<Vec<String>>,
+    source: Option<SheetSource>,
+) -> Result<InvestigationCase, String> {
+    if let Some(src) = &source {
+        src.validate()?;
+    }
+    const MAX_CELLS: usize = 200_000;
+    if columns.len().saturating_mul(rows.len().max(1)) > MAX_CELLS {
+        return Err(format!("Sheets are limited to {MAX_CELLS} cells"));
+    }
+    let (case_dir, vault_root, existing, mut meta) = open_mutable_case(cases_root, case_id, "editing")?;
+    let dir = case_dir.join("sheets");
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let id = match sheet_id.as_deref().filter(|s| is_safe_segment(s)) {
+        Some(ex) => ex.to_string(),
+        None => unique_item_id(&dir, title, "sheet"),
+    };
+    let prior = existing.sheets.iter().find(|s| s.id == id);
+    if prior.is_some_and(|s| s.is_locked) {
+        return Err(format!("Sheet '{id}' is locked; unlock before editing"));
+    }
+    let width = columns.len();
+    let now = now_iso();
+    let sheet = CaseSheet {
+        title: if title.trim().is_empty() { "Untitled Sheet".into() } else { title.trim().into() },
+        // Every row has exactly one cell per column.
+        rows: rows
+            .into_iter()
+            .map(|mut r| {
+                r.resize(width, String::new());
+                r
+            })
+            .collect(),
+        columns,
+        created_utc: prior.map(|s| s.created_utc.clone()).unwrap_or_else(|| now.clone()),
+        updated_utc: now,
+        is_encrypted: false,
+        is_locked: false,
+        source,
+        id,
+    };
+    let txt = toml::to_string_pretty(&sheet).map_err(|e| e.to_string())?;
+    crate::vault_crypto::write_vault_file_bytes(&vault_root, &dir.join(format!("{}.toml", sheet.id)), txt.as_bytes())?;
+    commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
+}
+
+pub fn delete_case_sheet(case_id: &str, sheet_id: &str) -> Result<InvestigationCase, String> {
+    delete_case_sheet_in_dir(&resolve_vault_cases_dir(), case_id, sheet_id)
+}
+
+pub(crate) fn delete_case_sheet_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    sheet_id: &str,
+) -> Result<InvestigationCase, String> {
+    let rel = format!("sheets/{sheet_id}.toml");
+    delete_case_item_to_trash(cases_root, case_id, sheet_id, "sheet", "sheet", &rel, |plain| {
+        String::from_utf8(plain.to_vec())
+            .ok()
+            .and_then(|s| toml::from_str::<CaseSheet>(&s).ok())
+            .map(|s| s.title)
+    })
+}
+
+pub fn set_chart_numerology(
+    case_id: &str,
+    chart_id: &str,
+    profile: Option<&crate::numerology::NumerologyProfile>,
+) -> Result<InvestigationCase, String> {
+    set_chart_numerology_in_dir(&resolve_vault_cases_dir(), case_id, chart_id, profile)
+}
+
+/// Saves (`Some`) or removes (`None`) a chart's numerology. The numbers are
+/// recomputed from the chart's own birth date with the profile's tradition and
+/// name, so a stored profile always matches the chart.
+pub(crate) fn set_chart_numerology_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+    profile: Option<&crate::numerology::NumerologyProfile>,
+) -> Result<InvestigationCase, String> {
+    let checked = match profile {
+        None => None,
+        Some(p) => {
+            let case = get_case_in_dir(cases_root, case_id)
+                .ok_or_else(|| format!("Case '{case_id}' not found"))?;
+            let rec = case
+                .charts
+                .iter()
+                .find(|c| c.id == chart_id)
+                .ok_or_else(|| format!("Chart '{chart_id}' not found in case '{case_id}'"))?;
+            let exact = !matches!(rec.date_precision.as_str(), "year_only" | "year_month" | "locked");
+            let (month, day) = if exact { (rec.month, rec.day) } else { (None, None) };
+            Some(crate::numerology::compute(rec.year, month, day, &p.tradition, p.name_used.as_deref())?)
+        }
+    };
+    mutate_chart_record_in_dir(cases_root, case_id, chart_id, |rec| rec.numerology = checked)
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
@@ -4471,6 +5117,7 @@ mod tests {
             primary_chart_id: Some("natal_orig".to_string()),
             created_utc: now_iso(),
             updated_utc: now_iso(),
+            family_links: Vec::new(),
         };
         write_atomic(
             &case_dir.join("case.toml"),
@@ -5102,6 +5749,98 @@ mod tests {
             Some("Imported (.jhd / JHora)")
         );
         assert!(!edited.prefer_user_defaults);
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn deleted_media_ids_are_never_reused() {
+        let tmp = std::env::temp_dir().join(format!("parabola_media_ids_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let cases_root = tmp.join("cases");
+        let case = create_case_in_dir(&cases_root, "Ids", "person", "", vec![], None, None).unwrap();
+        let png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+        let case = attach_case_media_bytes_in_dir(&cases_root, &case.id, "a.png", png, "").unwrap();
+        let first = case.media[0].id.clone();
+        let case = delete_case_media_in_dir(&cases_root, &case.id, &first).unwrap();
+        let case = attach_case_media_bytes_in_dir(&cases_root, &case.id, "b.png", png, "").unwrap();
+        assert_ne!(case.media[0].id, first, "a chart photo pointing at {first} would show the new image");
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn chart_photo_set_clear_import_preserve_and_lock() {
+        let tmp = std::env::temp_dir().join(format!("parabola_chart_photo_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let cases_root = tmp.join("cases");
+        let input = CaseChartInput {
+            label: "Ada".to_string(),
+            role: "natal".to_string(),
+            year: 1990,
+            month: Some(1),
+            day: Some(2),
+            time_type: "NOON".to_string(),
+            ..Default::default()
+        };
+        let case = create_case_in_dir(&cases_root, "Ada", "person", "", vec![], None, Some(input.clone()))
+            .unwrap();
+        let chart_id = case.charts[0].id.clone();
+        let png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+        let case = attach_case_media_bytes_in_dir(&cases_root, &case.id, "face.png", png, "").unwrap();
+        let img_id = case.media[0].id.clone();
+        let doc_src = tmp.join("notes.txt");
+        fs::write(&doc_src, b"hi").unwrap();
+        let case = attach_case_media_with_name_in_dir(&cases_root, &case.id, doc_src.to_str().unwrap(), "", None)
+            .unwrap();
+        let doc_id = case.media[1].id.clone();
+
+        // Validation: unknown media, non-image, over-long description.
+        assert!(set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, Some("media_99"), "").is_err());
+        assert!(set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, Some(&doc_id), "").is_err());
+        let long = "x".repeat(MAX_CHART_PHOTO_ALT_CHARS + 1);
+        assert!(set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, Some(&img_id), &long).is_err());
+
+        let c = set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, Some(&img_id), " Ada smiling ").unwrap();
+        let photo = c.charts[0].photo.clone().unwrap();
+        assert_eq!(photo, ChartPhoto { media_id: img_id.clone(), alt_text: "Ada smiling".to_string() });
+
+        // An ordinary chart edit keeps the photo.
+        let edit = CaseChartInput { id: Some(chart_id.clone()), label: "Ada L.".to_string(), ..input.clone() };
+        let c = upsert_case_chart_in_dir(&cases_root, &case.id, edit).unwrap();
+        assert_eq!(c.charts[0].photo.as_ref(), Some(&photo));
+        // Shared/exported chart inputs carry no photo.
+        assert!(!serde_json::to_string(&record_to_chart_input(&c.charts[0])).unwrap().contains(&img_id));
+
+        let c = set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, None, "").unwrap();
+        assert!(c.charts[0].photo.is_none());
+
+        // One-step import: non-images refused, images attached and set.
+        assert!(import_chart_photo_in_dir(&cases_root, &case.id, &chart_id, doc_src.to_str().unwrap(), None, "").is_err());
+        let img_src = tmp.join("pic.png");
+        fs::write(&img_src, b"PNG").unwrap();
+        let c = import_chart_photo_in_dir(&cases_root, &case.id, &chart_id, img_src.to_str().unwrap(), None, "Portrait")
+            .unwrap();
+        let new_id = c.charts[0].photo.as_ref().unwrap().media_id.clone();
+        assert_eq!(c.media.len(), 3);
+        assert_eq!(c.charts[0].photo.as_ref().unwrap().alt_text, "Portrait");
+
+        // Deleting the image clears the photo.
+        let c = delete_case_media_in_dir(&cases_root, &case.id, &new_id).unwrap();
+        assert!(c.charts[0].photo.is_none());
+
+        // A locked case never exposes the photo reference or its bytes.
+        set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, Some(&img_id), "").unwrap();
+        let vault_root = crate::vault_crypto::vault_root_from_cases_dir(&cases_root);
+        crate::vault_crypto::encrypt_vault_item_in_root(
+            &vault_root, "case", &case.id, None, false, Some("PhotoPass!"), None, None, None,
+        )
+        .unwrap();
+        crate::vault_crypto::lock_vault_item_in_root(&vault_root, "case", &case.id, None);
+        let locked = get_case_in_dir(&cases_root, &case.id).unwrap();
+        assert!(locked.is_locked);
+        assert!(locked.charts.iter().all(|c| c.photo.is_none()));
+        assert!(read_case_media_bytes_in_dir(&cases_root, &case.id, &img_id).is_err());
+        assert!(set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, None, "").is_err());
 
         let _ = fs::remove_dir_all(&tmp);
     }

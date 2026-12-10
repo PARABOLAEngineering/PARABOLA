@@ -1,3 +1,8 @@
 ephe_blob.bin
 shards/
 *.part-*
+mpcorb.bin
+*.tmp
+shards_mpcorb/
+mpcorb.bin.gz
+mpcorb_extended.json.gz

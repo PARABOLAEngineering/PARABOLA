@@ -47,9 +47,9 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
   Widget build(BuildContext context) {
     if (!AppThemeController.instance.developerOptionsEnabled) {
       return Scaffold(
-        appBar: AppBar(title: const Text('PARABOLA PowerGlove Guide')),
-        body: const Center(
-          child: Text('Enable Developer Options to access the PowerGlove Guide.'),
+        appBar: AppBar(title: Text(l10nOf(context).toolGuideTitle)),
+        body: Center(
+          child: Text(l10nOf(context).toolGuideNeedsDevOptions),
         ),
       );
     }
@@ -94,17 +94,17 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
           TextField(
             key: const Key('script_guide_search_field'),
             controller: _searchController,
-            decoration: const InputDecoration(
-              prefixIcon: Icon(PIcons.search_rounded),
-              hintText: 'Search syntax, predicates, or recipes...',
+            decoration: InputDecoration(
+              prefixIcon: const Icon(PIcons.search_rounded),
+              hintText: l10nOf(context).toolGuideSearchHint,
               isDense: true,
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
             onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
           ),
           const SizedBox(height: 16),
           Text(
-            'Language Overview (${sections.length})',
+            l10nOf(context).toolGuideOverview(sections.length),
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -159,7 +159,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
             ),
           const SizedBox(height: 10),
           Text(
-            'Built-In Predicates & Functions (${functions.length})',
+            l10nOf(context).toolGuideFunctions(functions.length),
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -185,7 +185,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
             ),
           const SizedBox(height: 10),
           Text(
-            'Ready-To-Run Recipes (${recipes.length})',
+            l10nOf(context).toolGuideRecipes(recipes.length),
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -243,7 +243,7 @@ class _ScriptGuideScreenState extends State<ScriptGuideScreen> {
                           }
                         },
                         icon: const Icon(PIcons.code_rounded, size: 16),
-                        label: const Text('Load in PowerGlove Studio'),
+                        label: Text(l10nOf(context).toolGuideLoadInPowergloveStudio),
                       ),
                     ),
                   ],

@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_ui/widgets/case/case_document_editor.dart';
 
 import 'package:flutter_ui/main.dart';
 import 'package:flutter_ui/feature_gates.dart';
@@ -1026,7 +1027,7 @@ lon = -85.18383
       await tester.pumpAndSettle();
       expect(find.textContaining('Venus → House 1'), findsOneWidget);
 
-      await tester.tap(find.text('Notes (1)'));
+      await tester.tap(find.text('Notes & Docs (1)'));
       await tester.pumpAndSettle();
       expect(find.text('Composite Theme'), findsOneWidget);
 
@@ -1038,6 +1039,16 @@ lon = -85.18383
       await tester.pumpAndSettle();
       expect(find.text('birth_record.pdf'), findsOneWidget);
       expect(tester.takeException(), isNull);
+
+      await tester.tap(find.text('Notes & Docs (1)'));
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('case_journal_entry')));
+        await Future<void>.delayed(const Duration(seconds: 1));
+      });
+      await tester.pumpAndSettle();
+      expect(find.byType(CaseDocumentEditor), findsOneWidget);
+      expect(find.textContaining('Journal ·'), findsWidgets);
     });
 
     testWidgets('PlanetariumScreen Night Sky, Solar System, hover tooltip & pluggable renderer at 800x600',

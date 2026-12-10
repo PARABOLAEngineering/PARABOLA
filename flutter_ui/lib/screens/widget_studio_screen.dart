@@ -31,6 +31,15 @@ class WidgetStudioScreen extends StatefulWidget {
 
 class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
   final ParabolaBridge _bridge = ParabolaBridge();
+  AppLocalizations get _l => l10nOf(context);
+
+  String _tradLabel(String t) => switch (t) {
+        'vedic' => _l.setWsTradVedic,
+        'tropical' => _l.setWsTradTropical,
+        'hybrid' => _l.setWsTradHybrid,
+        'custom' => _l.setWsTradCustom,
+        _ => t.toUpperCase(),
+      };
 
   List<Map<String, dynamic>> _presets = const [];
   List<Map<String, dynamic>> _slots = const [];
@@ -201,7 +210,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Saved widget "${saved['title']}" & synced OS timeline.'),
+        content: Text(_l.setWsSavedSynced('${saved['title']}')),
       ),
     );
   }
@@ -256,8 +265,8 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       SnackBar(
         content: Text(
           ok
-              ? 'Launcher pin dialog opened for $sizeFamily widget.'
-              : 'Launcher pinning not supported here — long-press home screen to add PARABOLA widget.',
+              ? _l.setWsPinOpened(sizeFamily)
+              : _l.setWsPinUnsupported,
         ),
       ),
     );
@@ -275,7 +284,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
     final others = _selectedSlots.where((s) => !isBody(s)).toList();
     final picked = await showBodySelectionSheet(
       context,
-      title: 'Bodies on this widget',
+      title: _l.setWsBodiesSheetTitle,
       initial: [
         for (final s in _selectedSlots.where(isBody))
           if (int.tryParse(s.substring(5)) case final id?) id
@@ -294,11 +303,11 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = const [
-      Tab(text: 'Presets'),
-      Tab(text: 'My Widgets'),
-      Tab(text: 'Custom Builder'),
-      Tab(text: 'Share & Install'),
+    final tabs = [
+      Tab(text: _l.setWsTabPresets),
+      Tab(text: _l.setWsTabMine),
+      Tab(text: _l.setWsTabCustom),
+      Tab(text: _l.setWsTabShare),
     ];
 
     return DefaultTabController(
@@ -308,12 +317,12 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
         backgroundColor: AppTheme.background,
         appBar: AppBar(
           backgroundColor: AppTheme.appBarSurface,
-          title: const Text('OS Widgets & Custom Studio'),
+          title: Text(_l.setWsTitle),
           actions: [
             const LanguageQuickToggleButton(),
             IconButton(
               key: const Key('widget_studio_sync_all_btn'),
-              tooltip: 'Sync all timelines to OS',
+              tooltip: _l.setWsSyncAllTooltip,
               icon: const Icon(PIcons.sync_rounded),
               onPressed: () async {
                 final ok = await WidgetSyncService.instance
@@ -323,8 +332,8 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                   SnackBar(
                     content: Text(
                       ok
-                          ? 'Widget timelines synced to ${_caps.platformKind}.'
-                          : 'Evaluated timelines locally (${_caps.platformKind}).',
+                          ? _l.setWsSyncedTo(_caps.platformKind)
+                          : _l.setWsEvaluatedLocally(_caps.platformKind),
                     ),
                   ),
                 );
@@ -357,13 +366,13 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       return (p['tradition'] ?? '').toString() == _traditionFilter;
     }).toList();
 
-    const sizeOptions = [
-      ('lock_inline', 'Lock Inline'),
-      ('lock_circular', 'Lock Ring'),
-      ('lock_rect', 'Lock Rect'),
-      ('small', 'Small 2x2'),
-      ('medium', 'Medium 4x2'),
-      ('large', 'Large 4x4'),
+    final sizeOptions = [
+      ('lock_inline', _l.setWsSizeLockInline),
+      ('lock_circular', _l.setWsSizeLockRing),
+      ('lock_rect', _l.setWsSizeLockRect),
+      ('small', _l.setWsSizeSmall),
+      ('medium', _l.setWsSizeMedium),
+      ('large', _l.setWsSizeLarge),
     ];
 
     return SingleChildScrollView(
@@ -380,7 +389,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               return ChoiceChip(
                 key: Key('widget_filter_$t'),
                 label: Text(
-                  t == 'all' ? 'All (${_presets.length})' : t.toUpperCase(),
+                  t == 'all' ? _l.setWsFilterAll(_presets.length) : _tradLabel(t),
                 ),
                 selected: _traditionFilter == t,
                 onSelected: (_) => setState(() => _traditionFilter = t),
@@ -440,7 +449,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                               PIcons.bookmark_add_outlined,
                               size: 17,
                             ),
-                            label: const Text('Save & Sync'),
+                            label: Text(_l.setWsSaveSync),
                             onPressed: () {
                               final cfg = {
                                 'id': 'saved_$pid',
@@ -467,7 +476,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                               PIcons.ios_share_rounded,
                               size: 17,
                             ),
-                            label: const Text('Card'),
+                            label: Text(_l.setWsCard),
                             onPressed: () {
                               setState(() => _shareTargetId = pid);
                               _renderShareCardNow();
@@ -498,7 +507,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               Icon(PIcons.widgets_outlined, size: 48, color: AppTheme.gold),
               const SizedBox(height: 12),
               Text(
-                'No Saved Widgets Yet',
+                _l.setWsNoSavedTitle,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 18,
@@ -507,7 +516,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.',
+                _l.setWsNoSavedBody,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.textMuted),
               ),
@@ -534,7 +543,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 onOpenKbSlug: (slug) =>
                     showKnowledgebaseArticleSheet(context, slug: slug),
                 trailingAction: IconButton(
-                  tooltip: 'Delete widget',
+                  tooltip: _l.setWsDeleteWidget,
                   icon: Icon(
                     PIcons.delete_outline,
                     size: 18,
@@ -548,7 +557,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 title: Text((cfg['title'] ?? cid).toString()),
                 subtitle: Text('${cfg['mode']} · ${cfg['size']}'),
                 trailing: IconButton(
-                  tooltip: 'Delete saved widget',
+                  tooltip: _l.setWsDeleteSavedWidget,
                   icon: const Icon(PIcons.delete_outline),
                   onPressed: () => _deleteSavedWidget(cid),
                 ),
@@ -567,7 +576,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       return Semantics(
         button: true,
         selected: selected,
-        label: 'Widget wallpaper: $label',
+        label: _l.setWsWallpaperLabel(label),
         child: GestureDetector(
           key: Key('widget_wallpaper_${id ?? 'none'}'),
           onTap: () {
@@ -617,7 +626,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'WALLPAPER',
+          _l.setWsWallpaperHeader,
           style: TextStyle(
             color: AppTheme.textMuted,
             fontSize: 11,
@@ -633,7 +642,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             children: [
               tile(
                 null,
-                'Theme',
+                _l.setWsTheme,
                 ColoredBox(
                   color: AppTheme.surface,
                   child: Icon(PIcons.format_color_reset_rounded, color: AppTheme.textMuted),
@@ -644,7 +653,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                   padding: const EdgeInsets.only(left: 10),
                   child: tile(
                     p.id,
-                    p.title,
+                    localizedWallpaperTitle(_l, p),
                     p.assetPath != null
                         ? Image.asset(
                             p.assetPath!,
@@ -681,7 +690,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             children: [
               ChoiceChip(
                 key: const Key('custom_mode_slots_chip'),
-                label: const Text('No-Code Modular Slots'),
+                label: Text(_l.setWsModeSlots),
                 selected: _customMode == 'modular_slots',
                 onSelected: (_) {
                   setState(() => _customMode = 'modular_slots');
@@ -690,7 +699,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               ),
               ChoiceChip(
                 key: const Key('custom_mode_script_chip'),
-                label: const Text('Custom PowerGlove Formula'),
+                label: Text(_l.setWsModeFormula),
                 selected: _customMode == 'pscript',
                 onSelected: (_) {
                   setState(() => _customMode = 'pscript');
@@ -703,8 +712,8 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           TextField(
             key: const Key('custom_widget_title_field'),
             controller: _customTitleCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Widget Title',
+            decoration: InputDecoration(
+              labelText: _l.setWsWidgetTitle,
               border: OutlineInputBorder(),
             ),
             onChanged: (_) => _evaluateCustomPreview(),
@@ -715,7 +724,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             runSpacing: 6,
             children: ['vedic', 'tropical', 'hybrid', 'custom'].map((tr) {
               return ChoiceChip(
-                label: Text(tr.toUpperCase()),
+                label: Text(_tradLabel(tr)),
                 selected: _customTradition == tr,
                 onSelected: (_) {
                   setState(() => _customTradition = tr);
@@ -753,9 +762,9 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             runSpacing: 6,
             children:
                 [
-                  ('sky_only_when_locked', 'Redact Personal if Locked'),
-                  ('always_allow_natal', 'Show Linked Natal Always'),
-                  ('sky_only', 'Sky Only'),
+                  ('sky_only_when_locked', _l.setWsPrivacyRedact),
+                  ('always_allow_natal', _l.setWsPrivacyNatal),
+                  ('sky_only', _l.setWsPrivacySky),
                 ].map((pm) {
                   return ChoiceChip(
                     label: Text(pm.$2),
@@ -772,15 +781,15 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             DropdownButtonFormField<String>(
               isExpanded: true,
               initialValue: _linkedCaseId,
-              decoration: const InputDecoration(
-                labelText: 'Optional Linked Case (Dasha / Transits / ZR)',
+              decoration: InputDecoration(
+                labelText: _l.setWsLinkedCase,
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem<String>(
+                DropdownMenuItem<String>(
                   value: null,
                   child: Text(
-                    'None (Sky Only)',
+                    _l.setWsNoneSkyOnly,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -805,7 +814,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           const SizedBox(height: 14),
           if (_customMode == 'modular_slots') ...[
             Text(
-              'Pick up to 6 calculation metrics (${_selectedSlots.length}/6 selected):',
+              _l.setWsPickSlots(_selectedSlots.length),
               style: TextStyle(
                 color: AppTheme.text,
                 fontWeight: FontWeight.w600,
@@ -856,13 +865,13 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                   ActionChip(
                     key: const Key('slot_choose_bodies'),
                     avatar: const Icon(PIcons.adjust_rounded, size: 16),
-                    label: const Text('Bodies'),
+                    label: Text(_l.setWsBodies),
                     onPressed: _chooseBodySlots,
                   ),
                   ActionChip(
                     key: const Key('slot_add_midpoint'),
                     avatar: const Icon(PIcons.add, size: 16),
-                    label: const Text('Midpoint'),
+                    label: Text(_l.setWsMidpoint),
                     onPressed: _selectedSlots.length >= 6
                         ? null
                         : () async {
@@ -878,7 +887,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             ),
           ] else ...[
             Text(
-              'Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):',
+              _l.setWsFormulaHeader,
               style: TextStyle(
                 color: AppTheme.text,
                 fontWeight: FontWeight.w600,
@@ -904,7 +913,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 key: const Key('custom_eval_script_btn'),
                 onPressed: _evaluateCustomPreview,
                 icon: const Icon(PIcons.play_arrow_rounded),
-                label: const Text('Evaluate Formula'),
+                label: Text(_l.setWsEvaluateFormula),
               ),
             ),
           ],
@@ -926,7 +935,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           const SizedBox(height: 14),
           if (_customPreviewSnapshot != null) ...[
             Text(
-              'LIVE PREVIEW',
+              _l.setWsLivePreview,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 11,
@@ -946,7 +955,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             key: const Key('custom_save_widget_btn'),
             onPressed: _saveCustomBuilder,
             icon: const Icon(PIcons.save_alt_rounded),
-            label: const Text('Save Custom Widget & Sync OS'),
+            label: Text(_l.setWsSaveCustom),
           ),
         ],
       ),
@@ -973,7 +982,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
       ..._savedConfigs.map(
         (c) => DropdownMenuItem<String>(
           value: (c['id'] ?? '').toString(),
-          child: Text('Custom: ${c['title'] ?? c['id']}'),
+          child: Text(_l.setWsCustomItem('${c['title'] ?? c['id']}')),
         ),
       ),
     ];
@@ -991,8 +1000,8 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             DropdownButtonFormField<String>(
               isExpanded: true,
               initialValue: effectiveTarget,
-              decoration: const InputDecoration(
-                labelText: 'Widget to Export / Pin',
+              decoration: InputDecoration(
+                labelText: _l.setWsExportTarget,
                 border: OutlineInputBorder(),
               ),
               items: targetItems,
@@ -1007,7 +1016,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             ),
           const SizedBox(height: 12),
           Text(
-            'Social / Stories PNG Share Card (Offline Rasterizer)',
+            _l.setWsShareCardHeader,
             style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
@@ -1016,9 +1025,9 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
             runSpacing: 8,
             children:
                 [
-                  ('story_9x16', '9:16 Story'),
-                  ('square_1x1', '1:1 Square'),
-                  ('wide_16x9', '16:9 Wide'),
+                  ('story_9x16', _l.setWsAspectStory),
+                  ('square_1x1', _l.setWsAspectSquare),
+                  ('wide_16x9', _l.setWsAspectWide),
                 ].map((a) {
                   return ChoiceChip(
                     label: Text(a.$2),
@@ -1039,12 +1048,12 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 key: const Key('share_render_png_btn'),
                 onPressed: _renderShareCardNow,
                 icon: const Icon(PIcons.image_outlined),
-                label: const Text('Render Card PNG'),
+                label: Text(_l.setWsRenderCard),
               ),
               OutlinedButton.icon(
                 onPressed: _saveOrShareRenderedCard,
                 icon: const Icon(PIcons.share_rounded),
-                label: const Text('Share / Save PNG'),
+                label: Text(_l.setWsShareCard),
               ),
             ],
           ),
@@ -1067,13 +1076,13 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           ],
           const Divider(height: 32),
           Text(
-            'Platform Installation (${_caps.platformKind.toUpperCase()})',
+            _l.setWsPlatformInstall(_caps.platformKind.toUpperCase()),
             style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
             _caps.setupSummary.isEmpty
-                ? 'Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.'
+                ? _l.setWsSupportsSummary
                 : _caps.setupSummary,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
           ),
@@ -1091,8 +1100,10 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                       : null,
                   label: Text(
                     sz == 'small'
-                        ? 'Pin Android Small'
-                        : sz[0].toUpperCase() + sz.substring(1),
+                        ? _l.setWsPinAndroidSmall
+                        : sz == 'medium'
+                            ? _l.setWsPinMedium
+                            : _l.setWsPinLarge,
                   ),
                   onPressed: () => _pinAndroidWidget(sz),
                 ),
@@ -1101,15 +1112,15 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           const SizedBox(height: 16),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Copy Windows 11 Adaptive Card v1.5 JSON'),
+            title: Text(_l.setWsCopyAdaptive),
             trailing: IconButton(
-              tooltip: 'Copy Adaptive Card JSON',
+              tooltip: _l.setWsCopyAdaptiveTooltip,
               icon: const Icon(PIcons.copy_rounded),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: adaptiveJson));
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Copied Adaptive Card v1.5 JSON.'),
+                  SnackBar(
+                    content: Text(_l.setWsCopiedAdaptive),
                   ),
                 );
               },
@@ -1117,15 +1128,15 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Copy Web <parabola-widget> Embed Snippet'),
+            title: Text(_l.setWsCopyEmbed),
             trailing: IconButton(
-              tooltip: 'Copy HTML snippet',
+              tooltip: _l.setWsCopyEmbedTooltip,
               icon: const Icon(PIcons.copy_rounded),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: webEmbed));
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Copied <parabola-widget> HTML snippet.'),
+                  SnackBar(
+                    content: Text(_l.setWsCopiedEmbed),
                   ),
                 );
               },

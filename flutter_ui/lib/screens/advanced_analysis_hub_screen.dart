@@ -75,6 +75,38 @@ int _expRank(String exp) {
   }
 }
 
+
+/// Localized section title; falls back to the English definition.
+String _sectionTitle(BuildContext context, _ObservatorySectionDef s) {
+  final l = l10nOf(context);
+  return switch (s.id) {
+    'observatory_overview' => l.toolObsSectionOverview,
+    'varga_explorer' => l.toolObsSectionVargaExplorer,
+    'shadbala' => l.toolObsSectionShadbala,
+    'ashtakavarga' => l.toolObsSectionAshtakavarga,
+    'yogas_explorer' => l.toolObsSectionYogas,
+    'overlay_special_lagnas' => l.toolObsSectionSpecialLagnas,
+    'dasha_explorer' => l.toolObsSectionDashaExplorer,
+    'jaimini' => l.toolObsSectionJaimini,
+    'nakshatra_explorer' => l.toolObsSectionNakshatra,
+    'panchanga' => l.toolObsSectionPanchanga,
+    'muhurta' => l.toolObsSectionMuhurta,
+    'varshaphala_kp' => l.toolObsSectionVarshaphala,
+    'tropical_dignities' => l.toolObsSectionDignities,
+    'master_of_nativity' => l.toolObsSectionMasterOfNativity,
+    'antiscia' => l.toolObsSectionAntiscia,
+    'overlay_antiscia' => l.toolObsSectionOverlays,
+    'zr_explorer' => l.toolObsSectionZr,
+    'profections_firdaria' => l.toolObsSectionProfections,
+    'primary_directions' => l.toolObsSectionDirections,
+    'tropical_charts' => l.toolObsSectionTropicalCharts,
+    'progressions_solar_arc' => l.toolObsSectionProgressions,
+    'electional_lab' => l.toolObsSectionElectional,
+    'temporal_research_lab' => l.toolObsSectionTemporalLab,
+    _ => s.title,
+  };
+}
+
 class AdvancedAnalysisHubScreen extends StatefulWidget {
   final String? initialFeatureId;
   final double? jdUt;
@@ -353,12 +385,18 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           data = await b.getAntiscia(jdUt: _jdUt, lat: _lat, lon: _lon, hsys: _hsys);
           break;
         case 'profections_firdaria':
-          data = await b.getProfections(
+          final prof = await b.getProfections(
             birthJdUt: _jdUt,
             lat: _lat,
             lon: _lon,
             targetJd: nowUtcJd(),
           );
+          Map<String, dynamic>? extra;
+          try {
+            extra = await b.getExtraTechniques(
+                birthJdUt: _jdUt, targetJdUt: nowUtcJd(), lat: _lat, lon: _lon, hsys: _hsys);
+          } catch (_) {}
+          data = {...prof, 'extraTechniques': ?extra};
           break;
         case 'zr_explorer':
           data = b.getZrPeriods(
@@ -399,6 +437,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         case 'progressions_solar_arc':
           final target = nowUtcJd();
           Map<String, dynamic>? prog;
+          Map<String, dynamic>? tertiary;
+          Map<String, dynamic>? minor;
           Map<String, dynamic>? arc;
           Map<String, dynamic>? sunRet;
           Map<String, dynamic>? moonRet;
@@ -412,6 +452,20 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
               siderealAyanamsa: _ayanamsa,
             );
           } catch (_) {}
+          for (final rate in const ['tertiary', 'minor']) {
+            try {
+              final r = await b.getSecondaryProgression(
+                birthJdUt: _jdUt,
+                targetJdUt: target,
+                lat: _lat,
+                lon: _lon,
+                hsys: _hsys,
+                siderealAyanamsa: _ayanamsa,
+                rate: rate,
+              );
+              if (rate == 'tertiary') tertiary = r; else minor = r;
+            } catch (_) {}
+          }
           try {
             arc = await b.getSolarArcDirections(
               birthJdUt: _jdUt,
@@ -446,6 +500,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           } catch (_) {}
           data = {
             'progression': prog?['chart'],
+            'tertiary': tertiary?['chart'],
+            'minor': minor?['chart'],
             'solarArc': arc?['chart'],
             'sunReturn': sunRet?['report'],
             'moonReturn': moonRet?['report'],
@@ -588,7 +644,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                   ),
                 ),
                 Text(
-                  '${_chartName ?? 'Live Research Epoch'} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon)}',
+                  '${_chartName ?? l10n.toolObsLiveResearchEpoch} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 10.5),
@@ -672,7 +728,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                                             : AppTheme.textMuted,
                                       ),
                                       title: Text(
-                                        s.title,
+                                        _sectionTitle(context, s),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -713,7 +769,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                                   ChoiceChip(
                                     key: Key('obs_nav_${filtered[idx].id}'),
                                     avatar: Icon(filtered[idx].icon, size: 14),
-                                    label: Text(filtered[idx].title,
+                                    label: Text(_sectionTitle(context, filtered[idx]),
                                         style: const TextStyle(fontSize: 11)),
                                     selected:
                                         filtered[idx].id == _activeFeatureId,
@@ -756,7 +812,11 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
             ChoiceChip(
               key: Key('exposure_btn_$lvl'),
               label: Text(
-                '${lvl[0].toUpperCase()}${lvl.substring(1)}',
+                switch (lvl) {
+                  'standard' => l10nOf(context).obsExposureStandard,
+                  'advanced' => l10nOf(context).obsExposureAdvanced,
+                  _ => l10nOf(context).obsExposureResearch,
+                },
                 style: const TextStyle(fontSize: 11),
               ),
               selected: ctrl.exposureLevel == lvl,
@@ -771,7 +831,13 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           ])
             FilterChip(
               key: Key('tradition_filter_${t.$1}'),
-              label: Text(t.$2, style: const TextStyle(fontSize: 11)),
+              label: Text(
+                  switch (t.$1) {
+                    'jyotish' => l10nOf(context).obsFilterSidereal,
+                    'tropical' => l10nOf(context).obsFilterTropical,
+                    _ => l10nOf(context).obsFilterAll,
+                  },
+                  style: const TextStyle(fontSize: 11)),
               selected: _traditionFilter == t.$1,
               visualDensity: AppDensity.compact,
               onSelected: (_) => setState(() => _traditionFilter = t.$1),
@@ -793,7 +859,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
             child: ChartContextSelectorBar(
               current: _chartContext ??
                   ResolvedChartContext(
-                    label: _chartName ?? 'Observatory Chart',
+                    label: _chartName ?? l10nOf(context).toolObsChartFallback,
                     jdUt: _jdUt,
                     lat: _lat,
                     lon: _lon,
@@ -805,8 +871,16 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           ),
         ),
         AstroSectionCard(
-          title: meta.title,
-          subtitle: '${meta.tradition.toUpperCase()} • ${meta.minExposure.toUpperCase()}',
+          title: _sectionTitle(context, meta),
+          subtitle: '${switch (meta.tradition) {
+            'jyotish' => l10nOf(context).obsFilterSidereal,
+            'tropical' => l10nOf(context).obsFilterTropical,
+            _ => l10nOf(context).toolObsBothTraditions,
+          }.toUpperCase()} • ${switch (meta.minExposure) {
+            'standard' => l10nOf(context).obsExposureStandard,
+            'advanced' => l10nOf(context).obsExposureAdvanced,
+            _ => l10nOf(context).obsExposureResearch,
+          }.toUpperCase()}',
           icon: meta.icon,
           trailing: meta.kbSlug != null
               ? TextButton.icon(
@@ -815,7 +889,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                     slug: meta.kbSlug!,
                   ),
                   icon: const Icon(PIcons.menu_book_rounded, size: 15),
-                  label: const Text('Docs', style: TextStyle(fontSize: 11)),
+                  label: Text(l10nOf(context).obsDocsButton, style: const TextStyle(fontSize: 11)),
                 )
               : null,
           child: Wrap(
@@ -824,8 +898,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
             children: [
               AstroStatusPill(
                 label: ParabolaBridge.isAvailable
-                    ? 'DE441 Native Active'
-                    : 'Offline / Test Preview',
+                    ? l10nOf(context).toolObsNativeActive
+                    : l10nOf(context).toolObsOfflinePreview,
                 color: ParabolaBridge.isAvailable
                     ? AppTheme.success
                     : AppTheme.gold,
@@ -846,11 +920,11 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         else if (_error != null)
           AstroEmptyState(
             icon: PIcons.warning_amber_rounded,
-            title: 'Computation Notice',
+            title: l10nOf(context).toolObsComputationNotice,
             subtitle: _error!,
             action: OutlinedButton(
               onPressed: _loadActiveFeature,
-              child: const Text('Retry'),
+              child: Text(l10nOf(context).actionRetry),
             ),
           )
         else
@@ -862,7 +936,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
   Widget _renderTemplateForSection(String id) {
     final ctx = _chartContext ??
         ResolvedChartContext(
-          label: _chartName ?? 'Observatory Chart',
+          label: _chartName ?? l10nOf(context).toolObsChartFallback,
           jdUt: _jdUt,
           lat: _lat,
           lon: _lon,
@@ -1021,13 +1095,13 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AstroSectionCard(
-          title: 'Smith-Rule Temporal Query Builder',
-          subtitle: 'Combines Dasha, ZR, Firdaria, Profection & Hermite DE441 Transits',
+          title: l10nOf(context).toolObsQueryBuilderTitle,
+          subtitle: l10nOf(context).toolObsQueryBuilderSubtitle,
           icon: PIcons.query_stats_rounded,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Profection House Condition:', style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5)),
+              Text(l10nOf(context).toolObsProfectionCondition, style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 6,
@@ -1089,10 +1163,10 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         const SizedBox(height: 10),
         if (trace.isNotEmpty)
           AstroSectionCard(
-            title: 'Query Execution Trace (Smith-Rule Cost Pushdown)',
+            title: l10nOf(context).toolObsTraceTitle,
             icon: PIcons.speed_rounded,
             child: AstroScrollableDataTable(
-              columns: const ['Predicate', 'Smith Cost', 'Input (d)', 'Out (d)', 'Intervals'],
+              columns: [l10nOf(context).toolObsColPredicate, l10nOf(context).toolObsColSmithCost, l10nOf(context).toolObsColInput, l10nOf(context).toolObsColOut, l10nOf(context).toolObsColIntervals],
               rows: trace.map((t) => [
                 '${t['predicate'] ?? ''}',
                 ((t['smithScore'] as num?)?.toDouble() ?? 0).toStringAsFixed(1),
@@ -1104,10 +1178,10 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
           ),
         const SizedBox(height: 10),
         AstroSectionCard(
-          title: 'Matching Time Intervals (${matches.length})',
+          title: l10nOf(context).toolObsMatchingIntervals(matches.length),
           icon: PIcons.date_range_rounded,
           child: matches.isEmpty
-              ? const Text('Tap "Run Query" to compute matching intervals.', style: TextStyle(fontSize: 12))
+              ? Text(l10nOf(context).toolObsTapRunQuery(l10nOf(context).obsRunQueryButton), style: const TextStyle(fontSize: 12))
               : Column(
                   children: matches.take(15).map((m) => ListTile(
                     dense: true,
@@ -1123,7 +1197,7 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         if (_temporalExportText.isNotEmpty) ...[
           const SizedBox(height: 10),
           AstroCollapsiblePanel(
-            title: 'Exported CSV (Copied to Clipboard)',
+            title: l10nOf(context).toolObsExportedCsv,
             initiallyExpanded: true,
             child: SelectableText(
               _temporalExportText,

@@ -3,7 +3,6 @@ import 'dart:async';
 import '../theme.dart';
 import 'package:flutter/widgets.dart';
 
-import 'ad_provider.dart';
 import 'ad_provider_edition.dart';
 import 'ad_slot.dart';
 import 'edition.dart';
@@ -54,6 +53,8 @@ class AdBridge {
     return adProvider.buildBanner(context, slot);
   }
 
+  static double? get bannerHeight => adProvider.bannerHeight;
+
   /// Reports a click so the native side can bill/record it.
   static Future<void> reportClick(AdSlot slot) async {
     if (!AdEditionPolicy.adsAllowed) return;
@@ -64,74 +65,9 @@ class AdBridge {
     }
   }
 
-  // ---------------------------------------------------------------------
-  // Voluntary sponsor message
-  // ---------------------------------------------------------------------
-
-  static bool _sponsorInFlight = false;
-  static DateTime? _lastSponsorAt;
-
-  /// Test seam: pretends the provider can (or cannot) present a sponsor
-  /// message, and returns [result] instead of touching a platform view.
-  @visibleForTesting
-  static SponsorMessageResult? debugSponsorOverride;
-
-  /// Whether this build and platform can offer the volunteer sponsor message.
-  ///
-  /// False in every FOSS build, on desktop, and whenever no interstitial unit
-  /// is configured — in which case no button should be drawn at all.
-  static bool get supportsSponsorMessage =>
-      debugSponsorOverride != null ||
-      (AdEditionPolicy.adsAllowed && adProvider.supportsSponsorMessage);
-
-  /// True while an earlier volunteer message is still settling.
-  static bool get sponsorMessageCooldownActive {
-    final last = _lastSponsorAt;
-    if (last == null) return false;
-    return DateTime.now().difference(last) <
-        AdEditionPolicy.sponsorMessageCooldown;
-  }
-
-  /// Shows a single, user-initiated sponsor message. Never throws.
-  ///
-  /// The caller must explain the trade first: a full-screen sponsor message,
-  /// no unlock, nothing gated, and dismissal at any time.
-  static Future<SponsorMessageResult> showSponsorMessage(
-    BuildContext context,
-  ) async {
-    final forced = debugSponsorOverride;
-    if (forced != null) return forced;
-
-    if (!supportsSponsorMessage) return SponsorMessageResult.unavailable;
-    if (_sponsorInFlight || sponsorMessageCooldownActive) {
-      return SponsorMessageResult.unavailable;
-    }
-
-    _sponsorInFlight = true;
-    try {
-      final result = await adProvider
-          .showSponsorMessage(context)
-          .timeout(const Duration(minutes: 4));
-      if (result.status == SponsorStatus.completed) {
-        _lastSponsorAt = DateTime.now();
-      }
-      return result;
-    } catch (_) {
-      return SponsorMessageResult.failed;
-    } finally {
-      _sponsorInFlight = false;
-    }
-  }
-
   @visibleForTesting
   static void clearCache() => _cache.clear();
 
-  @visibleForTesting
-  static void resetSponsorMessageState() {
-    _sponsorInFlight = false;
-    _lastSponsorAt = null;
-    debugSponsorOverride = null;
-  }
 }
 
 /// One place that answers "may this build show an ad at all?".
@@ -140,7 +76,35 @@ class AdEditionPolicy {
 
   /// Store edition only, and never in India: PARABOLA is offered there
   /// ad-free as accessible public-interest software.
-  static bool get adsAllowed => AppEdition.isStore && !inIndia;
+  static bool get adsAllowed => AppEdition.isStore && userAllowsSponsorPlacements && !inIndia;
+
+  /// The user's opt-in (first-run question, or "Show sponsor placements" in the
+  /// Support sheet). Off until the user says yes, and fails closed: if
+  /// preferences can't be read, no placement, no SDK, no request.
+  static bool get userAllowsSponsorPlacements {
+    try {
+      return AppThemeController.instance.workspacePreferences.sponsorOptIn;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Whether the first-run opt-in question still needs asking in this build.
+  static bool get shouldAskSponsorOptIn {
+    if (!AppEdition.isStore || inIndia) return false;
+    try {
+      return !AppThemeController.instance.workspacePreferences.sponsorPromptAnswered;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static void setUserAllowsSponsorPlacements(bool allowed) {
+    final c = AppThemeController.instance;
+    c.updateWorkspacePreferences(
+        c.workspacePreferences.copyWith(sponsorOptIn: allowed, sponsorPromptAnswered: true));
+    if (!allowed) AdBridge.clearCache();
+  }
 
   /// Test hook for [inIndia].
   static bool? debugInIndia;
@@ -161,10 +125,4 @@ class AdEditionPolicy {
 
   static const kIndianLanguages = {'hi', 'mr', 'bn', 'ta'};
 
-  /// Minimum time between two interstitial-style placements.
-  static const Duration placementCooldown = Duration(minutes: 10);
-
-  /// Median time between voluntary sponsor messages, matching the ad network's
-  /// own interstitial frequency guidance.
-  static const Duration sponsorMessageCooldown = Duration(minutes: 3);
 }

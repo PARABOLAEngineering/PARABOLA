@@ -235,13 +235,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       _preservedSettingsSourceLabel = args['settingsSourceLabel'] as String?;
       _preservedSourceFormat = args['sourceFormat'] as String?;
       _caseType = (args['type'] as String?) ?? 'natal';
-      _chartRole = (args['role'] as String?) ?? (_caseType == 'event' ? 'event' : 'natal');
+      _chartRole = (args['role'] as String?) ?? (_isEventLike ? 'event' : 'natal');
       final rawDesig = (args['subjectDesignation'] as String?)?.trim().toLowerCase();
       if (rawDesig != null && rawDesig.isNotEmpty) {
         _subjectDesignation = rawDesig;
       } else {
         _subjectDesignation =
-            (_caseType == 'event' || _chartRole == 'event' || _chartRole == 'transit')
+            (_isEventLike || _chartRole == 'event' || _chartRole == 'transit')
                 ? 'event'
                 : 'personal';
       }
@@ -401,7 +401,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     if (!mounted) return;
     if (loc.isFallback) {
       setState(() {
-        _locationError = 'Could not detect your location. Try setting it manually in Settings.';
+        _locationError = l10nOf(context).caseCreateLocationDetectFailed;
       });
       return;
     }
@@ -472,24 +472,29 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         return 'relationship';
       case 'investigation':
         return 'investigation';
+      case 'election':
+        return 'election';
       default:
         return 'person';
     }
   }
 
+  /// Election charts are event charts whose moment was chosen, not observed.
+  bool get _isEventLike => _caseType == 'event' || _caseType == 'election';
+
   String get _effectiveRole {
     if (_isInCaseChartFlow) return _chartRole;
     if (_editAdHoc) return _chartRole;
     if (_datePrecision == 'year_only') return 'year_profile';
-    return _caseType == 'event' ? 'event' : 'natal';
+    return _isEventLike ? 'event' : 'natal';
   }
 
   Future<void> _handleBackWithUnsavedCheck() async {
     final discard = await confirmDestructiveAction(
       context,
-      title: 'Discard unsaved changes?',
-      message: 'You have unsaved chart details that have not been saved yet.',
-      confirmLabel: 'Discard Changes',
+      title: l10nOf(context).caseDocDiscardTitle,
+      message: l10nOf(context).caseCreateDiscardMessage,
+      confirmLabel: l10nOf(context).caseCreateDiscardConfirm,
       isPermanent: true,
     );
     if (!discard || !mounted) return;
@@ -533,8 +538,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 _isEditingChart
                     ? l10n.chartEditDataHeading
                     : (_isAddingToCase
-                        ? 'ADD CHART TO CASE'
-                        : (_caseType == 'event'
+                        ? l10n.caseCreateAddChartHeading
+                        : (_isEventLike
                             ? l10n.chartEnterEventDataHeading
                             : l10n.chartEnterBirthDataHeading)),
                 textAlign: TextAlign.center,
@@ -549,23 +554,26 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
               if (!_isInCaseChartFlow && !_editAdHoc) ...[
                 // Case type selector (Natal / Event / Relationship / Investigation)
-                _sectionLabel('CASE TYPE'),
+                _sectionLabel(l10n.caseCreateCaseTypeSection),
                 const SizedBox(height: 8),
                 if (largeText)
                   Wrap(
                     spacing: 12,
                     runSpacing: 8,
                     children: [
-                      _typeChip('natal', 'NATAL CHART', PIcons.person_outline,
+                      _typeChip('natal', l10n.caseCreateTypeNatal, PIcons.person_outline,
                           expand: false),
-                      _typeChip('celebrity', 'CELEBRITY', PIcons.star_rounded,
+                      _typeChip('celebrity', l10n.caseCreateTypeCelebrity, PIcons.star_rounded,
                           expand: false),
-                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined,
+                      _typeChip('event', l10n.caseCreateTypeEvent, PIcons.event_note_outlined,
                           expand: false),
-                      _typeChip('relationship', 'RELATIONSHIP',
+                      _typeChip('election', l10n.caseCreateTypeElection,
+                          PIcons.event_available_rounded,
+                          expand: false),
+                      _typeChip('relationship', l10n.caseCreateTypeRelationship,
                           PIcons.people_outline_rounded,
                           expand: false),
-                      _typeChip('investigation', 'INVESTIGATION',
+                      _typeChip('investigation', l10n.caseCreateTypeInvestigation,
                           PIcons.folder_special_outlined,
                           expand: false),
                     ],
@@ -573,42 +581,45 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 else ...[
                   Row(
                     children: [
-                      _typeChip('natal', 'NATAL CHART', PIcons.person_outline),
+                      _typeChip('natal', l10n.caseCreateTypeNatal, PIcons.person_outline),
                       const SizedBox(width: 12),
-                      _typeChip('celebrity', 'CELEBRITY', PIcons.star_rounded),
+                      _typeChip('celebrity', l10n.caseCreateTypeCelebrity, PIcons.star_rounded),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      _typeChip('event', 'EVENT CHART', PIcons.event_note_outlined),
+                      _typeChip('event', l10n.caseCreateTypeEvent, PIcons.event_note_outlined),
                       const SizedBox(width: 12),
-                      _typeChip('relationship', 'RELATIONSHIP',
+                      _typeChip('relationship', l10n.caseCreateTypeRelationship,
                           PIcons.people_outline_rounded),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      _typeChip('investigation', 'INVESTIGATION',
+                      _typeChip('investigation', l10n.caseCreateTypeInvestigation,
                           PIcons.folder_special_outlined),
+                      const SizedBox(width: 12),
+                      _typeChip('election', l10n.caseCreateTypeElection,
+                          PIcons.event_available_rounded),
                     ],
                   ),
                 ],
                 const SizedBox(height: 20),
               ] else ...[
-                _sectionLabel('CHART ROLE IN CASE'),
+                _sectionLabel(l10n.caseCreateChartRoleSection),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final role in const [
-                      ('natal', 'Natal'),
-                      ('partner', 'Partner'),
-                      ('event', 'Event'),
-                      ('transit', 'Transit'),
-                      ('year_profile', 'Year Profile'),
+                    for (final role in [
+                      ('natal', l10n.caseCreateRoleNatal),
+                      ('partner', l10n.caseCreateRolePartner),
+                      ('event', l10n.caseCreateRoleEvent),
+                      ('transit', l10n.caseCreateRoleTransit),
+                      ('year_profile', l10n.caseCreateRoleYearProfile),
                     ])
                       ChoiceChip(
                         label: Text(
@@ -644,12 +655,18 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
               _buildInputGroup(
                 _isInCaseChartFlow || _editAdHoc
                     ? l10n.chartLabelField.replaceAll(' *', '')
-                    : (_caseType == 'event' ? 'EVENT TITLE' : 'NATIVE NAME'),
+                    : (_caseType == 'election'
+                        ? l10n.caseCreateElectionTitle
+                        : _isEventLike
+                            ? l10n.caseCreateEventTitle
+                            : l10n.caseCreateNativeName),
                 _isInCaseChartFlow || _editAdHoc
-                    ? 'e.g. Partner Natal or Solar Return'
-                    : (_caseType == 'event'
-                        ? 'e.g. Solar Eclipse'
-                        : 'e.g. Aileen'),
+                    ? l10n.caseCreateChartLabelHint
+                    : (_caseType == 'election'
+                        ? l10n.caseCreateElectionHint
+                        : _isEventLike
+                        ? l10n.caseCreateEventHint
+                        : l10n.caseCreateNameHint),
                 _nameController,
                 groupKey: const ValueKey('group_name'),
                 focusNode: _nameFocus,
@@ -658,8 +675,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
               if ((_caseType == 'natal' || _caseType == 'celebrity') && !_isAddingToCase) ...[
                 _buildInputGroup(
-                  'PRONOUNS (OPTIONAL)',
-                  'e.g. she/her, he/him, they/them',
+                  l10n.caseCreatePronounsLabel,
+                  l10n.caseCreatePronounsHint,
                   _pronounsController,
                   groupKey: const ValueKey('group_pronouns'),
                   focusNode: _pronounsFocus,
@@ -668,7 +685,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
               ],
 
               if (!_createEmptyCase) ...[
-                _sectionLabel('SUBJECT DESIGNATION & ALERTS'),
+                _sectionLabel(l10n.caseCreateDesignationSection),
                 const SizedBox(height: 8),
                 SubjectDesignationPicker(
                   chipKeyPrefix: 'designation_chip_',
@@ -692,10 +709,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     dense: true,
                     title: Text(
                       _subjectDesignation == 'self'
-                          ? 'Auto-receive personal guidance alerts'
+                          ? l10n.caseCreateAlertsSelf
                           : _subjectDesignation == 'client'
-                              ? 'Opt-in to client check-in alerts (e.g. Saturn Return)'
-                              : 'Opt-in to transit & return alerts for this chart',
+                              ? l10n.caseCreateAlertsClient
+                              : l10n.caseCreateAlertsOther,
                       style: TextStyle(
                         color: AppTheme.text,
                         fontSize: 12,
@@ -724,7 +741,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       onExpansionChanged: (v) =>
                           setState(() => _contactExpanded = v),
                       title: Text(
-                        'CONTACT INFO & ADDRESS (OPTIONAL)',
+                        l10n.caseCreateContactSection,
                         style: TextStyle(
                           color: AppTheme.secondary,
                           fontSize: 11.5,
@@ -733,7 +750,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         ),
                       ),
                       subtitle: Text(
-                        'Phone, email, mailing address & OS Contacts / .vcf import',
+                        l10n.caseCreateContactSubtitle,
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 11,
@@ -752,14 +769,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                 onPressed: _importFromSystemContacts,
                                 icon: const Icon(PIcons.contacts_outlined,
                                     size: 16),
-                                label: const Text('Import from OS Contacts'),
+                                label: Text(l10n.caseCreateImportOsContacts),
                               ),
                             OutlinedButton.icon(
                               key: const Key('create_import_vcf_btn'),
                               onPressed: _importFromVCardFile,
                               icon: const Icon(PIcons.contact_page_outlined,
                                   size: 16),
-                              label: const Text('Import .vcf Card'),
+                              label: Text(l10n.caseCreateImportVcf),
                             ),
                           ],
                         ),
@@ -767,7 +784,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         ContactInfoFormFields(
                           controller: _contactCtrl,
                           compactStyle: true,
-                          fullNameLabel: 'Full Contact Name',
+                          fullNameLabel: l10n.caseCreateFullContactName,
                         ),
                       ],
                     ),
@@ -786,7 +803,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                   child: SwitchListTile.adaptive(
                     dense: true,
                     title: Text(
-                      'Create empty case folder first (add charts later)',
+                      l10n.caseCreateEmptyFolder,
                       style: TextStyle(
                         color: AppTheme.text,
                         fontSize: 12,
@@ -806,31 +823,31 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
               if (!_createEmptyCase) ...[
                 // Date precision selector
-                _sectionLabel('DATE PRECISION'),
+                _sectionLabel(l10n.caseCreateDatePrecisionSection),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _datePrecisionChip('exact_date', 'Full Date'),
-                    _datePrecisionChip('year_month', 'Year + Month'),
-                    _datePrecisionChip('year_only', 'Year Only'),
+                    _datePrecisionChip('exact_date', l10n.caseCreateDateFull),
+                    _datePrecisionChip('year_month', l10n.caseCreateDateYearMonth),
+                    _datePrecisionChip('year_only', l10n.caseCreateDateYearOnly),
                   ],
                 ),
                 const SizedBox(height: 16),
 
                 if (_datePrecision == 'exact_date') ...[
                   // Time precision selector
-                  _sectionLabel('TIME PRECISION'),
+                  _sectionLabel(l10n.caseCreateTimePrecisionSection),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      _precisionChip('EXACT', 'Exact Time'),
-                      _precisionChip('SUNRISE', 'Sunrise'),
-                      _precisionChip('NOON', 'Noon'),
-                      _precisionChip('UNKNOWN', 'Unknown'),
+                      _precisionChip('EXACT', l10n.caseCreateTimeExact),
+                      _precisionChip('SUNRISE', l10n.caseCreateTimeSunrise),
+                      _precisionChip('NOON', l10n.caseCreateTimeNoon),
+                      _precisionChip('UNKNOWN', l10n.caseCreateTimeUnknown),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -838,10 +855,10 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
                 // Date & Time input with picker buttons
                 _sectionLabel(_datePrecision == 'year_only'
-                    ? 'YEAR (YYYY)'
+                    ? l10n.caseCreateYearSection
                     : (_datePrecision == 'year_month'
-                        ? 'YEAR & MONTH (YYYY-MM)'
-                        : 'LOCAL DATE & TIME')),
+                        ? l10n.caseCreateYearMonthSection
+                        : l10n.caseCreateLocalDateTimeSection)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -856,12 +873,12 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         }),
                         decoration: _inputDecoration(
                           _datePrecision == 'year_only'
-                              ? 'e.g. 1995'
+                              ? l10n.caseCreateYearHint
                               : (_datePrecision == 'year_month'
-                                  ? 'e.g. July 1995'
+                                  ? l10n.caseCreateMonthHint
                                   : (_timeType == 'EXACT'
-                                      ? 'e.g. Jul 14 1995 6:12 pm'
-                                      : 'e.g. Jul 14 1995')),
+                                      ? l10n.caseCreateDateTimeHint
+                                      : l10n.caseCreateDateHint)),
                           errorText: _dateError,
                           helperText: _dateError == null ? _dateReadAs() : null,
                         ),
@@ -871,13 +888,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       const SizedBox(width: 8),
                       _pickerButton(
                         icon: PIcons.calendar_today_rounded,
-                        tooltip: 'Pick Date',
+                        tooltip: l10n.caseCreatePickDate,
                         onTap: _pickDate,
                       ),
                       const SizedBox(width: 6),
                       _pickerButton(
                         icon: PIcons.access_time_rounded,
-                        tooltip: 'Pick Time',
+                        tooltip: l10n.caseCreatePickTime,
                         onTap: _pickTime,
                       ),
                     ],
@@ -886,7 +903,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 const SizedBox(height: 16),
 
                 // Location field (optional) + Live Autocomplete Dropdown
-                _sectionLabel('LOCATION (OPTIONAL — BLANK FOR HOUSELESS)'),
+                _sectionLabel(l10n.caseCreateLocationSection),
                 const SizedBox(height: 8),
                 ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _locationController,
@@ -898,7 +915,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       onChanged: _onLocationChanged,
                       style: TextStyle(color: AppTheme.text, fontSize: 16),
                       decoration: _inputDecoration(
-                              'City, State, Country (or leave blank)',
+                              l10n.caseCreateLocationHint,
                               errorText: _locationError)
                           .copyWith(
                         suffixIcon: Row(
@@ -906,7 +923,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                           children: [
                             IconButton(
                               key: const Key('create_case_detect_location_btn'),
-                              tooltip: 'Use Current Detected Location',
+                              tooltip: l10n.caseCreateDetectLocationTooltip,
                               icon: Icon(PIcons.my_location_rounded,
                                   color: AppTheme.secondary, size: 17),
                               onPressed: () async {
@@ -935,7 +952,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                               )
                             else if (value.text.isNotEmpty)
                               IconButton(
-                                tooltip: 'Clear location',
+                                tooltip: l10n.caseCreateClearLocationTooltip,
                                 icon: Icon(PIcons.clear,
                                     color: AppTheme.textMuted, size: 18),
                                 onPressed: () {
@@ -1033,8 +1050,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     ),
                     label: Text(
                       UserLocationService.instance.hasManualOverride
-                          ? 'Use Manual Location (${_selectedCity != null ? _selectedCity!['name'] : 'set'})'
-                          : 'Use My Current Location',
+                          ? l10n.caseCreateUseManualLocation(
+                              '${_selectedCity != null ? _selectedCity!['name'] : l10n.caseCreateManualLocationSet}')
+                          : l10n.caseCreateUseCurrentLocation,
                       overflow: TextOverflow.ellipsis,
                     ),
                     style: OutlinedButton.styleFrom(
@@ -1049,16 +1067,16 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                 ],
                 Text(
                   _datePrecision == 'year_only'
-                      ? 'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.'
+                      ? l10n.caseCreateYearOnlyNote
                       : (_datePrecision == 'year_month'
-                          ? 'Month-only entries produce a houseless sparse chart with uncertainty arcs.'
+                          ? l10n.caseCreateMonthOnlyNote
                           : (_locationController.text.trim().isEmpty
-                              ? 'Blank location computes a houseless chart with ±12h timezone uncertainty.'
-                              : 'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.')),
+                              ? l10n.caseCreateBlankLocationNote
+                              : l10n.caseCreateResolvedLocationNote)),
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 const SizedBox(height: 18),
-                _sectionLabel('HOUSE SYSTEM'),
+                _sectionLabel(l10n.caseCreateHouseSystemSection),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   key: const Key('create_case_hsys_dropdown'),
@@ -1067,7 +1085,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       ? _hsys
                       : 'W',
                   dropdownColor: AppTheme.surfaceHighlight,
-                  decoration: _inputDecoration('Select house system'),
+                  decoration: _inputDecoration(l10n.caseCreateSelectHouseSystem),
                   items: kBuiltinHouseSystems
                       .map(
                         (h) => DropdownMenuItem<String>(
@@ -1086,21 +1104,21 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                   },
                 ),
                 const SizedBox(height: 18),
-                _sectionLabel('ZODIAC SYSTEM'),
+                _sectionLabel(l10n.caseCreateZodiacSection),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 10,
                   runSpacing: 8,
                   children: [
                     ChoiceChip(
-                      label: const Text('Tropical'),
+                      label: Text(l10n.chartTropicalLabel),
                       selected: !_sidereal,
                       selectedColor: AppTheme.primary,
                       backgroundColor: AppTheme.surface,
                       onSelected: (_) => setState(() => _sidereal = false),
                     ),
                     ChoiceChip(
-                      label: const Text('Sidereal'),
+                      label: Text(l10n.chartSiderealLabel),
                       selected: _sidereal,
                       selectedColor: AppTheme.primary,
                       backgroundColor: AppTheme.surface,
@@ -1169,14 +1187,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       )
                     : Text(
                         _createEmptyCase
-                            ? 'CREATE CASE WORKSPACE'
+                            ? l10n.caseCreateWorkspaceButton
                             : (_isEditingChart
                                 ? l10n.chartSaveChangesButton
                                 : (_isAddingToCase
-                                    ? 'ADD CHART TO CASE'
+                                    ? l10n.caseCreateAddChartHeading
                                     : (_isEditing
-                                        ? 'SAVE CHANGES'
-                                        : 'CALCULATE CHART'))),
+                                        ? l10n.caseCreateSaveChangesButton
+                                        : l10n.caseCreateCalculateButton))),
                         style: TextStyle(
                           color: AppTheme.onPrimary,
                           fontWeight: FontWeight.bold,
@@ -1249,7 +1267,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () {
-            if (type == 'event' && _pronounsFocus.hasFocus) {
+            if ((type == 'event' || type == 'election') && _pronounsFocus.hasFocus) {
               _pronounsFocus.unfocus();
             }
             setState(() => _caseType = type);
@@ -1340,19 +1358,19 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     final when = _timeType == 'EXACT'
         ? formatCivilDateTime(dt, context: context)
         : formatCivilDate(dt, context: context);
-    return 'Read as $when${note != null ? ' ($note)' : ''}';
+    return l10nOf(context).caseCreateReadAs('$when${note != null ? ' ($note)' : ''}');
   }
 
   String _dateFormatHint() {
     switch (_datePrecision) {
       case 'year_only':
-        return 'a year, like 1995';
+        return l10nOf(context).caseCreateFormatYear;
       case 'year_month':
-        return 'a month and year, like July 1995';
+        return l10nOf(context).caseCreateFormatMonth;
       default:
         return _timeType == 'EXACT'
-            ? 'a date and time, like Jul 14, 1995 6:12 PM'
-            : 'a date, like Jul 14, 1995';
+            ? l10nOf(context).caseCreateFormatDateTime
+            : l10nOf(context).caseCreateFormatDate;
     }
   }
 
@@ -1364,7 +1382,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     if (_parseFlexibleDate(trimmed) != null) return null;
     String? reason;
     readDateTimeText(trimmed, onError: (r) => reason = r);
-    return reason != null ? '$reason. Try ${_dateFormatHint()}' : 'Try ${_dateFormatHint()}';
+    return reason != null
+        ? l10nOf(context).caseCreateReasonTryFormat(reason!, _dateFormatHint())
+        : l10nOf(context).caseCreateTryFormat(_dateFormatHint());
   }
 
   /// Parses "YYYY-MM-DD HH:MM[:SS]" (falling back to "YYYY-MM-DD" at 12:00)
@@ -1504,7 +1524,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         if (!mounted) return;
         setState(() => _saving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not create case: $e')),
+          SnackBar(content: Text(l10nOf(context).caseCreateCreateFailed('$e'))),
         );
       }
       return;
@@ -1512,7 +1532,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
     final parsed = _parseFlexibleDate(_dateController.text);
     if (parsed == null) {
-      setState(() => _dateError = 'Enter the date & time as ${_dateFormatHint()}');
+      setState(() => _dateError = l10nOf(context).caseCreateEnterDateAs(_dateFormatHint()));
       _dateFocus.requestFocus();
       return;
     }
@@ -1547,7 +1567,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
             timezone = (_selectedCity!['timezone'] as String?) ?? 'UTC';
           } else {
             setState(() => _locationError =
-                'Could not find "$rawLocation" — select from city suggestions');
+                l10nOf(context).caseCreateLocationNotFound(rawLocation));
             _locationFocus.requestFocus();
             return;
           }
@@ -1565,7 +1585,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         final hits = ParabolaBridge().searchCities(rawLocation, limit: 1);
         if (hits.isEmpty) {
           setState(() => _locationError =
-              'Could not find "$rawLocation" — select from city suggestions or leave blank');
+              l10nOf(context).caseCreateLocationNotFoundOrBlank(rawLocation));
           _locationFocus.requestFocus();
           return;
         }
@@ -1574,7 +1594,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         timezone = (hits.first['timezone'] as String?) ?? 'UTC';
       } else {
         setState(() => _locationError =
-            'Could not find "$rawLocation" — select from city suggestions');
+            l10nOf(context).caseCreateLocationNotFound(rawLocation));
         _locationFocus.requestFocus();
         return;
       }
@@ -1696,7 +1716,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
 
     if (saveError != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not save case: $saveError')),
+        SnackBar(content: Text(l10nOf(context).caseCreateSaveFailed(saveError))),
       );
       return;
     }
@@ -1816,7 +1836,7 @@ lon = $lon
     final folderName = _uniqueFolderName(casesDir, _sanitizeFolderName(label));
     final caseDir = Directory('${casesDir.path}/$folderName');
     await caseDir.create(recursive: true);
-    final fileName = _caseType == 'event' ? 'event.toml' : 'natal.toml';
+    final fileName = _isEventLike ? 'event.toml' : 'natal.toml';
     await _saveFileAtomically(File('${caseDir.path}/$fileName'), toml);
   }
 

@@ -36,9 +36,10 @@ use crate::tropical::charts::{
     RelocationOrLocalSpaceReport, ReturnChartReport, ReturnKind, Uranian90Entry,
     compute_composite_chart, compute_davison_chart, compute_harmonic_spectrum,
     compute_local_space_rays, compute_planet_return, compute_progressed_lunations,
-    compute_secondary_progression_chart, compute_solar_arc_chart, compute_solar_or_lunar_return,
-    compute_uranian_90_dial,
+    compute_progression_chart, compute_solar_arc_chart, compute_solar_or_lunar_return,
+    compute_uranian_90_dial, ProgressionRate,
 };
+use crate::tropical::extra_techniques::{ExtraTechniquesReport, compute_extra_techniques};
 use crate::tropical::decumbiture::{
     DecumbitureConfig, DecumbitureReport, compute_decumbiture,
 };
@@ -382,6 +383,17 @@ pub enum ResearchCommand {
         hsys: String,
         #[serde(default)]
         sidereal_ayanamsa: Option<i32>,
+        #[serde(default)]
+        rate: ProgressionRate,
+    },
+    /// Valens decennials, lord of the orb and Gauquelin sectors.
+    ExtraTechniques {
+        birth_jd_ut: f64,
+        target_jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_hsys_p")]
+        hsys: String,
     },
     SolarArcDirections {
         birth_jd_ut: f64,
@@ -537,6 +549,7 @@ pub enum ResearchResult {
     ProgressedLunations { events: Vec<ProgressedLunationEvent> },
     Uranian90Dial { entries: Vec<Uranian90Entry> },
     SecondaryProgression { chart: FullChartAnalysis },
+    ExtraTechniques { report: ExtraTechniquesReport },
     SolarArcDirections { chart: FullChartAnalysis },
     PlanetaryReturn { report: PlanetReturnReport },
     HoraryJudgment { report: HoraryJudgment },
@@ -813,8 +826,9 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
             lon,
             hsys,
             sidereal_ayanamsa,
+            rate,
         } => {
-            let chart = compute_secondary_progression_chart(
+            let chart = compute_progression_chart(
                 *birth_jd_ut,
                 *target_jd_ut,
                 *lat,
@@ -822,8 +836,13 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
                 hsys,
                 *sidereal_ayanamsa,
                 None,
+                *rate,
             )?;
             Ok(ResearchResult::SecondaryProgression { chart })
+        }
+        ResearchCommand::ExtraTechniques { birth_jd_ut, target_jd_ut, lat, lon, hsys } => {
+            let analysis = chart_with_ayanamsa(*birth_jd_ut, *lat, *lon, hsys, None)?;
+            Ok(ResearchResult::ExtraTechniques { report: compute_extra_techniques(&analysis, *target_jd_ut) })
         }
         ResearchCommand::SolarArcDirections {
             birth_jd_ut,

@@ -173,8 +173,7 @@ class _MassImportScreenState extends State<MassImportScreen>
     if (files.isEmpty) return;
     if (!ParabolaBridge.isAvailable) {
       setState(() {
-        _errorText =
-            'Native astrology core library is not loaded; build libparabola_cli to import files.';
+        _errorText = l10nOf(context).caseImportNativeMissing;
       });
       return;
     }
@@ -224,15 +223,14 @@ class _MassImportScreenState extends State<MassImportScreen>
         _previewFormatDetected = detectedFormats.join(', ');
         _previewSourceLabel = paths.length == 1
             ? files.first.name
-            : '${files.length} selected files';
+            : l10nOf(context).caseImportSelectedFiles(files.length);
         _showingPreview = true;
         if (aggregatedEntries.isEmpty) {
-          _errorText =
-              'No valid birth/event charts found in selected file(s).';
+          _errorText = l10nOf(context).caseImportNoChartsInFiles;
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _errorText = 'Preview failed: $e');
+      if (mounted) setState(() => _errorText = l10nOf(context).caseImportPreviewFailed('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -241,7 +239,7 @@ class _MassImportScreenState extends State<MassImportScreen>
   Future<void> _previewSinglePath() async {
     final p = _filePathCtrl.text.trim();
     if (p.isEmpty) {
-      setState(() => _errorText = 'Enter a file path or pick a file.');
+      setState(() => _errorText = l10nOf(context).caseImportEnterPath);
       return;
     }
     final f = File(p);
@@ -262,7 +260,7 @@ class _MassImportScreenState extends State<MassImportScreen>
   }) async {
     final trimmed = rawText.trim();
     if (trimmed.isEmpty) {
-      setState(() => _errorText = 'Paste or extract chart text first.');
+      setState(() => _errorText = l10nOf(context).caseImportPasteFirst);
       return;
     }
     setState(() {
@@ -309,11 +307,11 @@ class _MassImportScreenState extends State<MassImportScreen>
         _previewSourceLabel = sourceLabel;
         _showingPreview = true;
         if (entries.isEmpty) {
-          _errorText = 'Could not detect valid birth/event date rows in input.';
+          _errorText = l10nOf(context).caseImportNoDateRows;
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _errorText = 'Parse failed: $e');
+      if (mounted) setState(() => _errorText = l10nOf(context).caseImportParseFailed('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -357,7 +355,7 @@ class _MassImportScreenState extends State<MassImportScreen>
   Future<void> _fetchUrlAndExtract({bool useGemini = false}) async {
     final url = _urlCtrl.text.trim();
     if (url.isEmpty) {
-      setState(() => _errorText = 'Enter a webpage URL to fetch.');
+      setState(() => _errorText = l10nOf(context).caseImportEnterUrl);
       return;
     }
     setState(() {
@@ -388,7 +386,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         );
       }
     } catch (e) {
-      if (mounted) setState(() => _errorText = 'URL extraction failed: $e');
+      if (mounted) setState(() => _errorText = l10nOf(context).caseImportUrlFailed('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -435,7 +433,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         sourceLabel: out.providerLabel,
       );
     } catch (e) {
-      if (mounted) setState(() => _errorText = 'Gemini extraction failed: $e');
+      if (mounted) setState(() => _errorText = l10nOf(context).caseImportGeminiFailed('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -448,11 +446,7 @@ class _MassImportScreenState extends State<MassImportScreen>
     await Clipboard.setData(ClipboardData(text: prompt));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.',
-        ),
-      ),
+      SnackBar(content: Text(l10nOf(context).caseImportPromptCopied)),
     );
   }
 
@@ -480,13 +474,11 @@ class _MassImportScreenState extends State<MassImportScreen>
     );
     await Clipboard.setData(ClipboardData(text: details.toString()));
 
-    if (!context.mounted) return;
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Import details copied. Describe the issue and send the report.',
-        ),
-        duration: Duration(seconds: 3),
+      SnackBar(
+        content: Text(l10nOf(context).caseImportDetailsCopied),
+        duration: const Duration(seconds: 3),
       ),
     );
     await showReportProblemSheet(
@@ -659,7 +651,9 @@ class _MassImportScreenState extends State<MassImportScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Imported $totalImported chart(s)${inboxId != null ? " into Inbox for sorting" : ''}',
+            inboxId != null
+                ? l10nOf(context).caseImportImportedInbox(totalImported)
+                : l10nOf(context).caseImportImported(totalImported),
           ),
         ),
       );
@@ -682,7 +676,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         Navigator.pop(context, true);
       }
     } catch (e) {
-      if (mounted) setState(() => _errorText = 'Import failed: $e');
+      if (mounted) setState(() => _errorText = l10nOf(context).caseImportFailed('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -987,26 +981,26 @@ class _MassImportScreenState extends State<MassImportScreen>
       appBar: AppBar(
         backgroundColor: AppTheme.surface,
         elevation: 0,
-        title: const Text(
-          'RIVAL IMPORT & AI EXTRACT',
+        title: Text(
+          l10nOf(context).caseImportTitle,
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           overflow: TextOverflow.ellipsis,
         ),
         actions: const [LanguageQuickToggleButton()],
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
+          tabs: [
             Tab(
-              key: Key('mass_import_tab_files'),
-              text: 'Files',
+              key: const Key('mass_import_tab_files'),
+              text: l10nOf(context).caseImportTabFiles,
             ),
             Tab(
-              key: Key('mass_import_tab_paste'),
-              text: 'Paste',
+              key: const Key('mass_import_tab_paste'),
+              text: l10nOf(context).caseImportTabPaste,
             ),
             Tab(
-              key: Key('mass_import_tab_assistant'),
-              text: 'AI & Web',
+              key: const Key('mass_import_tab_assistant'),
+              text: l10nOf(context).caseImportTabAi,
             ),
           ],
         ),
@@ -1065,7 +1059,7 @@ class _MassImportScreenState extends State<MassImportScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Mass-Import Rival Chart Files',
+                l10nOf(context).caseImportFilesHeading,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 15,
@@ -1074,7 +1068,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.',
+                l10nOf(context).caseImportFilesIntro,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               const SizedBox(height: 12),
@@ -1082,7 +1076,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                 key: const Key('mass_import_pick_files_btn'),
                 onPressed: _busy ? null : _pickFiles,
                 icon: const Icon(PIcons.upload_file_rounded, size: 18),
-                label: const Text('Pick Rival Files or Exports'),
+                label: Text(l10nOf(context).caseImportPickFiles),
               ),
               const SizedBox(height: 12),
               Row(
@@ -1091,10 +1085,10 @@ class _MassImportScreenState extends State<MassImportScreen>
                     child: TextField(
                       key: const Key('mass_import_path_field'),
                       controller: _filePathCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Or enter file path directly',
+                      decoration: InputDecoration(
+                        labelText: l10nOf(context).caseImportPathLabel,
                         isDense: true,
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ),
@@ -1102,14 +1096,14 @@ class _MassImportScreenState extends State<MassImportScreen>
                   OutlinedButton(
                     key: const Key('mass_import_preview_path_btn'),
                     onPressed: _busy ? null : _previewSinglePath,
-                    child: const Text('Preview'),
+                    child: Text(l10nOf(context).caseImportPreview),
                   ),
                 ],
               ),
               if (_pickedFiles.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(
-                  'Selected: ${_pickedFiles.map((f) => f.name).join(", ")}',
+                  l10nOf(context).caseImportSelected(_pickedFiles.map((f) => f.name).join(', ')),
                   style: TextStyle(color: AppTheme.primaryText, fontSize: 12),
                 ),
               ],
@@ -1119,7 +1113,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         if (_formats.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(
-            'SUPPORTED RIVAL & STANDARD FORMATS (${_formats.length})',
+            l10nOf(context).caseImportFormatsHeading(_formats.length),
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 11,
@@ -1228,8 +1222,18 @@ class _MassImportScreenState extends State<MassImportScreen>
         _buildDropdown<String>(
           key: const Key('mass_import_format_hint_dropdown'),
           value: _selectedFormatHint,
-          label: 'Format Hint',
-          options: _kFormatHints,
+          label: l10nOf(context).caseImportFormatHintLabel,
+          options: [
+            for (final h in _kFormatHints)
+              (
+                h.$1,
+                switch (h.$1) {
+                  'auto' => l10nOf(context).caseImportFormatAuto,
+                  'smart_text' => l10nOf(context).caseImportFormatSmartText,
+                  _ => h.$2,
+                },
+              ),
+          ],
           onChanged: (v) {
             if (v != null) setState(() => _selectedFormatHint = v);
           },
@@ -1240,11 +1244,10 @@ class _MassImportScreenState extends State<MassImportScreen>
           controller: _pasteCtrl,
           minLines: 7,
           maxLines: 14,
-          decoration: const InputDecoration(
-            labelText:
-                'Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio',
+          decoration: InputDecoration(
+            labelText: l10nOf(context).caseImportPasteLabel,
             alignLabelWithHint: true,
-            border: OutlineInputBorder(),
+            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 12),
@@ -1252,7 +1255,7 @@ class _MassImportScreenState extends State<MassImportScreen>
           key: const Key('mass_import_parse_paste_btn'),
           onPressed: _busy ? null : () => _previewText(_pasteCtrl.text),
           icon: const Icon(PIcons.manage_search_rounded, size: 18),
-          label: const Text('Parse & Preview'),
+          label: Text(l10nOf(context).caseImportParsePreview),
         ),
       ],
     );
@@ -1273,7 +1276,7 @@ class _MassImportScreenState extends State<MassImportScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Webpage & URL Extractor (Offline Heuristic + AI)',
+                l10nOf(context).caseImportUrlHeading,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 14,
@@ -1282,7 +1285,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.',
+                l10nOf(context).caseImportUrlIntro,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               const SizedBox(height: 10),
@@ -1300,7 +1303,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                 key: const Key('assistant_fetch_url_btn'),
                 onPressed: _busy ? null : () => _fetchUrlAndExtract(),
                 icon: const Icon(PIcons.travel_explore_rounded, size: 17),
-                label: const Text('Fetch URL & Extract Offline'),
+                label: Text(l10nOf(context).caseImportFetchUrl),
               ),
             ],
           ),
@@ -1311,7 +1314,7 @@ class _MassImportScreenState extends State<MassImportScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Assistant Task Handoff (Gemini / Apple Intelligence / Siri)',
+                l10nOf(context).caseImportAssistantHeading,
                 style: TextStyle(
                   color: AppTheme.primaryText,
                   fontSize: 14,
@@ -1320,7 +1323,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose "Cast in PARABOLA".',
+                l10nOf(context).caseImportAssistantIntro,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               const SizedBox(height: 10),
@@ -1328,7 +1331,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                 key: const Key('assistant_copy_prompt_btn'),
                 onPressed: _copyAssistantPrompt,
                 icon: const Icon(PIcons.copy_all_rounded, size: 17),
-                label: const Text('Copy Task Prompt for Assistant'),
+                label: Text(l10nOf(context).caseImportCopyPrompt),
               ),
             ],
           ),
@@ -1339,7 +1342,7 @@ class _MassImportScreenState extends State<MassImportScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Direct Gemini Vision / Text Extraction (BYOK)',
+                l10nOf(context).caseImportGeminiHeading,
                 style: TextStyle(
                   color: AppTheme.secondary,
                   fontSize: 14,
@@ -1351,10 +1354,10 @@ class _MassImportScreenState extends State<MassImportScreen>
                 key: const Key('assistant_gemini_key_field'),
                 controller: _geminiKeyCtrl,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Gemini API Key (stored locally only)',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).caseImportGeminiKey,
                   isDense: true,
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 6),
@@ -1372,10 +1375,10 @@ class _MassImportScreenState extends State<MassImportScreen>
               ),
               _buildDropdown<String>(
                 value: _geminiModel,
-                label: 'Gemini Model',
-                options: const [
-                  ('gemini-2.5-flash', 'gemini-2.5-flash (Fast Multimodal)'),
-                  ('gemini-2.5-pro', 'gemini-2.5-pro (High Precision)'),
+                label: l10nOf(context).caseImportGeminiModel,
+                options: [
+                  ('gemini-2.5-flash', l10nOf(context).caseImportGeminiFast),
+                  ('gemini-2.5-pro', l10nOf(context).caseImportGeminiPro),
                 ],
                 onChanged: (v) {
                   if (v != null) setState(() => _geminiModel = v);
@@ -1393,7 +1396,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                     label: Text(
                       _pickedScreenshot != null
                           ? _pickedScreenshot!.name
-                          : 'Pick Screenshot',
+                          : l10nOf(context).caseImportPickScreenshot,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -1401,7 +1404,7 @@ class _MassImportScreenState extends State<MassImportScreen>
                     key: const Key('assistant_gemini_extract_btn'),
                     onPressed: _busy ? null : _runGeminiExtraction,
                     icon: const Icon(PIcons.auto_awesome_rounded, size: 17),
-                    label: const Text('Extract with Gemini'),
+                    label: Text(l10nOf(context).caseImportExtractGemini),
                   ),
                 ],
               ),
@@ -1423,7 +1426,7 @@ class _MassImportScreenState extends State<MassImportScreen>
               key: const Key('mass_import_back_to_input_btn'),
               onPressed: () => setState(() => _showingPreview = false),
               icon: const Icon(PIcons.arrow_back_rounded, size: 16),
-              label: const Text('Edit Source'),
+              label: Text(l10nOf(context).caseImportEditSource),
               style: OutlinedButton.styleFrom(
                 visualDensity: AppDensity.compact,
               ),
@@ -1431,7 +1434,8 @@ class _MassImportScreenState extends State<MassImportScreen>
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                '${_previewEntries.length} chart(s) • ${_previewFormatDetected ?? "detected"}',
+                l10nOf(context).caseImportPreviewCount(
+                    _previewEntries.length, _previewFormatDetected ?? l10nOf(context).caseImportDetected),
                 style: TextStyle(
                   color: AppTheme.primaryText,
                   fontSize: 13,
@@ -1469,12 +1473,12 @@ class _MassImportScreenState extends State<MassImportScreen>
         _buildDropdown<String>(
           key: const Key('mass_import_commit_mode_dropdown'),
           value: _commitMode,
-          label: 'Destination Mode',
-          options: const [
-            ('smart', 'Smart (1 opens unsaved • 2+ saves to Import Inbox)'),
-            ('inbox', 'Always Import into Inbox Case for Sorting'),
-            ('existing_case', 'Add All to Existing Case'),
-            ('one_case_per_chart', 'Create Separate Case per Chart'),
+          label: l10nOf(context).caseImportDestinationMode,
+          options: [
+            ('smart', l10nOf(context).caseImportModeSmart),
+            ('inbox', l10nOf(context).caseImportModeInbox),
+            ('existing_case', l10nOf(context).caseImportModeExisting),
+            ('one_case_per_chart', l10nOf(context).caseImportModeSeparate),
           ],
           onChanged: (v) {
             if (v != null) setState(() => _commitMode = v);
@@ -1485,10 +1489,10 @@ class _MassImportScreenState extends State<MassImportScreen>
           _buildDropdown<String>(
             key: const Key('mass_import_target_case_dropdown'),
             value: _targetCaseId,
-            label: 'Target Case',
+            label: l10nOf(context).caseImportTargetCase,
             options: [
               for (final c in _existingCases)
-                (c['id'] as String, (c['title'] as String?) ?? 'Case'),
+                (c['id'] as String, (c['title'] as String?) ?? l10nOf(context).caseImportCaseFallback),
             ],
             onChanged: (v) => setState(() => _targetCaseId = v),
           ),
@@ -1497,10 +1501,10 @@ class _MassImportScreenState extends State<MassImportScreen>
           TextField(
             key: const Key('mass_import_inbox_title_field'),
             controller: _inboxTitleCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Optional Import Inbox Case Title',
+            decoration: InputDecoration(
+              labelText: l10nOf(context).caseImportInboxTitle,
               isDense: true,
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
         ],
@@ -1516,8 +1520,8 @@ class _MassImportScreenState extends State<MassImportScreen>
           ),
           label: Text(
             (isSingle && _commitMode == 'smart')
-                ? 'Open Chart Now (Unsaved Tab)'
-                : 'Import ${_previewEntries.length} Chart(s)',
+                ? l10nOf(context).caseImportOpenNow
+                : l10nOf(context).caseImportCommit(_previewEntries.length),
           ),
         ),
         const SizedBox(height: 8),
@@ -1525,8 +1529,8 @@ class _MassImportScreenState extends State<MassImportScreen>
           key: const Key('mass_import_report_issue_btn'),
           onPressed: _busy ? null : _reportImportIssue,
           icon: const Icon(PIcons.bug_report_outlined, size: 17),
-          label: const Text(
-            'Report an Import Issue',
+          label: Text(
+            l10nOf(context).caseImportReportIssue,
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -1534,12 +1538,12 @@ class _MassImportScreenState extends State<MassImportScreen>
         ..._previewEntries.take(80).map((e) {
           final label = (e['label'] as String?) ??
               (e['subjectName'] as String?) ??
-              'Chart';
+              l10nOf(context).caseImportChartFallback;
           final y = e['year'];
           final m = e['month'];
           final d = e['day'];
           final ts = e['timeStr'] ?? e['timeType'] ?? '';
-          final loc = e['locationName'] ?? 'Location Unknown';
+          final loc = e['locationName'] ?? l10nOf(context).caseImportLocationUnknown;
           final rodden = e['roddenRating'];
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
@@ -1596,7 +1600,7 @@ class _MassImportScreenState extends State<MassImportScreen>
         }),
         if (_previewEntries.length > 80)
           Text(
-            '+ ${_previewEntries.length - 80} more charts in batch…',
+            l10nOf(context).caseImportMoreCharts(_previewEntries.length - 80),
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
       ],

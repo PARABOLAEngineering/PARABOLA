@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../services/platform_service.dart';
+import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import 'astro_sticker_sheet.dart';
 import 'qr_themes.dart';
@@ -327,6 +328,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
   final _defaults = AppThemeController.instance.workspacePreferences.shareDefaults;
   late bool _includeNotes = _defaults.includeNotes;
   late bool _includeZr = _defaults.includeZr;
+  bool _includePhotos = true;
   late bool _showCode = _defaults.preferChartCode;
   Map<String, dynamic>? _bundle;
   String? _error;
@@ -484,6 +486,7 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
           chart: widget.chartInput,
           includeNotes: _includeNotes,
           includeZr: _includeZr,
+          includePhotos: _includePhotos,
           outputPath: outPath,
         );
         bundlePath = exported.path;
@@ -645,6 +648,19 @@ class _QrShareSheetContentState extends State<_QrShareSheetContent> {
             ],
           ),
           if (_canShowCode) ...[const SizedBox(height: 8), _modeSwitch()],
+          if (widget.caseId != null) ...[
+            const SizedBox(height: 10),
+            Semantics(
+              hint: l10nOf(context).photoShareIncludeHint,
+              child: FilterChip(
+                key: const Key('share_include_photos'),
+                label: Text(l10nOf(context).photoShareIncludeInFile),
+                tooltip: l10nOf(context).photoShareIncludeHint,
+                selected: _includePhotos,
+                onSelected: (v) => setState(() => _includePhotos = v),
+              ),
+            ),
+          ],
           if (_isWholeCaseShare) ...[
             const SizedBox(height: 10),
             Wrap(

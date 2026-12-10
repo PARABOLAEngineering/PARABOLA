@@ -115,6 +115,78 @@ pub fn lookup_asteroid_by_body_id(body_id: i32) -> Option<&'static RawAsteroidEn
     lookup_asteroid_by_mpc(mpc)
 }
 
+/// What the app shows and searches for one asteroid, from JPL's 300 table or, for
+/// every other minor planet, the installed MPCORB catalogue.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsteroidInfo {
+    pub mpc_number: u32,
+    pub naif_id: i32,
+    pub name: String,
+    pub glyph: String,
+    pub orbit_class: String,
+    pub semi_major_au: f64,
+    pub eccentricity: f64,
+    pub max_geo_speed_deg_day: f64,
+    pub from_mpcorb: bool,
+}
+
+pub fn asteroid_info(body_id: i32) -> Option<AsteroidInfo> {
+    if let Some(e) = lookup_asteroid_by_body_id(body_id) {
+        return Some(AsteroidInfo {
+            mpc_number: e.mpc_number,
+            naif_id: e.naif_id,
+            name: e.name.to_string(),
+            glyph: asteroid_glyph(e.mpc_number)
+                .map(str::to_string)
+                .unwrap_or_else(|| format!("#{}", e.mpc_number)),
+            orbit_class: e.orbit_class.as_str().to_string(),
+            semi_major_au: e.semi_major_au,
+            eccentricity: e.eccentricity,
+            max_geo_speed_deg_day: e.max_geo_speed_deg_day,
+            from_mpcorb: false,
+        });
+    }
+    let key = mpc_number_for_body_id(body_id)?;
+    laminar_one::mpcorb::catalog()?.lookup(key).map(|o| mpcorb_asteroid_info(&o))
+}
+
+pub fn is_known_asteroid(body_id: i32) -> bool {
+    asteroid_info(body_id).is_some()
+}
+
+pub fn mpcorb_asteroid_info(o: &laminar_one::mpcorb::MpcorbObject) -> AsteroidInfo {
+    let orbit_class = match o.orbit_type.as_str() {
+        "MBA" | "Phocaea" => "main_belt",
+        "Hungaria" => "hungaria",
+        "Hilda" => "hilda",
+        "Jupiter Trojan" => "trojan",
+        "Distant Object" => "distant",
+        _ => "nea_mars_crosser",
+    };
+    // Upper bound on geocentric motion, for search brackets: (fastest heliocentric
+    // speed + Earth's) over the closest possible distance from Earth.
+    let q = o.a * (1.0 - o.e);
+    let max_geo_speed_deg_day = if q < 1.3 {
+        5.0 // shortcut: near-Earth objects can move faster during close passes; fine for brackets
+    } else {
+        let v_peri = (0.01720209895f64.powi(2) * (2.0 / q - 1.0 / o.a)).sqrt();
+        ((v_peri + 0.0172) / (q - 1.0)).to_degrees()
+    };
+    AsteroidInfo {
+        mpc_number: o.key,
+        naif_id: o.number.map(|n| 2_000_000 + n as i32).unwrap_or(0),
+        name: o.label.clone(),
+        glyph: asteroid_glyph(o.key)
+            .map(str::to_string)
+            .unwrap_or_else(|| o.number.map(|n| format!("#{n}")).unwrap_or_else(|| o.designation.clone())),
+        orbit_class: orbit_class.to_string(),
+        semi_major_au: o.a,
+        eccentricity: o.e,
+        max_geo_speed_deg_day,
+        from_mpcorb: true,
+    }
+}
+
 /// Parses an asteroid specification (`"Eros"`, `"#433"`, `"433"`, `"10433"`) into its canonical SWE ID.
 pub fn parse_asteroid_spec(raw: &str) -> Result<i32, String> {
     let trimmed = raw.trim();
@@ -139,8 +211,24 @@ pub fn parse_asteroid_spec(raw: &str) -> Result<i32, String> {
     {
         return Ok(canonical_body_id_for_mpc(found.mpc_number));
     }
+    // Any other minor planet: number, provisional designation, or exact name in MPCORB.
+    if let Some(cat) = laminar_one::mpcorb::catalog() {
+        // A bare number is a catalogue number, except the body IDs of provisional objects (≥ 10⁹).
+        let key = stripped.parse::<u32>().ok().map(|n| {
+            if n >= 1_000_000_000 { n - laminar_one::bindings::SE_AST_OFFSET } else { n }
+        });
+        if let Some(o) = key.and_then(|k| cat.lookup(k)) {
+            return Ok(o.body_id);
+        }
+        if let Some(o) = cat.search(trimmed, 50).into_iter().find(|o| {
+            o.name.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(trimmed))
+                || o.designation.eq_ignore_ascii_case(trimmed)
+        }) {
+            return Ok(o.body_id);
+        }
+    }
     Err(format!(
-        "Unknown NASA 300-asteroid specification '{raw}' (pass name like 'Eros', '#433', or SWE ID '10433')"
+        "Unknown asteroid '{raw}' (pass a name like 'Eros', a number like '#433', a designation like '2024 AB12', or a body ID like '10433')"
     ))
 }
 

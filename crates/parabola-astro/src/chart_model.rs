@@ -163,6 +163,8 @@ define_ayanamsas! {
     LahiriVp285        => (SE_SIDM_LAHIRI_VP285, "Lahiri VP285"),
     KrishnamurtiVp291  => (SE_SIDM_KRISHNAMURTI_VP291, "Krishnamurti VP291"),
     LahiriIcrc         => (SE_SIDM_LAHIRI_ICRC, "Lahiri ICRC"),
+    RohiniPaksha       => (laminar_one::bindings::PB_SIDM_ROHINI_PAKSHA, "Rohini-paksha (Aldebaran 16\u{00b0}40' Tau)"),
+    Dulakara           => (laminar_one::bindings::PB_SIDM_DULAKARA, "Dulakara (zero 232 CE)"),
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]

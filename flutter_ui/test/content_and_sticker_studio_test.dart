@@ -27,7 +27,8 @@ void main() {
       expect(find.byKey(const Key('studio_stickers_row')), findsOneWidget);
       expect(find.byKey(const Key('studio_motion_row')), findsOneWidget);
       final notes = find.byKey(const Key('share_default_notes'));
-      await t.ensureVisible(notes);
+      // The hub is a lazy list; scroll the switch into being before tapping it.
+      await t.scrollUntilVisible(notes, 200, scrollable: find.byType(Scrollable).first);
       await t.tap(notes);
       await t.pump();
       final d = AppThemeController.instance.workspacePreferences.shareDefaults;

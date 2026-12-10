@@ -191,7 +191,7 @@ pub fn read_compatibility_in(
         65..=79 => "a warm, promising match",
         50..=64 => "a real connection, with things to work on",
         35..=49 => "a challenging match that can grow you both",
-        _ => "a tough match",
+        _ => "a tough match that asks real effort of you both",
     }
     ;
     let verdict = l.tr(verdict);
@@ -451,7 +451,7 @@ const PHRASES: &[(&str, &str, &str)] = &[
     ("a warm, promising match", "स्नेह भरी, आशाजनक जोड़ी", "அன்பான, நம்பிக்கையூட்டும் பொருத்தம்"),
     ("a real connection, with things to work on", "सच्चा जुड़ाव, कुछ बातों पर काम ज़रूरी", "உண்மையான பிணைப்பு, சில விஷயங்களில் உழைப்பு தேவை"),
     ("a challenging match that can grow you both", "चुनौती भरी जोड़ी, जो दोनों को निखार सकती है", "சவாலான பொருத்தம், இருவரையும் வளர்க்கக்கூடியது"),
-    ("a tough match", "कठिन जोड़ी", "கடினமான பொருத்தம்"),
+    ("a tough match that asks real effort of you both", "कठिन जोड़ी, जिसमें दोनों को सच्ची मेहनत करनी होगी", "கடினமான பொருத்தம், இருவரின் உண்மையான முயற்சி தேவை"),
 ];
 
 fn capitalise(s: &str) -> String {

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
@@ -67,6 +68,19 @@ const List<(String, String, String)> _kMoonPhaseDefs = [
   ('lastQuarter', 'Last Quarter', '🌗'),
   ('waningCrescent', 'Waning Crescent', '🌘'),
 ];
+
+/// Moon phase names, by English label (the core reports the same labels).
+String _phaseName(AppLocalizations l, String english) => switch (english) {
+      'New Moon' => l.featPsPhaseNewMoon,
+      'Waxing Crescent' => l.featPsPhaseWaxingCrescent,
+      'First Quarter' => l.featPsPhaseFirstQuarter,
+      'Waxing Gibbous' => l.featPsPhaseWaxingGibbous,
+      'Full Moon' => l.featPsPhaseFullMoon,
+      'Waning Gibbous' => l.featPsPhaseWaningGibbous,
+      'Last Quarter' => l.featPsPhaseLastQuarter,
+      'Waning Crescent' => l.featPsPhaseWaningCrescent,
+      _ => english,
+    };
 
 class _EditableClause {
   int bodyA;
@@ -163,6 +177,7 @@ class PatternSearchScreen extends StatefulWidget {
 class _PatternSearchScreenState extends State<PatternSearchScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  AppLocalizations get _l => l10nOf(context);
   bool _argsParsed = false;
 
   String? _caseId;
@@ -408,7 +423,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
   Future<void> _runSearch() async {
     if (!ParabolaBridge.isAvailable) {
       setState(() {
-        _searchError = 'Laminar One / Rust engine is unavailable in this environment.';
+        _searchError = _l.featPsEngineUnavailable;
       });
       return;
     }
@@ -438,7 +453,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
   Future<void> _saveCurrentAsWatch() async {
     if (!ParabolaBridge.isAvailable) return;
     final ctrl = TextEditingController(
-      text: _caseTitle != null ? 'Watch • $_caseTitle' : 'Custom Celestial Pattern Watch',
+      text: _caseTitle != null ? _l.featPsWatchDefaultCase(_caseTitle!) : _l.featPsWatchDefault,
     );
     String title = '';
     try {
@@ -446,18 +461,18 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: AppTheme.surface,
-          title: const Text('Save Pattern Alert Watch'),
+          title: Text(_l.featPsSaveWatchTitle),
           content: TextField(
             controller: ctrl,
-            decoration: const InputDecoration(labelText: 'Watch Label'),
+            decoration: InputDecoration(labelText: _l.featPsWatchLabel),
           ),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+                child: Text(_l.actionCancel)),
             ElevatedButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Save')),
+                child: Text(_l.actionSave)),
           ],
         ),
       );
@@ -469,7 +484,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
     try {
       final watches = ParabolaBridge().savePatternWatch({
         'id': '',
-        'title': title.isEmpty ? 'Celestial Watch' : title,
+        'title': title.isEmpty ? _l.featPsWatchFallback : title,
         'enabled': true,
         if (_caseId != null) 'caseId': _caseId,
         if (_chartId != null) 'chartId': _chartId,
@@ -482,12 +497,12 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
       await _evaluateAlerts();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Saved Pattern Watch rule for push monitoring.')),
+        SnackBar(content: Text(_l.featPsWatchSaved)),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Could not save watch: $e')));
+          .showSnackBar(SnackBar(content: Text(_l.featPsWatchSaveFailed('$e'))));
     }
   }
 
@@ -529,15 +544,15 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
     if (!mounted) return;
     setState(() {
       _lastAlertStatusMsg = ok
-          ? 'Dispatched notification for $title ($deepLink)'
-          : 'Alert queued in-app (OS notification permission/daemon unavailable)';
+          ? _l.featPsDispatched(title, deepLink)
+          : _l.featPsQueued;
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           ok
-              ? 'Push notification sent: $title'
-              : 'Notification preview prepared (tap KB link to read guide)',
+              ? _l.featPsPushSent(title)
+              : _l.featPsPreview,
         ),
       ),
     );
@@ -583,8 +598,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'PATTERN & RETURN SEARCH',
+        title: Text(
+          _l.featPsTitle,
           overflow: TextOverflow.ellipsis,
         ),
         actions: const [LanguageQuickToggleButton()],
@@ -592,10 +607,10 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           controller: _tabController,
           isScrollable: true,
           tabAlignment: TabAlignment.start,
-          tabs: const [
-            Tab(text: 'ASPECT & EPOCH SEARCH'),
-            Tab(text: 'RETURNS & PUSH ALERTS'),
-            Tab(text: 'KNOWLEDGEBASE'),
+          tabs: [
+            Tab(text: _l.featPsTabAspect),
+            Tab(text: _l.featPsTabReturns),
+            Tab(text: _l.featPsTabKb),
           ],
         ),
       ),
@@ -673,7 +688,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'CHART / SUBJECT CONTEXT (OPTIONAL FOR RETURNS & TWIN SEARCH)',
+                    _l.featPsContext,
                     style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 10,
@@ -695,21 +710,21 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                             value: _vaultCases.any((c) => c['id'] == _caseId)
                                 ? _caseId
                                 : null,
-                            hint: const Text(
-                              'Select Saved Case (for Saturn Return, etc.)',
+                            hint: Text(
+                              _l.featPsSelectCase,
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
-                              style: TextStyle(fontSize: 12),
+                              style: const TextStyle(fontSize: 12),
                             ),
                             dropdownColor: AppTheme.surfaceHighlight,
                             items: [
-                              const DropdownMenuItem<String?>(
+                              DropdownMenuItem<String?>(
                                 value: null,
                                 child: Text(
-                                  'None (Sky-Only Global Search)',
+                                  _l.featPsNoCase,
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
-                                  style: TextStyle(fontSize: 12),
+                                  style: const TextStyle(fontSize: 12),
                                 ),
                               ),
                               ..._vaultCases.map(
@@ -742,8 +757,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                         ActionChip(
                           avatar: Icon(PIcons.auto_graph_rounded,
                               size: 16, color: AppTheme.secondary),
-                          label: const Text('Match Chart\'s Sky Pattern',
-                              style: TextStyle(fontSize: 11)),
+                          label: Text(_l.featPsMatchChart,
+                              style: const TextStyle(fontSize: 11)),
                           onPressed: () =>
                               _matchSourceChartPattern(runSearchAfter: true),
                         ),
@@ -759,16 +774,16 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           spacing: 6,
           runSpacing: 6,
           children: [
-            _presetChip('Great Conjunction (♃☌♄)', 'great_conjunction'),
-            _presetChip('Saturn–Pluto (♄☌♇)', 'saturn_pluto_conjunction'),
-            _presetChip('Uranus–Pluto □', 'uranus_pluto_square'),
-            _presetChip('Outer Triple (♅☌♆☌♇)', 'outer_triple_conjunction'),
-            _presetChip('Full Moon ♂□♄', 'full_moon_t_square'),
+            _presetChip(_l.featPsPresetGreatConj, 'great_conjunction'),
+            _presetChip(_l.featPsPresetSaturnPluto, 'saturn_pluto_conjunction'),
+            _presetChip(_l.featPsPresetUranusPluto, 'uranus_pluto_square'),
+            _presetChip(_l.featPsPresetOuterTriple, 'outer_triple_conjunction'),
+            _presetChip(_l.featPsPresetFullMoonT, 'full_moon_t_square'),
             if (hasChartContext) ...[
-              _presetChip('Saturn Return (5° Approaching)', 'saturn_return_approaching'),
-              _presetChip('Jupiter Return', 'jupiter_return'),
-              _presetChip('Uranus Opposition', 'uranus_opposition'),
-              _presetChip('Nodal Return', 'nodal_return'),
+              _presetChip(_l.featPsPresetSaturnReturn, 'saturn_return_approaching'),
+              _presetChip(_l.featPsPresetJupiterReturn, 'jupiter_return'),
+              _presetChip(_l.featPsPresetUranusOpp, 'uranus_opposition'),
+              _presetChip(_l.featPsPresetNodalReturn, 'nodal_return'),
             ],
           ],
         ),
@@ -786,7 +801,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'ASPECT COMBINATION',
+                      _l.featPsCombination,
                       style: TextStyle(
                         color: AppTheme.secondary,
                         fontSize: 11,
@@ -795,7 +810,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       ),
                     ),
                     ..._choiceStrip<String>(
-                      const [('all', 'ALL (AND)'), ('any', 'ANY (OR)')],
+                      [('all', _l.featPsAll), ('any', _l.featPsAny)],
                       _matchMode,
                       (v) => _matchMode = v,
                     ),
@@ -808,7 +823,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                         });
                       },
                       icon: const Icon(PIcons.add_circle_outline, size: 16),
-                      label: const Text('Add Clause'),
+                      label: Text(_l.featPsAddClause),
                     ),
                   ],
                 ),
@@ -831,7 +846,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   key: const Key('separate_by_moon_phase_switch'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    'Separate Results by Moon Phases',
+                    _l.featPsSeparatePhases,
                     style: TextStyle(
                       color: AppTheme.text,
                       fontSize: 13,
@@ -839,7 +854,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     ),
                   ),
                   subtitle: Text(
-                    'Splits multi-week/multi-month transits at exact 45° lunar octants and groups matches by Moon phase.',
+                    _l.featPsSeparatePhasesSub,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                   ),
                   value: _separateByMoonPhase,
@@ -853,9 +868,9 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       final selected = _selectedMoonPhases.contains(p.$1);
                       return FilterChip(
                         label: Semantics(
-                          label: '${p.$2} Moon phase filter',
+                          label: _l.featPsPhaseFilter(_phaseName(_l, p.$2)),
                           excludeSemantics: true,
-                          child: Text('${p.$3} ${p.$2}',
+                          child: Text('${p.$3} ${_phaseName(_l, p.$2)}',
                               style: const TextStyle(fontSize: 11)),
                         ),
                         selected: selected,
@@ -871,8 +886,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       );
                     }),
                     FilterChip(
-                      label: const Text('Eclipse Only',
-                          style: TextStyle(fontSize: 11)),
+                      label: Text(_l.featPsEclipseOnly,
+                          style: const TextStyle(fontSize: 11)),
                       selected: _eclipseOnly,
                       onSelected: (v) => setState(() => _eclipseOnly = v),
                     ),
@@ -891,7 +906,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)',
+                  _l.featPsHorizon,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 10,
@@ -904,11 +919,11 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   spacing: 6,
                   runSpacing: 6,
                   children: _choiceStrip<String>(
-                    const [
-                      ('all_time', 'All Time (13,200 BCE – 17,191 CE)'),
-                      ('pm500', '±500 Years'),
+                    [
+                      ('all_time', _l.featPsAllTime),
+                      ('pm500', _l.featPsPm500),
                       ('modern', '1900 – 2100'),
-                      ('custom', 'Custom Years'),
+                      ('custom', _l.featPsCustomYears),
                     ],
                     _spanPreset,
                     (v) => _spanPreset = v,
@@ -922,8 +937,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                         child: TextField(
                           controller: _startYearCtrl,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                              labelText: 'Start Year (neg = BCE)'),
+                          decoration: InputDecoration(
+                              labelText: _l.featPsStartYear),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -932,7 +947,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                           controller: _endYearCtrl,
                           keyboardType: TextInputType.number,
                           decoration:
-                              const InputDecoration(labelText: 'End Year'),
+                              InputDecoration(labelText: _l.featPsEndYear),
                         ),
                       ),
                     ],
@@ -945,10 +960,10 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     ..._choiceStrip<String>(
-                      const [
-                        ('nearest', 'Nearest'),
-                        ('forward', 'Chronological'),
-                        ('backward', 'Reverse'),
+                      [
+                        ('nearest', _l.featPsNearest),
+                        ('forward', _l.featPsChronological),
+                        ('backward', _l.featPsReverse),
                       ],
                       _scanDirection,
                       (v) => _scanDirection = v,
@@ -959,7 +974,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       items: const [16, 32, 48, 96, 200]
                           .map((n) => DropdownMenuItem(
                               value: n,
-                              child: Text('Max $n', style: TextStyle(fontSize: 12))))
+                              child: Text(_l.featPsMax(n), style: const TextStyle(fontSize: 12))))
                           .toList(),
                       onChanged: (v) {
                         if (v != null) setState(() => _maxResults = v);
@@ -983,15 +998,15 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                             )
                           : const Icon(PIcons.saved_search_rounded, size: 18),
                       label: Text(_searching
-                          ? 'SCANNING DE441...'
-                          : 'SEARCH ACROSS TIME'),
+                          ? _l.featPsScanning
+                          : _l.featPsSearchTime),
                     ),
                     OutlinedButton.icon(
                       key: const Key('save_pattern_watch_btn'),
                       onPressed: _saveCurrentAsWatch,
                       icon: const Icon(PIcons.notifications_active_outlined,
                           size: 16),
-                      label: const Text('Save Alert Watch'),
+                      label: Text(_l.featPsSaveWatch),
                     ),
                   ],
                 ),
@@ -1027,7 +1042,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${res['totalMatches']} MATCHES  •  ${((res['elapsedMs'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(1)} ms  •  ${res['coarseEvaluations']} evals',
+                  _l.featPsMatchesBanner('${res['totalMatches']}', ((res['elapsedMs'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(1), '${res['coarseEvaluations']}'),
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -1068,10 +1083,10 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Semantics(
-                        label: '${grp['label']} lunar phase, ${grp['matchCount']} matches',
+                        label: _l.featPsGroupLabel(_phaseName(_l, '${grp['label']}'), '${grp['matchCount']}'),
                         excludeSemantics: true,
                         child: Text(
-                          '${grp['symbol']} ${grp['label']}',
+                          '${grp['symbol']} ${_phaseName(_l, '${grp['label']}')}',
                           style: TextStyle(
                             color: AppTheme.text,
                             fontWeight: FontWeight.w700,
@@ -1088,7 +1103,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   ),
                   trailing: kl != null
                       ? IconButton(
-                          tooltip: 'Read ${grp['label']} Knowledgebase Guide',
+                          tooltip: _l.featPsReadGuide(_phaseName(_l, '${grp['label']}')),
                           icon: Icon(PIcons.menu_book_rounded,
                               color: AppTheme.secondary, size: 18),
                           onPressed: () => _openKb((kl['slug'] as String?) ?? ''),
@@ -1098,7 +1113,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       ? [
                           Padding(
                             padding: EdgeInsets.all(12),
-                            child: Text('No matches in this lunar phase.',
+                            child: Text(_l.featPsNoPhaseMatches,
                                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
                           ),
                         ]
@@ -1142,7 +1157,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
         items: [
           for (final id in _kBodyIds)
             DropdownMenuItem(
-                value: id, child: label(bodyGlyph(names[id] ?? ''), names[id] ?? '$id')),
+                value: id, child: label(bodyGlyph(names[id] ?? ''), localizeAstroName(_l, names[id] ?? '$id'))),
           if (isMidpointId(safeValue))
             DropdownMenuItem(
               value: safeValue,
@@ -1151,7 +1166,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             ),
           DropdownMenuItem(
             value: _kPickMidpoint,
-            child: label('+', 'Midpoint…'),
+            child: label('+', _l.featPsMidpoint),
           ),
         ],
         onChanged: (v) async {
@@ -1199,7 +1214,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   items: _kAspectOptions
                       .map((a) => DropdownMenuItem(
                           value: a.$1,
-                          child: Text('${a.$3} ${a.$2}',
+                          child: Text('${a.$3} ${localizeAstroPhrase(_l, a.$2)}',
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                               style: const TextStyle(fontSize: 12))))
@@ -1210,7 +1225,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                 ),
               ),
               ChoiceChip(
-                label: Text(c.isFixedDegree ? 'Natal/Fixed°' : 'Sky Body',
+                label: Text(c.isFixedDegree ? _l.featPsNatalFixed : _l.featPsSkyBody,
                     style: const TextStyle(fontSize: 11)),
                 selected: c.isFixedDegree,
                 onSelected: (v) => setState(() => c.isFixedDegree = v),
@@ -1224,8 +1239,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     key: ValueKey('clause_lon_$cid'),
                     initialValue: c.fixedDeg.toStringAsFixed(2),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(
-                      labelText: 'Lon °',
+                    decoration: InputDecoration(
+                      labelText: _l.featPsLon,
                       isDense: true,
                     ),
                     onChanged: (v) {
@@ -1243,8 +1258,8 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   key: ValueKey('clause_orb_$cid'),
                   initialValue: c.orbDeg.toStringAsFixed(1),
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(
-                    labelText: 'Orb °',
+                  decoration: InputDecoration(
+                    labelText: _l.featPsOrb,
                     isDense: true,
                   ),
                   onChanged: (v) {
@@ -1254,13 +1269,13 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                 ),
               ),
               FilterChip(
-                label: const Text('Applying Only', style: TextStyle(fontSize: 10)),
+                label: Text(_l.featPsApplyingOnly, style: const TextStyle(fontSize: 10)),
                 selected: c.applyingOnly,
                 onSelected: (v) => setState(() => c.applyingOnly = v),
               ),
               if (_clauses.length > 1)
                 IconButton(
-                  tooltip: 'Remove clause',
+                  tooltip: _l.featPsRemoveClause,
                   icon: Icon(PIcons.close, size: 16, color: AppTheme.error),
                   onPressed: () => setState(() => _clauses.removeAt(idx)),
                 ),
@@ -1307,7 +1322,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  '${m['moonPhaseLabel']} (${((m['moonIlluminationPct'] as num?) ?? 0).toStringAsFixed(0)}%)',
+                  '${_phaseName(_l, '${m['moonPhaseLabel']}')} (${((m['moonIlluminationPct'] as num?) ?? 0).toStringAsFixed(0)}%)',
                   style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 10,
@@ -1322,7 +1337,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    'ECLIPSE: ${m['eclipseKind'] ?? ''}',
+                    _l.featPsEclipse('${m['eclipseKind'] ?? ''}'),
                     style: TextStyle(
                         color: AppTheme.gold,
                         fontSize: 10,
@@ -1333,7 +1348,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           ),
           const SizedBox(height: 4),
           Text(
-            'Window: ${m['startDateUtc']}  →  ${m['endDateUtc']}  (${((m['durationDays'] as num?) ?? 0).toStringAsFixed(1)}d, peak orb ${((m['peakMaxOrbDeg'] as num?) ?? 0).toStringAsFixed(2)}°)',
+            _l.featPsWindow('${m['startDateUtc']}', '${m['endDateUtc']}', ((m['durationDays'] as num?) ?? 0).toStringAsFixed(1), ((m['peakMaxOrbDeg'] as num?) ?? 0).toStringAsFixed(2)),
             style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
           ),
           if (snaps.isNotEmpty) ...[
@@ -1341,7 +1356,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             ...snaps.map((s) {
               final rx = s['bodyARetrograde'] == true ? ' ℞' : '';
               return Text(
-                '• ${s['bodyAName']}$rx ${s['aspectName']} ${s['targetLabel']} • ${s['bodyASignName']} (${((s['orbErrorDeg'] as num?) ?? 0).toStringAsFixed(2)}° ${s['isApplying'] == true ? 'applying' : 'separating'})',
+                '• ${localizeAstroName(_l, '${s['bodyAName']}')}$rx ${localizeAstroPhrase(_l, '${s['aspectName']} ${s['targetLabel']}')} • ${localizeAstroName(_l, '${s['bodyASignName']}')} (${((s['orbErrorDeg'] as num?) ?? 0).toStringAsFixed(2)}° ${s['isApplying'] == true ? _l.featPsApplying : _l.featPsSeparating})',
                 style: TextStyle(color: AppTheme.text, fontSize: 12),
               );
             }),
@@ -1356,7 +1371,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     (p) => Chip(
                       visualDensity: AppDensity.compact,
                       label: Text(
-                        'Pass ${p['passNumber']}: ${p['dateUtc']}${p['bodyARetrograde'] == true ? ' ℞' : ''}',
+                        '${_l.featPsPass('${p['passNumber']}', '${p['dateUtc']}')}${p['bodyARetrograde'] == true ? ' ℞' : ''}',
                         style: const TextStyle(fontSize: 10),
                       ),
                     ),
@@ -1372,7 +1387,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               OutlinedButton.icon(
                 onPressed: () => _openMatchInChart(m),
                 icon: const Icon(PIcons.track_changes, size: 14),
-                label: const Text('Open Chart', style: TextStyle(fontSize: 11)),
+                label: Text(_l.featPsOpenChart, style: const TextStyle(fontSize: 11)),
               ),
               ..._kbActionChips(kLinks, limit: 3),
             ],
@@ -1396,7 +1411,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS',
+                  _l.featPsUpcoming,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -1406,7 +1421,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.',
+                  _l.featPsUpcomingSub,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
@@ -1418,12 +1433,12 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     DropdownButton<double>(
                       value: _alertLookaheadDays,
                       dropdownColor: AppTheme.surfaceHighlight,
-                      items: const [
-                        (30.0, 'Next 30 days'),
-                        (180.0, 'Next 6 months'),
-                        (365.0, 'Next 1 year'),
-                        (730.0, 'Next 2 years'),
-                        (1825.0, 'Next 5 years'),
+                      items: [
+                        (30.0, _l.featPsNext30d),
+                        (180.0, _l.featPsNext6m),
+                        (365.0, _l.featPsNext1y),
+                        (730.0, _l.featPsNext2y),
+                        (1825.0, _l.featPsNext5y),
                       ]
                           .map((e) => DropdownMenuItem(
                               value: e.$1,
@@ -1440,7 +1455,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                       key: const Key('refresh_alerts_btn'),
                       onPressed: _loadingAlerts ? null : _evaluateAlerts,
                       icon: const Icon(PIcons.refresh, size: 16),
-                      label: const Text('Scan Alerts'),
+                      label: Text(_l.featPsScanAlerts),
                     ),
                   ],
                 ),
@@ -1463,7 +1478,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.',
+                _l.featPsNoAlerts,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             ),
@@ -1474,9 +1489,9 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
             final a = entry.value;
             final stage = (a['stage'] as String?) ?? 'active_window';
             final stageBadge = switch (stage) {
-              'about_to_begin' => ('ABOUT TO BEGIN', AppTheme.gold),
-              'exact_imminent' => ('EXACT IMMINENT', AppTheme.error),
-              _ => ('ACTIVE WINDOW', AppTheme.success),
+              'about_to_begin' => (_l.featPsAboutToBegin, AppTheme.gold),
+              'exact_imminent' => (_l.featPsExactImminent, AppTheme.error),
+              _ => (_l.featPsActiveWindow, AppTheme.success),
             };
             final kLinks = asMapList(a['knowledgeLinks']);
 
@@ -1527,7 +1542,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Enters orb: ${a['windowStartUtc']}  •  Peak: ${a['peakDateUtc']}  •  Exits: ${a['windowEndUtc']}',
+                      _l.featPsAlertDates('${a['windowStartUtc']}', '${a['peakDateUtc']}', '${a['windowEndUtc']}'),
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                     ),
                     const SizedBox(height: 10),
@@ -1542,7 +1557,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                           onPressed: () => _dispatchAlertNotification(a),
                           icon: const Icon(PIcons.notifications_active_rounded,
                               size: 16),
-                          label: const Text('Send Push Notification'),
+                          label: Text(_l.featPsSendPush),
                         ),
                         ..._kbActionChips(kLinks, showSlug: true),
                       ],
@@ -1555,7 +1570,7 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
         if (_watches.isNotEmpty) ...[
           const SizedBox(height: 14),
           Text(
-            'SAVED CUSTOM PATTERN WATCH RULES',
+            _l.featPsSavedRules,
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 11,
@@ -1567,13 +1582,13 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           ..._watches.map(
             (w) => Card(
               child: ListTile(
-                title: Text((w['title'] as String?) ?? 'Watch',
+                title: Text((w['title'] as String?) ?? _l.featPsWatch,
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                 subtitle: Text(
-                    'Lookahead: ${((w['lookaheadDays'] as num?) ?? 365).toInt()} days',
+                    _l.featPsLookahead(((w['lookaheadDays'] as num?) ?? 365).toInt()),
                     style: TextStyle(fontSize: 11, color: AppTheme.textMuted)),
                 trailing: IconButton(
-                  tooltip: 'Delete saved watch',
+                  tooltip: _l.featPsDeleteWatch,
                   icon: Icon(PIcons.delete_outline, color: AppTheme.error),
                   onPressed: () {
                     final updated =

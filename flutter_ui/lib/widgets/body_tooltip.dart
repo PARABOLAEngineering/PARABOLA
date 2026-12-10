@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../data/zodiac_kb_catalog.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
+import '../l10n/parabola_l10n.dart';
 import '../screens/chart_wheel_painter.dart'
     show kAspectGlyphs, formatChartDegreeLabel;
 import '../theme.dart';
@@ -20,11 +23,14 @@ class BodyTooltipData {
   /// 1..12, or null when the chart has no houses.
   final int? house;
 
-  /// The chart's aspects: maps with bodyA, bodyB, type, orb.
+  /// The chart's aspects: maps with bodyA, bodyB, aspectName (or type), orbDeg (or orb).
   final List<Map<String, dynamic>> aspects;
 
   /// The core's essential dignity ("Domicile", "Exaltation & ...", ...), or null.
   final String? dignity;
+
+  /// Jaimini chara-karaka role ("AK" … "DK"), or null.
+  final String? karaka;
 
   const BodyTooltipData({
     required this.name,
@@ -33,13 +39,16 @@ class BodyTooltipData {
     this.house,
     this.aspects = const [],
     this.dignity,
+    this.karaka,
   });
 
   factory BodyTooltipData.fromPlanet(
     Map<String, dynamic> p, {
     List<Map<String, dynamic>> aspects = const [],
     bool hasHouses = true,
+    String? karaka,
   }) => BodyTooltipData(
+    karaka: karaka,
     name: (p['name'] as String?) ?? '',
     lon: (p['lon'] as num?)?.toDouble() ?? 0,
     speedLon: (p['speedLon'] as num?)?.toDouble(),
@@ -152,6 +161,8 @@ class BodyTooltipCard extends StatefulWidget {
 class _BodyTooltipCardState extends State<BodyTooltipCard> {
   late final List<_Page> _trail = [_BodyPage(widget.data)];
 
+  AppLocalizations get _l => l10nOf(context);
+
   void _push(_Page p) => setState(() => _trail.add(p));
   void _openSlug(String slug) {
     final a = resolveKnowledgeArticle(slug);
@@ -208,7 +219,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
           if (_trail.length > 1)
             IconButton(
               key: const Key('body_tooltip_back'),
-              tooltip: 'Back',
+              tooltip: _l.actionBack,
               icon: const Icon(PIcons.arrow_back_rounded, size: 18),
               onPressed: () => setState(_trail.removeLast),
             )
@@ -230,7 +241,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
                               () => _trail.removeRange(i + 1, _trail.length),
                             ),
                       child: Text(
-                        _trail[i].crumb,
+                        _trail[i] is _BodyPage ? localizeAstroName(_l, _trail[i].crumb) : _trail[i].crumb,
                         style: i == _trail.length - 1
                             ? muted.copyWith(
                                 color: AppTheme.text,
@@ -246,7 +257,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
           ),
           IconButton(
             key: const Key('body_tooltip_close'),
-            tooltip: 'Close',
+            tooltip: _l.actionClose,
             icon: const Icon(PIcons.close_rounded, size: 18),
             onPressed: widget.onClose,
           ),
@@ -284,7 +295,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
               child: Image.asset(
                 img,
                 fit: BoxFit.cover,
-                semanticLabel: 'Photo: ${_shortTitle(a!)}',
+                semanticLabel: _l.chartPhotoOf(_shortTitle(a!)),
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
@@ -360,7 +371,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _heading('Go deeper'),
+        _heading(_l.chartGoDeeper),
         Wrap(
           spacing: 6,
           runSpacing: 2,
@@ -384,7 +395,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
         showKnowledgebaseArticleSheet(context, slug: slug);
       },
       icon: const Icon(PIcons.menu_book_rounded, size: 15),
-      label: const Text('Full article'),
+      label: Text(_l.chartFullArticle),
     ),
   );
 
@@ -400,15 +411,18 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
           for (final asp in d.aspects)
             if (asp['bodyA'] == d.name || asp['bodyB'] == d.name) asp,
         ]..sort(
-          (x, y) => ((x['orb'] as num?) ?? 99).abs().compareTo(
-            ((y['orb'] as num?) ?? 99).abs(),
-          ),
+          (x, y) => (_orbOf(x) ?? 99).abs().compareTo((_orbOf(y) ?? 99).abs()),
         );
+    final l = _l;
+    final en = l.localeName.startsWith('en');
+    final name = localizeAstroName(l, d.name);
+    final signName = localizeAstroName(l, sign.name);
+    final houseOrdinal = house == null ? '' : (en ? house.ordinal : '${d.house}');
     final position = [
       formatChartDegreeLabel(d.lon, includeSignGlyph: true),
-      sign.name,
-      if (house != null) '${house.ordinal} house',
-      if (d.retrograde) '℞ retrograde',
+      signName,
+      if (house != null) l.chartHouseOrdinal(houseOrdinal),
+      if (d.retrograde) '℞ ${l.chartRetrogradeWord}',
     ].join(' · ');
 
     return Column(
@@ -432,7 +446,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    d.name,
+                    name,
                     style: TextStyle(
                       color: AppTheme.text,
                       fontSize: 18,
@@ -453,23 +467,29 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
           ],
         ),
         _photo(a),
-        if (a != null) ...[_heading('What it means'), _excerpts(a)],
-        _heading('In this chart'),
+        if (a != null) ...[_heading(l.chartWhatItMeans), _excerpts(a)],
+        _heading(l.chartInThisChart),
         _placement(
-          '${sign.glyph} In ${sign.name}',
-          _signLine(d.name, sign, d.dignity),
-          _tag('${sign.glyph} ${sign.name}', slug: sign.slugUri),
+          '${sign.glyph} ${l.chartInSign(signName)}',
+          _signLine(l, name, sign, d.dignity),
+          _tag('${sign.glyph} $signName', slug: sign.slugUri),
         ),
         if (house != null)
           _placement(
-            'In the ${house.ordinal} house',
+            l.chartInHouseOrdinal(houseOrdinal),
             '${house.angularity}. ${_firstSentences(house.overview, 1)}',
-            _tag('House ${house.roman}', slug: house.slugUri),
+            _tag(l.chartHouseN(house.roman), slug: house.slugUri),
+          ),
+        if (kKarakaRoles[d.karaka] case final k?)
+          _placement(
+            l.chartJaiminiKaraka,
+            l.chartKarakaSentence(name, k.name, '${d.karaka}', k.meaning),
+            _tag(k.name, slug: k.slug),
           ),
         if (mine.isNotEmpty)
           _placement(
-            'Aspects',
-            'How ${d.name} works with other bodies here, tightest first.',
+            l.inspectorAspectsHeading,
+            l.chartBodyAspectsIntro(name),
             Wrap(
               spacing: 6,
               runSpacing: 2,
@@ -479,12 +499,12 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
                     final other = asp['bodyA'] == d.name
                         ? asp['bodyB'] as String
                         : asp['bodyA'] as String;
-                    final type = (asp['type'] as String?) ?? '';
-                    final orb = ((asp['orb'] as num?) ?? 0)
-                        .abs()
-                        .toStringAsFixed(1);
+                    final type = ((asp['aspectName'] ?? asp['type']) as String?) ?? '';
+                    final orbVal = _orbOf(asp);
+                    // No orb in the data: show none rather than a fake exact 0.0°.
+                    final orb = orbVal == null ? '' : ' ${formatDecimal(orbVal.abs(), 1)}°';
                     return _tag(
-                      '${kAspectGlyphs[type] ?? type} ${bodyGlyph(other)} $other $orb°',
+                      '${kAspectGlyphs[type] ?? localizeAstroName(l, type)} ${bodyGlyph(other)} ${localizeAstroName(l, other)}$orb',
                       slug: knowledgeSlugForAspectName(type),
                       keySuffix: 'aspect_$other',
                     );
@@ -498,17 +518,34 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
   }
 
   /// Element, modality, rulership and the body's dignity in [sign].
-  static String _signLine(String body, ZodiacSignKbMeta sign, String? coreDignity) {
+  static String _signLine(AppLocalizations l, String body, ZodiacSignKbMeta sign, String? coreDignity) {
+    String n(String s) => localizeAstroName(l, s);
     // "Domicile & Exaltation" reads as domicile, "Detriment & Fall" as detriment.
     final dignity = switch (coreDignity?.split(' & ').first) {
-      'Domicile' => '$body is at home here (domicile): its nature flows freely.',
-      'Exaltation' => '$body is exalted here: honoured and at its best.',
-      'Detriment' => '$body is in detriment here: working against the sign\'s grain.',
-      'Fall' => '$body is in fall here: its expression is muted.',
-      _ => '$body acts through ${sign.name}\'s style, guided by its ruler ${sign.traditionalRuler}.',
+      'Domicile' => l.chartDignityDomicile(body),
+      'Exaltation' => l.chartDignityExaltation(body),
+      'Detriment' => l.chartDignityDetriment(body),
+      'Fall' => l.chartDignityFall(body),
+      _ => l.chartDignityPeregrine(body, n(sign.name), n(sign.traditionalRuler)),
     };
-    return '${sign.element} · ${sign.modality.split(' ').first} · ruled by '
-        '${sign.traditionalRuler}${sign.modernRuler != null ? ' (modern: ${sign.modernRuler})' : ''}. $dignity';
+    final modality = sign.modality.split(' ').first;
+    final element = switch (sign.element) {
+      'Fire' => l.chartElementFire,
+      'Earth' => l.chartElementEarth,
+      'Air' => l.chartElementAir,
+      'Water' => l.chartElementWater,
+      final e => e,
+    };
+    final mode = switch (modality) {
+      'Cardinal' => l.chartModalityCardinal,
+      'Fixed' => l.chartModalityFixed,
+      'Mutable' => l.chartModalityMutable,
+      final m => m,
+    };
+    final ruler = sign.modernRuler != null
+        ? l.chartRuledByModern(n(sign.traditionalRuler), n(sign.modernRuler!))
+        : l.chartRuledBy(n(sign.traditionalRuler));
+    return '$element · $mode · $ruler. $dignity';
   }
 
   Widget _placement(String title, String text, Widget tags) => Padding(
@@ -542,7 +579,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
 
   Widget _articlePage(String slug) {
     final a = resolveKnowledgeArticle(slug);
-    if (a == null) return _para('This article is not available.');
+    if (a == null) return _para(_l.chartArticleUnavailable);
     final symbol = (a['symbol'] as String?) ?? '';
     final subtitle = (a['subtitle'] as String?) ?? '';
     return Column(
@@ -583,7 +620,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
             ),
           ),
         _photo(a),
-        _heading('Key ideas'),
+        _heading(_l.chartKeyIdeas),
         _excerpts(a),
         _tags(a),
         _openFull(slug),
@@ -607,8 +644,8 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
         const SizedBox(height: 4),
         Text(
           items.isEmpty
-              ? 'Nothing else is filed under this tag yet.'
-              : 'Articles that mention it:',
+              ? _l.chartTagEmpty
+              : _l.chartTagArticles,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
         const SizedBox(height: 6),
@@ -644,3 +681,18 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
     );
   }
 }
+
+/// The core sends `orbDeg`; older callers and fixtures use `orb`.
+num? _orbOf(Map<String, dynamic> asp) => (asp['orbDeg'] ?? asp['orb']) as num?;
+
+/// Jaimini chara karakas, highest degree first; slugs match the core's knowledge base.
+const Map<String, ({String name, String meaning, String slug})> kKarakaRoles = {
+  'AK': (name: 'Atmakaraka', meaning: 'the soul and the self, king of the chart.', slug: 'kb://traditions/karaka-atmakaraka'),
+  'AmK': (name: 'Amatyakaraka', meaning: 'career, counsel and livelihood.', slug: 'kb://traditions/karaka-amatyakaraka'),
+  'BK': (name: 'Bhratrikaraka', meaning: 'siblings and courage.', slug: 'kb://traditions/karaka-bhratrikaraka'),
+  'MK': (name: 'Matrikaraka', meaning: 'mother, home and education.', slug: 'kb://traditions/karaka-matrikaraka'),
+  'PiK': (name: 'Pitrikaraka', meaning: 'the father.', slug: 'kb://traditions/karaka-pitrikaraka'),
+  'PK': (name: 'Putrakaraka', meaning: 'children, creativity and students.', slug: 'kb://traditions/karaka-putrakaraka'),
+  'GK': (name: 'Gnatikaraka', meaning: 'relatives, rivals and obstacles.', slug: 'kb://traditions/karaka-gnatikaraka'),
+  'DK': (name: 'Darakaraka', meaning: 'the spouse and partners.', slug: 'kb://traditions/karaka-darakaraka'),
+};

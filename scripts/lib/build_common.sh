@@ -166,8 +166,7 @@ parabola_edition_flutter_args() {
   fi
   printf '%s\n' "--dart-define=PARABOLA_EDITION=store"
   local name value
-  for name in PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT \
-    PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT; do
+  for name in PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT; do
     eval "value=\${$name:-}"
     [ -n "$value" ] && printf '%s\n' "--dart-define=$name=$value"
   done
@@ -178,8 +177,7 @@ parabola_edition_flutter_args() {
 parabola_edition_gradle_args() {
   local entries="" name value b64
   for name in PARABOLA_VERSION PARABOLA_BUILD_NUMBER PARABOLA_GIT_SHA \
-    PARABOLA_EDITION PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT \
-    PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT; do
+    PARABOLA_EDITION PARABOLA_ADMOB_ANDROID_UNIT PARABOLA_ADMOB_IOS_UNIT; do
     case "$name" in
       PARABOLA_VERSION) value="$(parabola_version_name)" ;;
       PARABOLA_BUILD_NUMBER) value="$(parabola_build_number)" ;;

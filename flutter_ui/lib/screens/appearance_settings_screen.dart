@@ -97,6 +97,7 @@ class AppearanceAndAccessibilityScreen extends StatefulWidget {
 class _AppearanceAndAccessibilityScreenState
     extends State<AppearanceAndAccessibilityScreen>
     with SingleTickerProviderStateMixin {
+  AppLocalizations get _l => l10nOf(context);
   double? _textScaleDrag;
   double? _displayScaleDrag;
   late TabController _tabCtrl;
@@ -122,7 +123,8 @@ class _AppearanceAndAccessibilityScreenState
     _draft = base.copyWith(
       id: base.isBuiltin ? 'custom_${base.id}_$ts' : base.id,
       name: base.isBuiltin ? '${base.name} Custom' : base.name,
-      subtitle: 'Custom theme derived from ${base.name}',
+      // Runs from initState, before inherited widgets can be read.
+      subtitle: lookupAppLocalizations(AppThemeController.instance.activeLocale).setApCustomDerived(base.name),
       isBuiltin: false,
     );
     _draftNameCtrl.text = _draft.name;
@@ -192,20 +194,20 @@ class _AppearanceAndAccessibilityScreenState
         final contrast = ctrl.contrast;
 
         return Scaffold(
-          key: const Key('appearance_settings_screen'),
+          key: Key('appearance_settings_screen'),
           appBar: AppBar(
-            title: const Text('APPEARANCE & ACCESSIBILITY'),
-            actions: const [
+            title: Text(_l.setApTitle),
+            actions: [
               LanguageQuickToggleButton(),
             ],
             bottom: TabBar(
               controller: _tabCtrl,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
-              tabs: const [
-                Tab(text: 'Themes'),
-                Tab(text: 'Custom Theme'),
-                Tab(text: 'Screen Reader'),
+              tabs: [
+                Tab(text: _l.setApTabThemes),
+                Tab(text: _l.setApTabCustom),
+                Tab(text: _l.setApTabReader),
                 Tab(key: Key('settings_tab_advanced'), text: 'Advanced'),
               ],
             ),
@@ -244,7 +246,7 @@ class _AppearanceAndAccessibilityScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         IosGroupedCard(
-          header: 'CHART WALLPAPER & FROSTED GLASS',
+          header: _l.setApWallpaperHeader,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
@@ -304,7 +306,7 @@ class _AppearanceAndAccessibilityScreenState
                           Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: ChoiceChip(
-                              label: Text(preset.title,
+                              label: Text(localizedWallpaperTitle(_l, preset),
                                   style: const TextStyle(fontSize: 11.5)),
                               selected: appearance.wallpaperKind == 'preset'
                                   ? appearance.wallpaperPresetId == preset.id
@@ -332,14 +334,14 @@ class _AppearanceAndAccessibilityScreenState
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
               title: Text(
-                'Frosted Glass Chart Wheel',
+                _l.setApFrosted,
                 style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                'Translucent iOS BackdropFilter blur behind the chart wheel.',
+                _l.setApFrostedSub,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               value: appearance.wheelFrostedGlass,
@@ -350,34 +352,36 @@ class _AppearanceAndAccessibilityScreenState
             IosGroupedRow(
               icon: PIcons.wallpaper_rounded,
               iconBgColor: AppTheme.primary,
-              title: 'Wallpaper, Photo & Blur Controls',
+              title: _l.setApWallpaperControls,
               subtitle: appearance.wallpaperKind == 'custom_file'
-                  ? 'Custom image • Dim ${(appearance.wallpaperDim * 100).round()}%'
-                  : '${activePreset.title} • Blur ${appearance.wheelBlurSigma.round()}',
+                  ? _l.setApCustomImageDim((appearance.wallpaperDim * 100).round())
+                  : _l.setApPresetBlur(localizedWallpaperTitle(_l, activePreset), '${appearance.wheelBlurSigma.round()}'),
               onTap: () => showChartWallpaperSheet(context),
             ),
             IosGroupedRow(
               icon: PIcons.palette_rounded,
               iconBgColor: const Color(0xFFBF5AF2),
-              title: 'Planet Glyphs & Colors',
+              title: _l.setApGlyphs,
               subtitle: appearance.glyphs.overrides.isEmpty
-                  ? 'Theme symbols • Dynamic Sun & Moon on'
-                  : '${appearance.glyphs.overrides.length} customised • Dynamic Sun & Moon ${appearance.glyphs.dynamicSunMoon ? 'on' : 'off'}',
+                  ? _l.setApGlyphsDefault
+                  : appearance.glyphs.dynamicSunMoon
+                      ? _l.setApGlyphsCustomOn(appearance.glyphs.overrides.length)
+                      : _l.setApGlyphsCustomOff(appearance.glyphs.overrides.length),
               onTap: () => showChartGlyphSheet(context),
             ),
           ],
         ),
         const SizedBox(height: 16),
         IosGroupedCard(
-          header: 'KNOWLEDGEBASE TRADITION LENSES',
+          header: _l.setApLensesHeader,
           children: [
             IosGroupedRow(
               icon: PIcons.filter_alt_outlined,
               iconBgColor: const Color(0xFF5E5CE6),
-              title: 'Active Tradition Lenses',
+              title: _l.setApLenses,
               subtitle: lenses.showAllLenses
-                  ? 'Showing all traditions & terms'
-                  : '${lenses.enabledLenses.length} lenses active (${lenses.enabledLenses.join(', ')})',
+                  ? _l.setApLensesAll
+                  : _l.setApLensesActive(lenses.enabledLenses.length, lenses.enabledLenses.join(', ')),
               onTap: () => showTraditionLensesSheet(context),
             ),
           ],
@@ -393,18 +397,18 @@ class _AppearanceAndAccessibilityScreenState
       key: const Key('typeface_row'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Typeface',
+        Text(_l.setApTypeface,
             style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         SegmentedButton<String>(
           key: const Key('typeface_choice'),
           showSelectedIcon: false,
-          segments: const [
+          segments: [
             ButtonSegment(
                 value: 'default',
                 label: Text('Varela Round',
                     style: TextStyle(fontFamily: 'VarelaRound'))),
-            ButtonSegment(value: 'system', label: Text('System')),
+            ButtonSegment(value: 'system', label: Text(_l.setApSystem)),
           ],
           // The reading typeface (Intel One Mono) shows neither as selected.
           selected: {if (a11y.readingFont != 'intel_one_mono') a11y.readingFont},
@@ -454,7 +458,7 @@ class _AppearanceAndAccessibilityScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        active.name,
+                        localizedPaletteName(_l, active),
                         style: TextStyle(
                           color: AppTheme.text,
                           fontSize: 15,
@@ -463,7 +467,7 @@ class _AppearanceAndAccessibilityScreenState
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        active.subtitle,
+                        localizedPaletteSubtitle(_l, active),
                         style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                       ),
                       const SizedBox(height: 8),
@@ -473,22 +477,22 @@ class _AppearanceAndAccessibilityScreenState
                         children: [
                           _BadgeChip(
                             label: contrast.wcagAaaNormal
-                                ? 'WCAG AAA (${contrast.textOnSurface}:1)'
+                                ? _l.setApWcagAaa('${contrast.textOnSurface}')
                                 : contrast.wcagAaNormal
-                                    ? 'WCAG AA (${contrast.textOnSurface}:1)'
-                                    : 'Low Contrast (${contrast.textOnSurface}:1)',
+                                    ? _l.setApWcagAa('${contrast.textOnSurface}')
+                                    : _l.setApLowContrast('${contrast.textOnSurface}'),
                             color: contrast.wcagAaNormal
                                 ? AppTheme.success
                                 : AppTheme.warning,
                           ),
                           if (active.isColorblindSafe)
                             _BadgeChip(
-                              label: 'Colorblind Safe',
+                              label: _l.setApColorblindSafe,
                               color: AppTheme.secondary,
                             ),
                           if (AppTheme.useAspectDashPatterns)
                             _BadgeChip(
-                              label: 'Aspect Dash Geometry',
+                              label: _l.setApAspectDash,
                               color: AppTheme.primary,
                             ),
                         ],
@@ -505,9 +509,9 @@ class _AppearanceAndAccessibilityScreenState
         const SizedBox(height: 10),
         _styledSwitch(
           key: const Key('appearance_dash_aspects_switch'),
-          title: 'Geometric Aspect Line Patterns',
+          title: _l.setApDashPatterns,
           subtitle:
-              'Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.',
+              _l.setApDashPatternsSub,
           value: ctrl.accessibility.alwaysShowAspectPatterns ||
               active.useAspectDashPatterns,
           onChanged: (v) {
@@ -517,15 +521,15 @@ class _AppearanceAndAccessibilityScreenState
             announceForAccessibility(
               context,
               v
-                  ? 'Geometric aspect dash patterns enabled'
-                  : 'Geometric aspect dash patterns set to theme default',
+                  ? _l.setApDashOn
+                  : _l.setApDashDefault,
             );
           },
         ),
         const SizedBox(height: 12),
         Semantics(
           header: true,
-          child: _sectionHeader('SELECT THEME'),
+          child: _sectionHeader(_l.setApSelectTheme),
         ),
         const SizedBox(height: 8),
         ...themes.map((t) {
@@ -534,7 +538,9 @@ class _AppearanceAndAccessibilityScreenState
             button: true,
             selected: selected,
             label:
-                '${t.name} theme. ${t.subtitle}. ${selected ? "Currently active." : "Double tap to activate."}',
+                selected
+                    ? _l.setApThemeCardActive(localizedPaletteName(_l, t), localizedPaletteSubtitle(_l, t))
+                    : _l.setApThemeCardInactive(localizedPaletteName(_l, t), localizedPaletteSubtitle(_l, t)),
             child: Card(
               key: Key('theme_card_${t.id}'),
               margin: const EdgeInsets.only(bottom: 10),
@@ -551,7 +557,7 @@ class _AppearanceAndAccessibilityScreenState
                   ctrl.setActiveTheme(t.id);
                   announceForAccessibility(
                     context,
-                    'Activated ${t.name} theme.',
+                    _l.setApThemeActivated(localizedPaletteName(_l, t)),
                   );
                 },
                 child: Padding(
@@ -605,7 +611,7 @@ class _AppearanceAndAccessibilityScreenState
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 Text(
-                                  t.name,
+                                  localizedPaletteName(_l, t),
                                   style: TextStyle(
                                     color: AppTheme.text,
                                     fontSize: 14,
@@ -614,39 +620,39 @@ class _AppearanceAndAccessibilityScreenState
                                 ),
                                 if (t.id == kDefaultThemeId)
                                   _BadgeChip(
-                                    label: 'DEFAULT',
+                                    label: _l.setApBadgeDefault,
                                     color: AppTheme.primary,
                                   ),
                                 if (t.surfaceStyle == 'liquid_glass')
                                   _BadgeChip(
-                                    label: 'LIQUID GLASS',
+                                    label: _l.setApBadgeLiquid,
                                     color: t.primary,
                                   ),
                                 if (t.surfaceStyle == 'heavy_frosted')
                                   _BadgeChip(
-                                    label: 'FROSTED GLASS',
+                                    label: _l.setApBadgeFrosted,
                                     color: t.secondary,
                                   ),
                                 if (t.surfaceStyle == 'hacker_terminal')
                                   _BadgeChip(
-                                    label: 'TERMINAL',
+                                    label: _l.setApBadgeTerminal,
                                     color: t.primary,
                                   ),
                                 if (t.isColorblindSafe)
                                   _BadgeChip(
-                                    label: 'COLORBLIND',
+                                    label: _l.setApBadgeColorblind,
                                     color: AppTheme.secondary,
                                   ),
                                 if (!t.isBuiltin)
                                   _BadgeChip(
-                                    label: 'CUSTOM',
+                                    label: _l.setApBadgeCustom,
                                     color: AppTheme.gold,
                                   ),
                               ],
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              t.subtitle,
+                              localizedPaletteSubtitle(_l, t),
                               style: TextStyle(
                                 color: AppTheme.textMuted,
                                 fontSize: 12,
@@ -657,16 +663,16 @@ class _AppearanceAndAccessibilityScreenState
                       ),
                       if (!t.isBuiltin)
                         IconButton(
-                          tooltip: 'Delete custom theme ${t.name}',
+                          tooltip: _l.setApDeleteThemeTooltip(t.name),
                           icon: Icon(PIcons.delete_outline_rounded,
                               color: AppTheme.error),
                           onPressed: () async {
                             final confirmed = await confirmDestructiveAction(
                               context,
-                              title: 'Delete Custom Theme?',
+                              title: _l.setApDeleteThemeTitle,
                               message:
-                                  'Delete custom theme "${t.name}" from your Vault?',
-                              confirmLabel: 'Delete Theme',
+                                  _l.setApDeleteThemeBody(t.name),
+                              confirmLabel: _l.setApDeleteTheme,
                               isPermanent: true,
                             );
                             if (confirmed) {
@@ -695,14 +701,14 @@ class _AppearanceAndAccessibilityScreenState
             _tabCtrl.animateTo(1);
           },
           icon: const Icon(PIcons.palette_outlined, size: 18),
-          label: const Text('Duplicate Active Theme Into Custom Studio'),
+          label: Text(_l.setApDuplicate),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           key: const Key('open_backup_sync_btn'),
           onPressed: () => Navigator.pushNamed(context, '/backup'),
           icon: const Icon(PIcons.backup_rounded, size: 18),
-          label: const Text('Backup & Cloud Sync (Manual File / iCloud / Drive)'),
+          label: Text(_l.setApBackup),
         ),
         const SizedBox(height: 16),
         _buildWallpaperAndLensesSection(context, ctrl),
@@ -721,34 +727,34 @@ class _AppearanceAndAccessibilityScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sectionHeader('LIVE WCAG 2.1 CONTRAST AUDIT'),
+                _sectionHeader(_l.setApContrastAudit),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   children: [
                     _BadgeChip(
-                      label: 'Text/Bg ${audit.textOnBackground}:1',
+                      label: _l.setApAuditTextBg('${audit.textOnBackground}'),
                       color: audit.textOnBackground >= 4.5
                           ? AppTheme.success
                           : AppTheme.error,
                     ),
                     _BadgeChip(
-                      label: 'Text/Card ${audit.textOnSurface}:1',
+                      label: _l.setApAuditTextCard('${audit.textOnSurface}'),
                       color: audit.textOnSurface >= 4.5
                           ? AppTheme.success
                           : AppTheme.error,
                     ),
                     _BadgeChip(
-                      label: 'Muted ${audit.mutedOnSurface}:1',
+                      label: _l.setApAuditMuted('${audit.mutedOnSurface}'),
                       color: audit.mutedOnSurface >= 4.5
                           ? AppTheme.success
                           : AppTheme.warning,
                     ),
                     _BadgeChip(
                       label: audit.wcagAaaNormal
-                          ? 'AAA PASS'
-                          : (audit.wcagAaNormal ? 'AA PASS' : 'CHECK CONTRAST'),
+                          ? _l.setApAaaPass
+                          : (audit.wcagAaNormal ? _l.setApAaPass : _l.setApCheckContrast),
                       color: audit.wcagAaNormal
                           ? AppTheme.success
                           : AppTheme.error,
@@ -772,18 +778,18 @@ class _AppearanceAndAccessibilityScreenState
         TextField(
           key: const Key('custom_theme_name_field'),
           controller: _draftNameCtrl,
-          decoration: const InputDecoration(labelText: 'Theme Display Name'),
+          decoration: InputDecoration(labelText: _l.setApThemeName),
           onChanged: (v) => setState(() {
-            _draft = _draft.copyWith(name: v.trim().isEmpty ? 'Custom Theme' : v.trim());
+            _draft = _draft.copyWith(name: v.trim().isEmpty ? _l.setApTabCustom : v.trim());
           }),
         ),
         const SizedBox(height: 10),
         TextField(
           key: const Key('custom_theme_id_field'),
           controller: _draftIdCtrl,
-          decoration: const InputDecoration(
-            labelText: 'Theme ID Slug',
-            hintText: 'e.g. midnight_amber',
+          decoration: InputDecoration(
+            labelText: _l.setApThemeSlug,
+            hintText: _l.setApThemeSlugHint,
           ),
           onChanged: (v) => setState(() {
             _draft = _draft.copyWith(id: v.trim());
@@ -792,14 +798,14 @@ class _AppearanceAndAccessibilityScreenState
         const SizedBox(height: 10),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
-          title: Text('Dark Brightness Mode',
+          title: Text(_l.setApDarkMode,
               style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
           value: _draft.isDark,
           onChanged: (v) => setState(() => _draft = _draft.copyWith(isDark: v)),
         ),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
-          title: Text('Colorblind Safe & Aspect Dash Geometry',
+          title: Text(_l.setApColorblindDash,
               style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w600)),
           value: _draft.useAspectDashPatterns,
           onChanged: (v) => setState(() => _draft = _draft.copyWith(
@@ -807,7 +813,7 @@ class _AppearanceAndAccessibilityScreenState
         ),
         const SizedBox(height: 8),
         Text(
-          'Surface Material Style',
+          _l.setApSurfaceStyle,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
         const SizedBox(height: 6),
@@ -815,35 +821,35 @@ class _AppearanceAndAccessibilityScreenState
           key: const Key('custom_theme_surface_style_dropdown'),
           value: _draft.surfaceStyle,
           isExpanded: true,
-          decoration: const InputDecoration(isDense: true),
-          items: const [
+          decoration: InputDecoration(isDense: true),
+          items: [
             DropdownMenuItem(
               value: 'apple_frosted',
-              child: Text('Apple Frosted', overflow: TextOverflow.ellipsis),
+              child: Text(_l.setApSurfApple, overflow: TextOverflow.ellipsis),
             ),
             DropdownMenuItem(
               value: 'liquid_glass',
-              child: Text('Liquid Glass (Specular)',
+              child: Text(_l.setApSurfLiquid,
                   overflow: TextOverflow.ellipsis),
             ),
             DropdownMenuItem(
               value: 'heavy_frosted',
-              child: Text('Frosted Glass (Heavy)',
+              child: Text(_l.setApSurfHeavy,
                   overflow: TextOverflow.ellipsis),
             ),
             DropdownMenuItem(
               value: 'hacker_terminal',
               child:
-                  Text('Terminal / Matrix', overflow: TextOverflow.ellipsis),
+                  Text(_l.setApSurfTerminal, overflow: TextOverflow.ellipsis),
             ),
             DropdownMenuItem(
               value: 'classic_observatory',
-              child: Text('Classic Observatory',
+              child: Text(_l.setApSurfClassic,
                   overflow: TextOverflow.ellipsis),
             ),
             DropdownMenuItem(
               value: 'flat_high_contrast',
-              child: Text('Flat High Contrast',
+              child: Text(_l.setApSurfFlat,
                   overflow: TextOverflow.ellipsis),
             ),
           ],
@@ -867,26 +873,26 @@ class _AppearanceAndAccessibilityScreenState
               setState(() => _draft = _draft.copyWith(cornerRadius: v)),
         ),
         const SizedBox(height: 8),
-        _colorRow('Background', _draft.background,
+        _colorRow(_l.setApColBackground, _draft.background,
             (c) => setState(() => _draft = _draft.copyWith(background: c))),
-        _colorRow('Card Surface', _draft.surface,
+        _colorRow(_l.setApColSurface, _draft.surface,
             (c) => setState(() => _draft = _draft.copyWith(surface: c))),
         _colorRow(
-            'Highlight Surface',
+            _l.setApColHighlight,
             _draft.surfaceHighlight,
             (c) =>
                 setState(() => _draft = _draft.copyWith(surfaceHighlight: c))),
-        _colorRow('Primary Accent', _draft.primary,
+        _colorRow(_l.setApColPrimary, _draft.primary,
             (c) => setState(() => _draft = _draft.copyWith(primary: c))),
-        _colorRow('Secondary Accent', _draft.secondary,
+        _colorRow(_l.setApColSecondary, _draft.secondary,
             (c) => setState(() => _draft = _draft.copyWith(secondary: c))),
-        _colorRow('Body Text', _draft.text,
+        _colorRow(_l.setApColText, _draft.text,
             (c) => setState(() => _draft = _draft.copyWith(text: c))),
-        _colorRow('Muted Text', _draft.textMuted,
+        _colorRow(_l.setApColMuted, _draft.textMuted,
             (c) => setState(() => _draft = _draft.copyWith(textMuted: c))),
-        _colorRow('Fire Element', _draft.fireElement,
+        _colorRow(_l.setApColFire, _draft.fireElement,
             (c) => setState(() => _draft = _draft.copyWith(fireElement: c))),
-        _colorRow('Water Element', _draft.waterElement,
+        _colorRow(_l.setApColWater, _draft.waterElement,
             (c) => setState(() => _draft = _draft.copyWith(waterElement: c))),
         const SizedBox(height: 14),
         Wrap(
@@ -904,21 +910,21 @@ class _AppearanceAndAccessibilityScreenState
                 final toSave = _draft.copyWith(
                   id: slug.isEmpty ? 'custom_theme' : slug,
                   name: _draftNameCtrl.text.trim().isEmpty
-                      ? 'Custom Theme'
+                      ? _l.setApTabCustom
                       : _draftNameCtrl.text.trim(),
                   isBuiltin: false,
                 );
                 ctrl.saveCustomTheme(toSave, activate: true);
                 announceForAccessibility(
                   context,
-                  'Saved and activated custom theme ${toSave.name}.',
+                  _l.setApThemeSavedAnnounce(toSave.name),
                 );
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Saved & activated "${toSave.name}"')),
+                  SnackBar(content: Text(_l.setApThemeSavedSnack(toSave.name))),
                 );
               },
               icon: const Icon(PIcons.save_rounded, size: 17),
-              label: const Text('Save & Activate Custom Theme'),
+              label: Text(_l.setApSaveActivate),
             ),
             OutlinedButton.icon(
               onPressed: () async {
@@ -927,11 +933,11 @@ class _AppearanceAndAccessibilityScreenState
                 await Clipboard.setData(ClipboardData(text: jsonStr));
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Copied custom theme JSON')),
+                  SnackBar(content: Text(_l.setApCopiedJson)),
                 );
               },
               icon: const Icon(PIcons.copy_rounded, size: 16),
-              label: const Text('Export JSON'),
+              label: Text(_l.setApExportJson),
             ),
           ],
         ),
@@ -959,15 +965,15 @@ class _AppearanceAndAccessibilityScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _sectionHeader('DISPLAY & READING'),
+            _sectionHeader(_l.setApDisplayReading),
             const SizedBox(height: 4),
             Text(
-              'Saved on this device. These add to your phone\'s own text and display size settings.',
+              _l.setApDisplayReadingSub,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             ),
-            label('High visibility'),
+            label(_l.setApHighVis),
             Text(
-              'Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.',
+              _l.setApHighVisSub,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             ),
             const SizedBox(height: 6),
@@ -976,10 +982,10 @@ class _AppearanceAndAccessibilityScreenState
               children: [
                 for (final (v, text) in [
                   ('system', systemContrast
-                      ? 'System (on: phone asks for more contrast)'
-                      : 'System (follows phone contrast)'),
-                  ('on', 'On'),
-                  ('off', 'Off'),
+                      ? _l.setApSystemContrastOn
+                      : _l.setApSystemContrast),
+                  ('on', _l.setApOn),
+                  ('off', _l.setApOff),
                 ])
                   ChoiceChip(
                     key: Key('high_visibility_$v'),
@@ -993,11 +999,11 @@ class _AppearanceAndAccessibilityScreenState
             SwitchListTile.adaptive(
               key: const Key('reading_font_intel_one_mono_switch'),
               contentPadding: EdgeInsets.zero,
-              title: Text('Intel One Mono typeface',
+              title: Text(_l.setApIntelMono,
                   style: TextStyle(
                       color: AppTheme.text, fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Monospaced letters with very distinct shapes: Il1 O0 rn m',
+                _l.setApIntelMonoSub,
                 style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 13,
@@ -1008,7 +1014,7 @@ class _AppearanceAndAccessibilityScreenState
                   a11y.copyWith(readingFont: v ? 'intel_one_mono' : 'default')),
             ),
             label(
-                'Text size: ${((_textScaleDrag ?? a11y.largeTextScale) * 100).round()}%'),
+                _l.setApTextSize(((_textScaleDrag ?? a11y.largeTextScale) * 100).round())),
             Slider.adaptive(
               key: const Key('text_size_slider'),
               value: (_textScaleDrag ?? a11y.largeTextScale).clamp(0.85, 2.0),
@@ -1016,7 +1022,7 @@ class _AppearanceAndAccessibilityScreenState
               max: 2.0,
               divisions: 23,
               label: '${((_textScaleDrag ?? a11y.largeTextScale) * 100).round()}%',
-              semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
+              semanticFormatterCallback: (v) => _l.setApPercentSpoken((v * 100).round()),
               // Applied on release, like display size: resizing all text
               // mid-drag moves the slider out from under the finger.
               onChanged: (v) => setState(() => _textScaleDrag = v),
@@ -1026,9 +1032,9 @@ class _AppearanceAndAccessibilityScreenState
               },
             ),
             label(
-                'Display size: ${((_displayScaleDrag ?? a11y.displayScale) * 100).round()}%'),
+                _l.setApDisplaySize(((_displayScaleDrag ?? a11y.displayScale) * 100).round())),
             Text(
-              'Enlarges everything: icons, buttons, spacing and text.',
+              _l.setApDisplaySizeSub,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             ),
             Builder(builder: (context) {
@@ -1039,7 +1045,7 @@ class _AppearanceAndAccessibilityScreenState
               final applied = DisplayScale.effectiveScale(requested, width);
               if (applied >= requested - 0.005) return const SizedBox.shrink();
               return Text(
-                'This screen fits up to ${(DisplayScale.effectiveScale(9, width) * 100).floor()}%, so ${(applied * 100).round()}% is used here. Larger screens use the full size.',
+                _l.setApDisplayCapped('${(DisplayScale.effectiveScale(9, width) * 100).floor()}', '${(applied * 100).round()}'),
                 key: const Key('display_size_capped_note'),
                 style: TextStyle(color: AppTheme.warning, fontSize: 12),
               );
@@ -1053,7 +1059,7 @@ class _AppearanceAndAccessibilityScreenState
               max: AccessibilityConfig.maxDisplayScale,
               divisions: 12,
               label: '${(a11y.displayScale * 100).round()}%',
-              semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
+              semanticFormatterCallback: (v) => _l.setApPercentSpoken((v * 100).round()),
               // Applied on release: re-laying out the app mid-drag would
               // move the slider out from under the finger.
               onChanged: (v) => setState(() => _displayScaleDrag = v),
@@ -1062,14 +1068,14 @@ class _AppearanceAndAccessibilityScreenState
                 ctrl.updateAccessibility(a11y.copyWith(displayScale: v));
               },
             ),
-            label('Clock'),
+            label(_l.setApClock),
             Wrap(
               spacing: 8,
               children: [
-                for (final (v, text) in const [
-                  ('system', 'Phone setting'),
-                  ('h12', '12-hour (6:12 PM)'),
-                  ('h24', '24-hour (18:12)'),
+                for (final (v, text) in [
+                  ('system', _l.setApClockPhone),
+                  ('h12', _l.setApClock12),
+                  ('h24', _l.setApClock24),
                 ])
                   ChoiceChip(
                     key: Key('clock_format_$v'),
@@ -1091,7 +1097,7 @@ class _AppearanceAndAccessibilityScreenState
                   displayScale: 1.0,
                   clockFormat: 'system',
                 )),
-                child: const Text('Reset display & reading'),
+                child: Text(_l.setApResetDisplay),
               ),
             ),
           ],
@@ -1116,10 +1122,10 @@ class _AppearanceAndAccessibilityScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sectionHeader('BLIND & SCREEN-READER ASTROLOGY'),
+                _sectionHeader(_l.setApBlindHeader),
                 const SizedBox(height: 6),
                 Text(
-                  'Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o\'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.',
+                  _l.setApBlindIntro,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 12,
@@ -1133,66 +1139,66 @@ class _AppearanceAndAccessibilityScreenState
         const SizedBox(height: 10),
         _styledSwitch(
           key: const Key('a11y_screen_reader_switch'),
-          title: 'Screen Reader Astrology Mode',
+          title: _l.setApReaderMode,
           subtitle:
-              'Enables full semantic trees on charts, wheels, globes & planetarium domes.',
+              _l.setApReaderModeSub,
           value: a11y.screenReaderOptimized,
           onChanged: (v) {
             ctrl.updateAccessibility(a11y.copyWith(screenReaderOptimized: v));
             announceForAccessibility(
               context,
               v
-                  ? 'Screen reader astrology mode enabled.'
-                  : 'Screen reader astrology mode disabled.',
+                  ? _l.setApReaderModeOn
+                  : _l.setApReaderModeOff,
             );
           },
         ),
         _styledSwitch(
           key: const Key('a11y_clock_face_switch'),
-          title: '12-Hour Clock-Face Wheel Orientation',
+          title: _l.setApClockFace,
           subtitle:
-              'Speaks wheel position as clock hours (9 o\'clock rising, 12 o\'clock meridian).',
+              _l.setApClockFaceSub,
           value: a11y.clockFaceWheelNavigation,
           onChanged: (v) =>
               ctrl.updateAccessibility(a11y.copyWith(clockFaceWheelNavigation: v)),
         ),
         _styledSwitch(
           key: const Key('a11y_announce_winding_switch'),
-          title: 'Announce Time Winding & Planet Changes',
+          title: _l.setApAnnounceWinding,
           value: a11y.announceTimeWinding,
           onChanged: (v) =>
               ctrl.updateAccessibility(a11y.copyWith(announceTimeWinding: v)),
         ),
         _styledSwitch(
           key: const Key('a11y_wheel_tooltips_switch'),
-          title: 'Wheel Hover Tooltips',
+          title: _l.setApHoverTooltips,
           subtitle:
-              'Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.',
+              _l.setApHoverTooltipsSub,
           value: a11y.chartHoverTooltips,
           onChanged: (v) => ctrl.updateAccessibility(
             a11y.copyWith(chartHoverTooltips: v),
           ),
         ),
         _styledSwitch(
-          title: 'Reduce Motion Animations',
+          title: _l.setApReduceMotion,
           value: a11y.reduceMotion,
           onChanged: (v) =>
               ctrl.updateAccessibility(a11y.copyWith(reduceMotion: v)),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: 10),
         Text(
-          'Spoken Narration Verbosity',
+          _l.setApVerbosity,
           style: TextStyle(
               color: AppTheme.text, fontWeight: FontWeight.w600, fontSize: 13),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Wrap(
           spacing: 8,
           children: [
-            for (final v in const [
-              ('concise', 'Concise'),
-              ('standard', 'Standard'),
-              ('detailed', 'Detailed'),
+            for (final v in [
+              ('concise', _l.setApConcise),
+              ('standard', _l.setApStandard),
+              ('detailed', _l.setApDetailed),
             ])
               ChoiceChip(
                 label: Text(v.$2),
@@ -1209,14 +1215,14 @@ class _AppearanceAndAccessibilityScreenState
           onPressed: () {
             announceForAccessibility(
               context,
-              'PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o\'clock on the wheel.',
+              _l.setApTestAnnouncementText,
             );
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Sent test screen-reader announcement')),
+              SnackBar(content: Text(_l.setApTestSent)),
             );
           },
           icon: const Icon(PIcons.record_voice_over_rounded, size: 18),
-          label: const Text('Test Screen Reader Announcement'),
+          label: Text(_l.setApTestAnnouncement),
         ),
       ],
     );
@@ -1235,7 +1241,7 @@ class _AppearanceAndAccessibilityScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Developer Options',
+                  _l.setApDevOptions,
                   style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 15,
@@ -1244,7 +1250,7 @@ class _AppearanceAndAccessibilityScreenState
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.',
+                  _l.setApDevIntro,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
               ],
@@ -1255,22 +1261,22 @@ class _AppearanceAndAccessibilityScreenState
         Card(
           child: _styledSwitch(
             key: const Key('developer_options_switch'),
-            title: 'Developer Options',
+            title: _l.setApDevOptions,
             subtitle:
-                'Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.',
+                _l.setApDevOptionsSub,
             value: devEnabled,
             onChanged: (v) => ctrl.setDeveloperOptionsEnabled(v),
           ),
         ),
         if (devEnabled) ...[
           const SizedBox(height: 14),
-          _sectionHeader('DIAGNOSTICS & BENCHMARKS', color: AppTheme.textMuted),
+          _sectionHeader(_l.setApDiagnostics, color: AppTheme.textMuted),
           const SizedBox(height: 8),
           ElevatedButton.icon(
             key: const Key('dev_open_diagnostics_btn'),
             onPressed: () => showSystemDiagnosticsSheet(context),
             icon: const Icon(PIcons.terminal_rounded, size: 18),
-            label: const Text('Open System Diagnostics & Intent Bus'),
+            label: Text(_l.setApOpenDiagnostics),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -1281,14 +1287,14 @@ class _AppearanceAndAccessibilityScreenState
               arguments: const {'initialTab': 1},
             ),
             icon: const Icon(PIcons.code_rounded, size: 18),
-            label: const Text('Open PARABOLA PowerGlove Studio'),
+            label: Text(_l.setApOpenStudio),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             key: const Key('dev_open_script_guide_btn'),
             onPressed: () => Navigator.pushNamed(context, '/script_guide'),
             icon: const Icon(PIcons.menu_book_rounded, size: 18),
-            label: const Text('Open PARABOLA PowerGlove Language Guide'),
+            label: Text(_l.setApOpenGuide),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -1296,12 +1302,12 @@ class _AppearanceAndAccessibilityScreenState
             onPressed: () =>
                 Navigator.pushNamed(context, '/sidereal_observatory'),
             icon: const Icon(PIcons.analytics_outlined, size: 18),
-            label: const Text('Open Sidereal Diagnostics & Benchmarks'),
+            label: Text(_l.setApOpenSidereal),
           ),
         ],
         const SizedBox(height: 14),
         _sectionHeader(
-          'BROWSER TABS & DESKTOP WINDOWS',
+          _l.setApTabsHeader,
           color: AppTheme.textMuted,
         ),
         const SizedBox(height: 8),
@@ -1310,18 +1316,18 @@ class _AppearanceAndAccessibilityScreenState
             children: [
               _styledSwitch(
                 key: const Key('advanced_multi_tab_switch'),
-                title: 'Multi-Tab Browser Mode',
+                title: _l.setApMultiTab,
                 subtitle:
-                    'Open charts, cases, and tools in parallel tabs with Split View & epoch sync.',
+                    _l.setApMultiTabSub,
                 value: ctrl.multiTabEnabled,
                 onChanged: (v) => ctrl.setMultiTabEnabled(v),
               ),
               Divider(height: 1, color: AppTheme.border),
               _styledSwitch(
                 key: const Key('advanced_multi_window_switch'),
-                title: 'Multiple Desktop Windows',
+                title: _l.setApMultiWindow,
                 subtitle:
-                    'Allow popping tabs, charts, and cases into independent desktop OS windows.',
+                    _l.setApMultiWindowSub,
                 value: ctrl.multiWindowEnabled,
                 onChanged: (v) => ctrl.setMultiWindowEnabled(v),
               ),
@@ -1342,14 +1348,14 @@ class _AppearanceAndAccessibilityScreenState
     final svc = UserLocationService.instance;
     final isFallback = loc.isFallback;
     final src = loc.source.isNotEmpty ? loc.source : 'auto';
-    final sourceLabel = 'Source: ${src[0].toUpperCase()}${src.substring(1)}';
+    final sourceLabel = _l.setApLocSource('${src[0].toUpperCase()}${src.substring(1)}');
 
     return Card(
       key: const Key('advanced_location_card'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionHeader('LOCATION & TIMEZONE', color: AppTheme.textMuted),
+          _sectionHeader(_l.setApLocationHeader, color: AppTheme.textMuted),
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.all(14),
@@ -1363,7 +1369,7 @@ class _AppearanceAndAccessibilityScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Current Location',
+                            _l.setApCurrentLocation,
                             style: TextStyle(
                               color: AppTheme.text,
                               fontSize: 14,
@@ -1374,7 +1380,7 @@ class _AppearanceAndAccessibilityScreenState
                           Text(
                             loc.locationName.isNotEmpty
                                 ? loc.locationName
-                                : 'Location not available',
+                                : _l.setApLocationUnavailable,
                             style: TextStyle(
                               color: AppTheme.primaryText,
                               fontSize: 13,
@@ -1391,7 +1397,7 @@ class _AppearanceAndAccessibilityScreenState
                             ),
                           ),
                           Text(
-                            '$sourceLabel${isFallback ? ' (fallback)' : ''}${svc.hasManualOverride ? ' • Manual override active' : ''}',
+                            '$sourceLabel${isFallback ? _l.setApLocFallback : ''}${svc.hasManualOverride ? _l.setApLocManualActive : ''}',
                             style: TextStyle(
                               color: svc.hasManualOverride
                                   ? AppTheme.success
@@ -1427,9 +1433,9 @@ class _AppearanceAndAccessibilityScreenState
                               if (!context.mounted) return;
                               if (svc.currentLocation.isFallback) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                      'Could not detect location. Try setting it manually below.',
+                                      _l.setApDetectFailed,
                                     ),
                                   ),
                                 );
@@ -1437,7 +1443,7 @@ class _AppearanceAndAccessibilityScreenState
                             },
                       icon: const Icon(PIcons.my_location_rounded, size: 17),
                       label: Text(
-                        svc.isDetecting ? 'Detecting…' : 'Use Current Location',
+                        svc.isDetecting ? _l.setApDetecting : _l.setApUseCurrent,
                       ),
                     ),
                     if (svc.hasManualOverride)
@@ -1449,26 +1455,25 @@ class _AppearanceAndAccessibilityScreenState
                             builder: (ctx) => AlertDialog(
                               backgroundColor: AppTheme.surface,
                               title: Text(
-                                'Reset Location to Auto-Detect?',
+                                _l.setApResetLocationTitle,
                                 style: TextStyle(
                                     color: AppTheme.text, fontSize: 16),
                               ),
                               content: Text(
-                                'This will clear your manual location override and '
-                                'let PARABOLA detect your location automatically again.',
+                                _l.setApResetLocationBody,
                                 style: TextStyle(
                                     color: AppTheme.textMuted, fontSize: 13),
                               ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
-                                  child: Text('Cancel',
+                                  child: Text(_l.actionCancel,
                                       style: TextStyle(
                                           color: AppTheme.textMuted)),
                                 ),
                                 ElevatedButton(
                                   onPressed: () => Navigator.pop(ctx, true),
-                                  child: const Text('Reset'),
+                                  child: Text(_l.setCdReset),
                                 ),
                               ],
                             ),
@@ -1478,8 +1483,8 @@ class _AppearanceAndAccessibilityScreenState
                           }
                         },
                         icon: const Icon(PIcons.clear_rounded, size: 17),
-                        label: const Text(
-                          'Reset to Auto-Detect',
+                        label: Text(
+                          _l.setApResetAuto,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -1491,17 +1496,15 @@ class _AppearanceAndAccessibilityScreenState
                       icon: const Icon(PIcons.edit_outlined, size: 17),
                       label: Text(
                         svc.hasManualOverride
-                            ? 'Edit Manual Location'
-                            : 'Set Manual Location',
+                            ? _l.setApEditManual
+                            : _l.setApSetManual,
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'The manual override is used for “Here & Now” skies and as the '
-                  'default location when creating new charts. Auto-detection is '
-                  'resumed when you clear the override.',
+                  _l.setApManualNote,
                   style: TextStyle(
                     color: AppTheme.textMuted,
                     fontSize: 11,
@@ -1533,7 +1536,7 @@ class _AppearanceAndAccessibilityScreenState
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: AppTheme.surface,
           title: Text(
-            'Set Manual Location',
+            _l.setApSetManual,
             style: TextStyle(color: AppTheme.text, fontSize: 16),
           ),
           content: SizedBox(
@@ -1544,8 +1547,7 @@ class _AppearanceAndAccessibilityScreenState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Enter your location coordinates. PARABOLA will use this '
-                    'instead of auto-detected GPS for “Here & Now” charts.',
+                    _l.setApManualDialogIntro,
                     style: TextStyle(
                         color: AppTheme.textMuted, fontSize: 12),
                   ),
@@ -1553,8 +1555,8 @@ class _AppearanceAndAccessibilityScreenState
                   TextField(
                     controller: nameCtrl,
                     style: TextStyle(color: AppTheme.text),
-                    decoration: const InputDecoration(
-                      labelText: 'Location Name (e.g. Brooklyn, NY)',
+                    decoration: InputDecoration(
+                      labelText: _l.setApLocName,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -1567,8 +1569,8 @@ class _AppearanceAndAccessibilityScreenState
                           keyboardType:
                               TextInputType.numberWithOptions(decimal: true),
                           style: TextStyle(color: AppTheme.text),
-                          decoration: const InputDecoration(
-                            labelText: 'Latitude',
+                          decoration: InputDecoration(
+                            labelText: _l.setApLatitude,
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -1580,8 +1582,8 @@ class _AppearanceAndAccessibilityScreenState
                           keyboardType:
                               TextInputType.numberWithOptions(decimal: true),
                           style: TextStyle(color: AppTheme.text),
-                          decoration: const InputDecoration(
-                            labelText: 'Longitude',
+                          decoration: InputDecoration(
+                            labelText: _l.setApLongitude,
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -1592,8 +1594,8 @@ class _AppearanceAndAccessibilityScreenState
                   TextField(
                     controller: tzCtrl,
                     style: TextStyle(color: AppTheme.text),
-                    decoration: const InputDecoration(
-                      labelText: 'Timezone (e.g. America/New_York)',
+                    decoration: InputDecoration(
+                      labelText: _l.setApTimezone,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -1611,7 +1613,7 @@ class _AppearanceAndAccessibilityScreenState
           actions: [
             TextButton(
               onPressed: _busy ? null : () => Navigator.pop(ctx, false),
-              child: Text('Cancel', style: TextStyle(color: AppTheme.textMuted)),
+              child: Text(_l.actionCancel, style: TextStyle(color: AppTheme.textMuted)),
             ),
             ElevatedButton(
               onPressed: _busy
@@ -1623,19 +1625,19 @@ class _AppearanceAndAccessibilityScreenState
                       final tz = tzCtrl.text.trim();
 
                       if (name.isEmpty) {
-                        setDialogState(() => _dialogError = 'Please enter a location name.');
+                        setDialogState(() => _dialogError = _l.setApErrName);
                         return;
                       }
                       if (lat == null || lat < -90 || lat > 90) {
-                        setDialogState(() => _dialogError = 'Enter a valid latitude (-90 to 90).');
+                        setDialogState(() => _dialogError = _l.setApErrLat);
                         return;
                       }
                       if (lon == null || lon < -180 || lon > 180) {
-                        setDialogState(() => _dialogError = 'Enter a valid longitude (-180 to 180).');
+                        setDialogState(() => _dialogError = _l.setApErrLon);
                         return;
                       }
                       if (tz.isEmpty) {
-                        setDialogState(() => _dialogError = 'Please enter a timezone.');
+                        setDialogState(() => _dialogError = _l.setApErrTz);
                         return;
                       }
 
@@ -1660,7 +1662,7 @@ class _AppearanceAndAccessibilityScreenState
                         if (context.mounted) {
                           setDialogState(() {
                             _busy = false;
-                            _dialogError = 'Failed to set location: $e';
+                            _dialogError = _l.setApSetLocationFailed('$e');
                           });
                         }
                       }
@@ -1671,7 +1673,7 @@ class _AppearanceAndAccessibilityScreenState
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Save'),
+                  : Text(_l.actionSave),
             ),
           ],
         ),
@@ -1685,8 +1687,8 @@ class _AppearanceAndAccessibilityScreenState
 
     if (ok == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Manual location saved.'),
+        SnackBar(
+          content: Text(_l.setApManualSaved),
         ),
       );
     }
@@ -1729,7 +1731,7 @@ class _AppearanceAndAccessibilityScreenState
         final chosen = await showDialog<Color>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text('Pick $label Color'),
+            title: Text(_l.setApPickColor(label)),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -1757,8 +1759,8 @@ class _AppearanceAndAccessibilityScreenState
                   const SizedBox(height: 12),
                   TextField(
                     controller: hexCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Hex (#RRGGBB)',
+                    decoration: InputDecoration(
+                      labelText: _l.setApHex,
                     ),
                   ),
                 ],
@@ -1767,14 +1769,14 @@ class _AppearanceAndAccessibilityScreenState
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
+                child: Text(_l.actionCancel),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(
                   ctx,
                   ParabolaThemePalette.parseHex(hexCtrl.text, current),
                 ),
-                child: const Text('Apply'),
+                child: Text(_l.setCdApply),
               ),
             ],
           ),

@@ -1513,7 +1513,10 @@ pub unsafe extern "C" fn swe_get_planet_name(ipl: c_int, spname: *mut c_char) ->
                     }
                 }
             }
-            owned = format!("Asteroid #{mpc}");
+            owned = crate::mpcorb::catalog()
+                .and_then(|c| c.lookup(mpc))
+                .map(|o| o.label)
+                .unwrap_or_else(|| format!("Asteroid #{mpc}"));
             &owned
         }
         _ => "name not found",
@@ -2996,6 +2999,10 @@ pub unsafe extern "C" fn swe_get_ayanamsa_name(isidmode: c_int) -> *const c_char
     let _ = ayanamsha_name(isidmode);
     if (idx as usize) < STATIC_NAMES.len() {
         STATIC_NAMES[idx as usize].as_ptr() as *const c_char
+    } else if idx == 100 {
+        b"Rohini-paksha (Aldebaran 16Ta40)\0".as_ptr() as *const c_char
+    } else if idx == 101 {
+        b"Dulakara (zero 232 CE)\0".as_ptr() as *const c_char
     } else if idx == 255 {
         b"User\0".as_ptr() as *const c_char
     } else {

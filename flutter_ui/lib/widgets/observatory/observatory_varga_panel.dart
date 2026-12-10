@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ffi_bridge.dart' show asMapList, kSignNames;
+import '../../l10n/astro_names.dart';
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
@@ -185,26 +186,26 @@ class ObservatoryVargaPanel extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'Chart Style:',
+                    l10n.toolObsChartStyle,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                   ),
                   ChoiceChip(
                     key: const Key('obs_varga_north_btn'),
-                    label: const Text('North Sq', style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.toolObsNorthSq, style: TextStyle(fontSize: 11)),
                     selected: !isSouthStyle,
                     visualDensity: AppDensity.compact,
                     onSelected: (_) => onToggleSouth(false),
                   ),
                   ChoiceChip(
                     key: const Key('obs_varga_south_btn'),
-                    label: const Text('South Sq', style: TextStyle(fontSize: 11)),
+                    label: Text(l10n.toolObsSouthSq, style: TextStyle(fontSize: 11)),
                     selected: isSouthStyle,
                     visualDensity: AppDensity.compact,
                     onSelected: (_) => onToggleSouth(true),
                   ),
                   if (matchingChart != null)
                     Text(
-                      'Lagna: ${matchingChart['ascSignName'] ?? kSignNames[((ascLon / 30).floor()) % 12]}',
+                      'Lagna: ${localizeAstroName(l10n, '${matchingChart['ascSignName'] ?? kSignNames[((ascLon / 30).floor()) % 12]}')}',
                       style: TextStyle(
                         color: AppTheme.gold,
                         fontSize: 11.5,
@@ -229,7 +230,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
                       hasHouses: true,
                       chartTitle: '$norm ${meta.sanskrit}',
                       ayanamsaLabel: chartContext.siderealAyanamsa != null
-                          ? 'Sidereal #${chartContext.siderealAyanamsa}'
+                          ? '${l10n.chartSiderealLabel} #${chartContext.siderealAyanamsa}'
                           : 'Lahiri',
                       vargaDivision: norm,
                       interactive: false,
@@ -310,24 +311,24 @@ class ObservatoryVargaPanel extends StatelessWidget {
           key: const Key('obs_varga_sensitivity_table'),
           title: l10n.vargaSensitivityHeading,
           subtitle: flips.isEmpty
-              ? 'Detects sign boundary flips in fast Vargas (D60–D150)'
-              : '${flips.length} cusp/planet flips across ${sensitiveVargas.join(", ")}',
+              ? l10n.toolObsDetectsSignBoundaryFlipsInFastVargasD60D150
+              : l10n.toolObsVargaFlips(flips.length, sensitiveVargas.join(", ")),
           icon: PIcons.timer_outlined,
           child: flips.isEmpty
               ? Text(
-                  'No ±Δt sensitivity flips detected yet for the active offsets.',
+                  l10n.toolObsNoTSensitivityFlipsDetectedYetForTheActiveOf,
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 )
               : AstroScrollableDataTable(
-                  columns: const ['Varga', 'Body', 'Δt (sec)', 'Natal', 'Shifted'],
+                  columns: ['Varga', l10n.toolObsBody, l10n.toolObsTSec, 'Natal', l10n.toolObsShifted],
                   rows: flips.take(18).map((f) {
                     final dt = (f['deltaSeconds'] as num?)?.toInt() ?? 0;
                     return [
                       '${f['varga'] ?? ''}',
-                      '${f['bodyName'] ?? ''}',
+                      localizeAstroName(l10n, '${f['bodyName'] ?? ''}'),
                       '${dt >= 0 ? '+$dt' : '$dt'}s',
-                      '${f['natalSign'] ?? ''}',
-                      '${f['shiftedSign'] ?? ''}',
+                      localizeAstroName(l10n, '${f['natalSign'] ?? ''}'),
+                      localizeAstroName(l10n, '${f['shiftedSign'] ?? ''}'),
                     ];
                   }).toList(),
                 ),
@@ -335,17 +336,17 @@ class ObservatoryVargaPanel extends StatelessWidget {
         if (suiteCharts.isNotEmpty) ...[
           const SizedBox(height: 10),
           AstroSectionCard(
-            title: '22-Varga Lagna & Domain Matrix (${suiteCharts.length})',
+            title: l10n.toolObsVargaMatrix(suiteCharts.length),
             icon: PIcons.table_rows_rounded,
             child: AstroScrollableDataTable(
-              columns: const ['Varga', 'Sanskrit / Domain', 'Lagna Sign', 'Deg in Sign'],
+              columns: ['Varga', l10n.toolObsSanskritDomain, l10n.toolObsLagnaSign, l10n.toolObsDegInSign],
               rows: suiteCharts.map((c) {
                 final v = (c['varga'] as String?) ?? '';
                 final m = vargaMetaForCode(v);
                 return [
                   v,
                   '${m.sanskrit} • ${m.domain}',
-                  '${c['ascSignName'] ?? ''}',
+                  localizeAstroName(l10n, '${c['ascSignName'] ?? ''}'),
                   '${((c['ascDegInSign'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
                 ];
               }).toList(),
@@ -355,7 +356,7 @@ class ObservatoryVargaPanel extends StatelessWidget {
         if (squareText.isNotEmpty) ...[
           const SizedBox(height: 10),
           AstroCollapsiblePanel(
-            title: '$norm CLI Square Reference Grid',
+            title: l10n.toolObsCliSquareGrid(norm),
             initiallyExpanded: false,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,

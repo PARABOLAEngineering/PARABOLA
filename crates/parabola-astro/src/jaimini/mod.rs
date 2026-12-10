@@ -25,7 +25,8 @@ pub use dasha::{
 pub use karakas::{
     CharaKarakaConfig, CharaKarakaEntry, CharaKarakaProfile, CoLordSelection, JaiminiDignityTier,
     KarakamsaSvamsaReport, RahuKetuExaltRule, SthiraKarakaEntry, TieGranularity,
-    compute_chara_karakas, compare_rashi_bala, select_swami_bala,
+    compute_chara_karakas, compare_rashi_bala, select_swami_bala, BhavaKarakaEntry,
+    NaisargikaKarakaEntry, bhava_karakas, naisargika_karakas, BHAVA_KARAKAS, NAISARGIKA_KARAKAS,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -158,6 +159,10 @@ pub struct JaiminiReport {
     pub karakas: Vec<CharaKarakaEntry>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sthira_karakas: Vec<SthiraKarakaEntry>,
+    #[serde(default)]
+    pub naisargika_karakas: Vec<NaisargikaKarakaEntry>,
+    #[serde(default)]
+    pub bhava_karakas: Vec<BhavaKarakaEntry>,
     pub karakamsa_svamsa: KarakamsaSvamsaReport,
     pub arudha_report: ArudhaReport,
     pub dasha_result: JaiminiDashaResult,
@@ -217,6 +222,8 @@ pub fn compute_jaimini_report_raw(
         navagraha_lons,
         karakas,
         sthira_karakas,
+        naisargika_karakas: naisargika_karakas(),
+        bhava_karakas: bhava_karakas(),
         karakamsa_svamsa,
         arudha_report,
         dasha_result,

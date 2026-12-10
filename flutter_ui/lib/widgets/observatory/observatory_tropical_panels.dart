@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../services/calendar_event_service.dart';
 import '../../ffi_bridge.dart' show ParabolaBridge, ParabolaResearchBridge, asMapList;
+import '../../l10n/astro_names.dart';
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
 import '../chart_context_selector_bar.dart';
 import '../../icons/parabola_icons.dart';
 import '../../design_tokens.dart';
+import '../../utils/astro_symbols.dart' show formatJdUtc;
 
 /// Modular Tropical, Hellenistic, Medieval & Uranian panels for
 /// `AdvancedAnalysisHubScreen`.
+// shortcut: panels are built synchronously, so the active strings are set per
+// build; pass AppLocalizations into each helper if they ever build lazily.
+late AppLocalizations _l;
+
 Widget buildObservatoryTropicalPanel(
   BuildContext context, {
   required String featureId,
@@ -28,6 +35,7 @@ Widget buildObservatoryTropicalPanel(
   required int zrLotIndex,
   required ValueChanged<int> onZrLotChanged,
 }) {
+  _l = l10nOf(context);
   final root = payload ?? const <String, dynamic>{};
   final rep = (root['report'] as Map?)?.cast<String, dynamic>() ?? root;
 
@@ -63,7 +71,16 @@ Widget buildObservatoryTropicalPanel(
         onLotChanged: onZrLotChanged,
       );
     case 'profections_firdaria':
-      return _buildProfectionsFirdariaPanel(root);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildProfectionsFirdariaPanel(root),
+          if (root['extraTechniques'] is Map) ...[
+            const SizedBox(height: 10),
+            _buildExtraTechniquesPanel((root['extraTechniques'] as Map).cast<String, dynamic>()),
+          ],
+        ],
+      );
     case 'primary_directions':
       return _buildPrimaryDirectionsPanel(root);
     case 'tropical_charts':
@@ -71,7 +88,7 @@ Widget buildObservatoryTropicalPanel(
     case 'progressions_solar_arc':
       return _buildProgressionsReturnsPanel(root);
     case 'electional_lab':
-      return _buildElectionalLabPanel(context, root);
+      return _buildElectionalLabPanel(context, root, chartContext);
     default:
       return _buildOverviewPanel(context, chartContext, rep);
   }
@@ -84,8 +101,8 @@ Widget _buildOverviewPanel(
 ) {
   return AstroSectionCard(
     key: const Key('obs_panel_overview'),
-    title: 'Unified Epoch Brief',
-    subtitle: 'Sidereal Panchanga + Cross-System Anchors',
+    title: _l.toolObsUnifiedEpochBrief,
+    subtitle: _l.toolObsSiderealPanchangaCrossSystemAnchors,
     icon: PIcons.auto_awesome_mosaic_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,17 +112,17 @@ Widget _buildOverviewPanel(
           runSpacing: 10,
           children: [
             AstroMetricTile(
-              label: 'Tithi / Phase',
+              label: _l.toolObsTithiPhase,
               value: (p['tithiName'] as String?) ?? 'Shukla Pratipada',
               detail: p['paksha']?.toString() ?? 'Sunrise Limb',
             ),
             AstroMetricTile(
-              label: 'Janma / Active Nakshatra',
+              label: _l.toolObsJanmaActiveNakshatra,
               value: (p['nakshatraName'] as String?) ?? 'Ashwini',
               detail: 'Pada ${p['nakshatraPada'] ?? 1}',
             ),
             AstroMetricTile(
-              label: 'Vara / Hora Lord',
+              label: _l.toolObsVaraHoraLord,
               value: (p['horaLord'] as String?) ?? 'Sun',
               detail: (p['varaName'] as String?) ?? 'Solar Vara',
             ),
@@ -118,7 +135,7 @@ Widget _buildOverviewPanel(
           children: [
             ActionChip(
               avatar: const Icon(PIcons.open_in_new_rounded, size: 15),
-              label: const Text('Main Graphical Chart', style: TextStyle(fontSize: 11)),
+              label: Text(_l.toolObsMainGraphicalChart, style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
                 '/chart_view',
@@ -127,7 +144,7 @@ Widget _buildOverviewPanel(
             ),
             ActionChip(
               avatar: const Icon(PIcons.timeline_rounded, size: 15),
-              label: const Text('Dasha Timeline', style: TextStyle(fontSize: 11)),
+              label: Text(_l.toolObsDashaTimeline, style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
                 '/dasha_view',
@@ -136,7 +153,7 @@ Widget _buildOverviewPanel(
             ),
             ActionChip(
               avatar: const Icon(PIcons.timelapse_rounded, size: 15),
-              label: const Text('Zodiacal Releasing', style: TextStyle(fontSize: 11)),
+              label: Text(_l.toolObsZodiacalReleasing, style: TextStyle(fontSize: 11)),
               onPressed: () => Navigator.pushNamed(
                 context,
                 '/zr_view',
@@ -155,15 +172,15 @@ Widget _buildOverlaysControlPanel() {
   final ov = ctrl.defaultChartSettings.chartOverlays;
   return AstroSectionCard(
     key: const Key('chart_overlays_control_card'),
-    title: 'Live Chart Wheel & Vedic Square Overlays',
-    subtitle: 'Persisted cleanly inside Default Chart Settings',
+    title: _l.toolObsLiveChartWheelVedicSquareOverlays,
+    subtitle: _l.toolObsPersistedCleanlyInsideDefaultChartSettings,
     icon: PIcons.layers_rounded,
     child: Column(
       children: [
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_antiscia'),
           dense: true,
-          title: const Text('Antiscia Mirror Chords (180° − λ)',
+          title: Text(_l.toolObsAntisciaMirrorChords180,
               style: TextStyle(fontSize: 12.5)),
           value: ov.antisciaMirrors,
           onChanged: (v) =>
@@ -172,7 +189,7 @@ Widget _buildOverlaysControlPanel() {
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_contra_antiscia'),
           dense: true,
-          title: const Text('Contra-Antiscia Reflections (360° − λ)',
+          title: Text(_l.toolObsContraAntisciaReflections360,
               style: TextStyle(fontSize: 12.5)),
           value: ov.contraAntisciaMirrors,
           onChanged: (v) =>
@@ -181,7 +198,7 @@ Widget _buildOverlaysControlPanel() {
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_bounds'),
           dense: true,
-          title: const Text('Egyptian Bounds / Terms Tick Ring',
+          title: Text(_l.toolObsEgyptianBoundsTermsTickRing,
               style: TextStyle(fontSize: 12.5)),
           value: ov.boundsTermsRing,
           onChanged: (v) =>
@@ -190,7 +207,7 @@ Widget _buildOverlaysControlPanel() {
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_special_lagnas'),
           dense: true,
-          title: const Text('Special Lagnas & Upagraha Markers',
+          title: Text(_l.toolObsSpecialLagnasUpagrahaMarkers,
               style: TextStyle(fontSize: 12.5)),
           value: ov.specialLagnas,
           onChanged: (v) =>
@@ -199,7 +216,7 @@ Widget _buildOverlaysControlPanel() {
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_arudha'),
           dense: true,
-          title: const Text('Jaimini Arudha Padas (AL / UL)',
+          title: Text(_l.toolObsJaiminiArudhaPadasAlUl,
               style: TextStyle(fontSize: 12.5)),
           value: ov.arudhaPadas,
           onChanged: (v) =>
@@ -208,7 +225,7 @@ Widget _buildOverlaysControlPanel() {
         SwitchListTile.adaptive(
           key: const Key('overlay_toggle_almuten'),
           dense: true,
-          title: const Text('Master / Almuten Highlight Ring',
+          title: Text(_l.toolObsMasterAlmutenHighlightRing,
               style: TextStyle(fontSize: 12.5)),
           value: ov.almutenHighlight,
           onChanged: (v) =>
@@ -227,7 +244,7 @@ Widget _buildTropicalDignitiesPanel(
   final profiles = asMapList(rep['profiles']);
   return AstroSectionCard(
     key: const Key('obs_panel_dignities'),
-    title: 'Essential Dignities, Bounds & Sect',
+    title: _l.toolObsEssentialDignitiesBoundsSect,
     icon: PIcons.shield_outlined,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,11 +263,11 @@ Widget _buildTropicalDignitiesPanel(
         const SizedBox(height: 10),
         if (profiles.isNotEmpty)
           AstroScrollableDataTable(
-            columns: const ['Planet', 'Sign', 'House', 'Score', 'Peregrine'],
+            columns: [_l.toolObsPlanet, _l.toolObsSign, _l.toolObsHouse, _l.toolObsScore, _l.toolObsPeregrine],
             rows: profiles
                 .map((p) => [
                       '${p['planet'] ?? ''}',
-                      '${p['signName'] ?? ''}',
+                      localizeAstroName(_l, '${p['signName'] ?? ''}'),
                       'H${p['house'] ?? ''}',
                       '${p['score'] ?? 0}',
                       (p['peregrine'] == true ? 'Yes' : 'No'),
@@ -258,7 +275,7 @@ Widget _buildTropicalDignitiesPanel(
                 .toList(),
           )
         else
-          AstroMetricTile(label: 'Bounds Convention', value: boundsProfile),
+          AstroMetricTile(label: _l.toolObsBoundsConvention, value: boundsProfile),
       ],
     ),
   );
@@ -281,10 +298,10 @@ Widget _buildMasterOfNativityPanel(
   final modernActive = rep['allowModernPlanets'] == true || allowModernPlanets;
   return AstroSectionCard(
     key: const Key('obs_panel_master_of_nativity'),
-    title: 'Master of the Nativity (Oikodespotes / Almuten Figuris / Kurios)',
+    title: _l.toolObsMasterOfTheNativityOikodespotesAlmutenFiguri,
     subtitle: modernActive
-        ? 'Modern outer co-rulers opted in (Uranus/Neptune/Pluto) — Sun is never Master'
-        : 'Classical steward selection — Sun is never Master of the Nativity',
+        ? _l.toolObsModernOuterCoRulersOptedInUranusNeptunePluto
+        : _l.toolObsClassicalStewardSelectionSunIsNeverMasterOfT,
     icon: PIcons.workspace_premium_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,9 +324,9 @@ Widget _buildMasterOfNativityPanel(
           Wrap(
             spacing: 6,
             runSpacing: 4,
-            children: const [
-              ('porphyry_antiochus', 'Porphyry / Antiochus'),
-              ('valens_bound', 'Valens Bound'),
+            children: [
+              ('porphyry_antiochus', _l.toolObsPorphyryAntiochus),
+              ('valens_bound', _l.toolObsValensBound),
               ('firmicus_maternus', 'Firmicus IV.19'),
             ]
                 .map((m) => ChoiceChip(
@@ -327,7 +344,7 @@ Widget _buildMasterOfNativityPanel(
           runSpacing: 4,
           children: [
             FilterChip(
-              label: const Text('Strict 5-Planet Rule (Exclude Sun & Moon)',
+              label: Text(_l.toolObsStrict5PlanetRuleExcludeSunMoon,
                   style: TextStyle(fontSize: 10.5)),
               selected: luminaryPolicy == 'exclude_both_lights',
               visualDensity: AppDensity.compact,
@@ -337,7 +354,7 @@ Widget _buildMasterOfNativityPanel(
             ),
             FilterChip(
               key: const Key('obs_master_allow_modern_chip'),
-              label: const Text('Allow Modern Outers (♅ ♆ ♇)',
+              label: Text(_l.toolObsAllowModernOuters,
                   style: TextStyle(fontSize: 10.5)),
               selected: allowModernPlanets,
               visualDensity: AppDensity.compact,
@@ -348,7 +365,7 @@ Widget _buildMasterOfNativityPanel(
         if (rep['allowModernPlanets'] == true) ...[
           const SizedBox(height: 4),
           Text(
-            'Modern outer co-rulers enabled (Uranus/Neptune/Pluto)',
+            _l.toolObsModernOuterCoRulersEnabledUranusNeptunePluto,
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 10.5,
@@ -362,7 +379,7 @@ Widget _buildMasterOfNativityPanel(
           runSpacing: 10,
           children: [
             AstroMetricTile(
-              label: 'Master of the Nativity',
+              label: _l.toolObsMasterOfTheNativity,
               value: (rep['masterPlanet'] as String?) ??
                   almutenWin ??
                   (rep['oikodespotesWinner'] as String?) ??
@@ -371,28 +388,28 @@ Widget _buildMasterOfNativityPanel(
                   (rep['headlineBadge'] as String?),
             ),
             AstroMetricTile(
-              label: 'Predominator (Epikratetor)',
+              label: _l.toolObsPredominatorEpikratetor,
               value: (rep['predominatorName'] as String?) ?? '—',
               detail: rep['predominatorSign'] != null
                   ? '${rep['predominatorSign']} (WSH ${rep['predominatorHouse'] ?? ''})'
                   : null,
             ),
             AstroMetricTile(
-              label: 'Oikodespotes / Bound',
+              label: _l.toolObsOikodespotesBound,
               value:
                   '${rep['oikodespotesWinner'] ?? rep['oikodespotesDomicile'] ?? '—'} / ${rep['oikodespotesBound'] ?? '—'}',
               detail: (rep['oikodespotesBasis'] as String?),
             ),
             AstroMetricTile(
-              label: 'Firmicus IV.19 Dominus',
+              label: _l.toolObsFirmicusIv19Dominus,
               value: (rep['firmicusDominus'] as String?) ?? '—',
             ),
             AstroMetricTile(
-              label: 'Kurios (Captain)',
+              label: _l.toolObsKuriosCaptain,
               value: (rep['kuriosWinner'] as String?) ?? '—',
             ),
             AstroMetricTile(
-              label: 'Almuten Figuris Winner',
+              label: _l.toolObsAlmutenFigurisWinner,
               value: almutenWin ?? '—',
               detail: rawLeader != null && rawLeader != almutenWin
                   ? 'Raw tally: $rawLeader ($rawLeader excluded) • Checksum ${rep['essentialChecksum'] ?? 101}'
@@ -403,7 +420,7 @@ Widget _buildMasterOfNativityPanel(
         if (disqs.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text(
-            'Disqualifications & Transfers (${disqs.length})',
+            _l.toolObsDisqualifications(disqs.length),
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 11,
@@ -433,17 +450,17 @@ Widget _buildAntisciaPanel(Map<String, dynamic> rep) {
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_antiscia'),
-        title: 'Antiscia (180° − λ) & Contra-Antiscia (360° − λ)',
+        title: _l.toolObsAntiscia180ContraAntiscia360,
         subtitle: rep['frameNote']?.toString() ??
-            'Solstice axis mirrors & declinational parallels',
+            _l.toolObsSolsticeAxisMirrorsDeclinationalParallels,
         icon: PIcons.flip_rounded,
         child: points.isEmpty
             ? Text(
-                'Computes Antiscia mirrors, Contra-Antiscia & close orb contacts natively.',
+                _l.toolObsComputesAntisciaMirrorsContraAntisciaCloseOr,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : AstroScrollableDataTable(
-                columns: const ['Body', 'Longitude', 'Antiscion', 'Contra-Antiscion'],
+                columns: [_l.toolObsBody, _l.toolObsLongitude, _l.toolObsAntiscion, _l.toolObsContraAntiscion],
                 rows: points
                     .map((p) => [
                           '${p['bodyName'] ?? ''}',
@@ -460,7 +477,7 @@ Widget _buildAntisciaPanel(Map<String, dynamic> rep) {
           title: 'Active Mirror Contacts (${contacts.length})',
           icon: PIcons.compare_arrows_rounded,
           child: AstroScrollableDataTable(
-            columns: const ['Body A', 'Kind', 'Body B', 'Orb'],
+            columns: [_l.toolObsBodyA, _l.toolObsKind, _l.toolObsBodyB, _l.toolObsOrb],
             rows: contacts
                 .map((c) => [
                       '${c['bodyA'] ?? ''}',
@@ -487,8 +504,16 @@ Widget _buildZrBridgePanel(
   const lots = ['Fortune', 'Spirit', 'Eros', 'Necessity', 'Courage', 'Victory', 'Nemesis'];
   return AstroSectionCard(
     key: const Key('obs_panel_zr_bridge'),
-    title: 'Zodiacal Releasing (Hellenistic Time-Lords)',
-    subtitle: 'Lot of ${lots[lotIndex.clamp(0, lots.length - 1)]}',
+    title: _l.toolObsZodiacalReleasingHellenisticTimeLords,
+    subtitle: switch (lots[lotIndex.clamp(0, lots.length - 1)]) {
+      'Spirit' => _l.toolObsLotOfSpirit,
+      'Eros' => _l.toolObsLotOfEros,
+      'Necessity' => _l.toolObsLotOfNecessity,
+      'Courage' => _l.toolObsLotOfCourage,
+      'Victory' => _l.toolObsLotOfVictory,
+      'Nemesis' => _l.toolObsLotOfNemesis,
+      _ => _l.toolObsLotOfFortune,
+    },
     icon: PIcons.timelapse_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -520,12 +545,12 @@ Widget _buildZrBridgePanel(
         const SizedBox(height: 10),
         if (l1.isEmpty)
           Text(
-            'Opens Hellenistic L1–L8 Zodiacal Releasing with Loosing of the Bond detection.',
+            _l.toolObsOpensHellenisticL1L8ZodiacalReleasingWithLoo,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           )
         else
           AstroScrollableDataTable(
-            columns: const ['Sign', 'Start', 'End', 'Loosing of Bond'],
+            columns: [_l.toolObsSign, _l.toolObsStart, _l.toolObsEnd, _l.toolObsLoosingOfBond],
             rows: l1
                 .take(12)
                 .map((p) => [
@@ -546,7 +571,7 @@ Widget _buildProfectionsFirdariaPanel(Map<String, dynamic> p) {
   final firdaria = asMapList(p['firdariaPeriods']);
   return AstroSectionCard(
     key: const Key('obs_panel_profections'),
-    title: 'Annual Profections & Persian Firdaria',
+    title: _l.toolObsAnnualProfectionsPersianFirdaria,
     icon: PIcons.rotate_right_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -556,19 +581,19 @@ Widget _buildProfectionsFirdariaPanel(Map<String, dynamic> p) {
           runSpacing: 10,
           children: [
             AstroMetricTile(
-              label: 'Profected House / Sign',
+              label: _l.toolObsProfectedHouseSign,
               value: '${summary['profectedSign'] ?? p['profectedSign'] ?? '—'}',
               detail: 'House ${summary['profectedHouse'] ?? p['profectedHouse'] ?? '—'}',
             ),
             AstroMetricTile(
-              label: 'Lord of the Year',
+              label: _l.toolObsLordOfTheYear,
               value: '${summary['lordOfYear'] ?? p['lordOfYear'] ?? '—'}',
             ),
             AstroMetricTile(
-              label: 'Active Firdaria Major',
+              label: _l.toolObsActiveFirdariaMajor,
               value: '${summary['firdariaMajor'] ?? '—'}',
               detail: summary['firdariaSub'] != null
-                  ? 'Sub: ${summary['firdariaSub']}'
+                  ? _l.toolObsSub('${summary['firdariaSub']}')
                   : null,
             ),
           ],
@@ -576,7 +601,7 @@ Widget _buildProfectionsFirdariaPanel(Map<String, dynamic> p) {
         if (firdaria.isNotEmpty) ...[
           const SizedBox(height: 12),
           AstroScrollableDataTable(
-            columns: const ['Major', 'Sub', 'Start Age', 'End Age'],
+            columns: [_l.toolObsMajor, 'Sub', _l.toolObsStartAge, _l.toolObsEndAge],
             rows: firdaria
                 .take(12)
                 .map((f) => [
@@ -606,7 +631,7 @@ Widget _buildPrimaryDirectionsPanel(Map<String, dynamic> root) {
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_primary_directions'),
-        title: 'Primary Directions & Distributions Through Bounds',
+        title: _l.toolObsPrimaryDirectionsDistributionsThroughBounds,
         icon: PIcons.explore_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -621,7 +646,7 @@ Widget _buildPrimaryDirectionsPanel(Map<String, dynamic> root) {
               ),
             if (hits.isNotEmpty)
               AstroScrollableDataTable(
-                columns: const ['Significator', 'Aspect', 'Promissor', 'Arc', 'Age'],
+                columns: [_l.toolObsSignificator, _l.toolObsAspect, _l.toolObsPromissor, _l.toolObsArc, _l.toolObsAge],
                 rows: hits
                     .take(15)
                     .map((h) => [
@@ -635,13 +660,13 @@ Widget _buildPrimaryDirectionsPanel(Map<String, dynamic> root) {
               )
             else
               Text(
-                'Oblique ascension / descension Primary Directions (Ptolemy, Naibod, Placidus).',
+                _l.toolObsObliqueAscensionDescensionPrimaryDirectionsP,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             if (steps.isNotEmpty) ...[
               const SizedBox(height: 12),
               AstroScrollableDataTable(
-                columns: const ['Bound Lord', 'Sign', 'Ages', 'Arc'],
+                columns: [_l.toolObsBoundLord, _l.toolObsSign, _l.toolObsAges, _l.toolObsArc],
                 rows: steps
                     .take(12)
                     .map((s) => [
@@ -670,14 +695,14 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_tropical_charts'),
-        title: 'Addey Harmonics, Local Space Azimuths & 90° Dial',
+        title: _l.toolObsAddeyHarmonicsLocalSpaceAzimuths90Dial,
         icon: PIcons.donut_large_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (harmonics.isNotEmpty) ...[
               AstroScrollableDataTable(
-                columns: const ['Harmonic', 'Strength S(n)'],
+                columns: [_l.toolObsHarmonic, _l.toolObsStrengthSN],
                 highlightColumn: 1,
                 rows: harmonics
                     .map((h) => [
@@ -690,7 +715,7 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
             ],
             if (lsBodies.isNotEmpty) ...[
               AstroScrollableDataTable(
-                columns: const ['Body', 'Azimuth', 'Altitude', 'Cardinal Bearing'],
+                columns: [_l.toolObsBody, _l.toolObsAzimuth, _l.toolObsAltitude, _l.toolObsCardinalBearing],
                 rows: lsBodies
                     .map((b) => [
                           '${b['name'] ?? ''}',
@@ -704,7 +729,7 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
             ],
             if (dial90.isNotEmpty)
               AstroScrollableDataTable(
-                columns: const ['Entry', '90° Dial', 'Modulus / Axis'],
+                columns: [_l.toolObsEntry, _l.toolObs90Dial, _l.toolObsModulusAxis],
                 rows: dial90
                     .take(16)
                     .map((d) => [
@@ -716,7 +741,7 @@ Widget _buildHarmonicsAndDialPanel(Map<String, dynamic> root) {
               )
             else if (harmonics.isEmpty && lsBodies.isEmpty)
               Text(
-                'Computes H1–H12 harmonic resonance, topocentric horizon azimuths & Uranian 90° dial midpoints natively.',
+                _l.toolObsComputesH1H12HarmonicResonanceTopocentricHor,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
           ],
@@ -732,9 +757,9 @@ List<List<String>> _chartBodyRows(Map<String, dynamic>? chart) {
   return planets
       .where((p) => (p['name'] as String?)?.isNotEmpty ?? false)
       .map((p) => [
-            '${p['name'] ?? ''}',
+            localizeAstroName(_l, '${p['name'] ?? ''}'),
             '${((p['lon'] as num?)?.toDouble() ?? 0).toStringAsFixed(2)}°',
-            '${p['signName'] ?? ''}',
+            localizeAstroName(_l, '${p['signName'] ?? ''}'),
             '${p['house'] ?? ''}',
             (p['isRetrograde'] == true) ? 'R' : '',
             '${p['dignity'] ?? ''}',
@@ -744,6 +769,8 @@ List<List<String>> _chartBodyRows(Map<String, dynamic>? chart) {
 
 Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
   final prog = (root['progression'] as Map?)?.cast<String, dynamic>();
+  final tertiary = (root['tertiary'] as Map?)?.cast<String, dynamic>();
+  final minor = (root['minor'] as Map?)?.cast<String, dynamic>();
   final arc = (root['solarArc'] as Map?)?.cast<String, dynamic>();
   final sunReturn = (root['sunReturn'] as Map?)?.cast<String, dynamic>();
   final moonReturn = (root['moonReturn'] as Map?)?.cast<String, dynamic>();
@@ -762,7 +789,7 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
       icon: PIcons.timeline_rounded,
       child: chart == null
           ? Text(
-              'Unavailable for this chart moment.',
+              _l.toolObsUnavailableForThisChartMoment,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             )
           : Column(
@@ -773,7 +800,7 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
                   runSpacing: 10,
                   children: [
                     AstroMetricTile(
-                      label: 'Epoch (UTC)',
+                      label: _l.toolObsEpochUtc,
                       value: '${chart['utcDatetime'] ?? ''}',
                       detail: chart['zodiacMode']?.toString(),
                     ),
@@ -781,14 +808,14 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
                       label: 'ASC / MC',
                       value:
                           '${((chart['asc'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)}° / ${((chart['mc'] as num?)?.toDouble() ?? 0).toStringAsFixed(1)}°',
-                      detail: '${chart['hsys'] ?? ''} houses',
+                      detail: _l.toolObsHouses('${chart['hsys'] ?? ''}'),
                     ),
                   ],
                 ),
                 if (rows.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   AstroScrollableDataTable(
-                    columns: const ['Body', 'Longitude', 'Sign', 'House', 'R', 'Dignity'],
+                    columns: [_l.toolObsBody, _l.toolObsLongitude, _l.toolObsSign, _l.toolObsHouse, 'R', _l.toolObsDignity],
                     rows: rows,
                   ),
                 ],
@@ -808,7 +835,7 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
         title: title,
         icon: PIcons.event_available_rounded,
         child: Text(
-          'No return found in the search window.',
+          _l.toolObsNoReturnFoundInTheSearchWindow,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
       );
@@ -817,7 +844,7 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
     return AstroSectionCard(
       key: key,
       title: title,
-      subtitle: 'Explicit return instant (not approximate)',
+      subtitle: _l.toolObsExplicitReturnInstantNotApproximate,
       icon: PIcons.event_available_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -827,12 +854,12 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
             runSpacing: 10,
             children: [
               AstroMetricTile(
-                label: 'Return UTC',
+                label: _l.toolObsReturnUtc,
                 value: '${report['returnUtc'] ?? ''}',
                 detail: 'JD ${((report['returnJdUt'] as num?)?.toDouble() ?? 0).toStringAsFixed(4)}',
               ),
               AstroMetricTile(
-                label: 'Natal Target',
+                label: _l.toolObsNatalTarget,
                 value:
                     '${((report['targetLonDeg'] as num?)?.toDouble() ?? 0).toStringAsFixed(3)}°',
                 detail: '${report['bodyName'] ?? 'Sun'}',
@@ -842,7 +869,7 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
           const SizedBox(height: 8),
           if (chart != null)
             AstroScrollableDataTable(
-              columns: const ['Body', 'Longitude', 'Sign', 'House', 'R', 'Dignity'],
+              columns: [_l.toolObsBody, _l.toolObsLongitude, _l.toolObsSign, _l.toolObsHouse, 'R', _l.toolObsDignity],
               rows: _chartBodyRows(chart),
             ),
         ],
@@ -855,34 +882,48 @@ Widget _buildProgressionsReturnsPanel(Map<String, dynamic> root) {
     children: [
       chartCard(
         key: const Key('obs_panel_secondary_progression'),
-        title: 'Secondary Progression (day-for-a-year)',
-        subtitle: 'One ephemeris day after birth maps to one year of life',
+        title: _l.toolObsSecondaryProgressionDayForAYear,
+        subtitle: _l.toolObsOneEphemerisDayAfterBirthMapsToOneYearOfLife,
         chart: prog,
       ),
       const SizedBox(height: 10),
       chartCard(
+        key: const Key('obs_panel_tertiary_progression'),
+        title: _l.toolObsTertiaryProgressionDayForAMonth,
+        subtitle: _l.toolObsOneEphemerisDayAfterBirthMapsToOneSiderealMo,
+        chart: tertiary,
+      ),
+      const SizedBox(height: 10),
+      chartCard(
+        key: const Key('obs_panel_minor_progression'),
+        title: _l.toolObsMinorProgressionMonthForAYear,
+        subtitle: _l.toolObsOneSiderealMonthAfterBirthMapsToOneYearOfLif,
+        chart: minor,
+      ),
+      const SizedBox(height: 10),
+      chartCard(
         key: const Key('obs_panel_solar_arc'),
-        title: 'Solar Arc Directions',
-        subtitle: 'Arc of the progressed Sun applied to every body',
+        title: _l.toolObsSolarArcDirections,
+        subtitle: _l.toolObsArcOfTheProgressedSunAppliedToEveryBody,
         chart: arc,
       ),
       const SizedBox(height: 10),
       returnCard(
         key: const Key('obs_panel_solar_return'),
-        title: 'Solar Return',
+        title: _l.toolObsSolarReturn,
         report: sunReturn,
       ),
       const SizedBox(height: 10),
       returnCard(
         key: const Key('obs_panel_lunar_return'),
-        title: 'Lunar Return',
+        title: _l.toolObsLunarReturn,
         report: moonReturn,
       ),
     ],
   );
 }
 
-Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root) {
+Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root, ResolvedChartContext chartContext) {
   final elections = (root['elections'] as Map?)?.cast<String, dynamic>();
   final hours = (root['hours'] as Map?)?.cast<String, dynamic>();
   final mundane = (root['mundane'] as Map?)?.cast<String, dynamic>();
@@ -906,20 +947,77 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
         : '${leadMinutes ~/ 60}h';
     await ParabolaBridge().setElectionAlert({
       'id': 'election-${jd.round()}-$leadMinutes',
-      'title': 'Best election (${elections?['category'] ?? 'general'})',
+      'title': _l.toolObsBestElection('${elections?['category'] ?? 'general'}'),
       'category': '${elections?['category'] ?? 'general'}',
       'targetJdUt': jd,
       'targetUtc': '${c['utc'] ?? ''}',
       'leadMinutes': leadMinutes,
       'createdUtc': DateTime.now().toUtc().toIso8601String(),
-      'note': 'Auto-saved from Electional Lab with $label lead time.',
+      'note': _l.toolObsAlertNote(label),
       'delivered': false,
       'dismissed': false,
       'score': (c['score'] as num?)?.toDouble(),
     });
     messenger?.showSnackBar(
-      SnackBar(content: Text('Election alert saved ($label lead).')),
+      SnackBar(content: Text(_l.toolObsAlertSaved(label))),
     );
+  }
+
+  Future<void> addToCalendar() async {
+    final category = '${elections?['category'] ?? 'general'}';
+    final picked = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      backgroundColor: AppTheme.surface,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(
+              title: Text(_l.calElectionPick,
+                  style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700)),
+            ),
+            for (final (i, c) in candidates.indexed)
+              ListTile(
+                key: ValueKey('election_calendar_pick_$i'),
+                title: Text('${c['utc'] ?? ''}', style: TextStyle(color: AppTheme.text)),
+                subtitle: Text(
+                  _l.calElectionScore(((c['score'] as num?)?.toDouble() ?? 0).toStringAsFixed(1), '${c['grade'] ?? ''}'),
+                  style: TextStyle(color: AppTheme.textMuted),
+                ),
+                trailing: Icon(PIcons.event_available_rounded, color: AppTheme.primary),
+                onTap: () => Navigator.of(ctx).pop(c),
+              ),
+          ],
+        ),
+      ),
+    );
+    final jd = (picked?['jdUt'] as num?)?.toDouble();
+    if (picked == null || jd == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final lat = chartContext.hasLocation ? chartContext.lat : null;
+    final lon = chartContext.hasLocation ? chartContext.lon : null;
+    final png = await renderChartPicture(
+      inner: momentQuery(jd, lat: lat, lon: lon, hsys: chartContext.hsys),
+    );
+    final score = ((picked['score'] as num?)?.toDouble() ?? 0).toStringAsFixed(1);
+    final ok = await CalendarEventService.add(CalendarEventRequest(
+      title: _l.calElectionEventTitle(category),
+      startUtc: utcFromJd(jd),
+      description: [
+        _l.calElectionScore(score, '${picked['grade'] ?? ''}'),
+        _l.calElectionDetails(
+          localizeAstroName(_l, '${picked['planetaryDayRuler'] ?? '—'}'),
+          localizeAstroName(_l, '${picked['planetaryHourRuler'] ?? '—'}'),
+          localizeAstroName(_l, '${picked['moonSign'] ?? '—'}'),
+          '${picked['moonPhase'] ?? ''}',
+        ),
+        if (disclaimer.isNotEmpty) disclaimer,
+      ].join('\n'),
+      location: chartContext.locationName,
+      deepLink: chartMomentLink(chartContext.caseId, chartContext.chartId, jd),
+      chartPng: png,
+    ));
+    messenger?.showSnackBar(SnackBar(content: Text(ok ? _l.calOpened : _l.calNotOpened)));
   }
 
   return Column(
@@ -927,9 +1025,9 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_electional_search'),
-        title: 'Electional Search — Fitness-Ranked Windows',
+        title: _l.toolObsElectionalSearchFitnessRankedWindows,
         subtitle:
-            '${elections?['scannedCharts'] ?? 0} charts scanned • ${candidates.length} candidate(s)',
+            _l.toolObsChartsScanned('${elections?['scannedCharts'] ?? 0}', candidates.length),
         icon: PIcons.event_available_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -951,25 +1049,25 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
                 padding: const EdgeInsets.only(bottom: 8),
                 child: AstroStatusPill(
                   label:
-                      'No window cleared the 55/100 threshold — showing best available instead',
+                      _l.toolObsNoWindowClearedThe55100ThresholdShowingBestA,
                   icon: PIcons.warning_amber_rounded,
                 ),
               ),
             if (candidates.isEmpty)
               Text(
-                'No candidate scored above the threshold. Widen the date range, lower the score threshold, or relax the void-of-course veto in the CLI.',
+                _l.toolObsNoCandidateScoredAboveTheThresholdWidenTheDa,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             else
               AstroScrollableDataTable(
-                columns: const [
+                columns: [
                   'UTC',
-                  'Score',
-                  'Grade',
-                  'Day Ruler',
-                  'Hour Ruler',
-                  'Moon',
-                  'Phase',
+                  _l.toolObsScore,
+                  _l.toolObsGrade,
+                  _l.toolObsDayRuler,
+                  _l.toolObsHourRuler,
+                  _l.toolObsMoon,
+                  _l.toolObsPhase,
                 ],
                 highlightColumn: 1,
                 rows: candidates
@@ -995,19 +1093,25 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
                     key: const Key('election_add_alert_btn'),
                     onPressed: () => saveAlert(120),
                     icon: const Icon(PIcons.notifications_active_rounded, size: 16),
-                    label: const Text('Alert 2h before best'),
+                    label: Text(_l.toolObsAlert2hBeforeBest),
                   ),
                   OutlinedButton.icon(
                     key: const Key('election_add_alert_1h_btn'),
                     onPressed: () => saveAlert(60),
                     icon: const Icon(PIcons.notifications_none_rounded, size: 16),
-                    label: const Text('Alert 1h before'),
+                    label: Text(_l.toolObsAlert1hBefore),
                   ),
                   OutlinedButton.icon(
                     key: const Key('election_add_alert_1d_btn'),
                     onPressed: () => saveAlert(1440),
                     icon: const Icon(PIcons.notifications_none_rounded, size: 16),
-                    label: const Text('Alert 1 day before'),
+                    label: Text(_l.toolObsAlert1DayBefore),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('election_add_calendar_btn'),
+                    onPressed: addToCalendar,
+                    icon: const Icon(PIcons.event_available_rounded, size: 16),
+                    label: Text(_l.calAddToCalendar),
                   ),
                 ],
               ),
@@ -1027,22 +1131,22 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
       const SizedBox(height: 10),
       AstroSectionCard(
         key: const Key('obs_panel_planetary_hours'),
-        title: 'Unequal Planetary Hours',
+        title: _l.toolObsUnequalPlanetaryHours,
         subtitle: hours?['polarRegime'] == true
-            ? '${hours?['statusNote'] ?? 'Polar regime — hours undefined'}'
-            : 'Day ruler: ${hours?['dayRuler'] ?? '—'} • sunrise-anchored',
+            ? '${hours?['statusNote'] ?? _l.toolObsPolarRegime}'
+            : _l.toolObsDayRulerSunrise(localizeAstroName(_l, '${hours?['dayRuler'] ?? '—'}')),
         icon: PIcons.access_time_rounded,
         child: hourRows.isEmpty
             ? Text(
-                'Planetary hours are undefined at this latitude/date (Sun does not rise or set).',
+                _l.toolObsPlanetaryHoursAreUndefinedAtThisLatitudeDate,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : AstroScrollableDataTable(
-                columns: const ['#', 'Day/Night', 'Ruler', 'Start UTC', 'End UTC'],
+                columns: ['#', _l.toolObsDayNight, _l.toolObsRuler, _l.toolObsStartUtc, _l.toolObsEndUtc],
                 rows: hourRows
                     .map((h) => [
                           '${((h['index'] as num?)?.toInt() ?? 0) + 1}',
-                          h['isDay'] == true ? 'Day' : 'Night',
+                          h['isDay'] == true ? _l.toolObsDay : _l.toolObsNight,
                           '${h['ruler'] ?? ''}',
                           '${h['startUtc'] ?? ''}',
                           '${h['endUtc'] ?? ''}',
@@ -1053,7 +1157,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
       const SizedBox(height: 10),
       AstroSectionCard(
         key: const Key('obs_panel_mundane'),
-        title: 'Mundane Cycles',
+        title: _l.toolObsMundaneCycles,
         subtitle:
             '${ingresses.length} Aries ingress(es) • ${conjunctions.length} grand conjunction(s)',
         icon: PIcons.public_rounded,
@@ -1062,7 +1166,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
           children: [
             if (ingresses.isNotEmpty)
               AstroScrollableDataTable(
-                columns: const ['Year', 'Ingress UTC', 'Ingress Sign'],
+                columns: [_l.toolObsYear, _l.toolObsIngressUtc, _l.toolObsIngressSign],
                 rows: ingresses
                     .take(10)
                     .map((i) => [
@@ -1075,7 +1179,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
             if (conjunctions.isNotEmpty) ...[
               const SizedBox(height: 8),
               AstroScrollableDataTable(
-                columns: const ['Cycle', 'UTC', 'Sign', 'Trigon Shift'],
+                columns: [_l.toolObsCycle, 'UTC', _l.toolObsSign, _l.toolObsTrigonShift],
                 rows: conjunctions
                     .take(10)
                     .map((c) => [
@@ -1089,7 +1193,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
             ],
             if (ingresses.isEmpty && conjunctions.isEmpty)
               Text(
-                'No Aries ingress or Jupiter–Saturn conjunction inside the searched window.',
+                _l.toolObsNoAriesIngressOrJupiterSaturnConjunctionInsi,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
           ],
@@ -1098,14 +1202,14 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
       const SizedBox(height: 10),
       AstroSectionCard(
         key: const Key('obs_panel_decumbiture'),
-        title: 'Decumbiture — Crisis Days',
+        title: _l.toolObsDecumbitureCrisisDays,
         subtitle: decumbiture == null
-            ? 'No decumbiture report for this moment'
-            : 'Severity: ${decumbiture['severity'] ?? '—'} • 6th lord ${decumbiture['illnessHouseLord'] ?? '—'} • 8th lord ${decumbiture['deathHouseLord'] ?? '—'} • 12th lord ${decumbiture['twelfthHouseLord'] ?? '—'}',
+            ? _l.toolObsNoDecumbitureReportForThisMoment
+            : _l.toolObsDecumbitureSubtitle('${decumbiture['severity'] ?? '—'}', localizeAstroName(_l, '${decumbiture['illnessHouseLord'] ?? '—'}'), localizeAstroName(_l, '${decumbiture['deathHouseLord'] ?? '—'}'), localizeAstroName(_l, '${decumbiture['twelfthHouseLord'] ?? '—'}')),
         icon: PIcons.hourglass_bottom_rounded,
         child: decumbiture == null
             ? Text(
-                'Cast a chart to read the illness significators and the septenary crisis days.',
+                _l.toolObsCastAChartToReadTheIllnessSignificatorsAndTh,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : Column(
@@ -1113,7 +1217,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
                 children: [
                   if (asMapList(decumbiture['crisisDays']).isNotEmpty)
                     AstroScrollableDataTable(
-                      columns: const ['Day', 'UTC', 'Phase', 'Note'],
+                      columns: [_l.toolObsDay, 'UTC', _l.toolObsPhase, _l.toolObsNote],
                       rows: asMapList(decumbiture['crisisDays'])
                           .map((c) => [
                                 '${c['day'] ?? ''}',
@@ -1139,12 +1243,12 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
       const SizedBox(height: 10),
       AstroSectionCard(
         key: const Key('obs_panel_election_alerts'),
-        title: 'Saved Election Alerts',
-        subtitle: '${alerts.length} saved • lead time configurable per alert',
+        title: _l.toolObsSavedElectionAlerts,
+        subtitle: _l.toolObsAlertsSaved(alerts.length),
         icon: PIcons.notifications_none_rounded,
         child: alerts.isEmpty
             ? Text(
-                'Save a candidate above, or use `parabola elections alert-set` from the CLI.',
+                _l.toolObsSaveACandidateAboveOrUseParabolaElectionsAle,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : Column(
@@ -1158,11 +1262,11 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
                                 fontSize: 12.5, fontWeight: FontWeight.w600),
                           ),
                           subtitle: Text(
-                            '${a['targetUtc'] ?? ''} • lead ${a['leadMinutes'] ?? 0}m • ${a['category'] ?? ''}',
+                            '${a['targetUtc'] ?? ''} • ${_l.toolObsLeadMinutes('${a['leadMinutes'] ?? 0}')} • ${a['category'] ?? ''}',
                             style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                           ),
                           trailing: IconButton(
-                            tooltip: 'Delete alert',
+                            tooltip: _l.toolObsDeleteAlert,
                             icon: const Icon(PIcons.delete_outline_rounded, size: 18),
                             onPressed: () async {
                               final id = a['id'] as String?;
@@ -1175,5 +1279,61 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root)
               ),
       ),
     ],
+  );
+}
+
+Widget _buildExtraTechniquesPanel(Map<String, dynamic> rep) {
+  final decennials = asMapList(rep['decennials']);
+  final current = decennials.where((d) => d['isCurrent'] == true).firstOrNull;
+  final orb = asMapList(rep['lordOfOrb']);
+  final orbNow = orb.where((y) => y['isCurrent'] == true).firstOrNull;
+  final gauq = asMapList(rep['gauquelin']);
+  String date(Object? jd) => jd is num ? formatJdUtc(jd.toDouble(), includeSeconds: false).split(' ').first : '';
+  return AstroSectionCard(
+    key: const Key('obs_panel_extra_time_lords'),
+    title: _l.toolObsDecennialsLordOfTheOrbGauquelinSectors,
+    subtitle: _l.toolObsDecennialsSubtitle,
+    icon: PIcons.timelapse_rounded,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            AstroMetricTile(
+              label: _l.toolObsDecennialLordNow,
+              value: '${current?['lord'] ?? '—'}',
+              detail: current == null ? null : '${date(current['startJdUt'])} – ${date(current['endJdUt'])}',
+            ),
+            AstroMetricTile(
+              label: _l.toolObsLordOfTheOrbThisYear,
+              value: '${orbNow?['lord'] ?? '—'}',
+              detail: rep['lordOfOrbBirthHour'] == null ? null : _l.toolObsBirthHour('${rep['lordOfOrbBirthHour']}'),
+            ),
+          ],
+        ),
+        if (current != null) ...[
+          const SizedBox(height: 10),
+          AstroScrollableDataTable(
+            key: const Key('extra_decennial_subs'),
+            columns: [_l.toolObsSubLordHyphen, _l.toolObsStart, _l.toolObsEnd],
+            rows: asMapList(current['subs'])
+                .map((s) => ['${s['lord']}', date(s['startJdUt']), date(s['endJdUt'])])
+                .toList(),
+          ),
+        ],
+        if (gauq.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          AstroScrollableDataTable(
+            key: const Key('extra_gauquelin'),
+            columns: [_l.toolObsBody, _l.toolObsSector, _l.toolObsPlusZone],
+            rows: gauq
+                .map((g) => ['${g['body']}', '${g['sector']}', g['plusZone'] == true ? 'Yes' : ''])
+                .toList(),
+          ),
+        ],
+      ],
+    ),
   );
 }

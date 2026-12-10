@@ -343,7 +343,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
     final devEnabled = AppThemeController.instance.developerOptionsEnabled;
     if (!devEnabled) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Developer Console')),
+        appBar: AppBar(title: Text(l10nOf(context).toolConsoleDeveloperConsole)),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -354,7 +354,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                     size: 48, color: AppTheme.textMuted),
                 const SizedBox(height: 12),
                 Text(
-                  'Developer Options Required',
+                  l10nOf(context).toolConsoleDeveloperOptionsRequired,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -363,14 +363,14 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Enable Developer Options in Themes & Accessibility -> Advanced to unlock Aphelion Intent Bus Debugging and PARABOLA PowerGlove Studio.',
+                  l10nOf(context).toolConsoleEnableDeveloperOptionsInThemesAccessibilityA,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Back'),
+                  child: Text(l10nOf(context).actionBack),
                 ),
               ],
             ),
@@ -381,7 +381,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Aphelion Developer Console'),
+        title: Text(l10nOf(context).toolConsoleAphelionDeveloperConsole),
         actions: [
           const LanguageQuickToggleButton(),
           TextButton.icon(
@@ -399,16 +399,16 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
               }
             },
             icon: const Icon(PIcons.menu_book_rounded, size: 17),
-            label: const Text('Language Guide'),
+            label: Text(l10nOf(context).toolConsoleLanguageGuide),
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
+          tabs: [
             Tab(
               key: Key('console_tab_debug'),
               icon: Icon(PIcons.bug_report_outlined, size: 17),
-              text: 'Intent Bus & Debug',
+              text: l10nOf(context).toolConsoleIntentBusDebug,
             ),
             Tab(
               key: Key('console_tab_scripting'),
@@ -436,7 +436,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           children: [
             Chip(
               label: Text(
-                _fromDaemon ? 'Connected: apheliond' : 'In-Process FFI',
+                _fromDaemon ? l10nOf(context).toolConsoleConnectedApheliond : l10nOf(context).toolConsoleInProcessFfi,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -446,7 +446,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             ),
             const Spacer(),
             IconButton(
-              tooltip: 'Refresh Diagnostics',
+              tooltip: l10nOf(context).toolConsoleRefreshDiagnostics,
               onPressed: _refreshDiagnostics,
               icon: const Icon(PIcons.refresh_rounded),
             ),
@@ -478,8 +478,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           minLines: 4,
           maxLines: 8,
           style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
-          decoration: const InputDecoration(
-            labelText: 'Aphelion Intent Expression or JSON Command',
+          decoration: InputDecoration(
+            labelText: l10nOf(context).toolConsoleAphelionIntentExpressionOrJsonCommand,
             hintText: 'GetChartAnalysis(2451545.0, 51.5, -0.1, "W")',
             border: OutlineInputBorder(),
           ),
@@ -492,13 +492,13 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 key: const Key('intent_console_run_btn'),
                 onPressed: _executeRawIntent,
                 icon: const Icon(PIcons.play_arrow_rounded),
-                label: const Text('Execute Intent'),
+                label: Text(l10nOf(context).toolConsoleExecuteIntent),
               ),
             ),
             const SizedBox(width: 8),
             OutlinedButton(
               onPressed: () => setState(() => _intentOutput = ''),
-              child: const Text('Clear'),
+              child: Text(l10nOf(context).actionClear),
             ),
           ],
         ),
@@ -521,7 +521,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
         if (!_diagLoading && _metrics.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            'Runtime Metrics',
+            l10nOf(context).toolConsoleRuntimeMetrics,
             style: TextStyle(
               fontWeight: FontWeight.w700,
               color: AppTheme.text,
@@ -540,7 +540,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
         Row(
           children: [
             Text(
-              'Flight Recorder (${_flightEntries.length})',
+              l10nOf(context).toolConsoleFlightRecorder(_flightEntries.length),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: AppTheme.text,
@@ -553,7 +553,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                     .dispatchWithFallback('ClearFlightRecord');
                 _refreshDiagnostics();
               },
-              child: const Text('Clear Recorder'),
+              child: Text(l10nOf(context).toolConsoleClearRecorder),
             ),
           ],
         ),
@@ -589,8 +589,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           DropdownButtonFormField<String>(
             key: const Key('script_recipe_dropdown'),
             isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Load Recipe Example',
+            decoration: InputDecoration(
+              labelText: l10nOf(context).toolConsoleLoadRecipeExample,
               isDense: true,
               border: OutlineInputBorder(),
             ),
@@ -612,7 +612,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
           ),
         const SizedBox(height: 10),
         Text(
-          'Quick Syntax Tokens (Mobile-Friendly)',
+          l10nOf(context).toolConsoleQuickSyntaxTokensMobileFriendly,
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -698,8 +698,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             children: [
               Text(
                 valid
-                    ? 'Syntax valid • Est. steps: $stepsEst'
-                    : '${diags.length} diagnostic(s) • Est. steps: $stepsEst',
+                    ? l10nOf(context).toolConsoleSyntaxValid('$stepsEst')
+                    : l10nOf(context).toolConsoleDiagnostics(diags.length, '$stepsEst'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -725,16 +725,16 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 initialValue: _cases.any((c) => c['id'] == _selectedCaseId)
                     ? _selectedCaseId
                     : null,
-                decoration: const InputDecoration(
-                  labelText: 'Target Case (.pcalc.json)',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolConsoleTargetCasePcalcJson,
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
                 items: [
-                  const DropdownMenuItem<String?>(
+                  DropdownMenuItem<String?>(
                     value: null,
                     child: Text(
-                      'Create New Case Automatically',
+                      l10nOf(context).toolConsoleCreateNewCaseAutomatically,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -757,8 +757,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
             Expanded(
               child: TextField(
                 controller: _calcTitleController,
-                decoration: const InputDecoration(
-                  labelText: 'Title (opt)',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolConsoleTitleOpt,
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
@@ -774,7 +774,7 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 key: const Key('script_dry_run_btn'),
                 onPressed: _runningScript ? null : _dryRunScript,
                 icon: const Icon(PIcons.preview_rounded, size: 17),
-                label: const Text('Dry Run Preview'),
+                label: Text(l10nOf(context).toolConsoleDryRunPreview),
               ),
             ),
             const SizedBox(width: 8),
@@ -785,8 +785,8 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
                 onPressed: _runningScript ? null : _runAndOpenInCase,
                 icon: const Icon(PIcons.play_circle_fill_rounded, size: 18),
                 label: Text(_runningScript
-                    ? 'Calculating...'
-                    : 'Run & Open in Case'),
+                    ? l10nOf(context).toolConsoleCalculating
+                    : l10nOf(context).toolConsoleRunOpenInCase),
               ),
             ),
           ],

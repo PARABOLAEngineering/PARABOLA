@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../data/zodiac_kb_catalog.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../services/platform_service.dart';
@@ -13,8 +14,10 @@ import '../accessibility/astro_semantics.dart' show announceForAccessibility;
 import '../theme.dart';
 import 'ios_chrome.dart';
 import 'nakshatra_pictograms.dart';
+import 'numerology_card.dart' show kNumerologyExperiment, showNumerologyDisclaimer;
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import 'kb/source_reading.dart';
 
 
 part 'kb/kb_library_and_editors.dart';
@@ -354,7 +357,7 @@ class KnowledgeFactoidCard extends StatelessWidget {
                   ),
                   icon: Icon(PIcons.delete_outline_rounded,
                       size: 16, color: AppTheme.error),
-                  tooltip: 'Remove Contributed Factoid',
+                  tooltip: l10nOf(context).toolKbRemoveFactoidTooltip,
                   onPressed: onDelete,
                 ),
             ],
@@ -519,7 +522,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                               Text(
                                 isNasaImage
                                     ? 'Full-HD 1920×1080 • $credit'
-                                    : 'Public Domain Plate • $credit',
+                                    : l10nOf(context).toolKbPublicDomainPlateCredit(credit),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -535,7 +538,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     CircleAvatar(
                       backgroundColor: Colors.black.withValues(alpha: 0.72),
                       child: IconButton(
-                        tooltip: 'Close Fullscreen',
+                        tooltip: l10nOf(context).toolKbCloseFullscreenTooltip,
                         icon: const Icon(PIcons.close, color: Colors.white),
                         onPressed: () => Navigator.pop(ctx),
                       ),
@@ -640,7 +643,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               onTap: () => _openFullscreenImage(
                 imageAsset,
                 (art['title'] as String?) ??
-                    (isNasaImage ? 'NASA Imagery' : 'Public Domain Plate'),
+                    (isNasaImage ? l10n.toolKbNasaImagery : l10n.toolKbPublicDomainPlate),
                 nasaCredit,
                 isNasaImage: isNasaImage,
               ),
@@ -656,8 +659,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                         imageAsset,
                         fit: BoxFit.cover,
                         semanticLabel: isNasaImage
-                            ? 'NASA Public Domain photography: ${art['title']} (${nasaId ?? 'NASA'})'
-                            : 'Public Domain illustration: ${art['title']} (${nasaId ?? 'Archive'})',
+                            ? l10n.toolKbNasaPhotoSemantics('${art['title']}', nasaId ?? 'NASA')
+                            : l10n.toolKbIllustrationSemantics('${art['title']}', nasaId ?? l10n.toolKbArchive),
                         errorBuilder: (_, _, _) => Center(
                           child: Icon(
                             PIcons.public_rounded,
@@ -686,7 +689,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  '${nasaId != null ? '$nasaId • ' : ''}${nasaCredit ?? 'NASA Public Domain'}',
+                                  '${nasaId != null ? '$nasaId • ' : ''}${nasaCredit ?? l10n.toolKbNasaPublicDomain}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -777,7 +780,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               if (isUser) ...[
                 IconButton(
                   key: const Key('kb_edit_user_article_btn'),
-                  tooltip: 'Edit Entry',
+                  tooltip: l10n.toolKbEditEntryTooltip,
                   icon: Icon(PIcons.edit_outlined,
                       size: 19, color: AppTheme.primary),
                   onPressed: () async {
@@ -792,23 +795,22 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                 ),
                 IconButton(
                   key: const Key('kb_delete_user_article_btn'),
-                  tooltip: 'Delete Entry',
+                  tooltip: l10n.toolKbDeleteEntryTooltip,
                   icon: Icon(PIcons.delete_outline_rounded,
                       size: 19, color: AppTheme.error),
                   onPressed: () async {
                     final confirmed = await confirmDestructiveAction(
                       context,
-                      title: 'Delete Knowledgebase Entry?',
-                      message:
-                          'Delete "${art['title']}" from your personal Knowledgebase?',
-                      confirmLabel: 'Delete Entry',
+                      title: l10n.toolKbDeleteEntryTitle,
+                      message: l10n.toolKbDeleteEntryMessage('${art['title']}'),
+                      confirmLabel: l10n.toolKbDeleteEntryTooltip,
                       isPermanent: true,
                     );
                     if (!confirmed || !context.mounted) return;
                     removeUserKnowledgeArticle(slug);
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Deleted "${art['title']}"')),
+                      SnackBar(content: Text(l10n.toolKbDeletedEntry('${art['title']}'))),
                     );
                   },
                 ),
@@ -835,7 +837,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   avatar: Icon(PIcons.open_in_new_rounded,
                       size: 13, color: AppTheme.primary),
                   label: Text(
-                    isNasaImage ? 'NASA Portal' : 'Source Plate',
+                    isNasaImage ? l10n.toolKbNasaPortal : l10n.toolKbSourcePlate,
                     style: const TextStyle(fontSize: 11),
                   ),
                   visualDensity: AppDensity.compact,
@@ -861,7 +863,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                           color: AppTheme.gold.withValues(alpha: 0.45)),
                     ),
                     child: Text(
-                      'MY CONTRIBUTION',
+                      l10n.toolKbMyContribution,
                       style: TextStyle(
                         color: AppTheme.gold,
                         fontSize: 10,
@@ -903,14 +905,14 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             _buildArticleStepBar([
               (
                 key: const Key('kb_year_prev_btn'),
-                label: yearAge > 0 ? '‹ Age ${yearAge - 1}' : '‹ Birth (0)',
+                label: yearAge > 0 ? '‹ ${l10n.toolKbAgeLabel(yearAge - 1)}' : '‹ ${l10n.toolKbBirthZero}',
                 slug: yearAge > 0 ? 'kb://years/age-${yearAge - 1}' : null,
               ),
               (
                 key: const Key('kb_year_next_btn'),
                 label: yearAge < kMaxYearOfLifeAge
-                    ? 'Age ${yearAge + 1} ›'
-                    : 'Age $kMaxYearOfLifeAge ›',
+                    ? '${l10n.toolKbAgeLabel(yearAge + 1)} ›'
+                    : '${l10n.toolKbAgeLabel(kMaxYearOfLifeAge)} ›',
                 slug: yearAge < kMaxYearOfLifeAge
                     ? 'kb://years/age-${yearAge + 1}'
                     : null,
@@ -948,17 +950,17 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               return _buildArticleStepBar([
                 (
                   key: const Key('kb_sign_prev_btn'),
-                  label: '‹ ${p.glyph} ${p.name}',
+                  label: '‹ ${p.glyph} ${localizeAstroName(l10n, p.name)}',
                   slug: signSlugForIndex((signIdx + 11) % 12),
                 ),
                 (
                   key: const Key('kb_sign_opposite_btn'),
-                  label: '☍ ${o.glyph} ${o.name}',
+                  label: '☍ ${o.glyph} ${localizeAstroName(l10n, o.name)}',
                   slug: signSlugForIndex((signIdx + 6) % 12),
                 ),
                 (
                   key: const Key('kb_sign_next_btn'),
-                  label: '${n.glyph} ${n.name} ›',
+                  label: '${n.glyph} ${localizeAstroName(l10n, n.name)} ›',
                   slug: signSlugForIndex((signIdx + 1) % 12),
                 ),
               ]);
@@ -980,7 +982,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                 ),
                 (
                   key: const Key('kb_decan_sign_btn'),
-                  label: '${pSign.glyph} ${pSign.name}',
+                  label: '${pSign.glyph} ${localizeAstroName(l10n, pSign.name)}',
                   slug: signSlugForIndex(pSignIdx),
                 ),
                 (
@@ -1110,7 +1112,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               final l10n = l10nOf(context);
               return _SectionCard(
                 title: isUser
-                    ? 'ENTRY NOTES & CONTENT'
+                    ? l10n.toolKbEntryNotesHeading
                     : (isSabianArticle
                         ? l10n.kbSectionSymbolicImage
                         : l10n.kbSectionAstronomy),
@@ -1171,9 +1173,9 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                 final l10n = l10nOf(context);
                 return _SectionCard(
                   title: isUser
-                      ? 'PRACTICAL / STUDY NOTES'
+                      ? l10n.toolKbPracticalNotesHeading
                       : (isSabianArticle
-                          ? 'CHART APPLICATION & STUDY NOTES'
+                          ? l10n.toolKbChartApplicationHeading
                           : l10n.kbSectionObsNotes),
                   icon: PIcons.visibility_outlined,
                   body: prepNotes,
@@ -1185,6 +1187,10 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             const SizedBox(height: 10),
             ExperimentUnlockCard(slug: slug),
           ],
+          SourceReadingButton(
+            slug: slug,
+            topic: ((art['title'] as String?) ?? '').split(RegExp(r'\s+[(—•–-]')).first.trim(),
+          ),
           const SizedBox(height: 14),
           Builder(
             builder: (context) {
@@ -1214,10 +1220,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     onPressed: () => showTraditionLensesSheet(context),
                     icon: const Icon(PIcons.filter_alt_outlined, size: 14),
                     label: Text(
-                      lensCfg.showAllLenses &&
-                              AppThemeController.instance.activeLanguageCode ==
-                                  'en'
-                          ? 'All Lenses'
+                      lensCfg.showAllLenses
+                          ? l10n.toolKbAllLenses
                           : l10n.kbLensesButton,
                       style: const TextStyle(fontSize: 11),
                     ),
@@ -1259,8 +1263,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   Expanded(
                     child: Text(
                       allFactoids.isEmpty
-                          ? 'No tradition factoids yet. Tap "Add Factoid" to contribute one under any tradition lens.'
-                          : '${allFactoids.length} factoid(s) hidden by active tradition lenses.',
+                          ? l10n.toolKbNoFactoids
+                          : l10n.toolKbFactoidsHidden(allFactoids.length),
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                     ),
                   ),
@@ -1268,8 +1272,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     TextButton(
                       onPressed: () => AppThemeController.instance
                           .enableAllKnowledgeLenses(),
-                      child: const Text('Show All',
-                          style: TextStyle(fontSize: 11)),
+                      child: Text(l10n.actionShowAll,
+                          style: const TextStyle(fontSize: 11)),
                     ),
                 ],
               ),
@@ -1331,7 +1335,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       );
                     },
                     icon: const Icon(PIcons.auto_awesome_mosaic_rounded, size: 17),
-                    label: const Text('OPEN IN OBSERVATORY'),
+                    label: Text(l10n.actionOpenInObservatory),
                   ),
                   Builder(
                     builder: (_) {
@@ -1355,7 +1359,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                           size: 16,
                         ),
                         label: Text(
-                            pinned ? 'Pinned to Dashboard' : 'Pin to Dashboard'),
+                            pinned ? l10n.actionPinnedToDashboard : l10n.actionPinToDashboard),
                       );
                     },
                   ),
@@ -1376,13 +1380,13 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                   }
                 },
                 icon: const Icon(PIcons.saved_search_rounded, size: 18),
-                label: const Text('RUN THIS PATTERN ACROSS ALL OF TIME'),
+                label: Text(l10n.toolKbRunPatternButton),
               ),
           ],
           if (related.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              'RELATED KNOWLEDGEBASE ENTRIES',
+              l10n.toolKbRelatedHeading,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 10,
@@ -1409,7 +1413,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
           if (sources.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              'SOURCES & ATTRIBUTION',
+              l10n.toolKbSourcesHeading,
               style: TextStyle(
                 color: AppTheme.textMuted,
                 fontSize: 10,
@@ -1539,7 +1543,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
     final raw = _ageJumpCtrl.text.trim();
     final parsed = int.tryParse(raw);
     if (parsed == null || parsed < 0 || parsed > kMaxYearOfLifeAge) {
-      setState(() => _ageJumpError = 'Enter 0–$kMaxYearOfLifeAge');
+      setState(() => _ageJumpError = l10nOf(context).toolKbEnterRange(0, kMaxYearOfLifeAge));
       return;
     }
     setState(() => _ageJumpError = null);
@@ -1554,7 +1558,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
     final raw = _sabianDegCtrl.text.trim();
     final parsed = int.tryParse(raw);
     if (parsed == null || parsed < 1 || parsed > 30) {
-      setState(() => _sabianDegError = 'Enter 1–30');
+      setState(() => _sabianDegError = l10nOf(context).toolKbEnterRange(1, 30));
       return;
     }
     setState(() => _sabianDegError = null);
@@ -1753,7 +1757,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     isDense: true,
                                     contentPadding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 8),
-                                    hintText: 'Jump to Age (0–$kMaxYearOfLifeAge)',
+                                    hintText: l10n.toolKbJumpToAgeHint(kMaxYearOfLifeAge),
                                     errorText: _ageJumpError,
                                   ),
                                   onSubmitted: (_) => _openYearByInput(),
@@ -1768,8 +1772,8 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       horizontal: 12, vertical: 9),
                                 ),
                                 onPressed: _openYearByInput,
-                                child: const Text('Open',
-                                    style: TextStyle(fontSize: 12)),
+                                child: Text(l10n.actionOpen,
+                                    style: const TextStyle(fontSize: 12)),
                               ),
                             ],
                           ),
@@ -1784,7 +1788,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       child: ActionChip(
                                         key: Key('kb_year_quick_${m.$1}'),
                                         visualDensity: AppDensity.compact,
-                                        label: Text(m.$2,
+                                        label: Text('${l10n.toolKbAgeLabel(m.$1)}${m.$2.substring(m.$2.lastIndexOf(' '))}',
                                             style:
                                                 const TextStyle(fontSize: 10.5)),
                                         onPressed: () =>
@@ -1825,7 +1829,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                   child: ChoiceChip(
                                     key: const Key('kb_sabian_sign_all'),
                                     visualDensity: AppDensity.compact,
-                                    label: const Text('All Signs (360)',
+                                    label: Text(l10n.toolKbAllSigns360,
                                         style: TextStyle(fontSize: 10.5)),
                                     selected: _sabianSignFilter == 'all',
                                     onSelected: (_) => setState(
@@ -1838,7 +1842,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     child: ChoiceChip(
                                       key: Key('kb_sabian_sign_${s.slug}'),
                                       visualDensity: AppDensity.compact,
-                                      label: Text('${s.glyph} ${s.name}',
+                                      label: Text('${s.glyph} ${localizeAstroName(l10n, s.name)}',
                                           style:
                                               const TextStyle(fontSize: 10.5)),
                                       selected: _sabianSignFilter == s.slug,
@@ -1866,7 +1870,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                     contentPadding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 8),
                                     hintText:
-                                        'Degree 1–30 in ${_sabianSignFilter == 'all' ? 'Aries' : kZodiacSignKbCatalog.firstWhere((e) => e.slug == _sabianSignFilter).name}',
+                                        l10n.toolKbSabianDegreeHint(localizeAstroName(l10n, _sabianSignFilter == 'all' ? 'Aries' : kZodiacSignKbCatalog.firstWhere((e) => e.slug == _sabianSignFilter).name)),
                                     errorText: _sabianDegError,
                                   ),
                                   onSubmitted: (_) => _openSabianByInput(),
@@ -1881,8 +1885,8 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       horizontal: 12, vertical: 9),
                                 ),
                                 onPressed: _openSabianByInput,
-                                child: const Text('Open',
-                                    style: TextStyle(fontSize: 12)),
+                                child: Text(l10n.actionOpen,
+                                    style: const TextStyle(fontSize: 12)),
                               ),
                             ],
                           ),
@@ -1894,7 +1898,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                               ActionChip(
                                 key: const Key('kb_sabian_overview_btn'),
                                 visualDensity: AppDensity.compact,
-                                label: const Text('About Sabian Symbols',
+                                label: Text(l10n.toolKbAboutSabian,
                                     style: TextStyle(fontSize: 10.5)),
                                 onPressed: () => showKnowledgebaseArticleSheet(
                                   context,
@@ -1923,7 +1927,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                 size: 40, color: AppTheme.textMuted),
                             const SizedBox(height: 10),
                             Text(
-                              'No entries match the current tradition lenses or filters.',
+                              l10n.toolKbNoEntriesMatch,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: AppTheme.textMuted,
@@ -1947,13 +1951,13 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                   },
                                   icon: const Icon(PIcons.auto_awesome_rounded,
                                       size: 16),
-                                  label: const Text('Activate All Lenses'),
+                                  label: Text(l10n.toolKbActivateAllLenses),
                                 ),
                                 OutlinedButton.icon(
                                   onPressed: () =>
                                       showKnowledgeEntryEditorSheet(context),
                                   icon: const Icon(PIcons.add_rounded, size: 16),
-                                  label: const Text('Add Custom Entry'),
+                                  label: Text(l10n.toolKbAddCustomEntry),
                                 ),
                               ],
                             ),
@@ -2106,7 +2110,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
-                                      'MY NOTE',
+                                      l10n.toolKbMyNote,
                                       style: TextStyle(
                                         color: AppTheme.gold,
                                         fontSize: 9,
@@ -2193,36 +2197,50 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
 
 // ── Hidden experiments ─────────────────────────────────────────────────────
 
+typedef _L = String Function(AppLocalizations l);
 typedef ExperimentUnlockText = ({
   String id,
-  String blurb,
-  String turnOn,
-  String turnOff,
-  String onMessage,
-  String offMessage,
+  _L blurb,
+  _L turnOn,
+  _L turnOff,
+  _L onMessage,
+  _L offMessage,
 });
 
 /// The only way into the hidden modes: a card at the end of one article each.
-const Map<String, ExperimentUnlockText> kExperimentUnlockArticles = {
+final Map<String, ExperimentUnlockText> kExperimentUnlockArticles = {
   'kb://astronomy/where-is-ophiuchus': (
     id: 'actual_sky',
-    blurb: 'An experimental mode places each body in the IAU constellation '
-        'it actually appears in, Ophiuchus included. Signs, dignities and '
-        'other 30° techniques are not defined there.',
-    turnOn: 'Show me the actual sky',
-    turnOff: 'Hide Actual-Sky mode',
-    onMessage: 'Actual-Sky mode is on. Open a chart and choose Sky above the '
-        'wheel, or pick Actual sky in Chart defaults.',
-    offMessage: 'Actual-Sky mode is off. Your default zodiac is tropical again.',
+    blurb: (l) => l.toolExpActualSkyBlurb,
+    turnOn: (l) => l.toolExpActualSkyTurnOn,
+    turnOff: (l) => l.toolExpActualSkyTurnOff,
+    onMessage: (l) => l.toolExpActualSkyOnMessage,
+    offMessage: (l) => l.toolExpActualSkyOffMessage,
   ),
   'kb://traditions/human-design': (
     id: 'human_design',
-    blurb: 'An experimental lens adds Human Design readings next to the '
-        'astrology. It is a separate system and is labelled as such.',
-    turnOn: 'Turn on the Human Design lens',
-    turnOff: 'Turn off the Human Design lens',
-    onMessage: 'The Human Design lens is on.',
-    offMessage: 'The Human Design lens is off.',
+    blurb: (l) => l.toolExpHumanDesignBlurb,
+    turnOn: (l) => l.toolExpHumanDesignTurnOn,
+    turnOff: (l) => l.toolExpHumanDesignTurnOff,
+    onMessage: (l) => l.toolExpHumanDesignOnMessage,
+    offMessage: (l) => l.toolExpHumanDesignOffMessage,
+  ),
+  'kb://traditions/tarot': (
+    id: 'tarot',
+    blurb: (l) => l.toolExpTarotBlurb,
+    turnOn: (l) => l.toolExpTarotTurnOn,
+    turnOff: (l) => l.toolExpTarotTurnOff,
+    onMessage: (l) => l.toolExpTarotOnMessage,
+    offMessage: (l) => l.toolExpTarotOffMessage,
+  ),
+  // Turning this one on goes through showNumerologyDisclaimer first.
+  'kb://traditions/numerology': (
+    id: kNumerologyExperiment,
+    blurb: (l) => l.numerologyUnlockBlurb,
+    turnOn: (l) => l.numerologyUnlockTurnOn,
+    turnOff: (l) => l.numerologyUnlockTurnOff,
+    onMessage: (l) => l.numerologyUnlockOnMessage,
+    offMessage: (l) => l.numerologyUnlockOffMessage,
   ),
 };
 
@@ -2239,6 +2257,7 @@ class ExperimentUnlockCard extends StatelessWidget {
       listenable: AppThemeController.instance,
       builder: (context, _) {
         final ctrl = AppThemeController.instance;
+        final l10n = l10nOf(context);
         final on = ctrl.isExperimentUnlocked(exp.id);
         return Container(
           key: Key('experiment_unlock_card_${exp.id}'),
@@ -2252,7 +2271,7 @@ class ExperimentUnlockCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'EXPERIMENTAL',
+                l10n.toolExperimentalBadge,
                 style: TextStyle(
                   color: AppTheme.secondary,
                   fontSize: 10,
@@ -2261,17 +2280,23 @@ class ExperimentUnlockCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(exp.blurb,
+              Text(exp.blurb(l10n),
                   style: TextStyle(color: AppTheme.text, fontSize: 13, height: 1.4)),
               const SizedBox(height: 10),
               FilledButton.icon(
                 key: Key('experiment_unlock_button_${exp.id}'),
                 icon: Icon(on ? PIcons.visibility_off_outlined : PIcons.public_rounded,
                     size: 16),
-                label: Text(on ? exp.turnOff : exp.turnOn),
-                onPressed: () {
+                label: Text(on ? exp.turnOff(l10n) : exp.turnOn(l10n)),
+                onPressed: () async {
+                  if (!on &&
+                      exp.id == kNumerologyExperiment &&
+                      !await showNumerologyDisclaimer(context)) {
+                    return;
+                  }
+                  if (!context.mounted) return;
                   ctrl.setExperimentUnlocked(exp.id, !on);
-                  final msg = on ? exp.offMessage : exp.onMessage;
+                  final msg = on ? exp.offMessage(l10n) : exp.onMessage(l10n);
                   announceForAccessibility(context, msg);
                   ScaffoldMessenger.maybeOf(context)
                       ?.showSnackBar(SnackBar(content: Text(msg)));

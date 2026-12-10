@@ -1,0 +1,94 @@
+{
+  "calAddToCalendar": "Add to calendar",
+  "calTransitsMenu": "Transits to calendar",
+  "calTransitsTitle": "Transits to {name}",
+  "@calTransitsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calTransitsSubtitle": "Every exact transit from the Sun to Pluto to this chart over twelve months. Choose one to add it to your calendar.",
+  "calFrom": "From {date}",
+  "@calFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calNoTransits": "No exact transits in these twelve months.",
+  "calLoadFailed": "Couldn't find transits: {reason}",
+  "@calLoadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "calTransitLine": "{mover} {aspect} natal {natal}",
+  "@calTransitLine": {
+    "placeholders": {
+      "mover": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "natal": {
+        "type": "String"
+      }
+    }
+  },
+  "calTransitDescription": "{transit} for {name}, exact at this time.",
+  "@calTransitDescription": {
+    "placeholders": {
+      "transit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calOpened": "Opened in your calendar. Save it there to keep it.",
+  "calNotOpened": "Couldn't open a calendar app.",
+  "calElectionPick": "Choose a window to add",
+  "calElectionScore": "Score {score} · grade {grade}",
+  "@calElectionScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "calElectionEventTitle": "Election: {category}",
+  "@calElectionEventTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "calElectionDetails": "Day ruler {day} · hour ruler {hour} · Moon in {moon}, {phase}",
+  "@calElectionDetails": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  }
+}

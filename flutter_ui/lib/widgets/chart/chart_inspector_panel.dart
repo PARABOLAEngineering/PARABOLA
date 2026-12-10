@@ -56,7 +56,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
         ? place
         : (controller.hasLocation
             ? '${controller.lat.toStringAsFixed(2)}°, ${controller.lon.toStringAsFixed(2)}°'
-            : 'No location — general sky');
+            : l10n.chartNoLocationGeneralSky);
     final statusLabel = controller.isDragging
         ? l10n.chartStatusWinding
         : isWound
@@ -169,7 +169,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
           if (isWound) ...[
             const SizedBox(height: AppSpace.xs),
             Text(
-              'Birth: ${controller.displayNatalMoment}',
+              l10n.chartBirthMoment(controller.displayNatalMoment),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppText.micro(context).copyWith(
@@ -225,7 +225,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                 _momentAction(
                   key: const Key('chart_add_wound_outer_ring_btn'),
                   icon: PIcons.donut_large_rounded,
-                  label: 'Outer ring',
+                  label: l10n.chartOuterRingAction,
                   color: AppTheme.secondary,
                   onTap: widget.onAddWoundAsOuterRing!,
                 ),
@@ -233,7 +233,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                 _momentAction(
                   key: const Key('chart_derive_wound_btn'),
                   icon: PIcons.add_rounded,
-                  label: widget.isInCase ? 'Save as tab' : 'New tab',
+                  label: widget.isInCase ? l10n.chartSaveAsTab : l10n.chartNewTab,
                   color: AppTheme.gold,
                   onTap: widget.onDeriveWoundChart!,
                 ),
@@ -268,8 +268,8 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                 ),
                 _miniBadge(
                   !controller.hasHouses
-                      ? 'No houses'
-                      : (controller.isDayChart ? 'Day sect' : 'Night sect'),
+                      ? l10n.chartNoHouses
+                      : (controller.isDayChart ? l10n.chartDaySect : l10n.chartNightSect),
                   !controller.hasHouses
                       ? AppTheme.warning
                       : (controller.isDayChart
@@ -288,13 +288,14 @@ class _JdStatusBarState extends State<_JdStatusBar> {
 
   Widget _caseChip(BuildContext context) {
     final label = (widget.caseLabel ?? '').trim();
-    final spoken = label.isEmpty ? 'Saved chart' : 'Saved in $label';
+    final l10n = l10nOf(context);
+    final spoken = label.isEmpty ? l10n.chartSavedChart : l10n.chartTabsSavedIn(label);
     return TouchTarget(
       child: Tooltip(
         message: spoken,
         child: Semantics(
           button: true,
-          label: '$spoken. Tap to manage.',
+          label: l10n.chartTapToManage(spoken),
           child: InkWell(
             key: const Key('chart_case_chip'),
             onTap: widget.onManageCase,
@@ -314,7 +315,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                       size: 13, color: AppTheme.primary),
                   const SizedBox(width: 4),
                   Text(
-                    'Saved',
+                    l10n.chartSaved,
                     style: AppText.micro(context).copyWith(
                       color: AppTheme.primaryText,
                       fontWeight: FontWeight.w800,
@@ -323,7 +324,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                   const SizedBox(width: 3),
                   Semantics(
                     button: true,
-                    label: 'Manage saved chart',
+                    label: l10n.chartManageSavedChart,
                     child: InkWell(
                       key: const Key('chart_case_manage_btn'),
                       onTap: widget.onManageCase,
@@ -359,7 +360,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
         ),
         icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
         label: Text(
-          MediaQuery.sizeOf(context).width < 340 ? 'Save' : 'Save chart',
+          MediaQuery.sizeOf(context).width < 340 ? l10nOf(context).actionSave : l10nOf(context).chartSaveChart,
           softWrap: false,
           style: AppText.micro(context).copyWith(fontWeight: FontWeight.w800),
         ),
@@ -444,6 +445,7 @@ class _WindingOverlay extends StatelessWidget {
         lon: controller.lon,
         hasLocation: controller.hasLocation);
     final signPrefix = deltaDeg >= 0 ? '+' : '';
+    final l10n = l10nOf(context);
 
     return Container(
       key: const ValueKey('winding_overlay'),
@@ -462,7 +464,7 @@ class _WindingOverlay extends StatelessWidget {
                 style: TextStyle(color: AppTheme.primaryText, fontSize: 14)),
             Expanded(
               child: Text(
-                'WINDING $planetName (${controller.dragForward ? "FORWARD" : "BACKWARD"} • $signPrefix${deltaDeg.toStringAsFixed(1)}°)',
+                l10n.chartWindingOverlay(localizeAstroName(l10n, planetName), controller.dragForward ? l10n.chartWindingForward : l10n.chartWindingBackward, '$signPrefix${formatDecimal(deltaDeg, 1)}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -524,7 +526,7 @@ class _WindingOverlay extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Smooth watch-hand winding · Houses normalize on release',
+            l10n.chartWindingHint,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 10),
           ),
         ],
@@ -602,6 +604,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final planet = widget.planet;
     final jdUt = widget.jdUt;
     final aspects = widget.aspects;
@@ -700,14 +703,14 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$name • $formatted',
+                      '${localizeAstroName(l10n, name)} • ${localizeAstroPhrase(l10n, formatted)}',
                       style: TextStyle(
                           color: AppTheme.text,
                           fontSize: 14,
                           fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      '${houseNum > 0 ? "House $houseNum" : "Houseless"} • Speed ${speed >= 0 ? "+" : ""}${speed.toStringAsFixed(4)}°/d'
+                      '${houseNum > 0 ? l10n.chartHouseN('$houseNum') : l10n.chartStageHouseless} • ${l10n.chartSpeed('${speed >= 0 ? "+" : ""}${formatDecimal(speed, 4)}')}'
                       '${uncSpan >= 0.4 ? " • ±${(uncSpan / 2).toStringAsFixed(1)}°" : ""}',
                       style: TextStyle(
                           color: AppTheme.textMuted, fontSize: 11),
@@ -716,7 +719,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 ),
               ),
               IconButton(
-                tooltip: 'Close inspector',
+                tooltip: l10n.chartCloseInspector,
                 visualDensity: AppDensity.compact,
                 icon: Icon(PIcons.close,
                     size: 16, color: AppTheme.textMuted),
@@ -866,18 +869,17 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               _chip('RA ${formatRaHms(ra)}', AppTheme.textMuted),
               _chip('Dec ${formatDecDms(dec)}', AppTheme.textMuted),
               if (uncSpan >= 0.4)
-                _chip('UNCERTAINTY ±${(uncSpan / 2).toStringAsFixed(1)}°',
+                _chip(l10n.chartUncertaintyChip(formatDecimal(uncSpan / 2, 1)),
                     AppTheme.warning),
               if (planet['crossesSignBoundary'] == true &&
                   possibleSigns.isNotEmpty)
-                _chip('SIGNS: ${possibleSigns.join(" / ")}',
+                _chip(l10n.chartSignsChip(possibleSigns.map((s) => localizeAstroName(l10n, '$s')).join(' / ')),
                     AppTheme.warning),
               if (isRx)
                 AstroInfoTooltipBadge(
                   compact: true,
-                  label: 'RETROGRADE ℞',
-                  summary:
-                      'Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).',
+                  label: l10n.chartRetrogradeBadge,
+                  summary: l10n.chartRetrogradeSummary,
                   kbSlug: 'kb://astronomy/retrograde-and-synodic-cycles',
                   accentColor: AppTheme.error,
                   icon: PIcons.replay_rounded,
@@ -885,31 +887,29 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               if (isOob)
                 AstroInfoTooltipBadge(
                   compact: true,
-                  label: 'OUT OF BOUNDS',
-                  summary:
-                      'Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.',
+                  label: l10n.chartOobBadge,
+                  summary: l10n.chartOobSummary,
                   kbSlug: 'kb://astronomy/ecliptic-declination-out-of-bounds',
                   accentColor: AppTheme.gold,
                   icon: PIcons.height_rounded,
                 ),
               if (dignity != null) _chip(dignity.toUpperCase(), AppTheme.success),
               if (isMdLord)
-                _chip('ACTIVE MAHADASHA', AppTheme.primary),
+                _chip(l10n.chartActiveMahadasha, AppTheme.primary),
               if (isAdLord)
-                _chip('ACTIVE ANTARDASHA', AppTheme.secondary),
+                _chip(l10n.chartActiveAntardasha, AppTheme.secondary),
               if (isPdLord)
-                _chip('ACTIVE PRATYANTARDASHA', AppTheme.gold),
+                _chip(l10n.chartActivePratyantardasha, AppTheme.gold),
               if (phaseLabel != null && phaseLabel.isNotEmpty)
                 AstroInfoTooltipBadge(
                   compact: true,
                   label: phaseLabel,
-                  summary:
-                      'Laminar One optical phase & illumination.',
+                  summary: l10n.chartPhaseSummary,
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   bulletFacts: [
                     ?visState,
-                    if (visualMag != null) 'Apparent mag: ${visualMag.toStringAsFixed(2)}',
-                    if (geoDistAu != null) 'Geocentric dist: ${geoDistAu.toStringAsFixed(4)} AU',
+                    if (visualMag != null) l10n.chartApparentMag(formatDecimal(visualMag, 2)),
+                    if (geoDistAu != null) l10n.chartGeocentricDist(formatDecimal(geoDistAu, 4)),
                   ],
                   accentColor: AppTheme.secondary,
                   icon: PIcons.brightness_6_rounded,
@@ -920,8 +920,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 AstroInfoTooltipBadge(
                   compact: true,
                   label: apsisStatus,
-                  summary:
-                      'Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).',
+                  summary: l10n.chartApsisSummary,
                   kbSlug: 'kb://astronomy/perigee-apogee-apsides',
                   accentColor: AppTheme.primary,
                   icon: PIcons.track_changes_rounded,
@@ -932,8 +931,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 AstroInfoTooltipBadge(
                   compact: true,
                   label: seasonSummary,
-                  summary:
-                      'Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.',
+                  summary: l10n.chartSeasonSummary,
                   kbSlug: 'kb://astronomy/planetary-phases-and-seasons',
                   accentColor: AppTheme.gold,
                   icon: PIcons.wb_sunny_outlined,
@@ -941,16 +939,15 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               AstroInfoTooltipBadge(
                 key: const Key('planet_inspector_kb_link'),
                 compact: true,
-                label: 'NASA $name Science',
-                summary:
-                    'View Full-HD NASA imagery, physical orbital stats, and reference links for $name.',
+                label: l10n.chartNasaScience(localizeAstroName(l10n, name)),
+                summary: l10n.chartNasaScienceSummary(localizeAstroName(l10n, name)),
                 kbSlug: bodyKbSlug,
                 accentColor: AppTheme.secondary,
                 icon: PIcons.menu_book_rounded,
               ),
               if (planet['constellation'] is Map)
                 Text(
-                  'Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.',
+                  l10n.chartActualSkyNotDefined,
                   key: const Key('inspector_actual_sky_not_defined'),
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 )
@@ -958,14 +955,14 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 _kbPill(
                   key: const Key('inspector_sign_tooltip_pill'),
                   tooltip: signHoverSummary(signMeta.index),
-                  label: '${signMeta.glyph} ${signMeta.name}',
+                  label: '${signMeta.glyph} ${localizeAstroName(l10n, signMeta.name)}',
                   color: AppTheme.zodiacColors[signMeta.index],
                   onTap: () => showSignTooltipPopover(context, signMeta.index),
                 ),
                 _kbPill(
                   key: const Key('inspector_decan_tooltip_pill'),
                   tooltip: decanHoverSummary(signMeta.index, decan1to3),
-                  label: 'Decan ${decanInfo.roman} (${decanInfo.chaldeanRuler})',
+                  label: l10n.chartDecanPill(decanInfo.roman, localizeAstroName(l10n, decanInfo.chaldeanRuler)),
                   color: AppTheme.primary,
                   leading: Icon(PIcons.pie_chart_outline_rounded,
                       size: 11, color: AppTheme.primary),
@@ -1016,10 +1013,10 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               final jumps = <(String, String)>[
                 if (isVedic) ('observatory:shadbala', 'Shadbala'),
                 if (isTraditional)
-                  ('observatory:tropical_dignities', 'Dignities'),
-                if (isTraditional) ('observatory:antiscia', 'Antiscia'),
+                  ('observatory:tropical_dignities', l10n.chartJumpDignities),
+                if (isTraditional) ('observatory:antiscia', l10n.chartJumpAntiscia),
                 if (isTraditional)
-                  ('observatory:master_of_nativity', 'Master of Nativity'),
+                  ('observatory:master_of_nativity', l10n.chartJumpMaster),
                 if (isVedic) ('observatory:varga_explorer', 'Vargas'),
               ];
               if (jumps.isEmpty) return const SizedBox.shrink();
@@ -1105,7 +1102,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
           if (bodyAspects.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'ASPECTS TO BODY',
+              l10n.chartAspectsToBody,
               style: TextStyle(
                   color: AppTheme.primaryText,
                   fontSize: 10,
@@ -1131,9 +1128,9 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   onTap: () => showTransitTooltipDialog(
                     context,
                     title:
-                        '${bodyGlyph(name)} $name ${kAspectGlyphs[aspName] ?? aspName} ${bodyGlyph(other)} $other',
+                        '${bodyGlyph(name)} ${localizeAstroName(l10n, name)} ${kAspectGlyphs[aspName] ?? localizeAstroName(l10n, aspName)} ${bodyGlyph(other)} ${localizeAstroName(l10n, other)}',
                     subtitle:
-                        '$name ${aspName.toLowerCase()} $other (${applying ? "Applying" : "Separating"})',
+                        '${localizeAstroName(l10n, name)} ${localizeAstroName(l10n, aspName).toLowerCase()} ${localizeAstroName(l10n, other)} (${applying ? l10n.chartApplying : l10n.chartSeparating})',
                     bodyA: name,
                     bodyB: other,
                     aspectName: aspName,
@@ -1162,7 +1159,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                         const SizedBox(width: 5),
                         Flexible(
                           child: Text(
-                            '${kAspectGlyphs[aspName] ?? ""} $other $aspName ${orb.toStringAsFixed(2)}° ${applying ? "A" : "S"} ↗',
+                            '${kAspectGlyphs[aspName] ?? ""} ${localizeAstroName(l10n, other)} ${localizeAstroName(l10n, aspName)} ${formatDecimal(orb, 2)}° ${applying ? l10n.chartApplyingLetter : l10n.chartSeparatingLetter} ↗',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -1311,14 +1308,14 @@ class _StepControls extends StatelessWidget {
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         _WindButton(
           icon: PIcons.fast_rewind_rounded,
-          semanticLabel: 'Step chart backward',
+          semanticLabel: l10nOf(context).chartStepBackward,
           onTap: () {
             controller.stepBack(days: step);
             final a11y = AppThemeController.instance.accessibility;
             if (AppThemeController.instance.screenReaderActive && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
-                'Wound backward to ${controller.displayMoment}',
+                l10nOf(context).chartWoundBackwardTo(controller.displayMoment),
               );
             }
           },
@@ -1326,14 +1323,14 @@ class _StepControls extends StatelessWidget {
         const SizedBox(width: 24),
         _WindButton(
           icon: PIcons.fast_forward_rounded,
-          semanticLabel: 'Step chart forward',
+          semanticLabel: l10nOf(context).chartStepForward,
           onTap: () {
             controller.stepForward(days: step);
             final a11y = AppThemeController.instance.accessibility;
             if (AppThemeController.instance.screenReaderActive && a11y.announceTimeWinding) {
               announceForAccessibility(
                 context,
-                'Wound forward to ${controller.displayMoment}',
+                l10nOf(context).chartWoundForwardTo(controller.displayMoment),
               );
             }
           },

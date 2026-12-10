@@ -686,6 +686,14 @@ pub struct WorkspacePreferences {
     /// pack's moment. Validated when rendered.
     #[serde(default)]
     pub custom_stickers: Vec<CustomStickerSpec>,
+    /// Store editions only: the user opted in to sponsor placements (banners,
+    /// house cards, the sponsor message). Off by default: until the user says yes,
+    /// no ad SDK is started and nothing is sent to an ad network.
+    #[serde(default)]
+    pub sponsor_opt_in: bool,
+    /// The first-run opt-in question has been answered (either way).
+    #[serde(default)]
+    pub sponsor_prompt_answered: bool,
 }
 
 /// What the share sheets start with.
@@ -752,6 +760,8 @@ impl Default for WorkspacePreferences {
             recent_dashboard_features: Vec::new(),
             share_defaults: ShareDefaults::default(),
             custom_stickers: Vec::new(),
+            sponsor_opt_in: false,
+            sponsor_prompt_answered: false,
         }
     }
 }
@@ -855,6 +865,7 @@ pub fn builtin_chart_settings_presets() -> Vec<ChartSettingsPresetInfo> {
         chart_style: "vedic_north".to_string(),
         dasha_system: "vimshottari".to_string(),
         show_nakshatras_default: true,
+        show_karaka_badges: true,
         ..DefaultChartSettings::default()
     };
 
@@ -2047,7 +2058,7 @@ fn materialize_payload(store: &UiPreferencesStoreFile) -> UiPreferencesPayload {
         pinned_dashboard_features: store.workspace.pinned_dashboard_features.clone(),
         recent_dashboard_features: store.workspace.recent_dashboard_features.clone(),
         user_location: store.user_location.clone(),
-        unlocked_experiments: store.unlocked_experiments.clone(),
+        unlocked_experiments: effective_unlocks(&store.unlocked_experiments),
     }
 }
 
@@ -2642,7 +2653,7 @@ pub(crate) fn set_default_chart_settings_in_root(
 ) -> Result<UiPreferencesPayload, String> {
     let mut store = load_store_file_in_root(vault_root);
     store.default_chart_settings =
-        lock_chart_settings(settings.sanitized(), &store.unlocked_experiments);
+        lock_chart_settings(settings.sanitized(), &effective_unlocks(&store.unlocked_experiments));
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
 }
@@ -2686,7 +2697,7 @@ pub(crate) fn set_asteroid_preferences_in_root(
     }
     for &id in add_pinned_ids {
         let cid = crate::asteroids::canonical_body_id(id);
-        if crate::asteroids::lookup_asteroid_by_body_id(cid).is_some()
+        if crate::asteroids::is_known_asteroid(cid)
             && !d.pinned_asteroid_ids.contains(&cid)
         {
             d.pinned_asteroid_ids.push(cid);
@@ -2705,7 +2716,7 @@ pub(crate) fn set_asteroid_preferences_in_root(
     }
     for &id in add_promoted_ids {
         let cid = crate::asteroids::canonical_body_id(id);
-        if crate::asteroids::lookup_asteroid_by_body_id(cid).is_some()
+        if crate::asteroids::is_known_asteroid(cid)
             && !d.promoted_asteroid_body_ids.contains(&cid)
         {
             d.promoted_asteroid_body_ids.push(cid);
@@ -2773,9 +2784,38 @@ pub(crate) fn reset_default_chart_settings_in_root(
 }
 
 /// Modes kept out of every menu until the user opens their article and switches them on.
-pub const HIDDEN_EXPERIMENTS: &[&str] = &["actual_sky", "human_design"];
+pub const HIDDEN_EXPERIMENTS: &[&str] = &["actual_sky", "human_design", "tarot", "numerology"];
+
+/// Debug Flutter builds turn this on at start-up so testers see every gated
+/// feature without walking the unlocks. Never persisted: release builds and the
+/// saved unlock list are untouched.
+static DEBUG_UNLOCK_ALL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_debug_unlock_all(on: bool) {
+    DEBUG_UNLOCK_ALL.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn debug_unlock_all() -> bool {
+    DEBUG_UNLOCK_ALL.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// The saved unlocks, plus every experiment while [debug_unlock_all] is on.
+fn effective_unlocks(saved: &[String]) -> Vec<String> {
+    effective_unlocks_with(saved, debug_unlock_all())
+}
+
+fn effective_unlocks_with(saved: &[String], all: bool) -> Vec<String> {
+    if all {
+        HIDDEN_EXPERIMENTS.iter().map(|e| e.to_string()).collect()
+    } else {
+        saved.to_vec()
+    }
+}
 
 pub fn is_experiment_unlocked_in_root(vault_root: &Path, id: &str) -> bool {
+    if debug_unlock_all() && HIDDEN_EXPERIMENTS.contains(&id) {
+        return true;
+    }
     load_store_file_in_root(vault_root)
         .unlocked_experiments
         .iter()
@@ -4059,5 +4099,17 @@ mod tests {
         let back: GlyphPreferences = serde_json::from_str(&json).unwrap();
         assert!(!back.dynamic_sun_moon);
         assert_eq!(back.overrides[0].text.as_deref(), Some("J"));
+    }
+
+    #[test]
+    fn debug_unlock_all_covers_every_experiment_without_touching_saved_state() {
+        // Pure check: flipping the process-wide flag here would race parallel tests.
+        let saved = vec!["tarot".to_string()];
+        let all = effective_unlocks_with(&saved, true);
+        for id in HIDDEN_EXPERIMENTS {
+            assert!(all.iter().any(|e| e == id), "{id} not unlocked in debug");
+        }
+        assert_eq!(effective_unlocks_with(&saved, false), saved);
+        assert!(!debug_unlock_all(), "flag must default off (release behaviour)");
     }
 }

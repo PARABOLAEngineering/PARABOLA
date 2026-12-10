@@ -527,6 +527,8 @@ extension ParabolaResearchBridge on ParabolaBridge {
     required double lon,
     String hsys = 'P',
     int? siderealAyanamsa,
+    /// 'secondary' (day = year), 'tertiary' (day = sidereal month) or 'minor' (month = year).
+    String rate = 'secondary',
   }) =>
       dispatchResearchAsync({
         'op': 'secondary_progression',
@@ -536,7 +538,27 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'lon': lon,
         'hsys': hsys,
         'sidereal_ayanamsa': ?siderealAyanamsa,
+        'rate': rate,
       });
+
+  /// Valens decennials, lord of the orb and Gauquelin sectors.
+  Future<Map<String, dynamic>> getExtraTechniques({
+    required double birthJdUt,
+    required double targetJdUt,
+    required double lat,
+    required double lon,
+    String hsys = 'P',
+  }) async {
+    final res = await dispatchResearchAsync({
+      'op': 'extra_techniques',
+      'birth_jd_ut': birthJdUt,
+      'target_jd_ut': targetJdUt,
+      'lat': lat,
+      'lon': lon,
+      'hsys': hsys,
+    });
+    return (res['report'] as Map?)?.cast<String, dynamic>() ?? const {};
+  }
 
   Future<Map<String, dynamic>> getSolarArcDirections({
     required double birthJdUt,

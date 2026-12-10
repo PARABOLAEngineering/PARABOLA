@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
 
@@ -68,18 +69,19 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
     final name = TextEditingController();
     final chosen = <String>{'read'};
     final scopes = _list('scopes');
+    final l10n = l10nOf(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
-          title: const Text('New access token'),
+          title: Text(l10n.setLinkNewTokenTitle),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               TextField(
                 key: const Key('link_token_name'),
                 controller: name,
                 autofocus: true,
-                decoration: const InputDecoration(labelText: 'Name', hintText: 'e.g. Bitcoin script'),
+                decoration: InputDecoration(labelText: l10n.setLinkTokenNameLabel, hintText: l10n.setLinkTokenNameHint),
               ),
               const SizedBox(height: 8),
               for (final sc in scopes)
@@ -93,11 +95,11 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
             ]),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.actionCancel)),
             FilledButton(
               key: const Key('link_token_create'),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Create'),
+              child: Text(l10n.setLinkCreate),
             ),
           ],
         ),
@@ -108,17 +110,17 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
     final secret = res?['secret'] as String?;
     if (secret == null || !mounted) return;
     unawaited(Clipboard.setData(ClipboardData(text: secret)));
-    announceForAccessibility(context, 'Token created and copied. It will not be shown again.');
+    announceForAccessibility(context, l10n.setLinkTokenCreatedAnnounce);
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Copy your token now'),
+        title: Text(l10n.setLinkCopyTokenTitle),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.'),
+          Text(l10n.setLinkCopyTokenBody),
           const SizedBox(height: 12),
           SelectableText(secret, key: const Key('link_token_secret'), style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
         ]),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Done'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.actionDone))],
       ),
     );
   }
@@ -133,6 +135,7 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
     final rules = _list('rules');
     final series = _list('series');
     final alerts = _list('alerts');
+    final l10n = l10nOf(context);
     return Scaffold(
       key: const Key('link_settings_screen'),
       appBar: AppBar(title: const Text('PARABOLA Link')),
@@ -142,15 +145,15 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Semantics(liveRegion: true, child: Text(_error!, style: TextStyle(color: AppTheme.error))),
           ),
-        IosGroupedCard(header: 'LOCAL API', children: [
+        IosGroupedCard(header: l10n.setLinkHeaderLocalApi, children: [
           IosGroupedRow(
             key: const Key('link_enabled_row'),
             icon: PIcons.link_rounded,
             iconBgColor: AppTheme.secondary,
-            title: 'Let scripts and apps on this device connect',
+            title: l10n.setLinkEnabledTitle,
             subtitle: _enabled
-                ? 'On at http://127.0.0.1:$_port. Nothing outside this device can reach it.'
-                : 'Off. PARABOLA never connects out; scripts you run send data in.',
+                ? l10n.setLinkEnabledOn('$_port')
+                : l10n.setLinkEnabledOff,
             trailing: Switch.adaptive(
               key: const Key('link_enabled_switch'),
               value: _enabled,
@@ -159,19 +162,19 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
           ),
         ]),
         const SizedBox(height: 16),
-        IosGroupedCard(header: 'ACCESS TOKENS', children: [
+        IosGroupedCard(header: l10n.setLinkHeaderTokens, children: [
           for (final t in tokens)
             IosGroupedRow(
               icon: PIcons.key_rounded,
               iconBgColor: const Color(0xFF636366),
               title: t['name'] as String,
-              subtitle: 'Can: ${(t['scopes'] as List).join(', ')}',
+              subtitle: l10n.setLinkTokenScopes((t['scopes'] as List).join(', ')),
               trailing: IconButton(
-                tooltip: 'Revoke ${t['name']}',
+                tooltip: l10n.setLinkRevokeTooltip('${t['name']}'),
                 icon: const Icon(PIcons.delete_outline_rounded),
                 onPressed: () {
                   _run('revokeToken', {'id': t['id']});
-                  announceForAccessibility(context, 'Revoked ${t['name']}.');
+                  announceForAccessibility(context, l10n.setLinkRevokedAnnounce('${t['name']}'));
                 },
               ),
             ),
@@ -179,14 +182,14 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
             key: const Key('link_new_token'),
             icon: PIcons.add_rounded,
             iconBgColor: AppTheme.secondary,
-            title: 'New token',
-            subtitle: 'One per script or app, with only what it needs',
+            title: l10n.setLinkNewToken,
+            subtitle: l10n.setLinkNewTokenSubtitle,
             onTap: _newToken,
           ),
         ]),
         if (rules.isNotEmpty) ...[
           const SizedBox(height: 16),
-          IosGroupedCard(header: 'RULES', children: [
+          IosGroupedCard(header: l10n.setLinkHeaderRules, children: [
             for (final r in rules)
               IosGroupedRow(
                 icon: PIcons.show_chart_rounded,
@@ -194,7 +197,7 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
                 title: r['name'] as String,
                 subtitle: [r['series'], (r['condition'] as Map?)?['kind']].whereType<String>().join(' · '),
                 trailing: IconButton(
-                  tooltip: 'Delete rule ${r['name']}',
+                  tooltip: l10n.setLinkDeleteRuleTooltip('${r['name']}'),
                   icon: const Icon(PIcons.delete_outline_rounded),
                   onPressed: () => _run('deleteRule', {'id': r['id']}),
                 ),
@@ -203,15 +206,15 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
         ],
         if (series.isNotEmpty) ...[
           const SizedBox(height: 16),
-          IosGroupedCard(header: 'DATA FROM SCRIPTS', children: [
+          IosGroupedCard(header: l10n.setLinkHeaderSeries, children: [
             for (final s in series)
               IosGroupedRow(
                 icon: PIcons.show_chart_rounded,
                 iconBgColor: const Color(0xFF34C759),
                 title: s['name'] as String,
-                subtitle: '${s['count']} points',
+                subtitle: l10n.setLinkSeriesPoints((s['count'] as num?)?.toInt() ?? 0),
                 trailing: IconButton(
-                  tooltip: 'Delete ${s['name']}',
+                  tooltip: l10n.setDeleteNamedTooltip('${s['name']}'),
                   icon: const Icon(PIcons.delete_outline_rounded),
                   onPressed: () => _run('deleteSeries', {'name': s['name']}),
                 ),
@@ -220,7 +223,7 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
         ],
         if (alerts.isNotEmpty) ...[
           const SizedBox(height: 16),
-          IosGroupedCard(header: 'RECENT ALERTS', children: [
+          IosGroupedCard(header: l10n.setLinkHeaderAlerts, children: [
             for (final a in alerts.take(10))
               IosGroupedRow(
                 icon: PIcons.show_chart_rounded,
@@ -231,23 +234,22 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
           ]),
         ],
         const SizedBox(height: 16),
-        Semantics(header: true, child: Text('Try it', style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700))),
+        Semantics(header: true, child: Text(l10n.setLinkTryIt, style: TextStyle(color: AppTheme.text, fontWeight: FontWeight.w700))),
         const SizedBox(height: 6),
         SelectableText(_example, style: TextStyle(fontFamily: 'monospace', fontSize: 12, color: AppTheme.textMuted)),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             icon: const Icon(PIcons.copy_rounded, size: 18),
-            label: const Text('Copy example'),
+            label: Text(l10n.setLinkCopyExample),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: _example));
-              if (context.mounted) announceForAccessibility(context, 'Example copied.');
+              if (context.mounted) announceForAccessibility(context, l10n.setLinkExampleCopied);
             },
           ),
         ),
         Text(
-          'Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its '
-          'genesis chart is in examples/link/.',
+          l10n.setLinkReference,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
       ]),

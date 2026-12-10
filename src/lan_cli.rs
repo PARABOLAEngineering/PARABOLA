@@ -461,6 +461,9 @@ pub fn handle_lan_cli(args: LanArgs) -> RecoveryResult<()> {
                         calculation: None,
                         bundle_inputs: None,
                         content_base64: None,
+                        photo: None,
+                        source_case_id: Some(cid.to_string()),
+                        source_chart_id: Some(chid.to_string()),
                     }
                 }
                 "calculation_handoff" | "calculation" | "pcalc" => {
@@ -490,6 +493,9 @@ pub fn handle_lan_cli(args: LanArgs) -> RecoveryResult<()> {
                         calculation: Some(calc),
                         bundle_inputs: None,
                         content_base64: None,
+                        photo: None,
+                        source_case_id: None,
+                        source_chart_id: None,
                     }
                 }
                 _ => {
@@ -516,6 +522,9 @@ pub fn handle_lan_cli(args: LanArgs) -> RecoveryResult<()> {
                         calculation: None,
                         bundle_inputs: None,
                         content_base64: Some(encode_base64_standard(&bytes)),
+                        photo: None,
+                        source_case_id: None,
+                        source_chart_id: None,
                     }
                 }
             };

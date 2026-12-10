@@ -3,13 +3,14 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kDebugMode;
 import 'package:flutter/material.dart';
 
 import 'design_tokens.dart';
 import 'chart/glyph_assets.dart';
 import 'chart/glyph_style.dart';
 import 'ffi_bridge.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'l10n/kb_localizer.dart';
 import 'models/varga_catalog.dart';
 export 'design_tokens.dart';
@@ -1732,6 +1733,7 @@ class DefaultChartSettingsConfig {
   final double planetGlyphSpreadDeg;
   final bool showRetrogradeBadge;
   final bool showOobBadge;
+  final bool showKarakaBadges;
 
   final String defaultTimePrecision; // EXACT | NOON | SUNRISE | UNKNOWN
   final String defaultTimelineSpan; // rolling_1y | rolling_5y | rolling_10y | life_120y
@@ -1804,6 +1806,7 @@ class DefaultChartSettingsConfig {
     this.planetGlyphSpreadDeg = 9.5,
     this.showRetrogradeBadge = true,
     this.showOobBadge = true,
+    this.showKarakaBadges = false,
     this.defaultTimePrecision = 'EXACT',
     this.defaultTimelineSpan = 'rolling_5y',
     this.showArabicPartsDefault = false,
@@ -1994,6 +1997,7 @@ class DefaultChartSettingsConfig {
               .clamp(5.0, 16.0),
       showRetrogradeBadge: j['showRetrogradeBadge'] != false,
       showOobBadge: j['showOobBadge'] != false,
+      showKarakaBadges: j['showKarakaBadges'] == true,
       defaultTimePrecision: (j['defaultTimePrecision'] as String?) ?? 'EXACT',
       defaultTimelineSpan: (j['defaultTimelineSpan'] as String?) ?? 'rolling_5y',
       showArabicPartsDefault: j['showArabicPartsDefault'] == true,
@@ -2088,6 +2092,7 @@ class DefaultChartSettingsConfig {
         'planetGlyphSpreadDeg': planetGlyphSpreadDeg,
         'showRetrogradeBadge': showRetrogradeBadge,
         'showOobBadge': showOobBadge,
+        'showKarakaBadges': showKarakaBadges,
         'defaultTimePrecision': defaultTimePrecision,
         'defaultTimelineSpan': defaultTimelineSpan,
         'showArabicPartsDefault': showArabicPartsDefault,
@@ -2159,6 +2164,7 @@ class DefaultChartSettingsConfig {
     double? planetGlyphSpreadDeg,
     bool? showRetrogradeBadge,
     bool? showOobBadge,
+    bool? showKarakaBadges,
     String? defaultTimePrecision,
     String? defaultTimelineSpan,
     bool? showArabicPartsDefault,
@@ -2236,6 +2242,7 @@ class DefaultChartSettingsConfig {
             planetGlyphSpreadDeg ?? this.planetGlyphSpreadDeg,
         showRetrogradeBadge: showRetrogradeBadge ?? this.showRetrogradeBadge,
         showOobBadge: showOobBadge ?? this.showOobBadge,
+        showKarakaBadges: showKarakaBadges ?? this.showKarakaBadges,
         defaultTimePrecision: defaultTimePrecision ?? this.defaultTimePrecision,
         defaultTimelineSpan: defaultTimelineSpan ?? this.defaultTimelineSpan,
         showArabicPartsDefault:
@@ -2585,8 +2592,15 @@ class WorkspacePreferencesConfig {
   final ShareDefaultsConfig shareDefaults;
   /// Sticker Studio designs: `{template, banner?, tagline?, accentArgb?, icon?}`.
   final List<Map<String, dynamic>> customStickers;
+  /// Store editions: the user opted in to sponsor placements. Off by default;
+  /// until it is on, no ad SDK starts and nothing reaches an ad network.
+  final bool sponsorOptIn;
+  /// The first-run opt-in question was answered (either way).
+  final bool sponsorPromptAnswered;
 
   const WorkspacePreferencesConfig({
+    this.sponsorOptIn = false,
+    this.sponsorPromptAnswered = false,
     this.homePage = 'cases',
     this.shareDefaults = const ShareDefaultsConfig(),
     this.customStickers = const [],
@@ -2648,10 +2662,14 @@ class WorkspacePreferencesConfig {
           .whereType<Map>()
           .map((m) => m.cast<String, dynamic>())
           .toList(),
+      sponsorOptIn: j['sponsorOptIn'] == true,
+      sponsorPromptAnswered: j['sponsorPromptAnswered'] == true,
     );
   }
 
   Map<String, dynamic> toWire() => {
+        'sponsorOptIn': sponsorOptIn,
+        'sponsorPromptAnswered': sponsorPromptAnswered,
         'multiTabEnabled': multiTabEnabled,
         'multiWindowEnabled': multiWindowEnabled,
         'reopenTabsOnStartup': reopenTabsOnStartup,
@@ -2683,8 +2701,12 @@ class WorkspacePreferencesConfig {
     String? homePage,
     ShareDefaultsConfig? shareDefaults,
     List<Map<String, dynamic>>? customStickers,
+    bool? sponsorOptIn,
+    bool? sponsorPromptAnswered,
   }) =>
       WorkspacePreferencesConfig(
+        sponsorOptIn: sponsorOptIn ?? this.sponsorOptIn,
+        sponsorPromptAnswered: sponsorPromptAnswered ?? this.sponsorPromptAnswered,
         homePage: homePage ?? this.homePage,
         shareDefaults: shareDefaults ?? this.shareDefaults,
         customStickers: customStickers ?? this.customStickers,
@@ -2954,7 +2976,10 @@ class AppThemeController extends ChangeNotifier {
   void syncFromRust() {
     if (!ParabolaBridge.isAvailable) return;
     try {
-      final raw = ParabolaBridge().getUiPreferences();
+      // Debug builds: every gated feature (Ophiuchus suite, Human Design, tarot,
+      // numerology…) shows without its unlock, so testers can try it all.
+      final raw = (kDebugMode ? ParabolaBridge().setDebugUnlockAll(true) : null) ??
+          ParabolaBridge().getUiPreferences();
       if (raw != null) {
         _applyRustPayload(raw);
         _syncedFromRust = true;
@@ -4440,3 +4465,71 @@ class ParabolaScrollBehavior extends MaterialScrollBehavior {
           BuildContext context, Widget child, ScrollableDetails details) =>
       child;
 }
+
+// Localized display names for built-in palettes and wallpapers; custom ones keep their own text.
+String localizedPaletteName(AppLocalizations l, ParabolaThemePalette p) => switch (p.id) {
+      'cupertino_dark' => l.setPalCupertinoDarkName,
+      'cupertino_light' => l.setPalCupertinoLightName,
+      'colorblind_okabe_ito' => l.setPalColorblindOkabeItoName,
+      'high_contrast_aaa' => l.setPalHighContrastAaaName,
+      'obsidian_classic' => l.setPalObsidianClassicName,
+      'liquid_glass' => l.setPalLiquidGlassName,
+      'frosted_glass' => l.setPalFrostedGlassName,
+      'neon_hacker' => l.setPalNeonHackerName,
+      'kawaii_blossom' => l.setPalKawaiiBlossomName,
+      'gentle_violet' => l.setPalGentleVioletName,
+      'lilac_haze' => l.setPalLilacHazeName,
+      'lilac_night' => l.setPalLilacNightName,
+      'sage_garden' => l.setPalSageGardenName,
+      'ocean_depths' => l.setPalOceanDepthsName,
+      'desert_dawn' => l.setPalDesertDawnName,
+      'ember_noir' => l.setPalEmberNoirName,
+      _ => p.name,
+    };
+
+String localizedPaletteSubtitle(AppLocalizations l, ParabolaThemePalette p) => switch (p.id) {
+      'cupertino_dark' => l.setPalCupertinoDarkSub,
+      'cupertino_light' => l.setPalCupertinoLightSub,
+      'colorblind_okabe_ito' => l.setPalColorblindOkabeItoSub,
+      'high_contrast_aaa' => l.setPalHighContrastAaaSub,
+      'obsidian_classic' => l.setPalObsidianClassicSub,
+      'liquid_glass' => l.setPalLiquidGlassSub,
+      'frosted_glass' => l.setPalFrostedGlassSub,
+      'neon_hacker' => l.setPalNeonHackerSub,
+      'kawaii_blossom' => l.setPalKawaiiBlossomSub,
+      'gentle_violet' => l.setPalGentleVioletSub,
+      'lilac_haze' => l.setPalLilacHazeSub,
+      'lilac_night' => l.setPalLilacNightSub,
+      'sage_garden' => l.setPalSageGardenSub,
+      'ocean_depths' => l.setPalOceanDepthsSub,
+      'desert_dawn' => l.setPalDesertDawnSub,
+      'ember_noir' => l.setPalEmberNoirSub,
+      _ => p.subtitle,
+    };
+
+String localizedWallpaperTitle(AppLocalizations l, ChartWallpaperPreset w) => switch (w.id) {
+      'none' => l.setWpNone,
+      'deep_sky' => l.setWpDeepSky,
+      'galactic_center' => l.setWpGalacticCenter,
+      'lunar_eclipse' => l.setWpLunarEclipse,
+      'solar_eclipse' => l.setWpSolarEclipse,
+      'saturn' => l.setWpSaturn,
+      'earth_orbit' => l.setWpEarthOrbit,
+      'desert_joshua_tree' => l.setWpDesertJoshuaTree,
+      'canyon_grand_canyon' => l.setWpCanyonGrandCanyon,
+      'star_trails_arches' => l.setWpStarTrailsArches,
+      'lake_mcdonald' => l.setWpLakeMcdonald,
+      'prairie_glacier' => l.setWpPrairieGlacier,
+      'moonset_yellowstone' => l.setWpMoonsetYellowstone,
+      'aurora_moon_glacier_bay' => l.setWpAuroraMoonGlacierBay,
+      'aurora_boreal_forest' => l.setWpAuroraBorealForest,
+      'midnight_aurora' => l.setWpMidnightAurora,
+      _ => w.title,
+    };
+
+String localizedWallpaperSubtitle(AppLocalizations l, ChartWallpaperPreset w) => switch (w.id) {
+      'none' => l.setWpNoneSub,
+      'solar_eclipse' => l.setWpSolarEclipseSub,
+      'midnight_aurora' => l.setWpMidnightAuroraSub,
+      _ => w.subtitle, // proper names and image credits stay as they are
+    };

@@ -51,6 +51,8 @@ pub mod timeline_cli;
 pub mod vault_cli;
 #[cfg(feature = "cli")]
 pub mod winding_cli;
+pub mod watch;
 pub mod widgets;
+pub mod widget_wheel;
 #[cfg(feature = "cli")]
 pub mod widgets_cli;

@@ -215,6 +215,11 @@ pub const SE_SIDM_LAHIRI_VP285: u32 = 44;
 pub const SE_SIDM_KRISHNAMURTI_VP291: u32 = 45;
 pub const SE_SIDM_LAHIRI_ICRC: u32 = 46;
 pub const SE_SIDM_USER: u32 = 255;
+/// Parabola extension modes (outside the 0..=46 interoperability range, so they never collide).
+/// Rohini-paksha (Jagannatha Hora 7.63): Aldebaran held at 16°40' Taurus.
+pub const PB_SIDM_ROHINI_PAKSHA: u32 = 100;
+/// Dulakara: ayanamsha zero in 232 CE.
+pub const PB_SIDM_DULAKARA: u32 = 101;
 
 pub const SE_SIDBIT_ECL_T0: u32 = 256;
 pub const SE_SIDBIT_SSY_PLANE: u32 = 512;

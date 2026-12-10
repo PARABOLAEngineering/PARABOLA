@@ -732,6 +732,68 @@ fn personal_house_guidance(house: u8) -> &'static str {
     }
 }
 
+// Framing: name the traditional difficulty plainly, then say what the period asks
+// for and that it passes (see kb://transits/challenging-periods). No guaranteed outcomes.
+
+/// One "working with it" line for an outer-planet transit; `hard` = square or opposition.
+/// Saturn, Uranus and Pluto conjunctions are traditionally hard too, so they ignore `hard`.
+fn transit_working_line(body: &str, hard: bool) -> &'static str {
+    match (body, hard) {
+        ("Saturn", _) => {
+            "a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes."
+        }
+        ("Jupiter", true) => "growth can overreach under this contact; right-size plans and promises.",
+        ("Jupiter", false) => "an opening for growth; say yes to what fits your real priorities.",
+        ("Uranus", _) => {
+            "traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction."
+        }
+        ("Neptune", true) => {
+            "a foggy contact; double-check facts and agreements, and give intuition time to settle before acting."
+        }
+        ("Neptune", false) => "a softening, imaginative contact; keep one foot on practical ground.",
+        ("Pluto", _) => {
+            "an intense, slow pressure for change; name what has run its course and let help in."
+        }
+        ("Chiron", _) => "old sore spots may surface; treat them gently and with care.",
+        _ => "reflect on what needs patience or steady focus.",
+    }
+}
+
+/// One line for lifecycle returns and quarter-cycles, keyed by KB slug tail.
+pub(crate) fn lifecycle_working_line(kb_slug: &str) -> &'static str {
+    match kb_slug.rsplit('/').next().unwrap_or(kb_slug) {
+        "saturn-return" => {
+            "traditionally a demanding passage of maturity: review what you've built, keep what holds, and commit to what you choose — it is time-limited."
+        }
+        "saturn-square" => {
+            "traditionally a stress test of your structures; fix the bottlenecks you can, one at a time."
+        }
+        "saturn-opposition" => {
+            "traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose."
+        }
+        "uranus-opposition" => {
+            "traditionally a restless midlife turn; change what needs changing on purpose, not in a rush."
+        }
+        "chiron-return" => "old wounds may resurface to be understood; be patient and kind with yourself.",
+        "nodal-return" => "a cycle of direction comes round again; revisit where you are headed.",
+        _ => "an important milestone for long-term commitments.",
+    }
+}
+
+/// A line for Dasha periods of the traditional malefics; empty for the rest.
+fn dasha_working_line(lord: &str) -> &'static str {
+    match lord {
+        "Saturn" => {
+            " Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward."
+        }
+        "Mars" => " Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.",
+        "Rahu" => " Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.",
+        "Ketu" => " Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.",
+        "Sun" => " Sun periods can test pride and authority; lead by example and stay open to feedback.",
+        _ => "",
+    }
+}
+
 fn sign_name_str(sign: Sign) -> &'static str {
     match sign {
         Sign::Aries => "Aries",
@@ -1337,14 +1399,19 @@ pub fn evaluate_notification_bus_in_root(
                         format!("{display_name} has a {lun_name} {loc_desc} {timing}; check in?"),
                     )
                 } else {
+                    let ecl = if lun.is_eclipse {
+                        " Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions."
+                    } else {
+                        ""
+                    };
                     let body_txt = match house_num {
                         Some(h) => format!(
-                            "{lun_name} {timing} in your {} ({sign_name}) — {}",
+                            "{lun_name} {timing} in your {} ({sign_name}) — {}{ecl}",
                             ordinal_house(h),
                             personal_house_guidance(h)
                         ),
                         None => format!(
-                            "{lun_name} {timing} in {sign_name} — take a quiet moment to note what is shifting."
+                            "{lun_name} {timing} in {sign_name} — take a quiet moment to note what is shifting.{ecl}"
                         ),
                     };
                     (format!("{lun_name} in {sign_name}"), body_txt)
@@ -1551,7 +1618,8 @@ pub fn evaluate_notification_bus_in_root(
                                     (
                                         format!("Your {ret_name} ({sign_name})"),
                                         format!(
-                                            "Your {ret_name} hits exact {timing} in your {house_phrase} ({sign_name}) — an important milestone for long-term commitments."
+                                            "Your {ret_name} hits exact {timing} in your {house_phrase} ({sign_name}) — {}",
+                                            lifecycle_working_line(kb_slug)
                                         ),
                                     )
                                 };
@@ -1639,7 +1707,8 @@ pub fn evaluate_notification_bus_in_root(
                                     (
                                         format!("Transit {t_name} {asp_word} natal {pt_name}"),
                                         format!(
-                                            "Transiting {t_name} peaks {asp_word} your natal {pt_name} in {sign_name} {timing} — reflect on what needs patience or steady focus."
+                                            "Transiting {t_name} peaks {asp_word} your natal {pt_name} in {sign_name} {timing} — {}",
+                                            transit_working_line(t_name, ang != 0.0)
                                         ),
                                     )
                                 };
@@ -1831,8 +1900,9 @@ pub fn evaluate_notification_bus_in_root(
                             (
                                 format!("{sys_title} {level_lbl} shifts to {}", p.path),
                                 format!(
-                                    "Your {sys_title} {level_lbl} shifts into {lord_display} ({}) {timing}.",
-                                    p.path
+                                    "Your {sys_title} {level_lbl} shifts into {lord_display} ({}) {timing}.{}",
+                                    p.path,
+                                    dasha_working_line(&p.lord)
                                 ),
                             )
                         };
@@ -2068,6 +2138,15 @@ pub fn evaluate_notification_bus_in_root(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hard_periods_are_named_and_framed() {
+        let sat = transit_working_line("Saturn", false);
+        assert!(sat.contains("traditionally demanding") && sat.contains("passes"));
+        assert!(lifecycle_working_line("kb://transits/saturn-return").contains("time-limited"));
+        assert!(dasha_working_line("Saturn").contains("patience"));
+        assert!(dasha_working_line("Venus").is_empty());
+    }
     use crate::cases::{CaseChartInput, create_case_in_dir};
     use crate::ui_theme::set_investigator_profile_in_root;
     use laminar_one::bindings::swe_julday;

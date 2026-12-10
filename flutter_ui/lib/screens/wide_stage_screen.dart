@@ -5,6 +5,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
+import '../l10n/parabola_l10n.dart';
 import '../planetarium/planetarium_renderer.dart';
 import '../planetarium/planetarium_scene.dart';
 import '../services/cast_session_service.dart';
@@ -154,27 +157,28 @@ class _StageHeaderBar extends StatelessWidget {
 
   const _StageHeaderBar({required this.st, required this.showExitButton});
 
-  String _modeLabel(String mode) {
+  String _modeLabel(AppLocalizations l10n, String mode) {
     switch (mode) {
       case 'acg_globe':
-        return 'ASTROCARTOGRAPHY GLOBE';
+        return l10n.chartStageModeAcgGlobe;
       case 'planetarium_sky':
-        return 'NIGHT SKY PLANETARIUM';
+        return l10n.chartStageModeNightSky;
       case 'planetarium_solar':
-        return 'SOLAR SYSTEM ORRERY';
+        return l10n.chartStageModeOrrery;
       case 'synastry':
-        return 'SYNASTRY STAGE';
+        return l10n.chartStageModeSynastry;
       case 'zr':
-        return 'ZODIACAL RELEASING';
+        return l10n.chartStageModeZr;
       case 'year_ephemeris':
-        return 'ANNUAL EPHEMERIS';
+        return l10n.chartStageModeYearEphemeris;
       default:
-        return 'NATAL & TRANSIT WHEEL';
+        return l10n.chartStageModeWheel;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final jdText = formatChartMoment(st.jdUt,
         lat: st.lat, lon: st.lon, hasLocation: st.hasLocation);
     return Container(
@@ -201,7 +205,7 @@ class _StageHeaderBar extends StatelessWidget {
                     color: AppTheme.secondary, size: 15),
                 const SizedBox(width: 6),
                 Text(
-                  _modeLabel(st.viewMode),
+                  _modeLabel(l10n, st.viewMode),
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -218,7 +222,7 @@ class _StageHeaderBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  st.title.isEmpty ? 'PARABOLA STAGE' : st.title,
+                  st.title.isEmpty ? l10n.chartStageDefaultTitle : st.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -251,7 +255,7 @@ class _StageHeaderBar extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'FROZEN',
+                l10n.chartStageFrozen,
                 style: TextStyle(
                   color: AppTheme.warning,
                   fontSize: 11,
@@ -260,7 +264,7 @@ class _StageHeaderBar extends StatelessWidget {
               ),
             ),
           Text(
-            st.deviceName.isNotEmpty ? st.deviceName : 'WIDE DISPLAY',
+            st.deviceName.isNotEmpty ? st.deviceName : l10n.chartStageWideDisplay,
             style: TextStyle(
               color: AppTheme.gold,
               fontSize: 11,
@@ -270,7 +274,7 @@ class _StageHeaderBar extends StatelessWidget {
           if (showExitButton) ...[
             const SizedBox(width: 10),
             IconButton(
-              tooltip: 'Close Preview',
+              tooltip: l10n.chartStageClosePreview,
               icon: Icon(PIcons.close_rounded, color: AppTheme.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
@@ -507,7 +511,7 @@ class _StageZrPanel extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.',
+            l10nOf(context).chartStageZrEmpty,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 14),
           ),
@@ -569,6 +573,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final planets = st.planets;
     final selIdx = st.selectedPlanetIndex;
     final selected =
@@ -607,7 +612,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'SPOTLIGHT: ${selected['name']}',
+                          l10n.chartStageSpotlight(localizeAstroName(l10n, '${selected['name']}')),
                           style: TextStyle(
                             color: AppTheme.gold,
                             fontSize: 12,
@@ -617,7 +622,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                         Text(
                           '${formatSignDms(_bodyLonDeg(selected), includeSeconds: false)}'
                           '${selected['isRetrograde'] == true ? ' ℞' : ''}'
-                          '${selected['house'] != null ? ' • House ${selected['house']}' : ''}',
+                          '${selected['house'] != null ? ' • ${l10n.chartHouseN('${selected['house']}')}' : ''}',
                           style: TextStyle(
                             color: AppTheme.text,
                             fontSize: 13,
@@ -632,7 +637,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
             ),
           ],
           Text(
-            'PLANETARY POSITIONS',
+            l10n.chartStagePlanetaryPositions,
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 11,
@@ -649,7 +654,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                'Chart geometry ready (${st.hasLocation ? '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°' : 'Houseless'}) • Adjust via phone remote.',
+                l10n.chartStageGeometryReady(st.hasLocation ? '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°' : l10n.chartStageHouseless),
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             )
@@ -679,7 +684,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        (planets[i]['name'] as String?) ?? 'Body',
+                        localizeAstroName(l10n, (planets[i]['name'] as String?) ?? l10n.chartStageBody),
                         style: TextStyle(
                           color: AppTheme.text,
                           fontSize: 13,
@@ -712,7 +717,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
           if (st.showAspects && aspects.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              'KEY ASPECTS',
+              l10n.chartStageKeyAspects,
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 11,
@@ -739,7 +744,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                     border: Border.all(color: col.withValues(alpha: 0.55)),
                   ),
                   child: Text(
-                    '$b1 ${kAspectGlyphs[typ] ?? typ} $b2 (${orb.toStringAsFixed(1)}°)',
+                    '${localizeAstroName(l10n, b1)} ${kAspectGlyphs[typ] ?? typ} ${localizeAstroName(l10n, b2)} (${formatDecimal(orb, 1)}°)',
                     style: TextStyle(color: AppTheme.text, fontSize: 11),
                   ),
                 );
@@ -749,7 +754,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
           if (st.showLots && st.lots.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              'HERMETIC LOTS',
+              l10n.chartStageHermeticLots,
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 11,
@@ -771,7 +776,7 @@ class _StageTelemetrySidebar extends StatelessWidget {
                     border: Border.all(color: AppTheme.border),
                   ),
                   child: Text(
-                    '${l['name']}: ${formatSignDms(_bodyLonDeg(l), includeSeconds: false, shortSign: true)}',
+                    '${localizeAstroName(l10n, '${l['name']}')}: ${formatSignDms(_bodyLonDeg(l), includeSeconds: false, shortSign: true)}',
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                   ),
                 );
@@ -794,6 +799,15 @@ const List<(String, String, IconData)> kTvViews = [
   ('planetarium_solar', 'Orrery', PIcons.wb_sunny_outlined),
   ('zr', 'Releasing', PIcons.timeline_rounded),
 ];
+
+String _tvViewLabel(AppLocalizations l10n, String id, String fallback) => switch (id) {
+      'chart' => l10n.chartStageTvChart,
+      'acg_globe' => l10n.chartStageTvGlobe,
+      'planetarium_sky' => l10n.chartStageTvNightSky,
+      'planetarium_solar' => l10n.chartStageTvOrrery,
+      'zr' => l10n.chartStageTvReleasing,
+      _ => fallback,
+    };
 
 /// The TV design space: Chromecast frames render at exactly this size, and
 /// wired/mirrored screens scale it to fit, so every TV looks the same.
@@ -870,7 +884,7 @@ class _TvHeader extends StatelessWidget {
         : formatJdLocal(st.jdUt, context: context);
     final place = st.hasLocation
         ? (st.subtitle.trim().isNotEmpty ? st.subtitle.trim() : '${st.lat.toStringAsFixed(2)}°, ${st.lon.toStringAsFixed(2)}°')
-        : 'No birthplace (sky only)';
+        : l10nOf(context).chartStageNoBirthplace;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -879,7 +893,7 @@ class _TvHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                st.title.isEmpty ? 'The sky right now' : st.title,
+                st.title.isEmpty ? l10nOf(context).chartStageSkyRightNow : st.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w800, letterSpacing: -1),
@@ -903,7 +917,7 @@ class _TvHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: AppTheme.warning, width: 2),
             ),
-            child: Text('PAUSED',
+            child: Text(l10nOf(context).chartStagePaused,
                 style: TextStyle(color: AppTheme.warning, fontSize: 24, fontWeight: FontWeight.w800)),
           ),
         const SizedBox(width: 32),
@@ -935,7 +949,7 @@ class _TvNavBar extends StatelessWidget {
                 for (final (i, (id, label, icon)) in kTvViews.indexed) ...[
                   if (i > 0) const SizedBox(width: 14),
                   _TvNavPill(
-                    label: label,
+                    label: _tvViewLabel(l10nOf(context), id, label),
                     icon: icon,
                     selected: i == current || (current < 0 && i == 0),
                     onTap: interactive
@@ -949,7 +963,7 @@ class _TvNavBar extends StatelessWidget {
         ),
         if (!interactive) ...[
           const SizedBox(width: 24),
-          Text('◀ ▶ on your phone to switch views',
+          Text(l10nOf(context).chartStageSwitchViewsHint,
               style: TextStyle(fontSize: 24, color: AppTheme.textMuted)),
         ],
       ],
@@ -1000,6 +1014,7 @@ class _TvSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final sun = _planet('Sun'), moon = _planet('Moon');
     final rising = st.hasLocation && st.cusps.length >= 13 ? st.cusps[1] : null;
     final aspects = [...st.aspects]..sort((a, b) =>
@@ -1017,13 +1032,13 @@ class _TvSidebar extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (sun != null) Expanded(child: _BigThreeCell('SUN', _bodyLonDeg(sun))),
-              if (moon != null) Expanded(child: _BigThreeCell('MOON', _bodyLonDeg(moon))),
-              if (rising != null) Expanded(child: _BigThreeCell('RISING', rising)),
+              if (sun != null) Expanded(child: _BigThreeCell(l10n.chartStageBigSun, _bodyLonDeg(sun))),
+              if (moon != null) Expanded(child: _BigThreeCell(l10n.chartStageBigMoon, _bodyLonDeg(moon))),
+              if (rising != null) Expanded(child: _BigThreeCell(l10n.chartStageBigRising, rising)),
             ],
           ),
           const SizedBox(height: 26),
-          _heading('PLANETS'),
+          _heading(l10n.chartStagePlanets),
           const SizedBox(height: 10),
           Expanded(
             child: LayoutBuilder(builder: (context, c) {
@@ -1032,7 +1047,7 @@ class _TvSidebar extends StatelessWidget {
               Widget col(int from) => Column(
                     children: [
                       for (var i = from; i < math.min(from + half, st.planets.length); i++)
-                        SizedBox(height: c.maxHeight / rows, child: _planetRow(st.planets[i], i == st.selectedPlanetIndex)),
+                        SizedBox(height: c.maxHeight / rows, child: _planetRow(l10n, st.planets[i], i == st.selectedPlanetIndex)),
                     ],
                   );
               return Row(
@@ -1043,16 +1058,16 @@ class _TvSidebar extends StatelessWidget {
           ),
           if (st.showAspects && aspects.isNotEmpty) ...[
             const SizedBox(height: 18),
-            _heading('TIGHTEST ASPECTS'),
+            _heading(l10n.chartStageTightestAspects),
             const SizedBox(height: 10),
-            for (final a in aspects.take(4)) _aspectRow(a),
+            for (final a in aspects.take(4)) _aspectRow(l10n, a),
           ],
           if (st.showLots && st.lots.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
               [
                 for (final l in st.lots.take(3))
-                  '${l['name']}: ${kSignNames[((_bodyLonDeg(l) % 360 + 360) % 360 ~/ 30) % 12]} ${(_bodyLonDeg(l) % 30).floor()}°',
+                  '${localizeAstroName(l10n, '${l['name']}')}: ${localizedSignName(((_bodyLonDeg(l) % 360 + 360) % 360 ~/ 30) % 12)} ${(_bodyLonDeg(l) % 30).floor()}°',
               ].join('   ·   '),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -1067,7 +1082,7 @@ class _TvSidebar extends StatelessWidget {
   Widget _heading(String t) => Text(t,
       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 4, color: AppTheme.secondary));
 
-  Widget _planetRow(Map<String, dynamic> p, bool selected) {
+  Widget _planetRow(AppLocalizations l10n, Map<String, dynamic> p, bool selected) {
     final lon = _bodyLonDeg(p);
     final sign = ((lon % 360 + 360) % 360 ~/ 30) % 12;
     final deg = (lon % 30 + 30) % 30;
@@ -1085,7 +1100,7 @@ class _TvSidebar extends StatelessWidget {
                 style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 28, color: AppTheme.gold)),
           ),
           Expanded(
-            child: Text('${p['name']}', maxLines: 1, overflow: TextOverflow.ellipsis,
+            child: Text(localizeAstroName(l10n, '${p['name']}'), maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
           ),
           // Fixed columns so degrees and signs line up down the list.
@@ -1116,7 +1131,7 @@ class _TvSidebar extends StatelessWidget {
     );
   }
 
-  Widget _aspectRow(Map<String, dynamic> a) {
+  Widget _aspectRow(AppLocalizations l10n, Map<String, dynamic> a) {
     final b1 = (a['bodyA'] ?? a['body1'] ?? '') as String;
     final b2 = (a['bodyB'] ?? a['body2'] ?? '') as String;
     final typ = ((a['aspectName'] ?? a['aspectType'] ?? '') as String);
@@ -1129,7 +1144,7 @@ class _TvSidebar extends StatelessWidget {
               style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 30, color: AppTheme.gold)),
           const SizedBox(width: 16),
           Expanded(
-            child: Text('$b1 ${typ.toLowerCase()} $b2',
+            child: Text(localizeAstroPhrase(l10n, '$b1 ${typ.toLowerCase()} $b2'),
                 maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 24)),
           ),
@@ -1161,7 +1176,7 @@ class _BigThreeCell extends StatelessWidget {
                 style: TextStyle(fontFamily: 'AstroSymbols', fontSize: 44, color: AppTheme.secondary)),
             const SizedBox(width: 10),
             Flexible(
-              child: Text(kSignNames[sign], maxLines: 1, overflow: TextOverflow.ellipsis,
+              child: Text(localizedSignName(sign), maxLines: 1, overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800)),
             ),
           ],

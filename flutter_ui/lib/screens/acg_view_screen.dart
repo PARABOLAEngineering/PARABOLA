@@ -7,6 +7,8 @@ import 'package:flutter/scheduler.dart';
 import '../data/acg_knowledge.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
@@ -171,7 +173,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
       if (res == null) {
         setState(() {
           _loading = false;
-          _error = 'Failed to compute astrocartography lines.';
+          _error = l10nOf(context).toolAcgFailedToComputeAstrocartographyLines;
         });
       } else {
         setState(() {
@@ -479,7 +481,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   border: Border.all(color: entry.accentColor.withValues(alpha: 0.4)),
                 ),
                 child: Text(
-                  'Knowledgebase Link: ${entry.kbSlug}',
+                  l10nOf(context).toolAcgKbLink('${entry.kbSlug}'),
                   style: TextStyle(
                     fontSize: 11,
                     fontFamily: 'monospace',
@@ -499,7 +501,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
               ),
               const SizedBox(height: 10),
               Text(
-                'Astronomical Mechanics',
+                l10nOf(context).toolAcgAstronomicalMechanics,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -511,7 +513,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   style: const TextStyle(fontSize: 12.5, height: 1.4)),
               const SizedBox(height: 10),
               Text(
-                'Astrological Interpretation',
+                l10nOf(context).toolAcgAstrologicalInterpretation,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -523,7 +525,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   style: const TextStyle(fontSize: 12.5, height: 1.4)),
               const SizedBox(height: 12),
               Text(
-                'Full long-form essays and relocated chart case studies will link directly to this URI once the compiled PARABOLA Knowledgebase is bundled.',
+                l10nOf(context).toolAcgFullLongFormEssaysAndRelocatedChartCaseStudi,
                 style: TextStyle(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
@@ -536,7 +538,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Close'),
+            child: Text(l10nOf(context).actionClose),
           ),
         ],
       ),
@@ -601,10 +603,10 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     final narrowBar = MediaQuery.sizeOf(context).width < 600;
     final barActions = <(Key?, IconData, String, VoidCallback)>[
       if (_jdUt != null)
-        (const Key('acg_bodies_btn'), PIcons.adjust_rounded, 'Choose Bodies', () async {
+        (const Key('acg_bodies_btn'), PIcons.adjust_rounded, l10nOf(context).toolAcgChooseBodies, () async {
           final picked = await showBodySelectionSheet(
             context,
-            title: 'Bodies on the map',
+            title: l10nOf(context).toolAcgBodiesOnTheMap,
             initial: _bodyIds ??
                 AppThemeController.instance.defaultChartSettings.effectiveBodyIds(),
           );
@@ -613,7 +615,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           _fetchAcgData();
         }),
       if (ParabolaFeatureGates.castingEnabled)
-        (const Key('acg_cast_btn'), PIcons.cast_rounded, 'Cast 3D Globe to Wide Display', () {
+        (const Key('acg_cast_btn'), PIcons.cast_rounded, l10nOf(context).toolAcgCast3dGlobeToWideDisplay, () {
           CastSessionService.instance.syncContext(
             viewMode: 'acg_globe',
             title: chartTitle.isNotEmpty ? 'ACG • $chartTitle' : 'Astrocartography Globe',
@@ -629,7 +631,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           showCastConnectSheet(context);
         }),
       if (_jdUt != null)
-        (const Key('acg_export_send_btn'), PIcons.ios_share_rounded, 'Export ACG Report', () {
+        (const Key('acg_export_send_btn'), PIcons.ios_share_rounded, l10nOf(context).toolAcgExportAcgReport, () {
           showExportAndSendSheet(
             context,
             artifactKind: 'acg',
@@ -638,7 +640,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           );
         }),
       if (_jdUt != null)
-        (null, PIcons.refresh, 'Recompute Lines & Parans', _fetchAcgData),
+        (null, PIcons.refresh, l10nOf(context).toolAcgRecomputeLinesParans, _fetchAcgData),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -647,16 +649,16 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           children: [
             Text(
               chartTitle.isNotEmpty
-                  ? 'Astrocartography • $chartTitle'
-                  : 'PARABOLA — Astrocartography',
+                  ? '${l10nOf(context).toolAcgAstrocartography} • $chartTitle'
+                  : 'PARABOLA — ${l10nOf(context).toolAcgAstrocartography}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             Text(
               _isGlobeMode
-                  ? 'Interactive 3D Spherical Globe • Hover & Click Lines or Parans'
-                  : '2D Equirectangular Map • Global Latitude Bands',
+                  ? l10nOf(context).toolAcgInteractive3dSphericalGlobeHoverClickLinesOr
+                  : l10nOf(context).toolAcg2dEquirectangularMapGlobalLatitudeBands,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
@@ -673,7 +675,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           if (narrowBar)
             PopupMenuButton<VoidCallback>(
               key: const Key('acg_more_menu_btn'),
-              tooltip: 'More',
+              tooltip: l10nOf(context).toolAcgMore,
               icon: Icon(PIcons.more_horiz_rounded, color: AppTheme.secondary),
               onSelected: (run) => run(),
               itemBuilder: (_) => [
@@ -770,13 +772,13 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           children: [
             Icon(PIcons.public, size: 52, color: AppTheme.secondary.withValues(alpha: 0.8)),
             const SizedBox(height: 12),
-            const Text(
-              'No chart selected.',
+            Text(
+              l10nOf(context).toolZrNoChartSelected,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
             Text(
-              'Open or compute a natal chart first to project planetary lines, Parans, and zeniths onto the 3D globe.',
+              l10nOf(context).toolAcgOpenOrComputeANatalChartFirstToProjectPlanet,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
             ),
@@ -796,8 +798,8 @@ class _ACGViewScreenState extends State<ACGViewScreen>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _modePill('3D GLOBE', PIcons.public, true, 'GLOBE3D'),
-          _modePill('2D MAP', PIcons.map_outlined, false, 'FLAT2D'),
+          _modePill(l10nOf(context).toolAcg3dGlobe, PIcons.public, true, 'GLOBE3D'),
+          _modePill(l10nOf(context).toolAcg2dMap, PIcons.map_outlined, false, 'FLAT2D'),
         ],
       ),
     );
@@ -869,13 +871,13 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            _filterChip('All Planets', _selectedPlanetFilter == null, () {
+            _filterChip(l10nOf(context).toolAcgAllPlanets, _selectedPlanetFilter == null, () {
               setState(() => _selectedPlanetFilter = null);
             }, AppTheme.primary),
             const SizedBox(width: 4),
             for (final name in bodyNames) ...[
               _filterChip(
-                '${acgSymbolForPlanet(name)} $name',
+                '${acgSymbolForPlanet(name)} ${localizeAstroName(l10nOf(context), name)}',
                 _selectedPlanetFilter == name,
                 () => setState(() {
                   _selectedPlanetFilter =
@@ -912,7 +914,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Orb ${_maxOrbDeg.toStringAsFixed(1)}°',
+                    l10nOf(context).toolAcgOrb(formatDecimal(_maxOrbDeg, 1)),
                     style: const TextStyle(
                         fontSize: 11, fontWeight: FontWeight.w600),
                   ),
@@ -1194,23 +1196,23 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         children: [
           _ctrlButton(
             icon: PIcons.add,
-            tooltip: 'Zoom In (or mouse wheel / pinch)',
+            tooltip: l10nOf(context).toolAcgZoomInOrMouseWheelPinch,
             onTap: () => setState(() => _zoom = (_zoom * 1.25).clamp(1.0, 8.0)),
           ),
           _ctrlButton(
             icon: PIcons.remove,
-            tooltip: 'Zoom Out',
+            tooltip: l10nOf(context).toolAcgZoomOut,
             onTap: () => setState(() => _zoom = (_zoom * 0.8).clamp(1.0, 8.0)),
           ),
           if (_birthLat != null && _birthLon != null)
             _ctrlButton(
               icon: PIcons.my_location,
-              tooltip: 'Center Globe on Birth Location',
+              tooltip: l10nOf(context).toolAcgCenterGlobeOnBirthLocation,
               onTap: () => _flyTo(_birthLon!, _birthLat!, targetZoom: 1.5),
             ),
           _ctrlButton(
             icon: _autoSpin ? PIcons.pause_circle_outline : PIcons.rotate_right,
-            tooltip: _autoSpin ? 'Pause Auto-Spin' : 'Auto-Spin Earth Globe',
+            tooltip: _autoSpin ? l10nOf(context).toolAcgPauseAutoSpin : l10nOf(context).toolAcgAutoSpinEarthGlobe,
             active: _autoSpin,
             onTap: () => _setAutoSpin(!_autoSpin),
           ),
@@ -1355,7 +1357,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Click to pin',
+                    l10nOf(context).toolAcgClickToPin,
                     style: TextStyle(fontSize: 9.5, color: AppTheme.secondary),
                   ),
                 ],
@@ -1443,7 +1445,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                     visualDensity: AppDensity.compact,
                     avatar: Icon(PIcons.flight_takeoff,
                         size: 13, color: AppTheme.secondary),
-                    label: const Text('Center Globe',
+                    label: Text(l10nOf(context).toolAcgCenterGlobe,
                         style: TextStyle(fontSize: 10.5)),
                     onPressed: () =>
                         _flyTo(entry.lon!, entry.lat!, targetZoom: 2.0),
@@ -1481,7 +1483,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
               style: const TextStyle(fontSize: 12.5),
               decoration: InputDecoration(
                 isDense: true,
-                hintText: 'Filter cities, lines, or latitude bands...',
+                hintText: l10nOf(context).toolAcgFilterCitiesLinesOrLatitudeBands,
                 hintStyle:
                     TextStyle(fontSize: 12, color: AppTheme.textMuted),
                 prefixIcon: const Icon(PIcons.search, size: 17),
@@ -1504,9 +1506,9 @@ class _ACGViewScreenState extends State<ACGViewScreen>
             labelStyle:
                 const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
             tabs: [
-              Tab(text: 'Cities (${filteredCities.length})'),
-              Tab(text: 'Parans (${filteredParans.length})'),
-              Tab(text: 'Lines (${curves.length})'),
+              Tab(text: l10nOf(context).toolAcgCitiesTab(filteredCities.length)),
+              Tab(text: l10nOf(context).toolAcgParansTab(filteredParans.length)),
+              Tab(text: l10nOf(context).toolAcgLinesTab(curves.length)),
             ],
           ),
           Expanded(
@@ -1527,7 +1529,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     if (cities.isEmpty) {
       return Center(
         child: Text(
-          'No city markers within orb/filter.',
+          l10nOf(context).toolAcgNoCityMarkersWithinOrbFilter,
           style: TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
         ),
       );
@@ -1584,7 +1586,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     if (parans.isEmpty) {
       return Center(
         child: Text(
-          'No spherical parans match filter.',
+          l10nOf(context).toolAcgNoSphericalParansMatchFilter,
           style: TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
         ),
       );
@@ -1624,8 +1626,8 @@ class _ACGViewScreenState extends State<ACGViewScreen>
               ),
             ),
             subtitle: Text(
-              '${AcgKnowledge.formatLat(lat)} (near $city, $cc • ${distKm.toStringAsFixed(0)} km)'
-              '${band.isNotEmpty ? "\nBand: $band" : ""}',
+              '${AcgKnowledge.formatLat(lat)} (${l10nOf(context).toolAcgNear('$city, $cc')} • ${distKm.toStringAsFixed(0)} km)'
+              '${band.isNotEmpty ? "\n${l10nOf(context).toolAcgBand(band)}" : ""}',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 10.5, color: AppTheme.textMuted),
@@ -1663,7 +1665,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 fontSize: 13, fontWeight: FontWeight.w700, color: col),
           ),
           subtitle: Text(
-            'Zenith: ${AcgKnowledge.formatLat(zLat)}, ${AcgKnowledge.formatLon(zLon)}',
+            '${l10nOf(context).toolAcgZenith}: ${AcgKnowledge.formatLat(zLat)}, ${AcgKnowledge.formatLon(zLon)}',
             style: TextStyle(fontSize: 10.5, color: AppTheme.textMuted),
           ),
           children: [
@@ -1675,7 +1677,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                 children: [
                   ActionChip(
                     visualDensity: AppDensity.compact,
-                    label: const Text('★ Zenith',
+                    label: Text('★ ${l10nOf(context).toolAcgZenith}',
                         style: TextStyle(fontSize: 11)),
                     onPressed: () {
                       if (_isGlobeMode) _flyTo(zLon, zLat, targetZoom: 1.7);
@@ -1686,7 +1688,7 @@ class _ACGViewScreenState extends State<ACGViewScreen>
                   for (final angle in const ['MC', 'IC', 'ASC', 'DSC'])
                     ActionChip(
                       visualDensity: AppDensity.compact,
-                      label: Text('$angle Explainer',
+                      label: Text(l10nOf(context).toolAcgAngleExplainer(angle),
                           style: const TextStyle(fontSize: 11)),
                       onPressed: () {
                         final targetLon = angle == 'IC'

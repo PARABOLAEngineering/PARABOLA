@@ -1,6 +1,6 @@
 # PARABOLA Privacy Policy
 
-Effective 2 December 2026. Applies to PARABOLA on Android, iOS, macOS,
+Effective 10 December 2026. Applies to PARABOLA on Android, iOS, macOS,
 Windows and Linux, published by Department of the Unseen.
 
 **Short version:** PARABOLA has no accounts, analytics, or tracking. Your
@@ -24,6 +24,10 @@ entirely on the device:
 
 - **Location:** to set "here and now" skies and a default birthplace. It is
   saved in your vault and not sent anywhere.
+- **Calendar:** to add an election or transit you choose to your calendar.
+  Your calendar app opens with the event filled in and you save it there;
+  PARABOLA never reads your calendar. Only iOS 15 and 16 ask for this
+  permission.
 - **Contacts:** to read a contact you pick (name and birthday) into a chart,
   or to write a chart's person back to your contacts when you ask.
 - **Camera:** to scan PARABOLA QR codes and for the AR sky view. Images are
@@ -53,14 +57,31 @@ None of these is on by default.
 - **Links.** Support, knowledge-base and image-credit links open in your
   browser; PARABOLA itself sends nothing to those sites.
 
-## Ads (ad-supported edition only)
+## Ads are always opt-in (app-store copies only)
 
-If the copy you installed shows ads, they come from Google AdMob. Before any
-ad is requested, Google's consent form asks for your choice where the law
-requires it; if you decline, PARABOLA shows its own supporter card instead.
-AdMob may collect device identifiers and ad interactions under Google's
-policy: https://policies.google.com/technologies/ads. The ad-free edition
-contains no ad code.
+App-store copies can show small sponsor placements that fund the
+Department's free software. They are **off until you turn them on**: the
+first run asks, "No thanks" is the default, and closing the question counts
+as no. Change your answer any time under Support PARABOLA → Show sponsor
+placements; every placement also has a menu to hide it or turn ads off. Until
+you say yes, no ad network software starts and nothing is sent to any ad
+network. The free-software build contains no ad code at all.
+
+- **Android and iOS (if you opt in):** Google AdMob. Its app measurement is
+  held back until you opt in, and Google's consent form runs before the first
+  ad where the law requires it; if you decline, PARABOLA shows its own
+  supporter card. AdMob may collect device identifiers, coarse location and
+  ad interactions under https://policies.google.com/technologies/ads.
+- **Windows and macOS (if you opt in):** Flutter Ads (Voyant Networks). It
+  creates a random identifier for PARABOLA alone and sends it, your platform,
+  your device type, the app's package name and which ads were shown or tapped
+  to core.voyantnetworks.com. No advertising ID, no cross-app tracking, no
+  profile. See https://flutterads.com.
+- **Linux:** only the Department's own supporter card, which loads nothing.
+
+Nothing from your vault (charts, birth data, names, places, cases, notes,
+photos) ever goes to an ad network, and the Department never sees what ad
+networks collect.
 
 ## Sharing, selling and retention
 

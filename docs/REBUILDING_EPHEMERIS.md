@@ -89,3 +89,40 @@ the ceiling. The default is deliberately conservative: a 10-part floor keeps
 each asset comfortably inside GitHub's per-file guidance, and a flaky download
 only has to retry a ~12 MB part instead of the whole 124 MB blob.
 
+
+## Every known asteroid: the MPCORB catalogue (optional download)
+
+The 300-asteroid table covers the largest bodies with JPL's own fit. Everything
+else the Minor Planet Center has catalogued (about 1.6 million objects: numbered,
+provisional, TNOs, centaurs, near-Earth objects) comes from MPCORB:
+
+```sh
+scripts/publish_mpcorb_release.sh            # download, pack, gzip, shard, upload, re-pin
+SKIP_UPLOAD=1 scripts/publish_mpcorb_release.sh   # build and pin locally only
+```
+
+`scripts/pack_mpcorb.py` turns `mpcorb_extended.json.gz` (185 MB) into
+`core/LaminarOne/ephe/mpcorb.bin` (about 89 MiB): one 48-byte record per object,
+sorted by key, memory-mapped at run time. Angles and eccentricity are stored as
+scaled integers, which loses nothing at MPCORB's published precision. A numbered
+object's body ID is `10000 + number`; an object known only by a provisional
+designation ("2024 AB12") gets `10⁹ + a code computed from the designation`, so
+its ID survives catalogue updates.
+
+Positions are not a Kepler ellipse from the epoch: `core/LaminarOne/src/mpcorb.rs`
+integrates each orbit (Dormand–Prince 5(4), adaptive) under the Sun, the eight
+planets and the Moon, taken from the mounted DE441 blob. Against JPL's fits for
+the same asteroids the geocentric difference is under 1″ for 1950–2050 and a few
+arcseconds by 1900 (Eros, a near-Earth asteroid, reaches 33″ by 2100);
+`cargo test -p laminar_one --release mpcorb -- --ignored --nocapture` prints the
+comparison. A cold position takes 40–500 ms; nearby times (light-time, speed) reuse
+the last integrated state.
+
+Hosting: the gzipped catalogue (59 MB) is split into ten verified shards with
+`scripts/shard_ephemeris_blob.py` and published as a GitHub release. The app pins
+the manifest URL and SHA-256 in `crates/parabola-store/src/asteroid_dlc.rs`,
+downloads the shards (Chart Defaults → Every Known Asteroid), and the core checks
+every part and the whole before unpacking into `PARABOLA_DLC_DIR` (Android:
+no-backup storage; desktop: the platform data directory under `PARABOLA/dlc`).
+Source checkouts and debug builds use `core/LaminarOne/ephe/mpcorb.bin` directly,
+and Android debug APKs bundle it as an uncompressed asset.

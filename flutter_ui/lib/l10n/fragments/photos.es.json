@@ -1,0 +1,18 @@
+{
+  "photoAdd": "Añadir foto",
+  "photoChange": "Cambiar foto",
+  "photoEditDescription": "Editar descripción",
+  "photoRemove": "Quitar foto",
+  "photoOf": "Foto de {label}",
+  "photoLocked": "Foto bloqueada",
+  "photoOptionsFor": "Opciones de foto de {label}",
+  "photoDescribeTitle": "Describe esta foto",
+  "photoDescribeLabel": "Descripción para lectores de pantalla",
+  "photoDescribeHint": "¿Qué vería alguien? Por ejemplo: Ada sonriendo en una playa al atardecer.",
+  "photoAddedFor": "Foto añadida para {label}",
+  "photoDescriptionUpdated": "Descripción de la foto actualizada",
+  "photoRemoved": "Foto quitada",
+  "photoFailed": "No se pudo actualizar la foto: {error}",
+  "photoShareIncludeInFile": "Incluir fotos en el archivo",
+  "photoShareIncludeHint": "Las fotos viajan en el archivo compartido, AirDrop y Quick Share, no en el código QR."
+}

@@ -1,0 +1,17 @@
+{
+  "calAddToCalendar": "Añadir al calendario",
+  "calTransitsMenu": "Tránsitos al calendario",
+  "calTransitsTitle": "Tránsitos a {name}",
+  "calTransitsSubtitle": "Cada tránsito exacto del Sol a Plutón a esta carta durante doce meses. Elige uno para añadirlo a tu calendario.",
+  "calFrom": "Desde {date}",
+  "calNoTransits": "No hay tránsitos exactos en estos doce meses.",
+  "calLoadFailed": "No se pudieron encontrar tránsitos: {reason}",
+  "calTransitLine": "{mover} {aspect} {natal} natal",
+  "calTransitDescription": "{transit} para {name}, exacto a esta hora.",
+  "calOpened": "Abierto en tu calendario. Guárdalo allí para conservarlo.",
+  "calNotOpened": "No se pudo abrir una app de calendario.",
+  "calElectionPick": "Elige una ventana para añadir",
+  "calElectionScore": "Puntuación {score} · grado {grade}",
+  "calElectionEventTitle": "Elección: {category}",
+  "calElectionDetails": "Regente del día {day} · regente de la hora {hour} · Luna en {moon}, {phase}"
+}

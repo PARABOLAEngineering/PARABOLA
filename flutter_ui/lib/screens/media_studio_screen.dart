@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/parabola_l10n.dart';
 import '../media/studio/slide_renderer.dart';
 import '../media/studio/slide_view.dart';
 import '../media/studio/studio_subjects.dart';
@@ -72,7 +73,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
     for (final c in _picked.take(t.subjects)) {
       final s = loadStudioSubject(c);
       if (s == null) {
-        setState(() => _error = 'Couldn\'t compute ${c.name}\'s chart.');
+        setState(() => _error = l10nOf(context).toolMediaComputeFailed(c.name));
         return;
       }
       subjects.add(s);
@@ -120,7 +121,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
     final out = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Edit text'),
+        title: Text(l10nOf(context).toolMediaEditText),
         content: TextField(
           key: const Key('studio_caption_field'),
           controller: ctrl,
@@ -131,10 +132,10 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: Text(l10nOf(context).actionCancel)),
           FilledButton(
               onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-              child: const Text('Done')),
+              child: Text(l10nOf(context).actionDone)),
         ],
       ),
     );
@@ -173,17 +174,17 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
       final ok = await ParabolaPlatformService.instance.shareFiles(
         paths,
         mimeType: 'image/png',
-        title: 'Share your slides',
+        title: l10nOf(context).toolMediaShareYourSlides,
         text: caption,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(ok
-            ? '${paths.length} slides ready. Post caption copied.'
-            : 'Slides saved to ${dir.path}. Post caption copied.'),
+            ? l10nOf(context).toolMediaSlidesReady(paths.length)
+            : l10nOf(context).toolMediaSlidesSaved(dir.path)),
       ));
     } catch (e) {
-      if (mounted) setState(() => _error = 'Export failed: $e');
+      if (mounted) setState(() => _error = l10nOf(context).toolMediaExportFailed('$e'));
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -193,11 +194,11 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Media Studio'),
+        title: Text(l10nOf(context).toolMediaMediaStudio),
         leading: _slides.isNotEmpty
             ? IconButton(
                 key: const Key('studio_back_btn'),
-                tooltip: 'Back',
+                tooltip: l10nOf(context).actionBack,
                 icon: const Icon(PIcons.arrow_back_rounded),
                 onPressed: () => setState(() => _slides = const []),
               )
@@ -219,7 +220,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
             children: [
-              _stepLabel('1', 'What are you making?'),
+              _stepLabel('1', l10nOf(context).toolMediaWhatAreYouMaking),
               for (final tpl in StudioTemplate.values)
                 Card(
                   key: Key('studio_template_${tpl.name}'),
@@ -246,15 +247,15 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
                 ),
               const SizedBox(height: 16),
               _stepLabel('2', t == null
-                  ? 'Who is it about?'
+                  ? l10nOf(context).toolMediaWhoAbout
                   : t.subjects == 2
-                      ? 'Pick two people (${_picked.length}/2)'
-                      : 'Who is it about?'),
+                      ? l10nOf(context).toolMediaPickTwo(_picked.length)
+                      : l10nOf(context).toolMediaWhoAbout),
               if (_candidates.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
-                    'Save a birth chart first (yours, a friend\'s or a celebrity\'s), then come back.',
+                    l10nOf(context).toolMediaSaveChartFirst,
                     style: TextStyle(color: AppTheme.textMuted),
                   ),
                 ),
@@ -274,7 +275,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
             child: FilledButton(
               key: const Key('studio_make_btn'),
               onPressed: _ready ? _build : null,
-              child: Text(_ready ? 'Make slides' : 'Choose a template and who it\'s about'),
+              child: Text(_ready ? l10nOf(context).toolMediaMakeSlides : l10nOf(context).toolMediaChooseTemplate),
             ),
           ),
         ),
@@ -294,7 +295,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
   Widget _candidateTile(StudioCandidate c) {
     final selected = _picked.contains(c);
     final max = _template?.subjects ?? 1;
-    final badge = c.isSelf ? 'YOU' : (c.isCelebrity ? 'CELEBRITY' : null);
+    final badge = c.isSelf ? l10nOf(context).toolMediaYouBadge : (c.isCelebrity ? l10nOf(context).toolMediaCelebrityBadge : null);
     return CheckboxListTile.adaptive(
       key: Key('studio_person_${c.chartId}'),
       contentPadding: EdgeInsets.zero,
@@ -342,7 +343,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
             itemBuilder: (_, i) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
               child: Semantics(
-                label: 'Slide ${i + 1} of ${slides.length}: ${slides[i].altText}',
+                label: l10nOf(context).toolMediaSlideSemantics(i + 1, slides.length, slides[i].altText),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(18),
                   child: StudioSlideView(
@@ -379,7 +380,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
                 ActionChip(
                   key: const Key('studio_edit_text_btn'),
                   avatar: const Icon(PIcons.edit_outlined, size: 16),
-                  label: const Text('Edit text'),
+                  label: Text(l10nOf(context).toolMediaEditText),
                   onPressed: () => _editCaption(current),
                 ),
             ],
@@ -390,10 +391,10 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
             key: const Key('studio_birth_switch'),
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-            title: const Text('Show birth date, time & place'),
+            title: Text(l10nOf(context).toolMediaShowBirthDateTimePlace),
             subtitle: Text(_subjects.any((s) => !s.isCelebrity)
-                ? 'Off by default to protect privacy'
-                : 'Public for celebrities'),
+                ? l10nOf(context).toolMediaOffByDefaultToProtectPrivacy
+                : l10nOf(context).toolMediaPublicForCelebrities),
             value: _showBirth,
             onChanged: _rebuildForBirthToggle,
           ),
@@ -401,7 +402,7 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
           key: const Key('studio_tag_switch'),
           dense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          title: const Text('Add a small PARABOLA tag'),
+          title: Text(l10nOf(context).toolMediaAddASmallParabolaTag),
           value: _showTag,
           onChanged: (v) => setState(() => _showTag = v),
         ),
@@ -424,8 +425,8 @@ class _MediaStudioScreenState extends State<MediaStudioScreen> {
                       child: CircularProgressIndicator.adaptive(strokeWidth: 2))
                   : const Icon(PIcons.ios_share_rounded),
               label: Text(_exporting
-                  ? 'Making images…'
-                  : 'Share ${slides.length} slides'),
+                  ? l10nOf(context).toolMediaMakingImages
+                  : l10nOf(context).toolMediaShareSlides(slides.length)),
             ),
           ),
         ),

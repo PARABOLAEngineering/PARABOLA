@@ -2,6 +2,8 @@ import AVFoundation
 import AVKit
 import Contacts
 import ContactsUI
+import EventKit
+import EventKitUI
 import CoreLocation
 import Flutter
 import LinkPresentation
@@ -14,6 +16,9 @@ import UniformTypeIdentifiers
 import UserNotifications
 #if canImport(WidgetKit)
 import WidgetKit
+#endif
+#if canImport(WatchConnectivity)
+import WatchConnectivity
 #endif
 
 private final class ParabolaAirDropItemSource: NSObject, UIActivityItemSource {
@@ -60,13 +65,16 @@ final class ParabolaPlatformManager: NSObject,
     PHPickerViewControllerDelegate,
     QLPreviewControllerDataSource,
     CNContactPickerDelegate,
-    UNUserNotificationCenterDelegate
+    UNUserNotificationCenterDelegate,
+    EKEventEditViewDelegate
 {
     static let shared = ParabolaPlatformManager()
     static let channelName = "science.deptoftheunseen.parabola/platform"
     static let externalStageChannelName = "science.deptoftheunseen.parabola/external_stage"
 
     private var channel: FlutterMethodChannel?
+    private var audioChannel: FlutterMethodChannel?
+    private var audioPlayer: AVAudioPlayer?
     private var initialIncomingPayload: [String: Any]?
     private let speech = AVSpeechSynthesizer()
 
@@ -91,6 +99,13 @@ final class ParabolaPlatformManager: NSObject,
     static func register(with registrar: FlutterPluginRegistrar) {
         shared.configureEphemerisBlobEnv()
         shared.register(registrar: registrar)
+        #if canImport(WatchConnectivity)
+        // Commands from the Apple Watch (refresh, open, follow) tell Dart to drain the queue.
+        ParabolaWatchLink.shared.onCommand = {
+            shared.channel?.invokeMethod("onWatchCommands", arguments: nil)
+        }
+        ParabolaWatchLink.shared.start()
+        #endif
     }
 
     /// Points Rust's zero-copy mmap loader at either an upgraded user-installed
@@ -144,11 +159,53 @@ final class ParabolaPlatformManager: NSObject,
         registrar.addSceneDelegate(self)
     }
 
+    /// Audio Studio preview: play(path, startMs), stop(), position() in ms (0 when idle).
+    private func handleAudioCall(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        switch call.method {
+        case "play":
+            guard let args = call.arguments as? [String: Any], let path = args["path"] as? String else {
+                result(FlutterError(code: "BAD_ARGS", message: "path is required", details: nil))
+                return
+            }
+            let startMs = (args["startMs"] as? NSNumber)?.doubleValue ?? 0
+            audioPlayer?.stop()
+            audioPlayer = nil
+            do {
+                try AVAudioSession.sharedInstance().setCategory(.playback)
+                try AVAudioSession.sharedInstance().setActive(true)
+                let player = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+                player.currentTime = startMs / 1000
+                player.play()
+                audioPlayer = player
+                result(true)
+            } catch {
+                result(FlutterError(code: "PLAY_FAILED", message: error.localizedDescription, details: nil))
+            }
+        case "stop":
+            audioPlayer?.stop()
+            audioPlayer = nil
+            result(true)
+        case "position":
+            if let p = audioPlayer, p.isPlaying {
+                result(Int(p.currentTime * 1000))
+            } else {
+                result(0)
+            }
+        default:
+            result(FlutterMethodNotImplemented)
+        }
+    }
+
     func register(messenger: FlutterBinaryMessenger) {
         let ch = FlutterMethodChannel(name: Self.channelName, binaryMessenger: messenger)
         channel = ch
         ch.setMethodCallHandler { [weak self] call, result in
             self?.dispatchMethodCall(call, result: result)
+        }
+        let audioCh = FlutterMethodChannel(name: "parabola/audio", binaryMessenger: messenger)
+        audioChannel = audioCh
+        audioCh.setMethodCallHandler { [weak self] call, result in
+            self?.handleAudioCall(call, result: result)
         }
         UNUserNotificationCenter.current().delegate = self
         installScreenObserversIfNeeded()
@@ -314,6 +371,23 @@ final class ParabolaPlatformManager: NSObject,
             }
             result(true)
 
+        case "addCalendarEvent":
+            let startMs = (args?["startMs"] as? NSNumber)?.doubleValue ?? 0
+            guard startMs > 0 else {
+                result(false)
+                return
+            }
+            let endMs = max((args?["endMs"] as? NSNumber)?.doubleValue ?? startMs, startMs)
+            presentCalendarEditor(
+                title: (args?["title"] as? String) ?? "",
+                start: Date(timeIntervalSince1970: startMs / 1000),
+                end: Date(timeIntervalSince1970: endMs / 1000),
+                notes: (args?["description"] as? String) ?? "",
+                link: (args?["url"] as? String).flatMap(URL.init(string:)),
+                location: args?["location"] as? String,
+                result: result
+            )
+
         case "openExternalUrl":
             let rawUrl = (args?["url"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             guard let url = URL(string: rawUrl),
@@ -457,6 +531,13 @@ final class ParabolaPlatformManager: NSObject,
                     : "Staged in local App Support; link App Group group.science.deptoftheunseen.parabola for Home/Lock Screen WidgetKit.",
             ])
 
+        case "consumeWatchCommands":
+            #if canImport(WatchConnectivity)
+            result(ParabolaWatchLink.shared.drainCommands())
+            #else
+            result([String]())
+            #endif
+
         case "syncWidgetTimeline":
             let ok = writeWidgetTimelineBundle(payload: args ?? [:])
             result(ok)
@@ -470,6 +551,51 @@ final class ParabolaPlatformManager: NSObject,
     }
 
     // MARK: - Presentation Helpers (UIScene & iPad Popover Safe)
+
+    private let calendarStore = EKEventStore()
+
+    /// The system event editor, prefilled; the user picks the calendar and
+    /// saves. From iOS 17 it runs out of process and needs no calendar access;
+    /// older systems ask once.
+    private func presentCalendarEditor(
+        title: String, start: Date, end: Date, notes: String, link: URL?,
+        location: String?, result: @escaping FlutterResult
+    ) {
+        let present = {
+            DispatchQueue.main.async {
+                guard let presenter = self.topViewController() else {
+                    result(false)
+                    return
+                }
+                let event = EKEvent(eventStore: self.calendarStore)
+                event.title = title
+                event.startDate = start
+                event.endDate = end
+                event.notes = notes
+                event.url = link
+                if let location, !location.isEmpty { event.location = location }
+                let editor = EKEventEditViewController()
+                editor.eventStore = self.calendarStore
+                editor.event = event
+                editor.editViewDelegate = self
+                presenter.present(editor, animated: true)
+                result(true)
+            }
+        }
+        if #available(iOS 17.0, *) {
+            present()
+        } else {
+            calendarStore.requestAccess(to: .event) { granted, _ in
+                if granted { present() } else { result(false) }
+            }
+        }
+    }
+
+    func eventEditViewController(
+        _ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction
+    ) {
+        controller.dismiss(animated: true)
+    }
 
     private func topViewController() -> UIViewController? {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -1725,8 +1851,93 @@ private func writeWidgetTimelineBundle(payload: [String: Any]) -> Bool {
             WidgetCenter.shared.reloadAllTimelines()
         }
         #endif
+        #if canImport(WatchConnectivity)
+        if let watch = payload["watch"] as? [String: Any],
+           let watchJson = try? JSONSerialization.data(withJSONObject: watch) {
+            ParabolaWatchLink.shared.send(watchJson)
+        }
+        #endif
         return true
     } catch {
         return false
     }
 }
+
+#if canImport(WatchConnectivity)
+/// Pushes the compact `watch` snapshot to the paired Apple Watch (docs/WATCH_INTEGRATIONS.md).
+/// updateApplicationContext keeps only the newest value and delivers it when the watch can take it.
+private final class ParabolaWatchLink: NSObject, WCSessionDelegate {
+    static let shared = ParabolaWatchLink()
+    private var pending: Data?
+    /// Called on the main queue after a watch command is queued.
+    var onCommand: (() -> Void)?
+    private static let inboxKey = "parabola.watch.commands.v1"
+
+    /// Activates the session at launch so watch commands are received.
+    func start() {
+        DispatchQueue.main.async {
+            guard WCSession.isSupported() else { return }
+            let session = WCSession.default
+            if session.delegate == nil { session.delegate = self }
+            if session.activationState != .activated { session.activate() }
+        }
+    }
+
+    func send(_ watchJson: Data) {
+        DispatchQueue.main.async {
+            guard WCSession.isSupported() else { return }
+            self.pending = watchJson
+            let session = WCSession.default
+            if session.delegate == nil { session.delegate = self }
+            if session.activationState == .activated { self.flush(session) } else { session.activate() }
+        }
+    }
+
+    /// Commands (`parabola-watch-v1` JSON) waiting for Dart; empties the queue.
+    func drainCommands() -> [String] {
+        let all = UserDefaults.standard.stringArray(forKey: Self.inboxKey) ?? []
+        UserDefaults.standard.removeObject(forKey: Self.inboxKey)
+        return all
+    }
+
+    private func enqueue(_ json: String) {
+        DispatchQueue.main.async {
+            // Bounded, like the Android inbox: a watch cannot flood the phone.
+            guard json.utf8.count <= 4096 else { return }
+            var all = UserDefaults.standard.stringArray(forKey: Self.inboxKey) ?? []
+            all.append(json)
+            UserDefaults.standard.set(Array(all.suffix(20)), forKey: Self.inboxKey)
+            self.onCommand?()
+        }
+    }
+
+    // The watch sends `["cmd": json]` by sendMessage when reachable, else transferUserInfo.
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if let json = message["cmd"] as? String { enqueue(json) }
+    }
+
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        if let json = message["cmd"] as? String { enqueue(json) }
+        replyHandler(["queued": true])
+    }
+
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        if let json = userInfo["cmd"] as? String { enqueue(json) }
+    }
+
+    private func flush(_ session: WCSession) {
+        guard let data = pending, session.isPaired, session.isWatchAppInstalled else { return }
+        if (try? session.updateApplicationContext(["watchJson": data])) != nil { pending = nil }
+    }
+
+    func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
+        guard state == .activated else { return }
+        DispatchQueue.main.async { self.flush(session) }
+    }
+
+    func sessionDidBecomeInactive(_ session: WCSession) {}
+
+    // Switching to another watch: reactivate so the next sync reaches it.
+    func sessionDidDeactivate(_ session: WCSession) { session.activate() }
+}
+#endif

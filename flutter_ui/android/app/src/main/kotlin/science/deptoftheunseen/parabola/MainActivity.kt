@@ -19,6 +19,7 @@ import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
 import android.hardware.display.DisplayManager
 import android.location.Location
+import android.media.MediaPlayer
 import android.location.LocationListener
 import android.location.LocationManager
 import android.net.Uri
@@ -66,6 +67,7 @@ import javax.crypto.spec.GCMParameterSpec
 class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "science.deptoftheunseen.parabola/platform"
+        private const val AUDIO_CHANNEL = "parabola/audio"
         private const val REQ_PICK_FILES = 3001
         private const val REQ_SCAN_QR = 3002
         private const val REQ_POST_NOTIFICATIONS = 3003
@@ -82,6 +84,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private var methodChannel: MethodChannel? = null
+    private var audioPlayer: MediaPlayer? = null
     private var pendingPickResult: MethodChannel.Result? = null
     private var pendingQrResult: MethodChannel.Result? = null
     private var pendingSaveResult: MethodChannel.Result? = null
@@ -112,6 +115,23 @@ class MainActivity : FlutterActivity() {
         override fun onDisplayChanged(displayId: Int) = syncExternalDisplayState(notifyFlutter = true)
     }
 
+    /// Downloaded data (the MPCORB asteroid catalogue) lives in no-backup storage; a debug
+    /// APK's bundled copy is memory-mapped straight from the APK when nothing is downloaded.
+    private fun configureAsteroidCatalogEnv() {
+        try {
+            val dlcDir = File(noBackupFilesDir, "dlc").apply { mkdirs() }
+            Os.setenv("PARABOLA_DLC_DIR", dlcDir.absolutePath, true)
+            if (File(dlcDir, "mpcorb.bin").isFile) return
+            assets.openFd("mpcorb.ephe").use { afd ->
+                Os.setenv("PARABOLA_MPCORB_PATH", applicationInfo.sourceDir, true)
+                Os.setenv("PARABOLA_MPCORB_OFFSET", afd.startOffset.toString(), true)
+                Os.setenv("PARABOLA_MPCORB_LEN", afd.length.toString(), true)
+            }
+        } catch (_: Throwable) {
+            // Release APKs do not bundle it; the in-app download installs into PARABOLA_DLC_DIR.
+        }
+    }
+
     private fun configureEphemerisBlobEnv() {
         try {
             val extFile = File(noBackupFilesDir, "ephe/ephe_blob.bin")
@@ -134,6 +154,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         configureEphemerisBlobEnv()
+        configureAsteroidCatalogEnv()
         try {
             val vaultDir = File(filesDir, "PARABOLA_VAULT")
             File(vaultDir, "cases").mkdirs()
@@ -149,6 +170,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        releaseAudioPlayer()
         tts?.shutdown()
         tts = null
         try {
@@ -158,6 +180,7 @@ class MainActivity : FlutterActivity() {
         arSkyBridge = null
         displayManager?.unregisterDisplayListener(displayListener)
         dismissPresentationOnly()
+        WatchCommandInbox.onEnqueued = null
         super.onDestroy()
     }
 
@@ -180,12 +203,66 @@ class MainActivity : FlutterActivity() {
         ch.setMethodCallHandler { call, result ->
             handleMethodCall(call, result)
         }
+        // Commands from a paired watch (store edition) reach Dart while the app runs.
+        WatchCommandInbox.onEnqueued = { runOnUiThread { ch.invokeMethod("onWatchCommands", null) } }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, AUDIO_CHANNEL)
+            .setMethodCallHandler { call, result -> handleAudioCall(call, result) }
         try {
             val bridge = ParabolaArSkyBridge(this, flutterEngine)
             bridge.register()
             arSkyBridge = bridge
         } catch (_: Throwable) {
         }
+    }
+
+    /** Audio Studio preview: play(path, startMs), stop(), position() in ms (0 when idle). */
+    private fun handleAudioCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "play" -> {
+                val path = call.argument<String>("path")
+                if (path.isNullOrEmpty()) {
+                    result.error("BAD_ARGS", "path is required", null)
+                    return
+                }
+                val startMs = call.argument<Number>("startMs")?.toInt() ?: 0
+                releaseAudioPlayer()
+                val player = MediaPlayer()
+                try {
+                    player.setDataSource(path)
+                    player.prepare()
+                    if (startMs > 0) player.seekTo(startMs)
+                    player.setOnCompletionListener { if (audioPlayer === it) releaseAudioPlayer() }
+                    player.start()
+                    audioPlayer = player
+                    result.success(true)
+                } catch (e: Exception) {
+                    player.release()
+                    result.error("PLAY_FAILED", e.message ?: "Could not play $path", null)
+                }
+            }
+            "stop" -> {
+                releaseAudioPlayer()
+                result.success(true)
+            }
+            "position" -> result.success(
+                try {
+                    audioPlayer?.currentPosition ?: 0
+                } catch (_: IllegalStateException) {
+                    0
+                }
+            )
+            else -> result.notImplemented()
+        }
+    }
+
+    private fun releaseAudioPlayer() {
+        val p = audioPlayer ?: return
+        audioPlayer = null
+        try {
+            p.stop()
+        } catch (_: IllegalStateException) {
+        }
+        p.release()
     }
 
     private fun handleMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -382,6 +459,18 @@ class MainActivity : FlutterActivity() {
             "speak" -> {
                 speakText((call.argument<String>("text") ?: "").trim(), call.argument<String>("lang"))
                 result.success(true)
+            }
+
+            "addCalendarEvent" -> {
+                result.success(
+                    openCalendarInsert(
+                        call.argument<String>("title") ?: "",
+                        (call.argument<Number>("startMs") ?: 0).toLong(),
+                        (call.argument<Number>("endMs") ?: 0).toLong(),
+                        call.argument<String>("description") ?: "",
+                        call.argument<String>("location"),
+                    )
+                )
             }
 
             "openExternalUrl" -> {
@@ -602,6 +691,7 @@ class MainActivity : FlutterActivity() {
                 }
             }
 
+            "consumeWatchCommands" -> result.success(WatchCommandInbox.drain(this))
             "syncWidgetTimeline" -> {
                 val payload = (call.arguments as? Map<*, *>)
                 if (payload == null) {
@@ -1149,6 +1239,29 @@ class MainActivity : FlutterActivity() {
             "parabola-backup" -> "application/vnd.parabola.backup+json"
             "txt", "md", "toml", "csv" -> "text/plain"
             else -> "*/*"
+        }
+    }
+
+    // The calendar app's own "new event" screen: the user confirms there, and
+    // no calendar permission is needed because PARABOLA never touches the data.
+    private fun openCalendarInsert(title: String, startMs: Long, endMs: Long, description: String, location: String?): Boolean {
+        if (startMs <= 0L) return false
+        return try {
+            val intent = Intent(Intent.ACTION_INSERT).apply {
+                data = android.provider.CalendarContract.Events.CONTENT_URI
+                putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMs)
+                putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, maxOf(endMs, startMs))
+                putExtra(android.provider.CalendarContract.Events.TITLE, title)
+                putExtra(android.provider.CalendarContract.Events.DESCRIPTION, description)
+                if (!location.isNullOrBlank()) putExtra(android.provider.CalendarContract.Events.EVENT_LOCATION, location)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        } catch (_: Throwable) {
+            false
         }
     }
 

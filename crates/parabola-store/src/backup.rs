@@ -839,6 +839,48 @@ fn collect_vault_entries_scoped_in_root(
         raw_blobs.push((rel, bytes));
     }
 
+    // Chart-scoped backups drop case media; a chart's own photo still travels.
+    if include_media && !scope.chart_ids.is_empty() {
+        let cases_root = vault_root.join("cases");
+        let case_ids: BTreeSet<String> = entries
+            .iter()
+            .filter_map(|e| {
+                let parts: Vec<&str> = e.rel_path.split('/').collect();
+                (parts.len() == 4 && parts[0] == "cases" && parts[2] == "charts").then(|| parts[1].to_string())
+            })
+            .collect();
+        for cid in case_ids {
+            let manifest_rel = format!("cases/{cid}/media/manifest.toml");
+            if entries.iter().any(|e| e.rel_path == manifest_rel) {
+                continue;
+            }
+            let Some((items, manifest)) =
+                crate::cases::chart_photo_media_for_backup(&cases_root, &cid, &scope.chart_ids)
+            else {
+                continue;
+            };
+            let mut add = |rel: String, bytes: Vec<u8>| {
+                entries.push(VaultBackupEntry {
+                    rel_path: rel.clone(),
+                    size_bytes: bytes.len() as u64,
+                    blake3_hex: blake3::hash(&bytes).to_hex().to_string(),
+                    data_b64: encode_base64_standard(&bytes),
+                });
+                raw_blobs.push((rel, bytes));
+            };
+            for item in items {
+                let rel = format!("cases/{cid}/{}", item.rel_path);
+                if !is_safe_backup_rel_path(&rel) {
+                    continue;
+                }
+                if let Ok(bytes) = crate::vault_crypto::read_vault_file_bytes(vault_root, &vault_root.join(&rel)) {
+                    add(rel, bytes);
+                }
+            }
+            add(manifest_rel, manifest.into_bytes());
+        }
+    }
+
     let counts = compute_counts_from_raw(raw_blobs.iter().map(|(r, b)| (r.as_str(), b.as_slice())));
     Ok((entries, counts, preserved_protected))
 }

@@ -986,6 +986,7 @@ pub fn compute_full_chart_analysis_with_options(
         lots,
         aspects,
         antiscia_aspects,
+        chara_karakas: Vec::new(),
         midpoints,
         reproducibility_fingerprint,
         sidereal_diagnostics,
@@ -1000,8 +1001,9 @@ pub fn compute_full_chart_analysis_with_options(
         varga_meta: None,
         framework: None,
     };
+    let mut base = base;
+    base.chara_karakas = chart_chara_karakas(&base);
     if actual_sky {
-        let mut base = base;
         annotate_actual_sky(&mut base);
         return Ok(base);
     }
@@ -2816,4 +2818,26 @@ mod technique_tests {
         assert!((vx - full.vertex).abs() < 1e-9, "{vx} vs {}", full.vertex);
         assert!((armc - full.armc).abs() < 1e-9, "{armc} vs {}", full.armc);
     }
+}
+
+/// Chara karakas for chart badges: sidereal degrees (the chart's own ayanamsa when
+/// sidereal, Lahiri otherwise) ranked by the Jaimini rules in [`crate::jaimini`].
+fn chart_chara_karakas(chart: &FullChartAnalysis) -> Vec<(String, String)> {
+    use crate::jaimini::{CharaKarakaConfig, Navagraha, compute_chara_karakas};
+    const NAMES: [&str; 7] = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
+    let shift = if chart.ayanamsa_deg > 0.0 { 0.0 } else { chart.lahiri_ayanamsa_deg };
+    let mut lons = [0.0f64; 9];
+    for (i, n) in NAMES.iter().enumerate() {
+        match chart.planets.iter().find(|p| p.name == *n) {
+            Some(p) => lons[i] = (p.lon - shift).rem_euclid(360.0),
+            None => return Vec::new(),
+        }
+    }
+    let signs: [usize; 9] = std::array::from_fn(|i| ((lons[i] / 30.0).floor() as usize) % 12);
+    let (entries, _, _) = compute_chara_karakas(0, &lons, &signs, &CharaKarakaConfig::default());
+    entries
+        .into_iter()
+        .filter(|e| e.graha != Navagraha::Rahu)
+        .map(|e| (e.role, NAMES[e.graha.idx()].to_string()))
+        .collect()
 }

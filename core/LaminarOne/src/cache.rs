@@ -23,11 +23,11 @@ fn normalize_sid_mode(mode: i32) -> i32 {
         full = base | SE_SIDBIT_ECL_T0 as i32;
     } else if matches!(
         base,
-        17 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 35 | 36 | 39 | 40
+        17 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 35 | 36 | 39 | 40 | 100
     ) {
         full = base;
     }
-    if base >= 47 && base != 255 {
+    if base >= 47 && !matches!(base, 100 | 101 | 255) {
         full = 0;
     }
     full

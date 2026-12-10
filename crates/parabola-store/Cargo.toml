@@ -9,6 +9,7 @@ license = "Apache-2.0"
 parabola-astro = { path = "../parabola-astro" }
 argon2 = "0.5"
 blake3 = "1.8.2"
+sha2 = "0.10"
 chacha20poly1305 = "0.10"
 chrono = { version = "0.4.42", features = ["serde"] }
 chrono-tz = "0.10"

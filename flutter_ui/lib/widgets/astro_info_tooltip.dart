@@ -8,6 +8,8 @@ import 'ios_chrome.dart';
 import 'knowledgebase_sheet.dart';
 import 'nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/locale_format.dart';
+import '../l10n/parabola_l10n.dart';
 import '../design_tokens.dart';
 
 List<Map<String, dynamic>> _extractActiveLensFactoids(
@@ -31,7 +33,7 @@ Widget _buildTooltipFactoidSection(
         children: [
           Expanded(
             child: Text(
-              'TRADITION LENSES',
+              l10nOf(ctx).kbTraditionLensesTitle.toUpperCase(),
               style: TextStyle(
                 color: AppTheme.secondary,
                 fontSize: 10.5,
@@ -49,7 +51,7 @@ Widget _buildTooltipFactoidSection(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               child: Text(
-                'Customize Lenses',
+                l10nOf(ctx).chartCustomizeLenses,
                 style: TextStyle(
                   color: AppTheme.primaryText,
                   fontSize: 10.5,
@@ -64,7 +66,7 @@ Widget _buildTooltipFactoidSection(
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Text(
-            'No notes match active tradition lenses. Tap "Customize Lenses" to enable more.',
+            l10nOf(ctx).chartNoLensNotes,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
           ),
         )
@@ -497,7 +499,7 @@ Future<void> _showKbTooltipDialog({
           ),
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Close'),
+          child: Text(l10nOf(ctx).actionClose),
         ),
         ElevatedButton.icon(
           key: const Key('tooltip_open_kb_btn'),
@@ -506,7 +508,7 @@ Future<void> _showKbTooltipDialog({
             showKnowledgebaseArticleSheet(context, slug: openSlug);
           },
           icon: const Icon(PIcons.menu_book_rounded, size: 15),
-          label: const Text('Open Article'),
+          label: Text(l10nOf(ctx).chartOpenArticle),
         ),
       ],
     ),
@@ -566,10 +568,10 @@ Future<void> showTransitTooltipDialog(
           if (dateDisplay != null && dateDisplay.isNotEmpty)
             _tooltipMetaPill(dateDisplay, AppTheme.textMuted),
           if (orbDeg != null)
-            _tooltipMetaPill('Orb ${orbDeg.toStringAsFixed(2)}°', color),
+            _tooltipMetaPill(l10nOf(ctx).chartOrbValue(formatDecimal(orbDeg, 2)), color),
           if (isApplying != null)
             _tooltipMetaPill(
-              isApplying ? 'Applying' : 'Separating',
+              isApplying ? l10nOf(ctx).chartApplying : l10nOf(ctx).chartSeparating,
               isApplying ? AppTheme.success : AppTheme.textMuted,
             ),
           if (chartLabel != null && chartLabel.isNotEmpty)
@@ -605,7 +607,7 @@ Future<void> showTransitTooltipDialog(
       ),
       const SizedBox(height: 12),
       Text(
-        'KNOWLEDGEBASE LINKS',
+        l10nOf(ctx).chartKbLinks,
         style: TextStyle(
           color: color,
           fontSize: 10.5,
@@ -710,7 +712,7 @@ class TransitTooltipCard extends StatelessWidget {
     final contextLine = (subtitle != null && subtitle!.trim().isNotEmpty)
         ? subtitle!.trim()
         : (article?['subtitle'] as String?) ??
-            'Astronomical transit geometry & ephemeris context';
+            l10nOf(context).chartTransitContextFallback;
 
     void openFullTooltip() => showTransitTooltipDialog(
           context,

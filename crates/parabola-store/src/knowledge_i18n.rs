@@ -77,6 +77,15 @@ struct KbPack {
     /// by the article slug. `sources` stay in the original language.
     expansions: HashMap<String, crate::knowledge_model::KbExpansion>,
     zodiac: KbZodiacTrans,
+    /// Built-in factoid term/text keyed by factoid id (gemstones so far).
+    factoids: HashMap<String, KbFactoidTrans>,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(default)]
+struct KbFactoidTrans {
+    term: String,
+    text: String,
 }
 
 static KB_PACKS: OnceLock<HashMap<&'static str, OnceLock<Option<KbPack>>>> = OnceLock::new();
@@ -206,6 +215,17 @@ pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
         return;
     };
 
+    for f in article.factoids.iter_mut().filter(|f| !f.is_user_contributed) {
+        if let Some(tr) = pack.factoids.get(&f.id) {
+            if !tr.term.trim().is_empty() {
+                f.term = tr.term.clone();
+            }
+            if !tr.text.trim().is_empty() {
+                f.text = tr.text.clone();
+            }
+        }
+    }
+
     if let Some(expansion) = article.expansion.as_mut()
         && let Some(tr) = pack.expansions.get(&article.slug)
     {
@@ -231,6 +251,41 @@ pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
         if !tr.keywords.is_empty() {
             article.keywords = tr.keywords.clone();
         }
+        return;
+    }
+
+    if let Some(age) = article.slug.strip_prefix("kb://years/age-").and_then(|a| a.parse::<u32>().ok()) {
+        let vars = [("age", age.to_string()), ("house", (age % 12 + 1).to_string())];
+        apply_template(&mut article.title, pack, "year_title", &vars);
+        apply_template(&mut article.subtitle, pack, "year_subtitle", &vars);
+        return;
+    }
+
+    if let Some(sym) = article
+        .slug
+        .strip_prefix("kb://sabian/")
+        .and_then(|rest| rest.rsplit_once('-'))
+        .and_then(|(sign, deg)| crate::sabian::sabian_by_sign_degree(sign, deg.parse().ok()?))
+    {
+        let sign_name = |slug: &str, english: &str| {
+            pack.zodiac
+                .signs
+                .get(&format!("kb://signs/{slug}"))
+                .map(|t| t.name.trim().to_string())
+                .filter(|n| !n.is_empty())
+                .unwrap_or_else(|| english.to_string())
+        };
+        let polarity = crate::sabian::sabian_by_index(sym.polarity_index)
+            .map(|p| format!("{}° {}", p.degree, sign_name(&p.sign_slug, &p.sign)))
+            .unwrap_or_else(|| sym.polarity_label.clone());
+        let vars = [
+            ("degree", sym.degree.to_string()),
+            ("sign", sign_name(&sym.sign_slug, &sym.sign)),
+            ("index", sym.index.to_string()),
+            ("polarity", polarity),
+        ];
+        apply_template(&mut article.title, pack, "sabian_title", &vars);
+        apply_template(&mut article.subtitle, pack, "sabian_subtitle", &vars);
         return;
     }
 
@@ -281,6 +336,18 @@ pub fn localize_knowledge_article(article: &mut KnowledgeArticle, lang: &str) {
             article.astrology = tr.interpretation.clone();
         }
     }
+}
+
+/// Fills a pack's `{name}` template; leaves `target` alone when the pack has none.
+fn apply_template(target: &mut String, pack: &KbPack, key: &str, vars: &[(&str, String)]) {
+    let Some(t) = pack.zodiac.templates.get(key).filter(|t| !t.trim().is_empty()) else {
+        return;
+    };
+    let mut out = t.clone();
+    for (name, value) in vars {
+        out = out.replace(&format!("{{{name}}}"), value);
+    }
+    *target = out;
 }
 
 fn apply_expansion_translation(
@@ -591,5 +658,20 @@ mod english_source {
             "_note": "categories/planets values are their English keys; templates show the Hindi wording with {placeholders} to keep",
         });
         std::fs::write(out, serde_json::to_string_pretty(&pack).unwrap()).unwrap();
+    }
+
+    #[test]
+    fn year_and_sabian_titles_use_the_pack_templates() {
+        let mut year = crate::knowledge::get_knowledge_article("kb://years/age-29").unwrap();
+        crate::knowledge_i18n::localize_knowledge_article(&mut year, "es");
+        assert_eq!(year.title, "Año de vida · Edad 29 (Profección de la Casa 6)");
+        let mut sab = crate::knowledge::get_knowledge_article("kb://sabian/leo-15").unwrap();
+        crate::knowledge_i18n::localize_knowledge_article(&mut sab, "es");
+        assert_eq!(sab.title, "15° de Leo — Símbolo Sabiano (135/360)");
+        assert!(sab.subtitle.contains("Polaridad opuesta: 15° Acuario"), "{}", sab.subtitle);
+        let mut en = crate::knowledge::get_knowledge_article("kb://sabian/leo-15").unwrap();
+        let before = en.title.clone();
+        crate::knowledge_i18n::localize_knowledge_article(&mut en, "en");
+        assert_eq!(en.title, before);
     }
 }

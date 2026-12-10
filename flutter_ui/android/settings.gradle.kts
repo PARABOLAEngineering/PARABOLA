@@ -23,3 +23,5 @@ plugins {
 }
 
 include(":app")
+// Wear OS companion (Tile + complications); see docs/WATCH_INTEGRATIONS.md.
+include(":wear")

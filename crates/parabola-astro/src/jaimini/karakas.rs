@@ -140,7 +140,64 @@ fn sthira_karaka_table(signs: &[usize; 9], rule: RahuKetuExaltRule) -> Vec<Sthir
         SthiraKarakaEntry { role: "PK".into(), graha: Navagraha::Jupiter, note: "Jupiter (Fixed Children)".into() },
         SthiraKarakaEntry { role: "GK".into(), graha: Navagraha::Mercury, note: "Mercury (Fixed Kinsmen)".into() },
         SthiraKarakaEntry { role: "DK".into(), graha: Navagraha::Venus, note: "Venus (Fixed Spouse)".into() },
+        SthiraKarakaEntry { role: "JBK".into(), graha: Navagraha::Saturn, note: "Saturn (Fixed Elder Siblings)".into() },
     ]
+}
+
+/// Naisargika (natural) karakas, BPHS ch. 3/32: what each graha signifies in every chart.
+pub const NAISARGIKA_KARAKAS: [(Navagraha, &str); 9] = [
+    (Navagraha::Sun, "Soul, father, vitality, authority, the king"),
+    (Navagraha::Moon, "Mind, mother, emotions, the public"),
+    (Navagraha::Mars, "Strength, courage, younger siblings, land, energy"),
+    (Navagraha::Mercury, "Speech, intellect, learning, trade, maternal uncles"),
+    (Navagraha::Jupiter, "Wisdom, wealth, children, teachers, dharma"),
+    (Navagraha::Venus, "Spouse, love, pleasures, vehicles, arts"),
+    (Navagraha::Saturn, "Longevity, sorrow, servants, discipline, old age"),
+    (Navagraha::Rahu, "Foreign things, obsession, the maternal grandfather"),
+    (Navagraha::Ketu, "Liberation (moksha), detachment, the paternal grandfather"),
+];
+
+/// Bhava karakas (house significators), BPHS ch. 32 and Phaladeepika ch. 15; index 0 = 1st house.
+pub const BHAVA_KARAKAS: [(&[Navagraha], &str); 12] = [
+    (&[Navagraha::Sun], "Self, body, vitality"),
+    (&[Navagraha::Jupiter], "Wealth, family, speech"),
+    (&[Navagraha::Mars], "Younger siblings, courage"),
+    (&[Navagraha::Moon, Navagraha::Mercury], "Mother, home, education"),
+    (&[Navagraha::Jupiter], "Children, intelligence"),
+    (&[Navagraha::Mars, Navagraha::Saturn], "Enemies, disease, debts"),
+    (&[Navagraha::Venus], "Spouse, partnerships"),
+    (&[Navagraha::Saturn], "Longevity"),
+    (&[Navagraha::Jupiter, Navagraha::Sun], "Fortune, father, dharma"),
+    (&[Navagraha::Sun, Navagraha::Mercury, Navagraha::Jupiter, Navagraha::Saturn], "Career, karma"),
+    (&[Navagraha::Jupiter], "Gains, elder siblings"),
+    (&[Navagraha::Saturn], "Losses, liberation"),
+];
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NaisargikaKarakaEntry {
+    pub graha: Navagraha,
+    pub signifies: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BhavaKarakaEntry {
+    pub house: usize,
+    pub grahas: Vec<Navagraha>,
+    pub signifies: String,
+}
+
+pub fn naisargika_karakas() -> Vec<NaisargikaKarakaEntry> {
+    NAISARGIKA_KARAKAS.iter().map(|(g, s)| NaisargikaKarakaEntry { graha: *g, signifies: (*s).into() }).collect()
+}
+
+pub fn bhava_karakas() -> Vec<BhavaKarakaEntry> {
+    BHAVA_KARAKAS
+        .iter()
+        .enumerate()
+        .map(|(i, (gs, s))| BhavaKarakaEntry { house: i + 1, grahas: gs.to_vec(), signifies: (*s).into() })
+        .collect()
 }
 
 pub fn compute_chara_karakas(
@@ -192,11 +249,8 @@ pub fn compute_chara_karakas(
         })
         .collect();
 
-    let sthira = if use_8 {
-        sthira_karaka_table(signs, cfg.node_exalt_rule)
-    } else {
-        Vec::new()
-    };
+    // Sthira karakas are fixed significators; they apply under every chara-karaka scheme.
+    let sthira = sthira_karaka_table(signs, cfg.node_exalt_rule);
 
     // Karakamsa & Svamsa MUST use AK's RAW longitude (never invert Rahu!)
     let ak_graha = entries[0].graha;
@@ -415,5 +469,20 @@ pub fn compare_rashi_bala(
         sa
     } else {
         sb
+    }
+}
+
+#[cfg(test)]
+mod chart_badge_tests {
+    use crate::analysis::compute_full_chart_analysis_with_options;
+
+    #[test]
+    fn every_chart_names_its_karakas_in_tropical_and_sidereal_alike() {
+        let trop = compute_full_chart_analysis_with_options(2451545.0, 40.71, -74.01, "P", None, None, &[], None).unwrap();
+        let sid = compute_full_chart_analysis_with_options(2451545.0, 40.71, -74.01, "P", Some(1), None, &[], None).unwrap();
+        assert_eq!(trop.chara_karakas.len(), 7);
+        assert_eq!(trop.chara_karakas[0].0, "AK");
+        assert_eq!(trop.chara_karakas[6].0, "DK");
+        assert_eq!(trop.chara_karakas, sid.chara_karakas, "tropical charts rank on Lahiri sidereal degrees");
     }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
@@ -164,8 +165,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   Future<void> _saveToCaseDialog() async {
     if (!ParabolaBridge.isAvailable) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Vault storage requires native core library.'),
+        SnackBar(
+          content: Text(l10nOf(context).toolZrVaultStorageRequiresNativeCoreLibrary),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -173,7 +174,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     }
     final defaultTitle =
         (_args?['savedTitle'] as String?) ??
-        'Lot of ${kLotNames[_lotIndex]} (${_spanYears.round()}y)';
+        l10nOf(context).toolZrLotSpan(kLotNames[_lotIndex], _spanYears.round());
     final titleCtrl = TextEditingController(text: defaultTitle);
     final notesCtrl = TextEditingController();
     final vaultTargets = listVaultChartContexts(
@@ -193,7 +194,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
         builder: (ctx, setDlg) => AlertDialog(
           backgroundColor: AppTheme.surface,
           title: Text(
-            'Save ZR Investigation to Case',
+            l10nOf(context).toolZrSaveZrInvestigationToCase,
             style: TextStyle(color: AppTheme.text, fontSize: 16),
           ),
           content: Column(
@@ -206,8 +207,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                     key: const Key('zr_save_case_picker_dropdown'),
                     value: '$targetCaseId::$targetChartId',
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Target Case & Chart',
+                    decoration: InputDecoration(
+                      labelText: l10nOf(context).toolZrTargetCaseChart,
                       isDense: true,
                     ),
                     items: [
@@ -239,22 +240,22 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                       Navigator.pushNamed(context, '/create_case');
                     },
                     icon: const Icon(PIcons.add, size: 16),
-                    label: const Text('Create Case First'),
+                    label: Text(l10nOf(context).toolZrCreateCaseFirst),
                   ),
                 const SizedBox(height: 10),
               ],
               TextField(
                 controller: titleCtrl,
                 style: TextStyle(color: AppTheme.text),
-                decoration: const InputDecoration(labelText: 'Bookmark Title'),
+                decoration: InputDecoration(labelText: l10nOf(context).toolZrBookmarkTitle),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: notesCtrl,
                 maxLines: 3,
                 style: TextStyle(color: AppTheme.text),
-                decoration: const InputDecoration(
-                  labelText: 'Research Notes (Optional)',
+                decoration: InputDecoration(
+                  labelText: l10nOf(context).toolZrResearchNotesOptional,
                 ),
               ),
             ],
@@ -263,7 +264,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child: Text(
-                'Cancel',
+                l10nOf(context).actionCancel,
                 style: TextStyle(color: AppTheme.textMuted),
               ),
             ),
@@ -271,7 +272,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               onPressed: (targetCaseId != null && targetChartId != null)
                   ? () => Navigator.pop(ctx, true)
                   : null,
-              child: const Text('Save to Case'),
+              child: Text(l10nOf(context).toolZrSaveToCase),
             ),
           ],
         ),
@@ -304,8 +305,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
         SnackBar(
           content: Text(
             updated != null
-                ? 'Saved ZR page "$defaultTitle" to case.'
-                : 'Failed to save ZR page.',
+                ? l10nOf(context).toolZrSavedPage(defaultTitle)
+                : l10nOf(context).toolZrFailedToSaveZrPage,
           ),
         ),
       );
@@ -320,7 +321,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     if (jdUt == null || lat == null || lon == null) {
       setState(() {
         _loading = false;
-        _error = 'No chart selected.';
+        _error = l10nOf(context).toolZrNoChartSelected;
       });
       return;
     }
@@ -356,8 +357,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
         setState(() {
           _loading = false;
           _error =
-              'Could not compute Zodiacal Releasing — houses/Ascendant '
-              'or classical planets unavailable for this chart.';
+              l10nOf(context).toolZrComputeUnavailable;
         });
         return;
       }
@@ -380,7 +380,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Failed to compute Zodiacal Releasing: $e';
+        _error = l10nOf(context).toolZrComputeFailed('$e');
       });
     }
   }
@@ -441,7 +441,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Failed to load subperiods: $e')));
+      ).showSnackBar(SnackBar(content: Text(l10nOf(context).toolZrSubperiodsFailed('$e'))));
     }
   }
 
@@ -454,8 +454,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     final l1Idx = _l1.indexWhere(_isPeriodActive);
     if (l1Idx < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Current date is outside this 100-year ZR span.'),
+        SnackBar(
+          content: Text(l10nOf(context).toolZrCurrentDateIsOutsideThis100YearZrSpan),
         ),
       );
       return;
@@ -496,7 +496,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not expand active period: $e')),
+          SnackBar(content: Text(l10nOf(context).toolZrExpandFailed('$e'))),
         );
       }
     } finally {
@@ -514,7 +514,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('ZODIACAL RELEASING', overflow: TextOverflow.ellipsis),
+            Text(l10nOf(context).toolZrZodiacalReleasing, overflow: TextOverflow.ellipsis),
             if (chartTitle.isNotEmpty)
               Text(
                 chartTitle,
@@ -565,7 +565,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           if (!_loading && _l1.isNotEmpty)
             IconButton(
               key: const Key('zr_export_send_btn'),
-              tooltip: 'Export ZR Report',
+              tooltip: l10nOf(context).toolZrExportZrReport,
               visualDensity: AppDensity.compact,
               icon: Icon(
                 PIcons.ios_share_rounded,
@@ -664,7 +664,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           Expanded(
             child: Center(
               child: Text(
-                'No periods computed.',
+                l10nOf(context).toolZrNoPeriodsComputed,
                 style: TextStyle(color: AppTheme.textMuted),
               ),
             ),
@@ -673,7 +673,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
             child: Text(
-              'LOT OF ${kLotNames[_lotIndex].toUpperCase()} • TAP TO DRILL DOWN TO L$kMaxZrLevel',
+              l10nOf(context).toolZrDrillHint(kLotNames[_lotIndex].toUpperCase(), kMaxZrLevel),
               style: TextStyle(
                 color: AppTheme.primaryText,
                 fontSize: 11,
@@ -770,7 +770,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                 runSpacing: 4,
                                 children: [
                                   Text(
-                                    depth == 0 ? sign.toUpperCase() : sign,
+                                    depth == 0 ? localizeAstroName(l10nOf(context), sign).toUpperCase() : localizeAstroName(l10nOf(context), sign),
                                     style: TextStyle(
                                       color: AppTheme.text,
                                       fontSize: depth == 0 ? 15 : 12,
@@ -786,7 +786,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                   ),
                                   if (isActive)
                                     _badge(
-                                      'ACTIVE',
+                                      l10nOf(context).toolZrActive,
                                       Colors.black,
                                       AppTheme.secondary,
                                     ),
@@ -797,7 +797,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                               if (depth == 0) ...[
                                 const SizedBox(height: 3),
                                 Text(
-                                  'ruled by ${period['ruler']}',
+                                  l10nOf(context).toolZrRuledBy(localizeAstroName(l10nOf(context), '${period['ruler']}')),
                                   style: TextStyle(
                                     color: AppTheme.textMuted,
                                     fontSize: 11,

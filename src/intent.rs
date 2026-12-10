@@ -316,6 +316,36 @@ pub enum Command {
         case_id: String,
         note_id: String,
     },
+    /// Replaces a case's family tree (parent / partner / sibling links between its charts).
+    SetCaseFamilyLinks {
+        case_id: String,
+        links: Vec<crate::cases::FamilyLink>,
+    },
+    /// Generations and placements repeating down a case's family tree.
+    GetCaseFamilyPatterns {
+        case_id: String,
+    },
+    UpsertCaseSheet {
+        case_id: String,
+        #[serde(default)]
+        sheet_id: Option<String>,
+        title: String,
+        #[serde(default)]
+        columns: Vec<String>,
+        #[serde(default)]
+        rows: Vec<Vec<String>>,
+        #[serde(default)]
+        source: Option<crate::cases::SheetSource>,
+    },
+    DeleteCaseSheet {
+        case_id: String,
+        sheet_id: String,
+    },
+    /// One row per case chart with the requested fields (not saved).
+    BuildCaseChartSheet {
+        case_id: String,
+        fields: Vec<String>,
+    },
     SaveCaseZrPage {
         case_id: String,
         #[serde(default)]
@@ -400,6 +430,24 @@ pub enum Command {
 
     /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
     GetHumanDesignChart { jd_ut: f64 },
+    /// Numerology lens (hidden experiment): numbers for a birth date and optional typed name.
+    ComputeNumerology {
+        year: i32,
+        #[serde(default)]
+        month: Option<u32>,
+        #[serde(default)]
+        day: Option<u32>,
+        tradition: String,
+        #[serde(default)]
+        name: Option<String>,
+    },
+    /// Saves (recomputed from the chart's own date) or removes (`profile: null`) a chart's numerology.
+    SetChartNumerology {
+        case_id: String,
+        chart_id: String,
+        #[serde(default)]
+        profile: Option<crate::numerology::NumerologyProfile>,
+    },
 
     // ── Portable QR Sharing & Decoding ──────────────────────────────────
     EncodeChartShareQr {
@@ -479,6 +527,9 @@ pub enum Command {
         include_notes: bool,
         #[serde(default = "default_true")]
         include_zr: bool,
+        /// Carry chart photos (bundles only; QR can't hold images).
+        #[serde(default = "default_true")]
+        include_photos: bool,
         output_path: String,
     },
     InspectShareBundleFile {
@@ -512,6 +563,37 @@ pub enum Command {
     MountEphemerisBlob {
         file_path: String,
     },
+    /// The optional full MPCORB asteroid catalogue (downloadable content).
+    GetAsteroidCatalogStatus,
+    /// Sample rate, channels, duration and a min/max waveform of an audio file.
+    ProbeAudio {
+        path: String,
+        #[serde(default = "default_audio_buckets")]
+        buckets: usize,
+    },
+    /// Renders an audio edit (clips, fades, gain, tones, overlays) to a file.
+    RenderAudio {
+        project: crate::audio_edit::AudioProject,
+        output_path: String,
+    },
+    /// Sun altitude, twilight phase, rise/set and dawn/dusk times, and lots under
+    /// both sects, for a chart cast near the horizon.
+    GetTwilightReport {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+    },
+    /// Retrograde stations, sign ingresses and new / full Moons between two dates.
+    GetSkyEvents {
+        jd_start: f64,
+        jd_end: f64,
+        /// "station", "ingress", "lunation", "moon_ingress"; empty = all but Moon ingresses.
+        #[serde(default)]
+        kinds: Vec<String>,
+    },
+    /// Verifies and installs the shards the app downloaded into the status's `stagingDir`.
+    InstallAsteroidCatalog,
+    RemoveAsteroidCatalog,
     GetSupportLinks,
 
     // ── Advanced Sidereal Engine (Laminar One) ──────────────────────────
@@ -728,6 +810,11 @@ pub enum Command {
     SetExperimentUnlocked {
         id: String,
         unlocked: bool,
+    },
+    /// Debug builds only (the Flutter shell sends it under kDebugMode): treat every
+    /// hidden experiment as unlocked for this process. Not saved.
+    SetDebugUnlockAll {
+        on: bool,
     },
     SetTimelineLenses {
         #[serde(default)]
@@ -1553,6 +1640,25 @@ pub enum Command {
         case_id: String,
         media_id: String,
     },
+    /// Sets a chart's photo to an image already in the case media; no `media_id` clears it.
+    SetChartPhoto {
+        case_id: String,
+        chart_id: String,
+        #[serde(default)]
+        media_id: Option<String>,
+        #[serde(default)]
+        alt_text: String,
+    },
+    /// Imports an image file into the case media and makes it the chart's photo.
+    ImportChartPhoto {
+        case_id: String,
+        chart_id: String,
+        source_path: String,
+        #[serde(default)]
+        display_name: Option<String>,
+        #[serde(default)]
+        alt_text: String,
+    },
     // ── PARABOLA PowerGlove Engine & `.pcalc.json` Case Calculations ───────────
     RunParabolaScript {
         script: String,
@@ -1741,6 +1847,15 @@ pub enum Command {
         #[serde(default)]
         jd_ut: Option<f64>,
     },
+    /// Phone-to-watch snapshot (`parabola-watch-v1`, src/watch.rs).
+    ComputeWatchSnapshot {
+        #[serde(default)]
+        start_jd_ut: Option<f64>,
+    },
+    /// A command from a paired watch, as the JSON it sent (src/watch.rs).
+    ApplyWatchCommand {
+        command: String,
+    },
     ComputeWidgetTimeline {
         #[serde(default)]
         widget_id: Option<String>,
@@ -1770,6 +1885,23 @@ pub enum Command {
         jd_ut: Option<f64>,
         #[serde(default)]
         output_path: Option<String>,
+    },
+    /// Live chart-wheel widget frame: PNG + accessibility summary + next refresh time.
+    RenderChartWheelPng {
+        #[serde(flatten)]
+        request: crate::widget_wheel::ChartWheelRequest,
+    },
+    /// Widget timeline frames at `jds`, or `count` frames `step_minutes` apart (no step: chained
+    /// on each frame's `next_change_jd`).
+    RenderChartWheelTimeline {
+        #[serde(flatten)]
+        request: crate::widget_wheel::ChartWheelRequest,
+        #[serde(default)]
+        jds: Option<Vec<f64>>,
+        #[serde(default)]
+        count: Option<u32>,
+        #[serde(default)]
+        step_minutes: Option<f64>,
     },
     Research(Box<crate::research_intent::ResearchCommand>),
 }
@@ -2061,12 +2193,36 @@ pub enum CommandResult {
     LunationContext { context: crate::analysis::LunationForensicsOut },
     CasesList { cases: Vec<crate::cases::CaseSummary> },
     CaseDetail { case: crate::cases::InvestigationCase },
+    AsteroidCatalogStatus {
+        status: crate::asteroid_dlc::AsteroidCatalogStatus,
+    },
+    SkyEvents {
+        events: Vec<crate::sky_events::SkyEvent>,
+    },
+    TwilightReport {
+        report: crate::twilight::TwilightReport,
+    },
+    AudioProbed {
+        info: crate::audio_edit::AudioInfo,
+    },
+    AudioRendered {
+        result: crate::audio_edit::AudioRendered,
+    },
+    CaseFamilyPatterns {
+        generations: Vec<(String, u32)>,
+        patterns: Vec<crate::family_patterns::FamilyPattern>,
+    },
+    CaseChartSheet {
+        columns: Vec<String>,
+        rows: Vec<Vec<String>>,
+    },
     ChartComparisonResult { comparison: crate::sparse::ChartComparison },
     SparseChart { analysis: crate::sparse::SparseChartAnalysis },
     YearEphemeris { breakdown: crate::sparse::YearEphemerisBreakdown },
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
     HumanDesignChart { chart: crate::human_design::Bodygraph },
+    Numerology { profile: crate::numerology::NumerologyProfile },
     ShareQr { bundle: crate::share::ShareQrBundle },
     TextQr { frame: crate::share::QrFrameOut },
     ChartCode {
@@ -2476,12 +2632,24 @@ pub enum CommandResult {
     WidgetTimeline {
         bundle: crate::widgets::WidgetTimelineBundle,
     },
+    WatchSnapshot {
+        snapshot: crate::watch::WatchSnapshot,
+    },
+    WatchCommandOutcome {
+        outcome: crate::watch::WatchCommandOutcome,
+    },
     WidgetAdaptiveCard {
         widget_id: String,
         card: serde_json::Value,
     },
     WidgetCardRendered {
         card: crate::widgets::WidgetRenderCardResult,
+    },
+    ChartWheelRendered {
+        frame: crate::widget_wheel::ChartWheelFrame,
+    },
+    ChartWheelTimeline {
+        frames: Vec<crate::widget_wheel::ChartWheelFrame>,
     },
     Research(Box<crate::research_intent::ResearchResult>),
 }
@@ -3289,6 +3457,37 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             CaseDetail { case }
         ),
 
+        Command::SetCaseFamilyLinks { case_id, links } => ok_res!(
+            crate::cases::set_case_family_links(case_id, links.clone()),
+            CaseDetail { case }
+        ),
+
+        Command::GetCaseFamilyPatterns { case_id } => match crate::cases::get_case(case_id) {
+            Some(case) => CommandResult::CaseFamilyPatterns {
+                generations: crate::cases::family_generations(&case),
+                patterns: crate::family_patterns::compute_family_patterns(&case),
+            },
+            None => CommandResult::Error { reason: format!("Case '{case_id}' not found") },
+        },
+
+        Command::UpsertCaseSheet { case_id, sheet_id, title, columns, rows, source } => ok_res!(
+            crate::cases::upsert_case_sheet(case_id, sheet_id.clone(), title, columns.clone(), rows.clone(), source.clone()),
+            CaseDetail { case }
+        ),
+
+        Command::DeleteCaseSheet { case_id, sheet_id } => ok_res!(
+            crate::cases::delete_case_sheet(case_id, sheet_id),
+            CaseDetail { case }
+        ),
+
+        Command::BuildCaseChartSheet { case_id, fields } => match crate::cases::get_case(case_id) {
+            Some(case) => match crate::family_patterns::build_case_chart_sheet(&case, fields) {
+                Ok((columns, rows)) => CommandResult::CaseChartSheet { columns, rows },
+                Err(reason) => CommandResult::Error { reason },
+            },
+            None => CommandResult::Error { reason: format!("Case '{case_id}' not found") },
+        },
+
         Command::SaveCaseZrPage {
             case_id,
             zr_id,
@@ -3383,6 +3582,29 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 ok_res!(crate::human_design::compute_human_design(*jd_ut), HumanDesignChart { chart })
             } else {
                 CommandResult::Error { reason: "The Human Design lens is not switched on".into() }
+            }
+        }
+
+        Command::ComputeNumerology { year, month, day, tradition, name } => {
+            if crate::ui_theme::is_experiment_unlocked(crate::numerology::EXPERIMENT_ID) {
+                ok_res!(
+                    crate::numerology::compute(*year, *month, *day, tradition, name.as_deref()),
+                    Numerology { profile }
+                )
+            } else {
+                CommandResult::Error { reason: "The numerology lens is not switched on".into() }
+            }
+        }
+
+        // Removing stays possible after the lens is switched off; saving does not.
+        Command::SetChartNumerology { case_id, chart_id, profile } => {
+            if profile.is_some() && !crate::ui_theme::is_experiment_unlocked(crate::numerology::EXPERIMENT_ID) {
+                CommandResult::Error { reason: "The numerology lens is not switched on".into() }
+            } else {
+                ok_res!(
+                    crate::cases::set_chart_numerology(case_id, chart_id, profile.as_ref()),
+                    CaseDetail { case }
+                )
             }
         }
 
@@ -3516,14 +3738,16 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             chart,
             include_notes,
             include_zr,
+            include_photos,
             output_path,
         } => ok_res!(
-            crate::share::export_share_bundle_file(
+            crate::share::export_share_bundle_file_with_photos(
                 case_id.as_deref(),
                 chart_id.as_deref(),
                 chart.clone(),
                 *include_notes,
                 *include_zr,
+                *include_photos,
                 output_path,
             ),
             (path, title, hash8) => ShareBundleExported { path, title, hash8 }
@@ -3578,6 +3802,37 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         Command::MountEphemerisBlob { file_path } => ok_res!(
             laminar_one::mount_external_ephe_blob(file_path),
             _ => EphemerisStatus { status: build_ephemeris_status_info() }
+        ),
+
+        Command::GetAsteroidCatalogStatus => CommandResult::AsteroidCatalogStatus {
+            status: crate::asteroid_dlc::status(),
+        },
+        Command::ProbeAudio { path, buckets } => ok_res!(
+            crate::audio_edit::probe_audio(path, (*buckets).clamp(1, 20_000)),
+            AudioProbed { info }
+        ),
+        Command::RenderAudio { project, output_path } => ok_res!(
+            crate::audio_edit::render_audio(project, output_path),
+            AudioRendered { result }
+        ),
+        Command::GetTwilightReport { jd_ut, lat, lon } => ok_res!(
+            crate::twilight::analyze_twilight(*jd_ut, *lat, *lon),
+            TwilightReport { report }
+        ),
+        Command::GetSkyEvents { jd_start, jd_end, kinds } => {
+            laminar_one::ensure_ephe_blob_mounted();
+            ok_res!(
+                crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds),
+                SkyEvents { events }
+            )
+        }
+        Command::InstallAsteroidCatalog => ok_res!(
+            crate::asteroid_dlc::install_from_staging(),
+            AsteroidCatalogStatus { status }
+        ),
+        Command::RemoveAsteroidCatalog => ok_res!(
+            crate::asteroid_dlc::remove(),
+            AsteroidCatalogStatus { status }
         ),
 
         Command::GetSupportLinks => CommandResult::SupportLinks {
@@ -3892,6 +4147,11 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
 
         Command::SetExperimentUnlocked { id, unlocked } => {
             ui_prefs!(crate::ui_theme::set_experiment_unlocked(id, *unlocked))
+        }
+
+        Command::SetDebugUnlockAll { on } => {
+            crate::ui_theme::set_debug_unlock_all(*on);
+            CommandResult::UiPreferences { preferences: crate::ui_theme::get_ui_preferences() }
         }
 
         Command::SetTimelineLenses { enabled_lenses } => {
@@ -4809,7 +5069,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             );
             CommandResult::AsteroidCatalogResult {
                 asteroids,
-                total_count: crate::asteroids::AST300_RAW_TABLE.len(),
+                total_count: crate::asteroids::total_asteroid_count(),
             }
         }
 
@@ -5256,6 +5516,22 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             }
         ),
 
+        Command::SetChartPhoto { case_id, chart_id, media_id, alt_text } => ok_res!(
+            crate::cases::set_chart_photo(case_id, chart_id, media_id.as_deref(), alt_text),
+            CaseDetail { case }
+        ),
+
+        Command::ImportChartPhoto { case_id, chart_id, source_path, display_name, alt_text } => ok_res!(
+            crate::cases::import_chart_photo(
+                case_id,
+                chart_id,
+                source_path,
+                display_name.as_deref(),
+                alt_text,
+            ),
+            CaseDetail { case }
+        ),
+
         Command::RunParabolaScript {
             script,
             max_steps,
@@ -5622,6 +5898,15 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             }
         }
 
+        Command::ComputeWatchSnapshot { start_jd_ut } => match crate::watch::compute_watch_snapshot(*start_jd_ut) {
+            Ok(snapshot) => CommandResult::WatchSnapshot { snapshot },
+            Err(reason) => CommandResult::Error { reason },
+        },
+
+        Command::ApplyWatchCommand { command } => CommandResult::WatchCommandOutcome {
+            outcome: crate::watch::apply_watch_command(command),
+        },
+
         Command::ComputeWidgetTimeline {
             widget_id,
             config,
@@ -5668,6 +5953,20 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 )
             }) {
                 Ok(card) => CommandResult::WidgetCardRendered { card },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+
+        Command::RenderChartWheelPng { request } => {
+            match crate::widget_wheel::render_chart_wheel(request) {
+                Ok(frame) => CommandResult::ChartWheelRendered { frame },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+
+        Command::RenderChartWheelTimeline { request, jds, count, step_minutes } => {
+            match crate::widget_wheel::render_chart_wheel_timeline(request, jds.as_deref(), *count, *step_minutes) {
+                Ok(frames) => CommandResult::ChartWheelTimeline { frames },
                 Err(reason) => CommandResult::Error { reason },
             }
         }
@@ -6804,6 +7103,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             chart: None,
             include_notes: d.bool_or(2, &["include_notes"], "include_notes", true)?,
             include_zr: d.bool_or(3, &["include_zr"], "include_zr", true)?,
+            include_photos: d.bool_or(4, &["include_photos", "photos"], "include_photos", true)?,
             output_path: d.req_str(1, &["output_path", "path"], "ExportShareBundleFile requires (case_id, output_path[, include_notes, include_zr])")?,
         }),
 
@@ -6818,6 +7118,9 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
         }),
 
         "getephemerisstatus" | "ephemerisstatus" => Ok(Command::GetEphemerisStatus),
+        "getasteroidcatalogstatus" => Ok(Command::GetAsteroidCatalogStatus),
+        "installasteroidcatalog" => Ok(Command::InstallAsteroidCatalog),
+        "removeasteroidcatalog" => Ok(Command::RemoveAsteroidCatalog),
 
         "mountephemerisblob" | "mountephe" => dsl_req_str!(MountEphemerisBlob {
             file_path: &["file_path", "path"],
@@ -7948,6 +8251,27 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             })
         }
 
+        "setchartphoto" | "chartphoto" => {
+            let d = DslArgs(&args);
+            Ok(Command::SetChartPhoto {
+                case_id: d.req_str(0, &["case_id", "case"], "SetChartPhoto requires case_id")?,
+                chart_id: d.req_str(1, &["chart_id", "chart"], "SetChartPhoto requires chart_id")?,
+                media_id: d.opt_str(2, &["media_id", "media"]),
+                alt_text: d.opt_str(3, &["alt_text", "alt"]).unwrap_or_default(),
+            })
+        }
+
+        "importchartphoto" => {
+            let d = DslArgs(&args);
+            Ok(Command::ImportChartPhoto {
+                case_id: d.req_str(0, &["case_id", "case"], "ImportChartPhoto requires case_id")?,
+                chart_id: d.req_str(1, &["chart_id", "chart"], "ImportChartPhoto requires chart_id")?,
+                source_path: d.req_str(2, &["source_path", "path"], "ImportChartPhoto requires source_path")?,
+                display_name: d.opt_str(3, &["display_name", "name"]),
+                alt_text: d.opt_str(4, &["alt_text", "alt"]).unwrap_or_default(),
+            })
+        }
+
         "runparabolascript" | "runscript" => {
             let d = DslArgs(&args);
             Ok(Command::RunParabolaScript {
@@ -8148,7 +8472,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              EvaluatePatternAlerts, ListPatternWatches, SavePatternWatch, DeletePatternWatch, \
              ListKnowledgeArticles, GetKnowledgeArticle, GetYearOfLife, GetSabianSymbol, ListSabianSymbols, GetChartSabianSymbols, UpsertUserKnowledgeArticle, \
              DeleteUserKnowledgeArticle, AddKnowledgeFactoid, DeleteKnowledgeFactoid, \
-             ListTraditionLenses, SetKnowledgeLenses, SetExperimentUnlocked, SetTimelineLenses, GetPlanetaryPhenomena, ListLibraryBooks, \
+             ListTraditionLenses, SetKnowledgeLenses, SetExperimentUnlocked, SetDebugUnlockAll, SetTimelineLenses, GetPlanetaryPhenomena, ListLibraryBooks, \
              ReadLibraryBook, ExportLibraryBook, GetUiPreferences, SetActiveTheme, \
              SaveCustomTheme, DeleteCustomTheme, ImportThemeJson, AuditThemeContrast, \
              SetAccessibilityPreferences, SetDeveloperOptions, SetChartAppearance, ImportChartWallpaper, \
@@ -8171,7 +8495,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              GetNotificationPreferences, UpdateNotificationPreferences, EvaluateNotificationBus, \
              SetChartAlertSubscription, SubscribeChartDashaAlerts, GetDashaTimeline, GetDashaSubperiods, \
              MarkNotificationsDelivered, DismissNotification, SnoozeNotification, \
-             UpdateChartMetadata, ExportChartVCard, ImportContactsVcf, ReadCaseMediaBytes, \
+             UpdateChartMetadata, ExportChartVCard, ImportContactsVcf, ReadCaseMediaBytes, SetChartPhoto, ImportChartPhoto, \
              RunParabolaScript, ValidateParabolaScript, GetScriptCompletions, GetScriptLanguageGuide, \
              RunScriptToCase, SaveCaseCalculation, DeleteCaseCalculation, ExportCaseCalculation, \
              ImportCaseCalculation, ExportDocument, LanGetStatus, LanSetDeviceConfig, \
@@ -8213,6 +8537,25 @@ fn parse_id_list_dsl(raw: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn numerology_commands_parse_and_stay_gated() {
+        let c: Command = serde_json::from_str(
+            r#"{"ComputeNumerology":{"year":1990,"month":5,"day":15,"tradition":"western","name":"Ada"}}"#,
+        )
+        .unwrap();
+        assert!(matches!(&c, Command::ComputeNumerology { year: 1990, month: Some(5), day: Some(15), name: Some(n), .. } if n == "Ada"));
+        let partial: Command = serde_json::from_str(r#"{"ComputeNumerology":{"year":1990,"tradition":"hindu"}}"#).unwrap();
+        let remove: Command =
+            serde_json::from_str(r#"{"SetChartNumerology":{"case_id":"c","chart_id":"x","profile":null}}"#).unwrap();
+        assert!(matches!(remove, Command::SetChartNumerology { profile: None, .. }));
+        if crate::ui_theme::is_experiment_unlocked("numerology") {
+            assert!(matches!(execute_command_core(&c), CommandResult::Numerology { profile } if profile.life_path == 3));
+            assert!(matches!(execute_command_core(&partial), CommandResult::Error { reason } if reason.contains("full birth date")));
+        } else {
+            assert!(matches!(execute_command_core(&c), CommandResult::Error { reason } if reason.contains("not switched on")));
+        }
+    }
 
     // Moved from body_categories' tests: scripts reach body categories by name.
     #[test]
@@ -8495,6 +8838,7 @@ mod tests {
             }),
             include_notes: true,
             include_zr: true,
+            include_photos: true,
             output_path: tmp_bundle.to_string_lossy().to_string(),
         };
         match execute_command_core(&exp_bundle) {
@@ -8716,6 +9060,31 @@ mod tests {
         }) {
             CommandResult::Error { reason } => assert!(reason.contains("not found")),
             other => panic!("Expected missing session Error, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn parses_and_routes_chart_photo_commands() {
+        let json: Command = serde_json::from_str(
+            r#"{"SetChartPhoto":{"case_id":"c","chart_id":"n","media_id":"media_1","alt_text":"Ada"}}"#,
+        )
+        .unwrap();
+        assert!(matches!(json, Command::SetChartPhoto { media_id: Some(ref m), .. } if m == "media_1"));
+        let clear: Command =
+            serde_json::from_str(r#"{"SetChartPhoto":{"case_id":"c","chart_id":"n"}}"#).unwrap();
+        assert!(matches!(clear, Command::SetChartPhoto { media_id: None, .. }));
+        assert!(matches!(
+            parse_intent_string("ImportChartPhoto(case_id=\"c\", chart_id=\"n\", source_path=\"/x.png\")").unwrap(),
+            Command::ImportChartPhoto { ref source_path, .. } if source_path == "/x.png"
+        ));
+        match execute_command_core(&Command::SetChartPhoto {
+            case_id: "no_such_case_photo".to_string(),
+            chart_id: "n".to_string(),
+            media_id: Some("media_1".to_string()),
+            alt_text: String::new(),
+        }) {
+            CommandResult::Error { reason } => assert!(reason.contains("not found")),
+            other => panic!("Expected Error, got {other:?}"),
         }
     }
 
@@ -9038,7 +9407,7 @@ mod tests {
     fn executes_sticker_and_cast_stage_intents() {
         match execute_command_core(&parse_intent_string("ListStickerTemplates").unwrap()) {
             CommandResult::StickerTemplatesListed { templates } => {
-                assert_eq!(templates.len(), 5);
+                assert_eq!(templates.len(), 16);
             }
             other => panic!("Expected StickerTemplatesListed, got {other:?}"),
         }
@@ -9420,7 +9789,7 @@ mod tests {
             orbit_class: None,
             limit: Some(300),
         });
-        assert!(matches!(ast_cat, CommandResult::AsteroidCatalogResult { asteroids, total_count } if asteroids.len() == 300 && total_count == 300));
+        assert!(matches!(ast_cat, CommandResult::AsteroidCatalogResult { asteroids, total_count } if asteroids.len() == 300 && total_count >= 300), "the full MPCORB catalogue counts when installed");
 
         let ast_pos = execute_command_core(&Command::ComputeAsteroidPositions {
             jd_ut: 2451545.0,
@@ -10025,4 +10394,8 @@ mod script_case_tests {
 
         let _ = fs::remove_dir_all(&tmp);
     }
+}
+
+fn default_audio_buckets() -> usize {
+    1200
 }

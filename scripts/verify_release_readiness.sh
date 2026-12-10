@@ -66,6 +66,8 @@ LIVE_MANIFEST="flutter_ui/android/app/src/main/AndroidManifest.xml"
 
 check_no_grep -F "google_mobile_ads" "Default flutter_ui/pubspec.yaml is pure-FOSS (omits google_mobile_ads)" "Default flutter_ui/pubspec.yaml must not contain google_mobile_ads" "$LIVE_PUBSPEC"
 check_no_grep -rnF "google_mobile_ads" "Source and CI trees contain zero google_mobile_ads references" "google_mobile_ads reference found" flutter_ui/lib src crates apheliond .github
+check_no_grep -F "flutter_ads_sdk" "Default flutter_ui/pubspec.yaml omits flutter_ads_sdk (desktop store overlay only)" "Default flutter_ui/pubspec.yaml must not contain flutter_ads_sdk" "$LIVE_PUBSPEC"
+check_no_grep -rnF "flutter_ads_sdk" "Source and CI trees contain zero flutter_ads_sdk references" "flutter_ads_sdk reference found" flutter_ui/lib src crates apheliond .github
 
 for required_asset in "assets/knowledge/nasa/" "assets/knowledge/sabian/" "assets/ebooks/" "assets/images/parabola_logo.png"; do
   check_grep -F "$required_asset" "flutter_ui/pubspec.yaml includes $required_asset" "flutter_ui/pubspec.yaml is missing $required_asset" "$LIVE_PUBSPEC"
@@ -240,8 +242,6 @@ check_grep -F "PARABOLA_WINDOWS_PFX_BASE64" ".github/workflows/release.yml signs
 check_ok "Ad overlay assembly script is present and executable" "scripts/apply_store_edition.sh missing or not executable" test -x "$ROOT_DIR/scripts/apply_store_edition.sh"
 check_ok "Store edition provider overlay exists" "editions/store/dart/ad_provider_edition.dart missing" test -f "$ROOT_DIR/editions/store/dart/ad_provider_edition.dart"
 check_no_grep -F "google_mobile_ads" "Default ad provider seam imports no advertising SDK" "lib/monetization/ad_provider_edition.dart must stay SDK-free" flutter_ui/lib/monetization/ad_provider_edition.dart
-check_grep -F "supportsSponsorMessage => false" "FOSS provider never offers a sponsor message" "the FOSS provider must fail closed for the volunteer sponsor message" flutter_ui/lib/monetization/ad_provider_edition.dart
-check_grep -F "PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT" "Build scripts wire the sponsor-message unit ids" "build_common.sh must emit the interstitial unit defines" scripts/lib/build_common.sh
 check_grep -F "ConsentForm.loadAndShowConsentFormIfRequired" "Store provider runs UMP consent before requesting inventory" "store provider must gate inventory on UMP consent" editions/store/dart/ad_provider_edition.dart
 check_grep -F "AdRender.house" "Store provider keeps the house-card fallback" "store provider must keep the house-card fallback" editions/store/dart/ad_provider_edition.dart
 check_grep -F "--play" "build_android_apk.sh supports a Play AAB for Chromebooks" "build_android_apk.sh must support --play" scripts/build_android_apk.sh

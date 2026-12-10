@@ -604,6 +604,32 @@ pub fn compute_uranian_90_dial_rich(analysis: &FullChartAnalysis, max_orb_deg: f
     Uranian90DialReport { entries, midpoint_hits }
 }
 
+/// Day-for-a-period progression rates (Solar Fire's progression types).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProgressionRate {
+    /// One day after birth for each tropical year of life.
+    #[default]
+    Secondary,
+    /// One day after birth for each sidereal month of life (Troinski).
+    Tertiary,
+    /// One sidereal month after birth for each tropical year of life.
+    Minor,
+}
+
+const SIDEREAL_MONTH_DAYS: f64 = 27.321_661;
+
+/// Ephemeris JD the progressed chart is cast for.
+pub fn progressed_jd(birth_jd_ut: f64, target_jd_ut: f64, rate: ProgressionRate) -> f64 {
+    let elapsed = target_jd_ut - birth_jd_ut;
+    birth_jd_ut
+        + match rate {
+            ProgressionRate::Secondary => elapsed / 365.24219878,
+            ProgressionRate::Tertiary => elapsed / SIDEREAL_MONTH_DAYS,
+            ProgressionRate::Minor => elapsed / 365.24219878 * SIDEREAL_MONTH_DAYS,
+        }
+}
+
 pub fn compute_secondary_progression_chart(
     birth_jd_ut: f64,
     target_jd_ut: f64,
@@ -613,8 +639,21 @@ pub fn compute_secondary_progression_chart(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<FullChartAnalysis, String> {
-    let age_days = (target_jd_ut - birth_jd_ut) / 365.24219878;
-    let prog_jd = birth_jd_ut + age_days;
+    compute_progression_chart(birth_jd_ut, target_jd_ut, lat, lon, hsys, sidereal_ayanamsa, sidereal_config, ProgressionRate::Secondary)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn compute_progression_chart(
+    birth_jd_ut: f64,
+    target_jd_ut: f64,
+    lat: f64,
+    lon: f64,
+    hsys: &str,
+    sidereal_ayanamsa: Option<i32>,
+    sidereal_config: Option<&SiderealConfig>,
+    rate: ProgressionRate,
+) -> Result<FullChartAnalysis, String> {
+    let prog_jd = progressed_jd(birth_jd_ut, target_jd_ut, rate);
     compute_full_chart_analysis_with_options(
         prog_jd,
         lat,

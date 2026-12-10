@@ -210,6 +210,14 @@ abstract class StageEphemerisAsset : DefaultTask() {
     @get:Input
     abstract val required: Property<Boolean>
 
+    /// The 1.6-million-asteroid MPCORB catalogue: bundled in debug builds only; release
+    /// users download it in-app (Settings → Asteroids).
+    @get:Internal
+    abstract val asteroidCatalog: RegularFileProperty
+
+    @get:Input
+    abstract val bundleAsteroids: Property<Boolean>
+
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -217,6 +225,14 @@ abstract class StageEphemerisAsset : DefaultTask() {
     fun stage() {
         val src = blob.get().asFile
         val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
+        val mpcorb = asteroidCatalog.get().asFile
+        if (bundleAsteroids.get()) {
+            if (mpcorb.isFile) {
+                mpcorb.copyTo(File(out, "mpcorb.ephe"), overwrite = true)
+            } else {
+                logger.warn("WARNING: ${mpcorb.absolutePath} missing; run scripts/pack_mpcorb.py to bundle every asteroid in debug builds")
+            }
+        }
         if (!src.isFile) {
             val msg = "Ephemeris blob missing at ${src.absolutePath}. " +
                 "Run: python3 core/LaminarOne/pack_ephe.py --profile full"
@@ -234,6 +250,9 @@ androidComponents {
         val stage = tasks.register<StageEphemerisAsset>("stage${name}EphemerisAsset") {
             blob.set(rootProject.file("../../core/LaminarOne/ephe/ephe_blob.bin"))
             required.set(variant.buildType == "release")
+            asteroidCatalog.set(rootProject.file("../../core/LaminarOne/ephe/mpcorb.bin"))
+            bundleAsteroids.set(variant.buildType == "debug")
+            inputs.file(asteroidCatalog).optional()
             // Re-stage whenever the packed blob changes.
             inputs.file(blob).optional()
         }

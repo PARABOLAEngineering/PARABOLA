@@ -540,6 +540,9 @@ class ParabolaPlatformService {
           if (parsed != null) {
             _incomingController.add(parsed);
           }
+        } else if (call.method == 'onWatchCommands') {
+          // A paired watch queued commands natively; the handler drains them.
+          await onWatchCommands?.call();
         } else if (call.method == 'onExternalDisplayChanged') {
           _externalDisplayController.add(
             ExternalDisplayStatus.fromDynamic(call.arguments),
@@ -1186,7 +1189,45 @@ class ParabolaPlatformService {
         mimeTypes: mimeTypes,
       );
     }
+    if (Platform.isWindows) {
+      return _pickWindowsDialog(allowMultiple: allowMultiple, mimeTypes: mimeTypes);
+    }
     return const [];
+  }
+
+  /// Windows: the stock WinForms OpenFileDialog via PowerShell (ships with
+  /// Windows), so no picker plugin is needed.
+  Future<List<PickedMediaFile>> _pickWindowsDialog({
+    required bool allowMultiple,
+    List<String>? mimeTypes,
+  }) async {
+    try {
+      final res = await Process.run('powershell', [
+        '-NoProfile',
+        '-STA',
+        '-Command',
+        windowsPickerScript(allowMultiple: allowMultiple, mimeTypes: mimeTypes),
+      ]);
+      if (res.exitCode != 0) return const [];
+      final files = <PickedMediaFile>[];
+      for (final raw in (res.stdout as String).split('\n')) {
+        final p = raw.trim();
+        if (p.isEmpty) continue;
+        final f = File(p);
+        if (!f.existsSync()) continue;
+        final name = p.split(RegExp(r'[\\/]')).last;
+        files.add(PickedMediaFile(
+          path: p,
+          name: name,
+          sizeBytes: f.lengthSync(),
+          mimeType: inferMimeTypeFromPath(name),
+          isTemporary: false,
+        ));
+      }
+      return files;
+    } catch (_) {
+      return const [];
+    }
   }
 
   Future<List<PickedMediaFile>> _pickMacOsPanel({
@@ -2641,6 +2682,26 @@ end if
     }
   }
 
+  /// Set by WidgetSyncService.attachWatch: drains commands a paired watch sent.
+  Future<void> Function()? onWatchCommands;
+
+  /// Commands (`parabola-watch-v1` JSON) the native layer queued from a paired
+  /// watch since the last call; empty where there is no watch link.
+  Future<List<String>> consumeWatchCommands() async {
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') return const [];
+    if (!Platform.isAndroid && !Platform.isIOS) return const [];
+    try {
+      final raw = await _channel.invokeMethod<List<dynamic>>('consumeWatchCommands');
+      return [...?raw?.whereType<String>()];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Routes a deep link (e.g. a watch's "open on phone") like any incoming link.
+  void deliverIncomingLink(String link) => _incomingController
+      .add(IncomingPlatformPayload(type: 'share_payload', shareText: link));
+
   Future<bool> syncWidgetTimeline(Map<String, dynamic> payload) async {
     if (syncWidgetTimelineOverrideForTest != null) {
       return syncWidgetTimelineOverrideForTest!(payload);
@@ -2712,4 +2773,23 @@ String speechLanguageFor(String text, {String appLanguage = 'en'}) {
     'pt_BR' => 'pt-BR',
     _ => 'en-US',
   };
+}
+
+/// PowerShell for the Windows file dialog; prints one chosen path per line.
+@visibleForTesting
+String windowsPickerScript({required bool allowMultiple, List<String>? mimeTypes}) {
+  final m = mimeTypes ?? const [];
+  final filter = m.contains('image/*')
+      ? 'Images|*.png;*.jpg;*.jpeg;*.webp;*.gif|All files|*.*'
+      : m.contains('audio/*')
+          ? 'Audio|*.wav;*.mp3;*.m4a;*.ogg;*.flac|All files|*.*'
+          : m.contains('application/json')
+              ? 'JSON|*.json|All files|*.*'
+              : 'All files|*.*';
+  final multi = allowMultiple ? r'$true' : r'$false';
+  return 'Add-Type -AssemblyName System.Windows.Forms; '
+      r'$d = New-Object System.Windows.Forms.OpenFileDialog; '
+      "\$d.Filter = '$filter'; "
+      "\$d.Multiselect = $multi; "
+      r"if ($d.ShowDialog() -eq 'OK') { $d.FileNames | ForEach-Object { Write-Output $_ } }";
 }

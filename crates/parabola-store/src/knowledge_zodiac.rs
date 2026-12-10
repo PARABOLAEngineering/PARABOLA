@@ -1651,7 +1651,15 @@ static NAKSHATRA_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
 static HOUSE_ARTICLES: OnceLock<Vec<KnowledgeArticle>> = OnceLock::new();
 
 pub fn sign_articles() -> &'static [KnowledgeArticle] {
-    SIGN_ARTICLES.get_or_init(|| (0..12).map(build_sign_article).collect())
+    SIGN_ARTICLES.get_or_init(|| {
+        (0..12)
+            .map(|i| {
+                let mut a = build_sign_article(i);
+                a.factoids.extend(crate::knowledge_gemstones::factoids_for(&a.slug));
+                a
+            })
+            .collect()
+    })
 }
 
 pub fn decan_articles() -> &'static [KnowledgeArticle] {

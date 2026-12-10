@@ -16,6 +16,7 @@ import 'chart/glyph_assets.dart';
 import 'ffi_bridge.dart';
 import 'media/media_worker.dart';
 import 'screens/media_studio_screen.dart';
+import 'screens/audio_studio_screen.dart';
 import 'screens/content_studio_screen.dart';
 import 'screens/sticker_studio_screen.dart';
 import 'screens/motion_studio_screen.dart';
@@ -32,6 +33,7 @@ import 'screens/time_scrubber_screen.dart';
 import 'screens/planetarium_screen.dart';
 import 'screens/wide_stage_screen.dart';
 import 'screens/year_ephemeris_screen.dart';
+import 'screens/circles_screen.dart';
 import 'theme.dart';
 import 'widgets/liquid_glass.dart';
 import 'screens/dashboard_screen.dart';
@@ -42,8 +44,11 @@ import 'screens/zr_view_screen.dart';
 import 'screens/acg_view_screen.dart';
 import 'screens/chart_defaults_screen.dart';
 import 'screens/lunations_view_screen.dart';
+import 'screens/multi_wheel_workspace_screen.dart';
+import 'screens/sky_calendar_screen.dart';
 import 'screens/pattern_search_screen.dart';
 import 'screens/knowledgebase_screen.dart';
+import 'screens/resource_library_screen.dart';
 import 'screens/mass_import_screen.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/sidereal_observatory_screen.dart';
@@ -88,6 +93,15 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
     case '/lunations_view':
       builder = (_) => const LunationsViewScreen();
       break;
+    case '/multi_wheel':
+      builder = (_) => const MultiWheelWorkspaceScreen();
+      break;
+    case '/circles':
+      builder = (_) => const CirclesScreen();
+      break;
+    case '/sky_calendar':
+      builder = (_) => const SkyCalendarScreen();
+      break;
     case '/pattern_search':
       builder = (_) => const PatternSearchScreen();
       break;
@@ -122,6 +136,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
     case '/knowledgebase':
       builder = (_) => const KnowledgebaseScreen();
       break;
+    case '/library':
+      builder = (_) => const ResourceLibraryScreen();
+      break;
     case '/chart_defaults':
       builder = (_) => const ChartDefaultsScreen();
       break;
@@ -136,6 +153,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/media_studio':
       builder = (_) => const MediaStudioScreen();
+      break;
+    case '/audio_studio':
+      builder = (_) => const AudioStudioScreen();
       break;
     case '/widget_studio':
       builder = (_) => const WidgetStudioScreen();
@@ -492,9 +512,13 @@ class _ParabolaAppState extends State<ParabolaApp>
             Widget wrapped = vaultLocked
                 ? base
                 : Overlay.wrap(
-                    child: AppShortcuts(
-                        navigatorKey: navKey,
-                        child: ParabolaCastShell(child: base)));
+                    // Every piece of text can be selected and copied: information
+                    // should be usable, not just viewable.
+                    child: SelectionArea(
+                      child: AppShortcuts(
+                          navigatorKey: navKey,
+                          child: ParabolaCastShell(child: base)),
+                    ));
             if ((a11y.largeTextScale - 1.0).abs() > 0.01) {
               // On top of the phone's own text size, never instead of it.
               final mq = MediaQuery.of(context);

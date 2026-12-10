@@ -168,9 +168,9 @@ impl Ayanamsha {
 
     /// Reconstructs an [`Ayanamsha`] from a legacy `SE_SIDM_*` interoperability code.
     pub fn from_preset_id(id: i32) -> Result<Self, SiderealError> {
-        if !(0..=46).contains(&id) {
+        if !(0..=46).contains(&id) && !matches!(id, 100 | 101) {
             return Err(SiderealError::InvalidConfiguration(format!(
-                "Unsupported sidereal mode ID {id} (valid 0..=46)"
+                "Unsupported sidereal mode ID {id} (valid 0..=46, 100, 101)"
             )));
         }
         Ok(match id as u32 {

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
@@ -373,11 +374,11 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
       length: 4,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('SIDEREAL OBSERVATORY'),
+          title: Text(l10nOf(context).toolSidSiderealObservatory),
           actions: [
             const LanguageQuickToggleButton(),
             IconButton(
-              tooltip: 'Reload',
+              tooltip: l10nOf(context).toolSidReload,
               icon: const Icon(PIcons.refresh_rounded),
               onPressed: () {
                 _loadComparison();
@@ -385,15 +386,15 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               },
             ),
           ],
-          bottom: const TabBar(
-            labelPadding: EdgeInsets.symmetric(horizontal: 4),
-            labelStyle: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-            unselectedLabelStyle: TextStyle(fontSize: 11),
+          bottom: TabBar(
+            labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+            labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+            unselectedLabelStyle: const TextStyle(fontSize: 11),
             tabs: [
-              Tab(text: 'Compare'),
-              Tab(text: 'Drift'),
-              Tab(text: 'Diagnostics'),
-              Tab(text: 'Benchmarks'),
+              Tab(text: l10nOf(context).toolSidCompare),
+              Tab(text: l10nOf(context).toolSidDrift),
+              Tab(text: l10nOf(context).toolSidDiagnostics),
+              Tab(text: l10nOf(context).toolSidBenchmarks),
             ],
           ),
         ),
@@ -420,7 +421,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    'COMPARED CONFIGURATIONS',
+                    l10nOf(context).toolSidComparedConfigurations,
                     style: TextStyle(
                       color: AppTheme.primaryText,
                       fontSize: 11,
@@ -495,7 +496,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Text(
-                'Comparison error: $_compareError',
+                l10nOf(context).toolSidComparisonError('$_compareError'),
                 style: TextStyle(color: AppTheme.error, fontSize: 12),
               ),
             ),
@@ -510,7 +511,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'Native libparabola.so not loaded — showing preview sample coordinates.',
+                l10nOf(context).toolSidNativeLibparabolaSoNotLoadedShowingPreviewSa,
                 style: TextStyle(color: AppTheme.warning, fontSize: 11),
               ),
             ),
@@ -575,8 +576,8 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                 dataRowMinHeight: 46,
                 dataRowMaxHeight: 56,
                 columns: [
-                  const DataColumn(label: Text('Body')),
-                  const DataColumn(label: Text('Tropical')),
+                  DataColumn(label: Text(l10nOf(context).toolSidBody)),
+                  DataColumn(label: Text(l10nOf(context).obsFilterTropical)),
                   for (final c in configs)
                     DataColumn(
                       label: Text(
@@ -592,7 +593,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                     cells: [
                       DataCell(
                         Text(
-                          r['name'] as String? ?? '',
+                          localizeAstroName(l10nOf(context), r['name'] as String? ?? ''),
                           style: TextStyle(
                             color: AppTheme.text,
                             fontWeight: FontWeight.w700,
@@ -658,7 +659,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'EPOCH SWEEP HORIZON',
+                  l10nOf(context).toolSidEpochSweepHorizon,
                   style: TextStyle(
                     color: AppTheme.primaryText,
                     fontSize: 11,
@@ -671,9 +672,9 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _sweepChip('Modern (1800–2200)', 1800, 2200),
-                    _sweepChip('Historical (-1000–2500)', -1000, 2500),
-                    _sweepChip('Deep Time (-5000–5000)', -5000, 5000),
+                    _sweepChip(l10nOf(context).toolSidModern18002200, 1800, 2200),
+                    _sweepChip(l10nOf(context).toolSidHistorical10002500, -1000, 2500),
+                    _sweepChip(l10nOf(context).toolSidDeepTime50005000, -5000, 5000),
                   ],
                 ),
               ],
@@ -690,7 +691,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
           Card(
             child: Padding(
               padding: EdgeInsets.all(18),
-              child: Text('No drift series loaded.',
+              child: Text(l10nOf(context).toolSidNoDriftSeriesLoaded,
                   style: TextStyle(color: AppTheme.textMuted)),
             ),
           )
@@ -702,7 +703,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'AYANAMSHA PROGRESSION & PRECESSIONAL DIVERGENCE',
+                    l10nOf(context).toolSidAyanamshaProgressionPrecessionalDivergence,
                     style: TextStyle(
                       color: AppTheme.secondary,
                       fontSize: 11,
@@ -851,7 +852,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        'REPRODUCIBILITY FINGERPRINT',
+                        l10nOf(context).toolSidReproducibilityFingerprint,
                         style: TextStyle(
                           color: AppTheme.secondary,
                           fontSize: 11,
@@ -862,14 +863,14 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                     ),
                     IconButton(
                       icon: const Icon(PIcons.copy_rounded, size: 17),
-                      tooltip: 'Copy Fingerprint',
+                      tooltip: l10nOf(context).toolSidCopyFingerprint,
                       onPressed: fp.isEmpty
                           ? null
                           : () {
                               Clipboard.setData(ClipboardData(text: fp));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text('Fingerprint copied')),
+                                SnackBar(
+                                    content: Text(l10nOf(context).toolSidFingerprintCopied)),
                               );
                             },
                     ),
@@ -895,23 +896,23 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _diagRow('Ephemeris', '${d['ephemeris']} v${d['ephemerisVersion']}'),
+                _diagRow(l10nOf(context).toolSidEphemeris, '${d['ephemeris']} v${d['ephemerisVersion']}'),
                 _diagRow('DE441 Blob', '${d['deFileIdentifier']}'),
-                _diagRow('DE Span', '${d['deEpochRange']}'),
-                _diagRow('Precession', '${prec['name']}'),
+                _diagRow(l10nOf(context).toolSidDeSpan, '${d['deEpochRange']}'),
+                _diagRow(l10nOf(context).toolSidPrecession, '${prec['name']}'),
                 if (prec['citation'] != null)
-                  _diagRow('Citation', '${prec['citation']}'),
-                _diagRow('Nutation', '${d['nutationModel']}'),
-                _diagRow('Frame Bias', '${d['frameBiasModel']}'),
+                  _diagRow(l10nOf(context).toolSidCitation, '${prec['citation']}'),
+                _diagRow(l10nOf(context).toolSidNutation, '${d['nutationModel']}'),
+                _diagRow(l10nOf(context).toolSidFrameBias, '${d['frameBiasModel']}'),
                 _diagRow('Ayanamsha', '${aya['name']} (${(d['ayanamshaDeg'] as num?)?.toStringAsFixed(6)}°)'),
-                _diagRow('Ref Frame', '${d['referenceFrame']}'),
-                _diagRow('Projection', '${d['projectionMethod']}'),
-                _diagRow('Valid Span', '${d['supportedEpochRange']}'),
+                _diagRow(l10nOf(context).toolSidRefFrame, '${d['referenceFrame']}'),
+                _diagRow(l10nOf(context).toolSidProjection, '${d['projectionMethod']}'),
+                _diagRow(l10nOf(context).toolSidValidSpan, '${d['supportedEpochRange']}'),
                 _diagRow(
-                  'Orthogonality',
+                  l10nOf(context).toolSidOrthogonality,
                   '||R^T R - I|| = ${(d['matrixOrthogonalityError'] as num?)?.toStringAsExponential(3) ?? "0"} (det=${(d['matrixDeterminant'] as num?)?.toStringAsFixed(12) ?? "1"})',
                 ),
-                if (flags.isNotEmpty) _diagRow('Flags', flags.join(', ')),
+                if (flags.isNotEmpty) _diagRow(l10nOf(context).toolSidFlags, flags.join(', ')),
                 if (warnings.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   for (final w in warnings)
@@ -983,8 +984,8 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
               : const Icon(PIcons.speed_rounded),
           label: Text(
             _runningBench
-                ? 'RUNNING 7-WORKLOAD SUITE...'
-                : 'RUN 7-WORKLOAD SIDEREAL BENCHMARK',
+                ? l10nOf(context).toolSidRunning7WorkloadSuite
+                : l10nOf(context).toolSidRun7WorkloadSiderealBenchmark,
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppTheme.primary,
@@ -998,7 +999,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'Measures TLS-cached single transforms, 10-body charts, 1k & 1M parallel Rayon 3D frame batches, multi-epoch DE441 sweeps, 6,000-day ayanamsha evaluations, and 5x5 matrix comparisons.',
+                l10nOf(context).toolSidMeasuresTlsCachedSingleTransforms10BodyChart,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
             ),
@@ -1019,7 +1020,7 @@ class _SiderealObservatoryScreenState extends State<SiderealObservatoryScreen> {
                       fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(
-                  '${b['iterations']} ops • ${totalMs.toStringAsFixed(3)} ms • ${perOpNs.toStringAsFixed(1)} ns/op',
+                  '${l10nOf(context).toolSidOps('${b['iterations']}')} • ${totalMs.toStringAsFixed(3)} ms • ${perOpNs.toStringAsFixed(1)} ns/op',
                   style: TextStyle(
                       color: AppTheme.textMuted,
                       fontFamily: 'monospace',

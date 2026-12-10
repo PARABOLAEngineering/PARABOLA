@@ -33,7 +33,7 @@ impl Span {
     }
 }
 
-struct MappedRegion {
+pub(crate) struct MappedRegion {
     ptr: *const u8,
     len: usize,
     #[cfg(unix)]
@@ -49,6 +49,12 @@ unsafe impl Sync for MappedRegion {}
 
 impl MappedRegion {
     fn open(path: &Path) -> Result<Self, String> {
+        Self::open_with_env(path, "PARABOLA_EPHE_BLOB")
+    }
+
+    /// Maps `path`; when `<env>_PATH` or `<env>` names this file, `<env>_OFFSET` /
+    /// `<env>_LEN` select a slice of it (an uncompressed asset inside an APK).
+    pub(crate) fn open_with_env(path: &Path, env: &str) -> Result<Self, String> {
         #[cfg(unix)]
         {
             use std::io::{Read, Seek, SeekFrom};
@@ -60,8 +66,8 @@ impl MappedRegion {
             let file_len = meta.len();
             let mut slice_off: u64 = 0;
             let mut slice_len_override: Option<usize> = None;
-            for env_key in ["PARABOLA_EPHE_BLOB_PATH", "PARABOLA_EPHE_BLOB"] {
-                if let Some(env_val) = std::env::var_os(env_key) {
+            for env_key in [format!("{env}_PATH"), env.to_string()] {
+                if let Some(env_val) = std::env::var_os(&env_key) {
                     if env_val.is_empty() {
                         continue;
                     }
@@ -73,12 +79,12 @@ impl MappedRegion {
                             .map(|(a, b)| a == b)
                             .unwrap_or(false);
                     if same {
-                        if let Ok(off_str) = std::env::var("PARABOLA_EPHE_BLOB_OFFSET") {
+                        if let Ok(off_str) = std::env::var(format!("{env}_OFFSET")) {
                             if let Ok(v) = off_str.trim().parse::<u64>() {
                                 slice_off = v;
                             }
                         }
-                        if let Ok(len_str) = std::env::var("PARABOLA_EPHE_BLOB_LEN") {
+                        if let Ok(len_str) = std::env::var(format!("{env}_LEN")) {
                             if let Ok(v) = len_str.trim().parse::<usize>() {
                                 if v > 0 {
                                     slice_len_override = Some(v);
@@ -184,7 +190,7 @@ impl MappedRegion {
     }
 
     #[inline]
-    fn as_slice(&self) -> &[u8] {
+    pub(crate) fn as_slice(&self) -> &[u8] {
         unsafe { std::slice::from_raw_parts(self.ptr, self.len) }
     }
 }
@@ -1143,6 +1149,12 @@ static MOUNT_LOCK: Mutex<Vec<(String, usize)>> = Mutex::new(Vec::new());
 pub(crate) fn mounted_blob() -> Option<&'static EpheBlob> {
     let p = ACTIVE_BLOB.load(Ordering::Acquire);
     unsafe { p.as_ref() }
+}
+
+/// File the active blob was mounted from.
+pub(crate) fn mounted_blob_path() -> Option<String> {
+    let active = ACTIVE_BLOB.load(Ordering::Acquire) as usize;
+    MOUNT_LOCK.lock().unwrap().iter().find(|(_, p)| *p == active).map(|(s, _)| s.clone())
 }
 
 pub(crate) fn mount_blob_at(path: &Path, is_external: bool) -> Result<(), String> {

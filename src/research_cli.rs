@@ -750,6 +750,7 @@ pub fn handle_tropical_cli(args: TropicalArgs) -> RecoveryResult<()> {
                 lon,
                 hsys,
                 sidereal_ayanamsa: None,
+                rate: Default::default(),
             },
             json,
             |res| {

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../utils/civil_time.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
@@ -9,20 +10,22 @@ import '../services/user_location_service.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../icons/parabola_icons.dart';
 
-const Map<String, String> _kKindLabels = {
-  'New': 'New Moon',
-  'Full': 'Full Moon',
-  'SolarEclipse': 'Solar Eclipse',
-  'LunarEclipse': 'Lunar Eclipse',
-};
+String _kindLabel(AppLocalizations l, String kind) => switch (kind) {
+      'New' => l.featPsPhaseNewMoon,
+      'Full' => l.featPsPhaseFullMoon,
+      'SolarEclipse' => l.featLunSolarEclipse,
+      'LunarEclipse' => l.featLunLunarEclipse,
+      _ => kind,
+    };
 
-const Map<String, String> _kLinkLabels = {
-  'Prenatal': 'Prenatal Syzygy',
-  'CurrentCycleNew': 'Cycle New Moon',
-  'CurrentCycleFull': 'Cycle Full Moon',
-  'PreviousEclipseOnAxis': 'Previous Eclipse',
-  'PreviousSameSign': 'Previous Same-Sign',
-};
+String _linkLabel(AppLocalizations l, String kind) => switch (kind) {
+      'Prenatal' => l.featLunPrenatal,
+      'CurrentCycleNew' => l.featLunCycleNew,
+      'CurrentCycleFull' => l.featLunCycleFull,
+      'PreviousEclipseOnAxis' => l.featLunPrevEclipse,
+      'PreviousSameSign' => l.featLunPrevSameSign,
+      _ => kind,
+    };
 
 const List<double> _kWindowOptions = [30.0, 60.0, 180.0, 365.0];
 
@@ -67,6 +70,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
   Map<String, dynamic>? _context;
   List<Map<String, dynamic>> _lunations = const [];
   ResolvedChartContext? _ctx;
+  AppLocalizations get _l => l10nOf(context);
 
   @override
   void didChangeDependencies() {
@@ -100,7 +104,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
     if (jdUt == null) {
       setState(() {
         _loading = false;
-        _error = 'No chart selected.';
+        _error = _l.featLunNoChart;
       });
       return;
     }
@@ -128,7 +132,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
       if (ctx == null) {
         setState(() {
           _loading = false;
-          _error = 'Could not scan lunations.';
+          _error = _l.featLunScanFailed;
         });
         return;
       }
@@ -146,7 +150,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Failed to scan lunations: $e';
+        _error = _l.featLunScanError('$e');
       });
     }
   }
@@ -154,7 +158,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
   void _openLunationChart(Map<String, dynamic> l) {
     final jd = (l['jd'] as num).toDouble();
     final kind = l['kind'] as String? ?? 'Lunation';
-    final label = _kKindLabels[kind] ?? kind;
+    final label = _kindLabel(_l, kind);
     final dateStr = formatJdLocal(jd);
     final fallbackLoc = UserLocationService.instance.currentLocation;
     final lat = _asDouble(_args?['lat']) ?? fallbackLoc.lat;
@@ -193,8 +197,8 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'LUNATIONS & FORENSICS',
+            Text(
+              _l.featLunTitle,
               overflow: TextOverflow.ellipsis,
             ),
             if (chartTitle.isNotEmpty)
@@ -222,7 +226,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
       child: Row(
         children: [
           Text(
-            'WINDOW:',
+            _l.featLunWindow,
             style: TextStyle(
               color: AppTheme.textMuted,
               fontSize: 11,
@@ -241,7 +245,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
                       label: Text(
-                        '±${days.toInt()}d',
+                        '±${_l.featLunDaysShort('${days.toInt()}')}',
                         style: TextStyle(
                           color: selected ? Colors.white : AppTheme.textMuted,
                           fontSize: 11,
@@ -310,7 +314,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                     child: Text(
-                      'TIMELINE (±${_windowDays.toInt()} DAYS • ${_lunations.length} EVENTS · TAP TO OPEN CHART)',
+                      _l.featLunTimeline(_windowDays.toInt(), _lunations.length),
                       style: TextStyle(
                         color: AppTheme.textMuted,
                         fontSize: 10,
@@ -324,7 +328,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: Center(
-                      child: Text('No lunations found in range.',
+                      child: Text(_l.featLunNone,
                           style: TextStyle(color: AppTheme.textMuted)),
                     ),
                   )
@@ -387,7 +391,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  isVoc ? 'MOON VOID OF COURSE' : 'MOON IN COURSE',
+                  isVoc ? _l.featLunVoc : _l.featLunInCourse,
                   style: TextStyle(
                     color: isVoc ? AppTheme.error : AppTheme.success,
                     fontSize: 9,
@@ -401,7 +405,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
           if (links.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
-              'LUNATION CONTEXT LINKS',
+              _l.featLunLinks,
               style: TextStyle(
                 color: AppTheme.primaryText,
                 fontSize: 10,
@@ -442,7 +446,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${_kLinkLabels[linkKind] ?? linkKind} • ${_kKindLabels[lKind] ?? lKind}',
+                              '${_linkLabel(_l, linkKind)} • ${_kindLabel(_l, lKind)}',
                               style: TextStyle(
                                 color: isEclipse
                                     ? AppTheme.primaryText
@@ -471,7 +475,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                             ),
                           ),
                           Text(
-                            '${orbDays.toStringAsFixed(1)}d orb',
+                            _l.featLunOrbDays(formatDecimal(orbDays, 1)),
                             style: TextStyle(
                                 color: AppTheme.textMuted, fontSize: 10),
                           ),
@@ -496,8 +500,8 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
     final eventJd = _asDouble(_args?['jdUt']) ?? jd;
     final deltaDays = jd - eventJd;
     final deltaLabel = deltaDays >= 0
-        ? '+${deltaDays.toStringAsFixed(1)}d'
-        : '${deltaDays.toStringAsFixed(1)}d';
+        ? '+${_l.featLunDaysShort(formatDecimal(deltaDays, 1))}'
+        : _l.featLunDaysShort(formatDecimal(deltaDays, 1));
 
     final dateStr = formatJdLocal(jd);
     final nodeOrb = (l['nodeOrb'] as num).toDouble();
@@ -546,7 +550,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                     Row(
                       children: [
                         Text(
-                          (_kKindLabels[kind] ?? kind).toUpperCase(),
+                          _kindLabel(_l, kind).toUpperCase(),
                           style: TextStyle(
                             color: AppTheme.text,
                             fontSize: 13,
@@ -582,7 +586,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
                   ),
                   if (isEclipse)
                     Text(
-                      'Node ${nodeOrb.toStringAsFixed(2)}°',
+                      _l.featLunNode(formatDecimal(nodeOrb, 2)),
                       style: TextStyle(
                         color: AppTheme.error,
                         fontWeight: FontWeight.w600,

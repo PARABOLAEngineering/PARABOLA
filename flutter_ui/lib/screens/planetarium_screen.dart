@@ -9,6 +9,7 @@ import '../utils/civil_time.dart';
 import '../accessibility/astro_semantics.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../planetarium/ar/ar_sky_view.dart';
 import '../planetarium/planetarium_renderer.dart';
@@ -263,7 +264,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       : _chartLabel;
 
   String get _titleLabel => _caseIndex >= 0 && _caseIndex < _caseCharts.length
-      ? '${_caseTitle ?? 'Case'} — ${_caseCharts[_caseIndex].label}'
+      ? '${_caseTitle ?? l10nOf(context).toolPlanCase} — ${_caseCharts[_caseIndex].label}'
       : _chartLabel;
 
   bool get _canFetch => widget.initialScene == null && ParabolaBridge.isAvailable;
@@ -396,7 +397,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       _options = _options.copyWith(showChartOverlay: true);
       _scene = _scene?.withOverlay(_overlay);
     });
-    announceForAccessibility(context, '${c.label} superimposed on the sky.');
+    announceForAccessibility(context, l10nOf(context).toolPlanSuperimposedAnnounce(c.label));
   }
 
   void _arriveAt(int i) {
@@ -412,7 +413,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       _locationName = c.locationName;
       _showAt(c.jdUt, forceKey: true);
     });
-    announceForAccessibility(context, 'Sky of ${c.label}, ${formatChartMoment(c.jdUt, lat: c.lat, lon: c.lon, hasLocation: c.lat != null)}.');
+    announceForAccessibility(context, l10nOf(context).toolPlanSkyOfAnnounce(c.label, formatChartMoment(c.jdUt, lat: c.lat, lon: c.lon, hasLocation: c.lat != null)));
   }
 
   void _hopTo(int i) {
@@ -519,7 +520,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Observer Horizon Location'),
+          title: Text(l10nOf(context).toolPlanObserverHorizonLocation),
           content: SizedBox(
             width: 340,
             child: Column(
@@ -527,9 +528,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
               children: [
                 TextField(
                   controller: ctrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Search city (changes elevation & skyline)',
-                    prefixIcon: Icon(PIcons.search_rounded),
+                  decoration: InputDecoration(
+                    labelText: l10nOf(context).toolPlanSearchCityLabel,
+                    prefixIcon: const Icon(PIcons.search_rounded),
                   ),
                   onChanged: (q) {
                     if (ParabolaBridge.isAvailable && q.trim().isNotEmpty) {
@@ -545,7 +546,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   child: results.isEmpty
                       ? Center(
                           child: Text(
-                            'Type a city name (e.g. Denver, Tokyo, Zermatt)',
+                            l10nOf(context).toolPlanTypeACityNameEGDenverTokyoZermatt,
                             style: TextStyle(
                                 color: AppTheme.textMuted, fontSize: 12),
                           ),
@@ -578,7 +579,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(l10nOf(context).actionCancel),
             ),
           ],
         ),
@@ -611,7 +612,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'PLANETARIUM • $_titleLabel',
+              '${l10nOf(context).toolPlanTitle} • $_titleLabel',
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppTheme.text,
@@ -627,8 +628,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 _locationName != null
                     ? '$_locationName${_scene != null ? ' • ${_scene!.horizonScenery.archetypeLabel}' : ''}'
                     : (_lat != null && _lon != null
-                        ? '${_scene?.horizonScenery.nearestCityName ?? 'Observer'} (${_lat!.toStringAsFixed(2)}°, ${_lon!.toStringAsFixed(2)}°)'
-                        : 'Tap to set Observer Horizon Location'),
+                        ? '${_scene?.horizonScenery.nearestCityName ?? l10nOf(context).toolPlanObserver} (${formatDecimal(_lat!, 2)}°, ${formatDecimal(_lon!, 2)}°)'
+                        : l10nOf(context).toolPlanTapToSetObserverHorizonLocation),
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
               ),
@@ -665,7 +666,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           ),
           if (ParabolaFeatureGates.castingEnabled)
             IconButton(
-              tooltip: 'Cast Planetarium to Wide Display',
+              tooltip: l10nOf(context).toolPlanCastPlanetariumToWideDisplay,
               style: IconButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.padded,
                 minimumSize: Size.square(40),
@@ -678,8 +679,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   viewMode: _mode == PlanetariumMode.solarSystem
                       ? 'planetarium_solar'
                       : 'planetarium_sky',
-                  title: 'PLANETARIUM • $_titleLabel',
-                  subtitle: _locationName ?? 'Geocentric Ephemeris',
+                  title: '${l10nOf(context).toolPlanTitle} • $_titleLabel',
+                  subtitle: _locationName ?? l10nOf(context).toolPlanGeocentric,
                   jdUt: _jdUt,
                   natalJdUt: _natalJd,
                   lat: _lat,
@@ -696,14 +697,14 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           if (_caseCharts.length > 1)
             IconButton(
               key: const Key('planetarium_case_charts_btn'),
-              tooltip: 'Charts in this case',
+              tooltip: l10nOf(context).toolPlanChartsInThisCase,
               visualDensity: AppDensity.compact,
               icon: Icon(PIcons.collections_bookmark_rounded,
                   color: AppTheme.secondary),
               onPressed: _showCaseChartsSheet,
             ),
           IconButton(
-            tooltip: 'Reset Camera View',
+            tooltip: l10nOf(context).toolPlanResetCameraView,
             visualDensity: AppDensity.compact,
             icon: Icon(PIcons.center_focus_strong_rounded,
                 color: AppTheme.text),
@@ -746,13 +747,13 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         alignment: WrapAlignment.spaceBetween,
         children: [
           _modeChip(
-            label: 'NIGHT SKY',
+            label: l10nOf(context).toolPlanNightSky,
             icon: PIcons.nights_stay_rounded,
             selected: _mode == PlanetariumMode.nightSky,
             onTap: () => setState(() => _mode = PlanetariumMode.nightSky),
           ),
           _modeChip(
-            label: 'SOLAR SYSTEM',
+            label: l10nOf(context).toolPlanSolarSystem,
             icon: PIcons.public_rounded,
             selected: _mode == PlanetariumMode.solarSystem,
             onTap: () => setState(() => _mode = PlanetariumMode.solarSystem),
@@ -760,7 +761,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
           if (ParabolaFeatureGates.arSkyCameraEnabled)
             _modeChip(
               chipKey: const Key('planetarium_ar_mode_btn'),
-              label: 'AR CAMERA',
+              label: l10nOf(context).toolPlanArCamera,
               icon: PIcons.view_in_ar_rounded,
               selected: _mode == PlanetariumMode.arSky,
               onTap: () => setState(() => _mode = PlanetariumMode.arSky),
@@ -949,12 +950,12 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   ),
                   child: Text(
                     _hop != null
-                        ? 'Winding to ${_caseCharts[_hop!.targetIndex].label} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon, hasLocation: _lat != null)}'
+                        ? '${l10nOf(context).toolPlanWindingTo(_caseCharts[_hop!.targetIndex].label)} • ${formatChartMoment(_jdUt, lat: _lat, lon: _lon, hasLocation: _lat != null)}'
                         : _mode == PlanetariumMode.nightSky
                         ? (scene.hasObserver
-                            ? 'Az ${_camera.azimuthDeg.toStringAsFixed(0)}° • Alt ${_camera.altitudeDeg.toStringAsFixed(0)}° • LST ${scene.lstDeg.toStringAsFixed(1)}° • ${scene.horizonScenery.archetypeLabel}${_options.translucentGround ? ' • Translucent Ground' : ''}'
-                            : 'RA/Dec Dome • Equator Horizontal')
-                        : 'Orrery Pitch ${_camera.orreryPitchDeg.toStringAsFixed(0)}° • ${_camera.logDistanceScale ? "Log AU" : "Linear AU"}',
+                            ? 'Az ${_camera.azimuthDeg.toStringAsFixed(0)}° • Alt ${_camera.altitudeDeg.toStringAsFixed(0)}° • LST ${scene.lstDeg.toStringAsFixed(1)}° • ${scene.horizonScenery.archetypeLabel}${_options.translucentGround ? ' • ${l10nOf(context).toolPlanTranslucentGround}' : ''}'
+                            : l10nOf(context).toolPlanRaDecDome)
+                        : '${l10nOf(context).toolPlanOrreryPitch(_camera.orreryPitchDeg.toStringAsFixed(0))} • ${_camera.logDistanceScale ? l10nOf(context).toolPlanLogAu : l10nOf(context).toolPlanLinearAu}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -992,14 +993,14 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                         _camBtn('E', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 90, altitudeDeg: 18))),
                         _camBtn('S', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 180, altitudeDeg: 18))),
                         _camBtn('W', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 270, altitudeDeg: 18))),
-                        _camBtn('Zenith', () => setState(() => _camera = _camera.copyWith(altitudeDeg: 88))),
+                        _camBtn(l10nOf(context).toolPlanZenith, () => setState(() => _camera = _camera.copyWith(altitudeDeg: 88))),
                       ]
                     : [
-                        _camBtn('Top', () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 89))),
-                        _camBtn('Oblique', () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 28, orreryYawDeg: -35))),
-                        _camBtn('Edge', () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 4))),
+                        _camBtn(l10nOf(context).toolPlanTop, () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 89))),
+                        _camBtn(l10nOf(context).toolPlanOblique, () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 28, orreryYawDeg: -35))),
+                        _camBtn(l10nOf(context).toolPlanEdge, () => setState(() => _camera = _camera.copyWith(orreryPitchDeg: 4))),
                         _camBtn(
-                          _camera.logDistanceScale ? 'Log AU' : 'Linear AU',
+                          _camera.logDistanceScale ? l10nOf(context).toolPlanLogAu : l10nOf(context).toolPlanLinearAu,
                           () => setState(() => _camera = _camera.copyWith(
                               logDistanceScale: !_camera.logDistanceScale)),
                         ),
@@ -1046,7 +1047,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                           ),
                         ),
                         Text(
-                          'Click to inspect',
+                          l10nOf(context).toolPlanClickToInspect,
                           style: TextStyle(
                             color: AppTheme.textMuted,
                             fontSize: 10,
@@ -1092,7 +1093,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                             ),
                           ),
                           IconButton(
-                            tooltip: 'Clear selection',
+                            tooltip: l10nOf(context).toolPlanClearSelection,
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
                             icon: Icon(PIcons.close_rounded,
@@ -1187,8 +1188,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     key: const Key('planetarium_prev_chart_btn'),
                     icon: PIcons.fast_rewind_rounded,
                     tooltip: _caseIndex > 0
-                        ? 'Wind back to ${_caseCharts[_caseIndex - 1].label}'
-                        : 'No earlier chart in this case',
+                        ? l10nOf(context).toolPlanWindBackTo(_caseCharts[_caseIndex - 1].label)
+                        : l10nOf(context).toolPlanNoEarlierChartInThisCase,
                     onTap: _caseIndex > 0 && (_hop == null || _hop!.targetIndex < _caseIndex)
                         ? () => _hopTo(_caseIndex - 1)
                         : null,
@@ -1200,7 +1201,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   _iconBtn(
                     key: const Key('planetarium_wind_back_btn'),
                     icon: _windDir < 0 ? PIcons.pause_rounded : PIcons.replay_rounded,
-                    tooltip: 'Wind the sky backward',
+                    tooltip: l10nOf(context).toolPlanWindTheSkyBackward,
                     onTap: _hop == null ? () => _wind(-1) : null,
                     active: _windDir < 0,
                   ),
@@ -1217,8 +1218,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     ),
                     label: Text(
                         (_mode == PlanetariumMode.solarSystem ? _playing : _windDir > 0)
-                            ? 'Pause'
-                            : (_mode == PlanetariumMode.solarSystem ? 'Animate' : 'Wind')),
+                            ? l10nOf(context).toolPlanPause
+                            : (_mode == PlanetariumMode.solarSystem ? l10nOf(context).toolPlanAnimate : l10nOf(context).toolPlanWind)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary,
                       foregroundColor: AppTheme.onPrimary,
@@ -1235,15 +1236,15 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 _timeBtn('+1h', () => _stepTime(1.0 / 24.0)),
                 _timeBtn('+1d', () => _stepTime(1.0)),
                 _timeBtn('+30d', () => _stepTime(30.0)),
-                _timeBtn('Now', () => _jumpTo(nowUtcJd())),
-                _timeBtn('Chart Time', () => _jumpTo(_natalJd)),
+                _timeBtn(l10nOf(context).toolPlanNow, () => _jumpTo(nowUtcJd())),
+                _timeBtn(l10nOf(context).toolPlanChartTime, () => _jumpTo(_natalJd)),
                 if (_caseCharts.length > 1)
                   _iconBtn(
                     key: const Key('planetarium_next_chart_btn'),
                     icon: PIcons.fast_forward_rounded,
                     tooltip: _caseIndex < _caseCharts.length - 1
-                        ? 'Wind forward to ${_caseCharts[_caseIndex + 1].label}'
-                        : 'No later chart in this case',
+                        ? l10nOf(context).toolPlanWindForwardTo(_caseCharts[_caseIndex + 1].label)
+                        : l10nOf(context).toolPlanNoLaterChartInThisCase,
                     onTap: _caseIndex < _caseCharts.length - 1 &&
                             (_hop == null || _hop!.targetIndex > _caseIndex)
                         ? () => _hopTo(_caseIndex + 1)
@@ -1263,58 +1264,58 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                       _mode == PlanetariumMode.arSky
                   ? [
                       _layerChip(
-                        'Translucent Ground',
+                        l10nOf(context).toolPlanTranslucentGround,
                         _options.translucentGround,
                         (v) => _options = _options.copyWith(translucentGround: v),
                         chipKey: const Key('planetarium_translucent_ground_chip'),
                         onChangedAnnounce: (v) => announceForAccessibility(
                           context,
                           v
-                              ? 'Translucent ground enabled. Below-horizon planets are visible underfoot.'
-                              : 'Opaque dark-sky horizon restored.',
+                              ? l10nOf(context).toolPlanTranslucentGroundEnabledBelowHorizonPlanetsA
+                              : l10nOf(context).toolPlanOpaqueDarkSkyHorizonRestored,
                         ),
                       ),
-                      _layerChip('Constellations', _options.showConstellations,
+                      _layerChip(l10nOf(context).toolPlanConstellations, _options.showConstellations,
                           (v) => _options = _options.copyWith(showConstellations: v)),
-                      _layerChip('Star Labels', _options.showStarLabels,
+                      _layerChip(l10nOf(context).toolPlanStarLabels, _options.showStarLabels,
                           (v) => _options = _options.copyWith(showStarLabels: v)),
-                      _layerChip('Ecliptic', _options.showEcliptic,
+                      _layerChip(l10nOf(context).toolPlanEcliptic, _options.showEcliptic,
                           (v) => _options = _options.copyWith(showEcliptic: v)),
-                      _layerChip('Equator', _options.showEquator,
+                      _layerChip(l10nOf(context).toolPlanEquator, _options.showEquator,
                           (v) => _options = _options.copyWith(showEquator: v)),
-                      _layerChip('Horizon', _options.showHorizon,
+                      _layerChip(l10nOf(context).toolPlanHorizon, _options.showHorizon,
                           (v) => _options = _options.copyWith(showHorizon: v)),
-                      _layerChip('Houses', _options.showHouses,
+                      _layerChip(l10nOf(context).toolPlanHouses, _options.showHouses,
                           (v) => _options = _options.copyWith(showHouses: v)),
-                      _layerChip('Dark Sky', _options.darkSky,
+                      _layerChip(l10nOf(context).toolPlanDarkSky, _options.darkSky,
                           (v) => _options = _options.copyWith(darkSky: v)),
-                      _layerChip('Angles & Vertex', _options.showAngles,
+                      _layerChip(l10nOf(context).toolPlanAnglesVertex, _options.showAngles,
                           (v) => _options = _options.copyWith(showAngles: v),
                           chipKey: const Key('planetarium_angles_chip')),
-                      _layerChip('Lots', _options.showLots,
+                      _layerChip(l10nOf(context).toolPlanLots, _options.showLots,
                           (v) => _options = _options.copyWith(showLots: v),
                           chipKey: const Key('planetarium_lots_chip')),
-                      _layerChip('Atlas Figures', _options.showConstellationFigures,
+                      _layerChip(l10nOf(context).toolPlanAtlasFigures, _options.showConstellationFigures,
                           (v) => _options = _options.copyWith(showConstellationFigures: v),
                           chipKey: const Key('planetarium_atlas_figures_chip')),
-                      _layerChip('Sign Figures', _options.showSignPictograms,
+                      _layerChip(l10nOf(context).toolPlanSignFigures, _options.showSignPictograms,
                           (v) => _options = _options.copyWith(showSignPictograms: v),
                           chipKey: const Key('planetarium_sign_pictograms_chip')),
-                      _layerChip('Nakshatras', _options.showNakshatraPictograms,
+                      _layerChip(l10nOf(context).toolPlanNakshatras, _options.showNakshatraPictograms,
                           (v) => _options = _options.copyWith(showNakshatraPictograms: v),
                           chipKey: const Key('planetarium_nakshatra_pictograms_chip')),
                       if (_overlay != null)
                         _layerChip(
-                          'Superimpose ${_overlay!.label}',
+                          l10nOf(context).toolPlanSuperimpose(_overlay!.label),
                           _options.showChartOverlay,
                           (v) => _options = _options.copyWith(showChartOverlay: v),
                           chipKey: const Key('planetarium_chart_overlay_chip'),
                         ),
                     ]
                   : [
-                      _layerChip('Orbits', _options.showOrbits,
+                      _layerChip(l10nOf(context).toolPlanOrbits, _options.showOrbits,
                           (v) => _options = _options.copyWith(showOrbits: v)),
-                      _layerChip('Zodiac Sightline', _options.showSightline,
+                      _layerChip(l10nOf(context).toolPlanZodiacSightline, _options.showSightline,
                           (v) => _options = _options.copyWith(showSightline: v)),
                     ],
             ),
@@ -1354,7 +1355,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       children: [
         PopupMenuButton<double>(
           key: const Key('planetarium_window_picker'),
-          tooltip: 'Scrub window',
+          tooltip: l10nOf(context).toolPlanScrubWindow,
           initialValue: _windowHalfDays,
           onSelected: _setWindow,
           itemBuilder: (_) => [
@@ -1384,7 +1385,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             min: lo,
             max: hi,
             label: label,
-            semanticFormatterCallback: (_) => '$label from the centre moment',
+            semanticFormatterCallback: (_) => l10nOf(context).toolPlanFromCentre(label),
             onChanged: (v) {
               _stopWinding();
               setState(() => _showAt(v));
@@ -1430,7 +1431,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
               child: Text(
-                'CHARTS IN THIS CASE',
+                l10nOf(context).toolPlanChartsHeading,
                 style: TextStyle(
                   color: AppTheme.textMuted,
                   fontSize: 11,
@@ -1453,7 +1454,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 trailing: IconButton(
-                  tooltip: 'Superimpose this chart on the sky',
+                  tooltip: l10nOf(context).toolPlanSuperimposeThisChartOnTheSky,
                   isSelected: i == _overlayIndex && _options.showChartOverlay,
                   icon: const Icon(PIcons.layers_outlined),
                   selectedIcon: Icon(PIcons.layers_rounded, color: AppTheme.success),

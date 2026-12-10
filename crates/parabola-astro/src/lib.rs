@@ -21,6 +21,8 @@ pub mod sparse;
 pub mod asteroids;
 pub mod zr;
 pub mod lunations;
+pub mod sky_events;
+pub mod twilight;
 pub mod kp;
 pub mod tajika;
 pub mod fixed_stars;

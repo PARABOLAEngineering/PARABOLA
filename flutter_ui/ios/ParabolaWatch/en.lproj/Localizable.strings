@@ -1,0 +1,45 @@
+/* PARABOLA watch app and complications (shared by both watch targets). */
+"needs_phone" = "Open PARABOLA on your iPhone to send today's sky to the watch.";
+"label_moon" = "Moon";
+"label_phase" = "Phase";
+"label_hour" = "Planetary hour";
+"label_lunation" = "Next lunation";
+"label_transit" = "Your closest transit";
+"label_retro" = "Retrogrades";
+"moon_in" = "Moon in %1$@, %2$d°";
+"moon_in_spoken" = "Moon in %1$@, %2$d degrees";
+"phase_line" = "%1$@, %2$d%% lit";
+"hour_value" = "%1$@ hour";
+"hour_until" = "until %1$@";
+"day_ruler" = "%1$@ day";
+"retro_none" = "All planets direct";
+"label_transit_for" = "Closest transit to %1$@";
+"vault_locked" = "Vault locked. Personal data is hidden.";
+"no_chart" = "No chart followed. Choose one below.";
+"phone_data_age" = "Phone data from %1$@";
+"phone_data_stale" = "Phone data is out of date (%1$@). Open PARABOLA on your iPhone.";
+"action_refresh" = "Refresh from iPhone";
+"action_open_sky" = "Show the current sky on iPhone";
+"action_open_chart" = "Show %1$@ on iPhone";
+"action_follow_heading" = "Follow a chart";
+"action_follow_default" = "Yourself (default)";
+"follow_current" = "%1$@, followed";
+"sent_to_phone" = "Sent to your iPhone. Open PARABOLA there to see it.";
+"queued_for_phone" = "Queued. It reaches your iPhone when it is nearby.";
+"phone_unreachable" = "iPhone not reachable. Try again when it is nearby.";
+"source_phone" = "From your iPhone";
+"widget_moon_name" = "Moon sign and phase";
+"widget_moon_desc" = "The Moon's sign and how much of it is lit.";
+"widget_hour_name" = "Planetary hour";
+"widget_hour_desc" = "The planet ruling this hour and when it ends.";
+"widget_next_name" = "Next sky event";
+"widget_next_desc" = "The next New or Full Moon and your closest transit.";
+/* Comma-separated lists. Zodiac order from Aries. */
+"sign_names" = "Aries,Taurus,Gemini,Cancer,Leo,Virgo,Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces";
+"sign_abbr" = "ARI,TAU,GEM,CAN,LEO,VIR,LIB,SCO,SAG,CAP,AQU,PIS";
+/* Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn. */
+"planet_names" = "Sun,Moon,Mars,Mercury,Jupiter,Venus,Saturn";
+/* As used in "%@ hour" / "%@ day" (Spanish needs "del Sol", "de la Luna"). */
+"planet_of" = "Sun,Moon,Mars,Mercury,Jupiter,Venus,Saturn";
+/* New Moon first. */
+"phase_names" = "New Moon,Waxing Crescent,First Quarter,Waxing Gibbous,Full Moon,Waning Gibbous,Last Quarter,Waning Crescent";

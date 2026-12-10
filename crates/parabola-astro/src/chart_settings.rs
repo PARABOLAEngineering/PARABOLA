@@ -42,7 +42,7 @@ pub(crate) fn sanitize_asteroid_id_list(ids: Vec<i32>, max_len: usize) -> Vec<i3
     let mut out = Vec::new();
     for raw in ids {
         let cid = crate::asteroid_catalog::canonical_body_id(raw);
-        if crate::asteroid_catalog::lookup_asteroid_by_body_id(cid).is_some() && !out.contains(&cid) {
+        if crate::asteroid_catalog::is_known_asteroid(cid) && !out.contains(&cid) {
             out.push(cid);
             if out.len() >= max_len {
                 break;
@@ -212,6 +212,9 @@ pub struct DefaultChartSettings {
     pub show_retrograde_badge: bool,
     #[serde(default = "default_true_flag")]
     pub show_oob_badge: bool,
+    /// Jaimini chara-karaka role (AK, AmK … DK) under each planet glyph.
+    #[serde(default)]
+    pub show_karaka_badges: bool,
 
     #[serde(default = "default_time_precision")]
     pub default_time_precision: String,
@@ -311,6 +314,7 @@ impl Default for DefaultChartSettings {
             planet_glyph_spread_deg: 9.5,
             show_retrograde_badge: true,
             show_oob_badge: true,
+            show_karaka_badges: false,
             default_time_precision: default_time_precision(),
             default_timeline_span: default_timeline_span(),
             show_arabic_parts_default: false,

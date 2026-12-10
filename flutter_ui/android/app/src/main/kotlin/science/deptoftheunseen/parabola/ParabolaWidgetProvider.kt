@@ -54,6 +54,7 @@ object ParabolaWidgetStore {
             .apply()
         refreshAllWidgets(context)
         scheduleNextWindowAlarm(context)
+        WatchSync.push(context, payloadJson)
     }
 
     private const val WALLPAPER_FILE = "widget_wallpaper.png"

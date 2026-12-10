@@ -314,6 +314,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
   BuildContext context,
 ) async {
   final charts = listVaultChartContexts(maxCases: 40);
+  final l10n = l10nOf(context);
   return showModalBottomSheet<ResolvedChartContext>(
     context: context,
     backgroundColor: AppTheme.surface,
@@ -331,10 +332,10 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
                 Icon(PIcons.folder_special_rounded,
                     color: AppTheme.primary, size: 18),
                 const SizedBox(width: 8),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Select Saved Vault Chart',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                    l10n.chartContextPickerTitle,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
                 TextButton.icon(
@@ -343,7 +344,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
                     Navigator.pushNamed(context, '/create_case');
                   },
                   icon: const Icon(PIcons.add, size: 16),
-                  label: const Text('New Case'),
+                  label: Text(l10n.dashNewCaseButton),
                 ),
               ],
             ),
@@ -353,7 +354,7 @@ Future<ResolvedChartContext?> showVaultChartPickerSheet(
             Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
-                'No saved charts in Vault yet. Try Live Sky Now or create a New Case.',
+                l10n.chartContextPickerEmpty,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
               ),
@@ -411,13 +412,14 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
   final latCtrl = TextEditingController(text: lat.toStringAsFixed(4));
   final lonCtrl = TextEditingController(text: lon.toStringAsFixed(4));
   var cityHits = <Map<String, dynamic>>[];
+  final l10n = l10nOf(context);
 
   final result = await showDialog<ResolvedChartContext>(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setDlg) => AlertDialog(
         backgroundColor: AppTheme.surface,
-        title: const Text('Custom Date, Time & City'),
+        title: Text(l10n.chartContextCustomTitle),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -427,8 +429,8 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
               children: [
                 TextField(
                   controller: labelCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Chart / Moment Label',
+                  decoration: InputDecoration(
+                    labelText: l10n.chartContextMomentLabel,
                     isDense: true,
                   ),
                 ),
@@ -499,11 +501,11 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                 TextField(
                   controller: cityCtrl,
                   decoration: InputDecoration(
-                    labelText: 'Search Offline City (GeoNames)',
-                    hintText: 'e.g. Varanasi, Athens, New York',
+                    labelText: l10n.chartContextCitySearchLabel,
+                    hintText: l10n.chartContextCitySearchHint,
                     isDense: true,
                     suffixIcon: IconButton(
-                      tooltip: 'Search cities',
+                      tooltip: l10n.chartContextSearchCitiesTooltip,
                       icon: const Icon(PIcons.search, size: 18),
                       onPressed: () {
                         if (!ParabolaBridge.isAvailable) return;
@@ -570,8 +572,8 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                           decimal: true,
                           signed: true,
                         ),
-                        decoration: const InputDecoration(
-                          labelText: 'Lat (°)',
+                        decoration: InputDecoration(
+                          labelText: l10n.chartContextLatLabel,
                           isDense: true,
                         ),
                       ),
@@ -584,8 +586,8 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                           decimal: true,
                           signed: true,
                         ),
-                        decoration: const InputDecoration(
-                          labelText: 'Lon (°)',
+                        decoration: InputDecoration(
+                          labelText: l10n.chartContextLonLabel,
                           isDense: true,
                         ),
                       ),
@@ -599,7 +601,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.actionCancel),
           ),
           FilledButton(
             onPressed: () {
@@ -622,7 +624,7 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                 ),
               );
             },
-            child: const Text('Apply Context'),
+            child: Text(l10n.chartContextApply),
           ),
         ],
       ),
@@ -653,11 +655,11 @@ class ChartContextSelectorBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = l10nOf(context);
     final sourceBadge = switch (current.sourceKind) {
-      'vault_case' => 'VAULT',
-      'active_tab' => 'TAB',
-      'live_sky' => 'LIVE SKY',
-      'custom' => 'CUSTOM',
-      _ => 'CHART',
+      'vault_case' => l10n.chartContextBadgeVault,
+      'active_tab' => l10n.chartContextBadgeTab,
+      'live_sky' => l10n.chartContextBadgeLiveSky,
+      'custom' => l10n.chartContextBadgeCustom,
+      _ => l10n.chartContextBadgeChart,
     };
 
     return LayoutBuilder(

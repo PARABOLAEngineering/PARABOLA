@@ -1,0 +1,14 @@
+{
+  "sourcesReadButton": "Leer fuentes tradicionales",
+  "sourcesButtonSemantics": "Leer fuentes tradicionales sobre {topic}: {passages} pasajes en {books} libros incluidos",
+  "sourcesPickerTitle": "Leer sobre {topic} en",
+  "sourcesPassageCount": "{count, plural, =1{1 pasaje} other{{count} pasajes}}",
+  "sourcesBookSemantics": "{title}, {author}: {count} pasajes sobre {topic}",
+  "sourcesPassageOf": "Pasaje {index} de {total} sobre {topic}",
+  "sourcesPassageAnnounce": "Pasaje {index} de {total} sobre {topic}, {book}, {location}",
+  "sourcesPrevPassage": "Pasaje anterior",
+  "sourcesNextPassage": "Pasaje siguiente",
+  "sourcesMoreInBook": "Más sobre {topic} en este libro",
+  "sourcesRankedNote": "Ordenados según cuánto dice cada pasaje sobre el tema; los títulos de capítulo que lo nombran cuentan más.",
+  "sourcesOpenFailed": "No se pudo abrir {title}"
+}

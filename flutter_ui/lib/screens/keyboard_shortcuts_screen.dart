@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../accessibility/astro_semantics.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/parabola_l10n.dart';
 import '../services/keymap.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
@@ -17,30 +18,31 @@ class KeyboardShortcutsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final km = KeymapController.instance;
+    final l10n = l10nOf(context);
     return Scaffold(
       key: const Key('keyboard_shortcuts_screen'),
       appBar: AppBar(
-        title: const Text('Keyboard Shortcuts'),
+        title: Text(l10n.setKeysTitle),
         actions: [
           IconButton(
             key: const Key('keymap_export'),
-            tooltip: 'Export shortcuts',
+            tooltip: l10n.setKeysExportTooltip,
             icon: const Icon(PIcons.ios_share_rounded),
             onPressed: () => _export(context),
           ),
           IconButton(
             key: const Key('keymap_import'),
-            tooltip: 'Import shortcuts',
+            tooltip: l10n.setKeysImportTooltip,
             icon: const Icon(PIcons.file_download_outlined),
             onPressed: () => _import(context),
           ),
           PopupMenuButton<String>(
-            tooltip: 'More',
+            tooltip: l10n.setMoreTooltip,
             onSelected: (v) {
-              if (v == 'reset') _say(context, km.resetAll() ?? 'All shortcuts reset to their defaults.');
+              if (v == 'reset') _say(context, km.resetAll() ?? l10n.setKeysResetAllDone);
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'reset', child: Text('Reset all to defaults')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'reset', child: Text(l10n.setKeysResetAll)),
             ],
           ),
         ],
@@ -51,15 +53,14 @@ class KeyboardShortcutsScreen extends StatelessWidget {
           final groups = <String, List<KeyAction>>{};
           for (final a in kKeyActions) {
             groups
-                .putIfAbsent('${a.scope == KeyScope.chart ? 'Chart · ' : ''}${a.group}', () => [])
+                .putIfAbsent('${a.scope == KeyScope.chart ? l10n.setKeysChartGroupPrefix : ''}${a.group}', () => [])
                 .add(a);
           }
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
               Text(
-                '"Mod" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; '
-                'plain keys pause while you type in a text field.',
+                l10n.setKeysIntro,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
               ),
               for (final g in groups.entries) ...[
@@ -102,7 +103,8 @@ class KeyboardShortcutsScreen extends StatelessWidget {
       } catch (_) {}
     }
     if (context.mounted) {
-      _say(context, shared ? 'Shortcuts exported, and copied to the clipboard.' : 'Shortcuts copied to the clipboard as JSON.');
+      final l10n = l10nOf(context);
+      _say(context, shared ? l10n.setKeysExportedShared : l10n.setKeysExportedClipboard);
     }
   }
 
@@ -114,13 +116,13 @@ class KeyboardShortcutsScreen extends StatelessWidget {
           ListTile(
             key: const Key('keymap_import_file'),
             leading: const Icon(PIcons.folder_open_rounded),
-            title: const Text('From a file'),
+            title: Text(l10nOf(ctx).setKeysFromFile),
             onTap: () => Navigator.pop(ctx, 'file'),
           ),
           ListTile(
             key: const Key('keymap_import_clipboard'),
             leading: const Icon(PIcons.content_paste_rounded),
-            title: const Text('From the clipboard'),
+            title: Text(l10nOf(ctx).setKeysFromClipboard),
             onTap: () => Navigator.pop(ctx, 'clipboard'),
           ),
         ]),
@@ -136,7 +138,7 @@ class KeyboardShortcutsScreen extends StatelessWidget {
     }
     if (raw == null || !context.mounted) return;
     final err = KeymapController.instance.importJson(raw);
-    _say(context, err ?? 'Shortcuts imported.');
+    _say(context, err ?? l10nOf(context).setKeysImported);
   }
 }
 
@@ -148,7 +150,8 @@ class _ActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final km = KeymapController.instance;
     final keys = km.bindingsFor(action.id);
-    final spoken = keys.isEmpty ? 'no shortcut' : keys.map(KeyBinding.describe).join(', or ');
+    final l10n = l10nOf(context);
+    final spoken = keys.isEmpty ? l10n.setKeysNoShortcut : keys.map(KeyBinding.describe).join(l10n.setKeysOrSeparator);
     return Semantics(
       container: true,
       label: '${action.label}: $spoken',
@@ -169,19 +172,19 @@ class _ActionRow extends StatelessWidget {
                 key: Key('keymap_chip_${action.id}_$k'),
                 label: Text(KeyBinding.describe(k)),
                 visualDensity: AppDensity.compact,
-                deleteButtonTooltipMessage: 'Remove ${KeyBinding.describe(k)}',
+                deleteButtonTooltipMessage: l10n.setKeysRemoveTooltip(KeyBinding.describe(k)),
                 onDeleted: () => km.setBindings(action.id, [...keys]..remove(k)),
               ),
             IconButton(
               key: Key('keymap_add_${action.id}'),
-              tooltip: 'Add a shortcut for ${action.label}',
+              tooltip: l10n.setKeysAddTooltip(action.label),
               icon: const Icon(PIcons.add, size: 18),
               onPressed: () => _record(context),
             ),
             if (km.isCustomised(action.id))
               IconButton(
                 key: Key('keymap_reset_${action.id}'),
-                tooltip: 'Reset ${action.label} to default',
+                tooltip: l10n.setKeysResetActionTooltip(action.label),
                 icon: const Icon(PIcons.replay_rounded, size: 18),
                 onPressed: () => km.resetAction(action.id),
               ),
@@ -203,12 +206,12 @@ class _ActionRow extends StatelessWidget {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Already in use'),
-          content: Text(
-              '${KeyBinding.describe(binding)} is used by ${clash.map((c) => c.label).join(', ')}. Use it here too?'),
+          title: Text(l10nOf(ctx).setKeysInUseTitle),
+          content: Text(l10nOf(ctx).setKeysInUseBody(
+              KeyBinding.describe(binding), clash.map((c) => c.label).join(', '))),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Use it')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10nOf(ctx).actionCancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10nOf(ctx).setKeysUseIt)),
           ],
         ),
       );
@@ -217,7 +220,7 @@ class _ActionRow extends StatelessWidget {
     final err = km.setBindings(action.id, [...km.bindingsFor(action.id), binding]);
     if (context.mounted) {
       KeyboardShortcutsScreen._say(
-          context, err ?? '${action.label}: ${KeyBinding.describe(binding)} added.');
+          context, err ?? l10nOf(context).setKeysAdded(action.label, KeyBinding.describe(binding)));
     }
   }
 }
@@ -248,21 +251,21 @@ class _RecordDialogState extends State<_RecordDialog> {
         },
         child: AlertDialog(
           key: const Key('keymap_record_dialog'),
-          title: Text('New shortcut for ${widget.action.label}'),
+          title: Text(l10nOf(context).setKeysRecordTitle(widget.action.label)),
           content: Semantics(
             liveRegion: true,
             child: Text(
-              _got == null ? 'Press the keys now.' : KeyBinding.describe(_got!),
+              _got == null ? l10nOf(context).setKeysPressNow : KeyBinding.describe(_got!),
               key: const Key('keymap_record_value'),
               style: TextStyle(color: AppTheme.text, fontSize: _got == null ? 14 : 24, fontWeight: FontWeight.w700),
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(l10nOf(context).actionCancel)),
             FilledButton(
               key: const Key('keymap_record_save'),
               onPressed: _got == null ? null : () => Navigator.pop(context, _got),
-              child: const Text('Save'),
+              child: Text(l10nOf(context).actionSave),
             ),
           ],
         ),

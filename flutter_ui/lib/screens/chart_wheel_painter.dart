@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'dart:math' as math;
@@ -7,7 +8,7 @@ import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
 import '../data/zodiac_kb_catalog.dart' show zodiacCatalogJson;
 import '../theme.dart';
-import '../utils/astro_symbols.dart' show bodyGlyph;
+import '../utils/astro_symbols.dart' show bodyGlyph, appL10n;
 import '../ffi_bridge.dart' show kSignGlyphs;
 import '../widgets/nakshatra_pictograms.dart';
 
@@ -641,6 +642,9 @@ class ChartWheelPainter extends CustomPainter {
   final double planetGlyphSpreadDeg;
   final bool showRetrogradeBadge;
   final bool showOobBadge;
+
+  /// Body name -> Jaimini chara-karaka role, drawn under the glyph; empty hides badges.
+  final Map<String, String> karakaRoles;
   final List<Map<String, dynamic>> arabicParts;
   final bool showArabicPartsOnWheel;
   final List<Map<String, dynamic>> fixedStars;
@@ -697,6 +701,7 @@ class ChartWheelPainter extends CustomPainter {
     double? planetGlyphSpreadDeg,
     bool? showRetrogradeBadge,
     bool? showOobBadge,
+    this.karakaRoles = const {},
     this.arabicParts = const [],
     this.showArabicPartsOnWheel = false,
     this.fixedStars = const [],
@@ -3234,6 +3239,27 @@ class ChartWheelPainter extends CustomPainter {
     double fontSize,
     Color color,
   ) {
+    _drawBodyGlyphInner(canvas, p, center, fontSize, color);
+    final role = karakaRoles[p['name']];
+    if (role != null) {
+      _paintText(
+        canvas,
+        role,
+        Offset(center.dx, center.dy + fontSize * 0.95),
+        color: color.withValues(alpha: 0.9),
+        fontSize: (fontSize * 0.5).clamp(5.5, 10.0),
+        bold: true,
+      );
+    }
+  }
+
+  void _drawBodyGlyphInner(
+    Canvas canvas,
+    Map<String, dynamic> p,
+    Offset center,
+    double fontSize,
+    Color color,
+  ) {
     final body = _bodyKey(p);
     final override = glyphStyle.overrideFor(body);
     final suffix = _suffixFor(p);
@@ -3389,18 +3415,19 @@ class ChartWheelPainter extends CustomPainter {
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
         final radius = size.width / 2;
         final nodes = <CustomPainterSemantics>[];
+        final l = appL10n();
         final ascStr = cusps.length > 1
-            ? 'Ascendant at 9 o\'clock (${formatSpokenSignLon(ascOverride ?? cusps[1])})'
-            : 'Houseless dial';
+            ? l.chartWheelAscAt9(formatSpokenSignLon(ascOverride ?? cusps[1]))
+            : l.chartWheelHouselessDial;
         final mcStr = cusps.length > 10
-            ? ', Midheaven near 12 o\'clock (${formatSpokenSignLon(mcOverride ?? cusps[10])})'
+            ? l.chartWheelMcNear12(formatSpokenSignLon(mcOverride ?? cusps[10]))
             : '';
         nodes.add(
           CustomPainterSemantics(
             rect: Rect.fromCircle(center: Offset(radius, radius), radius: radius * 0.25),
             properties: SemanticsProperties(
               label:
-                  'Astrological chart wheel with ${planets.length} celestial bodies. $ascStr$mcStr.',
+                  l.chartWheelSemantic(planets.length, '$ascStr$mcStr'),
               textDirection: TextDirection.ltr,
             ),
           ),
@@ -3409,10 +3436,10 @@ class ChartWheelPainter extends CustomPainter {
           final ascDeg = ascOverride ?? cusps[1];
           final mcDeg = mcOverride ?? cusps[10];
           final axes = [
-            ('Ascendant (9 o\'clock left horizon)', ascDeg, Offset(8, radius - 14)),
-            ('Midheaven (top meridian)', mcDeg, Offset(radius - 30, 8)),
-            ('Descendant (3 o\'clock right horizon)', (ascDeg + 180.0) % 360.0, Offset(size.width - 56, radius - 14)),
-            ('Imum Coeli (bottom meridian)', (mcDeg + 180.0) % 360.0, Offset(radius - 30, size.height - 32)),
+            (l.chartWheelAxisAsc, ascDeg, Offset(8, radius - 14)),
+            (l.chartWheelAxisMc, mcDeg, Offset(radius - 30, 8)),
+            (l.chartWheelAxisDsc, (ascDeg + 180.0) % 360.0, Offset(size.width - 56, radius - 14)),
+            (l.chartWheelAxisIc, (mcDeg + 180.0) % 360.0, Offset(radius - 30, size.height - 32)),
           ];
           for (final a in axes) {
             nodes.add(
@@ -3493,6 +3520,7 @@ class ChartWheelPainter extends CustomPainter {
       old.planetGlyphSpreadDeg != planetGlyphSpreadDeg ||
       old.showRetrogradeBadge != showRetrogradeBadge ||
       old.showOobBadge != showOobBadge ||
+      !mapEquals(old.karakaRoles, karakaRoles) ||
       old.arabicParts != arabicParts ||
       old.showArabicPartsOnWheel != showArabicPartsOnWheel ||
       old.fixedStars != fixedStars ||

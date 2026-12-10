@@ -301,7 +301,22 @@ pub struct ShareBundleFileEnvelope {
     pub hash8: String,
     pub exported_utc: String,
     pub payload_b64: String,
+    /// Chart photos, by the chart's position in the payload. Bundles only: a QR
+    /// frame cannot hold an image.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub photos: Vec<BundleChartPhoto>,
 }
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BundleChartPhoto {
+    pub chart_index: usize,
+    #[serde(flatten)]
+    pub photo: crate::cases::SharedChartPhoto,
+}
+
+/// Room for a few 25 MiB photos as base64 next to the chart data.
+const MAX_BUNDLE_BYTES: u64 = 96 * 1024 * 1024;
 
 pub fn encode_payload_to_qr_bundle(payload: &SharedPayload) -> Result<ShareQrBundle, String> {
     let (hash8, compressed_bytes, encoded) = compress_and_hash_payload(payload)?;
@@ -492,6 +507,41 @@ pub fn export_share_bundle_file(
     include_zr: bool,
     output_path: &str,
 ) -> Result<(String, String, String), String> {
+    export_share_bundle_file_with_photos(case_id, chart_id, chart, include_notes, include_zr, false, output_path)
+}
+
+/// Source chart ids in payload order (what `chart_index` refers to).
+fn bundle_source_chart_ids(
+    case_id: Option<&str>,
+    chart_id: Option<&str>,
+    inline_chart: bool,
+) -> Vec<(String, String)> {
+    let Some(cid) = case_id.map(str::trim).filter(|s| !s.is_empty()) else {
+        return Vec::new();
+    };
+    let Some(case) = get_case(cid) else {
+        return Vec::new();
+    };
+    // A chart_id names the shared chart (even when its data is also sent inline);
+    // an inline chart without one has no stored photo; otherwise it's the whole case.
+    match chart_id.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(chid) if case.charts.iter().any(|c| c.id == chid) => vec![(cid.to_string(), chid.to_string())],
+        Some(_) => Vec::new(),
+        None if inline_chart => Vec::new(),
+        None => case.charts.iter().map(|c| (cid.to_string(), c.id.clone())).collect(),
+    }
+}
+
+pub fn export_share_bundle_file_with_photos(
+    case_id: Option<&str>,
+    chart_id: Option<&str>,
+    chart: Option<CaseChartInput>,
+    include_notes: bool,
+    include_zr: bool,
+    include_photos: bool,
+    output_path: &str,
+) -> Result<(String, String, String), String> {
+    let inline_chart = chart.is_some();
     let trimmed_out = output_path.trim();
     if trimmed_out.is_empty() {
         return Err("output_path cannot be empty".to_string());
@@ -514,9 +564,22 @@ pub fn export_share_bundle_file(
         hash8: hash8.clone(),
         exported_utc: Utc::now().to_rfc3339(),
         payload_b64,
+        photos: Vec::new(),
     };
+    let mut envelope = envelope;
+    if include_photos {
+        let cases_root = crate::cases::resolve_vault_cases_dir();
+        for (idx, (cid, chid)) in bundle_source_chart_ids(case_id, chart_id, inline_chart).iter().enumerate() {
+            if let Some(photo) = crate::cases::export_chart_photo_in_dir(&cases_root, cid, chid)? {
+                envelope.photos.push(BundleChartPhoto { chart_index: idx, photo });
+            }
+        }
+    }
     let json = serde_json::to_string_pretty(&envelope)
         .map_err(|e| format!("Failed to serialize .parabola bundle: {e}"))?;
+    if json.len() as u64 > MAX_BUNDLE_BYTES {
+        return Err("This bundle is too large to share; try it without photos".to_string());
+    }
     if let Some(parent) = std::path::Path::new(trimmed_out).parent() {
         if !parent.as_os_str().is_empty() {
             std::fs::create_dir_all(parent)
@@ -535,8 +598,8 @@ fn read_bundle_file_text(file_path: &str) -> Result<String, String> {
     }
     let meta = std::fs::metadata(trimmed)
         .map_err(|e| format!("Cannot read .parabola bundle '{trimmed}': {e}"))?;
-    if meta.len() > 4 * 1024 * 1024 {
-        return Err("Bundle file exceeds 4 MB safety limit".to_string());
+    if meta.len() > MAX_BUNDLE_BYTES {
+        return Err("Bundle file exceeds the 96 MB safety limit".to_string());
     }
     std::fs::read_to_string(trimmed)
         .map_err(|e| format!("Failed to read .parabola bundle '{trimmed}': {e}"))
@@ -552,7 +615,19 @@ pub fn import_share_bundle_file(
     target_case_id: Option<&str>,
 ) -> Result<InvestigationCase, String> {
     let text = read_bundle_file_text(file_path)?;
-    import_share_payload(&[text], target_case_id)
+    let photos = serde_json::from_str::<ShareBundleFileEnvelope>(&text)
+        .map(|e| e.photos)
+        .unwrap_or_default();
+    let (mut case, created) = import_share_payload_tracked(&[text], target_case_id)?;
+    let cases_root = crate::cases::resolve_vault_cases_dir();
+    for p in &photos {
+        let Some(chart_id) = created.get(p.chart_index) else { continue };
+        // A bad photo never costs the user the charts themselves.
+        if let Ok(updated) = crate::cases::apply_shared_chart_photo_in_dir(&cases_root, &case.id, chart_id, &p.photo) {
+            case = updated;
+        }
+    }
+    Ok(case)
 }
 
 #[derive(Debug)]
@@ -793,6 +868,14 @@ pub fn import_share_payload(
     raw_inputs: &[String],
     target_case_id: Option<&str>,
 ) -> Result<InvestigationCase, String> {
+    import_share_payload_tracked(raw_inputs, target_case_id).map(|(case, _)| case)
+}
+
+/// Like [import_share_payload], plus the ids of the charts it created, in payload order.
+fn import_share_payload_tracked(
+    raw_inputs: &[String],
+    target_case_id: Option<&str>,
+) -> Result<(InvestigationCase, Vec<String>), String> {
     let inspection = inspect_share_payload(raw_inputs)?;
     let payload = match inspection {
         ShareInspection::Incomplete {
@@ -812,7 +895,13 @@ pub fn import_share_payload(
     match payload {
         SharedPayload::Chart { mut chart, .. } => {
             chart.id = None;
-            if let Some(cid) = target_case_id.map(str::trim).filter(|s| !s.is_empty()) {
+            let before: HashSet<String> = target_case_id
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .and_then(get_case)
+                .map(|c| c.charts.iter().map(|c| c.id.clone()).collect())
+                .unwrap_or_default();
+            let case = if let Some(cid) = target_case_id.map(str::trim).filter(|s| !s.is_empty()) {
                 upsert_case_chart(cid, chart)
             } else {
                 let label = chart.label.clone();
@@ -830,7 +919,9 @@ pub fn import_share_payload(
                     pronouns,
                     Some(chart),
                 )
-            }
+            }?;
+            let created = case.charts.iter().filter(|c| !before.contains(&c.id)).map(|c| c.id.clone()).collect();
+            Ok((case, created))
         }
         SharedPayload::Case {
             title,
@@ -921,7 +1012,7 @@ pub fn import_share_payload(
                 }
             }
 
-            Ok(current)
+            Ok((current, created_chart_ids))
         }
     }
 }
@@ -2216,6 +2307,117 @@ mod tests {
         let tampered_path = tmp.join("tampered.parabola");
         fs::write(&tampered_path, tampered).unwrap();
         assert!(inspect_share_bundle_file(tampered_path.to_str().unwrap()).is_err());
+
+        unsafe {
+            std::env::remove_var("PARABOLA_VAULT_DIR");
+        }
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn chart_photos_travel_by_move_bundle_lan_and_backup() {
+        let _guard = VAULT_TEST_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let tmp = std::env::temp_dir().join(format!("parabola_photo_routes_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(tmp.join("cases")).unwrap();
+        unsafe {
+            std::env::set_var("PARABOLA_VAULT_DIR", &tmp);
+        }
+        let root = crate::cases::resolve_vault_cases_dir();
+        let chart = |label: &str| CaseChartInput {
+            label: label.to_string(),
+            role: "natal".to_string(),
+            year: 1990,
+            month: Some(1),
+            day: Some(2),
+            time_type: "NOON".to_string(),
+            ..Default::default()
+        };
+        let png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+        let photo_bytes = |case: &crate::cases::InvestigationCase, chart_id: &str| {
+            let p = case.charts.iter().find(|c| c.id == chart_id).and_then(|c| c.photo.clone())?;
+            crate::cases::read_case_media_bytes_in_dir(&root, &case.id, &p.media_id).ok().map(|(_, b)| (p.alt_text, b))
+        };
+
+        let a = create_case("Ada", "person", "", vec![], None, Some(chart("Ada"))).unwrap();
+        let ada = a.charts[0].id.clone();
+        let a = crate::cases::attach_case_media_bytes_in_dir(&root, &a.id, "ada.png", png, "").unwrap();
+        let media = a.media[0].id.clone();
+        let a = crate::cases::set_chart_photo_in_dir(&root, &a.id, &ada, Some(&media), "Ada smiling").unwrap();
+        let (_, original) = photo_bytes(&a, &ada).unwrap();
+
+        // 1. Move to another case: the photo is copied into the new case's media.
+        let b = create_case("Other", "person", "", vec![], None, None).unwrap();
+        let copied = crate::cases::move_chart_between_cases_in_dir(&root, &a.id, &ada, &b.id, true).unwrap();
+        let (alt, bytes) = photo_bytes(&copied.target_case, &copied.chart.id).expect("moved chart keeps its photo");
+        assert_eq!((alt.as_str(), &bytes), ("Ada smiling", &original));
+
+        // 2. Bundle (Quick Share / AirDrop): single chart and whole case; opt-out sends none.
+        for (chart_id, expect_photo) in [(Some(ada.as_str()), true), (None, true)] {
+            let path = tmp.join("ada.parabola");
+            export_share_bundle_file_with_photos(Some(&a.id), chart_id, None, true, true, true, path.to_str().unwrap()).unwrap();
+            let imported = import_share_bundle_file(path.to_str().unwrap(), None).unwrap();
+            let got = photo_bytes(&imported, &imported.charts[0].id);
+            assert_eq!(got.is_some(), expect_photo);
+            assert_eq!(got.unwrap().1, original);
+        }
+        let path = tmp.join("no_photo.parabola");
+        export_share_bundle_file_with_photos(Some(&a.id), Some(&ada), None, true, true, false, path.to_str().unwrap()).unwrap();
+        assert!(!fs::read_to_string(&path).unwrap().contains("dataBase64"));
+        let imported = import_share_bundle_file(path.to_str().unwrap(), None).unwrap();
+        assert!(imported.charts[0].photo.is_none());
+
+        // 3. LAN handoff: the sender fills the photo in and drops its local ids.
+        let handoff = crate::lan_sync::LanDocumentHandoff {
+            kind: "chart_handoff".to_string(),
+            open_immediately: false,
+            target_case_id: None,
+            title: None,
+            filename: None,
+            chart: Some(crate::cases::record_to_chart_input(&a.charts[0])),
+            calculation: None,
+            bundle_inputs: None,
+            content_base64: None,
+            photo: None,
+            source_case_id: Some(a.id.clone()),
+            source_chart_id: Some(ada.clone()),
+        };
+        let wire = crate::lan_sync::prepare_outgoing_handoff_in_root(&tmp, &handoff);
+        assert!(wire.photo.is_some() && wire.source_case_id.is_none() && wire.source_chart_id.is_none());
+        let other = std::env::temp_dir().join(format!("parabola_photo_routes_peer_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&other);
+        let got = crate::lan_sync::ingest_lan_document_handoff_in_root(&other, &wire).unwrap();
+        let peer_case = crate::cases::get_case_in_dir(&other.join("cases"), got.case_id.as_deref().unwrap()).unwrap();
+        let p = peer_case.charts[0].photo.clone().expect("LAN receiver gets the photo");
+        assert_eq!(p.alt_text, "Ada smiling");
+        let _ = fs::remove_dir_all(&other);
+
+        // 4. Chart-scoped backup: the chart's photo, and only it, comes along.
+        let a = crate::cases::attach_case_media_bytes_in_dir(&root, &a.id, "private.png", png, "").unwrap();
+        let backup = tmp.join("ada.parabola-backup");
+        crate::backup::create_vault_backup_with_options_in_root(
+            &tmp,
+            Some(backup.to_str().unwrap()),
+            Some("Ada only"),
+            Some(true),
+            None,
+            Some(crate::backup::BackupScope { case_ids: vec![a.id.clone()], chart_ids: vec![ada.clone()], ..Default::default() }),
+            None,
+        )
+        .unwrap();
+        let fresh = std::env::temp_dir().join(format!("parabola_photo_routes_restore_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&fresh);
+        fs::create_dir_all(&fresh).unwrap();
+        crate::backup::restore_vault_backup_with_auth_in_root(&fresh, backup.to_str().unwrap(), crate::backup::RestoreMode::Merge, None, None).unwrap();
+        let restored = crate::cases::get_case_in_dir(&fresh.join("cases"), &a.id).unwrap();
+        assert_eq!(restored.media.len(), 1, "only the photo, not the case's other media");
+        let p = restored.charts.iter().find(|c| c.id == ada).and_then(|c| c.photo.clone()).unwrap();
+        let (_, b) = crate::cases::read_case_media_bytes_in_dir(&fresh.join("cases"), &a.id, &p.media_id).unwrap();
+        assert_eq!(b, original);
+        let _ = fs::remove_dir_all(&fresh);
 
         unsafe {
             std::env::remove_var("PARABOLA_VAULT_DIR");

@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
@@ -41,6 +43,18 @@ const stickerStudioIcons = <String, String>{
   'glyph_pluto': '♇ Pluto',
   'glyph_chiron': '⚷ Chiron',
 };
+
+String _colourName(AppLocalizations l, String en) => switch (en) {
+      'Cyan' => l.toolStickerColourCyan,
+      'Violet' => l.toolStickerColourViolet,
+      'Pink' => l.toolStickerColourPink,
+      'Rose' => l.toolStickerColourRose,
+      'Ember' => l.toolStickerColourEmber,
+      'Gold' => l.toolStickerColourGold,
+      'Mint' => l.toolStickerColourMint,
+      'Periwinkle' => l.toolStickerColourPeriwinkle,
+      _ => en,
+    };
 
 const _accents = <int, String>{
   0xFF00F0FF: 'Cyan',
@@ -183,7 +197,7 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
         altText: (out?['altText'] as String?) ?? '',
         deepLinkUri: (out?['deepLinkUri'] as String?) ?? 'parabola://v1/sticker?template=$_base',
       );
-      _say(ok ? 'Opened the share sheet.' : 'Couldn\'t open a share target.');
+      _say(ok ? l10nOf(context).toolStickerShareOpened : l10nOf(context).toolStickerShareFailed);
     } catch (e) {
       _say('$e');
     } finally {
@@ -198,9 +212,9 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
 
   Future<void> _addToPack() async {
     final mine = AppThemeController.instance.workspacePreferences.customStickers;
-    if (mine.length >= 48) return _say('Your pack is full (48). Remove one first.');
+    if (mine.length >= 48) return _say(l10nOf(context).toolStickerPackFull(48));
     _savePrefs([...mine, _spec]);
-    await _syncPack('Added to your sticker pack.');
+    await _syncPack(l10nOf(context).toolStickerAdded);
   }
 
   Future<void> _syncPack(String done) async {
@@ -208,7 +222,7 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
     try {
       final m = await ParabolaPlatformService.instance.stageNativeStickerPack(
           jdUt: _jd > 0 ? _jd : nowUtcJd(), lat: _lat, lon: _lon);
-      _say(m == null ? 'Saved. The keyboard pack syncs on a phone.' : done);
+      _say(m == null ? l10nOf(context).toolStickerSavedPhoneSync : done);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -217,7 +231,7 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
   void _say(String msg) {
     if (!mounted) return;
     setState(() => _status = msg);
-    SemanticsService.sendAnnouncement(View.of(context), msg, TextDirection.ltr);
+    SemanticsService.sendAnnouncement(View.of(context), msg, Directionality.of(context));
   }
 
   @override
@@ -229,10 +243,10 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
     return Scaffold(
       key: const Key('sticker_studio_screen'),
       backgroundColor: AppTheme.background,
-      appBar: AppBar(title: const Text('Sticker Studio')),
+      appBar: AppBar(title: Text(l10nOf(context).toolStickerStickerStudio)),
       body: SafeArea(
         child: !ParabolaBridge.isAvailable
-            ? Center(child: Text('Stickers need the PARABOLA core.', style: TextStyle(color: AppTheme.textMuted)))
+            ? Center(child: Text(l10nOf(context).toolStickerStickersNeedTheParabolaCore, style: TextStyle(color: AppTheme.textMuted)))
             : wide
                 ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(flex: 5, child: Padding(padding: const EdgeInsets.all(24), child: preview)),
@@ -255,7 +269,7 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
               child: Text(t, style: TextStyle(color: AppTheme.textMuted, fontSize: 12, fontWeight: FontWeight.w700))),
         );
     return [
-      label('START FROM'),
+      label(l10nOf(context).toolStickerStartFrom),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final b in _bases)
           ChoiceChip(
@@ -265,27 +279,27 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
             onSelected: (_) => _pickBase('${b['id']}'),
           ),
       ]),
-      label('WORDS'),
+      label(l10nOf(context).toolStickerWords),
       TextField(
         key: const Key('studio_banner'),
         controller: _banner,
         maxLength: 18,
         inputFormatters: [_stickerText],
-        decoration: const InputDecoration(
-            labelText: 'Big text', hintText: 'Leave empty for the original', helperText: 'Letters, numbers and basic punctuation'),
+        decoration: InputDecoration(
+            labelText: l10nOf(context).toolStickerBigText, hintText: l10nOf(context).toolStickerLeaveEmpty, helperText: l10nOf(context).toolStickerAllowedChars),
       ),
       TextField(
         key: const Key('studio_tagline'),
         controller: _tagline,
         maxLength: 34,
         inputFormatters: [_stickerText],
-        decoration: const InputDecoration(labelText: 'Small text', hintText: 'Leave empty for the original'),
+        decoration: InputDecoration(labelText: l10nOf(context).toolStickerSmallText, hintText: l10nOf(context).toolStickerLeaveEmpty),
       ),
-      label('ICON'),
+      label(l10nOf(context).toolStickerIcon),
       Wrap(spacing: 6, runSpacing: 6, children: [
         ChoiceChip(
             key: const Key('studio_icon_default'),
-            label: const Text('Original'),
+            label: Text(l10nOf(context).toolStickerOriginal),
             selected: _icon == null,
             onSelected: (_) => setState(() {
                   _icon = null;
@@ -294,7 +308,7 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
         for (final e in stickerStudioIcons.entries)
           ChoiceChip(
             key: Key('studio_icon_${e.key}'),
-            label: Text(e.value),
+            label: Text(localizeAstroPhrase(l10nOf(context), e.value)),
             selected: _icon == e.key,
             onSelected: (_) => setState(() {
               _icon = e.key;
@@ -302,16 +316,16 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
             }),
           ),
       ]),
-      label('COLOUR'),
+      label(l10nOf(context).toolStickerColour),
       Wrap(spacing: 10, runSpacing: 10, children: [
-        _Swatch(color: null, name: 'Original', selected: _accent == null, onTap: () => setState(() {
+        _Swatch(color: null, name: l10nOf(context).toolStickerOriginal, selected: _accent == null, onTap: () => setState(() {
               _accent = null;
               _render();
             })),
         for (final e in _accents.entries)
           _Swatch(
               color: Color(e.key),
-              name: e.value,
+              name: _colourName(l10nOf(context), e.value),
               selected: _accent == e.key,
               onTap: () => setState(() {
                     _accent = e.key;
@@ -324,13 +338,13 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
           key: const Key('studio_share_btn'),
           onPressed: _busy || _png == null ? null : _share,
           icon: const Icon(PIcons.ios_share_rounded, size: 18),
-          label: const Text('Share'),
+          label: Text(l10nOf(context).toolStickerShare),
         ),
         OutlinedButton.icon(
           key: const Key('studio_add_to_pack_btn'),
           onPressed: _busy || _png == null ? null : _addToPack,
           icon: const Icon(PIcons.add_rounded, size: 18),
-          label: const Text('Add to my sticker pack'),
+          label: Text(l10nOf(context).toolStickerAddToMyStickerPack),
         ),
       ]),
       if (_status != null)
@@ -338,9 +352,9 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
           padding: const EdgeInsets.only(top: 10),
           child: Text(_status!, key: const Key('studio_status'), style: TextStyle(color: AppTheme.textMuted)),
         ),
-      label('MY PACK (${mine.length})'),
+      label(l10nOf(context).toolStickerMyPack(mine.length)),
       if (mine.isEmpty)
-        Text('Stickers you add show up in your keyboard and Messages sticker pack.',
+        Text(l10nOf(context).toolStickerStickersYouAddShowUpInYourKeyboardAndMessage,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
       for (var i = 0; i < mine.length; i++)
         ListTile(
@@ -352,11 +366,11 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
           subtitle: Text('${mine[i]['tagline'] ?? _titleOf(mine[i]['template'])}',
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
           trailing: IconButton(
-            tooltip: 'Remove from pack',
+            tooltip: l10nOf(context).toolStickerRemoveFromPack,
             icon: const Icon(PIcons.delete_outline_rounded),
             onPressed: () {
               _savePrefs([...mine]..removeAt(i));
-              _syncPack('Removed from your sticker pack.');
+              _syncPack(l10nOf(context).toolStickerRemoved);
             },
           ),
         ),
@@ -407,7 +421,7 @@ class _Swatch extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         button: true,
         selected: selected,
-        label: '$name colour',
+        label: l10nOf(context).toolStickerColourSemantics(name),
         child: Tooltip(
           message: name,
           child: InkResponse(

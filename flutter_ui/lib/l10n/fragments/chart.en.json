@@ -1,0 +1,1335 @@
+{
+  "chartTwilightTitle": "TWILIGHT CHART",
+  "chartTwilightSunAbove": "Twilight chart: the Sun is {deg}° above the horizon, {when} ({phase}).",
+  "@chartTwilightSunAbove": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTwilightSunBelow": "Twilight chart: the Sun is {deg}° below the horizon, {when} ({phase}).",
+  "@chartTwilightSunBelow": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTwilightAtSunrise": "at sunrise",
+  "chartTwilightAtSunset": "at sunset",
+  "chartTwilightBeforeSunrise": "{count, plural, =1{1 minute before sunrise} other{{count} minutes before sunrise}}",
+  "@chartTwilightBeforeSunrise": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTwilightAfterSunrise": "{count, plural, =1{1 minute after sunrise} other{{count} minutes after sunrise}}",
+  "@chartTwilightAfterSunrise": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTwilightBeforeSunset": "{count, plural, =1{1 minute before sunset} other{{count} minutes before sunset}}",
+  "@chartTwilightBeforeSunset": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTwilightAfterSunset": "{count, plural, =1{1 minute after sunset} other{{count} minutes after sunset}}",
+  "@chartTwilightAfterSunset": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTwilightPhaseCivil": "civil twilight",
+  "chartTwilightPhaseNautical": "nautical twilight",
+  "chartTwilightPhaseAstronomical": "astronomical twilight",
+  "chartTwilightByAltitudeDay": "By altitude this is a day chart",
+  "chartTwilightByAltitudeNight": "By altitude this is a night chart",
+  "chartTwilightAmbiguousTail": ", but authors disagree this close to the horizon: compare the lots both ways.",
+  "chartTwilightSunriseSunset": "Sunrise {sunrise} · Sunset {sunset}",
+  "@chartTwilightSunriseSunset": {
+    "placeholders": {
+      "sunrise": {
+        "type": "String"
+      },
+      "sunset": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTwilightDawn": "Dawn",
+  "chartTwilightDusk": "Dusk",
+  "chartTwilightLot": "Lot",
+  "chartTwilightAsDayChart": "As a day chart",
+  "chartTwilightAsNightChart": "As a night chart",
+  "chartContextPickerTitle": "Select Saved Vault Chart",
+  "chartContextPickerEmpty": "No saved charts in Vault yet. Try Live Sky Now or create a New Case.",
+  "chartContextCustomTitle": "Custom Date, Time & City",
+  "chartContextMomentLabel": "Chart / Moment Label",
+  "chartContextCitySearchLabel": "Search Offline City (GeoNames)",
+  "chartContextCitySearchHint": "e.g. Varanasi, Athens, New York",
+  "chartContextSearchCitiesTooltip": "Search cities",
+  "chartContextLatLabel": "Lat (°)",
+  "chartContextLonLabel": "Lon (°)",
+  "chartContextApply": "Apply Context",
+  "chartContextBadgeVault": "VAULT",
+  "chartContextBadgeTab": "TAB",
+  "chartContextBadgeLiveSky": "LIVE SKY",
+  "chartContextBadgeCustom": "CUSTOM",
+  "chartContextBadgeChart": "CHART",
+  "chartTabsOpenNewTitle": "Open New Chart Tab",
+  "chartTabsCurrentSkyNow": "Current Sky (Now)",
+  "chartTabsCurrentSkyCaseHint": "Opens unsaved transit/moment tab or save into case",
+  "chartTabsCurrentSkyScratchHint": "Opens in a new unsaved scratch tab",
+  "chartTabsMassImport": "Mass Import / Paste / AI Extract",
+  "chartTabsMassImportHint": "Import from rival apps, URLs, or text into tabs",
+  "chartTabsChartsInCase": "CHARTS IN THIS CASE",
+  "chartTabsOpenTabsTitle": "Open Chart Tabs ({count})",
+  "@chartTabsOpenTabsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabsSavedIn": "Saved in {caseTitle}",
+  "@chartTabsSavedIn": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTabsCaseFallback": "Case",
+  "chartTabsUnsavedTab": "Unsaved chart tab",
+  "chartTabsCloseTab": "Close tab",
+  "chartTabsCaseSubtitle": "Case: {caseTitle}",
+  "@chartTabsCaseSubtitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTabsScratchWorkspace": "Unsaved Scratch Workspace",
+  "chartTabsTitle": "Chart Tabs",
+  "chartTabsMoveAttach": "Move / Attach / Unattach",
+  "chartTabsSaveToCase": "Save Chart to Case",
+  "chartTabsSwitchTooltip": "Switch open chart tabs ({count})",
+  "@chartTabsSwitchTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabsOpenNewTooltip": "Open new chart tab",
+  "chartTabsNoneOpen": "No chart tabs open.",
+  "chartTabsOpenTab": "Open Chart Tab",
+  "chartHouseN": "House {n}",
+  "@chartHouseN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStageModeAcgGlobe": "ASTROCARTOGRAPHY GLOBE",
+  "chartStageModeNightSky": "NIGHT SKY PLANETARIUM",
+  "chartStageModeOrrery": "SOLAR SYSTEM ORRERY",
+  "chartStageModeSynastry": "SYNASTRY STAGE",
+  "chartStageModeZr": "ZODIACAL RELEASING",
+  "chartStageModeYearEphemeris": "ANNUAL EPHEMERIS",
+  "chartStageModeWheel": "NATAL & TRANSIT WHEEL",
+  "chartStageDefaultTitle": "PARABOLA STAGE",
+  "chartStageFrozen": "FROZEN",
+  "chartStageWideDisplay": "WIDE DISPLAY",
+  "chartStageClosePreview": "Close Preview",
+  "chartStageZrEmpty": "Select a chart with location & birth time to display L1 Zodiacal Releasing chapters.",
+  "chartStageSpotlight": "SPOTLIGHT: {name}",
+  "@chartStageSpotlight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStagePlanetaryPositions": "PLANETARY POSITIONS",
+  "chartStageGeometryReady": "Chart geometry ready ({where}) • Adjust via phone remote.",
+  "@chartStageGeometryReady": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStageHouseless": "Houseless",
+  "chartStageBody": "Body",
+  "chartStageKeyAspects": "KEY ASPECTS",
+  "chartStageHermeticLots": "HERMETIC LOTS",
+  "chartStageNoBirthplace": "No birthplace (sky only)",
+  "chartStageSkyRightNow": "The sky right now",
+  "chartStagePaused": "PAUSED",
+  "chartStageSwitchViewsHint": "◀ ▶ on your phone to switch views",
+  "chartStageBigSun": "SUN",
+  "chartStageBigMoon": "MOON",
+  "chartStageBigRising": "RISING",
+  "chartStagePlanets": "PLANETS",
+  "chartStageTightestAspects": "TIGHTEST ASPECTS",
+  "chartStageTvChart": "Chart",
+  "chartStageTvGlobe": "Globe",
+  "chartStageTvNightSky": "Night Sky",
+  "chartStageTvOrrery": "Orrery",
+  "chartStageTvReleasing": "Releasing",
+  "chartActualSkyUnavailable": "The actual sky is not available for this chart.",
+  "chartDashaAlertsSubscribed": "Subscribed to {system} Dasha alerts for this chart.",
+  "@chartDashaAlertsSubscribed": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDashaAlertsUnsubscribed": "Unsubscribed from Dasha alerts for this chart.",
+  "chartDashaAlertsError": "Could not update Dasha alert subscription: {error}",
+  "@chartDashaAlertsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOuterRingAdded": "Added {utc} as outer transit ring on original chart",
+  "@chartOuterRingAdded": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSaved": "Saved",
+  "chartOuterRingSaved": "Saved outer transit ring \"{label}\" to Case",
+  "@chartOuterRingSaved": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaSaved": "Saved {varga} to chart",
+  "@chartVargaSaved": {
+    "placeholders": {
+      "varga": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOpenDesktopWindow": "Open in New Desktop Window",
+  "chartSpokenBriefingTooltip": "Spoken Chart Briefing & Clock-Face Wheel",
+  "chartCastTooltip": "Cast / Wide TV Stage",
+  "chartTechniquesTooltip": "Astrological Techniques",
+  "chartTechZr": "Zodiacal Releasing",
+  "chartTechDashas": "Vedic Dashas (Vimshottari)",
+  "chartTechAcg": "Astrocartography",
+  "chartTechLunations": "Lunations & Eclipses",
+  "chartTechPlanetarium": "Live Planetarium",
+  "chartTechPatterns": "Pattern & Aspect Search",
+  "chartTechTimeline": "Full Timeline Scrubber",
+  "chartTechSidereal": "Sidereal Observatory",
+  "chartTechYearEphemeris": "Year Ephemeris (Last Resort)",
+  "chartTechExport": "Export / Send to Drive or LAN",
+  "chartTechHumanDesign": "Human Design",
+  "chartMoreMenuTooltip": "Chart Style, Lenses & Options",
+  "chartMenuWallpaper": "Wallpaper & Frosted Glass",
+  "chartMenuContributeKb": "Contribute to KB",
+  "chartMenuHideLots": "Hide Lots (Fortune/Spirit)",
+  "chartMenuShowLots": "Show Lots (Fortune/Spirit)",
+  "chartMenuHideArabicParts": "Hide Arabic Parts Catalog",
+  "chartMenuShowArabicParts": "Arabic Parts Catalog (150+)",
+  "chartMenuHideFixedStars": "Hide Fixed Stars on Wheel",
+  "chartMenuShowFixedStars": "Show Fixed Stars on Wheel",
+  "chartMenuHideMidpoints": "Hide All Midpoints",
+  "chartMenuShowMidpoints": "Show All Midpoints",
+  "chartMenuHideAspectLines": "Hide Aspect Lines",
+  "chartMenuShowAspectLines": "Show Aspect Lines",
+  "chartHideTransits": "Hide Transits",
+  "chartShowTransits": "Show Transits",
+  "chartMenuAddWoundRing": "Add Wound as Outer Transit Ring",
+  "chartMenuSaveWound": "Save Wound Chart to Case / Tab",
+  "chartMenuShareQr": "Share via QR",
+  "chartMenuHouseZodiac": "House & Zodiac Settings",
+  "chartMenuOpenNewTab": "Open in New Tab",
+  "chartMenuDefaultSettings": "Default Chart Settings (35+)",
+  "chartMenuAlertsRole": "Alerts, Client Role & Contact",
+  "chartToggleShown": "{what} shown",
+  "@chartToggleShown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "chartToggleHidden": "{what} hidden",
+  "@chartToggleHidden": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAnnounceNow": "Now",
+  "chartToggleLots": "Lots",
+  "chartToggleAsteroids": "Asteroids",
+  "chartToggleFixedStars": "Fixed stars",
+  "chartToggleMidpoints": "Midpoints",
+  "chartUncertaintyWindow": "TIME UNCERTAINTY WINDOW (±{hours}h)",
+  "@chartUncertaintyWindow": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "chartHouselessWindow": "HOUSELESS CHART • ±{hours}h WINDOW",
+  "@chartHouselessWindow": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "chartBiwheelBanner": "BIWHEEL: {inner} × {outer}",
+  "@chartBiwheelBanner": {
+    "placeholders": {
+      "inner": {
+        "type": "String"
+      },
+      "outer": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSwap": "Swap",
+  "chartOuterRingBanner": "OUTER TRANSIT RING: {inner} × {utc}",
+  "@chartOuterRingBanner": {
+    "placeholders": {
+      "inner": {
+        "type": "String"
+      },
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOuterRingsBanner": "{count} OUTER RINGS • {inner}",
+  "@chartOuterRingsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "inner": {
+        "type": "String"
+      }
+    }
+  },
+  "chartClearAll": "Clear All",
+  "chartRingOuter": "Outer",
+  "chartRingN": "Ring {n}",
+  "@chartRingN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chartRingOpenTooltip": "Open transit ring in standalone tab",
+  "chartRingRemoveTooltip": "Remove outer transit ring",
+  "chartLiveTransitsRing": "Live Transits Ring: {utc}",
+  "@chartLiveTransitsRing": {
+    "placeholders": {
+      "utc": {
+        "type": "String"
+      }
+    }
+  },
+  "chartHideLive": "Hide Live",
+  "chartRingLive": "Live {moment}",
+  "@chartRingLive": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "chartHubTitle": "Computation Hub",
+  "chartHubSubtitle": "Releasing · Dashas · ACG · Lunations · Planetarium · Ephemeris",
+  "chartHubZrSubtitle": "L1–L8 periods, loosing of the bond and peak years",
+  "chartHubDashas": "Dashas",
+  "chartHubDashasSubtitle": "Vimshottari and other life-period timelines",
+  "chartHubAcgSubtitle": "MC/IC/ASC/DSC lines and spherical parans",
+  "chartHubLunations": "Lunations",
+  "chartHubLunationsSubtitle": "New and full moons, eclipses, void-of-course windows",
+  "chartHubPlanetarium": "Planetarium",
+  "chartHubPlanetariumSubtitle": "Local sky dome and 3D heliocentric orbit view",
+  "chartHubYearEphemeris": "Year Ephemeris",
+  "chartHubYearEphemerisSubtitle": "Twelve months of positions for this location",
+  "chartHubPatternSearch": "Pattern Search",
+  "chartHubPatternSearchSubtitle": "Multi-condition temporal research queries",
+  "chartHubTimeline": "Timeline Scrubber",
+  "chartHubTimelineSubtitle": "Scrub epochs and broadcast them across linked tabs",
+  "chartStyleWheel": "Wheel",
+  "chartStyleWheelSemantic": "Wheel chart",
+  "chartStyleNorthSq": "North Sq",
+  "chartStyleNorthSqSemantic": "North Indian square chart",
+  "chartStyleSouthSq": "South Sq",
+  "chartStyleSouthSqSemantic": "South Indian square chart",
+  "chartStyleSky": "Sky",
+  "chartStyleSkySemantic": "Actual sky, constellations along the ecliptic",
+  "chartNakshatras": "Nakshatras",
+  "chartVedicLabelAbbr": "Planet abbreviations",
+  "chartVedicLabelGlyphs": "Planet glyphs",
+  "chartVedicLabelBoth": "Glyphs and abbreviations",
+  "chartVargaBackToD1": "Back to the birth chart, D1",
+  "chartVargaCurrentSemantic": "Divisional chart {code}, {name}. Choose another",
+  "@chartVargaCurrentSemantic": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVargaChooseSemantic": "Choose a divisional chart, D1 to D150",
+  "chartDashaBalance": "Balance: {balance}",
+  "@chartDashaBalance": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLahiriSidereal": "Lahiri Sidereal",
+  "chartWheelNotesOnTooltip": "Wheel notes appear when you point at or tap the wheel — tap to hide them",
+  "chartWheelNotesOffTooltip": "Wheel notes are hidden — tap to show them",
+  "chartWheelNotes": "Wheel notes",
+  "chartWheelNotesOff": "Wheel notes off",
+  "chartSettingsSourceReceivedTooltip": "{source} active — tap to preview with My Defaults",
+  "@chartSettingsSourceReceivedTooltip": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSettingsSourceMineTooltip": "Using My Defaults — tap to restore {source}",
+  "@chartSettingsSourceMineTooltip": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSettingsReceived": "Received",
+  "chartSettingsMyDefaults": "My Defaults",
+  "chartSettingsReceivedDefaults": "Received Defaults",
+  "chartTransitsHideTooltip": "Hide transits to view clean primary chart",
+  "chartTransitsShowTooltip": "Show transits on natal chart",
+  "chartTransits": "Transits",
+  "chartQuickSettingsSemantic": "Chart settings: {houses} houses, {zodiac}, {count, plural, =1{1 body} other{{count} bodies}}",
+  "@chartQuickSettingsSemantic": {
+    "placeholders": {
+      "houses": {
+        "type": "String"
+      },
+      "zodiac": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartBodiesCount": "{count, plural, =1{1 body} other{{count} bodies}}",
+  "@chartBodiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartPanelBiwheelCrossAspects": "BIWHEEL CROSS-ASPECTS",
+  "chartPanelOuterRingAspects": "OUTER TRANSIT RING ASPECTS",
+  "chartPanelRelevantTransits": "RELEVANT TRANSITS & CYCLES",
+  "chartPanelActiveAspects": "ACTIVE ASPECTS & KNOWLEDGEBASE",
+  "chartPanelAddTransits": "+ Transits",
+  "chartPanelTapCardHint": "Tap card or link",
+  "chartPanelNoCrossAspects": "No tight cross-aspects within orb ({date})",
+  "@chartPanelNoCrossAspects": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chartPanelClearHorizon": "Clear geometric horizon ({date})",
+  "@chartPanelClearHorizon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chartPanelScrubHint": "Scrub across highlighted spikes on the timeline or explore planetary cycles below.",
+  "chartPanelPlanetaryCycles": "Planetary Cycles",
+  "chartTransitingToNatal": "Transiting {bodyA} {aspect} natal {bodyB} • {date}",
+  "@chartTransitingToNatal": {
+    "placeholders": {
+      "bodyA": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "bodyB": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTimelineBiwheelHeader": "BIWHEEL TRANSIT TIMELINE • {title}",
+  "@chartTimelineBiwheelHeader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTimelineEphemerisHeader": "EPHEMERIS TIMELINE • {title}",
+  "@chartTimelineEphemerisHeader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTimelineSaveMomentSemantic": "Save this moment to the case",
+  "chartTimelineOpenMomentSemantic": "Open this moment in a new tab",
+  "chartTimelineMomentLabel": "Timeline {moment}",
+  "@chartTimelineMomentLabel": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTimelineSaveMoment": "+ Save Moment",
+  "chartTimelineAddTab": "+ Tab",
+  "chartTimelineExpand": "Expand Timeline Scrubber",
+  "chartTimelineCollapse": "Collapse Timeline Scrubber",
+  "chartTimelineHorizonChip": "±{years}Y Horizon",
+  "@chartTimelineHorizonChip": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTimelineCycleMapChip": "{years}Y Cycle Map ▾",
+  "@chartTimelineCycleMapChip": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTimelineFullEphemeris": "Full Ephemeris",
+  "chartTimelineBiwheelTransits": "Biwheel Transits",
+  "chartTimelineDirectWheel": "Direct Wheel",
+  "chartHorizonDialogTitle": "Transit Horizon Window",
+  "chartHorizonDialogBody": "Center the symmetric orbital track around today with your chosen half-width.",
+  "chartApply": "Apply",
+  "chartCycleMapTitle": "Orbital Cycle Map",
+  "chartCycleMapAdjustTitle": "Adjust Orbital Cycle Map",
+  "chartCycleMapBody": "Plots slow planetary orbital returns (Saturn ~29.5y, Chiron ~50y, Uranus ~84y) across a selectable astronomical window from this chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.",
+  "chartCycleMapCustomYears": "Custom Years (1 - 200)",
+  "chartCycleMapOpen": "Open Cycle Map",
+  "chartGlyphSemanticHint": "Double tap for its card. Swipe up or down to wind it one degree; more winding in the actions rotor.",
+  "chartActionWindForward10": "Wind forward 10 degrees",
+  "chartActionWindBack10": "Wind back 10 degrees",
+  "chartActionWindNextSign": "Wind into the next sign",
+  "chartActionWindPrevSign": "Wind into the previous sign",
+  "chartActionBackToNow": "Back to now",
+  "chartActionReadChart": "Read the whole chart",
+  "chartHouseLower": "house {n}",
+  "@chartHouseLower": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRoleDialogTitle": "Chart Role, Alerts & Contact",
+  "chartRoleSelf": "Self (Investigator)",
+  "chartRolePersonal": "Personal",
+  "chartRoleClient": "Client",
+  "chartRoleEvent": "Event",
+  "chartRoleClientAlerts": "Opt-in to Client Check-In Alerts",
+  "chartRoleEnableAlerts": "Enable Alerts for this Chart",
+  "chartRoleContactInfo": "Contact Info",
+  "chartRolePhone": "Phone: {value}",
+  "@chartRolePhone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRoleEmail": "Email: {value}",
+  "@chartRoleEmail": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRoleAddress": "Address: {value}",
+  "@chartRoleAddress": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRoleExportVcf": "Export .vcf",
+  "chartFallbackChart": "Chart",
+  "chartFallbackNatal": "Natal Chart",
+  "chartFallbackInner": "Inner",
+  "chartTechniquesShort": "Techniques",
+  "chartClientBadge": "CLIENT",
+  "chartDashaExplorer": "Explorer",
+  "chartNoLocationGeneralSky": "No location — general sky",
+  "chartBirthMoment": "Birth: {moment}",
+  "@chartBirthMoment": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOuterRingAction": "Outer ring",
+  "chartSaveAsTab": "Save as tab",
+  "chartNewTab": "New tab",
+  "chartNoHouses": "No houses",
+  "chartDaySect": "Day sect",
+  "chartNightSect": "Night sect",
+  "chartSavedChart": "Saved chart",
+  "chartTapToManage": "{status}. Tap to manage.",
+  "@chartTapToManage": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chartManageSavedChart": "Manage saved chart",
+  "chartSaveChart": "Save chart",
+  "chartWindingOverlay": "WINDING {body} ({direction} • {delta}°)",
+  "@chartWindingOverlay": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "chartWindingForward": "FORWARD",
+  "chartWindingBackward": "BACKWARD",
+  "chartWindingHint": "Smooth watch-hand winding · Houses normalize on release",
+  "chartSpeed": "Speed {value}°/d",
+  "@chartSpeed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartCloseInspector": "Close inspector",
+  "chartUncertaintyChip": "UNCERTAINTY ±{deg}°",
+  "@chartUncertaintyChip": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSignsChip": "SIGNS: {signs}",
+  "@chartSignsChip": {
+    "placeholders": {
+      "signs": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRetrogradeBadge": "RETROGRADE ℞",
+  "chartRetrogradeSummary": "Apparent backward motion from Earth-planet orbital parallax (dλ/dt < 0).",
+  "chartOobBadge": "OUT OF BOUNDS",
+  "chartOobSummary": "Declination exceeds Earth’s ±23.44° solstice obliquity due to orbital inclination.",
+  "chartActiveMahadasha": "ACTIVE MAHADASHA",
+  "chartActiveAntardasha": "ACTIVE ANTARDASHA",
+  "chartActivePratyantardasha": "ACTIVE PRATYANTARDASHA",
+  "chartPhaseSummary": "Laminar One optical phase & illumination.",
+  "chartApparentMag": "Apparent mag: {value}",
+  "@chartApparentMag": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartGeocentricDist": "Geocentric dist: {value} AU",
+  "@chartGeocentricDist": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartApsisSummary": "Live Keplerian orbital distance position between closest apsis (Periapsis/Perigee) and farthest apsis (Apoapsis/Apogee).",
+  "chartSeasonSummary": "Computed live from Laminar One J2000 equatorial vectors + IAU/NASA spin-pole orientation.",
+  "chartNasaScience": "NASA {body} Science",
+  "@chartNasaScience": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNasaScienceSummary": "View Full-HD NASA imagery, physical orbital stats, and reference links for {body}.",
+  "@chartNasaScienceSummary": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartActualSkyNotDefined": "Sign, decan, nakshatra and dignity are not defined in Actual-Sky mode.",
+  "chartDecanPill": "Decan {roman} ({ruler})",
+  "@chartDecanPill": {
+    "placeholders": {
+      "roman": {
+        "type": "String"
+      },
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "chartJumpDignities": "Dignities",
+  "chartJumpAntiscia": "Antiscia",
+  "chartJumpMaster": "Master of Nativity",
+  "chartAspectsToBody": "ASPECTS TO BODY",
+  "chartStepBackward": "Step chart backward",
+  "chartWoundBackwardTo": "Wound backward to {moment}",
+  "@chartWoundBackwardTo": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStepForward": "Step chart forward",
+  "chartWoundForwardTo": "Wound forward to {moment}",
+  "@chartWoundForwardTo": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "chartUnpinFromWheel": "Unpin from wheel",
+  "chartTabPlanets": "Planets ({count})",
+  "@chartTabPlanets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabHouses": "Houses",
+  "chartTabLots": "Lots ({count})",
+  "@chartTabLots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabAspects": "Aspects ({count})",
+  "@chartTabAspects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabMidpoints": "Midpoints ({count})",
+  "@chartTabMidpoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabStarsCount": "Stars ({count})",
+  "@chartTabStarsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTabStars": "Stars",
+  "chartTabAsteroidsCount": "Asteroids ({count})",
+  "@chartTabAsteroidsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartLotsNotInActualSky": "Lots are not defined in Actual-Sky mode: they are read by 30° sign.",
+  "chartDashasNotInActualSky": "Dashas are not defined in Actual-Sky mode: they are counted from nakshatras.",
+  "chartDashaTabEmpty": "Open the full Vimshottari & Yogini Dasha Explorer or wait for Sidereal ephemeris analysis.",
+  "chartOpenDashaExplorer": "Open Dasha Explorer (L1–L5)",
+  "chartBakedDasha": "BAKED {system} DASHA",
+  "@chartBakedDasha": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDashaAlertsActive": "Dasha Alerts Active",
+  "chartDashaAlertsSubscribe": "Subscribe Dasha Alerts",
+  "chartDashaGuideTooltip": "Vimshottari Dasha Guide",
+  "chartNakshatraPadaLord": "{nakshatra} (Pada {pada}) • Lord: {lord}",
+  "@chartNakshatraPadaLord": {
+    "placeholders": {
+      "nakshatra": {
+        "type": "String"
+      },
+      "pada": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNakshatraPadaLordAyanamsa": "{nakshatra} (Pada {pada}) • Lord: {lord} • Ayanamsa: {ayanamsa}",
+  "@chartNakshatraPadaLordAyanamsa": {
+    "placeholders": {
+      "nakshatra": {
+        "type": "String"
+      },
+      "pada": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "ayanamsa": {
+        "type": "String"
+      }
+    }
+  },
+  "chartBirthBalanceActive": "Birth Balance: {balance} • Active: {active}",
+  "@chartBirthBalanceActive": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOpenFullDashaExplorer": "Open Full Dasha Explorer (L1–L5)",
+  "chartDashaBalanceSuffix": " (bal)",
+  "chartActiveBadge": "ACTIVE",
+  "chartNoPlanetaryData": "No planetary data.",
+  "chartActualSkyPlanetsNote": "Actual sky: each body is in the IAU constellation it appears in. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.",
+  "chartDegFrom": "{deg}° from {name}",
+  "@chartDegFrom": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSignsList": "Signs: {signs}",
+  "@chartSignsList": {
+    "placeholders": {
+      "signs": {
+        "type": "String"
+      }
+    }
+  },
+  "chartHousesOmitted": "Omitted (Houseless)",
+  "chartMetaZodiac": "Zodiac",
+  "chartMetaAyanamsa": "Ayanamsa",
+  "chartMetaObliquity": "Obliquity",
+  "chartHouselessNote": "House cusps and local horizon angles (Ascendant, Midheaven) are omitted because exact birth time or geographic coordinates are unknown. Planetary longitudes reflect the uncertain window.",
+  "chartAngleAsc": "Ascendant (ASC)",
+  "chartAngleMc": "Midheaven (MC)",
+  "chartAngleDsc": "Descendant (DSC)",
+  "chartAngleIc": "Imum Coeli (IC)",
+  "chartMetaSect": "Sect",
+  "chartSectDay": "Day",
+  "chartSectNight": "Night",
+  "chartCardinalAngles": "CARDINAL ANGLES",
+  "chartHouseCusps": "HOUSE CUSPS",
+  "chartSiderealFingerprint": "SIDEREAL REPRODUCIBILITY FINGERPRINT",
+  "chartObservatoryButton": "OBSERVATORY",
+  "chartLotsUnavailable": "Hermetic Lots unavailable (requires Sun & classical planets).",
+  "chartLotOf": "Lot of {name} (H{house})",
+  "@chartLotOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLotFortune": "Fortune",
+  "chartLotSpirit": "Spirit",
+  "chartLotEros": "Eros",
+  "chartLotNecessity": "Necessity",
+  "chartLotCourage": "Courage",
+  "chartLotVictory": "Victory",
+  "chartLotNemesis": "Nemesis",
+  "chartPinOntoWheel": "Pin onto wheel",
+  "chartPinStar": "Pin star onto wheel",
+  "chartPinNamed": "Pin {name} onto the wheel",
+  "@chartPinNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chartPinAsteroid": "Pin asteroid onto wheel",
+  "chartArabicPartsTitle": "Arabic Parts Catalog (150+ Parts)",
+  "chartArabicPartsSubtitle": "Off by default to keep charts uncluttered; browse & pin parts to the wheel.",
+  "chartArabicPartsPlotPinned": "Plot Pinned Parts on Wheel ({count})",
+  "@chartArabicPartsPlotPinned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartArabicPartsPinHint": "Tap any pin icon below to toggle its ◇ diamond marker on the chart.",
+  "chartArabicPartsSearchHint": "Search Arabic parts, formulas, topics...",
+  "chartArabicPartsTraditional": "Traditional",
+  "chartArabicPartsShowing": "Showing {count} parts",
+  "@chartArabicPartsShowing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartArabicPartsShowingOf": "Showing {count} of {total} parts",
+  "@chartArabicPartsShowingOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chartArabicPartsDayFormulas": " • Day formulas",
+  "chartArabicPartsNightFormulas": " • Night formulas",
+  "chartArabicPartsNoMatch": "No Arabic parts match this filter.",
+  "chartArabicCatAll": "All",
+  "chartArabicCatHermetic": "Hermetic",
+  "chartArabicCatLove": "Love & Family",
+  "chartArabicCatCareer": "Career & Wealth",
+  "chartArabicCatMind": "Mind & Spirit",
+  "chartArabicCatHealth": "Health & Crisis",
+  "chartArabicCatTravel": "Travel & Destiny",
+  "chartArabicCatGeneral": "General",
+  "chartStarsCatalogSubtitle": "Precessed J2000 catalog ({count} stars); off by default.",
+  "@chartStarsCatalogSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartStarsPreset": "Star Catalog Preset",
+  "chartStarsAll": "All Stars",
+  "chartStarsConjunctionOrb": "Conjunction Orb",
+  "chartConjunctionsOnly": "Conjunctions Only (≤ {deg}°)",
+  "@chartConjunctionsOnly": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStarsPinnedHint": "Pinned stars remain visible even without a tight contact.",
+  "chartStarsFilterHint": "Filter stars, Bayer designation, nature...",
+  "chartStarsNoneWithinOrb": "No fixed stars within {deg}° of planets or angles. Turn off Conjunctions Only or widen orb to browse all stars.",
+  "@chartStarsNoneWithinOrb": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStarsNoMatch": "No fixed stars match the current search.",
+  "chartRoyalStarPrefix": "Royal Star • ",
+  "chartMag": "Mag {value}",
+  "@chartMag": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartNoAspectsWithinOrb": "No major aspects within orb.",
+  "chartApplying": "Applying",
+  "chartSeparating": "Separating",
+  "chartAspectInfoTooltip": "{aspect} angle geometry & astronomy info",
+  "@chartAspectInfoTooltip": {
+    "placeholders": {
+      "aspect": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAspectCertain": "CERTAIN",
+  "chartAspectTimeDependent": "TIME-DEP {percent}%",
+  "@chartAspectTimeDependent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chartApplyingShort": "APP",
+  "chartSeparatingShort": "SEP",
+  "chartNoMidpoints": "No midpoints available.",
+  "chartMidpointSemantic": "{pair} midpoint at {deg} degrees {min} minutes {sign}",
+  "@chartMidpointSemantic": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAsteroidsShowOnWheel": "Show Asteroids on Wheel",
+  "chartAsteroidsFullCatalog": "Every known minor planet: {count} from the Minor Planet Center, with JPL fits for the largest 300.",
+  "@chartAsteroidsFullCatalog": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartAsteroids300Catalog": "NASA/JPL NAIF 300-Asteroid Ephemeris (300 bodies). Get the full catalogue in Chart Defaults.",
+  "chartAsteroidsTier": "Asteroid Catalog Tier",
+  "chartAsteroidsAll300": "All 300",
+  "chartAsteroidsAspectOrb": "Aspect Orb ({deg}°)",
+  "@chartAsteroidsAspectOrb": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAsteroidsSearchAll": "Search {count} minor planets by name, number or designation…",
+  "@chartAsteroidsSearchAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartAsteroidsFilterHint": "Filter by name, MPC number, or orbit class...",
+  "chartAsteroidsAddFromCatalogue": "Add from the catalogue",
+  "chartAsteroidsNoneWithinOrb": "No asteroid conjunctions within {deg}°. Turn off Conjunctions Only or widen orb to browse.",
+  "@chartAsteroidsNoneWithinOrb": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAsteroidsEnableHint": "Enable asteroids or widen catalog tier to inspect positions.",
+  "chartAsteroid": "Asteroid",
+  "chartApplyingLetter": "A",
+  "chartSeparatingLetter": "S",
+  "chartZodiacSystemHeading": "ZODIAC SYSTEM",
+  "chartFilterAyanamsas": "Filter {count} ayanamsas...",
+  "@chartFilterAyanamsas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTrackedBodies": "TRACKED BODIES",
+  "chartTrackedBodiesHint": "Tap a category to show or hide it. Long-press it to show only that category, or long-press a body to sort it into your own.",
+  "chartFewerPoints": "Fewer points",
+  "chartAdvancedPoints": "Advanced points: angles, lots, asteroids…",
+  "chartMidpointsHint": "Add only the midpoints you work with; each one then shows on the wheel, in aspects, ACG and everywhere this chart is used.",
+  "chartAddMidpoint": "Add midpoint",
+  "chartConjunctionOrbValue": "Conjunction Orb: {deg}°",
+  "@chartConjunctionOrbValue": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartOverlayAntiscia": "Antiscia (180° − λ)",
+  "chartOverlayContraAntiscia": "Contra-Antiscia",
+  "chartOverlayBounds": "Bounds Ring",
+  "chartOverlaySpecialLagnas": "Special Lagnas",
+  "chartOverlayArudha": "Arudha Padas",
+  "chartOverlayAlmuten": "Almuten Ring",
+  "chartPhotoOf": "Photo: {title}",
+  "@chartPhotoOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chartGoDeeper": "Go deeper",
+  "chartFullArticle": "Full article",
+  "chartHouseOrdinal": "{ordinal} house",
+  "@chartHouseOrdinal": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRetrogradeWord": "retrograde",
+  "chartWhatItMeans": "What it means",
+  "chartInThisChart": "In this chart",
+  "chartInSign": "In {sign}",
+  "@chartInSign": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "chartInHouseOrdinal": "In the {ordinal} house",
+  "@chartInHouseOrdinal": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "chartJaiminiKaraka": "Jaimini karaka",
+  "chartBodyAspectsIntro": "How {body} works with other bodies here, tightest first.",
+  "@chartBodyAspectsIntro": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDignityDomicile": "{body} is at home here (domicile): its nature flows freely.",
+  "@chartDignityDomicile": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDignityExaltation": "{body} is exalted here: honoured and at its best.",
+  "@chartDignityExaltation": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDignityDetriment": "{body} is in detriment here: working against the sign's grain.",
+  "@chartDignityDetriment": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDignityFall": "{body} is in fall here: its expression is muted.",
+  "@chartDignityFall": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "chartDignityPeregrine": "{body} acts through {sign}'s style, guided by its ruler {ruler}.",
+  "@chartDignityPeregrine": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "chartElementFire": "Fire",
+  "chartElementEarth": "Earth",
+  "chartElementAir": "Air",
+  "chartElementWater": "Water",
+  "chartModalityCardinal": "Cardinal",
+  "chartModalityFixed": "Fixed",
+  "chartModalityMutable": "Mutable",
+  "chartRuledBy": "ruled by {ruler}",
+  "@chartRuledBy": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "chartRuledByModern": "ruled by {ruler} (modern: {modern})",
+  "@chartRuledByModern": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "modern": {
+        "type": "String"
+      }
+    }
+  },
+  "chartArticleUnavailable": "This article is not available.",
+  "chartKeyIdeas": "Key ideas",
+  "chartTagEmpty": "Nothing else is filed under this tag yet.",
+  "chartTagArticles": "Articles that mention it:",
+  "chartCustomizeLenses": "Customize Lenses",
+  "chartNoLensNotes": "No notes match active tradition lenses. Tap \"Customize Lenses\" to enable more.",
+  "chartOpenArticle": "Open Article",
+  "chartOrbValue": "Orb {deg}°",
+  "@chartOrbValue": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "chartKbLinks": "KNOWLEDGEBASE LINKS",
+  "chartTransitContextFallback": "Astronomical transit geometry & ephemeris context",
+  "chartWheelAscAt9": "Ascendant at 9 o'clock ({pos})",
+  "@chartWheelAscAt9": {
+    "placeholders": {
+      "pos": {
+        "type": "String"
+      }
+    }
+  },
+  "chartWheelHouselessDial": "Houseless dial",
+  "chartWheelMcNear12": ", Midheaven near 12 o'clock ({pos})",
+  "@chartWheelMcNear12": {
+    "placeholders": {
+      "pos": {
+        "type": "String"
+      }
+    }
+  },
+  "chartWheelSemantic": "Astrological chart wheel with {count} celestial bodies. {angles}.",
+  "@chartWheelSemantic": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "chartWheelAxisAsc": "Ascendant (9 o'clock left horizon)",
+  "chartWheelAxisMc": "Midheaven (top meridian)",
+  "chartWheelAxisDsc": "Descendant (3 o'clock right horizon)",
+  "chartWheelAxisIc": "Imum Coeli (bottom meridian)",
+  "chartKarakaSentence": "{body} is the {karaka} ({code}): {meaning}",
+  "@chartKarakaSentence": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "karaka": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "meaning": {
+        "type": "String"
+      }
+    }
+  }
+}

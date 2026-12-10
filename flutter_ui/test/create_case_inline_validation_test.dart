@@ -54,4 +54,17 @@ void main() {
     expect(find.textContaining('day/month').evaluate().isNotEmpty ||
         find.textContaining('month/day').evaluate().isNotEmpty, isTrue);
   });
+
+  testWidgets('Election is a chart type and relabels the title field',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CreateCaseScreen()));
+    await tester.pump();
+    final chip = find.text('ELECTION');
+    expect(chip, findsOneWidget);
+    await tester.ensureVisible(chip);
+    await tester.tap(chip);
+    await tester.pump();
+    expect(find.text('ELECTION TITLE'), findsOneWidget);
+    expect(find.text('NATIVE NAME'), findsNothing);
+  });
 }

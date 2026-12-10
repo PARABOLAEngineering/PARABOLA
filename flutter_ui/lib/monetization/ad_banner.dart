@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
+import '../widgets/app_feedback.dart';
 import '../theme.dart';
 import 'ad_bridge.dart';
 import 'ad_slot.dart';
@@ -32,12 +34,33 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
   static final Set<String> _dismissed = <String>{};
 
   AdRender? _render;
+  bool _loading = false;
 
   @override
   void initState() {
     super.initState();
-    if (!AdEditionPolicy.adsAllowed) return;
+    AppThemeController.instance.addListener(_onPrefsChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    AppThemeController.instance.removeListener(_onPrefsChanged);
+    super.dispose();
+  }
+
+  // The "Show sponsor placements" switch applies at once, both ways.
+  void _onPrefsChanged() {
+    if (!mounted) return;
+    _load();
+    setState(() {});
+  }
+
+  void _load() {
+    if (!AdEditionPolicy.adsAllowed || _render != null || _loading) return;
+    _loading = true;
     AdBridge.load(widget.slot).then((render) {
+      _loading = false;
       if (!mounted) return;
       setState(() => _render = render);
     });
@@ -55,7 +78,7 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
       case AdRenderKind.none:
         return const SizedBox.shrink();
       case AdRenderKind.house:
-        return _HouseCard(
+        return HouseAdCard(
           render: render,
           onOpen: render.actionUrl.isEmpty
               ? null
@@ -66,13 +89,19 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
                   );
                 },
           onDismiss: widget.dismissible ? _dismiss : null,
+          onTurnOff: _turnOff,
         );
       case AdRenderKind.banner:
         final banner = AdBridge.buildBanner(context, widget.slot);
         if (banner == null) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsets.only(bottom: AppSpace.md),
-          child: SizedBox(height: 64, child: banner),
+          child: Row(
+            children: [
+              Expanded(child: SizedBox(height: AdBridge.bannerHeight, child: banner)),
+              _HideMenu(onDismiss: widget.dismissible ? _dismiss : null, onTurnOff: _turnOff),
+            ],
+          ),
         );
     }
   }
@@ -80,16 +109,47 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
   void _dismiss() {
     setState(() => _dismissed.add(widget.slot.id));
   }
+
+  void _turnOff() {
+    final message = l10nOf(context).adsPlacementsTurnedOff;
+    AdEditionPolicy.setUserAllowsSponsorPlacements(false);
+    showAppToast(context, message);
+  }
 }
 
-/// Painted, SDK-free placement used wherever a publisher banner is
+/// "Hide for now" (this session) or "Turn off sponsor placements" (saved).
+class _HideMenu extends StatelessWidget {
+  final VoidCallback? onDismiss;
+  final VoidCallback onTurnOff;
+
+  const _HideMenu({required this.onDismiss, required this.onTurnOff});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
+    return PopupMenuButton<VoidCallback>(
+      key: const Key('ad_hide_menu'),
+      tooltip: l10n.adsHidePlacement,
+      iconSize: 16,
+      icon: Icon(PIcons.close_rounded, color: AppTheme.textMuted),
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        if (onDismiss != null) PopupMenuItem(value: onDismiss, child: Text(l10n.adsHideForNow)),
+        PopupMenuItem(value: onTurnOff, child: Text(l10n.adsTurnOffPlacements)),
+      ],
+    );
+  }
+}
+
+/// Painted, SDK-free placement (public so a store provider can fall back to it) used wherever a publisher banner is
 /// unavailable (desktop store builds, no-fill, or unconfigured unit IDs).
-class _HouseCard extends StatelessWidget {
+class HouseAdCard extends StatelessWidget {
   final AdRender render;
   final VoidCallback? onOpen;
   final VoidCallback? onDismiss;
+  final VoidCallback? onTurnOff;
 
-  const _HouseCard({required this.render, this.onOpen, this.onDismiss});
+  const HouseAdCard({super.key, required this.render, this.onOpen, this.onDismiss, this.onTurnOff});
 
   @override
   Widget build(BuildContext context) {
@@ -156,20 +216,7 @@ class _HouseCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (onDismiss != null)
-                  IconButton(
-                    tooltip: 'Hide this placement',
-                    iconSize: 16,
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size.square(36),
-                      padding: EdgeInsets.zero,
-                    ),
-                    icon: Icon(
-                      PIcons.close_rounded,
-                      color: AppTheme.textMuted,
-                    ),
-                    onPressed: onDismiss,
-                  ),
+                if (onTurnOff case final turnOff?) _HideMenu(onDismiss: onDismiss, onTurnOff: turnOff),
               ],
             ),
           ),

@@ -22,8 +22,9 @@ void main() {
             house: 7,
             dignity: 'Domicile', // as the core sends it
             aspects: [
-              {'bodyA': 'Sun', 'bodyB': 'Mars', 'type': 'Trine', 'orb': 2.1},
-              {'bodyA': 'Venus', 'bodyB': 'Jupiter', 'type': 'Square', 'orb': 1.0},
+              // The core's AnalyzedAspect shape.
+              {'bodyA': 'Sun', 'bodyB': 'Mars', 'aspectName': 'Trine', 'orbDeg': -2.1},
+              {'bodyA': 'Venus', 'bodyB': 'Jupiter', 'aspectName': 'Square', 'orbDeg': 1.0},
             ],
           ),
         ),
@@ -36,6 +37,8 @@ void main() {
     expect(find.textContaining('7th house'), findsWidgets);
     expect(find.textContaining('at home here'), findsOneWidget);
     expect(find.byKey(const Key('body_tooltip_tag_aspect_Sun')), findsOneWidget);
+    expect(find.textContaining('Sun 2.1°'), findsOneWidget,
+        reason: 'the real orb, not a deceptive 0.0°');
     expect(find.byKey(const Key('body_tooltip_tag_aspect_Jupiter')), findsNothing,
         reason: 'only aspects that involve Mars');
 
@@ -65,5 +68,23 @@ void main() {
     await tester.tap(find.byKey(const Key('body_tooltip_close')));
     expect(closed, isTrue);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tooltip names the Jaimini karaka and links its article', (tester) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.themeData,
+      home: Scaffold(
+        body: BodyTooltipCard(
+          onClose: () {},
+          data: const BodyTooltipData(name: 'Venus', lon: 100, karaka: 'DK'),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Venus is the Darakaraka (DK)'), findsOneWidget);
+    expect(find.byKey(const Key('body_tooltip_tag_kb://traditions/karaka-darakaraka')), findsOneWidget);
   });
 }

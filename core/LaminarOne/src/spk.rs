@@ -95,7 +95,13 @@ fn eval_ast300_ssb_icrs(
     mpc_number: u32,
     jd_tdb: f64,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
-    let (hp, hv) = eval_ast300_helio_icrs(mpc_number, jd_tdb)?;
+    let (hp, hv) = match eval_ast300_helio_icrs(mpc_number, jd_tdb) {
+        Ok(v) => v,
+        // Not one of the 300 JPL-fitted asteroids: integrate its MPCORB orbit.
+        Err(e300) => crate::mpcorb::helio_icrs(mpc_number, jd_tdb).map_err(|e| {
+            if crate::mpcorb::catalog().is_some() { e } else { e300 }
+        })?,
+    };
     let (sun_p, sun_v, _) = eval_body_ssb_icrs(SE_SUN as i32, jd_tdb, SEFLG_SWIEPH as i32)?;
     Ok((
         [hp[0] + sun_p[0], hp[1] + sun_p[1], hp[2] + sun_p[2]],
@@ -104,7 +110,7 @@ fn eval_ast300_ssb_icrs(
     ))
 }
 
-fn eval_planet_in_blob(
+pub(crate) fn eval_planet_in_blob(
     blob: &EpheBlob,
     ipl: i32,
     jd_tdb: f64,

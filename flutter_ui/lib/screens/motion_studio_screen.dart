@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import '../accessibility/astro_semantics.dart' show announceForAccessibility;
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/parabola_l10n.dart';
 import '../media/motion/motion_player.dart';
 import '../media/motion/script_lines.dart';
 import '../media/production_stage_host.dart';
@@ -136,7 +138,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
     if (!ParabolaBridge.isAvailable) {
       setState(
         () => _error =
-            'The PARABOLA core isn\'t available here, so scripts can\'t be compiled.',
+            l10nOf(context).toolMotionNoCore,
       );
       return false;
     }
@@ -151,19 +153,18 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
     } catch (e) {
       res = {'error': '$e'};
     }
-    final err = res == null ? 'The compiler returned nothing.' : res['error'];
+    final err = res == null ? l10nOf(context).toolMotionTheCompilerReturnedNothing : res['error'];
     final spec = res?['spec'];
     if (err != null || spec is! Map) {
-      var msg = (err ?? 'The compiler returned no video spec.').toString();
+      var msg = (err ?? l10nOf(context).toolMotionTheCompilerReturnedNoVideoSpec).toString();
       if (msg.contains('unknown variant `CompileMotionScript`')) {
-        msg =
-            'This build of the PARABOLA core has no motion script compiler yet.';
+        msg = l10nOf(context).toolMotionNoCompiler;
       }
       setState(() {
         _error = msg;
         _warnings = const [];
       });
-      if (!quiet) _announce('Script error. $msg');
+      if (!quiet) _announce(l10nOf(context).toolMotionScriptError(msg));
       return false;
     }
     final title = (res!['title'] ?? '').toString();
@@ -178,9 +179,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
     });
     if (!quiet) {
       _announce(
-        'Compiled. ${_secs(s.durationSec)} long, '
-        '${s.overlays.length} overlays'
-        '${_warnings.isEmpty ? '' : ', ${_warnings.length} warnings'}.',
+        l10nOf(context).toolMotionCompiled(_secs(s.durationSec), s.overlays.length, _warnings.length),
       );
     }
     return true;
@@ -212,7 +211,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
     final t = _player.position;
     _appendLine(
       formatTipLine(t, body, fields: fields, text: text),
-      'Added $body tooltip at ${_secs(t)}',
+      l10nOf(context).toolMotionAddedTooltip(localizeAstroName(l10nOf(context), body), _secs(t)),
     );
   }
 
@@ -220,8 +219,8 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
     final t = _player.position;
     final text = _recordText.text.trim();
     _appendLine(
-      formatCaptionLine(t, text.isEmpty ? 'Your caption' : text),
-      'Added caption at ${_secs(t)}',
+      formatCaptionLine(t, text.isEmpty ? l10nOf(context).toolMotionYourCaption : text),
+      l10nOf(context).toolMotionAddedCaption(_secs(t)),
     );
   }
 
@@ -235,7 +234,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
       _lastRecorded = null;
     });
     _player.play();
-    _announce('Recording. Tap planets on the preview to add tooltips.');
+    _announce(l10nOf(context).toolMotionRecordingAnnounce);
   }
 
   void _stopRecording() {
@@ -244,7 +243,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
       () => _recording = false,
     ); // before pause(): its notify re-enters here
     _player.pause();
-    _announce('Recording stopped.');
+    _announce(l10nOf(context).toolMotionRecordingStopped);
     _compile();
   }
 
@@ -284,7 +283,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
       _exporting = true;
       _exportStatus = null;
     });
-    _announce('Exporting video. This can take a minute.');
+    _announce(l10nOf(context).toolMotionExportingAnnounce);
     String status;
     try {
       // Runs in a background isolate; rendering spawns ffmpeg + a worker.
@@ -297,10 +296,10 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
           ? (res['MediaProduction'] as Map)['result']
           : null;
       status = result is Map
-          ? 'Saved to ${result['outputPath'] ?? out}'
-          : 'Export failed: $res';
+          ? l10nOf(context).toolMotionSavedTo('${result['outputPath'] ?? out}')
+          : l10nOf(context).toolMotionExportFailed('$res');
     } catch (e) {
-      status = 'Export failed: $e';
+      status = l10nOf(context).toolMotionExportFailed('$e');
     }
     if (!mounted) return;
     setState(() {
@@ -313,7 +312,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Motion Studio')),
+      appBar: AppBar(title: Text(l10nOf(context).toolMotionMotionStudio)),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, c) {
@@ -402,9 +401,9 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
           fontSize: 13,
           height: 1.4,
         ),
-        decoration: const InputDecoration(
-          labelText: 'Motion script',
-          helperText: 'Ctrl+Enter compiles',
+        decoration: InputDecoration(
+          labelText: l10nOf(context).toolMotionMotionScript,
+          helperText: l10nOf(context).toolMotionCtrlEnterCompiles,
           alignLabelWithHint: true,
           border: OutlineInputBorder(),
         ),
@@ -422,13 +421,13 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
             key: const Key('motion_compile_btn'),
             onPressed: _compile,
             icon: const Icon(PIcons.bolt_rounded),
-            label: const Text('Compile'),
+            label: Text(l10nOf(context).toolMotionCompile),
           ),
           const SizedBox(width: 12),
           if (_error == null && _spec != null)
             Flexible(
               child: Text(
-                'Ready · ${_secs(_player.duration)}',
+                l10nOf(context).toolMotionReady(_secs(_player.duration)),
                 style: TextStyle(color: AppTheme.success),
               ),
             ),
@@ -452,8 +451,8 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                 const SizedBox(width: 8),
                 if (lineNo != null) ...[
                   ActionChip(
-                    label: Text('Line $lineNo'),
-                    tooltip: 'Go to line $lineNo in the script',
+                    label: Text(l10nOf(context).toolMotionLine(lineNo)),
+                    tooltip: l10nOf(context).toolMotionGoToLine(lineNo),
                     onPressed: () => _jumpToLine(lineNo),
                   ),
                   const SizedBox(width: 8),
@@ -484,7 +483,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
               if (errorLineNumber(w) case final n?)
                 TextButton(
                   onPressed: () => _jumpToLine(n),
-                  child: Text('Line $n'),
+                  child: Text(l10nOf(context).toolMotionLine(n)),
                 ),
             ],
           ),
@@ -493,7 +492,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
       ExpansionTile(
         key: const Key('motion_cheatsheet'),
         tilePadding: EdgeInsets.zero,
-        title: const Text('Script cheat-sheet'),
+        title: Text(l10nOf(context).toolMotionScriptCheatSheet),
         children: [
           Align(
             alignment: Alignment.centerLeft,
@@ -527,7 +526,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                 border: Border.all(color: AppTheme.border),
               ),
               child: Text(
-                'Compile the script to preview it.',
+                l10nOf(context).toolMotionCompileTheScriptToPreviewIt,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.textMuted),
               ),
@@ -537,8 +536,8 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
         return Semantics(
           container: true,
           label: _recording
-              ? 'Preview, recording. Planets are buttons that add tooltips.'
-              : 'Video preview',
+              ? l10nOf(context).toolMotionPreviewRecordingPlanetsAreButtonsThatAddTool
+              : l10nOf(context).toolMotionVideoPreview,
           child: AspectRatio(
             aspectRatio: spec.width / spec.height,
             child: DecoratedBox(
@@ -581,7 +580,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
               children: [
                 IconButton(
                   key: const Key('motion_play_btn'),
-                  tooltip: _player.playing ? 'Pause' : 'Play',
+                  tooltip: _player.playing ? l10nOf(context).toolMotionPause : l10nOf(context).toolMotionPlay,
                   onPressed: has ? _player.toggle : null,
                   icon: Icon(
                     _player.playing
@@ -591,7 +590,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                 ),
                 IconButton(
                   key: const Key('motion_restart_btn'),
-                  tooltip: 'Back to start',
+                  tooltip: l10nOf(context).toolMotionBackToStart,
                   onPressed: has ? () => _player.seek(0) : null,
                   icon: const Icon(PIcons.replay_rounded),
                 ),
@@ -603,12 +602,12 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                     onChanged: has ? _player.seek : null,
                     label: _secs(_player.position),
                     semanticFormatterCallback: (v) =>
-                        '${_secs(v)} of ${_secs(dur)}',
+                        l10nOf(context).toolMotionPositionOf(_secs(v), _secs(dur)),
                   ),
                 ),
                 IconButton(
                   key: const Key('motion_loop_btn'),
-                  tooltip: _player.loop ? 'Loop on' : 'Loop off',
+                  tooltip: _player.loop ? l10nOf(context).toolMotionLoopOn : l10nOf(context).toolMotionLoopOff,
                   isSelected: _player.loop,
                   onPressed: () => setState(() => _player.loop = !_player.loop),
                   icon: Icon(
@@ -656,27 +655,27 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                     ? PIcons.stop_circle_outlined
                     : PIcons.videocam_rounded,
               ),
-              label: Text(_recording ? 'Stop recording' : 'Record'),
+              label: Text(_recording ? l10nOf(context).toolMotionStopRecording : l10nOf(context).toolMotionRecord),
             ),
             OutlinedButton.icon(
               key: const Key('motion_caption_btn'),
               onPressed: has ? _captionNow : null,
               icon: const Icon(PIcons.text_fields_rounded),
-              label: const Text('Caption at now'),
+              label: Text(l10nOf(context).toolMotionCaptionAtNow),
             ),
           ],
         ),
         const SizedBox(height: 6),
         Text(
           _recording
-              ? 'Tap planets on the preview to add tooltips at the current time.'
-              : 'Record plays from the start; each planet you tap adds a 3-second tooltip.',
+              ? l10nOf(context).toolMotionTapPlanetsOnThePreviewToAddTooltipsAtTheCurr
+              : l10nOf(context).toolMotionRecordPlaysFromTheStartEachPlanetYouTapAddsA,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
         const SizedBox(height: 6),
         Semantics(
           container: true,
-          label: 'Facts recorded tooltips show',
+          label: l10nOf(context).toolMotionFactsRecordedTooltipsShow,
           child: Wrap(
             spacing: 6,
             runSpacing: 4,
@@ -684,7 +683,16 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
               for (final e in _kRecordFields.entries)
                 FilterChip(
                   key: Key('motion_field_${e.key}'),
-                  label: Text(e.value),
+                  label: Text(switch (e.key) {
+                    'sign' => l10nOf(context).toolMotionFieldSign,
+                    'degree' => l10nOf(context).toolMotionFieldDegree,
+                    'house' => l10nOf(context).toolMotionFieldHouse,
+                    'rx' => l10nOf(context).toolMotionFieldRetrograde,
+                    'speed' => l10nOf(context).toolMotionFieldSpeed,
+                    'aspect' => l10nOf(context).toolMotionFieldAspect,
+                    'orb' => l10nOf(context).toolMotionFieldOrb,
+                    _ => e.value,
+                  }),
                   selected: _recordFields.contains(e.key),
                   onSelected: (on) => setState(
                     () => on
@@ -699,9 +707,9 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
         TextField(
           key: const Key('motion_record_text'),
           controller: _recordText,
-          decoration: const InputDecoration(
-            labelText: 'Custom text (optional)',
-            helperText: 'Used instead of the facts above, and for captions',
+          decoration: InputDecoration(
+            labelText: l10nOf(context).toolMotionCustomTextOptional,
+            helperText: l10nOf(context).toolMotionUsedInsteadOfTheFactsAboveAndForCaptions,
             isDense: true,
             border: OutlineInputBorder(),
           ),
@@ -731,7 +739,7 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
               key: const Key('motion_play_clean_btn'),
               onPressed: has ? _playClean : null,
               icon: const Icon(PIcons.play_circle_fill_rounded),
-              label: const Text('Play clean'),
+              label: Text(l10nOf(context).toolMotionPlayClean),
             ),
             if (_isDesktop)
               OutlinedButton.icon(
@@ -743,14 +751,14 @@ class _MotionStudioScreenState extends State<MotionStudioScreen>
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(PIcons.file_download_outlined),
-                label: Text(_exporting ? 'Exporting…' : 'Export video'),
+                label: Text(_exporting ? l10nOf(context).toolMotionExporting : l10nOf(context).toolMotionExportVideo),
               ),
           ],
         ),
         const SizedBox(height: 6),
         if (!_isDesktop)
           Text(
-            'To save a video, start your phone\'s screen recorder, then tap Play clean.',
+            l10nOf(context).toolMotionScreenRecorderHint,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
         if (_exportStatus != null)
@@ -810,7 +818,7 @@ class _CleanPlaybackPageState extends State<_CleanPlaybackPage>
       if (mounted) {
         announceForAccessibility(
           context,
-          'Clean playback starts in 3. Tap anywhere to exit.',
+          l10nOf(context).toolMotionCleanPlaybackStartsIn3TapAnywhereToExit,
         );
       }
     });
@@ -843,7 +851,7 @@ class _CleanPlaybackPageState extends State<_CleanPlaybackPage>
         },
         child: Semantics(
           button: true,
-          label: 'Clean playback. Tap to exit.',
+          label: l10nOf(context).toolMotionCleanPlaybackTapToExit,
           child: GestureDetector(
             key: const Key('motion_clean_exit'),
             behavior: HitTestBehavior.opaque,

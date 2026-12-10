@@ -1,6 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart' show Locale;
+
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/generated/app_localizations.dart';
+import '../theme.dart';
 
 /// Shared astrological constants, glyphs, Julian Date, and DMS/RA/Dec formatters
 /// shared cleanly across PARABOLA UI widgets, painters, and bridge code.
@@ -331,10 +336,28 @@ String formatJdUtc(double jd, {bool includeSeconds = true}) {
   );
 }
 
+/// Strings in the app language for code without a BuildContext (painters, formatters).
+AppLocalizations appL10n() {
+  try {
+    return lookupAppLocalizations(AppThemeController.instance.activeLocale);
+  } catch (_) {
+    return lookupAppLocalizations(const Locale('en'));
+  }
+}
+
+/// Sign name in the app language; English keeps [kSignNames] / [kSignShortNames].
+String localizedSignName(int index, {bool short = false}) {
+  final l = appL10n();
+  if (l.localeName.startsWith('en')) return short ? kSignShortNames[index] : kSignNames[index];
+  final name = localizeAstroName(l, kSignNames[index]);
+  return short && name.length > 3 ? name.substring(0, 3) : name;
+}
+
+/// Display text ("15°30' Aries"), with the sign named in the app language.
 String formatSignDms(double lonDeg,
     {bool includeSeconds = true, bool shortSign = false}) {
   final z = lonToZodiacDms(lonDeg);
-  final sign = shortSign ? kSignShortNames[z.signIndex] : z.signName;
+  final sign = localizedSignName(z.signIndex, short: shortSign);
   final dStr = z.deg.toString().padLeft(2, '0');
   final mStr = z.min.toString().padLeft(2, '0');
   if (!includeSeconds) {

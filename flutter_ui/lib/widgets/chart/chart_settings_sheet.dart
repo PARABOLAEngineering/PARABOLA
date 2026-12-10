@@ -150,7 +150,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             Row(
               children: [
                 Text(
-                  'CHART SETTINGS',
+                  l10nOf(context).chartSettingsTitle.toUpperCase(),
                   style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 15,
@@ -191,7 +191,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                     }
                     Navigator.pop(context);
                   },
-                  child: Text('APPLY',
+                  child: Text(l10nOf(context).chartApply.toUpperCase(),
                       style: TextStyle(
                           color: AppTheme.onPrimary, fontWeight: FontWeight.bold)),
                 ),
@@ -199,7 +199,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             ),
             const SizedBox(height: 16),
 
-            Text('HOUSE SYSTEM',
+            Text(l10nOf(context).chartHouseSystemLabel.toUpperCase(),
                 style: TextStyle(
                     color: AppTheme.primaryText,
                     fontSize: 11,
@@ -227,7 +227,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             ),
             const SizedBox(height: 18),
 
-            Text('ZODIAC SYSTEM',
+            Text(l10nOf(context).chartZodiacSystemHeading,
                 style: TextStyle(
                     color: AppTheme.primaryText,
                     fontSize: 11,
@@ -237,7 +237,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             Row(
               children: [
                 ChoiceChip(
-                  label: const Text('Tropical'),
+                  label: Text(l10nOf(context).chartTropicalLabel),
                   selected: !_sidereal,
                   selectedColor: AppTheme.primary,
                   backgroundColor: AppTheme.background,
@@ -245,7 +245,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                 ),
                 const SizedBox(width: 10),
                 ChoiceChip(
-                  label: const Text('Sidereal'),
+                  label: Text(l10nOf(context).chartSiderealLabel),
                   selected: _sidereal,
                   selectedColor: AppTheme.primary,
                   backgroundColor: AppTheme.background,
@@ -259,7 +259,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                 onChanged: (v) => setState(() => _ayanamsaFilter = v),
                 style: TextStyle(color: AppTheme.text, fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Filter ${ayanamsas.length} ayanamsas...',
+                  hintText: l10nOf(context).chartFilterAyanamsas(ayanamsas.length),
                   hintStyle: TextStyle(
                       color: AppTheme.textMuted, fontSize: 12),
                   prefixIcon: Icon(PIcons.search,
@@ -334,7 +334,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             ],
             const SizedBox(height: 18),
 
-            Text('TRACKED BODIES',
+            Text(l10nOf(context).chartTrackedBodies,
                 style: TextStyle(
                     color: AppTheme.primaryText,
                     fontSize: 11,
@@ -342,8 +342,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                     letterSpacing: 1)),
             const SizedBox(height: 8),
             Text(
-              'Tap a category to show or hide it. Long-press it to show only '
-              'that category, or long-press a body to sort it into your own.',
+              l10nOf(context).chartTrackedBodiesHint,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             const SizedBox(height: 8),
@@ -396,12 +395,12 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                         : PIcons.expand_more_rounded,
                     size: 18),
                 label: Text(_showAdvancedPoints
-                    ? 'Fewer points'
-                    : 'Advanced points: angles, lots, asteroids…'),
+                    ? l10nOf(context).chartFewerPoints
+                    : l10nOf(context).chartAdvancedPoints),
               ),
             ),
             const SizedBox(height: 14),
-            Text('MIDPOINTS',
+            Text(l10nOf(context).chartToggleMidpoints.toUpperCase(),
                 style: TextStyle(
                     color: AppTheme.primaryText,
                     fontSize: 11,
@@ -409,8 +408,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                     letterSpacing: 1)),
             const SizedBox(height: 4),
             Text(
-              'Add only the midpoints you work with; each one then shows on '
-              'the wheel, in aspects, ACG and everywhere this chart is used.',
+              l10nOf(context).chartMidpointsHint,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             const SizedBox(height: 8),
@@ -443,7 +441,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                 ActionChip(
                   key: const Key('chart_add_midpoint'),
                   avatar: const Icon(PIcons.add, size: 16),
-                  label: const Text('Add midpoint'),
+                  label: Text(l10nOf(context).chartAddMidpoint),
                   onPressed: () async {
                     final id = await showMidpointPicker(context,
                         exclude: _selectedBodies.toSet());
@@ -568,11 +566,11 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final pair in const [
+                for (final pair in [
                   ('goddess_4', '4 Goddess'),
                   ('classic_16', '16 Classic'),
                   ('extended_50', '50 Extended'),
-                  ('all_300', 'All 300'),
+                  ('all_300', l10nOf(context).chartAsteroidsAll300),
                 ])
                   ChoiceChip(
                     key: Key('settings_asteroid_tier_${pair.$1}'),
@@ -595,7 +593,7 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
             Row(
               children: [
                 Text(
-                  'Conjunction Orb: ${_asteroidOrbDeg.toStringAsFixed(2)}°',
+                  l10nOf(context).chartConjunctionOrbValue(formatDecimal(_asteroidOrbDeg, 2)),
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
                 Expanded(
@@ -636,24 +634,24 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                         if (tradOn) ...[
                           FilterChip(
                             key: const Key('settings_overlay_antiscia'),
-                            label: const Text('Antiscia (180° − λ)',
-                                style: TextStyle(fontSize: 11)),
+                            label: Text(l10n.chartOverlayAntiscia,
+                                style: const TextStyle(fontSize: 11)),
                             selected: ov.antisciaMirrors,
                             onSelected: (v) => ctrl.updateChartOverlays(
                                 ov.copyWith(antisciaMirrors: v)),
                           ),
                           FilterChip(
                             key: const Key('settings_overlay_contra_antiscia'),
-                            label: const Text('Contra-Antiscia',
-                                style: TextStyle(fontSize: 11)),
+                            label: Text(l10n.chartOverlayContraAntiscia,
+                                style: const TextStyle(fontSize: 11)),
                             selected: ov.contraAntisciaMirrors,
                             onSelected: (v) => ctrl.updateChartOverlays(
                                 ov.copyWith(contraAntisciaMirrors: v)),
                           ),
                           FilterChip(
                             key: const Key('settings_overlay_bounds'),
-                            label: const Text('Bounds Ring',
-                                style: TextStyle(fontSize: 11)),
+                            label: Text(l10n.chartOverlayBounds,
+                                style: const TextStyle(fontSize: 11)),
                             selected: ov.boundsTermsRing,
                             onSelected: (v) => ctrl.updateChartOverlays(
                                 ov.copyWith(boundsTermsRing: v)),
@@ -661,16 +659,16 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                         ],
                         FilterChip(
                           key: const Key('settings_overlay_special_lagnas'),
-                          label: const Text('Special Lagnas',
-                              style: TextStyle(fontSize: 11)),
+                          label: Text(l10n.chartOverlaySpecialLagnas,
+                              style: const TextStyle(fontSize: 11)),
                           selected: ov.specialLagnas,
                           onSelected: (v) => ctrl.updateChartOverlays(
                               ov.copyWith(specialLagnas: v)),
                         ),
                         FilterChip(
                           key: const Key('settings_overlay_arudha'),
-                          label: const Text('Arudha Padas',
-                              style: TextStyle(fontSize: 11)),
+                          label: Text(l10n.chartOverlayArudha,
+                              style: const TextStyle(fontSize: 11)),
                           selected: ov.arudhaPadas,
                           onSelected: (v) => ctrl.updateChartOverlays(
                               ov.copyWith(arudhaPadas: v)),
@@ -678,8 +676,8 @@ class _ChartSettingsSheetState extends State<_ChartSettingsSheet> {
                         if (tradOn)
                           FilterChip(
                             key: const Key('settings_overlay_almuten'),
-                            label: const Text('Almuten Ring',
-                                style: TextStyle(fontSize: 11)),
+                            label: Text(l10n.chartOverlayAlmuten,
+                                style: const TextStyle(fontSize: 11)),
                             selected: ov.almutenHighlight,
                             onSelected: (v) => ctrl.updateChartOverlays(
                                 ov.copyWith(almutenHighlight: v)),

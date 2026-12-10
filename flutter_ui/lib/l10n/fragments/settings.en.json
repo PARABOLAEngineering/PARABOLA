@@ -1,0 +1,1983 @@
+{
+  "setKeysTitle": "Keyboard Shortcuts",
+  "setKeysExportTooltip": "Export shortcuts",
+  "setKeysImportTooltip": "Import shortcuts",
+  "setMoreTooltip": "More",
+  "setKeysResetAllDone": "All shortcuts reset to their defaults.",
+  "setKeysResetAll": "Reset all to defaults",
+  "setKeysChartGroupPrefix": "Chart · ",
+  "setKeysIntro": "\"Mod\" is ⌘ on a Mac and Ctrl elsewhere. Chart shortcuts work while a chart is open; plain keys pause while you type in a text field.",
+  "setKeysExportedShared": "Shortcuts exported, and copied to the clipboard.",
+  "setKeysExportedClipboard": "Shortcuts copied to the clipboard as JSON.",
+  "setKeysFromFile": "From a file",
+  "setKeysFromClipboard": "From the clipboard",
+  "setKeysImported": "Shortcuts imported.",
+  "setKeysNoShortcut": "no shortcut",
+  "setKeysOrSeparator": ", or ",
+  "setKeysRemoveTooltip": "Remove {key}",
+  "@setKeysRemoveTooltip": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysAddTooltip": "Add a shortcut for {action}",
+  "@setKeysAddTooltip": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysResetActionTooltip": "Reset {action} to default",
+  "@setKeysResetActionTooltip": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysInUseTitle": "Already in use",
+  "setKeysInUseBody": "{key} is used by {actions}. Use it here too?",
+  "@setKeysInUseBody": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "actions": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysUseIt": "Use it",
+  "setKeysAdded": "{action}: {key} added.",
+  "@setKeysAdded": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysRecordTitle": "New shortcut for {action}",
+  "@setKeysRecordTitle": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "setKeysPressNow": "Press the keys now.",
+  "setLinkNewTokenTitle": "New access token",
+  "setLinkTokenNameLabel": "Name",
+  "setLinkTokenNameHint": "e.g. Bitcoin script",
+  "setLinkCreate": "Create",
+  "setLinkTokenCreatedAnnounce": "Token created and copied. It will not be shown again.",
+  "setLinkCopyTokenTitle": "Copy your token now",
+  "setLinkCopyTokenBody": "It is on your clipboard. PARABOLA keeps only a fingerprint of it, so it cannot show it again.",
+  "setLinkHeaderLocalApi": "LOCAL API",
+  "setLinkEnabledTitle": "Let scripts and apps on this device connect",
+  "setLinkEnabledOn": "On at http://127.0.0.1:{port}. Nothing outside this device can reach it.",
+  "@setLinkEnabledOn": {
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkEnabledOff": "Off. PARABOLA never connects out; scripts you run send data in.",
+  "setLinkHeaderTokens": "ACCESS TOKENS",
+  "setLinkTokenScopes": "Can: {scopes}",
+  "@setLinkTokenScopes": {
+    "placeholders": {
+      "scopes": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkRevokeTooltip": "Revoke {name}",
+  "@setLinkRevokeTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkRevokedAnnounce": "Revoked {name}.",
+  "@setLinkRevokedAnnounce": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkNewToken": "New token",
+  "setLinkNewTokenSubtitle": "One per script or app, with only what it needs",
+  "setLinkHeaderRules": "RULES",
+  "setLinkDeleteRuleTooltip": "Delete rule {name}",
+  "@setLinkDeleteRuleTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkHeaderSeries": "DATA FROM SCRIPTS",
+  "setLinkSeriesPoints": "{count} points",
+  "@setLinkSeriesPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setDeleteNamedTooltip": "Delete {name}",
+  "@setDeleteNamedTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setLinkHeaderAlerts": "RECENT ALERTS",
+  "setLinkTryIt": "Try it",
+  "setLinkCopyExample": "Copy example",
+  "setLinkExampleCopied": "Example copied.",
+  "setLinkReference": "Full reference: docs/LINK_API.md. A Bitcoin example that relates prices to transits to its genesis chart is in examples/link/.",
+  "setLanListening": "LAN WebSocket listening on port {port} ({url})",
+  "@setLanListening": {
+    "placeholders": {
+      "port": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanServerStopped": "LAN WebSocket server stopped.",
+  "setLanServerError": "Server error: {error}",
+  "@setLanServerError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanPairingOpen": "Pairing window open for 120s — verification code {code}",
+  "@setLanPairingOpen": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanPairingOpenFailed": "Could not open pairing window: {error}",
+  "@setLanPairingOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanPastePairUri": "Paste a parabola-pair://v1 URI or scan the host QR.",
+  "setLanPairedWith": "Paired with {name} ({fingerprint})",
+  "@setLanPairedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanPairingFailed": "Pairing failed: {error}",
+  "@setLanPairingFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanSyncComplete": "2-Way Sync with {name} complete (local +{local} cases, remote +{remote} cases)",
+  "@setLanSyncComplete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "local": {
+        "type": "String"
+      },
+      "remote": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanSyncFailed": "Vault sync failed: {error}",
+  "@setLanSyncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanTitle": "LAN Sync & Unlimited Device Pairing",
+  "setLanRefreshTooltip": "Refresh LAN Status",
+  "setLanServerTitle": "Local-Network WebSocket Server",
+  "setLanListeningOn": "Listening on {url}",
+  "@setLanListeningOn": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanServerStoppedHint": "Server stopped. Paired devices require this server running to push charts or sync Vaults.",
+  "setLanDeviceName": "This Device Name",
+  "setLanWsPort": "WS Port",
+  "setLanSettingsSaved": "Saved LAN device settings.",
+  "setLanAutoStart": "Auto-start WebSocket server on desktop launch",
+  "setLanPairingTitle": "Intentional Zero-Trust Device Pairing",
+  "setLanPairingClosedHint": "Pairing is strictly CLOSED unless you explicitly open a temporary single-use window below — preventing unauthorized LAN vault access.",
+  "setLanPairNewDevice": "Pair New Device (Open Temporary Window)",
+  "setLanCodeLeft": "Code: {code} • {seconds}s left",
+  "@setLanCodeLeft": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "setLanCodeOpen": "Code: {code} • Open",
+  "@setLanCodeOpen": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanCopiedUri": "Copied pairing URI",
+  "setLanCopyUri": "Copy URI",
+  "setLanCloseWindow": "Close Window",
+  "setLanPairAsClient": "Pair This Instance as Client",
+  "setLanScanQrTooltip": "Scan Host QR",
+  "setLanPair": "Pair",
+  "setLanPairedInstances": "Paired PARABOLA Instances ({count})",
+  "@setLanPairedInstances": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setLanUnlimitedHint": "Unlimited paired instances supported — each peer holds its own independent 256-bit XChaCha20-Poly1305 shared key and permissions.",
+  "setLanNoPeers": "No paired instances yet.",
+  "setLanKeyFingerprint": "Key Fingerprint: {fingerprint} • {url}",
+  "@setLanKeyFingerprint": {
+    "placeholders": {
+      "fingerprint": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "setLanIncomingClient": "incoming client",
+  "setLanRevokeDevice": "Revoke Device",
+  "setLanAllowRemoteOpen": "Allow remote open on this screen",
+  "setLanAllowVaultSync": "Allow Vault synchronization",
+  "setLanTwoWaySync": "2-Way Vault Sync",
+  "setLanRoadmapTitle": "On the roadmap: live collaboration",
+  "setLanRoadmapBody": "Paired devices already exchange sealed chart handoffs and Vault snapshots over this session channel. Next it grows into shared live charts, co-edited notes and research boards, and integrated content creation — your observatory, occupied.",
+  "setWsSavedSynced": "Saved widget \"{title}\" & synced OS timeline.",
+  "@setWsSavedSynced": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsPinOpened": "Launcher pin dialog opened for {size} widget.",
+  "@setWsPinOpened": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsPinUnsupported": "Launcher pinning not supported here — long-press home screen to add PARABOLA widget.",
+  "setWsBodiesSheetTitle": "Bodies on this widget",
+  "setWsTabPresets": "Presets",
+  "setWsTabMine": "My Widgets",
+  "setWsTabCustom": "Custom Builder",
+  "setWsTabShare": "Share & Install",
+  "setWsTitle": "OS Widgets & Custom Studio",
+  "setWsSyncAllTooltip": "Sync all timelines to OS",
+  "setWsSyncedTo": "Widget timelines synced to {platform}.",
+  "@setWsSyncedTo": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsEvaluatedLocally": "Evaluated timelines locally ({platform}).",
+  "@setWsEvaluatedLocally": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsSizeLockInline": "Lock Inline",
+  "setWsSizeLockRing": "Lock Ring",
+  "setWsSizeLockRect": "Lock Rect",
+  "setWsSizeSmall": "Small 2x2",
+  "setWsSizeMedium": "Medium 4x2",
+  "setWsSizeLarge": "Large 4x4",
+  "setWsFilterAll": "All ({count})",
+  "@setWsFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setWsTradVedic": "VEDIC",
+  "setWsTradTropical": "TROPICAL",
+  "setWsTradHybrid": "HYBRID",
+  "setWsTradCustom": "CUSTOM",
+  "setWsSaveSync": "Save & Sync",
+  "setWsCard": "Card",
+  "setWsNoSavedTitle": "No Saved Widgets Yet",
+  "setWsNoSavedBody": "Save any preset or craft your own mix of 26 Vedic/Tropical slots or PowerGlove formulas.",
+  "setWsDeleteWidget": "Delete widget",
+  "setWsDeleteSavedWidget": "Delete saved widget",
+  "setWsWallpaperLabel": "Widget wallpaper: {name}",
+  "@setWsWallpaperLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsWallpaperHeader": "WALLPAPER",
+  "setWsTheme": "Theme",
+  "setWsModeSlots": "No-Code Modular Slots",
+  "setWsModeFormula": "Custom PowerGlove Formula",
+  "setWsWidgetTitle": "Widget Title",
+  "setWsPrivacyRedact": "Redact Personal if Locked",
+  "setWsPrivacyNatal": "Show Linked Natal Always",
+  "setWsPrivacySky": "Sky Only",
+  "setWsLinkedCase": "Optional Linked Case (Dasha / Transits / ZR)",
+  "setWsNoneSkyOnly": "None (Sky Only)",
+  "setWsPickSlots": "Pick up to 6 calculation metrics ({count}/6 selected):",
+  "@setWsPickSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setWsBodies": "Bodies",
+  "setWsMidpoint": "Midpoint",
+  "setWsFormulaHeader": "Sandboxed PowerGlove Formula (max 512 evaluation steps, offline & deterministic):",
+  "setWsEvaluateFormula": "Evaluate Formula",
+  "setWsLivePreview": "LIVE PREVIEW",
+  "setWsSaveCustom": "Save Custom Widget & Sync OS",
+  "setWsCustomItem": "Custom: {title}",
+  "@setWsCustomItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsExportTarget": "Widget to Export / Pin",
+  "setWsShareCardHeader": "Social / Stories PNG Share Card (Offline Rasterizer)",
+  "setWsAspectStory": "9:16 Story",
+  "setWsAspectSquare": "1:1 Square",
+  "setWsAspectWide": "16:9 Wide",
+  "setWsRenderCard": "Render Card PNG",
+  "setWsShareCard": "Share / Save PNG",
+  "setWsPlatformInstall": "Platform Installation ({platform})",
+  "@setWsPlatformInstall": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "setWsSupportsSummary": "Supports Android AppWidgets (Small/Medium/Large), iOS/macOS WidgetKit App Groups, Windows Adaptive Cards, and Web <parabola-widget>.",
+  "setWsPinAndroidSmall": "Pin Android Small",
+  "setWsPinMedium": "Medium",
+  "setWsPinLarge": "Large",
+  "setWsCopyAdaptive": "Copy Windows 11 Adaptive Card v1.5 JSON",
+  "setWsCopyAdaptiveTooltip": "Copy Adaptive Card JSON",
+  "setWsCopiedAdaptive": "Copied Adaptive Card v1.5 JSON.",
+  "setWsCopyEmbed": "Copy Web <parabola-widget> Embed Snippet",
+  "setWsCopyEmbedTooltip": "Copy HTML snippet",
+  "setWsCopiedEmbed": "Copied <parabola-widget> HTML snippet.",
+  "setNotifUpdateFailed": "Could not update alert settings: {error}",
+  "@setNotifUpdateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifCaseLoadFailed": "Case could not be loaded (check lock status).",
+  "setNotifTitle": "Notification Bus & Client Alerts",
+  "setNotifEvaluateTooltip": "Evaluate Transits & Alerts Now",
+  "setNotifTabAlerts": "Alerts ({count})",
+  "@setNotifTabAlerts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifTabSettings": "Subscriptions & Settings",
+  "setNotifBlocked": "System notifications are off for PARABOLA. Alerts are kept here until you allow them.",
+  "setNotifAllow": "Allow",
+  "setNotifLoadFailed": "Failed loading notifications",
+  "setNotifEmptyTitle": "No upcoming alerts in the current window.",
+  "setNotifEmptyBody": "Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.",
+  "setNotifToday": "Today",
+  "setNotifInDays": "In {days}d",
+  "@setNotifInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifDaysAgo": "{days}d ago",
+  "@setNotifDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifBadgeClient": "CLIENT CHECK-IN",
+  "setNotifBadgePersonal": "PERSONAL",
+  "setNotifBadgeDasha": "DASHA",
+  "setNotifAlertActions": "Alert actions",
+  "setNotifSnooze24h": "Snooze 24 hours",
+  "setNotifSnooze3d": "Snooze 3 days",
+  "setNotifSnooze7d": "Snooze 7 days",
+  "setNotifDismissAlert": "Dismiss alert",
+  "setNotifHouse": "House {n}",
+  "@setNotifHouse": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifDismiss": "Dismiss",
+  "setNotifBehavior": "Notification Bus Behavior",
+  "setNotifEnable": "Enable Proactive Notification Bus",
+  "setNotifEnableSubtitle": "Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.",
+  "setNotifInvestigatorAuto": "Auto-Alert on Investigator Chart",
+  "setNotifInvestigatorAutoSubtitle": "Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).",
+  "setNotifAdvanceLead": "Advance Lead",
+  "setNotifSameDay": "Same day",
+  "setNotifDaysBefore": "{days} days before",
+  "@setNotifDaysBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifScanHorizon": "Scan Horizon",
+  "setNotifNextDays": "Next {days} days",
+  "@setNotifNextDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifCheckCadence": "Check Cadence",
+  "setNotifEveryHours": "Every {hours}h",
+  "@setNotifEveryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifEveryMinutes": "Every {minutes}m",
+  "@setNotifEveryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifQuietHours": "Quiet Hours ({start}:00–{end}:00)",
+  "@setNotifQuietHours": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifExtraPoints": "Extra Natal Points",
+  "setNotifExtraPointsBody": "Outer-planet transit alerts watch natal Sun, Moon, Venus, Mars and the angles. Add any other points you want watched: planets, asteroids, lots or midpoints.",
+  "setNotifWatchMidpoint": "Watch a midpoint",
+  "setNotifChoosePoints": "Choose points",
+  "setNotifExtraPointsSheet": "Extra natal points to watch",
+  "setNotifCategories": "Alert Categories & Zodiacal Releasing Lots",
+  "setNotifCatLunations": "New & Full Moons (with natal house)",
+  "setNotifCatEclipses": "Solar & Lunar Eclipses",
+  "setNotifCatReturns": "Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)",
+  "setNotifCatTransits": "Major Outer-to-Inner Transits & Profection Time Lord Hits",
+  "setNotifCatZr": "Major Zodiacal Releasing L1 / L2 Chapter Shifts",
+  "setNotifCatStations": "Planetary Retrograde & Direct Stations",
+  "setNotifCatWatches": "Custom Celestial Pattern Watches",
+  "setNotifCatDashas": "Vedic Dasha Transitions (MD / AD / PD)",
+  "setNotifCatElections": "Custom Election Reminders (Electional Lab / CLI)",
+  "setNotifZrLots": "Monitored ZR Lots:",
+  "setNotifLotFortune": "Fortune",
+  "setNotifLotSpirit": "Spirit",
+  "setNotifLotEros": "Eros",
+  "setNotifLotNecessity": "Necessity",
+  "setNotifLotCourage": "Courage",
+  "setNotifLotVictory": "Victory",
+  "setNotifLotNemesis": "Nemesis",
+  "setNotifDashaSystem": "Dasha Alert System",
+  "setNotifDashaYogini": "Yogini (36y)",
+  "setNotifDashaBoth": "Both (Vimshottari + Yogini)",
+  "setNotifDashaVimshottari": "Vimshottari (120y)",
+  "setNotifDashaDepth": "Dasha Alert Depth",
+  "setNotifDashaL1": "Mahadasha Only (L1)",
+  "setNotifDashaL2": "Mahadasha + Antardasha (L1–L2)",
+  "setNotifDashaL3": "Down to Pratyantardasha (L1–L3)",
+  "setNotifDashaYearBasis": "Dasha Year Basis",
+  "setNotifYearJulian": "365.25d Julian",
+  "setNotifYearSidereal": "365.2564d Sidereal",
+  "setNotifYearSavana": "360d Savana",
+  "setNotifYearSolar": "365.2422d Solar (BPHS)",
+  "setNotifSubscriptions": "Chart Subscriptions (Client & Other Charts are Opt-In)",
+  "setNotifNoCharts": "No unlocked charts found in the Vault.",
+  "setNotifPeopleIn": "People in {caseTitle}",
+  "@setNotifPeopleIn": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifBadgeSelf": "SELF",
+  "setNotifChartLocked": "Chart is locked — unlock to evaluate alerts.",
+  "setNotifClientPrompt": "Opt-in practitioner prompt (e.g. \"{name}'s Saturn Return is coming up; check in?\")",
+  "@setNotifClientPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifAutoPersonal": "Automatic personal actionable alerts (unless opted out).",
+  "setNotifOptInPersonal": "Opt-in personal chart tracking.",
+  "setNotifAlertTypesFor": "Alert types for {name}",
+  "@setNotifAlertTypesFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifWatchesTitle": "Transit Watches — Any Upcoming Aspect",
+  "setNotifWatchesBody": "Watch any transit you want, with or without a saved chart. Sky-only watches compare two moving bodies, or a body crossing a fixed zodiac degree, so you can track Jupiter trine Saturn, Mars entering Aries, or anything else. Chart-linked watches are created from Pattern Search.",
+  "setNotifNoWatches": "No transit watches yet.",
+  "setNotifNewTransitAlert": "New transit alert",
+  "setNotifChartBadge": "Chart",
+  "setNotifLookaheadDays": "Lookahead {days} days",
+  "@setNotifLookaheadDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifDeleteWatch": "Delete watch",
+  "setNotifNoClauses": "No clauses",
+  "setNotifBody": "Body",
+  "setNotifFixedDegree": "fixed degree",
+  "setNotifMoreClauses": " +{count} more",
+  "@setNotifMoreClauses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifWatchSummary": "{a} {aspect} {b} (orb {orb}°){extra}",
+  "@setNotifWatchSummary": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "orb": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifTransitSaved": "Transit alert saved.",
+  "setNotifTransitSaveFailed": "Could not save transit alert: {error}",
+  "@setNotifTransitSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifTransitUpdateFailed": "Could not update transit alert: {error}",
+  "@setNotifTransitUpdateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifTransitDeleteFailed": "Could not delete transit alert: {error}",
+  "@setNotifTransitDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotifErrAngle": "Enter an aspect angle between 0° and 360°.",
+  "setNotifErrOrb": "Enter an orb between 0° and 30°.",
+  "setNotifErrDegree": "Enter a degree from 0 to 29.999°.",
+  "setNotifDialogTitle": "New Transit Alert",
+  "setNotifAlertName": "Alert name (optional)",
+  "setNotifTransitingBody": "Transiting body",
+  "setNotifAspectAngle": "Aspect angle (°)",
+  "setNotifTarget": "Target",
+  "setNotifTargetSky": "Another sky body",
+  "setNotifTargetFixed": "Fixed zodiac degree",
+  "setNotifTargetBody": "Target body",
+  "setNotifSign": "Sign",
+  "setNotifDegreeField": "Degree 0–29.999",
+  "setNotifOrb": "Orb (°)",
+  "setNotifLookahead": "Lookahead",
+  "setNotifDaysN": "{days} days",
+  "@setNotifDaysN": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "setNotifOneYear": "1 year",
+  "setNotifTwoYears": "2 years",
+  "setNotifEnabled": "Enabled",
+  "setNotifSaveAlert": "Save alert",
+  "setCdFilterHouses": "Filter 22 house systems...",
+  "setCdFilterAyanamsas": "Filter ayanamsas (Lahiri, Fagan, Rohini...)",
+  "setCdCustomBodySet": "Custom Celestial Body Set",
+  "setCdApply": "Apply",
+  "setCdTitle": "DEFAULT CHART SETTINGS",
+  "setCdReset": "Reset",
+  "setCdTagClockwise": "Clockwise",
+  "setCdTagDeclinations": "Declinations",
+  "setCdFilterOptions": "Filter 35+ chart options (e.g. harmonic, uranian, bounds, clockwise)...",
+  "setCdClearSearch": "Clear search",
+  "setCdSecHouses": "1. HOUSES & ZODIAC SYSTEM",
+  "setCdHouseSystem": "House System (22 Systems)",
+  "setCdZodiacMode": "Zodiac Mode",
+  "setCdTropical": "Tropical",
+  "setCdSidereal": "Sidereal",
+  "setCdDraconic": "Draconic (0°♈ = Node)",
+  "setCdCustomOffset": "Custom Offset °",
+  "setCdActualSky": "Actual sky (experimental)",
+  "setCdAyanamsa": "Ayanamsa (47 Built-in Choices)",
+  "setCdPrecessionPreset": "Precession & Reference Frame Preset",
+  "setCdSecFrame": "2. ASTRONOMICAL FRAME & ODD MECHANICS",
+  "setCdObserverCenter": "Observer Coordinate Center",
+  "setCdGeocentric": "Geocentric",
+  "setCdTopocentric": "Topocentric (Surface)",
+  "setCdHeliocentric": "Heliocentric (Sun Center)",
+  "setCdBarycentric": "Solar Barycentric",
+  "setCdPositionCalc": "Position Calculation & Plane",
+  "setCdApparent": "Apparent (Light-Time + Aberr)",
+  "setCdTrueGeometric": "True Geometric (SEFLG_TRUEPOS)",
+  "setCdAstrometric": "Astrometric J2000-style",
+  "setCdEclipticLon": "Ecliptic Longitude",
+  "setCdEquatorialRa": "Equatorial Right Ascension",
+  "setCdDecreaseHarmonic": "Decrease harmonic number",
+  "setCdIncreaseHarmonic": "Increase harmonic number",
+  "setCdNutation": "Include Nutation (True Equinox)",
+  "setCdNutationSub": "Disable for Mean Equinox (SEFLG_NONUT)",
+  "setCdLunarParallax": "Topocentric Lunar Parallax",
+  "setCdLunarParallaxSub": "Adjust Moon longitude for surface parallax (Jyotish/Observatory)",
+  "setCdBodyCollection": "Default Body Collection",
+  "setCdBodiesStandard": "Standard (Sun–Pluto + Chiron)",
+  "setCdBodiesClassical": "Classical 7 Only",
+  "setCdBodiesModern": "Modern + 4 Asteroids",
+  "setCdBodiesUranian": "Uranian (8 Hamburg TNPs)",
+  "setCdBodiesMax": "Maximalist (28 Points)",
+  "setCdBodiesCustom": "Custom Checklist...",
+  "setCdNodesLilith": "Lunar Nodes & Black Moon Lilith Flavor",
+  "setCdTrueNode": "True Node",
+  "setCdMeanNode": "Mean Node",
+  "setCdNoLilith": "No Lilith",
+  "setCdMeanLilith": "Mean Lilith",
+  "setCdTrueLilith": "True/Osc. Lilith",
+  "setCdInterpLilith": "Interp. Lilith",
+  "setCdMidpoints": "Midpoints",
+  "setCdAdd": "Add",
+  "setCdSouthNode": "Include South Node (Ketu ☋)",
+  "setCdMajorAsteroids": "Include Major Asteroids (Ceres, Pallas, Juno, Vesta)",
+  "setCdPholus": "Include Centaur Pholus (Φ)",
+  "setCdSelena": "Include White Moon Selena (☾)",
+  "setCdTnps": "Include All 8 Hamburg School TNPs (Cupido..Poseidon)",
+  "setCdAsteroidRim": "Show NASA 300-Asteroid Rim Overlay by Default",
+  "setCdAsteroidRimSub": "Computes minor planet positions from NAIF codes_300ast_20100725.",
+  "setCdAsteroidTier": "NASA 300-Asteroid Tier",
+  "setCdTierGoddess": "Goddess 4",
+  "setCdTierClassic": "Classic 16",
+  "setCdTierExtended": "Extended 50",
+  "setCdTierAll": "All 300",
+  "setCdAsteroidOrb": "Asteroid Orb",
+  "setCdAsteroidConjOnly": "Conjunctions Only for Rim Asteroids",
+  "setCdSecAspects": "4. ASPECTS, ORBS & DECLINATIONS",
+  "setCdAspectSet": "Aspect Tradition Set",
+  "setCdAspPtolemaic": "Ptolemaic (5 Major)",
+  "setCdAspStandard": "Standard (+ Quincunx)",
+  "setCdAspModern": "Modern (+ 30°/45°/135°)",
+  "setCdAspKepler": "Kepler Harmonics (Q/S/N/D)",
+  "setCdAspWholeSign": "Whole-Sign Hellenistic",
+  "setCdAspUranian": "Uranian Hard (8th Harmonic)",
+  "setCdOrbProfile": "Orb Tolerance Profile",
+  "setCdOrbStandard": "Standard",
+  "setCdOrbTight": "Tight (0.6×)",
+  "setCdOrbWide": "Wide (1.35×)",
+  "setCdOrbLuminary": "Luminary Boost (+2°)",
+  "setCdOrbMoiety": "Classical Moiety (Planetary Orbs)",
+  "setCdOrbHellenistic": "Hellenistic Flat 3°",
+  "setCdOrbUranian": "Uranian Flat 1.5°",
+  "setCdOrbCustom": "Custom Scale",
+  "setCdApplyingOnly": "Applying Aspects Only",
+  "setCdApplyingOnlySub": "Hide separating aspects in list & analysis",
+  "setCdParallels": "Include Parallel & Contra-Parallel (Declination)",
+  "setCdSecDoctrines": "5. TRADITIONAL DOCTRINES & TIME-LORDS",
+  "setCdLotsSect": "Hermetic Lots Sect Rule",
+  "setCdLotsDayNight": "Day / Night Reverse (Valens)",
+  "setCdLotsAlwaysDay": "Always Day Formula (Ptolemy)",
+  "setCdLotsAlwaysNight": "Always Night Formula",
+  "setCdSectBoundary": "Sect Day / Night Boundary",
+  "setCdSectHorizon": "True Horizon (ASC/DSC)",
+  "setCdSectCivil": "Civil Twilight (-6°)",
+  "setCdSectWholeSign": "Whole-Sign 7H–12H Above",
+  "setCdDignitiesFirdaria": "Planetary Dignities & Night Firdaria Rule",
+  "setCdRulersTraditional": "Traditional Rulers (7)",
+  "setCdRulersModern": "Modern Outers First",
+  "setCdRulersBoth": "Co-Rulership (Both)",
+  "setCdFirdariaAbuMashar": "Firdaria: Abu Ma'shar Nodes",
+  "setCdFirdariaBonatti": "Firdaria: Bonatti Variant",
+  "setCdDashaYear": "Vedic Dasha System & Year Length Basis",
+  "setCdVimshottari": "Vimshottari (120y)",
+  "setCdYogini": "Yogini (36y)",
+  "setCdYearSolar": "365.2422d Solar",
+  "setCdYearJulian": "365.25d Julian",
+  "setCdYearSidereal": "365.2564d Sidereal",
+  "setCdYearSavana": "360d Savana",
+  "setCdModernMaster": "Allow modern outer planets as Master of the Nativity",
+  "setCdModernMasterSub": "Off by default (traditional). Allows Uranus, Neptune, and Pluto as co-rulers in Almuten, Oikodespotes, and Kurios. The Sun can never be Master.",
+  "setCdReadDashas": "Read Knowledgebase: Vimshottari & Yogini Dashas",
+  "setCdSecWheel": "6. WHEEL GEOMETRY & VISUAL QUIRKS",
+  "setCdLayoutStyle": "Chart Layout Style",
+  "setCdLayoutWheel": "Circular Wheel",
+  "setCdLayoutNorth": "North Indian Square",
+  "setCdLayoutSouth": "South Indian 4×4",
+  "setCdVedicSymbols": "Vedic Planet Symbols",
+  "setCdVedicAbbr": "Jyotish Codes (Su, Mo)",
+  "setCdWesternGlyphs": "Western Symbols (☉, ☽)",
+  "setCdBothGlyphs": "Both (☉Su, ☽Mo)",
+  "setCdVargaDefault": "Default Vedic Varga Division (D1–D150)",
+  "setCdReadSquare": "Read Knowledgebase: North & South Indian Square Charts",
+  "setCdAnchor": "Wheel Anchor Orientation",
+  "setCdAscLeft": "ASC at Left (Standard)",
+  "setCdAriesLeft": "0° Aries at Left",
+  "setCdMcTop": "MC at 12 O'Clock",
+  "setCdAscTop": "ASC at Top",
+  "setCdSouthUp": "Astronomical South-Up",
+  "setCdCustomRotation": "Custom Rotation °",
+  "setCdClockwise": "Clockwise Zodiac Direction",
+  "setCdClockwiseSub": "Invert wheel progression so signs advance clockwise",
+  "setCdRingStyle": "Zodiac Ring Subdivisions & Style",
+  "setCdRingStandard": "Standard 5° Ticks",
+  "setCdRingElement": "Element Tints",
+  "setCdRingDecans": "36 Decans (10°)",
+  "setCdRingBounds": "Egyptian Terms / Bounds",
+  "setCdRingNakshatras": "27 Nakshatras (13°20')",
+  "setCdWhatDecans": "What are Decans?",
+  "setCdDegreeFormat": "On-Chart Degree Format",
+  "setCdDegWhole": "15° Whole",
+  "setCdDegDecimal": "15.50° Decimal",
+  "setCdShowAspectLines": "Show Aspect Lines on New Charts",
+  "setCdShowLots": "Show Hermetic Lots on New Charts",
+  "setCdShowTransits": "Show Transits by Default on Natal Charts",
+  "setCdShowTransitsSub": "Off by default so natal charts open clean; toggle Transits anytime on the chart.",
+  "setCdShowDegreeRuler": "Show On-Chart Degree Indicators & Ruler",
+  "setCdShowNakshatras": "Show 27 Nakshatra Boundaries & Pictograms",
+  "setCdShowNakshatrasSub": "Draws exact 13°20' Nakshatra sectors and pictograms on Circular, North, and South charts.",
+  "setCdShowRetro": "Show Retrograde (℞) Badge on Wheel",
+  "setCdShowOob": "Show Out-of-Bounds (⁺) Badge on Wheel",
+  "setCdShowKarakas": "Show Jaimini Karaka Badges (AK … DK) on Wheel",
+  "setCdShowKarakasSub": "Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.",
+  "setCdShowArabicParts": "Show Arabic Parts Catalog by Default",
+  "setCdShowArabicPartsSub": "Off by default so charts stay clean; toggle per chart anytime in Lots.",
+  "setCdShowStars": "Show Fixed Stars on New Charts",
+  "setCdShowStarsSub": "Off by default; enable Fixed Stars anytime from the Stars tab or menu.",
+  "setCdStarCatalog": "Default Fixed Star Catalog",
+  "setCdStarsRoyal": "Royal 4",
+  "setCdStarsBehenian": "Behenian 15",
+  "setCdStarsMajor": "Major 30",
+  "setCdStarsAll": "All Stars",
+  "setCdStarsConjOnly": "Fixed Stars: Conjunctions Only by Default",
+  "setCdStarsConjOnlySub": "Show only stars tightly conjunct a natal planet or angle within orb.",
+  "setCdSecWorkflow": "7. WORKFLOW & INVESTIGATOR PROFILE",
+  "setCdTimePrecision": "Default Birth Time Precision",
+  "setCdTimelineSpan": "Default Embedded Timeline Span",
+  "setCdSpan5y": "±5Y Horizon",
+  "setCdSpan120y": "120Y Cycle Map",
+  "setCdSetupProfile": "Set Up Investigator Profile",
+  "setCdLinkNatal": "Link or create your personal natal chart case",
+  "setCdResetAll": "Reset All Chart Defaults to Standard",
+  "setCdTagBodies": "{count} bodies",
+  "@setCdTagBodies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setCdCustomShift": "Custom Zodiac Shift: {deg}°",
+  "@setCdCustomShift": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdElevation": "Observer Elevation Above Sea Level: {m} m",
+  "@setCdElevation": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdHarmonic": "Harmonic Chart Multiplier: H{h}",
+  "@setCdHarmonic": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdSecBodies": "3. CELESTIAL BODIES & ODD POINTS ({count} ACTIVE)",
+  "@setCdSecBodies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setCdOrbMultiplier": "Custom Orb Multiplier: {x}×",
+  "@setCdOrbMultiplier": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdParallelsSub": "Detects declination matches within ±{deg}°",
+  "@setCdParallelsSub": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdWheelOffset": "Custom Wheel Offset: {deg}°",
+  "@setCdWheelOffset": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdSpread": "Planet Anti-Collision Spread: {deg}°",
+  "@setCdSpread": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdStarOrb": "Fixed Star Orb: {deg}°",
+  "@setCdStarOrb": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdPrecExact": "EXACT",
+  "setCdPrecNoon": "NOON",
+  "setCdPrecSunrise": "SUNRISE",
+  "setCdPrecUnknown": "UNKNOWN",
+  "setCdInvestigator": "Investigator: {name}",
+  "@setCdInvestigator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdTradition": "Tradition: {name}",
+  "@setCdTradition": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApTitle": "APPEARANCE & ACCESSIBILITY",
+  "setApTabThemes": "Themes",
+  "setApTabCustom": "Custom Theme",
+  "setApTabReader": "Screen Reader",
+  "setApWallpaperHeader": "CHART WALLPAPER & FROSTED GLASS",
+  "setApFrosted": "Frosted Glass Chart Wheel",
+  "setApFrostedSub": "Translucent iOS BackdropFilter blur behind the chart wheel.",
+  "setApWallpaperControls": "Wallpaper, Photo & Blur Controls",
+  "setApGlyphs": "Planet Glyphs & Colors",
+  "setApGlyphsDefault": "Theme symbols • Dynamic Sun & Moon on",
+  "setApLensesHeader": "KNOWLEDGEBASE TRADITION LENSES",
+  "setApLenses": "Active Tradition Lenses",
+  "setApLensesAll": "Showing all traditions & terms",
+  "setApTypeface": "Typeface",
+  "setApSystem": "System",
+  "setApColorblindSafe": "Colorblind Safe",
+  "setApAspectDash": "Aspect Dash Geometry",
+  "setApDashPatterns": "Geometric Aspect Line Patterns",
+  "setApDashPatternsSub": "Draws solid, dashed, dotted & dot-dash geometry on aspect chords so color is never the sole indicator.",
+  "setApDashOn": "Geometric aspect dash patterns enabled",
+  "setApDashDefault": "Geometric aspect dash patterns set to theme default",
+  "setApSelectTheme": "SELECT THEME",
+  "setApBadgeDefault": "DEFAULT",
+  "setApBadgeLiquid": "LIQUID GLASS",
+  "setApBadgeFrosted": "FROSTED GLASS",
+  "setApBadgeTerminal": "TERMINAL",
+  "setApBadgeColorblind": "COLORBLIND",
+  "setApBadgeCustom": "CUSTOM",
+  "setApDeleteThemeTitle": "Delete Custom Theme?",
+  "setApDeleteTheme": "Delete Theme",
+  "setApDuplicate": "Duplicate Active Theme Into Custom Studio",
+  "setApBackup": "Backup & Cloud Sync (Manual File / iCloud / Drive)",
+  "setApContrastAudit": "LIVE WCAG 2.1 CONTRAST AUDIT",
+  "setApAaaPass": "AAA PASS",
+  "setApAaPass": "AA PASS",
+  "setApCheckContrast": "CHECK CONTRAST",
+  "setApThemeName": "Theme Display Name",
+  "setApThemeSlug": "Theme ID Slug",
+  "setApThemeSlugHint": "e.g. midnight_amber",
+  "setApDarkMode": "Dark Brightness Mode",
+  "setApColorblindDash": "Colorblind Safe & Aspect Dash Geometry",
+  "setApSurfaceStyle": "Surface Material Style",
+  "setApSurfApple": "Apple Frosted",
+  "setApSurfLiquid": "Liquid Glass (Specular)",
+  "setApSurfHeavy": "Frosted Glass (Heavy)",
+  "setApSurfTerminal": "Terminal / Matrix",
+  "setApSurfClassic": "Classic Observatory",
+  "setApSurfFlat": "Flat High Contrast",
+  "setApColBackground": "Background",
+  "setApColSurface": "Card Surface",
+  "setApColHighlight": "Highlight Surface",
+  "setApColPrimary": "Primary Accent",
+  "setApColSecondary": "Secondary Accent",
+  "setApColText": "Body Text",
+  "setApColMuted": "Muted Text",
+  "setApColFire": "Fire Element",
+  "setApColWater": "Water Element",
+  "setApSaveActivate": "Save & Activate Custom Theme",
+  "setApCopiedJson": "Copied custom theme JSON",
+  "setApExportJson": "Export JSON",
+  "setApDisplayReading": "DISPLAY & READING",
+  "setApDisplayReadingSub": "Saved on this device. These add to your phone's own text and display size settings.",
+  "setApHighVis": "High visibility",
+  "setApHighVisSub": "Solid surfaces instead of glass, stronger text and borders, bigger icons and tap targets, and line patterns on aspects.",
+  "setApSystemContrastOn": "System (on: phone asks for more contrast)",
+  "setApSystemContrast": "System (follows phone contrast)",
+  "setApOn": "On",
+  "setApOff": "Off",
+  "setApIntelMono": "Intel One Mono typeface",
+  "setApIntelMonoSub": "Monospaced letters with very distinct shapes: Il1 O0 rn m",
+  "setApDisplaySizeSub": "Enlarges everything: icons, buttons, spacing and text.",
+  "setApClock": "Clock",
+  "setApClockPhone": "Phone setting",
+  "setApClock12": "12-hour (6:12 PM)",
+  "setApClock24": "24-hour (18:12)",
+  "setApResetDisplay": "Reset display & reading",
+  "setApBlindHeader": "BLIND & SCREEN-READER ASTROLOGY",
+  "setApBlindIntro": "Spoken narration converts zodiac/planet symbols (☉ ♄ △ ℞) and degrees into natural speech, maps chart wheels onto a 12-hour analog clock (9 o'clock = Ascendant), and exposes live planetarium targets to VoiceOver, TalkBack, Orca & NVDA.",
+  "setApReaderMode": "Screen Reader Astrology Mode",
+  "setApReaderModeSub": "Enables full semantic trees on charts, wheels, globes & planetarium domes.",
+  "setApReaderModeOn": "Screen reader astrology mode enabled.",
+  "setApReaderModeOff": "Screen reader astrology mode disabled.",
+  "setApClockFace": "12-Hour Clock-Face Wheel Orientation",
+  "setApClockFaceSub": "Speaks wheel position as clock hours (9 o'clock rising, 12 o'clock meridian).",
+  "setApAnnounceWinding": "Announce Time Winding & Planet Changes",
+  "setApHoverTooltips": "Wheel Hover Tooltips",
+  "setApHoverTooltipsSub": "Show planet, sign and decan notes when you point at or tap the wheel. Turn off for a clean chart.",
+  "setApReduceMotion": "Reduce Motion Animations",
+  "setApVerbosity": "Spoken Narration Verbosity",
+  "setApConcise": "Concise",
+  "setApStandard": "Standard",
+  "setApDetailed": "Detailed",
+  "setApTestAnnouncementText": "PARABOLA Screen Reader test: Sun at 10 degrees 28 minutes Capricorn, in the 10th House, at 12 o'clock on the wheel.",
+  "setApTestSent": "Sent test screen-reader announcement",
+  "setApTestAnnouncement": "Test Screen Reader Announcement",
+  "setApDevOptions": "Developer Options",
+  "setApDevIntro": "Developer tools are hidden by default to keep everyday charts uncluttered. Enable Developer Options to inspect the Aphelion Daemon IPC console, intent bus logs, and sidereal benchmarks.",
+  "setApDevOptionsSub": "Show System Diagnostics, Aphelion Intent Console, and advanced debug tools.",
+  "setApDiagnostics": "DIAGNOSTICS & BENCHMARKS",
+  "setApOpenDiagnostics": "Open System Diagnostics & Intent Bus",
+  "setApOpenStudio": "Open PARABOLA PowerGlove Studio",
+  "setApOpenGuide": "Open PARABOLA PowerGlove Language Guide",
+  "setApOpenSidereal": "Open Sidereal Diagnostics & Benchmarks",
+  "setApTabsHeader": "BROWSER TABS & DESKTOP WINDOWS",
+  "setApMultiTab": "Multi-Tab Browser Mode",
+  "setApMultiTabSub": "Open charts, cases, and tools in parallel tabs with Split View & epoch sync.",
+  "setApMultiWindow": "Multiple Desktop Windows",
+  "setApMultiWindowSub": "Allow popping tabs, charts, and cases into independent desktop OS windows.",
+  "setApLocationHeader": "LOCATION & TIMEZONE",
+  "setApCurrentLocation": "Current Location",
+  "setApLocationUnavailable": "Location not available",
+  "setApDetectFailed": "Could not detect location. Try setting it manually below.",
+  "setApResetLocationTitle": "Reset Location to Auto-Detect?",
+  "setApResetAuto": "Reset to Auto-Detect",
+  "setApEditManual": "Edit Manual Location",
+  "setApSetManual": "Set Manual Location",
+  "setApLocName": "Location Name (e.g. Brooklyn, NY)",
+  "setApLatitude": "Latitude",
+  "setApLongitude": "Longitude",
+  "setApTimezone": "Timezone (e.g. America/New_York)",
+  "setApErrName": "Please enter a location name.",
+  "setApErrLat": "Enter a valid latitude (-90 to 90).",
+  "setApErrLon": "Enter a valid longitude (-180 to 180).",
+  "setApErrTz": "Please enter a timezone.",
+  "setApManualSaved": "Manual location saved.",
+  "setApHex": "Hex (#RRGGBB)",
+  "setApCustomImageDim": "Custom image • Dim {percent}%",
+  "@setApCustomImageDim": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setApPresetBlur": "{name} • Blur {blur}",
+  "@setApPresetBlur": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "blur": {
+        "type": "String"
+      }
+    }
+  },
+  "setApGlyphsCustomOn": "{count} customised • Dynamic Sun & Moon on",
+  "@setApGlyphsCustomOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setApGlyphsCustomOff": "{count} customised • Dynamic Sun & Moon off",
+  "@setApGlyphsCustomOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setApLensesActive": "{count} lenses active ({names})",
+  "@setApLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setApWcagAaa": "WCAG AAA ({ratio}:1)",
+  "@setApWcagAaa": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApWcagAa": "WCAG AA ({ratio}:1)",
+  "@setApWcagAa": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApLowContrast": "Low Contrast ({ratio}:1)",
+  "@setApLowContrast": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApThemeCardActive": "{name} theme. {subtitle}. Currently active.",
+  "@setApThemeCardActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
+  "setApThemeCardInactive": "{name} theme. {subtitle}. Double tap to activate.",
+  "@setApThemeCardInactive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
+  "setApThemeActivated": "Activated {name} theme.",
+  "@setApThemeActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApDeleteThemeTooltip": "Delete custom theme {name}",
+  "@setApDeleteThemeTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApDeleteThemeBody": "Delete custom theme \"{name}\" from your Vault?",
+  "@setApDeleteThemeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApAuditTextBg": "Text/Bg {ratio}:1",
+  "@setApAuditTextBg": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApAuditTextCard": "Text/Card {ratio}:1",
+  "@setApAuditTextCard": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApAuditMuted": "Muted {ratio}:1",
+  "@setApAuditMuted": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "setApThemeSavedAnnounce": "Saved and activated custom theme {name}.",
+  "@setApThemeSavedAnnounce": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApThemeSavedSnack": "Saved & activated \"{name}\"",
+  "@setApThemeSavedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setApTextSize": "Text size: {percent}%",
+  "@setApTextSize": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setApDisplaySize": "Display size: {percent}%",
+  "@setApDisplaySize": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setApPercentSpoken": "{percent} percent",
+  "@setApPercentSpoken": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setApDisplayCapped": "This screen fits up to {max}%, so {applied}% is used here. Larger screens use the full size.",
+  "@setApDisplayCapped": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      }
+    }
+  },
+  "setApLocSource": "Source: {source}",
+  "@setApLocSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "setApLocFallback": " (fallback)",
+  "setApLocManualActive": " • Manual override active",
+  "setApDetecting": "Detecting…",
+  "setApUseCurrent": "Use Current Location",
+  "setApResetLocationBody": "This will clear your manual location override and let PARABOLA detect your location automatically again.",
+  "setApManualNote": "The manual override is used for “Here & Now” skies and as the default location when creating new charts. Auto-detection is resumed when you clear the override.",
+  "setApManualDialogIntro": "Enter your location coordinates. PARABOLA will use this instead of auto-detected GPS for “Here & Now” charts.",
+  "setApSetLocationFailed": "Failed to set location: {error}",
+  "@setApSetLocationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setApPickColor": "Pick {name} Color",
+  "@setApPickColor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPackaging": "Packaging & computing BLAKE3 digest...",
+  "setBkExportFailed": "Manual backup export failed",
+  "setBkSaveArchive": "Save Backup Archive",
+  "setBkDestPath": "Destination .parabola-backup File Path",
+  "setBkSaveBackup": "Save Backup",
+  "setBkPreparingShare": "Preparing shareable archive...",
+  "setBkShareFailed": "Share failed",
+  "setBkSharedBackup": "Shared Backup",
+  "setBkShareTitle": "Share PARABOLA Vault Backup",
+  "setBkShareOpened": "Opened OS share sheet for backup archive.",
+  "setBkOpenFile": "Open Backup File",
+  "setBkArchivePath": "Path to .parabola-backup archive",
+  "setBkInspect": "Inspect Backup",
+  "setBkVerifying": "Verifying BLAKE3 checksum & archive structure...",
+  "setBkDecrypting": "Decrypting and verifying encrypted backup...",
+  "setBkVerified": "Verified Vault Backup",
+  "setBkStrategy": "Restore Strategy",
+  "setBkMerge": "Merge (Safe)",
+  "setBkReplace": "Replace All (Snapshots First)",
+  "setBkMergeSub": "Keeps your existing Cases & custom themes and merges non-colliding entries from the backup.",
+  "setBkReplaceSub": "Saves a local pre-restore safety snapshot first, then replaces your Vault with the backup contents.",
+  "setBkRestoreVault": "Restore Vault",
+  "setBkCreatingSnapshot": "Creating local Vault snapshot...",
+  "setBkSnapshotFailed": "Snapshot failed",
+  "setBkUploadingIcloud": "Uploading Vault backup to iCloud...",
+  "setBkIcloudUnavailable": "iCloud backup unavailable",
+  "setBkBackedUpIcloud": "Backed up Vault to Apple iCloud.",
+  "setBkSetDriveFolder": "Set Google Drive Sync Folder",
+  "setBkDriveFolderPath": "Local Google Drive / Sync Directory Path",
+  "setBkLinkFolder": "Link Folder",
+  "setBkWritingFolder": "Writing backup to Drive sync folder...",
+  "setBkFolderSyncFailed": "Folder sync failed",
+  "setBkSavedSaf": "Saved backup to Android Storage Access Framework folder.",
+  "setBkEnterClientId": "Enter your Google OAuth 2.0 Client ID or use \"Paste OAuth Token\" / Sync Folder.",
+  "setBkWaitingGoogle": "Waiting for Google Drive browser authorization...",
+  "setBkGoogleSignInFailed": "Google Drive sign-in failed",
+  "setBkGoogleConnected": "Connected Google Drive via OAuth 2.0 PKCE.",
+  "setBkPasteTokenTitle": "Paste Google Drive OAuth Access Token",
+  "setBkBearerToken": "Bearer Access Token (ya29...)",
+  "setBkConnect": "Connect",
+  "setBkTokenConnected": "Connected Google Drive session token.",
+  "setBkUploadingDrive": "Uploading Vault backup to Google Drive...",
+  "setBkDriveUploadFailed": "Google Drive upload failed",
+  "setBkInventory": "PARABOLA VAULT INVENTORY",
+  "setBkIncludes": "Includes cases, charts, themes, tradition lenses, wallpapers & custom Knowledgebase entries.",
+  "setBkIncludeMedia": "Include Case Media Attachments",
+  "setBkIncludeMediaSub": "Turn off for fast chart/theme-only archives.",
+  "setBkOfflineHeader": "OFFLINE MANUAL FILE BACKUP",
+  "setBkOfflineIntro": "Export your entire Vault—Cases, charts, notes, ZR logs, custom themes, pattern watches, and optional media—to a single BLAKE3-verified .parabola-backup file with zero cloud account required.",
+  "setBkExportFile": "Export Backup to File",
+  "setBkRestoreFile": "Restore from File",
+  "setBkQuickSnapshot": "Quick Local Snapshot",
+  "setBkLanTitle": "LAN Sync & Unlimited Device Pairing",
+  "setBkNoSnapshots": "No local snapshots yet. Tap \"Export Backup to File\" or \"Quick Local Snapshot\".",
+  "setBkRestore": "Restore",
+  "setBkShare": "Share",
+  "setBkDeleteSnapshotTitle": "Delete Local Snapshot?",
+  "setBkDeletePermanently": "Delete Permanently",
+  "setBkDelete": "Delete",
+  "setBkIcloudHeader": "APPLE ICLOUD DRIVE",
+  "setBkAvailable": "Available",
+  "setBkPickerFallback": "Picker Fallback",
+  "setBkAppleOrFolder": "Apple Devices / Sync Folder",
+  "setBkIcloudNoEntitlement": "On iOS/macOS without a provisioned iCloud entitlement, backing up opens the native Files / iCloud Drive Save sheet directly.",
+  "setBkIcloudNonApple": "On non-Apple OSes you can mirror backups to an exported .parabola-backup file or configure PARABOLA_ICLOUD_DIR, then restore seamlessly on iOS/macOS.",
+  "setBkPreferIcloud": "Prefer iCloud as Auto-Backup Destination",
+  "setBkBackupIcloudNow": "Back Up Vault to iCloud Now",
+  "setBkNoIcloud": "No iCloud backups listed yet.",
+  "setBkDownloadRestore": "Download & Restore",
+  "setBkDeleteIcloud": "Delete iCloud Archive",
+  "setBkDeleteIcloudTitle": "Delete iCloud Archive?",
+  "setBkSyncFolderHeader": "SYNC FOLDER (SAF / NEXTCLOUD / DRIVE — FOSS)",
+  "setBkSafSub": "Uses standard Android Storage Access Framework (F-Droid compliant). Select \"My Drive\" in Google Drive or any cloud provider folder.",
+  "setBkDesktopFolderSub": "Works automatically with Google Drive for Desktop, Nextcloud, Syncthing, or any synced directory.",
+  "setBkChooseFolder": "Choose Drive / Sync Folder",
+  "setBkSyncNow": "Sync to Folder Now",
+  "setBkGdriveHeader": "DIRECT GOOGLE DRIVE API (OAUTH 2.0 PKCE)",
+  "setBkConnected": "Connected",
+  "setBkDisconnected": "Disconnected",
+  "setBkClientId": "Google OAuth 2.0 Client ID (Desktop / Loopback)",
+  "setBkAppData": "Use Hidden App Data Folder (drive.appdata)",
+  "setBkAppDataSub": "Off = stores inside visible \"PARABOLA Backups\" Drive folder (drive.file).",
+  "setBkConnectDrive": "Connect Google Drive",
+  "setBkPasteToken": "Paste OAuth Token",
+  "setBkUploadDrive": "Upload Vault to Google Drive",
+  "setBkRefreshList": "Refresh List",
+  "setBkDisconnect": "Disconnect",
+  "setBkNoRemote": "No remote backups found yet.",
+  "setBkDeleteRemote": "Delete Remote Backup",
+  "setBkDeleteRemoteTitle": "Delete Remote Backup?",
+  "setBkKindCase": "CASE",
+  "setBkKindChart": "CHART",
+  "setBkKindRevision": "REVISION",
+  "setBkKindNote": "NOTE",
+  "setBkKindZr": "ZR",
+  "setBkKindMedia": "MEDIA",
+  "setBkPurgeFailed": "Purge failed",
+  "setBkEmptyBinTitle": "Empty Recovery Bin permanently?",
+  "setBkEmptyPermanently": "Empty Permanently",
+  "setBkEmptyBinFailed": "Empty Bin failed",
+  "setBkBinTitle": "Vault Recovery Bin",
+  "setBkEmptyBin": "Empty Bin",
+  "setBkBinIntro": "Deleted cases, charts, notes, ZR pages, and media are moved here instead of being erased. Overwritten charts also keep up to 50 automatic prior revisions.",
+  "setBkBinEmpty": "Recovery Bin is Empty",
+  "setBkBinEmptySub": "Deleted charts, notes, and pre-overwrite chart revisions will appear here automatically.",
+  "setBkPriorRevision": "Prior revision snapshot",
+  "setBkSoftDeleted": "Soft-deleted",
+  "setBkPurge": "Purge",
+  "setBkTitle": "BACKUP & CLOUD SYNC",
+  "setBkTabManual": "Manual File",
+  "setBkTabSyncFolder": "Sync Folder",
+  "setBkRecoveryBin": "Recovery Bin",
+  "setBkPlatformLock": "Platform Lock",
+  "setBkUnencrypted": "Unencrypted (Plaintext Vault)",
+  "setBkCustomPassphrase": "Custom Passphrase (Argon2id + XChaCha20)",
+  "setBkSecurityHeader": "VAULT ENCRYPTION & SECURITY",
+  "setBkUnlocked": "UNLOCKED",
+  "setBkLocked": "LOCKED",
+  "setBkOff": "OFF",
+  "setBkEncryptPassphraseOnly": "Encrypt the full Vault using a custom passphrase (Argon2id + XChaCha20-Poly1305), or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.",
+  "setBkEnableEncryption": "Enable Vault Encryption",
+  "setBkLockNow": "Lock Vault Now",
+  "setBkChangePassphrase": "Change Passphrase / Mode",
+  "setBkDisableEncryption": "Disable Encryption",
+  "setBkLock": "Lock",
+  "setBkUnlock": "Unlock",
+  "setBkArchiveHeader": "ARCHIVE ENCRYPTION & SELECTIVE BACKUP SCOPE",
+  "setBkEncryptBackups": "Encrypt Created Backups (.parabola-backup)",
+  "setBkEncryptBackupsSub": "Seals archive contents with XChaCha20-Poly1305 and strips plaintext case titles.",
+  "setBkUseVaultKey": "Use Vault Key",
+  "setBkBackupPassphrase": "Backup Passphrase",
+  "setBkChange": "Change",
+  "setBkSelective": "Selective Backup (Specific Cases, Charts, Notes or ZR)",
+  "setBkFullVault": "Currently backing up the complete Vault.",
+  "setBkIncludeThemes": "Include UI themes, knowledge & pattern watches",
+  "setBkNoUnlockedCases": "No unlocked cases available for selection.",
+  "setBkUnlockToSelect": "Unlock case to select individual charts/notes/ZR pages.",
+  "setBkSelectAtLeastOne": "Select at least one case, chart, note, or ZR page for selective backup (or turn off Selective Backup).",
+  "setBkAuthEncrypt": "Authenticate to encrypt this PARABOLA backup archive",
+  "setBkDeviceLockCancelled": "Device lock authentication was cancelled.",
+  "setBkPassphrase": "Passphrase",
+  "setBkUsePassphrase": "Use Passphrase",
+  "setBkUnlockEncrypted": "Unlock Encrypted Backup",
+  "setBkDecryptArchive": "Decrypt Archive",
+  "setBkDecryptReason": "Decrypt PARABOLA backup archive",
+  "setBkDeviceAuthWasCancelled": "Device authentication was cancelled.",
+  "setBkBindReason": "Bind PARABOLA Vault encryption key to your device lock",
+  "setBkDeviceAuthCancelled": "Device authentication cancelled.",
+  "setBkEncrypting": "Encrypting PARABOLA Vault at rest...",
+  "setBkEncryptionEnabled": "Full-Vault encryption enabled.",
+  "setBkUpdatingPolicy": "Updating Vault passphrase & policy...",
+  "setBkUpdatedSecurity": "Updated Vault security settings.",
+  "setBkPassphraseRequired": "Vault passphrase is required to decrypt.",
+  "setBkVerifyDisable": "Verify device lock to disable Vault encryption",
+  "setBkStillEncrypted": "Device authentication cancelled; Vault remains encrypted.",
+  "setBkNoKeyring": "No Linux Keyring key found and Vault session is locked.",
+  "setBkDecryptingFiles": "Verifying & decrypting Vault files to plaintext...",
+  "setBkEncryptionDisabled": "Disabled Vault encryption.",
+  "setBkItemPassphrase": "Item Passphrase",
+  "setBkExported": "Exported backup (BLAKE3 {hash}) to {dest}",
+  "@setBkExported": {
+    "placeholders": {
+      "hash": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkSnapshotSavedCancelled": "Local snapshot saved (BLAKE3 {hash}); external Save-As cancelled.",
+  "@setBkSnapshotSavedCancelled": {
+    "placeholders": {
+      "hash": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkSavedSnapshotAt": "Saved snapshot at {path}",
+  "@setBkSavedSnapshotAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkCasesIncluded": "Cases included: {cases}",
+  "@setBkCasesIncluded": {
+    "placeholders": {
+      "cases": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRestoring": "Restoring Vault data ({mode} mode)...",
+  "@setBkRestoring": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRestored": "Restored {cases} cases, {charts} charts & {kb} custom KB entries ({mode} mode).",
+  "@setBkRestored": {
+    "placeholders": {
+      "cases": {
+        "type": "String"
+      },
+      "charts": {
+        "type": "String"
+      },
+      "kb": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkFetchingIcloud": "Fetching \"{name}\" from iCloud...",
+  "@setBkFetchingIcloud": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkLinkedFolder": "Linked sync folder: {path}",
+  "@setBkLinkedFolder": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkUploadedDrive": "Uploaded {name} to Google Drive ({hash}).",
+  "@setBkUploadedDrive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hash": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkVerifiedWord": "verified",
+  "setBkDownloadingDrive": "Downloading \"{name}\" from Google Drive...",
+  "@setBkDownloadingDrive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPillCases": "{count} Cases",
+  "@setBkPillCases": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkPillCharts": "{count} Charts",
+  "@setBkPillCharts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkPillNotes": "{count} Notes",
+  "@setBkPillNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkPillMedia": "{count} Media Files",
+  "@setBkPillMedia": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkPillThemes": "{themes} Themes • {watches} Watches",
+  "@setBkPillThemes": {
+    "placeholders": {
+      "themes": {
+        "type": "String"
+      },
+      "watches": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPillKb": "{kb} Custom KB • {notes} KB Notes",
+  "@setBkPillKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      },
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkLastBackup": "Last backup: {time} ({provider})",
+  "@setBkLastBackup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkLocalSnapshots": "LOCAL SNAPSHOTS ({count})",
+  "@setBkLocalSnapshots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkDeleteSnapshotBody": "Permanently delete backup archive \"{name}\"?",
+  "@setBkDeleteSnapshotBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkIcloudActive": "Private iCloud container active ({path}). Backups sync automatically across your signed-in iPhone, iPad, and Mac.",
+  "@setBkIcloudActive": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkIcloudArchives": "ICLOUD ARCHIVES ({count})",
+  "@setBkIcloudArchives": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkDeleteIcloudBody": "Permanently delete \"{name}\" from iCloud Drive?",
+  "@setBkDeleteIcloudBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkLinkedFolderLabel": "Linked Folder: {path}",
+  "@setBkLinkedFolderLabel": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRemoteBackups": "REMOTE GOOGLE DRIVE BACKUPS ({count})",
+  "@setBkRemoteBackups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkDeleteRemoteBody": "Permanently delete \"{name}\" from Google Drive?",
+  "@setBkDeleteRemoteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRestoredItem": "Restored \"{name}\" back into the Vault.",
+  "@setBkRestoredItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPurgeTitle": "Delete \"{name}\" Permanently?",
+  "@setBkPurgeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPurgeBody": "This removes \"{name}\" from the Recovery Bin permanently and cannot be undone.",
+  "@setBkPurgeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkEmptyBinBody": "Permanently erase all {count} item(s) currently stored in the Recovery Bin? This cannot be undone.",
+  "@setBkEmptyBinBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkBinEmptied": "Emptied Recovery Bin ({count} item(s)).",
+  "@setBkBinEmptied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkCaseLabel": "Case: {title}",
+  "@setBkCaseLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRecoveryBinCount": "Recovery Bin ({count})",
+  "@setBkRecoveryBinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkPlatformPlusPassphrase": "{platform} + Custom Passphrase",
+  "@setBkPlatformPlusPassphrase": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkModeAutoLockOff": "Mode: {mode} • Auto-lock: Off",
+  "@setBkModeAutoLockOff": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkModeAutoLock": "Mode: {mode} • Auto-lock: {minutes}m",
+  "@setBkModeAutoLock": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkEncryptWithPlatform": "Encrypt the full Vault using {platform} and/or a custom passphrase, or encrypt individual cases, charts, notes, calculations, ZR pages, and media inside any workspace.",
+  "@setBkEncryptWithPlatform": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkEncryptedItems": "Selectively Encrypted Items ({count})",
+  "@setBkEncryptedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setBkUnlockedInSession": "Unlocked in session",
+  "setBkLockedWord": "Locked",
+  "setBkPassphraseSetHint": "Passphrase set (hint: {hint})",
+  "@setBkPassphraseSetHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkPassphraseSetNoHint": "Passphrase set (no hint)",
+  "setBkSelectedSummary": "{cases} cases, {charts} charts, {notes} notes, {zr} ZR selected",
+  "@setBkSelectedSummary": {
+    "placeholders": {
+      "cases": {
+        "type": "String"
+      },
+      "charts": {
+        "type": "String"
+      },
+      "notes": {
+        "type": "String"
+      },
+      "zr": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkDisableFailed": "Could not disable encryption: {error}",
+  "@setBkDisableFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkUnlockItem": "Unlock {name}",
+  "@setBkUnlockItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkAuthUnavailable": "Authentication unavailable or cancelled for {name}.",
+  "@setBkAuthUnavailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkDecryptingItem": "Decrypting {name}...",
+  "@setBkDecryptingItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkUnlockFailed": "Unlock failed: {error}",
+  "@setBkUnlockFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkVerifyFailed": "Backup verification failed: {error}",
+  "@setBkVerifyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkRestoreFailed": "Restore failed: {error}",
+  "@setBkRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkIcloudDownloadFailed": "Could not download iCloud backup: {error}",
+  "@setBkIcloudDownloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkDriveDownloadFailed": "Google Drive download failed: {error}",
+  "@setBkDriveDownloadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkEnableFailed": "Failed enabling Vault encryption: {error}",
+  "@setBkEnableFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setBkUpdateFailed": "Update failed: {error}",
+  "@setBkUpdateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setPalCupertinoDarkName": "Cupertino Midnight",
+  "setPalCupertinoLightName": "Cupertino Daylight",
+  "setPalColorblindOkabeItoName": "Okabe–Ito Colorblind Safe",
+  "setPalHighContrastAaaName": "WCAG AAA High Contrast",
+  "setPalObsidianClassicName": "Obsidian Classic",
+  "setPalLiquidGlassName": "Liquid Glass",
+  "setPalFrostedGlassName": "Frosted Glass",
+  "setPalNeonHackerName": "Neon Terminal",
+  "setPalKawaiiBlossomName": "Kawaii Blossom",
+  "setPalGentleVioletName": "Gentle Violet",
+  "setPalLilacHazeName": "Lilac Haze",
+  "setPalLilacNightName": "Lilac Night",
+  "setPalSageGardenName": "Sage Garden",
+  "setPalOceanDepthsName": "Ocean Depths",
+  "setPalDesertDawnName": "Desert Dawn",
+  "setPalEmberNoirName": "Ember Noir",
+  "setPalCupertinoDarkSub": "Default Apple HIG dark surfaces, system blue & translucent chrome",
+  "setPalCupertinoLightSub": "Apple HIG light grouped cards, crisp graphite typography & vibrancy",
+  "setPalColorblindOkabeItoSub": "Deuteranopia, protanopia & tritanopia safe palette + distinct aspect dash geometry",
+  "setPalHighContrastAaaSub": "Maximum 21:1 text contrast, crisp borders & aspect geometry for low vision",
+  "setPalObsidianClassicSub": "Original PARABOLA deep obsidian observatory aesthetic",
+  "setPalLiquidGlassSub": "Refractive specular glass panels, floating luminous chrome & deep prism backdrop",
+  "setPalFrostedGlassSub": "Heavy satin frosted acrylic panes, soft diffused blur & airy glacial surfaces",
+  "setPalNeonHackerSub": "Ultra-dark cyber console, glowing phosphor neon green & sharp terminal geometry",
+  "setPalKawaiiBlossomSub": "Gentle Material 3 pink, rounded sakura cards, soft plum type & candy accents",
+  "setPalGentleVioletSub": "Soft lavender dusk, low-glare violet surfaces & warm moonlit accents",
+  "setPalLilacHazeSub": "Soft lilac paper, deep plum ink & lavender light",
+  "setPalLilacNightSub": "Aubergine dusk with pink-lilac starlight",
+  "setPalSageGardenSub": "Warm cream, muted sage & pressed-leaf greens",
+  "setPalOceanDepthsSub": "Midnight navy, bioluminescent teal & sea glass",
+  "setPalDesertDawnSub": "Sunlit sand, terracotta & apricot sky",
+  "setPalEmberNoirSub": "Charcoal hearth, glowing embers & smoke",
+  "setWpNone": "Clean Canvas",
+  "setWpDeepSky": "Deep Sky",
+  "setWpGalacticCenter": "Galactic Core",
+  "setWpLunarEclipse": "Blood Moon",
+  "setWpSolarEclipse": "Solar Corona",
+  "setWpSaturn": "Saturn Rings",
+  "setWpEarthOrbit": "Earth Orbit",
+  "setWpDesertJoshuaTree": "Desert Milky Way",
+  "setWpCanyonGrandCanyon": "Canyon Rim",
+  "setWpStarTrailsArches": "Star Trails",
+  "setWpLakeMcdonald": "Lake Night",
+  "setWpPrairieGlacier": "Prairie Galaxy",
+  "setWpMoonsetYellowstone": "Moonset",
+  "setWpAuroraMoonGlacierBay": "Aurora & Moon",
+  "setWpAuroraBorealForest": "Boreal Aurora",
+  "setWpMidnightAurora": "Cupertino Twilight",
+  "setWpNoneSub": "Theme background",
+  "setWpSolarEclipseSub": "Totality corona",
+  "setWpMidnightAuroraSub": "Ambient gradient",
+  "setBkLanBlurb": "Pair any number of devices with PARABOLA installed — phones, tablets, desktops and servers — over local WebSocket for remote chart open and two-way Vault sync. Coming next: live collaboration and integrated content creation across paired devices.",
+  "setApCustomDerived": "Custom theme derived from {name}",
+  "@setApCustomDerived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../utils/civil_time.dart';
 import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import '../services/user_location_service.dart';
@@ -34,6 +36,22 @@ class TimeScrubberScreen extends StatefulWidget {
 }
 
 class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
+  AppLocalizations get _l => l10nOf(context);
+
+  (String, String) _presetText(String key, String title, String subtitle) {
+    final l = _l;
+    return switch (key) {
+      'timeline_auto_current_year' => (l.featTsPresetYearTitle, l.featTsPresetYearSub),
+      'timeline_auto_lunation_window' => (l.featTsPresetLunationTitle, l.featTsPresetLunationSub),
+      'timeline_auto_decade' => (l.featTsPresetDecadeTitle, l.featTsPresetDecadeSub),
+      'timeline_auto_century' => (l.featTsPresetCenturyTitle, l.featTsPresetCenturySub),
+      'timeline_auto_saturn_return' => (l.featTsPresetSaturnTitle, l.featTsPresetSaturnSub('{anchor}')),
+      'timeline_auto_rolling_transits' => (l.featTsPresetHorizonTitle, l.featTsPresetHorizonSub),
+      'timeline_auto_full_ephemeris' => (l.featTsPresetFullTitle, l.featTsPresetFullSub),
+      _ => (title, subtitle),
+    };
+  }
+
   late TimelineController _controller;
   bool _initialized = false;
   bool _returnJdOnApply = false;
@@ -136,7 +154,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     final half = preset.days / 2.0;
     _controller.loadSpec(
       _controller.spec.copyWith(
-        title: '${preset.code} Sky Timeline',
+        title: _l.featTsQuickTitle(preset.code),
         jdStartUt: (centerJd - half).clamp(kDe441MinJd, kDe441MaxJd - 1.0),
         jdEndUt: (centerJd + half).clamp(kDe441MinJd + 1.0, kDe441MaxJd),
       ),
@@ -177,7 +195,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         var results = List<Map<String, dynamic>>.from(initialResults);
         return StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: const Text('Select Observer City'),
+            title: Text(_l.featTsSelectCity),
             content: SizedBox(
               width: 340,
               child: Column(
@@ -186,9 +204,9 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   TextField(
                     key: const Key('timeline_city_search_field'),
                     controller: searchCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Search city',
-                      prefixIcon: Icon(PIcons.search_rounded),
+                    decoration: InputDecoration(
+                      labelText: _l.featTsSearchCity,
+                      prefixIcon: const Icon(PIcons.search_rounded),
                     ),
                     onChanged: (q) {
                       if (q.trim().length < 2) return;
@@ -204,7 +222,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                     child: results.isEmpty
                         ? Center(
                             child: Text(
-                              'No matching cities found',
+                              _l.featTsNoCities,
                               style: TextStyle(color: AppTheme.textMuted),
                             ),
                           )
@@ -212,7 +230,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                             itemCount: results.length,
                             itemBuilder: (_, i) {
                               final c = results[i];
-                              final name = (c['name'] as String?) ?? 'Unknown';
+                              final name = (c['name'] as String?) ?? _l.featTsUnknown;
                               final admin1 = (c['admin1'] as String?) ?? '';
                               final country = (c['country'] as String?) ?? '';
                               final subtitle = [
@@ -235,7 +253,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
+                child: Text(_l.actionCancel),
               ),
             ],
           ),
@@ -272,7 +290,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
           deepTimeJdToDisplayUtc(spec.jdEndUt).split(' ').first,
     );
     final titleCtrl = TextEditingController(
-      text: spec.title ?? 'Custom Sky Timeline',
+      text: spec.title ?? _l.featTsCustomTitleDefault,
     );
     String? validationError;
 
@@ -281,7 +299,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           key: const Key('timeline_custom_span_dialog'),
-          title: const Text('Custom Timeline Span'),
+          title: Text(_l.featTsCustomSpanTitle),
           content: SizedBox(
             width: 360,
             child: SingleChildScrollView(
@@ -290,31 +308,31 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or "now".',
+                    _l.featTsCustomHelp,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     key: const Key('timeline_custom_title_field'),
                     controller: titleCtrl,
-                    decoration: const InputDecoration(labelText: 'Timeline Title'),
+                    decoration: InputDecoration(labelText: _l.featTsTimelineTitle),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     key: const Key('timeline_custom_start_field'),
                     controller: startCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Start Date / Epoch',
-                      hintText: 'e.g. 500 BCE or 2020-01-01',
+                    decoration: InputDecoration(
+                      labelText: _l.featTsStartDate,
+                      hintText: _l.featTsStartHint,
                     ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     key: const Key('timeline_custom_end_field'),
                     controller: endCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'End Date / Epoch',
-                      hintText: 'e.g. 2026-01-01 or now',
+                    decoration: InputDecoration(
+                      labelText: _l.featTsEndDate,
+                      hintText: _l.featTsEndHint,
                     ),
                   ),
                   if (validationError != null) ...[
@@ -331,7 +349,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(_l.actionCancel),
             ),
             FilledButton(
               key: const Key('timeline_custom_apply_btn'),
@@ -345,13 +363,13 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   setDialogState(() {
                     validationError = e is FormatException
                         ? e.message
-                        : 'Could not parse one or both dates. Try YYYY-MM-DD or "500 BCE".';
+                        : _l.featTsParseError;
                   });
                   return;
                 }
                 if ((jdB - jdA).abs() < 1e-4) {
                   setDialogState(() {
-                    validationError = 'Start and end dates must differ.';
+                    validationError = _l.featTsDatesMustDiffer;
                   });
                   return;
                 }
@@ -361,7 +379,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 _controller.loadSpec(
                   _controller.spec.copyWith(
                     title: titleCtrl.text.trim().isEmpty
-                        ? 'Custom Span'
+                        ? _l.featTsCustomSpan
                         : titleCtrl.text.trim(),
                     jdStartUt: startJd,
                     jdEndUt: endJd,
@@ -370,7 +388,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 );
                 Navigator.pop(ctx);
               },
-              child: const Text('Apply Span'),
+              child: Text(_l.featTsApplySpan),
             ),
           ],
         ),
@@ -484,7 +502,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     } catch (_) {}
 
     final anchorLabel =
-        _controller.spec.referenceJdUt != null ? 'case chart' : 'scrubbed JD';
+        _controller.spec.referenceJdUt != null ? _l.featTsAnchorCase : _l.featTsAnchorJd;
 
     await showModalBottomSheet<void>(
       context: context,
@@ -500,7 +518,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'AUTO-GENERATED TIMELINES',
+                  _l.featTsAutoTimelines,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -513,8 +531,8 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   (preset) => _AutoPresetTile(
                     key: Key(preset.key),
                     icon: preset.icon,
-                    title: preset.title,
-                    subtitle: preset.subtitle.replaceAll('{anchor}', anchorLabel),
+                    title: _presetText(preset.key, preset.title, preset.subtitle).$1,
+                    subtitle: _presetText(preset.key, preset.title, preset.subtitle).$2.replaceAll('{anchor}', anchorLabel),
                     onTap: () {
                       Navigator.pop(ctx);
                       setState(() => _activePresetCode = preset.code);
@@ -540,7 +558,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 if (cases.isNotEmpty) ...[
                   const Divider(height: 16),
                   Text(
-                    'CASE ORBITAL CYCLE MAPS',
+                    _l.featTsCaseMaps,
                     style: TextStyle(
                       color: AppTheme.textMuted,
                       fontSize: 10,
@@ -551,11 +569,11 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   const SizedBox(height: 4),
                   ...cases.take(6).map((c) {
                     final cid = (c['id'] as String?) ?? '';
-                    final ctitle = (c['title'] as String?) ?? 'Case';
+                    final ctitle = (c['title'] as String?) ?? _l.featSkyCaseFallback;
                     return _AutoPresetTile(
                       icon: PIcons.folder_shared_rounded,
-                      title: '$ctitle — 120Y Orbital Cycle Map',
-                      subtitle: 'Scrub with case chart pinned on outer wheel',
+                      title: _l.featTsCaseMapTitle(ctitle),
+                      subtitle: _l.featTsCaseMapSub,
                       onTap: () {
                         Navigator.pop(ctx);
                         setState(() => _activePresetCode = 'CASE');
@@ -582,8 +600,8 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     final s = _controller.spec;
     final jd = _controller.currentJd;
     final label = s.hasLocation
-        ? '${s.locationName ?? "Location"} • ${deepTimeJdToDisplayUtc(jd)}'
-        : 'General Sky • ${deepTimeJdToDisplayUtc(jd)}';
+        ? '${s.locationName ?? _l.featTsLocation} • ${deepTimeJdToDisplayUtc(jd)}'
+        : '${_l.featTsGeneralSky} • ${deepTimeJdToDisplayUtc(jd)}';
     CaseTabSessionManager.instance.deriveChartAndOpenTab(
       context: context,
       caseId: _caseId,
@@ -611,9 +629,9 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
       appBar: AppBar(
         backgroundColor: AppTheme.surface,
         elevation: 0,
-        title: const Text(
-          'Time Scrubber',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        title: Text(
+          _l.featTsTitle,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
         actions: [
           const LanguageQuickToggleButton(),
@@ -630,15 +648,15 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   visualDensity: AppDensity.compact,
                 ),
                 icon: const Icon(PIcons.check_rounded, size: 16),
-                label: const Text(
-                  'APPLY',
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+                label: Text(
+                  _l.featTsApply,
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
                 ),
               ),
             ),
           IconButton(
             key: const Key('timeline_open_chart_btn'),
-            tooltip: 'Open full chart at scrubbed time',
+            tooltip: _l.featTsOpenChart,
             icon: const Icon(PIcons.open_in_new_rounded),
             onPressed: _openChartAtScrubbedTime,
           ),
@@ -751,7 +769,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                         ? AppTheme.primary
                         : AppTheme.textMuted,
                   ),
-                  label: const Text('General Sky', style: TextStyle(fontSize: 12)),
+                  label: Text(_l.featTsGeneralSky, style: const TextStyle(fontSize: 12)),
                   selected: !spec.hasLocation,
                   onSelected: (_) => _setLocationMode(false),
                 ),
@@ -767,7 +785,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                         : AppTheme.textMuted,
                   ),
                   label: Text(
-                    'Location: $locLabel',
+                    _l.featTsLocationChip(locLabel),
                     style: const TextStyle(fontSize: 12),
                   ),
                   selected: spec.hasLocation,
@@ -778,31 +796,31 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   key: const Key('timeline_pick_location_btn'),
                   visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.edit_location_alt_rounded, size: 15),
-                  label: const Text('City', style: TextStyle(fontSize: 12)),
+                  label: Text(_l.featTsCity, style: const TextStyle(fontSize: 12)),
                   onPressed: _pickCity,
                 ),
                 if (spec.hasLocation) ...[
                   const SizedBox(width: 6),
                   PopupMenuButton<String>(
                     key: const Key('timeline_hsys_btn'),
-                    tooltip: 'House System',
+                    tooltip: _l.featTsHouseSystem,
                     onSelected: (h) {
                       _controller.loadSpec(
                         spec.copyWith(hsys: h),
                         initialJd: _controller.currentJd,
                       );
                     },
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'P', child: Text('Placidus (P)')),
-                      PopupMenuItem(value: 'W', child: Text('Whole Sign (W)')),
-                      PopupMenuItem(value: 'K', child: Text('Koch (K)')),
-                      PopupMenuItem(value: 'E', child: Text('Equal (E)')),
-                      PopupMenuItem(value: 'R', child: Text('Regiomontanus (R)')),
+                    itemBuilder: (_) => [
+                      const PopupMenuItem(value: 'P', child: Text('Placidus (P)')),
+                      PopupMenuItem(value: 'W', child: Text(_l.featTsWholeSign)),
+                      const PopupMenuItem(value: 'K', child: Text('Koch (K)')),
+                      PopupMenuItem(value: 'E', child: Text(_l.featTsEqual)),
+                      const PopupMenuItem(value: 'R', child: Text('Regiomontanus (R)')),
                     ],
                     child: Chip(
                       visualDensity: AppDensity.compact,
                       label: Text(
-                        'Houses: ${spec.hsys}',
+                        _l.featTsHouses(spec.hsys),
                         style: const TextStyle(fontSize: 11),
                       ),
                     ),
@@ -813,7 +831,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   key: const Key('timeline_custom_span_btn'),
                   visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.date_range_rounded, size: 15),
-                  label: const Text('Custom Span', style: TextStyle(fontSize: 12)),
+                  label: Text(_l.featTsCustomSpan, style: const TextStyle(fontSize: 12)),
                   onPressed: _openCustomSpanDialog,
                 ),
                 const SizedBox(width: 6),
@@ -821,7 +839,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   key: const Key('timeline_auto_preset_btn'),
                   visualDensity: AppDensity.compact,
                   avatar: const Icon(PIcons.auto_awesome_rounded, size: 15),
-                  label: const Text('Auto', style: TextStyle(fontSize: 12)),
+                  label: Text(_l.featTsAuto, style: const TextStyle(fontSize: 12)),
                   onPressed: _openAutoPresets,
                 ),
               ],
@@ -840,7 +858,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                 return Semantics(
                   button: true,
                   selected: active,
-                  label: 'Quick span preset ${preset.code}',
+                  label: _l.featTsQuickSpan(preset.code),
                   child: InkWell(
                     key: Key('timeline_span_${preset.code.toLowerCase()}'),
                     onTap: () => _applyQuickSpan(preset),
@@ -950,8 +968,8 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                       ),
                       child: Text(
                         spec.hasLocation
-                            ? 'LOCATED DIAL'
-                            : 'HOUSELESS SKY',
+                            ? _l.featTsLocatedDial
+                            : _l.featTsHouselessSky,
                         style: TextStyle(
                           color: spec.hasLocation
                               ? AppTheme.secondary
@@ -980,7 +998,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                           border: Border.all(color: AppTheme.border),
                         ),
                         child: Text(
-                          _showAspects ? 'ASPECTS ON' : 'ASPECTS OFF',
+                          _showAspects ? _l.featTsAspectsOn : _l.featTsAspectsOff,
                           style: TextStyle(
                             color: _showAspects
                                 ? AppTheme.text
@@ -1098,7 +1116,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
       if (selectedPlanet != null)
         _TelemetryChip(
           label:
-              '${selectedPlanet['name']} ${selectedPlanet['formatted'] ?? ""}',
+              '${localizeAstroName(_l, '${selectedPlanet['name']}')} ${selectedPlanet['formatted'] ?? ""}',
           accent: AppTheme.secondary,
         ),
       if (frame.hasHouses)
@@ -1135,7 +1153,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     if (frame == null) {
       return Center(
         child: Text(
-          'Scrub timeline to inspect planetary telemetry',
+          _l.featTsScrubHint,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
         ),
       );
@@ -1147,7 +1165,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
         Text(
-          manifest?.spec.title ?? 'TIMELINE TELEMETRY',
+          manifest?.spec.title ?? _l.featTsTelemetry,
           style: TextStyle(
             color: AppTheme.secondary,
             fontSize: 11,
@@ -1205,7 +1223,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         if (frame.crossAspects.isNotEmpty || frame.aspects.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
-            'RELEVANT TRANSITS & ASPECTS',
+            _l.featTsRelevant,
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 10,
@@ -1230,8 +1248,8 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
               child: TransitTooltipCard(
                 compact: true,
                 title:
-                    '${bodyGlyph(bA)} $bA ${kAspectGlyphs[aspName] ?? aspName} ${bodyGlyph(bB)} $bB',
-                subtitle: '$bA ${aspName.toLowerCase()} $bB • ${formatChartMoment(frame.jdUt, lat: frame.lat, lon: frame.lon, hasLocation: frame.hasLocation)}',
+                    '${bodyGlyph(bA)} ${localizeAstroName(_l, bA)} ${kAspectGlyphs[aspName] ?? aspName} ${bodyGlyph(bB)} ${localizeAstroName(_l, bB)}',
+                subtitle: '${localizeAstroPhrase(_l, '$bA ${aspName.toLowerCase()} $bB')} • ${formatChartMoment(frame.jdUt, lat: frame.lat, lon: frame.lon, hasLocation: frame.hasLocation)}',
                 bodyA: bA,
                 bodyB: bB,
                 aspectName: aspName,
@@ -1246,7 +1264,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         ],
         const SizedBox(height: 14),
         Text(
-          'BODIES',
+          _l.featTsBodies,
           style: TextStyle(
             color: AppTheme.textMuted,
             fontSize: 10,
@@ -1288,7 +1306,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      (p['name'] as String?) ?? '',
+                      localizeAstroName(_l, (p['name'] as String?) ?? ''),
                       style: TextStyle(
                         color: AppTheme.text,
                         fontSize: 12,
@@ -1319,7 +1337,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   if (frame.hasHouses && houseNum > 0) ...[
                     const SizedBox(width: 6),
                     Text(
-                      'H$houseNum',
+                      _l.featTsHouseAbbr('$houseNum'),
                       style: TextStyle(
                         color: AppTheme.secondary,
                         fontSize: 10,
@@ -1334,14 +1352,14 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         }),
         if (frame.crossAspects.isNotEmpty)
           ..._buildAspectListSection(
-            heading: 'CROSS-ASPECTS TO REFERENCE',
+            heading: _l.featTsCrossAspects,
             headingColor: AppTheme.secondary,
             items: frame.crossAspects,
-            connector: 'ref ',
+            connector: _l.featTsRefConnector,
           )
         else if (frame.aspects.isNotEmpty)
           ..._buildAspectListSection(
-            heading: 'ACTIVE ASPECTS (${frame.aspects.length})',
+            heading: _l.featTsActiveAspects(frame.aspects.length),
             headingColor: AppTheme.textMuted,
             items: frame.aspects,
           ),
@@ -1376,7 +1394,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Text(
-            '$p1 $type $connector$p2${orb != null ? " (${orb.toStringAsFixed(2)}°)" : ""}',
+            '${localizeAstroPhrase(_l, '$p1 $type')} $connector${localizeAstroName(_l, '$p2')}${orb != null ? " (${formatDecimal(orb, 2)}°)" : ""}',
             style: TextStyle(color: AppTheme.text, fontSize: 11),
           ),
         );
@@ -1389,7 +1407,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
     final si = (norm ~/ 30) % 12;
     final deg = (norm % 30.0).floor();
     final min = (((norm % 30.0) - deg) * 60.0).floor();
-    final sign = kSignNames[si].substring(0, 3);
+    final sign = localizeAstroName(_l, kSignNames[si]).substring(0, 3);
     return '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' $sign';
   }
 }

@@ -1159,11 +1159,11 @@ fn compute_tara_bala_for(natal_moon_nak: usize, transit_moon_nak: usize) -> (u8,
     let (name, quality) = match count {
         1 => ("Janma", "Caution · Mixed"),
         2 => ("Sampat", "Auspicious (Wealth)"),
-        3 => ("Vipat", "Obstacle · Caution"),
+        3 => ("Vipat", "Obstacles · Allow extra time"),
         4 => ("Kshema", "Favorable (Wellbeing)"),
         5 => ("Pratyak", "Friction · Pause"),
         6 => ("Sadhaka", "Success (Achievement)"),
-        7 => ("Naidhana", "Inauspicious · Avoid"),
+        7 => ("Naidhana", "Inauspicious · Defer new starts"),
         8 => ("Mitra", "Supportive (Friend)"),
         _ => ("Paramamitra", "Highly Auspicious"),
     };
@@ -1185,7 +1185,7 @@ fn compute_chandra_bala_for(natal_moon_rashi: usize, transit_moon_rashi: usize) 
 
 // ─── Vault Lock & Natal Chart Resolution ─────────────────────────────────────
 
-enum PersonalChartResolution {
+pub(crate) enum PersonalChartResolution {
     NoneRequested,
     VaultLockedRedacted { reason: String },
     Resolved {
@@ -1194,7 +1194,7 @@ enum PersonalChartResolution {
     },
 }
 
-fn resolve_personal_chart_in_root(
+pub(crate) fn resolve_personal_chart_in_root(
     vault_root: &Path,
     cfg: &WidgetConfig,
 ) -> PersonalChartResolution {
@@ -2797,6 +2797,24 @@ pub fn compute_widget_timeline_in_root(
         &loc_name,
         RiseSetConvention::from_key(&cfg.sunrise_convention),
     );
+    // Planetary hours are twelfths of the day or night, not clock hours: tick at each
+    // boundary (up to the next sunrise) and drop the hourly ticks they replace, so a
+    // clock tick just before a boundary can never shadow it in the 5-minute merge below.
+    if cfg.slots.iter().any(|s| s == "planetary_hour") {
+        let mut ph_ticks = Vec::new();
+        let mut t = start_jd;
+        while let Some(hr) = compute_planetary_hour(t, &solar) {
+            if hr.end_jd >= end_jd || ph_ticks.len() >= 24 {
+                break;
+            }
+            t = hr.end_jd + 1.0 / 86400.0;
+            ph_ticks.push(t);
+        }
+        if let Some(&last) = ph_ticks.last() {
+            jds.retain(|&j| j == start_jd || j > last);
+            jds.extend(ph_ticks);
+        }
+    }
     if let (Some(sr), Some(ss), Some(nsr)) = (solar.sunrise_jd, solar.sunset_jd, solar.next_sunrise_jd) {
         if ss > start_jd && ss < end_jd {
             jds.push(ss + 1.0 / 86400.0);
@@ -3388,5 +3406,36 @@ mod tests {
         assert_eq!(rendered.height, 1280);
         // Base64 PNG header starts with "iVBORw0K"
         assert!(rendered.png_base64.starts_with("iVBORw0K"));
+    }
+
+    #[test]
+    fn planetary_hour_timeline_ticks_at_every_hour_boundary() {
+        let tmp = TempDirGuard::new("ph_ticks");
+        let _ = set_user_location_in_root(
+            &tmp.0,
+            DetectedUserLocation {
+                lat: 40.7128,
+                lon: -74.0060,
+                location_name: "New York, US".into(),
+                timezone: "America/New_York".into(),
+                source: "manual".into(),
+                detected_at_utc: "2026-06-15T12:00:00Z".into(),
+                auto_detect_enabled: false,
+            },
+        );
+        let jd = utc_ndt_to_jd(
+            NaiveDateTime::parse_from_str("2026-06-15T16:00:00", "%Y-%m-%dT%H:%M:%S").unwrap(),
+        );
+        let cfg = WidgetConfig::from_preset("planetary_hour_sect").unwrap();
+        let tl = compute_widget_timeline_in_root(&tmp.0, &cfg, Some(jd), 12).unwrap();
+        let hour = |s: &WidgetSnapshot| {
+            s.rows.iter().find(|r| r.id == "planetary_hour").map(|r| r.value.clone()).unwrap()
+        };
+        // Each entry's hour lord must hold until the next entry: no boundary is skipped.
+        for w in tl.entries.windows(2) {
+            let before_next =
+                evaluate_widget_in_root(&tmp.0, &cfg, Some(w[1].evaluated_jd_ut - 2.0 / 1440.0)).unwrap();
+            assert_eq!(hour(&w[0]), hour(&before_next), "hour changed between ticks at {}", w[0].evaluated_utc);
+        }
     }
 }

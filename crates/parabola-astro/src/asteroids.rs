@@ -108,7 +108,44 @@ pub fn list_asteroid_catalog(
         })
         .take(max_items)
         .map(entry_to_catalog_item)
+        .collect::<Vec<_>>()
+        .into_iter()
+        .chain(mpcorb_matches(&ql, &oc, tier_norm.as_deref()))
+        .take(max_items)
         .collect()
+}
+
+/// Search hits among the other ~1.6 million minor planets (needs a query; tiers are JPL-only).
+fn mpcorb_matches(query: &str, orbit_class: &str, tier: Option<&str>) -> Vec<AsteroidCatalogItem> {
+    let Some(cat) = laminar_one::mpcorb::catalog() else { return Vec::new() };
+    if query.is_empty() || tier.is_some_and(|t| t != "all_300") {
+        return Vec::new();
+    }
+    cat.search(query, 100)
+        .iter()
+        .filter(|o| lookup_asteroid_by_mpc(o.key).is_none())
+        .map(mpcorb_asteroid_info)
+        .filter(|i| orbit_class.is_empty() || orbit_class == "all" || i.orbit_class == orbit_class)
+        .map(|i| AsteroidCatalogItem {
+            body_id: laminar_one::bindings::SE_AST_OFFSET as i32 + i.mpc_number as i32,
+            mpc_number: i.mpc_number,
+            naif_id: i.naif_id,
+            name: i.name,
+            glyph: i.glyph,
+            orbit_class: i.orbit_class,
+            semi_major_au: i.semi_major_au,
+            eccentricity: i.eccentricity,
+            max_geo_speed_deg_day: i.max_geo_speed_deg_day,
+            tiers: Vec::new(),
+            coverage_start_year: -1000,
+            coverage_end_year: 5000,
+        })
+        .collect()
+}
+
+/// Asteroids the app can place: every MPCORB object when installed, else JPL's 300.
+pub fn total_asteroid_count() -> usize {
+    laminar_one::mpcorb::catalog().map_or(AST300_RAW_TABLE.len(), |c| c.len())
 }
 
 pub fn resolve_asteroid_ids_for_selection(
@@ -119,7 +156,7 @@ pub fn resolve_asteroid_ids_for_selection(
     let mut out = Vec::new();
     let mut push_canon = |raw_id: i32| {
         let cid = canonical_body_id(raw_id);
-        if lookup_asteroid_by_body_id(cid).is_some() && !out.contains(&cid) {
+        if is_known_asteroid(cid) && !out.contains(&cid) {
             out.push(cid);
         }
     };
@@ -383,7 +420,7 @@ pub fn compute_asteroids(
             tier_used,
             orb_deg: max_orb,
             conjunctions_only: conj_only,
-            total_catalog_count: AST300_RAW_TABLE.len(),
+            total_catalog_count: total_asteroid_count(),
             coverage_available: in_coverage,
             coverage_note: (!in_coverage).then(|| {
                 "NASA NAIF 300-asteroid kernel covers 1799-12-30 to 2199-12-13 TDB.".to_string()
@@ -451,7 +488,7 @@ pub fn compute_asteroids(
     let mut asteroids = Vec::with_capacity(selected_ids.len());
     let mut oob_err = None;
     for &body_id in &selected_ids {
-        let Some(meta) = lookup_asteroid_by_body_id(body_id) else {
+        let Some(meta) = asteroid_info(body_id) else {
             continue;
         };
         let (mut raw_lon, raw_lat, dist_au, mut speed_lon, xx_eq) = if let Some(ref map) = sidereal_states {
@@ -492,11 +529,9 @@ pub fn compute_asteroids(
             body_id,
             mpc_number: meta.mpc_number,
             naif_id: meta.naif_id,
-            name: meta.name.to_string(),
-            glyph: asteroid_glyph(meta.mpc_number)
-                .map(str::to_string)
-                .unwrap_or_else(|| format!("#{}", meta.mpc_number)),
-            orbit_class: meta.orbit_class.as_str().to_string(),
+            name: meta.name,
+            glyph: meta.glyph,
+            orbit_class: meta.orbit_class,
             lon: raw_lon,
             lat: raw_lat,
             dist_au,
@@ -515,9 +550,13 @@ pub fn compute_asteroids(
         });
     }
 
-    let coverage_ok = !asteroids.is_empty() && in_coverage;
+    let has_mpcorb = laminar_one::mpcorb::catalog().is_some();
+    // Outside JPL's 1800–2199 fit, the installed MPCORB orbits are integrated instead.
+    let coverage_ok = !asteroids.is_empty() && (in_coverage || has_mpcorb);
     let coverage_note = if asteroids.is_empty() && oob_err.is_some() {
         oob_err
+    } else if !in_coverage && has_mpcorb {
+        Some("Outside 1800–2199, asteroid positions are integrated from Minor Planet Center orbits.".to_string())
     } else if !in_coverage {
         Some("NASA NAIF 300-asteroid kernel covers 1799-12-30 to 2199-12-13 TDB.".to_string())
     } else {
@@ -531,7 +570,7 @@ pub fn compute_asteroids(
         tier_used,
         orb_deg: max_orb,
         conjunctions_only: conj_only,
-        total_catalog_count: AST300_RAW_TABLE.len(),
+        total_catalog_count: total_asteroid_count(),
         coverage_available: coverage_ok,
         coverage_note,
         asteroids,
@@ -735,9 +774,15 @@ mod tests {
             true,
         )
         .unwrap();
-        assert!(!res_oob.coverage_available);
-        assert!(res_oob.asteroids.is_empty());
         assert!(res_oob.coverage_note.is_some());
+        if laminar_one::mpcorb::catalog().is_some() {
+            // Before JPL's fit begins, Eros comes from its integrated MPCORB orbit.
+            assert!(res_oob.coverage_available);
+            assert_eq!(res_oob.asteroids.len(), 1);
+        } else {
+            assert!(!res_oob.coverage_available);
+            assert!(res_oob.asteroids.is_empty());
+        }
     }
 
     #[test]
@@ -760,5 +805,31 @@ mod tests {
         for w in scan.hits.windows(2) {
             assert!(w[0].contact.orb_deg <= w[1].contact.orb_deg + 1e-12);
         }
+    }
+}
+
+#[cfg(test)]
+mod mpcorb_catalog_tests {
+    use super::*;
+
+    /// Needs the packed core/LaminarOne/ephe/mpcorb.bin (not in git).
+    #[test]
+    fn eris_is_searchable_parsable_and_charted() {
+        if laminar_one::mpcorb::catalog().is_none() {
+            return;
+        }
+        let hits = list_asteroid_catalog(None, Some("eris"), None, Some(20));
+        let eris = hits.iter().find(|a| a.name == "Eris").expect("Eris found by name");
+        assert_eq!(eris.orbit_class, "distant");
+        assert_eq!(parse_asteroid_spec("Eris").unwrap(), eris.body_id);
+        assert_eq!(parse_asteroid_spec("136199").unwrap(), eris.body_id);
+        assert_eq!(crate::bodies::body_name(eris.body_id), "Eris");
+        let r = compute_asteroids(
+            2448000.5, 51.5, 0.0, "P", None, None, None, &[], Some("pinned_only"),
+            &[eris.body_id], None, None, &[], false,
+        )
+        .unwrap();
+        assert_eq!(r.asteroids.len(), 1, "{:?}", r.coverage_note);
+        assert!(r.asteroids[0].lon > 0.0 && r.asteroids[0].dist_au > 90.0);
     }
 }

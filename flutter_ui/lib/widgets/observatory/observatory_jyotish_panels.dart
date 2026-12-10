@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../ffi_bridge.dart' show ParabolaBridge, asMapList, kSignNames;
+import '../../l10n/astro_names.dart';
+import '../../l10n/locale_format.dart';
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../astro_primitives.dart';
@@ -12,6 +14,10 @@ import '../../design_tokens.dart';
 /// Covers Shadbala, Ashtakavarga, Classical Yogas, Special Lagnas/Upagrahas,
 /// Kalachakra Dasha, Jaimini Sutras, Nakshatra & Ashtakoota, Daily Panchanga,
 /// Electional Muhurta, and Varshaphala / KP 249.
+// shortcut: panels are built synchronously, so the active strings are set per
+// build; pass AppLocalizations into each helper if they ever build lazily.
+late AppLocalizations _l;
+
 Widget buildObservatoryJyotishPanel(
   BuildContext context, {
   required String featureId,
@@ -25,6 +31,7 @@ Widget buildObservatoryJyotishPanel(
   required TextEditingController kpHoraryCtrl,
   required ValueChanged<int?> onCastKpHorary,
 }) {
+  _l = l10nOf(context);
   final root = payload ?? const <String, dynamic>{};
   final rep = (root['report'] as Map?)?.cast<String, dynamic>() ?? root;
 
@@ -73,21 +80,21 @@ Widget _buildShadbalaCard(Map<String, dynamic> rep) {
   final grahas = asMapList(rep['grahas']);
   return AstroSectionCard(
     key: const Key('obs_panel_shadbala'),
-    title: 'Six-Fold Shadbala Virupas',
+    title: _l.toolObsSixFoldShadbalaVirupas,
     subtitle:
-        'Strongest: ${rep['strongestGraha'] ?? '—'} • Weakest: ${rep['weakestGraha'] ?? '—'}',
+        _l.toolObsStrongestWeakest('${rep['strongestGraha'] ?? '—'}', '${rep['weakestGraha'] ?? '—'}'),
     icon: PIcons.balance_rounded,
     child: grahas.isEmpty
-        ? const Text(
-            'Compute with the native Laminar One core for exact 6-fold planetary Virupas.',
+        ? Text(
+            _l.toolObsComputeWithTheNativeLaminarOneCoreForExact6F,
             style: TextStyle(fontSize: 12),
           )
         : AstroScrollableDataTable(
-            columns: const ['Graha', 'Sthana', 'Dig', 'Kala', 'Cheshta', 'Total'],
+            columns: ['Graha', 'Sthana', 'Dig', 'Kala', 'Cheshta', _l.toolObsTotal],
             highlightColumn: 5,
             rows: grahas
                 .map((g) => [
-                      '${g['graha'] ?? ''}',
+                      localizeAstroName(_l, '${g['graha'] ?? ''}'),
                       ((g['sthanaBala'] as num?)?.toDouble() ?? 0)
                           .toStringAsFixed(1),
                       ((g['digBala'] as num?)?.toDouble() ?? 0)
@@ -116,13 +123,13 @@ Widget _buildAshtakavargaCard(Map<String, dynamic> rep) {
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_ashtakavarga'),
-        title: 'Sarvashtakavarga (SAV) — 12 Rashi Bindus',
+        title: _l.toolObsSarvashtakavargaSav12RashiBindus,
         subtitle:
-            'SAV Total: ${rep['savTotal'] ?? 337}${chancha != null ? ' • Sarva Chancha (with Lagna): $chancha' : ''}',
+            '${_l.toolObsSavTotal('${rep['savTotal'] ?? 337}')}${chancha != null ? ' • ${_l.toolObsSarvaChancha('$chancha')}' : ''}',
         icon: PIcons.table_chart_rounded,
         child: sav.length < 12
             ? Text(
-                'Ashtakavarga matrix evaluates 7 planets across 12 signs (337 Bindus).',
+                _l.toolObsAshtakavargaMatrixEvaluates7PlanetsAcross12S,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : AstroScrollableDataTable(
@@ -137,10 +144,10 @@ Widget _buildAshtakavargaCard(Map<String, dynamic> rep) {
       if (bavs.isNotEmpty) ...[
         const SizedBox(height: 10),
         AstroSectionCard(
-          title: 'Bhinnashtakavarga & Shodhana Pinda',
+          title: _l.toolObsBhinnashtakavargaShodhanaPinda,
           icon: PIcons.grid_on_rounded,
           child: AstroScrollableDataTable(
-            columns: const ['Graha', 'Total', 'Rashi Pinda', 'Graha Pinda', 'Shodhya Pinda'],
+            columns: ['Graha', _l.toolObsTotal, 'Rashi Pinda', 'Graha Pinda', 'Shodhya Pinda'],
             highlightColumn: 4,
             rows: bavs
                 .map((b) => [
@@ -164,12 +171,12 @@ Widget _buildYogasCard(Map<String, dynamic> rep) {
   final list = active.isNotEmpty ? active : all;
   return AstroSectionCard(
     key: const Key('obs_panel_yogas'),
-    title: 'Classical Parashari & Nabhasa Yogas',
-    subtitle: 'Active Yogas detected: ${rep['activeCount'] ?? active.length}',
+    title: _l.toolObsClassicalParashariNabhasaYogas,
+    subtitle: _l.toolObsActiveYogas('${rep['activeCount'] ?? active.length}'),
     icon: PIcons.auto_awesome_rounded,
     child: list.isEmpty
         ? Text(
-            'Evaluates Pancha-Mahapurusha, Rajayoga, Dhana, Kemadruma, Gajakesari & Nabhasa combinations natively.',
+            _l.toolObsEvaluatesPanchaMahapurushaRajayogaDhanaKemad,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           )
         : Column(
@@ -215,18 +222,18 @@ Widget _buildSpecialLagnasCard(Map<String, dynamic> rep) {
   final padas = asMapList(rep['arudhaPadas']);
   return AstroSectionCard(
     key: const Key('obs_panel_special_lagnas'),
-    title: 'Special Lagnas, Upagrahas & Arudha Padas',
+    title: _l.toolObsSpecialLagnasUpagrahasArudhaPadas,
     icon: PIcons.adjust_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (lagnas.isNotEmpty) ...[
           AstroScrollableDataTable(
-            columns: const ['Point', 'Sign', 'Deg'],
+            columns: [_l.toolObsPoint, _l.toolObsSign, _l.toolObsDeg],
             rows: lagnas
                 .map((e) => [
                       '${e['name'] ?? ''}',
-                      '${e['signName'] ?? ''}',
+                      localizeAstroName(_l, '${e['signName'] ?? ''}'),
                       '${((e['degInSign'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
                     ])
                 .toList(),
@@ -235,11 +242,11 @@ Widget _buildSpecialLagnasCard(Map<String, dynamic> rep) {
         ],
         if (upagrahas.isNotEmpty) ...[
           AstroScrollableDataTable(
-            columns: const ['Upagraha', 'Sign', 'Deg'],
+            columns: ['Upagraha', _l.toolObsSign, _l.toolObsDeg],
             rows: upagrahas
                 .map((e) => [
                       '${e['name'] ?? ''}',
-                      '${e['signName'] ?? ''}',
+                      localizeAstroName(_l, '${e['signName'] ?? ''}'),
                       '${((e['degInSign'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
                     ])
                 .toList(),
@@ -259,7 +266,7 @@ Widget _buildSpecialLagnasCard(Map<String, dynamic> rep) {
           )
         else if (lagnas.isEmpty && upagrahas.isEmpty)
           Text(
-            'Evaluates Hora, Ghati, Bhava, Varnada, Indu Lagna, Gulika/Mandi and A1..A12 natively.',
+            _l.toolObsEvaluatesHoraGhatiBhavaVarnadaInduLagnaGulik,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
       ],
@@ -275,10 +282,10 @@ Widget _buildKalachakraCard(
   final periods = asMapList(rep['periods']);
   return AstroSectionCard(
     key: const Key('obs_panel_dasha'),
-    title: 'Kalachakra & Vimshottari Dasha Explorer',
+    title: _l.toolObsKalachakraVimshottariDashaExplorer,
     subtitle: rep['nakshatraName'] != null
-        ? '${rep['nakshatraName']} (Pada ${rep['pada'] ?? 1}) • ${rep['group'] ?? ''}'
-        : 'Rashi-based Kalachakra & 5-level Vimshottari / Yogini',
+        ? '${rep['nakshatraName']} (${_l.toolObsPada('${rep['pada'] ?? 1}')}) • ${rep['group'] ?? ''}'
+        : _l.toolObsRashiBasedKalachakra5LevelVimshottariYogini,
     icon: PIcons.hourglass_bottom_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,26 +312,26 @@ Widget _buildKalachakraCard(
           runSpacing: 10,
           children: [
             AstroMetricTile(
-              label: 'Deha Sign',
+              label: _l.toolObsDehaSign,
               value: '${rep['dehaSign'] ?? '—'}',
             ),
             AstroMetricTile(
-              label: 'Jeeva Sign',
+              label: _l.toolObsJeevaSign,
               value: '${rep['jeevaSign'] ?? '—'}',
             ),
             AstroMetricTile(
               label: 'Paramayus',
-              value: rep['paramayus'] != null ? '${rep['paramayus']} yrs' : '—',
+              value: rep['paramayus'] != null ? _l.toolObsYearsShort('${rep['paramayus']}') : '—',
             ),
           ],
         ),
         if (periods.isNotEmpty) ...[
           const SizedBox(height: 12),
           AstroScrollableDataTable(
-            columns: const ['Rashi', 'Years', 'Gati', 'Start', 'End'],
+            columns: ['Rashi', _l.toolObsYears, 'Gati', _l.toolObsStart, _l.toolObsEnd],
             rows: periods
                 .map((p) => [
-                      '${p['signName'] ?? ''}',
+                      localizeAstroName(_l, '${p['signName'] ?? ''}'),
                       '${p['years'] ?? ''}',
                       '${p['gatiLeap'] ?? 'Regular'}',
                       '${p['startUtc'] ?? ''}'.split(' ').first,
@@ -340,6 +347,9 @@ Widget _buildKalachakraCard(
 
 Widget _buildJaiminiCard(Map<String, dynamic> rep) {
   final karakas = asMapList(rep['karakas']);
+  final sthira = asMapList(rep['sthiraKarakas']);
+  final naisargika = asMapList(rep['naisargikaKarakas']);
+  final bhava = asMapList(rep['bhavaKarakas']);
   final km = (rep['karakamsaSvamsa'] as Map?)?.cast<String, dynamic>();
   final arudha = (rep['arudhaReport'] as Map?)?.cast<String, dynamic>();
   final padas = asMapList(arudha?['padas']);
@@ -349,30 +359,70 @@ Widget _buildJaiminiCard(Map<String, dynamic> rep) {
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_jaimini'),
-        title: 'Jaimini Chara Karakas, Karakamsha & Chara Dasha',
+        title: _l.toolObsJaiminiCharaKarakasKarakamshaCharaDasha,
         subtitle: km != null
-            ? 'Karakamsha: ${km['karakamsaSignName'] ?? ''} • Svamsa: ${km['svamsaSignName'] ?? ''}'
-            : 'Chara Karakas, Arudha Padas & Rashi Dashas',
+            ? 'Karakamsha: ${localizeAstroName(_l, '${km['karakamsaSignName'] ?? ''}')} • Svamsa: ${localizeAstroName(_l, '${km['svamsaSignName'] ?? ''}')}'
+            : _l.toolObsCharaKarakasArudhaPadasRashiDashas,
         icon: PIcons.hub_rounded,
         child: karakas.isEmpty
             ? Text(
-                'Computes 7/8 Chara Karakas (AK..DK), AL/UL Arudhas, and Chara Dasha spans natively.',
+                _l.toolObsComputes78CharaKarakasAkDkAlUlArudhasAndChar,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AstroScrollableDataTable(
-                    columns: const ['Role', 'Graha', 'Sign', 'Deg in Sign'],
+                    columns: [_l.toolObsRole, 'Graha', _l.toolObsSign, _l.toolObsDegInSign],
                     rows: karakas
                         .map((k) => [
                               '${k['role'] ?? ''}',
-                              '${k['graha'] ?? ''}',
-                              '${k['signName'] ?? ''}',
+                              localizeAstroName(_l, '${k['graha'] ?? ''}'),
+                              localizeAstroName(_l, '${k['signName'] ?? ''}'),
                               '${((k['rawDegInSign'] as num?)?.toDouble() ?? 0.0).toStringAsFixed(2)}°',
                             ])
                         .toList(),
                   ),
+                  if (sthira.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(_l.toolObsSthiraFixedKarakas,
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 12, fontWeight: FontWeight.w700)),
+                    AstroScrollableDataTable(
+                      key: const Key('jaimini_sthira_karakas'),
+                      columns: [_l.toolObsRole, 'Graha', _l.toolObsSignifies],
+                      rows: sthira
+                          .map((k) => ['${k['role'] ?? ''}', localizeAstroName(_l, '${k['graha'] ?? ''}'), '${k['note'] ?? ''}'])
+                          .toList(),
+                    ),
+                  ],
+                  if (naisargika.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(_l.toolObsNaisargikaNaturalKarakas,
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 12, fontWeight: FontWeight.w700)),
+                    AstroScrollableDataTable(
+                      key: const Key('jaimini_naisargika_karakas'),
+                      columns: ['Graha', _l.toolObsSignifies],
+                      rows: naisargika
+                          .map((k) => [localizeAstroName(_l, '${k['graha'] ?? ''}'), '${k['signifies'] ?? ''}'])
+                          .toList(),
+                    ),
+                  ],
+                  if (bhava.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(_l.toolObsBhavaHouseKarakas,
+                        style: TextStyle(color: AppTheme.textMuted, fontSize: 12, fontWeight: FontWeight.w700)),
+                    AstroScrollableDataTable(
+                      key: const Key('jaimini_bhava_karakas'),
+                      columns: [_l.toolObsHouse, 'Karaka', _l.toolObsSignifies],
+                      rows: bhava
+                          .map((k) => [
+                                '${k['house'] ?? ''}',
+                                ((k['grahas'] as List?) ?? const []).join(', '),
+                                '${k['signifies'] ?? ''}',
+                              ])
+                          .toList(),
+                    ),
+                  ],
                   if (padas.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Wrap(
@@ -389,11 +439,11 @@ Widget _buildJaiminiCard(Map<String, dynamic> rep) {
                   if (dashas.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     AstroScrollableDataTable(
-                      columns: const ['Sign', 'Years', 'Start', 'End'],
+                      columns: [_l.toolObsSign, _l.toolObsYears, _l.toolObsStart, _l.toolObsEnd],
                       rows: dashas
                           .take(12)
                           .map((d) => [
-                                '${d['signName'] ?? ''}',
+                                localizeAstroName(_l, '${d['signName'] ?? ''}'),
                                 '${d['years'] ?? ''}',
                                 '${d['startUtc'] ?? ''}'.split(' ').first,
                                 '${d['endUtc'] ?? ''}'.split(' ').first,
@@ -428,9 +478,9 @@ Widget _buildNakshatraAshtakootaCard(
 
   return AstroSectionCard(
     key: const Key('obs_panel_nakshatra'),
-    title: 'Nakshatra Micro-Metrics & 36-Point Ashtakoota',
+    title: _l.toolObsNakshatraMicroMetrics36PointAshtakoota,
     subtitle:
-        'Active Moon: ${activeMoonLonSid.toStringAsFixed(2)}° • Partner/Target Moon: ${partnerMoonLonSid.toStringAsFixed(2)}°',
+        _l.toolObsActivePartnerMoon(formatDecimal(activeMoonLonSid, 2), formatDecimal(partnerMoonLonSid, 2)),
     icon: PIcons.brightness_3_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,7 +491,7 @@ Widget _buildNakshatraAshtakootaCard(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             AstroMetricTile(
-              label: 'Active Sidereal Moon',
+              label: _l.toolObsActiveSiderealMoon,
               value: '${activeMoonLonSid.toStringAsFixed(2)}°',
               detail: '${natal['name'] ?? ashta['moonANak'] ?? rep['nakshatraName'] ?? 'Nakshatra'}',
             ),
@@ -455,19 +505,19 @@ Widget _buildNakshatraAshtakootaCard(
                     : 'Ganda Moola',
                 detail: gandanta['inGandanta'] == true
                     ? '${gandanta['rashiJunction']} • '
-                        '${gandanta['side'] == 'water' ? 'water side' : 'fire side'}'
+                        '${gandanta['side'] == 'water' ? _l.toolObsWaterSide : _l.toolObsFireSide}'
                         '${gandanta['abhuktaMula'] == true ? ' • Abhukta Mula' : ''}'
-                    : '${natal['name'] ?? 'Nakshatra'} (outside junction orb)',
+                    : _l.toolObsOutsideJunctionOrb('${natal['name'] ?? 'Nakshatra'}'),
               ),
             if (total != null)
               AstroMetricTile(
-                label: 'Ashtakoota Score',
+                label: _l.toolObsAshtakootaScore,
                 value: '${total.toStringAsFixed(1)} / ${maxPts.toInt()}',
                 detail: ashta['nadiDosha'] == true
                     ? (ashta['nadiCancelled'] == true
-                        ? 'Nadi Dosha (Cancelled)'
-                        : 'Nadi Dosha Present')
-                    : 'No Nadi Dosha',
+                        ? _l.toolObsNadiDoshaCancelled
+                        : _l.toolObsNadiDoshaPresent)
+                    : _l.toolObsNoNadiDosha,
               ),
           ],
         ),
@@ -475,7 +525,7 @@ Widget _buildNakshatraAshtakootaCard(
         Row(
           children: [
             Text(
-              'Partner Moon (°): ${partnerMoonLonSid.toStringAsFixed(1)}°',
+              _l.toolObsPartnerMoonDeg(formatDecimal(partnerMoonLonSid, 1)),
               style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
             ),
             Expanded(
@@ -489,7 +539,7 @@ Widget _buildNakshatraAshtakootaCard(
             ),
             if (vaultChoices.isNotEmpty)
               PopupMenuButton<ResolvedChartContext>(
-                tooltip: 'Compare with Vault Chart Moon',
+                tooltip: _l.toolObsCompareWithVaultChartMoon,
                 icon: Icon(PIcons.folder_open_rounded,
                     size: 18, color: AppTheme.primary),
                 itemBuilder: (_) => [
@@ -520,7 +570,7 @@ Widget _buildNakshatraAshtakootaCard(
         if (kootas.isNotEmpty) ...[
           const SizedBox(height: 8),
           AstroScrollableDataTable(
-            columns: const ['Koota', 'Points', 'Max', 'Note'],
+            columns: ['Koota', _l.toolObsPoints, _l.toolObsMax, _l.toolObsNote],
             rows: kootas
                 .map((k) => [
                       '${k['name'] ?? ''}',
@@ -539,8 +589,8 @@ Widget _buildNakshatraAshtakootaCard(
 Widget _buildPanchangaCard(Map<String, dynamic> rep) {
   return AstroSectionCard(
     key: const Key('obs_panel_panchanga'),
-    title: 'Daily Panchanga & Limbs',
-    subtitle: 'Traditional 5-Limb Sidereal Ephemeris',
+    title: _l.toolObsDailyPanchangaLimbs,
+    subtitle: _l.toolObsTraditional5LimbSiderealEphemeris,
     icon: PIcons.wb_sunny_outlined,
     child: Wrap(
       spacing: 10,
@@ -554,10 +604,10 @@ Widget _buildPanchangaCard(Map<String, dynamic> rep) {
         AstroMetricTile(
           label: 'Nakshatra',
           value: (rep['nakshatraName'] as String?) ?? 'Ashwini',
-          detail: 'Pada ${rep['nakshatraPada'] ?? 1}',
+          detail: _l.toolObsPada('${rep['nakshatraPada'] ?? 1}'),
         ),
         AstroMetricTile(
-          label: 'Vara / Ruler',
+          label: _l.toolObsVaraRuler,
           value: (rep['varaName'] as String?) ?? '—',
           detail: rep['varaRuler']?.toString(),
         ),
@@ -579,7 +629,7 @@ Widget _buildMuhurtaCard(
   final cands = asMapList(root['candidates']);
   return AstroSectionCard(
     key: const Key('obs_panel_muhurta'),
-    title: 'Electional Muhurta Scanner (7-Day Window)',
+    title: _l.toolObsElectionalMuhurtaScanner7DayWindow,
     icon: PIcons.event_available_rounded,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -589,7 +639,12 @@ Widget _buildMuhurtaCard(
           children: ['general_auspicious', 'travel', 'marriage', 'business']
               .map((act) => ChoiceChip(
                     key: Key('obs_muhurta_act_$act'),
-                    label: Text(act, style: const TextStyle(fontSize: 11)),
+                    label: Text(switch (act) {
+                      'travel' => _l.toolObsMuhurtaTravel,
+                      'marriage' => _l.toolObsMuhurtaMarriage,
+                      'business' => _l.toolObsMuhurtaBusiness,
+                      _ => _l.toolObsMuhurtaGeneral,
+                    }, style: const TextStyle(fontSize: 11)),
                     selected: activity == act,
                     visualDensity: AppDensity.compact,
                     onSelected: (_) => onActivityChanged(act),
@@ -599,7 +654,7 @@ Widget _buildMuhurtaCard(
         const SizedBox(height: 10),
         if (cands.isNotEmpty)
           AstroScrollableDataTable(
-            columns: const ['UTC Start', 'Score', 'Tithi', 'Nakshatra'],
+            columns: [_l.toolObsUtcStart, _l.toolObsScore, 'Tithi', 'Nakshatra'],
             rows: cands
                 .take(12)
                 .map((c) => [
@@ -612,7 +667,7 @@ Widget _buildMuhurtaCard(
           )
         else
           Text(
-            'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.',
+            _l.toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
           ),
       ],
@@ -635,7 +690,7 @@ Widget _buildVarshaphalaKpCard(
     children: [
       AstroSectionCard(
         key: const Key('obs_panel_varshaphala_kp'),
-        title: 'KP 249 Sub-Lords & Tajika Varshaphala',
+        title: _l.toolObsKp249SubLordsTajikaVarshaphala,
         icon: PIcons.track_changes_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -647,8 +702,8 @@ Widget _buildVarshaphalaKpCard(
                     key: const Key('obs_kp_horary_field'),
                     controller: kpHoraryCtrl,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'KP Prashna Seed (1–249)',
+                    decoration: InputDecoration(
+                      labelText: _l.toolObsKpPrashnaSeed1249,
                       isDense: true,
                     ),
                   ),
@@ -658,7 +713,7 @@ Widget _buildVarshaphalaKpCard(
                   key: const Key('obs_kp_cast_btn'),
                   onPressed: () =>
                       onCastKpHorary(int.tryParse(kpHoraryCtrl.text.trim())),
-                  child: const Text('Cast'),
+                  child: Text(_l.toolObsCast),
                 ),
               ],
             ),
@@ -671,11 +726,11 @@ Widget _buildVarshaphalaKpCard(
                   AstroMetricTile(
                     label: 'Varsheshwara',
                     value: '${taj['varshesha']}',
-                    detail: 'Muntha: ${taj['munthaSignName'] ?? ''}',
+                    detail: 'Muntha: ${localizeAstroName(_l, '${taj['munthaSignName'] ?? ''}')}',
                   ),
                 if (taj['returnUtc'] != null)
                   AstroMetricTile(
-                    label: 'Solar Return (Tajika)',
+                    label: _l.toolObsSolarReturnTajika,
                     value: '${taj['returnUtc']}'.split(' ').first,
                   ),
               ],
@@ -683,11 +738,11 @@ Widget _buildVarshaphalaKpCard(
             if (cusps.isNotEmpty) ...[
               const SizedBox(height: 10),
               AstroScrollableDataTable(
-                columns: const ['Cusp', 'Sign', 'Star Lord', 'Sub Lord', 'Sub-Sub'],
+                columns: [_l.toolObsCusp, _l.toolObsSign, _l.toolObsStarLord, _l.toolObsSubLord, _l.toolObsSubSub],
                 rows: cusps
                     .map((c) => [
                           '${c['label'] ?? ''}',
-                          '${c['signName'] ?? ''}',
+                          localizeAstroName(_l, '${c['signName'] ?? ''}'),
                           '${c['starLord'] ?? ''}',
                           '${c['subLord'] ?? ''}',
                           '${c['subSubLord'] ?? ''}',
@@ -698,10 +753,10 @@ Widget _buildVarshaphalaKpCard(
             if (pv.isNotEmpty) ...[
               const SizedBox(height: 10),
               AstroScrollableDataTable(
-                columns: const ['Graha', 'Total Bala', 'Strength'],
+                columns: ['Graha', _l.toolObsTotalBala, _l.toolObsStrength],
                 rows: pv
                     .map((p) => [
-                          '${p['graha'] ?? ''}',
+                          localizeAstroName(_l, '${p['graha'] ?? ''}'),
                           (((p['total'] as num?)?.toDouble() ?? 0).toStringAsFixed(2)),
                           '${p['grade'] ?? ''}',
                         ])

@@ -378,7 +378,7 @@ pub fn draw_line_aa(
     );
 }
 
-fn draw_arc_aa(
+pub fn draw_arc_aa(
     img: &mut RgbaImage,
     cx: f32,
     cy: f32,

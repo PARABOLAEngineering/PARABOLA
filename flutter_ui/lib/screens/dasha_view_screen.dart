@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
 import '../theme.dart';
@@ -345,8 +346,8 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
         setState(() {
           _loading = false;
           _error = ParabolaBridge.isAvailable
-              ? 'Could not compute Dasha periods for this chart.'
-              : 'PARABOLA core engine unavailable in this environment.';
+              ? l10nOf(context).toolDashaCouldNotComputeDashaPeriodsForThisChart
+              : l10nOf(context).toolDashaParabolaCoreEngineUnavailableInThisEnvironme;
         });
         return;
       }
@@ -355,7 +356,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Failed to compute Dashas: $e';
+        _error = l10nOf(context).toolDashaFailed('$e');
       });
     }
   }
@@ -495,15 +496,15 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
         SnackBar(
           content: Text(
             nextEnabled
-                ? 'Subscribed to $_system Dasha transition alerts for this chart.'
-                : 'Unsubscribed from Dasha alerts for this chart.',
+                ? l10nOf(context).toolDashaSubscribed(_system)
+                : l10nOf(context).toolDashaUnsubscribedFromDashaAlertsForThisChart,
           ),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not update Dasha alert subscription: $e')),
+        SnackBar(content: Text(l10nOf(context).toolDashaSubscribeFailed('$e'))),
       );
     } finally {
       if (mounted) setState(() => _togglingAlerts = false);
@@ -516,7 +517,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
         (_args?['name'] as String?) ??
         (_args?['caseTitle'] as String?) ??
         '';
-    final systemTitle = _system == 'yogini' ? 'YOGINI DASHA' : 'VIMSHOTTARI DASHA';
+    final systemTitle = _system == 'yogini' ? 'YOGINI DASHA' : 'VIMSHOTTARI DASHA'; // Sanskrit names, not translated
 
     return Scaffold(
       key: const Key('dasha_view_screen'),
@@ -544,7 +545,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
           if (!_loading && _l1.isNotEmpty)
             IconButton(
               key: const Key('dasha_jump_now_btn'),
-              tooltip: 'Jump to Active Dasha (Now)',
+              tooltip: l10nOf(context).toolDashaJumpToActiveDashaNow,
               visualDensity: AppDensity.compact,
               onPressed: _jumpingToNow ? null : _jumpToNow,
               icon: _jumpingToNow
@@ -560,8 +561,8 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
           IconButton(
             key: const Key('dasha_subscribe_alerts_btn'),
             tooltip: _dashaSubscribed
-                ? 'Dasha Transition Alerts Enabled'
-                : 'Subscribe to Dasha Transition Alerts',
+                ? l10nOf(context).toolDashaDashaTransitionAlertsEnabled
+                : l10nOf(context).toolDashaSubscribeToDashaTransitionAlerts,
             visualDensity: AppDensity.compact,
             onPressed: _togglingAlerts ? null : _toggleDashaAlerts,
             icon: Icon(
@@ -575,7 +576,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
           if (!_loading && _timeline != null)
             IconButton(
               key: const Key('dasha_export_send_btn'),
-              tooltip: 'Export Dasha Timeline',
+              tooltip: l10nOf(context).toolDashaExportDashaTimeline,
               visualDensity: AppDensity.compact,
               onPressed: () {
                 showExportAndSendSheet(
@@ -623,7 +624,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               ChoiceChip(
                 key: const Key('dasha_system_vimshottari'),
                 label: Text(
-                  'Vimshottari (120y)',
+                  l10nOf(context).toolDashaVimshottari120y,
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
@@ -647,7 +648,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               ChoiceChip(
                 key: const Key('dasha_system_yogini'),
                 label: Text(
-                  'Yogini (36y)',
+                  l10nOf(context).toolDashaYogini36y,
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
@@ -670,7 +671,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               ChoiceChip(
                 key: const Key('dasha_seed_moon'),
                 label: Text(
-                  'Moon',
+                  l10nOf(context).toolDashaMoon,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -732,7 +733,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                   dropdownColor: AppTheme.surface,
                   style: TextStyle(color: AppTheme.text, fontSize: 12),
                   decoration: InputDecoration(
-                    labelText: 'Year Length Basis',
+                    labelText: l10nOf(context).toolDashaYearLengthBasis,
                     labelStyle:
                         TextStyle(color: AppTheme.textMuted, fontSize: 11),
                     isDense: true,
@@ -786,7 +787,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                           size: 16, color: AppTheme.secondary),
                       const SizedBox(width: 5),
                       Text(
-                        'BPHS Guide',
+                        l10nOf(context).toolDashaBphsGuide,
                         style: TextStyle(
                           color: AppTheme.secondary,
                           fontSize: 11.5,
@@ -849,7 +850,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                         child: Tooltip(
                           message: nakIdx != null
                               ? nakshatraHoverSummary(nakIdx, pada: pada)
-                              : '$nakName (Pada $pada) • Lord: $nakLord',
+                              : l10nOf(context).toolDashaNakLine(nakName, '$pada', localizeAstroName(l10nOf(context), nakLord)),
                           child: InkWell(
                             key: const Key('dasha_nakshatra_kb_tap'),
                             borderRadius: BorderRadius.circular(8),
@@ -876,7 +877,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                                   const SizedBox(width: 6),
                                   Expanded(
                                     child: Text(
-                                      '$nakName (Pada $pada) • Lord: $nakLord',
+                                      l10nOf(context).toolDashaNakLine(nakName, '$pada', localizeAstroName(l10nOf(context), nakLord)),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -899,7 +900,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        '${elapsedPct.toStringAsFixed(1)}% trav.',
+                        l10nOf(context).toolDashaTraversed(elapsedPct.toStringAsFixed(1)),
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 11,
@@ -915,7 +916,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                   runSpacing: 6,
                   children: [
                     _infoPill(
-                      'Birth Balance: $balanceStr',
+                      l10nOf(context).toolDashaBirthBalance(balanceStr),
                       AppTheme.primary,
                     ),
                     _infoPill(
@@ -925,9 +926,9 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                     if (isFallbackLahiri)
                       AstroInfoTooltipBadge(
                         compact: true,
-                        label: 'Lahiri Sidereal Auto-Applied',
+                        label: l10nOf(context).toolDashaLahiriSiderealAutoApplied,
                         summary:
-                            'Vimshottari/Yogini Dashas always require sidereal Nakshatras; Lahiri (SE_SIDM_LAHIRI=1) is automatically applied on tropical charts.',
+                            l10nOf(context).toolDashaVimshottariYoginiDashasAlwaysRequireSidereal,
                         kbSlug: 'kb://traditions/vimshottari-dasha',
                         accentColor: AppTheme.gold,
                         icon: PIcons.info_outline_rounded,
@@ -955,7 +956,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'ACTIVE DASHA: $summaryLine',
+                          l10nOf(context).toolDashaActive(summaryLine),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -975,13 +976,13 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                       children: [
                         if (nextAd != null)
                           Text(
-                            'Next AD -> ${nextAd['lord']} (${formatDashaTimestamp(nextAd['startUtc'] as String?, 2)})',
+                            '${l10nOf(context).toolDashaNextAd(localizeAstroName(l10nOf(context), '${nextAd['lord']}'))} (${formatDashaTimestamp(nextAd['startUtc'] as String?, 2)})',
                             style: TextStyle(
                                 color: AppTheme.textMuted, fontSize: 11),
                           ),
                         if (nextMd != null)
                           Text(
-                            'Next MD -> ${nextMd['lord']} (${formatDashaTimestamp(nextMd['startUtc'] as String?, 1)})',
+                            '${l10nOf(context).toolDashaNextMd(localizeAstroName(l10nOf(context), '${nextMd['lord']}'))} (${formatDashaTimestamp(nextMd['startUtc'] as String?, 1)})',
                             style: TextStyle(
                                 color: AppTheme.textMuted, fontSize: 11),
                           ),
@@ -1065,7 +1066,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
             child: Text(
-              'TAP ANY PERIOD TO DRILL DOWN TO L$kMaxDashaLevel (PRANADASHA)',
+              l10nOf(context).toolDashaDrillHint(kMaxDashaLevel),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1117,11 +1118,12 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
       (period['durationDays'] as num?)?.toDouble(),
     );
 
+    final lordName = localizeAstroName(l10nOf(context), lord);
     final titleLabel = yogini.isNotEmpty
-        ? '$yogini ($lord)'
+        ? '$yogini ($lordName)'
         : sanskrit.isNotEmpty && sanskrit != lord
-            ? '$lord ($sanskrit)'
-            : lord;
+            ? '$lordName ($sanskrit)'
+            : lordName;
 
     final children = _childrenOf[key] ?? const [];
 
@@ -1186,9 +1188,9 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                               ),
                             ),
                             if (isBalance)
-                              _badge('BALANCE', AppTheme.gold),
+                              _badge(l10nOf(context).toolDashaBalanceBadge, AppTheme.gold),
                             if (isActive)
-                              _badge('ACTIVE', AppTheme.secondary),
+                              _badge(l10nOf(context).toolDashaActiveBadge, AppTheme.secondary),
                           ],
                         ),
                         const SizedBox(height: 3),

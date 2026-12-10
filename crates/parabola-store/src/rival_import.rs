@@ -2354,7 +2354,17 @@ fn parse_solar_fire_key_values(text: &str, source_name: &str) -> ParsedImportBat
 }
 
 fn parse_sfcht_bytes(bytes: &[u8], source_name: &str) -> Result<ParsedImportBatch, String> {
-    // Extract printable ASCII runs and pass to key-value / unstructured extractor
+    // Try binary record parsing first (Astro Gold .sfcht stores lat/lon as f32,
+    // date/time as u16/u8 fields, and timezone as a 3-char abbreviation in a
+    // fixed 22-byte trailer per record: lon f32, lat f32, year u16, month u8,
+    // day u8, hour u8, min u8, sec u8, utc_offset f32, tz [u8;3]).
+    if let Some(batch) = parse_sfcht_binary_records(bytes, source_name) {
+        if !batch.entries.is_empty() {
+            return Ok(batch);
+        }
+    }
+
+    // Fall back to printable-ASCII extraction (handles text-based SF exports).
     let mut printable = String::new();
     let mut run = String::new();
     for &b in bytes {
@@ -2386,6 +2396,218 @@ fn parse_sfcht_bytes(bytes: &[u8], source_name: &str) -> Result<ParsedImportBatc
         return Ok(kv);
     }
     Ok(smart)
+}
+
+/// Parse .sfcht binary records. Returns None if no valid binary records found.
+fn parse_sfcht_binary_records(bytes: &[u8], source_name: &str) -> Option<ParsedImportBatch> {
+    const TZ_ABBRS: &[&[u8]] = &[
+        b"EST", b"EDT", b"CET", b"CEST", b"PST", b"PDT",
+        b"CST", b"CDT", b"MST", b"MDT", b"GMT", b"UTC",
+        b"AKST", b"HST",
+    ];
+    const BIN_SIZE: usize = 19; // bytes before the 3-char tz string
+
+    let mut entries = Vec::new();
+    let mut seen_positions: std::collections::HashSet<usize> = std::collections::HashSet::new();
+
+    for &tz_abbr in TZ_ABBRS {
+        let mut search_from = 0;
+        while let Some(tz_pos) = find_subsequence(bytes, search_from, tz_abbr) {
+            if tz_pos < BIN_SIZE || seen_positions.contains(&tz_pos) {
+                search_from = tz_pos + 1;
+                continue;
+            }
+
+            let bin_start = tz_pos - BIN_SIZE;
+            let bin = &bytes[bin_start..tz_pos];
+
+            // Parse binary fields
+            let lon = f32::from_le_bytes([bin[0], bin[1], bin[2], bin[3]]);
+            let lat = f32::from_le_bytes([bin[4], bin[5], bin[6], bin[7]]);
+            let year = u16::from_le_bytes([bin[8], bin[9]]) as i32;
+            let month = bin[10];
+            let day = bin[11];
+            let hour = bin[12];
+            let minute = bin[13];
+            let second = bin[14];
+            let offset = f32::from_le_bytes([bin[15], bin[16], bin[17], bin[18]]);
+
+            // Validate ranges — reject false-positive tz matches in text
+            if !lon.is_finite() || lon.abs() > 180.0 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if !lat.is_finite() || lat.abs() > 90.0 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if year < 1900 || year > 2100 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if month == 0 || month > 12 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if day == 0 || day > 31 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if hour > 23 || minute > 59 || second > 59 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+            if !offset.is_finite() || offset.abs() > 14.0 {
+                search_from = tz_pos + 1;
+                continue;
+            }
+
+            seen_positions.insert(tz_pos);
+
+            // Extract printable text fields (name, city, state) before the binary block
+            let text = extract_sfcht_text_before(bytes, bin_start);
+            let words: Vec<&str> = text.split_whitespace().collect();
+
+            let (subject_name, location_name) = if words.is_empty() {
+                (String::new(), None)
+            } else {
+                let mut loc_words: Vec<&str> = Vec::new();
+                let mut name_end = words.len();
+
+                // Two-word state/country (e.g. "West Virginia", "New York")
+                if words.len() >= 2 {
+                    let two_word = format!("{} {}", words[words.len() - 2], words[words.len() - 1]);
+                    if is_known_state_or_country(&two_word) {
+                        loc_words.push(words[words.len() - 2]);
+                        loc_words.push(words[words.len() - 1]);
+                        name_end -= 2;
+                    }
+                }
+                // Single-word state/country (e.g. "Virginia", "Germany")
+                if loc_words.is_empty() && is_known_state_or_country(words[words.len() - 1]) {
+                    loc_words.push(words[words.len() - 1]);
+                    name_end -= 1;
+                }
+
+                let subject: String = words[..name_end].join(" ");
+                let loc: Option<String> = if loc_words.is_empty() {
+                    None
+                } else {
+                    Some(loc_words.join(" "))
+                };
+
+                if subject.is_empty() {
+                    (words.join(" "), None)
+                } else {
+                    (subject, loc)
+                }
+            };
+
+            // Compute Julian Day UT from local time + offset
+            let local_h = hour as f64 + minute as f64 / 60.0 + second as f64 / 3600.0;
+            let ut_h = local_h + offset as f64;
+            let jd_ut = unsafe { swe_julday(year, month as i32, day as i32, ut_h, SE_JUL_CAL as i32) };
+
+            let tz_str = std::str::from_utf8(tz_abbr).unwrap_or("UTC").to_string();
+
+            entries.push(ImportedChartDraft {
+                label: if subject_name.is_empty() {
+                    "Imported Chart".to_string()
+                } else {
+                    format!("{subject_name} — Natal")
+                },
+                subject_name,
+                role: "natal".to_string(),
+                category: "person".to_string(),
+                year,
+                month: Some(month as u32),
+                day: Some(day as u32),
+                time_type: "EXACT".to_string(),
+                time_str: Some(format!("{hour:02}:{minute:02}:{second:02}")),
+                location_name,
+                timezone: Some(tz_str),
+                utc_offset_hours: Some(offset as f64),
+                lat: Some(lat as f64),
+                lon: Some(lon as f64),
+                jd_ut_override: Some(jd_ut),
+                hsys: "W".to_string(),
+                source_format: "solarfire_astrogold".to_string(),
+                tags: vec!["solarfire-astrogold".to_string()],
+                ..Default::default()
+            });
+
+            search_from = tz_pos + 1;
+        }
+    }
+
+    if entries.is_empty() {
+        return None;
+    }
+
+    Some(ParsedImportBatch {
+        format_detected: "solarfire_astrogold".to_string(),
+        source_name: source_name.to_string(),
+        total_records_seen: entries.len(),
+        entries,
+        warnings: Vec::new(),
+    })
+}
+
+/// Find the next occurrence of `needle` in `haystack` starting at `from`.
+fn find_subsequence(haystack: &[u8], from: usize, needle: &[u8]) -> Option<usize> {
+    if needle.is_empty() || from >= haystack.len() || haystack.len() - from < needle.len() {
+        return None;
+    }
+    haystack[from..]
+        .windows(needle.len())
+        .position(|w| w == needle)
+        .map(|p| p + from)
+}
+
+/// Extract printable text immediately before `bin_start`, skipping padding/nulls.
+fn extract_sfcht_text_before(bytes: &[u8], bin_start: usize) -> String {
+    if bin_start == 0 {
+        return String::new();
+    }
+
+    // Find end of text: scan backwards from bin_start, skipping spaces/nulls
+    let mut text_end = bin_start;
+    while text_end > 0 && (bytes[text_end - 1] == 0x20 || bytes[text_end - 1] == 0x00) {
+        text_end -= 1;
+    }
+
+    // Find start of text: scan backwards through printable ASCII
+    let mut text_start = text_end;
+    while text_start > 0 {
+        let b = bytes[text_start - 1];
+        if (0x20..=0x7e).contains(&b) {
+            text_start -= 1;
+        } else {
+            break;
+        }
+    }
+
+    String::from_utf8_lossy(&bytes[text_start..text_end]).trim().to_string()
+}
+
+/// Check if a string is a known US state or country name.
+fn is_known_state_or_country(s: &str) -> bool {
+    matches!(s.trim(),
+        "Alabama" | "Alaska" | "Arizona" | "Arkansas" | "California" | "Colorado" |
+        "Connecticut" | "Delaware" | "Florida" | "Georgia" | "Hawaii" | "Idaho" |
+        "Illinois" | "Indiana" | "Iowa" | "Kansas" | "Kentucky" | "Louisiana" |
+        "Maine" | "Maryland" | "Massachusetts" | "Michigan" | "Minnesota" |
+        "Mississippi" | "Missouri" | "Montana" | "Nebraska" | "Nevada" |
+        "New Hampshire" | "New Jersey" | "New Mexico" | "New York" |
+        "North Carolina" | "North Dakota" | "Ohio" | "Oklahoma" | "Oregon" |
+        "Pennsylvania" | "Rhode Island" | "South Carolina" | "South Dakota" |
+        "Tennessee" | "Texas" | "Utah" | "Vermont" | "Virginia" |
+        "Washington" | "West Virginia" | "Wisconsin" | "Wyoming" |
+        "District of Columbia" | "Canada" | "Mexico" | "Germany" | "UK" |
+        "United Kingdom" | "France" | "Italy" | "Spain" | "Australia" | "Japan" |
+        "China" | "India" | "Brazil" | "Argentina" | "Chile" | "South Africa" |
+        "New Zealand"
+    )
 }
 
 // ── 9. Astro-Seek URL & Deep-Link Parsers ────────────────────────────────────

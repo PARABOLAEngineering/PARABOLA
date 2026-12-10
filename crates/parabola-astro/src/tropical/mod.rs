@@ -10,6 +10,7 @@ pub mod charts;
 pub mod decumbiture;
 pub mod dignity;
 pub mod electional;
+pub mod extra_techniques;
 pub mod horary;
 pub mod master;
 pub mod mundane;
@@ -26,7 +27,8 @@ pub use charts::{
     Uranian90Entry, Uranian90MidpointHit, compute_composite_chart, compute_davison_chart,
     compute_harmonic_spectrum, compute_local_space_rays, compute_planet_return,
     compute_progressed_lunations, compute_relocation_chart,
-    compute_secondary_progression_chart, compute_solar_arc_chart, compute_solar_or_lunar_return,
+    compute_secondary_progression_chart, compute_progression_chart, progressed_jd, ProgressionRate,
+    compute_solar_arc_chart, compute_solar_or_lunar_return,
     compute_solar_or_lunar_return_with_options, compute_uranian_90_dial,
     compute_uranian_90_dial_rich,
 };

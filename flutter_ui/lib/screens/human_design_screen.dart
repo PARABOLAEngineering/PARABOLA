@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/human_design/bodygraph.dart';
 import '../widgets/knowledgebase_sheet.dart';
@@ -29,6 +31,7 @@ class HumanDesignScreen extends StatefulWidget {
 class _HumanDesignScreenState extends State<HumanDesignScreen> {
   Map<String, dynamic>? _chart;
   String? _error;
+  bool _noChart = false; // message localized in build (no inherited lookups in initState)
 
   @override
   void initState() {
@@ -37,7 +40,7 @@ class _HumanDesignScreenState extends State<HumanDesignScreen> {
     if (_chart == null) {
       try {
         _chart = ParabolaBridge().getHumanDesignChart(widget.jdUt);
-        if (_chart == null) _error = 'The core returned no Human Design chart.';
+        if (_chart == null) _noChart = true;
       } catch (e) {
         _error = '$e';
       }
@@ -49,7 +52,7 @@ class _HumanDesignScreenState extends State<HumanDesignScreen> {
     final chart = _chart;
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(title: Text('Human Design · ${widget.name}')),
+      appBar: AppBar(title: Text(l10nOf(context).toolHdTitle(widget.name))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -57,7 +60,7 @@ class _HumanDesignScreenState extends State<HumanDesignScreen> {
             const _SynthesisNote(),
             const SizedBox(height: 12),
             if (chart == null)
-              Text(_error ?? '', style: TextStyle(color: AppTheme.error))
+              Text(_error ?? (_noChart ? l10nOf(context).toolHdNoChart : ''), style: TextStyle(color: AppTheme.error))
             else ...[
               _Header(chart: chart),
               const SizedBox(height: 16),
@@ -69,12 +72,12 @@ class _HumanDesignScreenState extends State<HumanDesignScreen> {
                   ),
                 );
                 final personality = _ActivationList(
-                  title: 'Personality (birth)',
+                  title: l10nOf(context).toolHdPersonalityBirth,
                   color: AppTheme.text,
                   rows: chart['personality'] as List? ?? const [],
                 );
                 final design = _ActivationList(
-                  title: 'Design (Sun 88° earlier)',
+                  title: l10nOf(context).toolHdDesignSun88Earlier,
                   color: AppTheme.primaryText,
                   rows: chart['design'] as List? ?? const [],
                 );
@@ -118,7 +121,7 @@ class _SynthesisNote extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
-          'Human Design is a modern synthesis, not a traditional astrological technique.',
+          l10nOf(context).toolHdHumanDesignIsAModernSynthesisNotATraditional,
           style: TextStyle(color: AppTheme.textMuted),
         ),
         TextButton(
@@ -127,7 +130,7 @@ class _SynthesisNote extends StatelessWidget {
             context,
             slug: kHumanDesignEntranceSlug,
           ),
-          child: const Text('About Human Design'),
+          child: Text(l10nOf(context).toolHdAboutHumanDesign),
         ),
       ],
     );
@@ -141,14 +144,15 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cross = (chart['incarnationCross'] as Map?) ?? const {};
+    final l10n = l10nOf(context);
     final rows = <(String, String)>[
-      ('Type', '${chart['hdType'] ?? '—'}'),
-      ('Authority', '${chart['authority'] ?? '—'}'),
-      ('Profile', '${chart['profile'] ?? '—'}'),
-      ('Definition', '${chart['definition'] ?? '—'}'),
+      (l10n.toolHdType, '${chart['hdType'] ?? '—'}'),
+      (l10n.toolHdAuthority, '${chart['authority'] ?? '—'}'),
+      (l10n.toolHdProfile, '${chart['profile'] ?? '—'}'),
+      (l10n.toolHdDefinition, '${chart['definition'] ?? '—'}'),
       (
-        'Incarnation cross',
-        '${cross['angle'] ?? '—'}, gates ${cross['personalitySun']}/'
+        l10n.toolHdIncarnationCross,
+        '${cross['angle'] ?? '—'}, ${l10n.toolHdGates} ${cross['personalitySun']}/'
             '${cross['personalityEarth']} | ${cross['designSun']}/${cross['designEarth']}',
       ),
     ];
@@ -219,14 +223,14 @@ class _ActivationList extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    '${r['body']}',
+                    localizeAstroName(l10nOf(context), '${r['body']}'),
                     style: TextStyle(color: AppTheme.text),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Text(
                   '${r['gate']}.${r['line']}',
-                  semanticsLabel: 'gate ${r['gate']} line ${r['line']}',
+                  semanticsLabel: l10nOf(context).toolHdGateLineSemantics('${r['gate']}', '${r['line']}'),
                   style: TextStyle(color: color, fontWeight: FontWeight.w600),
                 ),
               ]),

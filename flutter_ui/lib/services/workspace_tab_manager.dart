@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../theme.dart';
 import 'platform_service.dart';
 import 'user_location_service.dart';
@@ -252,6 +253,8 @@ class WorkspaceTabManager extends ChangeNotifier {
         return 'Astrocartography';
       case '/lunations_view':
         return 'Lunations';
+      case '/sky_calendar':
+        return 'Sky Calendar';
       case '/appearance':
         return 'Appearance';
       case '/chart_defaults':
@@ -260,6 +263,52 @@ class WorkspaceTabManager extends ChangeNotifier {
         return 'Backup & Sync';
       default:
         return 'PARABOLA';
+    }
+  }
+
+  /// Tab titles are stored in English (they persist across sessions and
+  /// languages); this maps the built-in ones to the app language for display.
+  /// Custom titles (chart and case names) pass through unchanged.
+  static String displayTitle(AppLocalizations l10n, String title) {
+    switch (title) {
+      case 'Cases':
+        return l10n.navCases;
+      case 'New Tab':
+        return l10n.shellTabNewTab;
+      case 'Chart':
+        return l10n.shellTabChart;
+      case 'Case':
+        return l10n.shellTabCase;
+      case 'Planetarium':
+        return l10n.shellTabPlanetarium;
+      case 'Timeline':
+        return l10n.shellTabTimeline;
+      case 'Pattern Search':
+        return l10n.shellTabPatternSearch;
+      case 'Knowledgebase':
+        return l10n.navKnowledgebase;
+      case 'Sidereal Lab':
+        return l10n.shellTabSiderealLab;
+      case 'Mass Import':
+        return l10n.shellTabMassImport;
+      case 'Year Ephemeris':
+        return l10n.shellTabYearEphemeris;
+      case 'Zodiacal Releasing':
+        return l10n.shellTabZodiacalReleasing;
+      case 'Astrocartography':
+        return l10n.shellTabAstrocartography;
+      case 'Lunations':
+        return l10n.shellTabLunations;
+      case 'Sky Calendar':
+        return l10n.shellTabSkyCalendar;
+      case 'Appearance':
+        return l10n.shellTabAppearance;
+      case 'Chart Defaults':
+        return l10n.shellTabChartDefaults;
+      case 'Backup & Sync':
+        return l10n.shellTabBackupSync;
+      default:
+        return title;
     }
   }
 

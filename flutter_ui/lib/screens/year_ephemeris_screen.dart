@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import '../theme.dart';
@@ -24,6 +26,7 @@ class YearEphemerisScreen extends StatefulWidget {
 }
 
 class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
+  AppLocalizations get _l => l10nOf(context);
   int _year = DateTime.now().toUtc().year;
   String? _locationName;
   double? _lat;
@@ -114,13 +117,13 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
     }
 
     final spec = TimelineSpecModel(
-      title: '$_year Activity Timeline',
+      title: _l.featYeActivityTitle('$_year'),
       jdStartUt: jdStart,
       jdEndUt: jdEnd,
       hasLocation: hasLoc,
       lat: _lat ?? 51.4779,
       lon: _lon ?? -0.0015,
-      locationName: _locationName ?? (hasLoc ? 'Observer Location' : null),
+      locationName: _locationName ?? (hasLoc ? _l.featYeObserverLocation : null),
       hsys: 'W',
       siderealAyanamsa: _siderealAyanamsa,
       siderealConfig: _siderealConfig,
@@ -145,7 +148,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
     if (!ParabolaBridge.isAvailable) {
       setState(() {
         _loading = false;
-        _error = 'LaminarOne ephemeris library is unavailable in this environment.';
+        _error = _l.featYeLibUnavailable;
       });
       return;
     }
@@ -167,7 +170,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       if (res == null) {
         setState(() {
           _loading = false;
-          _error = 'Failed to compute ephemeris breakdown for $_year.';
+          _error = _l.featYeComputeFailed('$_year');
         });
         return;
       }
@@ -180,7 +183,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Error loading $_year ephemeris: $e';
+        _error = _l.featYeLoadError('$_year', '$e');
       });
     }
   }
@@ -198,22 +201,22 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.surface,
-        title: Text('Select Ephemeris Year',
+        title: Text(_l.featYeSelectYear,
             style: TextStyle(color: AppTheme.text, fontSize: 16)),
         content: TextField(
           controller: ctrl,
           keyboardType: TextInputType.number,
           autofocus: true,
           style: TextStyle(color: AppTheme.text),
-          decoration: const InputDecoration(
-            labelText: 'Year (YYYY)',
-            hintText: 'e.g. 1998 or 2026',
+          decoration: InputDecoration(
+            labelText: _l.featYeYearLabel,
+            hintText: _l.featYeYearHint,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: TextStyle(color: AppTheme.textMuted)),
+            child: Text(_l.actionCancel, style: TextStyle(color: AppTheme.textMuted)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -222,7 +225,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 Navigator.pop(ctx, y);
               }
             },
-            child: const Text('Load Year'),
+            child: Text(_l.featYeLoadYear),
           ),
         ],
       ),
@@ -238,7 +241,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
     final updated = ParabolaBridge().upsertCaseChart(
       caseId: _caseId!,
       chart: {
-        'label': '$monthName $_year Profile',
+        'label': _l.featYeMonthProfile(monthName, '$_year'),
         'role': 'event',
         'year': _year,
         'month': month,
@@ -256,8 +259,8 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       SnackBar(
         content: Text(
           updated != null
-              ? 'Added $monthName $_year profile to ${_caseTitle ?? "Case"}.'
-              : 'Could not add month profile to case.',
+              ? _l.featYeAddedMonth(monthName, '$_year', _caseTitle ?? _l.featSkyCaseFallback)
+              : _l.featYeAddMonthFailed,
         ),
       ),
     );
@@ -276,7 +279,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
       lat: _lat ?? 51.4779,
       lon: _lon ?? -0.0015,
       hasLocation: hasLoc,
-      locationName: _locationName ?? (hasLoc ? 'Observer Horizon' : null),
+      locationName: _locationName ?? (hasLoc ? _l.featYeObserverHorizon : null),
       siderealAyanamsa: _siderealAyanamsa,
       siderealConfig: _siderealConfig,
       role: 'event',
@@ -308,7 +311,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
   @override
   Widget build(BuildContext context) {
     final zodiacMode = (_data?['zodiacMode'] as String?) ??
-        (_siderealAyanamsa == null ? 'Tropical' : 'Sidereal');
+        (_siderealAyanamsa == null ? _l.featYeTropical : _l.featYeSidereal);
     final locationNotes = _data?['locationNotes'] as String?;
 
     return Scaffold(
@@ -319,7 +322,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '$_year EPHEMERIS',
+              _l.featYeTitle('$_year'),
               overflow: TextOverflow.ellipsis,
             ),
             Text(
@@ -340,7 +343,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
         actions: [
           const LanguageQuickToggleButton(),
           IconButton(
-            tooltip: 'Previous Year',
+            tooltip: _l.featYePrevYear,
             visualDensity: AppDensity.compact,
             icon: Icon(PIcons.chevron_left_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year - 1),
@@ -362,21 +365,21 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Next Year',
+            tooltip: _l.featYeNextYear,
             visualDensity: AppDensity.compact,
             icon: Icon(PIcons.chevron_right_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year + 1),
           ),
           IconButton(
             key: const Key('ephemeris_export_send_btn'),
-            tooltip: 'Export Year Ephemeris',
+            tooltip: _l.featYeExport,
             visualDensity: AppDensity.compact,
             icon: Icon(PIcons.ios_share_rounded, color: AppTheme.secondary, size: 18),
             onPressed: () {
               showExportAndSendSheet(
                 context,
                 artifactKind: 'ephemeris',
-                title: 'Year Ephemeris $_year',
+                title: _l.featYeExportTitle('$_year'),
                 year: _year,
                 lat: _lat,
                 lon: _lon,
@@ -386,8 +389,8 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           ),
           IconButton(
             tooltip: _siderealAyanamsa == null
-                ? 'Switch to Sidereal (Lahiri)'
-                : 'Switch to Tropical',
+                ? _l.featYeToSidereal
+                : _l.featYeToTropical,
             visualDensity: AppDensity.compact,
             icon: Icon(
               PIcons.brightness_5_rounded,
@@ -426,7 +429,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 color: AppTheme.textMuted, size: 42),
             const SizedBox(height: 12),
             Text(
-              _error ?? 'No ephemeris data available.',
+              _error ?? _l.featYeNoData,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 14),
             ),
@@ -434,7 +437,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             ElevatedButton.icon(
               onPressed: _loadYear,
               icon: const Icon(PIcons.refresh_rounded, size: 18),
-              label: const Text('Retry'),
+              label: Text(_l.actionRetry),
             ),
           ],
         ),
@@ -458,18 +461,18 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           ],
           const SizedBox(height: 14),
           if (annualBodies.isNotEmpty) ...[
-            _buildSectionHeader('ANNUAL PLANETARY RESIDENCIES & RETROGRADES'),
+            _buildSectionHeader(_l.featYeResidencies),
             const SizedBox(height: 10),
             _buildAnnualBodiesCard(annualBodies),
             const SizedBox(height: 18),
           ],
           _buildCategoryFilters(),
           const SizedBox(height: 14),
-          _buildSectionHeader('MONTH-BY-MONTH EPHEMERIS ($_year)'),
+          _buildSectionHeader(_l.featYeMonthByMonth('$_year')),
           const SizedBox(height: 10),
           if (months.isEmpty)
             Text(
-              'No monthly breakdown records generated for this year.',
+              _l.featYeNoMonthly,
               style: TextStyle(color: AppTheme.textMuted),
             )
           else
@@ -505,7 +508,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'YEAR ACTIVITY & SCRUBBABLE TIMELINE ($_year)',
+                        _l.featYeActivityHeader('$_year'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -598,7 +601,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             children: [
               _pillBadge(
                 badgeKey: const Key('year_ephemeris_last_resort_badge'),
-                label: 'MINIMAL-DATA FALLBACK • YEAR ONLY',
+                label: _l.featYeFallbackBadge,
                 color: AppTheme.warning,
                 hPad: 8,
                 vPad: 3,
@@ -609,7 +612,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                 letterSpacing: 0.7,
               ),
               Text(
-                '$ingressCnt ingresses • $stationCnt stations • $lunationCnt lunations • $aspectCnt aspects',
+                _l.featYeCounts('$ingressCnt', '$stationCnt', '$lunationCnt', '$aspectCnt'),
                 style: TextStyle(
                   color: AppTheme.textMuted,
                   fontSize: 11,
@@ -620,7 +623,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.',
+            _l.featYeLastResort,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
           ),
           const SizedBox(height: 8),
@@ -637,7 +640,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                   hasLoc
                       ? (_locationName ??
                           '${_lat!.toStringAsFixed(2)}, ${_lon!.toStringAsFixed(2)}')
-                      : 'Global Geocentric Profile (No Specific Horizon)',
+                      : _l.featYeGlobalProfile,
                   style: TextStyle(
                     color: AppTheme.text,
                     fontSize: 13,
@@ -660,28 +663,28 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             runSpacing: 6,
             children: [
               _bannerActionButton(
-                label: 'YEAR CHART WHEEL',
+                label: _l.featYeYearWheel,
                 icon: PIcons.donut_large_rounded,
                 color: AppTheme.primary,
                 onPressed: () =>
-                    _openMomentInChart(jan1Jd, '$_year Sparse Profile'),
+                    _openMomentInChart(jan1Jd, _l.featYeSparseProfile('$_year')),
               ),
               if (_yearTimeline != null)
                 _bannerActionButton(
-                  label: 'OPEN SCRUBBED MOMENT',
+                  label: _l.featYeOpenScrubbed,
                   icon: PIcons.play_circle_outline_rounded,
                   color: AppTheme.gold,
                   onPressed: () => _openMomentInChart(
                     _yearTimeline!.currentJd,
-                    '${deepTimeJdToDisplayUtc(_yearTimeline!.currentJd)} Chart',
+                    _l.featYeMomentChart(deepTimeJdToDisplayUtc(_yearTimeline!.currentJd)),
                   ),
                 ),
               _bannerActionButton(
-                label: 'PLANETARIUM',
+                label: _l.featYePlanetarium,
                 icon: PIcons.auto_awesome_rounded,
                 color: AppTheme.secondary,
                 onPressed: () =>
-                    _openMomentInPlanetarium(jan1Jd, '$_year Sky'),
+                    _openMomentInPlanetarium(jan1Jd, _l.featYeSky('$_year')),
               ),
             ],
           ),
@@ -839,7 +842,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          name,
+                          localizeAstroName(_l, name),
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: AppTheme.text,
@@ -851,7 +854,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          'Span ${minLon.toStringAsFixed(1)}°–${maxLon.toStringAsFixed(1)}°',
+                          _l.featYeSpan(formatDecimal(minLon, 1), formatDecimal(maxLon, 1)),
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.right,
                           style: TextStyle(
@@ -919,12 +922,12 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
   }
 
   Widget _buildCategoryFilters() {
-    const items = [
-      ('all', 'All Events'),
-      ('ingress', 'Ingresses'),
-      ('station', 'Stations'),
-      ('lunation', 'Lunations & Eclipses'),
-      ('aspect', 'Outer Aspects'),
+    final items = [
+      ('all', _l.featYeAllEvents),
+      ('ingress', _l.featSkyKindIngresses),
+      ('station', _l.featSkyKindStations),
+      ('lunation', _l.featYeLunationsEclipses),
+      ('aspect', _l.featYeOuterAspects),
     ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -973,7 +976,10 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
 
   Widget _buildMonthCard(Map<String, dynamic> monthMap) {
     final month = (monthMap['month'] as num?)?.toInt() ?? 1;
-    final monthName = monthMap['monthName'] as String? ?? 'Month $month';
+    // The core reports English month names; other languages format their own.
+    final coreName = monthMap['monthName'] as String? ?? 'Month $month';
+    final monthName =
+        _l.localeName.startsWith('en') ? coreName : appDateFormat('MMMM').format(DateTime(2000, month));
     final fastSigns = ((monthMap['fastBodySigns'] as List?) ?? const [])
         .map((e) => e.toString())
         .toList();
@@ -1015,7 +1021,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                     TextButton.icon(
                       onPressed: () => _addMonthToCase(month, monthName),
                       icon: const Icon(PIcons.add_circle_outline_rounded, size: 15),
-                      label: const Text('Add Month Chart', softWrap: false),
+                      label: Text(_l.featYeAddMonthChart, softWrap: false),
                       style: TextButton.styleFrom(
                         foregroundColor: AppTheme.secondary,
                         visualDensity: AppDensity.compact,
@@ -1023,7 +1029,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                     ),
                   TextButton.icon(
                     onPressed: () {
-                      final wheelTitle = '$monthName $_year Profile';
+                      final wheelTitle = _l.featYeMonthProfile(monthName, '$_year');
                       final hasLoc = _lat != null && _lon != null;
                       final midJd = utcDateTimeToJd(
                         DateTime.utc(_year, month, 15, 12, 0, 0),
@@ -1038,7 +1044,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                         lat: _lat ?? 51.4779,
                         lon: _lon ?? -0.0015,
                         hasLocation: hasLoc,
-                        locationName: _locationName ?? 'Houseless',
+                        locationName: _locationName ?? _l.featYeHouseless,
                         siderealAyanamsa: _siderealAyanamsa,
                         siderealConfig: _siderealConfig,
                         role: 'event',
@@ -1053,7 +1059,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                       );
                     },
                     icon: const Icon(PIcons.donut_small_rounded, size: 15),
-                    label: const Text('Sparse Wheel', softWrap: false),
+                    label: Text(_l.featYeSparseWheel, softWrap: false),
                     style: TextButton.styleFrom(
                       foregroundColor: AppTheme.primary,
                       visualDensity: AppDensity.compact,
@@ -1079,7 +1085,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                         border: Border.all(color: AppTheme.border),
                       ),
                       child: Text(
-                        s,
+                        localizeAstroPhrase(_l, s),
                         style: TextStyle(
                           color: AppTheme.textMuted,
                           fontSize: 11,
@@ -1093,7 +1099,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
           const SizedBox(height: 10),
           if (events.isEmpty)
             Text(
-              'No major filtered events in this month.',
+              _l.featYeNoMonthEvents,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             )
           else
@@ -1162,7 +1168,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                                   onTap: () =>
                                       _openMomentInPlanetarium(jdUt, title),
                                   child: Text(
-                                    'Sky ↗',
+                                    _l.featYeSky2,
                                     style: TextStyle(
                                       color: AppTheme.secondary,
                                       fontSize: 10,
@@ -1175,7 +1181,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                           ),
                           const SizedBox(height: 5),
                           Text(
-                            title,
+                            localizeAstroPhrase(_l, title),
                             style: TextStyle(
                               color: AppTheme.text,
                               fontSize: 12,
@@ -1185,7 +1191,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                           if (detail.isNotEmpty) ...[
                             const SizedBox(height: 2),
                             Text(
-                              detail,
+                              localizeAstroPhrase(_l, detail),
                               style: TextStyle(
                                 color: AppTheme.textMuted,
                                 fontSize: 11,

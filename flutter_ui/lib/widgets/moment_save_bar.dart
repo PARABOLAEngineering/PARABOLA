@@ -1,8 +1,7 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../icons/parabola_icons.dart';
+import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../services/voice_actions.dart';
 import '../theme.dart';
@@ -110,6 +109,7 @@ class _MomentSaveBarState extends State<_MomentSaveBar> with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
+    final l10n = l10nOf(context);
     final bottom = MediaQuery.paddingOf(context).bottom + MediaQuery.viewInsetsOf(context).bottom;
     return Positioned(
       left: 12,
@@ -151,7 +151,7 @@ class _MomentSaveBarState extends State<_MomentSaveBar> with SingleTickerProvide
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    labelText: widget.autoSave ? 'Saving this moment as' : 'Save this moment as?',
+                    labelText: widget.autoSave ? l10n.shellMomentSavingAs : l10n.shellMomentSaveAsQuestion,
                     labelStyle: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                   ),
                 ),
@@ -159,12 +159,12 @@ class _MomentSaveBarState extends State<_MomentSaveBar> with SingleTickerProvide
               TextButton(
                 key: const Key('moment_save_cancel'),
                 onPressed: _cancel,
-                child: const Text('Cancel'),
+                child: Text(l10n.actionCancel),
               ),
               FilledButton(
                 key: const Key('moment_save_confirm'),
                 onPressed: _save,
-                child: const Text('Save'),
+                child: Text(l10n.actionSave),
               ),
             ]),
           ),

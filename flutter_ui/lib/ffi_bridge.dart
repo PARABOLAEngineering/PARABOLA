@@ -1099,6 +1099,22 @@ class ParabolaBridge {
         siderealConfig != null,
       );
 
+  /// The optional full MPCORB asteroid catalogue: installed?, size, where to download it.
+  Map<String, dynamic>? getAsteroidCatalogStatus() =>
+      _dispatchMap('GetAsteroidCatalogStatus', 'AsteroidCatalogStatus', 'status', false);
+
+  /// Verifies and installs the shards downloaded into the status's `stagingDir`.
+  Future<Map<String, dynamic>> installAsteroidCatalog() async {
+    final res = await dispatchIntentAsync('InstallAsteroidCatalog');
+    if (res is Map && res['AsteroidCatalogStatus'] is Map) {
+      return ((res['AsteroidCatalogStatus'] as Map)['status'] as Map).cast<String, dynamic>();
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not install the asteroid catalogue');
+  }
+
+  Map<String, dynamic>? removeAsteroidCatalog() =>
+      _dispatchMap('RemoveAsteroidCatalog', 'AsteroidCatalogStatus', 'status', false);
+
   ({List<Map<String, dynamic>> asteroids, int totalCount}) getAsteroidCatalog({
     String? tier,
     String? query,
@@ -1119,7 +1135,7 @@ class ParabolaBridge {
     );
     final raw = (m?['asteroids'] as List?) ?? const [];
     final list = raw.map((e) => (e as Map).cast<String, dynamic>()).toList();
-    final total = (m?['totalCount'] as num?)?.toInt() ?? list.length;
+    final total = ((m?['totalCount'] ?? m?['total_count']) as num?)?.toInt() ?? list.length;
     return (asteroids: list, totalCount: total);
   }
 
@@ -1594,6 +1610,131 @@ class ParabolaBridge {
         'case',
         false,
       );
+
+  /// Replaces a case's family-tree links; throws the core's validation message
+  /// (unknown chart, cycle, third parent, ...) as a [StateError].
+  Map<String, dynamic> setCaseFamilyLinks({
+    required String caseId,
+    required List<Map<String, dynamic>> links,
+  }) =>
+      _dispatchMapRequired(
+        {
+          'SetCaseFamilyLinks': {'case_id': caseId, 'links': links},
+        },
+        'CaseDetail',
+        field: 'case',
+        fallbackError: 'Could not save the family tree',
+      );
+
+  /// Generations per chart and placements repeating across generations.
+  Future<Map<String, dynamic>> getCaseFamilyPatterns(String caseId) async {
+    final res = await dispatchIntentAsync({
+      'GetCaseFamilyPatterns': {'case_id': caseId},
+    });
+    if (res is Map && res['CaseFamilyPatterns'] is Map) {
+      return (res['CaseFamilyPatterns'] as Map).cast<String, dynamic>();
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not read family patterns');
+  }
+
+  /// Creates or replaces a case spreadsheet; throws the core's message on failure.
+  Map<String, dynamic> upsertCaseSheet({
+    required String caseId,
+    String? sheetId,
+    required String title,
+    required List<String> columns,
+    required List<List<String>> rows,
+    /// `{url, format, lastFetchedUtc}` when the sheet is connected to a feed.
+    Map<String, dynamic>? source,
+  }) =>
+      _dispatchMapRequired(
+        {
+          'UpsertCaseSheet': {
+            'case_id': caseId,
+            'sheet_id': ?sheetId,
+            'title': title,
+            'columns': columns,
+            'rows': rows,
+            'source': ?source,
+          },
+        },
+        'CaseDetail',
+        field: 'case',
+        fallbackError: 'Could not save the sheet',
+      );
+
+  Map<String, dynamic>? deleteCaseSheet({required String caseId, required String sheetId}) =>
+      _dispatchMap(
+        {'DeleteCaseSheet': {'case_id': caseId, 'sheet_id': sheetId}},
+        'CaseDetail',
+        'case',
+        false,
+      );
+
+  /// Sun altitude, twilight phase, rise/set, dawn/dusk and lots under both sects.
+  Map<String, dynamic>? getTwilightReport({required double jdUt, required double lat, required double lon}) {
+    final res = dispatchIntent({
+      'GetTwilightReport': {'jd_ut': jdUt, 'lat': lat, 'lon': lon},
+    });
+    if (res is Map && res['TwilightReport'] is Map) {
+      final r = (res['TwilightReport'] as Map)['report'];
+      return r is Map ? Map<String, dynamic>.from(r) : null;
+    }
+    return null;
+  }
+
+  /// Retrograde stations, sign ingresses and new / full Moons between two dates.
+  Future<List<Map<String, dynamic>>> getSkyEvents({
+    required double jdStart,
+    required double jdEnd,
+    List<String> kinds = const [],
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetSkyEvents': {'jd_start': jdStart, 'jd_end': jdEnd, 'kinds': kinds},
+    });
+    if (res is Map && res['SkyEvents'] is Map) {
+      return asMapList((res['SkyEvents'] as Map)['events']);
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not scan sky events');
+  }
+
+  /// `{sampleRate, channels, durationSec, peaks: [[min, max], …]}` of an audio file.
+  Future<Map<String, dynamic>> probeAudio(String path, {int buckets = 400}) async {
+    final res = await dispatchIntentAsync({
+      'ProbeAudio': {'path': path, 'buckets': buckets},
+    });
+    if (res is Map && res['AudioProbed'] is Map) {
+      return ((res['AudioProbed'] as Map)['info'] as Map).cast<String, dynamic>();
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not read the audio file');
+  }
+
+  /// Renders an audio project (clips, fades, tones, overlays) to [outputPath];
+  /// returns `{path, durationSec, bytes, peakDbfs}`.
+  Future<Map<String, dynamic>> renderAudio(
+      Map<String, dynamic> project, String outputPath) async {
+    final res = await dispatchIntentAsync({
+      'RenderAudio': {'project': project, 'output_path': outputPath},
+    });
+    if (res is Map && res['AudioRendered'] is Map) {
+      return ((res['AudioRendered'] as Map)['result'] as Map).cast<String, dynamic>();
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not render the audio');
+  }
+
+  /// One row per case chart with the requested fields (see `kChartSheetFields`).
+  Future<Map<String, dynamic>> buildCaseChartSheet({
+    required String caseId,
+    required List<String> fields,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'BuildCaseChartSheet': {'case_id': caseId, 'fields': fields},
+    });
+    if (res is Map && res['CaseChartSheet'] is Map) {
+      return (res['CaseChartSheet'] as Map).cast<String, dynamic>();
+    }
+    throw StateError(_extractErrorReason(res) ?? 'Could not build the sheet');
+  }
 
   Map<String, dynamic>? deleteCaseNote({
     required String caseId,
@@ -2102,11 +2243,13 @@ class ParabolaBridge {
     Map<String, dynamic>? chart,
     bool includeNotes = true,
     bool includeZr = true,
+    bool includePhotos = true,
     required String outputPath,
   }) {
     final r = _dispatchWithError<Map<String, dynamic>>(
       {
         'ExportShareBundleFile': {
+          'include_photos': includePhotos,
           'case_id': ?caseId,
           'chart_id': ?chartId,
           'chart': ?chart,
@@ -2550,6 +2693,48 @@ class ParabolaBridge {
         'chart',
       );
 
+  /// Numerology numbers for a birth date and an optional typed name (hidden
+  /// `numerology` lens). Throws with the core's reason, e.g. for a partial date.
+  Map<String, dynamic>? computeNumerology({
+    required int year,
+    int? month,
+    int? day,
+    required String tradition,
+    String? name,
+  }) =>
+      _dispatchMap(
+        {
+          'ComputeNumerology': {
+            'year': year,
+            'month': ?month,
+            'day': ?day,
+            'tradition': tradition,
+            'name': ?name,
+          },
+        },
+        'Numerology',
+        'profile',
+      );
+
+  /// Saves a chart's numerology (the core recomputes it from the chart's date),
+  /// or removes it when [profile] is null. Returns the updated case.
+  Map<String, dynamic>? setChartNumerology({
+    required String caseId,
+    required String chartId,
+    Map<String, dynamic>? profile,
+  }) =>
+      _dispatchMap(
+        {
+          'SetChartNumerology': {
+            'case_id': caseId,
+            'chart_id': chartId,
+            'profile': profile,
+          },
+        },
+        'CaseDetail',
+        'case',
+      );
+
   Map<String, dynamic>? listTraditionLenses() =>
       _dispatchMap('ListTraditionLenses', 'TraditionLensesListed');
 
@@ -2571,6 +2756,10 @@ class ParabolaBridge {
       _dispatchUiPrefs(
         {'SetExperimentUnlocked': {'id': id, 'unlocked': unlocked}},
       );
+
+  /// Debug builds: every hidden experiment counts as unlocked for this run (not saved).
+  Map<String, dynamic>? setDebugUnlockAll(bool on) =>
+      _dispatchUiPrefs({'SetDebugUnlockAll': {'on': on}});
 
   Map<String, dynamic>? setTimelineLenses(List<String> enabledLenses) =>
       _dispatchUiPrefs(
@@ -3753,6 +3942,48 @@ class ParabolaBridge {
     return (item: item, bytes: b64.isEmpty ? Uint8List(0) : base64Decode(b64));
   }
 
+  /// Sets a chart's photo to an image in the case media; [mediaId] null clears it.
+  Map<String, dynamic>? setChartPhoto({
+    required String caseId,
+    required String chartId,
+    String? mediaId,
+    String altText = '',
+  }) =>
+      _dispatchMap(
+        {
+          'SetChartPhoto': {
+            'case_id': caseId,
+            'chart_id': chartId,
+            'media_id': ?mediaId,
+            'alt_text': altText,
+          },
+        },
+        'CaseDetail',
+        'case',
+      );
+
+  /// Copies an image file into the case media and makes it the chart's photo.
+  Map<String, dynamic>? importChartPhoto({
+    required String caseId,
+    required String chartId,
+    required String sourcePath,
+    String? displayName,
+    String altText = '',
+  }) =>
+      _dispatchMap(
+        {
+          'ImportChartPhoto': {
+            'case_id': caseId,
+            'chart_id': chartId,
+            'source_path': sourcePath,
+            'display_name': ?displayName,
+            'alt_text': altText,
+          },
+        },
+        'CaseDetail',
+        'case',
+      );
+
   // ─── PARABOLA PowerGlove (`powerglove-v1`) & `.pcalc.json` Case Artifacts ──────
 
   Map<String, dynamic> runParabolaScript({
@@ -4172,6 +4403,29 @@ class ParabolaBridge {
         'WidgetTimeline',
         field: 'bundle',
         fallbackError: 'Could not compute the widget timeline.',
+      );
+
+  /// The `parabola-watch-v1` snapshot for Wear OS / Apple Watch (src/watch.rs).
+  Map<String, dynamic> computeWatchSnapshot({double? startJdUt}) =>
+      _dispatchMapRequired(
+        {
+          'ComputeWatchSnapshot': {'start_jd_ut': ?startJdUt},
+        },
+        'WatchSnapshot',
+        field: 'snapshot',
+        fallbackError: 'Could not compute the watch snapshot.',
+      );
+
+  /// Applies a command a watch sent (its JSON as received). Returns
+  /// `{action: resync|open|ignored, deepLink?, reason?}`.
+  Map<String, dynamic> applyWatchCommand(String commandJson) =>
+      _dispatchMapRequired(
+        {
+          'ApplyWatchCommand': {'command': commandJson},
+        },
+        'WatchCommandOutcome',
+        field: 'outcome',
+        fallbackError: 'Could not apply the watch command.',
       );
 
   Map<String, dynamic> exportWidgetAdaptiveCard({

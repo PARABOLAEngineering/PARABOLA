@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../l10n/parabola_l10n.dart';
 import '../services/cloud_backup_service.dart';
 import '../services/lan_sync_service.dart';
 import '../services/platform_service.dart';
@@ -248,14 +249,14 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
       if (mounted) {
         setState(() {
           _busyAction = false;
-          _statusMessage = 'Saved locally -> $dest';
+          _statusMessage = l10nOf(context).shellExportSavedLocally(dest);
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
           _busyAction = false;
-          _error = 'Local save failed: $e';
+          _error = l10nOf(context).shellExportLocalSaveFailed('$e');
         });
       }
     }
@@ -269,19 +270,17 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
       final go = await showDialog<bool>(
         context: context,
         builder: (ctx) => CupertinoAlertDialog(
-          title: const Text('Connect Google Drive'),
-          content: const Text(
-            'Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your "PARABOLA Exports" folder.',
-          ),
+          title: Text(l10nOf(ctx).shellConnectGoogleDrive),
+          content: Text(l10nOf(ctx).shellConnectGoogleDriveBody),
           actions: [
             CupertinoDialogAction(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: Text(l10nOf(ctx).actionCancel),
             ),
             CupertinoDialogAction(
               isDefaultAction: true,
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Open Cloud Sync'),
+              child: Text(l10nOf(ctx).shellOpenCloudSync),
             ),
           ],
         ),
@@ -312,14 +311,14 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
         setState(() {
           _busyAction = false;
           _statusMessage =
-              'Uploaded to Google Drive -> ${uploaded.name} (${uploaded.blake3Hash8})';
+              l10nOf(context).shellUploadedToDrive('${uploaded.name} (${uploaded.blake3Hash8})');
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
           _busyAction = false;
-          _error = 'Google Drive upload failed: $e';
+          _error = l10nOf(context).shellDriveUploadFailed('$e');
         });
       }
     }
@@ -346,15 +345,15 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
         setState(() {
           _busyAction = false;
           _statusMessage = ok
-              ? 'Opened share sheet for ${staged.path.split(Platform.pathSeparator).last}'
-              : 'Share unavailable on this platform.';
+              ? l10nOf(context).shellShareOpened(staged.path.split(Platform.pathSeparator).last)
+              : l10nOf(context).shellShareUnavailable;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
           _busyAction = false;
-          _error = 'Share failed: $e';
+          _error = l10nOf(context).shellShareFailed('$e');
         });
       }
     }
@@ -377,6 +376,11 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
           if (widget.caseId != null) 'targetCaseId': widget.caseId,
           'title': widget.title,
           'chart': widget.chartInput,
+          // The sender's core adds the chart's photo from these and strips them.
+          if (widget.caseId != null && widget.itemId != null) ...{
+            'sourceCaseId': widget.caseId,
+            'sourceChartId': widget.itemId,
+          },
         };
       } else if (widget.calculationRecord != null &&
           widget.artifactKind == 'calculation') {
@@ -406,14 +410,14 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
         setState(() {
           _busyAction = false;
           _statusMessage =
-              'Sent to peer -> ${ack['message'] ?? 'Delivered'}';
+              l10nOf(context).shellSentToPeer('${ack['message'] ?? l10nOf(context).shellDelivered}');
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
           _busyAction = false;
-          _error = 'LAN delivery failed: $e';
+          _error = l10nOf(context).shellLanDeliveryFailed('$e');
         });
       }
     }
@@ -422,6 +426,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
   @override
   Widget build(BuildContext context) {
     final doc = _exported;
+    final l10n = l10nOf(context);
     final preview = (doc?['textPreview'] as String?) ?? '';
     return SafeArea(
       child: Padding(
@@ -445,7 +450,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Export & Send Document',
+                          l10n.shellExportSendTitle,
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
@@ -465,7 +470,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: l10n.actionClose,
                     icon: const Icon(PIcons.close_rounded),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -473,7 +478,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Format (CLI Parity)',
+                l10n.shellExportFormatHeading,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -488,7 +493,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                   final selected = f.id == _selectedFormat;
                   return ChoiceChip(
                     key: Key('export_fmt_${f.id}'),
-                    label: Text(f.label),
+                    label: Text(f.id == 'txt' ? l10n.shellFormatText : f.label),
                     selected: selected,
                     onSelected: (_) {
                       setState(() => _selectedFormat = f.id);
@@ -573,7 +578,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     key: const Key('export_save_local_btn'),
                     onPressed: _busyAction || doc == null ? null : _saveLocally,
                     icon: const Icon(PIcons.save_alt_rounded, size: 17),
-                    label: const Text('Save Locally'),
+                    label: Text(l10n.shellSaveLocally),
                   ),
                   ElevatedButton.icon(
                     key: const Key('export_google_drive_btn'),
@@ -582,8 +587,8 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     icon: const Icon(PIcons.add_to_drive_rounded, size: 17),
                     label: Text(
                       CloudBackupService.instance.googleDrive.isSignedIn
-                          ? 'Export to Google Drive'
-                          : 'Connect & Export to Drive',
+                          ? l10n.shellExportToDrive
+                          : l10n.shellConnectExportToDrive,
                     ),
                   ),
                   OutlinedButton.icon(
@@ -591,7 +596,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     onPressed:
                         _busyAction || doc == null ? null : () => _shareFile(),
                     icon: const Icon(PIcons.share_rounded, size: 17),
-                    label: const Text('Share'),
+                    label: Text(l10n.shellShare),
                   ),
                 ],
               ),
@@ -604,7 +609,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Send to Paired Desktop / LAN Device',
+                      l10n.shellSendToPairedHeading,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -617,23 +622,23 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                       Navigator.pop(context);
                       Navigator.pushNamed(context, '/lan_sync');
                     },
-                    child: const Text('Pair / Manage'),
+                    child: Text(l10n.shellPairManage),
                   ),
                 ],
               ),
               if (_peers.isEmpty)
                 Text(
-                  'No paired PARABOLA instances yet. Tap "Pair / Manage" to intentionally pair with desktop over LAN WebSocket.',
+                  l10n.shellNoPairedPeers,
                   style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                 )
               else ...[
                 DropdownButtonFormField<String>(
                   initialValue: _selectedPeerId,
                   isExpanded: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Destination Paired Device',
+                  decoration: InputDecoration(
+                    labelText: l10n.shellDestinationDevice,
                     isDense: true,
-                    border: OutlineInputBorder(),
+                    border: const OutlineInputBorder(),
                   ),
                   items: _peers.map((p) {
                     return DropdownMenuItem<String>(
@@ -651,7 +656,7 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   dense: true,
-                  title: const Text('Open immediately on destination screen'),
+                  title: Text(l10n.shellOpenImmediately),
                   value: _openImmediately,
                   onChanged: (v) => setState(() => _openImmediately = v),
                 ),
@@ -666,8 +671,8 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                     icon: const Icon(PIcons.cast_connected_rounded, size: 17),
                     label: Text(
                       _openImmediately
-                          ? 'Open on Paired Device Now'
-                          : 'Send to Paired Device',
+                          ? l10n.shellOpenOnPairedNow
+                          : l10n.shellSendToPaired,
                     ),
                   ),
                 ),

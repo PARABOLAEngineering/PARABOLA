@@ -739,6 +739,10 @@ pub fn ayanamsha_name(mode: i32) -> &'static str {
     let base = (mode as u32) & 0xFF;
     if (base as usize) < AYANAMSHA_NAMES.len() {
         AYANAMSHA_NAMES[base as usize]
+    } else if base == 100 {
+        "Rohini-paksha (Aldebaran 16Ta40)"
+    } else if base == 101 {
+        "Dulakara (zero 232 CE)"
     } else if base == SE_SIDM_USER {
         "User"
     } else {
@@ -877,6 +881,19 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         44 => AyanSpec::FixedT0 { t0_jd: 1_825_235.245_851_302_8, ayan_t0_deg: 0.0 }, // Lahiri VP285 (285 CE)
         45 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.780_364_956_663 },
         46 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.25 - 0.004_642_07 }, // Lahiri ICRC (1956-03-21)
+        100 => AyanSpec::StellarAnchor {
+            // Rohini-paksha: Aldebaran (Alpha Tauri, Hipparcos 2007) fixed at 46°40' (16°40' Taurus)
+            ra_deg: 68.980_162_796,
+            dec_deg: 16.509_302_361,
+            pm_ra_mas_yr: 63.45,
+            pm_dec_mas_yr: -188.94,
+            target_sid_lon_deg: 46.666_666_666_666_7,
+            def_fram: SE_SIDBIT_ECL_DATE,
+            meridian_proj: false,
+        },
+        // Dulakara: zero ayanamsha in 232 CE. shortcut: t0 = VP285 equinox minus 53 tropical years
+        // (within a day of the 232 CE equinox, < 0.2"); upgrade if a dated definition is published.
+        101 => AyanSpec::FixedT0 { t0_jd: 1_825_235.245_851_302_8 - 53.0 * 365.242_19, ayan_t0_deg: 0.0 },
         SE_SIDM_USER => AyanSpec::FixedT0 { t0_jd: user_t0, ayan_t0_deg: user_ayan_t0 },
         _ => spec_for_mode(0, user_t0, user_ayan_t0, prec_code),
     }

@@ -916,6 +916,29 @@ pub struct LanDocumentHandoff {
     pub bundle_inputs: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub content_base64: Option<String>,
+    /// The chart's photo (chart_handoff). Filled in by the sender from
+    /// `source_case_id`/`source_chart_id`, which never go over the wire.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<crate::cases::SharedChartPhoto>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_case_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_chart_id: Option<String>,
+}
+
+/// Attaches the source chart's photo to an outgoing chart handoff and strips
+/// the local ids. A locked case sends no photo rather than failing the send.
+pub fn prepare_outgoing_handoff_in_root(vault_root: &Path, handoff: &LanDocumentHandoff) -> LanDocumentHandoff {
+    let mut out = handoff.clone();
+    let (case_id, chart_id) = (out.source_case_id.take(), out.source_chart_id.take());
+    if out.kind.eq_ignore_ascii_case("chart_handoff") && out.photo.is_none() {
+        if let (Some(cid), Some(chid)) = (case_id, chart_id) {
+            out.photo = crate::cases::export_chart_photo_in_dir(&vault_root.join("cases"), &cid, &chid)
+                .ok()
+                .flatten();
+        }
+    }
+    out
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1055,6 +1078,10 @@ pub fn ingest_lan_document_handoff_in_root(
                 let chid = created.charts.first().map(|c| c.id.clone());
                 (created, chid)
             };
+            if let (Some(photo), Some(chid)) = (handoff.photo.as_ref(), chart_id.as_deref()) {
+                // A bad photo never costs the receiver the chart itself.
+                let _ = crate::cases::apply_shared_chart_photo_in_dir(&cases_root, &case.id, chid, photo);
+            }
             Ok(LanHandoffIngestResult {
                 kind,
                 open_immediately: handoff.open_immediately,
@@ -1954,7 +1981,7 @@ pub fn ws_client_send_document_in_root(
         &mut reader,
         1,
         "document_handoff",
-        serde_json::to_value(handoff).map_err(|e| e.to_string())?,
+        serde_json::to_value(prepare_outgoing_handoff_in_root(vault_root, handoff)).map_err(|e| e.to_string())?,
     )?;
     serde_json::from_value(reply.payload).map_err(|e| format!("Invalid handoff_ack: {e}"))
 }
@@ -2176,6 +2203,9 @@ mod tests {
                     calculation: None,
                     bundle_inputs: None,
                     content_base64: None,
+                    photo: None,
+                    source_case_id: None,
+                    source_chart_id: None,
                 },
             )
             .is_err()
@@ -2209,6 +2239,9 @@ mod tests {
                 calculation: None,
                 bundle_inputs: None,
                 content_base64: None,
+                photo: None,
+                source_case_id: None,
+                source_chart_id: None,
             },
         )
         .expect("remote handoff succeeds");

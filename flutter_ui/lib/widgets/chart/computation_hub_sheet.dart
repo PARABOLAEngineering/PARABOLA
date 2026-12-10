@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../liquid_glass.dart';
 import '../../icons/parabola_icons.dart';
@@ -110,7 +111,7 @@ class _ComputationHubBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Computation Hub',
+                    l10nOf(context).chartHubTitle,
                     style: AppText.title(context).copyWith(
                       color: AppTheme.text,
                       fontWeight: FontWeight.w700,

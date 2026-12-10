@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_ui/monetization/ad_banner.dart';
 import 'package:flutter_ui/monetization/ad_bridge.dart';
-import 'package:flutter_ui/monetization/ad_provider.dart';
 import 'package:flutter_ui/monetization/ad_slot.dart';
 import 'package:flutter_ui/monetization/edition.dart';
 import 'package:flutter_ui/widgets/support_parabola_sheet.dart';
@@ -51,84 +50,25 @@ void main() {
     });
   });
 
-  group('Voluntary sponsor message', () {
-    test('is unavailable in the FOSS edition', () async {
-      AdBridge.resetSponsorMessageState();
-      expect(AdBridge.supportsSponsorMessage, isFalse);
-      expect(
-        await AdBridge.showSponsorMessage(_noContext),
-        same(SponsorMessageResult.unavailable),
-      );
-    });
-
-    testWidgets('Support sheet draws no sponsor button in the FOSS edition', (
-      tester,
-    ) async {
-      AdBridge.resetSponsorMessageState();
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (ctx) => ElevatedButton(
-                onPressed: () => showSupportParabolaSheet(ctx),
-                child: const Text('Open Support'),
-              ),
+  // AdMob forbids asking users to view ads to support the developer, so there
+  // is no "watch a sponsor message" button in any build.
+  testWidgets('Support sheet never offers a full-screen sponsor message', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (ctx) => ElevatedButton(
+              onPressed: () => showSupportParabolaSheet(ctx),
+              child: const Text('Open Support'),
             ),
           ),
         ),
-      );
-      await tester.tap(find.text('Open Support'));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('sponsor_message_btn')), findsNothing);
-      expect(find.text('Watch a sponsor message'), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('store build offers it, explains the trade, and never gates', (
-      tester,
-    ) async {
-      AdBridge.resetSponsorMessageState();
-      AdBridge.debugSponsorOverride = SponsorMessageResult.completed;
-      addTearDown(AdBridge.resetSponsorMessageState);
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (ctx) => ElevatedButton(
-                onPressed: () => showSupportParabolaSheet(ctx),
-                child: const Text('Open Support'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('Open Support'));
-      await tester.pumpAndSettle();
-
-      final button = find.byKey(const Key('sponsor_message_btn'));
-      expect(button, findsOneWidget);
-      expect(
-        find.textContaining('no paywall, nothing gated'),
-        findsOneWidget,
-      );
-
-      await tester.ensureVisible(button);
-      await tester.tap(button);
-      await tester.pumpAndSettle();
-
-      expect(
-        find.textContaining('Thank you'),
-        findsOneWidget,
-      );
-      // Let the toast timer expire so no pending timer outlives the test.
-      await tester.pump(const Duration(seconds: 12));
-      await tester.pumpAndSettle();
-      // Still no unlocked content claim anywhere in the sheet.
-      expect(find.textContaining('unlocked'), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+      ),
+    );
+    await tester.tap(find.text('Open Support'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('sponsor message'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }
 

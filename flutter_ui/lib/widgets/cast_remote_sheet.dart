@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import '../utils/civil_time.dart';
 import '../feature_gates.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/parabola_l10n.dart';
 import '../screens/wide_stage_screen.dart';
 import '../services/cast_session_service.dart';
 import '../services/platform_service.dart';
@@ -90,6 +92,7 @@ class _CastActiveBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final st = service.state;
+    final l10n = l10nOf(context);
     return Material(
       key: const Key('cast_active_banner'),
       color: AppTheme.surfaceHighlight,
@@ -107,7 +110,7 @@ class _CastActiveBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Casting to ${st.deviceName.isNotEmpty ? st.deviceName : 'Wide Display'}',
+                  l10n.shellCastingTo(st.deviceName.isNotEmpty ? st.deviceName : l10n.shellWideDisplay),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -123,7 +126,7 @@ class _CastActiveBanner extends StatelessWidget {
                   visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
-                child: const Text('Remote', style: TextStyle(fontSize: 12)),
+                child: Text(l10n.shellRemote, style: const TextStyle(fontSize: 12)),
               ),
               TextButton(
                 onPressed: () => service.toggleFreeze(),
@@ -132,7 +135,7 @@ class _CastActiveBanner extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: Text(
-                  st.frozen ? 'Unfreeze' : 'Freeze',
+                  st.frozen ? l10n.shellUnfreeze : l10n.shellFreeze,
                   style: TextStyle(
                     color: st.frozen ? AppTheme.warning : AppTheme.textMuted,
                     fontSize: 12,
@@ -140,7 +143,7 @@ class _CastActiveBanner extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Disconnect cast',
+                tooltip: l10n.shellDisconnectCast,
                 style: IconButton.styleFrom(
                   tapTargetSize: MaterialTapTargetSize.padded,
                   minimumSize: Size.square(40),
@@ -180,6 +183,8 @@ class _ParabolaRemoteControlViewState
     super.initState();
     _refreshCases();
   }
+
+  AppLocalizations get _l10n => l10nOf(context);
 
   void _refreshCases() {
     if (!ParabolaBridge.isAvailable) return;
@@ -250,7 +255,7 @@ class _ParabolaRemoteControlViewState
                 Text(
                   st.deviceName.isNotEmpty
                       ? st.deviceName
-                      : 'PARABOLA Wide Display',
+                      : _l10n.shellParabolaWideDisplay,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -295,7 +300,7 @@ class _ParabolaRemoteControlViewState
           key: const Key('cast_peek_phone_btn'),
           onPressed: () => service.setPeekPhoneUi(true),
           icon: const Icon(PIcons.smartphone_rounded, size: 16),
-          label: const Text('Peek Phone UI'),
+          label: Text(_l10n.shellPeekPhoneUi),
         ),
         OutlinedButton.icon(
           key: const Key('cast_freeze_btn'),
@@ -305,13 +310,13 @@ class _ParabolaRemoteControlViewState
             size: 16,
             color: st.frozen ? AppTheme.warning : AppTheme.text,
           ),
-          label: Text(st.frozen ? 'Unfreeze TV' : 'Freeze TV'),
+          label: Text(st.frozen ? _l10n.shellUnfreezeTv : _l10n.shellFreezeTv),
         ),
         if (_vaultCases.isNotEmpty)
           OutlinedButton.icon(
             onPressed: () => setState(() => _showVaultDeck = !_showVaultDeck),
             icon: const Icon(PIcons.folder_open_rounded, size: 16),
-            label: Text(_showVaultDeck ? 'Hide Cases' : 'Load Case'),
+            label: Text(_showVaultDeck ? _l10n.shellHideCases : _l10n.shellLoadCase),
           ),
         OutlinedButton.icon(
           key: const Key('cast_disconnect_btn'),
@@ -321,7 +326,7 @@ class _ParabolaRemoteControlViewState
             side: BorderSide(color: AppTheme.error.withValues(alpha: 0.45)),
           ),
           icon: const Icon(PIcons.cast_rounded, size: 16),
-          label: const Text('Disconnect'),
+          label: Text(_l10n.shellDisconnect),
         ),
       ],
     );
@@ -333,7 +338,7 @@ class _ParabolaRemoteControlViewState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'VAULT CASES ON STAGE',
+            _l10n.shellVaultCasesOnStage,
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 11,
@@ -377,10 +382,10 @@ class _ParabolaRemoteControlViewState
 
   Widget _buildModeSelector(CastStageSnapshot st, CastSessionService service) {
     final modes = <(String id, String label, IconData icon, Key key)>[
-      ('chart', 'Chart', PIcons.donut_large_rounded, const Key('cast_mode_chart')),
-      ('acg_globe', '3D Globe', PIcons.public_rounded, const Key('cast_mode_globe')),
-      ('planetarium_sky', 'Night Sky', PIcons.nights_stay_rounded, const Key('cast_mode_sky')),
-      ('planetarium_solar', 'Orrery', PIcons.wb_sunny_outlined, const Key('cast_mode_solar')),
+      ('chart', _l10n.shellTabChart, PIcons.donut_large_rounded, const Key('cast_mode_chart')),
+      ('acg_globe', _l10n.shellCast3dGlobe, PIcons.public_rounded, const Key('cast_mode_globe')),
+      ('planetarium_sky', _l10n.shellCastNightSky, PIcons.nights_stay_rounded, const Key('cast_mode_sky')),
+      ('planetarium_solar', _l10n.shellCastOrrery, PIcons.wb_sunny_outlined, const Key('cast_mode_solar')),
       ('zr', 'ZR', PIcons.timeline_rounded, const Key('cast_mode_zr')),
     ];
     return _deckCard(
@@ -388,7 +393,7 @@ class _ParabolaRemoteControlViewState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'TV STAGE VIEW',
+            _l10n.shellTvStageView,
             style: TextStyle(
               color: AppTheme.secondary,
               fontSize: 11,
@@ -405,7 +410,7 @@ class _ParabolaRemoteControlViewState
                   key: const Key('cast_view_prev'),
                   onPressed: () => service.setMode(_cycleView(st.viewMode, -1)),
                   icon: const Icon(PIcons.chevron_left_rounded, size: 28),
-                  label: const Text('Previous'),
+                  label: Text(_l10n.shellPrevious),
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
                 ),
               ),
@@ -416,7 +421,7 @@ class _ParabolaRemoteControlViewState
                   onPressed: () => service.setMode(_cycleView(st.viewMode, 1)),
                   iconAlignment: IconAlignment.end,
                   icon: const Icon(PIcons.chevron_right_rounded, size: 28),
-                  label: const Text('Next'),
+                  label: Text(_l10n.shellNext),
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
                 ),
               ),
@@ -467,7 +472,7 @@ class _ParabolaRemoteControlViewState
             children: [
               Expanded(
                 child: Text(
-                  'STAGE TRACKPAD',
+                  _l10n.shellStageTrackpad,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -526,7 +531,7 @@ class _ParabolaRemoteControlViewState
                         color: AppTheme.secondary, size: 28),
                     SizedBox(height: 6),
                     Text(
-                      'Drag to rotate TV Globe or Sky camera',
+                      _l10n.shellTrackpadHint,
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                     ),
                   ],
@@ -541,7 +546,7 @@ class _ParabolaRemoteControlViewState
                 child: OutlinedButton.icon(
                   onPressed: () => service.zoomViewport(0.85),
                   icon: const Icon(PIcons.zoom_out_rounded, size: 18),
-                  label: const Text('Zoom Out'),
+                  label: Text(_l10n.shellZoomOut),
                 ),
               ),
               const SizedBox(width: 8),
@@ -549,7 +554,7 @@ class _ParabolaRemoteControlViewState
                 child: OutlinedButton.icon(
                   onPressed: () => service.zoomViewport(1.18),
                   icon: const Icon(PIcons.zoom_in_rounded, size: 18),
-                  label: const Text('Zoom In'),
+                  label: Text(_l10n.shellZoomIn),
                 ),
               ),
             ],
@@ -580,7 +585,7 @@ class _ParabolaRemoteControlViewState
             children: [
               Expanded(
                 child: Text(
-                  'TIME WINDING',
+                  _l10n.shellTimeWinding,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -595,7 +600,7 @@ class _ParabolaRemoteControlViewState
                   visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
-                child: const Text('NATAL'),
+                child: Text(_l10n.chartStatusNatal),
               ),
               TextButton(
                 onPressed: () => service.jumpNow(),
@@ -603,7 +608,7 @@ class _ParabolaRemoteControlViewState
                   visualDensity: AppDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
-                child: const Text('NOW'),
+                child: Text(_l10n.chartNowButton),
               ),
             ],
           ),
@@ -642,7 +647,7 @@ class _ParabolaRemoteControlViewState
             children: [
               Expanded(
                 child: Text(
-                  'PLANET SPOTLIGHT & OVERLAYS',
+                  _l10n.shellPlanetSpotlight,
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 11,
@@ -652,13 +657,13 @@ class _ParabolaRemoteControlViewState
                 ),
               ),
               FilterChip(
-                label: const Text('Aspects'),
+                label: Text(_l10n.inspectorAspectsHeading),
                 selected: st.showAspects,
                 onSelected: (_) => service.toggleAspects(),
               ),
               const SizedBox(width: 6),
               FilterChip(
-                label: const Text('Lots'),
+                label: Text(_l10n.shellLots),
                 selected: st.showLots,
                 onSelected: (_) => service.toggleLots(),
               ),
@@ -667,7 +672,7 @@ class _ParabolaRemoteControlViewState
           const SizedBox(height: 8),
           if (bodies.isEmpty)
             Text(
-              'Step time or load a chart to spotlight planetary telemetry.',
+              _l10n.shellSpotlightEmpty,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
             )
           else
@@ -676,14 +681,14 @@ class _ParabolaRemoteControlViewState
               runSpacing: 6,
               children: [
                 ChoiceChip(
-                  label: const Text('All'),
+                  label: Text(_l10n.obsFilterAll),
                   selected: st.selectedPlanetIndex == null,
                   onSelected: (_) => service.selectPlanet(null),
                 ),
                 for (var i = 0; i < bodies.length; i++)
                   ChoiceChip(
                     label: Text(
-                      '${bodyGlyph((bodies[i]['name'] as String?) ?? '')} ${bodies[i]['name']}',
+                      '${bodyGlyph((bodies[i]['name'] as String?) ?? '')} ${localizeAstroName(_l10n, (bodies[i]['name'] as String?) ?? '')}',
                     ),
                     selected: st.selectedPlanetIndex == i,
                     onSelected: (_) => service.selectPlanet(
@@ -756,8 +761,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
       if (!mounted) return;
       setState(() {
         _statusMsg = ok
-            ? 'System cast / wireless display picker opened.'
-            : 'No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.';
+            ? l10nOf(context).shellCastPickerOpened
+            : l10nOf(context).shellCastPickerMissing;
       });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -785,6 +790,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
       builder: (context, _) {
         final service = CastSessionService.instance;
         final lanUrl = service.lanServerUrl;
+        final l10n = l10nOf(context);
 
         return SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
@@ -807,7 +813,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'WIDE DISPLAY & TV CAST STAGE',
+                          l10n.shellCastStageTitle,
                           style: TextStyle(
                             color: AppTheme.text,
                             fontSize: 15,
@@ -815,7 +821,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                           ),
                         ),
                         Text(
-                          'Cast full desktop view to a TV/Monitor & use your phone as a remote',
+                          l10n.shellCastStageSubtitle,
                           style:
                               TextStyle(color: AppTheme.textMuted, fontSize: 11),
                         ),
@@ -823,7 +829,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: l10n.actionClose,
                     icon: Icon(PIcons.close_rounded,
                         color: AppTheme.textMuted),
                     onPressed: () => Navigator.pop(context),
@@ -834,7 +840,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
               ElevatedButton.icon(
                 onPressed: _busy ? null : _openNativeCastPicker,
                 icon: const Icon(PIcons.airplay_rounded, size: 18),
-                label: const Text('Chromecast / AirPlay / System Display'),
+                label: Text(l10n.shellCastSystemDisplay),
               ),
               const SizedBox(height: 10),
               _deckCard(
@@ -848,7 +854,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                       children: [
                         Expanded(
                           child: Text(
-                            'WIFI CHROMECAST & AIRPLAY RECEIVERS',
+                            l10n.shellCastReceiversHeading,
                             style: TextStyle(
                               color: AppTheme.secondary,
                               fontSize: 10.5,
@@ -866,7 +872,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                         else
                           IconButton(
                             key: const Key('cast_rescan_devices_btn'),
-                            tooltip: 'Scan LAN for Chromecast & AirPlay TVs',
+                            tooltip: l10n.shellCastScanTooltip,
                             style: IconButton.styleFrom(
                               tapTargetSize: MaterialTapTargetSize.padded,
                               minimumSize: Size.square(40),
@@ -884,8 +890,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                         padding: const EdgeInsets.only(top: 4),
                         child: Text(
                           service.isScanningDevices
-                              ? 'Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...'
-                              : 'No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.',
+                              ? l10n.shellCastScanning
+                              : l10n.shellCastNoDevices,
                           style: TextStyle(
                             color: AppTheme.textMuted,
                             fontSize: 11,
@@ -945,7 +951,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                         setState(() {
                                           _busy = true;
                                           _statusMsg =
-                                              'Connecting to ${dev.name}...';
+                                              l10n.shellCastConnecting(dev.name);
                                         });
                                         final res = await service
                                             .connectToCastDevice(dev);
@@ -964,8 +970,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                           _statusMsg = res.message;
                                         });
                                       },
-                                child: const Text('Cast',
-                                    style: TextStyle(fontSize: 11)),
+                                child: Text(l10n.shellCast,
+                                    style: const TextStyle(fontSize: 11)),
                               ),
                             ],
                           ),
@@ -984,8 +990,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                 ),
                 label: Text(
                   service.lanServerRunning
-                      ? 'Stop LAN Smart-TV Web Receiver'
-                      : 'Start LAN Smart-TV Web Receiver (FOSS)',
+                      ? l10n.shellStopLanReceiver
+                      : l10n.shellStartLanReceiver,
                 ),
               ),
               if (lanUrl != null) ...[
@@ -1002,7 +1008,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          'Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:',
+                          l10n.shellLanUrlHint,
                           style: TextStyle(
                               color: AppTheme.textMuted, fontSize: 11),
                         ),
@@ -1027,7 +1033,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'Connected Web TVs: ${service.connectedWebClients}',
+                                    l10n.shellConnectedWebTvs(service.connectedWebClients),
                                     style: TextStyle(
                                         color: AppTheme.gold, fontSize: 11),
                                   ),
@@ -1038,14 +1044,14 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                                     ),
                                     icon: const Icon(PIcons.copy_rounded,
                                         size: 15),
-                                    label: const Text('Copy URL',
-                                        style: TextStyle(fontSize: 11.5)),
+                                    label: Text(l10n.shellCopyUrl,
+                                        style: const TextStyle(fontSize: 11.5)),
                                     onPressed: () async {
                                       await Clipboard.setData(
                                           ClipboardData(text: lanUrl));
                                       if (!context.mounted) return;
                                       setState(
-                                          () => _statusMsg = 'Copied $lanUrl');
+                                          () => _statusMsg = l10n.shellCopiedUrl(lanUrl));
                                     },
                                   ),
                                 ],
@@ -1071,8 +1077,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                       icon: const Icon(PIcons.developer_board_rounded, size: 17),
                       label: Text(
                         service.isCasting
-                            ? 'Remote Mode'
-                            : 'Simulate TV + Remote',
+                            ? l10n.shellRemoteMode
+                            : l10n.shellSimulateTv,
                       ),
                     ),
                   ),
@@ -1089,7 +1095,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                         );
                       },
                       icon: const Icon(PIcons.tv_rounded, size: 17),
-                      label: const Text('Preview TV Stage'),
+                      label: Text(l10n.shellPreviewTvStage),
                     ),
                   ),
                 ],
@@ -1105,7 +1111,7 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                   icon: Icon(PIcons.close_rounded,
                       color: AppTheme.error, size: 17),
                   label: Text(
-                    'Disconnect Active Stage',
+                    l10n.shellDisconnectStage,
                     style: TextStyle(color: AppTheme.error),
                   ),
                 ),
@@ -1116,8 +1122,8 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                   Expanded(
                     child: TextField(
                       controller: _wsCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Pair Receiver WebSocket URL (optional)',
+                      decoration: InputDecoration(
+                        labelText: l10n.shellPairWsUrlLabel,
                         hintText: 'ws://192.168.1.25:43123/ws',
                         isDense: true,
                       ),
@@ -1133,11 +1139,11 @@ class _CastConnectSheetContentState extends State<_CastConnectSheetContent> {
                       if (!mounted) return;
                       setState(() {
                         _statusMsg = ok
-                            ? 'Connected as remote to $url'
-                            : 'Could not reach $url';
+                            ? l10n.shellConnectedAsRemote(url)
+                            : l10n.shellCouldNotReach(url);
                       });
                     },
-                    child: const Text('Pair'),
+                    child: Text(l10n.shellPair),
                   ),
                 ],
               ),

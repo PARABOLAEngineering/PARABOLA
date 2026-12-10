@@ -18,41 +18,10 @@ abstract class AdProvider {
   /// [AdRender.banner]. Return `null` if the provider cannot host a view.
   Widget? buildBanner(BuildContext context, AdSlot slot);
 
-  /// Whether this provider can show an opt-in, user-initiated sponsor message.
-  ///
-  /// This is not a placement: nothing is injected into the layout, the user
-  /// asks for it from the Support sheet, and it never gates any feature.
-  bool get supportsSponsorMessage;
-
-  /// Shows the volunteer sponsor message. Only called after the caller has
-  /// explained what the user gets (a full-screen sponsor message, no unlock).
-  ///
-  /// Must not throw.
-  Future<SponsorMessageResult> showSponsorMessage(BuildContext context);
+  /// Fixed height for [buildBanner] (platform views need one); `null` lets a
+  /// pure-Flutter banner size itself.
+  double? get bannerHeight => 64;
 
   /// Best-effort click reporting for providers that bill on interaction.
   Future<void> reportClick(AdSlot slot) async {}
-}
-
-enum SponsorStatus {
-  /// The message was presented and the user returned to the app.
-  completed,
-
-  /// No inventory, no SDK, no consent, or an unsupported platform.
-  unavailable,
-
-  /// Load or presentation failed. Nothing was charged, nothing was lost.
-  failed,
-}
-
-class SponsorMessageResult {
-  final SponsorStatus status;
-
-  const SponsorMessageResult(this.status);
-
-  static const completed = SponsorMessageResult(SponsorStatus.completed);
-  static const unavailable = SponsorMessageResult(SponsorStatus.unavailable);
-  static const failed = SponsorMessageResult(SponsorStatus.failed);
-
-  bool get presented => status == SponsorStatus.completed;
 }

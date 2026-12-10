@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Split a packed PARABOLA ephemeris blob into GitHub-friendly parts.
+"""Split a packed PARABOLA ephemeris blob (or another data file, such as the
+gzipped MPCORB asteroid catalogue) into GitHub-friendly parts named after it.
 
 The runtime and every build script still expect one contiguous
 `ephe_blob.bin`; this script only changes how that file is *hosted*. Fetch it
@@ -24,7 +25,6 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "core" / "LaminarOne" / "ephe" / "ephe_blob.bin"
 DEFAULT_OUTPUT = ROOT / "core" / "LaminarOne" / "ephe" / "shards"
 FORMAT = "parabola-ephe-shards-v1"
-MANIFEST_NAME = "ephe_blob.parts.json"
 
 
 def sha256_file(path: Path) -> str:
@@ -106,7 +106,7 @@ def main() -> int:
     offset = 0
     with args.input.open("rb") as src:
         for i in range(1, count + 1):
-            name = f"ephe_blob.bin.part-{i:0{width}d}"
+            name = f"{args.input.name}.part-{i:0{width}d}"
             path = tmp / name
             target = min(part_size, total - offset)
             part_hash = hashlib.sha256()
@@ -145,7 +145,8 @@ def main() -> int:
         "partSize": part_size,
         "parts": part_records,
     }
-    (tmp / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2) + "\n")
+    manifest_name = args.input.name.split(".")[0] + ".parts.json"
+    (tmp / manifest_name).write_text(json.dumps(manifest, indent=2) + "\n")
 
     if args.verify:
         h = hashlib.sha256()
@@ -162,7 +163,7 @@ def main() -> int:
 
     print(f"==> Sharded {args.input} ({total} bytes, profile {profile})")
     print(f"    {count} parts of up to {part_size} bytes -> {output}")
-    print(f"    manifest: {output / MANIFEST_NAME}")
+    print(f"    manifest: {output / manifest_name}")
     print(f"    sha256:   {whole_sha.hexdigest()}")
     return 0
 

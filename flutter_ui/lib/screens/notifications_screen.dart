@@ -4,6 +4,8 @@ import '../widgets/case_alerts_sheet.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/body_categories.dart';
 import '../ffi_bridge.dart';
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
 import '../services/platform_service.dart';
@@ -145,16 +147,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
   bool _loading = true;
   bool _savingPrefs = false;
   String? _error;
+  AppLocalizations get _l => l10nOf(context);
 
-  static const Map<int, String> _lotLabels = {
-    0: 'Fortune',
-    1: 'Spirit',
-    2: 'Eros',
-    3: 'Necessity',
-    4: 'Courage',
-    5: 'Victory',
-    6: 'Nemesis',
-  };
+  Map<int, String> get _lotLabels => {
+        0: _l.setNotifLotFortune,
+        1: _l.setNotifLotSpirit,
+        2: _l.setNotifLotEros,
+        3: _l.setNotifLotNecessity,
+        4: _l.setNotifLotCourage,
+        5: _l.setNotifLotVictory,
+        6: _l.setNotifLotNemesis,
+      };
 
   @override
   void initState() {
@@ -244,7 +247,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
       if (mounted) {
         setState(() => _savingPrefs = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not update alert settings: $e')),
+          SnackBar(content: Text(_l.setNotifUpdateFailed('$e'))),
         );
       }
     }
@@ -274,8 +277,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     if (!mounted) return;
     if (caseData == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Case could not be loaded (check lock status).'),
+        SnackBar(
+          content: Text(_l.setNotifCaseLoadFailed),
         ),
       );
       return;
@@ -303,7 +306,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
-        title: const Text('Notification Bus & Client Alerts'),
+        title: Text(_l.setNotifTitle),
         backgroundColor: AppTheme.appBarSurface,
         actions: [
           const LanguageQuickToggleButton(),
@@ -320,7 +323,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             ),
           IconButton(
             key: const Key('notifications_refresh_btn'),
-            tooltip: 'Evaluate Transits & Alerts Now',
+            tooltip: _l.setNotifEvaluateTooltip,
             icon: const Icon(PIcons.refresh_rounded),
             onPressed: () => _loadData(forceEvaluate: true),
           ),
@@ -331,8 +334,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           labelColor: AppTheme.text,
           unselectedLabelColor: AppTheme.textMuted,
           tabs: [
-            Tab(text: 'Alerts ($activeCount)'),
-            const Tab(text: 'Subscriptions & Settings'),
+            Tab(text: _l.setNotifTabAlerts(activeCount)),
+            Tab(text: _l.setNotifTabSettings),
           ],
         ),
       ),
@@ -373,13 +376,13 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'System notifications are off for PARABOLA. Alerts are kept here until you allow them.',
+                _l.setNotifBlocked,
                 style: TextStyle(color: AppTheme.text, fontSize: 13),
               ),
             ),
             TextButton(
               onPressed: _allowNotifications,
-              child: const Text('Allow'),
+              child: Text(_l.setNotifAllow),
             ),
           ],
         ),
@@ -412,7 +415,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             ),
             const SizedBox(height: 12),
             Text(
-              _error ?? 'Failed loading notifications',
+              _error ?? _l.setNotifLoadFailed,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.text),
             ),
@@ -420,7 +423,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             ElevatedButton.icon(
               onPressed: () => _loadData(forceEvaluate: true),
               icon: const Icon(PIcons.refresh_rounded),
-              label: const Text('Retry'),
+              label: Text(_l.actionRetry),
             ),
           ],
         ),
@@ -448,7 +451,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               ),
               const SizedBox(height: 12),
               Text(
-                'No upcoming alerts in the current window.',
+                _l.setNotifEmptyTitle,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontSize: 16,
@@ -457,7 +460,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.',
+                _l.setNotifEmptyBody,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
               ),
@@ -488,10 +491,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         : AppTheme.textMuted;
 
     final timingChip = item.daysUntil == 0
-        ? 'Today'
+        ? _l.setNotifToday
         : item.daysUntil > 0
-        ? 'In ${item.daysUntil}d'
-        : '${item.daysUntil.abs()}d ago';
+        ? _l.setNotifInDays(item.daysUntil)
+        : _l.setNotifDaysAgo(item.daysUntil.abs());
 
     return InkWell(
       key: Key('alert_card_${item.id}'),
@@ -521,7 +524,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       _pillBadge(
-                        label: isClient ? 'CLIENT CHECK-IN' : 'PERSONAL',
+                        label: isClient ? _l.setNotifBadgeClient : _l.setNotifBadgePersonal,
                         color: badgeColor,
                         hPad: 8,
                         vPad: 3,
@@ -538,7 +541,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       if (item.category == 'dasha_shift')
                         _pillBadge(
                           badgeKey: Key('alert_dasha_badge_${item.id}'),
-                          label: 'DASHA',
+                          label: _l.setNotifBadgeDasha,
                           color: AppTheme.gold,
                           vPad: 3,
                           bordered: true,
@@ -550,7 +553,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   ),
                 ),
                 PopupMenuButton<String>(
-                  tooltip: 'Alert actions',
+                  tooltip: _l.setNotifAlertActions,
                   icon: Icon(PIcons.more_horiz, color: AppTheme.textMuted),
                   onSelected: (value) async {
                     if (value == 'dismiss') {
@@ -572,23 +575,23 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       );
                     }
                   },
-                  itemBuilder: (_) => const [
+                  itemBuilder: (_) => [
                     PopupMenuItem(
                       value: 'snooze_24',
-                      child: Text('Snooze 24 hours'),
+                      child: Text(_l.setNotifSnooze24h),
                     ),
                     PopupMenuItem(
                       value: 'snooze_72',
-                      child: Text('Snooze 3 days'),
+                      child: Text(_l.setNotifSnooze3d),
                     ),
                     PopupMenuItem(
                       value: 'snooze_168',
-                      child: Text('Snooze 7 days'),
+                      child: Text(_l.setNotifSnooze7d),
                     ),
-                    PopupMenuDivider(),
+                    const PopupMenuDivider(),
                     PopupMenuItem(
                       value: 'dismiss',
-                      child: Text('Dismiss alert'),
+                      child: Text(_l.setNotifDismissAlert),
                     ),
                   ],
                 ),
@@ -626,7 +629,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     [
                       item.chartLabel,
                       if (item.signName != null) item.signName!,
-                      if (item.houseNumber != null) 'House ${item.houseNumber}',
+                      if (item.houseNumber != null) _l.setNotifHouse(item.houseNumber!),
                     ].join(' • '),
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                     overflow: TextOverflow.ellipsis,
@@ -636,7 +639,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   onPressed: () =>
                       NotificationBusService.instance.dismiss(item.id),
                   icon: const Icon(PIcons.check_rounded, size: 16),
-                  label: const Text('Dismiss'),
+                  label: Text(_l.setNotifDismiss),
                   style: TextButton.styleFrom(
                     foregroundColor: AppTheme.textMuted,
                     visualDensity: AppDensity.compact,
@@ -659,20 +662,20 @@ class _NotificationsScreenState extends State<NotificationsScreen>
       padding: const EdgeInsets.all(16),
       children: [
         _sectionCard(
-          title: 'Notification Bus Behavior',
+          title: _l.setNotifBehavior,
           children: [
             SwitchListTile.adaptive(
               key: const Key('notify_master_enabled_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                'Enable Proactive Notification Bus',
+                _l.setNotifEnable,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               subtitle: Text(
-                'Evaluate upcoming lunations, transits, lifecycle returns, and ZR shifts in the background.',
+                _l.setNotifEnableSubtitle,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               value: prefs.enabled,
@@ -683,14 +686,14 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               key: const Key('notify_investigator_auto_switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(
-                'Auto-Alert on Investigator Chart',
+                _l.setNotifInvestigatorAuto,
                 style: TextStyle(
                   color: AppTheme.text,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               subtitle: Text(
-                'Your own chart receives advance alerts automatically unless you opt out here (or override per chart below).',
+                _l.setNotifInvestigatorAutoSubtitle,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
               ),
               value: prefs.investigatorAlertsEnabled,
@@ -703,10 +706,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               children: [
                 Expanded(
                   child: _dropdownSetting<int>(
-                    label: 'Advance Lead',
+                    label: _l.setNotifAdvanceLead,
                     value: prefs.defaultLeadDays,
                     options: const [0, 1, 2, 3, 5, 7, 14, 30],
-                    format: (d) => d == 0 ? 'Same day' : '$d days before',
+                    format: (d) => d == 0 ? _l.setNotifSameDay : _l.setNotifDaysBefore(d),
                     onChanged: (d) =>
                         _savePreferences(prefs.copyWith(defaultLeadDays: d)),
                   ),
@@ -714,10 +717,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 const SizedBox(width: 12),
                 Expanded(
                   child: _dropdownSetting<int>(
-                    label: 'Scan Horizon',
+                    label: _l.setNotifScanHorizon,
                     value: prefs.horizonDays,
                     options: const [7, 14, 21, 30, 45, 60, 90],
-                    format: (d) => 'Next $d days',
+                    format: (d) => _l.setNotifNextDays(d),
                     onChanged: (d) =>
                         _savePreferences(prefs.copyWith(horizonDays: d)),
                   ),
@@ -729,11 +732,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               children: [
                 Expanded(
                   child: _dropdownSetting<int>(
-                    label: 'Check Cadence',
+                    label: _l.setNotifCheckCadence,
                     value: prefs.checkIntervalMinutes,
                     options: const [15, 30, 60, 120, 360, 720, 1440],
                     format: (m) =>
-                        m >= 60 ? 'Every ${m ~/ 60}h' : 'Every ${m}m',
+                        m >= 60 ? _l.setNotifEveryHours(m ~/ 60) : _l.setNotifEveryMinutes(m),
                     onChanged: (m) => _savePreferences(
                       prefs.copyWith(checkIntervalMinutes: m),
                     ),
@@ -745,7 +748,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(
-                      'Quiet Hours (${prefs.quietStartHour}:00–${prefs.quietEndHour}:00)',
+                      _l.setNotifQuietHours('${prefs.quietStartHour}', '${prefs.quietEndHour}'),
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
                     ),
                     value: prefs.quietHoursEnabled,
@@ -759,12 +762,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         ),
         const SizedBox(height: 16),
         _sectionCard(
-          title: 'Extra Natal Points',
+          title: _l.setNotifExtraPoints,
           children: [
             Text(
-              'Outer-planet transit alerts watch natal Sun, Moon, Venus, '
-              'Mars and the angles. Add any other points you want watched: '
-              'planets, asteroids, lots or midpoints.',
+              _l.setNotifExtraPointsBody,
               style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
             ),
             const SizedBox(height: 8),
@@ -775,7 +776,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 for (final id in prefs.midpointTargets)
                   InputChip(
                     key: Key('notify_midpoint_$id'),
-                    label: Text(watchBodyName(id)),
+                    label: Text(localizeAstroName(_l, watchBodyName(id))),
                     onDeleted: () => _savePreferences(prefs.copyWith(
                       midpointTargets: [
                         ...prefs.midpointTargets.where((x) => x != id),
@@ -785,7 +786,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 ActionChip(
                   key: const Key('notify_add_midpoint'),
                   avatar: const Icon(PIcons.add, size: 16),
-                  label: const Text('Watch a midpoint'),
+                  label: Text(_l.setNotifWatchMidpoint),
                   onPressed: () async {
                     final id = await showMidpointPicker(
                       context,
@@ -800,11 +801,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 ActionChip(
                   key: const Key('notify_choose_points'),
                   avatar: const Icon(PIcons.adjust_rounded, size: 16),
-                  label: const Text('Choose points'),
+                  label: Text(_l.setNotifChoosePoints),
                   onPressed: () async {
                     final picked = await showBodySelectionSheet(
                       context,
-                      title: 'Extra natal points to watch',
+                      title: _l.setNotifExtraPointsSheet,
                       initial: prefs.midpointTargets,
                       allowEmpty: true,
                     );
@@ -821,61 +822,61 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         _buildTransitWatchesSection(),
         const SizedBox(height: 16),
         _sectionCard(
-          title: 'Alert Categories & Zodiacal Releasing Lots',
+          title: _l.setNotifCategories,
           children: () {
             final cats = prefs.categories;
             final categoryDefs = [
               (
                 'notify_cat_lunations',
-                'New & Full Moons (with natal house)',
+                _l.setNotifCatLunations,
                 cats.lunations,
                 (bool v) => cats.copyWith(lunations: v),
               ),
               (
                 'notify_cat_eclipses',
-                'Solar & Lunar Eclipses',
+                _l.setNotifCatEclipses,
                 cats.eclipses,
                 (bool v) => cats.copyWith(eclipses: v),
               ),
               (
                 'notify_cat_returns',
-                'Lifecycle Returns (Saturn, Jupiter, Uranus Opposition, Chiron, Nodal)',
+                _l.setNotifCatReturns,
                 cats.lifecycleReturns,
                 (bool v) => cats.copyWith(lifecycleReturns: v),
               ),
               (
                 'notify_cat_transits',
-                'Major Outer-to-Inner Transits & Profection Time Lord Hits',
+                _l.setNotifCatTransits,
                 cats.majorTransits,
                 (bool v) => cats.copyWith(majorTransits: v),
               ),
               (
                 'notify_cat_zr',
-                'Major Zodiacal Releasing L1 / L2 Chapter Shifts',
+                _l.setNotifCatZr,
                 cats.zrShifts,
                 (bool v) => cats.copyWith(zrShifts: v),
               ),
               (
                 'notify_cat_stations',
-                'Planetary Retrograde & Direct Stations',
+                _l.setNotifCatStations,
                 cats.stations,
                 (bool v) => cats.copyWith(stations: v),
               ),
               (
                 'notify_cat_watches',
-                'Custom Celestial Pattern Watches',
+                _l.setNotifCatWatches,
                 cats.customWatches,
                 (bool v) => cats.copyWith(customWatches: v),
               ),
               (
                 'notify_cat_dashas',
-                'Vedic Dasha Transitions (MD / AD / PD)',
+                _l.setNotifCatDashas,
                 cats.dashaShifts,
                 (bool v) => cats.copyWith(dashaShifts: v),
               ),
               (
                 'notify_cat_elections',
-                'Custom Election Reminders (Electional Lab / CLI)',
+                _l.setNotifCatElections,
                 cats.elections,
                 (bool v) => cats.copyWith(elections: v),
               ),
@@ -894,7 +895,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 if (keyName == 'notify_cat_zr' && cats.zrShifts) ...[
                   const SizedBox(height: 10),
                   Text(
-                    'Monitored ZR Lots:',
+                    _l.setNotifZrLots,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
@@ -922,33 +923,33 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 if (keyName == 'notify_cat_dashas' && cats.dashaShifts) ...[
                   const SizedBox(height: 6),
                   _dropdownSetting<String>(
-                    label: 'Dasha Alert System',
+                    label: _l.setNotifDashaSystem,
                     value: prefs.dashaSystem,
                     options: const ['vimshottari', 'yogini', 'both'],
                     format: (s) => switch (s) {
-                      'yogini' => 'Yogini (36y)',
-                      'both' => 'Both (Vimshottari + Yogini)',
-                      _ => 'Vimshottari (120y)',
+                      'yogini' => _l.setNotifDashaYogini,
+                      'both' => _l.setNotifDashaBoth,
+                      _ => _l.setNotifDashaVimshottari,
                     },
                     onChanged: (v) =>
                         _savePreferences(prefs.copyWith(dashaSystem: v)),
                   ),
                   const SizedBox(height: 8),
                   _dropdownSetting<int>(
-                    label: 'Dasha Alert Depth',
+                    label: _l.setNotifDashaDepth,
                     value: prefs.dashaMinLevel,
                     options: const [1, 2, 3],
                     format: (lvl) => switch (lvl) {
-                      1 => 'Mahadasha Only (L1)',
-                      2 => 'Mahadasha + Antardasha (L1–L2)',
-                      _ => 'Down to Pratyantardasha (L1–L3)',
+                      1 => _l.setNotifDashaL1,
+                      2 => _l.setNotifDashaL2,
+                      _ => _l.setNotifDashaL3,
                     },
                     onChanged: (v) =>
                         _savePreferences(prefs.copyWith(dashaMinLevel: v)),
                   ),
                   const SizedBox(height: 8),
                   _dropdownSetting<String>(
-                    label: 'Dasha Year Basis',
+                    label: _l.setNotifDashaYearBasis,
                     value: prefs.dashaYearBasis,
                     options: const [
                       'tropical_365_2422',
@@ -957,10 +958,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       'savana_360',
                     ],
                     format: (b) => switch (b) {
-                      'julian_365_25' => '365.25d Julian',
-                      'sidereal_365_2564' => '365.2564d Sidereal',
-                      'savana_360' => '360d Savana',
-                      _ => '365.2422d Solar (BPHS)',
+                      'julian_365_25' => _l.setNotifYearJulian,
+                      'sidereal_365_2564' => _l.setNotifYearSidereal,
+                      'savana_360' => _l.setNotifYearSavana,
+                      _ => _l.setNotifYearSolar,
                     },
                     onChanged: (v) =>
                         _savePreferences(prefs.copyWith(dashaYearBasis: v)),
@@ -972,11 +973,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         ),
         const SizedBox(height: 16),
         _sectionCard(
-          title: 'Chart Subscriptions (Client & Other Charts are Opt-In)',
+          title: _l.setNotifSubscriptions,
           children: [
             if (monitored.isEmpty)
               Text(
-                'No unlocked charts found in the Vault.',
+                _l.setNotifNoCharts,
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
               )
             else ...[
@@ -994,7 +995,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                         size: 16,
                         color: AppTheme.secondary,
                       ),
-                      label: Text('People in ${c.value}'),
+                      label: Text(_l.setNotifPeopleIn(c.value)),
                       onPressed: () => showCaseAlertsSheet(
                         context,
                         caseId: c.key,
@@ -1030,7 +1031,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       ),
                       const SizedBox(width: 8),
                       _pillBadge(
-                        label: m.isInvestigator ? 'SELF' : badge,
+                        label: m.isInvestigator ? _l.setNotifBadgeSelf : badge,
                         color: roleColor,
                         vPad: 2,
                         fontWeight: FontWeight.w700,
@@ -1039,18 +1040,18 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   ),
                   subtitle: Text(
                     m.isLocked
-                        ? 'Chart is locked — unlock to evaluate alerts.'
+                        ? _l.setNotifChartLocked
                         : isClient
-                        ? 'Opt-in practitioner prompt (e.g. "${m.chartLabel}\'s Saturn Return is coming up; check in?")'
+                        ? _l.setNotifClientPrompt(m.chartLabel)
                         : m.isInvestigator
-                        ? 'Automatic personal actionable alerts (unless opted out).'
-                        : 'Opt-in personal chart tracking.',
+                        ? _l.setNotifAutoPersonal
+                        : _l.setNotifOptInPersonal,
                     style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
                   ),
                   value: m.alertsEnabled,
                   secondary: IconButton(
                     key: Key('chart_alert_types_${m.caseId}_${m.chartId}'),
-                    tooltip: 'Alert types for ${m.chartLabel}',
+                    tooltip: _l.setNotifAlertTypesFor(m.chartLabel),
                     icon: Icon(PIcons.tune_rounded, color: AppTheme.secondary),
                     onPressed: () => showPersonAlertTypesSheet(
                       context,
@@ -1082,20 +1083,16 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
   Widget _buildTransitWatchesSection() {
     return _sectionCard(
-      title: 'Transit Watches — Any Upcoming Aspect',
+      title: _l.setNotifWatchesTitle,
       children: [
         Text(
-          'Watch any transit you want, with or without a saved chart. '
-          'Sky-only watches compare two moving bodies, or a body crossing a '
-          'fixed zodiac degree, so you can track Jupiter trine Saturn, Mars '
-          'entering Aries, or anything else. Chart-linked watches are created '
-          'from Pattern Search.',
+          _l.setNotifWatchesBody,
           style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
         ),
         const SizedBox(height: 10),
         if (_patternWatches.isEmpty)
           Text(
-            'No transit watches yet.',
+            _l.setNotifNoWatches,
             style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
           )
         else
@@ -1107,7 +1104,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             key: const Key('notify_add_transit_watch'),
             onPressed: _showTransitWatchDialog,
             icon: const Icon(PIcons.add, size: 18),
-            label: const Text('New transit alert'),
+            label: Text(_l.setNotifNewTransitAlert),
           ),
         ),
       ],
@@ -1144,7 +1141,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     ),
                     if (chartLinked) ...[
                       const SizedBox(width: 6),
-                      _pillBadge(label: 'Chart', color: AppTheme.gold),
+                      _pillBadge(label: _l.setNotifChartBadge, color: AppTheme.gold),
                     ],
                   ],
                 ),
@@ -1154,7 +1151,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
                 Text(
-                  'Lookahead ${lookahead.toStringAsFixed(0)} days',
+                  _l.setNotifLookaheadDays(lookahead.round()),
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
                 ),
               ],
@@ -1167,7 +1164,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           ),
           IconButton(
             key: Key('watch_delete_$id'),
-            tooltip: 'Delete watch',
+            tooltip: _l.setNotifDeleteWatch,
             icon: Icon(PIcons.delete_outline, color: AppTheme.error, size: 20),
             onPressed: () => _deleteWatch(id),
           ),
@@ -1179,19 +1176,19 @@ class _NotificationsScreenState extends State<NotificationsScreen>
   String _watchSummary(Map<String, dynamic> w) {
     final q = (w['query'] as Map?)?.cast<String, dynamic>() ?? const {};
     final clauses = (q['clauses'] as List?) ?? const [];
-    if (clauses.isEmpty) return 'No clauses';
+    if (clauses.isEmpty) return _l.setNotifNoClauses;
     final c = (clauses.first as Map).cast<String, dynamic>();
     final bodyA = (c['bodyA'] as num?)?.toInt();
     final target = (c['target'] as Map?)?.cast<String, dynamic>() ?? const {};
     final angle = (c['angleDeg'] as num?)?.toDouble() ?? 0.0;
     final orb = (c['orbDeg'] as num?)?.toDouble() ?? 3.0;
-    final aName = bodyA == null ? 'Body' : watchBodyName(bodyA);
+    final aName = bodyA == null ? _l.setNotifBody : localizeAstroName(_l, watchBodyName(bodyA));
     final tName = (target['kind'] as String?) == 'fixedLongitude'
-        ? (target['label'] as String?) ?? 'fixed degree'
-        : watchBodyName((target['bodyB'] as num?)?.toInt() ?? 0);
-    final extra = clauses.length > 1 ? ' +${clauses.length - 1} more' : '';
-    return '$aName ${watchAspectLabel(angle)} $tName'
-        ' (orb ${orb.toStringAsFixed(1)}°)$extra';
+        ? (target['label'] as String?) ?? _l.setNotifFixedDegree
+        : localizeAstroName(_l, watchBodyName((target['bodyB'] as num?)?.toInt() ?? 0));
+    final extra = clauses.length > 1 ? _l.setNotifMoreClauses(clauses.length - 1) : '';
+    return _l.setNotifWatchSummary(aName, localizeAstroName(_l, watchAspectLabel(angle)), tName,
+        formatDecimal(orb, 1), extra);
   }
 
   Future<void> _showTransitWatchDialog() async {
@@ -1209,12 +1206,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
       if (!mounted) return;
       setState(() => _snapshot = NotificationBusService.instance.snapshot);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Transit alert saved.')),
+        SnackBar(content: Text(_l.setNotifTransitSaved)),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not save transit alert: $e')),
+        SnackBar(content: Text(_l.setNotifTransitSaveFailed('$e'))),
       );
     }
   }
@@ -1232,7 +1229,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not update transit alert: $e')),
+        SnackBar(content: Text(_l.setNotifTransitUpdateFailed('$e'))),
       );
     }
   }
@@ -1249,7 +1246,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not delete transit alert: $e')),
+        SnackBar(content: Text(_l.setNotifTransitDeleteFailed('$e'))),
       );
     }
   }
@@ -1404,6 +1401,7 @@ class _TransitWatchDialog extends StatefulWidget {
 }
 
 class _TransitWatchDialogState extends State<_TransitWatchDialog> {
+  AppLocalizations get _l => l10nOf(context);
   final _titleCtrl = TextEditingController();
   final _angleCtrl = TextEditingController(text: '120');
   final _orbCtrl = TextEditingController(text: '3');
@@ -1446,7 +1444,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
           DropdownMenuItem<int>(
             value: id,
             child: Text(
-              watchBodyName(id),
+              localizeAstroName(_l, watchBodyName(id)),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -1471,16 +1469,16 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
     final orb = _parse(_orbCtrl);
     final degree = _parse(_degreeCtrl);
     if (angle == null || angle < 0 || angle > 360) {
-      setState(() => _error = 'Enter an aspect angle between 0° and 360°.');
+      setState(() => _error = _l.setNotifErrAngle);
       return;
     }
     if (orb == null || orb <= 0 || orb > 30) {
-      setState(() => _error = 'Enter an orb between 0° and 30°.');
+      setState(() => _error = _l.setNotifErrOrb);
       return;
     }
     if (_targetKind == 'fixedDegree' &&
         (degree == null || degree < 0 || degree >= 30)) {
-      setState(() => _error = 'Enter a degree from 0 to 29.999°.');
+      setState(() => _error = _l.setNotifErrDegree);
       return;
     }
 
@@ -1504,7 +1502,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: AppTheme.surface,
-      title: const Text('New Transit Alert'),
+      title: Text(_l.setNotifDialogTitle),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -1516,14 +1514,14 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                 key: const Key('watch_title_field'),
                 controller: _titleCtrl,
                 style: TextStyle(color: AppTheme.text),
-                decoration: _fieldDecoration('Alert name (optional)'),
+                decoration: _fieldDecoration(_l.setNotifAlertName),
               ),
               const SizedBox(height: 10),
               Row(
                 children: [
                   Expanded(
                     child: _bodyDropdown(
-                      'Transiting body',
+                      _l.setNotifTransitingBody,
                       _bodyA,
                       (v) => setState(() => _bodyA = v),
                     ),
@@ -1535,7 +1533,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                       controller: _angleCtrl,
                       keyboardType: TextInputType.number,
                       style: TextStyle(color: AppTheme.text),
-                      decoration: _fieldDecoration('Aspect angle (°)'),
+                      decoration: _fieldDecoration(_l.setNotifAspectAngle),
                       onChanged: (_) => setState(() {}),
                     ),
                   ),
@@ -1549,7 +1547,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                   for (final (a, name) in kWatchAspects)
                     ChoiceChip(
                       label: Text(
-                        name,
+                        localizeAstroName(_l, name),
                         style: const TextStyle(fontSize: 11),
                       ),
                       selected: (_parse(_angleCtrl) ?? -1) == a,
@@ -1565,15 +1563,15 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                 value: _targetKind,
                 dropdownColor: AppTheme.surface,
                 style: TextStyle(color: AppTheme.text, fontSize: 13),
-                decoration: _fieldDecoration('Target'),
-                items: const [
+                decoration: _fieldDecoration(_l.setNotifTarget),
+                items: [
                   DropdownMenuItem(
                     value: 'skyBody',
-                    child: Text('Another sky body'),
+                    child: Text(_l.setNotifTargetSky),
                   ),
                   DropdownMenuItem(
                     value: 'fixedDegree',
-                    child: Text('Fixed zodiac degree'),
+                    child: Text(_l.setNotifTargetFixed),
                   ),
                 ],
                 onChanged: (v) {
@@ -1583,7 +1581,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
               const SizedBox(height: 8),
               if (_targetKind == 'skyBody')
                 _bodyDropdown(
-                  'Target body',
+                  _l.setNotifTargetBody,
                   _bodyB,
                   (v) => setState(() => _bodyB = v),
                 )
@@ -1596,12 +1594,12 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                         isExpanded: true,
                         dropdownColor: AppTheme.surface,
                         style: TextStyle(color: AppTheme.text, fontSize: 13),
-                        decoration: _fieldDecoration('Sign'),
+                        decoration: _fieldDecoration(_l.setNotifSign),
                         items: [
                           for (var i = 0; i < kWatchSignNames.length; i++)
                             DropdownMenuItem(
                               value: i,
-                              child: Text(kWatchSignNames[i]),
+                              child: Text(localizeAstroName(_l, kWatchSignNames[i])),
                             ),
                         ],
                         onChanged: (v) {
@@ -1616,7 +1614,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                         controller: _degreeCtrl,
                         keyboardType: TextInputType.number,
                         style: TextStyle(color: AppTheme.text),
-                        decoration: _fieldDecoration('Degree 0–29.999'),
+                        decoration: _fieldDecoration(_l.setNotifDegreeField),
                       ),
                     ),
                   ],
@@ -1630,7 +1628,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                       controller: _orbCtrl,
                       keyboardType: TextInputType.number,
                       style: TextStyle(color: AppTheme.text),
-                      decoration: _fieldDecoration('Orb (°)'),
+                      decoration: _fieldDecoration(_l.setNotifOrb),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -1639,14 +1637,12 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                       value: _lookaheadDays,
                       dropdownColor: AppTheme.surface,
                       style: TextStyle(color: AppTheme.text, fontSize: 13),
-                      decoration: _fieldDecoration('Lookahead'),
-                      items: const [
-                        DropdownMenuItem(value: 30.0, child: Text('30 days')),
-                        DropdownMenuItem(value: 60.0, child: Text('60 days')),
-                        DropdownMenuItem(value: 90.0, child: Text('90 days')),
-                        DropdownMenuItem(value: 180.0, child: Text('180 days')),
-                        DropdownMenuItem(value: 365.0, child: Text('1 year')),
-                        DropdownMenuItem(value: 730.0, child: Text('2 years')),
+                      decoration: _fieldDecoration(_l.setNotifLookahead),
+                      items: [
+                        for (final d in const [30, 60, 90, 180])
+                          DropdownMenuItem(value: d.toDouble(), child: Text(_l.setNotifDaysN(d))),
+                        DropdownMenuItem(value: 365.0, child: Text(_l.setNotifOneYear)),
+                        DropdownMenuItem(value: 730.0, child: Text(_l.setNotifTwoYears)),
                       ],
                       onChanged: (v) {
                         if (v != null) setState(() => _lookaheadDays = v);
@@ -1660,7 +1656,7 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 title: Text(
-                  'Enabled',
+                  _l.setNotifEnabled,
                   style: TextStyle(color: AppTheme.text, fontSize: 13),
                 ),
                 value: _enabled,
@@ -1681,12 +1677,12 @@ class _TransitWatchDialogState extends State<_TransitWatchDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(_l.actionCancel),
         ),
         ElevatedButton(
           key: const Key('watch_save_btn'),
           onPressed: _submit,
-          child: const Text('Save alert'),
+          child: Text(_l.setNotifSaveAlert),
         ),
       ],
     );

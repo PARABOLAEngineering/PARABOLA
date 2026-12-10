@@ -1,0 +1,19 @@
+{
+  "adsHidePlacement": "Ocultar este espacio",
+  "adsHideForNow": "Ocultar por ahora",
+  "adsTurnOffPlacements": "Desactivar los patrocinios",
+  "adsPlacementsTurnedOff": "Los patrocinios están desactivados. Puedes volver a activarlos en Apoyar a PARABOLA.",
+  "adsShowPlacementsTitle": "Mostrar patrocinios",
+  "adsShowPlacementsSubtitle": "Desactivado a menos que lo actives. Si está desactivado, no se contacta con ninguna red publicitaria.",
+  "adsOptInTitle": "¿Mostrar espacios de patrocinio?",
+  "adsOptInBody": "Esta copia de PARABOLA puede mostrar pequeños espacios de patrocinio. Siguen desactivados a menos que los actives, y puedes cambiarlo cuando quieras en Apoyar a PARABOLA. Todas las funciones son iguales en ambos casos.",
+  "adsOptInMobileData": "Si dices que sí, los anuncios vienen de Google AdMob. Donde la ley lo exige, el formulario de consentimiento de Google te pregunta primero, y AdMob puede recopilar identificadores del dispositivo e interacciones con anuncios. Nunca se comparte nada de tus cartas ni de tu bóveda.",
+  "adsOptInDesktopData": "Si dices que sí, los anuncios vienen de Flutter Ads (Voyant Networks), que recibe un identificador aleatorio creado solo para esta app, tu plataforma, tu tipo de dispositivo y el nombre de la app. Sin seguimiento entre apps, y nunca se comparte nada de tus cartas ni de tu bóveda.",
+  "adsOptInHouseData": "En esta plataforma el único espacio es una tarjeta del Departamento, que no carga nada de internet.",
+  "adsOptInNoData": "Si dices que no, no se ejecuta ningún código publicitario ni se envía nada a ninguna red de anuncios.",
+  "adsOptInDecline": "Mantener desactivado",
+  "adsOptInAccept": "Activar",
+  "adsOptInAccepted": "Los patrocinios están activados. Puedes desactivarlos cuando quieras en Apoyar a PARABOLA.",
+  "adsWhyAdsTitle": "¿Por qué anuncios?",
+  "adsWhyAdsSubtitle": "Abre deptoftheunseen.science"
+}

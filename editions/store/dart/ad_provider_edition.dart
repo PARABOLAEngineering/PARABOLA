@@ -15,11 +15,11 @@ import 'ad_slot.dart';
 /// `_house` with their platform placement; see `editions/store/README.md`.
 ///
 /// Fail-safe rules:
-/// * Empty `PARABOLA_ADMOB_*_UNIT` → house card / no sponsor message, and the
+/// * Empty `PARABOLA_ADMOB_*_UNIT` → house card, and the
 ///   SDK is never initialized. A store build with no inventory is safe.
-/// * Any load error/timeout → house card, or [SponsorStatus.unavailable]. A
+/// * Any load error/timeout → house card. A
 ///   failed ad never blocks the UI.
-/// * No consent (UMP) → no sponsor message. We never present inventory to a
+/// * No consent (UMP) → house card. We never present inventory to a
 ///   user who has not answered the consent form.
 final AdProvider adProvider = _StoreAdProvider();
 
@@ -29,14 +29,6 @@ const String _androidUnit = String.fromEnvironment(
 );
 const String _iosUnit = String.fromEnvironment(
   'PARABOLA_ADMOB_IOS_UNIT',
-  defaultValue: '',
-);
-const String _androidSponsorUnit = String.fromEnvironment(
-  'PARABOLA_ADMOB_ANDROID_INTERSTITIAL_UNIT',
-  defaultValue: '',
-);
-const String _iosSponsorUnit = String.fromEnvironment(
-  'PARABOLA_ADMOB_IOS_INTERSTITIAL_UNIT',
   defaultValue: '',
 );
 
@@ -51,18 +43,11 @@ class _StoreAdProvider extends AdProvider {
         'Store builds keep the ephemeris open and unencumbered. '
         'Chip in for the next release or star the source.',
     actionLabel: 'Open the support page',
-    actionUrl: 'https://ko-fi.com/deptoftheunseen',
+    actionUrl: 'https://ko-fi.com/departmentoftheunseen',
   );
 
   bool get _isAndroid => Platform.isAndroid;
   bool get _isMobile => Platform.isAndroid || Platform.isIOS;
-
-  @override
-  bool get supportsSponsorMessage {
-    if (!_isMobile) return false;
-    final unit = _isAndroid ? _androidSponsorUnit : _iosSponsorUnit;
-    return unit.isNotEmpty;
-  }
 
   @override
   Future<AdRender> load(AdSlot slot) async {
@@ -108,71 +93,6 @@ class _StoreAdProvider extends AdProvider {
     }
   }
 
-  /// Presents a full-screen, user-initiated sponsor message.
-  ///
-  /// This deliberately uses the interstitial format, not rewarded: the user
-  /// is not promised an unlock, so pretending there is a reward would misuse
-  /// the rewarded contract. A plain interstitial is the honest format for
-  /// "watch this and the network pays us".
-  @override
-  Future<SponsorMessageResult> showSponsorMessage(BuildContext context) async {
-    if (!supportsSponsorMessage) return SponsorMessageResult.unavailable;
-    final unit = _isAndroid ? _androidSponsorUnit : _iosSponsorUnit;
-
-    try {
-      await _ensureMobileAds();
-      // Never present inventory before the user has answered the consent form
-      // (or has been recognised as outside a consent-required region).
-      if (!await _ensureConsent()) return SponsorMessageResult.unavailable;
-
-      final loaded = Completer<InterstitialAd?>();
-      InterstitialAd.load(
-        adUnitId: unit,
-        request: const AdRequest(),
-        adLoadCallback: InterstitialAdLoadCallback(
-          onAdLoaded: (ad) {
-            if (!loaded.isCompleted) loaded.complete(ad);
-          },
-          onAdFailedToLoad: (error) {
-            if (!loaded.isCompleted) loaded.complete(null);
-          },
-        ),
-      );
-
-      final ad = await loaded.future.timeout(
-        const Duration(seconds: 10),
-        onTimeout: () => null,
-      );
-      if (ad == null) return SponsorMessageResult.failed;
-
-      final finished = Completer<SponsorMessageResult>();
-      ad.fullScreenContentCallback = FullScreenContentCallback<InterstitialAd>(
-        onAdDismissedFullScreenContent: (ad) {
-          ad.dispose();
-          if (!finished.isCompleted) finished.complete(SponsorMessageResult.completed);
-        },
-        onAdFailedToShowFullScreenContent: (ad, error) {
-          ad.dispose();
-          if (!finished.isCompleted) finished.complete(SponsorMessageResult.failed);
-        },
-      );
-
-      try {
-        await ad.show();
-      } catch (_) {
-        ad.dispose();
-        return SponsorMessageResult.failed;
-      }
-
-      return await finished.future.timeout(
-        const Duration(minutes: 3),
-        onTimeout: () => SponsorMessageResult.completed,
-      );
-    } catch (_) {
-      return SponsorMessageResult.failed;
-    }
-  }
-
   Future<void> _ensureMobileAds() {
     return _mobileAdsInit ??= MobileAds.instance
         .initialize()
@@ -184,7 +104,7 @@ class _StoreAdProvider extends AdProvider {
   ///
   /// `loadAndShowConsentFormIfRequired` is a no-op for users outside a
   /// consent-required region and for users who already answered, so this is
-  /// safe to call on the first placement or sponsor-message tap only.
+  /// safe to call on the first placement only.
   ///
   /// Any failure settles to `false`: an ad may never be presented to someone
   /// whose consent state we could not establish.
