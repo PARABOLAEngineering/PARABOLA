@@ -117,7 +117,11 @@ check_macho_ffi_symbols() {
     echo "$info" | grep "$arch" >/dev/null || { echo "ERROR: Expected arch '$arch' in $bin, got: $info" >&2; return 1; }
   fi
   if command -v nm >/dev/null 2>&1; then
-    syms="$(nm -gU "$bin" 2>/dev/null || true)"
+    local nm_flags=(-gU)
+    if nm --help 2>&1 | grep -q -- '--no-llvm-bc'; then
+      nm_flags+=(--no-llvm-bc)
+    fi
+    syms="$(nm "${nm_flags[@]}" "$bin" 2>/dev/null || true)"
     for sym in _dispatch_intent_json _init_astrology_engine _free_parabola_string; do
       echo "$syms" | grep "$sym" >/dev/null || { echo "ERROR: Required FFI symbol '$sym' missing from $bin" >&2; return 1; }
     done
