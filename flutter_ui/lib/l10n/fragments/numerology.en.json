@@ -1,0 +1,57 @@
+{
+  "numerologyUnlockBlurb": "An optional lens adds Pythagorean and Indian number meanings: a Life Path, a birthday number and, if you type a name, a name number, on a small card in the chart view, plus articles on each number. Numerology is a symbolic practice, not a predictive one, and you will be asked to read a short note before it turns on.",
+  "numerologyUnlockTurnOn": "Turn on the Numerology lens",
+  "numerologyUnlockTurnOff": "Turn off the Numerology lens",
+  "numerologyUnlockOnMessage": "The Numerology lens is on.",
+  "numerologyUnlockOffMessage": "The Numerology lens is off.",
+  "numerologyDisclaimerTitle": "Before you turn on numerology",
+  "numerologyDisclaimerBody": "Numbers are everywhere: dates, times, prices, number plates. If you look for patterns among them you will always find some. That is how attention works, not a sign that the numbers mean something.\n\nNumerology is a symbolic, cultural practice with a long history. It is not a science and it cannot predict anything.\n\nPlease don't make decisions about your health, money, relationships or safety from numbers alone.\n\nIf numbers start to feel like they are sending you messages, or you notice you keep checking them and find it hard to stop, step away from them for a while and talk to someone you trust or to a professional.",
+  "numerologyDisclaimerAccept": "I understand",
+  "numerologyDisclaimerCancel": "Cancel",
+  "numerologyDisclaimerClose": "Close",
+  "numerologyReminder": "Symbolic, not predictive. Don't decide anything from numbers alone.",
+  "numerologyReminderOpen": "Read the full note",
+  "numerologyCardTitle": "Numerology",
+  "numerologyCardBadge": "ADJACENT SYSTEM",
+  "numerologyTraditionWestern": "Western",
+  "numerologyTraditionHindu": "Hindu",
+  "numerologyTraditionSemantic": "Numerology tradition",
+  "numerologyNameLabel": "Name (optional)",
+  "numerologyNameHint": "Type a name to add a name number",
+  "numerologyCompute": "Compute",
+  "numerologyRecompute": "Recompute",
+  "numerologySave": "Save to chart",
+  "numerologyRemove": "Remove from chart",
+  "numerologySavedMessage": "Numerology saved with this chart.",
+  "numerologyRemovedMessage": "Numerology removed from this chart.",
+  "numerologyStoredNote": "Saved with this chart.",
+  "numerologyAdHocNote": "This chart is not in a case, so the numbers can't be saved with it.",
+  "numerologyLifePath": "Life Path",
+  "numerologyBirthday": "Birthday number",
+  "numerologyNameNumber": "Name number",
+  "numerologyMulank": "Mulank (birth-day number)",
+  "numerologyBhagyank": "Bhagyank (destiny number)",
+  "numerologyRowSemantic": "{label} {number}: {meaning}",
+  "@numerologyRowSemantic": {
+    "placeholders": {
+      "label": {"type": "String"},
+      "number": {"type": "int"},
+      "meaning": {"type": "String"}
+    }
+  },
+  "numerologyComputedAnnouncement": "{label} {number}.",
+  "@numerologyComputedAnnouncement": {
+    "placeholders": {
+      "label": {"type": "String"},
+      "number": {"type": "int"}
+    }
+  },
+  "numerologyNeedsExactDate": "Numerology needs a full birth date. This chart records only part of it, so no numbers are shown rather than a guess.",
+  "numerologyNameNoLetters": "That name has no letters from A to Z to count, so there is no name number for it.",
+  "numerologyFailed": "Couldn't compute: {reason}",
+  "@numerologyFailed": {
+    "placeholders": {
+      "reason": {"type": "String"}
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "neckbeard": {
+      "source": "theheavenlyd3mon/hermes-profiles",
+      "commit": "848635cc85293d0f30027d2f4c261aa095b2d51f",
+      "sourceType": "github",
+      "skillPath": "profiles/code/skills/magnus/neckbeard/SKILL.md",
+      "computedHash": "0a6e31ef22a62d6e4cc0bab0ca3b9387487d4ba66b482888fc66c298f691f94f"
+    }
+  }
+}

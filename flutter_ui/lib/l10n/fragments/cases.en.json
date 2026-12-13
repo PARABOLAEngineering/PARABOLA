@@ -1,0 +1,1225 @@
+{
+  "caseCoursePresent": "Present course",
+  "caseCourseProgress": "Lessons · {done} of {total} complete",
+  "@caseCourseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "caseCourseMissingDoc": "Missing document ({id})",
+  "@caseCourseMissingDoc": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCourseLessonComplete": "Lesson {number} complete",
+  "@caseCourseLessonComplete": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "caseFamilyKindParent": "is a parent of",
+  "caseFamilyKindChild": "is a child of",
+  "caseFamilyKindPartner": "is the partner of",
+  "caseFamilyKindSibling": "is a sibling of",
+  "caseFamilyAddRelationship": "Add relationship",
+  "caseFamilyAdd": "Add",
+  "caseFamilyOpenChart": "Open chart",
+  "caseFamilyRemoveLink": "Remove: {relation}",
+  "@caseFamilyRemoveLink": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFamilyNamesJoin": "{first} and {second}",
+  "@caseFamilyNamesJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFamilyGeneration": "generation {number}",
+  "@caseFamilyGeneration": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "caseFamilyChildOf": "child of {names}",
+  "@caseFamilyChildOf": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFamilyPartnerOf": "partner of {names}",
+  "@caseFamilyPartnerOf": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFamilyParentOf": "parent of {names}",
+  "@caseFamilyParentOf": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFamilyEmptyHint": "Link this case's charts as parents, partners and siblings to see the family tree and what repeats down the generations.",
+  "caseFamilyTapHint": "Tap a person to open their chart or change their links.",
+  "caseFamilyPatternsHeading": "Patterns down the generations",
+  "caseFamilyPatternFallback": "{body} in {sign}",
+  "@caseFamilyPatternFallback": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "casePresenterSlideLabel": "Slide {number} of {total}: {heading}",
+  "@casePresenterSlideLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "heading": {
+        "type": "String"
+      }
+    }
+  },
+  "casePresenterScreenBlanked": "Screen blanked",
+  "casePresenterBlankedLabel": "Screen blanked. Press F to return.",
+  "casePresenterEmpty": "This document is empty",
+  "casePresenterElapsed": "Elapsed {clock}",
+  "@casePresenterElapsed": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "casePresenterSpeakerNotes": "Speaker notes",
+  "casePresenterNoNotes": "None",
+  "casePresenterLastSlide": "Last slide",
+  "casePresenterNextSlide": "Next: {heading}",
+  "@casePresenterNextSlide": {
+    "placeholders": {
+      "heading": {
+        "type": "String"
+      }
+    }
+  },
+  "casePresenterExitTooltip": "Exit presenter (Esc)",
+  "casePresenterPrevTooltip": "Previous slide (Left arrow)",
+  "casePresenterNextTooltip": "Next slide (Right arrow)",
+  "casePresenterShowTooltip": "Show slide (F)",
+  "casePresenterBlankTooltip": "Blank screen (F)",
+  "caseDocUntitled": "Untitled Document",
+  "caseDocHtmlCopied": "HTML copied to the clipboard",
+  "caseDocHtmlCopiedSaved": "HTML copied and saved to {path}",
+  "@caseDocHtmlCopiedSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDocInsertChart": "Insert chart",
+  "caseDocInsertSheet": "Insert sheet",
+  "caseDocInsertDoc": "Insert doc",
+  "caseDocSaveFailed": "Could not save the document",
+  "caseDocSaved": "Document saved",
+  "caseDocBodyHint": "# Heading\n\nWrite here. **bold**, *italic*, - lists, > quotes.\nInsert a chart or sheet from the toolbar to embed it.",
+  "caseDocDiscardTitle": "Discard unsaved changes?",
+  "caseDocKeepEditing": "Keep editing",
+  "caseDocDiscard": "Discard",
+  "caseDocTitleHint": "Document title",
+  "caseDocUnpinTooltip": "Unpin from top",
+  "caseDocPinTooltip": "Pin to top",
+  "caseDocPreviewTooltip": "Preview",
+  "caseDocCopyMarkdownTooltip": "Copy as Markdown",
+  "caseDocCopiedMarkdown": "Copied as Markdown",
+  "caseDocPresentTooltip": "Present",
+  "caseDocCourseTooltip": "Course view",
+  "caseDocExportHtmlTooltip": "Export HTML",
+  "caseDocToolHeading": "Heading",
+  "caseDocToolBold": "Bold",
+  "caseDocToolItalic": "Italic",
+  "caseDocToolBulleted": "Bulleted list",
+  "caseDocToolNumbered": "Numbered list",
+  "caseDocToolQuote": "Quote",
+  "caseDocToolDivider": "Divider",
+  "caseDocChartButton": "Chart",
+  "caseDocSheetButton": "Sheet",
+  "caseDocInsertLesson": "Insert lesson",
+  "caseDocUntitledShort": "Untitled",
+  "caseDocWordCount": "{count, plural, other{{count} words}}",
+  "@caseDocWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseDocWordCountUnsaved": "{words} · unsaved",
+  "@caseDocWordCountUnsaved": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDocMissingChart": "Missing chart ({id})",
+  "@caseDocMissingChart": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDocChartSemantics": "Chart: {label}. {when}. {facts}",
+  "@caseDocChartSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "facts": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDocLesson": "Lesson",
+  "caseDocMissingSheet": "Missing sheet ({id})",
+  "@caseDocMissingSheet": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDocMoreRows": "… {count} more rows in the sheet",
+  "@caseDocMoreRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetUntitled": "Untitled sheet",
+  "caseSheetChartsTitle": "Charts: {fields}",
+  "@caseSheetChartsTitle": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetColumnsFromCharts": "Columns from charts",
+  "caseSheetBuild": "Build",
+  "caseSheetImportCsv": "Import CSV",
+  "caseSheetCsvHint": "Paste CSV here. The first row names the columns.\nPrice history from a broker or Yahoo Finance works as is.",
+  "caseSheetImport": "Import",
+  "caseSheetImported": "Imported sheet",
+  "caseSheetNewFromCharts": "New sheet from charts",
+  "caseSheetBlank": "Blank sheet",
+  "caseSheetConnectSource": "Connect a source",
+  "caseSheetTemplateTooltip": "Start from a template",
+  "caseSheetTemplates": "Templates",
+  "caseSheetTemplatePriceHistory": "Price history",
+  "caseSheetTemplateTradeLedger": "Trade ledger",
+  "caseSheetTemplateEventLog": "Event log",
+  "caseSheetEmptyHint": "Spreadsheets live inside the case: tabulate your charts, track events, graph a column.",
+  "caseSheetConnectedSemantics": "Connected sheet",
+  "caseSheetSemantics": "Sheet",
+  "caseSheetRowsColumns": "{rows} rows · {columns} columns",
+  "@caseSheetRowsColumns": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetYourLocation": "Your location",
+  "caseSheetOk": "OK",
+  "caseSheetSaved": "Sheet saved",
+  "caseSheetRefreshed": "Refreshed: {count} rows",
+  "@caseSheetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetRefreshFailed": "Could not refresh: {error}",
+  "@caseSheetRefreshFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetFilled": "{count} filled",
+  "@caseSheetFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetStats": "Σ {sum} · avg {avg} · min {min} · max {max}",
+  "@caseSheetStats": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "avg": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetRefreshTooltip": "Refresh from source",
+  "caseSheetCopyCsvTooltip": "Copy as CSV",
+  "caseSheetCopiedCsv": "Copied as CSV",
+  "caseSheetDeleteTooltip": "Delete sheet",
+  "caseSheetConnectedTo": "Connected to {host} ({format})",
+  "@caseSheetConnectedTo": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetFetchedAt": " · fetched {time} UTC",
+  "@caseSheetFetchedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetCastPlaceTooltip": "Where charts are cast: {place}",
+  "@caseSheetCastPlaceTooltip": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetChartColumn": "Chart",
+  "caseSheetCellPrompt": "{column} · row {number}",
+  "@caseSheetCellPrompt": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetCastTooltip": "Cast {date} as a chart",
+  "@caseSheetCastTooltip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetAddRow": "Row",
+  "caseSheetAddColumn": "Column",
+  "caseSheetRemoveLastRow": "Last row",
+  "caseSheetColumnsHeading": "Columns",
+  "caseSheetRenameColumn": "Rename column",
+  "caseSheetGraph": "Graph",
+  "caseSheetModeBars": "Bars",
+  "caseSheetModeLine": "Line",
+  "caseSheetModeCandles": "Candles",
+  "caseSheetSkyEvents": "Sky events",
+  "caseSheetSkyStations": "Stations",
+  "caseSheetSkyIngresses": "Ingresses",
+  "caseSheetSkyLunations": "New & full Moons",
+  "caseSheetSkyEventsInRange": "Sky events in this range ({count})",
+  "@caseSheetSkyEventsInRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseSheetGraphCandles": "Candlestick graph of {column}",
+  "@caseSheetGraphCandles": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetGraphLine": "Line graph of {column}",
+  "@caseSheetGraphLine": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetGraphBars": "Bar graph of {column}",
+  "@caseSheetGraphBars": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetGraphCandleSummary": "{count} periods, {rising} closed higher than they opened. From {first} at {firstValue} to {last} at {lastValue}.",
+  "@caseSheetGraphCandleSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rising": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "firstValue": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "lastValue": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSheetGraphSkyMarked": "{count} sky events marked, listed below.",
+  "@caseSheetGraphSkyMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseFeedErrorUnreachable": "could not reach the address (offline, or the address is wrong)",
+  "caseFeedErrorTimeout": "the source took too long to answer",
+  "caseFeedErrorScheme": "Enter an address starting with https://",
+  "caseFeedErrorStatus": "The source answered {status}",
+  "@caseFeedErrorStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFeedErrorTooLarge": "The source is larger than 20 MB",
+  "caseFeedErrorEmpty": "The source is empty",
+  "caseFeedErrorNoItems": "No items found: is this an RSS or Atom feed?",
+  "caseFeedErrorNoRecords": "No list of records found in the JSON",
+  "caseFeedFormatCsv": "CSV table",
+  "caseFeedFormatRss": "RSS / Atom feed",
+  "caseFeedExampleAlphaName": "Daily prices (Alpha Vantage, CSV)",
+  "caseFeedExampleAlphaHelp": "The demo key only serves IBM. Get a free key at alphavantage.co, then change symbol= and apikey=. Columns arrive as timestamp, open, high, low, close, volume, so candles and sky events work at once.",
+  "caseFeedExampleRssName": "A news or blog feed (RSS)",
+  "caseFeedExampleRssHelp": "Any RSS or Atom address (blogs, podcasts, news, YouTube channels). Each item becomes a dated row.",
+  "caseFeedExampleJsonName": "A JSON API",
+  "caseFeedExampleJsonHelp": "A list of records, or [[timestamp, value], …] pairs; timestamps become dates.",
+  "caseSourceIntro": "A connected sheet loads its rows from an address on the internet and refreshes when you tap Refresh. PARABOLA contacts only the address you enter, and only when you connect or refresh. Anything with dates can be graphed and overlaid with stations, ingresses and lunations.",
+  "caseSourceAddress": "Address (https://…)",
+  "caseSourceSheetName": "Sheet name (optional)",
+  "caseSourceDetectFormat": "Detect format",
+  "caseSourceConnectFailed": "Could not connect: {error}",
+  "@caseSourceConnectFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSourceExamples": "Examples",
+  "caseSourceUse": "Use",
+  "caseSourceOwnData": "Your own data: any address that returns CSV works — a published Google Sheet (File → Share → Publish to web → CSV), a broker or exchange export link, a file on your own server. Addresses that need a login or an API key in a header aren't supported; keys passed in the address are.",
+  "caseSourceConnect": "Connect",
+  "caseCreateLocationDetectFailed": "Could not detect your location. Try setting it manually in Settings.",
+  "caseCreateDiscardMessage": "You have unsaved chart details that have not been saved yet.",
+  "caseCreateDiscardConfirm": "Discard Changes",
+  "caseCreateAddChartHeading": "ADD CHART TO CASE",
+  "caseCreateCaseTypeSection": "CASE TYPE",
+  "caseCreateTypeNatal": "NATAL CHART",
+  "caseCreateTypeCelebrity": "CELEBRITY",
+  "caseCreateTypeEvent": "EVENT CHART",
+  "caseCreateTypeElection": "ELECTION",
+  "caseCreateTypeRelationship": "RELATIONSHIP",
+  "caseCreateTypeInvestigation": "INVESTIGATION",
+  "caseCreateChartRoleSection": "CHART ROLE IN CASE",
+  "caseCreateRoleNatal": "Natal",
+  "caseCreateRolePartner": "Partner",
+  "caseCreateRoleEvent": "Event",
+  "caseCreateRoleTransit": "Transit",
+  "caseCreateRoleYearProfile": "Year Profile",
+  "caseCreateElectionTitle": "ELECTION TITLE",
+  "caseCreateEventTitle": "EVENT TITLE",
+  "caseCreateNativeName": "NATIVE NAME",
+  "caseCreateChartLabelHint": "e.g. Partner Natal or Solar Return",
+  "caseCreateElectionHint": "e.g. Shop opening",
+  "caseCreateEventHint": "e.g. Solar Eclipse",
+  "caseCreateNameHint": "e.g. Aileen",
+  "caseCreatePronounsLabel": "PRONOUNS (OPTIONAL)",
+  "caseCreatePronounsHint": "e.g. she/her, he/him, they/them",
+  "caseCreateDesignationSection": "SUBJECT DESIGNATION & ALERTS",
+  "caseCreateAlertsSelf": "Auto-receive personal guidance alerts",
+  "caseCreateAlertsClient": "Opt-in to client check-in alerts (e.g. Saturn Return)",
+  "caseCreateAlertsOther": "Opt-in to transit & return alerts for this chart",
+  "caseCreateContactSection": "CONTACT INFO & ADDRESS (OPTIONAL)",
+  "caseCreateContactSubtitle": "Phone, email, mailing address & OS Contacts / .vcf import",
+  "caseCreateImportOsContacts": "Import from OS Contacts",
+  "caseCreateImportVcf": "Import .vcf Card",
+  "caseCreateFullContactName": "Full Contact Name",
+  "caseCreateEmptyFolder": "Create empty case folder first (add charts later)",
+  "caseCreateDatePrecisionSection": "DATE PRECISION",
+  "caseCreateDateFull": "Full Date",
+  "caseCreateDateYearMonth": "Year + Month",
+  "caseCreateDateYearOnly": "Year Only",
+  "caseCreateTimePrecisionSection": "TIME PRECISION",
+  "caseCreateTimeExact": "Exact Time",
+  "caseCreateTimeSunrise": "Sunrise",
+  "caseCreateTimeNoon": "Noon",
+  "caseCreateTimeUnknown": "Unknown",
+  "caseCreateYearSection": "YEAR (YYYY)",
+  "caseCreateYearMonthSection": "YEAR & MONTH (YYYY-MM)",
+  "caseCreateLocalDateTimeSection": "LOCAL DATE & TIME",
+  "caseCreateYearHint": "e.g. 1995",
+  "caseCreateMonthHint": "e.g. July 1995",
+  "caseCreateDateTimeHint": "e.g. Jul 14 1995 6:12 pm",
+  "caseCreateDateHint": "e.g. Jul 14 1995",
+  "caseCreatePickDate": "Pick Date",
+  "caseCreatePickTime": "Pick Time",
+  "caseCreateLocationSection": "LOCATION (OPTIONAL — BLANK FOR HOUSELESS)",
+  "caseCreateLocationHint": "City, State, Country (or leave blank)",
+  "caseCreateDetectLocationTooltip": "Use Current Detected Location",
+  "caseCreateClearLocationTooltip": "Clear location",
+  "caseCreateUseManualLocation": "Use Manual Location ({name})",
+  "@caseCreateUseManualLocation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateManualLocationSet": "set",
+  "caseCreateUseCurrentLocation": "Use My Current Location",
+  "caseCreateYearOnlyNote": "Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.",
+  "caseCreateMonthOnlyNote": "Month-only entries produce a houseless sparse chart with uncertainty arcs.",
+  "caseCreateBlankLocationNote": "Blank location computes a houseless chart with ±12h timezone uncertainty.",
+  "caseCreateResolvedLocationNote": "Resolved coordinates anchor Placidus/Whole Sign houses & local sky.",
+  "caseCreateHouseSystemSection": "HOUSE SYSTEM",
+  "caseCreateSelectHouseSystem": "Select house system",
+  "caseCreateZodiacSection": "ZODIAC SYSTEM",
+  "caseCreateWorkspaceButton": "CREATE CASE WORKSPACE",
+  "caseCreateSaveChangesButton": "SAVE CHANGES",
+  "caseCreateCalculateButton": "CALCULATE CHART",
+  "caseCreateReadAs": "Read as {when}",
+  "@caseCreateReadAs": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateFormatYear": "a year, like 1995",
+  "caseCreateFormatMonth": "a month and year, like July 1995",
+  "caseCreateFormatDateTime": "a date and time, like Jul 14, 1995 6:12 PM",
+  "caseCreateFormatDate": "a date, like Jul 14, 1995",
+  "caseCreateTryFormat": "Try {format}",
+  "@caseCreateTryFormat": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateReasonTryFormat": "{reason}. Try {format}",
+  "@caseCreateReasonTryFormat": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateCreateFailed": "Could not create case: {error}",
+  "@caseCreateCreateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateEnterDateAs": "Enter the date & time as {format}",
+  "@caseCreateEnterDateAs": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateLocationNotFound": "Could not find \"{place}\" — select from city suggestions",
+  "@caseCreateLocationNotFound": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateLocationNotFoundOrBlank": "Could not find \"{place}\" — select from city suggestions or leave blank",
+  "@caseCreateLocationNotFoundOrBlank": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateSaveFailed": "Could not save case: {error}",
+  "@caseCreateSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportNativeMissing": "Native astrology core library is not loaded; build libparabola_cli to import files.",
+  "caseImportSelectedFiles": "{count} selected files",
+  "@caseImportSelectedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseImportNoChartsInFiles": "No valid birth/event charts found in selected file(s).",
+  "caseImportPreviewFailed": "Preview failed: {error}",
+  "@caseImportPreviewFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportEnterPath": "Enter a file path or pick a file.",
+  "caseImportPasteFirst": "Paste or extract chart text first.",
+  "caseImportNoDateRows": "Could not detect valid birth/event date rows in input.",
+  "caseImportParseFailed": "Parse failed: {error}",
+  "@caseImportParseFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportEnterUrl": "Enter a webpage URL to fetch.",
+  "caseImportUrlFailed": "URL extraction failed: {error}",
+  "@caseImportUrlFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportGeminiFailed": "Gemini extraction failed: {error}",
+  "@caseImportGeminiFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportPromptCopied": "Copied Assistant Extraction Prompt! Paste it into Gemini / Apple Intelligence / ChatGPT and paste or share the JSON back.",
+  "caseImportDetailsCopied": "Import details copied. Describe the issue and send the report.",
+  "caseImportImported": "Imported {count} chart(s)",
+  "@caseImportImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseImportImportedInbox": "Imported {count} chart(s) into Inbox for sorting",
+  "@caseImportImportedInbox": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseImportFailed": "Import failed: {error}",
+  "@caseImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportTitle": "RIVAL IMPORT & AI EXTRACT",
+  "caseImportTabFiles": "Files",
+  "caseImportTabPaste": "Paste",
+  "caseImportTabAi": "AI & Web",
+  "caseImportFilesHeading": "Mass-Import Rival Chart Files",
+  "caseImportFilesIntro": "Pick one or multiple exports from Janus (.chd), AstroDataBank (.xml/.json), Quick*Chart (.qck), AAF (.aaf), Astrolog (.as), ZET (.zbs), Solar Fire / Astro Gold (.sfcht / text), Astro-Seek URLs, or CSV/TSV/JSON.",
+  "caseImportPickFiles": "Pick Rival Files or Exports",
+  "caseImportPathLabel": "Or enter file path directly",
+  "caseImportPreview": "Preview",
+  "caseImportSelected": "Selected: {files}",
+  "@caseImportSelected": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportFormatsHeading": "SUPPORTED RIVAL & STANDARD FORMATS ({count})",
+  "@caseImportFormatsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseImportFormatAuto": "Auto-detect any format",
+  "caseImportFormatSmartText": "Smart Webpage HTML / Natural Text",
+  "caseImportFormatHintLabel": "Format Hint",
+  "caseImportPasteLabel": "Paste XML, JSON, QCK, AAF, Astrolog script, Astro-Seek URL(s), or plain text bio",
+  "caseImportParsePreview": "Parse & Preview",
+  "caseImportUrlHeading": "Webpage & URL Extractor (Offline Heuristic + AI)",
+  "caseImportUrlIntro": "Fetch an Astro-Seek, Astrotheme, Astrodienst, or Wikipedia bio page and extract birth date, time, and city directly into PARABOLA.",
+  "caseImportFetchUrl": "Fetch URL & Extract Offline",
+  "caseImportAssistantHeading": "Assistant Task Handoff (Gemini / Apple Intelligence / Siri)",
+  "caseImportAssistantIntro": "Ask Gemini, Apple Intelligence, or Siri Shortcuts to read what is on your screen using our structured `parabola-extract-v1` task prompt, or highlight text on Android and choose \"Cast in PARABOLA\".",
+  "caseImportCopyPrompt": "Copy Task Prompt for Assistant",
+  "caseImportGeminiHeading": "Direct Gemini Vision / Text Extraction (BYOK)",
+  "caseImportGeminiKey": "Gemini API Key (stored locally only)",
+  "caseImportRememberKey": "Remember key locally",
+  "caseImportGeminiModel": "Gemini Model",
+  "caseImportGeminiFast": "gemini-2.5-flash (Fast Multimodal)",
+  "caseImportGeminiPro": "gemini-2.5-pro (High Precision)",
+  "caseImportPickScreenshot": "Pick Screenshot",
+  "caseImportExtractGemini": "Extract with Gemini",
+  "caseImportEditSource": "Edit Source",
+  "caseImportPreviewCount": "{count} chart(s) • {format}",
+  "@caseImportPreviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "caseImportDetected": "detected",
+  "caseImportDestinationMode": "Destination Mode",
+  "caseImportModeSmart": "Smart (1 opens unsaved • 2+ saves to Import Inbox)",
+  "caseImportModeInbox": "Always Import into Inbox Case for Sorting",
+  "caseImportModeExisting": "Add All to Existing Case",
+  "caseImportModeSeparate": "Create Separate Case per Chart",
+  "caseImportTargetCase": "Target Case",
+  "caseImportCaseFallback": "Case",
+  "caseImportInboxTitle": "Optional Import Inbox Case Title",
+  "caseImportOpenNow": "Open Chart Now (Unsaved Tab)",
+  "caseImportCommit": "Import {count} Chart(s)",
+  "@caseImportCommit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseImportReportIssue": "Report an Import Issue",
+  "caseImportChartFallback": "Chart",
+  "caseImportLocationUnknown": "Location Unknown",
+  "caseImportMoreCharts": "+ {count} more charts in batch…",
+  "@caseImportMoreCharts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsNativeUnavailable": "Parabola native library is unavailable.",
+  "caseWsLoadFailed": "Could not load case \"{caseId}\".",
+  "@caseWsLoadFailed": {
+    "placeholders": {
+      "caseId": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsMoveToBin": "Move to Recovery Bin",
+  "caseWsMovedToBin": "Moved \"{label}\" to Recovery Bin.",
+  "@caseWsMovedToBin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsUndo": "UNDO",
+  "caseWsCaseTitleLabel": "Case Title",
+  "caseWsCategoryLabel": "Category",
+  "caseWsTagsLabel": "Tags (comma separated)",
+  "caseWsTagsHint": "client, synastry, career",
+  "caseWsSummaryLabel": "Summary / Research Question",
+  "caseWsAttachMediaTitle": "Attach Case Media / Document",
+  "caseWsChooseFiles": "Choose Files from Device",
+  "caseWsRemoveAttachment": "Remove attachment",
+  "caseWsCaptionLabel": "Caption / Description",
+  "caseWsCaptionHint": "e.g. Birth certificate scan",
+  "caseWsHideManualPath": "Hide manual path",
+  "caseWsShowManualPath": "Or enter local file path manually",
+  "caseWsSourcePathLabel": "Source File Path",
+  "caseWsSelectFileOrPath": "Select a file or enter a path.",
+  "caseWsFileMissing": "File does not exist on disk.",
+  "caseWsAttach": "Attach",
+  "caseWsOpenPlanetarium": "Open in Planetarium",
+  "caseWsOpenNewWindow": "Open Case in New Window",
+  "caseWsShareMenuTooltip": "Share, Wallpaper & Lenses",
+  "caseWsMenuShareCase": "Share Case (QR / Quick Share / AirDrop)",
+  "caseWsMenuExportCase": "Export Case / Send to Drive / LAN",
+  "caseWsMenuImportQr": "Import QR or .parabola Bundle",
+  "caseWsMenuMassImport": "Mass Import Rival Charts",
+  "caseWsMenuMakePost": "Make a Post (Media Studio)",
+  "caseWsMenuAlerts": "Alerts for People in This Case",
+  "caseWsMenuCast": "Cast to Wide Display",
+  "caseWsMenuWallpaper": "Wallpaper & Glass",
+  "caseWsMenuLenses": "Tradition Lenses",
+  "caseWsMenuImportContact": "Import Contact / .vcf Card",
+  "caseWsMenuUnlockCase": "Unlock Encrypted Case",
+  "caseWsMenuManageEncryption": "Manage Case Encryption / Lock",
+  "caseWsMenuEncryptCase": "Encrypt Case Alone",
+  "caseWsEditDetailsTooltip": "Edit Case Details",
+  "caseWsAddChartButton": "ADD CHART",
+  "caseWsTabCompare": "Compare",
+  "caseWsTabNotes": "Notes & Docs ({count})",
+  "@caseWsTabNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsTabZr": "ZR Pages ({count})",
+  "@caseWsTabZr": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsTabMedia": "Media ({count})",
+  "@caseWsTabMedia": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsTabFamily": "Family Tree",
+  "caseWsTabSheets": "Sheets ({count})",
+  "@caseWsTabSheets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsTabCalculations": "Calculations ({count})",
+  "@caseWsTabCalculations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsCategoryChartCount": "{category} • {count} chart(s)",
+  "@caseWsCategoryChartCount": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsThisCase": "This Case",
+  "caseWsLockedTitle": "{title} is Encrypted & Locked",
+  "@caseWsLockedTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsLockedSubtitle": "Authenticate with your device lock or item passphrase to decrypt charts, notes, ZR sessions, and media.",
+  "caseWsNoCharts": "This case does not have any charts yet.",
+  "caseWsNoChartsHint": "Add a natal chart, partner chart, event, or year-only profile.",
+  "caseWsAddFirstChart": "Add First Chart",
+  "caseWsChartCount": "{count} chart(s)",
+  "@caseWsChartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsMoveSelected": "Move ({count})",
+  "@caseWsMoveSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsBulkSort": "Bulk Sort",
+  "caseWsEncryptedChartSubtitle": "Encrypted chart — unlock to view chart wheel or details.",
+  "caseWsPrimaryChart": "Primary Chart",
+  "caseWsSetPrimaryChart": "Set as Primary Chart",
+  "caseWsHouseless": "HOUSELESS",
+  "caseWsDateLine": "Date: {date} ({precision})",
+  "@caseWsDateLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "precision": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsTimeLine": "Time: {time}",
+  "@caseWsTimeLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsLocationLine": "Location: {place}",
+  "@caseWsLocationLine": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsCoordinates": "Coordinates",
+  "caseWsLocationUnknown": "Location: Unknown",
+  "caseWsActionChartWheel": "Chart Wheel",
+  "caseWsActionInTab": "In Tab",
+  "caseWsActionYearEphemeris": "Year Ephemeris",
+  "caseWsActionSky": "Sky",
+  "caseWsActionPatternSearch": "Pattern Search & Returns",
+  "caseWsActionMove": "Move / New Case",
+  "caseWsClientAlertsOn": "Client • Alerts ON",
+  "caseWsClient": "Client",
+  "caseWsAlertsOn": "Alerts ON",
+  "caseWsDesignationAlerts": "Designation & Alerts",
+  "caseWsContact": "Contact",
+  "caseWsAddContact": "Add Contact",
+  "caseWsLockDecrypt": "Lock / Decrypt",
+  "caseWsEncrypt": "Encrypt",
+  "caseWsDeleteChartTooltip": "Delete Chart",
+  "caseWsDeleteChartTitle": "Move chart \"{label}\" to Recovery Bin?",
+  "@caseWsDeleteChartTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsDeleteChartMessage": "You can restore this chart or any of its earlier revisions from the Recovery Bin.",
+  "caseWsCompareNeedsChart": "Add at least one chart to run Bi-Wheel comparison.",
+  "caseWsCurrentSkyLive": "Current Sky (Live Transits)",
+  "caseWsMultiWheelHeading": "MULTI-WHEEL RINGS (CONCENTRIC + LIVE TRANSIT SCRUB)",
+  "caseWsInnerWheel": "Inner Wheel (A)",
+  "caseWsOuterWheel": "Outer Wheel (B)",
+  "caseWsComparing": "Comparing...",
+  "caseWsInnerLegend": "Inner: {label}",
+  "@caseWsInnerLegend": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsRingLegend": "Ring: {label}",
+  "@caseWsRingLegend": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsOuterTransitLegend": "Outer Transit: {moment}",
+  "@caseWsOuterTransitLegend": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsSpanHorizon": "±5Y Horizon",
+  "caseWsSpanCycleMap": "Cycle Map 120Y",
+  "caseWsSpanCycleMapYears": "Cycle Map {years}Y",
+  "@caseWsSpanCycleMapYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsSpanFull": "Full Ephem",
+  "caseWsCrossAspects": "CROSS-ASPECTS ({count})",
+  "@caseWsCrossAspects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsNoCrossAspects": "No exact cross-aspects within orb.",
+  "caseWsCertain": "CERTAIN",
+  "caseWsTimeDependent": "TIME-DEP",
+  "caseWsOuterInInner": "OUTER (B) PLANETS IN INNER (A) HOUSES",
+  "caseWsInnerInOuter": "INNER (A) PLANETS IN OUTER (B) HOUSES",
+  "caseWsCycleMapTitle": "Orbital Cycle Map",
+  "caseWsCycleMapBody": "Plots slow planetary orbital returns across a selectable window from the primary chart. This is strictly a geometric cycle map — not a lifespan estimate or countdown. You can return to the centered ±5Y Horizon anytime.",
+  "caseWsOpenCycleMap": "Open Cycle Map",
+  "caseWsNotesLockedTitle": "Case Notes are Locked",
+  "caseWsNotesLockedSubtitle": "Unlock this encrypted case to read or add notes.",
+  "caseWsNotesHeading": "INVESTIGATION NOTES & SYNTHESIS",
+  "caseWsNewDocument": "New Document",
+  "caseWsJournalEntry": "Journal Entry",
+  "caseWsNoNotes": "No notes saved in this case yet.",
+  "caseWsEncryptedNote": "{title} (Encrypted Note)",
+  "@caseWsEncryptedNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsEncryptNote": "Encrypt Note Alone",
+  "caseWsManageNoteEncryption": "Manage Note Encryption / Lock",
+  "caseWsEditNote": "Edit Note",
+  "caseWsDeleteNote": "Delete Note",
+  "caseWsDeleteNoteTitle": "Move note \"{title}\" to Recovery Bin?",
+  "@caseWsDeleteNoteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsDeleteNoteMessage": "The note will be kept safely in the Recovery Bin until you restore or purge it.",
+  "caseWsZrLockedTitle": "Saved ZR Sessions are Locked",
+  "caseWsZrLockedSubtitle": "Unlock this encrypted case to view Zodiacal Releasing studies.",
+  "caseWsNoZr": "No Zodiacal Releasing pages bookmarked yet.\nOpen any chart's ZR Timeline and tap \"SAVE TO CASE\".",
+  "caseWsEncryptedZr": "{title} (Encrypted ZR Study)",
+  "@caseWsEncryptedZr": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsEncryptZr": "Encrypt ZR Study Alone",
+  "caseWsManageZrEncryption": "Manage ZR Encryption / Lock",
+  "caseWsDeleteZr": "Delete ZR Page",
+  "caseWsDeleteZrTitle": "Move ZR page \"{title}\" to Recovery Bin?",
+  "@caseWsDeleteZrTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsDeleteZrMessage": "You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.",
+  "caseWsNoViewer": "No viewer found for \"{filename}\" — try Share to send to another app.",
+  "@caseWsNoViewer": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsMediaLockedTitle": "Case Media is Locked",
+  "caseWsMediaLockedSubtitle": "Unlock this encrypted case to view encrypted attachments.",
+  "caseWsMediaHeading": "CASE EVIDENCE, DOCUMENTS & IMAGES",
+  "caseWsAttachFile": "Attach File",
+  "caseWsNoMedia": "No media files attached to this case yet.",
+  "caseWsEncryptedMedia": "{filename} (Encrypted Media)",
+  "@caseWsEncryptedMedia": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsEncryptedSuffix": " • Encrypted",
+  "caseWsShare": "Share",
+  "caseWsEncryptMedia": "Encrypt Media Alone",
+  "caseWsManageMediaEncryption": "Manage Media Encryption / Lock",
+  "caseWsShareFile": "Share File",
+  "caseWsRemoveMedia": "Remove Media",
+  "caseWsDeleteMediaTitle": "Move media \"{filename}\" to Recovery Bin?",
+  "@caseWsDeleteMediaTitle": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsDeleteMediaMessage": "Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.",
+  "caseWsUnlock": "Unlock",
+  "caseWsUnlockItem": "Unlock Item",
+  "caseWsNoKeyringKey": "No legacy Linux Keyring key found for this item.",
+  "caseWsUnlockFailed": "Unlock failed: {error}",
+  "@caseWsUnlockFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsUnlockTitle": "Unlock {label}",
+  "@caseWsUnlockTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsItemPassphrase": "Item Passphrase",
+  "caseWsUnlockReason": "Unlock \"{label}\"",
+  "@caseWsUnlockReason": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsProtectReason": "Protect \"{label}\" with your device lock",
+  "@caseWsProtectReason": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsEncryptionFailed": "Encryption failed: {error}",
+  "@caseWsEncryptionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsSecurityTitle": "Security: {label}",
+  "@caseWsSecurityTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsSecurityBody": "This {scope} is encrypted and currently unlocked in memory.",
+  "@caseWsSecurityBody": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsLockNow": "Lock Now",
+  "caseWsRemoveEncryption": "Remove Encryption",
+  "caseWsRemoveEncryptionFailed": "Could not remove encryption: {error}",
+  "@caseWsRemoveEncryptionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "caseWsClientAlertsOptIn": "Opt-in to Client Check-In Alerts",
+  "caseWsChartAlertsOptIn": "Enable Proactive Alerts for this Chart",
+  "caseWsAlertsDescription": "Sends upcoming lunations, transits & lifecycle returns.",
+  "caseWsImportOsContact": "Import OS Contact",
+  "caseWsContactExported": "Exported contact to device Contacts.",
+  "caseWsContactExportFailed": "Could not export contact to device.",
+  "caseWsExportToContacts": "Export to Contacts",
+  "caseWsExportVcf": "Export .vcf",
+  "caseWsSaveContact": "Save Contact",
+  "caseWsCalcLockedTitle": "Case Calculations are Locked",
+  "caseWsCalcLockedSubtitle": "Unlock this encrypted Case to inspect `.pcalc.json` calculation artifacts.",
+  "caseWsCalcHeading": "SAVED `.pcalc.json` SCRIPT CALCULATIONS ({count})",
+  "@caseWsCalcHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseWsNewCalculation": "New Calculation",
+  "caseWsNoCalcsPowerGlove": "No `.pcalc.json` calculations in this Case yet. Run a query in PowerGlove Studio to attach results here.",
+  "caseWsNoCalcs": "No saved calculations in this Case.",
+  "caseWsCalcLocked": "Encrypted `.pcalc.json` item is locked.",
+  "caseWsEncryptCalc": "Encrypt Calculation",
+  "caseWsManageEncryption": "Manage Encryption",
+  "caseWsExportCalc": "Export / Send Calculation",
+  "caseWsMoveCalcToBin": "Move Calculation to Recovery Bin",
+  "caseWsRerunPowerGlove": "Re-run in PowerGlove Studio",
+  "caseWsActionZr": "ZR"
+}

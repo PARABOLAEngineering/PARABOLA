@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master", "mistress"]
+  pull_request:
+
+jobs:
+  rust-and-flutter:
+    name: Rust Core, CLI & Flutter Suite (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux desktop & build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Pack DE441 ephemeris blob
+        run: python3 core/LaminarOne/pack_ephe.py --profile full
+
+      - name: Run mandatory legacy ephemeris parity & workspace tests (with pure-source location.soa.bin)
+        run: ./scripts/run_legacy_parity_suite.sh
+
+      # 32-bit guard for armeabi-v7a and other old devices: a wrong mmap signature once
+      # made the blob silently fail to mount on 32-bit (Moshier fallback, no asteroids).
+      - name: Core tests as a 32-bit process
+        run: |
+          sudo apt-get install -y gcc-multilib
+          rustup target add i686-unknown-linux-musl
+          PARABOLA_EPHE_BLOB_PATH="$PWD/core/LaminarOne/ephe/ephe_blob.bin" \
+            cargo test --release -p laminar_one --target i686-unknown-linux-musl
+
+      - name: Build release native core & CLI
+        run: cargo build --release
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Flutter pub get, analyze & test
+        working-directory: flutter_ui
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos lib test
+          flutter test --no-pub
+
+      - name: Verify release & pure-FOSS readiness
+        run: ./scripts/verify_release_readiness.sh
+
+  # The NEON Chebyshev kernel once shipped with a sign error that only an aarch64 run
+  # could see, and the on-disk blob is little-endian, so test other CPUs for real.
+  core-portability:
+    name: Core portability (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "aarch64 tests", os: ubuntu-24.04-arm, toolchain: stable, run: "cargo test --release -p laminar_one --lib" }
+          - { name: "s390x big-endian tests", os: ubuntu-latest, toolchain: stable, run: "cargo install cross --locked && cross test --release -p laminar_one --lib --target s390x-unknown-linux-gnu" }
+          - { name: "MSRV 1.88 check", os: ubuntu-latest, toolchain: "1.88", run: "cargo check --workspace --all-targets" }
+          - { name: "Windows x64 check", os: windows-latest, toolchain: stable, run: "cargo check --workspace --lib --bins" }
+          - { name: "Windows ARM64 check", os: windows-11-arm, toolchain: stable, run: "cargo check --workspace --lib --bins" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - name: ${{ matrix.name }}
+        shell: bash
+        run: ${{ matrix.run }}
+
+  formal-proofs:
+    name: Lean formal verification of the astronomical math
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check every proof (data sync, build, axiom audit)
+        run: ./formal/scripts/verify.sh

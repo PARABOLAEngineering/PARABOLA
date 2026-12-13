@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARABOLA Observatory Widget</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #0b0f19;
+      color: #f5f2e8;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <parabola-widget id="widget"></parabola-widget>
+  <script type="module">
+    import './parabola-widget.js';
+    const params = new URLSearchParams(window.location.search);
+    const el = document.getElementById('widget');
+    if (params.has('src')) el.setAttribute('src', params.get('src'));
+    el.setAttribute('preset', params.get('preset') || 'daily_panchanga');
+    el.setAttribute('size', params.get('size') || 'medium');
+  </script>
+</body>
+</html>

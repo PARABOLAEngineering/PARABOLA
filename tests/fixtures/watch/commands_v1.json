@@ -1,0 +1,8 @@
+[
+  {"v": 1, "cmd": "refresh"},
+  {"v": 1, "cmd": "open"},
+  {"v": 1, "cmd": "open", "caseId": "case_123"},
+  {"v": 1, "cmd": "follow", "caseId": "case_123", "chartId": "natal_1"},
+  {"v": 1, "cmd": "follow", "caseId": ""},
+  {"v": 1, "cmd": "launch_rocket", "target": "moon"}
+]

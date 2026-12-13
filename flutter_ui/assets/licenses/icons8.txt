@@ -1,0 +1,8 @@
+Sunrise and sunset glyphs (assets/glyphs/icons8_sunrise.png,
+assets/glyphs/icons8_sunset.png) are from Icons8: https://icons8.com
+
+Icons8 Free License — https://icons8.com/license
+
+Used under the Icons8 free license, which permits personal and commercial
+use in applications provided attribution is given. Attribution is included in
+PARABOLA's About / Open Source Licenses screen and in THIRD_PARTY_NOTICES.md.

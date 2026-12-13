@@ -1,0 +1,178 @@
+{
+ "precessionModels": [
+  {
+   "id": "Vondrak2011",
+   "name": "Vondrák, Capitaine & Wallace (2011)",
+   "citation": "A&A 534, A22 (2011)",
+   "validFromYear": -198000.0,
+   "validUntilYear": 202000.0,
+   "defaultFrameBias": "iau2006",
+   "recommendedNutation": "Iau2000A",
+   "notes": "Primary long-term precession model matching IAU 2006 near J2000 and bounded over ±200 kyr."
+  },
+  {
+   "id": "Iau2006",
+   "name": "IAU 2006 P03 (Capitaine et al.)",
+   "citation": "Capitaine, Wallace & Chapront, A&A 412, 567 (2003); IAU 2006 Res. B1",
+   "validFromYear": -1000.0,
+   "validUntilYear": 3000.0,
+   "defaultFrameBias": "iau2006",
+   "recommendedNutation": "Iau2000A",
+   "notes": "Modern contemporary reference precession; pair with IAU 2000A (+P03 adjustment) for sub-mas accuracy."
+  },
+  {
+   "id": "Iau2000",
+   "name": "IAU 2000",
+   "citation": "Mathews, Herring & Buffett (2002) / Astronomical Almanac 2006 B28",
+   "validFromYear": 1000.0,
+   "validUntilYear": 3000.0,
+   "defaultFrameBias": "iau2000",
+   "recommendedNutation": "Iau2000A",
+   "notes": "Distinguished from IAU 2000A nutation; transitional precession prior to P03."
+  },
+  {
+   "id": "LegacyIau1976",
+   "name": "Legacy IAU 1976 (Lieske)",
+   "citation": "Lieske et al., A&A 58, 1–16 (1977)",
+   "validFromYear": 1800.0,
+   "validUntilYear": 2200.0,
+   "defaultFrameBias": "none",
+   "recommendedNutation": "Iau1980",
+   "notes": "FK5-era equatorial precession maintained for historical ephemeris reproduction."
+  },
+  {
+   "id": "Laskar1986",
+   "name": "Laskar (1986) 10th-Order",
+   "citation": "Laskar, A&A 157, 59–70 (1986); Bretagnon & Francou (1988)",
+   "validFromYear": -8000.0,
+   "validUntilYear": 12000.0,
+   "defaultFrameBias": "iau2006",
+   "recommendedNutation": "Iau2000B",
+   "notes": "10th-degree ecliptic/planetary precession polynomial valid over ±10,000 years around J2000."
+  }
+ ],
+ "nutationModels": [
+  {
+   "id": "Iau2000A",
+   "name": "IAU 2000A (MHB2000 Full + P03)",
+   "termCount": 1365,
+   "accuracyArcsec": 0.0002,
+   "compatiblePrecession": [
+    "Vondrak2011",
+    "Iau2006",
+    "Iau2000",
+    "Laskar1986"
+   ],
+   "notes": "Primary modern standard; applies Capitaine et al. (2005) P03 secular adjustment when paired with IAU 2006 / Vondrák 2011."
+  },
+  {
+   "id": "Iau2000B",
+   "name": "IAU 2000B (77-Term Fast)",
+   "termCount": 77,
+   "accuracyArcsec": 0.001,
+   "compatiblePrecession": [
+    "Vondrak2011",
+    "Iau2006",
+    "Iau2000",
+    "Laskar1986",
+    "LegacyIau1976"
+   ],
+   "notes": "Fast 77-term lunisolar series matching the legacy default to ~1 mas."
+  },
+  {
+   "id": "Iau1980",
+   "name": "IAU 1980 (Wahr / Seidelmann)",
+   "termCount": 106,
+   "accuracyArcsec": 0.015,
+   "compatiblePrecession": [
+    "LegacyIau1976"
+   ],
+   "notes": "Historical FK5-era nutation model restricted to Legacy IAU 1976 compatibility."
+  },
+  {
+   "id": "None",
+   "name": "None (Mean Ecliptic / Mean Equator)",
+   "termCount": 0,
+   "accuracyArcsec": 0.0,
+   "compatiblePrecession": [
+    "Vondrak2011",
+    "Iau2006",
+    "Iau2000",
+    "LegacyIau1976",
+    "Laskar1986",
+    "Custom"
+   ],
+   "notes": "Disables nutation (`Δψ = 0, Δε = 0`) for mean-of-date or fixed-epoch research."
+  }
+ ],
+ "referenceFrames": [
+  {
+   "id": "eclipticOfDate",
+   "label": "True Ecliptic of Date",
+   "description": "True equinox and ecliptic of date (precession + nutation)."
+  },
+  {
+   "id": "meanEclipticOfDate",
+   "label": "Mean Ecliptic of Date",
+   "description": "Mean precessed ecliptic of date (zero nutation)."
+  },
+  {
+   "id": "j2000",
+   "label": "J2000.0 Ecliptic",
+   "description": "Fixed mean ecliptic and equinox of J2000.0 (JD 2451545.0 TT)."
+  },
+  {
+   "id": "b1950",
+   "label": "B1950.0 Ecliptic",
+   "description": "Fixed Besselian 1950.0 ecliptic reference frame."
+  },
+  {
+   "id": "fixedEpoch",
+   "label": "Fixed Epoch (t0)",
+   "description": "Custom reference epoch ecliptic for precession-corrected charts."
+  },
+  {
+   "id": "solarSystemInvariable",
+   "label": "Solar-System Invariable Plane",
+   "description": "Souami & Souchay (2012) solar-system angular-momentum plane (SE_SIDBIT_SSY_PLANE)."
+  },
+  {
+   "id": "experimentalInstantaneousInvariable",
+   "label": "Instantaneous Angular-Momentum Plane (Experimental)",
+   "description": "Dynamically computed instantaneous DE441 planetary L = Σ GM r×v plane."
+  },
+  {
+   "id": "galactic",
+   "label": "IAU Galactic Frame",
+   "description": "IAU Galactic (l, b) triad anchored via Murray/Hipparcos J2000 rotation."
+  }
+ ],
+ "projectionMethods": [
+  {
+   "id": "traditionalAyanamshaSubtraction",
+   "label": "Traditional Ayanamsha Subtraction",
+   "description": "Compute tropical ecliptic of date and subtract ayanamsha longitude."
+  },
+  {
+   "id": "eclipticOfDateConsistent",
+   "label": "Consistent Ecliptic of Date (3D)",
+   "description": "Consistent 3D frame projection matching SE_SIDBIT_ECL_DATE."
+  },
+  {
+   "id": "referenceEpochProjection",
+   "label": "Fixed Reference Epoch (t0)",
+   "description": "3D rotation onto a fixed epoch ecliptic (SE_SIDBIT_ECL_T0)."
+  },
+  {
+   "id": "fixedStarBound",
+   "label": "Fixed-Star-Bound Ecliptic",
+   "description": "Lock zero point dynamically to propagated ICRS stellar coordinates."
+  },
+  {
+   "id": "solarSystemPlaneProjection",
+   "label": "Solar-System Plane Projection",
+   "description": "3D projection onto the invariant/invariable plane."
+  }
+ ],
+ "savedPresets": []
+}

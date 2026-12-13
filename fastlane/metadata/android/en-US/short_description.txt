@@ -1,0 +1,1 @@
+Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library.

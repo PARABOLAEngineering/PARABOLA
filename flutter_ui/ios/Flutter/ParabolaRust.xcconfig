@@ -1,0 +1,9 @@
+// PARABOLA Rust Static Library & FFI Symbol Retention Configuration
+// Forces all 14 extern "C" FFI symbols (plus in-binary de441/cities blobs) to
+// remain visible to Dart `DynamicLibrary.process()` in Debug, Profile & Release.
+
+ENABLE_BITCODE = NO
+STRIP_STYLE = non-global
+DEAD_CODE_STRIPPING = NO
+
+OTHER_LDFLAGS = $(inherited) -Wl,-force_load,"$(PROJECT_DIR)/Frameworks/libparabola.a" -lc++ -lresolv -Wl,-u,_free_parabola_string -Wl,-u,_get_body_name -Wl,-u,_get_default_body_ids -Wl,-u,_resolve_local_datetime_json -Wl,-u,_init_astrology_engine -Wl,-u,_get_chart_planets_batch -Wl,-u,_get_chart_houses_batch -Wl,-u,_get_city_coordinates -Wl,-u,_find_planet_ingress -Wl,-u,_get_zr_periods_json -Wl,-u,_get_zr_subperiods_json -Wl,-u,_get_acg_lines_json -Wl,-u,_get_lunations_json -Wl,-u,_dispatch_intent_json

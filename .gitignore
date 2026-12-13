@@ -1,0 +1,97 @@
+target
+target/debug
+target/release
+*.a
+*.o
+*.d
+*.so
+*.rlib
+*.db
+cities500.txt
+cities15000.txt
+allcountries.txt
+allcountries.tsv
+assets/allcountries.db
+# Added by cargo
+
+/target
+
+# Added by cargo
+#
+# already existing elements were commented out
+
+#/target
+core/LaminarOne/ephe/*.eph
+core/LaminarOne/ephe/ephe_blob.bin
+core/LaminarOne/ephe/ephe_blob_embedded.bin
+core/LaminarOne/ephe/ast300_cheb.bin
+core/LaminarOne/ephe/*.bsp
+core/LaminarOne/ephe/naif_cache/
+core/LaminarOne/ephe/testpo.*
+dist/
+*.dll
+*.exe
+flutter_ui/windows/prebuilt/
+/kb_books
+# Local user Vault, personal/test chart dumps, keystores & build staging
+PARABOLA_VAULT/
+RE_charts/
+rules.txt
+# PARABOLA Recon extension is maintained in its own separate Git repository (`PARABOLA_recon`).
+browser_extension/
+reed_marin_*
+ty_*_chart.md
+# Anything exported from a real vault: case bundles, calculations, backups,
+# share QR codes and Markdown chart dumps. Example data lives in
+# assets/example_vault/ (tracked) instead.
+*.parabola
+*.parabola-backup
+*.pcalc.json
+parabola_bundle_*
+qr_*.png
+*_chart.md
+*_zr.md
+*_acg.md
+flutter_ui/android/key.properties
+*-signing.properties
+*.jks
+*.keystore
+*.p12
+flutter_ui/android/app/src/main/jniLibs/
+flutter_ui/android/.gradle/
+.claude/
+/experimental_cleanroom_core/
+*.bin
+parity_bench/edge_case_parity_local
+
+# Store-edition assembly state (scripts/apply_store_edition.sh)
+editions/store/.backup/
+editions/store/.applied
+
+# Upstream Swiss Ephemeris reference checkout for black-box parity (never committed)
+parity_bench/reference/
+# Windows cross-build output (scripts/check_windows_build.sh)
+/target-win/
+
+# SkillDB
+.skilldb/
+.skilldbrc
+
+# Local cargo registry cache used by sandboxed builds
+/.cargo/*
+!/.cargo/config.toml
+
+# Lean build transcripts (formal/scripts/verify.sh writes .lake/verify-*.log)
+formal/.lake-*.log
+
+# Local Knowledgebase translation cache (scripts/build_kb_translations.py)
+build/kb_translation_cache/
+build/kb_en_articles.json
+
+# build outputs and IDE state
+parity_bench/parity_bench
+parity_bench/edge_case_parity
+.idea/
+.DS_Store
+
+__pycache__/

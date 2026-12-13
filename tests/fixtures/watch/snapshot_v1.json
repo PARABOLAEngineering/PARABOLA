@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "parabola-watch-v1",
+  "generatedAtUtc": "2026-06-15T16:00:00Z",
+  "chartState": "ok",
+  "chart": { "caseId": "case_123", "chartId": "natal_1", "label": "Me", "openUri": "parabola://v1/open?case=case_123" },
+  "charts": [
+    { "caseId": "case_123", "chartId": "natal_1", "label": "Me", "openUri": "parabola://v1/open?case=case_123" },
+    { "caseId": "case_456", "chartId": "natal_1", "label": "Ana", "openUri": "parabola://v1/open?case=case_456" }
+  ],
+  "skyUri": "parabola://v1/open?feature=here_and_now",
+  "fieldFromTheFuture": { "ignored": true },
+  "entries": [
+    { "t": "2026-06-15T16:00:00Z",
+      "rows": {
+        "moon_pos": ["18° TAU 42′", "Rohini P2"],
+        "moon_phase": ["Waxing Gibbous (64%)", "Shukla Navami"],
+        "planetary_hour": ["Venus Hr · Moon Day", "Diurnal #3 · 42m left (10:15–11:20)"],
+        "next_lunation": ["Full Moon (in 4.2d)", "Sagittarius · Jun 19 14:20"],
+        "tightest_transit": ["Mars square Sun", "Orb 0.42° (Applying)"],
+        "retrograde_list": ["2 Rx", "☿ Mercury · ♄ Saturn"],
+        "future_row": ["?", "?"] } },
+    { "t": "2026-06-15T17:00:00Z",
+      "rows": { "moon_phase": ["Waxing Gibbous (65%)", ""] } }
+  ]
+}

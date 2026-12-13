@@ -1,0 +1,50 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-08T09:14:26.061Z",
+        "reason": "branding.md pins Instrument Serif as the display face (Typography section)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "deptoftheunseen-science/src/index.html"
+        ],
+        "createdAt": "2026-12-08T09:14:26.071Z",
+        "reason": "static-source false positive: CSS not applied; rendered-page detect (impeccable detect http://localhost:8788/) reports no flat hierarchy, h1 ~82px vs 16px body"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "deptoftheunseen-science/src/parabola/index.html"
+        ],
+        "createdAt": "2026-12-08T09:14:26.079Z",
+        "reason": "static-source false positive: CSS not applied; rendered-page detect (impeccable detect http://localhost:8788/) reports no flat hierarchy, h1 ~82px vs 16px body"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "deptoftheunseen-science/src/about/index.html"
+        ],
+        "createdAt": "2026-12-08T09:14:26.088Z",
+        "reason": "static-source false positive: CSS not applied; rendered-page detect (impeccable detect http://localhost:8788/) reports no flat hierarchy, h1 ~82px vs 16px body"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "deptoftheunseen-science/src/privacy/index.html"
+        ],
+        "createdAt": "2026-12-08T09:14:26.097Z",
+        "reason": "static-source false positive: CSS not applied; rendered-page detect (impeccable detect http://localhost:8788/) reports no flat hierarchy, h1 ~82px vs 16px body"
+      }
+    ]
+  }
+}

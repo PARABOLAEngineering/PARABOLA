@@ -1,0 +1,1612 @@
+{
+  "egyptianBounds": [
+    [
+      [
+        6,
+        "Jupiter"
+      ],
+      [
+        12,
+        "Venus"
+      ],
+      [
+        20,
+        "Mercury"
+      ],
+      [
+        25,
+        "Mars"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        8,
+        "Venus"
+      ],
+      [
+        14,
+        "Mercury"
+      ],
+      [
+        22,
+        "Jupiter"
+      ],
+      [
+        27,
+        "Saturn"
+      ],
+      [
+        30,
+        "Mars"
+      ]
+    ],
+    [
+      [
+        6,
+        "Mercury"
+      ],
+      [
+        12,
+        "Jupiter"
+      ],
+      [
+        17,
+        "Venus"
+      ],
+      [
+        24,
+        "Mars"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        7,
+        "Mars"
+      ],
+      [
+        13,
+        "Venus"
+      ],
+      [
+        19,
+        "Mercury"
+      ],
+      [
+        26,
+        "Jupiter"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        6,
+        "Jupiter"
+      ],
+      [
+        11,
+        "Venus"
+      ],
+      [
+        18,
+        "Saturn"
+      ],
+      [
+        24,
+        "Mercury"
+      ],
+      [
+        30,
+        "Mars"
+      ]
+    ],
+    [
+      [
+        7,
+        "Mercury"
+      ],
+      [
+        17,
+        "Venus"
+      ],
+      [
+        21,
+        "Jupiter"
+      ],
+      [
+        28,
+        "Mars"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        6,
+        "Saturn"
+      ],
+      [
+        14,
+        "Mercury"
+      ],
+      [
+        21,
+        "Jupiter"
+      ],
+      [
+        28,
+        "Venus"
+      ],
+      [
+        30,
+        "Mars"
+      ]
+    ],
+    [
+      [
+        7,
+        "Mars"
+      ],
+      [
+        11,
+        "Venus"
+      ],
+      [
+        19,
+        "Mercury"
+      ],
+      [
+        24,
+        "Jupiter"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        12,
+        "Jupiter"
+      ],
+      [
+        17,
+        "Venus"
+      ],
+      [
+        21,
+        "Mercury"
+      ],
+      [
+        26,
+        "Saturn"
+      ],
+      [
+        30,
+        "Mars"
+      ]
+    ],
+    [
+      [
+        7,
+        "Mercury"
+      ],
+      [
+        14,
+        "Jupiter"
+      ],
+      [
+        22,
+        "Venus"
+      ],
+      [
+        26,
+        "Saturn"
+      ],
+      [
+        30,
+        "Mars"
+      ]
+    ],
+    [
+      [
+        7,
+        "Mercury"
+      ],
+      [
+        13,
+        "Venus"
+      ],
+      [
+        20,
+        "Jupiter"
+      ],
+      [
+        25,
+        "Mars"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ],
+    [
+      [
+        12,
+        "Venus"
+      ],
+      [
+        16,
+        "Jupiter"
+      ],
+      [
+        19,
+        "Mercury"
+      ],
+      [
+        28,
+        "Mars"
+      ],
+      [
+        30,
+        "Saturn"
+      ]
+    ]
+  ],
+  "houses": [
+    {
+      "aliases": [
+        "tanu",
+        "tanu-bhava",
+        "lagna",
+        "kalpa",
+        "udaya",
+        "murti",
+        "adya",
+        "hora",
+        "deha",
+        "horoskopos",
+        "oiax",
+        "vita",
+        "asc",
+        "ascendant"
+      ],
+      "angularity": "Angular (Kentron)",
+      "bhavatBhavam": "1st from 1st = 1st (Root of the chart; also 10th from 4th, 5th from 9th)",
+      "devanagari": "तनु भाव",
+      "diurnalZone": "Eastern Horizon (In Whole Sign, straddles the rising degree; in quadrant divisions, begins at the mathematical Ascendant descending ~0–2h below the eastern horizon).",
+      "greekName": "Ὡροσκόπος (Horoskopos — Hour-Watcher / Steering Oar)",
+      "greekShort": "Horoskopos",
+      "greekSlug": "horoskopos",
+      "ibnEzraScore": "+12 (Rank 1)",
+      "joy": "Mercury (Horizon / Common)",
+      "kalapurushaSign": 0,
+      "karaka": "Sun (Sūrya)",
+      "latinName": "Horoscopus / Vita (Prime Angle)",
+      "modernWarning": "Modern astrology reads the 1st as embodied persona and existential orientation, while strictly distinguishing it from Aries/Mars ('Alphabet' conflation falsely assumes every Ascendant acts fiery).",
+      "number": 1,
+      "ordinal": "1st",
+      "ordinalWord": "first",
+      "overview": "Signifies the living body, vitality, physical constitution, temperament, head, self-direction, dignity, and overall trajectory of the nativity. Because Bhāva 1 is simultaneously a Kendra (pillar of action) and a Trikoṇa (grace), fortifying the Lagna and its lord supports every other house (BPHS Ch. 11; Phaladīpikā 1.11).",
+      "primaryKaraka": "Sun",
+      "purushartha": "Dharma",
+      "roman": "I",
+      "sanskritAlternates": "Lagna, Kalpa, Udaya, Mūrti, Ādya, Horā, Deha, Śīrṣa",
+      "sanskritIast": "Tanu Bhāva",
+      "sanskritSlug": "tanu",
+      "slug": "1",
+      "vedicClasses": "Kendra (1,4,7,10) • Trikoṇa (1,5,9) • Viṣṇu & Lakṣmī Sthāna",
+      "wshAspect": "Co-Present (0°)"
+    },
+    {
+      "aliases": [
+        "dhana",
+        "dhana-bhava",
+        "kutumba",
+        "vak",
+        "vani",
+        "vitta",
+        "kosha",
+        "bios",
+        "gate-of-hades",
+        "lucrum"
+      ],
+      "angularity": "Succedent (Epanaphora)",
+      "bhavatBhavam": "2nd from 2nd = 3rd; 12th from the 3rd (explaining primary Māraka / death-inflicting status in BPHS Ch. 44)",
+      "devanagari": "धन भाव",
+      "diurnalZone": "Lower-East quadrant below the eastern horizon (~2–4h prior to rising; diurnal motion carries bodies here upward into the 1st house).",
+      "greekName": "Βίος (Bios — Livelihood) / Ἅιδου Πύλη (Gate of Hades)",
+      "greekShort": "Bios / Gate of Hades",
+      "greekSlug": "bios",
+      "ibnEzraScore": "+6 (Rank 7)",
+      "joy": null,
+      "kalapurushaSign": 1,
+      "karaka": "Jupiter (Guru) • sec: Mercury (Vāṇī)",
+      "latinName": "Lucrum / Porta Inferni",
+      "modernWarning": "Modern readings emphasize self-worth, material values, and embodied resources without conflating the 2nd House itself with Taurus/Venus.",
+      "number": 2,
+      "ordinal": "2nd",
+      "ordinalWord": "second",
+      "overview": "Governs accumulated liquid wealth (Dhana), sustenance and diet, speech (Vāk), early family lineage (Kuṭumba), face/right eye, and movable possessions. In Hellenistic astrology its aversion (+30°) to the Ascendant earned the title Gate of Hades yet supports bodily sustenance (Bios) of the 1st.",
+      "primaryKaraka": "Jupiter",
+      "purushartha": "Artha",
+      "roman": "II",
+      "sanskritAlternates": "Kuṭumba, Vāk / Vāṇī, Artha, Vitta, Kośa, Netra, Bhukti",
+      "sanskritIast": "Dhana Bhāva",
+      "sanskritSlug": "dhana",
+      "slug": "2",
+      "vedicClasses": "Paṇaphara (2,5,8,11) • Māraka (2,7) • Parāśraya (2,12)",
+      "wshAspect": "In Aversion (+30°)"
+    },
+    {
+      "aliases": [
+        "sahaja",
+        "sahaja-bhava",
+        "bhratri",
+        "bhratr",
+        "parakrama",
+        "vikrama",
+        "dushchikya",
+        "virya",
+        "thea",
+        "goddess",
+        "dea"
+      ],
+      "angularity": "Cadent (Apoklima)",
+      "bhavatBhavam": "3rd from 3rd = 5th; 8th from 8th (secondary house of vitality and longevity)",
+      "devanagari": "सहज भाव",
+      "diurnalZone": "Lower-East celestial sphere (~4–6h before rising, between the Gate of Hades and the Imum Coeli nadir).",
+      "greekName": "Θεά (Thea — Goddess) / Ἀδελφοί (Siblings)",
+      "greekShort": "Thea (Goddess)",
+      "greekSlug": "thea",
+      "ibnEzraScore": "+3 (Rank 10)",
+      "joy": "Moon (Nocturnal)",
+      "kalapurushaSign": 2,
+      "karaka": "Mars (Maṅgala — courage & siblings) • sec: Mercury (communication)",
+      "latinName": "Dea / Fratres",
+      "modernWarning": "Modern readings explore perception, daily environment, and learning style without reducing the 3rd House to Gemini or Hermes-Mercury alone.",
+      "number": 3,
+      "ordinal": "3rd",
+      "ordinalWord": "third",
+      "overview": "Signifies courage (Parākrama), younger siblings (Bhrātṛ), self-initiative, short journeys, manual arts, writing, throat/arms/shoulders, and sacred ritual habit. Because the Moon rejoices here (Valens, Firmicus) and aspects the Ascendant by sextile, cadency softens into supportive motion; as an Upacaya house, malefics here build grit over time.",
+      "primaryKaraka": "Mars",
+      "purushartha": "Kāma",
+      "roman": "III",
+      "sanskritAlternates": "Bhrātṛ, Parākrama, Vikrama, Duścikya, Vīrya, Dhairya, Karṇa",
+      "sanskritIast": "Sahaja Bhāva",
+      "sanskritSlug": "sahaja",
+      "slug": "3",
+      "vedicClasses": "Āpoklima (3,6,9,12) • Upacaya (3,6,10,11) • Triṣaḍāya (3,6,11)",
+      "wshAspect": "Sinister Sextile (+60°)"
+    },
+    {
+      "aliases": [
+        "sukha",
+        "sukha-bhava",
+        "bandhu",
+        "matri",
+        "matr",
+        "griha",
+        "hibuka",
+        "patala",
+        "vahana",
+        "hypogeion",
+        "imum-coeli",
+        "ic",
+        "nadir"
+      ],
+      "angularity": "Angular (Kentron)",
+      "bhavatBhavam": "4th from 4th = 7th (inner domestic foundation sustains external partnerships)",
+      "devanagari": "सुख भाव",
+      "diurnalZone": "Lower Meridian (Nadir / IC = MC + 180°, midnight point beneath the earth where stars culminate invisibly before beginning their ascent toward the east).",
+      "greekName": "Ὑπόγειον (Hypogeion — Subterranean / Nadir Pivot)",
+      "greekShort": "Hypogeion (IC)",
+      "greekSlug": "hypogeion",
+      "ibnEzraScore": "+9 (Rank 4)",
+      "joy": null,
+      "kalapurushaSign": 3,
+      "karaka": "Moon (Candra — mother/happiness) & Mercury (education) • sec: Mars (land), Venus (vehicles)",
+      "latinName": "Imum Coeli (IC) / Genitor",
+      "modernWarning": "Modern psychological astrology calls the 4th the deep psychological root and private haven; avoid flattening it into 'Cancer'—a Saturn-ruled IC behaves structurally differently.",
+      "number": 4,
+      "ordinal": "4th",
+      "ordinalWord": "fourth",
+      "overview": "Governs ancestral roots, landed property, dwelling (Gṛha), vehicles (Vāhana), formal learning, inner peace/heart (Sukha, Hṛdaya), and final resting conditions. Classical tradition highlights a genuine cross-cultural distinction: Hellenistic/Medieval authors assign the 4th primarily to Father and patrimony (with Mother often on the 10th), whereas Jyotisha canonically assigns Mother (Mātṛ) to the 4th (BPHS 11.5; Phaladīpikā 1.15).",
+      "primaryKaraka": "Moon",
+      "purushartha": "Mokṣa",
+      "roman": "IV",
+      "sanskritAlternates": "Bandhu, Mātṛ, Gṛha, Hibuka, Pātāla, Vāhana, Hṛdaya, Kṣetra",
+      "sanskritIast": "Sukha Bhāva",
+      "sanskritSlug": "sukha",
+      "slug": "4",
+      "vedicClasses": "Kendra (1,4,7,10)",
+      "wshAspect": "Sinister Square (+90°)"
+    },
+    {
+      "aliases": [
+        "putra",
+        "putra-bhava",
+        "suta",
+        "buddhi",
+        "dhi",
+        "mantra",
+        "purvapunya",
+        "atmaja",
+        "agathe-tyche",
+        "good-fortune",
+        "bona-fortuna"
+      ],
+      "angularity": "Succedent (Epanaphora)",
+      "bhavatBhavam": "5th from 5th = 9th (cultivated intelligence & Pūrvapuṇya flower as grace and Dharma)",
+      "devanagari": "पुत्र भाव",
+      "diurnalZone": "Lower-West celestial quadrant (~2–4h after setting at the Descendant, sinking toward the Imum Coeli nadir).",
+      "greekName": "Ἀγαθὴ Τύχη (Agathe Tyche — Good Fortune) / Τέκνα (Children)",
+      "greekShort": "Agathe Tyche",
+      "greekSlug": "agathe-tyche",
+      "ibnEzraScore": "+7 (Rank 6)",
+      "joy": "Venus (Nocturnal)",
+      "kalapurushaSign": 4,
+      "karaka": "Jupiter (Guru — children, wisdom, counsel)",
+      "latinName": "Bona Fortuna / Filii",
+      "modernWarning": "Modern practice highlights play, creative expression, and romance without reducing the 5th House to solar Leo.",
+      "number": 5,
+      "ordinal": "5th",
+      "ordinalWord": "fifth",
+      "overview": "Signifies progeny (Putra/Suta), discerning intellect (Buddhi/Dhī), mantra and sacred counsel, creative generation, romance, and past-life merit (Pūrvapuṇya). Casting an unbroken trine to the Ascendant and hosting Venus's nocturnal Joy (Good Fortune), it represents delight in enduring creation.",
+      "primaryKaraka": "Jupiter",
+      "purushartha": "Dharma",
+      "roman": "V",
+      "sanskritAlternates": "Suta, Buddhi, Dhī, Mantra, Pūrvapuṇya, Ātmaja, Vidyā",
+      "sanskritIast": "Putra Bhāva",
+      "sanskritSlug": "putra",
+      "slug": "5",
+      "vedicClasses": "Trikoṇa (1,5,9) • Paṇaphara (2,5,8,11) • Lakṣmī Sthāna",
+      "wshAspect": "Sinister Trine (+120°)"
+    },
+    {
+      "aliases": [
+        "ripu",
+        "ripu-bhava",
+        "ari",
+        "ari-bhava",
+        "shatru",
+        "satru",
+        "roga",
+        "rina",
+        "rna",
+        "seva",
+        "kake-tyche",
+        "bad-fortune",
+        "mala-fortuna"
+      ],
+      "angularity": "Cadent (Apoklima)",
+      "bhavatBhavam": "6th from 6th = 11th (struggle against obstacles matures into competitive victory & gains)",
+      "devanagari": "रिपु / अरि भाव",
+      "diurnalZone": "Sub-horizon western descent (~0–2h immediately after setting beneath the western horizon).",
+      "greekName": "Κακὴ Τύχη (Kake Tyche — Bad Fortune) / Σίνος (Injury)",
+      "greekShort": "Kake Tyche",
+      "greekSlug": "kake-tyche",
+      "ibnEzraScore": "+1 (Rank 12)",
+      "joy": "Mars (Nocturnal)",
+      "kalapurushaSign": 5,
+      "karaka": "Mars (Maṅgala — injury, battle) & Saturn (Śani — toil, chronic disease)",
+      "latinName": "Mala Fortuna / Valetudo",
+      "modernWarning": "Modern astrology emphasizes health maintenance, routines, craft discipline, and daily work without reducing the 6th to Virgo.",
+      "number": 6,
+      "ordinal": "6th",
+      "ordinalWord": "sixth",
+      "overview": "Governs acute illness (Roga), adversaries and litigation (Ripu/Śatru), debts (Ṛṇa), daily labor and subordinates (Sevā), and small animals. Cadent and in aversion (+150°) to the Ascendant—where Mars has its nocturnal Joy—this Duḥsthāna is simultaneously an Upacaya house whose difficulties yield mastery over enemies and disciplined service.",
+      "primaryKaraka": "Mars",
+      "purushartha": "Artha",
+      "roman": "VI",
+      "sanskritAlternates": "Ari, Śatru, Roga, Ṛṇa, Kṣata, Sevā, Vighna, Upacaya",
+      "sanskritIast": "Ripu / Ari Bhāva",
+      "sanskritSlug": "ripu",
+      "slug": "6",
+      "vedicClasses": "Āpoklima (3,6,9,12) • Upacaya (3,6,10,11) • Duḥsthāna / Trika • Triṣaḍāya (3,6,11)",
+      "wshAspect": "In Aversion (+150°)"
+    },
+    {
+      "aliases": [
+        "kalatra",
+        "kalatra-bhava",
+        "yuvati",
+        "yuvati-bhava",
+        "jaya",
+        "dara",
+        "dyuna",
+        "jamitra",
+        "astamana",
+        "dysis",
+        "occasus",
+        "dsc",
+        "dc",
+        "descendant"
+      ],
+      "angularity": "Angular (Kentron)",
+      "bhavatBhavam": "7th from 7th = 1st (the Other mirrors the Self); also 12th from the 8th (→ primary Māraka house)",
+      "devanagari": "कलत्र / युवति भाव",
+      "diurnalZone": "Western Horizon (Descendant = ASC + 180°, setting pivot where diurnal celestial motion carries bodies downward below the western horizon).",
+      "greekName": "Δύσις (Dysis — Setting Pivot) / Γάμος (Marriage)",
+      "greekShort": "Dysis (DSC)",
+      "greekSlug": "dysis",
+      "ibnEzraScore": "+10 (Rank 3)",
+      "joy": null,
+      "kalapurushaSign": 6,
+      "karaka": "Venus (Śukra — marriage & passion; BPHS) • Jupiter noted for husband in Bṛhat Jātaka / Phaladīpikā",
+      "latinName": "Occasus / Nuptiae",
+      "modernWarning": "Modern psychology reads the 7th as interpersonal projection and contractual reciprocity; avoid equating the 7th directly with Libra/Venus.",
+      "number": 7,
+      "ordinal": "7th",
+      "ordinalWord": "seventh",
+      "overview": "Signifies marriage and committed partnerships (Kalatra/Jāyā), contractual alliances, public rivals/opponents, trade, travel/residence abroad, and physical desire (Kāma). Literally 'Setting' (Dysis / Astamana) directly opposite the rising Self, making it a primary pivot alongside its secondary Māraka status (12th from 8th).",
+      "primaryKaraka": "Venus",
+      "purushartha": "Kāma",
+      "roman": "VII",
+      "sanskritAlternates": "Yuvati, Jāyā, Dāra, Dyūna, Jāmitra, Mada, Kāma, Astamana",
+      "sanskritIast": "Kalatra / Yuvati Bhāva",
+      "sanskritSlug": "kalatra",
+      "slug": "7",
+      "vedicClasses": "Kendra (1,4,7,10) • Māraka (2,7)",
+      "wshAspect": "Opposition (180°)"
+    },
+    {
+      "aliases": [
+        "randhra",
+        "randhra-bhava",
+        "ayu",
+        "ayus",
+        "ayuh",
+        "mrityu",
+        "nidhana",
+        "chidra",
+        "mangalya",
+        "argos",
+        "epikataphora",
+        "mors"
+      ],
+      "angularity": "Succedent (Epanaphora)",
+      "bhavatBhavam": "8th from 8th = 3rd (secondary longevity pillar); also 2nd from 7th (partner's resources / joint estate)",
+      "devanagari": "रन्ध्र / आयुः भाव",
+      "diurnalZone": "Upper-West diurnal arc (~2–4h prior to setting at the western horizon, descending after culminating).",
+      "greekName": "Ἀργός (Argos — Idle Place) / Ἐπικαταφορά (Decline toward Death)",
+      "greekShort": "Argos (Idle Place)",
+      "greekSlug": "argos",
+      "ibnEzraScore": "+4 (Rank 9, var. 5)",
+      "joy": null,
+      "kalapurushaSign": 7,
+      "karaka": "Saturn (Śani — Āyuṣkāraka, significator of longevity)",
+      "latinName": "Piger Locus / Mors",
+      "modernWarning": "Modern astrology examines shared finances, deep psychological transformation, and taboo; do NOT conflate the 8th House with Scorpio/Pluto.",
+      "number": 8,
+      "ordinal": "8th",
+      "ordinalWord": "eighth",
+      "overview": "Governs span of life and longevity (Āyuḥ), abrupt vulnerability or fissures (Randhra/Chidra), death and manner of passing (Nidhana), inheritance, hidden research, occult depth, and spouse's resources (Māṅgalya / 2nd from 7th). Because it stands in aversion (-150°) to the rising degree—literally declining toward the setting edge—classical texts treat it seriously while counting Saturn here as protective of lifespan.",
+      "primaryKaraka": "Saturn",
+      "purushartha": "Mokṣa",
+      "roman": "VIII",
+      "sanskritAlternates": "Āyu / Āyuḥ, Mṛtyu, Nidhana, Chidra, Māṅgalya, Vināśa",
+      "sanskritIast": "Randhra / Āyuḥ Bhāva",
+      "sanskritSlug": "randhra",
+      "slug": "8",
+      "vedicClasses": "Paṇaphara (2,5,8,11) • Duḥsthāna / Trika",
+      "wshAspect": "In Aversion (-150°)"
+    },
+    {
+      "aliases": [
+        "dharma",
+        "dharma-bhava",
+        "bhagya",
+        "bhagya-bhava",
+        "guru",
+        "pitri",
+        "pitr",
+        "tapas",
+        "shubha",
+        "daiva",
+        "theos",
+        "god",
+        "deus"
+      ],
+      "angularity": "Cadent (Apoklima)",
+      "bhavatBhavam": "9th from 9th = 5th (sustained ethics & fortune bear fruit as wisdom and lineage)",
+      "devanagari": "धर्म / भाग्य भाव",
+      "diurnalZone": "Upper-West diurnal arc immediately past culmination (~0–2h west of the Midheaven, 'falling away' / cadent from the zenith).",
+      "greekName": "Θεός (Theos — God) / Ἀποδημία (Foreign Travel / Oracles)",
+      "greekShort": "Theos (God)",
+      "greekSlug": "theos",
+      "ibnEzraScore": "+5 (Rank 8, var. 4)",
+      "joy": "Sun (Diurnal)",
+      "kalapurushaSign": 8,
+      "karaka": "Jupiter (Guru — law, preceptor) & Sun (Sūrya — Pitṛ / father in Jyotisha)",
+      "latinName": "Deus / Peregrinatio",
+      "modernWarning": "Modern practice explores meaning-making, higher education, publishing, and worldviews without equating the 9th House to Sagittarius.",
+      "number": 9,
+      "ordinal": "9th",
+      "ordinalWord": "ninth",
+      "overview": "Signifies righteous law and ethics (Dharma), fortune and providence (Bhāgya), philosophical/scriptural wisdom, teachers (Guru), father in Jyotisha (Pitṛ — note the classical contrast with Hellenistic 4th-house Father), pilgrimage, long voyages, and divination. Despite cadency from the MC, its overcoming dexter trine (-120°) to the Ascendant and Sun's diurnal Joy make it the supreme fortune house alongside the 5th.",
+      "primaryKaraka": "Jupiter",
+      "purushartha": "Dharma",
+      "roman": "IX",
+      "sanskritAlternates": "Bhāgya, Guru, Pitṛ, Tapas, Śubha, Daiva, Tīrtha, Vidyā",
+      "sanskritIast": "Dharma / Bhāgya Bhāva",
+      "sanskritSlug": "dharma",
+      "slug": "9",
+      "vedicClasses": "Trikoṇa (1,5,9) • Āpoklima (3,6,9,12) • Supreme Lakṣmī Sthāna",
+      "wshAspect": "Dexter Trine (-120°)"
+    },
+    {
+      "aliases": [
+        "karma",
+        "karma-bhava",
+        "ajna",
+        "rajya",
+        "meshurana",
+        "vyoma",
+        "vritti",
+        "kirti",
+        "mana",
+        "mesouranema",
+        "midheaven",
+        "medium-coeli",
+        "mc",
+        "praxis"
+      ],
+      "angularity": "Angular (Kentron)",
+      "bhavatBhavam": "10th from 10th = 7th (public action seeks worldly counterpart and contractual alliance)",
+      "devanagari": "कर्म भाव",
+      "diurnalZone": "Upper Meridian (Midheaven / MC, highest diurnal intersection of the ecliptic with the local meridian; varies in sign relative to the Ascendant at high latitudes).",
+      "greekName": "Μεσουράνημα (Mesouranema — Midheaven) / Πρᾶξις (Praxis)",
+      "greekShort": "Mesouranema (MC)",
+      "greekSlug": "mesouranema",
+      "ibnEzraScore": "+11 (Rank 2)",
+      "joy": null,
+      "kalapurushaSign": 9,
+      "karaka": "Sun, Mercury, Jupiter & Saturn (BPHS Ch. 32 assigns all four to Karma Bhāva)",
+      "latinName": "Medium Coeli (MC) / Regnum",
+      "modernWarning": "Modern astrology focuses on public calling and societal contribution while separating the 10th House (sign/angle) from Capricorn/Saturn.",
+      "number": 10,
+      "ordinal": "10th",
+      "ordinalWord": "tenth",
+      "overview": "Governs public vocation (Karma/Vṛtti), authority and rank (Rājya/Ājñā), reputation and renown (Kīrti/Māna), and decisive deeds in the world. Standing at the diurnal zenith and overcoming the Ascendant by a dexter square (-90°), its Sanskrit synonym Meṣūraṇa preserves a historic loan directly from Hellenistic Mesouranema.",
+      "primaryKaraka": "Sun",
+      "purushartha": "Artha",
+      "roman": "X",
+      "sanskritAlternates": "Ājñā, Rājya, Meṣūraṇa (from Greek Mesouranema), Vyoma, Vṛtti, Kīrti, Māna",
+      "sanskritIast": "Karma Bhāva",
+      "sanskritSlug": "karma",
+      "slug": "10",
+      "vedicClasses": "Kendra (1,4,7,10) • Upacaya (3,6,10,11)",
+      "wshAspect": "Dexter Square (-90°)"
+    },
+    {
+      "aliases": [
+        "labha",
+        "labha-bhava",
+        "aya",
+        "prapti",
+        "siddhi",
+        "jyeshtha",
+        "mitra",
+        "agathos-daimon",
+        "good-spirit",
+        "bonus-genius"
+      ],
+      "angularity": "Succedent (Epanaphora)",
+      "bhavatBhavam": "11th from 11th = 9th; 2nd from 10th (revenue and tangible rewards generated by career)",
+      "devanagari": "लाभ भाव",
+      "diurnalZone": "Upper-East celestial quadrant (~2–4h east of the Midheaven, ascending steadily toward culmination).",
+      "greekName": "Ἀγαθὸς Δαίμων (Agathos Daimon — Good Spirit) / Φίλοι (Friends)",
+      "greekShort": "Agathos Daimon",
+      "greekSlug": "agathos-daimon",
+      "ibnEzraScore": "+8 (Rank 5)",
+      "joy": "Jupiter (Diurnal)",
+      "kalapurushaSign": 10,
+      "karaka": "Jupiter (Guru — abundance, elder allies, fulfillment of aims)",
+      "latinName": "Bonus Genius / Amici",
+      "modernWarning": "Modern astrology reads the 11th as communities, collective networks, and future hopes without reducing it to Aquarius/Uranus.",
+      "number": 11,
+      "ordinal": "11th",
+      "ordinalWord": "eleventh",
+      "overview": "Signifies income, gains and revenue (Lābha/Āya), realization of ambitions (Siddhi/Prāpti), patrons and trusted friends (Mitra), and elder siblings (Jyeṣṭha). Hosting Jupiter's diurnal Joy ('Good Spirit') while ascending toward the Midheaven and overcoming the Ascendant by sextile (-60°), it rewards sustained effort as the strongest Upacaya house.",
+      "primaryKaraka": "Jupiter",
+      "purushartha": "Kāma",
+      "roman": "XI",
+      "sanskritAlternates": "Āya, Bhava, Prāpti, Siddhi, Jyeṣṭha (Elder Sibling), Mitra",
+      "sanskritIast": "Lābha Bhāva",
+      "sanskritSlug": "labha",
+      "slug": "11",
+      "vedicClasses": "Paṇaphara (2,5,8,11) • Upacaya (3,6,10,11) • Triṣaḍāya (3,6,11)",
+      "wshAspect": "Dexter Sextile (-60°)"
+    },
+    {
+      "aliases": [
+        "vyaya",
+        "vyaya-bhava",
+        "rihpha",
+        "rippha",
+        "antya",
+        "moksha",
+        "shayana",
+        "bandhana",
+        "kakos-daimon",
+        "bad-spirit",
+        "malus-genius"
+      ],
+      "angularity": "Cadent (Apoklima)",
+      "bhavatBhavam": "12th from 12th = 11th (selfless expenditure, charity, or release completes the cycle back to gain)",
+      "devanagari": "व्यय भाव",
+      "diurnalZone": "Upper-East cadent sector immediately above the Eastern Horizon (~0–2h after having risen above the Ascendant).",
+      "greekName": "Κακὸς Δαίμων (Kakos Daimon — Bad Spirit) / Ἐχθροί (Hidden Foes)",
+      "greekShort": "Kakos Daimon",
+      "greekSlug": "kakos-daimon",
+      "ibnEzraScore": "+2 (Rank 11)",
+      "joy": "Saturn (Diurnal)",
+      "kalapurushaSign": 11,
+      "karaka": "Saturn (Śani — solitude, hardship) • sec: Ketu (Mokṣa liberation), Venus (bed comforts)",
+      "latinName": "Malus Genius / Carcer",
+      "modernWarning": "Modern psychological readings explore dreams, unconscious patterns, compassion, and retreat without conflating the 12th House with Pisces/Neptune.",
+      "number": 12,
+      "ordinal": "12th",
+      "ordinalWord": "twelfth",
+      "overview": "Governs expenditure and loss (Vyaya), renunciation and final liberation (Mokṣa), secluded places (retreats, hospitals, confinement/Bandhana), sleep and bed pleasures (Śayana), and distant exile. Standing cadent and in aversion (-30°) to the Ascendant—where Saturn has its diurnal Joy—its classical Sanskrit alias Rihpha directly transliterates Hellenistic vocabulary.",
+      "primaryKaraka": "Saturn",
+      "purushartha": "Mokṣa",
+      "roman": "XII",
+      "sanskritAlternates": "Rihpha / Rippha (from Greek Rhiphe), Antya, Mokṣa, Śayana (Sleep), Bandhana",
+      "sanskritIast": "Vyaya Bhāva",
+      "sanskritSlug": "vyaya",
+      "slug": "12",
+      "vedicClasses": "Āpoklima (3,6,9,12) • Duḥsthāna / Trika • Parāśraya (2,12)",
+      "wshAspect": "In Aversion (-30°)"
+    }
+  ],
+  "nakshatras": [
+    {
+      "deity": "Ashwini Kumaras (Divine Physicians)",
+      "gana": "Deva",
+      "index": 0,
+      "interpretation": "First lunar mansion at the sidereal zero point (0°00′–13°20′ Mesha): rapid remedies, spontaneous departures, vital renewal, and swift emergency action.",
+      "lord": "Ketu",
+      "name": "Ashwini",
+      "shakti": "Śīghravyāpanī (Shighravyapani — Swift healing & initiation)",
+      "shortCode": "Asw",
+      "slug": "ashwini",
+      "symbolName": "Horse Head",
+      "vimshottariYears": 7,
+      "yogatra": "β / γ Arietis (Sheratan / Mesarthim)"
+    },
+    {
+      "deity": "Yama (Lord of Restraint & Dharma)",
+      "gana": "Manushya",
+      "index": 1,
+      "interpretation": "Second mansion (13°20′–26°40′ Mesha): gestation under pressure, moral responsibility, carrying life through creative and finite limits.",
+      "lord": "Venus",
+      "name": "Bharani",
+      "shakti": "Apabharani (Bearing & cleansing thresholds)",
+      "shortCode": "Bha",
+      "slug": "bharani",
+      "symbolName": "Vessel / Yoni",
+      "vimshottariYears": 20,
+      "yogatra": "35 / 39 / 41 Arietis (Musca Borealis)"
+    },
+    {
+      "deity": "Agni (Sacred Fire)",
+      "gana": "Rakshasa",
+      "index": 2,
+      "interpretation": "Solar asterism spanning the Aries–Taurus cusp (26°40′ Mesha–10°00′ Vrishabha): razor clarity, catalytic critique, protective austerity, and purifying heat.",
+      "lord": "Sun",
+      "name": "Krittika",
+      "shakti": "Dahana (Power to burn impurities)",
+      "shortCode": "Kri",
+      "slug": "krittika",
+      "symbolName": "Flame / Razor",
+      "vimshottariYears": 6,
+      "yogatra": "η Tauri (Alcyone — Pleiades)"
+    },
+    {
+      "deity": "Brahma / Prajapati (Creator)",
+      "gana": "Manushya",
+      "index": 3,
+      "interpretation": "Moon's beloved fixed mansion in mid-Taurus (10°00′–23°20′ Vrishabha): artistic magnetism, agricultural fertility, cultivation, and sensual charm.",
+      "lord": "Moon",
+      "name": "Rohini",
+      "shakti": "Rohana (Growth & fertile abundance)",
+      "shortCode": "Roh",
+      "slug": "rohini",
+      "symbolName": "Chariot Wheel",
+      "vimshottariYears": 10,
+      "yogatra": "α Tauri (Aldebaran)"
+    },
+    {
+      "deity": "Soma (Nectar of the Moon)",
+      "gana": "Deva",
+      "index": 4,
+      "interpretation": "Bridge mansion from Taurus to Gemini (23°20′ Vrishabha–6°40′ Mithuna): tireless curiosity, subtle scenting of truth, wandering research, and gentle vigilance.",
+      "lord": "Mars",
+      "name": "Mrigashira",
+      "shakti": "Prinana (Searching & fulfilling quest)",
+      "shortCode": "Mri",
+      "slug": "mrigashira",
+      "symbolName": "Antlered Deer",
+      "vimshottariYears": 7,
+      "yogatra": "λ Orionis (Meissa)"
+    },
+    {
+      "deity": "Rudra (Storm & Dissolution)",
+      "gana": "Manushya",
+      "index": 5,
+      "interpretation": "Storm-lit Gemini mansion (6°40′–20°00′ Mithuna): emotional catharsis, scientific rupture, cleansing rain after arid tension, and piercing intellect.",
+      "lord": "Rahu",
+      "name": "Ardra",
+      "shakti": "Yatna (Clearing effort through storm)",
+      "shortCode": "Ard",
+      "slug": "ardra",
+      "symbolName": "Teardrop",
+      "vimshottariYears": 18,
+      "yogatra": "α Orionis (Betelgeuse)"
+    },
+    {
+      "deity": "Aditi (Mother of Bounds Unlimited)",
+      "gana": "Deva",
+      "index": 6,
+      "interpretation": "Air-to-water cusp mansion (20°00′ Mithuna–3°20′ Karka): resilient bounce-back after storms, cyclical replenishment, homecoming, and generous shelter.",
+      "lord": "Jupiter",
+      "name": "Punarvasu",
+      "shakti": "Vasutva Prapana (Restoration & safe return)",
+      "shortCode": "Pun",
+      "slug": "punarvasu",
+      "symbolName": "Bow & Arrow",
+      "vimshottariYears": 16,
+      "yogatra": "β / α Geminorum (Pollux & Castor)"
+    },
+    {
+      "deity": "Brihaspati (Priest of Sacred Counsel)",
+      "gana": "Deva",
+      "index": 7,
+      "interpretation": "Center of sidereal Cancer (3°20′–16°40′ Karka): traditional pinnacle of auspicious nourishment, steady counsel, patient mentorship, and institutional care.",
+      "lord": "Saturn",
+      "name": "Pushya",
+      "shakti": "Brahmavarchasa (Spiritual & nutritive blossoming)",
+      "shortCode": "Pus",
+      "slug": "pushya",
+      "symbolName": "Lotus Bud",
+      "vimshottariYears": 19,
+      "yogatra": "δ Cancri (Asellus Australis — Beehive Cluster)"
+    },
+    {
+      "deity": "Nagas (Serpent Guardians)",
+      "gana": "Rakshasa",
+      "index": 8,
+      "interpretation": "Final Cancer mansion (16°40′–30°00′ Karka): coiled kundalini insight, psychological strategy, hypnotic focus, and medicinal transmutation.",
+      "lord": "Mercury",
+      "name": "Ashlesha",
+      "shakti": "Visashleshana (Potency to discern & disarm)",
+      "shortCode": "Ash",
+      "slug": "ashlesha",
+      "symbolName": "Coiled Serpent",
+      "vimshottariYears": 17,
+      "yogatra": "ε / δ / ζ Hydrae"
+    },
+    {
+      "deity": "Pitris (Ancestral Forebears)",
+      "gana": "Rakshasa",
+      "index": 9,
+      "interpretation": "Throne mansion at the threshold of Leo (0°00′–13°20′ Simha): lineage continuity, ceremonial reverence, royal bearing, and honoring heritage.",
+      "lord": "Ketu",
+      "name": "Magha",
+      "shakti": "Tyage Kshepani (Ancestral dignity & stewardship)",
+      "shortCode": "Mag",
+      "slug": "magha",
+      "symbolName": "Royal Crown",
+      "vimshottariYears": 7,
+      "yogatra": "α Leonis (Regulus)"
+    },
+    {
+      "deity": "Bhaga (Lord of Delight & Alliance)",
+      "gana": "Manushya",
+      "index": 10,
+      "interpretation": "Mid-Leo Venusian mansion (13°20′–26°40′ Simha): restorative rest, artistic play, affectionate union, and joyous creative fruition.",
+      "lord": "Venus",
+      "name": "Purva Phalguni",
+      "shakti": "Prajanana (Creative procreation & celebration)",
+      "shortCode": "PPh",
+      "slug": "purva-phalguni",
+      "symbolName": "Hammock",
+      "vimshottariYears": 20,
+      "yogatra": "δ Leonis (Zosma)"
+    },
+    {
+      "deity": "Aryaman (Patron of Contracts & Honor)",
+      "gana": "Manushya",
+      "index": 11,
+      "interpretation": "Leo–Virgo bridge mansion (26°40′ Simha–10°00′ Kanya): structured friendship, durable marriage vows, civic philanthropy, and dependable organization.",
+      "lord": "Sun",
+      "name": "Uttara Phalguni",
+      "shakti": "Chayani (Prosperity via trusted oaths)",
+      "shortCode": "UPh",
+      "slug": "uttara-phalguni",
+      "symbolName": "Bedframe",
+      "vimshottariYears": 6,
+      "yogatra": "β Leonis (Denebola)"
+    },
+    {
+      "deity": "Savitar (Stimulating Solar Artisan)",
+      "gana": "Deva",
+      "index": 12,
+      "interpretation": "Manual dexterity mansion in Virgo (10°00′–23°20′ Kanya): craftsmanship, sleight-of-hand agility, applied healing, and turning abstract ideas tactile.",
+      "lord": "Moon",
+      "name": "Hasta",
+      "shakti": "Hasta Sthapaniya Agama (Placing skill directly in hand)",
+      "shortCode": "Has",
+      "slug": "hasta",
+      "symbolName": "Open Palm",
+      "vimshottariYears": 10,
+      "yogatra": "δ Corvi (Algorab)"
+    },
+    {
+      "deity": "Tvaṣṭṛ (Tvashtar) / Vishvakarma (Celestial Architect)",
+      "gana": "Rakshasa",
+      "index": 13,
+      "interpretation": "Brilliantly poised across Virgo–Libra (23°20′ Kanya–6°40′ Tula, opposite 0° Mesha in Chitrapaksha Lahiri): sculptural design, luminous symmetry, and multifaceted beauty.",
+      "lord": "Mars",
+      "name": "Chitra",
+      "shakti": "Punya Chayani (Accumulating merit through form)",
+      "shortCode": "Chi",
+      "slug": "chitra",
+      "symbolName": "Bright Jewel",
+      "vimshottariYears": 7,
+      "yogatra": "α Virginis (Spica — Zero Sidereal Reference)"
+    },
+    {
+      "deity": "Vayu (Lord of Winds & Breath)",
+      "gana": "Deva",
+      "index": 14,
+      "interpretation": "Autonomous Libra mansion (6°40′–20°00′ Tula): bending without breaking in shifting winds, independent diplomacy, commerce, and self-rooted poise.",
+      "lord": "Rahu",
+      "name": "Swati",
+      "shakti": "Pradhvamsa (Wind-borne flexibility & trade)",
+      "shortCode": "Swa",
+      "slug": "swati",
+      "symbolName": "Swaying Shoot",
+      "vimshottariYears": 18,
+      "yogatra": "α Boötis (Arcturus)"
+    },
+    {
+      "deity": "Indragni (Dual Storm-Fire Sovereignty)",
+      "gana": "Rakshasa",
+      "index": 15,
+      "interpretation": "Libra–Scorpio threshold mansion (20°00′ Tula–3°20′ Vrishchika): forked determination coalescing into triumphant focus, tireless ambition, and ripened fruit.",
+      "lord": "Jupiter",
+      "name": "Vishakha",
+      "shakti": "Vyapani (One-pointed achievement & harvest)",
+      "shortCode": "Vis",
+      "slug": "vishakha",
+      "symbolName": "Triumphal Arch",
+      "vimshottariYears": 16,
+      "yogatra": "α / β Librae (Zubenelgenubi / Zubeneschamali)"
+    },
+    {
+      "deity": "Mitra (Lord of Alliances & Friendship)",
+      "gana": "Deva",
+      "index": 16,
+      "interpretation": "Devotional mid-Scorpio mansion (3°20′–16°40′ Vrishchika): enduring loyalty in adverse seasons, hidden organizational grit, and blooming above deep water.",
+      "lord": "Saturn",
+      "name": "Anuradha",
+      "shakti": "Radhana (Devotional solidarity under strain)",
+      "shortCode": "Anu",
+      "slug": "anuradha",
+      "symbolName": "Stemmed Lotus",
+      "vimshottariYears": 19,
+      "yogatra": "δ Scorpii (Dschubba)"
+    },
+    {
+      "deity": "Indra (Ruler of Cosmic Order)",
+      "gana": "Rakshasa",
+      "index": 17,
+      "interpretation": "Senior-most Scorpio mansion (16°40′–30°00′ Vrishchika): protective authority forged through trials, sharp occult acuity, and strategic guardianship.",
+      "lord": "Mercury",
+      "name": "Jyeshtha",
+      "shakti": "Arohana (Ascent to seniority & protection)",
+      "shortCode": "Jye",
+      "slug": "jyeshtha",
+      "symbolName": "Royal Umbrella",
+      "vimshottariYears": 17,
+      "yogatra": "α Scorpii (Antares)"
+    },
+    {
+      "deity": "Nirriti (Goddess of Uprooting & Truth)",
+      "gana": "Rakshasa",
+      "index": 18,
+      "interpretation": "Galactic-core Sagittarius mansion (0°00′–13°20′ Dhanu): investigating first causes, stripping away ornament to expose bedrock reality, and radical philosophy.",
+      "lord": "Ketu",
+      "name": "Mula",
+      "shakti": "Barhana (Breaking down to root essence)",
+      "shortCode": "Mul",
+      "slug": "mula",
+      "symbolName": "Tied Roots",
+      "vimshottariYears": 7,
+      "yogatra": "λ Scorpii (Shaula)"
+    },
+    {
+      "deity": "Apah (Cosmic Waters)",
+      "gana": "Manushya",
+      "index": 19,
+      "interpretation": "Unconquered mid-Sagittarius mansion (13°20′–26°40′ Dhanu): buoyant morale, winnowing chaff from essence, fluid persuasion, and rejuvenating zeal.",
+      "lord": "Venus",
+      "name": "Purva Ashadha",
+      "shakti": "Varchograhana (Invincible energizing conviction)",
+      "shortCode": "PAs",
+      "slug": "purva-ashadha",
+      "symbolName": "Winnowing Fan",
+      "vimshottariYears": 20,
+      "yogatra": "δ Sagittarii (Kaus Media)"
+    },
+    {
+      "deity": "Vishvedevas (Universal Principles)",
+      "gana": "Manushya",
+      "index": 20,
+      "interpretation": "Sagittarius–Capricorn cusp mansion (26°40′ Dhanu–10°00′ Makara): patient, ethical endurance across collective consensus leading to irreversible attainment.",
+      "lord": "Sun",
+      "name": "Uttara Ashadha",
+      "shakti": "Apradhrishya (Unassailable final victory)",
+      "shortCode": "UAs",
+      "slug": "uttara-ashadha",
+      "symbolName": "Elephant Tusk",
+      "vimshottariYears": 6,
+      "yogatra": "σ Sagittarii (Nunki)"
+    },
+    {
+      "deity": "Vishnu (Preserver Stepping Three Realms)",
+      "gana": "Deva",
+      "index": 21,
+      "interpretation": "Heart of Capricorn (10°00′–23°20′ Makara): attentive ear, oral transmission of wisdom, organizational poise, and quiet strategic observance.",
+      "lord": "Moon",
+      "name": "Shravana",
+      "shakti": "Samhanana (Deep listening & connecting lore)",
+      "shortCode": "Shr",
+      "slug": "shravana",
+      "symbolName": "Three Footprints",
+      "vimshottariYears": 10,
+      "yogatra": "α Aquilae (Altair)"
+    },
+    {
+      "deity": "Ashta Vasus (Eight Elemental Treasures)",
+      "gana": "Rakshasa",
+      "index": 22,
+      "interpretation": "Capricorn–Aquarius cusp mansion (23°20′ Makara–6°40′ Kumbha): martial percussion, disciplined synchronization in ensemble teams, and tangible prosperity.",
+      "lord": "Mars",
+      "name": "Dhanishtha",
+      "shakti": "Khyapayitri (Resonant wealth & rhythmic fame)",
+      "shortCode": "Dha",
+      "slug": "dhanishta",
+      "symbolName": "Damru Drum",
+      "vimshottariYears": 7,
+      "yogatra": "β Delphini (Rotanev)"
+    },
+    {
+      "deity": "Varuna (Keeper of Cosmic Laws & Remedies)",
+      "gana": "Rakshasa",
+      "index": 23,
+      "interpretation": "Mid-Aquarius mansion (6°40′–20°00′ Kumbha): austere privacy, technical systems diagnostics, pharmacological healing, and confronting hidden complexity.",
+      "lord": "Rahu",
+      "name": "Shatabhisha",
+      "shakti": "Bheshaja (A hundred medicines & containment)",
+      "shortCode": "Sha",
+      "slug": "shatabhisha",
+      "symbolName": "Healing Circle",
+      "vimshottariYears": 18,
+      "yogatra": "λ Aquarii (Hydor)"
+    },
+    {
+      "deity": "Aja Ekapada (One-Footed Lightning Being)",
+      "gana": "Manushya",
+      "index": 24,
+      "interpretation": "Aquarius–Pisces boundary mansion (20°00′ Kumbha–3°20′ Meena): scorching idealism, austere penance, fierce honesty, and Janus-faced vision.",
+      "lord": "Jupiter",
+      "name": "Purva Bhadrapada",
+      "shakti": "Yajamana Udyamana (Elevating inner fire)",
+      "shortCode": "PBh",
+      "slug": "purva-bhadrapada",
+      "symbolName": "Sword Blade",
+      "vimshottariYears": 16,
+      "yogatra": "α Pegasi (Markab)"
+    },
+    {
+      "deity": "Ahir Budhnya (Serpent of Ocean Depths)",
+      "gana": "Manushya",
+      "index": 25,
+      "interpretation": "Deep-water Pisces mansion (3°20′–16°40′ Meena): contemplative composure, timeless patience, grounded compassion, and quiet oceanic depth.",
+      "lord": "Saturn",
+      "name": "Uttara Bhadrapada",
+      "shakti": "Varshodyamana (Monsoon rain stabilizing soil)",
+      "shortCode": "UBh",
+      "slug": "uttara-bhadrapada",
+      "symbolName": "Twin Serpents",
+      "vimshottariYears": 19,
+      "yogatra": "γ Pegasi / α Andromedae (Algenib / Alpheratz)"
+    },
+    {
+      "deity": "Pushan (Shepherd of Safe Journeys)",
+      "gana": "Deva",
+      "index": 26,
+      "interpretation": "Final lunar mansion closing the 360° circle (16°40′–30°00′ Meena): gentle guidance across boundaries, empathetic imagination, hospitality, and safe completion.",
+      "lord": "Mercury",
+      "name": "Revati",
+      "shakti": "Kshiradyapani (Nourishing safe passage home)",
+      "shortCode": "Rev",
+      "slug": "revati",
+      "symbolName": "Swimming Fish",
+      "vimshottariYears": 17,
+      "yogatra": "ζ Piscium (Revati Epoch Fiducial Star)"
+    }
+  ],
+  "signs": [
+    {
+      "astronomyNote": "Occupies 0°–30° ecliptic longitude starting at the March vernal equinoctial point in tropical coordinates (Sidereal Mesha aligns near ζ Piscium / Revati-Ashwini junction).",
+      "dayTriplicity": "Sun",
+      "detriment": "Venus",
+      "element": "Fire",
+      "exaltation": "Sun (19° Aries / 10° Vedic)",
+      "fall": "Saturn (21° Aries / 20° Vedic)",
+      "glyph": "♈",
+      "imageAsset": "assets/knowledge/sabian/aries.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg",
+      "index": 0,
+      "modality": "Cardinal (Chara)",
+      "modernRuler": null,
+      "name": "Aries",
+      "nightTriplicity": "Jupiter",
+      "overview": "Initiatory equinoctial fire sign governed by Mars: direct action, pioneering separation from inertia, courage under uncertainty, and Decans ordered by Mars, Sun, and Venus.",
+      "partTriplicity": "Saturn",
+      "plateTitle": "Aries & Musca Borealis",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Mesha",
+      "slug": "aries",
+      "traditionalRuler": "Mars"
+    },
+    {
+      "astronomyNote": "Occupies 30°–60° ecliptic longitude. Its stellar backdrop features the Hyades cluster, Aldebaran (α Tauri), and the Pleiades open cluster (η Tauri / Krittika).",
+      "dayTriplicity": "Venus",
+      "detriment": "Mars",
+      "element": "Earth",
+      "exaltation": "Moon (3° Taurus)",
+      "fall": "None (Trad.) / Uranus (Mod.)",
+      "glyph": "♉",
+      "imageAsset": "assets/knowledge/sabian/taurus.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg",
+      "index": 1,
+      "modality": "Fixed (Sthira)",
+      "modernRuler": null,
+      "name": "Taurus",
+      "nightTriplicity": "Moon",
+      "overview": "Fixed vernal earth sign governed by Venus and exalting the Moon: sensual stewardship, durable construction, rhythmic endurance, and fertile embodiment.",
+      "partTriplicity": "Mars",
+      "plateTitle": "Taurus",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Vrishabha",
+      "slug": "taurus",
+      "traditionalRuler": "Venus"
+    },
+    {
+      "astronomyNote": "Occupies 60°–90° ecliptic longitude terminating at the northern summer solstice (90° = 0° Cancer). Hosts the galactic anticenter region.",
+      "dayTriplicity": "Saturn",
+      "detriment": "Jupiter",
+      "element": "Air",
+      "exaltation": "North Node / Rahu (Trad. Vedic 20°)",
+      "fall": "South Node / Ketu (Trad. Vedic)",
+      "glyph": "♊",
+      "imageAsset": "assets/knowledge/sabian/gemini.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg",
+      "index": 2,
+      "modality": "Mutable (Dvisvabhava)",
+      "modernRuler": null,
+      "name": "Gemini",
+      "nightTriplicity": "Mercury",
+      "overview": "Double-bodied spring air sign governed by Mercury: articulation, comparative symmetry, translation between viewpoints, and nimble pattern synthesis.",
+      "partTriplicity": "Jupiter",
+      "plateTitle": "Gemini",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Mithuna",
+      "slug": "gemini",
+      "traditionalRuler": "Mercury"
+    },
+    {
+      "astronomyNote": "Begins at 90° ecliptic longitude (summer solstice in the Northern Hemisphere) and spans 90°–120°. Contains the Beehive Cluster (M44 / Pushya).",
+      "dayTriplicity": "Venus",
+      "detriment": "Saturn",
+      "element": "Water",
+      "exaltation": "Jupiter (15° Cancer / 5° Vedic)",
+      "fall": "Mars (28° Cancer)",
+      "glyph": "♋",
+      "imageAsset": "assets/knowledge/sabian/cancer.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg",
+      "index": 3,
+      "modality": "Cardinal (Chara)",
+      "modernRuler": null,
+      "name": "Cancer",
+      "nightTriplicity": "Mars",
+      "overview": "Solstitial cardinal water sign ruled by the Moon and exalting Jupiter: protective containment, ancestral continuity, tidal attunement, and nurturing shelter.",
+      "partTriplicity": "Moon",
+      "plateTitle": "Cancer",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Karka",
+      "slug": "cancer",
+      "traditionalRuler": "Moon"
+    },
+    {
+      "astronomyNote": "Spans 120°–150° ecliptic longitude, anchored visually in sidereal sky by the royal star Regulus (α Leonis / Magha).",
+      "dayTriplicity": "Sun",
+      "detriment": "Saturn (Trad.), Uranus (Mod.)",
+      "element": "Fire",
+      "exaltation": "None (Trad.)",
+      "fall": "None (Trad.)",
+      "glyph": "♌",
+      "imageAsset": "assets/knowledge/sabian/leo.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg",
+      "index": 4,
+      "modality": "Fixed (Sthira)",
+      "modernRuler": null,
+      "name": "Leo",
+      "nightTriplicity": "Jupiter",
+      "overview": "Fixed high-summer fire sign ruled by the Sun: central radiance, creative sovereignty, magnanimous leadership, and warm self-authenticity.",
+      "partTriplicity": "Saturn",
+      "plateTitle": "Leo Major & Leo Minor",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Simha",
+      "slug": "leo",
+      "traditionalRuler": "Sun"
+    },
+    {
+      "astronomyNote": "Spans 150°–180° ecliptic longitude leading into the September equinox (180° = 0° Libra). Home to bright star Spica (α Virginis / Chitra).",
+      "dayTriplicity": "Venus",
+      "detriment": "Jupiter, Neptune (Mod.)",
+      "element": "Earth",
+      "exaltation": "Mercury (15° Virgo)",
+      "fall": "Venus (27° Virgo)",
+      "glyph": "♍",
+      "imageAsset": "assets/knowledge/sabian/virgo.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg",
+      "index": 5,
+      "modality": "Mutable (Dvisvabhava)",
+      "modernRuler": null,
+      "name": "Virgo",
+      "nightTriplicity": "Moon",
+      "overview": "Double-bodied late-summer earth sign where Mercury rules both domicile and exaltation: discernment, diagnostic craft, refinement, and orderly service.",
+      "partTriplicity": "Mars",
+      "plateTitle": "Virgo",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Kanya",
+      "slug": "virgo",
+      "traditionalRuler": "Mercury"
+    },
+    {
+      "astronomyNote": "Begins at 180° ecliptic longitude (September equinox in tropical coordinates) and spans 180°–210°.",
+      "dayTriplicity": "Saturn",
+      "detriment": "Mars",
+      "element": "Air",
+      "exaltation": "Saturn (21° Libra / 20° Vedic)",
+      "fall": "Sun (19° Libra / 10° Vedic)",
+      "glyph": "♎",
+      "imageAsset": "assets/knowledge/sabian/libra.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg",
+      "index": 6,
+      "modality": "Cardinal (Chara)",
+      "modernRuler": null,
+      "name": "Libra",
+      "nightTriplicity": "Mercury",
+      "overview": "Equinoctial cardinal air sign governed by Venus and exalting Saturn: contractual equilibrium, aesthetic proportion, diplomacy, and structured reciprocity.",
+      "partTriplicity": "Jupiter",
+      "plateTitle": "Libra",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Tula",
+      "slug": "libra",
+      "traditionalRuler": "Venus"
+    },
+    {
+      "astronomyNote": "Spans 210°–240° ecliptic longitude. Passes through the southern Milky Way near red supergiant Antares (α Scorpii / Jyeshtha).",
+      "dayTriplicity": "Venus",
+      "detriment": "Venus",
+      "element": "Water",
+      "exaltation": "None (Trad.) / Ketu (Vedic var.)",
+      "fall": "Moon (3° Scorpio)",
+      "glyph": "♏",
+      "imageAsset": "assets/knowledge/sabian/scorpio.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg",
+      "index": 7,
+      "modality": "Fixed (Sthira)",
+      "modernRuler": "Pluto",
+      "name": "Scorpio",
+      "nightTriplicity": "Mars",
+      "overview": "Fixed autumn water sign governed traditionally by Mars (with Pluto as modern co-ruler): depth investigation, alchemical intensity, strategic focus, and resilient bond-forming.",
+      "partTriplicity": "Moon",
+      "plateTitle": "Scorpio",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Vrishchika",
+      "slug": "scorpio",
+      "traditionalRuler": "Mars"
+    },
+    {
+      "astronomyNote": "Spans 240°–270° ecliptic longitude leading to the December winter solstice and sweeping across Sagittarius A* (Galactic Center at ~27° tropical Sagittarius).",
+      "dayTriplicity": "Sun",
+      "detriment": "Mercury",
+      "element": "Fire",
+      "exaltation": "South Node / Ketu (Vedic)",
+      "fall": "North Node / Rahu (Vedic)",
+      "glyph": "♐",
+      "imageAsset": "assets/knowledge/sabian/sagittarius.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis,_Microscopium,_and_Telescopium.png",
+      "index": 8,
+      "modality": "Mutable (Dvisvabhava)",
+      "modernRuler": null,
+      "name": "Sagittarius",
+      "nightTriplicity": "Jupiter",
+      "overview": "Double-bodied fire sign ruled by Jupiter: cosmological horizon-seeking, synthesis of law and philosophy, long-range navigation, and optimistic teaching.",
+      "partTriplicity": "Saturn",
+      "plateTitle": "Sagittarius, Corona Australis & Telescopium",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Dhanu",
+      "slug": "sagittarius",
+      "traditionalRuler": "Jupiter"
+    },
+    {
+      "astronomyNote": "Begins at 270° ecliptic longitude (Tropic of Capricorn / December solstice in tropical coordinates) and spans 270°–300°.",
+      "dayTriplicity": "Venus",
+      "detriment": "Moon",
+      "element": "Earth",
+      "exaltation": "Mars (28° Capricorn)",
+      "fall": "Jupiter (15° Capricorn / 5° Vedic)",
+      "glyph": "♑",
+      "imageAsset": "assets/knowledge/sabian/capricorn.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg",
+      "index": 9,
+      "modality": "Cardinal (Chara)",
+      "modernRuler": null,
+      "name": "Capricorn",
+      "nightTriplicity": "Moon",
+      "overview": "Solstitial cardinal earth sign governed by Saturn and exalting Mars: institutional architecture, disciplined climbing, strategic austerity, and long-horizon mastery.",
+      "partTriplicity": "Mars",
+      "plateTitle": "Capricornus",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Makara",
+      "slug": "capricorn",
+      "traditionalRuler": "Saturn"
+    },
+    {
+      "astronomyNote": "Spans 300°–330° ecliptic longitude across a region rich in ancient water constellations (Aquarius / Shatabhisha / Dhanishtha).",
+      "dayTriplicity": "Saturn",
+      "detriment": "Sun",
+      "element": "Air",
+      "exaltation": "None (Trad.)",
+      "fall": "None (Trad.)",
+      "glyph": "♒",
+      "imageAsset": "assets/knowledge/sabian/aquarius.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius,_Piscis_Australis_%26_Ballon_Aerostatique.jpg",
+      "index": 10,
+      "modality": "Fixed (Sthira)",
+      "modernRuler": "Uranus",
+      "name": "Aquarius",
+      "nightTriplicity": "Mercury",
+      "overview": "Fixed winter air sign governed traditionally by Saturn (with Uranus as modern co-ruler): systemic distributive vision, civic networks, objective reform, and shared commons.",
+      "partTriplicity": "Jupiter",
+      "plateTitle": "Aquarius & Piscis Australis",
+      "polarity": "Masculine / Diurnal",
+      "sanskritName": "Kumbha",
+      "slug": "aquarius",
+      "traditionalRuler": "Saturn"
+    },
+    {
+      "astronomyNote": "Spans the final 30° of the ecliptic (330°–360°), returning full circle to the vernal equinoctial point at 0° Aries.",
+      "dayTriplicity": "Venus",
+      "detriment": "Mercury",
+      "element": "Water",
+      "exaltation": "Venus (27° Pisces)",
+      "fall": "Mercury (15° Pisces)",
+      "glyph": "♓",
+      "imageAsset": "assets/knowledge/sabian/pisces.jpg",
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg",
+      "index": 11,
+      "modality": "Mutable (Dvisvabhava)",
+      "modernRuler": "Neptune",
+      "name": "Pisces",
+      "nightTriplicity": "Mars",
+      "overview": "Double-bodied water sign governed traditionally by Jupiter (modern Neptune) and exalting Venus: oceanic boundary dissolution, poetic compassion, synthesis, and release before Aries renewal.",
+      "partTriplicity": "Moon",
+      "plateTitle": "Pisces",
+      "polarity": "Feminine / Nocturnal",
+      "sanskritName": "Meena",
+      "slug": "pisces",
+      "traditionalRuler": "Jupiter"
+    }
+  ],
+  "vargas": [
+    {
+      "code": "D1",
+      "divisor": 1,
+      "englishName": "Main Birth Chart",
+      "group": "shodashavarga",
+      "sanskritName": "Rashi",
+      "traditionalDomain": "Self & Body"
+    },
+    {
+      "code": "D2",
+      "divisor": 2,
+      "englishName": "Wealth & Sustenance",
+      "group": "shodashavarga",
+      "sanskritName": "Hora",
+      "traditionalDomain": "Wealth & Family"
+    },
+    {
+      "code": "D3",
+      "divisor": 3,
+      "englishName": "Siblings & Courage",
+      "group": "shodashavarga",
+      "sanskritName": "Drekkana",
+      "traditionalDomain": "Courage & Siblings"
+    },
+    {
+      "code": "D4",
+      "divisor": 4,
+      "englishName": "Property & Fortune",
+      "group": "shodashavarga",
+      "sanskritName": "Chaturthamsha",
+      "traditionalDomain": "Home & Assets"
+    },
+    {
+      "code": "D5",
+      "divisor": 5,
+      "englishName": "Fame & Authority",
+      "group": "sub_varga",
+      "sanskritName": "Panchamsha",
+      "traditionalDomain": "Merit & Authority"
+    },
+    {
+      "code": "D6",
+      "divisor": 6,
+      "englishName": "Health & Obstacles",
+      "group": "sub_varga",
+      "sanskritName": "Shashthamsha",
+      "traditionalDomain": "Debts & Illness"
+    },
+    {
+      "code": "D7",
+      "divisor": 7,
+      "englishName": "Children & Progeny",
+      "group": "shodashavarga",
+      "sanskritName": "Saptamsha",
+      "traditionalDomain": "Progeny & Creativity"
+    },
+    {
+      "code": "D8",
+      "divisor": 8,
+      "englishName": "Longevity & Trials",
+      "group": "sub_varga",
+      "sanskritName": "Ashtamsha",
+      "traditionalDomain": "Longevity & Crises"
+    },
+    {
+      "code": "D9",
+      "divisor": 9,
+      "englishName": "Dharma, Marriage & Inner Strength",
+      "group": "shodashavarga",
+      "sanskritName": "Navamsha",
+      "traditionalDomain": "Spouse & Dharma"
+    },
+    {
+      "code": "D10",
+      "divisor": 10,
+      "englishName": "Career & Status",
+      "group": "shodashavarga",
+      "sanskritName": "Dashamsha",
+      "traditionalDomain": "Karma & Career"
+    },
+    {
+      "code": "D12",
+      "divisor": 12,
+      "englishName": "Parents & Lineage",
+      "group": "shodashavarga",
+      "sanskritName": "Dwadashamsha",
+      "traditionalDomain": "Parents & Ancestors"
+    },
+    {
+      "code": "D16",
+      "divisor": 16,
+      "englishName": "Vehicles & Comforts",
+      "group": "shodashavarga",
+      "sanskritName": "Shodashamsha",
+      "traditionalDomain": "Conveyances & Joy"
+    },
+    {
+      "code": "D20",
+      "divisor": 20,
+      "englishName": "Spiritual Practice",
+      "group": "shodashavarga",
+      "sanskritName": "Vimshamsha",
+      "traditionalDomain": "Upasana & Devotion"
+    },
+    {
+      "code": "D24",
+      "divisor": 24,
+      "englishName": "Education & Learning",
+      "group": "shodashavarga",
+      "sanskritName": "Chaturvimshamsha",
+      "traditionalDomain": "Siddha Vidya & Study"
+    },
+    {
+      "code": "D27",
+      "divisor": 27,
+      "englishName": "Physical & Mental Strength",
+      "group": "shodashavarga",
+      "sanskritName": "Saptavimshamsha",
+      "traditionalDomain": "Bala & Stamina"
+    },
+    {
+      "code": "D30",
+      "divisor": 30,
+      "englishName": "Misfortunes & Remedies",
+      "group": "shodashavarga",
+      "sanskritName": "Trimshamsha",
+      "traditionalDomain": "Arishta & Protection"
+    },
+    {
+      "code": "D40",
+      "divisor": 40,
+      "englishName": "Maternal Legacy & Auspiciousness",
+      "group": "shodashavarga",
+      "sanskritName": "Khavedamsha",
+      "traditionalDomain": "Khaveda Auspiciousness"
+    },
+    {
+      "code": "D45",
+      "divisor": 45,
+      "englishName": "Paternal Legacy & Character",
+      "group": "shodashavarga",
+      "sanskritName": "Akshavedamsha",
+      "traditionalDomain": "Akshaveda Conduct"
+    },
+    {
+      "code": "D60",
+      "divisor": 60,
+      "englishName": "Past Karma & Root Destiny",
+      "group": "shodashavarga",
+      "sanskritName": "Shashtiamsha",
+      "traditionalDomain": "Past-Life Karma"
+    },
+    {
+      "code": "D81",
+      "divisor": 81,
+      "englishName": "Nava-Navamsha Micro-Harmony",
+      "group": "research",
+      "sanskritName": "Navanavamsha",
+      "traditionalDomain": "Subtle Harmony"
+    },
+    {
+      "code": "D108",
+      "divisor": 108,
+      "englishName": "Ashtottaramsha Fate",
+      "group": "research",
+      "sanskritName": "Ashtottaramsha",
+      "traditionalDomain": "108-Fold Destiny"
+    },
+    {
+      "code": "D150",
+      "divisor": 150,
+      "englishName": "Nadiamsha Subtle Timing",
+      "group": "research",
+      "sanskritName": "Nadiamsha",
+      "traditionalDomain": "Subtle Birth-Clock"
+    }
+  ]
+}

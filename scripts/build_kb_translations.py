@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+"""Build localized PARABOLA knowledgebase packs and welcome strings.
+
+The English knowledgebase is canonical. This script translates the curated
+`assets/knowledge/kb_expansions.json` notes (and the article fields for the
+procedurally generated decan / nakshatra / sign / house articles) into every
+non-English UI language, and adds the first-install welcome copy to the ARB
+files.
+
+It is resumable: each API response is cached by language + source hash under
+`build/kb_translation_cache/`. Re-running only translates what changed.
+
+Usage:
+  scripts/build_kb_translations.py --languages es,fr
+  scripts/build_kb_translations.py --only-kb
+  scripts/build_kb_translations.py --only-welcome
+  scripts/build_kb_translations.py --force
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+KB_DIR = ROOT / "flutter_ui" / "assets" / "l10n"
+ARB_DIR = ROOT / "flutter_ui" / "lib" / "l10n"
+EXPANSIONS = ROOT / "assets" / "knowledge" / "kb_expansions.json"
+CACHE_DIR = ROOT / "build" / "kb_translation_cache"
+SOURCE_CACHE = ROOT / "build" / "kb_en_articles.json"
+PROMPT_VERSION = "kb-i18n-2026-12-06-v1"
+
+LANG_NAMES = {
+    "es": "Spanish",
+    "fr": "French",
+    "ja": "Japanese",
+    "el": "Greek",
+    "ru": "Russian",
+    "ar": "Arabic",
+    "pt_BR": "Brazilian Portuguese",
+    "pt": "Portuguese",
+    "hi": "Hindi",
+    "bn": "Bengali",
+    "mr": "Marathi",
+    "ta": "Tamil",
+    "zh": "Simplified Chinese",
+    "zh_Hans": "Simplified Chinese",
+    "zh_Hant": "Traditional Chinese",
+    "ko": "Korean",
+}
+
+WELCOME_KEYS = [
+    "welcomeSkip",
+    "welcomeNext",
+    "welcomeBegin",
+    "welcomePage1Title",
+    "welcomePage1Body",
+    "welcomePage2Title",
+    "welcomePage2Body",
+    "welcomePage3Title",
+    "welcomePage3Body",
+    "welcomePage4Title",
+    "welcomePage4Body",
+    "welcomePage5Title",
+    "welcomePage5Body",
+    "welcomePage6Title",
+    "welcomePage6Body",
+]
+
+_print_lock = threading.Lock()
+_api_lock = threading.BoundedSemaphore(int(os.environ.get("KB_I18N_WORKERS", "6")))
+# Each batch merges into its language pack; without a lock two finished batches
+# would read-modify-write the same JSON and silently drop one another's entries.
+_merge_lock = threading.Lock()
+
+
+def log(msg: str) -> None:
+    with _print_lock:
+        print(msg, flush=True)
+
+
+def api_key() -> str:
+    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if key:
+        return key
+    for cfg in (
+        Path.home() / ".config" / "opencode" / "opencode.json",
+        Path.home() / ".config" / "opencode" / "opencode.json.bak-before-lumi",
+    ):
+        try:
+            data = json.loads(cfg.read_text())
+            key = (
+                data.get("provider", {})
+                .get("deepseek-coding-plan", {})
+                .get("options", {})
+                .get("apiKey", "")
+            )
+            if key:
+                return key
+        except Exception:
+            pass
+    raise SystemExit(
+        "No DeepSeek API key. Set DEEPSEEK_API_KEY or configure OpenCode's provider."
+    )
+
+
+def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str:
+    key = api_key()
+    payload = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.15,
+        "max_tokens": max_tokens,
+        "reasoning_effort": "none",
+    }
+    req = urllib.request.Request(
+        "https://api.deepseekv4pro.com/v1/chat/completions",
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+        },
+    )
+    last_err: Exception | None = None
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                data = json.load(resp)
+            return data["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", "replace")[:500]
+            except Exception:
+                pass
+            if exc.code in (429, 500, 502, 503, 504):
+                time.sleep(2 ** attempt + 1)
+                continue
+            raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
+        except Exception as exc:  # network hiccup
+            last_err = exc
+            time.sleep(2 ** attempt + 1)
+    raise RuntimeError(f"translation request failed: {last_err}")
+
+
+def extract_json(text: str) -> Any:
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.I)
+    text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start >= 0 and end > start:
+            return json.loads(text[start : end + 1])
+        start = text.find("[")
+        end = text.rfind("]")
+        if start >= 0 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
+def source_articles(force: bool) -> dict[str, dict[str, Any]]:
+    if SOURCE_CACHE.exists() and not force:
+        try:
+            return json.loads(SOURCE_CACHE.read_text())
+        except Exception:
+            pass
+    binary = ROOT / "target" / "debug" / "parabola"
+    if not binary.exists():
+        binary = ROOT / "target" / "release" / "parabola"
+    if binary.exists():
+        import subprocess
+
+        raw = subprocess.check_output(
+            [str(binary), "kb", "list", "--json"], text=True
+        )
+        articles = json.loads(raw)
+    else:
+        import subprocess
+
+        raw = subprocess.check_output(
+            ["cargo", "run", "--quiet", "--bin", "parabola", "--", "kb", "list", "--json"],
+            cwd=ROOT,
+            text=True,
+        )
+        articles = json.loads(raw)
+    by_slug = {a["slug"]: a for a in articles if isinstance(a, dict) and a.get("slug")}
+    SOURCE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    SOURCE_CACHE.write_text(json.dumps(by_slug, ensure_ascii=False, indent=2))
+    return by_slug
+
+
+def translation_prompt(language: str) -> str:
+    return (
+        f"You are a precise literary and technical translator for PARABOLA, an astrology application. "
+        f"Translate the JSON payload from English into {language}.\n"
+        "Rules:\n"
+        "- Preserve every slug, key name, array order, paragraph break, number, degree, glyph, "
+        "date, book title, author name and tradition name.\n"
+        "- Use the standard astrology vocabulary of the target language. If no settled local term "
+        "exists, give a short local rendering and keep the English term in parentheses on first use.\n"
+        "- Translate meaning-bearing prose only. Never add commentary, headings, or extra items.\n"
+        "- The input is a JSON object {\"items\": [...]}. Return exactly one JSON object "
+        "{\"items\": [...]} with the same number of items, the same order and the same keys. "
+        "No markdown fences and no prose outside the JSON."
+    )
+
+
+def translate_batch(
+    lang: str,
+    items: list[dict[str, Any]],
+    model: str,
+    force: bool,
+    max_tokens: int,
+) -> list[dict[str, Any]]:
+    payload = json.dumps({"items": items}, ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256(
+        (PROMPT_VERSION + "|" + lang + "|" + payload).encode("utf-8")
+    ).hexdigest()
+    cache = CACHE_DIR / f"{lang}-{digest}.json"
+    if cache.exists() and not force:
+        try:
+            return json.loads(cache.read_text())["items"]
+        except Exception:
+            pass
+
+    prompt = translation_prompt(LANG_NAMES.get(lang, lang))
+    text = None
+    for attempt in range(3):
+        with _api_lock:
+            text = call_api(
+                [
+                    {"role": "system", "content": prompt},
+                    {
+                        "role": "user",
+                        "content": json.dumps({"items": items}, ensure_ascii=False),
+                    },
+                ],
+                max_tokens=max_tokens,
+                model=model,
+            )
+        try:
+            parsed = extract_json(text)
+            out = parsed.get("items") if isinstance(parsed, dict) else parsed
+            if isinstance(out, list) and len(out) == len(items):
+                # Structural validation: slugs and text-bearing keys must exist.
+                for src, dst in zip(items, out):
+                    if not isinstance(dst, dict) or dst.get("slug") != src.get("slug"):
+                        raise ValueError("slug/order mismatch")
+                    for key in ("disambiguation", "inDepth", "title", "subtitle",
+                                "astronomy", "astrology", "preparationNotes"):
+                        if src.get(key) and not str(dst.get(key, "")).strip():
+                            raise ValueError(f"empty {key} for {src.get('slug')}")
+                    src_amb = src.get("ambiguities") or []
+                    dst_amb = dst.get("ambiguities") or []
+                    if len(src_amb) != len(dst_amb):
+                        raise ValueError("ambiguity count mismatch")
+                    for sa, da in zip(src_amb, dst_amb):
+                        if len(sa.get("meanings") or []) != len(da.get("meanings") or []):
+                            raise ValueError("ambiguity meaning count mismatch")
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                cache.write_text(
+                    json.dumps({"items": out}, ensure_ascii=False, indent=2)
+                )
+                return out
+        except Exception as exc:
+            if attempt == 2:
+                raise RuntimeError(
+                    f"{lang}: translation validation failed: {exc}\n{(text or '')[:800]}"
+                ) from exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError("unreachable")
+
+
+def kb_items(
+    expansions: dict[str, Any],
+    articles: dict[str, Any],
+    pack: dict[str, Any],
+) -> list[dict[str, Any]]:
+    existing = pack.get("articles") or {}
+    items = []
+    for slug, exp in expansions.items():
+        item: dict[str, Any] = {
+            "slug": slug,
+            "disambiguation": exp.get("disambiguation", ""),
+            "inDepth": exp.get("inDepth", ""),
+            "ambiguities": [
+                {
+                    "term": a.get("term", ""),
+                    "meanings": [
+                        {
+                            "traditionOrAuthor": m.get("traditionOrAuthor", ""),
+                            "meaning": m.get("meaning", ""),
+                        }
+                        for m in (a.get("meanings") or [])
+                    ],
+                }
+                for a in (exp.get("ambiguities") or [])
+            ],
+        }
+        if slug not in existing and slug in articles:
+            art = articles[slug]
+            for key in ("title", "subtitle", "astronomy", "astrology", "preparationNotes"):
+                if art.get(key):
+                    item[key] = art[key]
+        items.append(item)
+    return items
+
+
+def chunked(seq: list[Any], size: int):
+    for i in range(0, len(seq), size):
+        yield seq[i : i + size]
+
+
+def translate_kb(
+    languages: list[str],
+    model: str,
+    batch_size: int,
+    force: bool,
+) -> None:
+    expansions = json.loads(EXPANSIONS.read_text())
+    articles = source_articles(force)
+    tasks = []
+    for lang in languages:
+        pack_path = KB_DIR / f"kb_{lang}.json"
+        if not pack_path.exists():
+            log(f"skip {lang}: {pack_path.name} missing")
+            continue
+        pack = json.loads(pack_path.read_text())
+        items = kb_items(expansions, articles, pack)
+        for batch in chunked(items, batch_size):
+            tasks.append((lang, batch))
+    log(f"KB: {len(tasks)} batches across {len(languages)} language(s)")
+
+    def run(task):
+        lang, batch = task
+        return lang, batch, translate_batch(
+            lang,
+            batch,
+            model=model,
+            force=force,
+            max_tokens=max(6000, batch_size * 3500 + 2000),
+        )
+
+    completed = 0
+    failed: list[tuple[str, list[dict[str, Any]]]] = []
+    with concurrent.futures.ThreadPoolExecutor(
+        max_workers=int(os.environ.get("KB_I18N_WORKERS", "6"))
+    ) as pool:
+        futures = {pool.submit(run, task): task for task in tasks}
+        for fut in concurrent.futures.as_completed(futures):
+            task = futures[fut]
+            try:
+                lang, batch, out = fut.result()
+            except Exception as exc:
+                failed.append(task)
+                log(f"KB FAILED {task[0]} ({len(task[1])} items): {exc}")
+                continue
+            completed += 1
+            log(f"KB {completed}/{len(tasks)}: {lang} {len(batch)} item(s)")
+            with _merge_lock:
+                merge_kb(lang, out)
+
+    if failed:
+        log(f"Retrying {len(failed)} failed batch(es) sequentially...")
+        still_failed = []
+        for task in failed:
+            try:
+                lang, batch, out = run(task)
+            except Exception as exc:
+                still_failed.append(task)
+                log(f"KB RETRY FAILED {lang}: {exc}")
+                continue
+            with _merge_lock:
+                merge_kb(lang, out)
+        if still_failed:
+            raise SystemExit(
+                f"{len(still_failed)} translation batch(es) failed; rerun to retry "
+                "(successful batches are cached)."
+            )
+
+    log("KB translations written.")
+
+
+def merge_kb(lang: str, items: list[dict[str, Any]]) -> None:
+    pack_path = KB_DIR / f"kb_{lang}.json"
+    pack = json.loads(pack_path.read_text())
+    expansions = pack.setdefault("expansions", {})
+    articles = pack.setdefault("articles", {})
+    for item in items:
+        slug = item["slug"]
+        expansions[slug] = {
+            "disambiguation": item.get("disambiguation", ""),
+            "inDepth": item.get("inDepth", ""),
+            "ambiguities": item.get("ambiguities", []),
+        }
+        if any(item.get(k) for k in ("title", "subtitle", "astronomy", "astrology", "preparationNotes")):
+            entry = articles.setdefault(slug, {})
+            for key in ("title", "subtitle", "astronomy", "astrology", "preparationNotes"):
+                if item.get(key):
+                    entry[key] = item[key]
+    tmp = pack_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n")
+    tmp.replace(pack_path)
+
+
+def translate_welcome(languages: list[str], model: str, force: bool) -> None:
+    en_path = ARB_DIR / "app_en.arb"
+    en = json.loads(en_path.read_text())
+    source = {k: en[k] for k in WELCOME_KEYS if k in en}
+    missing = [k for k in WELCOME_KEYS if k not in source]
+    if missing:
+        raise SystemExit(f"app_en.arb is missing welcome keys: {missing}")
+
+    write_lock = threading.Lock()
+
+    def run(lang: str):
+        text = translate_batch(
+            lang,
+            [{"slug": "__welcome__", **source}],
+            model=model,
+            force=force,
+            max_tokens=4000,
+        )[0]
+        return lang, text
+
+    targets = []
+    for lang in languages:
+        for name in (f"app_{lang}.arb",):
+            path = ARB_DIR / name
+            if path.exists():
+                targets.append((lang, path))
+    log(f"ARB: {len(targets)} welcome target(s)")
+
+    with concurrent.futures.ThreadPoolExecutor(
+        max_workers=int(os.environ.get("KB_I18N_WORKERS", "6"))
+    ) as pool:
+        futures = [pool.submit(run, lang) for lang, _ in targets]
+        for fut in concurrent.futures.as_completed(futures):
+            lang, text = fut.result()
+            for _, path in targets:
+                if path.name == f"app_{lang}.arb":
+                    with write_lock:
+                        add_welcome_keys(path, text)
+                    log(f"ARB welcome: {path.name}")
+
+
+def add_welcome_keys(path: Path, translated: dict[str, Any]) -> None:
+    text = path.read_text()
+    try:
+        current = json.loads(text)
+    except Exception:
+        current = {}
+    missing = [k for k in WELCOME_KEYS if k not in current]
+    if not missing:
+        return
+    anchor = '"profileWelcomeSubtitle":'
+    lines = []
+    for key in missing:
+        val = translated.get(key, "")
+        if not val:
+            continue
+        lines.append(f'  {json.dumps(key)}: {json.dumps(val, ensure_ascii=False)},')
+    if not lines:
+        return
+    block = "\n".join(lines) + "\n"
+    if anchor in text:
+        # Insert after the line containing the anchor.
+        idx = text.index(anchor)
+        end = text.index("\n", idx)
+        text = text[: end + 1] + block + text[end + 1 :]
+    else:
+        idx = text.rfind("}")
+        text = text[:idx] + block + text[idx:]
+    json.loads(text)
+    path.write_text(text)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--languages",
+        default="",
+        help="Comma-separated target codes (default: every kb_*.json except English).",
+    )
+    parser.add_argument("--only-kb", action="store_true")
+    parser.add_argument("--only-welcome", action="store_true")
+    parser.add_argument("--force", action="store_true", help="Ignore the response cache.")
+    parser.add_argument("--batch-size", type=int, default=3)
+    parser.add_argument("--model", default="deepseek-v4-flash")
+    args = parser.parse_args()
+
+    if args.only_kb and args.only_welcome:
+        parser.error("choose one of --only-kb / --only-welcome")
+
+    if args.languages.strip():
+        languages = [s.strip() for s in args.languages.split(",") if s.strip()]
+    else:
+        languages = sorted(
+            p.stem.removeprefix("kb_")
+            for p in KB_DIR.glob("kb_*.json")
+            if p.stem != "kb_en"
+        )
+    # Always include the ARB-only aliases when translating welcome copy.
+    welcome_langs = sorted(set(languages + ["pt", "zh"]))
+
+    if not args.only_welcome:
+        translate_kb(
+            languages,
+            model=args.model,
+            batch_size=args.batch_size,
+            force=args.force,
+        )
+    if not args.only_kb:
+        translate_welcome(welcome_langs, model=args.model, force=args.force)
+
+
+if __name__ == "__main__":
+    main()

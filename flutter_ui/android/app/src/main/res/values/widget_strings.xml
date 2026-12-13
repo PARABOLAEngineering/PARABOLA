@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parabola_widget_small_desc">Compact Vedic/Tropical Sky &amp; Muhurta Pulse (2x2)</string>
+    <string name="parabola_widget_medium_desc">Daily Panchanga, Rahu Kaal &amp; Cosmic Pulse (4x2)</string>
+    <string name="parabola_widget_large_desc">Full Vedic &amp; Tropical Observatory Dashboard (4x4)</string>
+</resources>

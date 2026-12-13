@@ -1,0 +1,46 @@
+//! PARABOLA core, store layer (see tools/layers/layers.toml).
+// Lower layers are re-exported so `crate::<module>` paths resolve in every layer.
+pub use parabola_astro::*;
+
+pub mod accessibility;
+pub mod accessibility_prefs;
+pub mod audio_edit;
+pub mod backup;
+pub mod body_category_store;
+pub mod cases;
+pub mod cast;
+pub mod chart_code;
+pub mod datetime_input;
+pub mod election_store;
+pub mod export;
+pub mod feature_registry;
+pub mod importer;
+pub mod input;
+pub mod keymap;
+pub mod knowledge;
+pub mod knowledge_gemstones;
+pub mod knowledge_human_design;
+pub mod knowledge_tarot;
+pub mod numerology;
+pub mod knowledge_i18n;
+pub mod knowledge_model;
+pub mod knowledge_zodiac;
+pub mod lan_sync;
+pub mod link_store;
+pub mod media_production;
+pub mod motion_script;
+pub mod family_patterns;
+pub mod asteroid_dlc;
+pub mod notifications;
+pub mod patterns;
+pub mod profiles;
+pub mod rival_import;
+pub mod sabian;
+pub mod script_model;
+pub mod share;
+pub mod stickers;
+pub mod temporal_vault;
+pub mod timeline;
+pub mod ui_theme;
+pub mod vault_crypto;
+pub mod winding;

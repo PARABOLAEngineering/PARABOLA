@@ -1,0 +1,19 @@
+{
+  "adsHidePlacement": "Hide this placement",
+  "adsHideForNow": "Hide for now",
+  "adsTurnOffPlacements": "Turn off sponsor placements",
+  "adsPlacementsTurnedOff": "Sponsor placements are off. You can turn them back on in Support PARABOLA.",
+  "adsShowPlacementsTitle": "Show sponsor placements",
+  "adsShowPlacementsSubtitle": "Off unless you turn it on. When off, no ad network is contacted.",
+  "adsOptInTitle": "Show sponsor placements?",
+  "adsOptInBody": "This copy of PARABOLA can show small sponsor placements. They stay off unless you turn them on, and you can change this at any time in Support PARABOLA. Every feature works the same either way.",
+  "adsOptInMobileData": "If you say yes, ads come from Google AdMob. Google's consent form asks for your choice first where the law requires it, and AdMob may collect device identifiers and ad interactions. Nothing from your charts or vault is ever shared.",
+  "adsOptInDesktopData": "If you say yes, ads come from Flutter Ads (Voyant Networks), which receives a random ID made only for this app, your platform, your device type and the app's name. No cross-app tracking, and nothing from your charts or vault is ever shared.",
+  "adsOptInHouseData": "On this platform the only placement is a card from the Department, which loads nothing from the internet.",
+  "adsOptInNoData": "If you say no, no ad code runs and nothing is sent to any ad network.",
+  "adsOptInDecline": "Keep off",
+  "adsOptInAccept": "Turn on",
+  "adsOptInAccepted": "Sponsor placements are on. You can turn them off at any time in Support PARABOLA.",
+  "adsWhyAdsTitle": "Why ads?",
+  "adsWhyAdsSubtitle": "Opens deptoftheunseen.science"
+}

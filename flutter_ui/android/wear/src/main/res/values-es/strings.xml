@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish: neutral international Spanish with tú; terms follow docs/SPANISH_TRANSLATION_AUDIT.md. -->
+<resources>
+    <string name="tile_label">Cielo de PARABOLA</string>
+    <string name="complication_moon">Signo y fase de la Luna</string>
+    <string name="complication_hour">Hora planetaria</string>
+
+    <string name="label_moon">Luna</string>
+    <string name="label_phase">Fase</string>
+    <string name="label_hour">Hora planetaria</string>
+    <string name="label_lunation">Próxima lunación</string>
+    <string name="label_transit">Tu tránsito más cercano</string>
+    <string name="label_retro">Retrógrados</string>
+
+    <string name="moon_in">Luna en %1$s, %2$d°</string>
+    <string name="moon_in_spoken">Luna en %1$s, %2$d grados</string>
+    <string name="phase_line">%1$s, iluminada al %2$d%%</string>
+    <string name="hour_value">Hora %1$s</string>
+    <string name="hour_until">hasta las %1$s</string>
+    <string name="day_ruler">día %1$s</string>
+    <string name="hour_needs_location">Las horas planetarias necesitan una ubicación. Abre PARABOLA en el reloj.</string>
+    <string name="hour_polar">Hoy no hay horas planetarias en esta latitud</string>
+    <string name="new_moon">Luna nueva</string>
+    <string name="full_moon">Luna llena</string>
+    <string name="retro_none">Todos los planetas directos</string>
+    <string name="label_transit_for">Tránsito más cercano a %1$s</string>
+    <string name="vault_locked">Bóveda bloqueada. Los datos personales están ocultos.</string>
+    <string name="no_chart">No sigues ninguna carta. Elige una en la app.</string>
+    <string name="phone_data_age">Datos del teléfono de %1$s</string>
+    <string name="phone_data_stale">Los datos del teléfono están desactualizados (%1$s). Abre PARABOLA en tu teléfono.</string>
+    <string name="action_refresh">Actualizar desde el teléfono</string>
+    <string name="action_open_sky">Abrir el cielo actual en el teléfono</string>
+    <string name="action_open_chart">Abrir %1$s en el teléfono</string>
+    <string name="action_follow_heading">Seguir una carta</string>
+    <string name="action_follow_default">Tú (predeterminada)</string>
+    <string name="follow_current">%1$s, seguida</string>
+    <string name="sent_to_phone">Enviado a tu teléfono</string>
+    <string name="no_phone_link">Esta edición no tiene enlace con el teléfono. El reloj muestra su propio cielo.</string>
+    <string name="phone_unreachable">No se puede contactar con el teléfono. Vuelve a intentarlo cuando esté cerca.</string>
+
+    <string name="source_phone">Desde tu teléfono</string>
+    <string name="source_watch">Calculado en el reloj</string>
+    <string name="allow_location">Usar la ubicación del reloj para las horas planetarias</string>
+    <string name="location_set">Ubicación guardada para las horas planetarias</string>
+    <string name="location_unavailable">Aún no hay ubicación. Vuelve a intentarlo con el teléfono cerca o al aire libre.</string>
+
+    <string-array name="sign_names">
+        <item>Aries</item>
+        <item>Tauro</item>
+        <item>Géminis</item>
+        <item>Cáncer</item>
+        <item>Leo</item>
+        <item>Virgo</item>
+        <item>Libra</item>
+        <item>Escorpio</item>
+        <item>Sagitario</item>
+        <item>Capricornio</item>
+        <item>Acuario</item>
+        <item>Piscis</item>
+    </string-array>
+    <string-array name="sign_abbr">
+        <item>ARI</item>
+        <item>TAU</item>
+        <item>GÉM</item>
+        <item>CÁN</item>
+        <item>LEO</item>
+        <item>VIR</item>
+        <item>LIB</item>
+        <item>ESC</item>
+        <item>SAG</item>
+        <item>CAP</item>
+        <item>ACU</item>
+        <item>PIS</item>
+    </string-array>
+    <string-array name="planet_names">
+        <item>Sol</item>
+        <item>Luna</item>
+        <item>Marte</item>
+        <item>Mercurio</item>
+        <item>Júpiter</item>
+        <item>Venus</item>
+        <item>Saturno</item>
+    </string-array>
+    <string-array name="planet_of">
+        <item>del Sol</item>
+        <item>de la Luna</item>
+        <item>de Marte</item>
+        <item>de Mercurio</item>
+        <item>de Júpiter</item>
+        <item>de Venus</item>
+        <item>de Saturno</item>
+    </string-array>
+    <string-array name="phase_names">
+        <item>Luna nueva</item>
+        <item>Luna creciente</item>
+        <item>Cuarto creciente</item>
+        <item>Gibosa creciente</item>
+        <item>Luna llena</item>
+        <item>Gibosa menguante</item>
+        <item>Cuarto menguante</item>
+        <item>Luna menguante</item>
+    </string-array>
+</resources>

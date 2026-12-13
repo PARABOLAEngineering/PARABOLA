@@ -1,0 +1,683 @@
+{
+  "shellMomentSavingAs": "Saving this moment as",
+  "shellMomentSaveAsQuestion": "Save this moment as?",
+  "shellTabNewTab": "New Tab",
+  "shellTabChart": "Chart",
+  "shellTabCase": "Case",
+  "shellTabPlanetarium": "Planetarium",
+  "shellTabTimeline": "Timeline",
+  "shellTabPatternSearch": "Pattern Search",
+  "shellTabSiderealLab": "Sidereal Lab",
+  "shellTabMassImport": "Mass Import",
+  "shellTabYearEphemeris": "Year Ephemeris",
+  "shellTabZodiacalReleasing": "Zodiacal Releasing",
+  "shellTabAstrocartography": "Astrocartography",
+  "shellTabLunations": "Lunations",
+  "shellTabSkyCalendar": "Sky Calendar",
+  "shellTabAppearance": "Appearance",
+  "shellTabChartDefaults": "Chart Defaults",
+  "shellTabBackupSync": "Backup & Sync",
+  "shellAssignTabGroupTitle": "Assign Tab Group",
+  "shellGroupNameLabel": "Group Name (leave blank to clear)",
+  "shellGroupNameHint": "e.g. Case Study, Transits, Synod",
+  "shellClearGroup": "Clear Group",
+  "shellApply": "Apply",
+  "shellBiwheelNeedsAnotherTab": "Open another chart tab first to compare in a Biwheel.",
+  "shellCompareWith": "Compare \"{title}\" with...",
+  "shellDuplicateTab": "Duplicate Tab",
+  "shellUnpinTab": "Unpin Tab",
+  "shellPinTab": "Pin Tab",
+  "shellEditTabGroup": "Assign / Edit Tab Group",
+  "shellUnlinkEpochSync": "Unlink Epoch Time Sync",
+  "shellLinkEpochSync": "Link Epoch Time Across Panes",
+  "shellLinkEpochSyncHint": "Scrubbing/winding one linked chart updates sibling linked charts",
+  "shellOpenInSplitView": "Open Alongside in Split View",
+  "shellCompareInBiwheel": "Compare in Biwheel...",
+  "shellPopOutWindow": "Pop Out to New Desktop Window",
+  "shellMoveTabLeft": "Move Tab Left",
+  "shellMoveTabRight": "Move Tab Right",
+  "shellCloseTab": "Close Tab",
+  "shellCloseOtherTabs": "Close Other Unpinned Tabs",
+  "shellWorkspaceTabsCount": "Workspace Tabs ({count})",
+  "shellTabOptions": "Tab options",
+  "shellCloseTabTooltip": "Close tab",
+  "shellRecentlyClosedHeading": "RECENTLY CLOSED",
+  "shellReopen": "Reopen",
+  "shellToggleSplitView": "Toggle Split View",
+  "shellAllTabsTooltip": "All Tabs & Recently Closed ({count})",
+  "shellOpenNewWindow": "Open New Desktop Window",
+  "shellNewWindow": "New Window",
+  "shellSplitBanner": "Split: {left}  |  {right}",
+  "shellBiwheel": "Biwheel",
+  "shellSyncPanesTooltip": "Sync epoch winding across both panes",
+  "shellSwapPanes": "Swap Left & Right Panes",
+  "shellExitSplitView": "Exit Split View",
+  "shellNewTabLiveSky": "Live Sky Chart",
+  "shellNewTabLiveSkySub": "Current UTC sky wheel & transits",
+  "shellNewTabCastChart": "Cast New Chart",
+  "shellNewTabCastChartSub": "Natal, event, horary or sparse date",
+  "shellNewTabCasesVault": "Cases Vault",
+  "shellNewTabCasesVaultSub": "Browse all saved subjects & files",
+  "shellNewTabPlanetarium": "Live Planetarium",
+  "shellNewTabPlanetariumSub": "Local horizon, alt/az & bodies",
+  "shellNewTabTimeline": "Timeline Scrubber",
+  "shellNewTabTimelineSub": "Peak ZR, transits & progressions",
+  "shellNewTabSkyCalendarSub": "Stations, ingresses & Moons by month; export .ics",
+  "shellNewTabPatternsSub": "Exact synods, stations & signatures",
+  "shellNewTabMassImportSub": "Import AAF, Astro.com, Solar Fire, URLs",
+  "shellNewTabKbSub": "Houses, dignities, profections & firdaria",
+  "shellNewTabSiderealSub": "Precession, ayanamsha & benchmarks",
+  "shellNewTabHeading": "PARABOLA WORKSPACE • NEW TAB",
+  "shellRecentlyClosedTabsHeading": "RECENTLY CLOSED TABS",
+  "shellRecentCasesHeading": "RECENT CASES",
+  "shellRecentCaseSubtitle": "{category} • {count} chart(s)",
+  "shellOpenCaseInNewWindow": "Open Case in New Window",
+  "@shellCompareWith": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellWorkspaceTabsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellAllTabsTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellSplitBanner": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellRecentCaseSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellExportSavedLocally": "Saved locally -> {path}",
+  "shellExportLocalSaveFailed": "Local save failed: {error}",
+  "shellConnectGoogleDrive": "Connect Google Drive",
+  "shellConnectGoogleDriveBody": "Sign in to Google Drive in Vault Backup & Sync to upload exported files directly into your \"PARABOLA Exports\" folder.",
+  "shellOpenCloudSync": "Open Cloud Sync",
+  "shellUploadedToDrive": "Uploaded to Google Drive -> {file}",
+  "shellDriveUploadFailed": "Google Drive upload failed: {error}",
+  "shellShareOpened": "Opened share sheet for {file}",
+  "shellShareUnavailable": "Share unavailable on this platform.",
+  "shellShareFailed": "Share failed: {error}",
+  "shellSentToPeer": "Sent to peer -> {message}",
+  "shellDelivered": "Delivered",
+  "shellLanDeliveryFailed": "LAN delivery failed: {error}",
+  "shellExportSendTitle": "Export & Send Document",
+  "shellExportFormatHeading": "Format (CLI Parity)",
+  "shellFormatText": "Text",
+  "shellSaveLocally": "Save Locally",
+  "shellExportToDrive": "Export to Google Drive",
+  "shellConnectExportToDrive": "Connect & Export to Drive",
+  "shellShare": "Share",
+  "shellSendToPairedHeading": "Send to Paired Desktop / LAN Device",
+  "shellPairManage": "Pair / Manage",
+  "shellNoPairedPeers": "No paired PARABOLA instances yet. Tap \"Pair / Manage\" to intentionally pair with desktop over LAN WebSocket.",
+  "shellDestinationDevice": "Destination Paired Device",
+  "shellOpenImmediately": "Open immediately on destination screen",
+  "shellOpenOnPairedNow": "Open on Paired Device Now",
+  "shellSendToPaired": "Send to Paired Device",
+  "@shellExportSavedLocally": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellExportLocalSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellUploadedToDrive": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellDriveUploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellShareOpened": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellShareFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellSentToPeer": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellLanDeliveryFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shellCastingTo": "Casting to {device}",
+  "shellWideDisplay": "Wide Display",
+  "shellRemote": "Remote",
+  "shellUnfreeze": "Unfreeze",
+  "shellFreeze": "Freeze",
+  "shellDisconnectCast": "Disconnect cast",
+  "shellParabolaWideDisplay": "PARABOLA Wide Display",
+  "shellPeekPhoneUi": "Peek Phone UI",
+  "shellUnfreezeTv": "Unfreeze TV",
+  "shellFreezeTv": "Freeze TV",
+  "shellHideCases": "Hide Cases",
+  "shellLoadCase": "Load Case",
+  "shellDisconnect": "Disconnect",
+  "shellVaultCasesOnStage": "VAULT CASES ON STAGE",
+  "shellCast3dGlobe": "3D Globe",
+  "shellCastNightSky": "Night Sky",
+  "shellCastOrrery": "Orrery",
+  "shellTvStageView": "TV STAGE VIEW",
+  "shellPrevious": "Previous",
+  "shellNext": "Next",
+  "shellStageTrackpad": "STAGE TRACKPAD",
+  "shellTrackpadHint": "Drag to rotate TV Globe or Sky camera",
+  "shellZoomOut": "Zoom Out",
+  "shellZoomIn": "Zoom In",
+  "shellTimeWinding": "TIME WINDING",
+  "shellPlanetSpotlight": "PLANET SPOTLIGHT & OVERLAYS",
+  "shellLots": "Lots",
+  "shellSpotlightEmpty": "Step time or load a chart to spotlight planetary telemetry.",
+  "shellCastPickerOpened": "System cast / wireless display picker opened.",
+  "shellCastPickerMissing": "No native OS cast picker returned — use the LAN Smart-TV URL or Simulated TV Stage below.",
+  "shellCastStageTitle": "WIDE DISPLAY & TV CAST STAGE",
+  "shellCastStageSubtitle": "Cast full desktop view to a TV/Monitor & use your phone as a remote",
+  "shellCastSystemDisplay": "Chromecast / AirPlay / System Display",
+  "shellCastReceiversHeading": "WIFI CHROMECAST & AIRPLAY RECEIVERS",
+  "shellCastScanTooltip": "Scan LAN for Chromecast & AirPlay TVs",
+  "shellCastScanning": "Scanning subnet (mDNS _googlecast._tcp & _airplay._tcp)...",
+  "shellCastNoDevices": "No mDNS TVs answered yet. Tap Refresh or ensure phone & TV share one Wi-Fi subnet, or open the LAN TV URL below.",
+  "shellCastConnecting": "Connecting to {device}...",
+  "shellCast": "Cast",
+  "shellStopLanReceiver": "Stop LAN Smart-TV Web Receiver",
+  "shellStartLanReceiver": "Start LAN Smart-TV Web Receiver (FOSS)",
+  "shellLanUrlHint": "Open or scan in any Smart TV, Chromecast Google-TV browser, or Desktop on Wi-Fi:",
+  "shellConnectedWebTvs": "Connected Web TVs: {count}",
+  "shellCopyUrl": "Copy URL",
+  "shellCopiedUrl": "Copied {url}",
+  "shellRemoteMode": "Remote Mode",
+  "shellSimulateTv": "Simulate TV + Remote",
+  "shellPreviewTvStage": "Preview TV Stage",
+  "shellDisconnectStage": "Disconnect Active Stage",
+  "shellPairWsUrlLabel": "Pair Receiver WebSocket URL (optional)",
+  "shellConnectedAsRemote": "Connected as remote to {url}",
+  "shellCouldNotReach": "Could not reach {url}",
+  "shellPair": "Pair",
+  "@shellCastingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellCastConnecting": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellConnectedWebTvs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellCopiedUrl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellConnectedAsRemote": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellCouldNotReach": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shellAllLenses": "All Lenses",
+  "shellCustomize": "Customize",
+  "shellLensAstronomyOnly": "Astronomy Only",
+  "shellLensHellenistic": "Hellenistic + Astronomy",
+  "shellLensVedic": "Vedic + Astronomy",
+  "shellLensModern": "Modern + Uranian",
+  "shellAdjacentSystems": "Adjacent Systems",
+  "shellLensCounts": "{description} ({articles} entries • {notes} notes)",
+  "shellAdjacentSystemsNote": "Neighbouring systems such as Human Design and tarot are labelled separately from astrology and stay off until you switch them on from their article under Traditions in the Knowledgebase.",
+  "shellWallpaperSheetTitle": "Chart Wallpaper & Frosted Glass",
+  "shellReset": "Reset",
+  "shellWallpaperIntro": "Set a NASA sky backdrop or personal photo behind charts with optional iOS frosted-glass blur inside the chart wheel.",
+  "shellWallpaperPresets": "COSMIC & STUDIO PRESETS",
+  "shellYourWallpapers": "YOUR WALLPAPERS",
+  "shellRemoveWallpaperTitle": "Remove wallpaper",
+  "shellRemoveWallpaperMessage": "Remove \"{name}\" from your wallpaper library?",
+  "shellRemove": "Remove",
+  "shellAddWallpaper": "Add wallpaper",
+  "shellFrostedGlassHeader": "Frosted Glass Wheel & Readability",
+  "shellFrostedGlassBlur": "Frosted Glass Wheel Blur",
+  "shellFrostedGlassBlurSub": "Applies live Gaussian glass blur behind chart wheel geometry",
+  "shellGlassBlurRadius": "Glass Blur Radius",
+  "shellWheelSurfaceTint": "Wheel Surface Tint",
+  "shellWallpaperDimming": "Wallpaper Dimming",
+  "shellGlyphSheetTitle": "Planet Glyphs & Colors",
+  "shellResetAll": "Reset all",
+  "shellGlyphIntro": "Keep the classic symbols, type any Unicode or emoji character, or import your own artwork (PNG, JPG, WebP, SVG). Colours, phases and sunrise/sunset stay live on the wheel; glyph hit targets never move.",
+  "shellGlyphPackHeader": "GLYPH PACK",
+  "shellGlyphClassic": "Classic Symbols",
+  "shellGlyphClassicSub": "Unicode planets, aspects and nodes",
+  "shellGlyphEmojiPack": "Emoji Pack",
+  "shellGlyphEmojiPackSub": "🦜 Mercury · 🔪 Mars · 🐲 Rahu · 🐍 Ketu",
+  "shellGlyphEmojiPaired": "Emoji + Glyphs",
+  "shellGlyphEmojiPairedSub": "Classic symbols in their emoji's colour, emoji beside them",
+  "shellDynamicSunMoonHeader": "DYNAMIC SUN & MOON",
+  "shellDynamicSunMoon": "Phase-aware Moon · horizon-aware Sun",
+  "shellDynamicSunMoonSub": "Moon waxes and wanes from the true Sun–Moon angle. The Sun shows sunrise/sunset glyphs within ±6° of the horizon.",
+  "shellBodyGlyphsHeader": "CELESTIAL BODY GLYPHS",
+  "shellIcons8Credit": "Sunrise and sunset glyphs © Icons8 (icons8.com), used under the Icons8 free licence with attribution in Open Source Licenses.",
+  "shellGlyphSymbolValue": "Symbol {symbol}",
+  "shellGlyphCustomArtwork": "Custom artwork",
+  "shellGlyphCustomColour": "Custom colour",
+  "shellGlyphClassicOne": "Classic glyph",
+  "shellGlyphEmojiOne": "Emoji pack",
+  "shellGlyphPairedOne": "Glyph + emoji",
+  "shellGlyphTypeSymbol": "Type a symbol or emoji",
+  "shellGlyphImport": "Import PNG or SVG",
+  "shellGlyphResetBody": "Reset this body",
+  "shellGlyphColourTitle": "Glyph Colour",
+  "shellUseThemeColour": "Use theme colour",
+  "shellGlyphSymbolTitle": "Glyph Symbol",
+  "shellGlyphSymbolLabel": "Unicode character, emoji or short text",
+  "shellGlyphArtworkPathTitle": "Glyph Artwork Path",
+  "shellGlyphArtworkPathLabel": "Path to .png / .jpg / .webp / .svg artwork",
+  "shellUseArtwork": "Use Artwork",
+  "shellWallpaperPathTitle": "Custom Wallpaper Image Path",
+  "shellWallpaperPathLabel": "Path to .jpg / .png / .webp image",
+  "shellUsePhoto": "Use Photo",
+  "shellMoveToRecoveryBin": "Move to Recovery Bin",
+  "@shellLensCounts": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "articles": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellRemoveWallpaperMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellGlyphSymbolValue": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "shellCrashPrompt": "{count, plural, =1{PARABOLA ran into a problem last time.} other{PARABOLA ran into {count} problems last time.}}",
+  "shellReport": "Report",
+  "shellNoChartMatches": "No saved chart matches \"{query}\".",
+  "shellAttachFileTitle": "Attach Received File to Case",
+  "shellAttachCreateNewCase": "Create new Case for this file",
+  "shellAttachNewCaseTitle": "New Case Title",
+  "shellAttachNewCaseHint": "e.g. Incoming Evidence",
+  "shellAttachTargetCase": "Target Case",
+  "shellAttachCaption": "Caption (optional)",
+  "shellAttach": "Attach",
+  "shellAttachedToCase": "Attached \"{file}\" to case",
+  "shellThisCase": "this case",
+  "shellMoveCaseToBinTitle": "Move \"{title}\" to Recovery Bin?",
+  "shellMoveCaseToBinMessage": "This case and its charts, notes, ZR pages, and media will be moved to the Recovery Bin so you can restore them anytime.",
+  "shellCouldNotDeleteCase": "Could not delete case: {error}",
+  "shellMovedCaseToBin": "Moved \"{title}\" to Recovery Bin.",
+  "shellUndo": "UNDO",
+  "@shellCrashPrompt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellNoChartMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellAttachedToCase": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellMoveCaseToBinTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellCouldNotDeleteCase": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@shellMovedCaseToBin": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shellAppearanceTooltip": "Appearance, Accessibility & Advanced",
+  "shellDiagnosticsTooltip": "System Diagnostics & Intent Bus",
+  "shellMoreOptionsTooltip": "More Options & Lenses",
+  "shellMenuCreateShare": "Create & Share: Stickers, Videos, Posts",
+  "shellMenuReportProblem": "Report a Problem",
+  "shellSupportParabola": "Support PARABOLA",
+  "shellMenuQrImport": "Scan or Import Chart QR",
+  "shellMenuCast": "Cast / Wide TV Stage",
+  "shellMenuWallpaper": "Chart Wallpaper & Glass",
+  "shellMenuContribute": "Contribute to KB",
+  "shellMenuBackup": "Vault Backup & Sync",
+  "shellRecoveryBin": "Recovery Bin",
+  "shellMenuThemes": "Themes & Accessibility",
+  "shellMenuDisableMultiTab": "Disable Multi-Tab Browser",
+  "shellMenuEnableMultiTab": "Enable Multi-Tab Browser",
+  "shellMenuNewDesktopWindow": "New Desktop Window",
+  "shellMenuIntentBus": "Aphelion Intent Bus",
+  "shellEmptyVaultTitle": "Your PARABOLA Vault is Empty",
+  "shellEmptyVaultBody": "Create your first natal, event, relationship, or investigation chart — or restore from a .parabola-backup archive.",
+  "shellCreateFirstChart": "Create First Chart",
+  "shellRestoreBackup": "Restore Backup",
+  "shellSetUpProfile": "Set Up Investigator Profile",
+  "shellImportRivalCharts": "Import Rival Charts",
+  "shellNoCasesMatch": "No cases match \"{query}\".",
+  "shellNavNow": "Now",
+  "shellNewCaseTooltip": "New case",
+  "shellContributeEntry": "Contribute Knowledge Entry",
+  "shellKbArticlesLenses": "Articles & Lenses",
+  "@shellNoCasesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "shellAllTraditionsShown": "All traditions shown",
+  "shellLensesActive": "{count} tradition lenses active",
+  "shellToolsEphemerisHeader": "EPHEMERIS & SKY TOOLS",
+  "shellToolHereNow": "Here & Now Sky Chart",
+  "shellToolHereNowSub": "Open real-time sky ephemeris with Timeline Scrubber",
+  "shellToolPlanetariumSub": "Sky positions, altitude/azimuth & NASA body cards",
+  "shellToolTimelineSub": "Scrub arbitrary time spans with transit activity spikes",
+  "shellToolPatterns": "Aspect & Pattern Search",
+  "shellToolPatternsSub": "Find exact synods, retrogrades & harmonic aspects",
+  "shellToolSidereal": "Sidereal Observatory",
+  "shellToolSiderealSub": "Precession, ayanamsha models & fixed star alignment",
+  "shellToolObservatory": "Advanced Observatory Hub (Jyotish & Tropical)",
+  "shellToolObservatorySub": "Shodashavarga D1–D150, Shadbala, Ashtakavarga, Jaimini, KP, Almuten & Query Lab",
+  "shellToolCreateShare": "Create & Share",
+  "shellToolCreateShareSub": "Sticker Studio, scripted chart videos, carousels & share defaults",
+  "shellToolWidgets": "OS Widgets & Custom Studio",
+  "shellToolWidgetsSub": "Vedic & Tropical widgets, custom slots, PowerGlove & PNG cards",
+  "shellToolCircles": "Circles",
+  "shellToolCirclesSub": "The people closest to you, and how your charts cross",
+  "shellToolMultiWheel": "Multi-Wheel Workspace",
+  "shellToolMultiWheelSub": "Up to six wheels on one shared timeline",
+  "shellToolYearEphemeris": "Year Ephemeris (Last Resort)",
+  "shellToolYearEphemerisSub": "Fallback table when exact birth time is unavailable",
+  "shellToolLanSync": "LAN Sync & Unlimited Device Pairing",
+  "shellToolLanServing": "Serving • {count} paired",
+  "shellToolLanSyncSub": "Pair unlimited PARABOLA devices over local WebSocket",
+  "shellToolsKnowledgeHeader": "KNOWLEDGE & PERSONALIZATION",
+  "shellToolContributeSub": "Add custom articles & tradition-tagged notes to Vault",
+  "shellFrostedWheelOn": "{wallpaper} • Frosted Wheel ON",
+  "shellToolIntentBus": "Aphelion System Intent Bus",
+  "shellToolIntentBusSub": "Execute CLI / daemon intent commands directly",
+  "shellToolPowerGlove": "PARABOLA PowerGlove Studio",
+  "shellToolPowerGloveSub": "Run multi-century queries & save `.pcalc.json` into Cases",
+  "shellToolPowerGloveGuide": "PARABOLA PowerGlove Guide",
+  "shellToolPowerGloveGuideSub": "Syntax reference, predicates & example recipes",
+  "shellEclectic": "ECLECTIC",
+  "shellMyCase": "My Case",
+  "shellEditProfile": "Edit Profile",
+  "@shellLensesActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellToolLanServing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellFrostedWheelOn": {
+    "placeholders": {
+      "wallpaper": {
+        "type": "String"
+      }
+    }
+  },
+  "shellCustomPhoto": "Custom Photo",
+  "shellSettingsHomeHeader": "HOME",
+  "shellSetKeyboard": "Keyboard Shortcuts",
+  "shellSetKeyboardSub": "Every action, rebindable; export and import your keys (press ? anywhere)",
+  "shellSetLink": "PARABOLA Link",
+  "shellSetLinkSub": "Let your scripts and apps use PARABOLA on this device: data in, astrology out",
+  "shellSetHomeNow": "Open to Here & Now",
+  "shellSetHomeNowSub": "Start on the live chart of this moment where you are; cases get their own tab",
+  "shellSettingsAppearanceHeader": "APPEARANCE & CHART GLASS",
+  "shellSetThemes": "Themes, Accessibility & Screen Reader",
+  "shellSetThemesSub": "Palettes, custom colors, high contrast & spoken wheel",
+  "shellWallpaperBlurSummary": "{wallpaper} • Blur {blur}",
+  "shellSettingsKnowledgeHeader": "KNOWLEDGE & VAULT BACKUP",
+  "shellAllLensesEnabled": "All lenses enabled",
+  "shellSetOpenKb": "Open Knowledgebase Screen",
+  "shellSetOpenKbSub": "Browse NASA reference, traditions & custom articles",
+  "shellSetNotifications": "Notification Bus & Client Alerts",
+  "shellSetNotificationsSub": "Advance transits, lunations, ZR shifts & opt-in client check-ins",
+  "shellSetBackup": "Vault Backup, Encryption & Sync",
+  "shellSetBackupSub": "Full-vault or selective encryption, encrypted backups & Recovery Bin",
+  "shellSetRecoveryBinSub": "Restore deleted cases, notes, media & overwritten chart revisions",
+  "shellSettingsDevHeader": "DEVELOPER & DIAGNOSTICS",
+  "shellSetDevOptions": "Developer Options",
+  "shellSetDevOptionsSub": "Show daemon & ephemeris diagnostic controls",
+  "shellSetIntentConsole": "Aphelion Intent Bus Console",
+  "shellSetIntentConsoleSub": "Run raw daemon intent commands",
+  "shellSetPowerGlove": "PARABOLA PowerGlove Studio & Guide",
+  "shellSetPowerGloveSub": "Complex cross-time queries & `.pcalc.json` Case scripts",
+  "shellSettingsInvestigatorHeader": "INVESTIGATOR & CHART DEFAULTS",
+  "shellProfile": "Profile",
+  "shellSetProfileSub": "Set up your personal profile & natal case",
+  "shellSetLocation": "Here & Now Location",
+  "shellSettingsWorkspaceHeader": "WORKSPACE, TABS & WINDOWS",
+  "shellSetMultiTab": "Multi-Tab Browser Mode",
+  "shellSetMultiTabSub": "Open charts, cases, and tools in parallel tabs & Split View",
+  "shellSetMultiWindow": "Multiple Desktop Windows",
+  "shellSetMultiWindowSub": "Pop charts & cases into independent OS windows on desktop",
+  "shellSetReopenTabs": "Reopen Tabs on Startup",
+  "shellSetReopenTabsSub": "Restore saved workspace tabs between sessions",
+  "shellSetTabBarPosition": "Tab Bar Position",
+  "shellTop": "Top",
+  "shellBottom": "Bottom",
+  "shellSetNewWindowSub": "Launch an independent PARABOLA workspace window",
+  "shellSettingsAboutHeader": "ABOUT & OPEN SOURCE",
+  "shellSetSupportSub": "Voluntary sponsorships & community links",
+  "shellSetReport": "Report a Problem or Idea",
+  "shellSetReportSub": "Goes to the developer. Anonymous unless you add your email.",
+  "shellVersion": "Version",
+  "shellSetLicenses": "Open-Source Licenses & Attributions",
+  "@shellWallpaperBlurSummary": {
+    "placeholders": {
+      "wallpaper": {
+        "type": "String"
+      },
+      "blur": {
+        "type": "int"
+      }
+    }
+  },
+  "shellRefreshSky": "Refresh Current Sky",
+  "shellOpenLiveSkyWheel": "Open Live Sky Chart Wheel",
+  "shellLiveTransitMoment": "{place} • Live Transit Moment",
+  "shellInspectTransitsHint": "Inspect transits, angles & exact positions now.",
+  "shellPlanetariumCardHint": "Sky dome, altitude & horizon view",
+  "shellPlanetariumButton": "PLANETARIUM",
+  "shellExploreKbSubBooks": "NASA science & books",
+  "shellExploreKbSub": "NASA science & concepts",
+  "shellExploreLibrary": "Resource Library",
+  "shellExploreLibrarySub": "Classic texts, public domain",
+  "shellExploreTimeScrubber": "Time Scrubber",
+  "shellExploreTimeScrubberSub": "Deep-time dial",
+  "shellExploreAspectSearch": "Aspect Search",
+  "shellExploreAspectSearchSub": "All-time patterns",
+  "shellExploreBackupSub": "Cloud & vault",
+  "shellExploreAppearanceSub": "Themes & accessibility",
+  "shellExploreMassImportSub": "Rival files & AI",
+  "shellExploreHeader": "EXPLORE & TOOLS",
+  "@shellLiveTransitMoment": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSearchCasesHint": "Search cases by name, city, or date...",
+  "shellFilterAll": "All ({count})",
+  "shellFilterNatal": "Natal ({count})",
+  "shellFilterEvent": "Event ({count})",
+  "shellClientBadge": "CLIENT",
+  "shellLockedCaseHint": "Encrypted & Locked Case • Tap to unlock inside workspace",
+  "shellChartCount": "{count, plural, =1{{count} chart} other{{count} charts}}",
+  "shellNoteCount": "{count, plural, =1{{count} note} other{{count} notes}}",
+  "shellZrCount": "{count} ZR",
+  "shellMediaCount": "{count} media",
+  "shellOpenPrimaryChart": "Open Primary Chart Wheel",
+  "shellOpenCaseWorkspace": "Open Case Workspace",
+  "shellOpenInBrowserTab": "Open in Browser Tab",
+  "shellOpenInNewWindow": "Open in New Window",
+  "shellAddChartToCase": "Add Chart to Case",
+  "shellShareViaQr": "Share via QR Code",
+  "shellEditLegacyEntry": "Edit Legacy Entry",
+  "@shellFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellFilterNatal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellFilterEvent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellChartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellNoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellZrCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shellMediaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

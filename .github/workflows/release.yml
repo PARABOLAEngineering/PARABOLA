@@ -1,0 +1,720 @@
+name: GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ephe_profile:
+        description: "DE441 ephemeris profile (full | historical | modern | satellites)"
+        required: true
+        default: "full"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  # `secrets` can't appear in `if:`; steps test these flags instead.
+  HAS_IOS_BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 != '' }}
+  HAS_IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD != '' }}
+  HAS_IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' }}
+  HAS_IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID != '' }}
+  HAS_PARABOLA_KEYSTORE_BASE64: ${{ secrets.PARABOLA_KEYSTORE_BASE64 != '' }}
+  HAS_PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD != '' }}
+  HAS_PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS != '' }}
+  HAS_PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD != '' }}
+  HAS_SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+  HAS_FLATHUB_PAT: ${{ secrets.FLATHUB_PAT != '' }}
+
+jobs:
+  verify-parity-and-tests:
+    name: legacy ephemeris Parity & Release Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install Linux test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Verify personal Vault is excluded from repository
+        run: |
+          if git ls-files | grep -i '^PARABOLA_VAULT/' >/dev/null; then
+            echo "ERROR: Personal PARABOLA_VAULT files must never be tracked or shipped in releases." >&2
+            exit 1
+          fi
+
+      - name: Pack DE441 ephemeris & run mandatory legacy ephemeris parity suite
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: |
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/run_legacy_parity_suite.sh
+
+      - name: Run Flutter analyzer & full widget/unit suite
+        working-directory: flutter_ui
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos lib test
+          flutter test --no-pub
+
+      - name: Verify release readiness
+        run: ./scripts/verify_release_readiness.sh
+
+  build-linux-x64:
+    name: Linux ${{ matrix.arch }} GUI, CLI & Daemon
+    needs: [verify-parity-and-tests]
+    # Build on the oldest supported runner so the portable tarball needs
+    # glibc 2.35 (Ubuntu 22.04) rather than the newest runner's glibc.
+    # arm64 covers Raspberry Pi 4/5, ARM laptops and ARM servers.
+    runs-on: ${{ matrix.os }}
+    # arm64 is new and unverified on hardware: never let it block a release.
+    continue-on-error: ${{ matrix.arch == 'arm64' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, os: ubuntu-22.04 }
+          - { arch: arm64, os: ubuntu-22.04-arm }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3 zip flatpak ostree appstream desktop-file-utils squashfs-tools snapd
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Pack DE441 ephemeris, verify parity & build Rust release binaries
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+        run: |
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/run_legacy_parity_suite.sh
+          NO_NATIVE=1 cargo build --release --workspace
+
+      - name: Build Flutter Linux release bundle
+        working-directory: flutter_ui
+        run: |
+          flutter pub get
+          ROOT_DIR="$GITHUB_WORKSPACE"; source "$ROOT_DIR/scripts/lib/build_common.sh"
+          mapfile -t VERSION_ARGS < <(parabola_edition_flutter_args)
+          flutter build linux --release "${VERSION_ARGS[@]}"
+
+      - name: Audit portable glibc floor (Ubuntu 22.04 / glibc 2.35)
+        env:
+          PARABOLA_MAX_GLIBC: "2.35"
+        run: |
+          scripts/audit_linux_glibc.sh --max "$PARABOLA_MAX_GLIBC" \
+            flutter_ui/build/linux/${{ matrix.arch }}/release/bundle/flutter_ui \
+            flutter_ui/build/linux/${{ matrix.arch }}/release/bundle/lib/libflutter_linux_gtk.so \
+            target/release/libparabola.so \
+            target/release/parabola \
+            target/release/apheliond
+
+      - name: Stage Linux ${{ matrix.arch }} tarballs, Flatpak & Snap (empty Vault guaranteed)
+        run: |
+          mkdir -p dist/release dist/linux-bundle
+          BUNDLE_DIR="flutter_ui/build/linux/${{ matrix.arch }}/release/bundle"
+          cp target/release/libparabola.so "$BUNDLE_DIR/lib/"
+          cp target/release/parabola "$BUNDLE_DIR/parabola-cli"
+          cp target/release/apheliond "$BUNDLE_DIR/"
+          cp -a "$BUNDLE_DIR/." dist/linux-bundle/
+          tar -C "$BUNDLE_DIR" -cJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz .
+          python3 scripts/gen_third_party_licenses.py --check
+          mkdir -p dist/cli-staging
+          cp target/release/parabola target/release/apheliond target/release/libparabola.so dist/cli-staging/
+          cp flutter_ui/assets/licenses/* dist/cli-staging/
+          tar -C dist/cli-staging -cJf dist/release/PARABOLA-cli-linux-${{ matrix.arch }}.tar.xz .
+          ./scripts/build_flatpak.sh --reuse-bundle
+          ./scripts/build_snap.sh --reuse-bundle --pack-direct
+          cp -f dist/flatpak/*.flatpak dist/snap/*.snap dist/release/
+          if tar -tJf dist/release/PARABOLA-linux-${{ matrix.arch }}.tar.xz | grep -i 'PARABOLA_VAULT' >/dev/null; then
+            echo "ERROR: PARABOLA_VAULT must never be inside Linux release archive!" >&2
+            exit 1
+          fi
+
+      - name: Upload Linux release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-release-assets-${{ matrix.arch }}
+          path: dist/release/
+
+  build-android-fdroid:
+    name: Android Pure-FOSS F-Droid APKs
+    needs: [verify-parity-and-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 clang cmake ninja-build pkg-config curl unzip
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0 build-tools;36.1.0 ndk;27.2.12479018"
+
+      - name: Install Rust stable & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Build F-Droid GMS-free release APKs & verify compliance
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a,armeabi-v7a,x86_64
+          ./scripts/verify_release_readiness.sh --apk dist/fdroid/science.deptoftheunseen.parabola-fdroid-arm64-v8a-*-release.apk
+
+      - name: Upload F-Droid Android artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-fdroid-assets
+          path: dist/fdroid/
+
+      - name: Build signed Android release APKs (when Android keystore secrets are configured)
+        if: >-
+          ${{
+            env.HAS_PARABOLA_KEYSTORE_BASE64 == 'true' &&
+            env.HAS_PARABOLA_KEYSTORE_PASSWORD == 'true' &&
+            env.HAS_PARABOLA_KEY_ALIAS == 'true' &&
+            env.HAS_PARABOLA_KEY_PASSWORD == 'true'
+          }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+          PARABOLA_KEYSTORE_BASE64: ${{ secrets.PARABOLA_KEYSTORE_BASE64 }}
+          PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD }}
+          PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS }}
+          PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD }}
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          KEYSTORE_FILE="$RUNNER_TEMP/parabola-release.jks"
+          printf '%s' "$PARABOLA_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          export PARABOLA_KEYSTORE_PATH="$KEYSTORE_FILE"
+          ./scripts/build_android_apk.sh --fdroid --abis arm64-v8a,armeabi-v7a,x86_64
+          mkdir -p dist/android-signed
+          APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            src="$(ls dist/fdroid/science.deptoftheunseen.parabola-fdroid-${abi}-*-release.apk)"
+            dst="dist/android-signed/$(basename "$src" -release.apk | sed 's/^org\.deptoftheunseen\.PARABOLA-fdroid-/PARABOLA-android-/')-signed.apk"
+            cp -f "$src" "$dst"
+            "$APKSIGNER" verify --print-certs "$dst"
+          done
+
+      - name: Clean up ephemeral Android signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/parabola-release.jks" || true
+
+      - name: Upload signed Android APKs (when configured)
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-signed-assets
+          path: dist/android-signed/
+          if-no-files-found: ignore
+
+  build-android-play:
+    name: Android Play AAB (32/64-bit phones + Chromebooks)
+    needs: [verify-parity-and-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 clang cmake ninja-build pkg-config curl unzip
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0 build-tools;36.1.0 ndk;27.2.12479018"
+
+      - name: Install Rust stable & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Build Play AAB (arm64/armv7 phones + x86_64 Chromebooks)
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/build_android_apk.sh --play --unsigned
+
+      - name: Audit the Play bundle (ABIs, no Vault, no personal data)
+        run: |
+          AAB="$(ls dist/play/PARABOLA-play-*-release.aab)"
+          unzip -Z1 "$AAB" | grep '^base/lib/arm64-v8a/libparabola\.so$' >/dev/null || { echo "ERROR: arm64 native core missing"; exit 1; }
+          unzip -Z1 "$AAB" | grep '^base/lib/armeabi-v7a/libparabola\.so$' >/dev/null || { echo "ERROR: 32-bit ARM native core missing"; exit 1; }
+          unzip -Z1 "$AAB" | grep '^base/lib/x86_64/libparabola\.so$' >/dev/null || { echo "ERROR: x86_64 Chromebook native core missing"; exit 1; }
+          if unzip -Z1 "$AAB" | grep -i 'PARABOLA_VAULT' >/dev/null; then echo "ERROR: PARABOLA_VAULT leaked into AAB" >&2; exit 1; fi
+          echo "Play AAB shape OK (arm64 + armeabi-v7a + x86_64, empty Vault)"
+
+      - name: Build signed Play AAB (when Android keystore secrets are configured)
+        if: >-
+          ${{
+            env.HAS_PARABOLA_KEYSTORE_BASE64 == 'true' &&
+            env.HAS_PARABOLA_KEYSTORE_PASSWORD == 'true' &&
+            env.HAS_PARABOLA_KEY_ALIAS == 'true' &&
+            env.HAS_PARABOLA_KEY_PASSWORD == 'true'
+          }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_REBUILD_LOCATION_SOA: "1"
+          PARABOLA_KEYSTORE_BASE64: ${{ secrets.PARABOLA_KEYSTORE_BASE64 }}
+          PARABOLA_KEYSTORE_PASSWORD: ${{ secrets.PARABOLA_KEYSTORE_PASSWORD }}
+          PARABOLA_KEY_ALIAS: ${{ secrets.PARABOLA_KEY_ALIAS }}
+          PARABOLA_KEY_PASSWORD: ${{ secrets.PARABOLA_KEY_PASSWORD }}
+        run: |
+          NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          KEYSTORE_FILE="$RUNNER_TEMP/parabola-release.jks"
+          printf '%s' "$PARABOLA_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          export PARABOLA_KEYSTORE_PATH="$KEYSTORE_FILE"
+          ./scripts/build_android_apk.sh --play
+          AAB="$(ls dist/play/PARABOLA-play-*-release.aab)"
+          cp -f "$AAB" "${AAB%-release.aab}-release-signed.aab"
+
+      - name: Clean up ephemeral Android signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/parabola-release.jks" || true
+
+      - name: Upload Play AAB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-play-assets
+          path: dist/play/
+
+  build-windows-x64:
+    name: Windows ${{ matrix.arch }} Portable (Untested)
+    needs: [verify-parity-and-tests]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.arch == 'arm64' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, os: windows-latest }
+          - { arch: arm64, os: windows-11-arm }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Pack DE441 ephemeris, verify LaminarOne parity & build Windows release
+        shell: pwsh
+        run: |
+          $profile = "${{ inputs.ephe_profile }}"
+          if ([string]::IsNullOrWhiteSpace($profile)) { $profile = "full" }
+          python core/LaminarOne/pack_ephe.py --profile $profile
+          cargo test --manifest-path core/LaminarOne/Cargo.toml --quiet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $msixArgs = @("-EpheProfile", $profile)
+          if (-not [string]::IsNullOrWhiteSpace("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}")) {
+            $pfx = Join-Path $env:RUNNER_TEMP "parabola-store.pfx"
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}"))
+            $msixArgs += @("-Msix", "-CertPfxPath", $pfx, "-CertPassword", "${{ secrets.PARABOLA_WINDOWS_PFX_PASSWORD }}")
+          }
+          & .\scripts\build_windows_release.ps1 @msixArgs
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("dist/PARABOLA-Windows-${{ matrix.arch }}-Portable.zip")
+          try {
+            $vaultHits = $zip.Entries | Where-Object { $_.FullName -match 'PARABOLA_VAULT' }
+            if ($vaultHits) { throw "PARABOLA_VAULT leaked into Windows release zip!" }
+          } finally {
+            $zip.Dispose()
+          }
+
+      - name: Upload Windows release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-assets-${{ matrix.arch }}
+          path: |
+            dist/PARABOLA-Windows-${{ matrix.arch }}-Portable.zip
+            dist/PARABOLA-Windows-${{ matrix.arch }}-Store.msix
+
+  build-macos:
+    name: macOS Desktop (Untested)
+    needs: [verify-parity-and-tests]
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install Rust stable & Apple targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Pack DE441 ephemeris, run parity suite & build macOS zip
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          PARABOLA_MACOS_SIGN_IDENTITY: ${{ secrets.PARABOLA_MACOS_SIGN_IDENTITY }}
+          PARABOLA_APPLE_ID: ${{ secrets.PARABOLA_APPLE_ID }}
+          PARABOLA_APPLE_TEAM_ID: ${{ secrets.PARABOLA_APPLE_TEAM_ID }}
+          PARABOLA_APPLE_APP_PASSWORD: ${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}
+        run: |
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/run_legacy_parity_suite.sh
+          NOTARIZE_FLAG=""
+          if [ -n "${{ secrets.PARABOLA_APPLE_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_TEAM_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}" ]; then
+            NOTARIZE_FLAG="--notarize"
+          fi
+          ./scripts/build_macos_release.sh --zip $NOTARIZE_FLAG
+          for z in dist/PARABOLA-macos-*.zip; do
+            if unzip -Z1 "$z" | grep -i 'PARABOLA_VAULT' >/dev/null; then
+              echo "ERROR: PARABOLA_VAULT leaked into $z" >&2
+              exit 1
+            fi
+          done
+
+      - name: Upload macOS release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-release-assets
+          path: dist/PARABOLA-macos-*.zip
+
+  build-ios:
+    name: iOS IPA (Untested on Hardware)
+    needs: [verify-parity-and-tests]
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Verify Xcode & macOS iOS toolchain
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          sudo xcodebuild -runFirstLaunch || true
+
+      - name: Install Rust stable & iOS target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Cache Rust iOS artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ios-arm64
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Verify Flutter iOS doctor
+        run: flutter doctor -v
+
+      - name: Pack DE441 ephemeris & verify legacy ephemeris parity on macOS
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: |
+          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/run_legacy_parity_suite.sh
+
+      - name: Build & audit unsigned iOS arm64 IPA
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+        run: ./scripts/build_ios_release.sh --unsigned-ipa
+
+      - name: Build signed iOS IPA (when Apple signing secrets are configured)
+        if: >-
+          ${{
+            env.HAS_IOS_BUILD_CERTIFICATE_BASE64 == 'true' &&
+            env.HAS_IOS_P12_PASSWORD == 'true' &&
+            env.HAS_IOS_PROVISIONING_PROFILE_BASE64 == 'true' &&
+            env.HAS_IOS_TEAM_ID == 'true'
+          }}
+        env:
+          PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
+          IOS_BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          KEYCHAIN_PATH="$RUNNER_TEMP/parabola-signing.keychain-db"
+          KEYCHAIN_PASS="$(openssl rand -hex 16)"
+          CERT_PATH="$RUNNER_TEMP/ios_dist.p12"
+          PROFILE_PATH="$RUNNER_TEMP/parabola.mobileprovision"
+          EXPORT_PLIST="$RUNNER_TEMP/ExportOptions.plist"
+
+          printf '%s' "$IOS_BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERT_PATH"
+          printf '%s' "$IOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROFILE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$IOS_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+
+          PROFILE_UUID="$(security cms -D -i "$PROFILE_PATH" | /usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin)"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+          cat > "$EXPORT_PLIST" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${IOS_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+          </dict>
+          </plist>
+          PLIST
+
+          ./scripts/build_ios_release.sh --ipa --export-options "$EXPORT_PLIST"
+
+      - name: Clean up ephemeral Apple signing credentials
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/ios_dist.p12" "$RUNNER_TEMP/parabola.mobileprovision" "$RUNNER_TEMP/ExportOptions.plist" || true
+          security delete-keychain "$RUNNER_TEMP/parabola-signing.keychain-db" >/dev/null 2>&1 || true
+
+      - name: Upload iOS release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-assets
+          path: |
+            dist/PARABOLA-ios-*.ipa
+            dist/PARABOLA-ios-*.ipa.sha256
+
+  publish-github-release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs:
+      - verify-parity-and-tests
+      - build-linux-x64
+      - build-android-fdroid
+      - build-android-play
+      - build-windows-x64
+      - build-macos
+      - build-ios
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_staging
+
+      - name: Generate combined SHA256SUMS.txt
+        run: |
+          mkdir -p upload
+          find release_staging -type f \( -name '*.tar.xz' -o -name '*.apk' -o -name '*.zip' -o -name '*.ipa' -o -name '*.flatpak' -o -name '*.snap' -o -name '*.msix' -o -name '*.aab' \) -exec mv {} upload/ \;
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: upload/*
+          generate_release_notes: true
+          body: |
+            ### PARABOLA Release Highlights
+            - **Clean Empty Vault on First Run**: Every packaged build starts with a clean user-owned Vault (`$XDG_DATA_HOME/PARABOLA_VAULT` on Linux, `~/Library/Application Support/PARABOLA_VAULT` on macOS, `%LOCALAPPDATA%\PARABOLA_VAULT` on Windows, app documents on mobile).
+            - **Laminar One DE441 Parity Verified**: Built only after `scripts/run_legacy_parity_suite.sh` passes all LaminarOne core/sidereal parity tests, DE441 reference vectors, and multi-threaded cache checks.
+            - **Chart Data Safety & Recovery Bin**: Atomic crash-safe writes, confirmation prompts before destructive actions, soft-delete Undo, automatic pre-overwrite chart revisions, and in-app Recovery Bin (`Backup & Sync -> Recovery Bin`).
+
+            ### Platform Verification Status
+            - **Linux x64** (`PARABOLA-linux-x64.tar.xz`, `PARABOLA-cli-linux-x64.tar.xz`, `.flatpak`, `.snap`) — **Tested**
+            - **Linux arm64** (`PARABOLA-linux-arm64.tar.xz`, `PARABOLA-cli-linux-arm64.tar.xz`, `aarch64` `.flatpak`, `arm64` `.snap`; Raspberry Pi 4/5 and ARM laptops) — **CI-built, currently untested on hardware**
+            - **Android Signed FOSS APKs** (`PARABOLA-android-*-signed.apk`, when signing secrets are configured) — **Installable directly on Android devices**
+            - **Android Pure-FOSS Audit APKs** (`science.deptoftheunseen.parabola-fdroid-*.apk`) — **Unsigned, Google-free build for auditing**
+            - **Android Play AAB** (`PARABOLA-play-*-release.aab`, arm64 phones + x86_64 Chromebooks) — **CI-built, upload to Play Console manually**
+            - **Windows x64** (`PARABOLA-Windows-x64-Portable.zip`, `.msix` when a signing certificate is configured) — **CI-built, currently untested on hardware**
+            - **Windows ARM64** (`PARABOLA-Windows-arm64-Portable.zip`, `.msix`; Snapdragon and other ARM laptops) — **CI-built, currently untested on hardware**
+            - **macOS** (`PARABOLA-macos-*.zip`) — **CI-built, notarized when Apple credentials are configured; currently untested on hardware**
+            - **iOS Unsigned IPA** (`PARABOLA-ios-arm64-unsigned.ipa`) — **CI-built, currently untested on hardware**
+
+  publish-snap-store:
+    name: Publish Snap to the Snap Store
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') &&
+      env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
+    needs: [publish-github-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_staging
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Authenticate with the Snap Store
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: snapcraft whoami
+
+      - name: Upload every architecture snap and release it to the stable channel
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          shopt -s nullglob
+          snaps=(release_staging/*/parabola_*_amd64.snap release_staging/*/parabola_*_arm64.snap)
+          [ "${#snaps[@]}" -gt 0 ] || { echo "ERROR: no snap artifacts found in release artifacts" >&2; exit 1; }
+          for snap in "${snaps[@]}"; do
+            echo "==> Uploading $snap to the Snap Store (stable channel)"
+            snapcraft upload "$snap" --release=stable
+          done
+
+  publish-flathub:
+    name: Publish Flatpak to Flathub
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [publish-github-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Install Flatpak tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+
+      - name: Add the Flathub runtime repository
+        run: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Rebuild the Linux bundle and validate the Flatpak manifest end-to-end
+        run: |
+          ./scripts/build_linux_bundle.sh
+          flatpak-builder --repo=flathub-repo --force-clean --install-deps-from=flathub \
+            packaging/flatpak/science.deptoftheunseen.parabola.yml
+
+      - name: Stage the Flathub app repository update
+        if: env.HAS_FLATHUB_PAT == 'true'
+        env:
+          FLATHUB_PAT: ${{ secrets.FLATHUB_PAT }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          rm -rf flathub-staging
+          git clone "https://x-access-token:${FLATHUB_PAT}@github.com/flathub/science.deptoftheunseen.parabola.git" flathub-staging
+          cp packaging/flatpak/science.deptoftheunseen.parabola.yml flathub-staging/
+          cp packaging/linux/science.deptoftheunseen.parabola.desktop \
+             packaging/linux/science.deptoftheunseen.parabola.metainfo.xml \
+             packaging/linux/science.deptoftheunseen.parabola.png \
+             flathub-staging/
+          cd flathub-staging
+          git config user.name "parabola-release"
+          git config user.email "parabola-release@users.noreply.github.com"
+          git add -A
+          git commit -m "Release PARABOLA ${VERSION}" || true
+          git push origin HEAD:update/v${VERSION} || true
+
+      - name: Open a Flathub update PR (Flathub CI builds and publishes it)
+        if: env.HAS_FLATHUB_PAT == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.FLATHUB_PAT }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh pr create --repo flathub/science.deptoftheunseen.parabola \
+            --base master --head "update/v${VERSION}" \
+            --title "Release PARABOLA v${VERSION}" \
+            --body "Automated PARABOLA release v${VERSION}. Flatpak manifest validated in CI (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})." \
+            || true

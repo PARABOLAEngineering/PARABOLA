@@ -1,0 +1,28 @@
+# Deploy: see README.md. The maintainer's inbox is set with
+#   npx wrangler secret put REPORT_TO
+# and must be a verified destination address in Cloudflare Email Routing.
+name = "parabola-report-relay"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[[routes]]
+pattern = "reports.puzzlebox.dev"
+custom_domain = true
+
+[vars]
+SENDER = "reports@puzzlebox.dev"
+
+[[send_email]]
+name = "REPORTS"
+allowed_sender_addresses = ["reports@puzzlebox.dev"]
+
+# Per IP per Cloudflare location: 3 reports a minute is plenty for people
+# and useless for flooding. The IP is only the counter key.
+[[ratelimits]]
+name = "REPORT_LIMITER"
+namespace_id = "7101"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60

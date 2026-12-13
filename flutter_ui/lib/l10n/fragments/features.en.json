@@ -1,0 +1,1193 @@
+{
+  "featSkyKindStations": "Stations",
+  "featSkyKindIngresses": "Ingresses",
+  "featSkyKindLunations": "New & full Moons",
+  "featSkyKindMoonIngress": "Moon sign changes",
+  "featSkyPhaseNew": "New Moon phase",
+  "featSkyPhaseWaxingCrescent": "waxing crescent Moon",
+  "featSkyPhaseFirstQuarter": "first quarter Moon",
+  "featSkyPhaseWaxingGibbous": "waxing gibbous Moon",
+  "featSkyPhaseFull": "Full Moon phase",
+  "featSkyPhaseWaningGibbous": "waning gibbous Moon",
+  "featSkyPhaseLastQuarter": "last quarter Moon",
+  "featSkyPhaseWaningCrescent": "waning crescent Moon",
+  "featSkyJournalEntry": "journal entry {entry}",
+  "@featSkyJournalEntry": {
+    "placeholders": {
+      "entry": {}
+    }
+  },
+  "featSkyNoEventsShort": "no events",
+  "featSkyDayLabel": "{date}: {events}; {phase}",
+  "@featSkyDayLabel": {
+    "placeholders": {
+      "date": {},
+      "events": {},
+      "phase": {}
+    }
+  },
+  "featSkyExportedSnack": "Copied {count} events for {month} as an .ics calendar",
+  "@featSkyExportedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "featSkyExportedSavedSuffix": " and saved to {path} — open it to add them to your calendar app",
+  "@featSkyExportedSavedSuffix": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "featSkyTitle": "Sky Calendar",
+  "featSkyShowGrid": "Show month grid",
+  "featSkyShowAgenda": "Show agenda list",
+  "featSkyExportTooltip": "Export .ics (copies to clipboard)",
+  "featSkyLoading": "Loading sky events",
+  "featPreviousMonth": "Previous month",
+  "featNextMonth": "Next month",
+  "featToday": "Today",
+  "featSkyNoEventsDay": "No events this day.",
+  "featSkyNoEventsMonth": "No events this month.",
+  "featSkyCaseFallback": "Case",
+  "featSkyDayPattern": "EEEE d MMMM y",
+  "featCirclesRingInner": "Inner circle",
+  "featCirclesRingClose": "Close",
+  "featCirclesRingWider": "Wider",
+  "featCirclesUnnamed": "Unnamed",
+  "featCirclesNobodyYetShort": "nobody yet",
+  "featCirclesRingSummary": "{ring}: {names}.",
+  "@featCirclesRingSummary": {
+    "placeholders": {
+      "ring": {},
+      "names": {}
+    }
+  },
+  "featCirclesAspect": "your {bodyA} {aspect} {name}'s {bodyB}",
+  "@featCirclesAspect": {
+    "placeholders": {
+      "bodyA": {},
+      "aspect": {},
+      "name": {},
+      "bodyB": {}
+    }
+  },
+  "featCirclesSaveFailed": "Could not save the change to {name}.",
+  "@featCirclesSaveFailed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featCirclesRemoved": "{name} removed from your circles.",
+  "@featCirclesRemoved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featCirclesMoved": "{name} moved to {ring}.",
+  "@featCirclesMoved": {
+    "placeholders": {
+      "name": {},
+      "ring": {}
+    }
+  },
+  "featCirclesEveryoneAdded": "Everyone saved is already in your circles. Add a person first.",
+  "@featCirclesEveryoneAdded": {
+    "placeholders": {}
+  },
+  "featCirclesAddTitle": "Add to your circles",
+  "featCirclesWhichCircle": "Which circle for {name}?",
+  "@featCirclesWhichCircle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featCirclesMoveOrRemove": "Move or remove {name}",
+  "@featCirclesMoveOrRemove": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featCirclesMoveTo": "Move to {ring}",
+  "@featCirclesMoveTo": {
+    "placeholders": {
+      "ring": {}
+    }
+  },
+  "featCirclesRemove": "Remove from circles",
+  "featCirclesYouAnd": "You and {name}",
+  "@featCirclesYouAnd": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featCirclesCompatibility": "Compatibility {score}/100 — {verdict}",
+  "@featCirclesCompatibility": {
+    "placeholders": {
+      "score": {},
+      "verdict": {}
+    }
+  },
+  "featCirclesWhereCross": "Where your charts cross",
+  "featCirclesNoCross": "No close cross-aspects.",
+  "featCirclesAspectOrb": "{aspect}, orb {orb}°",
+  "@featCirclesAspectOrb": {
+    "placeholders": {
+      "aspect": {},
+      "orb": {}
+    }
+  },
+  "featCirclesDependsOnBirthTime": " (depends on birth time)",
+  "featCirclesActiveNow": "Active now for you both",
+  "featCirclesNoSharedTransit": "No transit is touching both charts right now.",
+  "featCirclesOpenSynastry": "Open synastry biwheel",
+  "featCirclesSharedTransit": "Transiting {body}: {mine} for you, {theirs} for {name}",
+  "@featCirclesSharedTransit": {
+    "placeholders": {
+      "body": {},
+      "mine": {},
+      "theirs": {},
+      "name": {}
+    }
+  },
+  "featCirclesTitle": "Circles",
+  "featCirclesAddPerson": "Add a person",
+  "featCirclesList": "List",
+  "featCirclesDiagram": "Diagram",
+  "featCirclesEmpty": "Save a chart for yourself and the people you love to start.",
+  "featCirclesMeLabel": "Me (your chart)",
+  "featCirclesNobodyYet": "Nobody yet.",
+  "featCirclesMe": "Me",
+  "featCirclesOpensHint": "Opens how your charts cross",
+  "featMwModeNatal": "Natal",
+  "featMwModeTransits": "Transits",
+  "featMwModeProgressed": "Progressed",
+  "featMwModeSolarReturn": "Solar Return",
+  "featMwHereNow": "Here & Now",
+  "featMwNotCast": "{chart}, {mode} wheel, {date}. Not cast yet.",
+  "@featMwNotCast": {
+    "placeholders": {
+      "chart": {},
+      "mode": {},
+      "date": {}
+    }
+  },
+  "featMwSummary": "{chart}, {mode} wheel for {date}. {parts}. Double tap to open in the full chart view.",
+  "@featMwSummary": {
+    "placeholders": {
+      "chart": {},
+      "mode": {},
+      "date": {},
+      "parts": {}
+    }
+  },
+  "featMwSolarReturnTitle": "{chart} — Solar Return",
+  "@featMwSolarReturnTitle": {
+    "placeholders": {
+      "chart": {}
+    }
+  },
+  "featMwTitle": "Multi-Wheel",
+  "featMwWheels": "{count, plural, =1{1 wheel} other{{count} wheels}}",
+  "@featMwWheels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featMwBackOne": "Back one {unit}",
+  "@featMwBackOne": {
+    "placeholders": {
+      "unit": {}
+    }
+  },
+  "featMwForwardOne": "Forward one {unit}",
+  "@featMwForwardOne": {
+    "placeholders": {
+      "unit": {}
+    }
+  },
+  "featMwUnitHour": "hour",
+  "featMwUnitDay": "day",
+  "featMwUnitMonth": "month",
+  "featMwUnitYear": "year",
+  "featMwHour": "Hour",
+  "featMwDay": "Day",
+  "featMwMonth": "Month",
+  "featMwYear": "Year",
+  "featMwSharedMoment": "Shared moment {date}",
+  "@featMwSharedMoment": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "featNow": "Now",
+  "featCasting": "Casting…",
+  "featEngineUnavailable": "Engine unavailable",
+  "featLibResults": "{count, plural, =0{No results for \"{query}\"} =1{1 result for \"{query}\"} other{{count} results for \"{query}\"}}",
+  "@featLibResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "featLibFirst200": "First 200 results for \"{query}\"",
+  "@featLibFirst200": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "featLibDownloaded": "{title} downloaded",
+  "@featLibDownloaded": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featLibDownloadFailed": "Download failed: {error}",
+  "@featLibDownloadFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featLibDownloadOfFailed": "Download of {title} failed",
+  "@featLibDownloadOfFailed": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featLibRemoved": "{title} removed",
+  "@featLibRemoved": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featLibTitle": "Resource Library",
+  "featLibSearchLabel": "Search all downloaded texts",
+  "featSearch": "Search",
+  "featLibIntro": "Classic texts in the public domain. Downloads come straight from Project Gutenberg or the Internet Archive into this device; nothing passes through PARABOLA.",
+  "featLibByline": "{author}, trans. {translator}",
+  "@featLibByline": {
+    "placeholders": {
+      "author": {},
+      "translator": {}
+    }
+  },
+  "featLibLicencePg": "Public domain in the USA (Project Gutenberg).",
+  "featLibLicenceIa": "Published before 1929: public domain in the USA. OCR text from the scan; expect typos.",
+  "featLibDownloadedState": "Downloaded",
+  "featLibRead": "Read",
+  "featLibRemove": "Remove",
+  "featLibDownloading": "Downloading…",
+  "featLibDownload": "Download ({size})",
+  "@featLibDownload": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "featLibFrontMatter": "Front matter",
+  "featLibPart": "Part {n}",
+  "@featLibPart": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "featLibBookmarkAdded": "Bookmark added",
+  "featLibBookmarkRemoved": "Bookmark removed",
+  "featLibCitationCopied": "Citation copied",
+  "featLibBookmarks": "Bookmarks",
+  "featLibContents": "Contents",
+  "featLibBookmarked": "Bookmarked",
+  "featLibCurrent": "Current",
+  "featLibNotDownloaded": "This text is not downloaded.",
+  "featLibContentsTooltip": "Contents and bookmarks",
+  "featLibRemoveBookmark": "Remove bookmark",
+  "featLibBookmarkSection": "Bookmark this section",
+  "featLibSmallerText": "Smaller text",
+  "featLibLargerText": "Larger text",
+  "featLibCopyCitation": "Copy citation",
+  "featLibSectionOf": "Section {n} of {total}",
+  "@featLibSectionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "featLibShowFromStart": "Show from the start of this section",
+  "featLibPrevSection": "Previous section",
+  "featLibNextSection": "Next section",
+  "featAudioToneEarthDay": "Earth day",
+  "featAudioToneEarthYear": "Earth year (Sun)",
+  "featAudioBasisSolarDay": "mean solar day, {value}",
+  "@featAudioBasisSolarDay": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioBasisTropicalYear": "tropical year, {value}",
+  "@featAudioBasisTropicalYear": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioBasisSynodicMonth": "synodic month, {value}",
+  "@featAudioBasisSynodicMonth": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioBasisSiderealOrbit": "sidereal orbit, {value}",
+  "@featAudioBasisSiderealOrbit": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioClipRange": "{start} to {end}",
+  "@featAudioClipRange": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "featAudioGain": "gain {value}",
+  "@featAudioGain": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioFadeInSec": "fade in {value} s",
+  "@featAudioFadeInSec": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioFadeOutSec": "fade out {value} s",
+  "@featAudioFadeOutSec": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioOverlaidAt": "overlaid at {time}",
+  "@featAudioOverlaidAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioClipLabel": "Clip {n} of {count}: {label}, {details}",
+  "@featAudioClipLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "featAudioSineLabel": "Sine tone at {hz} Hz, {length} long",
+  "@featAudioSineLabel": {
+    "placeholders": {
+      "hz": {},
+      "length": {}
+    }
+  },
+  "featAudioWaveLoading": "Waveform loading, source {length} long",
+  "@featAudioWaveLoading": {
+    "placeholders": {
+      "length": {}
+    }
+  },
+  "featAudioSilent": "silent",
+  "featAudioPeakDbfs": "peak {value} dBFS",
+  "@featAudioPeakDbfs": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "featAudioWaveLabel": "Waveform: source {length} long, {level}, keeping {start} to {end}",
+  "@featAudioWaveLabel": {
+    "placeholders": {
+      "length": {},
+      "level": {},
+      "start": {},
+      "end": {}
+    }
+  },
+  "featAudioKeySpace": "Space",
+  "featAudioKeyDelete": "Delete / Backspace",
+  "featAudioKeyRedo": "Ctrl+Shift+Z or Ctrl+Y",
+  "featAudioKeyLeftRight": "Left / Right",
+  "featAudioKeyDownUp": "Down / Up",
+  "featAudioKeyShiftArrows": "Shift + arrows",
+  "featAudioKeyAltUpDown": "Alt+Up / Alt+Down",
+  "featAudioKeyF1": "F1 or ?",
+  "featAudioDoPlay": "Play or stop (Enter activates the focused button)",
+  "featAudioDoSplit": "Split the clip under the playhead",
+  "featAudioDoDelete": "Delete the selected clip",
+  "featAudioDoUndo": "Undo",
+  "featAudioDoRedo": "Redo",
+  "featAudioDoIn": "Move the in-point 0.1 s earlier / later",
+  "featAudioDoOut": "Move the out-point 0.1 s earlier / later",
+  "featAudioDoNudge": "Nudge by 1 s instead",
+  "featAudioDoMove": "Move the selected clip up / down",
+  "featAudioDoTab": "Go to the next clip or control",
+  "featAudioDoHelp": "Show this list",
+  "featAudioUntitled": "Untitled",
+  "featAudioNothingUndo": "Nothing to undo",
+  "featAudioUndone": "Undone",
+  "featAudioNothingRedo": "Nothing to redo",
+  "featAudioRedone": "Redone",
+  "featAudioAddedLong": "Added {label}, {length} long",
+  "@featAudioAddedLong": {
+    "placeholders": {
+      "label": {},
+      "length": {}
+    }
+  },
+  "featAudioCouldNotAdd": "Could not add {path}: {error}",
+  "@featAudioCouldNotAdd": {
+    "placeholders": {
+      "path": {},
+      "error": {}
+    }
+  },
+  "featAudioAdded": "Added {label}",
+  "@featAudioAdded": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "featAudioNoClipAt": "No clip under the playhead at {time}",
+  "@featAudioNoClipAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioSplitAt": "Split {label} at {time}",
+  "@featAudioSplitAt": {
+    "placeholders": {
+      "label": {},
+      "time": {}
+    }
+  },
+  "featAudioDeleted": "Deleted {label}",
+  "@featAudioDeleted": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "featAudioDuplicated": "Duplicated {label}",
+  "@featAudioDuplicated": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "featAudioMovedTo": "Moved to position {n} of {count}",
+  "@featAudioMovedTo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featAudioIn": "In {time}",
+  "@featAudioIn": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioOut": "Out {time}",
+  "@featAudioOut": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioSaveProject": "Save project",
+  "featAudioProjectName": "Project name",
+  "featAudioSavedTo": "Saved \"{name}\" to {path}",
+  "@featAudioSavedTo": {
+    "placeholders": {
+      "name": {},
+      "path": {}
+    }
+  },
+  "featAudioCouldNotSave": "Could not save: {error}",
+  "@featAudioCouldNotSave": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featAudioSavedProjects": "Saved audio projects",
+  "featAudioNoSaved": "No saved projects yet. Use Save to keep one.",
+  "featAudioSavedAt": "Saved {when}",
+  "@featAudioSavedAt": {
+    "placeholders": {
+      "when": {}
+    }
+  },
+  "featAudioOpened": "Opened \"{name}\", {count} clips",
+  "@featAudioOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featAudioCouldNotOpen": "Could not open: {error}",
+  "@featAudioCouldNotOpen": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featAudioStoppedAt": "Stopped at {time}",
+  "@featAudioStoppedAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioPlayingFrom": "Playing from {time}",
+  "@featAudioPlayingFrom": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioCouldNotPlay": "Could not play: {error}",
+  "@featAudioCouldNotPlay": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featAudioExported": "Exported {length}, peak {peak} dBFS, to {path}",
+  "@featAudioExported": {
+    "placeholders": {
+      "length": {},
+      "peak": {},
+      "path": {}
+    }
+  },
+  "featAudioExportFailed": "Export failed: {error}",
+  "@featAudioExportFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featAudioShortcuts": "Keyboard shortcuts",
+  "featAudioShortcutsNote": "Shortcuts work when a text field is not focused. Arrow keys act on the selected clip.",
+  "featAudioTitle": "Audio Studio · {name}",
+  "@featAudioTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "featAudioUndoTip": "Undo (Ctrl+Z)",
+  "featAudioRedoTip": "Redo (Ctrl+Shift+Z)",
+  "featAudioOpenSaved": "Open saved project",
+  "featAudioShortcutsTip": "Keyboard shortcuts (F1)",
+  "featAudioNoClips": "No clips yet. Add an audio file, a tone or a planetary tone.",
+  "featAudioAddAudio": "Add audio",
+  "featAudioFilePath": "Audio file path",
+  "featAudioAdd": "Add",
+  "featAudioBrowse": "Browse…",
+  "featAudioToneLabel": "Tone {hz} Hz",
+  "@featAudioToneLabel": {
+    "placeholders": {
+      "hz": {}
+    }
+  },
+  "featAudioAddTone": "Add tone",
+  "featAudioToneMenu": "{name} · {hz} Hz · {octaves} octaves above 1 / {basis}",
+  "@featAudioToneMenu": {
+    "placeholders": {
+      "name": {},
+      "hz": {},
+      "octaves": {},
+      "basis": {}
+    }
+  },
+  "featAudioAddPlanetary": "Add planetary tone",
+  "featAudioRecent": "Recent renders",
+  "featAudioAddAsClip": "Add {path} as a clip",
+  "@featAudioAddAsClip": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "featAudioPlayback": "Playback",
+  "featAudioStopTip": "Stop (Space)",
+  "featAudioPlayTip": "Play (Space)",
+  "featAudioPlayhead": "Playhead {time} of {total}",
+  "@featAudioPlayhead": {
+    "placeholders": {
+      "time": {},
+      "total": {}
+    }
+  },
+  "featAudioSplitBtn": "Split at playhead (S)",
+  "featAudioWorking": "Working",
+  "featAudioNoPlayback": "Playback is not available here; export the file to play it.",
+  "featAudioAt": "at {time}",
+  "@featAudioAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "featAudioOverlay": " (overlay)",
+  "featAudioMoveUp": "Move up",
+  "featAudioMoveDown": "Move down",
+  "featAudioDuplicate": "Duplicate",
+  "featAudioToneHz": "Tone (Hz)",
+  "featAudioStartS": "Start (s)",
+  "featAudioInS": "In (s)",
+  "featAudioEndS": "End (s)",
+  "featAudioOutS": "Out (s)",
+  "featAudioOverlayAtS": "Overlay at (s)",
+  "featAudioAppendHint": "append",
+  "featAudioGainLabel": "Gain",
+  "featAudioFadeIn": "Fade in",
+  "featAudioFadeOut": "Fade out",
+  "featAudioProject": "Project",
+  "featAudioNormalize": "Normalize to −1 dBFS",
+  "featAudioMasterGain": "Master gain",
+  "featAudioLength": "Length {length} (limit 2 hours)",
+  "@featAudioLength": {
+    "placeholders": {
+      "length": {}
+    }
+  },
+  "featAudioExport": "Export",
+  "featAudioNeedsFfmpeg": "{format} (needs ffmpeg)",
+  "@featAudioNeedsFfmpeg": {
+    "placeholders": {
+      "format": {}
+    }
+  },
+  "featAudioExportSavedTo": "Saved to {path}",
+  "@featAudioExportSavedTo": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "featAudioNoPlayer": "No audio player found. Install pulseaudio-utils (paplay), pipewire (pw-play) or alsa-utils (aplay), or export the file to play it.",
+  "featAstDownloading": "Downloading",
+  "featAstVerifying": "Verifying and installing",
+  "featAstCompiled": " · compiled {date}",
+  "@featAstCompiled": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "featAstTitle": "Every Known Asteroid",
+  "featAstInstalled": "{count} minor planets from the Minor Planet Center{built}. Search any of them in a chart's Asteroids tab and pin it to the wheel.",
+  "@featAstInstalled": {
+    "placeholders": {
+      "count": {},
+      "built": {}
+    }
+  },
+  "featAstAbout": "About 1.6 million minor planets from the Minor Planet Center: TNOs, centaurs, near-Earth objects, every named asteroid. Positions are integrated under the planets' gravity, within about an arcsecond of JPL for 1950–2050. {mb} MB download.",
+  "@featAstAbout": {
+    "placeholders": {
+      "mb": {}
+    }
+  },
+  "featAstPhaseLabel": "{phase} asteroid catalogue",
+  "@featAstPhaseLabel": {
+    "placeholders": {
+      "phase": {}
+    }
+  },
+  "featPercent": "{n} percent",
+  "@featPercent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "featAstDownload": "Download ({mb} MB)",
+  "@featAstDownload": {
+    "placeholders": {
+      "mb": {}
+    }
+  },
+  "featAstRemove": "Remove download",
+  "featTsQuickTitle": "{code} Sky Timeline",
+  "@featTsQuickTitle": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "featTsSelectCity": "Select Observer City",
+  "featTsSearchCity": "Search city",
+  "featTsNoCities": "No matching cities found",
+  "featTsUnknown": "Unknown",
+  "featTsCustomTitleDefault": "Custom Sky Timeline",
+  "featTsCustomSpanTitle": "Custom Timeline Span",
+  "featTsCustomHelp": "Enter ISO dates (2026-01-01), BCE years (500 BCE or -0499-01-01), whole years (1969), JD (2451545), or \"now\".",
+  "featTsTimelineTitle": "Timeline Title",
+  "featTsStartDate": "Start Date / Epoch",
+  "featTsStartHint": "e.g. 500 BCE or 2020-01-01",
+  "featTsEndDate": "End Date / Epoch",
+  "featTsEndHint": "e.g. 2026-01-01 or now",
+  "featTsParseError": "Could not parse one or both dates. Try YYYY-MM-DD or \"500 BCE\".",
+  "featTsDatesMustDiffer": "Start and end dates must differ.",
+  "featTsCustomSpan": "Custom Span",
+  "featTsApplySpan": "Apply Span",
+  "featTsPresetYearTitle": "Current Year Overview",
+  "featTsPresetYearSub": "All solar ingresses, stations, and Full/New Moons",
+  "featTsPresetLunationTitle": "Lunation Window (32 Days)",
+  "featTsPresetLunationSub": "Full synodic lunar cycle around scrubbed date",
+  "featTsPresetDecadeTitle": "Decade Overview (10 Years)",
+  "featTsPresetDecadeSub": "Outer planet ingresses and major conjunctions",
+  "featTsPresetCenturyTitle": "Century Sweeper (100 Years)",
+  "featTsPresetCenturySub": "Long-wave secular Jupiter-Saturn-Pluto cycles",
+  "featTsPresetSaturnTitle": "Saturn Return Window",
+  "featTsPresetSaturnSub": "Biwheel reference at {anchor} across ~29.5y cycle",
+  "@featTsPresetSaturnSub": {
+    "placeholders": {
+      "anchor": {}
+    }
+  },
+  "featTsPresetHorizonTitle": "Transit Horizon (±5Y Centered)",
+  "featTsPresetHorizonSub": "Symmetric orbital window around current sky without countdown framing",
+  "featTsPresetFullTitle": "Full DE441 Ephemeris (~30,000 Years)",
+  "featTsPresetFullSub": "Explore the entire JPL DE441 deep-time horizon",
+  "featTsAnchorCase": "case chart",
+  "featTsAnchorJd": "scrubbed JD",
+  "featTsAutoTimelines": "AUTO-GENERATED TIMELINES",
+  "featTsCaseMaps": "CASE ORBITAL CYCLE MAPS",
+  "featTsCaseMapTitle": "{title} — 120Y Orbital Cycle Map",
+  "@featTsCaseMapTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featTsCaseMapSub": "Scrub with case chart pinned on outer wheel",
+  "featTsLocation": "Location",
+  "featTsGeneralSky": "General Sky",
+  "featTsTitle": "Time Scrubber",
+  "featTsApply": "APPLY",
+  "featTsOpenChart": "Open full chart at scrubbed time",
+  "featTsLocationChip": "Location: {place}",
+  "@featTsLocationChip": {
+    "placeholders": {
+      "place": {}
+    }
+  },
+  "featTsCity": "City",
+  "featTsHouseSystem": "House System",
+  "featTsWholeSign": "Whole Sign (W)",
+  "featTsEqual": "Equal (E)",
+  "featTsHouses": "Houses: {hsys}",
+  "@featTsHouses": {
+    "placeholders": {
+      "hsys": {}
+    }
+  },
+  "featTsAuto": "Auto",
+  "featTsQuickSpan": "Quick span preset {code}",
+  "@featTsQuickSpan": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "featTsLocatedDial": "LOCATED DIAL",
+  "featTsHouselessSky": "HOUSELESS SKY",
+  "featTsAspectsOn": "ASPECTS ON",
+  "featTsAspectsOff": "ASPECTS OFF",
+  "featTsScrubHint": "Scrub timeline to inspect planetary telemetry",
+  "featTsTelemetry": "TIMELINE TELEMETRY",
+  "featTsRelevant": "RELEVANT TRANSITS & ASPECTS",
+  "featTsBodies": "BODIES",
+  "featTsHouseAbbr": "H{n}",
+  "@featTsHouseAbbr": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "featTsCrossAspects": "CROSS-ASPECTS TO REFERENCE",
+  "featTsActiveAspects": "ACTIVE ASPECTS ({count})",
+  "@featTsActiveAspects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featTsRefConnector": "ref ",
+  "featPsPhaseNewMoon": "New Moon",
+  "featPsPhaseWaxingCrescent": "Waxing Crescent",
+  "featPsPhaseFirstQuarter": "First Quarter",
+  "featPsPhaseWaxingGibbous": "Waxing Gibbous",
+  "featPsPhaseFullMoon": "Full Moon",
+  "featPsPhaseWaningGibbous": "Waning Gibbous",
+  "featPsPhaseLastQuarter": "Last Quarter",
+  "featPsPhaseWaningCrescent": "Waning Crescent",
+  "featPsEngineUnavailable": "Laminar One / Rust engine is unavailable in this environment.",
+  "featPsWatchDefaultCase": "Watch • {title}",
+  "@featPsWatchDefaultCase": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featPsWatchDefault": "Custom Celestial Pattern Watch",
+  "featPsSaveWatchTitle": "Save Pattern Alert Watch",
+  "featPsWatchLabel": "Watch Label",
+  "featPsWatchFallback": "Celestial Watch",
+  "featPsWatchSaved": "Saved Pattern Watch rule for push monitoring.",
+  "featPsWatchSaveFailed": "Could not save watch: {error}",
+  "@featPsWatchSaveFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featPsDispatched": "Dispatched notification for {title} ({link})",
+  "@featPsDispatched": {
+    "placeholders": {
+      "title": {},
+      "link": {}
+    }
+  },
+  "featPsQueued": "Alert queued in-app (OS notification permission/daemon unavailable)",
+  "featPsPushSent": "Push notification sent: {title}",
+  "@featPsPushSent": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "featPsPreview": "Notification preview prepared (tap KB link to read guide)",
+  "featPsTitle": "PATTERN & RETURN SEARCH",
+  "featPsTabAspect": "ASPECT & EPOCH SEARCH",
+  "featPsTabReturns": "RETURNS & PUSH ALERTS",
+  "featPsTabKb": "KNOWLEDGEBASE",
+  "featPsContext": "CHART / SUBJECT CONTEXT (OPTIONAL FOR RETURNS & TWIN SEARCH)",
+  "featPsSelectCase": "Select Saved Case (for Saturn Return, etc.)",
+  "featPsNoCase": "None (Sky-Only Global Search)",
+  "featPsMatchChart": "Match Chart's Sky Pattern",
+  "featPsPresetGreatConj": "Great Conjunction (♃☌♄)",
+  "featPsPresetSaturnPluto": "Saturn–Pluto (♄☌♇)",
+  "featPsPresetUranusPluto": "Uranus–Pluto □",
+  "featPsPresetOuterTriple": "Outer Triple (♅☌♆☌♇)",
+  "featPsPresetFullMoonT": "Full Moon ♂□♄",
+  "featPsPresetSaturnReturn": "Saturn Return (5° Approaching)",
+  "featPsPresetJupiterReturn": "Jupiter Return",
+  "featPsPresetUranusOpp": "Uranus Opposition",
+  "featPsPresetNodalReturn": "Nodal Return",
+  "featPsCombination": "ASPECT COMBINATION",
+  "featPsAll": "ALL (AND)",
+  "featPsAny": "ANY (OR)",
+  "featPsAddClause": "Add Clause",
+  "featPsSeparatePhases": "Separate Results by Moon Phases",
+  "featPsSeparatePhasesSub": "Splits multi-week/multi-month transits at exact 45° lunar octants and groups matches by Moon phase.",
+  "featPsPhaseFilter": "{phase} Moon phase filter",
+  "@featPsPhaseFilter": {
+    "placeholders": {
+      "phase": {}
+    }
+  },
+  "featPsEclipseOnly": "Eclipse Only",
+  "featPsHorizon": "TIME HORIZON & SCAN ORDER (DE441 FULL 30,390-YEAR RANGE)",
+  "featPsAllTime": "All Time (13,200 BCE – 17,191 CE)",
+  "featPsPm500": "±500 Years",
+  "featPsCustomYears": "Custom Years",
+  "featPsStartYear": "Start Year (neg = BCE)",
+  "featPsEndYear": "End Year",
+  "featPsNearest": "Nearest",
+  "featPsChronological": "Chronological",
+  "featPsReverse": "Reverse",
+  "featPsMax": "Max {n}",
+  "@featPsMax": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "featPsScanning": "SCANNING DE441...",
+  "featPsSearchTime": "SEARCH ACROSS TIME",
+  "featPsSaveWatch": "Save Alert Watch",
+  "featPsMatchesBanner": "{count} MATCHES  •  {ms} ms  •  {evals} evals",
+  "@featPsMatchesBanner": {
+    "placeholders": {
+      "count": {},
+      "ms": {},
+      "evals": {}
+    }
+  },
+  "featPsGroupLabel": "{phase} lunar phase, {count} matches",
+  "@featPsGroupLabel": {
+    "placeholders": {
+      "phase": {},
+      "count": {}
+    }
+  },
+  "featPsReadGuide": "Read {phase} Knowledgebase Guide",
+  "@featPsReadGuide": {
+    "placeholders": {
+      "phase": {}
+    }
+  },
+  "featPsNoPhaseMatches": "No matches in this lunar phase.",
+  "featPsMidpoint": "Midpoint…",
+  "featPsNatalFixed": "Natal/Fixed°",
+  "featPsSkyBody": "Sky Body",
+  "featPsLon": "Lon °",
+  "featPsOrb": "Orb °",
+  "featPsApplyingOnly": "Applying Only",
+  "featPsRemoveClause": "Remove clause",
+  "featPsEclipse": "ECLIPSE: {kind}",
+  "@featPsEclipse": {
+    "placeholders": {
+      "kind": {}
+    }
+  },
+  "featPsWindow": "Window: {start}  →  {end}  ({days}d, peak orb {orb}°)",
+  "@featPsWindow": {
+    "placeholders": {
+      "start": {},
+      "end": {},
+      "days": {},
+      "orb": {}
+    }
+  },
+  "featPsApplying": "applying",
+  "featPsSeparating": "separating",
+  "featPsPass": "Pass {n}: {date}",
+  "@featPsPass": {
+    "placeholders": {
+      "n": {},
+      "date": {}
+    }
+  },
+  "featPsOpenChart": "Open Chart",
+  "featPsUpcoming": "UPCOMING LIFECYCLE RETURNS & PUSH NOTIFICATIONS",
+  "featPsUpcomingSub": "Automatically scans saved Vault Cases for approaching Saturn Returns (5° applying orb), Saturn Oppositions/Squares, Jupiter Returns, Uranus Oppositions, Nodal/Chiron Returns, plus custom Watch Rules—each linked to Knowledgebase preparation guides.",
+  "featPsNext30d": "Next 30 days",
+  "featPsNext6m": "Next 6 months",
+  "featPsNext1y": "Next 1 year",
+  "featPsNext2y": "Next 2 years",
+  "featPsNext5y": "Next 5 years",
+  "featPsScanAlerts": "Scan Alerts",
+  "featPsNoAlerts": "No lifecycle returns or custom watches fall inside the selected lookahead window. Increase lookahead (e.g. 2–5 years) or save a custom Pattern Watch.",
+  "featPsAboutToBegin": "ABOUT TO BEGIN",
+  "featPsExactImminent": "EXACT IMMINENT",
+  "featPsActiveWindow": "ACTIVE WINDOW",
+  "featPsAlertDates": "Enters orb: {start}  •  Peak: {peak}  •  Exits: {end}",
+  "@featPsAlertDates": {
+    "placeholders": {
+      "start": {},
+      "peak": {},
+      "end": {}
+    }
+  },
+  "featPsSendPush": "Send Push Notification",
+  "featPsSavedRules": "SAVED CUSTOM PATTERN WATCH RULES",
+  "featPsWatch": "Watch",
+  "featPsLookahead": "Lookahead: {days} days",
+  "@featPsLookahead": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "featPsDeleteWatch": "Delete saved watch",
+  "featLunSolarEclipse": "Solar Eclipse",
+  "featLunLunarEclipse": "Lunar Eclipse",
+  "featLunPrenatal": "Prenatal Syzygy",
+  "featLunCycleNew": "Cycle New Moon",
+  "featLunCycleFull": "Cycle Full Moon",
+  "featLunPrevEclipse": "Previous Eclipse",
+  "featLunPrevSameSign": "Previous Same-Sign",
+  "featLunNoChart": "No chart selected.",
+  "featLunScanFailed": "Could not scan lunations.",
+  "featLunScanError": "Failed to scan lunations: {error}",
+  "@featLunScanError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "featLunTitle": "LUNATIONS & FORENSICS",
+  "featLunWindow": "WINDOW:",
+  "featLunDaysShort": "{n}d",
+  "@featLunDaysShort": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "featLunTimeline": "TIMELINE (±{days} DAYS • {count} EVENTS · TAP TO OPEN CHART)",
+  "@featLunTimeline": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featLunNone": "No lunations found in range.",
+  "featLunVoc": "MOON VOID OF COURSE",
+  "featLunInCourse": "MOON IN COURSE",
+  "featLunLinks": "LUNATION CONTEXT LINKS",
+  "featLunOrbDays": "{n}d orb",
+  "@featLunOrbDays": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "featLunNode": "Node {orb}°",
+  "@featLunNode": {
+    "placeholders": {
+      "orb": {}
+    }
+  },
+  "featYeActivityTitle": "{year} Activity Timeline",
+  "@featYeActivityTitle": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeObserverLocation": "Observer Location",
+  "featYeLibUnavailable": "LaminarOne ephemeris library is unavailable in this environment.",
+  "featYeComputeFailed": "Failed to compute ephemeris breakdown for {year}.",
+  "@featYeComputeFailed": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeLoadError": "Error loading {year} ephemeris: {error}",
+  "@featYeLoadError": {
+    "placeholders": {
+      "year": {},
+      "error": {}
+    }
+  },
+  "featYeSelectYear": "Select Ephemeris Year",
+  "featYeYearLabel": "Year (YYYY)",
+  "featYeYearHint": "e.g. 1998 or 2026",
+  "featYeLoadYear": "Load Year",
+  "featYeMonthProfile": "{month} {year} Profile",
+  "@featYeMonthProfile": {
+    "placeholders": {
+      "month": {},
+      "year": {}
+    }
+  },
+  "featYeAddedMonth": "Added {month} {year} profile to {caseTitle}.",
+  "@featYeAddedMonth": {
+    "placeholders": {
+      "month": {},
+      "year": {},
+      "caseTitle": {}
+    }
+  },
+  "featYeAddMonthFailed": "Could not add month profile to case.",
+  "featYeObserverHorizon": "Observer Horizon",
+  "featYeTropical": "Tropical",
+  "featYeSidereal": "Sidereal",
+  "featYeTitle": "{year} EPHEMERIS",
+  "@featYeTitle": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYePrevYear": "Previous Year",
+  "featYeNextYear": "Next Year",
+  "featYeExport": "Export Year Ephemeris",
+  "featYeExportTitle": "Year Ephemeris {year}",
+  "@featYeExportTitle": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeToSidereal": "Switch to Sidereal (Lahiri)",
+  "featYeToTropical": "Switch to Tropical",
+  "featYeNoData": "No ephemeris data available.",
+  "featYeResidencies": "ANNUAL PLANETARY RESIDENCIES & RETROGRADES",
+  "featYeMonthByMonth": "MONTH-BY-MONTH EPHEMERIS ({year})",
+  "@featYeMonthByMonth": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeNoMonthly": "No monthly breakdown records generated for this year.",
+  "featYeActivityHeader": "YEAR ACTIVITY & SCRUBBABLE TIMELINE ({year})",
+  "@featYeActivityHeader": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeFallbackBadge": "MINIMAL-DATA FALLBACK • YEAR ONLY",
+  "featYeCounts": "{ingresses} ingresses • {stations} stations • {lunations} lunations • {aspects} aspects",
+  "@featYeCounts": {
+    "placeholders": {
+      "ingresses": {},
+      "stations": {},
+      "lunations": {},
+      "aspects": {}
+    }
+  },
+  "featYeLastResort": "Last-resort annual ephemeris for charts with only a year (no month, day, or birth time). Scrub the activity curve below or inspect sign residencies and retrograde intervals across all 12 months.",
+  "featYeGlobalProfile": "Global Geocentric Profile (No Specific Horizon)",
+  "featYeYearWheel": "YEAR CHART WHEEL",
+  "featYeSparseProfile": "{year} Sparse Profile",
+  "@featYeSparseProfile": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeOpenScrubbed": "OPEN SCRUBBED MOMENT",
+  "featYeMomentChart": "{date} Chart",
+  "@featYeMomentChart": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "featYePlanetarium": "PLANETARIUM",
+  "featYeSky": "{year} Sky",
+  "@featYeSky": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "featYeSpan": "Span {min}°–{max}°",
+  "@featYeSpan": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "featYeAllEvents": "All Events",
+  "featYeLunationsEclipses": "Lunations & Eclipses",
+  "featYeOuterAspects": "Outer Aspects",
+  "featYeAddMonthChart": "Add Month Chart",
+  "featYeHouseless": "Houseless",
+  "featYeSparseWheel": "Sparse Wheel",
+  "featYeNoMonthEvents": "No major filtered events in this month.",
+  "featYeSky2": "Sky ↗"
+}

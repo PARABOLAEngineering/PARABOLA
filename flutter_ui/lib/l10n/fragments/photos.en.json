@@ -1,0 +1,46 @@
+{
+  "photoAdd": "Add photo",
+  "photoChange": "Change photo",
+  "photoEditDescription": "Edit description",
+  "photoRemove": "Remove photo",
+  "photoOf": "Photo of {label}",
+  "@photoOf": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "photoLocked": "Photo locked",
+  "photoOptionsFor": "Photo options for {label}",
+  "@photoOptionsFor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDescribeTitle": "Describe this photo",
+  "photoDescribeLabel": "Description for screen readers",
+  "photoDescribeHint": "What would someone see? For example: Ada smiling on a beach at sunset.",
+  "photoAddedFor": "Photo added for {label}",
+  "@photoAddedFor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDescriptionUpdated": "Photo description updated",
+  "photoRemoved": "Photo removed",
+  "photoFailed": "Couldn't update the photo: {error}",
+  "@photoFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoShareIncludeInFile": "Include photos in the file",
+  "photoShareIncludeHint": "Photos travel in the shared file, AirDrop and Quick Share, not in the QR code."
+}

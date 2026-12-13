@@ -1,0 +1,113 @@
+{
+  "title": "Ada Lovelace (example case)",
+  "category": "celebrity",
+  "summary": "A worked example of the case system: one subject, her family's charts and dated life events. Delete it any time; it won't come back.",
+  "tags": ["example", "computing", "family", "life events"],
+  "pronouns": "she/her",
+  "charts": [
+    {
+      "label": "Ada Lovelace",
+      "role": "natal",
+      "pronouns": "she/her",
+      "year": 1815, "month": 12, "day": 10,
+      "timeType": "EXACT", "timeStr": "13:00",
+      "locationName": "London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278,
+      "roddenRating": "B",
+      "subjectDesignation": "public_figure"
+    },
+    {
+      "label": "Lord Byron (father)",
+      "role": "natal",
+      "pronouns": "he/him",
+      "year": 1788, "month": 1, "day": 22,
+      "timeType": "EXACT", "timeStr": "14:00",
+      "locationName": "London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278,
+      "roddenRating": "AA",
+      "subjectDesignation": "public_figure"
+    },
+    {
+      "label": "Lady Byron (mother)",
+      "role": "natal",
+      "pronouns": "she/her",
+      "year": 1792, "month": 5, "day": 17,
+      "timeType": "UNKNOWN",
+      "locationName": "Elemore Hall, County Durham, United Kingdom",
+      "timezone": "Europe/London", "lat": 54.7761, "lon": -1.5733,
+      "roddenRating": "X",
+      "subjectDesignation": "public_figure"
+    },
+    {
+      "label": "Ralph King-Milbanke (son)",
+      "role": "natal",
+      "pronouns": "he/him",
+      "year": 1839, "month": 7, "day": 2,
+      "timeType": "UNKNOWN",
+      "locationName": "10 St James's Square, London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278,
+      "roddenRating": "X",
+      "subjectDesignation": "public_figure"
+    },
+    {
+      "label": "Parents marry at Seaham Hall",
+      "role": "event",
+      "year": 1815, "month": 1, "day": 2,
+      "timeType": "UNKNOWN",
+      "locationName": "Seaham, County Durham, United Kingdom",
+      "timezone": "Europe/London", "lat": 54.8390, "lon": -1.3460
+    },
+    {
+      "label": "Lady Byron leaves London with baby Ada",
+      "role": "event",
+      "year": 1816, "month": 1, "day": 16,
+      "timeType": "UNKNOWN",
+      "locationName": "London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278
+    },
+    {
+      "label": "Deed of separation signed",
+      "role": "event",
+      "year": 1816, "month": 4, "day": 21,
+      "timeType": "UNKNOWN",
+      "locationName": "London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278
+    },
+    {
+      "label": "Ada first meets Charles Babbage",
+      "role": "event",
+      "year": 1833, "month": 6, "day": 5,
+      "timeType": "UNKNOWN",
+      "locationName": "London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278
+    },
+    {
+      "label": "Ada marries William King",
+      "role": "event",
+      "year": 1835, "month": 7, "day": 8,
+      "timeType": "UNKNOWN",
+      "locationName": "London area, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5074, "lon": -0.1278
+    },
+    {
+      "label": "Ada's death",
+      "role": "event",
+      "year": 1852, "month": 11, "day": 27,
+      "timeType": "UNKNOWN",
+      "locationName": "Marylebone, London, United Kingdom",
+      "timezone": "Europe/London", "lat": 51.5194, "lon": -0.1517
+    }
+  ],
+  "notes": [
+    {
+      "title": "Start here: how this example case works",
+      "pinned": true,
+      "content": "A case gathers everything about one subject.\n\nCharts: Ada's natal chart comes first; her parents and her son follow as their own natal charts, so you can compare them (synastry, composites, shared placements). The dated events are event charts: open one to see its sky, or lay it over Ada's natal chart to read transits for that day.\n\nTime quality: every chart records how well its time is known. Ada's 1:00 PM is Rodden B (from a biography); Byron's 2:00 PM is Rodden AA (birth record). Lady Byron, Ralph and the events have no known time (Rodden X, time type Unknown): the app uses noon, so their planets are sound but houses, angles and the Moon's exact degree are not.\n\nTry it: add a note of your own, attach a chart to a note, or start a new case from + and give it charts the same way. Delete this case whenever you like; it is only created once, on a fresh vault."
+    },
+    {
+      "title": "Sources",
+      "pinned": false,
+      "content": "Birth times and ratings: Astro-Databank data as published on Astrotheme (Ada Lovelace: 10 Dec 1815, 1:00 PM, London, rating B, source biography; Lord Byron: 22 Jan 1788, 2:00 PM, London, rating AA, birth record).\nDates and places: Wikipedia articles on Ada Lovelace, Lady Byron (born 17 May 1792 at Elemore Hall; married Byron at Seaham Hall on 2 January 1815) and Ralph King-Milbanke, 2nd Earl of Lovelace (born 2 July 1839 at 10 St James's Square).\nThe place of Ada's 1835 wedding is not recorded here, so London-area coordinates stand in. Elemore Hall and Seaham use nearby town coordinates."
+    }
+  ]
+}

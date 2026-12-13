@@ -1,0 +1,103 @@
+{
+  "sourcesReadButton": "Read traditional sources",
+  "sourcesButtonSemantics": "Read traditional sources about {topic}: {passages} passages in {books} bundled books",
+  "@sourcesButtonSemantics": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "passages": {
+        "type": "int"
+      },
+      "books": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesPickerTitle": "Read about {topic} in",
+  "@sourcesPickerTitle": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesPassageCount": "{count, plural, =1{1 passage} other{{count} passages}}",
+  "@sourcesPassageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesBookSemantics": "{title}, {author}: {count} passages about {topic}",
+  "@sourcesBookSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesPassageOf": "Passage {index} of {total} about {topic}",
+  "@sourcesPassageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesPassageAnnounce": "Passage {index} of {total} about {topic}, {book}, {location}",
+  "@sourcesPassageAnnounce": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "topic": {
+        "type": "String"
+      },
+      "book": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesPrevPassage": "Previous passage",
+  "sourcesNextPassage": "Next passage",
+  "sourcesMoreInBook": "More about {topic} in this book",
+  "@sourcesMoreInBook": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesRankedNote": "Ranked by how much each passage says about the topic; chapter headings that name it count most.",
+  "sourcesOpenFailed": "Couldn't open {title}",
+  "@sourcesOpenFailed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
+}

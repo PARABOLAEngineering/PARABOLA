@@ -1,0 +1,7 @@
+/target
+.zig-cache/
+ephe/ephe_blob.bin
+ephe/ast300_cheb.bin
+ephe/*.bsp
+ephe/naif_cache/
+
