@@ -31,10 +31,30 @@ EXTRA = [
 ]
 
 
+def cargo_metadata() -> dict:
+    """`cargo metadata` for every workspace target, offline first.
+
+    A warm registry cache (a developer machine, or a release job after
+    `cargo fetch --locked`) makes the offline call hermetic and fast. A cold CI
+    cache holds only what the last build needed, which leaves out dev-only and
+    other-target dependencies that full metadata resolution still asks for;
+    cargo then exits 101. Retry once with network access so a cold cache
+    downloads those crates instead of failing the release gate with a
+    misleading "licenses are stale".
+    """
+    base = ["cargo", "metadata", "--format-version", "1", "--locked"]
+    last_error = ""
+    for extra in (["--offline"], []):
+        proc = subprocess.run(base + extra, cwd=ROOT, capture_output=True,
+                              text=True)
+        if proc.returncode == 0:
+            return json.loads(proc.stdout)
+        last_error = proc.stderr.strip() or proc.stdout.strip()
+    raise SystemExit(f"cargo metadata failed:\n{last_error}")
+
+
 def main() -> int:
-    meta = json.loads(subprocess.check_output(
-        ["cargo", "metadata", "--format-version", "1", "--locked", "--offline"],
-        cwd=ROOT))
+    meta = cargo_metadata()
     ws = set(meta["workspace_members"])
     pkgs = sorted((p for p in meta["packages"] if p["id"] not in ws),
                   key=lambda p: (p["name"], p["version"]))
