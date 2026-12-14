@@ -36,6 +36,11 @@ ensure_full_xcode
 RUST_TARGETS="${PARABOLA_MACOS_RUST_TARGETS:-aarch64-apple-darwin x86_64-apple-darwin}"
 
 cd "$ROOT_DIR"
+# Clean checkouts have no ephe_blob.bin (gitignored, ~124 MiB): verify a local
+# pinned copy or download the published SHA-256-verified shards before the
+# bundle is built and ephe_blob.bin is staged into PARABOLA.app.
+echo "==> Ensuring the ephemeris blob (profile: ${PARABOLA_EPHE_PROFILE:-full})..."
+"$ROOT_DIR/scripts/ensure_ephemeris_blob.sh" --profile "${PARABOLA_EPHE_PROFILE:-full}"
 for RUST_TARGET in $RUST_TARGETS; do
   ensure_rust_target "$RUST_TARGET"
   echo "==> Building Rust core libparabola.dylib, CLI & apheliond for $RUST_TARGET..."

@@ -42,6 +42,10 @@ USAGE
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
+# Every build host has Python, but Windows Git Bash often exposes only
+# `python`, while Linux/macOS have `python3`.
+if command -v python3 >/dev/null 2>&1; then PYTHON_BIN=python3; else PYTHON_BIN=python; fi
+
 OUTPUT=""
 URL=""
 SHA=""
@@ -92,7 +96,7 @@ file_bytes() {
 # Reads a top-level field from the shard manifest; `parts` and `totalBytes`
 # need their own helpers below.
 manifest_field() {
-  python3 - "$1" "$2" <<'PY'
+  "$PYTHON_BIN" - "$1" "$2" <<'PY'
 import json, sys
 value = json.load(open(sys.argv[1]))[sys.argv[2]]
 print(value)
@@ -141,7 +145,7 @@ if [ -n "$MANIFEST_URL" ]; then
   META=()
   while IFS= read -r _meta_line; do
     [ -n "$_meta_line" ] && META+=("$_meta_line")
-  done < <(python3 - "$MANIFEST" <<'PY'
+  done < <("$PYTHON_BIN" - "$MANIFEST" <<'PY'
 import json, sys
 for part in json.load(open(sys.argv[1]))["parts"]:
     print(f'{part["name"]}\t{part["sha256"]}\t{part["bytes"]}')

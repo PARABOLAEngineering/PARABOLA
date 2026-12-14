@@ -37,10 +37,12 @@ if grep -qE '^\s*google_mobile_ads:' "$ROOT_DIR/flutter_ui/pubspec.yaml"; then
   exit 1
 fi
 
-if [ ! -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" ]; then
-  echo "==> Packing DE441 ephemeris blob (profile: $PARABOLA_EPHE_PROFILE)..."
-  python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
-fi
+# Clean checkouts carry no ephe_blob.bin (it is gitignored and ~124 MiB).
+# ensure_ephemeris_blob.sh verifies an existing pinned blob or downloads the
+# published, SHA-256-verified shards; only --rebuild-from-sources packs from
+# NASA/JPL data. This also rejects a blob whose epoch span is too narrow.
+echo "==> Ensuring the ephemeris blob (profile: $EPHE_PROFILE)..."
+"$ROOT_DIR/scripts/ensure_ephemeris_blob.sh" --profile "$EPHE_PROFILE"
 
 HOST_GLIBC="$(python3 -c 'import re,subprocess; s=subprocess.run(["ldd","--version"],capture_output=True,text=True); txt=(s.stdout+s.stderr).splitlines(); m=re.search(r"(\d+\.\d+)", txt[0] if txt else ""); print(m.group(1) if m else "9.99")')"
 echo "==> Host glibc detected: $HOST_GLIBC (portable target max: $MAX_GLIBC)"

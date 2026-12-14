@@ -10,7 +10,7 @@ if [ -n "${TARGET_BUILD_DIR:-}" ] && [ -n "${UNLOCALIZED_RESOURCES_FOLDER_PATH:-
     mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
     cp -f "$EPHE_SRC" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/ephe_blob.bin"
   elif [ "${CONFIGURATION:-}" = "Release" ]; then
-    echo "error: ephemeris blob missing at $EPHE_SRC; run core/LaminarOne/pack_ephe.py --profile full" >&2
+    echo "error: ephemeris blob missing at $EPHE_SRC; run scripts/ensure_ephemeris_blob.sh --profile full" >&2
     exit 1
   fi
 fi

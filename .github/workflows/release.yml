@@ -215,7 +215,7 @@ jobs:
         run: |
           NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
           export ANDROID_NDK_HOME="$NDK_DIR"
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/build_android_apk.sh --fdroid --unsigned --abis arm64-v8a,armeabi-v7a,x86_64
           ./scripts/verify_release_readiness.sh --apk dist/fdroid/science.deptoftheunseen.parabola-fdroid-arm64-v8a-*-release.apk
 
@@ -310,7 +310,7 @@ jobs:
         run: |
           NDK_DIR="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* | sort -V | tail -n 1)"
           export ANDROID_NDK_HOME="$NDK_DIR"
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/build_android_apk.sh --play --unsigned
 
       - name: Audit the Play bundle (ABIs, no Vault, no personal data)
@@ -392,7 +392,10 @@ jobs:
         run: |
           $profile = "${{ inputs.ephe_profile }}"
           if ([string]::IsNullOrWhiteSpace($profile)) { $profile = "full" }
-          python core/LaminarOne/pack_ephe.py --profile $profile
+          # Clean checkouts have no ephe_blob.bin; fetch the verified shards
+          # through the same entry point Linux and CI use.
+          bash ./scripts/ensure_ephemeris_blob.sh --profile $profile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/LaminarOne/Cargo.toml --quiet
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $msixArgs = @("-EpheProfile", $profile)
@@ -447,7 +450,7 @@ jobs:
           PARABOLA_APPLE_TEAM_ID: ${{ secrets.PARABOLA_APPLE_TEAM_ID }}
           PARABOLA_APPLE_APP_PASSWORD: ${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}
         run: |
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_legacy_parity_suite.sh
           NOTARIZE_FLAG=""
           if [ -n "${{ secrets.PARABOLA_APPLE_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_TEAM_ID }}" ] && [ -n "${{ secrets.PARABOLA_APPLE_APP_PASSWORD }}" ]; then
@@ -507,7 +510,7 @@ jobs:
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_legacy_parity_suite.sh
 
       - name: Build & audit unsigned iOS arm64 IPA

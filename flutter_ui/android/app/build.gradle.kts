@@ -235,7 +235,7 @@ abstract class StageEphemerisAsset : DefaultTask() {
         }
         if (!src.isFile) {
             val msg = "Ephemeris blob missing at ${src.absolutePath}. " +
-                "Run: python3 core/LaminarOne/pack_ephe.py --profile full"
+                "Run: scripts/ensure_ephemeris_blob.sh --profile full"
             if (required.get()) throw GradleException(msg)
             logger.warn("WARNING: $msg (debug build continues without it)")
             return

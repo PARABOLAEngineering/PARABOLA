@@ -99,9 +99,17 @@ if ($null -ne $CliSource) {
     Copy-Item -Path $CliSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola-cli.exe") -Force
 }
 
+# Clean checkouts carry no ephe_blob.bin (gitignored, ~124 MiB). Provision it
+# from the published SHA-256-verified shards with ensure_ephemeris_blob.sh,
+# which runs under Git Bash on Windows runners.
 $EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
-if (-not (Test-Path $EpheBlobSource)) {
-    python (Join-Path $RootDir "core\LaminarOne\pack_ephe.py")
+Write-Host "==> Ensuring the ephemeris blob (profile: $EpheProfile)..."
+$EnsureScript = (Join-Path $RootDir "scripts\ensure_ephemeris_blob.sh").Replace("\", "/")
+try {
+    & bash $EnsureScript --profile $EpheProfile
+    if ($LASTEXITCODE -ne 0) { throw "ensure_ephemeris_blob.sh exited with $LASTEXITCODE" }
+} catch {
+    throw "Could not provision the pinned ephemeris blob: $($_.Exception.Message)"
 }
 if (Test-Path $EpheBlobSource) {
     # External ephe_blob.bin ensures MSVC-built parabola.dll also resolves full DE441 zero-copy mmap.

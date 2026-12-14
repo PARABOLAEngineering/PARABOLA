@@ -63,11 +63,12 @@ prep_fdroid_ios_flavor() {
 
 cd "$ROOT_DIR"
 
-# Guarantee packed DE441 ephemeris blob exists before compiling LaminarOne/Rust core.
-if [ ! -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" ]; then
-  echo "==> Packed DE441 ephemeris missing; running pack_ephe.py --profile $EPHE_PROFILE..."
-  python3 "$ROOT_DIR/core/LaminarOne/pack_ephe.py" --profile "$EPHE_PROFILE"
-fi
+# Guarantee the packed DE441 ephemeris blob exists before compiling LaminarOne.
+# A clean checkout has no ephe_blob.bin, so provision it from the published
+# verified shards (or reuse/verify a local pinned copy) instead of trying to
+# repack from multi-GB NASA/JPL sources.
+echo "==> Ensuring the ephemeris blob (profile: $EPHE_PROFILE)..."
+"$ROOT_DIR/scripts/ensure_ephemeris_blob.sh" --profile "$EPHE_PROFILE"
 
 echo "==> Validating iOS Info.plist..."
 plutil -lint "$ROOT_DIR/flutter_ui/ios/Runner/Info.plist"

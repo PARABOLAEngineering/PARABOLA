@@ -235,6 +235,15 @@ for job in verify-parity-and-tests build-linux-x64 build-android-fdroid build-an
   check_grep -E "^  ${job}:" ".github/workflows/release.yml includes job $job" ".github/workflows/release.yml missing job $job" .github/workflows/release.yml
 done
 
+# Clean runners have no ephe_blob.bin and no multi-GB NASA/JPL inputs, so every
+# CI build must provision it from the pinned verified shards via the single
+# entry point, never by calling pack_ephe.py directly.
+for wf in .github/workflows/release.yml .github/workflows/ios_release.yml .github/workflows/windows_release.yml; do
+  check_grep -F "ensure_ephemeris_blob.sh" "$wf provisions ephemeris via ensure_ephemeris_blob.sh" "$wf must call scripts/ensure_ephemeris_blob.sh" "$wf"
+  check_no_grep -F "pack_ephe.py" "$wf never calls pack_ephe.py directly" "$wf must not call pack_ephe.py directly on clean runners" "$wf"
+done
+check_no_grep -rnF "pack_ephe.py" "Platform build scripts provision ephemeris via ensure_ephemeris_blob.sh"   "a platform build script calls pack_ephe.py directly instead of ensure_ephemeris_blob.sh"   scripts/build_linux_bundle.sh scripts/build_macos_release.sh scripts/build_ios_release.sh scripts/build_android_apk.sh scripts/build_windows_release.ps1
+
 check_grep -F "-Msix" ".github/workflows/windows_release.yml builds a Microsoft Store MSIX" ".github/workflows/windows_release.yml must build the MSIX artifact" .github/workflows/windows_release.yml
 check_grep -F "--notarize" ".github/workflows/release.yml notarizes the macOS app when credentials exist" ".github/workflows/release.yml must wire macOS notarization" .github/workflows/release.yml
 check_grep -F "Re-packaged notarized archive" "macOS build re-packs after stapling the ticket" "macOS build must re-pack the zip after stapling" scripts/build_macos_release.sh

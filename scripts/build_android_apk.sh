@@ -75,6 +75,10 @@ if [ "$PLAY_MODE" -eq 1 ] && [ -z "${PARABOLA_ANDROID_ABIS:-}" ]; then
 fi
 
 export PARABOLA_EPHE_PROFILE="$EPHE_PROFILE"
+# Gradle embeds core/LaminarOne/ephe/ephe_blob.bin as assets/ephe_blob.ephe.
+# Provision it from the verified release shards on a clean checkout.
+echo "==> Ensuring the ephemeris blob (profile: $EPHE_PROFILE)..."
+"$ROOT_DIR/scripts/ensure_ephemeris_blob.sh" --profile "$EPHE_PROFILE"
 echo "==> Building Android release ($GRADLE_TASK, pure-FOSS fdroid=$FDROID_MODE, unsigned=$UNSIGNED_MODE, offline=$OFFLINE_MODE) with ephemeris profile: $PARABOLA_EPHE_PROFILE"
 
 "$ROOT_DIR/scripts/build_android_jni.sh"

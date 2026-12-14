@@ -62,6 +62,8 @@ profile_span() {
 }
 
 field() { sed -n "s/^$1=//p" "$SOURCE_FILE" | head -n 1; }
+
+if command -v python3 >/dev/null 2>&1; then PYTHON_BIN=python3; else PYTHON_BIN=python; fi
 PINNED_SHA="$(field sha256)"
 [ -n "$PINNED_SHA" ] || { echo "ERROR: $SOURCE_FILE is missing sha256=" >&2; exit 1; }
 
@@ -76,7 +78,7 @@ sha_of() {
 # Prints "<start> <end>" for a PARABOLA-EPHE-00 container, or nothing if the
 # header cannot be recognised.
 blob_span() {
-  python3 - "$1" <<'PY' 2>/dev/null || true
+  "$PYTHON_BIN" - "$1" <<'PY' 2>/dev/null || true
 import struct, sys
 with open(sys.argv[1], "rb") as handle:
     head = handle.read(32)
