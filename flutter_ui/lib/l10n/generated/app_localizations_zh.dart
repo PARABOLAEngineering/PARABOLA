@@ -9038,7 +9038,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & VAULT BACKUP';
+  String get shellSettingsKnowledgeHeader => 'KNOWLEDGE & ALERTS';
 
   @override
   String get shellAllLensesEnabled => 'All lenses enabled';
@@ -13370,6 +13370,62 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String sourcesOpenFailed(String title) {
     return 'Couldn\'t open $title';
+  }
+
+  @override
+  String get shellSetConnectionsHeader => 'CONNECTIONS & SHARING';
+
+  @override
+  String get connSheetTitle => 'Connections & Sharing';
+
+  @override
+  String get connToolsSub => 'Share, cast and pair devices in one place';
+
+  @override
+  String get connShareTitle => 'Share';
+
+  @override
+  String get connShareSub =>
+      'Share your profile from Home, or the chart or case you have open';
+
+  @override
+  String get connCastSub => 'Send the chart to a TV or wide display';
+
+  @override
+  String get shellSetAutoReconnect => 'Reconnect Paired Devices Automatically';
+
+  @override
+  String get shellSetAutoReconnectSub =>
+      'Retry a silent authenticated connection when a paired device comes back online; no new pairing code';
+
+  @override
+  String get connManagePeers => 'Manage Paired Devices';
+
+  @override
+  String get connManagePeersSub =>
+      'See paired devices, permissions and sync addresses';
+
+  @override
+  String get connOpenSettings => 'Connection Settings';
+
+  @override
+  String get connOpenSettingsSub =>
+      'Choose which share, cast and pairing controls appear';
+
+  @override
+  String get connAllHidden =>
+      'Share, cast and LAN sync are all hidden. Turn one back on in Settings.';
+
+  @override
+  String connPeersPaired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paired devices',
+      one: '1 paired device',
+      zero: 'No paired devices',
+    );
+    return '$_temp0';
   }
 }
 

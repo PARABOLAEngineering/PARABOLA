@@ -664,7 +664,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
               ),
             ),
           ),
-          if (ParabolaFeatureGates.castingEnabled)
+          if (ParabolaFeatureGates.castingEnabled &&
+              AppThemeController.instance.workspacePreferences.showCastIcon)
             IconButton(
               tooltip: l10nOf(context).toolPlanCastPlanetariumToWideDisplay,
               style: IconButton.styleFrom(

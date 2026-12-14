@@ -1323,10 +1323,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
               }
             },
             itemBuilder: (ctx) => [
-              PopupMenuItem(
-                value: 'share_case',
-                child: Text(l10nOf(context).caseWsMenuShareCase),
-              ),
+              if (AppThemeController.instance
+                  .workspacePreferences.showShareIcon)
+                PopupMenuItem(
+                  value: 'share_case',
+                  child: Text(l10nOf(context).caseWsMenuShareCase),
+                ),
               PopupMenuItem(
                 key: const Key('workspace_menu_export_send'),
                 value: 'export_send_case',

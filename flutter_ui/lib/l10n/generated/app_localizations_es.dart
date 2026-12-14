@@ -9247,7 +9247,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get shellSettingsKnowledgeHeader => 'CONOCIMIENTO Y COPIA DEL ARCHIVO';
+  String get shellSettingsKnowledgeHeader => 'CONOCIMIENTO Y AVISOS';
 
   @override
   String get shellAllLensesEnabled => 'Todas las lentes activadas';
@@ -13654,5 +13654,63 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sourcesOpenFailed(String title) {
     return 'No se pudo abrir $title';
+  }
+
+  @override
+  String get shellSetConnectionsHeader => 'CONEXIONES Y COMPARTIR';
+
+  @override
+  String get connSheetTitle => 'Conexiones y compartir';
+
+  @override
+  String get connToolsSub =>
+      'Comparte, transmite y empareja dispositivos en un solo lugar';
+
+  @override
+  String get connShareTitle => 'Compartir';
+
+  @override
+  String get connShareSub =>
+      'Comparte tu perfil desde Inicio, o la carta o el caso que tengas abierto';
+
+  @override
+  String get connCastSub => 'Envía la carta a un TV o pantalla ancha';
+
+  @override
+  String get shellSetAutoReconnect =>
+      'Reconectar dispositivos emparejados automáticamente';
+
+  @override
+  String get shellSetAutoReconnectSub =>
+      'Reintenta una conexión autenticada silenciosa cuando un dispositivo emparejado vuelva a estar en línea; sin nuevo código de emparejamiento';
+
+  @override
+  String get connManagePeers => 'Gestionar dispositivos emparejados';
+
+  @override
+  String get connManagePeersSub =>
+      'Ver dispositivos emparejados, permisos y direcciones de sincronización';
+
+  @override
+  String get connOpenSettings => 'Ajustes de conexión';
+
+  @override
+  String get connOpenSettingsSub =>
+      'Elige qué controles de compartir, transmitir y emparejar aparecen';
+
+  @override
+  String get connAllHidden =>
+      'Compartir, transmitir y sincronización LAN están ocultos. Vuelve a activar uno en Ajustes.';
+
+  @override
+  String connPeersPaired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dispositivos emparejados',
+      one: '1 dispositivo emparejado',
+      zero: 'Ningún dispositivo emparejado',
+    );
+    return '$_temp0';
   }
 }

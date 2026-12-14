@@ -888,5 +888,19 @@
   "setWpSolarEclipseSub": "Corona en la totalidad",
   "setWpMidnightAuroraSub": "Degradado ambiental",
   "setBkLanBlurb": "Empareja todos los dispositivos que quieras con PARABOLA instalado (teléfonos, tabletas, ordenadores y servidores) por WebSocket local para abrir cartas en remoto y sincronizar la bóveda en ambos sentidos. Próximamente: colaboración en vivo y creación de contenido integrada entre dispositivos emparejados.",
-  "setApCustomDerived": "Tema personalizado basado en {name}"
+  "setApCustomDerived": "Tema personalizado basado en {name}",
+  "shellSetConnectionsHeader": "CONEXIONES Y COMPARTIR",
+  "connSheetTitle": "Conexiones y compartir",
+  "connToolsSub": "Comparte, transmite y empareja dispositivos en un solo lugar",
+  "connShareTitle": "Compartir",
+  "connShareSub": "Comparte tu perfil desde Inicio, o la carta o el caso que tengas abierto",
+  "connCastSub": "Envía la carta a un TV o pantalla ancha",
+  "shellSetAutoReconnect": "Reconectar dispositivos emparejados automáticamente",
+  "shellSetAutoReconnectSub": "Reintenta una conexión autenticada silenciosa cuando un dispositivo emparejado vuelva a estar en línea; sin nuevo código de emparejamiento",
+  "connManagePeers": "Gestionar dispositivos emparejados",
+  "connManagePeersSub": "Ver dispositivos emparejados, permisos y direcciones de sincronización",
+  "connOpenSettings": "Ajustes de conexión",
+  "connOpenSettingsSub": "Elige qué controles de compartir, transmitir y emparejar aparecen",
+  "connAllHidden": "Compartir, transmitir y sincronización LAN están ocultos. Vuelve a activar uno en Ajustes.",
+  "connPeersPaired": "{count, plural, =0{Ningún dispositivo emparejado} =1{1 dispositivo emparejado} other{{count} dispositivos emparejados}}"
 }

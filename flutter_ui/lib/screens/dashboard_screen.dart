@@ -41,6 +41,7 @@ import '../widgets/app_skeleton.dart';
 import '../widgets/astro_primitives.dart';
 import '../widgets/liquid_glass.dart';
 import '../widgets/cast_remote_sheet.dart';
+import '../widgets/connections_sheet.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/dashboard/pinned_features_strip.dart';
 import '../widgets/dashboard/universal_search_sheet.dart';
@@ -783,6 +784,46 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
+  /// One entry point for share, cast and LAN pairing. Settings decides which
+  /// of the three the user sees, so none of them crowds the others.
+  void _openConnectionsSheet() {
+    showConnectionsSheet(
+      context,
+      onShare: _shareDashboardContext,
+      onOpenSettings: () {
+        if (mounted) setState(() => _selectedNavTab = 3);
+      },
+    );
+  }
+
+  /// On Home the useful thing to share is the investigator profile (with their
+  /// natal case). If none is set up, open the profile sheet instead of sharing
+  /// something meaningless.
+  void _shareDashboardContext() {
+    final prof = AppThemeController.instance.investigatorProfile;
+    final caseId = prof.caseId;
+    if (caseId == null || caseId.isEmpty) {
+      _openInvestigatorProfileSheet(isFirstRun: !prof.hasProfile);
+      return;
+    }
+    final name =
+        prof.displayName.trim().isNotEmpty ? prof.displayName.trim() : _l.shellProfile;
+    showQrShareSheet(
+      context,
+      caseId: caseId,
+      chartId: prof.chartId,
+      fallbackTitle: name,
+    );
+  }
+
+  void _setAutoReconnect(bool enabled) {
+    final ctrl = AppThemeController.instance;
+    ctrl.updateWorkspacePreferences(
+      ctrl.workspacePreferences.copyWith(autoReconnectPairedDevices: enabled),
+    );
+    LanSyncService.instance.configureAutoReconnect(enabled: enabled);
+  }
+
   void _maybePromptInvestigatorProfile() {
     if (!mounted || _firstRunPromptTriggered) return;
     final inTest = Platform.environment.containsKey('FLUTTER_TEST');
@@ -1368,6 +1409,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 icon: Icon(PIcons.search_rounded, color: AppTheme.secondary),
                 onPressed: () => showUniversalSearchSheet(context),
               ),
+              _dashBarBtn(
+                key: const Key('dashboard_connections_btn'),
+                tooltip: l10n.shellSetConnectionsHeader,
+                icon: Icon(PIcons.devices_rounded, color: AppTheme.secondary),
+                onPressed: _openConnectionsSheet,
+              ),
               const SizedBox(width: 2),
               PopupMenuButton<String>(
                 key: const Key('dashboard_more_menu_btn'),
@@ -1498,7 +1545,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     iconColor: AppTheme.primary,
                     label: l10n.dashToolsChartDefaults,
                   ),
-                  if (ParabolaFeatureGates.castingEnabled)
+                  if (ParabolaFeatureGates.castingEnabled &&
+                      AppThemeController.instance.workspacePreferences.showCastIcon)
                     themedMenuItem(
                       value: 'cast',
                       icon: PIcons.cast_rounded,
@@ -2038,15 +2086,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
               subtitle: _l.shellToolYearEphemerisSub,
               onTap: () => Navigator.pushNamed(context, '/year_ephemeris'),
             ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
+          header: _l.shellSetConnectionsHeader,
+          children: [
             IosGroupedRow(
-              key: const Key('tools_lan_sync_row'),
+              key: const Key('tools_connections_row'),
               icon: PIcons.devices_rounded,
               iconBgColor: const Color(0xFF0A84FF),
-              title: _l.shellToolLanSync,
-              subtitle: LanSyncService.instance.isServerRunning
-                  ? _l.shellToolLanServing(LanSyncService.instance.peers.length)
-                  : _l.shellToolLanSyncSub,
-              onTap: () => Navigator.pushNamed(context, '/lan_sync'),
+              title: _l.connSheetTitle,
+              subtitle: _l.connToolsSub,
+              onTap: _openConnectionsSheet,
             ),
           ],
         ),
@@ -2348,6 +2400,111 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         const SizedBox(height: 18),
         IosGroupedCard(
+          header: _l.shellSetConnectionsHeader,
+          children: [
+            IosGroupedRow(
+              key: const Key('settings_share_action_switch'),
+              icon: PIcons.ios_share_rounded,
+              iconBgColor: const Color(0xFF30D158),
+              title: _l.connShareTitle,
+              subtitle: _l.connShareSub,
+              trailing: Switch.adaptive(
+                value: ctrl.workspacePreferences.showShareIcon,
+                onChanged: (v) => ctrl.updateWorkspacePreferences(
+                  ctrl.workspacePreferences.copyWith(showShareIcon: v),
+                ),
+              ),
+              onTap: () => ctrl.updateWorkspacePreferences(
+                ctrl.workspacePreferences.copyWith(
+                  showShareIcon: !ctrl.workspacePreferences.showShareIcon,
+                ),
+              ),
+            ),
+            if (ParabolaFeatureGates.castingEnabled)
+              IosGroupedRow(
+                key: const Key('settings_cast_action_switch'),
+                icon: PIcons.cast_rounded,
+                iconBgColor: const Color(0xFF5E5CE6),
+                title: _l.shellMenuCast,
+                subtitle: _l.connCastSub,
+                trailing: Switch.adaptive(
+                  value: ctrl.workspacePreferences.showCastIcon,
+                  onChanged: (v) => ctrl.updateWorkspacePreferences(
+                    ctrl.workspacePreferences.copyWith(showCastIcon: v),
+                  ),
+                ),
+                onTap: () => ctrl.updateWorkspacePreferences(
+                  ctrl.workspacePreferences.copyWith(
+                    showCastIcon: !ctrl.workspacePreferences.showCastIcon,
+                  ),
+                ),
+              ),
+            IosGroupedRow(
+              key: const Key('settings_lan_action_switch'),
+              icon: PIcons.devices_rounded,
+              iconBgColor: const Color(0xFF0A84FF),
+              title: _l.shellToolLanSync,
+              subtitle: _l.shellToolLanSyncSub,
+              trailing: Switch.adaptive(
+                value: ctrl.workspacePreferences.showLanSyncIcon,
+                onChanged: (v) => ctrl.updateWorkspacePreferences(
+                  ctrl.workspacePreferences.copyWith(showLanSyncIcon: v),
+                ),
+              ),
+              onTap: () => ctrl.updateWorkspacePreferences(
+                ctrl.workspacePreferences.copyWith(
+                  showLanSyncIcon: !ctrl.workspacePreferences.showLanSyncIcon,
+                ),
+              ),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_auto_reconnect_switch'),
+              icon: PIcons.sync_rounded,
+              iconBgColor: const Color(0xFF64D2FF),
+              title: _l.shellSetAutoReconnect,
+              subtitle: _l.shellSetAutoReconnectSub,
+              trailing: Switch.adaptive(
+                key: const Key('settings_auto_reconnect_toggle'),
+                value: ctrl.workspacePreferences.autoReconnectPairedDevices,
+                onChanged: _setAutoReconnect,
+              ),
+              onTap: () => _setAutoReconnect(
+                !ctrl.workspacePreferences.autoReconnectPairedDevices,
+              ),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_manage_peers_row'),
+              icon: PIcons.hub_rounded,
+              iconBgColor: const Color(0xFF0A84FF),
+              title: _l.connManagePeers,
+              subtitle: _l.connManagePeersSub,
+              onTap: () => Navigator.pushNamed(context, '/lan_sync'),
+            ),
+            IosGroupedRow(
+              icon: PIcons.cloud_done_outlined,
+              iconBgColor: const Color(0xFF64D2FF),
+              title: _l.shellSetBackup,
+              subtitle: _l.shellSetBackupSub,
+              onTap: () => Navigator.pushNamed(context, '/backup')
+                  .then((_) { if (mounted) _loadCases(); }),
+            ),
+            IosGroupedRow(
+              key: const Key('settings_recovery_bin_row'),
+              icon: PIcons.restore_from_trash_outlined,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: _l.shellRecoveryBin,
+              subtitle: _l.shellSetRecoveryBinSub,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const BackupAndSyncScreen(initialTab: 3),
+                ),
+              ).then((_) { if (mounted) _loadCases(); }),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        IosGroupedCard(
           header: _l.shellSettingsAppearanceHeader,
           children: [
             IosGroupedRow(
@@ -2395,27 +2552,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: _l.shellSetNotifications,
               subtitle: _l.shellSetNotificationsSub,
               onTap: () => Navigator.pushNamed(context, '/notifications'),
-            ),
-            IosGroupedRow(
-              icon: PIcons.cloud_done_outlined,
-              iconBgColor: const Color(0xFF64D2FF),
-              title: _l.shellSetBackup,
-              subtitle: _l.shellSetBackupSub,
-              onTap: () => Navigator.pushNamed(context, '/backup')
-                  .then((_) { if (mounted) _loadCases(); }),
-            ),
-            IosGroupedRow(
-              key: const Key('settings_recovery_bin_row'),
-              icon: PIcons.restore_from_trash_outlined,
-              iconBgColor: const Color(0xFFFF9F0A),
-              title: _l.shellRecoveryBin,
-              subtitle: _l.shellSetRecoveryBinSub,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const BackupAndSyncScreen(initialTab: 3),
-                ),
-              ).then((_) { if (mounted) _loadCases(); }),
             ),
           ],
         ),
@@ -3575,9 +3711,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           PopupMenuItem(
                               value: 'add_chart',
                               child: Text(_l.shellAddChartToCase)),
-                          PopupMenuItem(
-                              value: 'share_qr',
-                              child: Text(_l.shellShareViaQr)),
+                          if (AppThemeController.instance
+                              .workspacePreferences.showShareIcon)
+                            PopupMenuItem(
+                                value: 'share_qr',
+                                child: Text(_l.shellShareViaQr)),
                           PopupMenuItem(
                               value: 'edit', child: Text(_l.shellEditLegacyEntry)),
                           PopupMenuItem(

@@ -360,6 +360,10 @@ class _ParabolaAppState extends State<ParabolaApp>
       AppThemeController.instance.ensureInitializedFromRust();
       NotificationBusService.instance.start();
       LanSyncService.instance.maybeAutoStartOnDesktop();
+      LanSyncService.instance.configureAutoReconnect(
+        enabled: AppThemeController.instance
+            .workspacePreferences.autoReconnectPairedDevices,
+      );
     }
     _remoteOpenSub =
         LanSyncService.instance.remoteOpenEvents.listen(_handleRemoteOpenEvent);
@@ -414,6 +418,10 @@ class _ParabolaAppState extends State<ParabolaApp>
     NotificationBusService.instance.start();
     NotificationBusService.instance.evaluateNow();
     LanSyncService.instance.maybeAutoStartOnDesktop();
+    LanSyncService.instance.configureAutoReconnect(
+      enabled: AppThemeController.instance
+          .workspacePreferences.autoReconnectPairedDevices,
+    );
   }
 
   @override

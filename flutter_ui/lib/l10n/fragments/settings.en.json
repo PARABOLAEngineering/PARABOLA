@@ -1979,5 +1979,26 @@
         "type": "String"
       }
     }
+  },
+  "shellSetConnectionsHeader": "CONNECTIONS & SHARING",
+  "connSheetTitle": "Connections & Sharing",
+  "connToolsSub": "Share, cast and pair devices in one place",
+  "connShareTitle": "Share",
+  "connShareSub": "Share your profile from Home, or the chart or case you have open",
+  "connCastSub": "Send the chart to a TV or wide display",
+  "shellSetAutoReconnect": "Reconnect Paired Devices Automatically",
+  "shellSetAutoReconnectSub": "Retry a silent authenticated connection when a paired device comes back online; no new pairing code",
+  "connManagePeers": "Manage Paired Devices",
+  "connManagePeersSub": "See paired devices, permissions and sync addresses",
+  "connOpenSettings": "Connection Settings",
+  "connOpenSettingsSub": "Choose which share, cast and pairing controls appear",
+  "connAllHidden": "Share, cast and LAN sync are all hidden. Turn one back on in Settings.",
+  "connPeersPaired": "{count, plural, =0{No paired devices} =1{1 paired device} other{{count} paired devices}}",
+  "@connPeersPaired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

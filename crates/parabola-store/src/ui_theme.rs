@@ -694,6 +694,20 @@ pub struct WorkspacePreferences {
     /// The first-run opt-in question has been answered (either way).
     #[serde(default)]
     pub sponsor_prompt_answered: bool,
+    /// Show the contextual Share action (profile on Home, the open chart or case
+    /// elsewhere) in the Connections & Sharing surface.
+    #[serde(default = "default_true_flag")]
+    pub show_share_icon: bool,
+    /// Show the Cast / wide TV stage action.
+    #[serde(default = "default_true_flag")]
+    pub show_cast_icon: bool,
+    /// Show the LAN sync / device pairing action.
+    #[serde(default = "default_true_flag")]
+    pub show_lan_sync_icon: bool,
+    /// Retry authenticated reconnection to already-paired devices after a
+    /// disconnect. Pairing keys persist, so no new pairing window is opened.
+    #[serde(default = "default_true_flag")]
+    pub auto_reconnect_paired_devices: bool,
 }
 
 /// What the share sheets start with.
@@ -762,6 +776,10 @@ impl Default for WorkspacePreferences {
             custom_stickers: Vec::new(),
             sponsor_opt_in: false,
             sponsor_prompt_answered: false,
+            show_share_icon: true,
+            show_cast_icon: true,
+            show_lan_sync_icon: true,
+            auto_reconnect_paired_devices: true,
         }
     }
 }

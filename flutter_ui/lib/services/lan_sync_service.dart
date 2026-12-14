@@ -240,6 +240,10 @@ class LanSyncService extends ChangeNotifier {
   Map<String, dynamic>? _status;
   Map<String, dynamic>? _activeOffer;
   final List<String> _recentActivity = [];
+  Timer? _reconnectTimer;
+  bool _autoReconnectEnabled = false;
+  bool _reconnectInFlight = false;
+  final Map<String, bool> _peerReachable = {};
 
   final StreamController<Map<String, dynamic>> _remoteOpenController =
       StreamController<Map<String, dynamic>>.broadcast();
@@ -256,6 +260,8 @@ class LanSyncService extends ChangeNotifier {
   Map<String, dynamic>? get status => _status;
   Map<String, dynamic>? get activePairingOffer => _activeOffer;
   List<String> get recentActivity => List.unmodifiable(_recentActivity);
+  bool get autoReconnectEnabled => _autoReconnectEnabled;
+  bool peerReachable(String peerId) => _peerReachable[peerId] ?? false;
 
   List<Map<String, dynamic>> get peers {
     final raw = _status?['peers'];
@@ -324,6 +330,67 @@ class LanSyncService extends ChangeNotifier {
         await startServer(port: port);
       }
     } catch (_) {}
+  }
+
+  /// Keep already-paired devices reachable without a new pairing ceremony.
+  /// Pairing keys persist in the vault, so reconnecting is a silent
+  /// authenticated WebSocket handshake; nothing is paired again and no code
+  /// window opens. Safe to call on app start, after unlock, and from the
+  /// Connections & Sharing settings toggle.
+  void configureAutoReconnect({required bool enabled}) {
+    _autoReconnectEnabled = enabled;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    if (!enabled || !isDesktopPlatform || _isFlutterTest) {
+      notifyListeners();
+      return;
+    }
+    _reconnectTimer = Timer.periodic(const Duration(seconds: 45), (_) {
+      unawaited(reconnectPairedDevices());
+    });
+    unawaited(reconnectPairedDevices());
+    notifyListeners();
+  }
+
+  /// Probe every peer that has a known WebSocket URL, re-authenticating with
+  /// the stored pairing keys. Returns how many answered. Network changes (a
+  /// new LAN or a tailnet) are retried on the timer while the toggle is on.
+  Future<int> reconnectPairedDevices() async {
+    if (_reconnectInFlight || !ParabolaBridge.isAvailable) return 0;
+    _reconnectInFlight = true;
+    var reconnected = 0;
+    try {
+      final known = peers.where((p) {
+        final id = (p['peerId'] as String?) ?? '';
+        final url = (p['wsUrl'] as String?) ?? '';
+        return id.isNotEmpty && url.trim().isNotEmpty;
+      }).toList();
+      for (final peer in known) {
+        final id = peer['peerId'] as String;
+        final label = (peer['deviceName'] as String?)?.trim();
+        final name = (label == null || label.isEmpty) ? id : label;
+        final previous = _peerReachable[id];
+        try {
+          final (ws, it) = await _openAuthedClient(id);
+          reconnected += 1;
+          _peerReachable[id] = true;
+          if (previous != true) {
+            _recordActivity('Reconnected to paired device $name');
+          }
+          await it.cancel();
+          await ws.close();
+        } catch (_) {
+          _peerReachable[id] = false;
+          if (previous != false) {
+            _recordActivity('Paired device $name is offline; retrying');
+          }
+        }
+      }
+    } finally {
+      _reconnectInFlight = false;
+    }
+    notifyListeners();
+    return reconnected;
   }
 
   Future<int> startServer({int? port, String bindHost = '0.0.0.0'}) async {

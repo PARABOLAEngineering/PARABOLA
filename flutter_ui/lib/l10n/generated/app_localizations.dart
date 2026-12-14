@@ -15824,7 +15824,7 @@ abstract class AppLocalizations {
   /// No description provided for @shellSettingsKnowledgeHeader.
   ///
   /// In en, this message translates to:
-  /// **'KNOWLEDGE & VAULT BACKUP'**
+  /// **'KNOWLEDGE & ALERTS'**
   String get shellSettingsKnowledgeHeader;
 
   /// No description provided for @shellAllLensesEnabled.
@@ -22931,6 +22931,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open {title}'**
   String sourcesOpenFailed(String title);
+
+  /// No description provided for @shellSetConnectionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'CONNECTIONS & SHARING'**
+  String get shellSetConnectionsHeader;
+
+  /// No description provided for @connSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections & Sharing'**
+  String get connSheetTitle;
+
+  /// No description provided for @connToolsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Share, cast and pair devices in one place'**
+  String get connToolsSub;
+
+  /// No description provided for @connShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get connShareTitle;
+
+  /// No description provided for @connShareSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your profile from Home, or the chart or case you have open'**
+  String get connShareSub;
+
+  /// No description provided for @connCastSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the chart to a TV or wide display'**
+  String get connCastSub;
+
+  /// No description provided for @shellSetAutoReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect Paired Devices Automatically'**
+  String get shellSetAutoReconnect;
+
+  /// No description provided for @shellSetAutoReconnectSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry a silent authenticated connection when a paired device comes back online; no new pairing code'**
+  String get shellSetAutoReconnectSub;
+
+  /// No description provided for @connManagePeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Paired Devices'**
+  String get connManagePeers;
+
+  /// No description provided for @connManagePeersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See paired devices, permissions and sync addresses'**
+  String get connManagePeersSub;
+
+  /// No description provided for @connOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Settings'**
+  String get connOpenSettings;
+
+  /// No description provided for @connOpenSettingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which share, cast and pairing controls appear'**
+  String get connOpenSettingsSub;
+
+  /// No description provided for @connAllHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Share, cast and LAN sync are all hidden. Turn one back on in Settings.'**
+  String get connAllHidden;
+
+  /// No description provided for @connPeersPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No paired devices} =1{1 paired device} other{{count} paired devices}}'**
+  String connPeersPaired(int count);
 }
 
 class _AppLocalizationsDelegate

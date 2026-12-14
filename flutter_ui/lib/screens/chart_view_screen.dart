@@ -2798,6 +2798,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           // Under 400 dp the bar can't take another icon; Cast moves into
           // the techniques menu there.
           if (ParabolaFeatureGates.castingEnabled &&
+              AppThemeController.instance.workspacePreferences.showCastIcon &&
               MediaQuery.sizeOf(context).width >= 400)
             _barIconBtn(
               key: const Key('chart_cast_btn'),
@@ -2934,6 +2935,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             },
             itemBuilder: (context) => [
               if (ParabolaFeatureGates.castingEnabled &&
+                  AppThemeController.instance.workspacePreferences.showCastIcon &&
                   MediaQuery.sizeOf(context).width < 400)
                 themedMenuItem(
                   key: const Key('chart_tech_cast'),
@@ -3312,13 +3314,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   label: _l.chartMenuSaveWound,
                 ),
               ],
-              themedMenuItem(
-                key: const Key('chart_menu_qr'),
-                value: 'qr',
-                icon: PIcons.qr_code_2_rounded,
-                iconColor: AppTheme.text,
-                label: _l.chartMenuShareQr,
-              ),
+              if (AppThemeController.instance.workspacePreferences.showShareIcon)
+                themedMenuItem(
+                  key: const Key('chart_menu_qr'),
+                  value: 'qr',
+                  icon: PIcons.qr_code_2_rounded,
+                  iconColor: AppTheme.text,
+                  label: _l.chartMenuShareQr,
+                ),
               themedMenuItem(
                 key: const Key('chart_menu_settings'),
                 value: 'settings',

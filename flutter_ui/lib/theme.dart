@@ -2597,10 +2597,24 @@ class WorkspacePreferencesConfig {
   final bool sponsorOptIn;
   /// The first-run opt-in question was answered (either way).
   final bool sponsorPromptAnswered;
+  /// Show the contextual Share action (profile on Home, the open chart or case
+  /// elsewhere) in the Connections & Sharing surface.
+  final bool showShareIcon;
+  /// Show the Cast / wide TV stage action.
+  final bool showCastIcon;
+  /// Show the LAN sync / device pairing action.
+  final bool showLanSyncIcon;
+  /// Retry authenticated reconnection to already-paired devices after a
+  /// disconnect. Pairing keys persist, so no new pairing window is opened.
+  final bool autoReconnectPairedDevices;
 
   const WorkspacePreferencesConfig({
     this.sponsorOptIn = false,
     this.sponsorPromptAnswered = false,
+    this.showShareIcon = true,
+    this.showCastIcon = true,
+    this.showLanSyncIcon = true,
+    this.autoReconnectPairedDevices = true,
     this.homePage = 'cases',
     this.shareDefaults = const ShareDefaultsConfig(),
     this.customStickers = const [],
@@ -2664,12 +2678,20 @@ class WorkspacePreferencesConfig {
           .toList(),
       sponsorOptIn: j['sponsorOptIn'] == true,
       sponsorPromptAnswered: j['sponsorPromptAnswered'] == true,
+      showShareIcon: j['showShareIcon'] != false,
+      showCastIcon: j['showCastIcon'] != false,
+      showLanSyncIcon: j['showLanSyncIcon'] != false,
+      autoReconnectPairedDevices: j['autoReconnectPairedDevices'] != false,
     );
   }
 
   Map<String, dynamic> toWire() => {
         'sponsorOptIn': sponsorOptIn,
         'sponsorPromptAnswered': sponsorPromptAnswered,
+        'showShareIcon': showShareIcon,
+        'showCastIcon': showCastIcon,
+        'showLanSyncIcon': showLanSyncIcon,
+        'autoReconnectPairedDevices': autoReconnectPairedDevices,
         'multiTabEnabled': multiTabEnabled,
         'multiWindowEnabled': multiWindowEnabled,
         'reopenTabsOnStartup': reopenTabsOnStartup,
@@ -2703,10 +2725,19 @@ class WorkspacePreferencesConfig {
     List<Map<String, dynamic>>? customStickers,
     bool? sponsorOptIn,
     bool? sponsorPromptAnswered,
+    bool? showShareIcon,
+    bool? showCastIcon,
+    bool? showLanSyncIcon,
+    bool? autoReconnectPairedDevices,
   }) =>
       WorkspacePreferencesConfig(
         sponsorOptIn: sponsorOptIn ?? this.sponsorOptIn,
         sponsorPromptAnswered: sponsorPromptAnswered ?? this.sponsorPromptAnswered,
+        showShareIcon: showShareIcon ?? this.showShareIcon,
+        showCastIcon: showCastIcon ?? this.showCastIcon,
+        showLanSyncIcon: showLanSyncIcon ?? this.showLanSyncIcon,
+        autoReconnectPairedDevices:
+            autoReconnectPairedDevices ?? this.autoReconnectPairedDevices,
         homePage: homePage ?? this.homePage,
         shareDefaults: shareDefaults ?? this.shareDefaults,
         customStickers: customStickers ?? this.customStickers,
