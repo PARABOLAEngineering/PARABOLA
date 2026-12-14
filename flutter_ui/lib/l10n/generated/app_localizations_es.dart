@@ -209,11 +209,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todo se ejecuta en tu dispositivo. Sin cuenta, sin rastreo, sin dependencia de la nube. Tus cartas, notas e investigaciones permanecen en tu bóveda — y el código es libre y abierto.';
 
   @override
-  String get welcomeImportInviteTitle => 'Bring your charts with you?';
+  String get welcomeImportInviteTitle => '¿Traer tus cartas contigo?';
 
   @override
   String get welcomeImportInviteBody =>
-      'Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.';
+      'Importa cartas natales desde Astro Gold, Solar Fire, TimePassages u otras apps (.sfcht, .chd, .qck, .aaf, .zbs y más). Puedes hacerlo en cualquier momento desde el menú › Importar archivos de cartas.';
 
   @override
   String get profileManageSubtitle =>
@@ -7820,7 +7820,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shellMenuQrImport => 'Escanear o importar QR de carta';
 
   @override
-  String get shellMenuMassImport => 'Import Chart Files';
+  String get shellMenuMassImport => 'Importar archivos de cartas';
 
   @override
   String get shellMenuCast => 'Transmitir / pantalla amplia de TV';

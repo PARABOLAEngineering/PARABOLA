@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -569,9 +570,17 @@ END:VCARD
         await tester.pumpAndSettle();
 
         expect(find.text('PARABOLA Vault Locked'), findsOneWidget);
-        // Linux builds hide platform/keyring button when passphrase unlock exists
-        expect(find.byKey(const Key('vault_gate_platform_unlock_btn')),
-            findsNothing);
+        // Linux desktops have no keyring, so they hide the platform unlock
+        // button when a passphrase also exists; Apple hosts keep it. Assert the
+        // running host's documented behaviour so this test means the same thing
+        // on a developer Mac and on Linux CI.
+        final linuxDesktop = !kIsWeb &&
+            Platform.isLinux &&
+            !ParabolaPlatformService.instance.hasPlatformKeyTestOverride;
+        expect(
+          find.byKey(const Key('vault_gate_platform_unlock_btn')),
+          linuxDesktop ? findsNothing : findsOneWidget,
+        );
 
         // Hover & tap visibility toggle Tooltip -> must never crash with No Overlay
         final eyeIcon = find.byIcon(PIcons.visibility_outlined);

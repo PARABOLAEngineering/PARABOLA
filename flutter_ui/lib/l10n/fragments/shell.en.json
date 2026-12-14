@@ -679,5 +679,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "shellMenuMassImport": "Import Chart Files",
+  "welcomeImportInviteTitle": "Bring your charts with you?",
+  "welcomeImportInviteBody": "Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files."
 }

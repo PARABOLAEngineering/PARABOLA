@@ -377,5 +377,8 @@
   "shellOpenInNewWindow": "Abrir en una ventana nueva",
   "shellAddChartToCase": "Añadir carta al caso",
   "shellShareViaQr": "Compartir con código QR",
-  "shellEditLegacyEntry": "Editar entrada antigua"
+  "shellEditLegacyEntry": "Editar entrada antigua",
+  "shellMenuMassImport": "Importar archivos de cartas",
+  "welcomeImportInviteTitle": "¿Traer tus cartas contigo?",
+  "welcomeImportInviteBody": "Importa cartas natales desde Astro Gold, Solar Fire, TimePassages u otras apps (.sfcht, .chd, .qck, .aaf, .zbs y más). Puedes hacerlo en cualquier momento desde el menú › Importar archivos de cartas."
 }

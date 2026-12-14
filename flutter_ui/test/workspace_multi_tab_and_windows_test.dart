@@ -612,6 +612,12 @@ void main() {
           300.0,
           scrollable: find.byType(Scrollable).first,
         );
+        // The Settings tab gained a Connections & Sharing card and the
+        // Backup/Recovery Bin card, so the multi-window switch now sits at the
+        // very bottom edge; scrollUntilVisible stops as soon as it exists and a
+        // tap there lands on the shell chrome instead of the switch.
+        await tester.ensureVisible(mwSwitch);
+        await tester.pumpAndSettle();
         await tester.tap(mwSwitch);
         await tester.pump();
         expect(AppThemeController.instance.multiWindowEnabled, isTrue);
