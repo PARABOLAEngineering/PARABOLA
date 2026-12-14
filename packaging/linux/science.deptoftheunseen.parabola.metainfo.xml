@@ -18,8 +18,8 @@
     </ul>
   </description>
   <launchable type="desktop-id">science.deptoftheunseen.parabola.desktop</launchable>
-  <url type="homepage">https://github.com/deptoftheunseen/PARABOLA</url>
-  <url type="bugtracker">https://github.com/deptoftheunseen/PARABOLA/issues</url>
+  <url type="homepage">https://github.com/PARABOLAEngineering/PARABOLA</url>
+  <url type="bugtracker">https://github.com/PARABOLAEngineering/PARABOLA/issues</url>
   <provides>
     <binary>parabola</binary>
     <binary>parabola-cli</binary>

@@ -7,7 +7,8 @@ source "$ROOT_DIR/scripts/lib/build_common.sh"
 REUSE_BUNDLE=0
 USE_BUILDER=0
 APP_ID="science.deptoftheunseen.parabola"
-VERSION="1.0.0"
+VERSION="${PARABOLA_VERSION:-$(parabola_version_name)}"
+[ -n "$VERSION" ] || VERSION="1.0.0"
 FLATPAK_ARCH="$(uname -m)"  # x86_64 or aarch64: the bundle is built natively
 
 while [ $# -gt 0 ]; do
@@ -25,6 +26,13 @@ command -v appstreamcli >/dev/null 2>&1 && appstreamcli validate --no-net "$ROOT
 BUNDLE_ARGS=()
 [ "$REUSE_BUNDLE" -eq 1 ] && BUNDLE_ARGS+=(--reuse)
 "$ROOT_DIR/scripts/build_linux_bundle.sh" ${BUNDLE_ARGS[@]+"${BUNDLE_ARGS[@]}"}
+
+BUNDLE="$ROOT_DIR/dist/linux-bundle"
+if [ ! -x "$BUNDLE/flutter_ui" ] || [ ! -f "$BUNDLE/lib/libparabola.so" ] || [ ! -f "$BUNDLE/data/ephe_blob.bin" ]; then
+  echo "ERROR: $BUNDLE is incomplete (need flutter_ui, lib/libparabola.so, data/ephe_blob.bin)." >&2
+  echo "       Run scripts/ensure_ephemeris_blob.sh and scripts/build_linux_bundle.sh first." >&2
+  exit 1
+fi
 
 OUT_DIR="$ROOT_DIR/dist/flatpak"
 OUT_BUNDLE="PARABOLA-${VERSION}-${FLATPAK_ARCH}.flatpak"
@@ -52,8 +60,12 @@ else
 
   cp -R "$ROOT_DIR/dist/linux-bundle/." "$APP_STAGE/files/lib/parabola/"
   install_file 0755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$APP_STAGE/files/bin/parabola"
-  ln -sf ../lib/parabola/parabola-cli "$APP_STAGE/files/bin/parabola-cli"
-  ln -sf ../lib/parabola/apheliond "$APP_STAGE/files/bin/apheliond"
+  if [ -f "$APP_STAGE/files/lib/parabola/parabola-cli" ]; then
+    ln -sf ../lib/parabola/parabola-cli "$APP_STAGE/files/bin/parabola-cli"
+  fi
+  if [ -f "$APP_STAGE/files/lib/parabola/apheliond" ]; then
+    ln -sf ../lib/parabola/apheliond "$APP_STAGE/files/bin/apheliond"
+  fi
   install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.desktop" "$APP_STAGE/files/share/applications/${APP_ID}.desktop"
   install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.metainfo.xml" "$APP_STAGE/files/share/metainfo/${APP_ID}.metainfo.xml"
   install_file 0644 "$ROOT_DIR/packaging/linux/${APP_ID}.png" "$APP_STAGE/files/share/icons/hicolor/512x512/apps/${APP_ID}.png"
@@ -70,6 +82,7 @@ EOF
     --share=ipc \
     --socket=wayland \
     --socket=fallback-x11 \
+    --socket=pulseaudio \
     --device=dri \
     --share=network \
     --talk-name=org.freedesktop.Notifications \

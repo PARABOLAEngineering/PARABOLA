@@ -1,14 +1,26 @@
+# PARABOLA Flatpak manifest.
+#
+# This manifest packages the already-built Linux release bundle produced by
+# scripts/build_linux_bundle.sh (run first, or use scripts/build_flatpak.sh,
+# which runs it for you). It is a local/bundle manifest: every source is a
+# path inside this repository, so it builds offline and deterministically from
+# a checkout. Flathub's build infrastructure cannot consume `type: dir`
+# sources, so publishing to Flathub still needs a source-based manifest.
+#
+# Validate statically on any host (macOS included):
+#   scripts/verify_linux_packaging.sh
+# Build the bundle on Linux (Docker/Podman/CI):
+#   scripts/build_flatpak.sh --use-flatpak-builder
 app-id: science.deptoftheunseen.parabola
 runtime: org.gnome.Platform
 runtime-version: '49'
 sdk: org.gnome.Sdk
-sdk-extensions:
-  - org.freedesktop.Sdk.Extension.rust-stable
 command: parabola
 finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
+  - --socket=pulseaudio
   - --device=dri
   - --share=network
   - --talk-name=org.freedesktop.Notifications
@@ -16,9 +28,10 @@ finish-args:
 modules:
   - name: parabola
     buildsystem: simple
-    build-options:
-      append-path: /usr/lib/sdk/rust-stable/bin
     build-commands:
+      # The whole Flutter/Linux bundle (flutter_ui, lib/, data/ephe_blob.bin,
+      # parabola-cli, apheliond) lives under /app/lib/parabola. The launcher
+      # resolves ../lib/parabola from /app/bin, so no extra env is needed.
       - |
         install -d /app/lib/parabola /app/bin \
           /app/share/applications /app/share/metainfo /app/share/icons/hicolor/512x512/apps

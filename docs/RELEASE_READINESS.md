@@ -34,8 +34,8 @@ disagrees. Do not hand-edit derived versions.
 | macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | macOS 12+ universal (Apple Silicon + Intel); signed with hardened runtime, notarized and stapled |
 | iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | iOS/iPadOS 15+; TestFlight upload when ASC API key exists |
 | ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
-| Snap Store | `release.yml` → `publish-snap-store` | `snapcraft upload --release=stable` | `parabola_<ver>_amd64.snap`, `parabola_<ver>_arm64.snap` | amd64 + arm64 released to the `stable` channel; gated on `SNAPCRAFT_STORE_CREDENTIALS` |
-| Flathub | `release.yml` → `publish-flathub` | `flatpak-builder` + PR to `flathub/science.deptoftheunseen.parabola` | `science.deptoftheunseen.parabola` flatpak | Manifest validated in CI; PR triggers Flathub CI to build and publish; gated on `FLATHUB_PAT` and on the app being onboarded to Flathub |
+| Snap Store | `release.yml` → `publish-snap-store` | `snapcraft upload --release=stable` | `parabola_<ver>_amd64.snap`, `parabola_<ver>_arm64.snap` | amd64 + arm64 released to the `stable` channel; gated on `SNAPCRAFT_STORE_CREDENTIALS` (step-level gate — job-level `if:` cannot read `env`). See [`docs/LINUX_PACKAGING.md`](LINUX_PACKAGING.md) |
+| Flathub | `release.yml` → `publish-flathub` | `flatpak-builder` + PR to `flathub/science.deptoftheunseen.parabola` | `science.deptoftheunseen.parabola` flatpak | The job builds the generated Flathub manifest (release-tarball `type: archive` sources, pinned by SHA-256) with `flatpak-builder --install-deps-from=flathub`, then stages it into the Flathub repo; gated on `FLATHUB_PAT` and on the app being onboarded to Flathub. See [`docs/LINUX_PACKAGING.md`](LINUX_PACKAGING.md) |
 | Web / PWA | not shipped | — | — | `dart:ffi` bridge makes a web build impossible until a remote core exists |
 
 ---

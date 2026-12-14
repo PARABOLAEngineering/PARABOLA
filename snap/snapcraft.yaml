@@ -1,6 +1,9 @@
 name: parabola
+title: PARABOLA
 base: core24
 version: '1.0.0'
+contact: https://github.com/PARABOLAEngineering/PARABOLA/issues
+website: https://github.com/PARABOLAEngineering/PARABOLA
 summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library
 description: |
   PARABOLA is a free, libre, open-source astrological computation and research
@@ -49,10 +52,13 @@ parts:
       - meta/gui/parabola.png
     override-prime: |
       craftctl default
-      mkdir -p "$CRAFT_PRIME/bin" "$CRAFT_PRIME/meta/gui"
-      cp -f "$CRAFT_PRIME/lib/parabola/parabola-cli" "$CRAFT_PRIME/bin/parabola-cli"
-      cp -f "$CRAFT_PRIME/lib/parabola/apheliond" "$CRAFT_PRIME/bin/apheliond"
-      chmod +x "$CRAFT_PRIME/bin/parabola" "$CRAFT_PRIME/bin/parabola-cli" "$CRAFT_PRIME/bin/apheliond"
+      for tool in parabola-cli apheliond; do
+        [ -x "$CRAFT_PRIME/lib/parabola/$tool" ] || { echo "ERROR: lib/parabola/$tool is missing from the bundle" >&2; exit 1; }
+        cp -f "$CRAFT_PRIME/lib/parabola/$tool" "$CRAFT_PRIME/bin/$tool"
+        chmod +x "$CRAFT_PRIME/bin/$tool"
+      done
+      mkdir -p "$CRAFT_PRIME/meta/gui"
+      chmod +x "$CRAFT_PRIME/bin/parabola"
       sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/parabola.png|' \
         "$CRAFT_PART_SRC/packaging/linux/science.deptoftheunseen.parabola.desktop" \
         > "$CRAFT_PRIME/meta/gui/parabola.desktop"

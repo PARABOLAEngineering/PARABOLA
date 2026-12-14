@@ -40,7 +40,7 @@ jobs:
       - name: Install Linux test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3 python3-yaml ruby
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
@@ -61,7 +61,7 @@ jobs:
         env:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
         run: |
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_legacy_parity_suite.sh
 
       - name: Run Flutter analyzer & full widget/unit suite
@@ -98,7 +98,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3 zip flatpak ostree appstream desktop-file-utils squashfs-tools snapd
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3 python3-yaml ruby zip flatpak ostree appstream desktop-file-utils squashfs-tools snapd
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
@@ -113,7 +113,7 @@ jobs:
           PARABOLA_EPHE_PROFILE: ${{ inputs.ephe_profile || 'full' }}
           PARABOLA_REBUILD_LOCATION_SOA: "1"
         run: |
-          python3 core/LaminarOne/pack_ephe.py --profile "$PARABOLA_EPHE_PROFILE"
+          ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_legacy_parity_suite.sh
           NO_NATIVE=1 cargo build --release --workspace
 
@@ -150,6 +150,7 @@ jobs:
           cp target/release/parabola target/release/apheliond target/release/libparabola.so dist/cli-staging/
           cp flutter_ui/assets/licenses/* dist/cli-staging/
           tar -C dist/cli-staging -cJf dist/release/PARABOLA-cli-linux-${{ matrix.arch }}.tar.xz .
+          python3 scripts/verify_linux_packaging.py
           ./scripts/build_flatpak.sh --reuse-bundle
           ./scripts/build_snap.sh --reuse-bundle --pack-direct
           cp -f dist/flatpak/*.flatpak dist/snap/*.snap dist/release/
@@ -626,31 +627,46 @@ jobs:
 
   publish-snap-store:
     name: Publish Snap to the Snap Store
-    if: >-
-      startsWith(github.ref, 'refs/tags/v') &&
-      env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
+    # A job-level `if:` cannot read the `env` context (only github/inputs/needs/vars),
+    # so the store-credential gate lives on the steps that need it below. Keeping
+    # `env.*` here made the whole workflow file invalid, which silently stopped
+    # every release job (including Flatpak and Snap packaging) from starting.
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [publish-github-release]
     runs-on: ubuntu-latest
     steps:
+      - name: Report whether Snap Store credentials are configured
+        run: |
+          if [ "${HAS_SNAPCRAFT_STORE_CREDENTIALS:-false}" = "true" ]; then
+            echo "Snap Store credentials are configured; the snap will be published."
+          else
+            echo "SNAPCRAFT_STORE_CREDENTIALS is not configured; snap publish steps will be skipped."
+          fi
+
       - name: Checkout repository
+        if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # the build number is the commit count
 
       - name: Download release artifacts
+        if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
         uses: actions/download-artifact@v4
         with:
           path: release_staging
 
       - name: Install snapcraft
+        if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
         run: sudo snap install snapcraft --classic
 
       - name: Authenticate with the Snap Store
+        if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
         run: snapcraft whoami
 
       - name: Upload every architecture snap and release it to the stable channel
+        if: env.HAS_SNAPCRAFT_STORE_CREDENTIALS == 'true'
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
         run: |
@@ -673,19 +689,46 @@ jobs:
         with:
           fetch-depth: 0 # the build number is the commit count
 
+      - name: Download the Linux x64 release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-release-assets-x64
+          path: release_staging
+
       - name: Install Flatpak tooling
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder
+          sudo apt-get install -y flatpak flatpak-builder bubblewrap
+          sudo sysctl -w kernel.unprivileged_userns_clone=1 || true
 
       - name: Add the Flathub runtime repository
         run: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-      - name: Rebuild the Linux bundle and validate the Flatpak manifest end-to-end
+      - name: Build the Flathub manifest from the published release tarball
         run: |
-          ./scripts/build_linux_bundle.sh
-          flatpak-builder --repo=flathub-repo --force-clean --install-deps-from=flathub \
-            packaging/flatpak/science.deptoftheunseen.parabola.yml
+          # The bundle this Flathub submission installs is the same tarball users
+          # download, not a fresh Flutter build: this runner has no Flutter or
+          # Rust toolchain, and reusing the shipped payload keeps every Linux
+          # artifact byte-identical.
+          mkdir -p dist/linux-bundle flathub-manifest
+          tar -C dist/linux-bundle -xJf release_staging/PARABOLA-linux-x64.tar.xz
+          BUNDLE_SHA="$(sha256sum release_staging/PARABOLA-linux-x64.tar.xz | cut -d' ' -f1)"
+          python3 scripts/verify_linux_packaging.py
+          python3 scripts/gen_flathub_manifest.py \
+            --bundle-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/PARABOLA-linux-x64.tar.xz" \
+            --bundle-sha256 "$BUNDLE_SHA" \
+            --output flathub-manifest/science.deptoftheunseen.parabola.yml
+          cp packaging/linux/parabola-launcher.sh \
+             packaging/linux/science.deptoftheunseen.parabola.desktop \
+             packaging/linux/science.deptoftheunseen.parabola.metainfo.xml \
+             packaging/linux/science.deptoftheunseen.parabola.png \
+             flathub-manifest/
+          # The Flathub remote above is per-user, so the dependency install and the
+          # build must target the same (user) installation. This is the real
+          # Flathub recipe: `type: archive` + `type: file` sources only.
+          flatpak-builder --user --repo=flathub-repo --force-clean \
+            --install-deps-from=flathub \
+            flathub-manifest/science.deptoftheunseen.parabola.yml
 
       - name: Stage the Flathub app repository update
         if: env.HAS_FLATHUB_PAT == 'true'
@@ -695,11 +738,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           rm -rf flathub-staging
           git clone "https://x-access-token:${FLATHUB_PAT}@github.com/flathub/science.deptoftheunseen.parabola.git" flathub-staging
-          cp packaging/flatpak/science.deptoftheunseen.parabola.yml flathub-staging/
-          cp packaging/linux/science.deptoftheunseen.parabola.desktop \
-             packaging/linux/science.deptoftheunseen.parabola.metainfo.xml \
-             packaging/linux/science.deptoftheunseen.parabola.png \
-             flathub-staging/
+          cp flathub-manifest/* flathub-staging/
           cd flathub-staging
           git config user.name "parabola-release"
           git config user.email "parabola-release@users.noreply.github.com"

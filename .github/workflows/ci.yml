@@ -16,13 +16,13 @@ jobs:
       - name: Install Linux desktop & build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev python3 python3-yaml ruby
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
 
       - name: Pack DE441 ephemeris blob
-        run: python3 core/LaminarOne/pack_ephe.py --profile full
+        run: ./scripts/ensure_ephemeris_blob.sh --profile full
 
       - name: Run mandatory legacy ephemeris parity & workspace tests (with pure-source location.soa.bin)
         run: ./scripts/run_legacy_parity_suite.sh

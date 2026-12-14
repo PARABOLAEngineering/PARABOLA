@@ -6,7 +6,8 @@ source "$ROOT_DIR/scripts/lib/build_common.sh"
 
 REUSE_BUNDLE=0
 PACK_DIRECT=0
-VERSION="1.0.0"
+VERSION="${PARABOLA_VERSION:-$(parabola_version_name)}"
+[ -n "$VERSION" ] || VERSION="1.0.0"
 SNAP_ARCH="amd64"; [ "$(uname -m)" = "aarch64" ] && SNAP_ARCH="arm64"
 
 while [ $# -gt 0 ]; do
@@ -21,6 +22,13 @@ done
 BUNDLE_ARGS=()
 [ "$REUSE_BUNDLE" -eq 1 ] && BUNDLE_ARGS+=(--reuse)
 "$ROOT_DIR/scripts/build_linux_bundle.sh" ${BUNDLE_ARGS[@]+"${BUNDLE_ARGS[@]}"}
+
+BUNDLE="$ROOT_DIR/dist/linux-bundle"
+if [ ! -x "$BUNDLE/flutter_ui" ] || [ ! -f "$BUNDLE/lib/libparabola.so" ] || [ ! -f "$BUNDLE/data/ephe_blob.bin" ]; then
+  echo "ERROR: $BUNDLE is incomplete (need flutter_ui, lib/libparabola.so, data/ephe_blob.bin)." >&2
+  echo "       Run scripts/ensure_ephemeris_blob.sh and scripts/build_linux_bundle.sh first." >&2
+  exit 1
+fi
 
 OUT_DIR="$ROOT_DIR/dist/snap"
 SNAP_NAME="parabola_${VERSION}_${SNAP_ARCH}.snap"
@@ -38,9 +46,12 @@ else
   install -d "$PRIME/lib/parabola" "$PRIME/bin" "$PRIME/meta/gui"
   cp -R "$ROOT_DIR/dist/linux-bundle/." "$PRIME/lib/parabola/"
   install_file 0755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$PRIME/bin/parabola"
-  cp -f "$PRIME/lib/parabola/parabola-cli" "$PRIME/bin/parabola-cli"
-  cp -f "$PRIME/lib/parabola/apheliond" "$PRIME/bin/apheliond"
-  chmod 755 "$PRIME/bin/parabola" "$PRIME/bin/parabola-cli" "$PRIME/bin/apheliond"
+  for tool in parabola-cli apheliond; do
+    [ -x "$PRIME/lib/parabola/$tool" ] || { echo "ERROR: dist/linux-bundle/$tool is missing" >&2; exit 1; }
+    cp -f "$PRIME/lib/parabola/$tool" "$PRIME/bin/$tool"
+    chmod 755 "$PRIME/bin/$tool"
+  done
+  chmod 755 "$PRIME/bin/parabola"
 
   cat > "$PRIME/bin/parabola-snap-launch" <<'EOF'
 #!/bin/sh
@@ -65,7 +76,10 @@ EOF
 
   cat > "$PRIME/meta/snap.yaml" <<EOF
 name: parabola
+title: PARABOLA
 version: '${VERSION}'
+icon: meta/gui/icon.png
+contact: https://github.com/PARABOLAEngineering/PARABOLA/issues
 summary: Offline FOSS astrology suite with JPL DE441 ephemeris, case vault & library
 description: |
   PARABOLA is a free, libre, open-source astrological computation and research

@@ -266,6 +266,20 @@ check_ok "All shell scripts pass bash -n syntax check" "bash -n syntax check fai
 
 check_ok "Flatpak & Snap manifests exist" "Missing Flatpak or Snap packaging manifest" \
   test -f packaging/flatpak/science.deptoftheunseen.parabola.yml -a -f snap/snapcraft.yaml
+check_ok "Linux packaging manifests, desktop entry, AppStream metadata & sandbox flags agree" \
+  "scripts/verify_linux_packaging.py failed (run it directly for details)" \
+  python3 scripts/verify_linux_packaging.py
+check_ok "No tracked file exceeds GitHub's 100 MB repository limit (large data ships as verified release shards)" \
+  "a tracked file is over 100 MB; host it as shards with scripts/shard_ephemeris_blob.py instead" \
+  python3 -c 'import os, subprocess, sys
+files = [f for f in subprocess.run(["git", "ls-files", "-z"], capture_output=True).stdout.split(b"\0") if f]
+big = [(f.decode(), os.path.getsize(f)) for f in files if os.path.isfile(f) and os.path.getsize(f) > 100 * 1024 * 1024]
+for path, size in big:
+    print(f"tracked file too large: {path} ({size} bytes)", file=sys.stderr)
+sys.exit(1 if big else 0)'
+check_ok "Sharded data hosting round trip passes (split, loopback fetch, per-part and whole-file verification, tamper rejection)" \
+  "scripts/test_sharded_fetch.sh failed" \
+  scripts/test_sharded_fetch.sh
 if command -v desktop-file-validate >/dev/null 2>&1; then
   check_ok "Freedesktop .desktop entry validates" "desktop-file-validate failed" desktop-file-validate packaging/linux/science.deptoftheunseen.parabola.desktop
 fi
