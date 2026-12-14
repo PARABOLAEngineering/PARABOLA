@@ -20,8 +20,17 @@ gzip -9 -k -f "$EPHE/mpcorb.bin"
 python3 "$ROOT_DIR/scripts/shard_ephemeris_blob.py" --input "$EPHE/mpcorb.bin.gz" \
   --output-dir "$PARTS" --profile "mpcorb-$DATE" --verify
 MANIFEST="$PARTS/mpcorb.parts.json"
-MANIFEST_SHA="$(sha256sum "$MANIFEST" | cut -d' ' -f1)"
-BYTES="$(stat -c %s "$EPHE/mpcorb.bin.gz")"
+sha256_file() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d' ' -f1
+  else
+    shasum -a 256 "$1" | cut -d' ' -f1
+  fi
+}
+file_bytes() { stat -c '%s' "$1" 2>/dev/null || stat -f '%z' "$1"; }
+
+MANIFEST_SHA="$(sha256_file "$MANIFEST")"
+BYTES="$(file_bytes "$EPHE/mpcorb.bin.gz")"
 
 if [[ -z "${SKIP_UPLOAD:-}" ]]; then
   gh release create "$TAG" "$PARTS"/mpcorb.bin.gz.part-* "$MANIFEST" \

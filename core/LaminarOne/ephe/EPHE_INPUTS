@@ -1,0 +1,31 @@
+# Rebuild inputs for `scripts/ensure_ephemeris_blob.sh --rebuild-from-sources`.
+#
+# PARABOLA's ephemeris is rebuilt from public-domain NASA/JPL/USNO sources, but
+# one derived table has no in-tree converter: `ast300_cheb.bin` (the 300-asteroid
+# Chebyshev table produced from NAIF `codes_300ast_20100725.bsp`). Publishing it
+# as verified shards is what lets a fresh checkout — including GitHub Actions —
+# rebuild the blob without a private copy of the file.
+#
+# Written by `scripts/publish_ephemeris_release.sh`; read by
+# `scripts/fetch_ephemeris_inputs.sh`. Format is one stanza per file:
+#
+#   <file>.<field>=<value>
+#
+# Fields: url or manifest_url (+ optional manifest_sha256, part_base_url),
+# sha256 (required), bytes (optional), optional=true (a missing/failed download
+# is tolerated because the file is regenerated from the NASA kernels).
+
+ast300_cheb.bin.manifest_url=https://github.com/PARABOLAEngineering/PARABOLA/releases/download/ephemeris-full-3/ast300_cheb.parts.json
+ast300_cheb.bin.manifest_sha256=bfd7059263591e77384a0b0ecca164157312319ff2c28a3c0c924ad8c33b3604
+ast300_cheb.bin.sha256=392253823e474c29cb679f976199bd7ea4b0768b980974b0c354ed49c71caeed
+ast300_cheb.bin.bytes=21021376
+de441_cheb.bin.optional=true
+de441_cheb.bin.manifest_url=https://github.com/PARABOLAEngineering/PARABOLA/releases/download/ephemeris-full-3/de441_cheb.parts.json
+de441_cheb.bin.manifest_sha256=8b52ca829472311b6b1f08a50fbd4d302df07bd9aa871472857c4294ec6c242a
+de441_cheb.bin.sha256=576ff009b527795f6d3a445846db1bab2fa1f46eb89f6e835d9fee599f718838
+de441_cheb.bin.bytes=971638968
+sb441_c4_cheb.bin.optional=true
+sb441_c4_cheb.bin.manifest_url=https://github.com/PARABOLAEngineering/PARABOLA/releases/download/ephemeris-full-3/sb441_c4_cheb.parts.json
+sb441_c4_cheb.bin.manifest_sha256=c0882c9d8be6ddf68b4f2c03da245160e05a8dc076a27c8d2f68f0cc6bd78f03
+sb441_c4_cheb.bin.sha256=0f2ec6f340dd77a7abafd472aebd188a80b88794922dad851c846fe85889e8a0
+sb441_c4_cheb.bin.bytes=65192624

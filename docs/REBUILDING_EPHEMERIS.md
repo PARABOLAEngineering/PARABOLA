@@ -42,53 +42,90 @@ python3 pack_ephe.py --profile full                                 # → ephe_b
 mobile apps ship. Compare the result with the SHA-256s in
 `ephe/CLEANROOM_PROVENANCE.md`.
 
-## Known gap: the 300-asteroid table
+## The 300-asteroid converter gap
 
 `ast300_cheb.bin`, the 300-asteroid Chebyshev table, is derived from
 `codes_300ast_20100725.bsp`, but **its converter is not in this repository**.
 `pack_cleanroom_ephe.py` reads an existing `ast300_cheb.bin` and does not make
-one. Until a converter is added, a rebuild from scratch must take
-`ast300_cheb.bin` from a release. Everything else rebuilds from the sources above.
-
-## If you can't download 4 GB
-
-`scripts/fetch_ephemeris_blob.sh` fetches the already-packed mobile blob
-named in `ephe/EPHE_SOURCE` (as verified shards, or as one file if the pin names
-`url=`) and checks its SHA-256.
-
-## Hosting the packed blob as GitHub shards
-
-`ephe_blob.bin` is larger than GitHub's 100 MB repository-file limit in some
-profiles, and Git LFS is not used for ephemeris data. The release path therefore
-stores it as verified parts:
+one. A rebuild therefore fetches that one table instead of generating it:
 
 ```sh
-scripts/shard_ephemeris_blob.py --input core/LaminarOne/ephe/ephe_blob.bin
+scripts/ensure_ephemeris_blob.sh --rebuild-from-sources
 ```
 
-The script emits the smallest number of parts that is both at least **10** and
-keeps each part under **20 MiB**. For the current mobile blob (123.6 MiB) that is
-10 parts of about 12.4 MiB. Every part and the reassembled blob are checked by
-SHA-256. The output lives in `core/LaminarOne/ephe/shards/` (git-ignored) and
-contains `ephe_blob.parts.json`.
+The script reads `ephe/EPHE_INPUTS` (pinned by the publisher, see below), downloads
+`ast300_cheb.bin` as verified shards, and only then packs. Everything else still
+rebuilds from the NASA/JPL/USNO sources above. Adding a real converter for
+`codes_300ast_20100725.bsp` would retire this pin.
 
-The current mobile blob is published as the `ephemeris-mobile-2` release
-(whole-blob SHA `fe19e4e1…aedc0`), and `EPHE_SOURCE` pins its manifest. A
-download of that release through `fetch_ephemeris_blob.sh` was verified
-end-to-end: ten part checks, one concatenation, one final SHA.
+## One entry point: `ensure_ephemeris_blob.sh`
 
-`scripts/publish_ephemeris_release.sh TAG` packs, shards, uploads every part
-plus the manifest as GitHub release assets, and pins the manifest in
-`EPHE_SOURCE`. `scripts/fetch_ephemeris_blob.sh` downloads the parts, verifies
-the manifest, each shard, and the final concatenation before installing one
-contiguous `ephe_blob.bin`. Build scripts never need to know about sharding:
-they consume the same single file as before.
+```sh
+scripts/ensure_ephemeris_blob.sh                        # full span, cheapest source
+scripts/ensure_ephemeris_blob.sh --profile mobile       # 1550..2650 span
+scripts/ensure_ephemeris_blob.sh --profile full --rebuild-from-sources
+PARABOLA_EPHE_ALLOW_EXISTING=1 scripts/ensure_ephemeris_blob.sh --profile full
+```
 
-Use `--parts N` to force an exact count, or `--max-part-size BYTES` to change
-the ceiling. The default is deliberately conservative: a 10-part floor keeps
-each asset comfortably inside GitHub's per-file guidance, and a flaky download
-only has to retry a ~12 MB part instead of the whole 124 MB blob.
+It prefers, in order (cheapest first):
 
+1. an existing `ephe_blob.bin` that matches the SHA-256 pinned in `EPHE_SOURCE`,
+2. the published blob, downloaded as verified shards by `fetch_ephemeris_blob.sh`,
+3. a clean-room rebuild from the NASA/JPL sources.
+
+It reads the coverage span from the blob header (`PARABOLA-EPHE-00`, two `i32`
+years at offsets 24/28), not from the `profile=` label in `EPHE_SOURCE`, so a
+blob that covers more than the requested span is accepted. In practice the
+published ~124 MiB blob downloads in seconds; rebuilding the full blob from
+scratch took about 3.5 minutes on an Apple Silicon Mac with the kernels already
+cached, and `pack_de441.rs` alone needs the two ~3 GB DE441 halves.
+
+## Hosting every large data file as GitHub shards
+
+Nothing larger than 100 MB is ever committed (Git rejects it, and Git LFS is not
+used for ephemeris data); the readiness script fails if a tracked file grows past
+that limit. Large files live on GitHub releases as verified shards:
+
+| File | Size | Needed for | Pinned in |
+| :--- | ---: | :--- | :--- |
+| `ephe_blob.bin` | ~124 MiB | every build and run | `core/LaminarOne/ephe/EPHE_SOURCE` |
+| `ast300_cheb.bin` | ~21 MiB | `--rebuild-from-sources` | `core/LaminarOne/ephe/EPHE_INPUTS` |
+| `de441_cheb.bin` | ~928 MiB | faster rebuilds (optional) | `EPHE_INPUTS`, `optional=true` |
+| `sb441_c4_cheb.bin` | ~62 MiB | faster rebuilds (optional) | `EPHE_INPUTS`, `optional=true` |
+| `mpcorb.bin.gz` | ~56 MiB | Every Known Asteroid DLC | `crates/parabola-store/src/asteroid_dlc.rs` |
+
+```sh
+# shard, upload, and re-pin the blob (plus the ast300 table)
+scripts/publish_ephemeris_release.sh --with-build-inputs ephemeris-full-3
+# also ship the ~1 GB DE441/SB441 intermediates so rebuilds skip the SPK download
+scripts/publish_ephemeris_release.sh --with-build-inputs --with-derived-kernels ephemeris-full-3
+# stage the shards and the pins without touching GitHub
+SKIP_UPLOAD=1 scripts/publish_ephemeris_release.sh --with-build-inputs TAG
+```
+
+`scripts/shard_ephemeris_blob.py` splits each file into the smallest number of
+parts that is both at least **10** and under **20 MiB** (~12.4 MiB each for the
+124 MiB blob, ~9.3 MiB for `ast300_cheb.bin`), writes a manifest with per-part and
+whole-file SHA-256, and re-verifies the reassembly. Fetching is handled by
+`scripts/fetch_shards.sh` for any manifest: it checks the manifest SHA, every
+part's SHA and size, and the reassembled file before installing atomically.
+`scripts/fetch_ephemeris_blob.sh` and `scripts/fetch_ephemeris_inputs.sh` are
+thin wrappers that read the pins.
+
+Uploading needs a GitHub token with `contents: write`: `GITHUB_TOKEN`/`GH_TOKEN`,
+`gh` if installed, or the same stored credential `git` already uses for
+github.com (macOS Keychain). `scripts/github_release_upload.py` handles the REST
+API so re-runs only send missing assets.
+
+`scripts/test_sharded_fetch.sh` proves the whole path offline: it splits a file,
+serves the parts on loopback, fetches them back, compares byte for byte, and
+checks that a tampered part, a wrong pin, and an already-verified file are
+handled correctly. `scripts/verify_release_readiness.sh` runs it.
+
+> **History:** the `ephemeris-mobile-2` release was deleted together with its tag
+> during repository cleanup, so the old pin returns 404. `ensure_ephemeris_blob.sh`
+> says so explicitly; re-publish with the commands above and commit the refreshed
+> `EPHE_SOURCE`/`EPHE_INPUTS`.
 
 ## Every known asteroid: the MPCORB catalogue (optional download)
 

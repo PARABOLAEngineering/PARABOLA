@@ -6,3 +6,4 @@ mpcorb.bin
 shards_mpcorb/
 mpcorb.bin.gz
 mpcorb_extended.json.gz
+*.part
