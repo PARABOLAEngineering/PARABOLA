@@ -20,6 +20,13 @@ void main() {
     setUp(() {
       _resetNativeLensesIfAvailable();
       AppThemeController.instance.resetForTest();
+      // Fresh vaults now default to the Modern lens suite; this test asserts
+      // the all-lenses counts before filtering, so opt in explicitly.
+      AppThemeController.instance.setKnowledgeLenses(
+        showAllLenses: true,
+        enabledLenses: kDefaultKnowledgeLenses,
+        persistToRust: false,
+      );
     });
 
     tearDown(() {

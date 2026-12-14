@@ -17,6 +17,13 @@ void main() {
   setUp(() {
     AppThemeController.instance.resetForTest();
     KbLocalizer.clearCacheForTest();
+    // The Master-of-Nativity crown only appears under the Traditional lens.
+    // Fresh vaults now default to the Modern suite, so these tests opt in.
+    AppThemeController.instance.setKnowledgeLenses(
+      showAllLenses: false,
+      enabledLenses: const ['astronomy', 'hellenistic', 'medieval', 'personal'],
+      persistToRust: false,
+    );
   });
 
   Widget wrapLocalizedApp(Widget home, {GlobalKey<NavigatorState>? navKey}) {

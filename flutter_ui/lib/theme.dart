@@ -1155,6 +1155,8 @@ class ThemeContrastSummary {
       );
 }
 
+/// Every built-in lens. Used as the catalog when "all lenses" is on; this is
+/// deliberately *not* the default selection any more.
 const List<String> kDefaultKnowledgeLenses = <String>[
   'astronomy',
   'hellenistic',
@@ -1166,13 +1168,25 @@ const List<String> kDefaultKnowledgeLenses = <String>[
   'personal',
 ];
 
+/// The lenses a brand-new vault starts on: the app's "Modern" lens preset
+/// (observational astronomy plus the modern, Uranian, mundane and personal
+/// layers). Hellenistic, Medieval and Vedic stay one switch away in the lens
+/// sheet. Mirrors `default_enabled_lenses()` in the Rust store.
+const List<String> kModernLensSuite = <String>[
+  'astronomy',
+  'modern',
+  'uranian',
+  'mundane',
+  'personal',
+];
+
 class KnowledgeLensConfig {
   final bool showAllLenses;
   final List<String> enabledLenses;
 
   const KnowledgeLensConfig({
-    this.showAllLenses = true,
-    this.enabledLenses = kDefaultKnowledgeLenses,
+    this.showAllLenses = false,
+    this.enabledLenses = kModernLensSuite,
   });
 
   bool isLensActive(String lensId) {
@@ -1182,17 +1196,21 @@ class KnowledgeLensConfig {
   }
 
   factory KnowledgeLensConfig.fromWire(Map<String, dynamic> j) {
+    final hasList = j['enabledLenses'] is List;
     final raw = (j['enabledLenses'] as List?) ?? const [];
     final parsed = <String>[];
     for (final item in raw) {
       final s = item.toString().trim().toLowerCase();
       if (s.isNotEmpty && !parsed.contains(s)) parsed.add(s);
     }
+    final showAll = j['showAllLenses'] != false;
     return KnowledgeLensConfig(
-      showAllLenses: j['showAllLenses'] != false,
-      enabledLenses: parsed.isEmpty && j['showAllLenses'] != false
-          ? kDefaultKnowledgeLenses
-          : parsed,
+      showAllLenses: showAll,
+      // An explicit empty list is a real "show nothing" state; only a payload
+      // that never carried a list falls back to the defaults.
+      enabledLenses: hasList
+          ? parsed
+          : (showAll ? kDefaultKnowledgeLenses : kModernLensSuite),
     );
   }
 

@@ -91,12 +91,14 @@ pub struct ThemeContrastReport {
     pub warnings: Vec<String>,
 }
 
+/// Lenses a brand-new vault starts on: the Modern suite the app's own
+/// "Modern" lens preset applies (observational astronomy plus the modern,
+/// Uranian, mundane and personal layers). New users are no longer dropped into
+/// the traditional wheel with every tradition switched on; Hellenistic,
+/// Medieval and Vedic are one switch away in the lens sheet.
 fn default_enabled_lenses() -> Vec<String> {
     vec![
         "astronomy".to_string(),
-        "hellenistic".to_string(),
-        "medieval".to_string(),
-        "vedic".to_string(),
         "modern".to_string(),
         "uranian".to_string(),
         "mundane".to_string(),
@@ -107,6 +109,9 @@ fn default_enabled_lenses() -> Vec<String> {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KnowledgeLensPreferences {
+    // A prefs file written before this field existed already lists every lens
+    // id, so keep `default_true_flag` for deserialization; only fresh vaults
+    // (the `Default` impl below) start on the curated Modern suite.
     #[serde(default = "default_true_flag")]
     pub show_all_lenses: bool,
     #[serde(default = "default_enabled_lenses")]
@@ -116,7 +121,7 @@ pub struct KnowledgeLensPreferences {
 impl Default for KnowledgeLensPreferences {
     fn default() -> Self {
         Self {
-            show_all_lenses: true,
+            show_all_lenses: false,
             enabled_lenses: default_enabled_lenses(),
         }
     }
@@ -3301,7 +3306,18 @@ mod tests {
         let _ = fs::create_dir_all(&tmp);
 
         let initial = get_ui_preferences_in_root(&tmp);
-        assert!(initial.knowledge_lenses.show_all_lenses);
+        // Fresh vaults open on the Modern lens suite, not every tradition.
+        assert!(!initial.knowledge_lenses.show_all_lenses);
+        assert_eq!(
+            initial.knowledge_lenses.enabled_lenses,
+            vec![
+                "astronomy".to_string(),
+                "modern".to_string(),
+                "uranian".to_string(),
+                "mundane".to_string(),
+                "personal".to_string(),
+            ]
+        );
         assert_eq!(initial.chart_appearance.wallpaper_kind, "none");
         assert!(!initial.chart_appearance.wheel_frosted_glass);
 
