@@ -2014,6 +2014,9 @@ end if
       'requiresPickerFallback': true,
     };
     if (!isApple) return unavailable;
+    // Widget/unit tests have no platform-channel responder: asking the bridge
+    // would suspend forever on an Apple test host (Linux CI happens to skip it).
+    if (Platform.environment['FLUTTER_TEST'] == 'true') return unavailable;
     return await _invokeMap('icloudStatus') ?? unavailable;
   }
 
@@ -2047,6 +2050,7 @@ end if
       return icloudListOverride!();
     }
     if (!isApple) return const [];
+    if (Platform.environment['FLUTTER_TEST'] == 'true') return const [];
     return _invokeMapList('icloudListBackups');
   }
 

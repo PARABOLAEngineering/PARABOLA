@@ -314,7 +314,11 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
           forceRefresh: false,
           promptPermission: true,
         );
-        if (!mounted || _applyingInitialArgs) return;
+        // Release the initial-args flag before any early return. Leaving it set
+        // would silence every controller listener, so the unsaved-changes
+        // guard (PopScope canPop) would never arm for a new chart.
+        _applyingInitialArgs = false;
+        if (!mounted) return;
         final loc = UserLocationService.instance.currentLocation;
         if (!loc.isFallback && _locationController.text.trim().isEmpty) {
           _applyCityPrefillWithoutDirty(loc.toCityMap());

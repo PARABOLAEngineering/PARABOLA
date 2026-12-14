@@ -19,7 +19,6 @@ import '../accessibility/accessible_chart_briefing_sheet.dart';
 
 import '../monetization/ad_banner.dart';
 import '../monetization/ad_slot.dart';
-import '../monetization/edition.dart';
 import '../accessibility/astro_semantics.dart';
 import '../data/zodiac_kb_catalog.dart';
 import '../feature_gates.dart';
@@ -31,6 +30,7 @@ import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
 import '../planetarium/actual_sky_band.dart';
 import '../planetarium/actual_sky_frame.dart';
+import 'time_scrubber_screen.dart';
 import '../widgets/chart/computation_hub_sheet.dart';
 import '../widgets/liquid_glass.dart';
 import 'create_case_screen.dart';
@@ -2736,10 +2736,15 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     WindingController w, {
     required Map<String, dynamic> arguments,
   }) async {
-    final pickedJd = await Navigator.pushNamed<double>(
+    // A typed route, not pushNamed<double>: the shell's onGenerateRoute builds
+    // MaterialPageRoute<dynamic>, which cannot be cast to Route<double?> and
+    // threw as soon as the scrubber opened.
+    final pickedJd = await Navigator.push<double>(
       context,
-      '/timeline',
-      arguments: arguments,
+      MaterialPageRoute<double>(
+        settings: RouteSettings(name: '/timeline', arguments: arguments),
+        builder: (_) => const TimeScrubberScreen(),
+      ),
     );
     if (pickedJd != null && mounted) {
       // Winding a saved chart is a clear request to see transits, so open the

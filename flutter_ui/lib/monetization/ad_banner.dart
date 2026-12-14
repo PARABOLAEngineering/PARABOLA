@@ -6,7 +6,6 @@ import '../widgets/app_feedback.dart';
 import '../theme.dart';
 import 'ad_bridge.dart';
 import 'ad_slot.dart';
-import 'edition.dart';
 import '../icons/parabola_icons.dart';
 
 /// A placement that renders nothing at all in the FOSS edition.
