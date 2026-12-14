@@ -64,6 +64,13 @@ jobs:
           ./scripts/ensure_ephemeris_blob.sh --profile "$PARABOLA_EPHE_PROFILE"
           ./scripts/run_legacy_parity_suite.sh
 
+      - name: Build release native core (widget tests load libparabola.so)
+        # The Flutter suite talks to the core through FFI on every platform, and
+        # `ffi_bridge.dart` looks for target/release/libparabola.so relative to
+        # flutter_ui. Without this step 159 bridge-dependent tests fail to load
+        # the library on the runner; ci.yml does the same build before testing.
+        run: cargo build --release
+
       - name: Run Flutter analyzer & full widget/unit suite
         working-directory: flutter_ui
         run: |
