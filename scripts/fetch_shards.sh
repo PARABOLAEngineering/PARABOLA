@@ -98,6 +98,10 @@ file_bytes() {
 manifest_field() {
   "$PYTHON_BIN" - "$1" "$2" <<'PY'
 import json, sys
+# Windows Python translates "\n" to "\r\n" on text stdout; Git Bash would
+# otherwise compare "12\r" against "12" and reject a valid shard.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(newline="\n")
 value = json.load(open(sys.argv[1]))[sys.argv[2]]
 print(value)
 PY
@@ -144,9 +148,12 @@ if [ -n "$MANIFEST_URL" ]; then
   # because macOS ships bash 3.2.
   META=()
   while IFS= read -r _meta_line; do
+    _meta_line="${_meta_line%$'\r'}"
     [ -n "$_meta_line" ] && META+=("$_meta_line")
   done < <("$PYTHON_BIN" - "$MANIFEST" <<'PY'
 import json, sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(newline="\n")
 for part in json.load(open(sys.argv[1]))["parts"]:
     print(f'{part["name"]}\t{part["sha256"]}\t{part["bytes"]}')
 PY

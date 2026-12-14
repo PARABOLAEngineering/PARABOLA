@@ -80,6 +80,8 @@ sha_of() {
 blob_span() {
   "$PYTHON_BIN" - "$1" <<'PY' 2>/dev/null || true
 import struct, sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(newline="\n")
 with open(sys.argv[1], "rb") as handle:
     head = handle.read(32)
 if len(head) < 32 or head[:16] != b"PARABOLA-EPHE-00":
@@ -93,6 +95,7 @@ blob_covers() {
   local span start end want_start want_end
   span="$(blob_span "$1")"
   [ -n "$span" ] || return 1
+  span="${span%$'\r'}"
   start="${span% *}"; end="${span#* }"
   read -r want_start want_end <<< "$(profile_span "$2")"
   [ -n "$want_start" ] || return 1
