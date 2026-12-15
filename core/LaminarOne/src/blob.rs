@@ -873,18 +873,59 @@ impl SpkType2Archive {
 }
 
 fn parse_tai_utc(txt: &str) -> Vec<TaiUtcStep> {
+    fn clean_num(tok: &str) -> Option<f64> {
+        // Tokens carry trailing punctuation/S markers, e.g. "37300.)" or
+        // "0.0011232S"; keep the numeric core only.
+        let t = tok.trim_matches(|c: char| {
+            !(c.is_ascii_digit() || c == '.' || c == '-' || c == '+' || c == 'e' || c == 'E')
+        });
+        t.parse::<f64>().ok()
+    }
     let mut rows = Vec::new();
     for line in txt.lines() {
-        let parts: Vec<&str> = line.split_whitespace().collect();
-        if parts.len() < 10 || !parts[3].ends_with("=JD") {
+        let clean = line.trim_end_matches('\r');
+        let parts: Vec<&str> = clean.split_whitespace().collect();
+        if parts.is_empty() {
             continue;
         }
-        let Ok(jd) = parts[4].parse::<f64>() else { continue };
-        let Ok(base_sec) = parts[6].parse::<f64>() else { continue };
-        let Ok(mjd0) = parts[9].parse::<f64>() else { continue };
-        let drift = parts
+        // Layout:
+        // year month day =JD <jd> TAI-UTC= <base> S + (MJD - <mjd0>.) X <drift> S
+        // Some rows omit the space before the trailing S on the drift.
+        let Some(jd_pos) = parts.iter().position(|p| p.starts_with("=JD")) else {
+            continue;
+        };
+        let Some(jd_tok) = parts.get(jd_pos + 1).copied() else {
+            continue;
+        };
+        let Some(tai_pos) = parts.iter().position(|p| p.starts_with("TAI-UTC")) else {
+            continue;
+        };
+        let Some(base_tok) = parts.get(tai_pos + 1).copied() else {
+            continue;
+        };
+        let (Ok(jd), Some(base_sec)) = (jd_tok.parse::<f64>(), clean_num(base_tok)) else {
+            continue;
+        };
+        // Prefer the token after "MJD" and "-" (or the first token that
+        // parses after MJD); fall back to the historical fixed column.
+        let mut mjd0 = parts
             .get(11)
-            .and_then(|s| s.parse::<f64>().ok())
+            .and_then(|s| clean_num(s))
+            .unwrap_or(0.0);
+        if let Some(mjd_pos) = parts.iter().position(|p| p.contains("MJD")) {
+            if let Some(v) = parts[mjd_pos + 1..]
+                .iter()
+                .find_map(|p| clean_num(p))
+            {
+                mjd0 = v;
+            }
+        }
+        let drift = parts
+            .iter()
+            .position(|p| *p == "X")
+            .and_then(|x| parts.get(x + 1))
+            .and_then(|s| clean_num(s))
+            .or_else(|| parts.iter().rev().find_map(|s| clean_num(s)))
             .unwrap_or(0.0);
         rows.push(TaiUtcStep {
             jd,
@@ -965,8 +1006,15 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
         let idx = list.len();
         let k_low = key.to_ascii_lowercase();
         let n_low = name.to_ascii_lowercase();
-        index.entry(k_low.clone()).or_insert(idx);
-        index.entry(format!(",{k_low}")).or_insert(idx);
+        if k_low == "sgra*" {
+            // The reference resolves SgrA* only via the leading-comma form or
+            // the catalog alias "Gal. Center", not as a bare name.
+            index.entry(",sgra*".to_string()).or_insert(idx);
+            index.entry("gal. center".to_string()).or_insert(idx);
+        } else {
+            index.entry(k_low.clone()).or_insert(idx);
+            index.entry(format!(",{k_low}")).or_insert(idx);
+        }
         if !n_low.is_empty() {
             index.entry(n_low.clone()).or_insert(idx);
         }

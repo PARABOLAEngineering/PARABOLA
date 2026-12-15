@@ -555,10 +555,10 @@ lon = -85.18383
       expect(bridge.dispatchIntent('Ping'), 'Pong');
 
       final ephe = bridge.getEphemerisStatus();
-      // The full CZ-01 pack is embedded at release-build time. A source-only
-      // checkout or dev build has Moshier only, so the pack-dependent
-      // assertions below cannot run; skip rather than fail for the wrong
-      // reason.
+      // The full DE-01 ephemeris pack is mounted at release-build time. A
+      // source-only checkout or dev build has Moshier only, so the
+      // pack-dependent assertions below cannot run; skip rather than fail for
+      // the wrong reason.
       if (ephe == null || ephe['loaded'] != true) {
         // ignore: avoid_print
         print('ACCEPTED: FFI intent round-trip skipped — '
@@ -566,13 +566,13 @@ lon = -85.18383
         return;
       }
       expect(ephe['loaded'], isTrue);
-      expect(ephe['codec'], 'PARABOLA-CZ-01');
+      expect(ephe['codec'], 'PARABOLA-DE-01');
       expect(ephe['entryCount'], 10);
       expect(ephe['startYear'], -13000);
       expect(ephe['endYear'], 17000);
       expect(
         (ephe['sizeBytes'] as num).toInt(),
-        inInclusiveRange(100 * 1024 * 1024, 220 * 1024 * 1024),
+        inInclusiveRange(900 * 1024 * 1024, 1100 * 1024 * 1024),
       );
 
       final catalog = bridge.getSystemCatalog();

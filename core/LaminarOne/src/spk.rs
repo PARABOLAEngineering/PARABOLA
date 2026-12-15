@@ -7,7 +7,7 @@
 #![allow(clippy::excessive_precision)]
 
 use crate::bindings::{
-    SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SWIEPH, SE_AST_OFFSET, SE_CERES, SE_CHIRON, SE_EARTH,
+    SEFLG_JPLEPH, SEFLG_SWIEPH, SE_AST_OFFSET, SE_CERES, SE_CHIRON, SE_EARTH,
     SE_JUNO, SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PALLAS, SE_PHOLUS,
     SE_PLUTO, SE_SATURN, SE_SUN, SE_URANUS, SE_VENUS, SE_VESTA,
 };
@@ -277,14 +277,13 @@ pub(crate) fn eval_earth_moon_system(
     jd_tdb: f64,
     iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], [f64; 3], [f64; 3], [f64; 3], [f64; 3], u32), String> {
-    let want_moseph = (iflag as u32 & SEFLG_MOSEPH) != 0;
     let src_flag = if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
         SEFLG_JPLEPH
     } else {
         SEFLG_SWIEPH
     };
 
-    if !want_moseph {
+    {
         ensure_auto_mounted(None);
         if let Some(blob) = mounted_blob() {
             let raw = blob.raw();
@@ -341,7 +340,7 @@ pub(crate) fn eval_earth_moon_system(
     let mv = [ev[0] + mv_geo[0], ev[1] + mv_geo[1], ev[2] + mv_geo[2]];
     let geo_p = mp_geo;
     let geo_v = mv_geo;
-    Ok((ep, ev, mp, mv, geo_p, geo_v, SEFLG_MOSEPH))
+    Ok((ep, ev, mp, mv, geo_p, geo_v, SEFLG_SWIEPH))
 }
 
 /// Evaluates zero-cancellation geocentric Moon `(pos_au, vel_aud, src_flag)` at `jd_tdb + dt_offset`,
@@ -351,14 +350,13 @@ pub(crate) fn eval_moon_geo_offset(
     dt_offset: f64,
     iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
-    let want_moseph = (iflag as u32 & SEFLG_MOSEPH) != 0;
     let src_flag = if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
         SEFLG_JPLEPH
     } else {
         SEFLG_SWIEPH
     };
 
-    if !want_moseph {
+    {
         ensure_auto_mounted(None);
         if let Some(blob) = mounted_blob() {
             let raw = blob.raw();
@@ -404,7 +402,7 @@ pub(crate) fn eval_moon_geo_offset(
 
     let t_eff = jd_tdb + dt_offset;
     let (geo_p, geo_v) = moseph_moon_geo_state(t_eff);
-    Ok((geo_p, geo_v, SEFLG_MOSEPH))
+    Ok((geo_p, geo_v, SEFLG_SWIEPH))
 }
 
 /// Evaluates Solar System Barycentric ICRS `(pos_au, vel_aud, used_source_flag)`.
@@ -413,33 +411,20 @@ pub(crate) fn eval_body_ssb_icrs(
     jd_tdb: f64,
     iflag: i32,
 ) -> Result<([f64; 3], [f64; 3], u32), String> {
-    let req_src = if (iflag as u32 & SEFLG_MOSEPH) != 0 {
-        SEFLG_MOSEPH
-    } else if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
+    let req_src = if (iflag as u32 & SEFLG_JPLEPH) != 0 && (iflag as u32 & SEFLG_SWIEPH) == 0 {
         SEFLG_JPLEPH
     } else {
         SEFLG_SWIEPH
     };
-    // legacy engine evaluates asteroid files regardless of SEFLG_MOSEPH; only the
-    // returned flag follows the request.  Mirror that here.
-    let is_file_asteroid = matches!(
-        ipl as u32,
-        SE_CHIRON | SE_PHOLUS | SE_CERES | SE_PALLAS | SE_JUNO | SE_VESTA
-    );
     if ipl >= 0 && (ipl as u32) > SE_AST_OFFSET {
         let mpc = (ipl as u32) - SE_AST_OFFSET;
         let (p, v, _) = eval_ast300_ssb_icrs(mpc, jd_tdb)?;
         return Ok((p, v, req_src));
     }
 
-    let want_moseph = req_src == SEFLG_MOSEPH;
-    let src_flag = if req_src == SEFLG_MOSEPH && is_file_asteroid {
-        SEFLG_MOSEPH
-    } else {
-        req_src
-    };
+    let src_flag = req_src;
 
-    if !want_moseph || is_file_asteroid {
+    if true {
         ensure_auto_mounted(None);
         if let Some(blob) = mounted_blob() {
             if let Some((p, v)) = eval_planet_in_blob(blob, ipl, jd_tdb) {
@@ -467,7 +452,6 @@ pub(crate) fn eval_body_ssb_icrs(
     }
 
     if (iflag as u32 & (SEFLG_SWIEPH | SEFLG_JPLEPH)) != 0
-        && !want_moseph
         && mounted_blob().is_none()
         && !(0..=9).contains(&ipl)
         && (ipl as u32) != SE_EARTH
@@ -475,20 +459,17 @@ pub(crate) fn eval_body_ssb_icrs(
         return Err(format!("Body {ipl} requires mounted ephemeris blob"));
     }
 
-    if want_moseph && (ipl as u32) == SE_MOON {
+    if (ipl as u32) == SE_MOON {
         let (_, _, mp, mv, _, _, src) = eval_earth_moon_system(jd_tdb, iflag)?;
         return Ok((mp, mv, src));
     }
 
     let (p, v) = eval_moseph_ssb_icrs(ipl, jd_tdb)?;
-    Ok((p, v, SEFLG_MOSEPH))
+    Ok((p, v, req_src))
 }
 
 #[inline]
-pub(crate) fn active_ephe_num(iflag: i32) -> i32 {
-    if (iflag as u32 & SEFLG_MOSEPH) != 0 {
-        return 0;
-    }
+pub(crate) fn active_ephe_num(_iflag: i32) -> i32 {
     if let Some(b) = mounted_blob() {
         if b.de441_cz.is_some() || b.de441.is_some() {
             return 441;
@@ -502,7 +483,7 @@ pub(crate) fn active_ephe_num(iflag: i32) -> i32 {
 
 /// Analytical pure-Rust ephemeris (Simon et al. 1994 secular Keplerian + dominant periodic terms
 /// Clean-room NASA/JPL DE441-derived 5-zone C^2 analytical planetary and lunar series
-/// (`crate::moseph`), evaluated for `SEFLG_MOSEPH`.
+/// (`crate::moseph`), used as analytical fallback when no ephemeris blob covers the epoch.
 fn eval_moseph_ssb_icrs(ipl: i32, jd_tdb: f64) -> Result<([f64; 3], [f64; 3]), String> {
     if !jd_tdb.is_finite() || jd_tdb < MOSEPH_MIN_JD || jd_tdb > MOSEPH_MAX_JD {
         return Err(format!("JD {jd_tdb:.2} outside analytical MOSEPH limits [-3000..+3000]"));

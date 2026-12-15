@@ -1322,6 +1322,11 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
         item.is_locked = by_name_locked || by_id_locked;
     }
 
+    let meta_id = meta_opt
+        .as_ref()
+        .map(|m| m.id.trim())
+        .filter(|id| !id.is_empty())
+        .map(str::to_string);
     let (
         title,
         category,
@@ -1375,7 +1380,10 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
     };
 
     Some(InvestigationCase {
-        id: dir_name,
+        // Preserve the on-disk case id from metadata: on case-insensitive
+        // filesystems a lookup by a differently-cased alias still finds the
+        // directory, but its canonical id must come from case.toml.
+        id: meta_id.unwrap_or(dir_name),
         title,
         category,
         summary,

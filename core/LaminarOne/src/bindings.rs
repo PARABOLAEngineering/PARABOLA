@@ -96,7 +96,25 @@ pub const SE_FIXSTAR: i32 = -10;
 
 pub const SEFLG_JPLEPH: u32 = 1;
 pub const SEFLG_SWIEPH: u32 = 2;
-pub const SEFLG_MOSEPH: u32 = 4;
+/// Swiss Ephemeris 3 removed the Moshier ephemeris; the constant is an alias
+/// of [`SEFLG_SWIEPH`]. Programs passing the historic raw value `4` are mapped
+/// to `SEFLG_SWIEPH` by [`normalize_ephe_flag`].
+pub const SEFLG_MOSEPH: u32 = SEFLG_SWIEPH;
+pub(crate) const SEFLG_MOSEPH_LEGACY_BIT: u32 = 4;
+pub(crate) const SEFLG_EPHE_FLAGS: u32 =
+    SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH_LEGACY_BIT;
+
+/// Accepts the historic SE2 value `4` for `SEFLG_MOSEPH` on any public entry
+/// point and turns it into the SE3 `SEFLG_SWIEPH` bit.
+#[inline]
+pub(crate) fn normalize_ephe_flag(iflag: i32) -> i32 {
+    let f = iflag as u32;
+    if (f & SEFLG_MOSEPH_LEGACY_BIT) != 0 {
+        ((f & !SEFLG_MOSEPH_LEGACY_BIT) | SEFLG_SWIEPH) as i32
+    } else {
+        iflag
+    }
+}
 pub const SEFLG_HELCTR: u32 = 8;
 pub const SEFLG_TRUEPOS: u32 = 16;
 pub const SEFLG_J2000: u32 = 32;
@@ -114,8 +132,9 @@ pub const SEFLG_TOPOCTR: u32 = 32768;
 pub const SEFLG_SIDEREAL: u32 = 65536;
 pub const SEFLG_ICRS: u32 = 131_072;
 pub const SEFLG_DPSIDEPS_1980: u32 = 262_144;
-pub const SEFLG_JPLHOR: u32 = 524_288;
-pub const SEFLG_JPLHOR_APPROX: u32 = 1_048_576;
+pub const SEFLG_JPLHOR: u32 = SEFLG_DPSIDEPS_1980;
+pub const SEFLG_JPLHOR_APPROX: u32 = 524_288;
+pub const SEFLG_CENTER_BODY: u32 = 1_048_576;
 
 // ---------------------------------------------------------------------------
 // Astronomical Model Codes (`SEMOD_*`, black-box verified)
@@ -265,16 +284,21 @@ pub const SE_BIT_HINDU_RISING: u32 = SE_BIT_GEOHOR | SE_BIT_DISC_CENTER | SE_BIT
 
 pub use crate::astrometry::{
     swe_calc, swe_calc_ecl_eq_ut, swe_calc_ut, swe_calcvec_ut, swe_deltat_ex, swe_fixstar2_ut,
-    swe_get_ayanamsa_ex_ut, swe_get_ayanamsa_name, swe_get_denum, swe_get_planet_name,
-    swe_julday, swe_lun_eclipse_when, swe_nod_aps_ut, swe_pheno_ut, swe_revjul,
-    swe_set_astro_models, swe_set_ephe_path, swe_set_sid_mode, swe_set_sid_mode_if_changed,
-    swe_set_topo, swe_sidtime, swe_sol_eclipse_when_glob, swe_split_deg, swe_version,
+    swe_close, swe_get_astro_models, swe_get_ayanamsa_ex_ut, swe_get_ayanamsa_name,
+    swe_get_denum, swe_get_planet_name, swe_get_tid_acc, swe_julday, swe_lun_eclipse_when,
+    swe_nod_aps_ut, swe_pheno_ut, swe_revjul, swe_set_astro_models, swe_set_delta_t_userdef,
+    swe_set_ephe_path, swe_set_interpolate_nut, swe_set_jpl_file, swe_set_sid_mode,
+    swe_set_sid_mode_if_changed, swe_set_tid_acc, swe_set_topo, swe_sidtime,
+    swe_sol_eclipse_when_glob, swe_split_deg, swe_version,
 };
 pub use crate::blob::{
     swi_ast300_count, swi_ast300_entry_meta, swi_ast300_eval_helio, swi_ast300_get_name,
     swi_ast300_has_body, swi_get_ephe_blob_info, swi_mount_external_ephe_blob,
 };
 pub use crate::cache::{swe_cache_clear, swe_cache_get_stats};
+pub use crate::time::{
+    swe_jdet_to_utc, swe_jdut1_to_utc, swe_utc_time_zone, swe_utc_to_jd,
+};
 pub use crate::houses::{
     swe_azalt, swe_azalt_rev, swe_houses, swe_houses_armc, swe_houses_armc_ex2, swe_houses_ex,
     swe_houses_ex2, swe_refrac, swe_refrac_extended, swe_rise_trans, swe_rise_trans_true_hor,

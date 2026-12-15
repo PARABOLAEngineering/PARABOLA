@@ -14,16 +14,19 @@
 # Usage: scripts/fetch_reference_swisseph.sh [--force]
 # Env:   PARABOLA_SWE_REF   tag or full commit SHA to fetch (default below)
 #        PARABOLA_SWE_SHA   expected commit   (default below; checked)
-# The default pins upstream master after 2.10.04 (2026-12-07): it carries the
-# 2026-12-02 sidereal-time continuity fix that 3.00 documents; no 3.00 tag yet.
+# The default pins Swiss Ephemeris 3.01.00 (the current SE3 release line).
+# The project publishes SE3 from the aloistr/swisseph3 repository; the same
+# build + relink procedure as 2.x produces libswe_reference.so for black-box
+# dlopen() calls. 3.00/3.00.01 removed Moshier, changed Delta-T defaults,
+# heliocentric aberration, fixed-star speeds and several API semantics.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REF_DIR="$ROOT_DIR/parity_bench/reference"
 SRC_DIR="$REF_DIR/swisseph"
-REPO_URL="https://github.com/aloistr/swisseph.git"
-SWE_REF="${PARABOLA_SWE_REF:-e28c26536716e03c4530c93d08996e8d1fbb6a23}"
-SWE_SHA="${PARABOLA_SWE_SHA:-e28c26536716e03c4530c93d08996e8d1fbb6a23}"
+REPO_URL="https://github.com/aloistr/swisseph3.git"
+SWE_REF="${PARABOLA_SWE_REF:-v3.01.00}"
+SWE_SHA="${PARABOLA_SWE_SHA:-62dd0c92c1e39f4532803ba44e10e93dc2ad92e1}"
 LIB="$REF_DIR/libswe_reference.so"
 STAMP="$REF_DIR/.built-$SWE_SHA"
 
@@ -50,12 +53,12 @@ if [ -n "$SWE_SHA" ] && [ "$HEAD_SHA" != "$SWE_SHA" ]; then
   exit 1
 fi
 
-# Build with upstream's own build files, untouched.
+# Build with upstream's own build files, untouched. SE3's makefile builds the
+# static archive libswe.a (there is no libswe.so target); compile it first so
+# the object files exist, then relink those objects into a self-contained
+# shared library with -lm/-ldl so dlopen() resolves on its own.
 make -C "$SRC_DIR" --quiet clean >/dev/null 2>&1 || true
-make -C "$SRC_DIR" --quiet libswe.so >/dev/null
-# Upstream's shared object leaves libm unresolved (fine for its own
-# executables, which link -lm). Relink exactly the objects its libswe.so
-# target just built, adding -lm/-ldl, so dlopen() resolves on its own.
+make -C "$SRC_DIR" --quiet libswe.a >/dev/null
 objs=("$SRC_DIR"/*.o)
 "${CC:-cc}" -shared -o "$LIB" "${objs[@]}" -lm -ldl
 rm -f "$REF_DIR"/.built-*

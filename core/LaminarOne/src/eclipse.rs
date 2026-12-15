@@ -26,7 +26,7 @@ use std::os::raw::{c_char, c_int};
 
 use crate::astrometry::{calc_internal, write_c_err, AU_KM};
 use crate::bindings::{
-    SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SWIEPH, SEFLG_XYZ, SE_ECL_ANNULAR,
+    SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_SWIEPH, SEFLG_XYZ, SE_ECL_ANNULAR,
     SE_ECL_ANNULAR_TOTAL, SE_ECL_CENTRAL, SE_ECL_NONCENTRAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL,
     SE_ECL_TOTAL, SE_MOON, SE_SUN,
 };
@@ -218,7 +218,7 @@ fn bisect(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> Option<f64> {
 
 #[inline]
 fn ephe_flag(ifl: c_int) -> i32 {
-    ((ifl as u32) & (SEFLG_SWIEPH | SEFLG_MOSEPH | SEFLG_JPLEPH)) as i32
+    ((ifl as u32) & (SEFLG_SWIEPH | SEFLG_JPLEPH)) as i32
 }
 
 /// Apparent geocentric equatorial (true equator/equinox of date) Sun and Moon vectors, AU.

@@ -31,7 +31,7 @@ disagrees. Do not hand-edit derived versions.
 | Android F-Droid | `build-android-fdroid` | `build_android_apk.sh --fdroid --unsigned` | split APKs | Signed by F-Droid |
 | Android Play + ChromeOS | `build-android-play` | `build_android_apk.sh --play` | `PARABOLA-play-<version>-release.aab` | arm64 + armeabi-v7a phones + x86_64 Chromebooks; Play splits per ABI |
 | Windows | `windows_release.yml`, `release.yml` → `build-windows-x64` | `build_windows_release.ps1` | portable ZIP, signed `.msix` | Windows 10 1809+; CI-built, untested on hardware |
-| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | macOS 12+ universal (Apple Silicon + Intel); signed with hardened runtime, notarized and stapled |
+| macOS | `release.yml` → `build-macos` | `build_macos_release.sh --zip --notarize` | `.zip` | macOS 12+ universal (Apple Silicon + Intel); imports Developer ID `.p12` into an ephemeral keychain when configured, signs with hardened runtime, notarizes and staples |
 | iOS / iPadOS | `ios_release.yml`, `release.yml` → `build-ios` | `build_ios_release.sh` | unsigned IPA, signed IPA | iOS/iPadOS 15+; TestFlight upload when ASC API key exists |
 | ChromeOS | same as Android Play | — | AAB | `android:resizeableActivity`, freeform windows |
 | Snap Store | `release.yml` → `publish-snap-store` | `snapcraft upload --release=stable` | `parabola_<ver>_amd64.snap`, `parabola_<ver>_arm64.snap` | amd64 + arm64 released to the `stable` channel; gated on `SNAPCRAFT_STORE_CREDENTIALS` (step-level gate — job-level `if:` cannot read `env`). See [`docs/LINUX_PACKAGING.md`](LINUX_PACKAGING.md) |
@@ -48,7 +48,8 @@ disagrees. Do not hand-edit derived versions.
 | `PARABOLA_WINDOWS_PFX_BASE64`, `PARABOLA_WINDOWS_PFX_PASSWORD` | Signed Microsoft Store MSIX | `windows_release.yml`, `release.yml` |
 | `IOS_BUILD_CERTIFICATE_BASE64`, `IOS_P12_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `IOS_TEAM_ID` | Signed iOS IPA | `ios_release.yml` |
 | `IOS_API_KEY_ID`, `IOS_API_ISSUER_ID`, `IOS_API_PRIVATE_KEY_BASE64` | TestFlight upload | `ios_release.yml` |
-| `PARABOLA_MACOS_SIGN_IDENTITY`, `PARABOLA_APPLE_ID`, `PARABOLA_APPLE_TEAM_ID`, `PARABOLA_APPLE_APP_PASSWORD` | Developer ID signing + notarization | `release.yml`, `build_macos_release.sh` |
+| `PARABOLA_MACOS_CERT_P12_BASE64`, `PARABOLA_MACOS_CERT_PASSWORD` (+ optional `PARABOLA_MACOS_SIGN_IDENTITY`; local alternative `PARABOLA_MACOS_CERT_P12_PATH`) | Import a Developer ID Application `.p12` into an ephemeral keychain and codesign the app/nested binaries; identity is auto-detected when omitted | `release.yml`, `build_macos_release.sh` |
+| `PARABOLA_APPLE_ID`, `PARABOLA_APPLE_TEAM_ID`, `PARABOLA_APPLE_APP_PASSWORD` | Apple notary service submission + ticket stapling | `release.yml`, `build_macos_release.sh` |
 | `SNAPCRAFT_STORE_CREDENTIALS` | Snap Store upload (amd64 + arm64 → `stable`) | `release.yml` → `publish-snap-store` |
 | `FLATHUB_PAT` | Classic GitHub PAT (`repo` scope) with push access to `flathub/science.deptoftheunseen.parabola`; opens the Flathub update PR | `release.yml` → `publish-flathub` |
 

@@ -480,10 +480,10 @@ impl SuiteReport {
     }
 }
 
-/// Precession slot for NEW's model string. A pre-3.00 reference uses Vondrak (2011) at every
-/// date; Laminar One's default follows SE 3.00 (Owen outside 0..4000, checked against JPL
-/// Horizons by parity_bench/fetch_horizons_longterm.py), so against a 2.x reference NEW is
-/// pinned to pure Vondrak (9) and every other difference stays visible.
+/// Precession slot for NEW's model string. Laminar One's default follows SE3 (Owen outside
+/// 0..4000, checked against JPL Horizons by parity_bench/fetch_horizons_longterm.py), matching
+/// the pinned 3.x reference. Kept for comparing against an older pre-3.00 reference, where NEW
+/// is pinned to pure Vondrak (9) so that every other difference stays visible.
 static NEW_PREC_SLOT: OnceLock<u32> = OnceLock::new();
 
 fn new_models(deltat_model: u32) -> CString {
@@ -1615,8 +1615,9 @@ fn run_suite_7_fixstars(old: &Api, new: &Api) -> usize {
                 let detail = format!("rc=({rco},{rcn}) diff={d_asec:.4}\" old=({:.6},{:.6}) new=({:.6},{:.6})", xo[0], xo[1], xn[0], xn[1]);
                 let reason = if !ok && star == "Vega" && jd < 2_000_000.0 && d_asec < 5.0 {
                     Some(
-                        "Vega radial velocity: legacy sefstars.txt (-20.6 km/s) vs modern FK6 \
-                         (-13.9 km/s); the perspective-acceleration term differs at yr -1000",
+                        "Vega radial velocity: SE3 reference uses the -20.6 km/s Gontcharov/SIMBAD \
+                         value (now also our clean-room anchor); an older catalog gave -13.9 km/s, \
+                         changing the perspective-acceleration term at yr -1000",
                     )
                 } else {
                     None
@@ -1683,11 +1684,10 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
         // a fitted model with tens-to-thousands of seconds real uncertainty;
         // 0.5 s still catches any model/table mix-up (they differ by 10–2000 s).
         let dt_tol = if yr >= 2023 { 1.0 } else if yr >= 1600 { 0.05 } else { 0.5 };
-        // Swiss Ephemeris 2.10.04 changed the built-in Delta-T default to the
-        // Stephenson-Morrison-Hohenkerk 2020 solution (SEMOD_DELTAT_*_2020).
-        // We adopt that default deliberately because it removes the audited
-        // deep-time lunar drift; the legacy reference still uses the 2016
-        // solution, so pre-1962 rows are expected to differ.
+        // Swiss Ephemeris 2.10.04 / 3.x use the Stephenson-Morrison-Hohenkerk
+        // 2020 solution for pre-1962 dates. Laminar One adopts the same default,
+        // so against an SE3 reference these rows match; the accepted-class text
+        // below only matters when running against an older 2016-era reference.
         let dt_reason = if yr < 1962 {
             Some(
                 "Delta-T: deliberate upgrade to the Stephenson-Morrison-Hohenkerk 2020 \

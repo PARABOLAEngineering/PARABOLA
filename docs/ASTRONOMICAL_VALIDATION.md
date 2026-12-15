@@ -1,7 +1,9 @@
 # PARABOLA — Astronomical Validation, Numerical Stability & Birth-Time Sensitivity (Phase 0)
 
 **Authority:** Agent F (Astronomy & Orbital Mechanics), Agent G (Applied Mathematics & Computational Geometry), Agent E (Sidereal Parity)  
-**Primary Core Reuse:** `core/LaminarOne` (original Rust engine with legacy-compatible `2.10.03` API, embedded `105 MB` JPL DE441 `[-3_026_600.0, +7_929_100.0]` JD, `PreparedSiderealTransform`, `ScopedStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+**Primary Core Reuse:** `core/LaminarOne` (original Rust engine with a legacy-compatible `swe_*` API, embedded clean-room ephemeris blob covering DE441 `-13000..+17000 CE` plus AST300 asteroids and fixed-star/ΔT tables, `PreparedSiderealTransform`, `ScopedStateGuard`, `swe_rise_trans`, `swe_houses_ex2`, `swe_pheno_ut`, `swe_nod_aps_ut`, `swe_azalt`, `swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`).
+
+> **Status note (2026-12-14):** the black-box parity target is now the Swiss Ephemeris 3.01.00 release line (`aloistr/swisseph3` tag `v3.01.00`); see `parity_bench/findings/2026-12-14-swisseph-3.01.md` and `2026-12-08-swisseph-3.00.md` for the SE3 behaviour, fictitious-body/`seorbel`, and state/API updates. References below to `2.10.03`/`2.10.04` are retained as historical validation context for the original legacy-compatible API and ΔT validation work.
 
 ---
 

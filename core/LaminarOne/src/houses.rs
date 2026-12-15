@@ -14,7 +14,7 @@ use std::os::raw::{c_char, c_int};
 
 use crate::astrometry::{swe_calc_ut, swe_fixstar2_ut, write_c_err, AU_KM};
 use crate::bindings::{
-    SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000, SEFLG_JPLEPH, SEFLG_MOSEPH,
+    SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000, SEFLG_JPLEPH,
     SEFLG_NONUT, SEFLG_RADIANS,
     SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR, SEFLG_TRUEPOS, SEFLG_XYZ,
     SE_APP_TO_TRUE, SE_BIT_ASTRO_TWILIGHT, SE_BIT_CIVIL_TWILIGHT, SE_BIT_DISC_BOTTOM,
@@ -744,11 +744,18 @@ fn solve_horizontal(
         asc = asc + Dual::c(PI);
     }
 
-    (
-        [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12v],
-        asc,
-        mc,
-    )
+    let mut cusps = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12v];
+    // Keep cusp 1 (the Antivertex) in the eastern hemisphere.  Near the
+    // equator the prime-vertical pole is degenerate and the raw intersection
+    // collapses onto 0°/180°; the ARMC — not the sign of a tiny latitude —
+    // decides which of the two is east.  Invert the whole cusp ring when the
+    // raw cusp lies west of the meridian; the Ascendant/MC angles stay put.
+    if unwrap_rad_diff(cusps[0].v, mc.v) < 0.0 {
+        for cusp in &mut cusps {
+            *cusp = *cusp + Dual::c(PI);
+        }
+    }
+    (cusps, asc, mc)
 }
 
 /// Krusinski–Pisa–Goelzer cusps, derived from the great circle through the
@@ -2617,8 +2624,22 @@ fn rise_set_fast(
     attemp: f64,
     serr: *mut c_char,
 ) -> Result<f64, i32> {
+    // SE3: rise/set helpers use their own observer position and must not
+    // overwrite the geographic position set by `swe_set_topo()`.
+    struct TopoTlsGuard {
+        saved: (bool, u64, u64, u64),
+    }
+    impl Drop for TopoTlsGuard {
+        fn drop(&mut self) {
+            let (set, lon, lat, elev) = self.saved;
+            crate::cache::restore_topo_tls(set, lon, lat, elev);
+        }
+    }
+    let _topo_guard = TopoTlsGuard {
+        saved: crate::cache::save_topo_tls(),
+    };
     let bits = (rsmi as u32) & !0x0f_u32;
-    let iflag = (epheflag as u32) & (SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH);
+    let iflag = (epheflag as u32) & (SEFLG_JPLEPH | SEFLG_SWIEPH);
     let geo_no_lat = (bits & SE_BIT_GEOHOR) != 0;
     let nloop = if ipl == SE_MOON as i32 { 4 } else { 2 };
     let facrise = if (rsmi as u32 & SE_CALC_SET) != 0 {
@@ -2634,7 +2655,7 @@ fn rise_set_fast(
         let mut iflagtopo = iflag | SEFLG_EQUATORIAL;
         if !geo_no_lat {
             iflagtopo |= SEFLG_TOPOCTR;
-            crate::cache::set_topo(dgeo[0], dgeo[1], dgeo[2]);
+            crate::cache::set_topo_tls(dgeo[0], dgeo[1], dgeo[2]);
         }
         let mut xx = [0.0f64; 6];
         if unsafe { swe_calc_ut(tjd_ut, ipl, iflagtopo as i32, xx.as_mut_ptr(), serr) } < 0 {
@@ -2688,7 +2709,7 @@ fn rise_set_fast(
             iflag
         } else {
             let f = iflag | SEFLG_EQUATORIAL | SEFLG_TOPOCTR;
-            crate::cache::set_topo(dgeo[0], dgeo[1], dgeo[2]);
+            crate::cache::set_topo_tls(dgeo[0], dgeo[1], dgeo[2]);
             f
         };
         for _ in 0..nloop {

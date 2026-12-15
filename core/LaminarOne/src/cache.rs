@@ -7,10 +7,18 @@
 #![allow(clippy::needless_range_loop)]
 
 use std::cell::RefCell;
-use std::sync::atomic::{fence, AtomicU64, Ordering};
+use std::sync::atomic::{fence, AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock, RwLock};
 
 use crate::bindings::{SEFLG_SIDEREAL, SEFLG_TOPOCTR, SE_SIDBIT_ECL_T0};
+
+/// Sentinel for automatic tidal acceleration (`swe_set_tid_acc(SE_TIDAL_AUTOMATIC)`),
+/// black-box verified against Swiss Ephemeris 3.
+pub const SE_TIDAL_AUTOMATIC: f64 = 999_999.0;
+/// Sentinel clearing the user-defined Delta T override (`SE_DELTAT_AUTOMATIC`).
+pub const SE_DELTAT_AUTOMATIC: f64 = -1e-10;
+/// Effective default lunar tidal acceleration for the DE441-based core.
+pub const SE_TIDAL_DE441: f64 = -25.936;
 
 /// Mirrors legacy engine `normalize_sid_mode_params`:
 /// - standard-equinox modes always use the ecliptic of t0, discarding requested bits;
@@ -71,11 +79,15 @@ static DEFAULT_SID_AYAN_BITS: AtomicU64 = AtomicU64::new(0);
 static DEFAULT_TOPO_LON_BITS: AtomicU64 = AtomicU64::new(0);
 static DEFAULT_TOPO_LAT_BITS: AtomicU64 = AtomicU64::new(0);
 static DEFAULT_TOPO_ELEV_BITS: AtomicU64 = AtomicU64::new(0);
+static DEFAULT_TOPO_SET: AtomicBool = AtomicBool::new(false);
 static DEFAULT_DELTAT_MODEL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 static DEFAULT_PREC_MODEL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 static DEFAULT_NUT_MODEL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 static DEFAULT_BIAS_MODEL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 static DEFAULT_SIDT_MODEL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+static DEFAULT_TID_ACC_BITS: AtomicU64 = AtomicU64::new(0);
+static DEFAULT_DELTAT_USERDEF_BITS: AtomicU64 = AtomicU64::new(0);
+static DEFAULT_INTERPOLATE_NUT: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 static DEFAULT_STATE_GEN: AtomicU64 = AtomicU64::new(1);
 
 #[inline]
@@ -93,6 +105,10 @@ fn default_snapshot_from_atomics() -> CachedStateSnapshot {
         topo_lon_bits: DEFAULT_TOPO_LON_BITS.load(Ordering::Relaxed),
         topo_lat_bits: DEFAULT_TOPO_LAT_BITS.load(Ordering::Relaxed),
         topo_elev_bits: DEFAULT_TOPO_ELEV_BITS.load(Ordering::Relaxed),
+        topo_set: DEFAULT_TOPO_SET.load(Ordering::Relaxed),
+        tid_acc_bits: DEFAULT_TID_ACC_BITS.load(Ordering::Relaxed),
+        deltat_userdef_bits: DEFAULT_DELTAT_USERDEF_BITS.load(Ordering::Relaxed),
+        interpolate_nut: DEFAULT_INTERPOLATE_NUT.load(Ordering::Relaxed) != 0,
     }
 }
 
@@ -147,10 +163,12 @@ pub fn set_topo(lon: f64, lat: f64, elev: f64) {
     DEFAULT_TOPO_LON_BITS.store(lb, Ordering::Relaxed);
     DEFAULT_TOPO_LAT_BITS.store(ab, Ordering::Relaxed);
     DEFAULT_TOPO_ELEV_BITS.store(eb, Ordering::Relaxed);
+    DEFAULT_TOPO_SET.store(true, Ordering::Relaxed);
     DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
     TLS.with(|cell| {
         let mut tls = cell.borrow_mut();
-        if tls.snap.topo_lon_bits == lb
+        if tls.snap.topo_set
+            && tls.snap.topo_lon_bits == lb
             && tls.snap.topo_lat_bits == ab
             && tls.snap.topo_elev_bits == eb
         {
@@ -159,15 +177,211 @@ pub fn set_topo(lon: f64, lat: f64, elev: f64) {
         tls.snap.topo_lon_bits = lb;
         tls.snap.topo_lat_bits = ab;
         tls.snap.topo_elev_bits = eb;
+        tls.snap.topo_set = true;
         tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
     });
 }
 
+/// Sets the geographic position for the **current thread only**, leaving the
+/// process-wide default untouched. Internal eclipse/rise-set helpers use this
+/// so their temporary observer does not leak into `swe_set_topo()` state.
+pub fn set_topo_tls(lon: f64, lat: f64, elev: f64) {
+    let lb = lon.to_bits();
+    let ab = lat.to_bits();
+    let eb = elev.to_bits();
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.topo_set
+            && tls.snap.topo_lon_bits == lb
+            && tls.snap.topo_lat_bits == ab
+            && tls.snap.topo_elev_bits == eb
+        {
+            return;
+        }
+        tls.snap.topo_lon_bits = lb;
+        tls.snap.topo_lat_bits = ab;
+        tls.snap.topo_elev_bits = eb;
+        tls.snap.topo_set = true;
+        tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+    });
+}
+
+/// Restores the thread-local geographic position saved by [`save_topo_tls`].
+pub fn restore_topo_tls(set: bool, lon_bits: u64, lat_bits: u64, elev_bits: u64) {
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        tls.snap.topo_lon_bits = lon_bits;
+        tls.snap.topo_lat_bits = lat_bits;
+        tls.snap.topo_elev_bits = elev_bits;
+        tls.snap.topo_set = set;
+        tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+    });
+}
+
+/// Saves the current thread's geographic position for a scoped temporary
+/// override; pass the returned tuple to [`restore_topo_tls`] on exit.
+pub fn save_topo_tls() -> (bool, u64, u64, u64) {
+    TLS.with(|cell| {
+        let tls = cell.borrow();
+        (
+            tls.snap.topo_set,
+            tls.snap.topo_lon_bits,
+            tls.snap.topo_lat_bits,
+            tls.snap.topo_elev_bits,
+        )
+    })
+}
+
 pub fn set_ephe_path(path: &str) {
-    let mut g = EPHE_PATH_LOCK.write().unwrap();
-    if *g != path {
-        *g = path.to_string();
+    let changed = {
+        let mut g = EPHE_PATH_LOCK.write().unwrap();
+        if *g != path {
+            *g = path.to_string();
+            true
+        } else {
+            false
+        }
+    };
+    if changed {
+        // Ephemeris-path-dependent lookups (notably user `seorbel.txt` rows
+        // and `swe_deltat.txt` overrides) must not reuse cached positions from
+        // the previous path.  Bump both the state generation and the global
+        // cache generation so every thread misses on its next lookup.
+        DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
+        CLEAR_GEN.fetch_add(1, Ordering::AcqRel);
+        TLS.with(|cell| {
+            let mut tls = cell.borrow_mut();
+            tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+        });
     }
+}
+
+/// Returns the ephemeris path most recently passed to `swe_set_ephe_path`
+/// (empty when unset), or `$SE_EPHE_PATH`.
+pub fn ephe_path_string() -> String {
+    let g = EPHE_PATH_LOCK.read().unwrap().clone();
+    if !g.is_empty() {
+        return g;
+    }
+    std::env::var("SE_EPHE_PATH").unwrap_or_default()
+}
+
+#[inline]
+fn tid_acc_from_bits(bits: u64) -> f64 {
+    let v = f64::from_bits(bits);
+    if bits == 0 || v == SE_TIDAL_AUTOMATIC {
+        SE_TIDAL_DE441
+    } else {
+        v
+    }
+}
+
+#[inline]
+fn delta_t_userdef_from_bits(bits: u64) -> Option<f64> {
+    if bits == 0 {
+        None
+    } else {
+        Some(f64::from_bits(bits))
+    }
+}
+
+/// Sets the manual tidal acceleration; `SE_TIDAL_AUTOMATIC` restores automatic mode.
+/// A manual value persists across `swe_set_ephe_path` / `swe_set_jpl_file`
+/// calls until reset or [`swe_close`].
+pub fn set_tid_acc(t_acc: f64) {
+    let bits = if t_acc == SE_TIDAL_AUTOMATIC || t_acc.is_nan() {
+        SE_TIDAL_AUTOMATIC.to_bits()
+    } else {
+        t_acc.to_bits()
+    };
+    DEFAULT_TID_ACC_BITS.store(bits, Ordering::Relaxed);
+    DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.tid_acc_bits != bits {
+            tls.snap.tid_acc_bits = bits;
+            tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+        }
+    });
+}
+
+/// Effective lunar tidal acceleration (manual value or DE441 default).
+#[inline]
+pub fn current_tid_acc() -> f64 {
+    let snap = current_state_snapshot();
+    tid_acc_from_bits(snap.tid_acc_bits)
+}
+
+/// Value reported by `swe_get_tid_acc`.
+#[inline]
+pub fn get_tid_acc() -> f64 {
+    current_tid_acc()
+}
+
+/// Sets a fixed Delta T value (returned as-is in days by the SE3 ABI);
+/// `SE_DELTAT_AUTOMATIC` restores the model.
+pub fn set_delta_t_userdef(t_acc: f64) {
+    let bits = if t_acc == SE_DELTAT_AUTOMATIC {
+        0
+    } else {
+        t_acc.to_bits()
+    };
+    DEFAULT_DELTAT_USERDEF_BITS.store(bits, Ordering::Relaxed);
+    DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.deltat_userdef_bits != bits {
+            tls.snap.deltat_userdef_bits = bits;
+            tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+        }
+    });
+}
+
+/// Fixed user-defined Delta T value (in days, as accepted by the SE3 ABI), if active.
+#[inline]
+pub fn current_delta_t_userdef() -> Option<f64> {
+    delta_t_userdef_from_bits(current_state_snapshot().deltat_userdef_bits)
+}
+
+/// Selects interpolated nutation (kept as a thread-local state flag).
+pub fn set_interpolate_nut(enable: bool) {
+    let v = enable as i32;
+    DEFAULT_INTERPOLATE_NUT.store(v, Ordering::Relaxed);
+    DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        if tls.snap.interpolate_nut != enable {
+            tls.snap.interpolate_nut = enable;
+            tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+        }
+    });
+}
+
+/// Clears library state on `swe_close`: geographic position, sidereal mode,
+/// ephemeris path, manual tidal acceleration and interpolation flag.
+/// The user-defined Delta T override persists, matching Swiss Ephemeris 3.
+pub fn reset_state() {
+    DEFAULT_SID_MODE.store(0, Ordering::Relaxed);
+    DEFAULT_SID_T0_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_SID_AYAN_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_TOPO_LON_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_TOPO_LAT_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_TOPO_ELEV_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_TOPO_SET.store(false, Ordering::Relaxed);
+    DEFAULT_DELTAT_MODEL.store(0, Ordering::Relaxed);
+    DEFAULT_PREC_MODEL.store(0, Ordering::Relaxed);
+    DEFAULT_NUT_MODEL.store(0, Ordering::Relaxed);
+    DEFAULT_BIAS_MODEL.store(0, Ordering::Relaxed);
+    DEFAULT_SIDT_MODEL.store(0, Ordering::Relaxed);
+    DEFAULT_TID_ACC_BITS.store(0, Ordering::Relaxed);
+    DEFAULT_INTERPOLATE_NUT.store(0, Ordering::Relaxed);
+    DEFAULT_STATE_GEN.fetch_add(1, Ordering::Release);
+    *EPHE_PATH_LOCK.write().unwrap() = String::new();
+    TLS.with(|cell| {
+        let mut tls = cell.borrow_mut();
+        tls.snap = default_snapshot_from_atomics();
+        tls.snap.state_gen = tls.snap.state_gen.wrapping_add(1).max(1);
+    });
 }
 
 /// Sets the legacy astro-model tuple for the **current thread only**, leaving the
@@ -267,6 +481,10 @@ pub struct CachedStateSnapshot {
     pub topo_lon_bits: u64,
     pub topo_lat_bits: u64,
     pub topo_elev_bits: u64,
+    pub topo_set: bool,
+    pub tid_acc_bits: u64,
+    pub deltat_userdef_bits: u64,
+    pub interpolate_nut: bool,
 }
 
 impl CachedStateSnapshot {
@@ -321,6 +539,10 @@ pub fn config_key(eff_flag: u32, snap: CachedStateSnapshot) -> u64 {
             ^ snap.topo_lat_bits.rotate_left(29)
             ^ snap.topo_elev_bits.rotate_left(47);
     }
+    h ^= snap.tid_acc_bits.rotate_left(7)
+        ^ snap.deltat_userdef_bits.rotate_left(23)
+        ^ ((snap.interpolate_nut as u64) << 57)
+        ^ ((snap.topo_set as u64) << 58);
     h = h.wrapping_mul(0xBF58_476D_1CE4_E5B9);
     h ^ (h >> 31)
 }

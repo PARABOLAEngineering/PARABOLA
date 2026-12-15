@@ -93,7 +93,9 @@ naming (see `de246a4`). The licence fix was the expression rewrite recorded in
 - **Topocentric Moon 2026:** ~0.09″ residual, ΔT model difference only (our value
   is the observed-IERS one).
 - **Osculating apsides:** ≤1.57″ vs legacy, DE431-vs-DE441 state amplified by ~1/e.
-- **Vega at yr −1000:** ~3.98″ in longitude, radial-velocity catalogue difference.
+- **Vega at yr −1000:** resolved for the SE3 reference — the clean-room anchor's
+  radial velocity is now -20.6 km/s (Gontcharov/SIMBAD), matching SE3's catalog
+  (the legacy -13.9 difference was the earlier reference/catalog mismatch).
 - **License:** decided (B1=(b)); expression is original, data sources are
   attributed in `PROVENANCE.md`.
 - **Performance:** no regression against old Laminar One — planets 15–17× faster

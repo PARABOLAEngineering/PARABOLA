@@ -251,9 +251,22 @@ fn ast300_swe_calc_ut_all_modes_retrograde_names_and_bounds() {
                 serr.as_mut_ptr(),
             )
         };
-        assert!(rc < 0, "expected clean error outside NAIF 1799..2199 range at {yr}");
-        let msg = cstr(&serr);
-        assert!(!msg.is_empty(), "expected descriptive bounds error message at {yr}");
+        if laminar_one::mpcorb::catalog().is_some() {
+            // Outside the NAIF AST300 span the core falls back to the full
+            // MPCORB analytical orbit catalog rather than failing or returning
+            // a zeroed Aries placeholder.
+            assert!(rc >= 0, "MPCORB fallback failed at {yr}: {}", cstr(&serr));
+            let r_au = (xx[0] * xx[0] + xx[1] * xx[1] + xx[2] * xx[2]).sqrt();
+            assert!(
+                xx[0].is_finite() && xx[1].is_finite() && xx[2].is_finite() && r_au > 0.05,
+                "MPCORB fallback at {yr} produced an invalid position: {xx:?}"
+            );
+            assert!(xx[3].is_finite() && xx[4].is_finite() && xx[5].is_finite());
+        } else {
+            assert!(rc < 0, "expected clean error outside NAIF 1799..2199 range at {yr}");
+            let msg = cstr(&serr);
+            assert!(!msg.is_empty(), "expected descriptive bounds error message at {yr}");
+        }
     }
 }
 

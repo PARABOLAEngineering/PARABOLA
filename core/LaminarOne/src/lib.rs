@@ -22,6 +22,7 @@ pub(crate) mod moseph;
 pub mod nutation_tables;
 pub mod sidereal;
 pub mod simd_cheb;
+pub mod seorbel;
 pub mod spk;
 pub mod time;
 pub mod time_tables;

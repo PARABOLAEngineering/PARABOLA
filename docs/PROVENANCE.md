@@ -15,12 +15,13 @@ It is the authoritative companion to `THIRD_PARTY_NOTICES.md` and `NOTICE`.
 | :--- | :--- | :--- | :--- | :--- |
 | `moshier_moon.rs` | Truncated ELP2000-85 lunar theory, DE404 fit | S. L. Moshier, `cmoon.c` (1991-1995); used with written permission | Original table-driven Rust | **Rewritten — independent clean-room review pending** (comments cite the reference's `swemmoon.c`) |
 | `spk.rs`, `blob.rs`, `cz_codec.rs`, `engine.rs` | Numerical ephemeris evaluation, Chebyshev/CZ codec | NASA/JPL DE441, NAIF/Jim Baer CODES, public-domain data | Original Rust | Clean |
-| `time.rs` | ΔT models 1–6, calendar | USNO/IERS tables (public domain); SMH 2016 and Morrison et al. 2021 Table S15 splines; Stephenson & Morrison 1984, Stephenson 1997, Morrison & Stephenson 2004, Espenak & Meeus 2006, Astronomical Almanac 1620–1955; tier conventions and transitions measured black-box (`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`) | Original Rust | Clean |
+| `time.rs` | ΔT models 1–6, calendar | USNO/IERS tables (public domain); SMH 2016 and Morrison et al. 2021 Table S15 splines; Stephenson & Morrison 1984, Stephenson 1997, Morrison & Stephenson 2004, Espenak & Meeus 2006, Astronomical Almanac 1620–1955; tier conventions and transitions measured black-box (`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`, updated for SE3 3.01.00 in `parity_bench/findings/2026-12-14-swisseph-3.01.md`) | Original Rust | Clean |
 | `frames.rs` | Precession/nutation/frame bias/ayanamsha modes | IAU 2006/2000 theory, Newcomb (1895), public literature; Vondrák/IAU coefficient tables are published data | Precession assembly, Newcomb angles, ecliptic-frame and ayanamsha helpers re-expressed as matrix operations | **Rewritten — independent clean-room review pending** |
 | `owen1990_tables.rs` | Owen (1990) long-term precession, Chebyshev coefficients for ε, ψ_A, ω_A, χ_A (Table 4-2, intervals 62–64) | W. M. Owen Jr., Ph.D. dissertation, Univ. of Florida (1990), public scan at archive.org/details/theoryofearthspr00owen; transcribed from the page images, mantissas cross-checked against the OCR, exponents verified by J2000 values and interval continuity; validated against JPL Horizons (`parity_bench/horizons_longterm_check.py`) | Published data; original Rust evaluation (Clenshaw) | **Clean** |
 | `sidereal/` | Model registry, transforms, stellar anchors, batch API | Wraps `frames.rs`; all standard precession models delegate to it | Original Rust | **Clean (delegates)** |
 | `houses.rs` | Ascendant/co-ascendant/azimuth house formulas | Classical spherical astronomy (public literature) | Every system now routes through the derived `ascendant_d` primitive, the Newton-solved Placidus residual, or the great-circle/ecliptic intersection; only ordering conventions remain | **Rewritten — independent clean-room review pending** |
 | `astrometry.rs` | Light-time/aberration/deflection, osculating elements, apsis interpolation, Besselian eclipses | Classical astrometry (public literature) | Osculating node/apogee, intp-apsides, topocentric site vector and Besselian helpers are all original vector/geometry constructions | **Rewritten — independent clean-room review pending** |
+| `seorbel.rs` | General fictitious-body `seorbel` element parser/propagator, embedded rows 40–58, runtime user-file loader | Element file syntax and rows 40–56 from the official SE3 Programmer's Manual §3.2.3 (documentation only); rows 56 (Selena rate/semi-major axis), 57 Proserpina and 58 Waldemath fitted black-box from `swe_calc*`/`swe_get_planet_name` probes. No upstream source or `seorbel.txt` data file was copied or is tracked; user files are read at runtime from the ephemeris path. | Original Rust parser, frame/state construction and propagator | **Clean** |
 | `eclipse.rs` | Global solar/lunar eclipse search (`swe_sol_eclipse_when_glob`, `swe_lun_eclipse_when`) | Shadow-cone geometry from published eclipse theory; developed black-box against the reference (`parity_bench/findings/suite5_eclipses.md`) | Original Rust (Claude clean-room branch) | **Clean** |
 | `geom.rs`, `cache.rs`, `bindings.rs` | FFI surface, caching, constants | API compatibility only | Original Rust | Clean |
 
@@ -286,7 +287,7 @@ and through `parity_bench` Matrix A (JPL Horizons truth):
 | :--- | :--- | :--- |
 | Houses, refraction/azalt/rise-set, phenomena, calendar/ΔT/stations, FFI, threading | this branch | equal (all strict checks pass on both) |
 | Flags & sidereal, lunar points & `swe_nod_aps` | this branch | 0 vs 2 / 0 vs 264 failures |
-| Fixed stars | this branch | Vega radial velocity −13.9 km/s is the modern value |
+| Fixed stars | this branch | Vega radial velocity −20.6 km/s (Gontcharov/SIMBAD, matching SE3; older catalog had −13.9) |
 | Eclipses (`eclipse.rs`) | Claude branch | closer to the reference on all 10 Suite 5 cases (solar 12.5–17.2 s vs 21.7–42.7 s, lunar 2.4–3.2 s vs 35.4–47.4 s) |
 | Topocentric site vector | Claude branch | closer to JPL Horizons (see item 6 above) |
 | Position-cache key | Claude branch | masks `ipl` to 31 bits so `SE_ECL_NUT` TT/UT entries cannot alias |
@@ -297,12 +298,31 @@ Geocentric accuracy against Horizons is identical for both candidates
 failures (137 + 2 accepted), all `cargo test` suites green.
 
 
-## Parity reference library (2026-11-28)
+## Fictitious bodies (`src/seorbel.rs`)
 
-The parity suite compares Laminar One against the **upstream Swiss Ephemeris**
-(pinned `v2.10.04`), fetched and compiled unmodified by
-`scripts/fetch_reference_swisseph.sh` into `parity_bench/reference/`, which is
-gitignored. It is a black box: the harness only `dlopen`s it and calls its
-public `swe_*` ABI. Its source (copyleft or commercial licence from Astrodienst) is not committed, not
-redistributed and not read by anyone working on Laminar One. Findings:
-`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`.
+The SE3 Programmer's Manual §3.2.3 documents the `seorbel.txt` format and the
+built-in Uranian/fictitious element rows 40–56 (e.g. Kronos=43). Those
+documented values are public specification data; the Rust parser, expression
+evaluator (`T/T2/T3`, epoch/equinox tokens, `geo` rows), Kepler solver and
+geocentric/heliocentric state pipeline are original. Rows 56 (Selena
+rate/a), 57 Proserpina and 58 Waldemath were derived only from black-box
+`swe_*` ABI probes (no upstream source or data file was read or copied). The
+built-in table is embedded in Rust and covers 40–58; runtime user
+`seorbel.txt` files, when present in the ephemeris path, are parsed and
+override it. No `seorbel.txt` is tracked in this repository (the release gate
+rejects it).
+
+## Parity reference library (updated 2026-12-14: Swiss Ephemeris 3.01.00)
+
+The parity suite compares Laminar One against the **upstream Swiss Ephemeris 3**
+line, fetched and compiled unmodified by `scripts/fetch_reference_swisseph.sh`
+into `parity_bench/reference/` (gitignored). The pin is `aloistr/swisseph3`
+tag `v3.01.00` (`62dd0c92c1e39f4532803ba44e10e93dc2ad92e1`); the script builds
+upstream's `libswe.a` and relinks its objects into a standalone shared library
+with `-lm -ldl`. It is a black box: the harness only `dlopen`s it and calls
+its public `swe_*` ABI. Its source (copyleft or commercial licence from
+Astrodienst) is not committed, not redistributed and not read by anyone
+working on Laminar One. Findings: `parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`,
+`2026-12-08-swisseph-3.00.md`, and `2026-12-14-swisseph-3.01.md`. The SE3
+fixed-star calibration used only black-box `swe_fixstar2_ut` output; the
+catalog anchors remain clean-room IAU/Hipparcos/Gontcharov values.

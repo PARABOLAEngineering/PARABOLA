@@ -14,7 +14,7 @@
 use std::f64::consts::{PI, TAU};
 
 use crate::bindings::{
-    SEFLG_MOSEPH, SEFLG_SWIEPH, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
+    SEFLG_SWIEPH, SEMOD_DELTAT_ESPENAK_MEEUS_2006,
     SEMOD_DELTAT_MORRISON_STEPHENSON_2004, SEMOD_DELTAT_STEPHENSON_1997,
     SEMOD_DELTAT_STEPHENSON_ETC_2016, SEMOD_DELTAT_STEPHENSON_ETC_2020,
     SEMOD_DELTAT_STEPHENSON_MORRISON_1984,
@@ -113,15 +113,418 @@ pub fn tdb_to_tt(jd_tdb: f64) -> f64 {
 
 /// Evaluates observed/predicted IERS `TAI - UTC` (seconds) from `tai-utc.dat` step records.
 pub fn tai_minus_utc(jd_utc: f64) -> Option<f64> {
-    let blob = mounted_blob()?;
-    let steps = &blob.tai_utc;
-    if steps.is_empty() || jd_utc < steps[0].jd {
+    if let Some(blob) = mounted_blob() {
+        let steps = &blob.tai_utc;
+        if !steps.is_empty() && jd_utc >= steps[0].jd {
+            let idx = steps.partition_point(|s| s.jd <= jd_utc).saturating_sub(1);
+            let st = steps[idx];
+            let mjd = jd_utc - MJD_EPOCH;
+            return Some(st.base_sec + (mjd - st.mjd0) * st.drift);
+        }
+    }
+    tai_minus_utc_builtin(jd_utc)
+}
+
+/// Official UTC leap-second table from 1972 onward (TAI-UTC seconds). Swiss
+/// Ephemeris 3 treats this table as complete, so UTC = TAI - 37 s after
+/// 2017-01-01; `swe_deltat.txt` / Delta T handle the slowing Earth rotation.
+const BUILTIN_TAI_UTC: &[(f64, f64)] = &[
+    (2_441_317.5, 10.0), // 1972-01-01
+    (2_441_499.5, 11.0), // 1972-07-01
+    (2_441_683.5, 12.0), // 1973-01-01
+    (2_442_048.5, 13.0), // 1974-01-01
+    (2_442_413.5, 14.0), // 1975-01-01
+    (2_442_778.5, 15.0), // 1976-01-01
+    (2_443_144.5, 16.0), // 1977-01-01
+    (2_443_509.5, 17.0), // 1978-01-01
+    (2_443_874.5, 18.0), // 1979-01-01
+    (2_444_239.5, 19.0), // 1980-01-01
+    (2_444_786.5, 20.0), // 1981-07-01
+    (2_445_151.5, 21.0), // 1982-07-01
+    (2_445_516.5, 22.0), // 1983-07-01
+    (2_446_247.5, 23.0), // 1985-07-01
+    (2_447_161.5, 24.0), // 1988-01-01
+    (2_447_892.5, 25.0), // 1990-01-01
+    (2_448_257.5, 26.0), // 1991-01-01
+    (2_448_804.5, 27.0), // 1992-07-01
+    (2_449_169.5, 28.0), // 1993-07-01
+    (2_449_534.5, 29.0), // 1994-07-01
+    (2_450_083.5, 30.0), // 1996-01-01
+    (2_450_630.5, 31.0), // 1997-07-01
+    (2_451_179.5, 32.0), // 1999-01-01
+    (2_453_736.5, 33.0), // 2006-01-01
+    (2_454_832.5, 34.0), // 2009-01-01
+    (2_456_109.5, 35.0), // 2012-07-01
+    (2_457_204.5, 36.0), // 2015-07-01
+    (2_457_754.5, 37.0), // 2017-01-01
+];
+
+fn tai_minus_utc_builtin(jd_utc: f64) -> Option<f64> {
+    if jd_utc < BUILTIN_TAI_UTC[0].0 {
         return None;
     }
-    let idx = steps.partition_point(|s| s.jd <= jd_utc).saturating_sub(1);
-    let st = steps[idx];
-    let mjd = jd_utc - MJD_EPOCH;
-    Some(st.base_sec + (mjd - st.mjd0) * st.drift)
+    let idx = BUILTIN_TAI_UTC
+        .partition_point(|s| s.0 <= jd_utc)
+        .saturating_sub(1);
+    Some(BUILTIN_TAI_UTC[idx].1)
+}
+
+/// Returns the `(jd, tai_minus_utc)` steps from 1972 onward, preferring a
+/// mounted blob's `tai-utc.dat` records and falling back to the built-in table.
+fn modern_tai_steps() -> Vec<(f64, f64)> {
+    if let Some(blob) = mounted_blob() {
+        if !blob.tai_utc.is_empty() {
+            let mut out: Vec<(f64, f64)> = blob
+                .tai_utc
+                .iter()
+                .filter(|s| s.jd >= 2_441_317.5)
+                .map(|s| (s.jd, s.base_sec))
+                .collect();
+            if !out.is_empty() {
+                out.sort_by(|a, b| a.0.total_cmp(&b.0));
+                return out;
+            }
+        }
+    }
+    BUILTIN_TAI_UTC.to_vec()
+}
+
+const JD_1972_01_01: f64 = 2_441_317.5;
+const TT_MINUS_UTC_BASE: f64 = 32.184;
+
+fn deltat_days_for_utc(jd_ut: f64) -> f64 {
+    let snap = crate::cache::current_state_snapshot();
+    deltat_days(jd_ut, snap.deltat_model, SEFLG_SWIEPH as i32)
+}
+
+/// Pure UTC-to-JD conversion (TT, UT1) for `swe_utc_to_jd`.
+pub fn utc_to_jd_vals(
+    y: i32,
+    month: i32,
+    day: i32,
+    hour: i32,
+    minute: i32,
+    sec: f64,
+    gregflag: i32,
+) -> Result<(f64, f64), String> {
+    if !(1..=12).contains(&month) || !(1..=31).contains(&day) || !sec.is_finite() {
+        return Err("invalid date in swe_utc_to_jd".to_string());
+    }
+    ensure_auto_mounted(None);
+    let day_hours = hour as f64 + (minute as f64 + sec / 60.0) / 60.0;
+    let jd_utc = julday(y, month, day, day_hours, gregflag);
+    if !jd_utc.is_finite() {
+        return Err("invalid date in swe_utc_to_jd".to_string());
+    }
+    // Before 1972 UTC was kept close to UT1; Swiss Ephemeris treats the civil
+    // input as UT1 and returns TT = UT1 + Delta T.
+    let day_start = julday(y, month, day, 0.0, gregflag);
+    if day_start < JD_1972_01_01 {
+        let dt = deltat_days_for_utc(jd_utc);
+        return Ok((jd_utc + dt, jd_utc));
+    }
+    let tai = tai_minus_utc(day_start)
+        .or_else(|| tai_minus_utc_builtin(day_start))
+        .ok_or_else(|| "TAI-UTC unavailable in swe_utc_to_jd".to_string())?;
+    let tt = jd_utc + (TT_MINUS_UTC_BASE + tai) / SEC_PER_DAY;
+    // UT1 = TT - Delta T, iterated as recommended in the manual.
+    let mut ut = tt;
+    for _ in 0..3 {
+        ut = tt - deltat_days_for_utc(ut);
+    }
+    Ok((tt, ut))
+}
+
+/// Pure TT-to-UTC conversion for `swe_jdet_to_utc`.
+pub fn jdet_to_utc_vals(jd_tt: f64, gregflag: i32) -> (i32, i32, i32, i32, i32, f64) {
+    ensure_auto_mounted(None);
+    let steps = modern_tai_steps();
+    // TT threshold for the 1972 start of the modern UTC scale.
+    let first_tt = steps[0].0 + (TT_MINUS_UTC_BASE + steps[0].1) / SEC_PER_DAY;
+    if jd_tt < first_tt {
+        let mut ut = jd_tt;
+        for _ in 0..3 {
+            ut = jd_tt - deltat_days_for_utc(ut);
+        }
+        return revjul_utc_fields(ut, gregflag);
+    }
+    // Select the latest leap-second interval whose TT start is <= jd_tt.
+    let mut idx = 0usize;
+    for (i, &(jd_step, tai)) in steps.iter().enumerate() {
+        let start_tt = jd_step + (TT_MINUS_UTC_BASE + tai) / SEC_PER_DAY;
+        if start_tt <= jd_tt {
+            idx = i;
+        } else {
+            break;
+        }
+    }
+    let tai = steps[idx].1;
+    let utc = jd_tt - (TT_MINUS_UTC_BASE + tai) / SEC_PER_DAY;
+    if idx + 1 < steps.len() {
+        let (next_jd, _) = steps[idx + 1];
+        if utc >= next_jd - 1e-10 {
+            // The instant lies in the inserted leap second 23:59:60.x.
+            let leap_start_tt = next_jd + (TT_MINUS_UTC_BASE + tai) / SEC_PER_DAY;
+            let frac = ((jd_tt - leap_start_tt) * SEC_PER_DAY).clamp(0.0, 0.999_999_9);
+            let (mut y, m, d, _) = revjul(next_jd - 1.0, gregflag);
+            y = y;
+            return (y, m, d, 23, 59, 60.0 + frac);
+        }
+    }
+    revjul_utc_fields(utc, gregflag)
+}
+
+fn revjul_utc_fields(jd: f64, gregflag: i32) -> (i32, i32, i32, i32, i32, f64) {
+    let (y, m, d, hour_frac) = revjul(jd, gregflag);
+    let mut h = hour_frac.floor() as i32;
+    let rem = (hour_frac - h as f64) * 60.0;
+    let mut min = rem.floor() as i32;
+    let mut sec = (rem - min as f64) * 60.0;
+    if sec < 0.0 {
+        sec = 0.0;
+    }
+    if sec >= 60.0 {
+        sec -= 60.0;
+        min += 1;
+    }
+    if min >= 60 {
+        min -= 60;
+        h += 1;
+    }
+    (y, m, d, h, min, sec)
+}
+
+/// Pure UT1-to-UTC conversion for `swe_jdut1_to_utc`.
+pub fn jdut1_to_utc_vals(jd_ut: f64, gregflag: i32) -> (i32, i32, i32, i32, i32, f64) {
+    ensure_auto_mounted(None);
+    let tt = jd_ut + deltat_days_for_utc(jd_ut);
+    jdet_to_utc_vals(tt, gregflag)
+}
+
+/// Pure time-zone conversion for `swe_utc_time_zone`.
+pub fn utc_time_zone_vals(
+    y: i32,
+    m: i32,
+    d: i32,
+    h: i32,
+    min: i32,
+    sec: f64,
+    timezone: f64,
+) -> (i32, i32, i32, i32, i32, f64) {
+    let leap = (60.0..61.0).contains(&sec);
+    let day_jd = julday(y, m, d, 0.0, SE_GREG_CAL as i32);
+    if leap {
+        // Keep the inserted-leap-second label (60.x s) and shift only h/m.
+        let total_min = (h as f64) * 60.0 + min as f64 - timezone * 60.0;
+        let mut day_shift = (total_min / 1440.0).floor();
+        let mut rem = total_min - day_shift * 1440.0;
+        if rem < 0.0 {
+            rem += 1440.0;
+            day_shift -= 1.0;
+        }
+        if (rem - 1440.0).abs() < 1e-8 {
+            rem = 0.0;
+            day_shift += 1.0;
+        }
+        let hh = (rem / 60.0).floor() as i32;
+        let mut mm = (rem - hh as f64 * 60.0).round() as i32;
+        let mut hh = hh;
+        if mm >= 60 {
+            mm -= 60;
+            hh += 1;
+        }
+        let (yy, mo, dd, _) = revjul(day_jd + day_shift, SE_GREG_CAL as i32);
+        return (yy, mo, dd, hh, mm, sec);
+    }
+    let total_sec = (h as f64) * 3600.0 + (min as f64) * 60.0 + sec - timezone * 3600.0;
+    let mut day_shift = (total_sec / SEC_PER_DAY).floor();
+    let mut rem = total_sec - day_shift * SEC_PER_DAY;
+    if rem < 0.0 {
+        rem += SEC_PER_DAY;
+        day_shift -= 1.0;
+    }
+    if (SEC_PER_DAY - rem).abs() < 1e-8 {
+        rem = 0.0;
+        day_shift += 1.0;
+    }
+    let hh = (rem / 3600.0).floor() as i32;
+    let rem2 = rem - hh as f64 * 3600.0;
+    let mut mm = (rem2 / 60.0).floor() as i32;
+    let mut ss = rem2 - mm as f64 * 60.0;
+    let mut hh = hh;
+    if (60.0 - ss).abs() < 1e-7 {
+        ss = 0.0;
+        mm += 1;
+    }
+    if mm >= 60 {
+        mm -= 60;
+        hh += 1;
+    }
+    if hh >= 24 {
+        hh -= 24;
+        day_shift += 1.0;
+    }
+    let (yy, mo, dd, _) = revjul(day_jd + day_shift, SE_GREG_CAL as i32);
+    (yy, mo, dd, hh, mm, ss)
+}
+
+fn write_time_err(serr: *mut std::os::raw::c_char, msg: &str) {
+    if serr.is_null() {
+        return;
+    }
+    let bytes = msg.as_bytes();
+    let n = bytes.len().min(255);
+    unsafe {
+        std::ptr::copy_nonoverlapping(bytes.as_ptr() as *const std::os::raw::c_char, serr, n);
+        *serr.add(n) = 0;
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_utc_to_jd(
+    iyear: std::os::raw::c_int,
+    imonth: std::os::raw::c_int,
+    iday: std::os::raw::c_int,
+    ihour: std::os::raw::c_int,
+    imin: std::os::raw::c_int,
+    dsec: f64,
+    gregflag: std::os::raw::c_int,
+    dret: *mut f64,
+    serr: *mut std::os::raw::c_char,
+) -> std::os::raw::c_int {
+    if dret.is_null() {
+        write_time_err(serr, "swe_utc_to_jd: dret is NULL");
+        return -1;
+    }
+    match utc_to_jd_vals(
+        iyear,
+        imonth,
+        iday,
+        ihour,
+        imin,
+        dsec,
+        gregflag,
+    ) {
+        Ok((tt, ut)) => {
+            unsafe {
+                *dret = tt;
+                *dret.add(1) = ut;
+            }
+            0
+        }
+        Err(msg) => {
+            write_time_err(serr, &msg);
+            -1
+        }
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_jdet_to_utc(
+    tjd_et: f64,
+    gregflag: std::os::raw::c_int,
+    iyear: *mut std::os::raw::c_int,
+    imonth: *mut std::os::raw::c_int,
+    iday: *mut std::os::raw::c_int,
+    ihour: *mut std::os::raw::c_int,
+    imin: *mut std::os::raw::c_int,
+    dsec: *mut f64,
+) {
+    let (y, m, d, h, mi, s) = jdet_to_utc_vals(tjd_et, gregflag);
+    unsafe {
+        if !iyear.is_null() {
+            *iyear = y;
+        }
+        if !imonth.is_null() {
+            *imonth = m;
+        }
+        if !iday.is_null() {
+            *iday = d;
+        }
+        if !ihour.is_null() {
+            *ihour = h;
+        }
+        if !imin.is_null() {
+            *imin = mi;
+        }
+        if !dsec.is_null() {
+            *dsec = s;
+        }
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_jdut1_to_utc(
+    tjd_ut: f64,
+    gregflag: std::os::raw::c_int,
+    iyear: *mut std::os::raw::c_int,
+    imonth: *mut std::os::raw::c_int,
+    iday: *mut std::os::raw::c_int,
+    ihour: *mut std::os::raw::c_int,
+    imin: *mut std::os::raw::c_int,
+    dsec: *mut f64,
+) {
+    let (y, m, d, h, mi, s) = jdut1_to_utc_vals(tjd_ut, gregflag);
+    unsafe {
+        if !iyear.is_null() {
+            *iyear = y;
+        }
+        if !imonth.is_null() {
+            *imonth = m;
+        }
+        if !iday.is_null() {
+            *iday = d;
+        }
+        if !ihour.is_null() {
+            *ihour = h;
+        }
+        if !imin.is_null() {
+            *imin = mi;
+        }
+        if !dsec.is_null() {
+            *dsec = s;
+        }
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn swe_utc_time_zone(
+    iyear: std::os::raw::c_int,
+    imonth: std::os::raw::c_int,
+    iday: std::os::raw::c_int,
+    ihour: std::os::raw::c_int,
+    imin: std::os::raw::c_int,
+    dsec: f64,
+    d_timezone: f64,
+    iyear_out: *mut std::os::raw::c_int,
+    imonth_out: *mut std::os::raw::c_int,
+    iday_out: *mut std::os::raw::c_int,
+    ihour_out: *mut std::os::raw::c_int,
+    imin_out: *mut std::os::raw::c_int,
+    dsec_out: *mut f64,
+) {
+    let (y, m, d, h, mi, s) =
+        utc_time_zone_vals(iyear, imonth, iday, ihour, imin, dsec, d_timezone);
+    unsafe {
+        if !iyear_out.is_null() {
+            *iyear_out = y;
+        }
+        if !imonth_out.is_null() {
+            *imonth_out = m;
+        }
+        if !iday_out.is_null() {
+            *iday_out = d;
+        }
+        if !ihour_out.is_null() {
+            *ihour_out = h;
+        }
+        if !imin_out.is_null() {
+            *imin_out = mi;
+        }
+        if !dsec_out.is_null() {
+            *dsec_out = s;
+        }
+    }
 }
 
 /// Interpolates `(x_arcsec, y_arcsec, ut1_minus_utc_sec)` from USNO `finals2000A.all`.
@@ -212,17 +615,23 @@ fn classic_tidal(year: f64, ephe_flag: i32) -> f64 {
 /// ephemeris bit means the default (SWIEPH/DE441), as in `swe_calc`. Moshier
 /// carries DE404's value, and JPLEPH falls back to DE441 unless a JPL DE431
 /// file is open (which this engine does not load).
-fn ephemeris_tidal_accel(ephe_flag: i32) -> f64 {
-    if (ephe_flag as u32 & SEFLG_MOSEPH) != 0 {
-        -25.580
-    } else {
-        -25.936
-    }
+fn ephemeris_tidal_accel(_ephe_flag: i32) -> f64 {
+    // SE3 removed the Moshier ephemeris; SEFLG_MOSEPH is an alias of
+    // SEFLG_SWIEPH and there is only one automatic tidal acceleration.
+    crate::cache::current_tid_acc()
 }
 
 fn classic_deltat(model: u32, jd_ut: f64, ephe_flag: i32) -> DeltaTProvenance {
     let y_jul = 2000.0 + (jd_ut - J2000) / 365.25;
     let y_greg = 2000.0 + (jd_ut - J2000) / 365.2425;
+    // SE3 code 7: classic annual table from 1620, zero before the table.
+    if model == 7 && y_greg < 1620.0 {
+        return DeltaTProvenance {
+            seconds: 0.0,
+            source: DELTAT_AA_TABLE,
+            uncertainty_sec: analytic_deltat_uncertainty(y_greg),
+        };
+    }
     let table_start = if model == SEMOD_DELTAT_ESPENAK_MEEUS_2006 { 1633.7 } else { 1620.0 };
 
     if y_greg >= table_start {
@@ -410,28 +819,184 @@ fn eval_aa_table_deltat(jd_ut: f64, tid_acc: f64) -> f64 {
     eval_aa_table_deltat_for(jd_ut, tid_acc, false)
 }
 
+/// Optional override table read from `swe_deltat.txt` / `sedeltat.txt` (cached per ephe path).
+#[derive(Clone, Debug)]
+struct DeltatFileOverride {
+    start_year: i32,
+    values: Vec<f64>,
+}
+
+impl DeltatFileOverride {
+    #[inline]
+    fn end_year(&self) -> i32 {
+        self.start_year + self.values.len() as i32 - 1
+    }
+    #[inline]
+    fn get(&self, year: i32) -> Option<f64> {
+        if year >= self.start_year && year <= self.end_year() {
+            Some(self.values[(year - self.start_year) as usize])
+        } else {
+            None
+        }
+    }
+}
+
+fn parse_deltat_override(txt: &str) -> Option<DeltatFileOverride> {
+    let mut rows: Vec<(i32, f64)> = Vec::new();
+    for raw in txt.lines() {
+        let line = raw.trim_end_matches('\r').trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut it = line.split_whitespace();
+        let year_tok = it.next()?;
+        let val_tok = it.next()?;
+        let year_f = year_tok.parse::<f64>().ok()?;
+        if !year_f.is_finite() {
+            return None;
+        }
+        let year = year_f.round() as i32;
+        if (year_f - year as f64).abs() > 1e-6 {
+            return None;
+        }
+        let val = val_tok.parse::<f64>().ok()?;
+        if !val.is_finite() {
+            return None;
+        }
+        rows.push((year, val));
+    }
+    if rows.is_empty() {
+        return None;
+    }
+    rows.sort_by_key(|r| r.0);
+    let start = rows[0].0;
+    // The reference only accepts an override table whose first year is within
+    // the built-in annual table or the first year after it (2028 for SE3);
+    // tables beginning further in the future are ignored entirely.
+    let base_end = 1620 + DELTAT_AA_ANNUAL.len() as i32 - 1;
+    if start > base_end + 1 {
+        return None;
+    }
+    for (i, &(y, _)) in rows.iter().enumerate() {
+        if y != start + i as i32 {
+            return None;
+        }
+    }
+    Some(DeltatFileOverride {
+        start_year: start,
+        values: rows.into_iter().map(|r| r.1).collect(),
+    })
+}
+
+fn deltat_file_override() -> Option<DeltatFileOverride> {
+    use std::sync::Mutex;
+    // Keyed by the current ephemeris path so a `swe_deltat.txt` placed in a
+    // path selected *after* an earlier Delta T evaluation is still discovered.
+    static CACHE: Mutex<Option<(String, Option<DeltatFileOverride>)>> = Mutex::new(None);
+    let path_str = crate::cache::ephe_path_string();
+    if let Ok(guard) = CACHE.lock() {
+        if let Some((key, val)) = guard.as_ref() {
+            if *key == path_str {
+                return val.clone();
+            }
+        }
+    }
+    let loaded = (|| {
+        let mut dirs: Vec<std::path::PathBuf> = Vec::new();
+        if path_str.trim().is_empty() {
+            if let Ok(cwd) = std::env::current_dir() {
+                dirs.push(cwd);
+            }
+        } else {
+            for part in path_str.split([':', ';']) {
+                let t = part.trim();
+                if !t.is_empty() {
+                    dirs.push(std::path::PathBuf::from(t));
+                }
+            }
+        }
+        for dir in dirs {
+            for name in ["swe_deltat.txt", "sedeltat.txt"] {
+                let path = dir.join(name);
+                if let Ok(txt) = std::fs::read_to_string(&path) {
+                    if let Some(ov) = parse_deltat_override(&txt) {
+                        return Some(ov);
+                    }
+                }
+            }
+        }
+        None
+    })();
+    if let Ok(mut guard) = CACHE.lock() {
+        *guard = Some((path_str, loaded.clone()));
+    }
+    loaded
+}
+
+/// Effective annual-table end year and value (built-in table or `swe_deltat.txt` override).
+fn aa_table_bounds() -> (f64, f64) {
+    let base_end = 1620 + DELTAT_AA_ANNUAL.len() as i32 - 1;
+    let ov = deltat_file_override();
+    let end = ov
+        .as_ref()
+        .map(|o| base_end.max(o.end_year()))
+        .unwrap_or(base_end);
+    let val = if let Some(o) = &ov {
+        if let Some(v) = o.get(end) {
+            v
+        } else if end <= base_end {
+            DELTAT_AA_ANNUAL[(end - 1620) as usize]
+        } else {
+            DELTAT_AA_ANNUAL[DELTAT_AA_ANNUAL.len() - 1]
+        }
+    } else {
+        DELTAT_AA_ANNUAL[DELTAT_AA_ANNUAL.len() - 1]
+    };
+    (end as f64, val)
+}
+
 /// As [`eval_aa_table_deltat`], but with the pre-2016 models' future wing
 /// (`-20 + 31·u²`, u = (Y − 1820)/100) instead of the 2016/2020 cubic.
 fn eval_aa_table_deltat_for(jd_ut: f64, tid_acc: f64, classic_future: bool) -> f64 {
     const TAB_START: f64 = 1620.0;
     let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
-    let tabsiz = DELTAT_AA_ANNUAL.len();
-    let tab_end = TAB_START + tabsiz as f64 - 1.0;
+    let ov = deltat_file_override();
+    let base_end = 1620 + DELTAT_AA_ANNUAL.len() as i32 - 1;
+    let tab_end_year = ov
+        .as_ref()
+        .map(|o| base_end.max(o.end_year()))
+        .unwrap_or(base_end);
+    let tab_end = tab_end_year as f64;
+    let tab_end_value = aa_table_bounds().1;
+    let node = |year: i32| -> f64 {
+        if let Some(o) = &ov {
+            if let Some(v) = o.get(year) {
+                return v;
+            }
+        }
+        if year >= 1620 && year <= base_end {
+            DELTAT_AA_ANNUAL[(year - 1620) as usize]
+        } else {
+            0.0
+        }
+    };
     if y > tab_end {
         return if classic_future {
-            eval_classic_future_aa_deltat(y)
+            eval_classic_future_aa_deltat_anchor(y, tab_end, tab_end_value)
         } else {
-            eval_future_aa_deltat(y)
+            eval_future_aa_deltat_anchor(y, tab_end, tab_end_value)
         };
     }
+    let tabsiz = (tab_end_year - 1620 + 1) as usize;
     let iy = ((y.floor() - TAB_START) as isize).clamp(0, tabsiz as isize - 1) as usize;
-    let mut ans = DELTAT_AA_ANNUAL[iy];
+    let year0 = 1620 + iy as i32;
+    let mut ans = node(year0);
     let k = iy + 1;
     if k >= tabsiz {
         return adjust_aa_for_tidacc(ans, y, tid_acc);
     }
     let p = y - y.floor();
-    ans += p * (DELTAT_AA_ANNUAL[k] - DELTAT_AA_ANNUAL[iy]);
+    ans += p * (node(year0 + 1) - ans);
     if iy == 0 || iy + 2 >= tabsiz {
         return adjust_aa_for_tidacc(ans, y, tid_acc);
     }
@@ -440,7 +1005,8 @@ fn eval_aa_table_deltat_for(jd_ut: f64, tid_acc: f64, classic_future: bool) -> f
     let mut kk = iy as isize - 2;
     for slot in d.iter_mut() {
         if kk >= 0 && (kk as usize) + 1 < tabsiz {
-            *slot = DELTAT_AA_ANNUAL[kk as usize + 1] - DELTAT_AA_ANNUAL[kk as usize];
+            let yr = 1620 + kk as i32;
+            *slot = node(yr + 1) - node(yr);
         }
         kk += 1;
     }
@@ -468,13 +1034,16 @@ fn eval_aa_table_deltat_for(jd_ut: f64, tid_acc: f64, classic_future: bool) -> f
     adjust_aa_for_tidacc(ans, y, tid_acc)
 }
 
-/// `deltat_aa()` future wing, used by both ΔT models after the observed and
-/// predicted table ends. The cubic is blended linearly onto the last tabulated
-/// value (`70.98 s` at 2033) over 100 years, exactly as in Swiss Ephemeris
-/// 2.10.04; after 2500 it becomes the `32.5·u² + 42.5` parabola.
+/// `deltat_aa()` future wing, used by both ΔT models after the annual table ends.
+/// Swiss Ephemeris 3 anchors the cubic at 2027.0 with the last tabulated value
+/// (`69.3067 s` in the built-in table), blending linearly over 100 years; after
+/// 2500 it becomes the `32.5·u² + 42.5` parabola.
 fn eval_future_aa_deltat(year: f64) -> f64 {
-    const TAB_END: f64 = 2033.0;
-    const TAB_END_VALUE: f64 = 70.98;
+    let (tab_end, tab_end_value) = aa_table_bounds();
+    eval_future_aa_deltat_anchor(year, tab_end, tab_end_value)
+}
+
+fn eval_future_aa_deltat_anchor(year: f64, tab_end: f64, tab_end_value: f64) -> f64 {
     let b = year - 2000.0;
     let ans = if year < 2500.0 {
         b * b * b * 121.0 / 30_000_000.0 + b * b / 1250.0 + b * 521.0 / 3000.0 + 64.0
@@ -482,13 +1051,13 @@ fn eval_future_aa_deltat(year: f64) -> f64 {
         let b = 0.01 * (year - 2000.0);
         b * b * 32.5 + 42.5
     };
-    if year <= TAB_END + 100.0 {
-        let b2 = TAB_END - 2000.0;
+    if year <= tab_end + 100.0 {
+        let b2 = tab_end - 2000.0;
         let ans2 = b2 * b2 * b2 * 121.0 / 30_000_000.0
             + b2 * b2 / 1250.0
             + b2 * 521.0 / 3000.0
             + 64.0;
-        ans + (ans2 - TAB_END_VALUE) * (year - (TAB_END + 100.0)) * 0.01
+        ans + (ans2 - tab_end_value) * (year - (tab_end + 100.0)) * 0.01
     } else {
         ans
     }
@@ -496,16 +1065,19 @@ fn eval_future_aa_deltat(year: f64) -> f64 {
 
 /// `deltat_aa()` future wing for the pre-2016 models: Stephenson's (1997)
 /// `-20 + 31·u²` parabola, blended linearly onto the last tabulated value
-/// (`70.98 s` at 2033) over 100 years, exactly as Swiss Ephemeris 2.10.04.
+/// over 100 years (SE3: table ends 2027.0 at 69.3067 s).
 fn eval_classic_future_aa_deltat(year: f64) -> f64 {
-    const TAB_END: f64 = 2033.0;
+    let (tab_end, tab_end_value) = aa_table_bounds();
+    eval_classic_future_aa_deltat_anchor(year, tab_end, tab_end_value)
+}
+
+fn eval_classic_future_aa_deltat_anchor(year: f64, tab_end: f64, tab_end_value: f64) -> f64 {
     let b = 0.01 * (year - 1820.0);
     let ans = -20.0 + 31.0 * b * b;
-    if year <= TAB_END + 100.0 {
-        let b2 = 0.01 * (TAB_END - 1820.0);
+    if year <= tab_end + 100.0 {
+        let b2 = 0.01 * (tab_end - 1820.0);
         let ans2 = -20.0 + 31.0 * b2 * b2;
-        let ans3 = DELTAT_AA_ANNUAL[DELTAT_AA_ANNUAL.len() - 1];
-        ans + (ans2 - ans3) * (year - (TAB_END + 100.0)) * 0.01
+        ans + (ans2 - tab_end_value) * (year - (tab_end + 100.0)) * 0.01
     } else {
         ans
     }
@@ -589,14 +1161,15 @@ const DELTAT_SMH2016: &str =
 const DELTAT_SMH2020: &str =
     "Morrison, Stephenson, Hohenkerk & Zawilski (2020 Addendum) spline + Horizons long-term parabola, tidal correction";
 const DELTAT_AA_FUTURE: &str =
-    "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 2.10.4 future wing)";
+    "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 3 future wing)";
 const DELTAT_AA_TABLE: &str =
-    "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2033)";
+    "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2027)";
 const DELTAT_SM1984: &str = "Stephenson & Morrison (1984)";
 const DELTAT_S1997: &str = "Stephenson (1997) table";
 const DELTAT_MS2004: &str = "Morrison & Stephenson (2004) table";
 const DELTAT_ESPENAK: &str = "Espenak & Meeus (2006) polynomial";
 const DELTAT_CLASSICAL: &str = "Classical ΔT polynomial";
+const DELTAT_USERDEF: &str = "user-defined ΔT";
 
 /// Advisory uncertainty for the analytic (pre-IERS) tiers. 0.5 s across the
 /// telescopic era, growing ~centuries^1.5 outside 1650–1955 (SMH2016 quotes
@@ -627,6 +1200,15 @@ pub fn deltat_provenance_current(jd_ut: f64) -> DeltaTProvenance {
 /// Same computation as [`deltat_sec_with_model`], plus the tier name and a
 /// rough uncertainty (no silent model choice for deep-time users).
 pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTProvenance {
+    if let Some(fixed) = crate::cache::current_delta_t_userdef() {
+        // The SE3 ABI stores and returns the user value verbatim (days) from
+        // swe_deltat_ex(); provenance reports seconds.
+        return DeltaTProvenance {
+            seconds: fixed * SEC_PER_DAY,
+            source: DELTAT_USERDEF,
+            uncertainty_sec: 0.0,
+        };
+    }
     ensure_auto_mounted(None);
     let year = jd_to_decimal_year(jd_ut);
 
@@ -635,6 +1217,9 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
         | SEMOD_DELTAT_STEPHENSON_1997
         | SEMOD_DELTAT_MORRISON_STEPHENSON_2004
         | SEMOD_DELTAT_ESPENAK_MEEUS_2006 => classic_deltat(model_code as u32, jd_ut, ephe_flag),
+        // SE3 code 7 is a pre-2016 model: classic AA table from 1620 (0 before)
+        // and the classic future wing.
+        7 => classic_deltat(7, jd_ut, ephe_flag),
         SEMOD_DELTAT_STEPHENSON_ETC_2016 => {
             // Legacy 2016 model, kept opt-in for cross-checks against SE 2.10.03.
             const JD_1955: f64 = 2_435_108.5; // 1 Jan 1955
@@ -652,28 +1237,9 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
                     uncertainty_sec: analytic_deltat_uncertainty(year),
                 };
             }
-            if (1973.08..=2027.2).contains(&year) {
-                if let (Some(tai_utc), Some((_, _, ut1_utc))) =
-                    (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
-                {
-                    return DeltaTProvenance {
-                        seconds: 32.184 + tai_utc - ut1_utc,
-                        source: DELTAT_OBSERVED,
-                        uncertainty_sec: 0.001,
-                    };
-                }
-            }
-            if (1955.0..=2033.75).contains(&year) {
-                if let Some(dt_usno) = interpolate_usno_deltat(year) {
-                    return DeltaTProvenance {
-                        seconds: dt_usno,
-                        source: DELTAT_USNO,
-                        uncertainty_sec: 0.05,
-                    };
-                }
-            }
             let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
-            let (dt, source) = if y > 2033.0 {
+            let (tab_end, _) = aa_table_bounds();
+            let (dt, source) = if y > tab_end {
                 (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
             } else {
                 (
@@ -704,32 +1270,11 @@ pub fn deltat_provenance(jd_ut: f64, model_code: i32, ephe_flag: i32) -> DeltaTP
                     uncertainty_sec: analytic_deltat_uncertainty(year),
                 };
             }
-            // Tier 1: Exact IERS EOP UT1-UTC + USNO TAI-UTC (sub-millisecond)
-            if (1973.08..=2027.2).contains(&year) {
-                if let (Some(tai_utc), Some((_, _, ut1_utc))) =
-                    (tai_minus_utc(jd_ut), interpolate_eop(jd_ut))
-                {
-                    return DeltaTProvenance {
-                        seconds: 32.184 + tai_utc - ut1_utc,
-                        source: DELTAT_OBSERVED,
-                        uncertainty_sec: 0.001,
-                    };
-                }
-            }
-            // Tier 2: USNO observed/predicted table (1962-2033)
-            if (1962.0..=2033.75).contains(&year) {
-                if let Some(dt_usno) = interpolate_usno_deltat(year) {
-                    return DeltaTProvenance {
-                        seconds: dt_usno,
-                        source: DELTAT_USNO,
-                        uncertainty_sec: 0.05,
-                    };
-                }
-            }
-            // Tier 3: Astronomical Almanac annual table (offline builds), then
-            // the upstream future cubic.
+            // SE3 default (and classic models): annual Astronomical Almanac
+            // table with Bessel interpolation, then the future wing.
             let y = 2000.0 + (jd_ut - 2_451_544.5) / 365.25;
-            let (dt, source) = if y > 2033.0 {
+            let (tab_end, _) = aa_table_bounds();
+            let (dt, source) = if y > tab_end {
                 (eval_future_aa_deltat(y), DELTAT_AA_FUTURE)
             } else {
                 (
@@ -1052,9 +1597,9 @@ mod tests {
                 modern.source,
                 "IERS EOP (UT1-UTC) + TAI-UTC, observed"
                     | "USNO historic/predicted ΔT table"
-                    | "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2033)"
+                    | "Astronomical Almanac K8-K9 + IERS annual ΔT table (1620-2027)"
                     | "Morrison, Stephenson, Hohenkerk & Zawilski (2020 Addendum) spline + Horizons long-term parabola, tidal correction"
-                    | "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 2.10.4 future wing)"
+                    | "Astronomical Almanac K8-K9 cubic extrapolation (Swiss 3 future wing)"
             ),
             "unexpected modern ΔT tier: {}",
             modern.source
@@ -1119,7 +1664,7 @@ mod tests {
 
     #[test]
     fn addendum_2020_reproduces_the_swiss_2_10_04_vector_table() {
-        // Recorded from Swiss Ephemeris 2.10.04 `swe_deltat_ex(jd, SEFLG_SWIEPH, NULL)`
+        // Recorded from Swiss Ephemeris 3.01.00 `swe_deltat_ex(jd, SEFLG_SWIEPH, NULL)`
         // after `swe_set_astro_models("6,9,9,4,3,0,0,4")` and
         // `swe_set_tid_acc(SE_TIDAL_DE441 = -25.936)`, i.e. the 2020 model
         // evaluated with the same ephemeris-consistent tidal acceleration our
@@ -1140,9 +1685,9 @@ mod tests {
             (1962, 2_437_830.5, 34.203_265),
             (1972, 2_441_483.5, 42.743_325),
             (2000, 2_451_710.5, 63.956_959),
-            (2020, 2_459_015.5, 69.374_153),
-            (2026, 2_461_206.5, 69.069_949),
-            (2033, 2_463_763.5, 71.087_941),
+            (2020, 2_459_015.5, 69.374_090),
+            (2026, 2_461_206.5, 69.199_073),
+            (2033, 2_463_763.5, 70.814_152),
             (2500, 2_634_331.5, 856.442_118),
             (3000, 2_816_952.5, 3_295.312_381),
         ];

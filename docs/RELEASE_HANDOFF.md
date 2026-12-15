@@ -84,7 +84,11 @@ scratch dir, apply the overlay, `flutter pub get --offline`, and
    Windows workflow builds the unsigned package for sideloading.
 2. **macOS notarization.** Nested dylibs/frameworks, the app, and the
    standalone CLI/daemon/dylib are signed with the hardened runtime; the zip is
-   re-created from the stapled bundle. Credentials are opt-in.
+   re-created from the stapled bundle. Credentials are opt-in. `build_macos_release.sh`
+   imports `PARABOLA_MACOS_CERT_P12_BASE64`/`PARABOLA_MACOS_CERT_P12_PATH` with
+   `PARABOLA_MACOS_CERT_PASSWORD` into an ephemeral keychain, auto-detects the
+   Developer ID Application identity when `PARABOLA_MACOS_SIGN_IDENTITY` is unset,
+   and deletes the keychain on exit.
 3. **Privacy manifests.** FOSS: no tracking. Overlay: tracking declared with
    AdMob domains and collected data. App Store submissions need the overlay's
    version if they ship ads.
@@ -104,6 +108,10 @@ scratch dir, apply the overlay, `flutter pub get --offline`, and
 
 * Windows/macOS/iOS remain **CI-built, untested on hardware**; release notes
   and `README.md` say so.
+* Linux/Windows arm64 jobs use `subosito/flutter-action`, which currently
+  cannot resolve Flutter for `architecture: arm64`; those matrix entries are
+  `continue-on-error` until the action supports arm64 or a pinned Flutter SDK
+  tarball is used.
 * Microsoft Advertising has no Win32/Flutter SDK and macOS has no third-party
   in-app ad SDK, so store builds on those platforms serve the in-house supporter
   card. The Dart seam supports a future WinUI/AppKit placement.

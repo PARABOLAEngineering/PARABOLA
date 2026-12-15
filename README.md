@@ -286,8 +286,12 @@ GitHub Actions builds clean macOS `.zip` (`build-macos`) and unsigned iOS `.ipa`
 ```bash
 ./scripts/build_ios_release.sh --unsigned-ipa
 ./scripts/build_macos_release.sh --zip
-# Developer ID signing + Apple notary service (credentials via environment):
-PARABOLA_MACOS_SIGN_IDENTITY='Developer ID Application: …' \
+# Developer ID signing + Apple notary service (credentials via environment).
+# Import a Developer ID Application .p12 into a temporary keychain; the identity
+# is auto-detected unless PARABOLA_MACOS_SIGN_IDENTITY is provided. Locally you
+# may set PARABOLA_MACOS_CERT_P12_PATH instead of the base64 value.
+PARABOLA_MACOS_CERT_P12_BASE64="$(base64 < developer_id_application.p12)" \
+PARABOLA_MACOS_CERT_PASSWORD='…' \
 PARABOLA_APPLE_ID='…' PARABOLA_APPLE_TEAM_ID='…' \
 PARABOLA_APPLE_APP_PASSWORD='…' \
   ./scripts/build_macos_release.sh --zip --notarize

@@ -27,6 +27,78 @@ MACOS_TEAM_ID="${PARABOLA_APPLE_TEAM_ID:-}"
 MACOS_APPLE_ID="${PARABOLA_APPLE_ID:-}"
 MACOS_APP_PASSWORD="${PARABOLA_APPLE_APP_PASSWORD:-}"
 MACOS_BUNDLE_ID="${PARABOLA_MACOS_BUNDLE_ID:-science.deptoftheunseen.parabola}"
+MACOS_CERT_P12_BASE64="${PARABOLA_MACOS_CERT_P12_BASE64:-}"
+MACOS_CERT_P12_PATH="${PARABOLA_MACOS_CERT_P12_PATH:-}"
+MACOS_CERT_PASSWORD="${PARABOLA_MACOS_CERT_PASSWORD:-}"
+
+SIGN_KEYCHAIN=""
+SIGN_TMPDIR=""
+cleanup_signing_keychain() {
+  if [ -n "$SIGN_KEYCHAIN" ]; then
+    if [ -n "${SIGN_OLD_KEYCHAINS_FILE:-}" ] && [ -f "$SIGN_OLD_KEYCHAINS_FILE" ]; then
+      local -a old=()
+      while IFS= read -r kc; do
+        [ -n "$kc" ] && old+=("$kc")
+      done < "$SIGN_OLD_KEYCHAINS_FILE"
+      security list-keychains -d user -s "${old[@]}" >/dev/null 2>&1 || true
+    fi
+    security delete-keychain "$SIGN_KEYCHAIN" >/dev/null 2>&1 || true
+    SIGN_KEYCHAIN=""
+  fi
+  if [ -n "$SIGN_TMPDIR" ]; then
+    rm -rf "$SIGN_TMPDIR"
+    SIGN_TMPDIR=""
+  fi
+  rm -f "${SIGN_OLD_KEYCHAINS_FILE:-}" >/dev/null 2>&1 || true
+}
+
+prepare_signing_keychain() {
+  if [ -z "$MACOS_CERT_P12_BASE64" ] && [ -z "$MACOS_CERT_P12_PATH" ]; then
+    return 0
+  fi
+  local cert_path="$MACOS_CERT_P12_PATH"
+  if [ -n "$MACOS_CERT_P12_BASE64" ]; then
+    SIGN_TMPDIR="$(mktemp -d)"
+    cert_path="$SIGN_TMPDIR/developer_id.p12"
+    printf '%s' "$MACOS_CERT_P12_BASE64" | base64 --decode > "$cert_path"
+    if [ ! -s "$cert_path" ]; then
+      echo "ERROR: PARABOLA_MACOS_CERT_P12_BASE64 did not decode to a non-empty .p12 file" >&2
+      exit 1
+    fi
+  fi
+  [ -f "$cert_path" ] || { echo "ERROR: macOS signing certificate not found: $cert_path" >&2; exit 1; }
+
+  if [ -z "$SIGN_TMPDIR" ]; then
+    SIGN_TMPDIR="$(mktemp -d)"
+  fi
+  SIGN_KEYCHAIN="$SIGN_TMPDIR/parabola-signing.keychain-db"
+  local keychain_pass
+  keychain_pass="$(openssl rand -hex 16)"
+  SIGN_OLD_KEYCHAINS_FILE="$SIGN_TMPDIR/old-keychains.txt"
+  security list-keychains -d user | sed 's/^[[:space:]]*"//;s/"$//' > "$SIGN_OLD_KEYCHAINS_FILE" || true
+  security create-keychain -p "$keychain_pass" "$SIGN_KEYCHAIN"
+  security set-keychain-settings -lut 21600 "$SIGN_KEYCHAIN"
+  security unlock-keychain -p "$keychain_pass" "$SIGN_KEYCHAIN"
+  security import "$cert_path" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$SIGN_KEYCHAIN"
+  security set-key-partition-list -S apple-tool:,apple: -k "$keychain_pass" "$SIGN_KEYCHAIN" >/dev/null
+  local -a existing=()
+  while IFS= read -r kc; do
+    [ -n "$kc" ] && existing+=("$kc")
+  done < "$SIGN_OLD_KEYCHAINS_FILE"
+  security list-keychains -d user -s "$SIGN_KEYCHAIN" "${existing[@]}"
+
+  if [ -z "$MACOS_SIGN_IDENTITY" ]; then
+    MACOS_SIGN_IDENTITY="$(security find-identity -v -p codesigning "$SIGN_KEYCHAIN" | sed -n 's/.*"\(Developer ID Application:.*\)"/\1/p' | head -n 1)"
+  fi
+  if [ -z "$MACOS_SIGN_IDENTITY" ]; then
+    echo "ERROR: imported macOS certificate but found no Developer ID Application identity" >&2
+    security find-identity -v -p codesigning "$SIGN_KEYCHAIN" >&2 || true
+    exit 1
+  fi
+  echo "==> Imported macOS signing certificate ($MACOS_SIGN_IDENTITY)"
+}
+
+trap cleanup_signing_keychain EXIT
 
 ensure_cargo_on_path
 ensure_flutter_on_path
@@ -120,7 +192,9 @@ notarize_zip() {
   xcrun stapler validate "$APP_BUNDLE"
 }
 
+prepare_signing_keychain
 sign_app_bundle
+cleanup_signing_keychain
 
 if [ "$MAKE_ZIP" -eq 1 ]; then
   if [ ! -d "$APP_BUNDLE" ]; then
@@ -129,7 +203,7 @@ if [ "$MAKE_ZIP" -eq 1 ]; then
   fi
   mkdir -p "$ROOT_DIR/dist"
   STAGE_DIR="$(mktemp -d)"
-  trap 'rm -rf "$STAGE_DIR"' EXIT
+  trap 'rm -rf "$STAGE_DIR"; cleanup_signing_keychain' EXIT
   ditto "$APP_BUNDLE" "$STAGE_DIR/PARABOLA.app"
   [ -f "$CLI_SRC" ] && cp "$CLI_SRC" "$STAGE_DIR/parabola-cli"
   [ -f "$DAEMON_SRC" ] && cp "$DAEMON_SRC" "$STAGE_DIR/apheliond"
