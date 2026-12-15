@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
+import '../print/print_sheet.dart';
 import '../services/cloud_backup_service.dart';
 import '../services/lan_sync_service.dart';
 import '../services/platform_service.dart';
@@ -31,6 +32,7 @@ Future<void> showExportAndSendSheet(
   String? vargaDivision,
   Map<String, dynamic>? chartInput,
   Map<String, dynamic>? calculationRecord,
+  PrintJobBuilder? printJob,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -40,6 +42,13 @@ Future<void> showExportAndSendSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (_) => ExportAndSendSheet(
+      // The preview opens from the screen underneath, after this sheet closes.
+      onPrint: printJob == null
+          ? null
+          : () {
+              Navigator.pop(context);
+              showPrintSheet(context, printJob);
+            },
       artifactKind: artifactKind,
       title: title,
       caseId: caseId,
@@ -115,8 +124,12 @@ class ExportAndSendSheet extends StatefulWidget {
   final Map<String, dynamic>? chartInput;
   final Map<String, dynamic>? calculationRecord;
 
+  /// Opens the print preview; null hides the button.
+  final VoidCallback? onPrint;
+
   const ExportAndSendSheet({
     super.key,
+    this.onPrint,
     required this.artifactKind,
     required this.title,
     this.caseId,
@@ -476,6 +489,15 @@ class _ExportAndSendSheetState extends State<ExportAndSendSheet> {
                   ),
                 ],
               ),
+              if (widget.onPrint != null) ...[
+                const SizedBox(height: 12),
+                FilledButton.tonalIcon(
+                  key: const Key('export_print_btn'),
+                  onPressed: widget.onPrint,
+                  icon: const Icon(PIcons.print_rounded, size: 18),
+                  label: Text(l10n.printOrPdf),
+                ),
+              ],
               const SizedBox(height: 12),
               Text(
                 l10n.shellExportFormatHeading,

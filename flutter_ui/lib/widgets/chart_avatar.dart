@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -50,6 +51,27 @@ _PhotoSource? _resolvePhoto(
     return bytes.isEmpty ? null : _PhotoSource(bytes: bytes);
   } catch (e) {
     return '$e'.toLowerCase().contains('locked') ? _PhotoSource.locked : null;
+  }
+}
+
+/// A chart's photo as pixels, for printing; null when it has none, or it is
+/// locked or unreadable.
+Future<ui.Image?> loadChartPhoto(String caseId, Map<String, dynamic> chart,
+    {List<Map<String, dynamic>>? media}) async {
+  final ref = ChartPhotoRef.of(chart);
+  final src = ref == null ? null : _resolvePhoto(caseId, ref.mediaId, media);
+  if (src == null || src.isLocked) return null;
+  try {
+    final codec = await ui.instantiateImageCodec(
+      src.bytes ?? await File(src.path!).readAsBytes(),
+      targetWidth: 720,
+      allowUpscaling: false,
+    );
+    final image = (await codec.getNextFrame()).image;
+    codec.dispose();
+    return image;
+  } catch (_) {
+    return null; // not an image this device can decode
   }
 }
 

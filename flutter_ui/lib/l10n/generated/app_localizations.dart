@@ -23015,6 +23015,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No paired devices} =1{1 paired device} other{{count} paired devices}}'**
   String connPeersPaired(int count);
+
+  /// No description provided for @printAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printAction;
+
+  /// No description provided for @printTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print preview'**
+  String get printTitle;
+
+  /// No description provided for @printNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to print on this screen yet.'**
+  String get printNothingHere;
+
+  /// No description provided for @printPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing pages…'**
+  String get printPreparing;
+
+  /// No description provided for @printFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare the document: {error}'**
+  String printFailed(String error);
+
+  /// No description provided for @printFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA · {date} · Page {page} of {pages}'**
+  String printFooter(String date, int page, int pages);
+
+  /// No description provided for @printPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String printPageOf(int page, int pages);
+
+  /// No description provided for @printPreparingPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing page {done} of {total}'**
+  String printPreparingPages(int done, int total);
+
+  /// No description provided for @printOpenedInViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened in your PDF viewer. Print from there.'**
+  String get printOpenedInViewer;
+
+  /// No description provided for @printUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no way to print. Save the PDF instead.'**
+  String get printUnavailable;
+
+  /// No description provided for @printSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String printSaved(String path);
+
+  /// No description provided for @printSavePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get printSavePdf;
+
+  /// No description provided for @printPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get printPaper;
+
+  /// No description provided for @printPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get printPortrait;
+
+  /// No description provided for @printLandscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape'**
+  String get printLandscape;
+
+  /// No description provided for @printBlackAndWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Black and white'**
+  String get printBlackAndWhite;
+
+  /// No description provided for @printInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Include'**
+  String get printInclude;
+
+  /// No description provided for @printNothingIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one part to print.'**
+  String get printNothingIncluded;
+
+  /// No description provided for @printScreenPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture of the screen'**
+  String get printScreenPicture;
+
+  /// No description provided for @printSecChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get printSecChart;
+
+  /// No description provided for @printSecBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth data'**
+  String get printSecBirth;
+
+  /// No description provided for @printSecPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions'**
+  String get printSecPositions;
+
+  /// No description provided for @printSecMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get printSecMap;
+
+  /// No description provided for @printSecFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family tree'**
+  String get printSecFamily;
+
+  /// No description provided for @printSecPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get printSecPeople;
+
+  /// No description provided for @printMajorPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Major periods'**
+  String get printMajorPeriods;
+
+  /// No description provided for @printSubPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-periods'**
+  String get printSubPeriods;
+
+  /// No description provided for @printResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get printResults;
+
+  /// No description provided for @printScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get printScript;
+
+  /// No description provided for @printCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get printCalculation;
+
+  /// No description provided for @printRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated'**
+  String get printRun;
+
+  /// No description provided for @printHits.
+  ///
+  /// In en, this message translates to:
+  /// **'Hits'**
+  String get printHits;
+
+  /// No description provided for @printDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get printDate;
+
+  /// No description provided for @printTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get printTime;
+
+  /// No description provided for @printPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get printPlace;
+
+  /// No description provided for @printCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get printCoordinates;
+
+  /// No description provided for @printUniversalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal time'**
+  String get printUniversalTime;
+
+  /// No description provided for @printHouseSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'House system'**
+  String get printHouseSystem;
+
+  /// No description provided for @printSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get printSystem;
+
+  /// No description provided for @printZodiac.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac'**
+  String get printZodiac;
+
+  /// No description provided for @printAyanamsa.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayanamsa'**
+  String get printAyanamsa;
+
+  /// No description provided for @printNakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra'**
+  String get printNakshatra;
+
+  /// No description provided for @printNakshatraLord.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra lord'**
+  String get printNakshatraLord;
+
+  /// No description provided for @printBirthBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance at birth'**
+  String get printBirthBalance;
+
+  /// No description provided for @printNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get printNow;
+
+  /// No description provided for @printColPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get printColPosition;
+
+  /// No description provided for @printColMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get printColMotion;
+
+  /// No description provided for @printColDeclination.
+  ///
+  /// In en, this message translates to:
+  /// **'Declination'**
+  String get printColDeclination;
+
+  /// No description provided for @printColCusp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cusp'**
+  String get printColCusp;
+
+  /// No description provided for @printColFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula'**
+  String get printColFormula;
+
+  /// No description provided for @printColLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get printColLevel;
+
+  /// No description provided for @printColNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get printColNotes;
+
+  /// No description provided for @printColPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get printColPeriod;
+
+  /// No description provided for @printColYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get printColYears;
+
+  /// No description provided for @printColAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Angle'**
+  String get printColAngle;
+
+  /// No description provided for @printColCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get printColCountry;
+
+  /// No description provided for @printColDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get printColDistance;
+
+  /// No description provided for @printColLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get printColLatitude;
+
+  /// No description provided for @printColNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near'**
+  String get printColNear;
+
+  /// No description provided for @printColDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get printColDetails;
+
+  /// No description provided for @printDegPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}°/day'**
+  String printDegPerDay(String speed);
+
+  /// No description provided for @printKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String printKm(String km);
+
+  /// No description provided for @printOutOfBounds.
+  ///
+  /// In en, this message translates to:
+  /// **'out of bounds'**
+  String get printOutOfBounds;
+
+  /// No description provided for @printZrPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'peak'**
+  String get printZrPeak;
+
+  /// No description provided for @printZrPrePeak.
+  ///
+  /// In en, this message translates to:
+  /// **'before the peak'**
+  String get printZrPrePeak;
+
+  /// No description provided for @printZrPostPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'after the peak'**
+  String get printZrPostPeak;
+
+  /// No description provided for @printZrForeshadowing.
+  ///
+  /// In en, this message translates to:
+  /// **'foreshadowing'**
+  String get printZrForeshadowing;
+
+  /// No description provided for @printZrLoosing.
+  ///
+  /// In en, this message translates to:
+  /// **'loosing of the bond'**
+  String get printZrLoosing;
+
+  /// No description provided for @printWheelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart wheel'**
+  String get printWheelLabel;
+
+  /// No description provided for @printBiwheelCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner wheel: natal. Outer wheel: {outer}.'**
+  String printBiwheelCaption(String outer);
+
+  /// No description provided for @printPhotoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String printPhotoOf(String name);
+
+  /// No description provided for @printLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked. Unlock the vault to print this.'**
+  String get printLocked;
+
+  /// No description provided for @printAcgMapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'World map with planetary lines'**
+  String get printAcgMapLabel;
+
+  /// No description provided for @printAcgLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.'**
+  String get printAcgLegend;
+
+  /// No description provided for @printAcgPerPlanet.
+  ///
+  /// In en, this message translates to:
+  /// **'One map per planet'**
+  String get printAcgPerPlanet;
+
+  /// No description provided for @printAcgCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities near the lines'**
+  String get printAcgCities;
+
+  /// No description provided for @printAcgParans.
+  ///
+  /// In en, this message translates to:
+  /// **'Parans'**
+  String get printAcgParans;
+
+  /// No description provided for @printFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} — family tree'**
+  String printFamilyTitle(String name);
+
+  /// No description provided for @printFamilyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Family tree of {count} people'**
+  String printFamilyLabel(int count);
+
+  /// No description provided for @printFamilyLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.'**
+  String get printFamilyLegend;
+
+  /// No description provided for @printParents.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get printParents;
+
+  /// No description provided for @printPartners.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners'**
+  String get printPartners;
+
+  /// No description provided for @printChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get printChildren;
+
+  /// No description provided for @progTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressions & solar arc'**
+  String get progTitle;
+
+  /// No description provided for @progSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the chart has moved to, next to where it began'**
+  String get progSubtitle;
+
+  /// No description provided for @progSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary'**
+  String get progSecondary;
+
+  /// No description provided for @progSolarArc.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar arc'**
+  String get progSolarArc;
+
+  /// No description provided for @progTertiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Tertiary'**
+  String get progTertiary;
+
+  /// No description provided for @progMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor'**
+  String get progMinor;
+
+  /// No description provided for @progSecondaryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary progressions'**
+  String get progSecondaryFull;
+
+  /// No description provided for @progSolarArcFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar arc directions'**
+  String get progSolarArcFull;
+
+  /// No description provided for @progTertiaryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Tertiary progressions'**
+  String get progTertiaryFull;
+
+  /// No description provided for @progMinorFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor progressions'**
+  String get progMinorFull;
+
+  /// No description provided for @progSecondaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One day after birth stands for one year of life.'**
+  String get progSecondaryHelp;
+
+  /// No description provided for @progSolarArcHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every point moves by the distance the progressed Sun has travelled, about one degree a year.'**
+  String get progSolarArcHelp;
+
+  /// No description provided for @progTertiaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One day after birth stands for one lunar month of life.'**
+  String get progTertiaryHelp;
+
+  /// No description provided for @progMinorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One lunar month after birth stands for one year of life.'**
+  String get progMinorHelp;
+
+  /// No description provided for @progDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get progDate;
+
+  /// No description provided for @progAgeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}'**
+  String progAgeValue(String age);
+
+  /// No description provided for @progArc.
+  ///
+  /// In en, this message translates to:
+  /// **'Arc'**
+  String get progArc;
+
+  /// No description provided for @progProgressedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressed moment'**
+  String get progProgressedDay;
+
+  /// No description provided for @progAYearBack.
+  ///
+  /// In en, this message translates to:
+  /// **'One year back'**
+  String get progAYearBack;
+
+  /// No description provided for @progAYearOn.
+  ///
+  /// In en, this message translates to:
+  /// **'One year on'**
+  String get progAYearOn;
+
+  /// No description provided for @progAMonthBack.
+  ///
+  /// In en, this message translates to:
+  /// **'One month back'**
+  String get progAMonthBack;
+
+  /// No description provided for @progAMonthOn.
+  ///
+  /// In en, this message translates to:
+  /// **'One month on'**
+  String get progAMonthOn;
+
+  /// No description provided for @progToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get progToday;
+
+  /// No description provided for @progPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get progPickDate;
+
+  /// No description provided for @progContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts to the natal chart'**
+  String get progContacts;
+
+  /// No description provided for @progNoContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'No exact contacts within one degree on this date.'**
+  String get progNoContacts;
+
+  /// No description provided for @progNatalHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Natal house'**
+  String get progNatalHouse;
+
+  /// No description provided for @progLunations.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressed new and full moons'**
+  String get progLunations;
+
+  /// No description provided for @progNewMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressed new moon'**
+  String get progNewMoon;
+
+  /// No description provided for @progFullMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressed full moon'**
+  String get progFullMoon;
+
+  /// No description provided for @progOpenInChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the full chart view'**
+  String get progOpenInChart;
+
+  /// No description provided for @progRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'More timing techniques'**
+  String get progRelated;
+
+  /// No description provided for @progTransits.
+  ///
+  /// In en, this message translates to:
+  /// **'Transits timeline'**
+  String get progTransits;
+
+  /// No description provided for @progProfections.
+  ///
+  /// In en, this message translates to:
+  /// **'Profections'**
+  String get progProfections;
+
+  /// No description provided for @progPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary directions'**
+  String get progPrimary;
+
+  /// No description provided for @progReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar and lunar returns'**
+  String get progReturns;
+
+  /// No description provided for @progZr.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiacal releasing'**
+  String get progZr;
+
+  /// No description provided for @progNeedsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a chart to see its progressions and solar arc.'**
+  String get progNeedsChart;
+
+  /// No description provided for @progNoHouses.
+  ///
+  /// In en, this message translates to:
+  /// **'This chart has no exact time or place, so houses and angles are left out.'**
+  String get progNoHouses;
+
+  /// No description provided for @progFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not calculate this date: {error}'**
+  String progFailed(String error);
+
+  /// No description provided for @progCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary, solar arc, tertiary and minor, for any date'**
+  String get progCardHint;
+
+  /// No description provided for @printArabicParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic parts'**
+  String get printArabicParts;
+
+  /// No description provided for @printFixedStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed stars'**
+  String get printFixedStars;
+
+  /// No description provided for @printAsteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'Asteroids'**
+  String get printAsteroids;
+
+  /// No description provided for @printOrPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Print or save as PDF'**
+  String get printOrPdf;
+
+  /// No description provided for @progExactAround.
+  ///
+  /// In en, this message translates to:
+  /// **'exact around {date}'**
+  String progExactAround(String date);
+
+  /// No description provided for @printYearSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs through the year'**
+  String get printYearSigns;
+
+  /// No description provided for @printPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact (UTC)'**
+  String get printPeak;
+
+  /// No description provided for @printDateUtc.
+  ///
+  /// In en, this message translates to:
+  /// **'Date (UTC)'**
+  String get printDateUtc;
+
+  /// No description provided for @printStartUtc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start (UTC)'**
+  String get printStartUtc;
+
+  /// No description provided for @printEndUtc.
+  ///
+  /// In en, this message translates to:
+  /// **'End (UTC)'**
+  String get printEndUtc;
 }
 
 class _AppLocalizationsDelegate

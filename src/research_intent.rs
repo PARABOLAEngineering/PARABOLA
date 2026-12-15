@@ -37,7 +37,7 @@ use crate::tropical::charts::{
     compute_composite_chart, compute_davison_chart, compute_harmonic_spectrum,
     compute_local_space_rays, compute_planet_return, compute_progressed_lunations,
     compute_progression_chart, compute_solar_arc_chart, compute_solar_or_lunar_return,
-    compute_uranian_90_dial, ProgressionRate,
+    compute_uranian_90_dial, ProgressedAngles, ProgressionRate,
 };
 use crate::tropical::extra_techniques::{ExtraTechniquesReport, compute_extra_techniques};
 use crate::tropical::decumbiture::{
@@ -385,6 +385,8 @@ pub enum ResearchCommand {
         sidereal_ayanamsa: Option<i32>,
         #[serde(default)]
         rate: ProgressionRate,
+        #[serde(default)]
+        angles: ProgressedAngles,
     },
     /// Valens decennials, lord of the orb and Gauquelin sectors.
     ExtraTechniques {
@@ -827,6 +829,7 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
             hsys,
             sidereal_ayanamsa,
             rate,
+            angles,
         } => {
             let chart = compute_progression_chart(
                 *birth_jd_ut,
@@ -837,6 +840,7 @@ pub fn dispatch_research_command(cmd: &ResearchCommand) -> Result<ResearchResult
                 *sidereal_ayanamsa,
                 None,
                 *rate,
+                *angles,
             )?;
             Ok(ResearchResult::SecondaryProgression { chart })
         }

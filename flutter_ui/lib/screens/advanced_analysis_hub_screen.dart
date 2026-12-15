@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
 import '../theme.dart';
@@ -668,6 +670,20 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
                   onOpenFeature: _selectSection,
                 ),
               ),
+              if (_payload != null)
+                PrintButton(
+                  key: const Key('observatory_print_btn'),
+                  size: 22,
+                  job: (l) => dataJob(
+                    l,
+                    title: _sectionTitle(context, meta),
+                    subtitle: [
+                      _chartName ?? l.toolObsLiveResearchEpoch,
+                      formatChartMoment(_jdUt, lat: _lat, lon: _lon, weekday: false),
+                    ].join(' · '),
+                    data: _payload!,
+                  ),
+                ),
               IconButton(
                 key: const Key('observatory_pin_active_btn'),
                 tooltip: isPinned

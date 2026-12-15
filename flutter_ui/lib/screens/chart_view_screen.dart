@@ -25,6 +25,9 @@ import '../feature_gates.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../theme.dart';
 import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
@@ -2666,10 +2669,95 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
+  // What the wheel area last drew, so print shows the same thing.
+  ChartWheelPainter Function()? _wheelForPrint;
+  VedicSquareChart Function()? _squareForPrint;
+  List<Map<String, dynamic>> _printOuter = const [], _printCross = const [];
+
+  void _printChart() => showPrintSheet(context, _chartPrintJob);
+
+  Future<PrintJob?> _chartPrintJob(AppLocalizations l) async {
+    final w = _winding;
+    if (w == null || w.planets.isEmpty) return null;
+    final title = resolveChartTitle(_caseData, fallback: l.printSecChart);
+    final moment = formatChartMoment(w.currentJd,
+        lat: w.lat, lon: w.lon, hasLocation: w.hasLocation, weekday: false);
+    final place = '${_caseData?['location'] ?? ''}'.trim();
+    final record = _savedChartRecord;
+    final caseId = _currentCaseId;
+    final outer = _printOuter, cross = _printCross;
+    final outerName = '${_biwheelOuterChartArgs?['label'] ?? l.caseCreateRoleTransit}';
+    final photo = record == null || caseId == null ? null : await loadChartPhoto(caseId, record);
+    // On a wound chart the wheel is no longer the birth moment; say which it is.
+    final birth = record != null && record['isLocked'] != true
+        ? birthFacts(l, record)
+        : [
+            (l.printDate, moment),
+            if (place.isNotEmpty) (l.printPlace, place),
+          ];
+    final caption = [
+      if (record != null && w.isWound) moment,
+      if (w.vargaDivision != 'D1') w.vargaDivision,
+      w.zodiacMode,
+      _houseSystemLabel(w.hsys),
+      if (outer.isNotEmpty) l.printBiwheelCaption(outerName),
+    ].where((x) => x.isNotEmpty).join(' · ');
+    final square = _squareForPrint, wheel = _wheelForPrint;
+    final chart = <String, dynamic>{
+      'planets': w.planets,
+      'cusps': w.cusps,
+      'lots': w.lots,
+      'aspects': w.aspects,
+      'midpoints': w.midpoints,
+      'asc': w.asc,
+      'mc': w.mc,
+      'vertex': w.vertex,
+      'isDayChart': w.isDayChart,
+      'lat': w.lat,
+      'armc': w.armc,
+    };
+    final figure = square != null
+        ? await widgetFigure(square(), label: l.printWheelLabel, caption: caption)
+        : wheel != null
+            ? wheelFigure(painter: wheel, label: l.printWheelLabel, caption: caption)
+            : analysisWheel(l, chart, hasHouses: w.hasHouses, caption: caption);
+    return PrintJob(
+      title: title,
+      subtitle: [moment, place].where((x) => x.isNotEmpty).join(' · '),
+      sections: [
+        PrintSection(l.printSecBirth, birthBlocks(l, birth, photo: photo, name: title)),
+        PrintSection(l.printSecChart, [figure]),
+        if (outer.isNotEmpty)
+          PrintSection(outerName, [
+            PrintHeading(outerName),
+            positionsTable(l, outer, houses: false),
+            if (cross.isNotEmpty) aspectsTable(l, cross),
+          ]),
+        ...chartDataSections(l, chart, hasHouses: w.hasHouses),
+        if (_showArabicPartsOnWheel && _pinnedArabicPartOverlays.isNotEmpty)
+          PrintSection(l.printArabicParts, [
+            PrintHeading(l.printArabicParts),
+            positionsTable(l, _pinnedArabicPartOverlays, houses: false),
+          ]),
+        if (_showFixedStarsOnWheel && _fixedStars.isNotEmpty)
+          PrintSection(l.printFixedStars, [
+            PrintHeading(l.printFixedStars),
+            PrintTable([l.setLinkTokenNameLabel, l.printColPosition], [
+              for (final st in _fixedStars)
+                ['${st['name'] ?? ''}', formatSignDms((st['lon'] as num?)?.toDouble() ?? 0)],
+            ]),
+          ]),
+        if (_showAsteroidsOnWheel && _asteroids.isNotEmpty)
+          PrintSection(l.printAsteroids, [PrintHeading(l.printAsteroids), positionsTable(l, _asteroids, houses: false)]),
+      ],
+    );
+  }
+
   void _openChartExportSheet(WindingController w) {
     final chartTitle = resolveChartTitle(_caseData, fallback: 'Chart');
     showExportAndSendSheet(
       context,
+      printJob: _chartPrintJob,
       artifactKind: 'chart',
       title: chartTitle,
       caseId: _currentCaseId,
@@ -2779,6 +2867,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               tooltip: l10n.chartEditTooltip,
               onPressed: () => _editCurrentChart(w),
             ),
+          if (w != null && MediaQuery.sizeOf(context).width >= 600)
+            _barIconBtn(
+              key: const Key('chart_print_btn'),
+              icon: PIcons.print_rounded,
+              tooltip: l10n.printAction,
+              onPressed: _printChart,
+            ),
           if (canPopOut && w != null)
             _barIconBtn(
               key: const Key('chart_popout_window_btn'),
@@ -2857,6 +2952,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'cast':
                   _syncCastStage();
                   await showCastConnectSheet(context);
+                  break;
+                case 'progressions':
+                  _openProgressions();
+                  break;
+                case 'print':
+                  _printChart();
                   break;
                 case 'zr':
                   await Navigator.pushNamed(context, '/zr_view',
@@ -2950,6 +3051,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   label: _l.chartCastTooltip,
                 ),
               themedMenuItem(
+                key: const Key('chart_tech_progressions'),
+                value: 'progressions',
+                icon: PIcons.trending_up_rounded,
+                iconColor: AppTheme.primary,
+                label: _l.progTitle,
+              ),
+              themedMenuItem(
                 key: const Key('chart_tech_zr'),
                 value: 'zr',
                 icon: PIcons.timelapse_rounded,
@@ -3020,6 +3128,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 icon: PIcons.calendar_month_outlined,
                 iconColor: AppTheme.textMuted,
                 label: _l.chartTechYearEphemeris,
+              ),
+              themedMenuItem(
+                key: const Key('chart_tech_print'),
+                value: 'print',
+                icon: PIcons.print_rounded,
+                iconColor: AppTheme.secondary,
+                label: _l.printAction,
               ),
               themedMenuItem(
                 key: const Key('chart_tech_export_send'),
@@ -3451,7 +3566,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return KeymapScope(
         autofocus: true,
         handlers: _chartShortcuts(),
-        child: _buildScreen(context),
+        child: PrintScope(job: _chartPrintJob, child: _buildScreen(context)),
       );
   }
 
@@ -4087,7 +4202,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       final effectiveWheelGlass =
           chartGlass.wheelFrostedGlass || AppTheme.isGlassTheme;
       final effectiveDasha = _liveDashaTimeline ?? w.dashaSummary;
-      final sq = VedicSquareChart(
+      VedicSquareChart square({bool forPrint = false}) => VedicSquareChart(
         style: effectiveStyle,
         planetLabelStyle: effectiveVedicLabelStyle,
         showNakshatras: effectiveShowNakshatras,
@@ -4096,7 +4211,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         outerPlanets: outerPlanets,
         ascLon: w.asc,
         hasHouses: w.hasHouses,
-        selectedPlanetIndex: _selectedPlanetIndex,
+        selectedPlanetIndex: forPrint ? null : _selectedPlanetIndex,
         onPlanetSelected: (i) => setState(
           () => _selectedPlanetIndex = (_selectedPlanetIndex == i ? null : i),
         ),
@@ -4108,12 +4223,17 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         ),
         ayanamsaLabel: w.zodiacMode,
         dashaSummary: effectiveDasha,
-        transparentBackground: effectiveWheelGlass,
+        transparentBackground: !forPrint && effectiveWheelGlass,
         masterOfNativityPlanetName: masterPlanetName,
         vargaDivision: w.vargaDivision,
         asteroids: _asteroids,
         showAsteroids: _showAsteroidsOnWheel,
       );
+      _squareForPrint = () => square(forPrint: true);
+      _wheelForPrint = null;
+      _printOuter = outerPlanets;
+      _printCross = crossAspects;
+      final sq = square();
       return FrostedWheelFrame(
         enabled: effectiveWheelGlass,
         blurSigma: chartGlass.wheelBlurSigma,
@@ -4171,6 +4291,70 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     chartDefs.wheelRotationOffsetDeg,
                   );
                   final isClockwise = chartDefs.wheelDirection == 'clockwise';
+                  ChartWheelPainter wheelPainter({bool forPrint = false}) =>
+                      ChartWheelPainter(
+                        w.planets,
+                        w.cusps,
+                        lots: w.lots,
+                        aspects: w.aspects,
+                        extraRings: extraRings,
+                        outerPlanets: outerPlanets,
+                        crossAspects: crossAspects,
+                        ascOverride: w.cusps.length > 1 ? w.asc : null,
+                        mcOverride: w.cusps.length > 1 ? w.mc : null,
+                        vertexDeg: w.cusps.length > 1 ? w.vertex : null,
+                        wheelAnchorLon: wheelAnchorLon,
+                        houseOpacity: houseOpacity,
+                        spreadFactor: spreadFactor,
+                        watchHandOpacity: watchHandOpacity,
+                        draggingPlanetIndex: forPrint ? null : _draggingPlanetIndex,
+                        drawInnerPlanetGlyphs: forPrint,
+                        showAspects: _showAspects,
+                        showLots: _showLots,
+                        showDegreeIndicators:
+                            chartDefs.showDegreeIndicatorsDefault,
+                        selectedPlanetIndex: forPrint ? null : _selectedPlanetIndex,
+                        backgroundOpacity: forPrint ? 1 : effectiveWheelOpacity,
+                        wheelOrientation: chartDefs.wheelOrientation,
+                        wheelRotationOffsetDeg:
+                            chartDefs.wheelRotationOffsetDeg,
+                        clockwise: isClockwise,
+                        zodiacRingStyle: chartDefs.zodiacRingStyle,
+                        showNakshatras: effectiveShowNakshatras,
+                        nakshatraOffsetDeg: effectiveNakshatraOffset,
+                        degreeLabelPrecision:
+                            chartDefs.degreeLabelPrecision,
+                        planetGlyphSpreadDeg:
+                            chartDefs.planetGlyphSpreadDeg,
+                        showRetrogradeBadge:
+                            chartDefs.showRetrogradeBadge,
+                        showOobBadge: chartDefs.showOobBadge,
+                        karakaRoles: chartDefs.showKarakaBadges
+                            ? w.karakaRoles
+                            : const {},
+                        arabicParts: _pinnedArabicPartOverlays,
+                        showArabicPartsOnWheel: _showArabicPartsOnWheel &&
+                            _pinnedArabicPartOverlays.isNotEmpty,
+                        fixedStars: _fixedStars,
+                        showFixedStarsOnWheel: _showFixedStarsOnWheel,
+                        asteroids: _asteroids,
+                        showAsteroidsOnWheel: _showAsteroidsOnWheel,
+                        midpoints: w.midpoints,
+                        showMidpointsOnWheel: _showMidpointsOnWheel,
+                        vargaDivision: w.vargaDivision,
+                        masterOfNativityPlanetName: masterPlanetName,
+                        traditionalLensActive: tradLensActive,
+                        glyphStyle: AppThemeController
+                            .instance.chartAppearance.glyphs,
+                        chartLat: w.lat,
+                        chartArmc: w.armc,
+                        chartObliquity: w.trueObliquityDeg,
+                        isDayChart: w.isDayChart,
+                      );
+                  _wheelForPrint = () => wheelPainter(forPrint: true);
+                  _squareForPrint = null;
+                  _printOuter = outerPlanets;
+                  _printCross = crossAspects;
                   ChartWheelRingHit? hitAt(Offset localPos) =>
                       hitTestChartWheelRing(
                         localPos: localPos,
@@ -4244,64 +4428,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             },
                             child: CustomPaint(
                               size: Size(wheelSize, wheelSize),
-                              painter: ChartWheelPainter(
-                                w.planets,
-                                w.cusps,
-                                lots: w.lots,
-                                aspects: w.aspects,
-                                extraRings: extraRings,
-                                outerPlanets: outerPlanets,
-                                crossAspects: crossAspects,
-                                ascOverride: w.cusps.length > 1 ? w.asc : null,
-                                mcOverride: w.cusps.length > 1 ? w.mc : null,
-                                vertexDeg: w.cusps.length > 1 ? w.vertex : null,
-                                wheelAnchorLon: wheelAnchorLon,
-                                houseOpacity: houseOpacity,
-                                spreadFactor: spreadFactor,
-                                watchHandOpacity: watchHandOpacity,
-                                draggingPlanetIndex: _draggingPlanetIndex,
-                                showAspects: _showAspects,
-                                showLots: _showLots,
-                                showDegreeIndicators:
-                                    chartDefs.showDegreeIndicatorsDefault,
-                                selectedPlanetIndex: _selectedPlanetIndex,
-                                backgroundOpacity: effectiveWheelOpacity,
-                                wheelOrientation: chartDefs.wheelOrientation,
-                                wheelRotationOffsetDeg:
-                                    chartDefs.wheelRotationOffsetDeg,
-                                clockwise: isClockwise,
-                                zodiacRingStyle: chartDefs.zodiacRingStyle,
-                                showNakshatras: effectiveShowNakshatras,
-                                nakshatraOffsetDeg: effectiveNakshatraOffset,
-                                degreeLabelPrecision:
-                                    chartDefs.degreeLabelPrecision,
-                                planetGlyphSpreadDeg:
-                                    chartDefs.planetGlyphSpreadDeg,
-                                showRetrogradeBadge:
-                                    chartDefs.showRetrogradeBadge,
-                                showOobBadge: chartDefs.showOobBadge,
-                                karakaRoles: chartDefs.showKarakaBadges
-                                    ? w.karakaRoles
-                                    : const {},
-                                arabicParts: _pinnedArabicPartOverlays,
-                                showArabicPartsOnWheel: _showArabicPartsOnWheel &&
-                                    _pinnedArabicPartOverlays.isNotEmpty,
-                                fixedStars: _fixedStars,
-                                showFixedStarsOnWheel: _showFixedStarsOnWheel,
-                                asteroids: _asteroids,
-                                showAsteroidsOnWheel: _showAsteroidsOnWheel,
-                                midpoints: w.midpoints,
-                                showMidpointsOnWheel: _showMidpointsOnWheel,
-                                vargaDivision: w.vargaDivision,
-                                masterOfNativityPlanetName: masterPlanetName,
-                                traditionalLensActive: tradLensActive,
-                                glyphStyle: AppThemeController
-                                    .instance.chartAppearance.glyphs,
-                                chartLat: w.lat,
-                                chartArmc: w.armc,
-                                chartObliquity: w.trueObliquityDeg,
-                                isDayChart: w.isDayChart,
-                              ),
+                              painter: wheelPainter(),
                             ),
                           ),
                         ),
@@ -4568,15 +4695,39 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   /// app-bar icons. They now live behind one labelled hub with icons and
   /// one-line descriptions, per `docs/UI_DESIGN_REVIEW.md` P0-3.
   List<Widget> _buildActionNavButtons(WindingController w) => [
-        _buildComputationHubEntry(w),
+        // Asked for often enough to sit beside the hub rather than inside it.
+        _buildNavCard(
+          key: const Key('chart_progressions_btn'),
+          icon: PIcons.trending_up_rounded,
+          title: _l.progTitle,
+          subtitle: _l.progCardHint,
+          onTap: () => _openProgressions(),
+        ),
+        const SizedBox(height: AppSpace.sm),
+        _buildNavCard(
+          key: const Key('chart_computation_hub_btn'),
+          icon: PIcons.widgets_rounded,
+          title: _l.chartHubTitle,
+          subtitle: _l.chartHubSubtitle,
+          onTap: () => _openComputationHub(w),
+        ),
       ];
 
-  Widget _buildComputationHubEntry(WindingController w) {
+  void _openProgressions() =>
+      Navigator.pushNamed(context, '/progressions', arguments: _natalNavArgs());
+
+  Widget _buildNavCard({
+    required Key key,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
     final radius = BorderRadius.circular(AppRadius.card);
     return InkWell(
-      key: const Key('chart_computation_hub_btn'),
+      key: key,
       borderRadius: radius,
-      onTap: () => _openComputationHub(w),
+      onTap: onTap,
       child: Ink(
         decoration: BoxDecoration(
           gradient: AppTheme.cardGradient,
@@ -4602,7 +4753,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   borderRadius: BorderRadius.circular(AppRadius.chip),
                 ),
                 child: Icon(
-                  PIcons.widgets_rounded,
+                  icon,
                   size: 20,
                   color: AppTheme.secondary,
                 ),
@@ -4614,7 +4765,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      _l.chartHubTitle,
+                      title,
                       style: AppText.headline(context).copyWith(
                         color: AppTheme.text,
                         fontWeight: FontWeight.w700,
@@ -4622,7 +4773,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      _l.chartHubSubtitle,
+                      subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.caption(context).copyWith(
@@ -4661,6 +4812,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             _caseData?['month'] == null &&
             !w.hasHouses);
     return [
+      ComputationHubAction(
+        icon: PIcons.trending_up_rounded,
+        title: _l.progTitle,
+        subtitle: _l.progCardHint,
+        onTap: _openProgressions,
+      ),
       ComputationHubAction(
         icon: PIcons.timeline_rounded,
         title: _l.chartTechZr,

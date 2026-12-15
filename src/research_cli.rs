@@ -12,7 +12,7 @@ use crate::research_intent::{ResearchCommand, ResearchResult};
 use crate::tajika::TajikaConfig;
 use crate::temporal::{TemporalPredicate, TemporalQuerySpec};
 use crate::tropical::antiscia::AntisciaOrbProfile;
-use crate::tropical::charts::ReturnKind;
+use crate::tropical::charts::{ProgressedAngles, ReturnKind};
 use crate::tropical::dignity::{BoundsProfile, TropicalDignityConfig};
 use crate::tropical::electional::{ElectionCategory, ElectionConfig};
 use crate::tropical::master::{MasterLens, MasterOfNativityConfig};
@@ -616,6 +616,8 @@ pub enum TropicalSubcommand {
         #[arg(long)] birth_jd: f64, #[arg(long)] target_jd: f64,
         #[arg(long)] lat: f64, #[arg(long)] lon: f64,
         #[arg(long, default_value = "P")] hsys: String,
+        /// Progress the angles by solar arc instead of casting them for the progressed moment
+        #[arg(long)] solar_arc_angles: bool,
         #[arg(long)] json: bool,
     },
     SolarArc {
@@ -742,7 +744,7 @@ pub fn handle_tropical_cli(args: TropicalArgs) -> RecoveryResult<()> {
                 }
             },
         ),
-        TropicalSubcommand::Progressed { birth_jd, target_jd, lat, lon, hsys, json } => run_research(
+        TropicalSubcommand::Progressed { birth_jd, target_jd, lat, lon, hsys, solar_arc_angles, json } => run_research(
             ResearchCommand::SecondaryProgression {
                 birth_jd_ut: birth_jd,
                 target_jd_ut: target_jd,
@@ -751,6 +753,7 @@ pub fn handle_tropical_cli(args: TropicalArgs) -> RecoveryResult<()> {
                 hsys,
                 sidereal_ayanamsa: None,
                 rate: Default::default(),
+                angles: if solar_arc_angles { ProgressedAngles::SolarArc } else { ProgressedAngles::Quotidian },
             },
             json,
             |res| {

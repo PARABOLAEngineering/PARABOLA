@@ -99,6 +99,8 @@ abstract final class PIcons {
   static const IconData copy_all_rounded = CupertinoIcons.doc_on_doc_fill;
   static const IconData copy_rounded = CupertinoIcons.doc_on_doc;
   static const IconData create_new_folder_rounded = CupertinoIcons.folder_badge_plus;
+  static const IconData crop_landscape = CupertinoIcons.rectangle;
+  static const IconData crop_portrait = CupertinoIcons.doc;
   static const IconData dashboard_customize_rounded = CupertinoIcons.rectangle_3_offgrid_fill;
   static const IconData date_range_rounded = CupertinoIcons.calendar_circle;
   static const IconData delete_forever_outlined = CupertinoIcons.trash;
@@ -137,7 +139,6 @@ abstract final class PIcons {
   static const IconData favorite_rounded = CupertinoIcons.heart_fill;
   static const IconData filter_alt_outlined = CupertinoIcons.line_horizontal_3_decrease;
   static const IconData filter_alt_rounded = CupertinoIcons.line_horizontal_3_decrease;
-  static const IconData fingerprint_rounded = Icons.fingerprint_rounded; // no Apple-style counterpart
   static const IconData flight_takeoff = CupertinoIcons.airplane;
   static const IconData flip_rounded = Icons.flip_rounded; // no Apple-style counterpart
   static const IconData folder_open_rounded = CupertinoIcons.folder;
@@ -165,6 +166,8 @@ abstract final class PIcons {
   static const IconData inventory_2_outlined = CupertinoIcons.tray_2;
   static const IconData ios_share_rounded = CupertinoIcons.square_arrow_up;
   static const IconData key_rounded = Icons.key_rounded; // no Apple-style counterpart
+  static const IconData keyboard_double_arrow_left_rounded = CupertinoIcons.chevron_left_2;
+  static const IconData keyboard_double_arrow_right_rounded = CupertinoIcons.chevron_right_2;
   static const IconData keyboard_rounded = CupertinoIcons.keyboard;
   static const IconData keyboard_arrow_down = CupertinoIcons.chevron_down;
   static const IconData keyboard_arrow_down_rounded = CupertinoIcons.chevron_down;
@@ -217,9 +220,11 @@ abstract final class PIcons {
   static const IconData play_circle_fill_rounded = CupertinoIcons.play_circle_fill;
   static const IconData play_circle_outline_rounded = CupertinoIcons.play_circle;
   static const IconData preview_rounded = CupertinoIcons.eye;
+  static const IconData fingerprint_rounded = Icons.fingerprint_rounded; // no Apple-style counterpart
   static const IconData public = CupertinoIcons.globe;
   static const IconData public_rounded = CupertinoIcons.globe;
   static const IconData push_pin = CupertinoIcons.pin;
+  static const IconData print_rounded = CupertinoIcons.printer;
   static const IconData push_pin_outlined = CupertinoIcons.pin;
   static const IconData push_pin_rounded = CupertinoIcons.pin;
   static const IconData qr_code_2_rounded = CupertinoIcons.qrcode;
@@ -277,6 +282,7 @@ abstract final class PIcons {
   static const IconData track_changes = CupertinoIcons.scope;
   static const IconData track_changes_rounded = CupertinoIcons.scope;
   static const IconData travel_explore_rounded = CupertinoIcons.location_circle;
+  static const IconData trending_up_rounded = CupertinoIcons.arrow_up_right_circle;
   static const IconData tune_outlined = CupertinoIcons.slider_horizontal_3;
   static const IconData tune_rounded = CupertinoIcons.slider_horizontal_3;
   static const IconData tv_rounded = CupertinoIcons.tv;

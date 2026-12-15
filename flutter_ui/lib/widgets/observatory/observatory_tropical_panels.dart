@@ -86,7 +86,19 @@ Widget buildObservatoryTropicalPanel(
     case 'tropical_charts':
       return _buildHarmonicsAndDialPanel(root);
     case 'progressions_solar_arc':
-      return _buildProgressionsReturnsPanel(root);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton.icon(
+            key: const Key('obs_open_progressions_btn'),
+            onPressed: () => Navigator.pushNamed(context, '/progressions', arguments: chartContext.toChartArgs()),
+            icon: const Icon(PIcons.trending_up_rounded, size: 18),
+            label: Text(_l.progTitle),
+          ),
+          const SizedBox(height: 10),
+          _buildProgressionsReturnsPanel(root),
+        ],
+      );
     case 'electional_lab':
       return _buildElectionalLabPanel(context, root, chartContext);
     default:

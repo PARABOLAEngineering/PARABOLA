@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../print/print_sheet.dart';
 import '../services/keymap.dart';
 import '../services/voice_actions.dart';
 import '../theme.dart';
@@ -43,6 +44,9 @@ class AppShortcuts extends StatelessWidget {
       'app.save_moment': () {
         if (_ctx case final c?) showMomentSaveBar(c);
       },
+      'app.print': () {
+        if (_ctx case final c?) printCurrentScreen(c);
+      },
       'app.compatibility': () {
         if (_ctx case final c?) promptCompatibility(c);
       },
@@ -76,7 +80,9 @@ class AppShortcuts extends StatelessWidget {
           canRequestFocus: false,
           skipTraversal: true,
           onKeyEvent: (_, e) => KeymapController.instance.handle(e, _handlers()),
-          child: Platform.isMacOS && !_inTest ? _menuBar(child) : child,
+          child: Platform.isMacOS && !_inTest
+              ? _menuBar(RepaintBoundary(key: screenPictureKey, child: child))
+              : RepaintBoundary(key: screenPictureKey, child: child),
         ),
       );
 
@@ -133,6 +139,9 @@ class AppShortcuts extends StatelessWidget {
                 ]),
                 PlatformMenuItemGroup(members: [
                   item(kKeyActionsById['app.compatibility']!, app['app.compatibility']),
+                ]),
+                PlatformMenuItemGroup(members: [
+                  item(kKeyActionsById['app.print']!, app['app.print']),
                 ]),
               ]),
               PlatformMenu(label: 'View', menus: [

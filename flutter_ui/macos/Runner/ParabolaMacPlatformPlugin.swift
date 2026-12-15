@@ -4,6 +4,7 @@ import Contacts
 import CoreLocation
 import FlutterMacOS
 import LocalAuthentication
+import PDFKit
 import Security
 import UniformTypeIdentifiers
 import UserNotifications
@@ -153,6 +154,33 @@ final class ParabolaMacPlatformPlugin: NSObject,
                 return
             }
             result(NSWorkspace.shared.open(URL(fileURLWithPath: rawPath)))
+
+        case "printPdf":
+            let url = URL(fileURLWithPath: (args?["path"] as? String) ?? "")
+            guard let doc = PDFDocument(url: url), let first = doc.page(at: 0) else {
+                result(false)
+                return
+            }
+            let size = first.bounds(for: .mediaBox).size
+            let info = NSPrintInfo(dictionary: [:])
+            info.orientation = size.width > size.height ? .landscape : .portrait
+            info.horizontalPagination = .fit
+            info.verticalPagination = .fit
+            (info.leftMargin, info.rightMargin, info.topMargin, info.bottomMargin) = (0, 0, 0, 0)
+            guard let op = doc.printOperation(for: info, scalingMode: .pageScaleToFit, autoRotate: true) else {
+                result(false)
+                return
+            }
+            op.jobTitle = (args?["title"] as? String) ?? "PARABOLA"
+            // Answer first: the dialog runs until the user is done with it.
+            result(true)
+            DispatchQueue.main.async {
+                if let window = NSApp.keyWindow ?? NSApp.mainWindow {
+                    op.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
+                } else {
+                    op.run()
+                }
+            }
 
         case "getPlatformCapabilities":
             // Same keys as iOS; camera/touch keys are left out so Dart keeps its current macOS defaults.

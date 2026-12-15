@@ -249,6 +249,8 @@ class WorkspaceTabManager extends ChangeNotifier {
         return 'Year Ephemeris';
       case '/zr_view':
         return 'Zodiacal Releasing';
+      case '/progressions':
+        return 'Progressions & Solar Arc';
       case '/acg_view':
         return 'Astrocartography';
       case '/lunations_view':
@@ -295,6 +297,8 @@ class WorkspaceTabManager extends ChangeNotifier {
         return l10n.shellTabYearEphemeris;
       case 'Zodiacal Releasing':
         return l10n.shellTabZodiacalReleasing;
+      case 'Progressions & Solar Arc':
+        return l10n.progTitle;
       case 'Astrocartography':
         return l10n.shellTabAstrocartography;
       case 'Lunations':

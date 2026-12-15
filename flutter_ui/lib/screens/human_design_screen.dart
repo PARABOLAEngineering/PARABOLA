@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
+import '../utils/civil_time.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/human_design/bodygraph.dart';
@@ -52,7 +56,31 @@ class _HumanDesignScreenState extends State<HumanDesignScreen> {
     final chart = _chart;
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(title: Text(l10nOf(context).toolHdTitle(widget.name))),
+      appBar: AppBar(
+        title: Text(l10nOf(context).toolHdTitle(widget.name)),
+        actions: [
+          if (chart != null)
+            PrintButton(
+              key: const Key('hd_print_btn'),
+              size: 20,
+              job: (l) async => PrintJob(
+                title: l.toolHdTitle(widget.name),
+                subtitle: formatJdLocal(widget.jdUt, weekday: false),
+                sections: [
+                  PrintSection(l.printSecChart, [
+                    await widgetFigure(
+                      Padding(padding: const EdgeInsets.all(8), child: Bodygraph(chart: chart)),
+                      label: l.toolHdTitle(widget.name),
+                      size: const Size(420, 620),
+                      maxHeight: 0.6,
+                    ),
+                  ]),
+                  PrintSection(l.printColDetails, dataBlocks(l, chart)),
+                ],
+              ),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),

@@ -7,6 +7,9 @@ import '../accessibility/astro_semantics.dart';
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
 import '../l10n/astro_names.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
@@ -365,36 +368,60 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 420;
+    final picker = Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: SegmentedButton<int>(
+        key: const Key('multi_wheel_layout_picker'),
+        showSelectedIcon: false,
+        segments: [
+          for (final n in kMultiWheelLayouts)
+            ButtonSegment(
+              value: n,
+              label: Text('$n', key: Key('multi_wheel_layout_$n')),
+              tooltip: _l.featMwWheels(n),
+            ),
+        ],
+        selected: {_layout},
+        onSelectionChanged: (v) {
+          final prev = _layout;
+          setState(() => _layout = v.first);
+          for (var i = prev; i < _layout; i++) {
+            _loadSlot(i);
+          }
+        },
+      ),
+    );
     return Scaffold(
       key: const Key('multi_wheel_workspace_screen'),
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: Text(_l.featMwTitle),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: SegmentedButton<int>(
-              key: const Key('multi_wheel_layout_picker'),
-              showSelectedIcon: false,
-              segments: [
-                for (final n in kMultiWheelLayouts)
-                  ButtonSegment(
-                    value: n,
-                    label: Text('$n', key: Key('multi_wheel_layout_$n')),
-                    tooltip: _l.featMwWheels(n),
-                  ),
-              ],
-              selected: {_layout},
-              onSelectionChanged: (v) {
-                final prev = _layout;
-                setState(() => _layout = v.first);
-                for (var i = prev; i < _layout; i++) {
-                  _loadSlot(i);
-                }
-              },
-            ),
+          PrintButton(
+            key: const Key('multi_wheel_print_btn'),
+            size: 20,
+            job: (l) => PrintJob(title: l.featMwTitle, subtitle: _dateText(_jd), sections: [
+              for (var i = 0; i < _layout; i++)
+                if (_data[i] case final d?)
+                  PrintSection('${_labelOf(_sourceFor(i))} · ${_modeLabel(l, _slots[i].mode)}', [
+                    PrintHeading('${_labelOf(_sourceFor(i))} · ${_modeLabel(l, _slots[i].mode)}'),
+                    analysisWheel(
+                      l,
+                      d.analysis,
+                      outer: d.outer.isEmpty ? null : {'planets': d.outer},
+                      hasHouses: _sourceFor(i).hasLocation,
+                      caption: _dateText(_slotJd(i)),
+                      // Two wheels to a page.
+                      maxHeight: _layout == 1 ? 0.72 : 0.46,
+                    ),
+                  ]),
+            ]),
           ),
+          if (!narrow) picker,
         ],
+        // Beside Print it would not fit a phone's bar.
+        bottom: narrow ? PreferredSize(preferredSize: const Size.fromHeight(52), child: picker) : null,
       ),
       body: SafeArea(
         child: Column(

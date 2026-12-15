@@ -13457,4 +13457,448 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get printAction => 'Print';
+
+  @override
+  String get printTitle => 'Print preview';
+
+  @override
+  String get printNothingHere =>
+      'There is nothing to print on this screen yet.';
+
+  @override
+  String get printPreparing => 'Preparing pages…';
+
+  @override
+  String printFailed(String error) {
+    return 'Could not prepare the document: $error';
+  }
+
+  @override
+  String printFooter(String date, int page, int pages) {
+    return 'PARABOLA · $date · Page $page of $pages';
+  }
+
+  @override
+  String printPageOf(int page, int pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String printPreparingPages(int done, int total) {
+    return 'Preparing page $done of $total';
+  }
+
+  @override
+  String get printOpenedInViewer =>
+      'Opened in your PDF viewer. Print from there.';
+
+  @override
+  String get printUnavailable =>
+      'This device has no way to print. Save the PDF instead.';
+
+  @override
+  String printSaved(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get printSavePdf => 'Save as PDF';
+
+  @override
+  String get printPaper => 'Paper';
+
+  @override
+  String get printPortrait => 'Portrait';
+
+  @override
+  String get printLandscape => 'Landscape';
+
+  @override
+  String get printBlackAndWhite => 'Black and white';
+
+  @override
+  String get printInclude => 'Include';
+
+  @override
+  String get printNothingIncluded => 'Choose at least one part to print.';
+
+  @override
+  String get printScreenPicture => 'Picture of the screen';
+
+  @override
+  String get printSecChart => 'Chart';
+
+  @override
+  String get printSecBirth => 'Birth data';
+
+  @override
+  String get printSecPositions => 'Positions';
+
+  @override
+  String get printSecMap => 'Map';
+
+  @override
+  String get printSecFamily => 'Family tree';
+
+  @override
+  String get printSecPeople => 'People';
+
+  @override
+  String get printMajorPeriods => 'Major periods';
+
+  @override
+  String get printSubPeriods => 'Sub-periods';
+
+  @override
+  String get printResults => 'Results';
+
+  @override
+  String get printScript => 'Script';
+
+  @override
+  String get printCalculation => 'Calculation';
+
+  @override
+  String get printRun => 'Calculated';
+
+  @override
+  String get printHits => 'Hits';
+
+  @override
+  String get printDate => 'Date';
+
+  @override
+  String get printTime => 'Time';
+
+  @override
+  String get printPlace => 'Place';
+
+  @override
+  String get printCoordinates => 'Coordinates';
+
+  @override
+  String get printUniversalTime => 'Universal time';
+
+  @override
+  String get printHouseSystem => 'House system';
+
+  @override
+  String get printSystem => 'System';
+
+  @override
+  String get printZodiac => 'Zodiac';
+
+  @override
+  String get printAyanamsa => 'Ayanamsa';
+
+  @override
+  String get printNakshatra => 'Nakshatra';
+
+  @override
+  String get printNakshatraLord => 'Nakshatra lord';
+
+  @override
+  String get printBirthBalance => 'Balance at birth';
+
+  @override
+  String get printNow => 'now';
+
+  @override
+  String get printColPosition => 'Position';
+
+  @override
+  String get printColMotion => 'Motion';
+
+  @override
+  String get printColDeclination => 'Declination';
+
+  @override
+  String get printColCusp => 'Cusp';
+
+  @override
+  String get printColFormula => 'Formula';
+
+  @override
+  String get printColLevel => 'Level';
+
+  @override
+  String get printColNotes => 'Notes';
+
+  @override
+  String get printColPeriod => 'Period';
+
+  @override
+  String get printColYears => 'Years';
+
+  @override
+  String get printColAngle => 'Angle';
+
+  @override
+  String get printColCountry => 'Country';
+
+  @override
+  String get printColDistance => 'Distance';
+
+  @override
+  String get printColLatitude => 'Latitude';
+
+  @override
+  String get printColNear => 'Near';
+
+  @override
+  String get printColDetails => 'Details';
+
+  @override
+  String printDegPerDay(String speed) {
+    return '$speed°/day';
+  }
+
+  @override
+  String printKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get printOutOfBounds => 'out of bounds';
+
+  @override
+  String get printZrPeak => 'peak';
+
+  @override
+  String get printZrPrePeak => 'before the peak';
+
+  @override
+  String get printZrPostPeak => 'after the peak';
+
+  @override
+  String get printZrForeshadowing => 'foreshadowing';
+
+  @override
+  String get printZrLoosing => 'loosing of the bond';
+
+  @override
+  String get printWheelLabel => 'Chart wheel';
+
+  @override
+  String printBiwheelCaption(String outer) {
+    return 'Inner wheel: natal. Outer wheel: $outer.';
+  }
+
+  @override
+  String printPhotoOf(String name) {
+    return 'Photo of $name';
+  }
+
+  @override
+  String get printLocked => 'Locked. Unlock the vault to print this.';
+
+  @override
+  String get printAcgMapLabel => 'World map with planetary lines';
+
+  @override
+  String get printAcgLegend =>
+      'Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.';
+
+  @override
+  String get printAcgPerPlanet => 'One map per planet';
+
+  @override
+  String get printAcgCities => 'Cities near the lines';
+
+  @override
+  String get printAcgParans => 'Parans';
+
+  @override
+  String printFamilyTitle(String name) {
+    return '$name — family tree';
+  }
+
+  @override
+  String printFamilyLabel(int count) {
+    return 'Family tree of $count people';
+  }
+
+  @override
+  String get printFamilyLegend =>
+      'Lines down: parent to child. Double lines: partners. Dashed lines: siblings.';
+
+  @override
+  String get printParents => 'Parents';
+
+  @override
+  String get printPartners => 'Partners';
+
+  @override
+  String get printChildren => 'Children';
+
+  @override
+  String get progTitle => 'Progressions & solar arc';
+
+  @override
+  String get progSubtitle =>
+      'Where the chart has moved to, next to where it began';
+
+  @override
+  String get progSecondary => 'Secondary';
+
+  @override
+  String get progSolarArc => 'Solar arc';
+
+  @override
+  String get progTertiary => 'Tertiary';
+
+  @override
+  String get progMinor => 'Minor';
+
+  @override
+  String get progSecondaryFull => 'Secondary progressions';
+
+  @override
+  String get progSolarArcFull => 'Solar arc directions';
+
+  @override
+  String get progTertiaryFull => 'Tertiary progressions';
+
+  @override
+  String get progMinorFull => 'Minor progressions';
+
+  @override
+  String get progSecondaryHelp =>
+      'One day after birth stands for one year of life.';
+
+  @override
+  String get progSolarArcHelp =>
+      'Every point moves by the distance the progressed Sun has travelled, about one degree a year.';
+
+  @override
+  String get progTertiaryHelp =>
+      'One day after birth stands for one lunar month of life.';
+
+  @override
+  String get progMinorHelp =>
+      'One lunar month after birth stands for one year of life.';
+
+  @override
+  String get progDate => 'Date';
+
+  @override
+  String progAgeValue(String age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get progArc => 'Arc';
+
+  @override
+  String get progProgressedDay => 'Progressed moment';
+
+  @override
+  String get progAYearBack => 'One year back';
+
+  @override
+  String get progAYearOn => 'One year on';
+
+  @override
+  String get progAMonthBack => 'One month back';
+
+  @override
+  String get progAMonthOn => 'One month on';
+
+  @override
+  String get progToday => 'Today';
+
+  @override
+  String get progPickDate => 'Choose a date';
+
+  @override
+  String get progContacts => 'Contacts to the natal chart';
+
+  @override
+  String get progNoContacts =>
+      'No exact contacts within one degree on this date.';
+
+  @override
+  String get progNatalHouse => 'Natal house';
+
+  @override
+  String get progLunations => 'Progressed new and full moons';
+
+  @override
+  String get progNewMoon => 'Progressed new moon';
+
+  @override
+  String get progFullMoon => 'Progressed full moon';
+
+  @override
+  String get progOpenInChart => 'Open in the full chart view';
+
+  @override
+  String get progRelated => 'More timing techniques';
+
+  @override
+  String get progTransits => 'Transits timeline';
+
+  @override
+  String get progProfections => 'Profections';
+
+  @override
+  String get progPrimary => 'Primary directions';
+
+  @override
+  String get progReturns => 'Solar and lunar returns';
+
+  @override
+  String get progZr => 'Zodiacal releasing';
+
+  @override
+  String get progNeedsChart =>
+      'Choose a chart to see its progressions and solar arc.';
+
+  @override
+  String get progNoHouses =>
+      'This chart has no exact time or place, so houses and angles are left out.';
+
+  @override
+  String progFailed(String error) {
+    return 'Could not calculate this date: $error';
+  }
+
+  @override
+  String get progCardHint =>
+      'Secondary, solar arc, tertiary and minor, for any date';
+
+  @override
+  String get printArabicParts => 'Arabic parts';
+
+  @override
+  String get printFixedStars => 'Fixed stars';
+
+  @override
+  String get printAsteroids => 'Asteroids';
+
+  @override
+  String get printOrPdf => 'Print or save as PDF';
+
+  @override
+  String progExactAround(String date) {
+    return 'exact around $date';
+  }
+
+  @override
+  String get printYearSigns => 'Signs through the year';
+
+  @override
+  String get printPeak => 'Exact (UTC)';
+
+  @override
+  String get printDateUtc => 'Date (UTC)';
+
+  @override
+  String get printStartUtc => 'Start (UTC)';
+
+  @override
+  String get printEndUtc => 'End (UTC)';
 }

@@ -1043,7 +1043,8 @@ class ChartWheelPainter extends CustomPainter {
         ],
         stops: const [0.0, 0.55, 1.0],
       ).createShader(Rect.fromCircle(center: center, radius: radius));
-    canvas.drawCircle(center, radius, depthPaint);
+    // On paper it would only be grey ink.
+    if (paletteId != 'paper') canvas.drawCircle(center, radius, depthPaint);
 
     if (op < 0.99) {
       final glassSheen = Paint()

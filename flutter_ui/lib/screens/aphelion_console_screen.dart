@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
@@ -804,12 +806,22 @@ class _AphelionConsoleScreenState extends State<AphelionConsoleScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '${_dryRunResult!['title']} — ${_dryRunResult!['hitCount']} hits in ${_dryRunResult!['durationMs']} ms',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppTheme.text,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${_dryRunResult!['title']} — ${_dryRunResult!['hitCount']} hits in ${_dryRunResult!['durationMs']} ms',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.text,
+                          ),
+                        ),
+                      ),
+                      PrintButton(
+                        key: const Key('script_dry_run_print_btn'),
+                        job: (l) => calculationJob(l, _dryRunResult!),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   Text(

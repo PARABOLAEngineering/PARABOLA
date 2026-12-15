@@ -45,6 +45,7 @@ import 'screens/acg_view_screen.dart';
 import 'screens/chart_defaults_screen.dart';
 import 'screens/lunations_view_screen.dart';
 import 'screens/multi_wheel_workspace_screen.dart';
+import 'screens/progressions_screen.dart';
 import 'screens/sky_calendar_screen.dart';
 import 'screens/pattern_search_screen.dart';
 import 'screens/knowledgebase_screen.dart';
@@ -86,6 +87,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/dasha_view':
       builder = (_) => const DashaViewScreen();
+      break;
+    case '/progressions':
+      builder = (_) => const ProgressionsScreen();
       break;
     case '/acg_view':
       builder = (_) => const ACGViewScreen();

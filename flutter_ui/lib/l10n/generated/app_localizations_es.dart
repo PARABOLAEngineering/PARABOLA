@@ -13713,4 +13713,448 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get printAction => 'Imprimir';
+
+  @override
+  String get printTitle => 'Vista previa de impresión';
+
+  @override
+  String get printNothingHere =>
+      'Todavía no hay nada que imprimir en esta pantalla.';
+
+  @override
+  String get printPreparing => 'Preparando las páginas…';
+
+  @override
+  String printFailed(String error) {
+    return 'No se pudo preparar el documento: $error';
+  }
+
+  @override
+  String printFooter(String date, int page, int pages) {
+    return 'PARABOLA · $date · Página $page de $pages';
+  }
+
+  @override
+  String printPageOf(int page, int pages) {
+    return 'Página $page de $pages';
+  }
+
+  @override
+  String printPreparingPages(int done, int total) {
+    return 'Preparando la página $done de $total';
+  }
+
+  @override
+  String get printOpenedInViewer =>
+      'Se abrió en tu visor de PDF. Imprime desde allí.';
+
+  @override
+  String get printUnavailable =>
+      'Este dispositivo no puede imprimir. Guarda el PDF en su lugar.';
+
+  @override
+  String printSaved(String path) {
+    return 'Guardado en $path';
+  }
+
+  @override
+  String get printSavePdf => 'Guardar como PDF';
+
+  @override
+  String get printPaper => 'Papel';
+
+  @override
+  String get printPortrait => 'Vertical';
+
+  @override
+  String get printLandscape => 'Horizontal';
+
+  @override
+  String get printBlackAndWhite => 'Blanco y negro';
+
+  @override
+  String get printInclude => 'Incluir';
+
+  @override
+  String get printNothingIncluded => 'Elige al menos una parte para imprimir.';
+
+  @override
+  String get printScreenPicture => 'Imagen de la pantalla';
+
+  @override
+  String get printSecChart => 'Carta';
+
+  @override
+  String get printSecBirth => 'Datos de nacimiento';
+
+  @override
+  String get printSecPositions => 'Posiciones';
+
+  @override
+  String get printSecMap => 'Mapa';
+
+  @override
+  String get printSecFamily => 'Árbol genealógico';
+
+  @override
+  String get printSecPeople => 'Personas';
+
+  @override
+  String get printMajorPeriods => 'Períodos mayores';
+
+  @override
+  String get printSubPeriods => 'Subperíodos';
+
+  @override
+  String get printResults => 'Resultados';
+
+  @override
+  String get printScript => 'Guion';
+
+  @override
+  String get printCalculation => 'Cálculo';
+
+  @override
+  String get printRun => 'Calculado';
+
+  @override
+  String get printHits => 'Coincidencias';
+
+  @override
+  String get printDate => 'Fecha';
+
+  @override
+  String get printTime => 'Hora';
+
+  @override
+  String get printPlace => 'Lugar';
+
+  @override
+  String get printCoordinates => 'Coordenadas';
+
+  @override
+  String get printUniversalTime => 'Tiempo universal';
+
+  @override
+  String get printHouseSystem => 'Sistema de casas';
+
+  @override
+  String get printSystem => 'Sistema';
+
+  @override
+  String get printZodiac => 'Zodíaco';
+
+  @override
+  String get printAyanamsa => 'Ayanamsa';
+
+  @override
+  String get printNakshatra => 'Nakshatra';
+
+  @override
+  String get printNakshatraLord => 'Regente del nakshatra';
+
+  @override
+  String get printBirthBalance => 'Saldo al nacer';
+
+  @override
+  String get printNow => 'ahora';
+
+  @override
+  String get printColPosition => 'Posición';
+
+  @override
+  String get printColMotion => 'Movimiento';
+
+  @override
+  String get printColDeclination => 'Declinación';
+
+  @override
+  String get printColCusp => 'Cúspide';
+
+  @override
+  String get printColFormula => 'Fórmula';
+
+  @override
+  String get printColLevel => 'Nivel';
+
+  @override
+  String get printColNotes => 'Notas';
+
+  @override
+  String get printColPeriod => 'Período';
+
+  @override
+  String get printColYears => 'Años';
+
+  @override
+  String get printColAngle => 'Ángulo';
+
+  @override
+  String get printColCountry => 'País';
+
+  @override
+  String get printColDistance => 'Distancia';
+
+  @override
+  String get printColLatitude => 'Latitud';
+
+  @override
+  String get printColNear => 'Cerca de';
+
+  @override
+  String get printColDetails => 'Detalles';
+
+  @override
+  String printDegPerDay(String speed) {
+    return '$speed°/día';
+  }
+
+  @override
+  String printKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get printOutOfBounds => 'fuera de límites';
+
+  @override
+  String get printZrPeak => 'culminación';
+
+  @override
+  String get printZrPrePeak => 'antes de la culminación';
+
+  @override
+  String get printZrPostPeak => 'después de la culminación';
+
+  @override
+  String get printZrForeshadowing => 'presagio';
+
+  @override
+  String get printZrLoosing => 'liberación del vínculo';
+
+  @override
+  String get printWheelLabel => 'Rueda de la carta';
+
+  @override
+  String printBiwheelCaption(String outer) {
+    return 'Rueda interior: natal. Rueda exterior: $outer.';
+  }
+
+  @override
+  String printPhotoOf(String name) {
+    return 'Foto de $name';
+  }
+
+  @override
+  String get printLocked => 'Bloqueado. Desbloquea la bóveda para imprimirlo.';
+
+  @override
+  String get printAcgMapLabel => 'Mapamundi con líneas planetarias';
+
+  @override
+  String get printAcgLegend =>
+      'Líneas continuas: Medio Cielo y Ascendente. Líneas discontinuas: Fondo del Cielo y Descendente. Los círculos pequeños marcan dónde estaba cada planeta en el cenit. El anillo doble marca el lugar de nacimiento.';
+
+  @override
+  String get printAcgPerPlanet => 'Un mapa por planeta';
+
+  @override
+  String get printAcgCities => 'Ciudades cerca de las líneas';
+
+  @override
+  String get printAcgParans => 'Paranes';
+
+  @override
+  String printFamilyTitle(String name) {
+    return '$name — árbol genealógico';
+  }
+
+  @override
+  String printFamilyLabel(int count) {
+    return 'Árbol genealógico de $count personas';
+  }
+
+  @override
+  String get printFamilyLegend =>
+      'Líneas hacia abajo: de progenitor a hijo. Líneas dobles: parejas. Líneas discontinuas: hermanos.';
+
+  @override
+  String get printParents => 'Progenitores';
+
+  @override
+  String get printPartners => 'Parejas';
+
+  @override
+  String get printChildren => 'Hijos';
+
+  @override
+  String get progTitle => 'Progresiones y arco solar';
+
+  @override
+  String get progSubtitle =>
+      'Hacia dónde se ha movido la carta, junto a su punto de partida';
+
+  @override
+  String get progSecondary => 'Secundarias';
+
+  @override
+  String get progSolarArc => 'Arco solar';
+
+  @override
+  String get progTertiary => 'Terciarias';
+
+  @override
+  String get progMinor => 'Menores';
+
+  @override
+  String get progSecondaryFull => 'Progresiones secundarias';
+
+  @override
+  String get progSolarArcFull => 'Direcciones por arco solar';
+
+  @override
+  String get progTertiaryFull => 'Progresiones terciarias';
+
+  @override
+  String get progMinorFull => 'Progresiones menores';
+
+  @override
+  String get progSecondaryHelp =>
+      'Un día después del nacimiento equivale a un año de vida.';
+
+  @override
+  String get progSolarArcHelp =>
+      'Cada punto avanza la distancia recorrida por el Sol progresado, cerca de un grado al año.';
+
+  @override
+  String get progTertiaryHelp =>
+      'Un día después del nacimiento equivale a un mes lunar de vida.';
+
+  @override
+  String get progMinorHelp =>
+      'Un mes lunar después del nacimiento equivale a un año de vida.';
+
+  @override
+  String get progDate => 'Fecha';
+
+  @override
+  String progAgeValue(String age) {
+    return 'Edad $age';
+  }
+
+  @override
+  String get progArc => 'Arco';
+
+  @override
+  String get progProgressedDay => 'Momento progresado';
+
+  @override
+  String get progAYearBack => 'Un año atrás';
+
+  @override
+  String get progAYearOn => 'Un año adelante';
+
+  @override
+  String get progAMonthBack => 'Un mes atrás';
+
+  @override
+  String get progAMonthOn => 'Un mes adelante';
+
+  @override
+  String get progToday => 'Hoy';
+
+  @override
+  String get progPickDate => 'Elegir una fecha';
+
+  @override
+  String get progContacts => 'Contactos con la carta natal';
+
+  @override
+  String get progNoContacts =>
+      'No hay contactos exactos a menos de un grado en esta fecha.';
+
+  @override
+  String get progNatalHouse => 'Casa natal';
+
+  @override
+  String get progLunations => 'Lunas nuevas y llenas progresadas';
+
+  @override
+  String get progNewMoon => 'Luna nueva progresada';
+
+  @override
+  String get progFullMoon => 'Luna llena progresada';
+
+  @override
+  String get progOpenInChart => 'Abrir en la vista completa de la carta';
+
+  @override
+  String get progRelated => 'Más técnicas predictivas';
+
+  @override
+  String get progTransits => 'Línea de tiempo de tránsitos';
+
+  @override
+  String get progProfections => 'Profecciones';
+
+  @override
+  String get progPrimary => 'Direcciones primarias';
+
+  @override
+  String get progReturns => 'Revoluciones solares y lunares';
+
+  @override
+  String get progZr => 'Liberación zodiacal';
+
+  @override
+  String get progNeedsChart =>
+      'Elige una carta para ver sus progresiones y su arco solar.';
+
+  @override
+  String get progNoHouses =>
+      'Esta carta no tiene hora o lugar exactos, así que se omiten las casas y los ángulos.';
+
+  @override
+  String progFailed(String error) {
+    return 'No se pudo calcular esta fecha: $error';
+  }
+
+  @override
+  String get progCardHint =>
+      'Secundarias, arco solar, terciarias y menores, para cualquier fecha';
+
+  @override
+  String get printArabicParts => 'Partes arábigas';
+
+  @override
+  String get printFixedStars => 'Estrellas fijas';
+
+  @override
+  String get printAsteroids => 'Asteroides';
+
+  @override
+  String get printOrPdf => 'Imprimir o guardar como PDF';
+
+  @override
+  String progExactAround(String date) {
+    return 'exacto hacia $date';
+  }
+
+  @override
+  String get printYearSigns => 'Signos durante el año';
+
+  @override
+  String get printPeak => 'Exacto (UTC)';
+
+  @override
+  String get printDateUtc => 'Fecha (UTC)';
+
+  @override
+  String get printStartUtc => 'Inicio (UTC)';
+
+  @override
+  String get printEndUtc => 'Fin (UTC)';
 }

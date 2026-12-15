@@ -13,6 +13,9 @@ import '../feature_gates.dart';
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import 'create_case_screen.dart';
@@ -607,6 +610,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     });
   }
 
+  /// The family tab prints the tree; every other tab offers the whole case,
+  /// part by part.
+  Future<PrintJob?> _printJob(AppLocalizations l) async {
+    final data = _caseData, id = _caseId;
+    if (data == null || id == null) return null;
+    return _tabController.index == _familyTabIndex
+        ? familyTreeJob(l, data, id)
+        : caseJob(l, data, id);
+  }
+
+  static const _familyTabIndex = 5;
+
   String _displayChartTitle(Map<String, dynamic> ch) {
     final caseTitle = (_caseData?['title'] as String?)?.trim() ?? '';
     final chLabel = (ch['label'] as String?)?.trim() ?? 'Chart';
@@ -1186,7 +1201,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PrintScope(job: _printJob, child: _buildPage(context));
+
+  Widget _buildPage(BuildContext context) {
     final title = (_caseData?['title'] as String?) ?? 'CASE WORKSPACE';
 
     return Scaffold(
@@ -1198,6 +1215,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         ),
         actions: [
           const LanguageQuickToggleButton(),
+          // Phones have no room for it here; it is in the menu on every screen.
+          if (_caseData != null && _caseId != null && MediaQuery.sizeOf(context).width >= 600)
+            IconButton(
+              key: const Key('case_print_btn'),
+              tooltip: l10nOf(context).printAction,
+              icon: Icon(PIcons.print_rounded, color: AppTheme.secondary, size: 18),
+              onPressed: () => showPrintSheet(context, _printJob),
+            ),
           IconButton(
             tooltip: l10nOf(context).caseWsOpenPlanetarium,
             style: IconButton.styleFrom(
@@ -1293,9 +1318,12 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 await showChartWallpaperSheet(context);
               } else if (v == 'lenses') {
                 await showTraditionLensesSheet(context);
+              } else if (v == 'print') {
+                await showPrintSheet(context, _printJob);
               } else if (v == 'export_send_case' && _caseId != null) {
                 await showExportAndSendSheet(
                   context,
+                  printJob: (l) => caseJob(l, _caseData!, _caseId!),
                   artifactKind: 'case',
                   title: title,
                   caseId: _caseId,
@@ -1329,6 +1357,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   value: 'share_case',
                   child: Text(l10nOf(context).caseWsMenuShareCase),
                 ),
+              PopupMenuItem(
+                key: const Key('workspace_menu_print'),
+                value: 'print',
+                child: Text(l10nOf(context).printAction),
+              ),
               PopupMenuItem(
                 key: const Key('workspace_menu_export_send'),
                 value: 'export_send_case',
@@ -1596,6 +1629,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             links: _caseList('familyLinks'),
                             onCaseChanged: (c) => setState(() => _caseData = c),
                             onOpenChart: _openChart,
+                            onPrint: () => showPrintSheet(context, _printJob),
                           ),
                           CaseSheetsView(
                             caseId: _caseId ?? '',
@@ -2171,6 +2205,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             ),
                           ),
                         ],
+                        IconButton(
+                          key: Key('case_chart_print_$cid'),
+                          tooltip: l10nOf(context).printAction,
+                          visualDensity: AppDensity.compact,
+                          icon: Icon(PIcons.print_rounded, size: 17, color: AppTheme.textMuted),
+                          onPressed: () => showPrintSheet(
+                              context, (l) => savedChartJob(l, ch, caseId: _caseId, media: _media)),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -2269,6 +2311,16 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             borderColor:
                                 AppTheme.secondary.withValues(alpha: 0.4),
                             onPressed: () => _openYearBreakdown(ch),
+                          ),
+                        if (precision != 'year_only' && ch['month'] != null)
+                          _chartActionButton(
+                            key: Key('case_chart_progressions_$cid'),
+                            icon: PIcons.trending_up_rounded,
+                            label: l10nOf(context).progTitle,
+                            foregroundColor: AppTheme.primary,
+                            borderColor: AppTheme.primary.withValues(alpha: 0.4),
+                            onPressed: () => Navigator.pushNamed(context, '/progressions',
+                                arguments: _chartToViewArgs(ch)),
                           ),
                         _chartActionButton(
                           icon: PIcons.timeline_rounded,
@@ -4555,11 +4607,18 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   compact: false,
                                 ),
                                 IconButton(
+                                  key: Key('case_calc_print_$calcId'),
+                                  tooltip: l10nOf(context).printAction,
+                                  icon: Icon(PIcons.print_rounded, size: 18, color: AppTheme.primary),
+                                  onPressed: () => showPrintSheet(context, (l) => calculationJob(l, calc)),
+                                ),
+                                IconButton(
                                   tooltip: l10nOf(context).caseWsExportCalc,
                                   icon: Icon(PIcons.ios_share_rounded,
                                       size: 18, color: AppTheme.primary),
                                   onPressed: () => showExportAndSendSheet(
                                     context,
+                                    printJob: (l) => calculationJob(l, calc),
                                     artifactKind: 'calculation',
                                     title: '${calc['title']}',
                                     caseId: _caseId,

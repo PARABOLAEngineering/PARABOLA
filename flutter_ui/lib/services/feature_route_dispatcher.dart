@@ -110,6 +110,25 @@ class FeatureRouteDispatcher {
         label: title,
       ),
     );
+    if (featureId == 'progressions_solar_arc') {
+      // Its own screen: date controls, biwheel and contacts. The Observatory
+      // page of the same name keeps the returns.
+      await Navigator.pushNamed(
+        context,
+        '/progressions',
+        arguments: jdUt == null
+            ? null
+            : {
+                'jdUt': jdUt,
+                'lat': resolvedLat,
+                'lon': resolvedLon,
+                'hsys': resolvedHsys,
+                'siderealAyanamsa': ?ayanamsa,
+                'label': ?chartName,
+              },
+      );
+      return;
+    }
     await Navigator.pushNamed(
       context,
       '/observatory',

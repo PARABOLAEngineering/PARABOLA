@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import '../services/platform_service.dart';
@@ -602,7 +604,14 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
           _l.featPsTitle,
           overflow: TextOverflow.ellipsis,
         ),
-        actions: const [LanguageQuickToggleButton()],
+        actions: [
+          const LanguageQuickToggleButton(),
+          if (asMapList(_searchResult?['matches']).isNotEmpty)
+            PrintButton(
+              key: const Key('pattern_search_print_btn'),
+              job: (l) => dataJob(l, title: l.featPsTitle, data: _searchResult!, landscape: true),
+            ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,

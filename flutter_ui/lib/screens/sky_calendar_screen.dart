@@ -5,6 +5,9 @@ import 'package:intl/intl.dart';
 
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
+import '../utils/civil_time.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 
 import '../ffi_bridge.dart';
@@ -279,6 +282,21 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
             icon: Icon(_agenda ? PIcons.calendar_month_rounded : PIcons.checklist_rounded),
             onPressed: () => setState(() => _agenda = !_agenda),
           ),
+          if (_events.isNotEmpty)
+            PrintButton(
+              key: const Key('sky_calendar_print'),
+              size: 22,
+              color: IconTheme.of(context).color,
+              job: (l) => eventsJob(
+                l,
+                title: [l.featSkyTitle, _monthFmt.format(_month)].join(' — '),
+                columns: [l.printDate, l.printTime, l.caseCreateRoleEvent],
+                rows: [
+                  for (final e in _events)
+                    [formatCivilDate(_localOf(e)), _time(context, e), localizeAstroPhrase(l, '${e['label']}')],
+                ],
+              ),
+            ),
           IconButton(
             key: const Key('sky_calendar_export'),
             tooltip: l.featSkyExportTooltip,

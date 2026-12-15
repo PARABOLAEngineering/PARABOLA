@@ -27,6 +27,7 @@ const kKeyActions = <KeyAction>[
   KeyAction('app.save_moment', 'Save this moment', 'General', KeyScope.app, ['mod+shift+s']),
   KeyAction('app.compatibility', 'Check compatibility with…', 'Connections', KeyScope.app, ['mod+shift+c']),
   KeyAction('app.add_person', 'Add a person from birth details', 'Connections', KeyScope.app, ['mod+shift+p']),
+  KeyAction('app.print', 'Print this screen', 'General', KeyScope.app, ['mod+p']),
   KeyAction('app.new_case', 'New case', 'General', KeyScope.app, ['mod+n']),
   KeyAction('app.search', 'Search cases', 'General', KeyScope.app, ['mod+f', '/']),
   KeyAction('app.tab_now', 'Go to Now', 'Navigate', KeyScope.app, ['alt+0']),

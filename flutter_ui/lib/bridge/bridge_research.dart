@@ -529,6 +529,9 @@ extension ParabolaResearchBridge on ParabolaBridge {
     int? siderealAyanamsa,
     /// 'secondary' (day = year), 'tertiary' (day = sidereal month) or 'minor' (month = year).
     String rate = 'secondary',
+    /// 'quotidian' (cast for the progressed moment) or 'solar_arc' (natal MC
+    /// moved by the arc, Ascendant and cusps derived from it).
+    String angles = 'quotidian',
   }) =>
       dispatchResearchAsync({
         'op': 'secondary_progression',
@@ -539,6 +542,18 @@ extension ParabolaResearchBridge on ParabolaBridge {
         'hsys': hsys,
         'sidereal_ayanamsa': ?siderealAyanamsa,
         'rate': rate,
+        'angles': angles,
+      });
+
+  /// New and full moons of the secondary-progressed Moon, by age.
+  Future<Map<String, dynamic>> getProgressedLunations({
+    required double birthJdUt,
+    double spanYears = 100,
+  }) =>
+      dispatchResearchAsync({
+        'op': 'progressed_lunations',
+        'birth_jd_ut': birthJdUt,
+        'span_years': spanYears,
       });
 
   /// Valens decennials, lord of the orb and Gauquelin sectors.

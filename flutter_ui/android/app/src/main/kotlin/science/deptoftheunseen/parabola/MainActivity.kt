@@ -31,6 +31,7 @@ import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
+import android.print.PrintManager
 import android.provider.ContactsContract
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
@@ -447,6 +448,22 @@ class MainActivity : FlutterActivity() {
                     result.success(false)
                 } catch (_: Throwable) {
                     result.success(false)
+                }
+            }
+
+            "printPdf" -> {
+                val file = File(call.argument<String>("path") ?: "")
+                val title = call.argument<String>("title") ?: "PARABOLA"
+                val printer = getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                if (!file.isFile || printer == null) {
+                    result.success(false)
+                } else {
+                    try {
+                        printer.print(title, PdfFilePrintAdapter(file, title), null)
+                        result.success(true)
+                    } catch (_: Throwable) {
+                        result.success(false)
+                    }
                 }
             }
 

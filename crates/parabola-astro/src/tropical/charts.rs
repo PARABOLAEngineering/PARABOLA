@@ -6,15 +6,16 @@ use laminar_one::bindings::{
     SE_SUN, SE_URANUS, SE_VENUS, SEFLG_SWIEPH, swe_azalt, swe_houses_armc,
 };
 use laminar_one::geom::{
-    brent_root_angle_offset, mod_360, shortest_separation_deg, signed_angle_diff_deg,
+    antiscia_deg, brent_root_angle_offset, contra_antiscia_deg, mod_360, shortest_separation_deg, signed_angle_diff_deg,
 };
 use laminar_one::sidereal::SiderealConfig;
 use serde::{Deserialize, Serialize};
 
 use crate::analysis::{
     FullChartAnalysis, compute_full_chart_analysis_with_options,
-    compute_planet_kinematics_with_sidereal,
+    compute_planet_kinematics_with_sidereal, house_for_longitude, nakshatra_fields, traditional_dignity,
 };
+use crate::zodiac::ZodiacPosition;
 use crate::dasha::jd_to_iso_utc;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -617,6 +618,19 @@ pub enum ProgressionRate {
     Minor,
 }
 
+/// How the angles and houses of a progressed chart are found.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProgressedAngles {
+    /// Cast for the progressed moment itself: the MC makes a full turn for each
+    /// day of progression (each year of life, for secondary progressions).
+    #[default]
+    Quotidian,
+    /// The natal MC moved by the solar arc in longitude, with the Ascendant and
+    /// cusps derived from it at the birthplace: what most chart software shows.
+    SolarArc,
+}
+
 const SIDEREAL_MONTH_DAYS: f64 = 27.321_661;
 
 /// Ephemeris JD the progressed chart is cast for.
@@ -639,7 +653,17 @@ pub fn compute_secondary_progression_chart(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
 ) -> Result<FullChartAnalysis, String> {
-    compute_progression_chart(birth_jd_ut, target_jd_ut, lat, lon, hsys, sidereal_ayanamsa, sidereal_config, ProgressionRate::Secondary)
+    compute_progression_chart(
+        birth_jd_ut,
+        target_jd_ut,
+        lat,
+        lon,
+        hsys,
+        sidereal_ayanamsa,
+        sidereal_config,
+        ProgressionRate::Secondary,
+        ProgressedAngles::Quotidian,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -652,18 +676,73 @@ pub fn compute_progression_chart(
     sidereal_ayanamsa: Option<i32>,
     sidereal_config: Option<&SiderealConfig>,
     rate: ProgressionRate,
+    angles: ProgressedAngles,
 ) -> Result<FullChartAnalysis, String> {
-    let prog_jd = progressed_jd(birth_jd_ut, target_jd_ut, rate);
-    compute_full_chart_analysis_with_options(
-        prog_jd,
-        lat,
-        lon,
-        hsys,
-        sidereal_ayanamsa,
-        sidereal_config,
-        &[],
-        None,
-    )
+    let cast = |jd: f64| {
+        compute_full_chart_analysis_with_options(jd, lat, lon, hsys, sidereal_ayanamsa, sidereal_config, &[], None)
+    };
+    let mut out = cast(progressed_jd(birth_jd_ut, target_jd_ut, rate))?;
+    if angles == ProgressedAngles::SolarArc {
+        let natal = cast(birth_jd_ut)?;
+        let arc = mod_360(sun_lon(&out)? - sun_lon(&natal)?);
+        set_angles_from_mc(&mut out, mod_360(natal.mc + arc));
+    }
+    Ok(out)
+}
+
+fn sun_lon(chart: &FullChartAnalysis) -> Result<f64, String> {
+    chart
+        .planets
+        .iter()
+        .find(|p| p.id == SE_SUN as i32)
+        .map(|p| p.lon)
+        .ok_or_else(|| "Chart has no Sun".to_string())
+}
+
+/// Replaces a chart's angles, cusps and house placements with those of the
+/// place and house system of `chart` when `mc` (in the chart's zodiac) culminates.
+fn set_angles_from_mc(chart: &mut FullChartAnalysis, mc: f64) {
+    let aya = chart.ayanamsa_deg;
+    let eps = chart.true_obliquity_deg;
+    let trop_mc = mod_360(mc + aya).to_radians();
+    let armc = mod_360((trop_mc.sin() * eps.to_radians().cos()).atan2(trop_mc.cos()).to_degrees());
+    let requested = chart.hsys.trim().chars().next().unwrap_or('P').to_ascii_uppercase();
+    let mut cusps = [0.0f64; 13];
+    let mut ascmc = [0.0f64; 10];
+    // Quadrant systems are undefined near the poles; Porphyry always works.
+    for h in [requested, 'O'] {
+        let rc = unsafe {
+            swe_houses_armc(armc, chart.lat, eps, h as i32, cusps.as_mut_ptr(), ascmc.as_mut_ptr())
+        };
+        if rc >= 0 {
+            break;
+        }
+    }
+    chart.armc = armc;
+    chart.asc = mod_360(ascmc[0] - aya);
+    chart.mc = mc;
+    chart.dsc = mod_360(chart.asc + 180.0);
+    chart.ic = mod_360(chart.mc + 180.0);
+    chart.vertex = mod_360(ascmc[3] - aya);
+    for c in cusps.iter_mut().skip(1) {
+        *c = mod_360(*c - aya);
+    }
+    if requested == 'W' {
+        // Whole signs follow the rising sign of the chart's own zodiac.
+        let first = (chart.asc / 30.0).floor() * 30.0;
+        for (i, c) in cusps.iter_mut().enumerate().skip(1) {
+            *c = mod_360(first + 30.0 * (i as f64 - 1.0));
+        }
+    }
+    if chart.cusps.len() == cusps.len() {
+        chart.cusps = cusps.to_vec();
+    }
+    for p in &mut chart.planets {
+        p.house = house_for_longitude(p.lon, requested, chart.asc, &cusps);
+    }
+    for l in &mut chart.lots {
+        l.house = house_for_longitude(l.lon, requested, chart.asc, &cusps);
+    }
 }
 
 pub fn compute_solar_arc_chart(
@@ -693,14 +772,31 @@ pub fn compute_solar_arc_chart(
     out.mc = mod_360(out.mc + arc);
     out.dsc = mod_360(out.dsc + arc);
     out.ic = mod_360(out.ic + arc);
-    for c in &mut out.cusps {
+    out.vertex = mod_360(out.vertex + arc);
+    // Index 0 of the cusp list is unused padding.
+    for c in out.cusps.iter_mut().skip(1) {
         *c = mod_360(*c + arc);
     }
     for p in &mut out.planets {
         p.lon = mod_360(p.lon + arc);
-        let sign_idx = ((p.lon / 30.0).floor() as usize) % 12;
-        p.sign_index = sign_idx as u8;
-        p.sign_name = crate::zodiac::sign_name(sign_idx).to_string();
+        let z = ZodiacPosition::from_lon(p.lon);
+        p.sign_index = z.sign as u8;
+        p.sign_name = format!("{:?}", z.sign);
+        (p.deg, p.min, p.sec) = (z.degrees, z.minutes, z.seconds);
+        p.dignity = traditional_dignity(p.id, z.sign);
+        p.antiscion_lon = antiscia_deg(p.lon);
+        p.contra_antiscion_lon = contra_antiscia_deg(p.lon);
+        if p.nakshatra.is_some() {
+            (p.nakshatra, p.nakshatra_index, p.nakshatra_pada, p.nakshatra_lord) =
+                nakshatra_fields(true, p.lon);
+        }
+    }
+    for l in &mut out.lots {
+        l.lon = mod_360(l.lon + arc);
+        let z = ZodiacPosition::from_lon(l.lon);
+        l.sign_index = z.sign as u8;
+        l.sign_name = format!("{:?}", z.sign);
+        (l.deg, l.min, l.sec) = (z.degrees, z.minutes, z.seconds);
     }
     out.zodiac_mode = format!("{} • Solar Arc ({arc:.2}°)", out.zodiac_mode);
     Ok(out)
@@ -762,6 +858,47 @@ mod tests {
         assert!((sec.jd_ut - (j2k + 10.0)).abs() < 0.02);
         let sa = compute_solar_arc_chart(&nyc, j2k + 10.0 * 365.2422, None, None).unwrap();
         assert!(sa.zodiac_mode.contains("Solar Arc"));
+        // Directed bodies carry their directed degree, not the natal one.
+        for p in &sa.planets {
+            let in_sign = p.deg as f64 + p.min as f64 / 60.0 + p.sec as f64 / 3600.0;
+            assert!((in_sign - p.lon % 30.0).abs() < 1.0 / 3600.0 + 1e-6, "{}: {in_sign} vs {}", p.name, p.lon);
+            assert_eq!(p.sign_index as usize, (p.lon / 30.0) as usize);
+        }
+
+        // Solar-arc angles: MC = natal MC + arc (as in the directed chart), and
+        // the Ascendant advances with it instead of spinning once a year.
+        for target in [10.0, 10.5] {
+            let target_jd = j2k + target * 365.2422;
+            let prog = compute_progression_chart(
+                j2k, target_jd, 40.71, -74.01, "P", None, None,
+                ProgressionRate::Secondary, ProgressedAngles::SolarArc,
+            )
+            .unwrap();
+            let directed = compute_solar_arc_chart(&nyc, target_jd, None, None).unwrap();
+            assert!(shortest_separation_deg(prog.mc, directed.mc) < 1e-6);
+            assert!(shortest_separation_deg(prog.asc, nyc.asc) < 25.0, "ASC {} vs {}", prog.asc, nyc.asc);
+            assert!(shortest_separation_deg(prog.cusps[10], prog.mc) < 1e-6);
+            assert!(shortest_separation_deg(prog.cusps[1], prog.asc) < 1e-6);
+        }
+        // At birth both methods give the natal angles, in either zodiac.
+        for aya in [None, Some(1)] {
+            for h in ["P", "W"] {
+                let natal = compute_full_chart_analysis_with_options(j2k, 40.71, -74.01, h, aya, None, &[], None).unwrap();
+                let at_birth = compute_progression_chart(
+                    j2k, j2k, 40.71, -74.01, h, aya, None,
+                    ProgressionRate::Secondary, ProgressedAngles::SolarArc,
+                )
+                .unwrap();
+                assert!(shortest_separation_deg(at_birth.asc, natal.asc) < 0.01, "{h} {aya:?}");
+                for i in 1..=12 {
+                    assert!(shortest_separation_deg(at_birth.cusps[i], natal.cusps[i]) < 0.01, "{h} {aya:?} cusp {i}");
+                }
+                assert_eq!(
+                    at_birth.planets.iter().map(|p| p.house).collect::<Vec<_>>(),
+                    natal.planets.iter().map(|p| p.house).collect::<Vec<_>>()
+                );
+            }
+        }
         let reloc = compute_relocation_chart(j2k, 35.68, 139.65, "P", None, None).unwrap();
         assert_ne!(reloc.asc, nyc.asc);
         let dial = compute_uranian_90_dial_rich(&nyc, 1.5);

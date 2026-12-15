@@ -4,6 +4,18 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Added (printing)
+- **Print or save as PDF, from almost anywhere**: charts (the wheel exactly as shown, including outer rings and square Vedic charts, with birth data and photo), family trees (photos, birth date, time and place, Sun, Moon and Ascendant), zodiacal releasing, dashas, progressions and solar arc, flat astrocartography maps redrawn for paper with every line labelled, PowerGlove calculations with every hit, Observatory results, year ephemeris, sky calendar, lunations, pattern search, multi-wheel, Human Design, and whole cases. A preview shows the real pages; parts can be left out, and paper size, orientation and black and white are chosen there. Ctrl/Cmd+P and File ▸ Print work on every screen; one without its own layout prints as a picture.
+- Android, iOS and macOS open the system print dialog. On Windows and Linux the PDF opens in the default viewer, which prints it. Pages are images, so every script and glyph prints correctly, but text in the PDF cannot be selected.
+- HTML exports (`parabola export … --format html`) carry print styles.
+
+### Added (progressions and solar arc together)
+- **Progressions & solar arc has its own screen** (`/progressions`): secondary, solar arc, tertiary and minor progressions around the natal wheel for any date, with contacts to the natal chart and when they are exact, natal and moved positions side by side, and progressed new and full moons. It opens from a card on the chart screen, the techniques menu, each chart in a case, the Tools tab, and search.
+- **Solar-arc angles for progressed charts**: `secondary_progression` takes `angles: "solar_arc"` (CLI `parabola tropical progressed --solar-arc-angles`). The default is unchanged.
+
+### Fixed (solar arc)
+- Directed bodies and lots in `solar_arc_directions` kept their natal degrees, dignity and antiscia beside the directed longitude. All now follow the directed position.
+
 ### Changed (chronology: Swiss Ephemeris 3.00/3.00.01/3.01.00 parity)
 - **Reference and core moved to the Swiss Ephemeris 3 release line**: `scripts/fetch_reference_swisseph.sh` now pins `aloistr/swisseph3` tag `v3.01.00` (`62dd0c9`) and rebuilds the black-box reference via `libswe.a` + relink. The core adopts the SE3 behaviour verified black-box: `swe_calc`/`swe_calc_ut` raw defaults and return flags (`SEFLG_MOSEPH` aliases `SWIEPH`), heliocentric apparent aberration for planets/Moon/Earth/asteroids/Centaurs (with `NOABERR` exempt for the Sun, lunar/fictitious points and `NOABERR` requests), fixed-star 3D space-motion distances/radial speeds and spherical-derived Cartesian velocities, corrected SE3 flag constants (`DPSIDEPS_1980`/`JPLHOR`, `JPLHOR_APPROX`, `CENTER_BODY`), and SE3 `swe_close` / tidal / user-ΔT / astro-model state semantics. Updates the ΔT 2020 long-term/annual-table/future-wing path to the SE3 reference, including late `swe_deltat.txt` discovery.
 - **SE3 fixed-star catalog and photometry**: clean-room FK6/anchor catalog now carries the SE3-compatible Vega radial velocity (-20.6 km/s), Galactic Center (`SgrA*` alias), Rigil Kentaurus, and updated Polaris/Antares anchors; fixed-star load works on first call without `swe_set_ephe_path`, and heliocentric fixed-star parallax is order-independent. `swe_pheno_ut` implements the SE3 photometric phase/diameter rules for Sun through Pluto, Moon branches, Saturn ring tilt (zero on opposite ring sides), asteroids/Centaurs and fictitious bodies; `swe_rise_trans` and related helpers no longer mutate the global topographic position; Kronos uses 64.81690 AU.

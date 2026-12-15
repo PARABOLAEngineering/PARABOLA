@@ -169,11 +169,15 @@ as a CLI subcommand and Observatory panel.
 - **Secondary progression** (`compute_secondary_progression_chart`): the
   day-for-a-year key, 1 ephemeris day after birth = 1 tropical year of life
   (`age_days = (target_jd − birth_jd) / 365.24219878`). Houses are recomputed at
-  the progressed moment for the birthplace. Intent `secondary_progression`;
-  CLI `parabola tropical progressed`.
+  the progressed moment for the birthplace by default ("quotidian" angles, which
+  turn once per year of life). `angles: "solar_arc"` (CLI `--solar-arc-angles`)
+  moves the natal MC by the solar arc in longitude instead and derives the
+  Ascendant and cusps from it; the Progressions screen uses this, as most chart
+  software does. Intent `secondary_progression`; CLI `parabola tropical progressed`.
 - **Solar arc directions** (`compute_solar_arc_chart`): the progressed Sun's
-  day-for-a-year displacement is added to every natal body; natal houses and
-  angles are retained so directed bodies can be read against the radix.
+  day-for-a-year displacement is added to every natal body, lot, angle and cusp.
+  Compare with the natal chart's own houses to read directed bodies against the
+  radix.
 - **Explicit returns** (`compute_planet_return`): a root find on the body's
   longitude against its natal value, backed off by a body-specific orbital
   period. Works for Sun, Moon, Mercury … Pluto, not just the luminaries. Intent

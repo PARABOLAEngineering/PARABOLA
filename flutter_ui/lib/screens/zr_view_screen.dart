@@ -1,7 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../l10n/astro_names.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
+import '../utils/civil_time.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
 import '../widgets/chart_context_selector_bar.dart';
@@ -562,6 +566,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                 color: AppTheme.primary,
               ),
             ),
+          if (!_loading && _l1.isNotEmpty) PrintButton(key: const Key('zr_print_btn'), job: _printJob),
           if (!_loading && _l1.isNotEmpty)
             IconButton(
               key: const Key('zr_export_send_btn'),
@@ -575,6 +580,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
               onPressed: () {
                 showExportAndSendSheet(
                   context,
+                  printJob: _printJob,
                   artifactKind: 'zr',
                   title: 'ZR • ${kLotNames[_lotIndex]}',
                   caseId: _caseId,
@@ -595,6 +601,15 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       body: _buildBody(),
     );
   }
+
+  PrintJob _printJob(AppLocalizations l) => zrJob(
+        l,
+        title: [resolveChartTitle(_args, fallback: ''), l.progZr].where((s) => s.isNotEmpty).join(' — '),
+        subtitle: localizeAstroName(l, kLotNames[_lotIndex]),
+        periods: _l1,
+        childrenOf: (p) => _childrenOf[_periodKey(p)] ?? const [],
+        date: formatJdDay,
+      );
 
   Widget _buildLotSelector() {
     return SingleChildScrollView(

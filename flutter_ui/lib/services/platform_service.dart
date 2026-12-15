@@ -412,6 +412,18 @@ class WidgetPlatformCapabilities {
   }
 }
 
+/// What happened to a document sent to print.
+enum PrintOutcome {
+  /// The system print dialog opened.
+  dialog,
+
+  /// The PDF opened in a viewer; printing continues there.
+  viewer,
+
+  /// Neither was possible.
+  unavailable,
+}
+
 /// Platform integration service wrapping native Android/iOS/macOS/Windows
 /// intents (Quick Share / AirDrop `.parabola` sharing, external TV/Cast
 /// secondary display & remote control, SAF/OpenPanel file picker, QR scanner,
@@ -701,6 +713,7 @@ class ParabolaPlatformService {
     openExternalUrlOverride = null;
     dispatchNotificationOverride = null;
     saveDocumentOverride = null;
+    printPdfOverride = null;
     pickDirectoryOverride = null;
     icloudStatusOverride = null;
     icloudSaveOverride = null;
@@ -1747,6 +1760,30 @@ end if
     return _launchDesktopTarget(path);
   }
 
+  @visibleForTesting
+  Future<PrintOutcome> Function(String path, String title)? printPdfOverride;
+
+  /// Hands a PDF to the system print dialog (Android, iOS, macOS). Windows and
+  /// Linux have no print dialog a plain app can open for a PDF, so the file
+  /// opens in the user's PDF viewer, which has one.
+  Future<PrintOutcome> printPdf(String path, {required String title}) async {
+    if (printPdfOverride != null) return printPdfOverride!(path, title);
+    if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS) {
+      try {
+        final ok = await _channel.invokeMethod<bool>('printPdf', {
+          'path': path,
+          'title': title,
+        });
+        if (ok == true) return PrintOutcome.dialog;
+      } catch (_) {
+        // No print service: fall back to a viewer below.
+      }
+    }
+    return await openFile(path, mimeType: 'application/pdf')
+        ? PrintOutcome.viewer
+        : PrintOutcome.unavailable;
+  }
+
   /// Checks whether the host OS has an ebook reader (rather than an archive
   /// extractor like file-roller) configured for `application/epub+zip`.
   Future<bool> hasConfiguredEpubReader() async {
@@ -1851,6 +1888,7 @@ end if
   Future<String?> saveBackupDocument({
     required String sourcePath,
     required String suggestedName,
+    String mimeType = 'application/vnd.parabola.backup+json',
   }) async {
     if (saveDocumentOverride != null) {
       return saveDocumentOverride!(
@@ -1863,7 +1901,7 @@ end if
         final raw = await _channel.invokeMethod<dynamic>('saveDocument', {
           'sourcePath': sourcePath,
           'suggestedName': suggestedName,
-          'mimeType': 'application/vnd.parabola.backup+json',
+          'mimeType': mimeType,
         });
         if (raw is Map && raw['saved'] == true) {
           final dest =

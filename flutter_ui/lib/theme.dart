@@ -2945,8 +2945,24 @@ class AppThemeController extends ChangeNotifier {
 
   ParabolaThemePalette? _hvBase, _hvPalette;
 
+  ParabolaThemePalette? _paintPalette;
+
+  /// Runs [paint] with [palette] standing in for the active theme, so the chart
+  /// painters can draw on white paper whatever theme is on screen. Only for
+  /// synchronous work: nothing else may read colours while it runs.
+  T withPaintPalette<T>(ParabolaThemePalette palette, T Function() paint) {
+    final outer = _paintPalette;
+    _paintPalette = palette;
+    try {
+      return paint();
+    } finally {
+      _paintPalette = outer;
+    }
+  }
+
   /// The palette screens actually draw with.
   ParabolaThemePalette get effectiveTheme {
+    if (_paintPalette != null) return _paintPalette!;
     if (!highVisibilityActive) return _activeTheme;
     if (!identical(_hvBase, _activeTheme) || _hvPalette == null) {
       _hvBase = _activeTheme;

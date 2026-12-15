@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
+import '../utils/civil_time.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/notification_bus_service.dart';
 import '../theme.dart';
@@ -511,6 +515,18 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
     }
   }
 
+  PrintJob _printJob(AppLocalizations l) {
+    final name = '${_args?['label'] ?? _args?['name'] ?? _args?['caseTitle'] ?? ''}'.trim();
+    return dashaJob(
+      l,
+      title: [name, l.chartHubDashas].where((s) => s.isNotEmpty).join(' — '),
+      subtitle: _timeline?['systemLabel']?.toString() ?? '',
+      timeline: {..._timeline!, 'mahadashas': _l1},
+      childrenOf: (p) => _childrenOf[_periodKey(p)] ?? const [],
+      date: formatJdDay,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final chartTitle = (_args?['label'] as String?) ??
@@ -573,6 +589,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               color: _dashaSubscribed ? AppTheme.gold : AppTheme.textMuted,
             ),
           ),
+          if (!_loading && _timeline != null) PrintButton(key: const Key('dasha_print_btn'), job: _printJob),
           if (!_loading && _timeline != null)
             IconButton(
               key: const Key('dasha_export_send_btn'),
@@ -581,6 +598,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
               onPressed: () {
                 showExportAndSendSheet(
                   context,
+                  printJob: _printJob,
                   artifactKind: 'calculation',
                   title:
                       '${_system == 'yogini' ? 'Yogini' : 'Vimshottari'} Dasha • $chartTitle',

@@ -59,6 +59,17 @@ String formatCivilDate(DateTime t, {BuildContext? context, bool weekday = true})
             _locale(context))
         .format(t);
 
+/// The calendar day (UT) of a Julian Day, for timelines measured in days or
+/// years: "Jul 14, 1998", or the astronomical stamp before 1 CE.
+String formatJdDay(double jd, {BuildContext? context}) {
+  final t = jdToUtcDateTime(jd);
+  return t.year < 1 ? deepTimeUtcLabel(jd) : formatCivilDate(t, context: context, weekday: false);
+}
+
+/// "July 1998".
+String formatMonthYear(DateTime t, {BuildContext? context}) =>
+    _safe((l) => DateFormat.yMMMM(l), _locale(context)).format(t);
+
 /// "Tue, Jul 14, 1998 · 6:12 PM".
 String formatCivilDateTime(DateTime t,
         {BuildContext? context, bool? h24, bool seconds = false, bool weekday = true}) =>

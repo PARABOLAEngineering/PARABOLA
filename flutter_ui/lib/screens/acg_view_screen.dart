@@ -10,8 +10,12 @@ import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
+import '../utils/civil_time.dart';
 import '../widgets/body_categories.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/chart_context_selector_bar.dart';
@@ -601,6 +605,21 @@ class _ACGViewScreenState extends State<ACGViewScreen>
     );
 
     final narrowBar = MediaQuery.sizeOf(context).width < 600;
+    PrintJob printMap(AppLocalizations l) => acgJob(
+          l,
+          title: [chartTitle, l.toolAcgAstrocartography].where((x) => x.isNotEmpty).join(' — '),
+          subtitle: _jdUt == null
+              ? ''
+              : formatChartMoment(_jdUt!,
+                  lat: _birthLat, lon: _birthLon, hasLocation: _birthLat != null, weekday: false),
+          curves: curves,
+          cities: cities,
+          parans: parans,
+          planet: _selectedPlanetFilter,
+          angle: _selectedAngleFilter,
+          birthLat: _birthLat,
+          birthLon: _birthLon,
+        );
     final barActions = <(Key?, IconData, String, VoidCallback)>[
       if (_jdUt != null)
         (const Key('acg_bodies_btn'), PIcons.adjust_rounded, l10nOf(context).toolAcgChooseBodies, () async {
@@ -630,10 +649,14 @@ class _ACGViewScreenState extends State<ACGViewScreen>
           );
           showCastConnectSheet(context);
         }),
+      if (curves.isNotEmpty)
+        (const Key('acg_print_btn'), PIcons.print_rounded, l10nOf(context).printAction,
+            () => showPrintSheet(context, printMap)),
       if (_jdUt != null)
         (const Key('acg_export_send_btn'), PIcons.ios_share_rounded, l10nOf(context).toolAcgExportAcgReport, () {
           showExportAndSendSheet(
             context,
+            printJob: printMap,
             artifactKind: 'acg',
             title: chartTitle.isNotEmpty ? 'ACG • $chartTitle' : 'ACG Report',
             jdUt: _jdUt,
@@ -1733,6 +1756,10 @@ class AcgWorldMapPainter extends CustomPainter {
   final String? highlightedZenithPlanet;
   final int? themeToken;
 
+  /// White seas, dark lines, a label on every line and dashes for IC and
+  /// Descendant, so a printed map reads without hovering or colour.
+  final bool forPaper;
+
   const AcgWorldMapPainter({
     required this.curves,
     required this.cities,
@@ -1747,7 +1774,15 @@ class AcgWorldMapPainter extends CustomPainter {
     this.highlightedParan,
     this.highlightedZenithPlanet,
     this.themeToken,
+    this.forPaper = false,
   });
+
+  Color _planetColor(String planet) {
+    final c = acgColorForPlanet(planet);
+    if (!forPaper) return c;
+    final hsl = HSLColor.fromColor(c);
+    return hsl.withLightness(math.min(hsl.lightness, 0.36)).toColor();
+  }
 
   static Offset project(double lonDeg, double latDeg, Size size) {
     final x = ((lonDeg + 180.0) / 360.0) * size.width;
@@ -1761,16 +1796,20 @@ class AcgWorldMapPainter extends CustomPainter {
     canvas.drawRect(
       Offset.zero & size,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0A1022), Color(0xFF0E1730), Color(0xFF090E1E)],
+          colors: forPaper
+              ? const [Colors.white, Colors.white]
+              : const [Color(0xFF0A1022), Color(0xFF0E1730), Color(0xFF090E1E)],
         ).createShader(Offset.zero & size),
     );
 
     // 2. Graticule & Tropics
     final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.06)
+      ..color = forPaper
+          ? const Color(0xFFD9DCE3)
+          : Colors.white.withValues(alpha: 0.06)
       ..strokeWidth = 0.65;
     for (int lon = -150; lon <= 150; lon += 30) {
       final p0 = project(lon.toDouble(), 90.0, size);
@@ -1794,10 +1833,10 @@ class AcgWorldMapPainter extends CustomPainter {
     // 3. Natural Earth 110m coastlines + Caspian Sea
     final mesh = WorldVectorMesh.instance;
     final landFill = Paint()
-      ..color = const Color(0xFF1D2745)
+      ..color = forPaper ? const Color(0xFFECEDF0) : const Color(0xFF1D2745)
       ..style = PaintingStyle.fill;
     final landStroke = Paint()
-      ..color = const Color(0xFF4C5E91)
+      ..color = forPaper ? const Color(0xFF9A9FAB) : const Color(0xFF4C5E91)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8;
 
@@ -1814,7 +1853,7 @@ class AcgWorldMapPainter extends CustomPainter {
     }
 
     final lakeFill = Paint()
-      ..color = const Color(0xFF0B1226)
+      ..color = forPaper ? Colors.white : const Color(0xFF0B1226)
       ..style = PaintingStyle.fill;
     for (final lake in mesh.flatLakeNorm) {
       if (lake.length < 3) continue;
@@ -1832,7 +1871,7 @@ class AcgWorldMapPainter extends CustomPainter {
     if (highlightedParan != null) {
       final pLat = (highlightedParan!['lat'] as num?)?.toDouble();
       if (pLat != null) {
-        final col = acgColorForPlanet(
+        final col = _planetColor(
             highlightedParan!['planetA']?.toString() ?? 'Sun');
         final y = project(0, pLat, size).dy;
         final beltPaint = Paint()
@@ -1847,10 +1886,11 @@ class AcgWorldMapPainter extends CustomPainter {
 
     // 5. Planetary curves
     final hasFocus = hoveredPlanet != null;
+    final labels = <(String, Color, List<Offset>)>[];
     for (final body in curves) {
       final planet = body['planet']?.toString() ?? '';
       if (planetFilter != null && planet != planetFilter) continue;
-      final baseColor = acgColorForPlanet(planet);
+      final baseColor = _planetColor(planet);
 
       for (final angle in const ['MC', 'IC', 'ASC', 'DSC']) {
         if (angleFilter != null && angleFilter != angle) continue;
@@ -1863,9 +1903,11 @@ class AcgWorldMapPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = isFocus ? 2.8 : 1.35;
 
+        var longest = const <Offset>[];
         for (final seg in segs) {
           if (seg is! List || seg.length < 2) continue;
           final path = Path();
+          final along = <Offset>[];
           for (int i = 0; i < seg.length; i++) {
             final pt = seg[i];
             if (pt is! Map) continue;
@@ -1873,13 +1915,27 @@ class AcgWorldMapPainter extends CustomPainter {
             final lon = (pt['lon'] as num?)?.toDouble();
             if (lat == null || lon == null) continue;
             final o = project(lon, lat, size);
+            along.add(o);
             if (i == 0) {
               path.moveTo(o.dx, o.dy);
             } else {
               path.lineTo(o.dx, o.dy);
             }
           }
-          canvas.drawPath(path, paint);
+          canvas.drawPath(
+            forPaper && (angle == 'IC' || angle == 'DSC')
+                ? dashPath(path, 6, 3.5)
+                : path,
+            paint,
+          );
+          longest = along.length > longest.length ? along : longest;
+        }
+        if (forPaper && longest.length > 1) {
+          labels.add((
+            '${acgSymbolForPlanet(planet)} $angle',
+            baseColor,
+            longest,
+          ));
         }
       }
 
@@ -1899,7 +1955,7 @@ class AcgWorldMapPainter extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.3,
         );
-        canvas.drawCircle(o, 1.8, Paint()..color = Colors.white);
+        canvas.drawCircle(o, 1.8, Paint()..color = forPaper ? baseColor : Colors.white);
       }
     }
 
@@ -1914,7 +1970,7 @@ class AcgWorldMapPainter extends CustomPainter {
       final lon = (p['lon'] as num?)?.toDouble();
       if (lat == null || lon == null) continue;
       final o = project(lon, lat, size);
-      final col = acgColorForPlanet(p['planetA']?.toString() ?? 'Sun');
+      final col = _planetColor(p['planetA']?.toString() ?? 'Sun');
       final r = identical(p, highlightedParan) ? 5.2 : 3.2;
       final d = Path()
         ..moveTo(o.dx, o.dy - r)
@@ -1935,7 +1991,7 @@ class AcgWorldMapPainter extends CustomPainter {
       if (planetFilter != null && planet != planetFilter) continue;
       if (angleFilter != null && angle != angleFilter) continue;
       final o = project(lon, lat, size);
-      final color = acgColorForPlanet(planet);
+      final color = _planetColor(planet);
       final isSel = selectedCity != null &&
           selectedCity!['city'] == c['city'] &&
           selectedCity!['planet'] == planet &&
@@ -1959,7 +2015,55 @@ class AcgWorldMapPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5;
       canvas.drawCircle(b, 6.5, paint);
-      canvas.drawCircle(b, 2.3, Paint()..color = Colors.white);
+      canvas.drawCircle(b, 2.3, Paint()..color = forPaper ? Colors.black : Colors.white);
+    }
+    _paintLineLabels(canvas, labels, size);
+  }
+
+  /// Puts each line's name on the line, at the first spot clear of the others.
+  void _paintLineLabels(
+      Canvas canvas, List<(String, Color, List<Offset>)> labels, Size size) {
+    final taken = <Rect>[];
+    for (final (i, (text, color, pts)) in labels.indexed) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            color: color,
+            fontSize: 12,
+            fontFamily: 'Inter',
+            fontFamilyFallback: const ['AstroSymbols'],
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      Rect at(double f) {
+        // Points are unevenly spaced on straight meridians, so walk between them.
+        final x = f * (pts.length - 1), k = math.min(x.floor(), pts.length - 2);
+        final o = Offset.lerp(pts[k], pts[k + 1], x - k)!;
+        final r = Rect.fromCenter(center: o, width: tp.width + 5, height: tp.height + 1);
+        return r.shift(Offset(
+          r.left < 2 ? 2 - r.left : (r.right > size.width - 2 ? size.width - 2 - r.right : 0),
+          r.top < 2 ? 2 - r.top : (r.bottom > size.height - 2 ? size.height - 2 - r.bottom : 0),
+        ));
+      }
+
+      // Try 40 places along the line, starting somewhere different for each.
+      var box = at(0.5);
+      for (var t = 0; t < 40; t++) {
+        final r = at(0.04 + 0.92 * (((i * 7 + t * 3) % 40) / 39));
+        if (!taken.any(r.overlaps)) {
+          box = r;
+          break;
+        }
+      }
+      taken.add(box);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(box, const Radius.circular(3)),
+        Paint()..color = Colors.white.withValues(alpha: 0.9),
+      );
+      tp.paint(canvas, box.topLeft + const Offset(2.5, 0.5));
     }
   }
 
@@ -1985,6 +2089,7 @@ class AcgWorldMapPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant AcgWorldMapPainter old) =>
       old.themeToken != themeToken ||
+      old.forPaper != forPaper ||
       old.curves != curves ||
       old.cities != cities ||
       old.parans != parans ||

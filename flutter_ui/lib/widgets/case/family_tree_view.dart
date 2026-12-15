@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../ffi_bridge.dart';
 import '../../l10n/astro_names.dart';
+import '../../icons/parabola_icons.dart';
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../chart_avatar.dart';
@@ -17,6 +18,7 @@ class FamilyTreeView extends StatefulWidget {
   /// Called with the updated case after links change.
   final ValueChanged<Map<String, dynamic>> onCaseChanged;
   final ValueChanged<Map<String, dynamic>>? onOpenChart;
+  final VoidCallback? onPrint;
 
   const FamilyTreeView({
     super.key,
@@ -25,6 +27,7 @@ class FamilyTreeView extends StatefulWidget {
     required this.links,
     required this.onCaseChanged,
     this.onOpenChart,
+    this.onPrint,
   });
 
   @override
@@ -253,6 +256,13 @@ class _FamilyTreeViewState extends State<FamilyTreeView> {
                 style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5),
               ),
             ),
+            if (widget.links.isNotEmpty && widget.onPrint != null)
+              IconButton(
+                key: const Key('family_print_btn'),
+                tooltip: l10n.printAction,
+                icon: Icon(PIcons.print_rounded, color: AppTheme.secondary),
+                onPressed: widget.onPrint,
+              ),
             const SizedBox(width: 8),
             FilledButton.icon(
               key: const Key('family_add_relationship'),

@@ -2012,6 +2012,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: _openPlanetariumNow,
             ),
             IosGroupedRow(
+              key: const Key('tools_progressions_row'),
+              icon: PIcons.trending_up_rounded,
+              iconBgColor: const Color(0xFFFF9F0A),
+              title: _l.progTitle,
+              subtitle: _l.progCardHint,
+              onTap: () => Navigator.pushNamed(context, '/progressions'),
+            ),
+            IosGroupedRow(
               icon: PIcons.linear_scale_rounded,
               iconBgColor: const Color(0xFF0A84FF),
               title: _l.shellNewTabTimeline,

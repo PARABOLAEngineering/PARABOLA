@@ -2,6 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../utils/civil_time.dart';
 import '../l10n/locale_format.dart';
+import '../l10n/astro_names.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../ffi_bridge.dart';
@@ -214,7 +217,27 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
               ),
           ],
         ),
-        actions: const [LanguageQuickToggleButton()],
+        actions: [
+          const LanguageQuickToggleButton(),
+          if (_lunations.isNotEmpty)
+            PrintButton(
+              key: const Key('lunations_print_btn'),
+              job: (l) => eventsJob(
+                l,
+                title: l.featLunTitle,
+                subtitle: chartTitle,
+                columns: [l.printDate, l.caseCreateRoleEvent, l.printColPosition],
+                rows: [
+                  for (final e in _lunations)
+                    [
+                      formatJdLocal((e['jd'] as num).toDouble(), weekday: false),
+                      localizeAstroPhrase(l, '${e['kind'] ?? ''}'),
+                      formatSignDms((e['eclipticLongitude'] as num?)?.toDouble() ?? 0, includeSeconds: false),
+                    ],
+                ],
+              ),
+            ),
+        ],
       ),
       body: _buildBody(),
     );

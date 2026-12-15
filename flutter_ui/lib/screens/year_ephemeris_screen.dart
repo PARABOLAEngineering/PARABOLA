@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
+import '../print/print_document.dart';
+import '../print/print_jobs.dart';
+import '../print/print_sheet.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/case_tab_session.dart';
 import '../theme.dart';
@@ -308,6 +311,8 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
     );
   }
 
+  PrintJob? _printJob(AppLocalizations l) => _data == null ? null : yearEphemerisJob(l, _data!, title: l.featYeExportTitle('$_year'));
+
   @override
   Widget build(BuildContext context) {
     final zodiacMode = (_data?['zodiacMode'] as String?) ??
@@ -370,6 +375,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             icon: Icon(PIcons.chevron_right_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year + 1),
           ),
+          if (_data != null) PrintButton(key: const Key('ephemeris_print_btn'), job: _printJob),
           IconButton(
             key: const Key('ephemeris_export_send_btn'),
             tooltip: _l.featYeExport,
@@ -378,6 +384,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             onPressed: () {
               showExportAndSendSheet(
                 context,
+                printJob: _printJob,
                 artifactKind: 'ephemeris',
                 title: _l.featYeExportTitle('$_year'),
                 year: _year,

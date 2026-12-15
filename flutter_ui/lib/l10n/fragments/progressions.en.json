@@ -1,0 +1,65 @@
+{
+  "progTitle": "Progressions & solar arc",
+  "progSubtitle": "Where the chart has moved to, next to where it began",
+  "progSecondary": "Secondary",
+  "progSolarArc": "Solar arc",
+  "progTertiary": "Tertiary",
+  "progMinor": "Minor",
+  "progSecondaryFull": "Secondary progressions",
+  "progSolarArcFull": "Solar arc directions",
+  "progTertiaryFull": "Tertiary progressions",
+  "progMinorFull": "Minor progressions",
+  "progSecondaryHelp": "One day after birth stands for one year of life.",
+  "progSolarArcHelp": "Every point moves by the distance the progressed Sun has travelled, about one degree a year.",
+  "progTertiaryHelp": "One day after birth stands for one lunar month of life.",
+  "progMinorHelp": "One lunar month after birth stands for one year of life.",
+  "progDate": "Date",
+  "progAgeValue": "Age {age}",
+  "@progAgeValue": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "progArc": "Arc",
+  "progProgressedDay": "Progressed moment",
+  "progAYearBack": "One year back",
+  "progAYearOn": "One year on",
+  "progAMonthBack": "One month back",
+  "progAMonthOn": "One month on",
+  "progToday": "Today",
+  "progPickDate": "Choose a date",
+  "progContacts": "Contacts to the natal chart",
+  "progNoContacts": "No exact contacts within one degree on this date.",
+  "progNatalHouse": "Natal house",
+  "progLunations": "Progressed new and full moons",
+  "progNewMoon": "Progressed new moon",
+  "progFullMoon": "Progressed full moon",
+  "progOpenInChart": "Open in the full chart view",
+  "progRelated": "More timing techniques",
+  "progTransits": "Transits timeline",
+  "progProfections": "Profections",
+  "progPrimary": "Primary directions",
+  "progReturns": "Solar and lunar returns",
+  "progZr": "Zodiacal releasing",
+  "progNeedsChart": "Choose a chart to see its progressions and solar arc.",
+  "progNoHouses": "This chart has no exact time or place, so houses and angles are left out.",
+  "progFailed": "Could not calculate this date: {error}",
+  "@progFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "progCardHint": "Secondary, solar arc, tertiary and minor, for any date",
+  "progExactAround": "exact around {date}",
+  "@progExactAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

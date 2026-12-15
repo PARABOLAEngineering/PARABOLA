@@ -334,6 +334,27 @@ final class ParabolaPlatformManager: NSObject,
             let rawPath = (args?["path"] as? String) ?? ""
             openQuickLook(path: rawPath, result: result)
 
+        case "printPdf":
+            let url = URL(fileURLWithPath: (args?["path"] as? String) ?? "")
+            guard UIPrintInteractionController.canPrint(url), let presenter = topViewController() else {
+                result(false)
+                return
+            }
+            let info = UIPrintInfo(dictionary: nil)
+            info.jobName = (args?["title"] as? String) ?? "PARABOLA"
+            info.outputType = .general
+            let printer = UIPrintInteractionController.shared
+            printer.printInfo = info
+            printer.printingItem = url
+            // iPad shows the dialog as a popover, which needs an anchor.
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                let b = presenter.view.bounds
+                let anchor = CGRect(x: b.midX, y: b.midY, width: 1, height: 1)
+                result(printer.present(from: anchor, in: presenter.view, animated: true))
+            } else {
+                result(printer.present(animated: true))
+            }
+
         case "getExternalDisplayStatus":
             result(currentExternalDisplayStatus())
 

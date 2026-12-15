@@ -7867,5 +7867,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "printAction": "Print",
+  "printTitle": "Print preview",
+  "printNothingHere": "There is nothing to print on this screen yet.",
+  "printPreparing": "Preparing pages…",
+  "printFailed": "Could not prepare the document: {error}",
+  "@printFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "printFooter": "PARABOLA · {date} · Page {page} of {pages}",
+  "@printFooter": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "printPageOf": "Page {page} of {pages}",
+  "@printPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "printPreparingPages": "Preparing page {done} of {total}",
+  "@printPreparingPages": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "printOpenedInViewer": "Opened in your PDF viewer. Print from there.",
+  "printUnavailable": "This device has no way to print. Save the PDF instead.",
+  "printSaved": "Saved to {path}",
+  "@printSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "printSavePdf": "Save as PDF",
+  "printPaper": "Paper",
+  "printPortrait": "Portrait",
+  "printLandscape": "Landscape",
+  "printBlackAndWhite": "Black and white",
+  "printInclude": "Include",
+  "printNothingIncluded": "Choose at least one part to print.",
+  "printScreenPicture": "Picture of the screen",
+  "printSecChart": "Chart",
+  "printSecBirth": "Birth data",
+  "printSecPositions": "Positions",
+  "printSecMap": "Map",
+  "printSecFamily": "Family tree",
+  "printSecPeople": "People",
+  "printMajorPeriods": "Major periods",
+  "printSubPeriods": "Sub-periods",
+  "printResults": "Results",
+  "printScript": "Script",
+  "printCalculation": "Calculation",
+  "printRun": "Calculated",
+  "printHits": "Hits",
+  "printDate": "Date",
+  "printTime": "Time",
+  "printPlace": "Place",
+  "printCoordinates": "Coordinates",
+  "printUniversalTime": "Universal time",
+  "printHouseSystem": "House system",
+  "printSystem": "System",
+  "printZodiac": "Zodiac",
+  "printAyanamsa": "Ayanamsa",
+  "printNakshatra": "Nakshatra",
+  "printNakshatraLord": "Nakshatra lord",
+  "printBirthBalance": "Balance at birth",
+  "printNow": "now",
+  "printColPosition": "Position",
+  "printColMotion": "Motion",
+  "printColDeclination": "Declination",
+  "printColCusp": "Cusp",
+  "printColFormula": "Formula",
+  "printColLevel": "Level",
+  "printColNotes": "Notes",
+  "printColPeriod": "Period",
+  "printColYears": "Years",
+  "printColAngle": "Angle",
+  "printColCountry": "Country",
+  "printColDistance": "Distance",
+  "printColLatitude": "Latitude",
+  "printColNear": "Near",
+  "printColDetails": "Details",
+  "printDegPerDay": "{speed}°/day",
+  "@printDegPerDay": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "printKm": "{km} km",
+  "@printKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "printOutOfBounds": "out of bounds",
+  "printZrPeak": "peak",
+  "printZrPrePeak": "before the peak",
+  "printZrPostPeak": "after the peak",
+  "printZrForeshadowing": "foreshadowing",
+  "printZrLoosing": "loosing of the bond",
+  "printWheelLabel": "Chart wheel",
+  "printBiwheelCaption": "Inner wheel: natal. Outer wheel: {outer}.",
+  "@printBiwheelCaption": {
+    "placeholders": {
+      "outer": {
+        "type": "String"
+      }
+    }
+  },
+  "printPhotoOf": "Photo of {name}",
+  "@printPhotoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printLocked": "Locked. Unlock the vault to print this.",
+  "printAcgMapLabel": "World map with planetary lines",
+  "printAcgLegend": "Solid lines: Midheaven and Ascendant. Dashed lines: Imum Coeli and Descendant. Small circles mark where each planet was overhead. The double ring marks the birthplace.",
+  "printAcgPerPlanet": "One map per planet",
+  "printAcgCities": "Cities near the lines",
+  "printAcgParans": "Parans",
+  "printFamilyTitle": "{name} — family tree",
+  "@printFamilyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printFamilyLabel": "Family tree of {count} people",
+  "@printFamilyLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printFamilyLegend": "Lines down: parent to child. Double lines: partners. Dashed lines: siblings.",
+  "printParents": "Parents",
+  "printPartners": "Partners",
+  "printChildren": "Children",
+  "progTitle": "Progressions & solar arc",
+  "progSubtitle": "Where the chart has moved to, next to where it began",
+  "progSecondary": "Secondary",
+  "progSolarArc": "Solar arc",
+  "progTertiary": "Tertiary",
+  "progMinor": "Minor",
+  "progSecondaryFull": "Secondary progressions",
+  "progSolarArcFull": "Solar arc directions",
+  "progTertiaryFull": "Tertiary progressions",
+  "progMinorFull": "Minor progressions",
+  "progSecondaryHelp": "One day after birth stands for one year of life.",
+  "progSolarArcHelp": "Every point moves by the distance the progressed Sun has travelled, about one degree a year.",
+  "progTertiaryHelp": "One day after birth stands for one lunar month of life.",
+  "progMinorHelp": "One lunar month after birth stands for one year of life.",
+  "progDate": "Date",
+  "progAgeValue": "Age {age}",
+  "@progAgeValue": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "progArc": "Arc",
+  "progProgressedDay": "Progressed moment",
+  "progAYearBack": "One year back",
+  "progAYearOn": "One year on",
+  "progAMonthBack": "One month back",
+  "progAMonthOn": "One month on",
+  "progToday": "Today",
+  "progPickDate": "Choose a date",
+  "progContacts": "Contacts to the natal chart",
+  "progNoContacts": "No exact contacts within one degree on this date.",
+  "progNatalHouse": "Natal house",
+  "progLunations": "Progressed new and full moons",
+  "progNewMoon": "Progressed new moon",
+  "progFullMoon": "Progressed full moon",
+  "progOpenInChart": "Open in the full chart view",
+  "progRelated": "More timing techniques",
+  "progTransits": "Transits timeline",
+  "progProfections": "Profections",
+  "progPrimary": "Primary directions",
+  "progReturns": "Solar and lunar returns",
+  "progZr": "Zodiacal releasing",
+  "progNeedsChart": "Choose a chart to see its progressions and solar arc.",
+  "progNoHouses": "This chart has no exact time or place, so houses and angles are left out.",
+  "progFailed": "Could not calculate this date: {error}",
+  "@progFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "progCardHint": "Secondary, solar arc, tertiary and minor, for any date",
+  "printArabicParts": "Arabic parts",
+  "printFixedStars": "Fixed stars",
+  "printAsteroids": "Asteroids",
+  "printOrPdf": "Print or save as PDF",
+  "progExactAround": "exact around {date}",
+  "@progExactAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "printYearSigns": "Signs through the year",
+  "printPeak": "Exact (UTC)",
+  "printDateUtc": "Date (UTC)",
+  "printStartUtc": "Start (UTC)",
+  "printEndUtc": "End (UTC)"
 }
