@@ -268,6 +268,9 @@ static void my_application_activate(GApplication* application) {
   }
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
+  // Impeller's GL backend (Flutter 3.50) overflows half floats on shapes wider than
+  // 512 px: stroked circles get a grey blocky halo, wide cards a wedge. Skia is fine.
+  fl_dart_project_set_enable_impeller(project, FALSE);
   fl_dart_project_set_dart_entrypoint_arguments(
       project, self->dart_entrypoint_arguments);
 

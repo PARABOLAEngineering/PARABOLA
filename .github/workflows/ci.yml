@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "master", "mistress"]
+    branches: ["DECLASSIFIED", "main", "master", "mistress"]
   pull_request:
 
 jobs:

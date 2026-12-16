@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["main", "master", "mistress"]
+    branches: ["DECLASSIFIED", "main", "master", "mistress"]
     paths:
       - "flutter_ui/ios/**"
       - "scripts/build_ios_release.sh"
