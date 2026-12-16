@@ -68,7 +68,7 @@ in `EPHE_SOURCE`, so a blob that covers more than requested is accepted.
   `flatpak build-finish`, `flatpak build-export`, `flatpak build-bundle`. Needs
   `flatpak` and `ostree` only. This is what CI uses.
 * `--use-flatpak-builder`: runs `flatpak-builder` against the manifest, which
-  needs `org.gnome.Platform`/`org.gnome.Sdk` 49 installed (or
+  needs `org.gnome.Platform`/`org.gnome.Sdk` 51 installed (or
   `--install-deps-from=flathub`).
 
 ```sh

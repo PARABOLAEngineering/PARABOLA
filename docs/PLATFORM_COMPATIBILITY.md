@@ -23,7 +23,7 @@ fail when any artifact drifts below it.
 | **iOS / iPadOS** | **15.0** | Flutter 3.50 iOS podspec/templates | arm64 iPhone/iPad, widgets and Messages extensions |
 | **macOS** | **12.0 Monterey** | Flutter 3.50 macOS template (`platform :osx, '12.0'`) | Universal Apple Silicon + Intel `.app`/`.zip` |
 | **Windows** | **10.0.17763 (1809)** | Flutter Windows runner + MSIX `TargetDeviceFamily MinVersion` | x64 and ARM64 portable ZIP and signed MSIX (ARM64 CI-built, unverified on hardware) |
-| **Linux** | **glibc 2.35 (Ubuntu 22.04)** for the portable tarball | Binary built on the oldest supported GitHub runner; Flutter engine itself needs only glibc 2.18 | x64 and arm64 `.tar.xz`, Flatpak (GNOME 49 runtime), Snap (`core24`); arm64 (Raspberry Pi 4/5, ARM laptops) CI-built, unverified on hardware |
+| **Linux** | **glibc 2.35 (Ubuntu 22.04)** for the portable tarball | Binary built on the oldest supported GitHub runner; Flutter engine itself needs only glibc 2.18 | x64 and arm64 `.tar.xz`, Flatpak (GNOME 51 runtime), Snap (`core24`); arm64 (Raspberry Pi 4/5, ARM laptops) CI-built, unverified on hardware |
 | **Web / PWA** | not supported | `dart:ffi` loads the Rust core; a remote-core edition would be a separate product | none |
 
 The floors correspond to real, still-common hardware:

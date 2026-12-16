@@ -15,6 +15,8 @@ import UIKit
 import UniformTypeIdentifiers
 import UserNotifications
 #if canImport(WidgetKit)
+// Without SwiftUI, the iOS 27.3 SDK's PhotosUI+WidgetKit overlay hides PHPicker types.
+import SwiftUI
 import WidgetKit
 #endif
 #if canImport(WatchConnectivity)
