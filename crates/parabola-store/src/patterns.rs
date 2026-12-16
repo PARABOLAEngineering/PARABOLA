@@ -2404,6 +2404,10 @@ pub(crate) fn evaluate_pattern_alerts_in_dir(
             let Some(ch) = primary_chart else {
                 continue;
             };
+            // Vault-wide, a linked chart is scanned once, in its home case.
+            if case_id.is_none() && ch.linked_from_case_id.is_some() {
+                continue;
+            }
             // Only evaluate returns at least 120 days after birth/chart epoch
             if check_jd + horizon <= ch.jd_ut + 120.0 {
                 continue;
@@ -2871,6 +2875,8 @@ mod tests {
             is_locked: false,
             photo: None,
             numerology: None,
+            linked_from_case_id: None,
+            linked_from_case_title: None,
         };
         fs::write(
             charts_dir.join("natal.toml"),

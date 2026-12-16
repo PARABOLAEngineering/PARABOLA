@@ -23819,6 +23819,768 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End (UTC)'**
   String get printEndUtc;
+
+  /// No description provided for @chartShowBodyAspectLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {body}\'s aspect lines'**
+  String chartShowBodyAspectLines(String body);
+
+  /// No description provided for @caseCreateTypeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get caseCreateTypeFamily;
+
+  /// No description provided for @chartLinkAddExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Add existing chart…'**
+  String get chartLinkAddExisting;
+
+  /// No description provided for @chartLinkAddExistingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a chart from your vault'**
+  String get chartLinkAddExistingTitle;
+
+  /// No description provided for @chartLinkAddExistingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart stays in its own case and shows here too. Edits made in either case change the same chart.'**
+  String get chartLinkAddExistingIntro;
+
+  /// No description provided for @chartLinkSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search charts by name, case or date'**
+  String get chartLinkSearchLabel;
+
+  /// No description provided for @chartLinkNoCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'No other charts to add yet.'**
+  String get chartLinkNoCharts;
+
+  /// No description provided for @chartLinkNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”.'**
+  String chartLinkNoMatch(String query);
+
+  /// No description provided for @chartLinkPickSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In {caseTitle} · {date}'**
+  String chartLinkPickSubtitle(String caseTitle, String date);
+
+  /// No description provided for @chartLinkAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{chart} added to {caseTitle}'**
+  String chartLinkAdded(String chart, String caseTitle);
+
+  /// No description provided for @chartLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the chart: {error}'**
+  String chartLinkFailed(String error);
+
+  /// No description provided for @chartLinkAlsoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Also add to…'**
+  String get chartLinkAlsoAdd;
+
+  /// No description provided for @chartLinkAlsoAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also show {chart} in another case'**
+  String chartLinkAlsoAddTitle(String chart);
+
+  /// No description provided for @chartLinkCaseSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cases'**
+  String get chartLinkCaseSearchLabel;
+
+  /// No description provided for @chartLinkNoCases.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no other case to add it to.'**
+  String get chartLinkNoCases;
+
+  /// No description provided for @chartLinkBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get chartLinkBadge;
+
+  /// No description provided for @chartLinkedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked from case {caseTitle}'**
+  String chartLinkedFrom(String caseTitle);
+
+  /// No description provided for @chartLinkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {chart} from this case (it stays in {caseTitle})'**
+  String chartLinkRemove(String chart, String caseTitle);
+
+  /// No description provided for @chartLinkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{chart} removed from this case'**
+  String chartLinkRemoved(String chart);
+
+  /// No description provided for @familyAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family member'**
+  String get familyAddMember;
+
+  /// No description provided for @familyNewPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'New person'**
+  String get familyNewPerson;
+
+  /// No description provided for @familyMemberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people from any case in your vault, or create a new chart, then connect them with relationships.'**
+  String get familyMemberHint;
+
+  /// No description provided for @globePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a place on the globe'**
+  String get globePickerTitle;
+
+  /// No description provided for @globePickerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on globe'**
+  String get globePickerAction;
+
+  /// No description provided for @globePickerButtonTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the place on a globe'**
+  String get globePickerButtonTooltip;
+
+  /// No description provided for @globePickerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.'**
+  String get globePickerIntro;
+
+  /// No description provided for @globePickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a city'**
+  String get globePickerSearchLabel;
+
+  /// No description provided for @globePickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No city matches “{query}”. Tap the globe or type coordinates instead.'**
+  String globePickerNoMatch(String query);
+
+  /// No description provided for @globePickerGlobeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.'**
+  String get globePickerGlobeLabel;
+
+  /// No description provided for @globePickerNoPin.
+  ///
+  /// In en, this message translates to:
+  /// **'No pin yet'**
+  String get globePickerNoPin;
+
+  /// No description provided for @globePickerNoPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the globe, search for a city, or type coordinates.'**
+  String get globePickerNoPinHint;
+
+  /// No description provided for @globePickerLatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude (degrees)'**
+  String get globePickerLatLabel;
+
+  /// No description provided for @globePickerLonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude (degrees)'**
+  String get globePickerLonLabel;
+
+  /// No description provided for @globePickerNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'north'**
+  String get globePickerNorth;
+
+  /// No description provided for @globePickerSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'south'**
+  String get globePickerSouth;
+
+  /// No description provided for @globePickerEast.
+  ///
+  /// In en, this message translates to:
+  /// **'east'**
+  String get globePickerEast;
+
+  /// No description provided for @globePickerWest.
+  ///
+  /// In en, this message translates to:
+  /// **'west'**
+  String get globePickerWest;
+
+  /// No description provided for @globePickerHemiN.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get globePickerHemiN;
+
+  /// No description provided for @globePickerHemiS.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get globePickerHemiS;
+
+  /// No description provided for @globePickerHemiE.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get globePickerHemiE;
+
+  /// No description provided for @globePickerHemiW.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get globePickerHemiW;
+
+  /// No description provided for @globePickerApplyCoords.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to coordinates'**
+  String get globePickerApplyCoords;
+
+  /// No description provided for @globePickerBadCoords.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude must be 0–90 and longitude 0–180.'**
+  String get globePickerBadCoords;
+
+  /// No description provided for @globePickerNudgeNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Move pin north'**
+  String get globePickerNudgeNorth;
+
+  /// No description provided for @globePickerNudgeSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Move pin south'**
+  String get globePickerNudgeSouth;
+
+  /// No description provided for @globePickerNudgeEast.
+  ///
+  /// In en, this message translates to:
+  /// **'Move pin east'**
+  String get globePickerNudgeEast;
+
+  /// No description provided for @globePickerNudgeWest.
+  ///
+  /// In en, this message translates to:
+  /// **'Move pin west'**
+  String get globePickerNudgeWest;
+
+  /// No description provided for @globePickerZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get globePickerZoomIn;
+
+  /// No description provided for @globePickerZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get globePickerZoomOut;
+
+  /// No description provided for @globePickerNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {city}, {km} km'**
+  String globePickerNear(String city, String km);
+
+  /// No description provided for @globePickerTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone: {tz}'**
+  String globePickerTimezone(String tz);
+
+  /// No description provided for @globePickerSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{lat}° {ns}, {lon}° {ew}'**
+  String globePickerSpoken(String lat, String ns, String lon, String ew);
+
+  /// No description provided for @globePickerUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this place'**
+  String get globePickerUse;
+
+  /// No description provided for @globePickerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get globePickerCancel;
+
+  /// No description provided for @lwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop chart widgets'**
+  String get lwTitle;
+
+  /// No description provided for @lwStudioEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop chart widget'**
+  String get lwStudioEntry;
+
+  /// No description provided for @lwIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A live chart wheel that sits on your desktop. Each widget runs in its own small window.'**
+  String get lwIntro;
+
+  /// No description provided for @lwAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get lwAdd;
+
+  /// No description provided for @lwEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit widget'**
+  String get lwEdit;
+
+  /// No description provided for @lwEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No desktop widgets yet.'**
+  String get lwEmpty;
+
+  /// No description provided for @lwSkyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky now'**
+  String get lwSkyNow;
+
+  /// No description provided for @lwChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get lwChart;
+
+  /// No description provided for @lwWidgetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get lwWidgetName;
+
+  /// No description provided for @lwTransits.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transits on an outer ring'**
+  String get lwTransits;
+
+  /// No description provided for @lwAspects.
+  ///
+  /// In en, this message translates to:
+  /// **'Show aspect lines'**
+  String get lwAspects;
+
+  /// No description provided for @lwSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {px} px'**
+  String lwSize(int px);
+
+  /// No description provided for @lwOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity: {percent}%'**
+  String lwOpacity(int percent);
+
+  /// No description provided for @lwRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get lwRefresh;
+
+  /// No description provided for @lwRefreshLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live (whenever something visibly moves)'**
+  String get lwRefreshLive;
+
+  /// No description provided for @lwEvery10s.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 10 seconds'**
+  String get lwEvery10s;
+
+  /// No description provided for @lwEvery30s.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 30 seconds'**
+  String get lwEvery30s;
+
+  /// No description provided for @lwEvery1m.
+  ///
+  /// In en, this message translates to:
+  /// **'Every minute'**
+  String get lwEvery1m;
+
+  /// No description provided for @lwEvery5m.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 5 minutes'**
+  String get lwEvery5m;
+
+  /// No description provided for @lwEvery15m.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 15 minutes'**
+  String get lwEvery15m;
+
+  /// No description provided for @lwEvery1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hour'**
+  String get lwEvery1h;
+
+  /// No description provided for @lwPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get lwPosition;
+
+  /// No description provided for @lwAnchorTopLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Top left'**
+  String get lwAnchorTopLeft;
+
+  /// No description provided for @lwAnchorTopRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Top right'**
+  String get lwAnchorTopRight;
+
+  /// No description provided for @lwAnchorBottomLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom left'**
+  String get lwAnchorBottomLeft;
+
+  /// No description provided for @lwAnchorBottomRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom right'**
+  String get lwAnchorBottomRight;
+
+  /// No description provided for @lwAnchorCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get lwAnchorCenter;
+
+  /// No description provided for @lwMarginX.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from the side: {px} px'**
+  String lwMarginX(int px);
+
+  /// No description provided for @lwMarginY.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from the top or bottom: {px} px'**
+  String lwMarginY(int px);
+
+  /// No description provided for @lwMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get lwMonitor;
+
+  /// No description provided for @lwMonitorPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Main screen'**
+  String get lwMonitorPrimary;
+
+  /// No description provided for @lwMonitorN.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen {n}'**
+  String lwMonitorN(int n);
+
+  /// No description provided for @lwSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get lwSave;
+
+  /// No description provided for @lwCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get lwCancel;
+
+  /// No description provided for @lwStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on desktop'**
+  String get lwStart;
+
+  /// No description provided for @lwStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Close widget'**
+  String get lwStop;
+
+  /// No description provided for @lwDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get lwDelete;
+
+  /// No description provided for @lwNotRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Not running'**
+  String get lwNotRunning;
+
+  /// No description provided for @lwRunningMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Running: {mode}'**
+  String lwRunningMode(String mode);
+
+  /// No description provided for @lwModeLayerShell.
+  ///
+  /// In en, this message translates to:
+  /// **'on the desktop layer'**
+  String get lwModeLayerShell;
+
+  /// No description provided for @lwModeKeepBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'borderless window kept below others'**
+  String get lwModeKeepBelow;
+
+  /// No description provided for @lwModeUnpositioned.
+  ///
+  /// In en, this message translates to:
+  /// **'borderless window kept below others (this desktop chooses where it goes)'**
+  String get lwModeUnpositioned;
+
+  /// No description provided for @lwModeDesktopLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'on the desktop level'**
+  String get lwModeDesktopLevel;
+
+  /// No description provided for @lwModeToolWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'borderless window at the bottom, no taskbar button'**
+  String get lwModeToolWindow;
+
+  /// No description provided for @lwModeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'window'**
+  String get lwModeUnknown;
+
+  /// No description provided for @lwAutostart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with my session'**
+  String get lwAutostart;
+
+  /// No description provided for @lwAutostartWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to session startup: {path}'**
+  String lwAutostartWritten(String path);
+
+  /// No description provided for @lwAutostartRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from session startup.'**
+  String get lwAutostartRemoved;
+
+  /// No description provided for @lwSupportLayerShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.'**
+  String get lwSupportLayerShell;
+
+  /// No description provided for @lwSupportGnome.
+  ///
+  /// In en, this message translates to:
+  /// **'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.'**
+  String get lwSupportGnome;
+
+  /// No description provided for @lwSupportX11.
+  ///
+  /// In en, this message translates to:
+  /// **'On X11 the widget opens as a borderless window kept below others.'**
+  String get lwSupportX11;
+
+  /// No description provided for @lwSupportWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'On Windows the widget is a borderless window with no taskbar button, kept below other windows.'**
+  String get lwSupportWindows;
+
+  /// No description provided for @lwSupportMac.
+  ///
+  /// In en, this message translates to:
+  /// **'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.'**
+  String get lwSupportMac;
+
+  /// No description provided for @lwDesktopOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop widgets are available on Linux, Windows and macOS.'**
+  String get lwDesktopOnly;
+
+  /// No description provided for @lwMenuRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh now'**
+  String get lwMenuRefresh;
+
+  /// No description provided for @lwMenuTransitsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transits'**
+  String get lwMenuTransitsOn;
+
+  /// No description provided for @lwMenuTransitsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide transits'**
+  String get lwMenuTransitsOff;
+
+  /// No description provided for @lwMenuOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in PARABOLA'**
+  String get lwMenuOpen;
+
+  /// No description provided for @lwMenuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget settings'**
+  String get lwMenuSettings;
+
+  /// No description provided for @lwMenuClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close widget'**
+  String get lwMenuClose;
+
+  /// No description provided for @lwWheelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter for the widget menu, R to refresh, T to show or hide transits.'**
+  String get lwWheelHint;
+
+  /// No description provided for @lwLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading chart…'**
+  String get lwLoading;
+
+  /// No description provided for @lwError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t draw the chart: {reason}'**
+  String lwError(String reason);
+
+  /// No description provided for @lwStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the widget: {reason}'**
+  String lwStartFailed(String reason);
+
+  /// No description provided for @wwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen chart wheel'**
+  String get wwTitle;
+
+  /// No description provided for @wwIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.'**
+  String get wwIntro;
+
+  /// No description provided for @wwLiveAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.'**
+  String get wwLiveAndroid;
+
+  /// No description provided for @wwLiveIos.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.'**
+  String get wwLiveIos;
+
+  /// No description provided for @wwPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'When the vault is locked, the widget shows the sky now, without names.'**
+  String get wwPrivacy;
+
+  /// No description provided for @wwPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get wwPreview;
+
+  /// No description provided for @wwSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and update widget'**
+  String get wwSave;
+
+  /// No description provided for @wwSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart wheel widget updated.'**
+  String get wwSaved;
+
+  /// No description provided for @wwSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The widget could not be updated. Try again.'**
+  String get wwSaveFailed;
 }
 
 class _AppLocalizationsDelegate

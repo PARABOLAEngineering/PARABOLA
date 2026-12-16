@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show mapEquals;
+import 'package:flutter/foundation.dart' show mapEquals, setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'dart:math' as math;
@@ -627,6 +627,8 @@ class ChartWheelPainter extends CustomPainter {
   final double watchHandOpacity;
   final int? draggingPlanetIndex;
   final bool showAspects;
+  /// Bodies whose aspect lines are not drawn.
+  final Set<String> hiddenAspectBodies;
   final bool showLots;
   final bool showDegreeIndicators;
   final bool drawInnerPlanetGlyphs;
@@ -686,6 +688,7 @@ class ChartWheelPainter extends CustomPainter {
     this.watchHandOpacity = 0.0,
     this.draggingPlanetIndex,
     this.showAspects = true,
+    this.hiddenAspectBodies = const {},
     this.showLots = true,
     this.showDegreeIndicators = true,
     this.drawInnerPlanetGlyphs = false,
@@ -1837,6 +1840,9 @@ class ChartWheelPainter extends CustomPainter {
     for (final asp in crossAspects) {
       final aKey = asp['bodyA'] as String? ?? '';
       final bKey = asp['bodyB'] as String? ?? '';
+      if (hiddenAspectBodies.contains(aKey) || hiddenAspectBodies.contains(bKey)) {
+        continue;
+      }
       final lonA = innerByName[aKey] ?? outerByName[aKey] ?? extraByName[aKey];
       final lonB = outerByName[bKey] ?? innerByName[bKey] ?? extraByName[bKey];
       if (lonA == null || lonB == null) continue;
@@ -2030,6 +2036,10 @@ class ChartWheelPainter extends CustomPainter {
 
     if (aspects.isNotEmpty) {
       for (final asp in aspects) {
+        if (hiddenAspectBodies.contains(asp['bodyA']) ||
+            hiddenAspectBodies.contains(asp['bodyB'])) {
+          continue;
+        }
         final lonA = lonByName[asp['bodyA']];
         final lonB = lonByName[asp['bodyB']];
         if (lonA == null || lonB == null) continue;
@@ -2079,7 +2089,9 @@ class ChartWheelPainter extends CustomPainter {
         : null;
     final lons = planets.map((p) => (p['lon'] as num).toDouble()).toList();
     for (int i = 0; i < lons.length; i++) {
+      if (hiddenAspectBodies.contains(planets[i]['name'])) continue;
       for (int j = i + 1; j < lons.length; j++) {
+        if (hiddenAspectBodies.contains(planets[j]['name'])) continue;
         var diff = (lons[i] - lons[j]).abs() % 360;
         if (diff > 180) diff = 360 - diff;
         Color? color;
@@ -3506,6 +3518,7 @@ class ChartWheelPainter extends CustomPainter {
       old.watchHandOpacity != watchHandOpacity ||
       old.draggingPlanetIndex != draggingPlanetIndex ||
       old.showAspects != showAspects ||
+      !setEquals(old.hiddenAspectBodies, hiddenAspectBodies) ||
       old.showLots != showLots ||
       old.showDegreeIndicators != showDegreeIndicators ||
       old.drawInnerPlanetGlyphs != drawInnerPlanetGlyphs ||

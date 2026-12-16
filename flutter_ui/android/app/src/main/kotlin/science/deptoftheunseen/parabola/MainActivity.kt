@@ -38,7 +38,6 @@ import android.provider.OpenableColumns
 import android.provider.Settings
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
-import android.system.Os
 import android.util.Base64
 import android.view.Display
 import android.webkit.MimeTypeMap
@@ -53,7 +52,6 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.IOException
 import java.security.KeyStore
 import java.security.SecureRandom
 import java.util.TimeZone
@@ -116,53 +114,9 @@ class MainActivity : FlutterActivity() {
         override fun onDisplayChanged(displayId: Int) = syncExternalDisplayState(notifyFlutter = true)
     }
 
-    /// Downloaded data (the MPCORB asteroid catalogue) lives in no-backup storage; a debug
-    /// APK's bundled copy is memory-mapped straight from the APK when nothing is downloaded.
-    private fun configureAsteroidCatalogEnv() {
-        try {
-            val dlcDir = File(noBackupFilesDir, "dlc").apply { mkdirs() }
-            Os.setenv("PARABOLA_DLC_DIR", dlcDir.absolutePath, true)
-            if (File(dlcDir, "mpcorb.bin").isFile) return
-            assets.openFd("mpcorb.ephe").use { afd ->
-                Os.setenv("PARABOLA_MPCORB_PATH", applicationInfo.sourceDir, true)
-                Os.setenv("PARABOLA_MPCORB_OFFSET", afd.startOffset.toString(), true)
-                Os.setenv("PARABOLA_MPCORB_LEN", afd.length.toString(), true)
-            }
-        } catch (_: Throwable) {
-            // Release APKs do not bundle it; the in-app download installs into PARABOLA_DLC_DIR.
-        }
-    }
-
-    private fun configureEphemerisBlobEnv() {
-        try {
-            val extFile = File(noBackupFilesDir, "ephe/ephe_blob.bin")
-            if (extFile.isFile && extFile.length() >= 56L) {
-                Os.setenv("PARABOLA_EPHE_BLOB_PATH", extFile.absolutePath, true)
-                Os.unsetenv("PARABOLA_EPHE_BLOB_OFFSET")
-                Os.unsetenv("PARABOLA_EPHE_BLOB_LEN")
-                return
-            }
-            assets.openFd("ephe_blob.ephe").use { afd ->
-                Os.setenv("PARABOLA_EPHE_BLOB_PATH", applicationInfo.sourceDir, true)
-                Os.setenv("PARABOLA_EPHE_BLOB_OFFSET", afd.startOffset.toString(), true)
-                Os.setenv("PARABOLA_EPHE_BLOB_LEN", afd.length.toString(), true)
-            }
-        } catch (_: IOException) {
-            // Asset ephe_blob.ephe may be absent in unit/trimmed dev APKs; Rust falls back safely.
-        } catch (_: Throwable) {
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
-        configureEphemerisBlobEnv()
-        configureAsteroidCatalogEnv()
-        try {
-            val vaultDir = File(filesDir, "PARABOLA_VAULT")
-            File(vaultDir, "cases").mkdirs()
-            Os.setenv("PARABOLA_VAULT_DIR", vaultDir.absolutePath, true)
-            Os.setenv("HOME", filesDir.absolutePath, true)
-        } catch (_: Throwable) {
-        }
+        // Vault, ephemeris and catalogue env for the Rust core (shared with the chart-wheel widget).
+        ParabolaNativeEnv.configure(this)
         super.onCreate(savedInstanceState)
         initialIncomingPayload = parseIncomingIntent(intent)
         val dm = getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager
@@ -708,6 +662,19 @@ class MainActivity : FlutterActivity() {
                 }
             }
 
+            "getChartWheelWidgetConfig" -> result.success(ChartWheelWidget.loadConfig(this))
+            "setChartWheelWidgetConfig" -> {
+                try {
+                    ChartWheelWidget.saveConfig(this, call.arguments as? String ?: "{}")
+                    result.success(true)
+                } catch (_: Throwable) {
+                    result.success(false)
+                }
+            }
+            "refreshChartWheelWidgets" -> {
+                ChartWheelWidget.updateAll(this)
+                result.success(true)
+            }
             "consumeWatchCommands" -> result.success(WatchCommandInbox.drain(this))
             "syncWidgetTimeline" -> {
                 val payload = (call.arguments as? Map<*, *>)

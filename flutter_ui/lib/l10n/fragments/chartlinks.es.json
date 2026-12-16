@@ -1,0 +1,23 @@
+{
+  "caseCreateTypeFamily": "Familia",
+  "chartLinkAddExisting": "Añadir carta existente…",
+  "chartLinkAddExistingTitle": "Añadir una carta de tu bóveda",
+  "chartLinkAddExistingIntro": "La carta se queda en su propio caso y también aparece aquí. Lo que edites en cualquiera de los dos casos cambia la misma carta.",
+  "chartLinkSearchLabel": "Buscar cartas por nombre, caso o fecha",
+  "chartLinkNoCharts": "Todavía no hay otras cartas para añadir.",
+  "chartLinkNoMatch": "Nada coincide con «{query}».",
+  "chartLinkPickSubtitle": "En {caseTitle} · {date}",
+  "chartLinkAdded": "{chart} se añadió a {caseTitle}",
+  "chartLinkFailed": "No se pudo añadir la carta: {error}",
+  "chartLinkAlsoAdd": "Añadir también a…",
+  "chartLinkAlsoAddTitle": "Mostrar {chart} también en otro caso",
+  "chartLinkCaseSearchLabel": "Buscar casos",
+  "chartLinkNoCases": "No hay otro caso al que añadirla.",
+  "chartLinkBadge": "Vinculada",
+  "chartLinkedFrom": "Vinculada desde el caso {caseTitle}",
+  "chartLinkRemove": "Quitar {chart} de este caso (sigue en {caseTitle})",
+  "chartLinkRemoved": "{chart} se quitó de este caso",
+  "familyAddMember": "Añadir familiar",
+  "familyNewPerson": "Persona nueva",
+  "familyMemberHint": "Añade personas de cualquier caso de tu bóveda o crea una carta nueva y luego conéctalas con relaciones."
+}

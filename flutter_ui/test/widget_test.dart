@@ -1004,6 +1004,9 @@ lon = -85.18383
       await tester.pumpAndSettle();
 
       expect(find.text('Person A Natal'), findsOneWidget);
+      // The second card sits below the fold at this size.
+      await tester.drag(find.text('Person A Natal'), const Offset(0, -200));
+      await tester.pumpAndSettle();
       expect(find.text('HOUSELESS'), findsOneWidget);
 
       await tester.tap(find.text('Compare'));

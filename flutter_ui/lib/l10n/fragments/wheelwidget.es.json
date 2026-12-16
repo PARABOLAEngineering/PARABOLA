@@ -1,0 +1,11 @@
+{
+  "wwTitle": "Rueda de la carta en la pantalla de inicio",
+  "wwIntro": "Una rueda de la carta grande para tu pantalla de inicio. Agrégala desde la lista de widgets de tu pantalla de inicio y elige aquí qué muestra.",
+  "wwLiveAndroid": "La rueda se vuelve a dibujar cada vez que algo en ella se mueve de forma visible, mientras la pantalla está encendida. Funciona aunque PARABOLA esté cerrado.",
+  "wwLiveIos": "PARABOLA prepara las próximas 12 horas de la rueda cada vez que lo abres. Abre la app al menos dos veces al día para mantenerla al día.",
+  "wwPrivacy": "Cuando la bóveda está bloqueada, el widget muestra el cielo actual, sin nombres.",
+  "wwPreview": "Vista previa",
+  "wwSave": "Guardar y actualizar el widget",
+  "wwSaved": "Widget de la rueda de la carta actualizado.",
+  "wwSaveFailed": "No se pudo actualizar el widget. Inténtalo de nuevo."
+}

@@ -8111,5 +8111,307 @@
   "printPeak": "Exact (UTC)",
   "printDateUtc": "Date (UTC)",
   "printStartUtc": "Start (UTC)",
-  "printEndUtc": "End (UTC)"
+  "printEndUtc": "End (UTC)",
+  "chartShowBodyAspectLines": "Show {body}'s aspect lines",
+  "@chartShowBodyAspectLines": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "caseCreateTypeFamily": "Family",
+  "chartLinkAddExisting": "Add existing chart…",
+  "chartLinkAddExistingTitle": "Add a chart from your vault",
+  "chartLinkAddExistingIntro": "The chart stays in its own case and shows here too. Edits made in either case change the same chart.",
+  "chartLinkSearchLabel": "Search charts by name, case or date",
+  "chartLinkNoCharts": "No other charts to add yet.",
+  "chartLinkNoMatch": "Nothing matches “{query}”.",
+  "@chartLinkNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkPickSubtitle": "In {caseTitle} · {date}",
+  "@chartLinkPickSubtitle": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkAdded": "{chart} added to {caseTitle}",
+  "@chartLinkAdded": {
+    "placeholders": {
+      "chart": {
+        "type": "String"
+      },
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkFailed": "Could not add the chart: {error}",
+  "@chartLinkFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkAlsoAdd": "Also add to…",
+  "chartLinkAlsoAddTitle": "Also show {chart} in another case",
+  "@chartLinkAlsoAddTitle": {
+    "placeholders": {
+      "chart": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkCaseSearchLabel": "Search cases",
+  "chartLinkNoCases": "There is no other case to add it to.",
+  "chartLinkBadge": "Linked",
+  "chartLinkedFrom": "Linked from case {caseTitle}",
+  "@chartLinkedFrom": {
+    "placeholders": {
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkRemove": "Remove {chart} from this case (it stays in {caseTitle})",
+  "@chartLinkRemove": {
+    "placeholders": {
+      "chart": {
+        "type": "String"
+      },
+      "caseTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "chartLinkRemoved": "{chart} removed from this case",
+  "@chartLinkRemoved": {
+    "placeholders": {
+      "chart": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAddMember": "Add family member",
+  "familyNewPerson": "New person",
+  "familyMemberHint": "Add people from any case in your vault, or create a new chart, then connect them with relationships.",
+  "globePickerTitle": "Pick a place on the globe",
+  "globePickerAction": "Pick on globe",
+  "globePickerButtonTooltip": "Find the place on a globe",
+  "globePickerIntro": "Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.",
+  "globePickerSearchLabel": "Search for a city",
+  "globePickerNoMatch": "No city matches “{query}”. Tap the globe or type coordinates instead.",
+  "@globePickerNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "globePickerGlobeLabel": "Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.",
+  "globePickerNoPin": "No pin yet",
+  "globePickerNoPinHint": "Tap the globe, search for a city, or type coordinates.",
+  "globePickerLatLabel": "Latitude (degrees)",
+  "globePickerLonLabel": "Longitude (degrees)",
+  "globePickerNorth": "north",
+  "globePickerSouth": "south",
+  "globePickerEast": "east",
+  "globePickerWest": "west",
+  "globePickerHemiN": "N",
+  "globePickerHemiS": "S",
+  "globePickerHemiE": "E",
+  "globePickerHemiW": "W",
+  "globePickerApplyCoords": "Go to coordinates",
+  "globePickerBadCoords": "Latitude must be 0–90 and longitude 0–180.",
+  "globePickerNudgeNorth": "Move pin north",
+  "globePickerNudgeSouth": "Move pin south",
+  "globePickerNudgeEast": "Move pin east",
+  "globePickerNudgeWest": "Move pin west",
+  "globePickerZoomIn": "Zoom in",
+  "globePickerZoomOut": "Zoom out",
+  "globePickerNear": "Near {city}, {km} km",
+  "@globePickerNear": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "globePickerTimezone": "Time zone: {tz}",
+  "@globePickerTimezone": {
+    "placeholders": {
+      "tz": {
+        "type": "String"
+      }
+    }
+  },
+  "globePickerSpoken": "{lat}° {ns}, {lon}° {ew}",
+  "@globePickerSpoken": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "ns": {
+        "type": "String"
+      },
+      "lon": {
+        "type": "String"
+      },
+      "ew": {
+        "type": "String"
+      }
+    }
+  },
+  "globePickerUse": "Use this place",
+  "globePickerCancel": "Cancel",
+  "lwTitle": "Desktop chart widgets",
+  "lwStudioEntry": "Desktop chart widget",
+  "lwIntro": "A live chart wheel that sits on your desktop. Each widget runs in its own small window.",
+  "lwAdd": "Add widget",
+  "lwEdit": "Edit widget",
+  "lwEmpty": "No desktop widgets yet.",
+  "lwSkyNow": "Sky now",
+  "lwChart": "Chart",
+  "lwWidgetName": "Name",
+  "lwTransits": "Show transits on an outer ring",
+  "lwAspects": "Show aspect lines",
+  "lwSize": "Size: {px} px",
+  "@lwSize": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwOpacity": "Opacity: {percent}%",
+  "@lwOpacity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "lwRefresh": "Refresh",
+  "lwRefreshLive": "Live (whenever something visibly moves)",
+  "lwEvery10s": "Every 10 seconds",
+  "lwEvery30s": "Every 30 seconds",
+  "lwEvery1m": "Every minute",
+  "lwEvery5m": "Every 5 minutes",
+  "lwEvery15m": "Every 15 minutes",
+  "lwEvery1h": "Every hour",
+  "lwPosition": "Position",
+  "lwAnchorTopLeft": "Top left",
+  "lwAnchorTopRight": "Top right",
+  "lwAnchorBottomLeft": "Bottom left",
+  "lwAnchorBottomRight": "Bottom right",
+  "lwAnchorCenter": "Center",
+  "lwMarginX": "Distance from the side: {px} px",
+  "@lwMarginX": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMarginY": "Distance from the top or bottom: {px} px",
+  "@lwMarginY": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMonitor": "Screen",
+  "lwMonitorPrimary": "Main screen",
+  "lwMonitorN": "Screen {n}",
+  "@lwMonitorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lwSave": "Save",
+  "lwCancel": "Cancel",
+  "lwStart": "Show on desktop",
+  "lwStop": "Close widget",
+  "lwDelete": "Delete",
+  "lwNotRunning": "Not running",
+  "lwRunningMode": "Running: {mode}",
+  "@lwRunningMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "lwModeLayerShell": "on the desktop layer",
+  "lwModeKeepBelow": "borderless window kept below others",
+  "lwModeUnpositioned": "borderless window kept below others (this desktop chooses where it goes)",
+  "lwModeDesktopLevel": "on the desktop level",
+  "lwModeToolWindow": "borderless window at the bottom, no taskbar button",
+  "lwModeUnknown": "window",
+  "lwAutostart": "Start with my session",
+  "lwAutostartWritten": "Added to session startup: {path}",
+  "@lwAutostartWritten": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "lwAutostartRemoved": "Removed from session startup.",
+  "lwSupportLayerShell": "Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.",
+  "lwSupportGnome": "GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.",
+  "lwSupportX11": "On X11 the widget opens as a borderless window kept below others.",
+  "lwSupportWindows": "On Windows the widget is a borderless window with no taskbar button, kept below other windows.",
+  "lwSupportMac": "On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.",
+  "lwDesktopOnly": "Desktop widgets are available on Linux, Windows and macOS.",
+  "lwMenuRefresh": "Refresh now",
+  "lwMenuTransitsOn": "Show transits",
+  "lwMenuTransitsOff": "Hide transits",
+  "lwMenuOpen": "Open in PARABOLA",
+  "lwMenuSettings": "Widget settings",
+  "lwMenuClose": "Close widget",
+  "lwWheelHint": "Press Enter for the widget menu, R to refresh, T to show or hide transits.",
+  "lwLoading": "Loading chart…",
+  "lwError": "Couldn't draw the chart: {reason}",
+  "@lwError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lwStartFailed": "Couldn't start the widget: {reason}",
+  "@lwStartFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wwTitle": "Home screen chart wheel",
+  "wwIntro": "A big chart wheel for your home screen. Add it from your home screen's widget list, then choose here what it shows.",
+  "wwLiveAndroid": "The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.",
+  "wwLiveIos": "PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.",
+  "wwPrivacy": "When the vault is locked, the widget shows the sky now, without names.",
+  "wwPreview": "Preview",
+  "wwSave": "Save and update widget",
+  "wwSaved": "Chart wheel widget updated.",
+  "wwSaveFailed": "The widget could not be updated. Try again."
 }

@@ -281,9 +281,122 @@ struct ParabolaAstroWidget: Widget {
     }
 }
 
+// MARK: - Chart wheel
+
+/// One pre-rendered frame from `Widgets/chart_wheel/index.json` (written by the app's
+/// ChartWheelWidgetSync; the extension can't reach the vault or the Rust core itself).
+struct ChartWheelEntry: TimelineEntry {
+    let date: Date
+    let summary: String
+    let lightPath: String?
+    let darkPath: String?
+    let deepLink: String
+}
+
+struct ChartWheelProvider: TimelineProvider {
+    func placeholder(in context: Context) -> ChartWheelEntry {
+        ChartWheelEntry(date: Date(), summary: "", lightPath: nil, darkPath: nil, deepLink: "parabola://v1/wheel-widget")
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (ChartWheelEntry) -> Void) {
+        let entries = loadEntries()
+        completion(entries.last { $0.date <= Date() } ?? entries.first ?? placeholder(in: context))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<ChartWheelEntry>) -> Void) {
+        let now = Date()
+        let all = loadEntries()
+        // Keep the frame showing now and everything after it.
+        let start = all.lastIndex { $0.date <= now } ?? 0
+        let entries = all.isEmpty ? [placeholder(in: context)] : Array(all[start...])
+        // After the last frame, ask again: the app may have written a newer timeline. Until
+        // then the last frame stays up; its spoken summary says what time it shows.
+        let reload = max(entries.last?.date ?? now, now.addingTimeInterval(15 * 60))
+        completion(Timeline(entries: entries, policy: .after(reload)))
+    }
+
+    private func loadEntries() -> [ChartWheelEntry] {
+        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: parabolaAppGroupId) else {
+            return []
+        }
+        let dir = root.appendingPathComponent("Widgets/chart_wheel", isDirectory: true)
+        guard let data = try? Data(contentsOf: dir.appendingPathComponent("index.json")),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let frames = json["frames"] as? [[String: Any]] else {
+            return []
+        }
+        let link = (json["deepLink"] as? String) ?? "parabola://v1/wheel-widget"
+        return frames.compactMap { f in
+            guard let t = (f["date"] as? NSNumber)?.doubleValue else { return nil }
+            return ChartWheelEntry(
+                date: Date(timeIntervalSince1970: t),
+                summary: (f["summary"] as? String) ?? "",
+                lightPath: (f["light"] as? String).map { dir.appendingPathComponent($0).path },
+                darkPath: (f["dark"] as? String).map { dir.appendingPathComponent($0).path },
+                deepLink: link
+            )
+        }
+    }
+}
+
+struct ChartWheelWidgetView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    var entry: ChartWheelEntry
+
+    var body: some View {
+        Group {
+            if let img = image {
+                Image(uiImage: img)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                Text("chart_wheel_placeholder")
+                    .font(.callout)
+                    .multilineTextAlignment(.center)
+                    .padding()
+            }
+        }
+        // One element: VoiceOver reads the core's description of the wheel.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(image != nil ? Text(entry.summary) : Text("chart_wheel_placeholder"))
+        .accessibilityAddTraits(.isImage)
+        .parabolaWidgetBackground(Color.clear)
+        .widgetURL(URL(string: entry.deepLink))
+    }
+
+    // Both themes are pre-rendered, so a Light/Dark switch needs no new timeline.
+    private var image: UIImage? {
+        let path = colorScheme == .dark ? (entry.darkPath ?? entry.lightPath) : (entry.lightPath ?? entry.darkPath)
+        return path.flatMap { UIImage(contentsOfFile: $0) }
+    }
+}
+
+struct ParabolaChartWheelWidget: Widget {
+    // Must match chartWheelWidgetKind in Runner/ParabolaPlatformPlugin.swift.
+    let kind: String = "ParabolaChartWheelWidget"
+
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: ChartWheelProvider()) { entry in
+            ChartWheelWidgetView(entry: entry)
+        }
+        .configurationDisplayName("chart_wheel_name")
+        .description("chart_wheel_description")
+        .supportedFamilies(Self.families)
+    }
+
+    // Large on iPhone and iPad, Extra Large on iPad (iOS 15+, the extension's minimum).
+    static var families: [WidgetFamily] {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            return [.systemLarge, .systemExtraLarge]
+        }
+        return [.systemLarge]
+    }
+}
+
 @main
 struct ParabolaWidgetsBundle: WidgetBundle {
     var body: some Widget {
         ParabolaAstroWidget()
+        ParabolaChartWheelWidget()
     }
 }

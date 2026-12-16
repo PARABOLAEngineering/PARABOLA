@@ -176,6 +176,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   int? _selectedPlanetIndex;
   int _activeTab = 0; // 0=Planets, 1=Houses, 2=Lots, 3=Aspects, 4=Midpoints, 5=Stars, 6=Dashas
   bool _showAspects = true;
+  Set<String> _hiddenAspectBodies = const {};
   bool _showLots = true;
 
   String? _chartStyleOverride;
@@ -3591,19 +3592,30 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
-  void _openBodyCard(int i) {
+  void _openBodyCard(int i, {Rect? anchor}) {
     final w = _winding;
     if (w == null || i >= w.planets.length) return;
     setState(() => _selectedPlanetIndex = i);
     final box = context.findRenderObject() as RenderBox?;
     final c = box == null ? Offset.zero : box.localToGlobal(box.size.center(Offset.zero));
+    final name = '${w.planets[i]['name']}';
     showBodyTooltip(
       context,
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
           aspects: w.aspects,
           hasHouses: w.hasHouses,
-          karaka: w.karakaRoles[w.planets[i]['name']]),
-      anchor: Rect.fromCenter(center: c, width: 2, height: 2),
+          karaka: w.karakaRoles[name]),
+      anchor: anchor ?? Rect.fromCenter(center: c, width: 2, height: 2),
+      aspectLinesShown: !_hiddenAspectBodies.contains(name),
+      // With every aspect line off, a switch for one body would do nothing.
+      onAspectLinesChanged: !_showAspects
+          ? null
+          : (shown) {
+              if (!mounted) return;
+              setState(() => _hiddenAspectBodies = shown
+                  ? ({..._hiddenAspectBodies}..remove(name))
+                  : {..._hiddenAspectBodies, name});
+            },
     );
   }
 
@@ -4310,6 +4322,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         draggingPlanetIndex: forPrint ? null : _draggingPlanetIndex,
                         drawInnerPlanetGlyphs: forPrint,
                         showAspects: _showAspects,
+                        hiddenAspectBodies: _hiddenAspectBodies,
                         showLots: _showLots,
                         showDegreeIndicators:
                             chartDefs.showDegreeIndicatorsDefault,
@@ -6672,17 +6685,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       }
                       final box = glyphCtx.findRenderObject() as RenderBox?;
                       if (box == null || !box.attached) return;
-                      final w = _winding;
-                      showBodyTooltip(
-                        context,
-                        BodyTooltipData.fromPlanet(
-                          w != null ? _inspectorPlanet(w, p) : p,
-                          aspects: w?.aspects ?? const [],
-                          hasHouses: w?.hasHouses ?? false,
-                          karaka: w?.karakaRoles[p['name']],
-                        ),
-                        anchor: box.localToGlobal(Offset.zero) & box.size,
-                      );
+                      _openBodyCard(i, anchor: box.localToGlobal(Offset.zero) & box.size);
                     };
                   },
                 ),

@@ -38,7 +38,7 @@ been granted inventory yet.
 | `flutter_ui/android/app/src/main/AndroidManifest.xml` | adds the AdMob `APPLICATION_ID` metadata |
 | `flutter_ui/ios/Runner/Info.plist` | adds `GADApplicationIdentifier`, `NSUserTrackingUsageDescription`, Google/Meta `SKAdNetworkItems` |
 | `flutter_ui/ios/Runner/PrivacyInfo.xcprivacy`, `flutter_ui/macos/Runner/PrivacyInfo.xcprivacy` | declares tracking, AdMob tracking domains and collected data |
-| `flutter_ui/android/app/build.gradle.kts`, `.../WatchSync.kt`, `flutter_ui/android/wear/` (build file, manifest, `ParabolaDataListenerService.kt`) | phone overlay only: adds `play-services-wearable` and the Wear OS Data Layer sender and receiver (docs/WATCH_INTEGRATIONS.md) |
+| `flutter_ui/android/app/` (build file, manifest, `WatchSync.kt`, new `ParabolaPhoneListenerService.kt`), `flutter_ui/android/wear/` (build file, manifest, `PhoneTransportDefault.kt`, new `ParabolaDataListenerService.kt`) | phone overlay only: adds `play-services-wearable` and `wear-remote-interactions` and the Wear OS Data Layer link both ways (docs/WATCH_INTEGRATIONS.md) |
 
 `editions/store/.backup/` and `.applied` are git-ignored. The default Dart seam
 (`lib/monetization/ad_provider.dart` + `ad_bridge.dart` + `ad_banner.dart`)

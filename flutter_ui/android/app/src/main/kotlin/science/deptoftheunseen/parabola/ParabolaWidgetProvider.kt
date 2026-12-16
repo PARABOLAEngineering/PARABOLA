@@ -243,6 +243,11 @@ object ParabolaWidgetStore {
 
 class ParabolaWidgetAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
+        if (intent?.action == ChartWheelWidget.ACTION_TICK) {
+            val pending = goAsync()
+            ChartWheelWidget.updateAll(context) { pending.finish() }
+            return
+        }
         ParabolaWidgetStore.refreshAllWidgets(context)
         ParabolaWidgetStore.scheduleNextWindowAlarm(context)
     }

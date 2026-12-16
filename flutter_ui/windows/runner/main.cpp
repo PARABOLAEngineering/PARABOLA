@@ -45,11 +45,20 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     }
   }
 
+  bool widget_mode = false;
+  for (const auto& a : launch_args) {
+    if (a == "--parabola-widget" || a.rfind("--parabola-widget=", 0) == 0) {
+      widget_mode = true;
+    }
+  }
+  if (widget_mode) window_title = L"PARABOLA chart widget";
+
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project, std::move(launch_args));
   Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 720);
+  Win32Window::Size size = widget_mode ? Win32Window::Size(360, 360)
+                                       : Win32Window::Size(1280, 720);
   if (!window.Create(window_title, origin, size)) {
     return EXIT_FAILURE;
   }

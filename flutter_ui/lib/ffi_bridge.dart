@@ -1626,6 +1626,37 @@ class ParabolaBridge {
         fallbackError: 'Could not save the family tree',
       );
 
+  /// Shows a chart of [sourceCaseId] in [caseId] too, without copying it (one
+  /// chart, many cases). Throws the core's message as a [StateError].
+  Map<String, dynamic> linkChartToCase({
+    required String caseId,
+    required String sourceCaseId,
+    required String chartId,
+  }) =>
+      _dispatchMapRequired(
+        {
+          'LinkChartToCase': {'case_id': caseId, 'source_case_id': sourceCaseId, 'chart_id': chartId},
+        },
+        'CaseDetail',
+        field: 'case',
+        fallbackError: 'Could not add the chart to this case',
+      );
+
+  /// Removes a linked chart from [caseId]; its home case keeps it.
+  Map<String, dynamic> unlinkChartFromCase({required String caseId, required String chartId}) =>
+      _dispatchMapRequired(
+        {
+          'UnlinkChartFromCase': {'case_id': caseId, 'chart_id': chartId},
+        },
+        'CaseDetail',
+        field: 'case',
+        fallbackError: 'Could not remove the chart from this case',
+      );
+
+  /// Every unlocked chart in the vault once, as `{caseId, caseTitle, caseCategory, chart}`.
+  List<Map<String, dynamic>> listVaultCharts() =>
+      _dispatchList('ListVaultCharts', 'VaultCharts', 'charts', throwOnError: false);
+
   /// Generations per chart and placements repeating across generations.
   Future<Map<String, dynamic>> getCaseFamilyPatterns(String caseId) async {
     final res = await dispatchIntentAsync({
@@ -4468,6 +4499,58 @@ class ParabolaBridge {
         'card',
         false,
       );
+
+  // ─── Live chart-wheel widget (src/widget_wheel.rs) ─────────────────────────
+  /// One frame: `png_base64` (empty with [skipPng]), `summary`, `generated_jd`,
+  /// `next_change_jd`, and the positions (`planets`, `cusps`, `transit_planets`,
+  /// `cross_aspects` …) for painting with ChartWheelPainter.
+  Map<String, dynamic> renderChartWheel(Map<String, dynamic> request) =>
+      _dispatchMapRequired(
+        {'RenderChartWheelPng': request},
+        'ChartWheelRendered',
+        field: 'frame',
+        fallbackError: 'Could not render the chart wheel.',
+      );
+
+  List<Map<String, dynamic>> renderChartWheelTimeline(
+          Map<String, dynamic> request,
+          {List<double>? jds, int? count, double? stepMinutes}) =>
+      _dispatchList(
+        {
+          'RenderChartWheelTimeline': {
+            ...request,
+            'jds': ?jds,
+            'count': ?count,
+            'step_minutes': ?stepMinutes,
+          },
+        },
+        'ChartWheelTimeline',
+        'frames',
+      );
+
+  List<Map<String, dynamic>> listDesktopChartWidgets() => _dispatchList(
+      'ListDesktopChartWidgets', 'DesktopChartWidgets', 'widgets',
+      throwOnError: false);
+
+  Map<String, dynamic>? saveDesktopChartWidget(Map<String, dynamic> widget) =>
+      _dispatchMap(
+        {'SaveDesktopChartWidget': {'widget': widget}},
+        'DesktopChartWidgetSaved',
+        'widget',
+        false,
+      );
+
+  bool deleteDesktopChartWidget(String id) {
+    try {
+      return _dispatchBool(
+        {'DeleteDesktopChartWidget': {'id': id}},
+        'WidgetConfigDeleted',
+        'deleted',
+      );
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 // ─── Optional Aphelion Daemon Unix Socket Client (with FFI Fallback) ──────────

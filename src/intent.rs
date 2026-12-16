@@ -1070,6 +1070,19 @@ pub enum Command {
         #[serde(default)]
         copy: bool,
     },
+    /// Shows a chart of `source_case_id` in `case_id` too, without copying it.
+    LinkChartToCase {
+        case_id: String,
+        source_case_id: String,
+        chart_id: String,
+    },
+    /// Removes a linked chart from `case_id`; its home case keeps it.
+    UnlinkChartFromCase {
+        case_id: String,
+        chart_id: String,
+    },
+    /// Every unlocked chart in the vault, once each, with its case (chart pickers).
+    ListVaultCharts,
     AttachChartToNewCase {
         #[serde(default)]
         from_case_id: Option<String>,
@@ -1886,6 +1899,13 @@ pub enum Command {
         #[serde(default)]
         output_path: Option<String>,
     },
+    ListDesktopChartWidgets,
+    SaveDesktopChartWidget {
+        widget: crate::widget_wheel::DesktopChartWidget,
+    },
+    DeleteDesktopChartWidget {
+        id: String,
+    },
     /// Live chart-wheel widget frame: PNG + accessibility summary + next refresh time.
     RenderChartWheelPng {
         #[serde(flatten)]
@@ -2453,6 +2473,9 @@ pub enum CommandResult {
     CaseChartMoved {
         result: crate::cases::MoveChartResult,
     },
+    VaultCharts {
+        charts: Vec<crate::cases::VaultChartEntry>,
+    },
     ReconDossierSaved {
         result: crate::recon::ReconDossierResult,
     },
@@ -2644,6 +2667,12 @@ pub enum CommandResult {
     },
     WidgetCardRendered {
         card: crate::widgets::WidgetRenderCardResult,
+    },
+    DesktopChartWidgets {
+        widgets: Vec<crate::widget_wheel::DesktopChartWidget>,
+    },
+    DesktopChartWidgetSaved {
+        widget: crate::widget_wheel::DesktopChartWidget,
     },
     ChartWheelRendered {
         frame: crate::widget_wheel::ChartWheelFrame,
@@ -4508,6 +4537,20 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             CaseChartMoved { result }
         ),
 
+        Command::LinkChartToCase { case_id, source_case_id, chart_id } => ok_res!(
+            crate::cases::link_chart_to_case(case_id, source_case_id, chart_id),
+            CaseDetail { case }
+        ),
+
+        Command::UnlinkChartFromCase { case_id, chart_id } => ok_res!(
+            crate::cases::unlink_chart_from_case(case_id, chart_id),
+            CaseDetail { case }
+        ),
+
+        Command::ListVaultCharts => CommandResult::VaultCharts {
+            charts: crate::cases::list_vault_charts(),
+        },
+
         Command::AttachChartToNewCase {
             from_case_id,
             chart_id,
@@ -5953,6 +5996,24 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 )
             }) {
                 Ok(card) => CommandResult::WidgetCardRendered { card },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+
+        Command::ListDesktopChartWidgets => CommandResult::DesktopChartWidgets {
+            widgets: crate::widget_wheel::list_desktop_chart_widgets_in_root(&crate::ui_theme::resolve_vault_root_dir()),
+        },
+
+        Command::SaveDesktopChartWidget { widget } => {
+            match crate::widget_wheel::save_desktop_chart_widget_in_root(&crate::ui_theme::resolve_vault_root_dir(), widget.clone()) {
+                Ok(widget) => CommandResult::DesktopChartWidgetSaved { widget },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+
+        Command::DeleteDesktopChartWidget { id } => {
+            match crate::widget_wheel::delete_desktop_chart_widget_in_root(&crate::ui_theme::resolve_vault_root_dir(), id) {
+                Ok(deleted) => CommandResult::WidgetConfigDeleted { deleted },
                 Err(reason) => CommandResult::Error { reason },
             }
         }
@@ -7537,6 +7598,19 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             copy: d.bool_or(3, &["copy"], "copy", false)?,
         }),
 
+        "linkcharttocase" | "caselinkchart" => Ok(Command::LinkChartToCase {
+            case_id: d.req_str(0, &["case_id", "case"], "LinkChartToCase requires case_id")?,
+            source_case_id: d.req_str(1, &["source_case_id", "from"], "LinkChartToCase requires source_case_id")?,
+            chart_id: d.req_str(2, &["chart_id", "chart"], "LinkChartToCase requires chart_id")?,
+        }),
+
+        "unlinkchartfromcase" | "caseunlinkchart" => Ok(Command::UnlinkChartFromCase {
+            case_id: d.req_str(0, &["case_id", "case"], "UnlinkChartFromCase requires case_id")?,
+            chart_id: d.req_str(1, &["chart_id", "chart"], "UnlinkChartFromCase requires chart_id")?,
+        }),
+
+        "listvaultcharts" => Ok(Command::ListVaultCharts),
+
         "attachcharttonewcase" | "caseattachnew" => {
             let new_case_title = d.req_str(0, &["new_case_title", "title"], "AttachChartToNewCase requires new_case_title")?;
             Ok(Command::AttachChartToNewCase {
@@ -8482,7 +8556,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
              GetInvestigatorProfile, SetInvestigatorProfile, CreateInvestigatorCase, DismissInvestigatorPrompt, SetActiveLanguage, ToggleSecondaryLanguage, \
              GetWorkspacePreferences, SetWorkspacePreferences, ToggleMultiTab, ToggleMultiWindow, SaveWorkspaceSession, OpenWorkspaceWindow, \
              GetUserLocation, SetUserLocation, DetectUserLocation, \
-             ListImportFormats, PreviewChartImport, CommitChartImport, ExtractChartsFromText, MoveCaseChart, AttachChartToNewCase, AttachCaseMediaBytes, SaveReconDossier, LaunchParabolaGui, NarrateChart, NarrateCaseChart, GetPlanetariumBodyFacts, \
+             ListImportFormats, PreviewChartImport, CommitChartImport, ExtractChartsFromText, MoveCaseChart, LinkChartToCase, UnlinkChartFromCase, ListVaultCharts, AttachChartToNewCase, AttachCaseMediaBytes, SaveReconDossier, LaunchParabolaGui, NarrateChart, NarrateCaseChart, GetPlanetariumBodyFacts, \
              GetBackupStatus, UpdateBackupSettings, CreateVaultBackup, InspectVaultBackup, \
              RestoreVaultBackup, ListLocalBackups, DeleteLocalBackup, SyncCloudFolderBackup, \
              ListTrash, RestoreTrashItem, PurgeTrashItem, EmptyTrash, \

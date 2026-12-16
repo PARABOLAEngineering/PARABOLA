@@ -1,0 +1,4 @@
+/* Widget de la rueda de la carta (ParabolaChartWheelWidget) */
+"chart_wheel_name" = "Rueda de la carta";
+"chart_wheel_description" = "Tu carta o el cielo ahora, con tránsitos en vivo.";
+"chart_wheel_placeholder" = "Rueda de la carta. Abre PARABOLA para configurarla.";

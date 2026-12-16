@@ -31,6 +31,7 @@ import '../widgets/moment_save_bar.dart';
 import '../widgets/app_shortcuts.dart';
 import '../services/user_location_service.dart';
 import '../services/widget_sync_service.dart';
+import '../services/chart_wheel_widget_sync.dart';
 import '../services/workspace_tab_manager.dart';
 import '../widgets/app_feedback.dart';
 import '../monetization/ad_banner.dart';
@@ -196,6 +197,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       if (mounted) _handleIncomingPayload(payload);
     });
     unawaited(WidgetSyncService.instance.attachWatch());
+    // Home-screen chart wheel: Android redraws (now with the vault open), iOS re-renders its timeline.
+    unawaited(ChartWheelWidgetSync.instance.refresh().catchError((_) => false));
     final initial =
         await ParabolaPlatformService.instance.consumeInitialIncoming();
     if (initial != null && mounted) {
@@ -318,6 +321,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (mounted) await _loadCases();
             return;
           }
+        }
+        if (rawShare.startsWith('parabola://v1/wheel-widget')) {
+          await Navigator.pushNamed(context, '/wheel_widget');
+          return;
         }
         if (rawShare.startsWith('parabola://v1/timeline')) {
           await Navigator.pushNamed(context, '/timeline');

@@ -441,6 +441,7 @@
   "chartInSign": "En {sign}",
   "chartInHouseOrdinal": "En la casa {ordinal}",
   "chartJaiminiKaraka": "Karaka de Jaimini",
+  "chartShowBodyAspectLines": "Mostrar las líneas de aspecto de {body}",
   "chartBodyAspectsIntro": "Cómo se relaciona {body} con los demás cuerpos aquí, del más cerrado al más amplio.",
   "chartDignityDomicile": "{body} está en su casa (domicilio): su naturaleza fluye con libertad.",
   "chartDignityExaltation": "{body} está exaltado aquí: honrado y en su mejor momento.",

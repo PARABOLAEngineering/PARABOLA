@@ -53,6 +53,13 @@ add_subdirectory(${FLUTTER_MANAGED_DIR})
 # System-level dependencies.
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
+# Optional: desktop chart widgets go on the Wayland layer-shell BOTTOM layer when
+# gtk-layer-shell is available (docs/LIVE_CHART_WIDGET.md). Builds without it fall
+# back to an undecorated keep-below window.
+option(PARABOLA_DISABLE_LAYER_SHELL "Build without gtk-layer-shell support" OFF)
+if(NOT PARABOLA_DISABLE_LAYER_SHELL)
+  pkg_check_modules(GTK_LAYER_SHELL IMPORTED_TARGET gtk-layer-shell-0)
+endif()
 
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")

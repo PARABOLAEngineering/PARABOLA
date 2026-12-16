@@ -2724,6 +2724,19 @@ end if
     }
   }
 
+  /// Chart-wheel home-screen widget calls (ChartWheelWidgetSync): `getChartWheelWidgetConfig`,
+  /// `setChartWheelWidgetConfig`, `refreshChartWheelWidgets` (Android), `chartWheelWidgetInstalled`
+  /// and `setChartWheelFrames` (iOS). Null off mobile or on failure.
+  Future<Object?> chartWheelWidget(String method, [Object? args]) async {
+    if (kIsWeb || Platform.environment['FLUTTER_TEST'] == 'true') return null;
+    if (!(Platform.isAndroid || Platform.isIOS)) return null;
+    try {
+      return await _channel.invokeMethod<Object?>(method, args);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Set by WidgetSyncService.attachWatch: drains commands a paired watch sent.
   Future<void> Function()? onWatchCommands;
 

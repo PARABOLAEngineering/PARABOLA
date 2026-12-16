@@ -1,0 +1,11 @@
+{
+  "wwTitle": "Home screen chart wheel",
+  "wwIntro": "A big chart wheel for your home screen. Add it from your home screen's widget list, then choose here what it shows.",
+  "wwLiveAndroid": "The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.",
+  "wwLiveIos": "PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.",
+  "wwPrivacy": "When the vault is locked, the widget shows the sky now, without names.",
+  "wwPreview": "Preview",
+  "wwSave": "Save and update widget",
+  "wwSaved": "Chart wheel widget updated.",
+  "wwSaveFailed": "The widget could not be updated. Try again."
+}

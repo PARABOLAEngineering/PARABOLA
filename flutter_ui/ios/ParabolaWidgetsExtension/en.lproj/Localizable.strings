@@ -1,0 +1,4 @@
+/* Chart-wheel widget (ParabolaChartWheelWidget) */
+"chart_wheel_name" = "Chart wheel";
+"chart_wheel_description" = "Your chart or the sky now, with live transits.";
+"chart_wheel_placeholder" = "Chart wheel. Open PARABOLA to set it up.";

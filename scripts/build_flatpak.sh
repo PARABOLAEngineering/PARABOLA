@@ -73,8 +73,8 @@ else
   cat > "$APP_STAGE/metadata" <<EOF
 [Application]
 name=${APP_ID}
-runtime=org.gnome.Platform/${FLATPAK_ARCH}/49
-sdk=org.gnome.Sdk/${FLATPAK_ARCH}/49
+runtime=org.gnome.Platform/${FLATPAK_ARCH}/51
+sdk=org.gnome.Sdk/${FLATPAK_ARCH}/51
 EOF
 
   flatpak build-finish \

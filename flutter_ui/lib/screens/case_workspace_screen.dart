@@ -44,6 +44,8 @@ import '../widgets/vault_security_dialogs.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../accessibility/astro_semantics.dart' show announceForAccessibility;
+import '../widgets/case/chart_link_sheets.dart';
 import '../widgets/case/family_tree_view.dart';
 import '../widgets/case/case_sheets_view.dart';
 import '../widgets/case/case_document_editor.dart';
@@ -182,7 +184,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _comparison = widget.initialComparison;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
+        forceIndex: _takeInitialTabIndex(),
       );
       _pendingInitialTab = null;
     } else if (initialArgData != null && !ParabolaBridge.isAvailable) {
@@ -190,7 +192,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _caseId ??= _caseData?['id'] as String?;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
+        forceIndex: _takeInitialTabIndex(),
       );
       _pendingInitialTab = null;
     } else if (_caseId != null) {
@@ -198,10 +200,45 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
         _caseData = initialArgData;
         _seedCompareSelections();
         _syncTabController(
-          forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
+          forceIndex: _takeInitialTabIndex(),
         );
       }
       _loadCase();
+    }
+  }
+
+  bool _familyTabShown = false;
+
+  /// The tab a case opens on: calculations when asked for, else the family tree
+  /// for a family case (once, so reloads don't yank the user back to it).
+  int? _takeInitialTabIndex() {
+    if (_pendingInitialTab == 'calculations') return 7;
+    if (_familyTabShown || _caseData?['category'] != 'family') return null;
+    _familyTabShown = true;
+    return 5;
+  }
+
+  /// "Add existing chart…": link a chart from any case into this one.
+  Future<void> _addExistingChart() async {
+    if (_caseId == null) return;
+    final up = await showAddExistingChartSheet(context,
+        caseId: _caseId!,
+        caseTitle: '${_caseData?['title'] ?? ''}',
+        currentCharts: _charts);
+    if (up != null && mounted) setState(() => _caseData = up);
+  }
+
+  /// Takes a linked chart out of this case; its home case keeps it.
+  void _unlinkChart(Map<String, dynamic> ch) {
+    final l10n = l10nOf(context);
+    try {
+      final up = ParabolaBridge().unlinkChartFromCase(caseId: _caseId!, chartId: '${ch['id']}');
+      setState(() => _caseData = up);
+      final msg = l10n.chartLinkRemoved('${ch['label'] ?? ''}');
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
+      announceForAccessibility(context, msg);
+    } on StateError catch (e) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -259,7 +296,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       _loading = false;
       _seedCompareSelections();
       _syncTabController(
-        forceIndex: _pendingInitialTab == 'calculations' ? 7 : null,
+        forceIndex: _takeInitialTabIndex(),
       );
       _pendingInitialTab = null;
     });
@@ -1630,6 +1667,8 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             onCaseChanged: (c) => setState(() => _caseData = c),
                             onOpenChart: _openChart,
                             onPrint: () => showPrintSheet(context, _printJob),
+                            onAddExisting: _addExistingChart,
+                            onNewChart: _addChartToCase,
                           ),
                           CaseSheetsView(
                             caseId: _caseId ?? '',
@@ -1907,6 +1946,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 icon: const Icon(PIcons.add_rounded, size: 18),
                 label: Text(l10nOf(context).caseWsAddFirstChart),
               ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                key: const Key('case_charts_add_existing_empty_btn'),
+                onPressed: _addExistingChart,
+                icon: const Icon(PIcons.link_rounded, size: 18),
+                label: Text(l10nOf(context).chartLinkAddExisting),
+              ),
             ],
           ),
         ),
@@ -1967,6 +2013,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                 ),
                 const SizedBox(width: 6),
               ],
+              IconButton(
+                key: const Key('case_charts_add_existing_btn'),
+                tooltip: l10nOf(context).chartLinkAddExisting,
+                visualDensity: AppDensity.compact,
+                onPressed: _addExistingChart,
+                icon: Icon(PIcons.link_rounded, size: 18, color: AppTheme.primary),
+              ),
+              const SizedBox(width: 6),
               OutlinedButton.icon(
                 key: const Key('case_charts_sort_mode_btn'),
                 onPressed: () {
@@ -2021,6 +2075,10 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   : null;
               final isChartEncrypted = ch['isEncrypted'] == true;
               final isChartLocked = ch['isLocked'] == true;
+              final homeCaseId = chartHomeCaseId(ch, _caseId ?? '');
+              final linkedFrom = ch['linkedFromCaseId'] == null
+                  ? null
+                  : '${ch['linkedFromCaseTitle'] ?? homeCaseId}';
               final isPrimary =
                   cid == primaryId || (primaryId == null && idx == 0);
               final isBulkChecked = _bulkSelectedChartIds.contains(cid);
@@ -2030,11 +2088,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                   cardKey: Key('locked_chart_card_$cid'),
                   buttonKey: Key('unlock_chart_btn_$cid'),
                   scopeKind: 'chart',
+                  caseId: homeCaseId,
                   itemId: cid,
                   label: label,
                   title: label,
-                  subtitle:
-                      l10nOf(context).caseWsEncryptedChartSubtitle,
+                  subtitle: linkedFrom != null
+                      ? l10nOf(context).chartLinkedFrom(linkedFrom)
+                      : l10nOf(context).caseWsEncryptedChartSubtitle,
                   buttonIcon: PIcons.lock_open_rounded,
                   margin: const EdgeInsets.only(bottom: 12),
                 );
@@ -2137,6 +2197,36 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             ),
                           ),
                         ),
+                        if (linkedFrom != null) ...[
+                          Tooltip(
+                            message: l10nOf(context).chartLinkedFrom(linkedFrom),
+                            child: Semantics(
+                              label: l10nOf(context).chartLinkedFrom(linkedFrom),
+                              excludeSemantics: true,
+                              child: Container(
+                                key: Key('chart_link_badge_$cid'),
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primary.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                  Icon(PIcons.link_rounded, size: 11, color: AppTheme.primary),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    l10nOf(context).chartLinkBadge,
+                                    style: TextStyle(
+                                      color: AppTheme.primary,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ]),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
                         if (desig == 'client' || desig == 'self') ...[
                           Container(
                             key: Key('chart_desig_badge_$cid'),
@@ -2434,6 +2524,15 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             );
                           },
                         ),
+                        if (_caseId != null)
+                          _chartActionButton(
+                            key: Key('case_chart_link_other_$cid'),
+                            icon: PIcons.link_rounded,
+                            label: l10nOf(context).chartLinkAlsoAdd,
+                            foregroundColor: AppTheme.primary,
+                            onPressed: () =>
+                                showLinkChartToOtherCaseSheet(context, caseId: _caseId!, chart: ch),
+                          ),
                         _chartActionButton(
                           key: Key('case_chart_designation_btn_$cid'),
                           icon: alertsOptIn
@@ -2475,7 +2574,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                               ? null
                               : () => _showItemSecurityDialog(
                                     scopeKind: 'chart',
-                                    caseId: _caseId!,
+                                    caseId: homeCaseId,
                                     itemId: cid,
                                     label: label,
                                     isEncrypted: isChartEncrypted,
@@ -2506,6 +2605,14 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                 color: AppTheme.secondary, size: 19),
                             onPressed: () => _editChartInCase(ch),
                           ),
+                        if (linkedFrom != null)
+                          IconButton(
+                            key: Key('unlink_chart_$cid'),
+                            tooltip: l10nOf(context).chartLinkRemove(label, linkedFrom),
+                            icon: Icon(PIcons.link_off_rounded, color: AppTheme.error, size: 19),
+                            onPressed: () => _unlinkChart(ch),
+                          )
+                        else
                         IconButton(
                           key: Key('delete_chart_$cid'),
                           tooltip: l10nOf(context).caseWsDeleteChartTooltip,
@@ -3843,12 +3950,13 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
     String? subtitle,
     IconData? buttonIcon,
     EdgeInsetsGeometry margin = const EdgeInsets.only(bottom: 10),
+    String? caseId,
   }) {
     final onUnlock = _caseId == null
         ? null
         : () => _showItemSecurityDialog(
               scopeKind: scopeKind,
-              caseId: _caseId!,
+              caseId: caseId ?? _caseId!,
               itemId: itemId,
               label: label,
               isEncrypted: true,

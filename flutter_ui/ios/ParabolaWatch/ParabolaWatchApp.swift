@@ -145,7 +145,7 @@ struct GlanceList: View {
         }
         .navigationTitle("PARABOLA")
         .onChange(of: link.status) { _ in
-            if let s = link.status { UIAccessibility.post(notification: .announcement, argument: s) }
+            if let s = link.status, #available(watchOS 10.0, *) { AccessibilityNotification.Announcement(s).post() }
         }
         .onChange(of: scenePhase) { phase in
             if phase == .active { link.reload() }
