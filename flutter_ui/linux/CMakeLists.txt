@@ -46,6 +46,11 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_definitions(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:NDEBUG>")
 endfunction()
 
+# Newer GLib headers otherwise pull in symbols (2.80's g_once_init_enter_pointer)
+# that Steam's runtime and older distributions lack, and the app does not start.
+add_compile_definitions(GLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
+  GLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_66)
+
 # Flutter library and tool build rules.
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})

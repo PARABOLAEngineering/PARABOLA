@@ -121,6 +121,11 @@ if readelf -d "$BUNDLE_DIR/flutter_ui" | grep 'gtk-layer-shell' >/dev/null; then
   exit 1
 fi
 
+if readelf -Ws --dyn-syms "$BUNDLE_DIR/flutter_ui" | grep 'g_once_init_enter_pointer' >/dev/null; then
+  echo "ERROR: flutter_ui needs GLib 2.80; Steam's runtime has 2.66 (see linux/CMakeLists.txt)." >&2
+  exit 1
+fi
+
 if find "$BUNDLE_DIR" -iname '*PARABOLA_VAULT*' | grep . >/dev/null; then
   echo "ERROR: Personal PARABOLA_VAULT leaked into $BUNDLE_DIR!" >&2
   exit 1

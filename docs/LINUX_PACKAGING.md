@@ -15,7 +15,9 @@ The bundle is built without gtk-layer-shell, because the Snap, Flatpak and Steam
 runtimes do not carry that library and the app would not start.
 
 **Steam:** `PARABOLA_EDITION=steam scripts/build_linux_bundle.sh` writes the depot
-folder `dist/steam/linux-<arch>`; the launch command is `parabola`. This edition has
+folder `dist/steam/linux-<arch>`; the launch command is `parabola`. In
+Steamworks, set the depot to Steam Linux Runtime 3.0 (sniper): runtime 4 has no
+GTK 3. The app was started in sniper on 2026-12-16. This edition has
 no ads, no donation links and no `parabola-cli`. On Windows, set
 `$env:PARABOLA_EDITION = "steam"` before `scripts\build_windows_release.ps1`; the
 folder is `dist\steam\windows-<arch>` and the launch command is `flutter_ui.exe`.
