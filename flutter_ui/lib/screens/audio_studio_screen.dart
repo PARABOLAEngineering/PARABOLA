@@ -851,6 +851,7 @@ class _AudioStudioScreenState extends State<AudioStudioScreen> {
     final pos = math.min(_playback.positionSec, dur);
     return Focus(
       autofocus: true,
+      skipTraversal: true, // holds the keys for the page; not a stop itself
       onKeyEvent: _onKey,
       child: Scaffold(
         key: const Key('audio_studio_screen'),

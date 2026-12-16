@@ -23,6 +23,11 @@ class ChartZoomResizeFrame extends StatefulWidget {
   final bool interactionLocked;
   final double initialSizeScale;
 
+  /// Two fingers turning the chart: start, clockwise radians since then, end.
+  final VoidCallback? onTwistStart;
+  final ValueChanged<double>? onTwistUpdate;
+  final VoidCallback? onTwistEnd;
+
   const ChartZoomResizeFrame({
     super.key,
     required this.builder,
@@ -31,6 +36,9 @@ class ChartZoomResizeFrame extends StatefulWidget {
     this.maxSize = 680.0,
     this.interactionLocked = false,
     this.initialSizeScale = 1.0,
+    this.onTwistStart,
+    this.onTwistUpdate,
+    this.onTwistEnd,
   });
 
   @override
@@ -58,6 +66,32 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
     _transformCtrl.removeListener(_onTransformChanged);
     _transformCtrl.dispose();
     super.dispose();
+  }
+
+  Matrix4? _transformAtTouch;
+  double? _twistFrom;
+
+  void _onInteractionUpdate(ScaleUpdateDetails details) {
+    if (_twistFrom == null) {
+      // A pinch that has begun to zoom stays a pinch.
+      if (widget.onTwistStart == null ||
+          widget.interactionLocked ||
+          details.pointerCount < 2 ||
+          details.rotation.abs() < 0.2 ||
+          (details.scale - 1.0).abs() > 0.15) {
+        return;
+      }
+      _twistFrom = details.rotation;
+      widget.onTwistStart!();
+    }
+    _transformCtrl.value = _transformAtTouch!;
+    widget.onTwistUpdate?.call(details.rotation - _twistFrom!);
+  }
+
+  void _onInteractionEnd(ScaleEndDetails _) {
+    if (_twistFrom == null) return;
+    _twistFrom = null;
+    widget.onTwistEnd?.call();
   }
 
   void _onTransformChanged() {
@@ -224,7 +258,7 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
           // The wheel; each body inside is its own VoiceOver item.
           child: Semantics(
             label: 'Chart wheel',
-            hint: 'Pinch to zoom. Each planet inside can be selected and wound.',
+            hint: 'Pinch to zoom. Turn two fingers to wind time. Each planet inside can be selected and wound.',
             child: ClipRect(
             child: Listener(
               behavior: HitTestBehavior.translucent,
@@ -232,6 +266,10 @@ class _ChartZoomResizeFrameState extends State<ChartZoomResizeFrame> {
               onPointerSignal: _handlePointerSignal,
               child: InteractiveViewer(
                 transformationController: _transformCtrl,
+                onInteractionStart: (_) =>
+                    _transformAtTouch = _transformCtrl.value.clone(),
+                onInteractionUpdate: _onInteractionUpdate,
+                onInteractionEnd: _onInteractionEnd,
                 minScale: 1.0,
                 maxScale: 4.0,
                 panEnabled: _zoomScale > 1.01 && !widget.interactionLocked,

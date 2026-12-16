@@ -146,6 +146,19 @@ class ChartWallpaperBackdrop extends StatelessWidget {
         ),
       );
 
+  /// Wallpapers are stored at 4K for wall-sized windows; decode only what this
+  /// window can show, so a phone does not hold a 4K bitmap.
+  static ImageProvider _sharpFor(BuildContext context, ImageProvider image) {
+    // Steps of 512, so dragging a window edge does not decode again every frame.
+    final px = (MediaQuery.sizeOf(context).longestSide *
+                MediaQuery.devicePixelRatioOf(context) /
+                512)
+            .ceil() *
+        512;
+    return ResizeImage(image,
+        width: px, height: px, policy: ResizeImagePolicy.fit);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!appearance.hasWallpaper) {
@@ -207,8 +220,8 @@ class ChartWallpaperBackdrop extends StatelessWidget {
     if (appearance.wallpaperKind == 'custom_file') {
       final f = resolveWallpaperFile(appearance.customWallpaperPath);
       backdropLayer = f != null
-          ? Image.file(
-              f,
+          ? Image(
+              image: _sharpFor(context, FileImage(f)),
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => _fallbackGradientBox(),
             )
@@ -225,8 +238,8 @@ class ChartWallpaperBackdrop extends StatelessWidget {
     } else {
       final asset = appearance.resolvedPresetAsset;
       backdropLayer = (asset != null && asset.isNotEmpty)
-          ? Image.asset(
-              asset,
+          ? Image(
+              image: _sharpFor(context, AssetImage(asset)),
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => _fallbackGradientBox(
                 colors: const [Color(0xFF0B1021), Color(0xFF1F2A44)],
@@ -1515,6 +1528,8 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                                   ? Image.asset(
                                       p.assetPath!,
                                       fit: BoxFit.cover,
+                                      // Fourteen 4K wallpapers at once would take 450 MB.
+                                      cacheWidth: 360,
                                       errorBuilder: (_, _, _) => DecoratedBox(
                                         decoration: BoxDecoration(
                                           gradient: LinearGradient(
@@ -1613,6 +1628,7 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                                         ? Image.file(
                                             file,
                                             fit: BoxFit.cover,
+                                            cacheWidth: 360,
                                             errorBuilder: (_, _, _) =>
                                                 thumbFallback,
                                           )

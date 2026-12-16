@@ -24581,6 +24581,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The widget could not be updated. Try again.'**
   String get wwSaveFailed;
+
+  /// No description provided for @toolPlanStandInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand inside this sky'**
+  String get toolPlanStandInside;
+
+  /// No description provided for @toolPlanSkyAppMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA Sky is not installed on this device.'**
+  String get toolPlanSkyAppMissing;
 }
 
 class _AppLocalizationsDelegate

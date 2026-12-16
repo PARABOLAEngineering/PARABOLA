@@ -132,11 +132,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     'app.tab_knowledge': () => setState(() => _selectedNavTab = 1),
     'app.tab_tools': () => setState(() => _selectedNavTab = 2),
     'app.tab_settings': () => setState(() => _selectedNavTab = 3),
+    'app.tab_prev': () => _stepTab(-1),
+    'app.tab_next': () => _stepTab(1),
     'app.search': () {
       setState(() => _selectedNavTab = 0);
       _searchFocus.requestFocus();
     },
   };
+
+  void _stepTab(int by) {
+    if (ModalRoute.of(context)?.isCurrent == false) return; // covered by another screen
+    final first = _homeIsNow ? -1 : 0;
+    setState(() => _selectedNavTab = first + (_selectedNavTab - first + by) % (4 - first));
+  }
 
   @override
   void initState() {

@@ -81,8 +81,10 @@ for api in "${APIS[@]}"; do
 
   if [ "$booted" = 1 ]; then
     adb -s "$SERIAL" shell input keyevent 82 >/dev/null 2>&1 || true # dismiss lock screen
+    # A slow emulator's "System UI isn't responding" box would cover the app and hang the test.
+    adb -s "$SERIAL" shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
     echo "==> API $api: running $TEST (log: $log)"
-    if (cd "$ROOT_DIR/flutter_ui" && flutter test "$TEST" -d "$SERIAL" --no-pub) >"$log" 2>&1; then
+    if (cd "$ROOT_DIR/flutter_ui" && timeout 15m flutter test "$TEST" -d "$SERIAL" --no-pub) >"$log" 2>&1; then
       RESULT[$api]=pass
     else
       RESULT[$api]=FAIL

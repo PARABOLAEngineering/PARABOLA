@@ -1,9 +1,11 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../print/print_sheet.dart';
+import '../services/gamepad/gamepad_service.dart';
 import '../services/keymap.dart';
 import '../services/voice_actions.dart';
 import '../theme.dart';
@@ -80,9 +82,22 @@ class AppShortcuts extends StatelessWidget {
           canRequestFocus: false,
           skipTraversal: true,
           onKeyEvent: (_, e) => KeymapController.instance.handle(e, _handlers()),
-          child: Platform.isMacOS && !_inTest
-              ? _menuBar(RepaintBoundary(key: screenPictureKey, child: child))
-              : RepaintBoundary(key: screenPictureKey, child: child),
+          child: Stack(
+            textDirection: TextDirection.ltr,
+            fit: StackFit.passthrough,
+            children: [
+              Platform.isMacOS && !_inTest
+                  ? _menuBar(RepaintBoundary(key: screenPictureKey, child: child))
+                  : RepaintBoundary(key: screenPictureKey, child: child),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: RepaintBoundary(
+                    child: CustomPaint(painter: _PadCursor(GamepadService.instance.cursor)),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       );
 
@@ -177,6 +192,29 @@ class AppShortcuts extends StatelessWidget {
       );
 }
 
+/// The ring a controller user steers by: light on dark, so it shows on any theme.
+class _PadCursor extends CustomPainter {
+  final ValueListenable<Rect?> at;
+  _PadCursor(this.at) : super(repaint: at);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = at.value;
+    if (r == null) return;
+    final ring = RRect.fromRectAndRadius(r.inflate(3), const Radius.circular(12));
+    Paint line(Color c, double w) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..color = c;
+    canvas
+      ..drawRRect(ring, line(const Color(0xFF000000), 6))
+      ..drawRRect(ring, line(const Color(0xFFFFFFFF), 3));
+  }
+
+  @override
+  bool shouldRepaint(_PadCursor old) => old.at != at;
+}
+
 /// A menu key equivalent, only for bindings with ⌘, ⌃ or ⌥: plain keys as
 /// menu equivalents would fire while typing.
 MenuSerializableShortcut? _menuShortcut(String id) {
@@ -194,20 +232,44 @@ MenuSerializableShortcut? _menuShortcut(String id) {
 /// Every shortcut, grouped, with a way to change them.
 Future<void> showShortcutHelp(BuildContext context) {
   final km = KeymapController.instance;
+  // Show the buttons of whatever is in the person's hands.
+  final pad = GamepadService.instance.active.value;
+  List<String> keysOf(KeyAction a) =>
+      [for (final k in km.bindingsFor(a.id)) if (KeyBinding.isPad(k) == pad) k];
   final groups = <String, List<KeyAction>>{};
   for (final a in kKeyActions) {
+    if (pad && keysOf(a).isEmpty) continue;
     groups.putIfAbsent('${a.scope == KeyScope.chart ? 'Chart · ' : ''}${a.group}', () => []).add(a);
   }
+  Widget row(String label, String keys) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(children: [
+          Expanded(child: Text(label, style: TextStyle(color: AppTheme.text))),
+          Text(
+            keys,
+            style: TextStyle(
+                color: AppTheme.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+        ]),
+      );
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
       key: const Key('shortcut_help_dialog'),
-      title: const Text('Keyboard shortcuts'),
+      title: Text(pad ? 'Controller' : 'Keyboard shortcuts'),
       content: SizedBox(
         width: 520,
         child: ListView(
           shrinkWrap: true,
           children: [
+            if (pad) ...[
+              row('Choose', 'A button'),
+              row('Back', 'B button'),
+              row('Move between controls', 'Left stick'),
+              row('Scroll, or look around the sky', 'Right stick'),
+              row('Zoom the sky', 'LT and RT buttons'),
+              row('Wind the chart, or step its time', 'D-pad'),
+            ],
             for (final g in groups.entries) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -219,17 +281,7 @@ Future<void> showShortcutHelp(BuildContext context) {
                         letterSpacing: 1)),
               ),
               for (final a in g.value)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(children: [
-                    Expanded(child: Text(a.label, style: TextStyle(color: AppTheme.text))),
-                    Text(
-                      km.bindingsFor(a.id).map(KeyBinding.describe).join('  ·  '),
-                      style: TextStyle(
-                          color: AppTheme.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
-                    ),
-                  ]),
-                ),
+                row(a.label, keysOf(a).map(KeyBinding.describe).join('  ·  ')),
             ],
           ],
         ),

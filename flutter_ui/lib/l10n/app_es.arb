@@ -4062,5 +4062,7 @@
   "wwPreview": "Vista previa",
   "wwSave": "Guardar y actualizar el widget",
   "wwSaved": "Widget de la rueda de la carta actualizado.",
-  "wwSaveFailed": "No se pudo actualizar el widget. Inténtalo de nuevo."
+  "wwSaveFailed": "No se pudo actualizar el widget. Inténtalo de nuevo.",
+  "toolPlanStandInside": "Entrar en este cielo",
+  "toolPlanSkyAppMissing": "PARABOLA Sky no está instalada en este dispositivo."
 }

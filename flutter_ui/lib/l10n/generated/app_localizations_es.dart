@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14604,4 +14603,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get wwSaveFailed =>
       'No se pudo actualizar el widget. Inténtalo de nuevo.';
+
+  @override
+  String get toolPlanStandInside => 'Entrar en este cielo';
+
+  @override
+  String get toolPlanSkyAppMissing =>
+      'PARABOLA Sky no está instalada en este dispositivo.';
 }

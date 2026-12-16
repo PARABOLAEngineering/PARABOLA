@@ -9,6 +9,7 @@ import 'desktop_notifier.dart';
 
 import '../ffi_bridge.dart';
 import '../theme.dart';
+import 'gamepad/pad_state.dart';
 
 class PickedMediaFile {
   final String path;
@@ -324,6 +325,7 @@ class PlatformCapabilities {
   final bool hasTouchscreen;
   final bool isTelevision;
   final bool isLowRamDevice;
+  final bool isVisionPro;
   final List<String> supportedAbis;
 
   const PlatformCapabilities({
@@ -333,6 +335,7 @@ class PlatformCapabilities {
     this.hasTouchscreen = true,
     this.isTelevision = false,
     this.isLowRamDevice = false,
+    this.isVisionPro = false,
     this.supportedAbis = const <String>[],
   });
 
@@ -345,6 +348,7 @@ class PlatformCapabilities {
       hasTouchscreen: raw['hasTouchscreen'] != false,
       isTelevision: raw['isTelevision'] == true,
       isLowRamDevice: raw['isLowRamDevice'] == true,
+      isVisionPro: raw['isVisionPro'] == true,
       supportedAbis:
           (raw['supportedAbis'] as List?)
               ?.map((e) => e.toString())
@@ -555,6 +559,11 @@ class ParabolaPlatformService {
         } else if (call.method == 'onWatchCommands') {
           // A paired watch queued commands natively; the handler drains them.
           await onWatchCommands?.call();
+        } else if (call.method == 'onGamepad' && call.arguments is List) {
+          final v = [for (final n in call.arguments as List) (n as num).toDouble()];
+          if (v.length == 7) {
+            onGamepad?.call(PadState.raw(v[0].toInt(), v[1], v[2], v[3], v[4], v[5], v[6]));
+          }
         } else if (call.method == 'onExternalDisplayChanged') {
           _externalDisplayController.add(
             ExternalDisplayStatus.fromDynamic(call.arguments),
@@ -893,6 +902,7 @@ class ParabolaPlatformService {
   bool get isTelevision => _platformCapabilities?.isTelevision ?? false;
   bool get hasTouchscreen => _platformCapabilities?.hasTouchscreen ?? true;
   bool get isLowRamDevice => _platformCapabilities?.isLowRamDevice ?? false;
+  bool get isVisionPro => _platformCapabilities?.isVisionPro ?? false;
   PlatformCapabilities? get platformCapabilities => _platformCapabilities;
 
   bool get supportsNativeFilePicker =>
@@ -1673,7 +1683,8 @@ end if
     final trimmed = url.trim();
     final uri = Uri.tryParse(trimmed);
     final scheme = uri?.scheme.toLowerCase() ?? '';
-    if (uri == null || (scheme != 'https' && scheme != 'http')) {
+    // parabola-sky: the immersive companion app on Vision Pro.
+    if (uri == null || !const {'https', 'http', 'parabola-sky'}.contains(scheme)) {
       return false;
     }
     if (openExternalUrlOverride != null) {
@@ -1758,6 +1769,19 @@ end if
       }
     }
     return _launchDesktopTarget(path);
+  }
+
+  /// Controller readings from Android and macOS.
+  void Function(PadState state)? onGamepad;
+
+  /// For a controller user in a text field. Phones and headsets have a system
+  /// keyboard; under Steam, Steam's own is asked for the way SDL does.
+  Future<void> showOnScreenKeyboard() async {
+    if (isMobileNative) {
+      await SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+    } else if (const ['SteamDeck', 'SteamGameId', 'SteamAppId'].any(Platform.environment.containsKey)) {
+      await _launchDesktopTarget('steam://open/keyboard?XPosition=0&YPosition=0&Width=0&Height=0&Mode=0');
+    }
   }
 
   @visibleForTesting

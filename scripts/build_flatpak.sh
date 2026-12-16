@@ -84,6 +84,7 @@ EOF
     --socket=fallback-x11 \
     --socket=pulseaudio \
     --device=dri \
+    --device=input \
     --share=network \
     --talk-name=org.freedesktop.Notifications \
     --filesystem=xdg-documents:create \

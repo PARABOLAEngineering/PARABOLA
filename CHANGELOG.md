@@ -4,6 +4,16 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Added (Apple Vision Pro, Meta Quest and large windows)
+- **PARABOLA Sky** (`visionos/ParabolaSky/`): a native Vision Pro companion that puts you inside the sky for any moment and place, on the Rust core. Pinch and drag turns the day, a twist moves whole days so the planets travel against the stars, and pinching a planet or constellation shows its card. Every gesture also has a button and VoiceOver actions. On Vision Pro the planetarium opens it at the same moment. Simulator builds only so far: `scripts/build_visionos_sky.sh`.
+- **Planetarium and chart gestures**: a flick keeps the sky moving (not with reduced motion), and turning two fingers winds time in the night sky and on the chart wheel.
+- Night-sky wallpapers now go up to 3840 px and are decoded at the window's size; the chart wheel grows in tall windows.
+- Meta Quest: supported headsets and a default panel size are declared.
+
+### Added (game controllers)
+- **The whole app works from a controller** on Linux (Steam Deck included), Windows, macOS and Android. The left stick moves a clear ring between controls, A chooses, B goes back, and the right stick scrolls or looks around the sky. On a chart the D-pad winds and steps time and the shoulders pick a body. The View button lists every button, and all but A and B can be changed in Keyboard shortcuts.
+- Previous and next tab have keys (Alt+Page Up / Page Down), and the planetarium answers to the chart's time keys.
+
 ### Added (printing)
 - **Print or save as PDF, from almost anywhere**: charts (the wheel exactly as shown, including outer rings and square Vedic charts, with birth data and photo), family trees (photos, birth date, time and place, Sun, Moon and Ascendant), zodiacal releasing, dashas, progressions and solar arc, flat astrocartography maps redrawn for paper with every line labelled, PowerGlove calculations with every hit, Observatory results, year ephemeris, sky calendar, lunations, pattern search, multi-wheel, Human Design, and whole cases. A preview shows the real pages; parts can be left out, and paper size, orientation and black and white are chosen there. Ctrl/Cmd+P and File ▸ Print work on every screen; one without its own layout prints as a picture.
 - Android, iOS and macOS open the system print dialog. On Windows and Linux the PDF opens in the default viewer, which prints it. Pages are images, so every script and glyph prints correctly, but text in the PDF cannot be selected.

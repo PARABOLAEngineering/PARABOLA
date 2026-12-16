@@ -313,6 +313,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
               child: Image.asset(
                 img,
                 fit: BoxFit.cover,
+                cacheWidth: 1280,
                 semanticLabel: _l.chartPhotoOf(_shortTitle(a!)),
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),

@@ -26,6 +26,7 @@ import 'screens/backup_sync_screen.dart';
 import 'screens/case_workspace_screen.dart';
 import 'screens/lan_sync_screen.dart';
 import 'screens/script_guide_screen.dart';
+import 'services/gamepad/gamepad_service.dart';
 import 'services/report_diagnostics.dart';
 import 'services/lan_sync_service.dart';
 import 'services/platform_service.dart';
@@ -335,6 +336,7 @@ void main([List<String> args = const []]) {
     } catch (_) {}
   }
   runApp(const ParabolaApp());
+  GamepadService.instance.start();
 }
 
 @pragma('vm:entry-point')

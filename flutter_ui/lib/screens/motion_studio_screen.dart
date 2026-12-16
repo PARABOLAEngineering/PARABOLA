@@ -842,6 +842,7 @@ class _CleanPlaybackPageState extends State<_CleanPlaybackPage>
       backgroundColor: Colors.black,
       body: Focus(
         autofocus: true,
+        skipTraversal: true, // holds the keys for the page; not a stop itself
         onKeyEvent: (_, e) {
           if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
             Navigator.of(context).pop();

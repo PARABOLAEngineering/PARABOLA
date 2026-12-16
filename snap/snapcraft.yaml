@@ -27,6 +27,7 @@ apps:
       - network
       - network-bind
       - audio-playback
+      - joystick
   cli:
     command: bin/parabola-cli
     plugs:

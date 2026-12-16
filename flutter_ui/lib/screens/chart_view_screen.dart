@@ -136,6 +136,8 @@ class ChartViewScreen extends StatefulWidget {
 class _ChartViewScreenState extends State<ChartViewScreen>
     with TickerProviderStateMixin {
   WindingController? _winding;
+  @visibleForTesting
+  WindingController? get windingForTest => _winding;
   TimelineController? _timeline;
   bool _timelineCollapsed = false;
   bool _betaNoticeDismissed = false;
@@ -2457,7 +2459,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final delta = signedAngleDiffDeg(_prevPointerLon!, pointerLon);
     _prevPointerLon = pointerLon;
     _unwrappedDragDeltaDeg += delta;
+    _scheduleDragFlush();
+  }
 
+  void _scheduleDragFlush() {
     // Touch screens deliver 120-240 pointer events per second; winding once per
     // frame with the latest angle keeps every frame to a single chart solve.
     if (_dragFlushScheduled) return;
@@ -2497,6 +2502,25 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     }
     HapticFeedback.selectionClick();
   }
+
+  /// Two fingers turning the wheel carry the Moon with them, along the same path
+  /// as dragging it: a quarter turn is about a week.
+  void _onWheelTwistStart() {
+    final w = _winding;
+    if (w == null || w.isDragging) return;
+    final moon = w.planets.indexWhere((p) => (p['id'] as num?)?.toInt() == 1);
+    if (moon >= 0) _onPlanetDragStart(moon, DragStartDetails());
+  }
+
+  void _onWheelTwistUpdate(double clockwiseRad) {
+    if (_draggingPlanetIndex == null) return;
+    final deg = clockwiseRad * 180.0 / math.pi;
+    _unwrappedDragDeltaDeg =
+        _effectiveBaseSettings.wheelDirection == 'clockwise' ? deg : -deg;
+    _scheduleDragFlush();
+  }
+
+  void _onWheelTwistEnd() => _onPlanetDragEnd(DragEndDetails());
 
   void _onPlanetDragEnd(DragEndDetails details) {
     if (!mounted) return;
@@ -5499,11 +5523,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           final maxH = constraints.hasBoundedHeight
               ? constraints.maxHeight - 108.0
               : 540.0;
+          // 720 px leaves room for the controls on a desktop monitor. A wall-sized
+          // window (Vision Pro, Quest, a 4K TV) gives the wheel most of its height.
+          final double roomyWheel = math.max(720.0, maxH * 0.72);
           final availableLeftWidth =
               ((constraints.maxWidth - 52.0) * _desktopChartRatio)
-                  .clamp(240.0, 920.0);
+                  .clamp(240.0, math.max<double>(920.0, roomyWheel));
           final desktopWheelSize =
-              math.min(maxH, availableLeftWidth).clamp(240.0, 720.0);
+              math.min(maxH, availableLeftWidth).clamp(240.0, roomyWheel);
           return Container(
             key: const Key('chart_desktop_wide_layout'),
             padding: const EdgeInsets.all(16),
@@ -5526,11 +5553,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             baseSize: desktopWheelSize,
                             minSize: 200.0,
                             maxSize: math.min(
-                              900.0,
+                              math.max(900.0, roomyWheel),
                               math.max(240.0, availableLeftWidth - 8.0),
                             ),
                             interactionLocked:
                                 w.isDragging || _draggingPlanetIndex != null,
+                            onTwistStart: _onWheelTwistStart,
+                            onTwistUpdate: _onWheelTwistUpdate,
+                            onTwistEnd: _onWheelTwistEnd,
                             builder: (effectiveSize) => _live(
                               () => _withBetaBadge(
                                 _buildWheelView(w, effectiveSize),
@@ -5623,6 +5653,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               maxSize: (constraints.maxWidth - 24.0).clamp(220.0, 560.0),
               interactionLocked:
                   w.isDragging || _draggingPlanetIndex != null,
+              onTwistStart: _onWheelTwistStart,
+              onTwistUpdate: _onWheelTwistUpdate,
+              onTwistEnd: _onWheelTwistEnd,
               builder: (effectiveSize) => _live(
                 () => _withBetaBadge(_buildWheelView(w, effectiveSize)),
               ),

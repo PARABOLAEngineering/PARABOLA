@@ -8413,5 +8413,7 @@
   "wwPreview": "Preview",
   "wwSave": "Save and update widget",
   "wwSaved": "Chart wheel widget updated.",
-  "wwSaveFailed": "The widget could not be updated. Try again."
+  "wwSaveFailed": "The widget could not be updated. Try again.",
+  "toolPlanStandInside": "Stand inside this sky",
+  "toolPlanSkyAppMissing": "PARABOLA Sky is not installed on this device."
 }

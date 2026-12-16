@@ -468,6 +468,7 @@ Future<void> _showKbTooltipDialog({
                     child: Image.asset(
                       imgAsset,
                       fit: BoxFit.cover,
+                      cacheWidth: 1280,
                       errorBuilder: (_, _, _) => const SizedBox.shrink(),
                     ),
                   ),

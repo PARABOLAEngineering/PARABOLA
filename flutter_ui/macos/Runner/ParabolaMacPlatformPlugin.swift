@@ -3,6 +3,7 @@ import Cocoa
 import Contacts
 import CoreLocation
 import FlutterMacOS
+import GameController
 import LocalAuthentication
 import PDFKit
 import Security
@@ -41,11 +42,47 @@ final class ParabolaMacPlatformPlugin: NSObject,
         shared.configureVaultEnvironment()
         UNUserNotificationCenter.current().delegate = shared
         registrar.addMethodCallDelegate(shared, channel: ch)
+        shared.watchGamepads()
         registrar.addApplicationDelegate(shared)
         if let pending = shared.initialIncomingPayload {
             shared.initialIncomingPayload = nil
             ch.invokeMethod("onIncomingIntent", arguments: pending)
         }
+    }
+
+    /// Sends controller readings to Dart, which Flutter on macOS never sees itself.
+    private func watchGamepads() {
+        let center = NotificationCenter.default
+        func watch(_ controller: GCController) {
+            controller.extendedGamepad?.valueChangedHandler = { [weak self] pad, _ in
+                self?.sendGamepad(pad)
+            }
+        }
+        GCController.controllers().forEach(watch)
+        center.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { note in
+            if let controller = note.object as? GCController { watch(controller) }
+        }
+        center.addObserver(forName: .GCControllerDidDisconnect, object: nil, queue: .main) { [weak self] _ in
+            self?.channel?.invokeMethod("onGamepad", arguments: [0, 0, 0, 0, 0, 0, 0])
+        }
+    }
+
+    private func sendGamepad(_ pad: GCExtendedGamepad) {
+        // Bits match PadState in Dart (XInput's layout); down is positive there.
+        let buttons: [(GCControllerButtonInput?, Int)] = [
+            (pad.dpad.up, 0x1), (pad.dpad.down, 0x2), (pad.dpad.left, 0x4), (pad.dpad.right, 0x8),
+            (pad.buttonMenu, 0x10), (pad.buttonOptions, 0x20),
+            (pad.leftShoulder, 0x100), (pad.rightShoulder, 0x200),
+            (pad.buttonA, 0x1000), (pad.buttonB, 0x2000), (pad.buttonX, 0x4000), (pad.buttonY, 0x8000),
+        ]
+        let held = buttons.reduce(0) { $1.0?.isPressed == true ? $0 | $1.1 : $0 }
+        let values: [Any] = [
+            held,
+            Double(pad.leftThumbstick.xAxis.value), Double(-pad.leftThumbstick.yAxis.value),
+            Double(pad.rightThumbstick.xAxis.value), Double(-pad.rightThumbstick.yAxis.value),
+            Double(pad.leftTrigger.value), Double(pad.rightTrigger.value),
+        ]
+        channel?.invokeMethod("onGamepad", arguments: values)
     }
 
     func configureVaultEnvironment() {

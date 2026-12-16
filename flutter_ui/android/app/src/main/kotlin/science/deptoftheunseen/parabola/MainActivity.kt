@@ -18,6 +18,7 @@ import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
 import android.hardware.display.DisplayManager
+import android.hardware.input.InputManager
 import android.location.Location
 import android.media.MediaPlayer
 import android.location.LocationListener
@@ -40,6 +41,8 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.view.Display
+import android.view.InputDevice
+import android.view.MotionEvent
 import android.webkit.MimeTypeMap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -108,6 +111,14 @@ class MainActivity : FlutterActivity() {
     private var suppressPresentation: Boolean = false
     private var arSkyBridge: ParabolaArSkyBridge? = null
 
+    private val padListener = object : InputManager.InputDeviceListener {
+        override fun onInputDeviceAdded(deviceId: Int) {}
+        override fun onInputDeviceChanged(deviceId: Int) {}
+        override fun onInputDeviceRemoved(deviceId: Int) {
+            methodChannel?.invokeMethod("onGamepad", listOf(0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+        }
+    }
+
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) = syncExternalDisplayState(notifyFlutter = true)
         override fun onDisplayRemoved(displayId: Int) = syncExternalDisplayState(notifyFlutter = true)
@@ -134,6 +145,7 @@ class MainActivity : FlutterActivity() {
         }
         arSkyBridge = null
         displayManager?.unregisterDisplayListener(displayListener)
+        (getSystemService(Context.INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(padListener)
         dismissPresentationOnly()
         WatchCommandInbox.onEnqueued = null
         super.onDestroy()
@@ -151,8 +163,38 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    // Flutter hears controller buttons but not sticks, triggers or most D-pads.
+    override fun onGenericMotionEvent(event: MotionEvent): Boolean {
+        val device = event.device
+        if (device == null || event.action != MotionEvent.ACTION_MOVE ||
+            !event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+        ) {
+            return super.onGenericMotionEvent(event)
+        }
+        fun axis(id: Int) = event.getAxisValue(id).toDouble()
+        fun has(id: Int) = device.getMotionRange(id, event.source) != null
+        // Triggers and the right stick come on different axes by brand.
+        val sticksOnZ = has(MotionEvent.AXIS_Z) && has(MotionEvent.AXIS_RZ)
+        val hatX = axis(MotionEvent.AXIS_HAT_X)
+        val hatY = axis(MotionEvent.AXIS_HAT_Y)
+        val dpad = (if (hatY < -0.5) 1 else 0) or (if (hatY > 0.5) 2 else 0) or
+            (if (hatX < -0.5) 4 else 0) or (if (hatX > 0.5) 8 else 0)
+        methodChannel?.invokeMethod("onGamepad", listOf(
+            dpad,
+            axis(MotionEvent.AXIS_X),
+            axis(MotionEvent.AXIS_Y),
+            axis(if (sticksOnZ) MotionEvent.AXIS_Z else MotionEvent.AXIS_RX),
+            axis(if (sticksOnZ) MotionEvent.AXIS_RZ else MotionEvent.AXIS_RY),
+            maxOf(axis(MotionEvent.AXIS_LTRIGGER), axis(MotionEvent.AXIS_BRAKE)),
+            maxOf(axis(MotionEvent.AXIS_RTRIGGER), axis(MotionEvent.AXIS_GAS)),
+        ))
+        return true
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // A controller switched off mid-push must not leave its stick held.
+        (getSystemService(Context.INPUT_SERVICE) as InputManager).registerInputDeviceListener(padListener, mainHandler)
         val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
         methodChannel = ch
         ch.setMethodCallHandler { call, result ->

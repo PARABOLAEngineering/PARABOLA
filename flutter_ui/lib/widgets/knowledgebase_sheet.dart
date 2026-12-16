@@ -658,6 +658,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       Image.asset(
                         imageAsset,
                         fit: BoxFit.cover,
+                        cacheWidth: 1920,
                         semanticLabel: isNasaImage
                             ? l10n.toolKbNasaPhotoSemantics('${art['title']}', nasaId ?? 'NASA')
                             : l10n.toolKbIllustrationSemantics('${art['title']}', nasaId ?? l10n.toolKbArchive),
@@ -2042,6 +2043,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
                                       child: Image.asset(
                                         imgAsset,
                                         fit: BoxFit.cover,
+                                        cacheWidth: 360,
                                         errorBuilder: (_, _, _) => Center(
                                           child: Text(
                                             (a['symbol'] as String?) ?? '◈',

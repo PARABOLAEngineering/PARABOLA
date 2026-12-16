@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../utils/civil_time.dart';
@@ -16,6 +17,10 @@ import '../planetarium/planetarium_renderer.dart';
 import '../planetarium/constellation_figures.dart';
 import '../planetarium/planetarium_scene.dart';
 import '../planetarium/sky_math.dart';
+import '../services/gamepad/gamepad_service.dart';
+import '../services/gamepad/pad_state.dart';
+import '../services/keymap.dart';
+import '../services/platform_service.dart';
 import '../services/cast_session_service.dart';
 import '../theme.dart';
 import '../widgets/cast_remote_sheet.dart';
@@ -97,7 +102,7 @@ class _SkyHop {
 }
 
 class _PlanetariumScreenState extends State<PlanetariumScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   double _natalJd = 2451545.0;
   double _jdUt = 2451545.0;
   double? _lat;
@@ -168,8 +173,21 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
   Offset? _hoverPos;
   PlanetariumHit? _selectedHit;
 
+  // Fling momentum: a friction sim over pan pixels, applied through _panBy.
+  late final AnimationController _momentum;
+  Offset _momentumDir = Offset.zero;
+  double _momentumLastPx = 0.0;
+
+  // Two-finger twist winding: engaged past a slop, measured from that point
+  // so the sky does not jump when it engages.
+  bool _twistEngaged = false;
+  double _twistRotAtEngage = 0.0;
+  double _twistJdAtEngage = 0.0;
+
   @override
   void dispose() {
+    GamepadService.instance.analogHandlers.remove(_onPadAnalog);
+    _momentum.dispose();
     _ticker.dispose();
     _playTimer?.cancel();
     super.dispose();
@@ -178,6 +196,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
   @override
   void initState() {
     super.initState();
+    _momentum = AnimationController.unbounded(vsync: this)
+      ..addListener(_onMomentumTick);
+    GamepadService.instance.analogHandlers.add(_onPadAnalog);
     // Meshes load once per app run; repaint when they arrive.
     ConstellationFigureLibrary.instance.ensureLoaded().then((_) {
       if (mounted) setState(() {});
@@ -316,6 +337,24 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       _anchorJd = jd;
       _showAt(jd);
     });
+  }
+
+  /// Hands this moment and place to PARABOLA Sky, the Vision Pro companion.
+  Future<void> _openImmersiveSky() async {
+    final opened = await ParabolaPlatformService.instance.openExternalUrl(
+      Uri(scheme: 'parabola-sky', host: 'v1', path: '/sky', queryParameters: {
+        'jd': '$_jdUt',
+        if (_lat != null && _lon != null) ...{
+          'lat': '$_lat',
+          'lon': '$_lon',
+          'place': _locationName ?? '',
+        },
+      }).toString(),
+    );
+    if (opened || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10nOf(context).toolPlanSkyAppMissing)),
+    );
   }
 
   void _stepTime(double deltaDays) => _jumpTo(_jdUt + deltaDays);
@@ -490,6 +529,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
   }
 
   void _handleTap(Offset localPos) {
+    _stopMomentum();
     final scene = _scene;
     if (scene == null || _viewportSize.isEmpty) return;
     final hit = _activeStrategy.hitTest(
@@ -509,6 +549,67 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         'Selected ${hit.name}. ${hit.subtitle}. ${hit.detailLines.join(". ")}',
       );
     }
+  }
+
+  /// Per-pixel pan shared by the drag and the fling: the view follows the
+  /// finger 1:1, so both phases must use one formula.
+  void _panBy(Offset delta) {
+    if (_mode == PlanetariumMode.nightSky) {
+      final sens = 0.24 / _camera.fovScale;
+      _camera = _camera.copyWith(
+        azimuthDeg: (_camera.azimuthDeg - delta.dx * sens) % 360.0,
+        altitudeDeg:
+            (_camera.altitudeDeg + delta.dy * sens).clamp(-89.0, 89.0),
+      );
+    } else {
+      _camera = _camera.copyWith(
+        orreryYawDeg: (_camera.orreryYawDeg + delta.dx * 0.4) % 360.0,
+        orreryPitchDeg:
+            (_camera.orreryPitchDeg + delta.dy * 0.4).clamp(-89.0, 89.0),
+      );
+    }
+  }
+
+  void _startMomentum(Offset velocityPx) {
+    final speed = velocityPx.distance;
+    if (speed <= 80 || MediaQuery.disableAnimationsOf(context)) return;
+    _momentum.stop();
+    _momentumDir = velocityPx / speed;
+    _momentumLastPx = 0.0;
+    _momentum.animateWith(FrictionSimulation(0.135, 0.0, speed));
+  }
+
+  /// Right stick looks around, triggers zoom.
+  bool _onPadAnalog(PadState s, double dt) {
+    if (!mounted || ModalRoute.of(context)?.isCurrent == false) return false;
+    if (_mode != PlanetariumMode.nightSky && _mode != PlanetariumMode.solarSystem) return false;
+    final look = Offset(s.rx, s.ry) * 500 * dt;
+    final zoom = s.rt - s.lt;
+    if (look == Offset.zero && zoom == 0) return true;
+    _stopMomentum();
+    final by = math.exp(zoom * 1.2 * dt);
+    setState(() {
+      if (zoom != 0) {
+        _camera = _mode == PlanetariumMode.nightSky
+            ? _camera.copyWith(fovScale: (_camera.fovScale * by).clamp(0.45, 4.5))
+            : _camera.copyWith(orreryZoom: (_camera.orreryZoom * by).clamp(0.4, 5.0));
+      }
+      _panBy(-look); // the stick points where to look; a drag pulls the sky
+    });
+    return true;
+  }
+
+  void _stopMomentum() {
+    _momentum.stop();
+    _momentumDir = Offset.zero;
+  }
+
+  void _onMomentumTick() {
+    final px = _momentum.value;
+    final delta = _momentumDir * (px - _momentumLastPx);
+    _momentumLastPx = px;
+    if (delta == Offset.zero) return;
+    setState(() => _panBy(delta));
   }
 
   Future<void> _pickObserverCity() async {
@@ -605,6 +706,19 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       _rendererId = currentStrategy.id;
     }
 
+    return KeymapScope(
+      autofocus: true,
+      handlers: {
+        'chart.step_forward': () => _stepTime(1),
+        'chart.step_back': () => _stepTime(-1),
+        'chart.now': () => _jumpTo(nowUtcJd()),
+      },
+      child: _buildScreen(context, strategies, currentStrategy),
+    );
+  }
+
+  Widget _buildScreen(BuildContext context, List<PlanetariumRenderStrategy> strategies,
+      PlanetariumRenderStrategy currentStrategy) {
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
@@ -704,12 +818,20 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   color: AppTheme.secondary),
               onPressed: _showCaseChartsSheet,
             ),
+          if (ParabolaPlatformService.instance.isVisionPro)
+            IconButton(
+              tooltip: l10nOf(context).toolPlanStandInside,
+              visualDensity: AppDensity.compact,
+              icon: Icon(PIcons.view_in_ar_rounded, color: AppTheme.secondary),
+              onPressed: _openImmersiveSky,
+            ),
           IconButton(
             tooltip: l10nOf(context).toolPlanResetCameraView,
             visualDensity: AppDensity.compact,
             icon: Icon(PIcons.center_focus_strong_rounded,
                 color: AppTheme.text),
             onPressed: () {
+              _stopMomentum();
               setState(() {
                 _camera = const PlanetariumCameraState();
               });
@@ -802,7 +924,11 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
+        onTap: () {
+          // A mode change stops any fling aimed at the old view.
+          _stopMomentum();
+          onTap();
+        },
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Row(
@@ -837,7 +963,10 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         options: _options,
         initialAzimuthDeg: _camera.azimuthDeg,
         initialAltitudeDeg: _camera.altitudeDeg,
-        onExitAr: () => setState(() => _mode = PlanetariumMode.nightSky),
+        onExitAr: () => setState(() {
+          _stopMomentum();
+          _mode = PlanetariumMode.nightSky;
+        }),
       );
     }
     return LayoutBuilder(
@@ -874,6 +1003,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                   }),
                   child: GestureDetector(
                     onScaleStart: (details) {
+                      _stopMomentum();
+                      _twistEngaged = false;
                       _lastFocalPoint = details.localFocalPoint;
                       _gestureStartScale = _mode == PlanetariumMode.nightSky
                           ? _camera.fovScale
@@ -884,35 +1015,51 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                       final delta = details.localFocalPoint - prev;
                       _lastFocalPoint = details.localFocalPoint;
 
+                      // Two-finger twist winds time in the night sky: one full
+                      // clockwise turn is one day. A pinch that has begun to
+                      // zoom stays a pinch.
+                      if (!_twistEngaged &&
+                          _mode == PlanetariumMode.nightSky &&
+                          _hop == null &&
+                          details.pointerCount >= 2 &&
+                          details.rotation.abs() > 0.2 &&
+                          (details.scale - 1.0).abs() < 0.15) {
+                        _twistEngaged = true;
+                        _twistRotAtEngage = details.rotation;
+                        _twistJdAtEngage = _jdUt;
+                        _stopWinding();
+                      }
+                      if (_twistEngaged) {
+                        if (details.pointerCount < 2) return;
+                        final lo = _anchorJd - _windowHalfDays;
+                        final hi = _anchorJd + _windowHalfDays;
+                        final jd = (_twistJdAtEngage +
+                                (details.rotation - _twistRotAtEngage) /
+                                    (2 * math.pi))
+                            .clamp(lo, hi);
+                        setState(() => _showAt(jd));
+                        return;
+                      }
                       setState(() {
-                        if (_mode == PlanetariumMode.nightSky) {
-                          final nextFov = details.scale != 1.0
-                              ? (_gestureStartScale * details.scale)
-                                  .clamp(0.45, 4.5)
-                              : _camera.fovScale;
-                          final sens = 0.24 / nextFov;
-                          _camera = _camera.copyWith(
-                            azimuthDeg: (_camera.azimuthDeg - delta.dx * sens) %
-                                360.0,
-                            altitudeDeg: (_camera.altitudeDeg + delta.dy * sens)
-                                .clamp(-89.0, 89.0),
-                            fovScale: nextFov,
-                          );
-                        } else {
-                          final nextZoom = details.scale != 1.0
-                              ? (_gestureStartScale * details.scale)
-                                  .clamp(0.4, 5.0)
-                              : _camera.orreryZoom;
-                          _camera = _camera.copyWith(
-                            orreryYawDeg:
-                                (_camera.orreryYawDeg + delta.dx * 0.4) % 360.0,
-                            orreryPitchDeg:
-                                (_camera.orreryPitchDeg + delta.dy * 0.4)
-                                    .clamp(-89.0, 89.0),
-                            orreryZoom: nextZoom,
-                          );
+                        if (details.scale != 1.0) {
+                          _camera = _mode == PlanetariumMode.nightSky
+                              ? _camera.copyWith(
+                                  fovScale: (_gestureStartScale * details.scale)
+                                      .clamp(0.45, 4.5),
+                                )
+                              : _camera.copyWith(
+                                  orreryZoom: (_gestureStartScale *
+                                          details.scale)
+                                      .clamp(0.4, 5.0),
+                                );
                         }
+                        _panBy(delta);
                       });
+                    },
+                    onScaleEnd: (details) {
+                      // One-finger fling only; twists end by settling the sky.
+                      if (_twistEngaged || details.pointerCount > 1) return;
+                      _startMomentum(details.velocity.pixelsPerSecond);
                     },
                     onTapUp: (details) => _handleTap(details.localPosition),
                     child: strategy.buildViewport(
@@ -1151,7 +1298,10 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
+        onTap: () {
+          _stopMomentum();
+          onTap();
+        },
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
           child: Text(
