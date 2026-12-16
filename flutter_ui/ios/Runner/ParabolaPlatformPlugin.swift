@@ -281,8 +281,11 @@ final class ParabolaPlatformManager: NSObject,
         case "getPlatformCapabilities":
             // Same keys as Android; Dart gates camera-only UI and keeps permissive defaults otherwise.
             let os = ProcessInfo.processInfo.operatingSystemVersion
+            var onVision = false
+            if #available(iOS 26.1, *) { onVision = ProcessInfo.processInfo.isiOSAppOnVision }
             result([
                 "platform": "ios",
+                "isVisionPro": onVision,
                 "sdkInt": os.majorVersion,
                 "osVersion": "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
                 "hasCamera": UIImagePickerController.isSourceTypeAvailable(.camera),
@@ -415,7 +418,7 @@ final class ParabolaPlatformManager: NSObject,
             let rawUrl = (args?["url"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             guard let url = URL(string: rawUrl),
                   let scheme = url.scheme?.lowercased(),
-                  scheme == "https" || scheme == "http"
+                  ["https", "http", "parabola-sky"].contains(scheme)
             else {
                 result(false)
                 return

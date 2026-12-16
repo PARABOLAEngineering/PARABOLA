@@ -74,6 +74,16 @@ National Park Service and U.S. Fish & Wildlife Service staff. As works of the U.
 federal government they are in the public domain (17 U.S.C. 105). Per-file titles,
 credits and source pages: `flutter_ui/assets/licenses/wallpapers.txt`.
 
+## 4b. PARABOLA Sky for Apple Vision Pro (`visionos/ParabolaSky/`)
+
+Not part of the Flutter app's packages.
+
+| Asset | Source | Credit |
+| :--- | :--- | :--- |
+| `milkyway-0.jpg`, `milkyway-1.jpg` | Deep Star Maps 2020 (`milkyway_2020_8k`), https://svs.gsfc.nasa.gov/4851 | NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC. Converted and split in two. |
+| `moon.jpg` | CGI Moon Kit (`lroc_color_poles_2k`), https://svs.gsfc.nasa.gov/4720 | NASA's Scientific Visualization Studio / LRO |
+| `stars.dat` | Yale Bright Star Catalogue, 5th Revised Ed. (1991) | D. Hoffleit and W. H. Warren Jr., Yale University Observatory. Position, magnitude and colour of 8,404 stars. |
+
 ## 5. Bundled Pre-1929 Public-Domain Classical & Jyotish Library (`flutter_ui/assets/ebooks/`)
 
 All 11 offline EPUB 3 volumes are generated from pre-1929 expired-copyright / U.S. Public Domain English editions via [scripts/build_public_domain_epubs.py](scripts/build_public_domain_epubs.py) with restricted scans excluded:
