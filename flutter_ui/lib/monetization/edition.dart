@@ -19,14 +19,18 @@ class AppEdition {
   /// True only for the explicitly requested store build.
   static bool get isStore => _raw == 'store';
 
-  /// True for every build that did not ask for the store edition, including
+  /// Steam build: no ads and no donation links, because Valve asks apps not to
+  /// link to other payment methods.
+  static bool get isSteam => _raw == 'steam';
+
+  /// True for every build that did not ask for another edition, including
   /// unset, misspelled and empty values. Fail closed.
-  static bool get isFoss => !isStore;
+  static bool get isFoss => !isStore && !isSteam;
 
   /// Stable identifier for the daemon/intent bus and for support bundles.
-  static String get id => isStore ? 'store' : 'foss';
+  static String get id => isStore ? 'store' : isSteam ? 'steam' : 'foss';
 
   /// Human-readable edition label for About / diagnostics surfaces.
   static String get label =>
-      isStore ? 'PARABOLA (Store edition)' : 'PARABOLA (FOSS edition)';
+      isStore ? 'PARABOLA (Store edition)' : isSteam ? 'PARABOLA (Steam edition)' : 'PARABOLA (FOSS edition)';
 }

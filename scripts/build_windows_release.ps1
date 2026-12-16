@@ -72,8 +72,8 @@ $DartDefines = @(
 if (-not [string]::IsNullOrWhiteSpace($DonateUrl)) {
     $DartDefines += "--dart-define=PARABOLA_DONATE_URL=$DonateUrl"
 }
-if ($env:PARABOLA_EDITION -eq "store") {
-    $DartDefines += "--dart-define=PARABOLA_EDITION=store"
+if ($env:PARABOLA_EDITION -in @("store", "steam")) {
+    $DartDefines += "--dart-define=PARABOLA_EDITION=$($env:PARABOLA_EDITION)"
 }
 
 Set-Location (Join-Path $RootDir "flutter_ui")
@@ -81,7 +81,7 @@ flutter pub get
 flutter build windows --release @DartDefines
 
 $RunnerReleaseDir = Get-ChildItem -Path (Join-Path $RootDir "flutter_ui\build\windows") -Recurse -Directory -Filter "Release" |
-    Where-Object { Test-Path (Join-Path $_.FullName "parabola.exe") -or Test-Path (Join-Path $_.FullName "flutter_ui.exe") } |
+    Where-Object { (Test-Path (Join-Path $_.FullName "parabola.exe")) -or (Test-Path (Join-Path $_.FullName "flutter_ui.exe")) } |
     Select-Object -First 1
 
 if ($null -eq $RunnerReleaseDir) {
@@ -119,6 +119,17 @@ if (Test-Path $EpheBlobSource) {
 
 $DistDir = Join-Path $RootDir "dist"
 New-Item -ItemType Directory -Path $DistDir -Force | Out-Null
+
+if ($env:PARABOLA_EDITION -eq "steam") {
+    # SteamPipe uploads a plain folder. The CLI stays out: it has a donation menu.
+    $SteamDir = Join-Path $DistDir "steam\windows-$Arch"
+    if (Test-Path $SteamDir) { Remove-Item $SteamDir -Recurse -Force }
+    New-Item -ItemType Directory -Path $SteamDir -Force | Out-Null
+    Copy-Item -Path (Join-Path $RunnerReleaseDir.FullName "*") -Destination $SteamDir -Recurse -Force
+    Remove-Item (Join-Path $SteamDir "parabola-cli.exe") -Force -ErrorAction SilentlyContinue
+    Write-Host "==> Steam folder ready: $SteamDir"
+    exit 0
+}
 
 $ZipOut = Join-Path $DistDir "PARABOLA-Windows-$Arch-Portable.zip"
 if (Test-Path $ZipOut) { Remove-Item $ZipOut -Force }

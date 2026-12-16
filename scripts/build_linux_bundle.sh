@@ -23,6 +23,8 @@ while [ $# -gt 0 ]; do
 done
 
 BUNDLE_DIR="$ROOT_DIR/dist/linux-bundle"
+# Kept apart so the Snap and Flatpak scripts can never reuse a Steam build.
+[ "${PARABOLA_EDITION:-}" = "steam" ] && BUNDLE_DIR="$ROOT_DIR/dist/steam/linux-$(uname -m)"
 if [ "$REUSE_BUNDLE" -eq 1 ] && [ -x "$BUNDLE_DIR/flutter_ui" ] && [ -f "$BUNDLE_DIR/lib/libparabola.so" ] && [ -x "$BUNDLE_DIR/parabola-cli" ] && [ -x "$BUNDLE_DIR/apheliond" ] && [ -f "$BUNDLE_DIR/data/ephe_blob.bin" ]; then
   echo "==> Reusing existing Linux bundle at $BUNDLE_DIR"
   exit 0
@@ -96,6 +98,9 @@ while IFS= read -r _edition_arg; do
 done < <(parabola_edition_flutter_args)
 
 flutter pub get
+# Snap, Flatpak and Steam runtimes have no libgtk-layer-shell: an app linked to
+# it would not start there. The chart widget falls back to a plain window.
+export PARABOLA_DISABLE_LAYER_SHELL=1
 flutter build linux --release ${EDITION_ARGS[@]+"${EDITION_ARGS[@]}"}
 
 rm -rf "$BUNDLE_DIR"
@@ -111,6 +116,11 @@ cp -f "$ROOT_DIR/core/LaminarOne/ephe/ephe_blob.bin" "$BUNDLE_DIR/data/ephe_blob
 chmod 644 "$BUNDLE_DIR/data/ephe_blob.bin"
 chmod 755 "$BUNDLE_DIR/flutter_ui" "$BUNDLE_DIR/lib/libparabola.so" "$BUNDLE_DIR/parabola-cli" "$BUNDLE_DIR/apheliond"
 
+if readelf -d "$BUNDLE_DIR/flutter_ui" | grep 'gtk-layer-shell' >/dev/null; then
+  echo "ERROR: flutter_ui links libgtk-layer-shell, which Snap, Flatpak and Steam do not provide." >&2
+  exit 1
+fi
+
 if find "$BUNDLE_DIR" -iname '*PARABOLA_VAULT*' | grep . >/dev/null; then
   echo "ERROR: Personal PARABOLA_VAULT leaked into $BUNDLE_DIR!" >&2
   exit 1
@@ -123,5 +133,11 @@ echo "==> Auditing Linux bundle ELF GLIBC ceilings (<= $MAX_GLIBC)..."
   "$BUNDLE_DIR/lib/libparabola.so" \
   "$BUNDLE_DIR/parabola-cli" \
   "$BUNDLE_DIR/apheliond"
+
+if [ "${PARABOLA_EDITION:-}" = "steam" ]; then
+  # The CLI has a donation menu, and nothing in the app starts it.
+  rm -f "$BUNDLE_DIR/parabola-cli"
+  install -m 755 "$ROOT_DIR/packaging/linux/parabola-launcher.sh" "$BUNDLE_DIR/parabola"
+fi
 
 echo "==> Portable Linux bundle ready at $BUNDLE_DIR"

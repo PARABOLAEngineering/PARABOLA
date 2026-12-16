@@ -1528,12 +1528,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     iconColor: AppTheme.warning,
                     label: l10n.shellMenuReportProblem,
                   ),
-                  themedMenuItem(
-                    value: 'donate',
-                    icon: PIcons.volunteer_activism_rounded,
-                    iconColor: AppTheme.secondary,
-                    label: l10n.shellSupportParabola,
-                  ),
+                  if (!AppEdition.isSteam)
+                    themedMenuItem(
+                      value: 'donate',
+                      icon: PIcons.volunteer_activism_rounded,
+                      iconColor: AppTheme.secondary,
+                      label: l10n.shellSupportParabola,
+                    ),
                   themedMenuItem(
                     value: 'qr_import',
                     icon: PIcons.qr_code_scanner_rounded,
@@ -2755,14 +2756,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
         IosGroupedCard(
           header: _l.shellSettingsAboutHeader,
           children: [
-            IosGroupedRow(
-              key: const Key('settings_support_row'),
-              icon: PIcons.volunteer_activism_rounded,
-              iconBgColor: const Color(0xFFFF375F),
-              title: _l.shellSupportParabola,
-              subtitle: _l.shellSetSupportSub,
-              onTap: () => showSupportParabolaSheet(context),
-            ),
+            if (!AppEdition.isSteam)
+              IosGroupedRow(
+                key: const Key('settings_support_row'),
+                icon: PIcons.volunteer_activism_rounded,
+                iconBgColor: const Color(0xFFFF375F),
+                title: _l.shellSupportParabola,
+                subtitle: _l.shellSetSupportSub,
+                onTap: () => showSupportParabolaSheet(context),
+              ),
             // The reasoning for ads lives on the website, not in the app (ad
             // network rules forbid in-app "support us" wording near ads).
             if (AppEdition.isStore && !AdEditionPolicy.inIndia)

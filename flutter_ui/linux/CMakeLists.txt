@@ -57,6 +57,10 @@ pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
 # gtk-layer-shell is available (docs/LIVE_CHART_WIDGET.md). Builds without it fall
 # back to an undecorated keep-below window.
 option(PARABOLA_DISABLE_LAYER_SHELL "Build without gtk-layer-shell support" OFF)
+# `flutter build` cannot pass CMake options, so packaging sets the environment.
+if(DEFINED ENV{PARABOLA_DISABLE_LAYER_SHELL})
+  set(PARABOLA_DISABLE_LAYER_SHELL ON)
+endif()
 if(NOT PARABOLA_DISABLE_LAYER_SHELL)
   pkg_check_modules(GTK_LAYER_SHELL IMPORTED_TARGET gtk-layer-shell-0)
 endif()

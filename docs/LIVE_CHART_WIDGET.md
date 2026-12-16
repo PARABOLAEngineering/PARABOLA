@@ -120,7 +120,7 @@ The settings screen guesses which row applies from `WAYLAND_DISPLAY` and `XDG_CU
 
 ### Building
 
-`linux/CMakeLists.txt` finds gtk-layer-shell with `pkg_check_modules(GTK_LAYER_SHELL IMPORTED_TARGET gtk-layer-shell-0)`. When it is found, the runner links it and defines `PARABOLA_HAVE_LAYER_SHELL`. Builds without it still work and use the fallback. To force the fallback, run:
+`linux/CMakeLists.txt` finds gtk-layer-shell with `pkg_check_modules(GTK_LAYER_SHELL IMPORTED_TARGET gtk-layer-shell-0)`. When it is found, the runner links it and defines `PARABOLA_HAVE_LAYER_SHELL`. Builds without it still work and use the fallback. The released Linux packages are built without it (`PARABOLA_DISABLE_LAYER_SHELL=1` in `scripts/build_linux_bundle.sh`), because Snap, Flatpak and Steam do not provide the library. To force the fallback, run:
 
 ```sh
 cmake -DPARABOLA_DISABLE_LAYER_SHELL=ON build/linux/x64/debug && flutter build linux --debug
