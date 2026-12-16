@@ -14,7 +14,7 @@
 # Usage: scripts/fetch_reference_swisseph.sh [--force]
 # Env:   PARABOLA_SWE_REF   tag or full commit SHA to fetch (default below)
 #        PARABOLA_SWE_SHA   expected commit   (default below; checked)
-# The default pins Swiss Ephemeris 3.01.00 (the current SE3 release line).
+# The default pins Swiss Ephemeris 3.01.01 (the current SE3 release line).
 # The project publishes SE3 from the aloistr/swisseph3 repository; the same
 # build + relink procedure as 2.x produces libswe_reference.so for black-box
 # dlopen() calls. 3.00/3.00.01 removed Moshier, changed Delta-T defaults,
@@ -25,8 +25,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REF_DIR="$ROOT_DIR/parity_bench/reference"
 SRC_DIR="$REF_DIR/swisseph"
 REPO_URL="https://github.com/aloistr/swisseph3.git"
-SWE_REF="${PARABOLA_SWE_REF:-v3.01.00}"
-SWE_SHA="${PARABOLA_SWE_SHA:-62dd0c92c1e39f4532803ba44e10e93dc2ad92e1}"
+SWE_REF="${PARABOLA_SWE_REF:-v3.01.01}"
+SWE_SHA="${PARABOLA_SWE_SHA:-ac39b3302b400b2b5f5de15cb288e338379bd501}"
 LIB="$REF_DIR/libswe_reference.so"
 STAMP="$REF_DIR/.built-$SWE_SHA"
 

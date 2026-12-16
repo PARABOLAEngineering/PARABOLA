@@ -8,7 +8,7 @@ use laminar_one::bindings::{
     SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_OSCU_APOG, SE_PALLAS, SE_PHOLUS, SE_PLUTO,
     SE_SATURN, SE_SIDM_LAHIRI, SE_SUN, SE_TRUE_NODE, SE_URANUS, SE_VENUS, SE_VESTA,
     SEFLG_EQUATORIAL, SEFLG_JPLEPH, SEFLG_MOSEPH, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH,
-    SEMOD_DELTAT_STEPHENSON_ETC_2016, swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2,
+    swe_calc, swe_calc_ut, swe_get_denum, swe_houses_ex2,
     swe_julday, swe_set_astro_models,
 };
 use laminar_one::engine::parallel_get_chart_planets_batch;
@@ -324,17 +324,17 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
     // self-referential golden file. True accuracy is gated by
     // `tests/horizons_reference_test.rs` (JPL Horizons, not either engine).
     let upstream_planets: &[(f64, i32, f64, f64, f64, f64)] = &[
-        (-2661634.5, SE_SUN as i32, 141.68136912624973, -0.007453842841707, 1.000286983119681, 0.984627268517271),
-        (-2661634.5, SE_MOON as i32, 273.6004538980328, 5.004653615069193, 0.002578783412892, 13.116338643506497),
-        (-2661634.5, SE_MERCURY as i32, 158.58699110222383, -0.456049167958532, 1.060534948618085, 1.528342587590247),
-        (-2661634.5, SE_VENUS as i32, 157.40123123271962, -0.991222729212789, 1.635542020466797, 1.22708147912259),
-        (-2661634.5, SE_MARS as i32, 166.7088169747883, -1.227987136894465, 2.394032743231808, 0.691541201311449),
-        (-2661634.5, SE_JUPITER as i32, 139.3521948369916, 0.110811986006937, 6.096079147882486, 0.233955953181218),
-        (-2661634.5, SE_SATURN as i32, 131.80242632555746, 1.52295736051425, 10.037660355025135, 0.130570634276247),
-        (-2661634.5, SE_URANUS as i32, 252.2697601192658, -1.33100281029989, 18.450118989897188, -0.00740422079587),
-        (-2661634.5, SE_NEPTUNE as i32, 126.4535564956944, 1.598585164417884, 31.029105358896096, 0.036688744121407),
-        (-2661634.5, SE_PLUTO as i32, 158.44280496114442, -13.373220511846455, 44.47970564024256, 0.024839245649582),
-        (-2661634.5, SE_TRUE_NODE as i32, 195.62214036537873, 0.0, 0.002463753231485, -0.116666450576992),
+        (-2661634.5, SE_SUN as i32, 134.638068099643, -0.000337451237, 0.997898939063, 0.989947892172),
+        (-2661634.5, SE_MOON as i32, 173.419163000317, -1.952274999265, 0.002432739977, 14.653033147615),
+        (-2661634.5, SE_MERCURY as i32, 146.141621372454, -1.397723472055, 1.227564280274, 1.878684258373),
+        (-2661634.5, SE_VENUS as i32, 148.622780898657, -0.750387893676, 1.654547397081, 1.229371029370),
+        (-2661634.5, SE_MARS as i32, 161.777728262069, -1.200927243710, 2.357980585169, 0.696281458290),
+        (-2661634.5, SE_JUPITER as i32, 137.732733254723, 0.137553437618, 6.094045993997, 0.234025698293),
+        (-2661634.5, SE_SATURN as i32, 130.923876555501, 1.538818095168, 10.052062973841, 0.131648214546),
+        (-2661634.5, SE_URANUS as i32, 252.411471093704, -1.349935604460, 18.340755808143, -0.013648841807),
+        (-2661634.5, SE_NEPTUNE as i32, 126.252628346917, 1.608533709414, 31.052148025736, 0.037406347977),
+        (-2661634.5, SE_PLUTO as i32, 158.330591810297, -13.378338602274, 44.431918130467, 0.023875838879),
+        (-2661634.5, SE_TRUE_NODE as i32, 195.921854245924, 0.000000000000, 0.002448584080, -0.052525022359),
         (2451545.0, SE_SUN as i32, 280.3689186698997, 0.000227353475855, 0.983327625362506, 1.019434162927645),
         (2451545.0, SE_MOON as i32, 223.32375144634977, 5.170740538572741, 0.002689989158672, 12.021303767049027),
         (2451545.0, SE_MERCURY as i32, 271.88927704616657, -0.994828618952499, 1.415469448521539, 1.556258120765846),
@@ -359,17 +359,17 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
         (2461041.5, SE_PLUTO as i32, 302.7186294479072, -3.770721439263803, 36.32806917059213, 0.030138828099826),
         (2461041.5, SE_TRUE_NODE as i32, 340.95871234604465, 0.0, 0.002591022402714, -0.146681001761312),
         (2461041.5, SE_CHIRON as i32, 22.600129865594397, 0.501976648446939, 18.180390089452445, -0.001526591060645),
-        (7748706.5, SE_SUN as i32, 345.7139166902609, -0.003507314388698, 1.00825583356759, 0.969658405963721),
-        (7748706.5, SE_MOON as i32, 266.34021015722703, 1.452727373477116, 0.002477856056577, 14.0520241081208),
-        (7748706.5, SE_MERCURY as i32, 2.522275071019354, -5.219771152568086, 0.61282647377956, -0.201676347759121),
-        (7748706.5, SE_VENUS as i32, 23.380374184255743, -5.625404199343186, 0.419005859849115, 0.394576194171391),
-        (7748706.5, SE_MARS as i32, 83.60466716076502, -1.826830477788423, 1.10624339385246, 0.371241078466112),
-        (7748706.5, SE_JUPITER as i32, 94.79836132548472, -0.374415684387555, 5.068279031583091, 0.015617035577651),
-        (7748706.5, SE_SATURN as i32, 16.39093633081463, 0.985223619497825, 10.396073835124739, 0.11141963758951),
-        (7748706.5, SE_URANUS as i32, 18.5143933486836, -0.238072308712119, 19.205544295023135, 0.054953958638614),
-        (7748706.5, SE_NEPTUNE as i32, 155.64395469677658, -0.270217154708893, 29.163485227579116, -0.026820501438256),
-        (7748706.5, SE_PLUTO as i32, 297.93870469796013, -4.346039649278183, 45.02958914462013, 0.017710160059447),
-        (7748706.5, SE_TRUE_NODE as i32, 102.86977479506645, 0.0, 0.002628713399799, 0.009468863285157),
+        (7748706.5, SE_SUN as i32, 338.067344228059, 0.000022949727, 1.007826183681, 0.969912819443),
+        (7748706.5, SE_MOON as i32, 162.541828619454, 4.359176772255, 0.002666359982, 12.307721672358),
+        (7748706.5, SE_MERCURY as i32, 1.664503666653, -4.615116313616, 0.697770173397, 0.413952259317),
+        (7748706.5, SE_VENUS as i32, 19.474802342763, -5.291954113167, 0.474158781809, 0.589792223937),
+        (7748706.5, SE_MARS as i32, 80.890997117664, -2.105127623890, 1.045799806840, 0.320041186811),
+        (7748706.5, SE_JUPITER as i32, 94.795110490675, -0.387711110244, 4.955238654388, -0.008249218130),
+        (7748706.5, SE_SATURN as i32, 15.557387057995, 0.996737029491, 10.323469491963, 0.105732412946),
+        (7748706.5, SE_URANUS as i32, 18.119869115813, -0.239233229856, 19.126563758889, 0.051234182361),
+        (7748706.5, SE_NEPTUNE as i32, 155.884737192141, -0.275233732453, 29.149777244074, -0.027350837187),
+        (7748706.5, SE_PLUTO as i32, 297.816664417816, -4.333900040648, 45.126470797075, 0.019592833255),
+        (7748706.5, SE_TRUE_NODE as i32, 103.773082969988, 0.000000000000, 0.002697615287, -0.159310131714),
 
     ];
 
@@ -381,22 +381,14 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
 
     for &(jd_ut, ipl, ref_lon, ref_lat, ref_dist, ref_spd) in upstream_planets {
         let deep_time = !(-2_000_000.0..=7_000_000.0).contains(&jd_ut);
-        // The upstream reference table was captured with the legacy 2016 ΔT
-        // model.  Our default is now the 2020 solution, so at deep epochs the
-        // UT→TT conversion deliberately shifts by hours.  Evaluate the
-        // ephemeris at the reference TT instead; that isolates DE441/DE431
-        // state parity from the (separately tested) ΔT model choice.
+        // Deep rows are in TT and were captured from 3.01.01, so they test DE441 and the
+        // precession without depending on the ΔT model.
         let xx = if deep_time {
-            let dt_ref = laminar_one::time::deltat_sec_with_model(
-                jd_ut,
-                SEMOD_DELTAT_STEPHENSON_ETC_2016 as i32,
-                SEFLG_SWIEPH as i32,
-            );
             let mut xx = [0.0f64; 6];
             let mut serr = [0 as c_char; 256];
             let rc = unsafe {
                 swe_calc(
-                    jd_ut + dt_ref / 86_400.0,
+                    jd_ut,
                     ipl,
                     iflag,
                     xx.as_mut_ptr(),
@@ -418,40 +410,33 @@ fn test_de441_se1_upstream_reference_vectors_and_house_speeds() {
         let db = (xx[1] - ref_lat).abs();
         let dr = (xx[2] - ref_dist).abs();
         let ds = (xx[3] - ref_spd).abs();
-        // Deep epochs were captured with the legacy 2016 ΔT model and are
-        // evaluated at that same reference TT above, so the remaining bounds
-        // cover only DE441 state agreement (the default 2020 ΔT choice is
-        // tested separately by suite 8 and the recorded vector table).
-        //
         // Speeds use the documented central-difference convention (A3), which
         // includes the light-time/aberration derivative the legacy analytic
         // speed omits, so they cannot match the reference to sub-mas/day.
         // Positions still do.
         let max_dl = if deep_time {
-            // 5e-4 d ≈ 43 s of ΔT-extrapolation headroom.
-            5e-4 * ref_spd.abs() + 1e-5
+            // 0.09″: 3.01.01 evaluates Owen's precession half a day off its epoch (0.07″).
+            // The osculating node multiplies such differences by about 11 (1/sin 5°).
+            if ipl == SE_TRUE_NODE as i32 { 5e-5 } else { 2.5e-5 }
         } else {
             // 1e-4 deg ≈ 0.36″. The Moon row is ~0.2 s ΔT-bound (IERS updates
             // since the capture); every other body sits near 1e-7 deg.
             1e-4
         };
-        let max_db = if deep_time {
-            1e-3
-        } else if ipl == SE_CHIRON as i32 {
+        let max_db = if ipl == SE_CHIRON as i32 {
             // Chiron's Keplerian elements differ from the legacy asteroid
             // ephemeris by ~0.1″ in latitude.
             5e-5
         } else {
             1e-6
         };
-        let max_dr = if deep_time {
-            1e-5
-        } else if ipl == SE_CHIRON as i32 {
+        let max_dr = if ipl == SE_CHIRON as i32 {
             5e-6
         } else {
             1e-6
         };
-        let max_ds = 1e-4;
+        // AD 16503 sits on a joint of the packed Moon, the worst case for the node's speed.
+        let max_ds = if deep_time && ipl == SE_TRUE_NODE as i32 { 1e-3 } else { 1e-4 };
         assert!(dl < max_dl, "lon diff {dl:.3e} at jd={jd_ut} ipl={ipl}");
         assert!(db < max_db, "lat diff {db:.3e} at jd={jd_ut} ipl={ipl}");
         assert!(dr < max_dr, "dist diff {dr:.3e} at jd={jd_ut} ipl={ipl}");

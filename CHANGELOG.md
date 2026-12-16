@@ -4,6 +4,15 @@ All notable changes to PARABOLA are documented in this file following [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed (ephemeris: Swiss Ephemeris 3.01.01 parity)
+- **Years before 10000 BC and after AD 14000**: the Owen (1990) precession table now covers the whole ephemeris. The Sun was up to 237″ off in longitude and 41″ in latitude at 12000 BC; it now agrees to 0.07″.
+- **Sidereal time, and so houses and angles, in deep time**: it uses the same precession as the planets. It was up to 15.9 s off at 12000 BC and 0.8 s at AD 5000; it now agrees to 0.006 s.
+- **Ayanamshas in antiquity**: 25 of them (De Luce, the Babylonian set, Hipparchos, Sassanian, Suryasiddhanta, Aryabhata and others) were fixed to today's value instead of their own epoch and were up to 2″ off; Sheoran used a wrong proper motion. Modern dates move by at most 2″ (Babylonian) and mostly not at all.
+- **Nodes and apsides (`swe_nod_aps_ut`)**: barycentric orbits (method 4) were never used beyond Jupiter, which put Saturn to Pluto up to 42° off; J2000 output was up to 17″ off; frame bias was applied twice.
+- **Flag rules**: topocentric wins over heliocentric and barycentric, and barycentric over heliocentric. Lunar nodes and apsides return zeros for heliocentric and barycentric requests, as documented; PARABOLA's own heliocentric and barycentric charts still show the geocentric points. In J2000 coordinates the node of date keeps its small latitude.
+- **Speed of the true node and true Lilith**: no longer wrong by up to 0.08 and 0.24 degrees a day within seconds of 0h TT on every fourth day.
+- **Solar eclipses**: the time of local apparent noon is 0 when the conjunction falls outside the eclipse.
+
 ### Added (printing)
 - **Print or save as PDF, from almost anywhere**: charts (the wheel exactly as shown, including outer rings and square Vedic charts, with birth data and photo), family trees (photos, birth date, time and place, Sun, Moon and Ascendant), zodiacal releasing, dashas, progressions and solar arc, flat astrocartography maps redrawn for paper with every line labelled, PowerGlove calculations with every hit, Observatory results, year ephemeris, sky calendar, lunations, pattern search, multi-wheel, Human Design, and whole cases. A preview shows the real pages; parts can be left out, and paper size, orientation and black and white are chosen there. Ctrl/Cmd+P and File ▸ Print work on every screen; one without its own layout prints as a picture.
 - Android, iOS and macOS open the system print dialog. On Windows and Linux the PDF opens in the default viewer, which prints it. Pages are images, so every script and glyph prints correctly, but text in the PDF cannot be selected.

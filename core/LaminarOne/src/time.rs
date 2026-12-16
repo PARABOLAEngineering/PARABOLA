@@ -18,7 +18,7 @@ use crate::bindings::{
     SEMOD_DELTAT_MORRISON_STEPHENSON_2004, SEMOD_DELTAT_STEPHENSON_1997,
     SEMOD_DELTAT_STEPHENSON_ETC_2016, SEMOD_DELTAT_STEPHENSON_ETC_2020,
     SEMOD_DELTAT_STEPHENSON_MORRISON_1984,
-    SEMOD_PREC_VONDRAK_2011, SEMOD_SIDT_IAU_1976, SEMOD_SIDT_IAU_2006, SEMOD_SIDT_LONGTERM,
+    SEMOD_SIDT_IAU_1976, SEMOD_SIDT_IAU_2006, SEMOD_SIDT_LONGTERM,
     SE_GREG_CAL,
 };
 use crate::blob::{ensure_auto_mounted, mounted_blob};
@@ -1409,7 +1409,8 @@ pub fn gmst_iau1982_rad(jd_ut1: f64) -> f64 {
 }
 
 /// Long-term GMST (hours `[0, 24)`) outside `[1850, 2050]` using Simon et al. (1994) Table 5.8.1
-/// mean Earth longitude precessed via Vondrak (2011) to mean ecliptic of date.
+/// mean Earth longitude precessed to the mean ecliptic of date with the default model (Vondrak
+/// 2011 for the years 0..4000, Owen 1990 beyond), as 3.01.01 does (black-box).
 pub fn gmst_longterm_hours(jd_ut1: f64, jd_tt: f64) -> f64 {
     let t_mil = (jd_tt - J2000) / 365_250.0;
     let l_j2k_deg = (100.466_456_83
@@ -1422,11 +1423,8 @@ pub fn gmst_longterm_hours(jd_ut1: f64, jd_tt: f64) -> f64 {
         .rem_euclid(360.0);
     let l_j2k_rad = l_j2k_deg * (PI / 180.0);
     let eps0 = 84_381.406 * ASEC2RAD;
-    let eps_m = crate::frames::mean_obliquity_rad(jd_tt, SEMOD_PREC_VONDRAK_2011 as i32);
-    let p_mat = crate::frames::precession_j2000_to_date_matrix(
-        jd_tt,
-        SEMOD_PREC_VONDRAK_2011 as i32,
-    );
+    let eps_m = crate::frames::mean_obliquity_rad(jd_tt, 0);
+    let p_mat = crate::frames::precession_j2000_to_date_matrix(jd_tt, 0);
     let v_j2k_eq = crate::frames::mat3_apply(
         &crate::frames::rot_x(-eps0),
         [l_j2k_rad.cos(), l_j2k_rad.sin(), 0.0],

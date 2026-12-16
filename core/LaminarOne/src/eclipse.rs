@@ -535,7 +535,8 @@ fn solar_event_on(p: &SolarPoly) -> Option<Option<SolarEvent>> {
 
     let mut tret = [0.0; 10];
     tret[0] = ge;
-    tret[1] = bisect(&|t| p.x.val(t), p.lo, p.hi).unwrap_or(0.0);
+    // Reported only while the eclipse is in progress somewhere on Earth, else 0.
+    tret[1] = bisect(&|t| p.x.val(t), p.lo, p.hi).filter(|t| (p1..=p4).contains(t)).unwrap_or(0.0);
     tret[2] = p1;
     tret[3] = p4;
 
@@ -610,7 +611,7 @@ fn solar_accept(mask: Option<u32>, flags: u32) -> bool {
 /// Global solar eclipse finder `swe_sol_eclipse_when_glob`.
 ///
 /// `tret`: [0] greatest eclipse, [1] geocentric RA conjunction (eclipse at local apparent
-/// noon, Besselian x = 0), [2]/[3] first/last penumbral contact with the Earth, [4]/[5]
+/// noon, Besselian x = 0; 0 when outside [2]..[3]), [2]/[3] first/last penumbral contact with the Earth, [4]/[5]
 /// first/last umbral (antumbral) contact, [6]/[7] begin/end of the central line,
 /// [8]/[9] unused (0). All times UT.
 #[unsafe(no_mangle)]

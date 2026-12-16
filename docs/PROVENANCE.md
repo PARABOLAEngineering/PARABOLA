@@ -15,9 +15,9 @@ It is the authoritative companion to `THIRD_PARTY_NOTICES.md` and `NOTICE`.
 | :--- | :--- | :--- | :--- | :--- |
 | `moshier_moon.rs` | Truncated ELP2000-85 lunar theory, DE404 fit | S. L. Moshier, `cmoon.c` (1991-1995); used with written permission | Original table-driven Rust | **Rewritten — independent clean-room review pending** (comments cite the reference's `swemmoon.c`) |
 | `spk.rs`, `blob.rs`, `cz_codec.rs`, `engine.rs` | Numerical ephemeris evaluation, Chebyshev/CZ codec | NASA/JPL DE441, NAIF/Jim Baer CODES, public-domain data | Original Rust | Clean |
-| `time.rs` | ΔT models 1–6, calendar | USNO/IERS tables (public domain); SMH 2016 and Morrison et al. 2021 Table S15 splines; Stephenson & Morrison 1984, Stephenson 1997, Morrison & Stephenson 2004, Espenak & Meeus 2006, Astronomical Almanac 1620–1955; tier conventions and transitions measured black-box (`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`, updated for SE3 3.01.00 in `parity_bench/findings/2026-12-14-swisseph-3.01.md`) | Original Rust | Clean |
+| `time.rs` | ΔT models 1–6, calendar | USNO/IERS tables (public domain); SMH 2016 and Morrison et al. 2021 Table S15 splines; Stephenson & Morrison 1984, Stephenson 1997, Morrison & Stephenson 2004, Espenak & Meeus 2006, Astronomical Almanac 1620–1955; tier conventions and transitions measured black-box (`parity_bench/findings/2026-11-28-upstream-swisseph-2.10.04.md`, updated for SE3 3.01.00 in `parity_bench/findings/2026-12-14-swisseph-3.01.md`; 3.01.01 in `parity_bench/findings/2026-12-16-swisseph-3.01.01.md`) | Original Rust | Clean |
 | `frames.rs` | Precession/nutation/frame bias/ayanamsha modes | IAU 2006/2000 theory, Newcomb (1895), public literature; Vondrák/IAU coefficient tables are published data | Precession assembly, Newcomb angles, ecliptic-frame and ayanamsha helpers re-expressed as matrix operations | **Rewritten — independent clean-room review pending** |
-| `owen1990_tables.rs` | Owen (1990) long-term precession, Chebyshev coefficients for ε, ψ_A, ω_A, χ_A (Table 4-2, intervals 62–64) | W. M. Owen Jr., Ph.D. dissertation, Univ. of Florida (1990), public scan at archive.org/details/theoryofearthspr00owen; transcribed from the page images, mantissas cross-checked against the OCR, exponents verified by J2000 values and interval continuity; validated against JPL Horizons (`parity_bench/horizons_longterm_check.py`) | Published data; original Rust evaluation (Clenshaw) | **Clean** |
+| `owen1990_tables.rs` | Owen (1990) long-term precession, Chebyshev coefficients for ε, ψ_A, ω_A, χ_A (Table 4-2, intervals 61–65) | W. M. Owen Jr., Ph.D. dissertation, Univ. of Florida (1990), public scan at archive.org/details/theoryofearthspr00owen; transcribed from the page images, mantissas cross-checked against the OCR, exponents verified by J2000 values and interval continuity; validated against JPL Horizons (`parity_bench/horizons_longterm_check.py`) | Published data; original Rust evaluation (Clenshaw) | **Clean** |
 | `sidereal/` | Model registry, transforms, stellar anchors, batch API | Wraps `frames.rs`; all standard precession models delegate to it | Original Rust | **Clean (delegates)** |
 | `houses.rs` | Ascendant/co-ascendant/azimuth house formulas | Classical spherical astronomy (public literature) | Every system now routes through the derived `ascendant_d` primitive, the Newton-solved Placidus residual, or the great-circle/ecliptic intersection; only ordering conventions remain | **Rewritten — independent clean-room review pending** |
 | `astrometry.rs` | Light-time/aberration/deflection, osculating elements, apsis interpolation, Besselian eclipses | Classical astrometry (public literature) | Osculating node/apogee, intp-apsides, topocentric site vector and Besselian helpers are all original vector/geometry constructions | **Rewritten — independent clean-room review pending** |
@@ -154,14 +154,9 @@ The ascending node is `ẑ × ĥ` scaled to the ellipse radius in that direction
 `GM_EARTH_MOON_OSC = GEOGCONST·(1 + 1/EARTH_MOON_MRAT)` is a published constant.
 
 State, frame and light-time conventions are **unchanged**: the point is
-evaluated from the same `lunar_osc_state_ecl` samples as the reference, and the
-three-sample speed keeps the reference's step policy — `NODE_CALC_INTV` (1e-4 d)
-for the numerical ephemerides and `NODE_CALC_INTV_MOSH` (0.1 d) for the analytic
-Moshier Moon. That 0.1 d step is not cosmetic: the analytic velocity is not the
-exact derivative of its position, so the osculating point jitters below that
-scale and a 1e-4 d finite difference can swing the apogee speed by several
-degrees/day. With DE441 both come from the same Chebyshev derivative and 1e-4 d
-is smooth.
+evaluated from the same `lunar_osc_state_ecl` samples as the reference. The
+three-sample speed uses a 0.01 d step: the packed DE441 Moon has tiny velocity
+steps where its 4-day segments join, and the earlier 1e-4 d step magnified them.
 
 - **Parity:** neutral. Suite 3 is exactly at its previous numbers (613/648
   passed, 35 accepted, 0 failed). A dense old-vs-new comparison on identical
