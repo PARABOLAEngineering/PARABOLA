@@ -113,9 +113,19 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Flutter stable
+        if: matrix.arch != 'arm64'
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+
+      # Flutter publishes no arm64 SDK archive for Linux or Windows; its Git checkout
+      # fetches the arm64 Dart SDK itself.
+      - name: Install Flutter stable (arm64)
+        if: matrix.arch == 'arm64'
+        shell: bash
+        run: |
+          git clone --single-branch -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Pack DE441 ephemeris, verify parity & build Rust release binaries
         env:
@@ -385,9 +395,19 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Setup Flutter stable
+        if: matrix.arch != 'arm64'
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+
+      # Flutter publishes no arm64 SDK archive for Linux or Windows; its Git checkout
+      # fetches the arm64 Dart SDK itself.
+      - name: Setup Flutter stable (arm64)
+        if: matrix.arch == 'arm64'
+        shell: bash
+        run: |
+          git clone --single-branch -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Pack DE441 ephemeris, verify LaminarOne parity & build Windows release
         shell: pwsh
@@ -400,11 +420,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/LaminarOne/Cargo.toml --quiet
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $msixArgs = @("-EpheProfile", $profile)
+          $msixArgs = @{ EpheProfile = $profile }
           if (-not [string]::IsNullOrWhiteSpace("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}")) {
             $pfx = Join-Path $env:RUNNER_TEMP "parabola-store.pfx"
             [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String("${{ secrets.PARABOLA_WINDOWS_PFX_BASE64 }}"))
-            $msixArgs += @("-Msix", "-CertPfxPath", $pfx, "-CertPassword", "${{ secrets.PARABOLA_WINDOWS_PFX_PASSWORD }}")
+            $msixArgs += @{ Msix = $true; CertPfxPath = $pfx; CertPassword = "${{ secrets.PARABOLA_WINDOWS_PFX_PASSWORD }}" }
           }
           & .\scripts\build_windows_release.ps1 @msixArgs
           Add-Type -AssemblyName System.IO.Compression.FileSystem

@@ -94,7 +94,9 @@ jobs:
         run: |
           plutil -lint flutter_ui/ios/Runner/Info.plist
           bash -n scripts/build_ios_release.sh scripts/xcode_build_rust_ios.sh
-          flutter analyze --no-pub --no-fatal-infos flutter_ui/lib flutter_ui/test
+          cd flutter_ui
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos lib test
 
       - name: Build unsigned arm64 IPA (with optional XCFramework)
         if: ${{ (inputs.build_mode || 'unsigned-ipa') == 'unsigned-ipa' || (inputs.build_mode || '') == 'all' }}

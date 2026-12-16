@@ -73,6 +73,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.toolchain }}
+      - name: Pack DE441 ephemeris blob
+        if: endsWith(matrix.name, 'tests')
+        run: ./scripts/ensure_ephemeris_blob.sh --profile full
       - name: ${{ matrix.name }}
         shell: bash
         run: ${{ matrix.run }}

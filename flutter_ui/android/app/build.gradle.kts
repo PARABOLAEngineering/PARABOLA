@@ -255,9 +255,8 @@ androidComponents {
             required.set(variant.buildType == "release")
             asteroidCatalog.set(rootProject.file("../../core/LaminarOne/ephe/mpcorb.bin"))
             bundleAsteroids.set(variant.buildType == "debug")
-            inputs.file(asteroidCatalog).optional()
-            // Re-stage whenever the packed blob changes.
-            inputs.file(blob).optional()
+            // Re-stage whenever either file changes. `files`, not `file`: both may be missing.
+            inputs.files(asteroidCatalog, blob)
         }
         variant.sources.assets?.addGeneratedSourceDirectory(stage, StageEphemerisAsset::outputDir)
     }
