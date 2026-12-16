@@ -178,19 +178,19 @@ pub fn frame_bias_matrix(bias_code: i32) -> Mat3 {
 }
 
 /// Owen (1990) precession angles `[eps_A, psi_A, omega_A, chi_A]` in radians, or `None` outside
-/// the tabulated span (T = -120..+120 Julian centuries, about 10000 BC to AD 14000).
+/// the tabulated span (T = -200..+200 Julian centuries, about 18000 BC to AD 22000).
 ///
-/// shortcut: only Table 4-2 intervals 62-64 are transcribed, enough for the DE441 span; callers
-/// fall back to Vondrak (2011) beyond. Add more intervals if ephemerides past +/-12000 yr appear.
+/// shortcut: only Table 4-2 intervals 61-65 are transcribed, which covers all of DE441; callers
+/// fall back to Vondrak (2011) beyond. Add more intervals if a longer ephemeris appears.
 pub fn owen_1990_angles(jd_tt: f64) -> Option<[f64; 4]> {
     let t = (jd_tt - J2000) / DAYS_PER_JULIAN_CENTURY;
-    if !(-120.0..=120.0).contains(&t) {
+    if !(-200.0..=200.0).contains(&t) {
         return None;
     }
     // Owen eq. (4-70)..(4-73): interval i = floor((T + 5080) / 80), Tc = 80 i - 5040.
-    let i = (((t + 5_080.0) / 80.0).floor() as i64).clamp(62, 64);
+    let i = (((t + 5_080.0) / 80.0).floor() as i64).clamp(61, 65);
     let tau = (t - (80 * i - 5_040) as f64) / 40.0;
-    let block = &crate::owen1990_tables::OWEN_1990_CHEB[(i - 62) as usize];
+    let block = &crate::owen1990_tables::OWEN_1990_CHEB[(i - 61) as usize];
     let mut out = [0.0; 4];
     for (o, c) in out.iter_mut().zip(block.iter()) {
         let (mut b1, mut b2) = (0.0, 0.0); // Clenshaw recurrence
@@ -203,16 +203,12 @@ pub fn owen_1990_angles(jd_tt: f64) -> Option<[f64; 4]> {
 }
 
 /// Weight of Owen (1990) in the default precession (Swiss Ephemeris 3.00 manual, App. "Precession"):
-/// Vondrak (2011) for the years 0..4000, Owen beyond, with a smooth transition across the 200
-/// years on either side.
-///
-/// shortcut: the manual does not give the transition curve; smoothstep (C1) is assumed. Confirm
-/// black-box once the SE 3.00 library is tagged upstream.
+/// Vondrak (2011) for the years 0..4000, Owen beyond, with a linear transition across the 200
+/// years on either side (curve confirmed black-box against 3.01.01).
 pub fn default_prec_owen_weight(jd_tt: f64) -> f64 {
     let year = 2000.0 + (jd_tt - J2000) / 365.25;
     let x = if year < 0.0 { -year / 200.0 } else if year > 4000.0 { (year - 4000.0) / 200.0 } else { 0.0 };
-    let x = x.min(1.0);
-    x * x * (3.0 - 2.0 * x)
+    x.min(1.0)
 }
 
 /// Mean obliquity of the ecliptic `eps_A(jd_tt)` in radians for the given precession model.
@@ -752,26 +748,28 @@ pub fn ayanamsha_name(mode: i32) -> &'static str {
 
 fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> AyanSpec {
     let _ = prec_code;
+    // Epochs with four decimals were fitted black-box to the reference ayanamsha over the years
+    // 50..3950 (residual < 0.00001"); see parity_bench/findings/2026-12-16-swisseph-3.01.01.md.
     // Reference epochs + J2000-anchored or exact historical (t0, ayan_t0) definitions
     // calibrated across Vondrak/P03 precession models.
     match base {
         0 => AyanSpec::FixedT0 { t0_jd: 2_433_282.423_459_05, ayan_t0_deg: 24.042_044_444 }, // Fagan/Bradley (1950.0)
         1 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.250_182_778 - 0.004_658_035 }, // Lahiri (1956-03-21 epoch)
-        2 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 27.815_752_807_481 },
+        2 => AyanSpec::FixedT0 { t0_jd: 1_721_057.625_0, ayan_t0_deg: 0.000_000_161 },
         3 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 21.014_44 }, // Raman (1900.0): 360 - 338.98556
-        4 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.057_540_999_554 },
+        4 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 18.660_959_998 },
         5 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 22.363_888_889 }, // Krishnamurti (1900.0)
-        6 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 28.359_678_599_555 },
-        7 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.478_802_999_554 },
-        8 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.762_136_999_555 },
-        9 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.533_639_900_470 },
-        10 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.933_639_900_470 },
-        11 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 25.783_639_900_470 },
-        12 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.733_639_900_470 },
-        13 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.522_527_972_896 },
-        14 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.758_923_920_470 },
-        15 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.247_788_131_861 },
-        16 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 19.992_959_400_184 },
+        6 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 26.963_097_605 },
+        7 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 21.082_221_998 },
+        8 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 21.365_555_998 },
+        9 => AyanSpec::FixedT0 { t0_jd: 1_684_532.914_7, ayan_t0_deg: -5.666_668_677 },
+        10 => AyanSpec::FixedT0 { t0_jd: 1_684_532.915_7, ayan_t0_deg: -4.266_668_638 },
+        11 => AyanSpec::FixedT0 { t0_jd: 1_684_532.915_2, ayan_t0_deg: -3.416_668_656 },
+        12 => AyanSpec::FixedT0 { t0_jd: 1_684_532.915_7, ayan_t0_deg: -4.466_668_638 },
+        13 => AyanSpec::FixedT0 { t0_jd: 1_673_941.493_9, ayan_t0_deg: -5.079_165_571 },
+        14 => AyanSpec::FixedT0 { t0_jd: 1_684_532.915_1, ayan_t0_deg: -4.441_384_641 },
+        15 => AyanSpec::FixedT0 { t0_jd: 1_674_484.490_2, ayan_t0_deg: -9.333_328_563 },
+        16 => AyanSpec::FixedT0 { t0_jd: 1_927_135.932_7, ayan_t0_deg: 0.0 },
         17 => AyanSpec::StellarAnchor {
             ra_deg: 266.416_816_625_0,
             dec_deg: -29.007_824_972_2,
@@ -784,12 +782,12 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         18 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 0.0 },
         19 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 0.0 },
         20 => AyanSpec::FixedT0 { t0_jd: 2_433_282.423_5, ayan_t0_deg: 0.0 },
-        21 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.895_058_854_555 },
-        22 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.680_424_904_555 },
-        23 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.895_059_741_112 },
-        24 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.657_427_361_112 },
-        25 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.103_388_394_555 },
-        26 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.005_763_294_555 },
+        21 => AyanSpec::FixedT0 { t0_jd: 1_903_396.877_9, ayan_t0_deg: 0.0 },
+        22 => AyanSpec::FixedT0 { t0_jd: 1_903_396.877_9, ayan_t0_deg: -0.214_633_950 },
+        23 => AyanSpec::FixedT0 { t0_jd: 1_903_396.854_5, ayan_t0_deg: 0.0 },
+        24 => AyanSpec::FixedT0 { t0_jd: 1_903_396.854_5, ayan_t0_deg: -0.237_632_382 },
+        25 => AyanSpec::FixedT0 { t0_jd: 1_903_396.877_9, ayan_t0_deg: -0.791_670_460 },
+        26 => AyanSpec::FixedT0 { t0_jd: 1_903_396.877_9, ayan_t0_deg: 2.110_704_440 },
         27 => AyanSpec::StellarAnchor {
             // Spica (Alpha Virginis) fixed at 180° (0° Libra)
             ra_deg: 201.298_247_36,
@@ -833,7 +831,7 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
         31 => AyanSpec::GalacticEquator { iau1958: true, offset_deg: 0.0 },
         32 => AyanSpec::GalacticEquator { iau1958: false, offset_deg: 0.0 },
         33 => AyanSpec::GalacticEquator { iau1958: false, offset_deg: -6.666_666_666_666_7 },
-        34 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 30.017_793_876_738 },
+        34 => AyanSpec::FixedT0 { t0_jd: 2_451_079.734_8, ayan_t0_deg: 29.999_999_998 },
         35 => AyanSpec::StellarAnchor {
             // Lambda Scorpii (Shaula / Mula) anchored at 240°00' (0° Sagittarius)
             ra_deg: 263.402_167_733,
@@ -854,13 +852,13 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
             def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: true,
         },
-        37 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 20.575_846_984_989 },
-        38 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 24.615_752_807_481 },
+        37 => AyanSpec::FixedT0 { t0_jd: 1_911_797.803_3, ayan_t0_deg: 0.0 },
+        38 => AyanSpec::FixedT0 { t0_jd: 1_721_057.625_0, ayan_t0_deg: -3.199_999_838 },
         39 => AyanSpec::StellarAnchor {
             // True Sheoran (Asellus Australis / Delta Cancri anchored at 103.49264222°)
             ra_deg: 131.171_249_949,
             dec_deg: 18.154_305_671,
-            pm_ra_mas_yr: -16.82,
+            pm_ra_mas_yr: -17.67,
             pm_dec_mas_yr: -229.26,
             target_sid_lon_deg: 103.492_642_22,
             def_fram: SE_SIDBIT_ECL_DATE,
@@ -875,11 +873,11 @@ fn spec_for_mode(base: u32, user_t0: f64, user_ayan_t0: f64, prec_code: i32) -> 
             def_fram: SE_SIDBIT_ECL_DATE,
             meridian_proj: false,
         },
-        41 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 25.000_019_094_099 },
-        42 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 22.795_609_327_510 },
+        41 => AyanSpec::FixedT0 { t0_jd: 2_451_544.500_8, ayan_t0_deg: 25.000_000_004 },
+        42 => AyanSpec::FixedT0 { t0_jd: 1_775_845.603_5, ayan_t0_deg: -2.942_200_002 },
         43 => AyanSpec::FixedT0 { t0_jd: 2_415_020.0, ayan_t0_deg: 22.445_972_222 }, // Lahiri 1940 (1900.0)
         44 => AyanSpec::FixedT0 { t0_jd: 1_825_235.245_851_302_8, ayan_t0_deg: 0.0 }, // Lahiri VP285 (285 CE)
-        45 => AyanSpec::FixedT0 { t0_jd: J2000, ayan_t0_deg: 23.780_364_956_663 },
+        45 => AyanSpec::FixedT0 { t0_jd: 1_827_424.752_3, ayan_t0_deg: 0.0 },
         46 => AyanSpec::FixedT0 { t0_jd: 2_435_553.5, ayan_t0_deg: 23.25 - 0.004_642_07 }, // Lahiri ICRC (1956-03-21)
         100 => AyanSpec::StellarAnchor {
             // Rohini-paksha: Aldebaran (Alpha Tauri, Hipparcos 2007) fixed at 46°40' (16°40' Taurus)
@@ -1201,7 +1199,7 @@ mod tests {
     }
 
     /// Owen (1990) reproduces IAU 1976 near J2000 (it is constructed to), and its matrix and
-    /// obliquity are continuous where the Chebyshev intervals meet (T = +/-40 cy).
+    /// obliquity are continuous where the Chebyshev intervals meet (T = +/-40 and +/-120 cy).
     #[test]
     fn owen_1990_matches_iau1976_near_j2000_and_is_continuous() {
         let owen = SEMOD_PREC_OWEN_1990 as i32;
@@ -1218,13 +1216,13 @@ mod tests {
             let de = (mean_obliquity_rad(jd, owen) - mean_obliquity_rad(jd, iau)).abs() / ASEC2RAD;
             assert!(de < 0.05, "T={t}: obliquity differs by {de}\"");
         }
-        for t in [-40.0, 40.0] {
+        for t in [-120.0, -40.0, 40.0, 120.0] {
             let (a, b) = (J2000 + (t - 1e-9) * DAYS_PER_JULIAN_CENTURY, J2000 + (t + 1e-9) * DAYS_PER_JULIAN_CENTURY);
             let d = max_dev(precession_j2000_to_date_matrix(a, owen), precession_j2000_to_date_matrix(b, owen));
             assert!(d < 1e-4, "T={t}: matrix jump {d}\"");
         }
         // Beyond the transcribed span it falls back to Vondrak (2011) rather than extrapolating.
-        let far = J2000 + 200.0 * DAYS_PER_JULIAN_CENTURY;
+        let far = J2000 + 201.0 * DAYS_PER_JULIAN_CENTURY;
         assert_eq!(mean_obliquity_rad(far, owen), mean_obliquity_rad(far, SEMOD_PREC_VONDRAK_2011 as i32));
     }
 

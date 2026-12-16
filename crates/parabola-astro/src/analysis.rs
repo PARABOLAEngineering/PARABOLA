@@ -392,7 +392,7 @@ pub fn compute_full_chart_analysis_with_options(
             let parallax_moon =
                 opts.is_some_and(|o| o.parallax_moon_correction && o.coordinate_center == "geocentric");
             for &id in &core_bodies {
-                let mut trop_iflag = ((base_iflag as u32) & !SEFLG_EQUATORIAL & !SEFLG_SIDEREAL) as i32;
+                let mut trop_iflag = ((body_iflag(id, base_iflag) as u32) & !SEFLG_EQUATORIAL & !SEFLG_SIDEREAL) as i32;
                 if parallax_moon && id == SE_MOON as i32 {
                     trop_iflag |= SEFLG_TOPOCTR as i32;
                 }
@@ -466,7 +466,7 @@ pub fn compute_full_chart_analysis_with_options(
         let parallax_moon =
             opts.is_some_and(|o| o.parallax_moon_correction && o.coordinate_center == "geocentric");
         for &id in &core_bodies {
-            let mut planet_iflag = iflag;
+            let mut planet_iflag = body_iflag(id, iflag);
             if parallax_moon && id == SE_MOON as i32 {
                 planet_iflag |= SEFLG_TOPOCTR as i32;
             }
@@ -828,7 +828,7 @@ pub fn compute_full_chart_analysis_with_options(
             }
         } else {
             let mut xx = [0.0f64; 6];
-            let rc = unsafe { swe_calc_ut(jd_ut, cid, iflag, xx.as_mut_ptr(), serr.as_mut_ptr()) };
+            let rc = unsafe { swe_calc_ut(jd_ut, cid, body_iflag(cid, iflag), xx.as_mut_ptr(), serr.as_mut_ptr()) };
             if rc >= 0 {
                 chart_planets.push(PlanetPosition {
                     name: cname,
@@ -2307,6 +2307,23 @@ mod tests {
         .expect("Heliocentric analysis should compute");
         assert!(helio_res.planets.iter().any(|p| p.name == "Earth"));
         assert!(!helio_res.planets.iter().any(|p| p.name == "Sun"));
+        // The Moon's nodes and apsides have no heliocentric place; charts keep the geocentric one.
+        for ayanamsa in [None, Some(1)] {
+            let points = |center: &str| {
+                let mut o = DefaultChartSettings::default();
+                o.coordinate_center = center.to_string();
+                let ids = [10, 11, 12, 13, 21, 22];
+                compute_full_chart_analysis_with_options(jd_ut, lat, lon, "W", ayanamsa, None, &ids, Some(&o))
+                    .unwrap()
+                    .planets
+                    .iter()
+                    .map(|p| (p.id, p.lon, p.ra))
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(points("geocentric").len(), 6);
+            assert_eq!(points("geocentric"), points("heliocentric"));
+            assert_eq!(points("geocentric"), points("barycentric"));
+        }
 
         let mut geo_moon = DefaultChartSettings::default();
         geo_moon.parallax_moon_correction = false;

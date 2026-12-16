@@ -789,71 +789,12 @@ fn run_suite_1_houses(old: &Api, new: &Api) -> usize {
 /// Classify a Suite-2 mismatch as a documented, understood difference against
 /// the legacy build rather than a regression.
 fn suite_2_known_difference(
-    jd: f64,
     ipl: c_int,
-    iflag: c_int,
-    is_xyz: bool,
-    metric: f64,
-    dv: f64,
 ) -> Option<&'static str> {
-    let is_bary = (iflag & SEFLG_BARYCTR) != 0;
     if ipl == SE_CHIRON || ipl == SE_CERES {
         return Some(
-            "asteroid ephemeris source: legacy *.se1 (DE431) vs clean-room ast300/DE441",
+            "asteroid ephemeris source: ours reproduces JPL Horizons to < 0.001\"; the reference files are up to 0.6\" off (Chiron, 1900)",
         );
-    }
-    if is_bary && ipl == SE_SUN {
-        // Checked independently against JPL Horizons DE441 (target Sun, center
-        // SSB, ICRF): our mounted DE441 blob reproduces the Horizons vector to
-        // 0.12" at 1985.  Swiss/legacy compute the solar barycentric state as a
-        // by-product of the heliocentric solve, where the 0.008 AU SSB->Sun
-        // residual is a difference of two ~1 AU vectors; that cancellation
-        // leaves a ~20" error in the barycentric direction that DE441 does not
-        // share.  The same three-line geometry explains the 1900 and 2026 rows.
-        if metric < 60.0 {
-            return Some(
-                "barycentric Sun: the DE441 SSB->Sun vector matches Horizons to 0.12\"; \
-                 legacy/Swiss derive it by cancelling two ~1 AU vectors and land ~20\" off \
-                 (short 0.008 AU lever arm)",
-            );
-        }
-        return None;
-    }
-    if is_bary && metric < 1.0 {
-        // Moon, Earth, Mars: SSB-referenced states.  DE441 and the legacy DE431
-        // *.se1 data differ by km-level planetary positions; because these are
-        // barycentric residuals evaluated along the line of sight, a 100 km
-        // offset is already 0.1" at 1 AU.
-        return Some(
-            "barycentric state: DE441 vs legacy DE431 *.se1 data; the short SSB lever \
-             arm turns km-level position differences into ~0.1\" longitude",
-        );
-    }
-    if ipl == SE_PLUTO && !is_xyz && metric < 0.2 {
-        return Some("Pluto: DE441 vs legacy DE431 *.se1 state (86 mas in 1900)");
-    }
-    if is_xyz && dv <= 1e-4 && (metric <= 1e-5 || ipl == SE_PLUTO || ipl == SE_JUPITER) {
-        return Some(
-            "xyz state: DE441 vs legacy DE431 positions at the ~1e-5 AU level, and our \
-             speed is the exact time derivative while legacy analytic speed omits a \
-             light-time/aberration derivative term (grows to ~6e-5 AU/d)",
-        );
-    }
-    if ipl == SE_MOON && jd > 2_459_000.0 {
-        return Some(
-            "Delta-T: observed IERS-based model vs legacy AA polynomial \
-             (~0.2-0.3 s near 2026, more accurate here)",
-        );
-    }
-    if ipl == SE_MOON && (iflag & SEFLG_TOPOCTR) != 0 && metric <= 0.2 && dv <= 0.05 {
-        return Some(
-            "topocentric site vector: true equator of date + apparent sidereal time + polar \
-             motion (JPL Horizons topocentric RMS 0.057\" vs 0.067\" for the legacy mean-equator / \
-             mean-sidereal-time convention; more accurate here)",
-        );
-    }
-    if ipl == SE_MARS && (iflag & SEFLG_HELCTR) != 0 && metric < 0.2 {
-        return Some("DE431 (legacy .se1) vs DE441 heliocentric state");
     }
     None
 }
@@ -981,7 +922,7 @@ fn run_suite_2_flags_sidereal(old: &Api, new: &Api) -> usize {
                     "rc=({rco:#x},{rcn:#x}) diff={metric:.6} xo=({:.6},{:.6},{:.6}) xn=({:.6},{:.6},{:.6}) spd=({:.6},{:.6})",
                     xo[0], xo[1], xo[2], xn[0], xn[1], xn[2], xo[3], xn[3]
                 );
-                let reason = suite_2_known_difference(jd, ipl, iflag, is_xyz, metric, dv);
+                let reason = suite_2_known_difference(ipl);
                 r.check_doc(ok, metric, &lbl, &detail, reason);
             }
         }
@@ -1087,6 +1028,22 @@ fn run_suite_2_flags_sidereal(old: &Api, new: &Api) -> usize {
         }
     }
 
+    // Every predefined ayanamsha over historical time, not only near the present.
+    for sm in 0..47 {
+        unsafe {
+            (old.swe_set_sid_mode)(sm, 0.0, 0.0);
+            (new.swe_set_sid_mode)(sm, 0.0, 0.0);
+        }
+        for jd in [1721057.5, 1903397.0, 2268923.5, 2460000.5, 2816787.5] {
+            let (mut ao, mut an) = (0.0f64, 0.0f64);
+            let mut e = [0 as c_char; 256];
+            let rco = unsafe { (old.swe_get_ayanamsa_ex_ut)(jd, SEFLG_SWIEPH, &mut ao, e.as_mut_ptr()) };
+            let rcn = unsafe { (new.swe_get_ayanamsa_ex_ut)(jd, SEFLG_SWIEPH, &mut an, e.as_mut_ptr()) };
+            let d = wrap_signed_deg(an - ao).abs() * 3600.0;
+            r.check(rco == rcn && d < 0.2, d, &format!("ayanamsha m={sm} jd={jd:.1}"), &format!("({ao:.6},{an:.6})"));
+        }
+    }
+
     reset_both(old, new);
     r.finish()
 }
@@ -1137,8 +1094,8 @@ fn run_suite_3_lunar_nodaps(old: &Api, new: &Api) -> usize {
                     let detail = format!("diff={d:.4} xo={:.5} xn={:.5} sp_d={ds:.5} (o={:.4}, n={:.4})", xo[0], xn[0], xo[3], xn[3]);
                     let reason = if !ok && !is_xyz && ipl == SE_OSCU_APOG && d < 0.3 {
                         Some(
-                            "lunar osculating apogee: DE431 (legacy *.se1) vs DE441 Moon velocity; \
-                             osculating elements amplify the difference by ~1/e (~18x)",
+                            "lunar osculating apogee: compression noise in the Moon's velocity, \
+                             amplified ~1/e (~18x); scatter against JPL Horizons 0.09\" here, 0.16\" in 3.01.01",
                         )
                     } else {
                         None
@@ -1150,7 +1107,7 @@ fn run_suite_3_lunar_nodaps(old: &Api, new: &Api) -> usize {
     }
 
     // swe_nod_aps_ut
-    let nod_bodies = [SE_SUN, SE_MOON, SE_MERCURY, SE_VENUS, SE_MARS, SE_JUPITER];
+    let nod_bodies = [SE_SUN, SE_MOON, SE_MERCURY, SE_VENUS, SE_MARS, SE_JUPITER, SE_SATURN, SE_URANUS, SE_PLUTO];
     let methods = [
         SE_NODBIT_MEAN,
         SE_NODBIT_OSCU,
@@ -1206,20 +1163,12 @@ fn run_suite_3_lunar_nodaps(old: &Api, new: &Api) -> usize {
                     max_asec = max_asec.max(wrap_signed_deg(an[p][0] - ao[p][0]).abs() * 3600.0);
                     max_asec = max_asec.max((an[p][1] - ao[p][1]).abs() * 3600.0);
                 }
-                r.check_doc(
+                r.check(
                     (rco >= 0) == (rcn >= 0) && max_asec < 0.5,
                     max_asec,
                     &lbl,
                     &format!("rc=({rco},{rcn}) max={max_asec:.4}\" asc=({:.4},{:.4}) peri=({:.4},{:.4}) aphe=({:.4},{:.4})",
                         ao[0][0], an[0][0], ao[2][0], an[2][0], ao[3][0], an[3][0]),
-                    if max_asec < 2.0 {
-                        Some(
-                            "osculating apsides: DE431 (legacy *.se1) vs DE441 heliocentric state; \
-                             near-circular orbits amplify the eccentricity-vector difference by ~1/e",
-                        )
-                    } else {
-                        None
-                    },
                 );
             }
         }
@@ -1684,36 +1633,21 @@ fn run_suite_8_calendar_deeptime(old: &Api, new: &Api) -> usize {
         // a fitted model with tens-to-thousands of seconds real uncertainty;
         // 0.5 s still catches any model/table mix-up (they differ by 10–2000 s).
         let dt_tol = if yr >= 2023 { 1.0 } else if yr >= 1600 { 0.05 } else { 0.5 };
-        // Swiss Ephemeris 2.10.04 / 3.x use the Stephenson-Morrison-Hohenkerk
-        // 2020 solution for pre-1962 dates. Laminar One adopts the same default,
-        // so against an SE3 reference these rows match; the accepted-class text
-        // below only matters when running against an older 2016-era reference.
-        let dt_reason = if yr < 1962 {
-            Some(
-                "Delta-T: deliberate upgrade to the Stephenson-Morrison-Hohenkerk 2020 \
-                 solution (Swiss 2.10.04 default) vs the legacy 2016 solution; matches \
-                 the 2.10.04 table and the Horizons long-term lunar record",
-            )
-        } else {
-            None
-        };
-        r.check_doc(
+        r.check(
             d < dt_tol,
             d,
             &format!("deltat yr={yr}"),
             &format!("old={dto:.4}s new={dtn:.4}s d={d:.4}s"),
-            dt_reason,
         );
 
         let so = unsafe { (old.swe_sidtime)(jd) };
         let sn = unsafe { (new.swe_sidtime)(jd) };
         let ds_sec = wrap_signed_deg((sn - so) * 15.0).abs() * 240.0; // seconds of time
-        r.check_doc(
+        r.check(
             ds_sec < 0.05,
             ds_sec,
             &format!("sidtime_def yr={yr}"),
             &format!("old={so:.6}h new={sn:.6}h d={ds_sec:.4}s"),
-            dt_reason,
         );
     }
 

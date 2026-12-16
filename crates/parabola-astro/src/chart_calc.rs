@@ -10,8 +10,8 @@ use std::sync::LazyLock;
 use chrono::{Datelike, Timelike};
 use chrono_tz::Tz;
 use laminar_one::bindings::{
-    SE_GREG_CAL, SE_JUPITER, SE_MARS,
-    SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_PLUTO, SE_SATURN, SE_SUN, SE_URANUS,
+    SE_GREG_CAL, SE_INTP_APOG, SE_INTP_PERG, SE_JUPITER, SE_MARS, SE_MEAN_APOG, SE_MEAN_NODE,
+    SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_OSCU_APOG, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
     SE_VENUS, SEFLG_ASTROMETRIC, SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_JPLEPH,
     SEFLG_MOSEPH, SEFLG_NONUT, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR,
     SEFLG_TRUEPOS, swe_calc_ut, swe_get_ayanamsa_ex_ut,
@@ -767,13 +767,24 @@ pub(crate) fn sidereal_summary_fields(
     ("Tropical".to_string(), 0.0, None, None, None)
 }
 
+/// The Moon's nodes and apsides exist only around the Earth: the engine returns zeros for them
+/// with a heliocentric or barycentric centre, so charts on those centres ask geocentrically.
+pub(crate) fn body_iflag(id: i32, iflag: i32) -> i32 {
+    match id as u32 {
+        SE_MEAN_NODE | SE_TRUE_NODE | SE_MEAN_APOG | SE_OSCU_APOG | SE_INTP_APOG | SE_INTP_PERG => {
+            iflag & !((SEFLG_HELCTR | SEFLG_BARYCTR) as i32)
+        }
+        _ => iflag,
+    }
+}
+
 pub(crate) fn compute_planet_equatorial(
     jd_ut: f64,
     id: i32,
     base_iflag: i32,
 ) -> (f64, f64, f64, Option<String>) {
     let eq_iflag =
-        ((base_iflag as u32) & !SEFLG_SIDEREAL) as i32 | SEFLG_EQUATORIAL as i32 | SEFLG_SPEED as i32;
+        ((body_iflag(id, base_iflag) as u32) & !SEFLG_SIDEREAL) as i32 | SEFLG_EQUATORIAL as i32 | SEFLG_SPEED as i32;
     let mut xx_eq = [0.0f64; 6];
     let mut serr_eq = [0 as c_char; 256];
     let rc_eq = unsafe {
