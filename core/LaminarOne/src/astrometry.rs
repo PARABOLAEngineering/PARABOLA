@@ -40,11 +40,11 @@ use crate::time::{
 };
 
 pub const C_AUD: f64 = 173.144_632_674_240_34;
-const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
+pub(crate) const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
 const GM_EARTH_MOON_AU3_D2: f64 = 8.997_011_390_2e-10;
 /// legacy engine `EARTH_MOON_MRAT` (AA 2006, K7).
-const EARTH_MOON_MRAT: f64 = 1.0 / 0.012_300_038_3;
-const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
+pub(crate) const EARTH_MOON_MRAT: f64 = 1.0 / 0.012_300_038_3;
+pub(crate) const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
 const TWO_GM_JUP_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 1047.3486;
 const TWO_GM_SAT_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 3497.898;
 pub(crate) const AU_KM: f64 = 149_597_870.7;
@@ -139,7 +139,7 @@ fn site_icrs_au(jd_ut: f64, jd_tt: f64, snap: crate::cache::CachedStateSnapshot)
 
 /// Gravitational 1PN light deflection around a massive body `(body_p, factor = 2GM/c^2)` in ICRS.
 #[inline]
-fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) -> [f64; 3] {
+pub(crate) fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) -> [f64; 3] {
     let q_mag = norm3(q_vec);
     let e_mag = norm3(e_vec);
     if q_mag < 1e-8 || e_mag < 1e-8 {
@@ -175,7 +175,7 @@ fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) 
 
 /// Exact special-relativistic Lorentz stellar/planetary aberration.
 #[inline]
-fn apply_aberration(u: [f64; 3], v_obs: [f64; 3]) -> [f64; 3] {
+pub(crate) fn apply_aberration(u: [f64; 3], v_obs: [f64; 3]) -> [f64; 3] {
     let beta = scale3(v_obs, 1.0 / C_AUD);
     let b2 = dot3(beta, beta);
     if b2 < 1e-24 {
@@ -1132,7 +1132,7 @@ fn lunar_intp_apsis(
 
 /// legacy engine `GEOGCONST * (1 + 1/EARTH_MOON_MRAT)` in AU³/day²
 /// (`swecl.c`/`sweph.c` osculating-lunar-element constant).
-const GM_EARTH_MOON_OSC: f64 = 8.997_011_686_185_512e-10;
+pub(crate) const GM_EARTH_MOON_OSC: f64 = 8.997_011_686_185_512e-10;
 
 /// Ecliptic (true, of date) geocentric Moon position/velocity used by
 /// `swi_plan_for_osc_elem()`: ICRS state, optional retarded light-time position,
@@ -1739,7 +1739,7 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
 }
 
 #[inline]
-fn transform_icrs_to_requested(
+pub(crate) fn transform_icrs_to_requested(
     v_icrs: [f64; 3],
     jd_tt: f64,
     flag_u: u32,
@@ -2409,7 +2409,7 @@ const NODAPS_EL_SEMA: [[f64; 4]; 8] = [
     [30.110386869, -0.0000001663, 0.00000000069, 0.0],
 ];
 /* Ratios of mass of Sun to masses of the planets */
-const NODAPS_PLMASS: [f64; 9] = [
+pub(crate) const NODAPS_PLMASS: [f64; 9] = [
     6_023_600.0,
     408_523.719,
     328_900.5,

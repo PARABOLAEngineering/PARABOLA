@@ -520,7 +520,7 @@ def augment_fk6_stars_tsv(base_bytes: bytes) -> bytes:
         "τ": "ta", "υ": "up", "φ": "ph", "χ": "ch", "ψ": "ps", "ω": "om",
     }
 
-    fs_path = Path(__file__).resolve().parents[2] / "src" / "fixed_stars.rs"
+    fs_path = Path(__file__).resolve().parents[2] / "crates/parabola-astro/src/fixed_stars.rs"
     if fs_path.is_file():
         fs_txt = fs_path.read_text()
         pat = re.compile(

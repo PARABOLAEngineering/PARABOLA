@@ -263,6 +263,16 @@ pub const SE_ECL_PARTIAL: u32 = 16;
 pub const SE_ECL_ANNULAR_TOTAL: u32 = 32;
 pub const SE_ECL_PENUMBRAL: u32 = 64;
 pub const SE_ECL_VISIBLE: u32 = 128;
+pub const SE_ECL_MAX_VISIBLE: u32 = 256;
+pub const SE_ECL_1ST_VISIBLE: u32 = 512;
+pub const SE_ECL_2ND_VISIBLE: u32 = 1024;
+pub const SE_ECL_3RD_VISIBLE: u32 = 2048;
+pub const SE_ECL_4TH_VISIBLE: u32 = 4096;
+pub const SE_ECL_PENUMBBEG_VISIBLE: u32 = 8192;
+pub const SE_ECL_PENUMBEND_VISIBLE: u32 = 16384;
+pub const SE_ECL_OCC_BEG_DAYLIGHT: u32 = 8192;
+pub const SE_ECL_OCC_END_DAYLIGHT: u32 = 16384;
+pub const SE_ECL_ONE_TRY: u32 = 32768;
 
 pub const SE_CALC_RISE: u32 = 1;
 pub const SE_CALC_SET: u32 = 2;

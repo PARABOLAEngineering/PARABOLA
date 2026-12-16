@@ -1004,22 +1004,19 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
         let key = cols[0].trim().to_string();
         let name = cols[1].trim().to_string();
         let idx = list.len();
-        let k_low = key.to_ascii_lowercase();
-        let n_low = name.to_ascii_lowercase();
+        let k_low = star_search_key(&key);
+        let n_low = star_search_key(&name);
         if k_low == "sgra*" {
             // The reference resolves SgrA* only via the leading-comma form or
             // the catalog alias "Gal. Center", not as a bare name.
             index.entry(",sgra*".to_string()).or_insert(idx);
-            index.entry("gal. center".to_string()).or_insert(idx);
+            index.entry("gal.center".to_string()).or_insert(idx);
         } else {
             index.entry(k_low.clone()).or_insert(idx);
             index.entry(format!(",{k_low}")).or_insert(idx);
         }
         if !n_low.is_empty() {
             index.entry(n_low.clone()).or_insert(idx);
-        }
-        if let Some(rest) = k_low.strip_prefix("hip") {
-            index.entry(format!("hip {rest}")).or_insert(idx);
         }
         list.push(StarRow {
             key,
@@ -1033,13 +1030,69 @@ fn parse_fk6_stars(txt: &str) -> (Vec<StarRow>, HashMap<String, usize>) {
             vmag,
         });
     }
+    add_bright_stars(&mut list, &mut index);
     (list, index)
+}
+
+/// Star names are compared in lower case without white space.
+fn star_search_key(s: &str) -> String {
+    s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_ascii_lowercase()
+}
+
+/// Adds the stars the FK6 table lacks (`bright_stars.tsv`, see `make_bright_stars.py`) and gives
+/// those it has only by HIP number their proper name and designation.
+fn add_bright_stars(list: &mut Vec<StarRow>, index: &mut HashMap<String, usize>) {
+    for line in include_str!("bright_stars.tsv").lines().skip(1) {
+        let c: Vec<&str> = line.split('\t').collect();
+        let num = |i: usize| c[i].parse::<f64>().unwrap_or(0.0);
+        let (hip, key, name) = (format!("HIP{}", c[0]), c[1], c[2]);
+        let hip_key = star_search_key(&hip);
+        let known = [hip_key.clone(), format!(",{}", star_search_key(key))]
+            .iter()
+            .find_map(|k| index.get(k).copied());
+        let idx = known.unwrap_or(list.len());
+        if known.is_none() {
+            list.push(StarRow {
+                key: if key.is_empty() { hip.clone() } else { key.to_string() },
+                name: name.to_string(),
+                ra_deg: num(3),
+                dec_deg: num(4),
+                pm_ra_mas_yr: num(5),
+                pm_dec_mas_yr: num(6),
+                plx_mas: num(7),
+                rv_kms: num(8),
+                vmag: num(9),
+            });
+        } else if list[idx].key == hip {
+            if !key.is_empty() {
+                list[idx].key = key.to_string();
+            }
+            if !name.is_empty() {
+                list[idx].name = name.to_string();
+            }
+        }
+        for k in [&hip_key, &star_search_key(key), &star_search_key(name)] {
+            if !k.is_empty() {
+                index.entry(k.clone()).or_insert(idx);
+                index.entry(format!(",{k}")).or_insert(idx);
+            }
+        }
+    }
 }
 
 impl EpheBlob {
     #[inline]
     pub fn raw(&self) -> &[u8] {
         self.backing.as_slice()
+    }
+
+    /// The first star whose proper name starts with `prefix` (`swe_fixstar`, or `%` in `swe_fixstar2`).
+    pub fn lookup_star_prefix(&self, prefix: &str) -> Option<&StarRow> {
+        let p = star_search_key(prefix);
+        if p.is_empty() {
+            return None;
+        }
+        self.stars_list.iter().find(|s| star_search_key(&s.name).starts_with(&p))
     }
 
     pub fn lookup_star(&self, query: &str) -> Option<&StarRow> {
@@ -1052,7 +1105,10 @@ impl EpheBlob {
                 return Some(&self.stars_list[idx_1based - 1]);
             }
         }
-        let low = trimmed.to_ascii_lowercase();
+        if let Some(prefix) = trimmed.strip_suffix('%') {
+            return self.lookup_star_prefix(prefix);
+        }
+        let low = star_search_key(trimmed);
         if let Some(&i) = self.stars_index.get(&low) {
             return Some(&self.stars_list[i]);
         }
