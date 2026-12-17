@@ -23,7 +23,7 @@ All iOS native integrations, Rust static-library linking (`libparabola.a`), deep
    ```
 3. **Flutter SDK** on `PATH` (`flutter doctor -v` passing for iOS toolchain).
 
-No CocoaPods (`pod install`) are required when Swift Package Manager is enabled (Flutter's default in 3.50+). PARABOLA's iOS build uses zero ad SDKs or proprietary tracking libraries.
+No CocoaPods (`pod install`) are required when Swift Package Manager is enabled (Flutter's default in 3.50+). PARABOLA's default iOS build uses zero ad SDKs or proprietary tracking libraries.
 
 **Never create a new Xcode project.** All native targets already live in
 `flutter_ui/ios/Runner.xcodeproj`; a new project inside the repo produces an
@@ -107,6 +107,7 @@ Xcode automatically invokes `scripts/xcode_build_rust_ios.sh` (via the **Build R
 
 ---
 
-## 5. Pure-FOSS Sustainability & Support
-- PARABOLA iOS ships **100% ad-free** across App Store, TestFlight, AltStore, and sideload builds.
+## 5. Sustainability & Support
+- The default build, made with the steps above, has **no ads and no ad code**.
+- An App Store build made with the store edition ([`editions/store/README.md`](editions/store/README.md)) adds Google AdMob. Its placements are off until the person says yes and can be turned off again at any time; [`PRIVACY.md`](PRIVACY.md) says what is sent if they do.
 - Users can optionally support development from **Support PARABOLA** via Patreon, Ko-fi, Strike, Cash App (`$horrorpunkwizard`), or GitHub Sponsors (`SupportService` / `GetSupportLinks`).

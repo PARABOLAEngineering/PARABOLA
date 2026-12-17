@@ -13,7 +13,7 @@ PARABOLA strictly follows a four-layer modular architecture:
 
 ## FOSS Compliance Rules
 
-- **No proprietary tracking, ad SDKs, or GMS blobs anywhere in PARABOLA**: Keep all builds 100% pure-FOSS (`flutter_ui/` has zero `google_mobile_ads` or Play Services dependencies).
+- **No proprietary tracking, ad SDKs, or GMS blobs in this repository's tree**: Keep the default build 100% pure-FOSS (`flutter_ui/` has zero `google_mobile_ads` or Play Services dependencies). Optional app-store copies add opt-in ads at build time only, through `scripts/apply_store_edition.sh`; run it with `--restore` before committing (see [`editions/store/README.md`](editions/store/README.md)).
 - **Build everything from source**: Never introduce new binary blobs without a deterministic plain-text source generator (`build.rs`, `pack_ephe.py`, `scripts/build_public_domain_epubs.py`).
 - **Public-domain text provenance**: Any bundled classical texts or scientific imagery must have unambiguous, verifiable pre-1929 Public Domain or U.S. federal government status documented in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - **Zero private Vault data in Git**: Keep `PARABOLA_VAULT/` charts, keystores, and credentials untracked (protected by `.gitignore`).
