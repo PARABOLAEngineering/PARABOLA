@@ -2464,42 +2464,89 @@ fn parse_sfcht_binary_records(bytes: &[u8], source_name: &str) -> Option<ParsedI
 
             seen_positions.insert(tz_pos);
 
-            // Extract printable text fields (name, city, state) before the binary block
+            // Extract printable text fields (name, city, state) before the binary block.
+            // SFcht text layout: [Name] [City] [State/Country], all space-padded in one field.
             let text = extract_sfcht_text_before(bytes, bin_start);
             let words: Vec<&str> = text.split_whitespace().collect();
 
             let (subject_name, location_name) = if words.is_empty() {
                 (String::new(), None)
             } else {
-                let mut loc_words: Vec<&str> = Vec::new();
-                let mut name_end = words.len();
+                // Step 1: Detect state/country suffix (1-2 words at the end).
+                let mut loc_suffix: Vec<&str> = Vec::new();
+                let mut after_name_end = words.len();
 
-                // Two-word state/country (e.g. "West Virginia", "New York")
                 if words.len() >= 2 {
                     let two_word = format!("{} {}", words[words.len() - 2], words[words.len() - 1]);
                     if is_known_state_or_country(&two_word) {
-                        loc_words.push(words[words.len() - 2]);
-                        loc_words.push(words[words.len() - 1]);
-                        name_end -= 2;
+                        loc_suffix.push(words[words.len() - 2]);
+                        loc_suffix.push(words[words.len() - 1]);
+                        after_name_end -= 2;
                     }
                 }
-                // Single-word state/country (e.g. "Virginia", "Germany")
-                if loc_words.is_empty() && is_known_state_or_country(words[words.len() - 1]) {
-                    loc_words.push(words[words.len() - 1]);
-                    name_end -= 1;
+                if loc_suffix.is_empty()
+                    && is_known_state_or_country(words[words.len() - 1])
+                {
+                    loc_suffix.push(words[words.len() - 1]);
+                    after_name_end -= 1;
                 }
 
-                let subject: String = words[..name_end].join(" ");
-                let loc: Option<String> = if loc_words.is_empty() {
+                // Step 2: From the remaining [Name + City] words, detect a city
+                // suffix (1-2 words) using the gazetteer. Everything before it
+                // is the subject name.
+                let name_city = &words[..after_name_end];
+                let mut city_words: Vec<&str> = Vec::new();
+                let mut name_end = name_city.len();
+
+                if !name_city.is_empty() {
+                    // Try 2-word city first (e.g. "Manassas Park", "Virginia Beach")
+                    if name_city.len() >= 2 {
+                        let city2 = format!("{} {}", name_city[name_city.len() - 2], name_city[name_city.len() - 1]);
+                        if search_cities(&city2, 1).into_iter().next().is_some() {
+                            // Only treat as city if there's still something left for the name.
+                            if name_city.len() - 2 > 0 {
+                                city_words.push(name_city[name_city.len() - 2]);
+                                city_words.push(name_city[name_city.len() - 1]);
+                                name_end -= 2;
+                            }
+                        }
+                    }
+                    // Try 1-word city (e.g. "Reston", "Wiesbaden", "Bluefield")
+                    if city_words.is_empty() && !name_city.is_empty() {
+                        let city1 = name_city[name_city.len() - 1];
+                        if search_cities(city1, 1).into_iter().next().is_some() {
+                            if name_city.len() - 1 > 0 {
+                                city_words.push(city1);
+                                name_end -= 1;
+                            }
+                        }
+                    }
+                }
+
+                let subject: String = name_city[..name_end].join(" ");
+                let city: Option<String> = if city_words.is_empty() {
                     None
                 } else {
-                    Some(loc_words.join(" "))
+                    Some(city_words.join(" "))
+                };
+
+                let state_country: Option<String> = if loc_suffix.is_empty() {
+                    None
+                } else {
+                    Some(loc_suffix.join(" "))
+                };
+
+                let location = match (city, state_country) {
+                    (Some(c), Some(s)) => Some(format!("{c}, {s}")),
+                    (Some(c), None) => Some(c),
+                    (None, Some(s)) => Some(s),
+                    (None, None) => None,
                 };
 
                 if subject.is_empty() {
-                    (words.join(" "), None)
+                    (text, location)
                 } else {
-                    (subject, loc)
+                    (subject, location)
                 }
             };
 

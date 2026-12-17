@@ -1,0 +1,129 @@
+{
+  "lwTitle": "Desktop chart widgets",
+  "lwStudioEntry": "Desktop chart widget",
+  "lwIntro": "A live chart wheel that sits on your desktop. Each widget runs in its own small window.",
+  "lwAdd": "Add widget",
+  "lwEdit": "Edit widget",
+  "lwEmpty": "No desktop widgets yet.",
+  "lwSkyNow": "Sky now",
+  "lwChart": "Chart",
+  "lwWidgetName": "Name",
+  "lwTransits": "Show transits on an outer ring",
+  "lwAspects": "Show aspect lines",
+  "lwSize": "Size: {px} px",
+  "@lwSize": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwOpacity": "Opacity: {percent}%",
+  "@lwOpacity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "lwRefresh": "Refresh",
+  "lwRefreshLive": "Live (whenever something visibly moves)",
+  "lwEvery10s": "Every 10 seconds",
+  "lwEvery30s": "Every 30 seconds",
+  "lwEvery1m": "Every minute",
+  "lwEvery5m": "Every 5 minutes",
+  "lwEvery15m": "Every 15 minutes",
+  "lwEvery1h": "Every hour",
+  "lwPosition": "Position",
+  "lwAnchorTopLeft": "Top left",
+  "lwAnchorTopRight": "Top right",
+  "lwAnchorBottomLeft": "Bottom left",
+  "lwAnchorBottomRight": "Bottom right",
+  "lwAnchorCenter": "Center",
+  "lwMarginX": "Distance from the side: {px} px",
+  "@lwMarginX": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMarginY": "Distance from the top or bottom: {px} px",
+  "@lwMarginY": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMonitor": "Screen",
+  "lwMonitorPrimary": "Main screen",
+  "lwMonitorN": "Screen {n}",
+  "@lwMonitorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lwSave": "Save",
+  "lwCancel": "Cancel",
+  "lwStart": "Show on desktop",
+  "lwStop": "Close widget",
+  "lwDelete": "Delete",
+  "lwNotRunning": "Not running",
+  "lwRunningMode": "Running: {mode}",
+  "@lwRunningMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "lwModeLayerShell": "on the desktop layer",
+  "lwModeKeepBelow": "borderless window kept below others",
+  "lwModeUnpositioned": "borderless window kept below others (this desktop chooses where it goes)",
+  "lwModeDesktopLevel": "on the desktop level",
+  "lwModeToolWindow": "borderless window at the bottom, no taskbar button",
+  "lwModeUnknown": "window",
+  "lwAutostart": "Start with my session",
+  "lwAutostartWritten": "Added to session startup: {path}",
+  "@lwAutostartWritten": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "lwAutostartRemoved": "Removed from session startup.",
+  "lwSupportLayerShell": "Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.",
+  "lwSupportGnome": "GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.",
+  "lwSupportX11": "On X11 the widget opens as a borderless window kept below others.",
+  "lwSupportWindows": "On Windows the widget is a borderless window with no taskbar button, kept below other windows.",
+  "lwSupportMac": "On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.",
+  "lwDesktopOnly": "Desktop widgets are available on Linux, Windows and macOS.",
+  "lwMenuRefresh": "Refresh now",
+  "lwMenuTransitsOn": "Show transits",
+  "lwMenuTransitsOff": "Hide transits",
+  "lwMenuOpen": "Open in PARABOLA",
+  "lwMenuSettings": "Widget settings",
+  "lwMenuClose": "Close widget",
+  "lwWheelHint": "Press Enter for the widget menu, R to refresh, T to show or hide transits.",
+  "lwLoading": "Loading chart…",
+  "lwError": "Couldn't draw the chart: {reason}",
+  "@lwError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lwStartFailed": "Couldn't start the widget: {reason}",
+  "@lwStartFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

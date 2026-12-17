@@ -1186,6 +1186,14 @@
     }
   },
   "chartJaiminiKaraka": "Jaimini karaka",
+  "chartShowBodyAspectLines": "Show {body}'s aspect lines",
+  "@chartShowBodyAspectLines": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
   "chartBodyAspectsIntro": "How {body} works with other bodies here, tightest first.",
   "@chartBodyAspectsIntro": {
     "placeholders": {

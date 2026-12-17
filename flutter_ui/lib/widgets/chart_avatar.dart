@@ -108,9 +108,12 @@ class _ChartAvatarState extends State<ChartAvatar> {
   _PhotoSource? _src;
   String? _resolvedKey;
 
+  /// A linked chart's photo is in its home case's media, not this case's.
+  String? get _linkedHome => widget.chart?['linkedFromCaseId'] as String?;
+
   String? get _key {
     final ref = ChartPhotoRef.of(widget.chart);
-    final cid = widget.caseId;
+    final cid = _linkedHome ?? widget.caseId;
     if (ref == null || cid == null || cid.isEmpty || widget.chart?['isLocked'] == true) {
       return null;
     }
@@ -123,7 +126,8 @@ class _ChartAvatarState extends State<ChartAvatar> {
     _resolvedKey = key;
     _src = key == null
         ? null
-        : _resolvePhoto(widget.caseId!, ChartPhotoRef.of(widget.chart)!.mediaId, widget.media);
+        : _resolvePhoto(_linkedHome ?? widget.caseId!, ChartPhotoRef.of(widget.chart)!.mediaId,
+            _linkedHome == null ? widget.media : null);
   }
 
   @override

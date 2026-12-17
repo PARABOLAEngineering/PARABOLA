@@ -9,6 +9,7 @@ const List<(String, String)> kCaseCategories = [
   ('historical', 'Historical'),
   ('election', 'Electional'),
   ('investigation', 'Investigation'),
+  ('family', 'Family tree'),
 ];
 
 /// Categories whose primary chart is someone's birth chart.

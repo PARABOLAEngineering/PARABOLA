@@ -23,7 +23,7 @@ fail when any artifact drifts below it.
 | **iOS / iPadOS** | **15.0** | Flutter 3.50 iOS podspec/templates | arm64 iPhone/iPad, widgets and Messages extensions |
 | **macOS** | **12.0 Monterey** | Flutter 3.50 macOS template (`platform :osx, '12.0'`) | Universal Apple Silicon + Intel `.app`/`.zip` |
 | **Windows** | **10.0.17763 (1809)** | Flutter Windows runner + MSIX `TargetDeviceFamily MinVersion` | x64 and ARM64 portable ZIP and signed MSIX (ARM64 CI-built, unverified on hardware) |
-| **Linux** | **glibc 2.35 (Ubuntu 22.04)** for the portable tarball | Binary built on the oldest supported GitHub runner; Flutter engine itself needs only glibc 2.18 | x64 and arm64 `.tar.xz`, Flatpak (GNOME 49 runtime), Snap (`core24`); arm64 (Raspberry Pi 4/5, ARM laptops) CI-built, unverified on hardware |
+| **Linux** | **glibc 2.35 (Ubuntu 22.04)** for the portable tarball | Binary built on the oldest supported GitHub runner; Flutter engine itself needs only glibc 2.18 | x64 and arm64 `.tar.xz`, Flatpak (GNOME 51 runtime), Snap (`core24`); arm64 (Raspberry Pi 4/5, ARM laptops) CI-built, unverified on hardware |
 | **Web / PWA** | not supported | `dart:ffi` loads the Rust core; a remote-core edition would be a separate product | none |
 
 The floors correspond to real, still-common hardware:
@@ -129,6 +129,45 @@ runs the core in-process as before.
 The aarch64 run found a real bug: the NEON Chebyshev kernel had the sign of
 the velocity recurrence term reversed, which cost up to 0.8 mas on every
 ARM64 device. Fixed in `core/LaminarOne/src/simd_cheb.rs`.
+
+---
+
+## 3b. Controllers, headsets and Steam
+
+**Controllers.** `flutter_ui/lib/services/gamepad/` turns any pad into the focus
+and shortcuts the keyboard already uses, so nothing is controller-only and the
+buttons can be rebound. Linux reads `/dev/input/js*`, Windows reads XInput,
+Android and macOS push readings over the platform channel (`onGamepad`).
+`scripts/virtual_gamepad.py` plugs in a pretend Xbox pad on Linux.
+
+Limits: one controller at a time. Without Steam, Windows sees only Xbox-type
+pads. iPhone, iPad and Apple Vision Pro have no controller support yet. A
+sandboxed Mac build may need the USB and Bluetooth entitlements (untested). The
+snap needs `snap connect parabola:joystick`.
+
+**Headsets (checked 2026-12-16).** None has been tried on hardware. "Flat" means
+the normal app in a floating window.
+
+| Headset | How PARABOLA gets there | Basis |
+| :--- | :--- | :--- |
+| Meta Quest 2, Pro, 3, 3S | Android app, flat | Declared in the manifest; the store needs a Quest-only build |
+| Samsung Galaxy XR and other Android XR | Android app, flat, through Google Play | Google: 2D apps are compatible unless they need unsupported hardware |
+| Steam Frame | Windows or Linux build (its controllers appear as a gamepad), or the arm64 APK | Valve: APKs run in its Lepton container |
+| PICO 4, 4 Ultra | Android app, flat | PICO says its store takes 2D apps; store rules not found |
+| HTC Vive Focus Vision | APK installed by hand, flat | HTC's manual has a 2D apps section |
+| Index, Vive, Rift, Windows headsets through SteamVR | Desktop build, seen on SteamVR's desktop view | No VR build yet |
+| Apple Vision Pro | iPad app, flat, plus PARABOLA Sky | `visionos/ParabolaSky/` |
+
+**Steam.** Steam sells software as well as games. Valve's Deck and Frame
+"Verified" reviews are for games only, but their rules are a good target: every
+function from a controller, prompts that match the controller, and an on-screen
+keyboard for text (asked for with `steam://open/keyboard`, as SDL does). Still
+needed: a Steamworks account and app, depots, and a default controller layout.
+
+**Immersive VR.** Flutter cannot draw in VR. The sky would be one more app on the
+same Rust core, as on Vision Pro. OpenXR is the common interface: Valve lists
+Unity, Unreal, Godot and custom engines, and Godot's vendor plugin covers Quest,
+PICO and Android XR with a separate export for each.
 
 ---
 

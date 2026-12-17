@@ -415,6 +415,8 @@
   "toolPlanTapToSetObserverHorizonLocation": "Tap to set Observer Horizon Location",
   "toolPlanCastPlanetariumToWideDisplay": "Cast Planetarium to Wide Display",
   "toolPlanChartsInThisCase": "Charts in this case",
+  "toolPlanStandInside": "Stand inside this sky",
+  "toolPlanSkyAppMissing": "PARABOLA Sky is not installed on this device.",
   "toolPlanResetCameraView": "Reset Camera View",
   "toolPlanNightSky": "NIGHT SKY",
   "toolPlanSolarSystem": "SOLAR SYSTEM",

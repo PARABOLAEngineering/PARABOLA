@@ -1178,6 +1178,7 @@ class _ParabolaWorkspaceShellState extends State<ParabolaWorkspaceShell> {
       child: Focus(
         focusNode: _shortcutFocusNode,
         autofocus: true,
+        skipTraversal: true, // holds the keys for the page; not a stop itself
         child: Scaffold(
           key: const Key('parabola_workspace_shell'),
           backgroundColor: AppTheme.background,

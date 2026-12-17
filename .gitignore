@@ -95,3 +95,10 @@ parity_bench/edge_case_parity
 .DS_Store
 
 __pycache__/
+
+# Solar Fire chart exports, the raw ephemeris archive (too big for GitHub), and
+# nested checkouts that are their own Git repositories
+*.SFcht
+core/LaminarOne/ephe.7z
+/deptoftheunseen-science/
+/puzzlebox-dev/

@@ -32,12 +32,12 @@ use crate::bindings::{
 };
 
 /// WGS-84 equatorial radius (km) — the length unit of the fundamental plane.
-const EARTH_A_KM: f64 = 6_378.137;
+pub(crate) const EARTH_A_KM: f64 = 6_378.137;
 const EARTH_F: f64 = 1.0 / 298.257_223_563;
-const EARTH_E2: f64 = EARTH_F * (2.0 - EARTH_F);
+pub(crate) const EARTH_E2: f64 = EARTH_F * (2.0 - EARTH_F);
 /// e²/(1 − e²): oblateness term of the spheroid equation in Earth-radius units.
-const EARTH_EP2: f64 = EARTH_E2 / (1.0 - EARTH_E2);
-const SUN_RADIUS_KM: f64 = 696_000.0;
+pub(crate) const EARTH_EP2: f64 = EARTH_E2 / (1.0 - EARTH_E2);
+pub(crate) const SUN_RADIUS_KM: f64 = 696_000.0;
 /// Lunar radius / Earth radius for penumbral (k1) and umbral (k2) solar contacts (NASA canon).
 const K_PEN: f64 = 0.272_488;
 const K_UMB: f64 = 0.272_281;
@@ -47,8 +47,8 @@ const K_MOON: f64 = 0.272_507_6;
 const DANJON_FACTOR: f64 = 1.01;
 
 /// Mean synodic month and the epoch of mean new moon k = 0 (JDE), Meeus.
-const SYNODIC_MONTH: f64 = 29.530_588_861;
-const MEAN_NEW_MOON_EPOCH: f64 = 2_451_550.097_66;
+pub(crate) const SYNODIC_MONTH: f64 = 29.530_588_861;
+pub(crate) const MEAN_NEW_MOON_EPOCH: f64 = 2_451_550.097_66;
 const MEAN_ELONG_RATE_DEG_D: f64 = 360.0 / SYNODIC_MONTH;
 /// |sin F| above this at mean syzygy rules an eclipse out (Meeus uses 0.36; extra margin).
 const SIN_F_LIMIT: f64 = 0.42;
@@ -56,11 +56,11 @@ const SIN_F_LIMIT: f64 = 0.42;
 const PRESCREEN_MAX_CENTURIES: f64 = 50.0;
 /// Geocentric lunar latitude at syzygy beyond which no eclipse is possible
 /// (true limits ≈ 1.62° solar, ≈ 1.60° lunar penumbral).
-const LAT_LIMIT_DEG: f64 = 1.8;
+pub(crate) const LAT_LIMIT_DEG: f64 = 1.8;
 /// Greatest eclipse must lie strictly beyond the start time by this much (days).
-const START_MARGIN_D: f64 = 1e-4;
+pub(crate) const START_MARGIN_D: f64 = 1e-4;
 /// Half width of the Chebyshev fitting window around syzygy (days).
-const HALF_WINDOW_D: f64 = 0.25;
+pub(crate) const HALF_WINDOW_D: f64 = 0.25;
 /// Search for minima of contact functions within ±this of greatest eclipse (days).
 const MIN_SEARCH_D: f64 = 0.06;
 /// Upper bound on lunations examined in one search (~4800 years).
@@ -75,17 +75,17 @@ const ECL_TYPES_LUNAR: u32 = SE_ECL_TOTAL | SE_ECL_PARTIAL | SE_ECL_PENUMBRAL;
 // ---------------------------------------------------------------------------------------
 
 #[inline]
-fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
+pub(crate) fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
 #[inline]
-fn norm3(a: [f64; 3]) -> f64 {
+pub(crate) fn norm3(a: [f64; 3]) -> f64 {
     dot3(a, a).sqrt()
 }
 
 #[inline]
-fn wrap180(d: f64) -> f64 {
+pub(crate) fn wrap180(d: f64) -> f64 {
     let x = d.rem_euclid(360.0);
     if x > 180.0 { x - 360.0 } else { x }
 }
@@ -93,18 +93,18 @@ fn wrap180(d: f64) -> f64 {
 /// Orthonormal basis (i, j) of the plane perpendicular to the unit vector `k`, with `i` in
 /// the equatorial plane pointing east and `j = k × i` pointing north (Besselian convention).
 #[inline]
-fn plane_basis(k: [f64; 3]) -> ([f64; 3], [f64; 3]) {
+pub(crate) fn plane_basis(k: [f64; 3]) -> ([f64; 3], [f64; 3]) {
     let rho = k[0].hypot(k[1]);
     let i = if rho > 1e-15 { [-k[1] / rho, k[0] / rho, 0.0] } else { [1.0, 0.0, 0.0] };
     let j = [-k[2] * i[1], k[2] * i[0], k[0] * i[1] - k[1] * i[0]];
     (i, j)
 }
 
-const NCH: usize = 11;
+pub(crate) const NCH: usize = 11;
 
 /// Chebyshev series on `[mid − half, mid + half]` fitted at the `NCH` Chebyshev nodes.
 #[derive(Clone, Copy)]
-struct Cheb {
+pub(crate) struct Cheb {
     c: [f64; NCH],
     dc: [f64; NCH],
     mid: f64,
@@ -113,11 +113,11 @@ struct Cheb {
 
 impl Cheb {
     #[inline]
-    fn node(k: usize) -> f64 {
+    pub(crate) fn node(k: usize) -> f64 {
         (PI * (k as f64 + 0.5) / NCH as f64).cos()
     }
 
-    fn fit(vals: &[f64; NCH], mid: f64, half: f64) -> Self {
+    pub(crate) fn fit(vals: &[f64; NCH], mid: f64, half: f64) -> Self {
         let mut c = [0.0; NCH];
         for (j, cj) in c.iter_mut().enumerate() {
             let mut s = 0.0;
@@ -148,7 +148,7 @@ impl Cheb {
     }
 
     #[inline]
-    fn val(&self, t: f64) -> f64 {
+    pub(crate) fn val(&self, t: f64) -> f64 {
         Self::clenshaw(&self.c, (t - self.mid) * self.inv_half)
     }
 
@@ -161,7 +161,7 @@ impl Cheb {
 /// Golden-section minimum of a unimodal `f` on `[a, b]`; returns `(t, f(t))`.
 /// The iteration count is capped: at Julian-day magnitudes the float spacing (~5e-10 d)
 /// exceeds any absolute tolerance worth asking for.
-fn golden_min(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> (f64, f64) {
+pub(crate) fn golden_min(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> (f64, f64) {
     const R: f64 = 0.618_033_988_749_894_9;
     let mut c = b - R * (b - a);
     let mut d = a + R * (b - a);
@@ -190,7 +190,7 @@ fn golden_min(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> (f64, f64) {
 }
 
 /// Bisection root of `f` on `[a, b]` (requires a sign change) to ~1e-11 d.
-fn bisect(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> Option<f64> {
+pub(crate) fn bisect(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> Option<f64> {
     let mut fa = f(a);
     let fb = f(b);
     if !(fa.is_finite() && fb.is_finite()) || (fa > 0.0) == (fb > 0.0) {
@@ -217,7 +217,7 @@ fn bisect(f: &dyn Fn(f64) -> f64, mut a: f64, mut b: f64) -> Option<f64> {
 // ---------------------------------------------------------------------------------------
 
 #[inline]
-fn ephe_flag(ifl: c_int) -> i32 {
+pub(crate) fn ephe_flag(ifl: c_int) -> i32 {
     ((ifl as u32) & (SEFLG_SWIEPH | SEFLG_JPLEPH)) as i32
 }
 
@@ -286,7 +286,7 @@ fn refine_syzygy(t_guess: f64, target_deg: f64, ephe: i32) -> Result<(f64, f64),
 /// Walks lunations from `tjd_start` in the search direction and returns the first event
 /// produced by `eval` whose greatest eclipse lies beyond the start margin and which
 /// satisfies `accept`.
-fn search_lunations<E>(
+pub(crate) fn search_lunations<E>(
     tjd_start: f64,
     backward: bool,
     lunar: bool,
@@ -341,18 +341,64 @@ fn search_lunations<E>(
 // ---------------------------------------------------------------------------------------
 
 #[derive(Clone, Copy)]
-struct SolarSample {
-    x: f64,
-    y: f64,
-    d: f64,
-    l1: f64,
-    l2: f64,
-    tan_f1: f64,
-    tan_f2: f64,
+pub(crate) struct SolarSample {
+    pub x: f64,
+    pub y: f64,
+    pub d: f64,
+    pub l1: f64,
+    pub l2: f64,
+    pub tan_f1: f64,
+    pub tan_f2: f64,
+    /// Unit vectors of the fundamental plane and the shadow axis (towards the body).
+    pub ijk: [[f64; 3]; 3],
 }
 
-fn solar_sample(t_ut: f64, ephe: i32) -> Result<SolarSample, String> {
-    let (rs_au, rm_au) = sun_moon_equ_xyz(t_ut, ephe)?;
+/// The body the Moon covers: the Sun, a planet or a star.
+pub(crate) struct Body {
+    pub ipl: i32,
+    /// `,designation` of a star; empty for a planet.
+    pub star: String,
+    pub radius_km: f64,
+}
+
+impl Body {
+    pub fn sun() -> Self {
+        Self { ipl: SE_SUN as i32, star: String::new(), radius_km: SUN_RADIUS_KM }
+    }
+
+    pub fn is_sun(&self) -> bool {
+        self.star.is_empty() && self.ipl == SE_SUN as i32
+    }
+
+    /// Apparent geocentric position; `flags` chooses the coordinates.
+    pub fn position(&self, t_ut: f64, flags: i32) -> Result<[f64; 3], String> {
+        if self.star.is_empty() {
+            return calc_internal(t_ut, true, self.ipl, flags).map(|(x, _)| [x[0], x[1], x[2]]);
+        }
+        let mut name = [0 as c_char; 256];
+        for (dst, src) in name[..255].iter_mut().zip(self.star.bytes()) {
+            *dst = src as c_char;
+        }
+        let (mut x, mut err) = ([0.0; 6], [0 as c_char; 256]);
+        let rc = unsafe {
+            crate::astrometry::swe_fixstar2_ut(name.as_mut_ptr(), t_ut, flags, x.as_mut_ptr(), err.as_mut_ptr())
+        };
+        if rc < 0 {
+            return Err(unsafe { std::ffi::CStr::from_ptr(err.as_ptr()) }.to_string_lossy().into_owned());
+        }
+        Ok([x[0], x[1], x[2]])
+    }
+
+    /// Apparent geocentric equatorial vectors (AU, true equator of date) of the body and the Moon.
+    pub fn with_moon(&self, t_ut: f64, ephe: i32) -> Result<([f64; 3], [f64; 3]), String> {
+        let fl = ephe | (SEFLG_EQUATORIAL | SEFLG_XYZ) as i32;
+        let (m, _) = calc_internal(t_ut, true, SE_MOON as i32, fl)?;
+        Ok((self.position(t_ut, fl)?, [m[0], m[1], m[2]]))
+    }
+}
+
+pub(crate) fn solar_sample(t_ut: f64, body: &Body, ephe: i32) -> Result<SolarSample, String> {
+    let (rs_au, rm_au) = body.with_moon(t_ut, ephe)?;
     let s = AU_KM / EARTH_A_KM;
     let rs = [rs_au[0] * s, rs_au[1] * s, rs_au[2] * s];
     let rm = [rm_au[0] * s, rm_au[1] * s, rm_au[2] * s];
@@ -363,7 +409,7 @@ fn solar_sample(t_ut: f64, ephe: i32) -> Result<SolarSample, String> {
     }
     let k = [g[0] / g_len, g[1] / g_len, g[2] / g_len];
     let (i, j) = plane_basis(k);
-    let r_sun = SUN_RADIUS_KM / EARTH_A_KM;
+    let r_sun = body.radius_km / EARTH_A_KM;
     let sin_f1 = (r_sun + K_PEN) / g_len;
     let sin_f2 = (r_sun - K_UMB) / g_len;
     let cos_f1 = (1.0 - sin_f1 * sin_f1).sqrt();
@@ -377,6 +423,7 @@ fn solar_sample(t_ut: f64, ephe: i32) -> Result<SolarSample, String> {
         l2: z * (sin_f2 / cos_f2) - K_UMB / cos_f2,
         tan_f1: sin_f1 / cos_f1,
         tan_f2: sin_f2 / cos_f2,
+        ijk: [i, j, k],
     })
 }
 
@@ -395,12 +442,12 @@ struct SolarPoly {
 }
 
 impl SolarPoly {
-    fn build(mid: f64, half: f64, ephe: i32) -> Result<Self, String> {
+    fn build(mid: f64, half: f64, body: &Body, ephe: i32) -> Result<Self, String> {
         let (mut vx, mut vy, mut vd, mut v1, mut v2) =
             ([0.0; NCH], [0.0; NCH], [0.0; NCH], [0.0; NCH], [0.0; NCH]);
         let (mut tf1, mut tf2) = (0.0, 0.0);
         for k in 0..NCH {
-            let s = solar_sample(mid + half * Cheb::node(k), ephe)?;
+            let s = solar_sample(mid + half * Cheb::node(k), body, ephe)?;
             vx[k] = s.x;
             vy[k] = s.y;
             vd[k] = s.d;
@@ -492,17 +539,17 @@ impl SolarPoly {
 }
 
 #[derive(Clone, Copy)]
-struct SolarEvent {
-    flags: u32,
-    tret: [f64; 10],
+pub(crate) struct SolarEvent {
+    pub flags: u32,
+    pub tret: [f64; 10],
 }
 
 /// Full global circumstances of the solar eclipse at the new moon `t_syz`, if any.
-fn solar_event(t_syz: f64, ephe: i32) -> Result<Option<SolarEvent>, String> {
+pub(crate) fn solar_event(t_syz: f64, body: &Body, ephe: i32) -> Result<Option<SolarEvent>, String> {
     let mut mid = t_syz;
     let mut half = HALF_WINDOW_D;
     for _attempt in 0..2 {
-        let p = SolarPoly::build(mid, half, ephe)?;
+        let p = SolarPoly::build(mid, half, body, ephe)?;
         match solar_event_on(&p) {
             Some(res) => return Ok(res),
             None => {
@@ -535,7 +582,8 @@ fn solar_event_on(p: &SolarPoly) -> Option<Option<SolarEvent>> {
 
     let mut tret = [0.0; 10];
     tret[0] = ge;
-    tret[1] = bisect(&|t| p.x.val(t), p.lo, p.hi).unwrap_or(0.0);
+    // Reported only while the eclipse is in progress somewhere on Earth, else 0.
+    tret[1] = bisect(&|t| p.x.val(t), p.lo, p.hi).filter(|t| (p1..=p4).contains(t)).unwrap_or(0.0);
     tret[2] = p1;
     tret[3] = p4;
 
@@ -573,7 +621,7 @@ fn solar_event_on(p: &SolarPoly) -> Option<Option<SolarEvent>> {
 }
 
 /// Normalises a solar `ifltype` request into an acceptance mask (`None` = any eclipse).
-fn solar_type_mask(ifltype: c_int) -> Result<Option<u32>, &'static str> {
+pub(crate) fn solar_type_mask(ifltype: c_int) -> Result<Option<u32>, &'static str> {
     if ifltype == 0 {
         return Ok(None);
     }
@@ -600,7 +648,7 @@ fn solar_type_mask(ifltype: c_int) -> Result<Option<u32>, &'static str> {
 }
 
 #[inline]
-fn solar_accept(mask: Option<u32>, flags: u32) -> bool {
+pub(crate) fn solar_accept(mask: Option<u32>, flags: u32) -> bool {
     match mask {
         None => true,
         Some(m) => flags & m & ECL_CENTRALITY != 0 && flags & m & ECL_TYPES_SOLAR != 0,
@@ -610,7 +658,7 @@ fn solar_accept(mask: Option<u32>, flags: u32) -> bool {
 /// Global solar eclipse finder `swe_sol_eclipse_when_glob`.
 ///
 /// `tret`: [0] greatest eclipse, [1] geocentric RA conjunction (eclipse at local apparent
-/// noon, Besselian x = 0), [2]/[3] first/last penumbral contact with the Earth, [4]/[5]
+/// noon, Besselian x = 0; 0 when outside [2]..[3]), [2]/[3] first/last penumbral contact with the Earth, [4]/[5]
 /// first/last umbral (antumbral) contact, [6]/[7] begin/end of the central line,
 /// [8]/[9] unused (0). All times UT.
 #[unsafe(no_mangle)]
@@ -645,7 +693,7 @@ pub unsafe extern "C" fn swe_sol_eclipse_when_glob(
         backward != 0,
         false,
         ephe,
-        |t_syz| solar_event(t_syz, ephe),
+        |t_syz| solar_event(t_syz, &Body::sun(), ephe),
         |ev| ev.tret[0],
         |ev| solar_accept(mask, ev.flags),
     ) {
@@ -666,18 +714,18 @@ pub unsafe extern "C" fn swe_sol_eclipse_when_glob(
 
 /// Moon direction in the plane perpendicular to the shadow axis plus shadow geometry.
 #[derive(Clone, Copy)]
-struct LunarSample {
-    x: f64,
-    y: f64,
+pub(crate) struct LunarSample {
+    pub x: f64,
+    pub y: f64,
     /// 1.01·πM + πS (radians)
-    a: f64,
+    pub a: f64,
     /// solar semi-diameter sS (radians)
-    s_sun: f64,
+    pub s_sun: f64,
     /// lunar semi-diameter sM (radians)
-    s_moon: f64,
+    pub s_moon: f64,
 }
 
-fn lunar_sample(t_ut: f64, ephe: i32) -> Result<LunarSample, String> {
+pub(crate) fn lunar_sample(t_ut: f64, ephe: i32) -> Result<LunarSample, String> {
     let (rs, rm) = sun_moon_equ_xyz(t_ut, ephe)?;
     let ds = norm3(rs);
     let dm = norm3(rm);
@@ -763,12 +811,12 @@ impl LunarPoly {
 }
 
 #[derive(Clone, Copy)]
-struct LunarEvent {
-    flags: u32,
-    tret: [f64; 10],
+pub(crate) struct LunarEvent {
+    pub flags: u32,
+    pub tret: [f64; 10],
 }
 
-fn lunar_event(t_syz: f64, ephe: i32) -> Result<Option<LunarEvent>, String> {
+pub(crate) fn lunar_event(t_syz: f64, ephe: i32) -> Result<Option<LunarEvent>, String> {
     let mut mid = t_syz;
     let mut half = HALF_WINDOW_D;
     for _attempt in 0..2 {

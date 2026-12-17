@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_ui/monetization/ad_bridge.dart';
+import 'package:flutter_ui/monetization/edition.dart';
 import 'package:flutter_ui/feature_gates.dart';
 import 'package:flutter_ui/main.dart';
 import 'package:flutter_ui/planetarium/planetarium_scene.dart';
@@ -64,6 +66,9 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         expect(find.text('Aphelion Intent Bus'), findsNothing);
+        // Steam: flutter test --dart-define=PARABOLA_EDITION=steam <this file>
+        expect(find.text('Support PARABOLA'), AppEdition.isSteam ? findsNothing : findsOneWidget);
+        expect(AppEdition.isSteam && AdEditionPolicy.adsAllowed, isFalse);
         await tester.tapAt(const Offset(10, 10));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -89,7 +94,8 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
-        expect(find.byKey(const Key('settings_support_row')), findsOneWidget);
+        expect(find.byKey(const Key('settings_support_row')),
+            AppEdition.isSteam ? findsNothing : findsOneWidget);
         expect(find.byKey(const Key('settings_licenses_row')), findsOneWidget);
         expect(tester.takeException(), isNull);
 

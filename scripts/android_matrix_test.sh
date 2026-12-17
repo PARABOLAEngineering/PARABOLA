@@ -6,6 +6,7 @@
 #   scripts/android_matrix_test.sh                    # smoke test on 24 and 36.1
 #   scripts/android_matrix_test.sh 24 30              # pick API levels
 #   PARABOLA_ANDROID_TEST=integration_test/x_test.dart scripts/android_matrix_test.sh
+#   PARABOLA_ANDROID_GPU=host scripts/android_matrix_test.sh 34   # emulator dies in software rendering
 #
 # Missing system images and AVDs (parabola_api<N>) are created on first use.
 # Logs: flutter_ui/build/android_matrix/api<N>.log. Exits non-zero if any level fails.
@@ -65,7 +66,7 @@ for api in "${APIS[@]}"; do
   SERIAL="emulator-$port"
   echo "==> API $api: booting $avd on $SERIAL"
   emulator -avd "$avd" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -read-only \
-    -gpu swiftshader_indirect -accel on >"$LOG_DIR/api$api.emulator.log" 2>&1 &
+    -gpu "${PARABOLA_ANDROID_GPU:-swiftshader_indirect}" -accel on >"$LOG_DIR/api$api.emulator.log" 2>&1 &
   EMU_PID=$!
 
   booted=0
@@ -81,8 +82,10 @@ for api in "${APIS[@]}"; do
 
   if [ "$booted" = 1 ]; then
     adb -s "$SERIAL" shell input keyevent 82 >/dev/null 2>&1 || true # dismiss lock screen
+    # A slow emulator's "System UI isn't responding" box would cover the app and hang the test.
+    adb -s "$SERIAL" shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
     echo "==> API $api: running $TEST (log: $log)"
-    if (cd "$ROOT_DIR/flutter_ui" && flutter test "$TEST" -d "$SERIAL" --no-pub) >"$log" 2>&1; then
+    if (cd "$ROOT_DIR/flutter_ui" && timeout 15m flutter test "$TEST" -d "$SERIAL" --no-pub) >"$log" 2>&1; then
       RESULT[$api]=pass
     else
       RESULT[$api]=FAIL

@@ -12,6 +12,7 @@ import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/advanced_sidereal_options_dropdown.dart';
 import '../widgets/contact_info_form.dart';
+import '../widgets/globe_location_picker.dart';
 import '../widgets/ios_chrome.dart';
 import '../icons/parabola_icons.dart';
 
@@ -142,6 +143,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   // Live city autocomplete state
   Timer? _cityDebounce;
   List<Map<String, dynamic>> _citySuggestions = const [];
+  bool _cityNoMatch = false;
   Map<String, dynamic>? _selectedCity;
   bool _suppressCitySearch = false;
 
@@ -362,16 +364,36 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     _cityDebounce?.cancel();
     final trimmed = value.trim();
     if (trimmed.length < 2) {
-      setState(() => _citySuggestions = const []);
+      setState(() {
+        _citySuggestions = const [];
+        _cityNoMatch = false;
+      });
       return;
     }
     _cityDebounce = Timer(const Duration(milliseconds: 160), () {
       if (!mounted || !ParabolaBridge.isAvailable) return;
       final hits = ParabolaBridge().searchCities(trimmed, limit: 10);
       if (mounted) {
-        setState(() => _citySuggestions = hits);
+        setState(() {
+          _citySuggestions = hits;
+          _cityNoMatch = hits.isEmpty;
+        });
       }
     });
+  }
+
+  Future<void> _pickOnGlobe() async {
+    final sel = _selectedCity;
+    final picked = await showGlobeLocationPicker(
+      context,
+      initialLat: (sel?['lat'] as num?)?.toDouble(),
+      initialLon: (sel?['lon'] as num?)?.toDouble(),
+      query: sel == null ? _locationController.text.trim() : null,
+    );
+    if (picked == null || !mounted) return;
+    _userEditedLocation = true;
+    _cityNoMatch = false;
+    _selectCity(picked.toCityMap());
   }
 
   void _selectCity(Map<String, dynamic> city) {
@@ -476,6 +498,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         return 'relationship';
       case 'investigation':
         return 'investigation';
+      case 'family':
+        return 'family';
       case 'election':
         return 'election';
       default:
@@ -580,6 +604,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       _typeChip('investigation', l10n.caseCreateTypeInvestigation,
                           PIcons.folder_special_outlined,
                           expand: false),
+                      _typeChip('family', l10n.caseCreateTypeFamily, PIcons.account_tree_rounded,
+                          expand: false),
                     ],
                   )
                 else ...[
@@ -607,6 +633,14 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                       const SizedBox(width: 12),
                       _typeChip('election', l10n.caseCreateTypeElection,
                           PIcons.event_available_rounded),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      _typeChip('family', l10n.caseCreateTypeFamily, PIcons.account_tree_rounded),
+                      const SizedBox(width: 12),
+                      const Spacer(),
                     ],
                   ),
                 ],
@@ -948,6 +982,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                                 });
                               },
                             ),
+                            IconButton(
+                              key: const Key('create_case_globe_btn'),
+                              tooltip: l10n.globePickerButtonTooltip,
+                              icon: Icon(PIcons.public,
+                                  color: AppTheme.secondary, size: 17),
+                              onPressed: _pickOnGlobe,
+                            ),
                             if (_selectedCity != null)
                               Padding(
                                 padding: const EdgeInsets.only(right: 6),
@@ -1036,6 +1077,17 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                     ),
                   ),
                 ],
+                if (_selectedCity == null &&
+                    (_locationError != null || _cityNoMatch))
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      key: const Key('create_case_pick_on_globe'),
+                      onPressed: _pickOnGlobe,
+                      icon: Icon(PIcons.public, size: 16),
+                      label: Text(l10n.globePickerAction),
+                    ),
+                  ),
                 const SizedBox(height: 8),
                 if (!_isEditing && !_isAddingToCase) ...[
                   // Prominent "Use My Current Location" button when creating
@@ -1551,7 +1603,20 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     double jdUt =
         2451545.0 + localDate.difference(DateTime.utc(2000, 1, 1, 12)).inSeconds / 86400.0;
 
-    if (hasLocation) {
+    if (hasLocation && _selectedCity?['source'] == 'globe') {
+      // Picked on the globe: keep the pin, read the wall clock in its zone.
+      lat = (_selectedCity!['lat'] as num).toDouble();
+      lon = (_selectedCity!['lon'] as num).toDouble();
+      timezone = (_selectedCity!['timezone'] as String?) ?? 'UTC';
+      if (_datePrecision == 'exact_date') {
+        String two(int v) => v.toString().padLeft(2, '0');
+        final reading = readDateTimeText(
+            '${localDate.year}-${two(localDate.month)}-${two(localDate.day)} '
+            '${two(localDate.hour)}:${two(localDate.minute)}:${two(localDate.second)}',
+            timezone: timezone);
+        if (reading != null) jdUt = reading.jdUt;
+      }
+    } else if (hasLocation) {
       if (_datePrecision == 'exact_date' && ParabolaBridge.isAvailable) {
         final resolved = ParabolaBridge().resolveLocalDateTime(
           year: localDate.year,

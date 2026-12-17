@@ -26,6 +26,7 @@ import 'screens/backup_sync_screen.dart';
 import 'screens/case_workspace_screen.dart';
 import 'screens/lan_sync_screen.dart';
 import 'screens/script_guide_screen.dart';
+import 'services/gamepad/gamepad_service.dart';
 import 'services/report_diagnostics.dart';
 import 'services/lan_sync_service.dart';
 import 'services/platform_service.dart';
@@ -55,6 +56,10 @@ import 'screens/notifications_screen.dart';
 import 'screens/sidereal_observatory_screen.dart';
 import 'screens/tabbed_chart_workspace_screen.dart';
 import 'screens/widget_studio_screen.dart';
+import 'screens/desktop_widgets_screen.dart';
+import 'screens/chart_wheel_widget_screen.dart';
+import 'desktop_widget/desktop_chart_widget_app.dart';
+import 'desktop_widget/desktop_widget_host.dart';
 import 'screens/advanced_analysis_hub_screen.dart';
 import 'services/notification_bus_service.dart';
 import 'widgets/cast_remote_sheet.dart';
@@ -160,6 +165,12 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/audio_studio':
       builder = (_) => const AudioStudioScreen();
+      break;
+    case '/desktop_widgets':
+      builder = (_) => const DesktopWidgetsScreen();
+      break;
+    case '/wheel_widget':
+      builder = (_) => const ChartWheelWidgetScreen();
       break;
     case '/widget_studio':
       builder = (_) => const WidgetStudioScreen();
@@ -303,6 +314,12 @@ void main([List<String> args = const []]) {
   _registerParabolaLicenses();
   LiquidGlassSurface.warmUp();
   unawaited(GlyphAssetCache.instance.preloadBundled());
+  // Desktop chart widget: its own process showing only the live wheel.
+  final desktopWidgetId = DesktopWidgetHost.widgetIdFromArgs(args);
+  if (desktopWidgetId != null) {
+    unawaited(runDesktopChartWidget(desktopWidgetId));
+    return;
+  }
   if (args.contains('--parabola-media-worker') ||
       Platform.environment['PARABOLA_MEDIA_WORKER'] == '1') {
     runMediaProductionWorker(args);
@@ -319,6 +336,7 @@ void main([List<String> args = const []]) {
     } catch (_) {}
   }
   runApp(const ParabolaApp());
+  GamepadService.instance.start();
 }
 
 @pragma('vm:entry-point')

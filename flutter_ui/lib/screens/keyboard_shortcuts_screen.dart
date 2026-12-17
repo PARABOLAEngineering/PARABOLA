@@ -166,7 +166,14 @@ class _ActionRow extends StatelessWidget {
                       fontWeight: km.isCustomised(action.id) ? FontWeight.w700 : FontWeight.w400)),
             ),
           ),
-          Wrap(spacing: 6, runSpacing: 4, children: [
+          Expanded(
+            flex: 2,
+            child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 6,
+                runSpacing: 4,
+                children: [
             for (final k in keys)
               InputChip(
                 key: Key('keymap_chip_${action.id}_$k'),
@@ -188,7 +195,8 @@ class _ActionRow extends StatelessWidget {
                 icon: const Icon(PIcons.replay_rounded, size: 18),
                 onPressed: () => km.resetAction(action.id),
               ),
-          ]),
+            ]),
+          ),
         ]),
       ),
     );

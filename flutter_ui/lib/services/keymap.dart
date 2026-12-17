@@ -22,8 +22,8 @@ class KeyAction {
 
 const kKeyActions = <KeyAction>[
   // App-wide
-  KeyAction('app.help', 'Show keyboard shortcuts', 'General', KeyScope.app, ['?', 'f1']),
-  KeyAction('app.here_and_now', 'Here & Now: chart this moment', 'General', KeyScope.app, ['mod+shift+n']),
+  KeyAction('app.help', 'Show keyboard shortcuts', 'General', KeyScope.app, ['?', 'f1', 'padselect']),
+  KeyAction('app.here_and_now', 'Here & Now: chart this moment', 'General', KeyScope.app, ['mod+shift+n', 'padstart']),
   KeyAction('app.save_moment', 'Save this moment', 'General', KeyScope.app, ['mod+shift+s']),
   KeyAction('app.compatibility', 'Check compatibility with…', 'Connections', KeyScope.app, ['mod+shift+c']),
   KeyAction('app.add_person', 'Add a person from birth details', 'Connections', KeyScope.app, ['mod+shift+p']),
@@ -35,6 +35,8 @@ const kKeyActions = <KeyAction>[
   KeyAction('app.tab_knowledge', 'Go to Knowledge', 'Navigate', KeyScope.app, ['alt+2']),
   KeyAction('app.tab_tools', 'Go to Tools', 'Navigate', KeyScope.app, ['alt+3']),
   KeyAction('app.tab_settings', 'Go to Settings', 'Navigate', KeyScope.app, ['alt+4']),
+  KeyAction('app.tab_prev', 'Go to the previous tab', 'Navigate', KeyScope.app, ['alt+pageup', 'padlb']),
+  KeyAction('app.tab_next', 'Go to the next tab', 'Navigate', KeyScope.app, ['alt+pagedown', 'padrb']),
   KeyAction('app.timeline', 'Open the timeline', 'Navigate', KeyScope.app, ['mod+t']),
   KeyAction('app.patterns', 'Aspect & pattern search', 'Navigate', KeyScope.app, ['mod+shift+f']),
   KeyAction('app.planetarium', 'Open the planetarium', 'Navigate', KeyScope.app, ['mod+shift+l']),
@@ -46,8 +48,8 @@ const kKeyActions = <KeyAction>[
   KeyAction('app.high_visibility', 'Toggle high visibility', 'View', KeyScope.app, ['mod+alt+h']),
   KeyAction('app.back', 'Back / close', 'Navigate', KeyScope.app, ['escape']),
   // Chart
-  KeyAction('chart.next_body', 'Select next body', 'Select', KeyScope.chart, [']', 'j']),
-  KeyAction('chart.prev_body', 'Select previous body', 'Select', KeyScope.chart, ['[', 'k']),
+  KeyAction('chart.next_body', 'Select next body', 'Select', KeyScope.chart, [']', 'j', 'padrb']),
+  KeyAction('chart.prev_body', 'Select previous body', 'Select', KeyScope.chart, ['[', 'k', 'padlb']),
   KeyAction('chart.body_1', 'Select body 1 (Sun)', 'Select', KeyScope.chart, ['1']),
   KeyAction('chart.body_2', 'Select body 2 (Moon)', 'Select', KeyScope.chart, ['2']),
   KeyAction('chart.body_3', 'Select body 3', 'Select', KeyScope.chart, ['3']),
@@ -70,10 +72,10 @@ const kKeyActions = <KeyAction>[
   KeyAction('chart.wind_back_sign', 'Wind selected body to the previous sign', 'Wind', KeyScope.chart, ['mod+arrowleft']),
   KeyAction('chart.step_forward', 'Step time forward', 'Time', KeyScope.chart, ['arrowup', 'period']),
   KeyAction('chart.step_back', 'Step time back', 'Time', KeyScope.chart, ['arrowdown', 'comma']),
-  KeyAction('chart.step_forward_big', 'Step time forward ×10', 'Time', KeyScope.chart, ['pageup', 'shift+arrowup']),
-  KeyAction('chart.step_back_big', 'Step time back ×10', 'Time', KeyScope.chart, ['pagedown', 'shift+arrowdown']),
-  KeyAction('chart.now', 'Jump to now', 'Time', KeyScope.chart, ['n', 'home']),
-  KeyAction('chart.toggle_aspects', 'Toggle aspects', 'Show', KeyScope.chart, ['a']),
+  KeyAction('chart.step_forward_big', 'Step time forward ×10', 'Time', KeyScope.chart, ['pageup', 'shift+arrowup', 'padrt']),
+  KeyAction('chart.step_back_big', 'Step time back ×10', 'Time', KeyScope.chart, ['pagedown', 'shift+arrowdown', 'padlt']),
+  KeyAction('chart.now', 'Jump to now', 'Time', KeyScope.chart, ['n', 'home', 'pady']),
+  KeyAction('chart.toggle_aspects', 'Toggle aspects', 'Show', KeyScope.chart, ['a', 'padx']),
   KeyAction('chart.toggle_lots', 'Toggle lots', 'Show', KeyScope.chart, ['p']),
   KeyAction('chart.toggle_asteroids', 'Toggle asteroids', 'Show', KeyScope.chart, ['shift+a']),
   KeyAction('chart.toggle_stars', 'Toggle fixed stars', 'Show', KeyScope.chart, ['shift+s']),
@@ -86,7 +88,21 @@ final kKeyActionsById = {for (final a in kKeyActions) a.id: a};
 bool get _apple =>
     defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.iOS;
 
+/// Controller buttons, named by Xbox's labels. A and B are fixed (activate and
+/// back), so they are not here to rebind.
+const _pad = <String, LogicalKeyboardKey>{
+  'padx': LogicalKeyboardKey.gameButtonX,
+  'pady': LogicalKeyboardKey.gameButtonY,
+  'padlb': LogicalKeyboardKey.gameButtonLeft1,
+  'padrb': LogicalKeyboardKey.gameButtonRight1,
+  'padlt': LogicalKeyboardKey.gameButtonLeft2,
+  'padrt': LogicalKeyboardKey.gameButtonRight2,
+  'padstart': LogicalKeyboardKey.gameButtonStart,
+  'padselect': LogicalKeyboardKey.gameButtonSelect,
+};
+
 const _named = <String, LogicalKeyboardKey>{
+  ..._pad,
   'arrowleft': LogicalKeyboardKey.arrowLeft,
   'arrowright': LogicalKeyboardKey.arrowRight,
   'arrowup': LogicalKeyboardKey.arrowUp,
@@ -129,6 +145,13 @@ class KeyBinding {
   const KeyBinding({this.ctrl = false, this.alt = false, this.shift = false, this.meta = false, this.key, this.character});
 
   bool get hasCommandModifier => ctrl || alt || meta;
+
+  static final padKeys = {
+    ..._pad.values,
+    LogicalKeyboardKey.gameButtonA,
+    LogicalKeyboardKey.gameButtonB,
+  };
+  static bool isPad(String raw) => _pad.containsKey(raw);
 
   static KeyBinding? parse(String raw) {
     final s = raw.trim().toLowerCase();
@@ -217,6 +240,9 @@ class KeyBinding {
         'escape' || 'esc' => 'Esc',
         'comma' => ',',
         'period' => '.',
+        'padstart' => 'Menu button',
+        'padselect' => 'View button',
+        _ when isPad(p) => '${p.substring(3).toUpperCase()} button',
         'minus' => '−',
         'equal' => '=',
         'pageup' => 'PgUp',
@@ -361,12 +387,12 @@ class KeymapController extends ChangeNotifier {
   /// Plain keys (no Ctrl, Alt or Cmd) are left alone while typing.
   KeyEventResult handle(KeyEvent event, Map<String, VoidCallback> handlers) {
     final hw = HardwareKeyboard.instance;
-    final typing = _isTyping();
+    final typing = isTyping;
     for (final entry in handlers.entries) {
       for (final raw in bindingsFor(entry.key)) {
         final b = KeyBinding.parse(raw);
         if (b == null || !b.accepts(event, hw)) continue;
-        if (typing && !b.hasCommandModifier) continue;
+        if (typing && !b.hasCommandModifier && !KeyBinding.isPad(raw)) continue;
         // Holding a key repeats it (continuous winding); never throttle that.
         event is KeyRepeatEvent ? entry.value() : runActionOnce(entry.key, entry.value);
         return KeyEventResult.handled;
@@ -375,7 +401,7 @@ class KeymapController extends ChangeNotifier {
     return KeyEventResult.ignored;
   }
 
-  static bool _isTyping() {
+  static bool get isTyping {
     final ctx = FocusManager.instance.primaryFocus?.context;
     if (ctx == null) return false;
     return ctx.widget is EditableText || ctx.findAncestorWidgetOfExactType<EditableText>() != null;

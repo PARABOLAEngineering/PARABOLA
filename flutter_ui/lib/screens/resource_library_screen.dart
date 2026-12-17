@@ -253,23 +253,27 @@ class _ResourceLibraryScreenState extends State<ResourceLibraryScreen> {
 
 /// Splits [text] around case-insensitive matches of [query]; matches are bold
 /// and underlined as well as tinted, so they don't rely on colour alone.
-TextSpan highlightSpans(String text, String query, TextStyle base) {
-  final q = query.trim().toLowerCase();
+/// [wholeWord] (topic hits) skips matches inside longer words, e.g. "Sun" in "Sunday".
+TextSpan highlightSpans(String text, String query, TextStyle base, {bool wholeWord = false}) {
+  final q = query.trim();
   if (q.isEmpty) return TextSpan(text: text, style: base);
-  final lower = text.toLowerCase();
+  final pattern = RegExp(
+      wholeWord ? '(?<![\\w])${RegExp.escape(q)}(?![\\w])' : RegExp.escape(q),
+      caseSensitive: false);
   final spans = <TextSpan>[];
   var at = 0;
-  for (var i = lower.indexOf(q); i >= 0; i = lower.indexOf(q, at)) {
+  for (final m in pattern.allMatches(text)) {
+    final i = m.start;
     if (i > at) spans.add(TextSpan(text: text.substring(at, i)));
     spans.add(TextSpan(
-      text: text.substring(i, i + q.length),
+      text: text.substring(i, m.end),
       style: TextStyle(
         fontWeight: FontWeight.w800,
         decoration: TextDecoration.underline,
         backgroundColor: AppTheme.gold.withValues(alpha: 0.30),
       ),
     ));
-    at = i + q.length;
+    at = m.end;
   }
   if (at < text.length) spans.add(TextSpan(text: text.substring(at)));
   return TextSpan(style: base, children: spans);
@@ -383,7 +387,7 @@ class _LibraryReaderScreenState extends State<LibraryReaderScreen> {
                   title: Text(widget.hits[i].heading.isEmpty ? _title(widget.hits[i].section) : widget.hits[i].heading,
                       style: TextStyle(color: AppTheme.text, fontSize: 13.5, fontWeight: FontWeight.w600)),
                   subtitle: Text.rich(
-                      highlightSpans(widget.hits[i].snippet, widget.hits[i].term, TextStyle(color: AppTheme.textMuted))),
+                      highlightSpans(widget.hits[i].snippet, widget.hits[i].term, TextStyle(color: AppTheme.textMuted), wholeWord: true)),
                   trailing: i == _hit ? Text(_l.featLibCurrent, style: TextStyle(color: AppTheme.textMuted)) : null,
                   onTap: () {
                     Navigator.pop(ctx);
@@ -624,7 +628,7 @@ class _LibraryReaderScreenState extends State<LibraryReaderScreen> {
                 ),
               );
             }
-            final text = Text.rich(highlightSpans(paras[i - 1], _highlight, style));
+            final text = Text.rich(highlightSpans(paras[i - 1], _highlight, style, wholeWord: widget.hits.isNotEmpty));
             // The passage itself is marked by a bar and the bold, underlined term, not by colour alone.
             final inPassage = _atHit && i - 1 < widget.hits[_hit].paragraphCount;
             return Padding(

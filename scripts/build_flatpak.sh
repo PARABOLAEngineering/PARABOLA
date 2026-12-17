@@ -73,8 +73,8 @@ else
   cat > "$APP_STAGE/metadata" <<EOF
 [Application]
 name=${APP_ID}
-runtime=org.gnome.Platform/${FLATPAK_ARCH}/49
-sdk=org.gnome.Sdk/${FLATPAK_ARCH}/49
+runtime=org.gnome.Platform/${FLATPAK_ARCH}/51
+sdk=org.gnome.Sdk/${FLATPAK_ARCH}/51
 EOF
 
   flatpak build-finish \
@@ -84,6 +84,7 @@ EOF
     --socket=fallback-x11 \
     --socket=pulseaudio \
     --device=dri \
+    --device=input \
     --share=network \
     --talk-name=org.freedesktop.Notifications \
     --filesystem=xdg-documents:create \

@@ -369,3 +369,49 @@ pub extern "C" fn dispatch_intent_json(intent_json: *const c_char) -> *mut c_cha
     };
     json_to_c_string(&result)
 }
+
+/// JNI entry for Kotlin code that runs without Flutter (the chart-wheel home-screen widget):
+/// `ChartWheelNative.dispatch(ByteArray): ByteArray?` — UTF-8 intent JSON in, `CommandResult`
+/// JSON out, through the same path as [`dispatch_intent_json`]. Byte arrays rather than
+/// `jstring` because JNI strings are Modified UTF-8. Hand-indexed JNI function table (indices
+/// from `jni.h`), so no `jni` crate is needed.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_science_deptoftheunseen_parabola_ChartWheelNative_dispatch(
+    env: *mut *const *const std::ffi::c_void,
+    _class: *mut std::ffi::c_void,
+    request: *mut std::ffi::c_void,
+) -> *mut std::ffi::c_void {
+    type GetLen = unsafe extern "system" fn(*mut *const *const std::ffi::c_void, *mut std::ffi::c_void) -> i32;
+    type NewBytes = unsafe extern "system" fn(*mut *const *const std::ffi::c_void, i32) -> *mut std::ffi::c_void;
+    type Region =
+        unsafe extern "system" fn(*mut *const *const std::ffi::c_void, *mut std::ffi::c_void, i32, i32, *mut i8);
+    if env.is_null() || request.is_null() {
+        return std::ptr::null_mut();
+    }
+    unsafe {
+        let table = *env;
+        let f = |i: usize| *table.add(i);
+        let get_len: GetLen = std::mem::transmute(f(171));
+        let new_bytes: NewBytes = std::mem::transmute(f(176));
+        let get_region: Region = std::mem::transmute(f(200));
+        let set_region: Region = std::mem::transmute(f(208));
+
+        let n = get_len(env, request).max(0);
+        let mut buf = vec![0i8; n as usize];
+        get_region(env, request, 0, n, buf.as_mut_ptr());
+        let bytes: Vec<u8> = buf.into_iter().map(|b| b as u8).filter(|&b| b != 0).collect();
+        let Ok(req) = CString::new(bytes) else { return std::ptr::null_mut() };
+        let out = dispatch_intent_json(req.as_ptr());
+        if out.is_null() {
+            return std::ptr::null_mut();
+        }
+        let mut res: Vec<i8> = CStr::from_ptr(out).to_bytes().iter().map(|&b| b as i8).collect();
+        free_parabola_string(out);
+        let arr = new_bytes(env, res.len() as i32);
+        if !arr.is_null() {
+            set_region(env, arr, 0, res.len() as i32, res.as_mut_ptr());
+        }
+        arr
+    }
+}

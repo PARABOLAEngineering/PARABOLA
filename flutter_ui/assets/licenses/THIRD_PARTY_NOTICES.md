@@ -20,6 +20,7 @@ This clean-room experimental build of **PARABOLA** is distributed under the **Ap
 
 - **JPL Development Ephemerides DE440, DE441 & Small-Body SPK Ephemerides (AST300 `codes_300ast_20100725.bsp`, Chiron, Pholus, Ceres, Pallas, Juno, Vesta)** — Jet Propulsion Laboratory / California Institute of Technology (Park et al. 2021, *AJ* 161, 105; NAIF SPICE kernels by Boris V. Semenov & CODES/BC405.2 asteroid integration by Jim Baer). U.S. Government Work — Public Domain (17 U.S.C. § 105).
 - **MPCORB minor-planet orbit catalogue** (optional download; bundled in debug builds) — the International Astronomical Union's Minor Planet Center, Smithsonian Astrophysical Observatory ([minorplanetcenter.net](https://minorplanetcenter.net/)). This software makes use of data and services provided by the International Astronomical Union's Minor Planet Center. PARABOLA compiles `mpcorb_extended.json.gz` into its own format (`scripts/pack_mpcorb.py`) and integrates the orbits itself.
+- **Bright stars (`core/LaminarOne/src/bright_stars.tsv`)**: positions, motions, parallaxes and magnitudes from the Hipparcos Catalogue (ESA 1997, SP-1200) and its new reduction (van Leeuwen 2007, *A&A* 474, 653); radial velocities from ARIHIP (Astronomisches Rechen-Institut Heidelberg, via GAVO); designations from the Bright Star Catalogue, 5th edition (Hoffleit & Warren 1991, via NASA HEASARC); star names from the **IAU Catalog of Star Names** (IAU Division C Working Group on Star Names), **CC BY 4.0**, joined to the Hipparcos numbers.
 - **GeoNames `cities500`** — Geographical gazetteer & IANA timezone lookup data ([geonames.org](https://www.geonames.org/)), licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 - **Natural Earth Vector Coastlines** — Simplified continent/coastline polygons bundled in Flutter pure-Dart assets, **Public Domain (CC0)**.
 - **Icons8 Sunrise & Sunset Glyphs** (`flutter_ui/assets/glyphs/icons8_sunrise.png`, `icons8_sunset.png`) — from [icons8.com](https://icons8.com), used under the **Icons8 Free License** with attribution. Full notice: [flutter_ui/assets/licenses/icons8.txt](flutter_ui/assets/licenses/icons8.txt).
@@ -73,6 +74,16 @@ Eight night-sky photographs taken in U.S. national parks and wildlife refuges by
 National Park Service and U.S. Fish & Wildlife Service staff. As works of the U.S.
 federal government they are in the public domain (17 U.S.C. 105). Per-file titles,
 credits and source pages: `flutter_ui/assets/licenses/wallpapers.txt`.
+
+## 4b. PARABOLA Sky for Apple Vision Pro (`visionos/ParabolaSky/`)
+
+Not part of the Flutter app's packages.
+
+| Asset | Source | Credit |
+| :--- | :--- | :--- |
+| `milkyway-0.jpg`, `milkyway-1.jpg` | Deep Star Maps 2020 (`milkyway_2020_8k`), https://svs.gsfc.nasa.gov/4851 | NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC. Converted and split in two. |
+| `moon.jpg` | CGI Moon Kit (`lroc_color_poles_2k`), https://svs.gsfc.nasa.gov/4720 | NASA's Scientific Visualization Studio / LRO |
+| `stars.dat` | Yale Bright Star Catalogue, 5th Revised Ed. (1991) | D. Hoffleit and W. H. Warren Jr., Yale University Observatory. Position, magnitude and colour of 8,404 stars. |
 
 ## 5. Bundled Pre-1929 Public-Domain Classical & Jyotish Library (`flutter_ui/assets/ebooks/`)
 

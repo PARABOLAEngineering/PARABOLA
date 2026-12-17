@@ -34,6 +34,13 @@ class FlutterWindow : public Win32Window {
   // the desktop stays clean while the offscreen pipeline rasterises.
   bool media_worker_hidden_ = false;
 
+  // Desktop chart widget mode (--parabola-widget[=<id>]): a borderless tool
+  // window (no taskbar button) pinned to the bottom of the z-order.
+  bool widget_mode_ = false;
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      widget_channel_;
+  void SetUpWidgetMode();
+
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
   std::unique_ptr<ParabolaWindowsPlugin> parabola_plugin_;

@@ -2191,7 +2191,7 @@ pub unsafe extern "C" fn swe_azalt(
             gp[2],
             press,
             attemp,
-            0.0065,
+            crate::heliacal::lapse_rate(),
             SE_TRUE_TO_APP as i32,
             std::ptr::null_mut(),
         )
@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn swe_rise_trans_true_hor(
     // legacy engine only applies a dip when the caller passes the special
     // `horhgt == -100` sentinel.
     let hor_eff = if horhgt == -100.0 {
-        0.0001 + calc_dip(gp[2], eff_press, attemp, 0.0065)
+        0.0001 + calc_dip(gp[2], eff_press, attemp, crate::heliacal::lapse_rate())
     } else {
         horhgt
     };

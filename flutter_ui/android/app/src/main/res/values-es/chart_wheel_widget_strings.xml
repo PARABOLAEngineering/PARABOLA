@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chart_wheel_widget_label">PARABOLA Rueda de la carta</string>
+    <string name="chart_wheel_widget_desc">Tu carta o el cielo ahora, con tránsitos en vivo</string>
+    <string name="chart_wheel_widget_placeholder">Rueda de la carta. Abre PARABOLA para configurarla.</string>
+</resources>

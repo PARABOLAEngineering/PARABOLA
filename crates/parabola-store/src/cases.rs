@@ -94,6 +94,21 @@ pub struct CaseChartRecord {
     /// Numerology lens (adjacent system, opt-in): numbers stored with the chart.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub numerology: Option<crate::numerology::NumerologyProfile>,
+    /// Set only on charts a case shows through a [`ChartLink`]: the home case that
+    /// stores the chart (and its photo). Never written to disk.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linked_from_case_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linked_from_case_title: Option<String>,
+}
+
+/// A chart attached to a case without being copied: it stays in its home case
+/// (`case_id`), and edits made from any case change that one file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChartLink {
+    pub case_id: String,
+    pub chart_id: String,
 }
 
 /// A chart's profile photo. `media_id` names a `CaseMediaItem` of the same case,
@@ -511,6 +526,9 @@ pub struct InvestigationCase {
     pub sheets: Vec<CaseSheet>,
     #[serde(default)]
     pub family_links: Vec<FamilyLink>,
+    /// Charts from other cases shown here (resolved ones only; see [`ChartLink`]).
+    #[serde(default)]
+    pub linked_charts: Vec<ChartLink>,
     pub created_utc: String,
     pub updated_utc: String,
     #[serde(default)]
@@ -563,6 +581,8 @@ struct CaseMetaFile {
     updated_utc: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     family_links: Vec<FamilyLink>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    linked_charts: Vec<ChartLink>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -668,6 +688,7 @@ fn normalize_category(raw: &str) -> String {
         "event" => "event".to_string(),
         "mundane" | "world" => "mundane".to_string(),
         "investigation" | "case" => "investigation".to_string(),
+        "family" | "familytree" | "family tree" => "family".to_string(),
         other if !other.is_empty() => other.to_string(),
         _ => "person".to_string(),
     }
@@ -882,6 +903,8 @@ fn parse_legacy_chart_toml(
         is_locked: false,
         photo: None,
         numerology: None,
+        linked_from_case_id: None,
+        linked_from_case_title: None,
     })
 }
 
@@ -947,6 +970,8 @@ fn redacted_locked_chart(id: &str, label: String) -> CaseChartRecord {
         is_locked: true,
         photo: None,
         numerology: None,
+        linked_from_case_id: None,
+        linked_from_case_title: None,
     }
 }
 
@@ -1023,6 +1048,7 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
                     media: Vec::new(),
                     sheets: Vec::new(),
                     family_links: Vec::new(),
+                    linked_charts: Vec::new(),
                     created_utc: String::new(),
                     updated_utc: String::new(),
                     is_encrypted: true,
@@ -1103,6 +1129,17 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
     }
 
     let mut charts: Vec<CaseChartRecord> = charts_map.into_values().collect();
+    // Linked charts read through to their home case; a dangling or clashing link is skipped.
+    let mut linked_charts = Vec::new();
+    for link in meta_opt.iter().flat_map(|m| &m.linked_charts) {
+        if link.case_id == dir_name || charts.iter().any(|c| c.id == link.chart_id) {
+            continue;
+        }
+        if let Some(rec) = load_linked_chart(case_dir.parent()?, &vault_root, &manifest, link) {
+            charts.push(rec);
+            linked_charts.push(link.clone());
+        }
+    }
     charts.sort_by(|a, b| {
         let rank = |r: &str| match r {
             "natal" => 0,
@@ -1397,11 +1434,100 @@ fn load_investigation_case_from_dir(case_dir: &Path) -> Option<InvestigationCase
         media,
         sheets,
         family_links,
+        linked_charts,
         created_utc,
         updated_utc,
         is_encrypted: case_enc,
         is_locked: case_locked,
     })
+}
+
+fn linked_chart_path(cases_root: &Path, link: &ChartLink) -> Option<PathBuf> {
+    (is_safe_segment(&link.case_id) && is_safe_segment(&link.chart_id)).then(|| {
+        cases_root
+            .join(&link.case_id)
+            .join("charts")
+            .join(format!("{}.toml", link.chart_id))
+    })
+}
+
+/// The `case.toml` of a case, or `None` when missing, unreadable or locked.
+fn read_case_meta_file(cases_root: &Path, case_id: &str) -> Option<CaseMetaFile> {
+    if !is_safe_segment(case_id) {
+        return None;
+    }
+    let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
+    let bytes = crate::vault_crypto::read_vault_file_bytes(
+        &vault_root,
+        &cases_root.join(case_id).join("case.toml"),
+    )
+    .ok()?;
+    toml::from_str(&String::from_utf8(bytes).ok()?).ok()
+}
+
+/// Reads a linked chart from its home case, honouring that case's locks: a locked
+/// home chart (or case) comes back redacted, exactly as it shows at home.
+fn load_linked_chart(
+    cases_root: &Path,
+    vault_root: &Path,
+    manifest: &crate::vault_crypto::VaultSecurityManifest,
+    link: &ChartLink,
+) -> Option<CaseChartRecord> {
+    let path = linked_chart_path(cases_root, link)?;
+    if !path.is_file() {
+        return None;
+    }
+    let (home, id) = (link.case_id.as_str(), link.chart_id.as_str());
+    let mut rec = match crate::vault_crypto::read_vault_file_bytes(vault_root, &path) {
+        Ok(bytes) => {
+            let mut rec: CaseChartRecord = toml::from_str(&String::from_utf8(bytes).ok()?).ok()?;
+            rec.id = id.to_string();
+            rec.subject_designation =
+                normalize_subject_designation(Some(&rec.subject_designation), &rec.role);
+            let (enc, locked) =
+                crate::vault_crypto::is_item_locked_in_root(vault_root, "chart", home, Some(id));
+            rec.is_encrypted = enc;
+            rec.is_locked = locked;
+            rec
+        }
+        Err(crate::vault_crypto::VaultIoError::Locked { .. }) => redacted_locked_chart(
+            id,
+            locked_label_hint(manifest, "chart", home, Some(id), "Locked Chart"),
+        ),
+        Err(crate::vault_crypto::VaultIoError::Io(_)) => return None,
+    };
+    rec.linked_from_case_title = Some(
+        read_case_meta_file(cases_root, home)
+            .map(|m| m.title)
+            .unwrap_or_else(|| locked_label_hint(manifest, "case", home, None, "Locked Case")),
+    );
+    rec.linked_from_case_id = Some(home.to_string());
+    Some(rec)
+}
+
+/// The home case of `chart_id` when `case_id` only shows it through a link.
+fn linked_home_case(cases_root: &Path, case_id: &str, chart_id: &str) -> Option<String> {
+    if !is_safe_segment(case_id)
+        || cases_root.join(case_id).join("charts").join(format!("{chart_id}.toml")).is_file()
+    {
+        return None;
+    }
+    read_case_meta_file(cases_root, case_id)?
+        .linked_charts
+        .into_iter()
+        .find(|l| l.chart_id == chart_id)
+        .map(|l| l.case_id)
+}
+
+/// After an edit made on a linked chart's home case, reloads the linking case
+/// (the caller keeps its own case on screen).
+fn reload_linking_case(
+    edited_home: Result<InvestigationCase, String>,
+    cases_root: &Path,
+    case_id: &str,
+) -> Result<InvestigationCase, String> {
+    edited_home?;
+    get_case_in_dir(cases_root, case_id).ok_or_else(|| format!("Case '{case_id}' not found"))
 }
 
 fn summarize_case(c: InvestigationCase) -> CaseSummary {
@@ -1599,6 +1725,7 @@ fn ensure_case_meta(
             created_utc: c.created_utc.clone(),
             updated_utc: now,
             family_links: c.family_links.clone(),
+            linked_charts: c.linked_charts.clone(),
         }
     } else {
         CaseMetaFile {
@@ -1612,6 +1739,7 @@ fn ensure_case_meta(
             created_utc: now.clone(),
             updated_utc: now,
             family_links: Vec::new(),
+            linked_charts: Vec::new(),
         }
     };
     let txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
@@ -1827,6 +1955,8 @@ fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseCh
         is_locked: false,
         photo: None,
         numerology: None,
+        linked_from_case_id: None,
+        linked_from_case_title: None,
     })
 }
 
@@ -1889,6 +2019,7 @@ pub fn create_case_in_dir(
         created_utc: now.clone(),
         updated_utc: now,
         family_links: Vec::new(),
+        linked_charts: Vec::new(),
     };
     let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
     let meta_txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
@@ -1950,6 +2081,8 @@ fn commit_case_meta_updated(
     meta: &mut CaseMetaFile,
 ) -> Result<InvestigationCase, String> {
     meta.updated_utc = now_iso();
+    meta.linked_charts
+        .retain(|l| linked_chart_path(cases_root, l).is_some_and(|p| p.is_file()));
     let txt = toml::to_string_pretty(meta).map_err(|e| e.to_string())?;
     crate::vault_crypto::write_vault_file_bytes(
         vault_root,
@@ -2043,6 +2176,10 @@ pub fn upsert_case_chart_in_dir(
     case_id: &str,
     mut input: CaseChartInput,
 ) -> Result<InvestigationCase, String> {
+    if let Some(home) = input.id.as_deref().and_then(|id| linked_home_case(cases_root, case_id, id)) {
+        let res = upsert_case_chart_in_dir(cases_root, &home, input);
+        return reload_linking_case(res, cases_root, case_id);
+    }
     let (case_dir, vault_root, existing, mut meta) =
         open_mutable_case(cases_root, case_id, "editing")?;
     let charts_dir = case_dir.join("charts");
@@ -2151,6 +2288,138 @@ pub fn upsert_case_chart_in_dir(
     commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
 }
 
+pub fn link_chart_to_case(
+    case_id: &str,
+    source_case_id: &str,
+    chart_id: &str,
+) -> Result<InvestigationCase, String> {
+    link_chart_to_case_in_dir(&resolve_vault_cases_dir(), case_id, source_case_id, chart_id)
+}
+
+/// Shows a chart of `source_case_id` in `case_id` too, without copying it. A chart
+/// the source only links to is linked to its home case instead.
+pub(crate) fn link_chart_to_case_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    source_case_id: &str,
+    chart_id: &str,
+) -> Result<InvestigationCase, String> {
+    let home = linked_home_case(cases_root, source_case_id, chart_id)
+        .unwrap_or_else(|| source_case_id.to_string());
+    let link = ChartLink { case_id: home, chart_id: chart_id.to_string() };
+    if !linked_chart_path(cases_root, &link).is_some_and(|p| p.is_file()) {
+        return Err(format!("Chart '{chart_id}' not found in case '{source_case_id}'"));
+    }
+    let (case_dir, vault_root, existing, mut meta) =
+        open_mutable_case(cases_root, case_id, "adding a chart to")?;
+    if let Some(c) = existing.charts.iter().find(|c| c.id == chart_id) {
+        let same = link.case_id == case_id || c.linked_from_case_id.as_deref() == Some(&link.case_id);
+        return if same {
+            Ok(existing)
+        } else {
+            Err(format!("Case '{case_id}' already has a different chart with id '{chart_id}'"))
+        };
+    }
+    meta.linked_charts.push(link);
+    commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
+}
+
+pub fn unlink_chart_from_case(case_id: &str, chart_id: &str) -> Result<InvestigationCase, String> {
+    unlink_chart_from_case_in_dir(&resolve_vault_cases_dir(), case_id, chart_id)
+}
+
+/// Removes a linked chart from `case_id`; the chart stays in its home case.
+pub(crate) fn unlink_chart_from_case_in_dir(
+    cases_root: &Path,
+    case_id: &str,
+    chart_id: &str,
+) -> Result<InvestigationCase, String> {
+    let (case_dir, vault_root, _, mut meta) =
+        open_mutable_case(cases_root, case_id, "removing a chart from")?;
+    let before = meta.linked_charts.len();
+    meta.linked_charts.retain(|l| l.chart_id != chart_id);
+    if meta.linked_charts.len() == before {
+        return Err(format!("Chart '{chart_id}' is not linked into case '{case_id}'"));
+    }
+    if meta.primary_chart_id.as_deref() == Some(chart_id) {
+        meta.primary_chart_id = None;
+    }
+    meta.family_links.retain(|l| l.from_chart_id != chart_id && l.to_chart_id != chart_id);
+    commit_case_meta_updated(cases_root, &vault_root, &case_dir, case_id, &mut meta)
+}
+
+/// One chart of the vault with the case that stores it (for "add an existing chart").
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VaultChartEntry {
+    pub case_id: String,
+    pub case_title: String,
+    pub case_category: String,
+    pub chart: CaseChartRecord,
+}
+
+pub fn list_vault_charts() -> Vec<VaultChartEntry> {
+    list_vault_charts_in_dir(&resolve_vault_cases_dir())
+}
+
+/// Every unlocked chart in the vault, once each: linked copies are left out.
+pub fn list_vault_charts_in_dir(cases_root: &Path) -> Vec<VaultChartEntry> {
+    let Ok(entries) = fs::read_dir(cases_root) else {
+        return Vec::new();
+    };
+    let mut out: Vec<VaultChartEntry> = entries
+        .flatten()
+        .filter_map(|e| load_investigation_case_from_dir(&e.path()))
+        .filter(|c| !c.is_locked)
+        .flat_map(|c| {
+            let (id, title, cat) = (c.id, c.title, c.category);
+            c.charts
+                .into_iter()
+                .filter(|ch| !ch.is_locked && ch.linked_from_case_id.is_none())
+                .map(move |chart| VaultChartEntry {
+                    case_id: id.clone(),
+                    case_title: title.clone(),
+                    case_category: cat.clone(),
+                    chart,
+                })
+        })
+        .collect();
+    out.sort_by(|a, b| {
+        a.chart.label.to_lowercase().cmp(&b.chart.label.to_lowercase())
+            .then_with(|| a.case_title.to_lowercase().cmp(&b.case_title.to_lowercase()))
+    });
+    out
+}
+
+/// Points every link to `from` at `to` (after a chart moved to another case).
+fn retarget_chart_links(cases_root: &Path, from: &ChartLink, to: &ChartLink) {
+    let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
+    let Ok(entries) = fs::read_dir(cases_root) else { return };
+    for entry in entries.flatten() {
+        let Some(cid) = entry.file_name().to_str().map(str::to_string) else { continue };
+        let Some(mut meta) = read_case_meta_file(cases_root, &cid) else { continue };
+        if !meta.linked_charts.contains(from) {
+            continue;
+        }
+        meta.linked_charts.retain(|l| l != from && l != to);
+        if to.case_id != cid {
+            meta.linked_charts.push(to.clone());
+        }
+        if let Ok(txt) = toml::to_string_pretty(&meta) {
+            let _ = crate::vault_crypto::write_vault_file_bytes(
+                &vault_root,
+                &entry.path().join("case.toml"),
+                txt.as_bytes(),
+            );
+        }
+    }
+}
+
+/// A case's chart links (for backups); a locked case gives none.
+pub(crate) fn case_chart_links_in_dir(cases_root: &Path, case_id: &str) -> Vec<ChartLink> {
+    read_case_meta_file(cases_root, case_id).map(|m| m.linked_charts).unwrap_or_default()
+}
+
 pub fn delete_case_chart(case_id: &str, chart_id: &str) -> Result<InvestigationCase, String> {
     delete_case_chart_in_dir(&resolve_vault_cases_dir(), case_id, chart_id)
 }
@@ -2162,6 +2431,10 @@ pub(crate) fn delete_case_chart_in_dir(
 ) -> Result<InvestigationCase, String> {
     if !is_safe_segment(chart_id) {
         return Err("Invalid identifier".to_string());
+    }
+    // A linked chart is only removed from this case; its home copy stays.
+    if linked_home_case(cases_root, case_id, chart_id).is_some() {
+        return unlink_chart_from_case_in_dir(cases_root, case_id, chart_id);
     }
     let (case_dir, vault_root, existing, mut meta) =
         open_mutable_case(cases_root, case_id, "modifying")?;
@@ -2406,6 +2679,23 @@ pub(crate) fn move_chart_between_cases_in_dir(
         .find(|c| c.id == chart_id)
         .cloned()
         .ok_or_else(|| format!("Chart '{chart_id}' not found in case '{from_case_id}'"))?;
+    // Moving a linked chart moves the link; its home copy stays put. (A copy is a real copy.)
+    if let (Some(home), false) = (src_rec.linked_from_case_id.as_deref(), copy) {
+        let target_case = if home == to_case_id {
+            get_case_in_dir(cases_root, to_case_id)
+                .ok_or_else(|| format!("Target case '{to_case_id}' not found"))?
+        } else {
+            link_chart_to_case_in_dir(cases_root, to_case_id, home, chart_id)?
+        };
+        let source_case = unlink_chart_from_case_in_dir(cases_root, from_case_id, chart_id)?;
+        let chart = target_case
+            .charts
+            .iter()
+            .find(|c| c.id == chart_id)
+            .cloned()
+            .unwrap_or(src_rec);
+        return Ok(MoveChartResult { source_case: Some(source_case), target_case, chart });
+    }
 
     let mut input = record_to_chart_input(&src_rec);
     input.id = None;
@@ -2442,6 +2732,12 @@ pub(crate) fn move_chart_between_cases_in_dir(
     let source_case = if copy {
         Some(src_case)
     } else {
+        // Cases that linked the moved chart follow it to its new home.
+        retarget_chart_links(
+            cases_root,
+            &ChartLink { case_id: from_case_id.to_string(), chart_id: chart_id.to_string() },
+            &ChartLink { case_id: to_case_id.to_string(), chart_id: new_chart.id.clone() },
+        );
         Some(delete_case_chart_in_dir(
             cases_root,
             from_case_id,
@@ -3427,6 +3723,7 @@ fn ensure_parent_case_for_restore(
             created_utc: now.clone(),
             updated_utc: now,
             family_links: Vec::new(),
+            linked_charts: Vec::new(),
         };
         let txt = toml::to_string_pretty(&meta).map_err(|e| e.to_string())?;
         crate::vault_crypto::write_vault_file_bytes(
@@ -3986,6 +4283,10 @@ fn mutate_chart_record_in_dir(
     if !is_safe_segment(case_id) || !is_safe_segment(chart_id) {
         return Err("Invalid identifier".to_string());
     }
+    if let Some(home) = linked_home_case(cases_root, case_id, chart_id) {
+        let res = mutate_chart_record_in_dir(cases_root, &home, chart_id, mutate);
+        return reload_linking_case(res, cases_root, case_id);
+    }
     let case_dir = cases_root.join(case_id);
     let vault_root = crate::vault_crypto::vault_root_from_cases_dir(cases_root);
     let existing = load_investigation_case_from_dir(&case_dir)
@@ -4093,6 +4394,11 @@ pub(crate) fn set_chart_photo_in_dir(
     media_id: Option<&str>,
     alt_text: &str,
 ) -> Result<InvestigationCase, String> {
+    // A linked chart's photo lives in its home case's media.
+    if let Some(home) = linked_home_case(cases_root, case_id, chart_id) {
+        let res = set_chart_photo_in_dir(cases_root, &home, chart_id, media_id, alt_text);
+        return reload_linking_case(res, cases_root, case_id);
+    }
     let photo = match media_id.map(str::trim).filter(|s| !s.is_empty()) {
         None => None,
         Some(mid) => {
@@ -4142,6 +4448,11 @@ pub(crate) fn import_chart_photo_in_dir(
     display_name: Option<&str>,
     alt_text: &str,
 ) -> Result<InvestigationCase, String> {
+    if let Some(home) = linked_home_case(cases_root, case_id, chart_id) {
+        let res =
+            import_chart_photo_in_dir(cases_root, &home, chart_id, source_path, display_name, alt_text);
+        return reload_linking_case(res, cases_root, case_id);
+    }
     let alt_text = checked_photo_alt(alt_text)?;
     let name = display_name
         .map(str::trim)
@@ -4190,6 +4501,9 @@ pub fn export_chart_photo_in_dir(
     case_id: &str,
     chart_id: &str,
 ) -> Result<Option<SharedChartPhoto>, String> {
+    if let Some(home) = linked_home_case(cases_root, case_id, chart_id) {
+        return export_chart_photo_in_dir(cases_root, &home, chart_id);
+    }
     let case = get_case_in_dir(cases_root, case_id)
         .ok_or_else(|| format!("Case '{case_id}' not found"))?;
     let Some(photo) = case
@@ -5126,6 +5440,7 @@ mod tests {
             created_utc: now_iso(),
             updated_utc: now_iso(),
             family_links: Vec::new(),
+            linked_charts: Vec::new(),
         };
         write_atomic(
             &case_dir.join("case.toml"),
@@ -5850,6 +6165,167 @@ mod tests {
         assert!(read_case_media_bytes_in_dir(&cases_root, &case.id, &img_id).is_err());
         assert!(set_chart_photo_in_dir(&cases_root, &case.id, &chart_id, None, "").is_err());
 
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    fn link_test_root(tag: &str) -> PathBuf {
+        let tmp = std::env::temp_dir().join(format!("parabola_links_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        tmp
+    }
+
+    fn natal(label: &str, year: i32) -> CaseChartInput {
+        CaseChartInput {
+            label: label.to_string(),
+            role: "natal".to_string(),
+            year,
+            month: Some(3),
+            day: Some(4),
+            time_type: "NOON".to_string(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn linked_chart_lives_once_edits_home_and_unlinks() {
+        let tmp = link_test_root("basic");
+        let root = tmp.join("cases");
+        let home = create_case_in_dir(&root, "Mum", "person", "", vec![], None, Some(natal("Mum", 1960))).unwrap();
+        let mum = home.charts[0].id.clone();
+        let fam = create_case_in_dir(&root, "Our Family", "Family Tree", "", vec![], None, Some(natal("Kid", 1990)))
+            .unwrap();
+        assert_eq!(fam.category, "family");
+        let kid = fam.charts[0].id.clone();
+        assert!(link_chart_to_case_in_dir(&root, &fam.id, &home.id, "nobody").is_err());
+
+        let f = link_chart_to_case_in_dir(&root, &fam.id, &home.id, &mum).unwrap();
+        let f = link_chart_to_case_in_dir(&root, &f.id, &home.id, &mum).unwrap(); // idempotent
+        assert_eq!(f.charts.len(), 2);
+        assert_eq!(f.linked_charts, vec![ChartLink { case_id: home.id.clone(), chart_id: mum.clone() }]);
+        let linked = f.charts.iter().find(|c| c.id == mum).unwrap();
+        assert_eq!(linked.linked_from_case_id.as_deref(), Some(home.id.as_str()));
+        assert_eq!(linked.linked_from_case_title.as_deref(), Some("Mum"));
+        assert!(!root.join(&fam.id).join("charts").join(format!("{mum}.toml")).exists(), "no copy");
+        let on_disk = fs::read_to_string(root.join(&home.id).join("charts").join(format!("{mum}.toml"))).unwrap();
+        assert!(!on_disk.contains("linkedFrom"));
+
+        // Counts and the vault chart list see each chart once.
+        let counts: BTreeMap<String, usize> =
+            list_cases_in_dir(&root).into_iter().map(|s| (s.id, s.chart_count)).collect();
+        assert_eq!((counts[&home.id], counts[&fam.id]), (1, 2));
+        assert_eq!(list_vault_charts_in_dir(&root).len(), 2);
+        // Linking a chart the family case only links to goes to its home.
+        let other = create_case_in_dir(&root, "Other", "person", "", vec![], None, None).unwrap();
+        let o = link_chart_to_case_in_dir(&root, &other.id, &fam.id, &mum).unwrap();
+        assert_eq!(o.linked_charts[0].case_id, home.id);
+
+        // Edits made from the family case change the one home file and return the family case.
+        let edit = CaseChartInput { id: Some(mum.clone()), ..natal("Mum Edited", 1961) };
+        let f = upsert_case_chart_in_dir(&root, &fam.id, edit).unwrap();
+        assert_eq!(f.id, fam.id);
+        assert_eq!(f.charts.iter().find(|c| c.id == mum).unwrap().label, "Mum Edited");
+        assert_eq!(get_case_in_dir(&root, &home.id).unwrap().charts[0].label, "Mum Edited");
+        update_chart_metadata_in_dir(&root, &fam.id, &mum, Some("client"), None, None, None).unwrap();
+        assert_eq!(get_case_in_dir(&root, &home.id).unwrap().charts[0].subject_designation, "client");
+        assert!(!root.join(&fam.id).join("charts").join(format!("{mum}.toml")).exists());
+
+        // The photo stays in the home case's media and travels from there.
+        let png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+        let h = attach_case_media_bytes_in_dir(&root, &home.id, "mum.png", png, "").unwrap();
+        let f = set_chart_photo_in_dir(&root, &fam.id, &mum, Some(&h.media[0].id), "Mum laughing").unwrap();
+        assert_eq!(f.charts.iter().find(|c| c.id == mum).unwrap().photo.as_ref().unwrap().media_id, h.media[0].id);
+        assert!(f.media.is_empty());
+        assert!(export_chart_photo_in_dir(&root, &fam.id, &mum).unwrap().is_some());
+
+        // Family links may use linked charts; "remove" only unlinks and drops them.
+        let rel = FamilyLink { from_chart_id: mum.clone(), to_chart_id: kid.clone(), kind: FamilyLinkKind::Parent };
+        set_case_family_links_in_dir(&root, &fam.id, vec![rel]).unwrap();
+        let f = delete_case_chart_in_dir(&root, &fam.id, &mum).unwrap();
+        assert_eq!(f.charts.len(), 1);
+        assert!(f.family_links.is_empty() && f.linked_charts.is_empty());
+        assert_eq!(get_case_in_dir(&root, &home.id).unwrap().charts.len(), 1, "home keeps it");
+        assert!(unlink_chart_from_case_in_dir(&root, &fam.id, &mum).is_err());
+
+        // A deleted home chart leaves a dangling link: skipped, then dropped on the next save.
+        link_chart_to_case_in_dir(&root, &fam.id, &home.id, &mum).unwrap();
+        delete_case_chart_in_dir(&root, &home.id, &mum).unwrap();
+        let f = get_case_in_dir(&root, &fam.id).unwrap();
+        assert_eq!((f.charts.len(), f.linked_charts.len()), (1, 0));
+        assert!(fs::read_to_string(root.join(&fam.id).join("case.toml")).unwrap().contains("linked_charts"));
+        update_case_meta_in_dir(&root, &fam.id, None, None, Some("s".into()), None, None).unwrap();
+        assert!(!fs::read_to_string(root.join(&fam.id).join("case.toml")).unwrap().contains("linked_charts"));
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn moving_linked_and_home_charts_keeps_links_working() {
+        let tmp = link_test_root("move");
+        let root = tmp.join("cases");
+        let home = create_case_in_dir(&root, "Dad", "person", "", vec![], None, Some(natal("Dad", 1958))).unwrap();
+        let dad = home.charts[0].id.clone();
+        let fam = create_case_in_dir(&root, "Fam", "family", "", vec![], None, None).unwrap();
+        let other = create_case_in_dir(&root, "Other", "person", "", vec![], None, None).unwrap();
+        link_chart_to_case_in_dir(&root, &fam.id, &home.id, &dad).unwrap();
+
+        // Moving the link moves only the link.
+        let r = move_chart_between_cases_in_dir(&root, &fam.id, &dad, &other.id, false).unwrap();
+        assert!(r.source_case.unwrap().charts.is_empty());
+        assert_eq!(r.target_case.linked_charts.len(), 1);
+        assert_eq!(get_case_in_dir(&root, &home.id).unwrap().charts.len(), 1);
+
+        // Moving the home chart re-points links at its new home.
+        let archive = create_case_in_dir(&root, "Archive", "person", "", vec![], None, None).unwrap();
+        let r = move_chart_between_cases_in_dir(&root, &home.id, &dad, &archive.id, false).unwrap();
+        let o = get_case_in_dir(&root, &other.id).unwrap();
+        assert_eq!(o.charts.len(), 1);
+        assert_eq!(o.charts[0].linked_from_case_id.as_deref(), Some(archive.id.as_str()));
+        assert_eq!(o.charts[0].id, r.chart.id);
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn linked_chart_obeys_home_case_lock() {
+        let tmp = link_test_root("lock");
+        let root = tmp.join("cases");
+        let home = create_case_in_dir(&root, "Private", "person", "", vec![], None, Some(natal("Secret", 1970))).unwrap();
+        let id = home.charts[0].id.clone();
+        let fam = create_case_in_dir(&root, "Fam", "family", "", vec![], None, None).unwrap();
+        link_chart_to_case_in_dir(&root, &fam.id, &home.id, &id).unwrap();
+        let vault_root = crate::vault_crypto::vault_root_from_cases_dir(&root);
+        crate::vault_crypto::encrypt_vault_item_in_root(
+            &vault_root, "case", &home.id, None, false, Some("LinkPass!"), None, None, None,
+        )
+        .unwrap();
+        crate::vault_crypto::lock_vault_item_in_root(&vault_root, "case", &home.id, None);
+
+        let f = get_case_in_dir(&root, &fam.id).unwrap();
+        assert!(!f.is_locked);
+        let c = &f.charts[0];
+        assert!(c.is_locked && c.year == 0 && c.label != "Secret" && c.photo.is_none());
+        assert!(list_vault_charts_in_dir(&root).is_empty());
+        let edit = CaseChartInput { id: Some(id.clone()), ..natal("Leak", 1971) };
+        assert!(upsert_case_chart_in_dir(&root, &fam.id, edit).is_err());
+        // Unlinking needs no access to the locked chart.
+        assert!(unlink_chart_from_case_in_dir(&root, &fam.id, &id).unwrap().charts.is_empty());
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn case_meta_without_linked_charts_still_loads() {
+        let tmp = link_test_root("oldmeta");
+        let dir = tmp.join("cases").join("old");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(
+            dir.join("case.toml"),
+            "id = \"old\"\ntitle = \"Old\"\ncategory = \"familytree\"\ncreated_utc = \"2020-01-01T00:00:00Z\"\nupdated_utc = \"2020-01-01T00:00:00Z\"\n",
+        )
+        .unwrap();
+        let c = get_case_in_dir(&tmp.join("cases"), "old").unwrap();
+        assert!(c.linked_charts.is_empty());
+        assert_eq!(c.category, "family");
         let _ = fs::remove_dir_all(&tmp);
     }
 }

@@ -31,6 +31,7 @@ import '../widgets/moment_save_bar.dart';
 import '../widgets/app_shortcuts.dart';
 import '../services/user_location_service.dart';
 import '../services/widget_sync_service.dart';
+import '../services/chart_wheel_widget_sync.dart';
 import '../services/workspace_tab_manager.dart';
 import '../widgets/app_feedback.dart';
 import '../monetization/ad_banner.dart';
@@ -131,11 +132,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     'app.tab_knowledge': () => setState(() => _selectedNavTab = 1),
     'app.tab_tools': () => setState(() => _selectedNavTab = 2),
     'app.tab_settings': () => setState(() => _selectedNavTab = 3),
+    'app.tab_prev': () => _stepTab(-1),
+    'app.tab_next': () => _stepTab(1),
     'app.search': () {
       setState(() => _selectedNavTab = 0);
       _searchFocus.requestFocus();
     },
   };
+
+  void _stepTab(int by) {
+    if (ModalRoute.of(context)?.isCurrent == false) return; // covered by another screen
+    final first = _homeIsNow ? -1 : 0;
+    setState(() => _selectedNavTab = first + (_selectedNavTab - first + by) % (4 - first));
+  }
 
   @override
   void initState() {
@@ -196,6 +205,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       if (mounted) _handleIncomingPayload(payload);
     });
     unawaited(WidgetSyncService.instance.attachWatch());
+    // Home-screen chart wheel: Android redraws (now with the vault open), iOS re-renders its timeline.
+    unawaited(ChartWheelWidgetSync.instance.refresh().catchError((_) => false));
     final initial =
         await ParabolaPlatformService.instance.consumeInitialIncoming();
     if (initial != null && mounted) {
@@ -318,6 +329,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (mounted) await _loadCases();
             return;
           }
+        }
+        if (rawShare.startsWith('parabola://v1/wheel-widget')) {
+          await Navigator.pushNamed(context, '/wheel_widget');
+          return;
         }
         if (rawShare.startsWith('parabola://v1/timeline')) {
           await Navigator.pushNamed(context, '/timeline');
@@ -1521,12 +1536,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     iconColor: AppTheme.warning,
                     label: l10n.shellMenuReportProblem,
                   ),
-                  themedMenuItem(
-                    value: 'donate',
-                    icon: PIcons.volunteer_activism_rounded,
-                    iconColor: AppTheme.secondary,
-                    label: l10n.shellSupportParabola,
-                  ),
+                  if (!AppEdition.isSteam)
+                    themedMenuItem(
+                      value: 'donate',
+                      icon: PIcons.volunteer_activism_rounded,
+                      iconColor: AppTheme.secondary,
+                      label: l10n.shellSupportParabola,
+                    ),
                   themedMenuItem(
                     value: 'qr_import',
                     icon: PIcons.qr_code_scanner_rounded,
@@ -2748,14 +2764,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
         IosGroupedCard(
           header: _l.shellSettingsAboutHeader,
           children: [
-            IosGroupedRow(
-              key: const Key('settings_support_row'),
-              icon: PIcons.volunteer_activism_rounded,
-              iconBgColor: const Color(0xFFFF375F),
-              title: _l.shellSupportParabola,
-              subtitle: _l.shellSetSupportSub,
-              onTap: () => showSupportParabolaSheet(context),
-            ),
+            if (!AppEdition.isSteam)
+              IosGroupedRow(
+                key: const Key('settings_support_row'),
+                icon: PIcons.volunteer_activism_rounded,
+                iconBgColor: const Color(0xFFFF375F),
+                title: _l.shellSupportParabola,
+                subtitle: _l.shellSetSupportSub,
+                onTap: () => showSupportParabolaSheet(context),
+              ),
             // The reasoning for ads lives on the website, not in the app (ad
             // network rules forbid in-app "support us" wording near ads).
             if (AppEdition.isStore && !AdEditionPolicy.inIndia)

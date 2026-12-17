@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../ffi_bridge.dart';
 import '../l10n/parabola_l10n.dart';
+import '../desktop_widget/desktop_widget_host.dart';
 import '../services/platform_service.dart';
 import '../services/widget_sync_service.dart';
 import '../theme.dart';
@@ -320,6 +321,21 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           title: Text(_l.setWsTitle),
           actions: [
             const LanguageQuickToggleButton(),
+            if (Platform.isAndroid || Platform.isIOS)
+              IconButton(
+                key: const Key('widget_studio_wheel_widget_btn'),
+                tooltip: _l.wwTitle,
+                icon: const Icon(PIcons.widgets_rounded),
+                onPressed: () => Navigator.of(context).pushNamed('/wheel_widget'),
+              ),
+            if (DesktopWidgetHost.isDesktop)
+              IconButton(
+                key: const Key('widget_studio_desktop_widget_btn'),
+                tooltip: _l.lwStudioEntry,
+                icon: const Icon(PIcons.widgets_rounded),
+                onPressed: () =>
+                    Navigator.of(context).pushNamed('/desktop_widgets'),
+              ),
             IconButton(
               key: const Key('widget_studio_sync_all_btn'),
               tooltip: _l.setWsSyncAllTooltip,

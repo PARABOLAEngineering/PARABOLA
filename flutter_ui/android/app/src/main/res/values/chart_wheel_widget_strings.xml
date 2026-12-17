@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chart_wheel_widget_label">PARABOLA Chart wheel</string>
+    <string name="chart_wheel_widget_desc">Your chart or the sky now, with live transits</string>
+    <string name="chart_wheel_widget_placeholder">Chart wheel. Open PARABOLA to set it up.</string>
+</resources>

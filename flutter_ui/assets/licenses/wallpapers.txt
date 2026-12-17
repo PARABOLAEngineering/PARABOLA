@@ -2,7 +2,7 @@ PARABOLA bundled night-sky wallpapers (flutter_ui/assets/wallpapers/)
 
 All eight are works of U.S. federal employees (National Park Service; U.S. Fish &
 Wildlife Service) and are in the public domain in the United States (17 U.S.C. 105).
-Each was re-encoded to JPEG (longest side <= 2048 px, metadata stripped).
+Each was re-encoded to JPEG (longest side <= 3840 px, metadata stripped).
 Licence statements below are as recorded on the Wikimedia Commons file page
 on 2026-11-28.
 

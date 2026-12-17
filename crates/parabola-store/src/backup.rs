@@ -753,6 +753,33 @@ fn collect_vault_paths_in_root(
 
     if scope.is_selective() {
         paths.retain(|(rel, _)| path_matches_scope(rel, scope));
+        // A linked chart is stored in its home case: bring that chart along (with the
+        // home case.toml, so the link still finds it after a restore).
+        let cases_root = vault_root.join("cases");
+        let in_scope: Vec<String> = paths
+            .iter()
+            .filter_map(|(rel, _)| {
+                let parts: Vec<&str> = rel.split('/').collect();
+                (parts.len() == 3 && parts[0] == "cases" && parts[2] == "case.toml")
+                    .then(|| parts[1].to_string())
+            })
+            .collect();
+        for cid in in_scope {
+            for link in crate::cases::case_chart_links_in_dir(&cases_root, &cid) {
+                if !scope.chart_ids.is_empty() && !scope.chart_ids.contains(&link.chart_id) {
+                    continue;
+                }
+                for rel in [
+                    format!("cases/{}/charts/{}.toml", link.case_id, link.chart_id),
+                    format!("cases/{}/case.toml", link.case_id),
+                ] {
+                    let abs = vault_root.join(&rel);
+                    if is_safe_backup_rel_path(&rel) && abs.is_file() && !paths.iter().any(|(r, _)| *r == rel) {
+                        paths.push((rel, abs));
+                    }
+                }
+            }
+        }
         let has_item_filters = !scope.chart_ids.is_empty()
             || !scope.note_ids.is_empty()
             || !scope.zr_ids.is_empty()
@@ -839,23 +866,26 @@ fn collect_vault_entries_scoped_in_root(
         raw_blobs.push((rel, bytes));
     }
 
-    // Chart-scoped backups drop case media; a chart's own photo still travels.
-    if include_media && !scope.chart_ids.is_empty() {
+    // Chart-scoped backups (and linked charts' home cases) drop case media; a
+    // chart's own photo still travels.
+    if include_media {
         let cases_root = vault_root.join("cases");
-        let case_ids: BTreeSet<String> = entries
-            .iter()
-            .filter_map(|e| {
-                let parts: Vec<&str> = e.rel_path.split('/').collect();
-                (parts.len() == 4 && parts[0] == "cases" && parts[2] == "charts").then(|| parts[1].to_string())
-            })
-            .collect();
-        for cid in case_ids {
+        let mut case_charts: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for e in &entries {
+            let parts: Vec<&str> = e.rel_path.split('/').collect();
+            if parts.len() == 4 && parts[0] == "cases" && parts[2] == "charts" {
+                if let Some(stem) = parts[3].strip_suffix(".toml") {
+                    case_charts.entry(parts[1].to_string()).or_default().push(stem.to_string());
+                }
+            }
+        }
+        for (cid, chart_ids) in case_charts {
             let manifest_rel = format!("cases/{cid}/media/manifest.toml");
             if entries.iter().any(|e| e.rel_path == manifest_rel) {
                 continue;
             }
             let Some((items, manifest)) =
-                crate::cases::chart_photo_media_for_backup(&cases_root, &cid, &scope.chart_ids)
+                crate::cases::chart_photo_media_for_backup(&cases_root, &cid, &chart_ids)
             else {
                 continue;
             };
@@ -2246,6 +2276,50 @@ pub fn get_backup_system_status_in_root(vault_root: &Path) -> BackupSystemStatus
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn case_scoped_backup_keeps_linked_chart_and_its_photo() {
+        use crate::cases::*;
+        let tmp = std::env::temp_dir().join(format!("parabola_backup_links_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let (src, dst) = (tmp.join("src"), tmp.join("dst"));
+        let root = src.join("cases");
+        let chart = CaseChartInput {
+            label: "Gran".to_string(),
+            role: "natal".to_string(),
+            year: 1940,
+            month: Some(5),
+            day: Some(6),
+            time_type: "NOON".to_string(),
+            ..Default::default()
+        };
+        let home = create_case_in_dir(&root, "Gran", "person", "", vec![], None, Some(chart)).unwrap();
+        let gran = home.charts[0].id.clone();
+        let png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+        let h = attach_case_media_bytes_in_dir(&root, &home.id, "gran.png", png, "").unwrap();
+        set_chart_photo_in_dir(&root, &home.id, &gran, Some(&h.media[0].id), "Gran").unwrap();
+        let fam = create_case_in_dir(&root, "Family", "family", "", vec![], None, None).unwrap();
+        link_chart_to_case_in_dir(&root, &fam.id, &home.id, &gran).unwrap();
+
+        let archive = tmp.join("fam.parabola-backup");
+        let scope = BackupScope { case_ids: vec![fam.id.clone()], include_preferences: false, ..Default::default() };
+        create_vault_backup_with_options_in_root(
+            &src, Some(&archive.to_string_lossy()), Some("Family only"), Some(true), Some("manual_file"),
+            Some(scope), None,
+        )
+        .unwrap();
+        restore_vault_backup_in_root(&dst, &archive.to_string_lossy(), RestoreMode::Merge).unwrap();
+
+        let restored = get_case_in_dir(&dst.join("cases"), &fam.id).unwrap();
+        assert_eq!(restored.charts.len(), 1);
+        let c = &restored.charts[0];
+        assert_eq!((c.label.as_str(), c.linked_from_case_id.as_deref()), ("Gran", Some(home.id.as_str())));
+        assert!(export_chart_photo_in_dir(&dst.join("cases"), &fam.id, &gran).unwrap().is_some());
+        // Restoring into the original vault reuses the home case instead of duplicating it.
+        restore_vault_backup_in_root(&src, &archive.to_string_lossy(), RestoreMode::Merge).unwrap();
+        assert_eq!(list_cases_in_dir(&root).len(), 2);
+        let _ = fs::remove_dir_all(&tmp);
+    }
 
     fn seed_test_vault(root: &Path) {
         let case_a = root.join("cases/case_alpha");

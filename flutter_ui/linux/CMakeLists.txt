@@ -46,6 +46,11 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_definitions(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:NDEBUG>")
 endfunction()
 
+# Newer GLib headers otherwise pull in symbols (2.80's g_once_init_enter_pointer)
+# that Steam's runtime and older distributions lack, and the app does not start.
+add_compile_definitions(GLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
+  GLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_66)
+
 # Flutter library and tool build rules.
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
@@ -53,6 +58,17 @@ add_subdirectory(${FLUTTER_MANAGED_DIR})
 # System-level dependencies.
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
+# Optional: desktop chart widgets go on the Wayland layer-shell BOTTOM layer when
+# gtk-layer-shell is available (docs/LIVE_CHART_WIDGET.md). Builds without it fall
+# back to an undecorated keep-below window.
+option(PARABOLA_DISABLE_LAYER_SHELL "Build without gtk-layer-shell support" OFF)
+# `flutter build` cannot pass CMake options, so packaging sets the environment.
+if(DEFINED ENV{PARABOLA_DISABLE_LAYER_SHELL})
+  set(PARABOLA_DISABLE_LAYER_SHELL ON)
+endif()
+if(NOT PARABOLA_DISABLE_LAYER_SHELL)
+  pkg_check_modules(GTK_LAYER_SHELL IMPORTED_TARGET gtk-layer-shell-0)
+endif()
 
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")

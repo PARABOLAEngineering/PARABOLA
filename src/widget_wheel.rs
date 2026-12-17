@@ -844,6 +844,137 @@ pub fn render_chart_wheel_timeline(
     render_chart_wheel_timeline_in_root(&crate::ui_theme::resolve_vault_root_dir(), req, jds, count, step_minutes)
 }
 
+// ─── Desktop chart-widget configs (vault/widgets/desktop_wheels.json) ───────────
+
+fn default_px() -> u32 {
+    360
+}
+fn default_opacity() -> f64 {
+    1.0
+}
+fn default_refresh() -> String {
+    "live".to_string()
+}
+fn default_refresh_seconds() -> u32 {
+    60
+}
+fn default_anchor() -> String {
+    "top_right".to_string()
+}
+fn default_margin() -> i32 {
+    48
+}
+
+/// One desktop widget window (its own process: `--parabola-widget=<id>`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DesktopChartWidget {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub case_id: Option<String>,
+    #[serde(default)]
+    pub chart_id: Option<String>,
+    #[serde(default = "default_true")]
+    pub transits: bool,
+    #[serde(default = "default_true")]
+    pub aspects: bool,
+    #[serde(default = "default_px")]
+    pub size_px: u32,
+    #[serde(default = "default_opacity")]
+    pub opacity: f64,
+    /// "live" | "interval"
+    #[serde(default = "default_refresh")]
+    pub refresh: String,
+    #[serde(default = "default_refresh_seconds")]
+    pub refresh_seconds: u32,
+    /// "top_left" | "top_right" | "bottom_left" | "bottom_right" | "center"
+    #[serde(default = "default_anchor")]
+    pub anchor: String,
+    #[serde(default = "default_margin")]
+    pub margin_x: i32,
+    #[serde(default = "default_margin")]
+    pub margin_y: i32,
+    /// Monitor index; `None` = the primary monitor.
+    #[serde(default)]
+    pub monitor: Option<i32>,
+    #[serde(default)]
+    pub theme: Option<String>,
+}
+
+impl DesktopChartWidget {
+    pub fn sanitized(mut self) -> Self {
+        self.id = self.id.trim().chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-').collect();
+        if self.id.is_empty() {
+            self.id = format!("desk_{}", Utc::now().timestamp_millis());
+        }
+        self.size_px = self.size_px.clamp(MIN_WHEEL_PX, MAX_WHEEL_PX);
+        self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.2, 1.0) } else { 1.0 };
+        if self.refresh != "interval" {
+            self.refresh = "live".to_string();
+        }
+        self.refresh_seconds = self.refresh_seconds.clamp(5, 86_400);
+        if !matches!(self.anchor.as_str(), "top_left" | "top_right" | "bottom_left" | "bottom_right" | "center") {
+            self.anchor = default_anchor();
+        }
+        self.margin_x = self.margin_x.clamp(0, 10_000);
+        self.margin_y = self.margin_y.clamp(0, 10_000);
+        self.case_id = self.case_id.filter(|c| !c.trim().is_empty());
+        self
+    }
+}
+
+#[derive(Default, Serialize, Deserialize)]
+struct DesktopWidgetFile {
+    #[serde(default)]
+    widgets: Vec<DesktopChartWidget>,
+}
+
+fn desktop_file(vault_root: &Path) -> std::path::PathBuf {
+    vault_root.join("widgets").join("desktop_wheels.json")
+}
+
+pub fn list_desktop_chart_widgets_in_root(vault_root: &Path) -> Vec<DesktopChartWidget> {
+    std::fs::read_to_string(desktop_file(vault_root))
+        .ok()
+        .and_then(|raw| serde_json::from_str::<DesktopWidgetFile>(&raw).ok())
+        .map(|f| f.widgets)
+        .unwrap_or_default()
+}
+
+fn write_desktop_widgets(vault_root: &Path, widgets: Vec<DesktopChartWidget>) -> Result<(), String> {
+    let path = desktop_file(vault_root);
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| format!("Failed creating widgets dir: {e}"))?;
+    }
+    let raw = serde_json::to_string_pretty(&DesktopWidgetFile { widgets }).map_err(|e| e.to_string())?;
+    std::fs::write(path, raw).map_err(|e| format!("Failed writing desktop widgets: {e}"))
+}
+
+pub fn save_desktop_chart_widget_in_root(vault_root: &Path, w: DesktopChartWidget) -> Result<DesktopChartWidget, String> {
+    let clean = w.sanitized();
+    let mut all = list_desktop_chart_widgets_in_root(vault_root);
+    match all.iter_mut().find(|x| x.id == clean.id) {
+        Some(slot) => *slot = clean.clone(),
+        None => all.push(clean.clone()),
+    }
+    write_desktop_widgets(vault_root, all)?;
+    Ok(clean)
+}
+
+pub fn delete_desktop_chart_widget_in_root(vault_root: &Path, id: &str) -> Result<bool, String> {
+    let mut all = list_desktop_chart_widgets_in_root(vault_root);
+    let before = all.len();
+    all.retain(|w| w.id != id);
+    if all.len() == before {
+        return Ok(false);
+    }
+    write_desktop_widgets(vault_root, all)?;
+    Ok(true)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -965,6 +1096,21 @@ mod tests {
         assert!(frames[0].png_base64.is_empty() && !frames[0].planets.is_empty());
         let stepped = render_chart_wheel_timeline_in_root(&tmp.0, &req, None, Some(3), Some(30.0)).unwrap();
         assert!((stepped[2].generated_jd - JD - 1.0 / 24.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn desktop_widget_configs_round_trip_and_sanitize() {
+        let tmp = Tmp::new("desk");
+        let w: DesktopChartWidget = serde_json::from_str(r#"{"title":"Ada","caseId":"c1","sizePx":5000,"opacity":0,"refresh":"bogus","anchor":"left"}"#).unwrap();
+        let saved = save_desktop_chart_widget_in_root(&tmp.0, w).unwrap();
+        assert!(saved.id.starts_with("desk_"));
+        assert_eq!((saved.size_px, saved.opacity, saved.refresh.as_str(), saved.anchor.as_str()), (MAX_WHEEL_PX, 0.2, "live", "top_right"));
+        assert!(saved.transits);
+        let again = save_desktop_chart_widget_in_root(&tmp.0, DesktopChartWidget { size_px: 400, ..saved.clone() }).unwrap();
+        let all = list_desktop_chart_widgets_in_root(&tmp.0);
+        assert_eq!(all, vec![again]);
+        assert!(delete_desktop_chart_widget_in_root(&tmp.0, &saved.id).unwrap());
+        assert!(list_desktop_chart_widgets_in_root(&tmp.0).is_empty());
     }
 
     #[test]

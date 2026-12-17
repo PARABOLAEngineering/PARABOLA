@@ -18,8 +18,9 @@ echo "==> 4/4 Black-box parity against upstream Swiss Ephemeris (pinned, unmodif
 "$ROOT_DIR/scripts/rust_tool.sh" build --release -p laminar_one --quiet
 rustc -O --edition 2021 "$ROOT_DIR/parity_bench/edge_case_parity.rs" -ldl \
   -o "$ROOT_DIR/parity_bench/edge_case_parity_local"
+case "$(uname -s)" in Darwin) LIB_EXT=dylib ;; *) LIB_EXT=so ;; esac
 PARABOLA_QUIET="${PARABOLA_QUIET:-1}" \
-PARABOLA_NEW_SO="${PARABOLA_NEW_SO:-$ROOT_DIR/target/release/liblaminar_one.so}" \
+PARABOLA_NEW_SO="${PARABOLA_NEW_SO:-$ROOT_DIR/target/release/liblaminar_one.$LIB_EXT}" \
 PARABOLA_NEW_EPHE="${PARABOLA_NEW_EPHE:-$ROOT_DIR/core/LaminarOne/ephe}" \
   "$ROOT_DIR/parity_bench/edge_case_parity_local"
 

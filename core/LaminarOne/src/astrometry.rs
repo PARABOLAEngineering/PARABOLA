@@ -40,11 +40,11 @@ use crate::time::{
 };
 
 pub const C_AUD: f64 = 173.144_632_674_240_34;
-const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
+pub(crate) const GM_SUN_AU3_D2: f64 = 2.959_122_082_855_911e-4;
 const GM_EARTH_MOON_AU3_D2: f64 = 8.997_011_390_2e-10;
 /// legacy engine `EARTH_MOON_MRAT` (AA 2006, K7).
-const EARTH_MOON_MRAT: f64 = 1.0 / 0.012_300_038_3;
-const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
+pub(crate) const EARTH_MOON_MRAT: f64 = 1.0 / 0.012_300_038_3;
+pub(crate) const TWO_GM_SUN_OVER_C2: f64 = 1.974_125_743_36e-8;
 const TWO_GM_JUP_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 1047.3486;
 const TWO_GM_SAT_OVER_C2: f64 = TWO_GM_SUN_OVER_C2 / 3497.898;
 pub(crate) const AU_KM: f64 = 149_597_870.7;
@@ -139,7 +139,7 @@ fn site_icrs_au(jd_ut: f64, jd_tt: f64, snap: crate::cache::CachedStateSnapshot)
 
 /// Gravitational 1PN light deflection around a massive body `(body_p, factor = 2GM/c^2)` in ICRS.
 #[inline]
-fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) -> [f64; 3] {
+pub(crate) fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) -> [f64; 3] {
     let q_mag = norm3(q_vec);
     let e_mag = norm3(e_vec);
     if q_mag < 1e-8 || e_mag < 1e-8 {
@@ -175,7 +175,7 @@ fn apply_deflection(u: [f64; 3], q_vec: [f64; 3], e_vec: [f64; 3], factor: f64) 
 
 /// Exact special-relativistic Lorentz stellar/planetary aberration.
 #[inline]
-fn apply_aberration(u: [f64; 3], v_obs: [f64; 3]) -> [f64; 3] {
+pub(crate) fn apply_aberration(u: [f64; 3], v_obs: [f64; 3]) -> [f64; 3] {
     let beta = scale3(v_obs, 1.0 / C_AUD);
     let b2 = dot3(beta, beta);
     if b2 < 1e-24 {
@@ -1132,7 +1132,7 @@ fn lunar_intp_apsis(
 
 /// legacy engine `GEOGCONST * (1 + 1/EARTH_MOON_MRAT)` in AU³/day²
 /// (`swecl.c`/`sweph.c` osculating-lunar-element constant).
-const GM_EARTH_MOON_OSC: f64 = 8.997_011_686_185_512e-10;
+pub(crate) const GM_EARTH_MOON_OSC: f64 = 8.997_011_686_185_512e-10;
 
 /// Ecliptic (true, of date) geocentric Moon position/velocity used by
 /// `swi_plan_for_osc_elem()`: ICRS state, optional retarded light-time position,
@@ -1234,11 +1234,12 @@ fn osculating_ecl_point(state: [f64; 6], is_apog: bool) -> [f64; 3] {
     scale3(node, (p / denom).max(1e-6))
 }
 
-/// True lunar node / osculating apogee from an ecliptic state, using the
-/// reference's step policy: `NODE_CALC_INTV` (1e-4 d) for the numerical
-/// ephemerides and `NODE_CALC_INTV_MOSH` (0.1 d) for the analytic Moshier
-/// Moon, whose velocity is not the exact derivative of its position, so the
-/// osculating point jitters below the 0.1 d scale.
+/// Step (days) for the speeds of the Moon's osculating node and apsides. The packed Moon has
+/// tiny velocity steps where its 4-day segments join (0h TDB); a 1e-4 d step turned them into
+/// speed errors up to 0.24 deg/day there. 0.01 d differs by < 1e-5 deg/day elsewhere.
+const LUNAR_OSC_STEP: f64 = 0.01;
+
+/// True lunar node / osculating apogee from an ecliptic state.
 fn lunar_osc_point(
     t_tt: f64,
     is_apog: bool,
@@ -1246,7 +1247,7 @@ fn lunar_osc_point(
     iflag: i32,
     snap: crate::cache::CachedStateSnapshot,
 ) -> Result<([f64; 3], [f64; 3]), String> {
-    let dt = 0.000_1;
+    let dt = LUNAR_OSC_STEP;
     let p = osculating_ecl_point(lunar_osc_state_ecl(t_tt, iflag, snap)?, is_apog);
     let v = if want_speed {
         let pm = osculating_ecl_point(lunar_osc_state_ecl(t_tt - dt, iflag, snap)?, is_apog);
@@ -1470,7 +1471,8 @@ fn compute_lunar_point(
     } else {
         let (mut sph, mut vsph) = cart_to_sph_vel(pos_out, vel_out);
         if ipl as u32 == SE_MEAN_NODE || ipl as u32 == SE_TRUE_NODE {
-            if !want_eq && !want_sidereal {
+            // Documented: in J2000 coordinates the node of date keeps its small latitude.
+            if !want_eq && !want_sidereal && !want_j2k {
                 sph[1] = 0.0;
                 vsph[1] = 0.0;
             }
@@ -1537,6 +1539,12 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
     }
     if (eff_flag & (SEFLG_J2000 | SEFLG_SIDEREAL)) != 0 {
         eff_flag |= SEFLG_NONUT;
+    }
+    // Incompatible centres: topocentric wins over both others, barycentric over heliocentric.
+    if (eff_flag & SEFLG_TOPOCTR) != 0 {
+        eff_flag &= !(SEFLG_HELCTR | SEFLG_BARYCTR);
+    } else if (eff_flag & SEFLG_BARYCTR) != 0 {
+        eff_flag &= !SEFLG_HELCTR;
     }
     if ipl != SE_ECL_NUT {
         if (eff_flag & (SEFLG_BARYCTR | SEFLG_TRUEPOS)) != 0 {
@@ -1616,7 +1624,13 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
             | SE_INTP_APOG
             | SE_INTP_PERG
     ) {
-        let (xx, rf) = compute_lunar_point(jd_ut, jd_tt, ipl, eff_flag as i32, snap)?;
+        // Documented: lunar nodes and apsides have no heliocentric or barycentric position;
+        // the coordinates are zero and no error is raised.
+        let (xx, rf) = if (eff_flag & (SEFLG_HELCTR | SEFLG_BARYCTR)) != 0 {
+            ([0.0; 6], (eff_flag | SEFLG_NOGDEFL | SEFLG_NOABERR) as i32)
+        } else {
+            compute_lunar_point(jd_ut, jd_tt, ipl, eff_flag as i32, snap)?
+        };
         record_pos_miss_and_store(key, PosVal { xx, ret_flag: rf });
         return Ok((xx, adjust_ret(rf)));
     }
@@ -1725,7 +1739,7 @@ pub fn calc_internal(jd: f64, is_ut: bool, ipl: i32, iflag: i32) -> Result<([f64
 }
 
 #[inline]
-fn transform_icrs_to_requested(
+pub(crate) fn transform_icrs_to_requested(
     v_icrs: [f64; 3],
     jd_tt: f64,
     flag_u: u32,
@@ -2395,7 +2409,7 @@ const NODAPS_EL_SEMA: [[f64; 4]; 8] = [
     [30.110386869, -0.0000001663, 0.00000000069, 0.0],
 ];
 /* Ratios of mass of Sun to masses of the planets */
-const NODAPS_PLMASS: [f64; 9] = [
+pub(crate) const NODAPS_PLMASS: [f64; 9] = [
     6_023_600.0,
     408_523.719,
     328_900.5,
@@ -2694,9 +2708,10 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     let want_sid = (flag_u & SEFLG_SIDEREAL) != 0;
     // The reference's sidereal nod/aps path works on the mean ecliptic: it
     // suppresses nutation in the output frame as well as in the ayanamsha.
-    let nonut = (flag_u & SEFLG_NONUT) != 0 || want_sid;
-    let want_speed = (flag_u & SEFLG_SPEED) != 0;
+    // J2000 output has no nutation either, whether or not SEFLG_NONUT is given.
     let want_j2k = (flag_u & SEFLG_J2000) != 0;
+    let nonut = (flag_u & SEFLG_NONUT) != 0 || want_sid || want_j2k;
+    let want_speed = (flag_u & SEFLG_SPEED) != 0;
     let is_helio = (flag_u & SEFLG_HELCTR) != 0;
     let is_bary = (flag_u & SEFLG_BARYCTR) != 0;
     let is_moseph = (flag_u & SEFLG_MOSEPH_LEGACY_BIT) != 0;
@@ -2790,8 +2805,16 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     // barycentric-ellipse threshold (`swe_calc(tjd_et, ipli, iflg0)` x[2]).
     let helio_dist = if is_moon {
         norm3(moon_geo_p)
-    } else {
+    } else if (ipli as u32) == SE_EARTH {
         norm3(sub3(earth_p, sun_p_icrs))
+    } else {
+        match eval_body_ssb_icrs(ipli, tdb, flag_u as i32) {
+            Ok((p, _, _)) => norm3(sub3(p, sun_p_icrs)),
+            Err(e) => {
+                write_c_err(serr, &e);
+                return -1;
+            }
+        }
     };
     let use_bar = is_bar && !is_moon && helio_dist > 6.0;
 
@@ -2834,7 +2857,7 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
         if is_true && !nonut {
             p = mat3_apply(&rot_x(-fd.deps), p);
         }
-        p = mat3_apply(&rot_x(-eps_out), p);
+        p = mat3_apply(&rot_x(-eps_date), p); // the raw points are on the ecliptic of date
         if is_true && !nonut {
             p = mat3_apply(&mat3_transpose(&fd.nut), p);
         }
@@ -2938,10 +2961,8 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
                 (sub3(bp, sp), sub3(bv, sv))
             }
         };
-        // `swe_calc(..., SEFLG_J2000)` has already applied frame bias, and
-        // `swi_plan_for_osc_elem()` applies it a second time.
-        let mut rp = mat3_apply(&bias_orbit, mat3_apply(&bias_orbit, orb.0));
-        let mut rv = mat3_apply(&bias_orbit, mat3_apply(&bias_orbit, orb.1));
+        let mut rp = mat3_apply(&bias_orbit, orb.0);
+        let mut rv = mat3_apply(&bias_orbit, orb.1);
         let fd_t = get_or_eval_frame(t, snap.prec_model, snap.nut_model, snap.bias_model);
         let p_mat_t = crate::frames::precession_j2000_to_date_matrix(t, snap.prec_model);
         rp = mat3_apply(&p_mat_t, rp);
@@ -3122,8 +3143,10 @@ pub unsafe extern "C" fn swe_nod_aps_ut(
     // all coordinate systems/flags stay consistent.
     let mut speeds = [[0.0f64; 3]; 4];
     if want_speed {
-        let dt = if is_moon {
-            NODAPS_NODE_CALC_INTV
+        let dt = if is_moon && (flag_u & SEFLG_TOPOCTR) == 0 {
+            LUNAR_OSC_STEP
+        } else if is_moon {
+            NODAPS_NODE_CALC_INTV // diurnal parallax curves too fast for the wider step
         } else {
             NODAPS_NODE_CALC_INTV * 10.0 * helio_dist
         };

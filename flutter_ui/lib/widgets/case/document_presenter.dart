@@ -379,6 +379,7 @@ class _DocumentPresenterState extends State<DocumentPresenter> {
     );
     return Focus(
       autofocus: true,
+      skipTraversal: true, // holds the keys for the page; not a stop itself
       onKeyEvent: _onKey,
       child: Scaffold(
         backgroundColor: AppTheme.background,

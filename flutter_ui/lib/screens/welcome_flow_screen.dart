@@ -203,6 +203,7 @@ class _WelcomeFlowScreenState extends State<WelcomeFlowScreen>
                   },
                   child: Focus(
                     autofocus: true,
+                    skipTraversal: true, // holds the keys for the page; not a stop itself
                     child: Column(
                       children: [
                         _TopBar(

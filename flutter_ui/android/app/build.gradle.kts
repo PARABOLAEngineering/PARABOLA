@@ -151,6 +151,9 @@ flutter {
 
 dependencies {
     implementation("com.google.zxing:core:3.5.3")
+    // JVM unit tests only (ChartWheelLogicTest); same versions as :wear, nothing ships.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
 }
 
 val buildRustAndroidJni by tasks.registering(Exec::class) {
@@ -252,9 +255,8 @@ androidComponents {
             required.set(variant.buildType == "release")
             asteroidCatalog.set(rootProject.file("../../core/LaminarOne/ephe/mpcorb.bin"))
             bundleAsteroids.set(variant.buildType == "debug")
-            inputs.file(asteroidCatalog).optional()
-            // Re-stage whenever the packed blob changes.
-            inputs.file(blob).optional()
+            // Re-stage whenever either file changes. `files`, not `file`: both may be missing.
+            inputs.files(asteroidCatalog, blob)
         }
         variant.sources.assets?.addGeneratedSourceDirectory(stage, StageEphemerisAsset::outputDir)
     }

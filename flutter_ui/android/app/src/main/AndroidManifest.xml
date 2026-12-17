@@ -20,6 +20,7 @@
          ARC++/ARCVM windows. Mouse and keyboard are always assumed present. -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <!-- The Wi-Fi permissions (LAN sync) would otherwise imply a required Wi-Fi radio and hide
          the app from Ethernet-only TV boxes and other Wi-Fi-less devices on Play. -->
@@ -34,15 +35,25 @@
         android:localeConfig="@xml/locales_config"
         android:resizeableActivity="true"
         android:supportsRtl="true">
+        <!-- Meta Quest runs the app as a resizable 2D panel; phones ignore this. -->
+        <meta-data
+            android:name="com.oculus.supportedDevices"
+            android:value="quest2|questpro|quest3|quest3s" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
             android:theme="@style/LaunchTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:configChanges="orientation|keyboardHidden|keyboard|navigation|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
+            <!-- First size of a floating window (Quest panel, Chromebook, desktop mode):
+                 wide enough for the two-column chart. Full-screen phones ignore it. -->
+            <layout
+              android:defaultWidth="1024dp"
+              android:defaultHeight="640dp"
+              android:gravity="center" />
             <meta-data
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
@@ -224,6 +235,24 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/parabola_widget_large_info" />
+        </receiver>
+        <!-- Chart wheel (ChartWheelWidget.kt). The extra actions are protected system
+             broadcasts that redraw it and re-arm its alarm. -->
+        <receiver
+            android:name=".ParabolaChartWheelWidgetProvider"
+            android:exported="true"
+            android:label="@string/chart_wheel_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/parabola_chart_wheel_widget_info" />
         </receiver>
     </application>
     <queries>

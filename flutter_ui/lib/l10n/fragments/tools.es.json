@@ -415,6 +415,8 @@
   "toolPlanTapToSetObserverHorizonLocation": "Toca para fijar la ubicación del observador",
   "toolPlanCastPlanetariumToWideDisplay": "Enviar el planetario a una pantalla grande",
   "toolPlanChartsInThisCase": "Cartas de este caso",
+  "toolPlanStandInside": "Entrar en este cielo",
+  "toolPlanSkyAppMissing": "PARABOLA Sky no está instalada en este dispositivo.",
   "toolPlanResetCameraView": "Restablecer la vista de cámara",
   "toolPlanNightSky": "CIELO NOCTURNO",
   "toolPlanSolarSystem": "SISTEMA SOLAR",

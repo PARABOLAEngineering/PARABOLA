@@ -203,6 +203,11 @@ parabola_edition_flutter_args() {
     "--dart-define=PARABOLA_VERSION=$(parabola_version_name)" \
     "--dart-define=PARABOLA_BUILD_NUMBER=$(parabola_build_number)" \
     "--dart-define=PARABOLA_GIT_SHA=$(parabola_git_sha)"
+  # Steam: no ads and no donation links (lib/monetization/edition.dart).
+  if [ "${PARABOLA_EDITION:-}" = "steam" ]; then
+    printf '%s\n' "--dart-define=PARABOLA_EDITION=steam"
+    return 0
+  fi
   if [ "${PARABOLA_EDITION:-}" != "store" ]; then
     return 0
   fi

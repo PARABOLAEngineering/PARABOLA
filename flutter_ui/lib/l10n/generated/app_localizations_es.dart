@@ -14157,4 +14157,457 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get printEndUtc => 'Fin (UTC)';
+
+  @override
+  String chartShowBodyAspectLines(String body) {
+    return 'Mostrar las líneas de aspecto de $body';
+  }
+
+  @override
+  String get caseCreateTypeFamily => 'Familia';
+
+  @override
+  String get chartLinkAddExisting => 'Añadir carta existente…';
+
+  @override
+  String get chartLinkAddExistingTitle => 'Añadir una carta de tu bóveda';
+
+  @override
+  String get chartLinkAddExistingIntro =>
+      'La carta se queda en su propio caso y también aparece aquí. Lo que edites en cualquiera de los dos casos cambia la misma carta.';
+
+  @override
+  String get chartLinkSearchLabel => 'Buscar cartas por nombre, caso o fecha';
+
+  @override
+  String get chartLinkNoCharts => 'Todavía no hay otras cartas para añadir.';
+
+  @override
+  String chartLinkNoMatch(String query) {
+    return 'Nada coincide con «$query».';
+  }
+
+  @override
+  String chartLinkPickSubtitle(String caseTitle, String date) {
+    return 'En $caseTitle · $date';
+  }
+
+  @override
+  String chartLinkAdded(String chart, String caseTitle) {
+    return '$chart se añadió a $caseTitle';
+  }
+
+  @override
+  String chartLinkFailed(String error) {
+    return 'No se pudo añadir la carta: $error';
+  }
+
+  @override
+  String get chartLinkAlsoAdd => 'Añadir también a…';
+
+  @override
+  String chartLinkAlsoAddTitle(String chart) {
+    return 'Mostrar $chart también en otro caso';
+  }
+
+  @override
+  String get chartLinkCaseSearchLabel => 'Buscar casos';
+
+  @override
+  String get chartLinkNoCases => 'No hay otro caso al que añadirla.';
+
+  @override
+  String get chartLinkBadge => 'Vinculada';
+
+  @override
+  String chartLinkedFrom(String caseTitle) {
+    return 'Vinculada desde el caso $caseTitle';
+  }
+
+  @override
+  String chartLinkRemove(String chart, String caseTitle) {
+    return 'Quitar $chart de este caso (sigue en $caseTitle)';
+  }
+
+  @override
+  String chartLinkRemoved(String chart) {
+    return '$chart se quitó de este caso';
+  }
+
+  @override
+  String get familyAddMember => 'Añadir familiar';
+
+  @override
+  String get familyNewPerson => 'Persona nueva';
+
+  @override
+  String get familyMemberHint =>
+      'Añade personas de cualquier caso de tu bóveda o crea una carta nueva y luego conéctalas con relaciones.';
+
+  @override
+  String get globePickerTitle => 'Elige un lugar en el globo';
+
+  @override
+  String get globePickerAction => 'Elegir en el globo';
+
+  @override
+  String get globePickerButtonTooltip => 'Busca el lugar en un globo';
+
+  @override
+  String get globePickerIntro =>
+      'Arrastra para girar el globo, pellizca o desplaza para hacer zoom y toca para poner un marcador. También puedes buscar una ciudad o escribir coordenadas.';
+
+  @override
+  String get globePickerSearchLabel => 'Buscar una ciudad';
+
+  @override
+  String globePickerNoMatch(String query) {
+    return 'Ninguna ciudad coincide con “$query”. Toca el globo o escribe coordenadas.';
+  }
+
+  @override
+  String get globePickerGlobeLabel =>
+      'Globo. Las flechas mueven el marcador, más y menos hacen zoom, Intro confirma.';
+
+  @override
+  String get globePickerNoPin => 'Aún no hay marcador';
+
+  @override
+  String get globePickerNoPinHint =>
+      'Toca el globo, busca una ciudad o escribe coordenadas.';
+
+  @override
+  String get globePickerLatLabel => 'Latitud (grados)';
+
+  @override
+  String get globePickerLonLabel => 'Longitud (grados)';
+
+  @override
+  String get globePickerNorth => 'norte';
+
+  @override
+  String get globePickerSouth => 'sur';
+
+  @override
+  String get globePickerEast => 'este';
+
+  @override
+  String get globePickerWest => 'oeste';
+
+  @override
+  String get globePickerHemiN => 'N';
+
+  @override
+  String get globePickerHemiS => 'S';
+
+  @override
+  String get globePickerHemiE => 'E';
+
+  @override
+  String get globePickerHemiW => 'O';
+
+  @override
+  String get globePickerApplyCoords => 'Ir a las coordenadas';
+
+  @override
+  String get globePickerBadCoords =>
+      'La latitud debe estar entre 0 y 90, y la longitud entre 0 y 180.';
+
+  @override
+  String get globePickerNudgeNorth => 'Mover el marcador al norte';
+
+  @override
+  String get globePickerNudgeSouth => 'Mover el marcador al sur';
+
+  @override
+  String get globePickerNudgeEast => 'Mover el marcador al este';
+
+  @override
+  String get globePickerNudgeWest => 'Mover el marcador al oeste';
+
+  @override
+  String get globePickerZoomIn => 'Acercar';
+
+  @override
+  String get globePickerZoomOut => 'Alejar';
+
+  @override
+  String globePickerNear(String city, String km) {
+    return 'Cerca de $city, $km km';
+  }
+
+  @override
+  String globePickerTimezone(String tz) {
+    return 'Zona horaria: $tz';
+  }
+
+  @override
+  String globePickerSpoken(String lat, String ns, String lon, String ew) {
+    return '$lat° $ns, $lon° $ew';
+  }
+
+  @override
+  String get globePickerUse => 'Usar este lugar';
+
+  @override
+  String get globePickerCancel => 'Cancelar';
+
+  @override
+  String get lwTitle => 'Widgets de carta para el escritorio';
+
+  @override
+  String get lwStudioEntry => 'Widget de carta para el escritorio';
+
+  @override
+  String get lwIntro =>
+      'Una rueda de carta en vivo sobre tu escritorio. Cada widget se abre en su propia ventana pequeña.';
+
+  @override
+  String get lwAdd => 'Añadir widget';
+
+  @override
+  String get lwEdit => 'Editar widget';
+
+  @override
+  String get lwEmpty => 'Aún no hay widgets de escritorio.';
+
+  @override
+  String get lwSkyNow => 'Cielo ahora';
+
+  @override
+  String get lwChart => 'Carta';
+
+  @override
+  String get lwWidgetName => 'Nombre';
+
+  @override
+  String get lwTransits => 'Mostrar tránsitos en un anillo exterior';
+
+  @override
+  String get lwAspects => 'Mostrar líneas de aspectos';
+
+  @override
+  String lwSize(int px) {
+    return 'Tamaño: $px px';
+  }
+
+  @override
+  String lwOpacity(int percent) {
+    return 'Opacidad: $percent %';
+  }
+
+  @override
+  String get lwRefresh => 'Actualización';
+
+  @override
+  String get lwRefreshLive => 'En vivo (cada vez que algo se mueve a la vista)';
+
+  @override
+  String get lwEvery10s => 'Cada 10 segundos';
+
+  @override
+  String get lwEvery30s => 'Cada 30 segundos';
+
+  @override
+  String get lwEvery1m => 'Cada minuto';
+
+  @override
+  String get lwEvery5m => 'Cada 5 minutos';
+
+  @override
+  String get lwEvery15m => 'Cada 15 minutos';
+
+  @override
+  String get lwEvery1h => 'Cada hora';
+
+  @override
+  String get lwPosition => 'Posición';
+
+  @override
+  String get lwAnchorTopLeft => 'Arriba a la izquierda';
+
+  @override
+  String get lwAnchorTopRight => 'Arriba a la derecha';
+
+  @override
+  String get lwAnchorBottomLeft => 'Abajo a la izquierda';
+
+  @override
+  String get lwAnchorBottomRight => 'Abajo a la derecha';
+
+  @override
+  String get lwAnchorCenter => 'Centro';
+
+  @override
+  String lwMarginX(int px) {
+    return 'Distancia al borde lateral: $px px';
+  }
+
+  @override
+  String lwMarginY(int px) {
+    return 'Distancia al borde superior o inferior: $px px';
+  }
+
+  @override
+  String get lwMonitor => 'Pantalla';
+
+  @override
+  String get lwMonitorPrimary => 'Pantalla principal';
+
+  @override
+  String lwMonitorN(int n) {
+    return 'Pantalla $n';
+  }
+
+  @override
+  String get lwSave => 'Guardar';
+
+  @override
+  String get lwCancel => 'Cancelar';
+
+  @override
+  String get lwStart => 'Mostrar en el escritorio';
+
+  @override
+  String get lwStop => 'Cerrar widget';
+
+  @override
+  String get lwDelete => 'Eliminar';
+
+  @override
+  String get lwNotRunning => 'No está abierto';
+
+  @override
+  String lwRunningMode(String mode) {
+    return 'Abierto: $mode';
+  }
+
+  @override
+  String get lwModeLayerShell => 'en la capa del escritorio';
+
+  @override
+  String get lwModeKeepBelow => 'ventana sin bordes debajo de las demás';
+
+  @override
+  String get lwModeUnpositioned =>
+      'ventana sin bordes debajo de las demás (este escritorio decide dónde va)';
+
+  @override
+  String get lwModeDesktopLevel => 'en el nivel del escritorio';
+
+  @override
+  String get lwModeToolWindow =>
+      'ventana sin bordes al fondo, sin botón en la barra de tareas';
+
+  @override
+  String get lwModeUnknown => 'ventana';
+
+  @override
+  String get lwAutostart => 'Abrir al iniciar sesión';
+
+  @override
+  String lwAutostartWritten(String path) {
+    return 'Se añadió al inicio de sesión: $path';
+  }
+
+  @override
+  String get lwAutostartRemoved => 'Se quitó del inicio de sesión.';
+
+  @override
+  String get lwSupportLayerShell =>
+      'Tu escritorio admite widgets en la capa del escritorio (wlr-layer-shell, como KDE Plasma, Sway, Hyprland, niri y COSMIC): el widget queda debajo de tus ventanas.';
+
+  @override
+  String get lwSupportGnome =>
+      'GNOME no permite que las apps pongan ventanas en la capa del escritorio, así que el widget se abre como una ventana sin bordes debajo de las demás.';
+
+  @override
+  String get lwSupportX11 =>
+      'En X11 el widget se abre como una ventana sin bordes debajo de las demás.';
+
+  @override
+  String get lwSupportWindows =>
+      'En Windows el widget es una ventana sin bordes, sin botón en la barra de tareas y debajo de las demás ventanas.';
+
+  @override
+  String get lwSupportMac =>
+      'En macOS el widget queda en el nivel del escritorio en todos los Espacios y no aparece en el Dock ni en el selector de apps.';
+
+  @override
+  String get lwDesktopOnly =>
+      'Los widgets de escritorio están disponibles en Linux, Windows y macOS.';
+
+  @override
+  String get lwMenuRefresh => 'Actualizar ahora';
+
+  @override
+  String get lwMenuTransitsOn => 'Mostrar tránsitos';
+
+  @override
+  String get lwMenuTransitsOff => 'Ocultar tránsitos';
+
+  @override
+  String get lwMenuOpen => 'Abrir en PARABOLA';
+
+  @override
+  String get lwMenuSettings => 'Ajustes del widget';
+
+  @override
+  String get lwMenuClose => 'Cerrar widget';
+
+  @override
+  String get lwWheelHint =>
+      'Pulsa Intro para el menú del widget, R para actualizar y T para mostrar u ocultar los tránsitos.';
+
+  @override
+  String get lwLoading => 'Cargando carta…';
+
+  @override
+  String lwError(String reason) {
+    return 'No se pudo dibujar la carta: $reason';
+  }
+
+  @override
+  String lwStartFailed(String reason) {
+    return 'No se pudo abrir el widget: $reason';
+  }
+
+  @override
+  String get wwTitle => 'Rueda de la carta en la pantalla de inicio';
+
+  @override
+  String get wwIntro =>
+      'Una rueda de la carta grande para tu pantalla de inicio. Agrégala desde la lista de widgets de tu pantalla de inicio y elige aquí qué muestra.';
+
+  @override
+  String get wwLiveAndroid =>
+      'La rueda se vuelve a dibujar cada vez que algo en ella se mueve de forma visible, mientras la pantalla está encendida. Funciona aunque PARABOLA esté cerrado.';
+
+  @override
+  String get wwLiveIos =>
+      'PARABOLA prepara las próximas 12 horas de la rueda cada vez que lo abres. Abre la app al menos dos veces al día para mantenerla al día.';
+
+  @override
+  String get wwPrivacy =>
+      'Cuando la bóveda está bloqueada, el widget muestra el cielo actual, sin nombres.';
+
+  @override
+  String get wwPreview => 'Vista previa';
+
+  @override
+  String get wwSave => 'Guardar y actualizar el widget';
+
+  @override
+  String get wwSaved => 'Widget de la rueda de la carta actualizado.';
+
+  @override
+  String get wwSaveFailed =>
+      'No se pudo actualizar el widget. Inténtalo de nuevo.';
+
+  @override
+  String get toolPlanStandInside => 'Entrar en este cielo';
+
+  @override
+  String get toolPlanSkyAppMissing =>
+      'PARABOLA Sky no está instalada en este dispositivo.';
 }

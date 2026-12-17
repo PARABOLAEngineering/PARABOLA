@@ -15,6 +15,8 @@ import UIKit
 import UniformTypeIdentifiers
 import UserNotifications
 #if canImport(WidgetKit)
+// Without SwiftUI, the iOS 27.3 SDK's PhotosUI+WidgetKit overlay hides PHPicker types.
+import SwiftUI
 import WidgetKit
 #endif
 #if canImport(WatchConnectivity)
@@ -279,8 +281,11 @@ final class ParabolaPlatformManager: NSObject,
         case "getPlatformCapabilities":
             // Same keys as Android; Dart gates camera-only UI and keeps permissive defaults otherwise.
             let os = ProcessInfo.processInfo.operatingSystemVersion
+            var onVision = false
+            if #available(iOS 26.1, *) { onVision = ProcessInfo.processInfo.isiOSAppOnVision }
             result([
                 "platform": "ios",
+                "isVisionPro": onVision,
                 "sdkInt": os.majorVersion,
                 "osVersion": "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
                 "hasCamera": UIImagePickerController.isSourceTypeAvailable(.camera),
@@ -413,7 +418,7 @@ final class ParabolaPlatformManager: NSObject,
             let rawUrl = (args?["url"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             guard let url = URL(string: rawUrl),
                   let scheme = url.scheme?.lowercased(),
-                  scheme == "https" || scheme == "http"
+                  ["https", "http", "parabola-sky"].contains(scheme)
             else {
                 result(false)
                 return
@@ -565,6 +570,29 @@ final class ParabolaPlatformManager: NSObject,
 
         case "setWidgetWallpaper":
             result(writeWidgetWallpaper((call.arguments as? FlutterStandardTypedData)?.data))
+
+        // Chart-wheel widget (ChartWheelWidgetSync in Dart, ParabolaChartWheelWidget in the extension).
+        case "getChartWheelWidgetConfig":
+            result(UserDefaults.standard.string(forKey: chartWheelConfigKey) ?? "{}")
+
+        case "setChartWheelWidgetConfig":
+            UserDefaults.standard.set((call.arguments as? String) ?? "{}", forKey: chartWheelConfigKey)
+            result(true)
+
+        case "chartWheelWidgetInstalled":
+            #if canImport(WidgetKit)
+            if #available(iOS 14.0, *) {
+                WidgetCenter.shared.getCurrentConfigurations { configs in
+                    let placed = (try? configs.get())?.contains { $0.kind == chartWheelWidgetKind } ?? false
+                    DispatchQueue.main.async { result(placed) }
+                }
+                return
+            }
+            #endif
+            result(false)
+
+        case "setChartWheelFrames":
+            result(writeChartWheelFrames(args ?? [:]))
 
         default:
             result(FlutterMethodNotImplemented)
@@ -1857,6 +1885,50 @@ private final class ParabolaLocationRequester: NSObject, CLLocationManagerDelega
         manager.stopUpdatingLocation()
         manager.delegate = nil
         completion(payload)
+    }
+}
+
+private let chartWheelConfigKey = "parabola.chartWheelWidget.config"
+private let chartWheelWidgetKind = "ParabolaChartWheelWidget"
+
+/// Replaces the chart-wheel timeline in the App Group: `Widgets/chart_wheel/<i>_light.png`,
+/// `<i>_dark.png` and `index.json` (`frames: [{date (Unix s), summary, light, dark}]`, `deepLink`).
+private func writeChartWheelFrames(_ payload: [String: Any]) -> Bool {
+    let fm = FileManager.default
+    guard let root = fm.containerURL(
+        forSecurityApplicationGroupIdentifier: "group.science.deptoftheunseen.parabola"
+    ) else { return false }
+    let dir = root.appendingPathComponent("Widgets/chart_wheel", isDirectory: true)
+    let frames = (payload["frames"] as? [[String: Any]]) ?? []
+    do {
+        // Old frames go first, so the folder never mixes two timelines.
+        if fm.fileExists(atPath: dir.path) { try fm.removeItem(at: dir) }
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        var index: [[String: Any]] = []
+        for (i, f) in frames.enumerated() {
+            guard let light = (f["light"] as? FlutterStandardTypedData)?.data,
+                  let dark = (f["dark"] as? FlutterStandardTypedData)?.data,
+                  let ms = (f["date"] as? NSNumber)?.doubleValue else { continue }
+            try light.write(to: dir.appendingPathComponent("\(i)_light.png"), options: .atomic)
+            try dark.write(to: dir.appendingPathComponent("\(i)_dark.png"), options: .atomic)
+            index.append([
+                "date": ms / 1000,
+                "summary": (f["summary"] as? String) ?? "",
+                "light": "\(i)_light.png",
+                "dark": "\(i)_dark.png",
+            ])
+        }
+        let json = try JSONSerialization.data(withJSONObject: [
+            "frames": index,
+            "deepLink": (payload["deepLink"] as? String) ?? "parabola://v1/wheel-widget",
+        ])
+        try json.write(to: dir.appendingPathComponent("index.json"), options: .atomic)
+        #if canImport(WidgetKit)
+        if #available(iOS 14.0, *) { WidgetCenter.shared.reloadTimelines(ofKind: chartWheelWidgetKind) }
+        #endif
+        return true
+    } catch {
+        return false
     }
 }
 

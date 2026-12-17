@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["main", "master", "mistress"]
+    branches: ["DECLASSIFIED", "main", "master", "mistress"]
     paths:
       - "flutter_ui/ios/**"
       - "scripts/build_ios_release.sh"
@@ -53,7 +53,7 @@ env:
 jobs:
   build-ios:
     name: iOS Build & Binary Audit
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - name: Checkout repository
@@ -94,7 +94,9 @@ jobs:
         run: |
           plutil -lint flutter_ui/ios/Runner/Info.plist
           bash -n scripts/build_ios_release.sh scripts/xcode_build_rust_ios.sh
-          flutter analyze --no-pub --no-fatal-infos flutter_ui/lib flutter_ui/test
+          cd flutter_ui
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos lib test
 
       - name: Build unsigned arm64 IPA (with optional XCFramework)
         if: ${{ (inputs.build_mode || 'unsigned-ipa') == 'unsigned-ipa' || (inputs.build_mode || '') == 'all' }}

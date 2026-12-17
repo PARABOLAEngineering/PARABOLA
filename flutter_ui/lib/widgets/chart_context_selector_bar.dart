@@ -8,6 +8,7 @@ import '../services/workspace_tab_manager.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import 'globe_location_picker.dart';
 
 /// Normalized chart context used across standalone analytical views
 /// (`/zr_view`, `/dasha_view`, `/acg_view`, `/lunations_view`, `/observatory`)
@@ -525,6 +526,31 @@ Future<ResolvedChartContext?> showCustomMomentCityDialog(
                         ParabolaBridge().searchCities(q.trim(), limit: 6);
                     setDlg(() => cityHits = hits);
                   },
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const Key('chart_context_globe_btn'),
+                    icon: const Icon(PIcons.public, size: 16),
+                    label: Text(l10n.globePickerAction),
+                    onPressed: () async {
+                      final p = await showGlobeLocationPicker(
+                        ctx,
+                        initialLat: double.tryParse(latCtrl.text.trim()) ?? lat,
+                        initialLon: double.tryParse(lonCtrl.text.trim()) ?? lon,
+                        query: cityCtrl.text.trim(),
+                      );
+                      if (p == null) return;
+                      setDlg(() {
+                        lat = p.lat;
+                        lon = p.lon;
+                        placeName = p.label;
+                        latCtrl.text = p.lat.toStringAsFixed(4);
+                        lonCtrl.text = p.lon.toStringAsFixed(4);
+                        cityHits = const [];
+                      });
+                    },
+                  ),
                 ),
                 if (cityHits.isNotEmpty)
                   Container(

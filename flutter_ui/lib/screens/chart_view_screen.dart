@@ -136,6 +136,8 @@ class ChartViewScreen extends StatefulWidget {
 class _ChartViewScreenState extends State<ChartViewScreen>
     with TickerProviderStateMixin {
   WindingController? _winding;
+  @visibleForTesting
+  WindingController? get windingForTest => _winding;
   TimelineController? _timeline;
   bool _timelineCollapsed = false;
   bool _betaNoticeDismissed = false;
@@ -176,6 +178,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   int? _selectedPlanetIndex;
   int _activeTab = 0; // 0=Planets, 1=Houses, 2=Lots, 3=Aspects, 4=Midpoints, 5=Stars, 6=Dashas
   bool _showAspects = true;
+  Set<String> _hiddenAspectBodies = const {};
   bool _showLots = true;
 
   String? _chartStyleOverride;
@@ -2456,7 +2459,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final delta = signedAngleDiffDeg(_prevPointerLon!, pointerLon);
     _prevPointerLon = pointerLon;
     _unwrappedDragDeltaDeg += delta;
+    _scheduleDragFlush();
+  }
 
+  void _scheduleDragFlush() {
     // Touch screens deliver 120-240 pointer events per second; winding once per
     // frame with the latest angle keeps every frame to a single chart solve.
     if (_dragFlushScheduled) return;
@@ -2496,6 +2502,25 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     }
     HapticFeedback.selectionClick();
   }
+
+  /// Two fingers turning the wheel carry the Moon with them, along the same path
+  /// as dragging it: a quarter turn is about a week.
+  void _onWheelTwistStart() {
+    final w = _winding;
+    if (w == null || w.isDragging) return;
+    final moon = w.planets.indexWhere((p) => (p['id'] as num?)?.toInt() == 1);
+    if (moon >= 0) _onPlanetDragStart(moon, DragStartDetails());
+  }
+
+  void _onWheelTwistUpdate(double clockwiseRad) {
+    if (_draggingPlanetIndex == null) return;
+    final deg = clockwiseRad * 180.0 / math.pi;
+    _unwrappedDragDeltaDeg =
+        _effectiveBaseSettings.wheelDirection == 'clockwise' ? deg : -deg;
+    _scheduleDragFlush();
+  }
+
+  void _onWheelTwistEnd() => _onPlanetDragEnd(DragEndDetails());
 
   void _onPlanetDragEnd(DragEndDetails details) {
     if (!mounted) return;
@@ -3591,19 +3616,30 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
-  void _openBodyCard(int i) {
+  void _openBodyCard(int i, {Rect? anchor}) {
     final w = _winding;
     if (w == null || i >= w.planets.length) return;
     setState(() => _selectedPlanetIndex = i);
     final box = context.findRenderObject() as RenderBox?;
     final c = box == null ? Offset.zero : box.localToGlobal(box.size.center(Offset.zero));
+    final name = '${w.planets[i]['name']}';
     showBodyTooltip(
       context,
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
           aspects: w.aspects,
           hasHouses: w.hasHouses,
-          karaka: w.karakaRoles[w.planets[i]['name']]),
-      anchor: Rect.fromCenter(center: c, width: 2, height: 2),
+          karaka: w.karakaRoles[name]),
+      anchor: anchor ?? Rect.fromCenter(center: c, width: 2, height: 2),
+      aspectLinesShown: !_hiddenAspectBodies.contains(name),
+      // With every aspect line off, a switch for one body would do nothing.
+      onAspectLinesChanged: !_showAspects
+          ? null
+          : (shown) {
+              if (!mounted) return;
+              setState(() => _hiddenAspectBodies = shown
+                  ? ({..._hiddenAspectBodies}..remove(name))
+                  : {..._hiddenAspectBodies, name});
+            },
     );
   }
 
@@ -4310,6 +4346,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         draggingPlanetIndex: forPrint ? null : _draggingPlanetIndex,
                         drawInnerPlanetGlyphs: forPrint,
                         showAspects: _showAspects,
+                        hiddenAspectBodies: _hiddenAspectBodies,
                         showLots: _showLots,
                         showDegreeIndicators:
                             chartDefs.showDegreeIndicatorsDefault,
@@ -5486,11 +5523,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           final maxH = constraints.hasBoundedHeight
               ? constraints.maxHeight - 108.0
               : 540.0;
+          // 720 px leaves room for the controls on a desktop monitor. A wall-sized
+          // window (Vision Pro, Quest, a 4K TV) gives the wheel most of its height.
+          final double roomyWheel = math.max(720.0, maxH * 0.72);
           final availableLeftWidth =
               ((constraints.maxWidth - 52.0) * _desktopChartRatio)
-                  .clamp(240.0, 920.0);
+                  .clamp(240.0, math.max<double>(920.0, roomyWheel));
           final desktopWheelSize =
-              math.min(maxH, availableLeftWidth).clamp(240.0, 720.0);
+              math.min(maxH, availableLeftWidth).clamp(240.0, roomyWheel);
           return Container(
             key: const Key('chart_desktop_wide_layout'),
             padding: const EdgeInsets.all(16),
@@ -5513,11 +5553,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                             baseSize: desktopWheelSize,
                             minSize: 200.0,
                             maxSize: math.min(
-                              900.0,
+                              math.max(900.0, roomyWheel),
                               math.max(240.0, availableLeftWidth - 8.0),
                             ),
                             interactionLocked:
                                 w.isDragging || _draggingPlanetIndex != null,
+                            onTwistStart: _onWheelTwistStart,
+                            onTwistUpdate: _onWheelTwistUpdate,
+                            onTwistEnd: _onWheelTwistEnd,
                             builder: (effectiveSize) => _live(
                               () => _withBetaBadge(
                                 _buildWheelView(w, effectiveSize),
@@ -5610,6 +5653,9 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               maxSize: (constraints.maxWidth - 24.0).clamp(220.0, 560.0),
               interactionLocked:
                   w.isDragging || _draggingPlanetIndex != null,
+              onTwistStart: _onWheelTwistStart,
+              onTwistUpdate: _onWheelTwistUpdate,
+              onTwistEnd: _onWheelTwistEnd,
               builder: (effectiveSize) => _live(
                 () => _withBetaBadge(_buildWheelView(w, effectiveSize)),
               ),
@@ -6672,17 +6718,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       }
                       final box = glyphCtx.findRenderObject() as RenderBox?;
                       if (box == null || !box.attached) return;
-                      final w = _winding;
-                      showBodyTooltip(
-                        context,
-                        BodyTooltipData.fromPlanet(
-                          w != null ? _inspectorPlanet(w, p) : p,
-                          aspects: w?.aspects ?? const [],
-                          hasHouses: w?.hasHouses ?? false,
-                          karaka: w?.karakaRoles[p['name']],
-                        ),
-                        anchor: box.localToGlobal(Offset.zero) & box.size,
-                      );
+                      _openBodyCard(i, anchor: box.localToGlobal(Offset.zero) & box.size);
                     };
                   },
                 ),

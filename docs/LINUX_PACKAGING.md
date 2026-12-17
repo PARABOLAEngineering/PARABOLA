@@ -11,6 +11,17 @@ PARABOLA ships three Linux artifacts from one release bundle:
 All three embed the same payload: the Flutter Linux bundle, `lib/libparabola.so`,
 `parabola-cli`, `apheliond`, and `data/ephe_blob.bin`.
 
+The bundle is built without gtk-layer-shell, because the Snap, Flatpak and Steam
+runtimes do not carry that library and the app would not start.
+
+**Steam:** `PARABOLA_EDITION=steam scripts/build_linux_bundle.sh` writes the depot
+folder `dist/steam/linux-<arch>`; the launch command is `parabola`. In
+Steamworks, set the depot to Steam Linux Runtime 3.0 (sniper): runtime 4 has no
+GTK 3. The app was started in sniper on 2026-12-16. This edition has
+no ads, no donation links and no `parabola-cli`. On Windows, set
+`$env:PARABOLA_EDITION = "steam"` before `scripts\build_windows_release.ps1`; the
+folder is `dist\steam\windows-<arch>` and the launch command is `flutter_ui.exe`.
+
 ## 1. The build host must be Linux
 
 `scripts/build_linux_bundle.sh` compiles the Rust core and runs
@@ -68,7 +79,7 @@ in `EPHE_SOURCE`, so a blob that covers more than requested is accepted.
   `flatpak build-finish`, `flatpak build-export`, `flatpak build-bundle`. Needs
   `flatpak` and `ostree` only. This is what CI uses.
 * `--use-flatpak-builder`: runs `flatpak-builder` against the manifest, which
-  needs `org.gnome.Platform`/`org.gnome.Sdk` 49 installed (or
+  needs `org.gnome.Platform`/`org.gnome.Sdk` 51 installed (or
   `--install-deps-from=flathub`).
 
 ```sh

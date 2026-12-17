@@ -1,15 +1,15 @@
-//! Black-box regression checks for Swiss Ephemeris 3.01.00 parity.
+//! Black-box regression checks for Swiss Ephemeris 3.01 parity.
 //!
 //! All tests run in one sequential function because the public `swe_*` ABI uses
 //! process-wide library state (ephemeris path, sidereal mode, geographic
 //! position, ΔT settings).
 
 use laminar_one::{
-    swe_calc, swe_calc_ut, swe_close, swe_deltat_ex, swe_fixstar2_ut, swe_get_planet_name,
+    swe_calc, swe_calc_ut, swe_close, swe_deltat_ex, swe_fixstar2_ut, swe_get_ayanamsa_ex_ut, swe_get_planet_name,
     swe_houses_ex, swe_julday, swe_nod_aps_ut, swe_rise_trans, swe_set_ephe_path,
-    swe_set_sid_mode, swe_set_topo, swe_utc_to_jd, SE_CALC_RISE, SE_GREG_CAL, SE_MARS, SE_MOON,
+    swe_set_sid_mode, swe_set_topo, swe_sidtime, swe_sol_eclipse_when_glob, swe_utc_to_jd, SE_CALC_RISE, SE_GREG_CAL, SE_MARS, SE_MOON,
     SE_SIDM_LAHIRI, SE_SUN, SEFLG_BARYCTR, SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000,
-    SEFLG_NOABERR, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR, SEFLG_XYZ,
+    SEFLG_NOABERR, SEFLG_NONUT, SEFLG_SIDEREAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR, SEFLG_XYZ,
 };
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
@@ -524,6 +524,91 @@ fn se3_parity_regressions() {
         err_55,
         "error in file seorbel.txt, line       1: elements for planet      15 not found"
     );
+
+    // --- Deep time, nodes and eclipses, expected values from 3.01.01 --------
+    unsafe { swe_close() };
+    set_path("");
+    // (JD, mean obliquity, Sun latitude, apparent sidereal time): the years -12000, -150
+    // (inside the Vondrak -> Owen transition), 4050 (same) and 16000.
+    for (jd, eps, lat, sid) in [
+        (-2_661_678.0, 23.997_131_641, -8.507_4e-5, 6.425_144_832),
+        (1_666_445.0, 23.713_270_814, 1.947_6e-4, 5.933_308_518),
+        (3_200_464.0, 23.177_254_934, -4.362_0e-5, 6.051_473_988),
+        (7_565_112.0, 22.729_868_992, 3.265_8e-4, 7.023_465_820),
+    ] {
+        assert_close(calc_et(jd, -1, SEFLG_SWIEPH).1[1], eps, 1e-6, "deep_time_obliquity");
+        assert_close(calc_et(jd, SE_SUN as i32, SEFLG_SWIEPH).1[1], lat, 1e-6, "deep_time_sun_lat");
+        assert_close(unsafe { swe_sidtime(jd) }, sid, 2e-6, "deep_time_sidtime");
+    }
+    // Ayanamshas hold at their historic epochs, not only today (AD 499, 2023).
+    for (mode, ad499, now) in [
+        (2, 6.920_708_6, 28.139_145_2),
+        (9, 2.639_016_2, 23.857_447_7),
+        (13, 3.628_025_0, 24.846_454_8),
+        (16, 359.097_908_6, 20.316_353_0),
+        (21, 0.000_007_1, 21.218_452_4),
+        (39, 4.317_806_0, 25.558_177_9),
+    ] {
+        unsafe { swe_set_sid_mode(mode, 0.0, 0.0) };
+        for (jd, want) in [(1_903_397.0, ad499), (2_460_000.5, now)] {
+            let mut a = 0.0;
+            let f = (SEFLG_SWIEPH | SEFLG_NONUT) as i32;
+            assert!(unsafe { swe_get_ayanamsa_ex_ut(jd, f, &mut a, std::ptr::null_mut()) } >= 0);
+            assert_close(a, want, 2e-5, &format!("ayanamsha {mode} at {jd}"));
+        }
+    }
+    // In J2000 coordinates the node of date keeps its small latitude.
+    let node = calc_et(2_400_000.5, 10, SEFLG_SWIEPH | SEFLG_J2000).1;
+    assert_close(node[1], -0.005_918_7, 1e-6, "mean_node_j2000_lat");
+    // Incompatible centres: topocentric beats barycentric beats heliocentric, and the lunar points
+    // are zero for both non-geocentric centres.
+    unsafe { swe_set_topo(-74.0, 40.7, 10.0) };
+    let j = 2_451_545.3;
+    let topo = calc_ut(j, SE_SUN as i32, SEFLG_SWIEPH | SEFLG_TOPOCTR);
+    let mixed = calc_ut(j, SE_SUN as i32, SEFLG_SWIEPH | SEFLG_TOPOCTR | SEFLG_HELCTR | SEFLG_BARYCTR);
+    assert_eq!((topo.0, topo.1), (mixed.0, mixed.1), "topocentric wins");
+    let bary = calc_ut(j, SE_SUN as i32, SEFLG_SWIEPH | SEFLG_BARYCTR);
+    let mixed = calc_ut(j, SE_SUN as i32, SEFLG_SWIEPH | SEFLG_BARYCTR | SEFLG_HELCTR);
+    assert_eq!((bary.0, bary.1), (mixed.0, mixed.1), "barycentric wins");
+    for ipl in [10, 11, 12, 13, 21, 22] {
+        for (f, ret) in [(SEFLG_HELCTR, 1546), (SEFLG_BARYCTR, 17922)] {
+            let (rc, x, _) = calc_ut(j, ipl, SEFLG_SWIEPH | f);
+            assert_eq!((rc, x), (ret, [0.0; 6]), "lunar point {ipl} flag {f}");
+        }
+    }
+    // Barycentric-ellipse nodes (method 4) apply beyond 6 AU: Neptune's perihelion moves 14 deg.
+    let mut q = [[0.0f64; 6]; 4];
+    let [asc, dsc, peri, aphe] = &mut q;
+    let rc = unsafe {
+        swe_nod_aps_ut(
+            2_460_000.5, 8, (SEFLG_SWIEPH | SEFLG_HELCTR) as i32, 4,
+            asc.as_mut_ptr(), dsc.as_mut_ptr(), peri.as_mut_ptr(), aphe.as_mut_ptr(),
+            std::ptr::null_mut(),
+        )
+    };
+    assert_eq!(rc, 0);
+    assert_close(peri[0], 39.409_889_547, 2e-3, "nod_aps_barycentric_neptune");
+    // J2000 output must be free of nutation even when SEFLG_NONUT is not given.
+    let mut q = [[0.0f64; 6]; 4];
+    let [asc, dsc, peri, aphe] = &mut q;
+    let rc = unsafe {
+        swe_nod_aps_ut(
+            2_460_000.5, SE_MARS as i32, (SEFLG_SWIEPH | SEFLG_HELCTR | SEFLG_J2000) as i32, 2,
+            asc.as_mut_ptr(), dsc.as_mut_ptr(), peri.as_mut_ptr(), aphe.as_mut_ptr(),
+            std::ptr::null_mut(),
+        )
+    };
+    assert_eq!(rc, 0);
+    assert_close(asc[0], 49.412_708_376, 2e-5, "nod_aps_j2000_node");
+    assert_close(peri[0], 336.127_756_599, 2e-5, "nod_aps_j2000_perihelion");
+    // 8 April 1902: the conjunction falls after the eclipse has left the Earth.
+    let mut tret = [0.0f64; 10];
+    let rc = unsafe {
+        swe_sol_eclipse_when_glob(2_415_840.5, SEFLG_SWIEPH as i32, 0, tret.as_mut_ptr(), 0, std::ptr::null_mut())
+    };
+    assert!(rc > 0);
+    assert_close(tret[0], 2_415_848.086_864, 1e-6, "eclipse_1902_greatest");
+    assert_eq!(tret[1], 0.0, "no eclipse at local apparent noon");
 
     set_path("");
     let _ = std::fs::remove_dir_all(&dt_dir);

@@ -841,7 +841,8 @@ pub fn local_time_at(
     } else {
         2451545.0
     };
-    let utc: NaiveDateTime = crate::ops::jd_to_utc_precise(jd_ut);
+    // Rounded to the second: a JD holds about 40 us, so 13:00 may arrive as 12:59:59.99996.
+    let utc: NaiveDateTime = crate::chart_model::jd_to_utc(jd_ut);
     let tz_name = timezone
         .filter(|t| t.parse::<Tz>().is_ok())
         .map(str::to_string)
@@ -1067,5 +1068,8 @@ mod tests {
         assert_eq!((lis.hour, lis.weekday), (12, 5)); // Saturday
         let bad = local_time_at(2451545.0, Some("Not/AZone"), None, None);
         assert_eq!(bad.timezone, "UTC");
+        // Ada Lovelace, 13:00 London local mean time.
+        let ada = local_time_at(2384318.042534722, Some("Europe/London"), None, None);
+        assert_eq!((ada.hour, ada.minute, ada.second), (13, 0, 0));
     }
 }

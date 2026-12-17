@@ -187,7 +187,8 @@ fn chart_choices(vault_root: &Path) -> Vec<(WatchChartRef, bool)> {
         }
         let Some(case) = get_case_in_dir(&cases_dir, &s.id) else { continue };
         for ch in &case.charts {
-            if ch.role != "natal" {
+            // A chart linked from another case is listed under its home case.
+            if ch.role != "natal" || ch.linked_from_case_id.is_some() {
                 continue;
             }
             let label = if ch.label.trim().is_empty() || ch.label == "Birth" || ch.label == "Natal" {
@@ -266,6 +267,7 @@ pub fn compute_watch_snapshot_in_root(vault_root: &Path, start_jd_ut: Option<f64
                 .collect(),
         })
         .collect();
+    let images = chart_wheel_image(vault_root, start_jd_ut, if chart_state == "ok" { followed.as_ref() } else { None });
     Ok(WatchSnapshot {
         schema_version: WATCH_SCHEMA_VERSION.into(),
         generated_at_utc: format!("{}Z", Utc::now().format("%Y-%m-%dT%H:%M:%S")),
@@ -274,8 +276,40 @@ pub fn compute_watch_snapshot_in_root(vault_root: &Path, start_jd_ut: Option<f64
         charts: choices.into_iter().take(MAX_CHART_CHOICES).map(|(c, _)| c).collect(),
         sky_uri: SKY_URI.into(),
         entries,
-        images: BTreeMap::new(),
+        images,
     })
+}
+
+/// Size of the `chart_wheel` picture: big enough for a 1.4–1.9" round face, small enough for
+/// the Wearable Data Layer / WatchConnectivity payload (about 15 KB).
+const WATCH_WHEEL_PX: u32 = 200;
+
+/// `images["chart_wheel"]`: the followed chart with transits, or the sky now. Watches are dark.
+fn chart_wheel_image(vault_root: &Path, jd_ut: Option<f64>, followed: Option<&WatchChartRef>) -> BTreeMap<String, WatchImage> {
+    let req = crate::widget_wheel::ChartWheelRequest {
+        case_id: followed.map(|c| c.case_id.clone()),
+        chart_id: followed.map(|c| c.chart_id.clone()),
+        now_sky: followed.is_none(),
+        transits: followed.is_some(),
+        jd_ut,
+        size: WATCH_WHEEL_PX,
+        theme: Some("cupertino_dark".into()),
+        aspects: false,
+        ..Default::default()
+    };
+    match crate::widget_wheel::render_chart_wheel_in_root(vault_root, &req) {
+        Ok(f) => BTreeMap::from([(
+            "chart_wheel".to_string(),
+            WatchImage {
+                mime: "image/png".into(),
+                width: f.size,
+                height: f.size,
+                base64: f.png_base64,
+                description: f.summary,
+            },
+        )]),
+        Err(_) => BTreeMap::new(),
+    }
 }
 
 /// Applies a command on the phone. `follow` is persisted here; the app performs `resync` and `open`.
@@ -436,6 +470,10 @@ mod tests {
         assert_eq!(out.action, "resync");
         let s = compute_watch_snapshot_in_root(&tmp.0, Some(2461206.75)).unwrap();
         assert_eq!(s.chart.as_ref().unwrap().case_id, friend);
+        let wheel = &s.images["chart_wheel"];
+        assert_eq!((wheel.width, wheel.mime.as_str()), (WATCH_WHEEL_PX, "image/png"));
+        assert!(wheel.base64.len() > 1000);
+        assert!(wheel.description.starts_with("Natal chart of Ana with transits"), "{}", wheel.description);
         assert_eq!(apply_watch_command_in_root(&tmp.0, r#"{"cmd":"follow","caseId":"nope"}"#).action, "ignored");
         let open = apply_watch_command_in_root(&tmp.0, &format!(r#"{{"cmd":"open","caseId":"{friend}"}}"#));
         assert_eq!(open.deep_link.unwrap(), chart_uri(&friend));
@@ -447,6 +485,7 @@ mod tests {
         let _ = lock_vault_in_root(&tmp.0);
         let s = compute_watch_snapshot_in_root(&tmp.0, Some(2461206.75)).unwrap();
         assert_eq!(s.chart_state, "vault_locked");
+        assert!(s.images["chart_wheel"].description.starts_with("Sky now"));
         assert!(s.chart.is_none() && s.charts.is_empty());
         let json = serde_json::to_string(&s).unwrap();
         assert!(!json.contains("Ana") && !json.contains(&friend) && !json.contains("tightest_transit"), "{json}");

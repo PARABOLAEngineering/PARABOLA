@@ -50,7 +50,7 @@ Research depth at scale. Laminar One is an original pure-Rust, SIMD/Rayon epheme
 - Feature and engineering claims in `README.md`, verified by `parity_bench/` against JPL Horizons.
 - 11 public-domain classical EPUBs, 16 NASA public-domain photos and 67 knowledgebase articles under `flutter_ui/assets/`.
 - An existing design review proposal (`docs/UI_DESIGN_REVIEW.md`, not implemented) and the mobile interaction spec.
-- No screenshots yet: `docs/screenshots/` holds only a README. There are no testimonials, user counts or press. Do not fabricate any.
+- README screenshots are in `docs/screenshots/` (example case only). There are no testimonials, user counts or press. Do not fabricate any.
 
 ## Product Principles
 

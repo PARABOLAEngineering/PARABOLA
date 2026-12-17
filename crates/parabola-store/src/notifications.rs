@@ -326,7 +326,7 @@ fn follow_synced_chart_flags(vault_root: &Path, prefs: &mut NotificationPreferen
         let Some(case) = get_case_in_dir(&cases_root, &summary.id) else {
             continue;
         };
-        for ch in &case.charts {
+        for ch in case.charts.iter().filter(|c| c.linked_from_case_id.is_none()) {
             if let Some(flag) = ch.alerts_opt_in {
                 prefs
                     .per_chart_overrides
@@ -1126,7 +1126,8 @@ pub fn evaluate_notification_bus_in_root(
             continue;
         }
         for ch in &c.charts {
-            if ch.is_locked {
+            // Linked charts are watched once, in their home case.
+            if ch.is_locked || ch.linked_from_case_id.is_some() {
                 continue;
             }
             let is_inv = chart_is_investigator(ch, &c.id, &profile);

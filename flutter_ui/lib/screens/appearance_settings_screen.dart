@@ -10,6 +10,7 @@ import '../l10n/parabola_l10n.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
+import '../widgets/globe_location_picker.dart';
 import 'chart_wheel_painter.dart';
 import 'dashboard_screen.dart';
 import '../icons/parabola_icons.dart';
@@ -1590,7 +1591,28 @@ class _AppearanceAndAccessibilityScreenState
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      key: const Key('location_manual_globe_btn'),
+                      icon: Icon(PIcons.public, size: 16),
+                      label: Text(l10nOf(ctx).globePickerAction),
+                      onPressed: () async {
+                        final p = await showGlobeLocationPicker(
+                          ctx,
+                          initialLat: double.tryParse(latCtrl.text.trim()),
+                          initialLon: double.tryParse(lonCtrl.text.trim()),
+                        );
+                        if (p == null) return;
+                        setDialogState(() {
+                          nameCtrl.text = p.label;
+                          latCtrl.text = p.lat.toStringAsFixed(6);
+                          lonCtrl.text = p.lon.toStringAsFixed(6);
+                          tzCtrl.text = p.timezone;
+                        });
+                      },
+                    ),
+                  ),
                   TextField(
                     controller: tzCtrl,
                     style: TextStyle(color: AppTheme.text),

@@ -126,8 +126,8 @@ def main() -> int:
         for key in ("runtime", "runtime-version", "sdk", "command"):
             check(bool(flatpak.get(key)), f"Flatpak manifest declares '{key}'", "missing")
         check(
-            flatpak.get("runtime-version", "").split(".")[0] == "49",
-            "Flatpak targets the org.gnome.Platform 49 runtime",
+            flatpak.get("runtime-version", "").split(".")[0] == "51",
+            "Flatpak targets the org.gnome.Platform 51 runtime",
             str(flatpak.get("runtime-version")),
         )
         check(

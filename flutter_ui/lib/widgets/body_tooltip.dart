@@ -70,6 +70,8 @@ void showBodyTooltip(
   BuildContext context,
   BodyTooltipData data, {
   required Rect anchor,
+  bool aspectLinesShown = true,
+  ValueChanged<bool>? onAspectLinesChanged,
 }) {
   hideBodyTooltip();
   final overlay = Overlay.of(context, rootOverlay: true);
@@ -103,7 +105,12 @@ void showBodyTooltip(
           onTapOutside: (_) => hideBodyTooltip(),
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: maxH),
-            child: BodyTooltipCard(data: data, onClose: hideBodyTooltip),
+            child: BodyTooltipCard(
+              data: data,
+              onClose: hideBodyTooltip,
+              aspectLinesShown: aspectLinesShown,
+              onAspectLinesChanged: onAspectLinesChanged,
+            ),
           ),
         ),
       );
@@ -152,7 +159,17 @@ class _TagPage extends _Page {
 class BodyTooltipCard extends StatefulWidget {
   final BodyTooltipData data;
   final VoidCallback onClose;
-  const BodyTooltipCard({super.key, required this.data, required this.onClose});
+  final bool aspectLinesShown;
+
+  /// Turns this body's aspect lines on the wheel on or off; null hides the switch.
+  final ValueChanged<bool>? onAspectLinesChanged;
+  const BodyTooltipCard({
+    super.key,
+    required this.data,
+    required this.onClose,
+    this.aspectLinesShown = true,
+    this.onAspectLinesChanged,
+  });
 
   @override
   State<BodyTooltipCard> createState() => _BodyTooltipCardState();
@@ -160,6 +177,7 @@ class BodyTooltipCard extends StatefulWidget {
 
 class _BodyTooltipCardState extends State<BodyTooltipCard> {
   late final List<_Page> _trail = [_BodyPage(widget.data)];
+  late bool _aspectLinesShown = widget.aspectLinesShown;
 
   AppLocalizations get _l => l10nOf(context);
 
@@ -295,6 +313,7 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
               child: Image.asset(
                 img,
                 fit: BoxFit.cover,
+                cacheWidth: 1280,
                 semanticLabel: _l.chartPhotoOf(_shortTitle(a!)),
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
@@ -511,6 +530,18 @@ class _BodyTooltipCardState extends State<BodyTooltipCard> {
                   }(),
               ],
             ),
+          ),
+        if (widget.onAspectLinesChanged case final onChanged?)
+          SwitchListTile.adaptive(
+            key: const Key('body_tooltip_aspect_lines'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.chartShowBodyAspectLines(name)),
+            value: _aspectLinesShown,
+            onChanged: (v) {
+              setState(() => _aspectLinesShown = v);
+              onChanged(v);
+            },
           ),
         if (a != null) ...[_tags(a), _openFull(slug)],
       ],

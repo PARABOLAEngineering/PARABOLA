@@ -1,0 +1,129 @@
+{
+  "lwTitle": "Widgets de carta para el escritorio",
+  "lwStudioEntry": "Widget de carta para el escritorio",
+  "lwIntro": "Una rueda de carta en vivo sobre tu escritorio. Cada widget se abre en su propia ventana pequeña.",
+  "lwAdd": "Añadir widget",
+  "lwEdit": "Editar widget",
+  "lwEmpty": "Aún no hay widgets de escritorio.",
+  "lwSkyNow": "Cielo ahora",
+  "lwChart": "Carta",
+  "lwWidgetName": "Nombre",
+  "lwTransits": "Mostrar tránsitos en un anillo exterior",
+  "lwAspects": "Mostrar líneas de aspectos",
+  "lwSize": "Tamaño: {px} px",
+  "@lwSize": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwOpacity": "Opacidad: {percent} %",
+  "@lwOpacity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "lwRefresh": "Actualización",
+  "lwRefreshLive": "En vivo (cada vez que algo se mueve a la vista)",
+  "lwEvery10s": "Cada 10 segundos",
+  "lwEvery30s": "Cada 30 segundos",
+  "lwEvery1m": "Cada minuto",
+  "lwEvery5m": "Cada 5 minutos",
+  "lwEvery15m": "Cada 15 minutos",
+  "lwEvery1h": "Cada hora",
+  "lwPosition": "Posición",
+  "lwAnchorTopLeft": "Arriba a la izquierda",
+  "lwAnchorTopRight": "Arriba a la derecha",
+  "lwAnchorBottomLeft": "Abajo a la izquierda",
+  "lwAnchorBottomRight": "Abajo a la derecha",
+  "lwAnchorCenter": "Centro",
+  "lwMarginX": "Distancia al borde lateral: {px} px",
+  "@lwMarginX": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMarginY": "Distancia al borde superior o inferior: {px} px",
+  "@lwMarginY": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "lwMonitor": "Pantalla",
+  "lwMonitorPrimary": "Pantalla principal",
+  "lwMonitorN": "Pantalla {n}",
+  "@lwMonitorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lwSave": "Guardar",
+  "lwCancel": "Cancelar",
+  "lwStart": "Mostrar en el escritorio",
+  "lwStop": "Cerrar widget",
+  "lwDelete": "Eliminar",
+  "lwNotRunning": "No está abierto",
+  "lwRunningMode": "Abierto: {mode}",
+  "@lwRunningMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "lwModeLayerShell": "en la capa del escritorio",
+  "lwModeKeepBelow": "ventana sin bordes debajo de las demás",
+  "lwModeUnpositioned": "ventana sin bordes debajo de las demás (este escritorio decide dónde va)",
+  "lwModeDesktopLevel": "en el nivel del escritorio",
+  "lwModeToolWindow": "ventana sin bordes al fondo, sin botón en la barra de tareas",
+  "lwModeUnknown": "ventana",
+  "lwAutostart": "Abrir al iniciar sesión",
+  "lwAutostartWritten": "Se añadió al inicio de sesión: {path}",
+  "@lwAutostartWritten": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "lwAutostartRemoved": "Se quitó del inicio de sesión.",
+  "lwSupportLayerShell": "Tu escritorio admite widgets en la capa del escritorio (wlr-layer-shell, como KDE Plasma, Sway, Hyprland, niri y COSMIC): el widget queda debajo de tus ventanas.",
+  "lwSupportGnome": "GNOME no permite que las apps pongan ventanas en la capa del escritorio, así que el widget se abre como una ventana sin bordes debajo de las demás.",
+  "lwSupportX11": "En X11 el widget se abre como una ventana sin bordes debajo de las demás.",
+  "lwSupportWindows": "En Windows el widget es una ventana sin bordes, sin botón en la barra de tareas y debajo de las demás ventanas.",
+  "lwSupportMac": "En macOS el widget queda en el nivel del escritorio en todos los Espacios y no aparece en el Dock ni en el selector de apps.",
+  "lwDesktopOnly": "Los widgets de escritorio están disponibles en Linux, Windows y macOS.",
+  "lwMenuRefresh": "Actualizar ahora",
+  "lwMenuTransitsOn": "Mostrar tránsitos",
+  "lwMenuTransitsOff": "Ocultar tránsitos",
+  "lwMenuOpen": "Abrir en PARABOLA",
+  "lwMenuSettings": "Ajustes del widget",
+  "lwMenuClose": "Cerrar widget",
+  "lwWheelHint": "Pulsa Intro para el menú del widget, R para actualizar y T para mostrar u ocultar los tránsitos.",
+  "lwLoading": "Cargando carta…",
+  "lwError": "No se pudo dibujar la carta: {reason}",
+  "@lwError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lwStartFailed": "No se pudo abrir el widget: {reason}",
+  "@lwStartFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -20,6 +20,10 @@ class FamilyTreeView extends StatefulWidget {
   final ValueChanged<Map<String, dynamic>>? onOpenChart;
   final VoidCallback? onPrint;
 
+  /// Adds a chart from another case (linked, not copied) / a brand-new chart.
+  final VoidCallback? onAddExisting;
+  final VoidCallback? onNewChart;
+
   const FamilyTreeView({
     super.key,
     required this.caseId,
@@ -28,6 +32,8 @@ class FamilyTreeView extends StatefulWidget {
     required this.onCaseChanged,
     this.onOpenChart,
     this.onPrint,
+    this.onAddExisting,
+    this.onNewChart,
   });
 
   @override
@@ -246,6 +252,31 @@ class _FamilyTreeViewState extends State<FamilyTreeView> {
       key: const Key('family_tree_view'),
       padding: const EdgeInsets.all(16),
       children: [
+        if (widget.onAddExisting != null || widget.onNewChart != null) ...[
+          Text(l10n.familyMemberHint, style: TextStyle(color: AppTheme.textMuted, fontSize: 12.5)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (widget.onAddExisting != null)
+                FilledButton.tonalIcon(
+                  key: const Key('family_add_existing'),
+                  onPressed: widget.onAddExisting,
+                  icon: const Icon(Icons.link, size: 18),
+                  label: Text(l10n.familyAddMember),
+                ),
+              if (widget.onNewChart != null)
+                OutlinedButton.icon(
+                  key: const Key('family_new_person'),
+                  onPressed: widget.onNewChart,
+                  icon: const Icon(Icons.person_add_alt, size: 18),
+                  label: Text(l10n.familyNewPerson),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
         Row(
           children: [
             Expanded(

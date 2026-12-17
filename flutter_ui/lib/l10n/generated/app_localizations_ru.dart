@@ -13901,4 +13901,456 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get printEndUtc => 'End (UTC)';
+
+  @override
+  String chartShowBodyAspectLines(String body) {
+    return 'Show $body\'s aspect lines';
+  }
+
+  @override
+  String get caseCreateTypeFamily => 'Family';
+
+  @override
+  String get chartLinkAddExisting => 'Add existing chart…';
+
+  @override
+  String get chartLinkAddExistingTitle => 'Add a chart from your vault';
+
+  @override
+  String get chartLinkAddExistingIntro =>
+      'The chart stays in its own case and shows here too. Edits made in either case change the same chart.';
+
+  @override
+  String get chartLinkSearchLabel => 'Search charts by name, case or date';
+
+  @override
+  String get chartLinkNoCharts => 'No other charts to add yet.';
+
+  @override
+  String chartLinkNoMatch(String query) {
+    return 'Nothing matches “$query”.';
+  }
+
+  @override
+  String chartLinkPickSubtitle(String caseTitle, String date) {
+    return 'In $caseTitle · $date';
+  }
+
+  @override
+  String chartLinkAdded(String chart, String caseTitle) {
+    return '$chart added to $caseTitle';
+  }
+
+  @override
+  String chartLinkFailed(String error) {
+    return 'Could not add the chart: $error';
+  }
+
+  @override
+  String get chartLinkAlsoAdd => 'Also add to…';
+
+  @override
+  String chartLinkAlsoAddTitle(String chart) {
+    return 'Also show $chart in another case';
+  }
+
+  @override
+  String get chartLinkCaseSearchLabel => 'Search cases';
+
+  @override
+  String get chartLinkNoCases => 'There is no other case to add it to.';
+
+  @override
+  String get chartLinkBadge => 'Linked';
+
+  @override
+  String chartLinkedFrom(String caseTitle) {
+    return 'Linked from case $caseTitle';
+  }
+
+  @override
+  String chartLinkRemove(String chart, String caseTitle) {
+    return 'Remove $chart from this case (it stays in $caseTitle)';
+  }
+
+  @override
+  String chartLinkRemoved(String chart) {
+    return '$chart removed from this case';
+  }
+
+  @override
+  String get familyAddMember => 'Add family member';
+
+  @override
+  String get familyNewPerson => 'New person';
+
+  @override
+  String get familyMemberHint =>
+      'Add people from any case in your vault, or create a new chart, then connect them with relationships.';
+
+  @override
+  String get globePickerTitle => 'Pick a place on the globe';
+
+  @override
+  String get globePickerAction => 'Pick on globe';
+
+  @override
+  String get globePickerButtonTooltip => 'Find the place on a globe';
+
+  @override
+  String get globePickerIntro =>
+      'Drag to turn the globe, pinch or scroll to zoom, tap to drop a pin. You can also search for a city or type coordinates.';
+
+  @override
+  String get globePickerSearchLabel => 'Search for a city';
+
+  @override
+  String globePickerNoMatch(String query) {
+    return 'No city matches “$query”. Tap the globe or type coordinates instead.';
+  }
+
+  @override
+  String get globePickerGlobeLabel =>
+      'Globe. Arrow keys move the pin, plus and minus zoom, Enter confirms.';
+
+  @override
+  String get globePickerNoPin => 'No pin yet';
+
+  @override
+  String get globePickerNoPinHint =>
+      'Tap the globe, search for a city, or type coordinates.';
+
+  @override
+  String get globePickerLatLabel => 'Latitude (degrees)';
+
+  @override
+  String get globePickerLonLabel => 'Longitude (degrees)';
+
+  @override
+  String get globePickerNorth => 'north';
+
+  @override
+  String get globePickerSouth => 'south';
+
+  @override
+  String get globePickerEast => 'east';
+
+  @override
+  String get globePickerWest => 'west';
+
+  @override
+  String get globePickerHemiN => 'N';
+
+  @override
+  String get globePickerHemiS => 'S';
+
+  @override
+  String get globePickerHemiE => 'E';
+
+  @override
+  String get globePickerHemiW => 'W';
+
+  @override
+  String get globePickerApplyCoords => 'Go to coordinates';
+
+  @override
+  String get globePickerBadCoords =>
+      'Latitude must be 0–90 and longitude 0–180.';
+
+  @override
+  String get globePickerNudgeNorth => 'Move pin north';
+
+  @override
+  String get globePickerNudgeSouth => 'Move pin south';
+
+  @override
+  String get globePickerNudgeEast => 'Move pin east';
+
+  @override
+  String get globePickerNudgeWest => 'Move pin west';
+
+  @override
+  String get globePickerZoomIn => 'Zoom in';
+
+  @override
+  String get globePickerZoomOut => 'Zoom out';
+
+  @override
+  String globePickerNear(String city, String km) {
+    return 'Near $city, $km km';
+  }
+
+  @override
+  String globePickerTimezone(String tz) {
+    return 'Time zone: $tz';
+  }
+
+  @override
+  String globePickerSpoken(String lat, String ns, String lon, String ew) {
+    return '$lat° $ns, $lon° $ew';
+  }
+
+  @override
+  String get globePickerUse => 'Use this place';
+
+  @override
+  String get globePickerCancel => 'Cancel';
+
+  @override
+  String get lwTitle => 'Desktop chart widgets';
+
+  @override
+  String get lwStudioEntry => 'Desktop chart widget';
+
+  @override
+  String get lwIntro =>
+      'A live chart wheel that sits on your desktop. Each widget runs in its own small window.';
+
+  @override
+  String get lwAdd => 'Add widget';
+
+  @override
+  String get lwEdit => 'Edit widget';
+
+  @override
+  String get lwEmpty => 'No desktop widgets yet.';
+
+  @override
+  String get lwSkyNow => 'Sky now';
+
+  @override
+  String get lwChart => 'Chart';
+
+  @override
+  String get lwWidgetName => 'Name';
+
+  @override
+  String get lwTransits => 'Show transits on an outer ring';
+
+  @override
+  String get lwAspects => 'Show aspect lines';
+
+  @override
+  String lwSize(int px) {
+    return 'Size: $px px';
+  }
+
+  @override
+  String lwOpacity(int percent) {
+    return 'Opacity: $percent%';
+  }
+
+  @override
+  String get lwRefresh => 'Refresh';
+
+  @override
+  String get lwRefreshLive => 'Live (whenever something visibly moves)';
+
+  @override
+  String get lwEvery10s => 'Every 10 seconds';
+
+  @override
+  String get lwEvery30s => 'Every 30 seconds';
+
+  @override
+  String get lwEvery1m => 'Every minute';
+
+  @override
+  String get lwEvery5m => 'Every 5 minutes';
+
+  @override
+  String get lwEvery15m => 'Every 15 minutes';
+
+  @override
+  String get lwEvery1h => 'Every hour';
+
+  @override
+  String get lwPosition => 'Position';
+
+  @override
+  String get lwAnchorTopLeft => 'Top left';
+
+  @override
+  String get lwAnchorTopRight => 'Top right';
+
+  @override
+  String get lwAnchorBottomLeft => 'Bottom left';
+
+  @override
+  String get lwAnchorBottomRight => 'Bottom right';
+
+  @override
+  String get lwAnchorCenter => 'Center';
+
+  @override
+  String lwMarginX(int px) {
+    return 'Distance from the side: $px px';
+  }
+
+  @override
+  String lwMarginY(int px) {
+    return 'Distance from the top or bottom: $px px';
+  }
+
+  @override
+  String get lwMonitor => 'Screen';
+
+  @override
+  String get lwMonitorPrimary => 'Main screen';
+
+  @override
+  String lwMonitorN(int n) {
+    return 'Screen $n';
+  }
+
+  @override
+  String get lwSave => 'Save';
+
+  @override
+  String get lwCancel => 'Cancel';
+
+  @override
+  String get lwStart => 'Show on desktop';
+
+  @override
+  String get lwStop => 'Close widget';
+
+  @override
+  String get lwDelete => 'Delete';
+
+  @override
+  String get lwNotRunning => 'Not running';
+
+  @override
+  String lwRunningMode(String mode) {
+    return 'Running: $mode';
+  }
+
+  @override
+  String get lwModeLayerShell => 'on the desktop layer';
+
+  @override
+  String get lwModeKeepBelow => 'borderless window kept below others';
+
+  @override
+  String get lwModeUnpositioned =>
+      'borderless window kept below others (this desktop chooses where it goes)';
+
+  @override
+  String get lwModeDesktopLevel => 'on the desktop level';
+
+  @override
+  String get lwModeToolWindow =>
+      'borderless window at the bottom, no taskbar button';
+
+  @override
+  String get lwModeUnknown => 'window';
+
+  @override
+  String get lwAutostart => 'Start with my session';
+
+  @override
+  String lwAutostartWritten(String path) {
+    return 'Added to session startup: $path';
+  }
+
+  @override
+  String get lwAutostartRemoved => 'Removed from session startup.';
+
+  @override
+  String get lwSupportLayerShell =>
+      'Your desktop supports desktop-layer widgets (wlr-layer-shell, as on KDE Plasma, Sway, Hyprland, niri and COSMIC): the widget stays under your windows.';
+
+  @override
+  String get lwSupportGnome =>
+      'GNOME does not let apps place windows on the desktop layer, so the widget opens as a borderless window kept below others.';
+
+  @override
+  String get lwSupportX11 =>
+      'On X11 the widget opens as a borderless window kept below others.';
+
+  @override
+  String get lwSupportWindows =>
+      'On Windows the widget is a borderless window with no taskbar button, kept below other windows.';
+
+  @override
+  String get lwSupportMac =>
+      'On macOS the widget sits on the desktop level on every Space and stays out of the Dock and the app switcher.';
+
+  @override
+  String get lwDesktopOnly =>
+      'Desktop widgets are available on Linux, Windows and macOS.';
+
+  @override
+  String get lwMenuRefresh => 'Refresh now';
+
+  @override
+  String get lwMenuTransitsOn => 'Show transits';
+
+  @override
+  String get lwMenuTransitsOff => 'Hide transits';
+
+  @override
+  String get lwMenuOpen => 'Open in PARABOLA';
+
+  @override
+  String get lwMenuSettings => 'Widget settings';
+
+  @override
+  String get lwMenuClose => 'Close widget';
+
+  @override
+  String get lwWheelHint =>
+      'Press Enter for the widget menu, R to refresh, T to show or hide transits.';
+
+  @override
+  String get lwLoading => 'Loading chart…';
+
+  @override
+  String lwError(String reason) {
+    return 'Couldn\'t draw the chart: $reason';
+  }
+
+  @override
+  String lwStartFailed(String reason) {
+    return 'Couldn\'t start the widget: $reason';
+  }
+
+  @override
+  String get wwTitle => 'Home screen chart wheel';
+
+  @override
+  String get wwIntro =>
+      'A big chart wheel for your home screen. Add it from your home screen\'s widget list, then choose here what it shows.';
+
+  @override
+  String get wwLiveAndroid =>
+      'The wheel redraws itself whenever something on it visibly moves, while the screen is on. It works even when PARABOLA is closed.';
+
+  @override
+  String get wwLiveIos =>
+      'PARABOLA prepares the next 12 hours of the wheel each time you open it. Open the app at least twice a day to keep it current.';
+
+  @override
+  String get wwPrivacy =>
+      'When the vault is locked, the widget shows the sky now, without names.';
+
+  @override
+  String get wwPreview => 'Preview';
+
+  @override
+  String get wwSave => 'Save and update widget';
+
+  @override
+  String get wwSaved => 'Chart wheel widget updated.';
+
+  @override
+  String get wwSaveFailed => 'The widget could not be updated. Try again.';
+
+  @override
+  String get toolPlanStandInside => 'Stand inside this sky';
+
+  @override
+  String get toolPlanSkyAppMissing =>
+      'PARABOLA Sky is not installed on this device.';
 }

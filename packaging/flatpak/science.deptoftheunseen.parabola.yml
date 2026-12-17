@@ -13,7 +13,7 @@
 #   scripts/build_flatpak.sh --use-flatpak-builder
 app-id: science.deptoftheunseen.parabola
 runtime: org.gnome.Platform
-runtime-version: '49'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: parabola
 finish-args:
@@ -22,6 +22,7 @@ finish-args:
   - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
+  - --device=input
   - --share=network
   - --talk-name=org.freedesktop.Notifications
   - --filesystem=xdg-documents:create
