@@ -4529,7 +4529,8 @@ class ParabolaBridge {
       );
 
   List<Map<String, dynamic>> listDesktopChartWidgets() => _dispatchList(
-      'ListDesktopChartWidgets', 'DesktopChartWidgets', 'widgets',
+      // JSON form: the core's text parser does not know this name.
+      {'ListDesktopChartWidgets': null}, 'DesktopChartWidgets', 'widgets',
       throwOnError: false);
 
   Map<String, dynamic>? saveDesktopChartWidget(Map<String, dynamic> widget) =>

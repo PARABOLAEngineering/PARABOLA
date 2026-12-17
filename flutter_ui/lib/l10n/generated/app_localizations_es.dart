@@ -1614,12 +1614,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolKbPublicDomainPlate => 'Lámina de dominio público';
 
   @override
-  String toolKbNasaPhotoSemantics(Object id, Object title) {
+  String toolKbNasaPhotoSemantics(Object title, Object id) {
     return 'Fotografía de dominio público de la NASA: $title ($id)';
   }
 
   @override
-  String toolKbIllustrationSemantics(Object id, Object title) {
+  String toolKbIllustrationSemantics(Object title, Object id) {
     return 'Ilustración de dominio público: $title ($id)';
   }
 
@@ -1704,7 +1704,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolKbSourcesHeading => 'FUENTES Y ATRIBUCIÓN';
 
   @override
-  String toolKbEnterRange(Object max, Object min) {
+  String toolKbEnterRange(Object min, Object max) {
     return 'Introduce $min–$max';
   }
 
@@ -2705,7 +2705,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolLibViewerBrowser => 'Navegador del sistema';
 
   @override
-  String toolLibOpenedIn(Object author, Object title, Object viewer) {
+  String toolLibOpenedIn(Object title, Object author, Object viewer) {
     return 'Se abrió «$title» ($author) en $viewer.';
   }
 
@@ -2715,7 +2715,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String toolLibNoViewer(Object path, Object title) {
+  String toolLibNoViewer(Object title, Object path) {
     return 'Ningún lector de libros, visor PDF ni navegador configurado abrió «$title» (preparado en $path).';
   }
 
@@ -6216,9 +6216,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String toolObsDecumbitureSubtitle(
-    Object eighth,
     Object severity,
     Object sixth,
+    Object eighth,
     Object twelfth,
   ) {
     return 'Gravedad: $severity • regente de la 6.ª $sixth • regente de la 8.ª $eighth • regente de la 12.ª $twelfth';
@@ -10201,7 +10201,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String toolDashaNakLine(Object lord, Object nakshatra, Object pada) {
+  String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
     return '$nakshatra (pada $pada) • Regente: $lord';
   }
 
@@ -10378,7 +10378,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String toolZrDrillHint(Object level, Object lot) {
+  String toolZrDrillHint(String lot, int level) {
     return 'PARTE DE $lot • TOCA PARA BAJAR HASTA L$level';
   }
 
@@ -12891,7 +12891,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolMediaCelebrityBadge => 'CELEBRIDAD';
 
   @override
-  String toolMediaSlideSemantics(Object alt, Object index, Object total) {
+  String toolMediaSlideSemantics(Object index, Object total, Object alt) {
     return 'Diapositiva $index de $total: $alt';
   }
 
@@ -13001,7 +13001,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String toolMotionPositionOf(Object duration, Object position) {
+  String toolMotionPositionOf(Object position, Object duration) {
     return '$position de $duration';
   }
 
@@ -14610,4 +14610,39 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get toolPlanSkyAppMissing =>
       'PARABOLA Sky no está instalada en este dispositivo.';
+
+  @override
+  String setLanRevokeConfirm(Object name) {
+    return '$name dejará de sincronizarse hasta que vuelvas a vincularlo.';
+  }
+
+  @override
+  String get setLinkRevoke => 'Revocar';
+
+  @override
+  String get setLinkRevokeConfirm =>
+      'Las apps que usan este token pierden el acceso de inmediato. No se puede restaurar; tendrías que crear uno nuevo.';
+
+  @override
+  String get setLinkSeriesConfirm =>
+      'Se eliminan todos sus datos. No se puede deshacer.';
+
+  @override
+  String get shellRemoved => 'Eliminado';
+
+  @override
+  String shellRemovedNamed(Object name) {
+    return 'Se eliminó $name';
+  }
+
+  @override
+  String get shellResetDone => 'Se restauraron los valores predeterminados';
+
+  @override
+  String dashUnpinNamed(Object name) {
+    return 'Desfijar $name';
+  }
+
+  @override
+  String get shellUndoFailed => 'No se pudo recuperar';
 }

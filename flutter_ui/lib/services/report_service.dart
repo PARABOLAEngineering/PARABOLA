@@ -35,7 +35,7 @@ class ProblemReport {
   final String message;
   final String replyTo; // optional; empty keeps the report anonymous
   final String? deviceDetails; // null when the person left it out
-  final String? diagnostics; // recent errors / actions / anonymized chart
+  final String? diagnostics; // recent errors / actions / chart moment
 
   const ProblemReport({
     required this.kind,

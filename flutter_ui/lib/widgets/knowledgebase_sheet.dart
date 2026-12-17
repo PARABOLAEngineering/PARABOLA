@@ -19,6 +19,7 @@ import 'numerology_card.dart' show kNumerologyExperiment, showNumerologyDisclaim
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
 import 'kb/source_reading.dart';
+import 'app_feedback.dart';
 
 
 part 'kb/kb_library_and_editors.dart';
@@ -1301,6 +1302,20 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                             );
                             if (upd != null && mounted) {
                               setState(() => _article = upd);
+                              final term = (f['term'] as String?) ?? '';
+                              showUndoToast(
+                                context,
+                                term.isEmpty
+                                    ? l10n.shellRemoved
+                                    : l10n.shellRemovedNamed(term),
+                                () {
+                                  final back = saveAttachedKnowledgeFactoid(
+                                      slug: slug, factoid: f);
+                                  if (back != null && mounted) {
+                                    setState(() => _article = back);
+                                  }
+                                },
+                              );
                             }
                           }
                         : null,

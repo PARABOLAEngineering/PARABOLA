@@ -7,6 +7,7 @@ import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
+import '../widgets/app_feedback.dart';
 
 /// Lists, edits, starts and stops desktop chart widgets (each its own process).
 class DesktopWidgetsScreen extends StatefulWidget {
@@ -225,11 +226,22 @@ class _DesktopWidgetsScreenState extends State<DesktopWidgetsScreen> {
                   ),
                 TextButton.icon(
                     onPressed: () {
+                      final name = (w['title'] as String?)?.isNotEmpty == true
+                          ? w['title'] as String
+                          : caseTitle;
+                      final failed = _l.shellUndoFailed;
                       DesktopWidgetHost.stop(id);
                       final f = DesktopWidgetHost.autostartFile(id);
-                      if (f.existsSync()) f.deleteSync();
+                      final hadAutostart = f.existsSync();
+                      if (hadAutostart) f.deleteSync();
                       _bridge.deleteDesktopChartWidget(id);
                       _load();
+                      showUndoToast(context, _l.shellRemovedNamed(name), () async {
+                        if (_bridge.saveDesktopChartWidget(w) == null) throw StateError(failed);
+                        if (hadAutostart) DesktopWidgetHost.writeAutostart(id, name);
+                        if (running != null) await DesktopWidgetHost.launch(id);
+                        if (mounted) _load();
+                      });
                     },
                     icon: const Icon(PIcons.delete_outline_rounded),
                     label: Text(_l.lwDelete)),

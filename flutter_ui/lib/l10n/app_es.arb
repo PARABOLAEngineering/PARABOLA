@@ -4064,5 +4064,14 @@
   "wwSaved": "Widget de la rueda de la carta actualizado.",
   "wwSaveFailed": "No se pudo actualizar el widget. Inténtalo de nuevo.",
   "toolPlanStandInside": "Entrar en este cielo",
-  "toolPlanSkyAppMissing": "PARABOLA Sky no está instalada en este dispositivo."
+  "toolPlanSkyAppMissing": "PARABOLA Sky no está instalada en este dispositivo.",
+  "setLanRevokeConfirm": "{name} dejará de sincronizarse hasta que vuelvas a vincularlo.",
+  "setLinkRevoke": "Revocar",
+  "setLinkRevokeConfirm": "Las apps que usan este token pierden el acceso de inmediato. No se puede restaurar; tendrías que crear uno nuevo.",
+  "setLinkSeriesConfirm": "Se eliminan todos sus datos. No se puede deshacer.",
+  "shellRemoved": "Eliminado",
+  "shellRemovedNamed": "Se eliminó {name}",
+  "shellResetDone": "Se restauraron los valores predeterminados",
+  "dashUnpinNamed": "Desfijar {name}",
+  "shellUndoFailed": "No se pudo recuperar"
 }

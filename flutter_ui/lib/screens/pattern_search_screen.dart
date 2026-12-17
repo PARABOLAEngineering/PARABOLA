@@ -17,6 +17,7 @@ import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/app_feedback.dart';
 
 Map<String, dynamic>? _runPatternSearchIsolate(Map<String, dynamic> query) {
   return ParabolaBridge().findCelestialPatterns(query);
@@ -1604,6 +1605,16 @@ class _PatternSearchScreenState extends State<PatternSearchScreen>
                         ParabolaBridge().deletePatternWatch((w['id'] as String?) ?? '');
                     setState(() => _watches = updated);
                     _evaluateAlerts();
+                    showUndoToast(
+                      context,
+                      _l.shellRemovedNamed((w['title'] as String?) ?? _l.featPsWatch),
+                      () {
+                        final restored = ParabolaBridge().savePatternWatch(w);
+                        if (!mounted) return;
+                        setState(() => _watches = restored);
+                        _evaluateAlerts();
+                      },
+                    );
                   },
                 ),
               ),

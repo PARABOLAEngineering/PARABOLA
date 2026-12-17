@@ -5,6 +5,9 @@
 Skills available via MCP server. Use `skilldb_search` to find skills and `skilldb_get` to load them.
 <!-- skilldb:end -->
 
+## Interface design
+`docs/PRIMAL_COMPUTING.md` is canonical: PARABOLA's mood is intense focus and wonder. Read it before changing anything a
+user sees, and cite its criteria (F1-F8, W1-W6) when designing or reviewing.
 ## Emulator tests
 Emulators and simulators (Android, simbox, the Windows VM) overload the user's GPU. Run one only when the matching
 GitHub build fails and the emulator is needed to find or confirm the fix. Read the GitHub log first, start only the

@@ -2931,13 +2931,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'NASA Public Domain photography: {title} ({id})'**
-  String toolKbNasaPhotoSemantics(Object id, Object title);
+  String toolKbNasaPhotoSemantics(Object title, Object id);
 
   /// No description provided for @toolKbIllustrationSemantics.
   ///
   /// In en, this message translates to:
   /// **'Public Domain illustration: {title} ({id})'**
-  String toolKbIllustrationSemantics(Object id, Object title);
+  String toolKbIllustrationSemantics(Object title, Object id);
 
   /// No description provided for @toolKbArchive.
   ///
@@ -3069,7 +3069,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Enter {min}–{max}'**
-  String toolKbEnterRange(Object max, Object min);
+  String toolKbEnterRange(Object min, Object max);
 
   /// No description provided for @toolKbJumpToAgeHint.
   ///
@@ -4682,7 +4682,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Opened \"{title}\" ({author}) in {viewer}.'**
-  String toolLibOpenedIn(Object author, Object title, Object viewer);
+  String toolLibOpenedIn(Object title, Object author, Object viewer);
 
   /// No description provided for @toolLibOpenedIaRecord.
   ///
@@ -4694,7 +4694,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'No configured ebook, PDF, or browser viewer handled \"{title}\" (staged at {path}).'**
-  String toolLibNoViewer(Object path, Object title);
+  String toolLibNoViewer(Object title, Object path);
 
   /// No description provided for @toolLibIntro.
   ///
@@ -10590,9 +10590,9 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Severity: {severity} • 6th lord {sixth} • 8th lord {eighth} • 12th lord {twelfth}'**
   String toolObsDecumbitureSubtitle(
-    Object eighth,
     Object severity,
     Object sixth,
+    Object eighth,
     Object twelfth,
   );
 
@@ -17361,7 +17361,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{nakshatra} (Pada {pada}) • Lord: {lord}'**
-  String toolDashaNakLine(Object lord, Object nakshatra, Object pada);
+  String toolDashaNakLine(Object nakshatra, Object pada, Object lord);
 
   /// No description provided for @toolDashaTraversed.
   ///
@@ -17637,7 +17637,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'LOT OF {lot} • TAP TO DRILL DOWN TO L{level}'**
-  String toolZrDrillHint(Object level, Object lot);
+  String toolZrDrillHint(String lot, int level);
 
   /// No description provided for @toolZrRuledBy.
   ///
@@ -21757,7 +21757,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Slide {index} of {total}: {alt}'**
-  String toolMediaSlideSemantics(Object alt, Object index, Object total);
+  String toolMediaSlideSemantics(Object index, Object total, Object alt);
 
   /// No description provided for @toolMediaShareSlides.
   ///
@@ -21907,7 +21907,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{position} of {duration}'**
-  String toolMotionPositionOf(Object duration, Object position);
+  String toolMotionPositionOf(Object position, Object duration);
 
   /// No description provided for @toolMotionFieldSign.
   ///
@@ -24593,6 +24593,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PARABOLA Sky is not installed on this device.'**
   String get toolPlanSkyAppMissing;
+
+  /// No description provided for @setLanRevokeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stops syncing until you pair it again.'**
+  String setLanRevokeConfirm(Object name);
+
+  /// No description provided for @setLinkRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get setLinkRevoke;
+
+  /// No description provided for @setLinkRevokeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.'**
+  String get setLinkRevokeConfirm;
+
+  /// No description provided for @setLinkSeriesConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'All its data points are deleted. This can\'t be undone.'**
+  String get setLinkSeriesConfirm;
+
+  /// No description provided for @shellRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get shellRemoved;
+
+  /// No description provided for @shellRemovedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String shellRemovedNamed(Object name);
+
+  /// No description provided for @shellResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the defaults'**
+  String get shellResetDone;
+
+  /// No description provided for @dashUnpinNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin {name}'**
+  String dashUnpinNamed(Object name);
+
+  /// No description provided for @shellUndoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t bring that back'**
+  String get shellUndoFailed;
 }
 
 class _AppLocalizationsDelegate

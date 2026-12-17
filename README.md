@@ -336,9 +336,10 @@ Produces MV3 packages for Chromium (`browser_extension/dist/chromium/`), Firefox
 
 ## Sustainability, Sponsorship & Social
 
-PARABOLA has **no subscriptions, no accounts, no ads, no tracking, and zero locked features**:
-- **100% Pure FOSS & Ad-Free Everywhere**: Linux, macOS, Windows, Android (APK, AAB), iOS, and the Rust CLI contain zero ad SDKs, zero store telemetry, and zero tracking libraries.
-- **Voluntary Sponsorship Only**: Users can optionally support development from **Support PARABOLA** via Patreon, Ko-fi, Strike, Cash App (`$horrorpunkwizard`), or GitHub Sponsors.
+PARABOLA has **no subscriptions, no accounts, and no locked features**:
+- **The free-software build has no ads**: what this repository builds by default, on every platform, contains no ad code, no store telemetry and no tracking libraries.
+- **App-store copies can show ads, only if you say yes**: they may offer small sponsor placements, which are off until you turn them on and can be turned off again at any time. Until you say yes, no ad network software starts. [`PRIVACY.md`](PRIVACY.md) says what each ad network receives if you do.
+- **Voluntary Sponsorship**: Users can optionally support development from **Support PARABOLA** via Patreon, Ko-fi, Strike, Cash App (`$horrorpunkwizard`), or GitHub Sponsors.
 
 If PARABOLA helps your research or practice, consider sponsoring development:
 

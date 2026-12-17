@@ -30,6 +30,13 @@ void main() {
 
     await tester.tap(find.byTooltip('Revoke Bitcoin script'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bitcoin script'), findsOneWidget, reason: 'revoking asks first');
+    await tester.tap(find.byTooltip('Revoke Bitcoin script'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Revoke'));
+    await tester.pumpAndSettle();
     expect(find.text('Bitcoin script'), findsNothing);
   });
 }

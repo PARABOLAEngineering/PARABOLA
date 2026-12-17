@@ -7,6 +7,7 @@ import '../../theme.dart';
 import 'universal_search_sheet.dart';
 import '../../icons/parabola_icons.dart';
 import '../../design_tokens.dart';
+import '../app_feedback.dart';
 
 class PinnedFeaturesStrip extends StatelessWidget {
   final double? jdUt;
@@ -196,13 +197,35 @@ class PinnedFeaturesStrip extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  InkWell(
-                                    key: Key('unpin_feature_$id'),
-                                    onTap: () => ctrl.togglePinnedFeature(
-                                      PinnedFeatureRefConfig(id: id),
+                                  Tooltip(
+                                    message: l10nOf(context).dashUnpinNamed(title),
+                                    child: InkWell(
+                                      key: Key('unpin_feature_$id'),
+                                      onTap: () {
+                                        ctrl.togglePinnedFeature(
+                                          pins.firstWhere((p) => p.id == id,
+                                              orElse: () => PinnedFeatureRefConfig(id: id)),
+                                        );
+                                        showUndoToast(
+                                          context,
+                                          l10nOf(context).shellRemovedNamed(title),
+                                          () => ctrl.updateWorkspacePreferences(
+                                            ctrl.workspacePreferences.copyWith(
+                                              // The old order, plus anything pinned since.
+                                              pinnedDashboardFeatures: {
+                                                for (final p in [...pins, ...ctrl.pinnedDashboardFeatures])
+                                                  (p.id, p.targetArg): p,
+                                              }.values.toList(),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(10, 2, 4, 6),
+                                        child: Icon(PIcons.close,
+                                            size: 16, color: AppTheme.textMuted),
+                                      ),
                                     ),
-                                    child: Icon(PIcons.close,
-                                        size: 14, color: AppTheme.textMuted),
                                   ),
                                 ],
                               ),

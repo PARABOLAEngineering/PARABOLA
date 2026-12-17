@@ -60,6 +60,13 @@ def main():
             for k in fes:
                 if not k.startswith("@") and k not in fen:
                     errors.append(f"{fs.name}: '{k}' has no English in {fe.name}")
+        # Without metadata gen-l10n sorts a message's arguments by name, so callers
+        # that follow the sentence would pass them swapped. Declare sentence order.
+        for k in [k for k in en if not k.startswith("@")]:
+            order = list(OrderedDict.fromkeys(PH.findall(en[k])))
+            meta = en.get("@" + k) or OrderedDict()
+            if order != sorted(order) and not meta.get("placeholders"):
+                en["@" + k] = OrderedDict(meta, placeholders=OrderedDict((p, {}) for p in order))
         if errors:
             print("\n".join(errors), file=sys.stderr)
             sys.exit(1)

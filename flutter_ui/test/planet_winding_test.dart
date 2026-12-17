@@ -668,6 +668,10 @@ void main() {
           expect(find.byKey(const Key('chart_pinned_transit_rings_banner')),
               findsNothing);
           expect(findWheelPainter(tester).outerPlanets, isEmpty);
+          await tester.tap(find.text('UNDO'));
+          await tester.pump(const Duration(milliseconds: 200));
+          expect(find.byKey(const Key('chart_pinned_transit_rings_banner')),
+              findsOneWidget);
           expect(tester.takeException(), isNull);
         },
       );

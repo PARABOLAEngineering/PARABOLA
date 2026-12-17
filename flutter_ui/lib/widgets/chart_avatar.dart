@@ -10,6 +10,7 @@ import '../icons/parabola_icons.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../theme.dart';
+import 'app_feedback.dart';
 
 /// The `photo` of a chart record: an image in the case media plus its description.
 class ChartPhotoRef {
@@ -236,18 +237,19 @@ class _PhotoDescriptionDialogState extends State<_PhotoDescriptionDialog> {
   }
 }
 
-/// Add / change / describe / remove a chart's photo. Returns the updated case, or
-/// null when nothing changed.
-Future<Map<String, dynamic>?> showChartPhotoActions(
+/// Add / change / describe / remove a chart's photo. [onChanged] gets the updated
+/// case, also when a removal is undone; check `mounted` in it.
+Future<void> showChartPhotoActions(
   BuildContext context, {
   required String caseId,
   required Map<String, dynamic> chart,
+  required ValueChanged<Map<String, dynamic>> onChanged,
 }) async {
   final l10n = l10nOf(context);
   final chartId = (chart['id'] as String?) ?? '';
   final label = (chart['label'] as String?) ?? '';
   final ref = ChartPhotoRef.of(chart);
-  if (chartId.isEmpty || !ParabolaBridge.isAvailable) return null;
+  if (chartId.isEmpty || !ParabolaBridge.isAvailable) return;
 
   var choice = 'change';
   if (ref != null) {
@@ -270,10 +272,10 @@ Future<Map<String, dynamic>?> showChartPhotoActions(
         ]),
       ),
     );
-    if (picked == null) return null;
+    if (picked == null) return;
     choice = picked;
   }
-  if (!context.mounted) return null;
+  if (!context.mounted) return;
 
   Map<String, dynamic>? updated;
   String announce;
@@ -284,19 +286,19 @@ Future<Map<String, dynamic>?> showChartPhotoActions(
         announce = l10n.photoRemoved;
       case 'describe':
         final alt = await promptChartPhotoDescription(context, initial: ref!.altText);
-        if (alt == null) return null;
+        if (alt == null) return;
         updated = ParabolaBridge()
             .setChartPhoto(caseId: caseId, chartId: chartId, mediaId: ref.mediaId, altText: alt);
         announce = l10n.photoDescriptionUpdated;
       default:
         final files = await ParabolaPlatformService.instance
             .pickMediaFiles(allowMultiple: false, mimeTypes: const ['image/*']);
-        if (files.isEmpty || !context.mounted) return null;
+        if (files.isEmpty || !context.mounted) return;
         final f = files.first;
         try {
           // Ask right away: blind users depend on the description.
           final alt = await promptChartPhotoDescription(context, initial: ref?.altText ?? '');
-          if (alt == null) return null;
+          if (alt == null) return;
           updated = ParabolaBridge().importChartPhoto(
               caseId: caseId, chartId: chartId, sourcePath: f.path, displayName: f.name, altText: alt);
         } finally {
@@ -310,8 +312,14 @@ Future<Map<String, dynamic>?> showChartPhotoActions(
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
       announceForAccessibility(context, msg);
     }
-    return null;
+    return;
   }
-  if (context.mounted) announceForAccessibility(context, announce);
-  return updated;
+  if (updated != null) onChanged(updated);
+  if (!context.mounted) return;
+  if (choice != 'remove') return announceForAccessibility(context, announce);
+  showUndoToast(context, announce, () {
+    final back = ParabolaBridge().setChartPhoto(
+        caseId: caseId, chartId: chartId, mediaId: ref!.mediaId, altText: ref.altText);
+    if (back != null) onChanged(back);
+  });
 }

@@ -10,6 +10,7 @@ import '../chart_context_selector_bar.dart';
 import '../../icons/parabola_icons.dart';
 import '../../design_tokens.dart';
 import '../../utils/astro_symbols.dart' show formatJdUtc;
+import '../app_feedback.dart';
 
 /// Modular Tropical, Hellenistic, Medieval & Uranian panels for
 /// `AdvancedAnalysisHubScreen`.
@@ -1253,7 +1254,7 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root,
               ),
       ),
       const SizedBox(height: 10),
-      AstroSectionCard(
+      StatefulBuilder(builder: (context, setState) => AstroSectionCard(
         key: const Key('obs_panel_election_alerts'),
         title: _l.toolObsSavedElectionAlerts,
         subtitle: _l.toolObsAlertsSaved(alerts.length),
@@ -1284,12 +1285,18 @@ Widget _buildElectionalLabPanel(BuildContext context, Map<String, dynamic> root,
                               final id = a['id'] as String?;
                               if (id == null) return;
                               await ParabolaBridge().deleteElectionAlert(id);
+                              if (!context.mounted) return;
+                              setState(() => root['alerts'] = alerts..remove(a));
+                              showUndoToast(context, _l.shellRemovedNamed('${a['title'] ?? ''}'), () async {
+                                await ParabolaBridge().setElectionAlert(a);
+                                if (context.mounted) setState(() => root['alerts'] = alerts..add(a));
+                              });
                             },
                           ),
                         ))
                     .toList(),
               ),
-      ),
+      )),
     ],
   );
 }

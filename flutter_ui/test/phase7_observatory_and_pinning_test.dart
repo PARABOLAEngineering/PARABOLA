@@ -162,6 +162,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 150));
     expect(AppThemeController.instance.isFeaturePinned('varga_d150'), isFalse);
     expect(find.byKey(const Key('pinned_features_strip_empty')), findsOneWidget);
+    await tester.tap(find.text('UNDO'));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(AppThemeController.instance.isFeaturePinned('varga_d150'), isTrue);
   });
 
   testWidgets('Chart overlays render cleanly and KB article opens Observatory jump',

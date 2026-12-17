@@ -78,6 +78,7 @@ import 'dasha_view_screen.dart'
         dashaTimelineIsolateEntry,
         formatDashaDuration,
         formatDashaTimestamp;
+import '../widgets/app_feedback.dart';
 
 
 part '../widgets/chart/chart_inspector_panel.dart';
@@ -333,10 +334,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (cid == null || chid == null) return;
     final chart = _savedChartRecord ??
         {'id': chid, 'label': resolveChartTitle(_caseData, fallback: 'Chart')};
-    final up = await showChartPhotoActions(context, caseId: cid, chart: chart);
-    if (up == null || !mounted) return;
-    setState(() {
-      _savedChart = asMapList(up['charts']).where((c) => c['id'] == chid).firstOrNull;
+    await showChartPhotoActions(context, caseId: cid, chart: chart, onChanged: (up) {
+      if (!mounted) return;
+      setState(() {
+        _savedChart = asMapList(up['charts']).where((c) => c['id'] == chid).firstOrNull;
+      });
     });
   }
 
@@ -1881,16 +1883,34 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   void _removePinnedTransitRing(int index) {
     if (index < 0 || index >= _pinnedTransitRings.length) return;
+    final before = [..._pinnedTransitRings];
     setState(() {
       _pinnedTransitRings.removeAt(index);
+    });
+    _offerRingUndo(before, _l.shellRemovedNamed(before[index].label));
+  }
+
+  /// Puts removed rings back in their old order, next to any pinned since.
+  void _offerRingUndo(List<_PinnedOuterTransitRing> before, String message) {
+    showUndoToast(context, message, () {
+      if (!mounted) return;
+      final now = {for (final r in _pinnedTransitRings) r.id: r};
+      final all = [for (final r in before) now.remove(r.id) ?? r, ...now.values];
+      setState(() {
+        _pinnedTransitRings
+          ..clear()
+          ..addAll(all.skip(all.length > 3 ? all.length - 3 : 0));
+      });
     });
   }
 
   void _clearPinnedTransitRings() {
     if (_pinnedTransitRings.isEmpty) return;
+    final before = [..._pinnedTransitRings];
     setState(() {
       _pinnedTransitRings.clear();
     });
+    _offerRingUndo(before, _l.shellRemoved);
   }
 
   void _refreshPinnedTransitRings(WindingController w) {

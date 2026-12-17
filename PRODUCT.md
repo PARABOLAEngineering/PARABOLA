@@ -54,6 +54,8 @@ Research depth at scale. Laminar One is an original pure-Rust, SIMD/Rayon epheme
 
 ## Product Principles
 
+The mood comes first: **intense focus and wonder**. [docs/PRIMAL_COMPUTING.md](docs/PRIMAL_COMPUTING.md) is canonical for every interface decision and holds the audit criteria. The principles below serve it.
+
 1. **Works drunk, in the dark, offline.** Every core flow must survive poor eyesight, impairment, noise, distraction and no signal. Big targets, an obvious next step, nothing that depends on hearing or a connection.
 2. **Always know what to do next.** No cognitive frustration, even for advanced operations. If a power feature needs explaining, the interface is wrong.
 3. **Depth on demand.** Clean by default (for example, transits off and Arabic Parts hidden on new charts). The full research engine is one deliberate step away, never in the way.
