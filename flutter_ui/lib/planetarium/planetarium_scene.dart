@@ -825,9 +825,16 @@ class PlanetariumCameraState {
   final double orreryZoom;
   final bool logDistanceScale;
 
+  static const double defaultAltitudeDeg = 48.0;
+
+  /// Aims high enough that the sky fills the view and the ground is a low rim;
+  /// a tall phone screen has to look higher than a wide window.
+  static double framingAltitudeDeg(Size view) =>
+      view.height > view.width ? 66.0 : defaultAltitudeDeg;
+
   const PlanetariumCameraState({
     this.azimuthDeg = 180.0,
-    this.altitudeDeg = 32.0,
+    this.altitudeDeg = defaultAltitudeDeg,
     this.fovScale = 1.0,
     this.orreryYawDeg = -35.0,
     this.orreryPitchDeg = 28.0,

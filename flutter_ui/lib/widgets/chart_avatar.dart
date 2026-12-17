@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -53,6 +54,16 @@ _PhotoSource? _resolvePhoto(
   } catch (e) {
     return '$e'.toLowerCase().contains('locked') ? _PhotoSource.locked : null;
   }
+}
+
+/// Up to two initials for a person's name: "Ada Lovelace" -> "AL".
+String nameInitials(String name) {
+  final parts = name.split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
+  if (parts.isEmpty) return '?';
+  return (parts.length == 1
+          ? parts.first.substring(0, math.min(2, parts.first.length))
+          : '${parts.first[0]}${parts.last[0]}')
+      .toUpperCase();
 }
 
 /// A chart's photo as pixels, for printing; null when it has none, or it is

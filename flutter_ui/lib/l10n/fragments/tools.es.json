@@ -531,6 +531,7 @@
   "toolZrZodiacalReleasing": "LIBERACIÓN ZODIACAL",
   "toolZrExportZrReport": "Exportar informe de LZ",
   "toolZrNoPeriodsComputed": "No se calcularon periodos.",
+  "toolZrAge": "De {from} a {to} años",
   "toolZrActive": "ACTIVO",
   "toolAcgKbLink": "Enlace a la base de conocimiento: {slug}",
   "toolAcgAstrocartography": "Astrocartografía",

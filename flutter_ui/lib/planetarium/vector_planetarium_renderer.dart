@@ -10,23 +10,9 @@ import 'planetarium_renderer.dart';
 import 'constellation_figures.dart';
 import 'planetarium_scene.dart';
 import 'sky_math.dart' as sky;
+import 'star_field.dart';
 import '../chart/glyph_assets.dart';
 import '../chart/glyph_emoji_pack.dart';
-
-final List<({double raDeg, double decDeg, double mag, bool warm})>
-    _kDeepSkyFieldStars = List.generate(220, (i) {
-  int h = (i * 0x9E3779B9 ^ 0x517CC1B7) & 0x7FFFFFFF;
-  double next() {
-    h = (h * 1103515245 + 12345) & 0x7FFFFFFF;
-    return h / 0x7FFFFFFF;
-  }
-
-  final ra = next() * 360.0;
-  final dec = math.asin(next() * 2.0 - 1.0) * 180.0 / math.pi;
-  final mag = 3.7 + next() * 2.4;
-  final warm = next() > 0.65;
-  return (raDeg: ra, decDeg: dec, mag: mag, warm: warm);
-});
 
 /// Samples the Galactic Plane in J2000 equatorial coordinates (`RA_NGP = 192.86°`,
 /// `Dec_NGP = 27.13°`, Galactic Center at `RA = 266.4°`, `Dec = -29.0°`).
@@ -172,10 +158,12 @@ class CelestialDomeProjection {
     final az = azimuthDeg * math.pi / 180.0;
     final alt = altitudeDeg * math.pi / 180.0;
     final cAlt = math.cos(alt);
-    final px = cAlt * math.sin(az);
-    final py = cAlt * math.cos(az);
-    final pz = math.sin(alt);
+    final p = projectUnit(cAlt * math.sin(az), cAlt * math.cos(az), math.sin(alt));
+    return p == null ? null : SkyPoint2D(p.offset, p.camZ, altitudeDeg);
+  }
 
+  /// The same for a unit vector on the east, north and up axes.
+  ({Offset offset, double camZ})? projectUnit(double px, double py, double pz) {
     final camZ = px * _fx + py * _fy + pz * _fz;
     if (camZ <= -0.82) return null;
 
@@ -183,13 +171,12 @@ class CelestialDomeProjection {
     final projR = px * _rx + py * _ry + pz * _rz;
     final projU = px * _ux + py * _uy + pz * _uz;
 
-    return SkyPoint2D(
-      Offset(
+    return (
+      offset: Offset(
         center.dx + baseScale * k * projR,
         center.dy - baseScale * k * projU,
       ),
-      camZ,
-      altitudeDeg,
+      camZ: camZ,
     );
   }
 
@@ -313,6 +300,7 @@ class VectorCanvasPlanetariumRenderer implements PlanetariumRenderStrategy {
     void Function(PlanetariumHit? hit, Offset localPos)? onHover,
     void Function(PlanetariumHit? hit)? onTap,
   }) {
+    StarField.load();
     return CustomPaint(
       size: Size.infinite,
       painter: _PlanetariumVectorPainter(
@@ -488,7 +476,9 @@ class _PlanetariumVectorPainter extends CustomPainter {
           AppTheme.surface,
           AppTheme.primary,
         ),
-        super(repaint: GlyphAssetCache.instance.revision);
+        super(
+            repaint: Listenable.merge(
+                [GlyphAssetCache.instance.revision, StarField.instance]));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -548,9 +538,9 @@ class _PlanetariumVectorPainter extends CustomPainter {
         ).createShader(Offset.zero & size),
     );
 
-    // 1b. Luminous Milky Way Galactic Band & tranquil deep-sky stardust
+    // 1b. Luminous Milky Way Galactic Band and the naked-eye stars
     if (isNight) {
-      _paintMilkyWayAndStardust(canvas, size, proj);
+      _paintMilkyWayAndStars(canvas, size, proj);
     }
 
     // 2. Celestial Equator (if enabled)
@@ -814,7 +804,7 @@ class _PlanetariumVectorPainter extends CustomPainter {
     }
   }
 
-  void _paintMilkyWayAndStardust(
+  void _paintMilkyWayAndStars(
       Canvas canvas, Size size, CelestialDomeProjection proj) {
     // Soft translucent galactic dust ribbon
     for (int i = 0; i < _kMilkyWayPlane.length; i++) {
@@ -835,28 +825,17 @@ class _PlanetariumVectorPainter extends CustomPainter {
       canvas.drawCircle(sp.offset, cloudRadius, Paint()..color = cloudColor);
     }
 
-    // Delicate faint stardust background
-    for (final st in _kDeepSkyFieldStars) {
-      final SkyPoint2D? sp;
-      if (scene.hasObserver) {
-        final hz = _eqToHorizon(st.raDeg, st.decDeg, scene.lstDeg, scene.lat);
-        if (hz.alt < 0.0) continue;
-        sp = proj.projectAzAlt(hz.az, hz.alt);
-      } else {
-        sp = proj.projectAzAlt((-st.raDeg) % 360.0, st.decDeg);
-      }
-      if (sp == null) continue;
-      final extFade = scene.hasObserver
-          ? (sp.altitudeDeg / 14.0).clamp(0.25, 1.0)
-          : 1.0;
-      final alpha = ((6.4 - st.mag) / 3.0).clamp(0.18, 0.58) * extFade;
-      final col = st.warm ? const Color(0xFFFFE5BD) : const Color(0xFFD6E6FF);
-      canvas.drawCircle(
-        sp.offset,
-        st.mag < 4.5 ? 1.15 : 0.85,
-        Paint()..color = col.withValues(alpha: alpha),
-      );
-    }
+    // Every star the eye can see, and fainter ones when zoomed in.
+    final showBelow = !scene.hasObserver || options.translucentGround;
+    StarField.instance.value?.paint(
+      canvas,
+      magLimit: (5.6 + 1.2 * math.log(camera.fovScale) / math.ln2).clamp(4.5, 8.0),
+      frame: (x, y, z) => j2000ToSky(x, y, z, scene),
+      project: (x, y, z) {
+        final (e, n, u) = scene.hasObserver ? liftByAir(x, y, z) : (x, y, z);
+        return u < 0 && !showBelow ? null : proj.projectUnit(e, n, u)?.offset;
+      },
+    );
   }
 
   void _paintZodiacalBelt(
@@ -982,12 +961,26 @@ class _PlanetariumVectorPainter extends CustomPainter {
     }
   }
 
+  /// Fills the ground under [pts]. When [wholeCircle], the ridge is a closed loop
+  /// around the sky (the camera looks up), so the ground is everything outside it.
   void _fillHorizonPolygon(
     Canvas canvas,
-    double bottomY,
+    Size size,
     List<Offset> pts,
-    Color color,
-  ) {
+    Color color, {
+    required bool wholeCircle,
+  }) {
+    if (wholeCircle) {
+      canvas.drawPath(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRect(Offset.zero & size)
+          ..addPolygon(pts, true),
+        Paint()..color = color,
+      );
+      return;
+    }
+    final bottomY = size.height + 240;
     final path = Path()
       ..moveTo(pts.first.dx - 160, bottomY)
       ..lineTo(pts.first.dx - 160, pts.first.dy);
@@ -1078,19 +1071,21 @@ class _PlanetariumVectorPainter extends CustomPainter {
     final mistPts = <Offset>[];
     final ridgeAzList = <double>[];
 
-    const int steps = 112;
-    const double halfArc = 140.0;
+    const int steps = 144;
+    const double halfArc = 180.0;
     for (int i = 0; i <= steps; i++) {
       final az = camera.azimuthDeg - halfArc + (2.0 * halfArc * i / steps);
       final alt = scene.horizonAltAtAzimuth(az);
       final sp = proj.projectAzAlt(az, alt);
       final spMist = proj.projectAzAlt(az, alt + 1.35);
-      if (sp != null && sp.camZ > -0.18) {
+      if (sp != null) {
         ridgePts.add(sp.offset);
         ridgeAzList.add(az);
         if (spMist != null) mistPts.add(spMist.offset);
       }
     }
+
+    final wholeCircle = camera.altitudeDeg > 0 && ridgePts.length == steps + 1;
 
     if (!anyAbove && anyBelow && camera.altitudeDeg < -35.0) {
       canvas.drawRect(Offset.zero & size, Paint()..color = groundColor);
@@ -1100,10 +1095,12 @@ class _PlanetariumVectorPainter extends CustomPainter {
               scenery.archetype == 'alpine_metropolis' ||
               scenery.archetype == 'metropolis_skyline') &&
           mistPts.length >= 2) {
-        _fillHorizonPolygon(canvas, size.height + 240, mistPts, mistColor);
+        _fillHorizonPolygon(canvas, size, mistPts, mistColor,
+            wholeCircle: wholeCircle);
       }
 
-      _fillHorizonPolygon(canvas, size.height + 240, ridgePts, groundColor);
+      _fillHorizonPolygon(canvas, size, ridgePts, groundColor,
+          wholeCircle: wholeCircle);
 
       // Soft nocturnal crest / horizon highlight
       final rimPath = Path()..moveTo(ridgePts.first.dx, ridgePts.first.dy);
@@ -1480,19 +1477,18 @@ class _PlanetariumVectorPainter extends CustomPainter {
             center: proj.center, radius: size.longestSide * 0.72)),
     );
 
-    // 1b. Tranquil Solar System ambient starfield backdrop
-    final fieldStarPaint = Paint()
-      ..color = const Color(0xFFD6E5FF).withValues(alpha: 0.28);
-    for (int i = 0; i < 80; i++) {
-      final st = _kDeepSkyFieldStars[i * 2];
-      final x = ((st.raDeg * 7.3 + camera.orreryYawDeg * 0.15) % 360.0) / 360.0 * size.width;
-      final y = ((st.decDeg + 90.0 + camera.orreryPitchDeg * 0.1) % 180.0) / 180.0 * size.height;
-      canvas.drawCircle(
-        Offset(x, y),
-        st.mag < 4.5 ? 1.1 : 0.75,
-        fieldStarPaint,
-      );
-    }
+    // 1b. The real stars behind the planets, lined up with the zodiac ring.
+    final skyRadius = size.longestSide * 0.75 / proj.radiusPx;
+    StarField.instance.value?.paint(
+      canvas,
+      magLimit: 5.0,
+      opacity: 0.6,
+      frame: (x, y, z) => j2000ToEclipticOfDate(x, y, z, scene.jdUt),
+      project: (x, y, z) {
+        final p = proj.projectNormalized(x * skyRadius, y * skyRadius, z * skyRadius);
+        return p.depth > 0 ? p.offset : null;
+      },
+    );
 
     // 2. Outer Tropical Zodiac reference ring at normalized radius 1.05
     const zodiacR = 1.05;

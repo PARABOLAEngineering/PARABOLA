@@ -1089,7 +1089,7 @@ lon = -85.18383
       final proj = CelestialDomeProjection(
         size: paintBox.size,
         azimuthDeg: 180.0,
-        altitudeDeg: 32.0,
+        altitudeDeg: PlanetariumCameraState.defaultAltitudeDeg,
         fovScale: 1.0,
       );
       final moonLocal = proj.projectAzAlt(moon.azimuthDeg, moon.altitudeDeg)!.offset;

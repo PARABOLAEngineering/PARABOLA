@@ -94,15 +94,6 @@ String _name(Map<String, dynamic> p, [AppLocalizations? l]) =>
         ? (p['title'] as String).trim()
         : (l?.featCirclesUnnamed ?? 'Unnamed');
 
-String _initials(String name) {
-  final parts = name.split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
-  if (parts.isEmpty) return '?';
-  return (parts.length == 1
-          ? parts.first.substring(0, math.min(2, parts.first.length))
-          : '${parts.first[0]}${parts.last[0]}')
-      .toUpperCase();
-}
-
 /// "Inner circle: Ana, Ben. Close: nobody yet. Wider: Cleo."
 String circlesSummary(Map<CircleRing, List<String>> byRing, [AppLocalizations? l]) {
   final t = l ?? lookupAppLocalizations(const Locale('en'));
@@ -543,7 +534,7 @@ class _CirclesScreenState extends State<CirclesScreen> {
           chart: (p['primaryChart'] as Map?)?.cast<String, dynamic>(),
           size: size - 4,
           excludeSemantics: true,
-          fallback: Text(_initials(_name(p, _l)),
+          fallback: Text(nameInitials(_name(p, _l)),
               style: TextStyle(
                   color: AppTheme.text, fontWeight: FontWeight.w700)),
         ),

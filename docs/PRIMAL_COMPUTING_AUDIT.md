@@ -6,7 +6,7 @@ The whole codebase, measured against [PRIMAL_COMPUTING.md](PRIMAL_COMPUTING.md).
 
 - **Focus is strong, with one big hole: mistakes cannot be taken back.** More than twenty places deleted or reset something at one tap, with no question and no undo. They now offer Undo, or ask first.
 - **Wonder is strongest where the sky and the Earth are shown, and weakest where lives are.** The globe and the solar system scored highest. Zodiacal Releasing, which shows a whole life, scored lowest.
-- **The sky was not entirely real.** The planetarium mixed 220 randomly placed stars with the real ones. A fix is written but not released.
+- **The sky was not entirely real.** The planetarium mixed 220 randomly placed stars with the real ones. Fixed.
 - **A few readings showed the wrong facts.** Ten messages put the right values in the wrong places, such as a planet's name where a nakshatra belongs. Fixed.
 - **Search cannot find most of the app.** It covers 28 research tools, but not the night sky, circles, the calendar, the studios or settings.
 - **The words slip most often.** Raw errors, internal names and bare spinners make up nearly half of all findings. A few shared fixes would clear most of them.
@@ -20,8 +20,6 @@ The whole codebase, measured against [PRIMAL_COMPUTING.md](PRIMAL_COMPUTING.md).
 **Limits.** The 253 milder findings in the appendix were not checked by hand, so expect some to be wrong. Nobody watched a real person use the app, drunk or sober. Gemini judged still pictures, not movement, sound or a screen reader.
 
 ## Already fixed with this report
-
-These changes were written alongside the report. They are committed separately and were not yet released when it was.
 
 | What was wrong | Criterion | Now |
 | :-- | :-- | :-- |
