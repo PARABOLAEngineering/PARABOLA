@@ -20,6 +20,23 @@ void main() {
       AppThemeController.instance.resetForTest();
     });
 
+    test('the opening view is mostly sky, with the horizon still in it', () {
+      // Window, and the part of it left for the sky.
+      for (final (window, view) in const [
+        (Size(1600, 1000), Size(1600, 737)),
+        (Size(1280, 800), Size(1280, 537)),
+        (Size(360, 800), Size(360, 515)),
+      ]) {
+        final horizon = CelestialDomeProjection(
+          size: view,
+          azimuthDeg: 180,
+          altitudeDeg: PlanetariumCameraState.framingAltitudeDeg(window),
+          fovScale: 1,
+        ).projectAzAlt(180, 0)!.offset.dy;
+        expect(horizon / view.height, inInclusiveRange(0.8, 0.95), reason: '$window');
+      }
+    });
+
     testWidgets(
       'Dark-sky horizon scenery occludes below-horizon Sun until Translucent Ground is toggled on',
       (WidgetTester tester) async {
@@ -39,9 +56,12 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Point camera at Southern Horizon ('S' preset -> Az 180°, Alt 18°) so both
-        // Moon (+34°) and below-horizon Sun (-24°) sit inside the viewport.
+        // Face south, then drag the view down so both the Moon (+34°) and the
+        // below-horizon Sun (-24°) sit inside the viewport.
         await tester.tap(find.text('S'));
+        await tester.pumpAndSettle();
+        await tester.timedDragFrom(
+            const Offset(400, 350), const Offset(0, -125), const Duration(seconds: 1));
         await tester.pumpAndSettle();
 
         final customPaintFinder = find.byWidgetPredicate(
@@ -50,11 +70,14 @@ void main() {
         expect(customPaintFinder, findsOneWidget);
         final paintBox = tester.renderObject<RenderBox>(customPaintFinder);
 
+        final camera =
+            (tester.widget<CustomPaint>(customPaintFinder).painter! as dynamic).camera
+                as PlanetariumCameraState;
         final proj = CelestialDomeProjection(
           size: paintBox.size,
-          azimuthDeg: 180.0,
-          altitudeDeg: 18.0,
-          fovScale: 1.0,
+          azimuthDeg: camera.azimuthDeg,
+          altitudeDeg: camera.altitudeDeg,
+          fovScale: camera.fovScale,
         );
 
         final sun = scene.bodies.firstWhere((b) => b.name == 'Sun');

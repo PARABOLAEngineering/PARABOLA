@@ -9685,7 +9685,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shellExploreAppearanceSub => 'Themes & accessibility';
 
   @override
-  String get shellExploreMassImportSub => 'Rival files & AI';
+  String get shellExploreMassImportSub => 'From other apps';
 
   @override
   String get shellExploreHeader => 'EXPLORE & TOOLS';
@@ -14366,4 +14366,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shellUndoFailed => 'Couldn\'t bring that back';
+
+  @override
+  String toolZrAge(int from, int to) {
+    return 'Age $from–$to';
+  }
 }

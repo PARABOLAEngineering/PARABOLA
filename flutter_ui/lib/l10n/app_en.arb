@@ -5478,7 +5478,7 @@
   "shellExploreAspectSearchSub": "All-time patterns",
   "shellExploreBackupSub": "Cloud & vault",
   "shellExploreAppearanceSub": "Themes & accessibility",
-  "shellExploreMassImportSub": "Rival files & AI",
+  "shellExploreMassImportSub": "From other apps",
   "shellExploreHeader": "EXPLORE & TOOLS",
   "@shellLiveTransitMoment": {
     "placeholders": {
@@ -8493,5 +8493,16 @@
       "duration": {}
     }
   },
-  "shellUndoFailed": "Couldn't bring that back"
+  "shellUndoFailed": "Couldn't bring that back",
+  "toolZrAge": "Age {from}–{to}",
+  "@toolZrAge": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  }
 }

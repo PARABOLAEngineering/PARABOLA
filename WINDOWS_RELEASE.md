@@ -1,9 +1,11 @@
 # PARABOLA — Windows Build & Microsoft Store Packaging Guide
 
-PARABOLA supports two Windows distribution modes while keeping portable installs, unpacked executables, and sideloaded MSIX installs **100% ad-free**:
+PARABOLA ships for Windows as a portable `.exe`/`.zip` and as a Microsoft Store `.msix`.
 
-- **Portable / Standalone `.exe` & `.zip`**: Detected via `GetCurrentPackageFullName` returning `APPMODEL_ERROR_NO_PACKAGE` (`windows_standalone`) -> **never displays ads**.
-- **Microsoft Store `.msix`**: Detected via Windows Runtime `Package::Current.SignatureKind == PackageSignatureKind::Store` (`microsoft_store`) -> enables a single non-personalized Dashboard supporter/ad banner that **users can turn off for free at any time** via the banner `×` button or `♥ Support PARABOLA`.
+Whether a copy can show ads depends on the edition it is built as, not on how it is packaged:
+
+- **Default build** (either package): **no ads and no ad code**.
+- **Store edition** (`PARABOLA_EDITION=store` with the overlay from [`editions/store/README.md`](editions/store/README.md)): can show small sponsor placements. They are **off until the person says yes**, and can be turned off again at any time under `♥ Support PARABOLA` or from the menu on each placement.
 
 ---
 
@@ -57,4 +59,4 @@ Register `.parabola` bundle files and `parabola://` deep links locally:
 ## 3. Pure-FOSS Sponsorship & Support Links
 
 - **Donate / Sponsor Button**: Defaults to `https://patreon.com/departmentoftheunseen` alongside Ko-fi, Strike, Cash App (`$horrorpunkwizard`), and GitHub Sponsors (`SupportService` / `GetSupportLinks` intent).
-- **100% Pure-FOSS & Ad-Free**: Windows portable `.zip` and `.msix` builds contain zero ads, zero ad-feed polling, and zero tracking SDKs.
+- **Ads**: default `.zip` and `.msix` builds contain no ads and no ad or tracking SDKs. Only the store edition can show them, after the person says yes; [`PRIVACY.md`](PRIVACY.md) says what is sent.

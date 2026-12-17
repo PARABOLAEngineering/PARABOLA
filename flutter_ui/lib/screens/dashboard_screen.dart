@@ -39,7 +39,6 @@ import '../monetization/ad_slot.dart';
 import '../monetization/edition.dart';
 import '../monetization/sponsor_opt_in.dart';
 import '../widgets/app_skeleton.dart';
-import '../widgets/astro_primitives.dart';
 import '../widgets/liquid_glass.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../widgets/connections_sheet.dart';
@@ -2893,17 +2892,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
         .whereType<num>()
         .map((e) => e.toDouble())
         .toList();
-    final aspects = ((analysis?['aspects'] as List?) ?? const [])
-        .whereType<Map>()
-        .map((e) => e.cast<String, dynamic>())
-        .toList();
     final asc = (analysis?['asc'] as num?)?.toDouble() ?? 0.0;
     final mc = (analysis?['mc'] as num?)?.toDouble() ?? 270.0;
     final chartDefs = AppThemeController.instance.defaultChartSettings;
 
+    // The seven classic bodies only: the same seven in the wheel and the chips.
     final topBodies = enrichedPlanets
-        .where((p) =>
-            const {'Sun', 'Moon', 'Mercury', 'Venus', 'Mars'}.contains(p['name']))
+        .where((p) => const {
+              'Sun',
+              'Moon',
+              'Mercury',
+              'Venus',
+              'Mars',
+              'Jupiter',
+              'Saturn',
+            }.contains(p['name']))
         .toList();
 
     return Column(
@@ -2919,7 +2922,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Icon(PIcons.track_changes, color: AppTheme.secondary, size: 17),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Row(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
                           l10nOf(context).dashLiveSkyBannerTitle.toUpperCase(),
@@ -2930,10 +2936,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             letterSpacing: 1.4,
                           ),
                         ),
-                        if (phaseName.isNotEmpty) ...[
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Container(
+                        if (phaseName.isNotEmpty)
+                            Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
@@ -2947,13 +2951,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: isVoc ? AppTheme.error : AppTheme.textMuted,
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
-                          ),
-                        ],
                       ],
                     ),
                   ),
@@ -2969,11 +2971,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               LayoutBuilder(
                 builder: (context, constraints) {
                   final wide = constraints.maxWidth >= 560;
-                  final wheelDim = wide ? 142.0 : 108.0;
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Semantics(
+                  final wheelDim = wide ? 210.0 : 144.0;
+                  final wheel = Semantics(
                         button: true,
                         label: _l.shellOpenLiveSkyWheel,
                         child: InkWell(
@@ -2990,21 +2989,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 color: AppTheme.primary.withValues(alpha: 0.35),
                               ),
                             ),
-                            child: enrichedPlanets.isNotEmpty
+                            child: topBodies.isNotEmpty
                                 ? ClipOval(
                                     child: CustomPaint(
                                       size: Size(wheelDim, wheelDim),
                                       painter: ChartWheelPainter(
-                                        enrichedPlanets,
+                                        topBodies,
                                         cusps,
-                                        aspects: aspects,
                                         ascOverride: cusps.length > 1 ? asc : 0.0,
                                         mcOverride: cusps.length > 1 ? mc : 270.0,
-                                        vertexDeg: cusps.length > 1
-                                            ? (analysis?['vertex'] as num?)?.toDouble()
-                                            : null,
                                         drawInnerPlanetGlyphs: true,
-                                        showAspects: true,
+                                        showAspects: false,
                                         showLots: false,
                                         showDegreeIndicators: false,
                                         wheelOrientation:
@@ -3023,7 +3018,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       children: [
                                         Icon(
                                           PIcons.donut_large_rounded,
-                                          size: wide ? 36 : 28,
+                                          size: 36,
                                           color: AppTheme.secondary,
                                         ),
                                         const SizedBox(height: 4),
@@ -3031,7 +3026,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                           _l.chartNowButton,
                                           style: TextStyle(
                                             color: AppTheme.textMuted,
-                                            fontSize: 10,
+                                            fontSize: 11,
                                             fontWeight: FontWeight.w800,
                                             letterSpacing: 1.0,
                                           ),
@@ -3041,27 +3036,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
+                      );
+                  final place = Text(
                               jdNow != null
                                   ? '${currentLoc.locationName} • ${formatJdLocal(jdNow)}'
                                   : _l.shellLiveTransitMoment(currentLoc.locationName),
                               key: const Key('dashboard_current_sky_location'),
-                              maxLines: 1,
+                              maxLines: wide ? 1 : 3,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: AppTheme.text,
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
                               ),
-                            ),
-                            const SizedBox(height: 6),
-                            if (_skyLoading)
+                            );
+                  final positions = _skyLoading
+                            ?
                               // Static placeholder: an indeterminate
                               // progress bar keeps frames scheduled until the
                               // sky isolate returns, which never settles under
@@ -3074,7 +3064,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   Radius.circular(1),
                                 ),
                               )
-                            else if (_skyError != null)
+                            : _skyError != null ?
                               Text(
                                 _skyError!,
                                 style: TextStyle(
@@ -3082,7 +3072,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   fontSize: 11.5,
                                 ),
                               )
-                            else if (topBodies.isNotEmpty)
+                            : topBodies.isNotEmpty ?
                               Wrap(
                                 spacing: 6,
                                 runSpacing: 5,
@@ -3122,7 +3112,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   );
                                 }).toList(),
                               )
-                            else
+                            :
                               Text(
                                 _l.shellInspectTransitsHint,
                                 maxLines: 2,
@@ -3131,9 +3121,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   color: AppTheme.textMuted,
                                   fontSize: 11.5,
                                 ),
-                              ),
-                            const SizedBox(height: 10),
-                            SizedBox(
+                              );
+                  final open = SizedBox(
                               width: double.infinity,
                               child: FilledButton.icon(
                                 key: const Key('dashboard_live_sky_btn'),
@@ -3163,10 +3152,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                 ),
                               ),
+                            );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          wheel,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                place,
+                                if (wide) ...[
+                                  const SizedBox(height: 6),
+                                  positions,
+                                ],
+                                const SizedBox(height: 10),
+                                open,
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
+                      if (!wide) ...[const SizedBox(height: 10), positions],
                     ],
                   );
                 },
@@ -3510,11 +3520,38 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final type = (c['category'] as String? ?? c['type'] as String? ?? 'natal')
         .toUpperCase();
     final isEvent = type == 'EVENT' || type == 'MUNDANE';
+    final isPersonLike = isPersonLikeCategory(c['category'] as String?);
+    final isLocked = c['isLocked'] == true || c['isEncrypted'] == true;
     final chartCount = (c['chartCount'] as num?)?.toInt() ?? 1;
     final noteCount = (c['noteCount'] as num?)?.toInt() ?? 0;
     final zrCount = (c['zrCount'] as num?)?.toInt() ?? 0;
     final mediaCount = (c['mediaCount'] as num?)?.toInt() ?? 0;
     final hasPrimary = c['primaryChart'] != null || c['chartData'] != null;
+    final hasPhoto =
+        ChartPhotoRef.of(c['primaryChart'] as Map?) != null;
+    final showPortrait = !isLocked && (isPersonLike || hasPhoto);
+
+    final label = c['label'] as String? ?? '';
+    final rawDate = c['date'] as String? ?? '';
+    final parsedDate = DateTime.tryParse(rawDate);
+    final dateText = (parsedDate != null &&
+            parsedDate.year >= 1 &&
+            c['datePrecision'] == 'exact_date')
+        ? formatCivilDate(parsedDate, context: context, weekday: false)
+        : rawDate;
+    final placeText = c['location'] as String? ?? '';
+    final subtitleParts = <String>[
+      if (dateText.isNotEmpty) dateText,
+      if (placeText.isNotEmpty) placeText,
+    ];
+    final subtitle = subtitleParts.join(' · ');
+
+    final counts = <String>[
+      _l.shellChartCount(chartCount),
+      if (noteCount > 0) _l.shellNoteCount(noteCount),
+      if (zrCount > 0) _l.shellZrCount(zrCount),
+      if (mediaCount > 0) _l.shellMediaCount(mediaCount),
+    ].join(' · ');
 
     final radius = BorderRadius.circular(AppRadius.card);
     return Padding(
@@ -3542,129 +3579,143 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Stack(
               clipBehavior: Clip.hardEdge,
               children: [
-                Positioned(
-                  top: -50,
-                  right: -50,
-                  child: Container(
-                    width: 100,
-                    height: 100,
-                    decoration: BoxDecoration(
-                      color: (isEvent ? AppTheme.secondary : AppTheme.primary)
-                          .withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 18, 80, 16),
-                  child: Column(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                      if (showPortrait) ...[
+                        ChartAvatar(
+                          key: Key('dashboard_case_avatar_${c['id']}'),
+                          caseId: c['id'] as String?,
+                          chart: c['primaryChart'] as Map<String, dynamic>?,
+                          size: 48,
+                          excludeSemantics: true,
+                          fallback: Container(
+                            width: 48,
+                            height: 48,
+                            alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: (isEvent
                                       ? AppTheme.secondary
                                       : AppTheme.primary)
                                   .withValues(alpha: 0.18),
-                              borderRadius: BorderRadius.circular(4),
+                              shape: BoxShape.circle,
                             ),
                             child: Text(
-                              type,
+                              nameInitials(label),
                               style: TextStyle(
                                 color: isEvent
                                     ? AppTheme.secondary
                                     : AppTheme.primaryText,
-                                fontSize: 9,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
-                          if (c['subjectDesignation'] == 'client') ...[
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: AppTheme.gold.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                _l.shellClientBadge,
-                                style: TextStyle(
-                                  color: AppTheme.gold,
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 0.8,
-                                ),
-                              ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                if (!isPersonLike) ...[
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: (isEvent
+                                              ? AppTheme.secondary
+                                              : AppTheme.primary)
+                                          .withValues(alpha: 0.18),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Text(
+                                      type,
+                                      style: TextStyle(
+                                        color: isEvent
+                                            ? AppTheme.secondary
+                                            : AppTheme.primaryText,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
+                                if (c['subjectDesignation'] == 'client') ...[
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: AppTheme.gold
+                                          .withValues(alpha: 0.18),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Text(
+                                      _l.shellClientBadge,
+                                      style: TextStyle(
+                                        color: AppTheme.gold,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 0.8,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
+                                if (isLocked) ...[
+                                  Icon(
+                                    c['isLocked'] == true
+                                        ? PIcons.lock_rounded
+                                        : PIcons.lock_open_rounded,
+                                    size: 14,
+                                    color: c['isLocked'] == true
+                                        ? AppTheme.warning
+                                        : AppTheme.success,
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
+                              ],
                             ),
-                          ],
-                          if (c['isLocked'] == true || c['isEncrypted'] == true) ...[
-                            const SizedBox(width: 6),
-                            Icon(
-                              c['isLocked'] == true
-                                  ? PIcons.lock_rounded
-                                  : PIcons.lock_open_rounded,
-                              size: 14,
-                              color: c['isLocked'] == true
-                                  ? AppTheme.warning
-                                  : AppTheme.success,
-                            ),
-                          ],
-                          const SizedBox(width: 8),
-                          if (ChartPhotoRef.of(c['primaryChart'] as Map?) != null) ...[
-                            ChartAvatar(
-                              key: Key('dashboard_case_avatar_${c['id']}'),
-                              caseId: c['id'] as String?,
-                              chart: c['primaryChart'] as Map<String, dynamic>?,
-                              size: 28,
-                              excludeSemantics: true,
-                              fallback: const SizedBox.shrink(),
-                            ),
-                            const SizedBox(width: 8),
-                          ],
-                          Expanded(
-                            child: Text(
-                              c['label'] as String,
+                            if (!isPersonLike ||
+                                c['subjectDesignation'] == 'client' ||
+                                isLocked)
+                              const SizedBox(height: 6),
+                            Text(
+                              label,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: AppTheme.text,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        c['isLocked'] == true
-                            ? _l.shellLockedCaseHint
-                            : '${c['date']} • ${c['location']}',
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 13,
+                            const SizedBox(height: 4),
+                            Text(
+                              isLocked
+                                  ? _l.shellLockedCaseHint
+                                  : subtitle,
+                              style: TextStyle(
+                                color: AppTheme.textMuted,
+                                fontSize: 13,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              counts,
+                              style: TextStyle(
+                                color: AppTheme.textMuted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          _countPill(_l.shellChartCount(chartCount),
-                              AppTheme.secondary),
-                          if (noteCount > 0)
-                            _countPill(_l.shellNoteCount(noteCount),
-                                AppTheme.primary),
-                          if (zrCount > 0)
-                            _countPill(_l.shellZrCount(zrCount), AppTheme.gold),
-                          if (mediaCount > 0)
-                            _countPill(_l.shellMediaCount(mediaCount), AppTheme.success),
-                        ],
                       ),
                     ],
                   ),
@@ -3777,8 +3828,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _countPill(String text, Color color) =>
-      AstroStatusPill(label: text, color: color);
 }
 
 // ─── Developer Diagnostics, Intent Console & PowerGlove Studio Screen ─────────

@@ -16892,7 +16892,7 @@ abstract class AppLocalizations {
   /// No description provided for @shellExploreMassImportSub.
   ///
   /// In en, this message translates to:
-  /// **'Rival files & AI'**
+  /// **'From other apps'**
   String get shellExploreMassImportSub;
 
   /// No description provided for @shellExploreHeader.
@@ -24647,6 +24647,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t bring that back'**
   String get shellUndoFailed;
+
+  /// No description provided for @toolZrAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {from}–{to}'**
+  String toolZrAge(int from, int to);
 }
 
 class _AppLocalizationsDelegate

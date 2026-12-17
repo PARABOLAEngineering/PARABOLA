@@ -14645,4 +14645,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shellUndoFailed => 'No se pudo recuperar';
+
+  @override
+  String toolZrAge(int from, int to) {
+    return 'De $from a $to años';
+  }
 }

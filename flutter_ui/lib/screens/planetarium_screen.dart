@@ -112,7 +112,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
 
   PlanetariumMode _mode = PlanetariumMode.nightSky;
   String _rendererId = 'vector_canvas';
-  PlanetariumCameraState _camera = const PlanetariumCameraState();
+  late PlanetariumCameraState _camera;
   PlanetariumDisplayOptions _options = const PlanetariumDisplayOptions();
 
   PlanetariumScene? _scene;
@@ -205,11 +205,15 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
     });
   }
 
+  double get _framingAltitude =>
+      PlanetariumCameraState.framingAltitudeDeg(MediaQuery.sizeOf(context));
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_initializedArgs) return;
     _initializedArgs = true;
+    _camera = PlanetariumCameraState(altitudeDeg: _framingAltitude);
 
     final args = ModalRoute.of(context)?.settings.arguments;
     if (args is Map<String, dynamic>) {
@@ -833,7 +837,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             onPressed: () {
               _stopMomentum();
               setState(() {
-                _camera = const PlanetariumCameraState();
+                _camera = PlanetariumCameraState(altitudeDeg: _framingAltitude);
               });
             },
           ),
@@ -1137,10 +1141,10 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 runSpacing: 4,
                 children: _mode == PlanetariumMode.nightSky
                     ? [
-                        _camBtn('N', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 0, altitudeDeg: 18))),
-                        _camBtn('E', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 90, altitudeDeg: 18))),
-                        _camBtn('S', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 180, altitudeDeg: 18))),
-                        _camBtn('W', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 270, altitudeDeg: 18))),
+                        _camBtn('N', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 0, altitudeDeg: _framingAltitude))),
+                        _camBtn('E', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 90, altitudeDeg: _framingAltitude))),
+                        _camBtn('S', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 180, altitudeDeg: _framingAltitude))),
+                        _camBtn('W', () => setState(() => _camera = _camera.copyWith(azimuthDeg: 270, altitudeDeg: _framingAltitude))),
                         _camBtn(l10nOf(context).toolPlanZenith, () => setState(() => _camera = _camera.copyWith(altitudeDeg: 88))),
                       ]
                     : [

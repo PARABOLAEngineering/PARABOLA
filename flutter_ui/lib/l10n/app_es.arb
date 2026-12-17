@@ -4073,5 +4073,6 @@
   "shellRemovedNamed": "Se eliminó {name}",
   "shellResetDone": "Se restauraron los valores predeterminados",
   "dashUnpinNamed": "Desfijar {name}",
-  "shellUndoFailed": "No se pudo recuperar"
+  "shellUndoFailed": "No se pudo recuperar",
+  "toolZrAge": "De {from} a {to} años"
 }

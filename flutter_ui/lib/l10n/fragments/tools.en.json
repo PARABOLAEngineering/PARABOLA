@@ -532,6 +532,8 @@
   "toolZrZodiacalReleasing": "ZODIACAL RELEASING",
   "toolZrExportZrReport": "Export ZR Report",
   "toolZrNoPeriodsComputed": "No periods computed.",
+  "toolZrAge": "Age {from}–{to}",
+  "@toolZrAge": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "toolZrActive": "ACTIVE",
   "toolAcgKbLink": "Knowledgebase Link: {slug}",
   "toolAcgAstrocartography": "Astrocartography",

@@ -10,6 +10,7 @@ import '../theme.dart';
 import '../ffi_bridge.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/export_and_send_sheet.dart';
+import '../widgets/zr_life_strip.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
 
@@ -56,8 +57,9 @@ class _ZrArgs {
   );
 }
 
-Map<String, dynamic>? _zrIsolateEntry(_ZrArgs args) {
-  return ParabolaBridge().getZrPeriods(
+/// The periods, plus the birth chart they are read against.
+(Map<String, dynamic>?, Map<String, dynamic>?) _zrIsolateEntry(_ZrArgs args) {
+  final periods = ParabolaBridge().getZrPeriods(
     jdUt: args.jdUt,
     lat: args.lat,
     lon: args.lon,
@@ -66,6 +68,18 @@ Map<String, dynamic>? _zrIsolateEntry(_ZrArgs args) {
     lotIndex: args.lotIndex,
     siderealAyanamsa: args.siderealAyanamsa,
     siderealConfig: args.siderealConfig,
+  );
+  if (periods == null) return (null, null);
+  return (
+    periods,
+    ParabolaBridge().getChartAnalysis(
+      jdUt: args.jdUt,
+      lat: args.lat,
+      lon: args.lon,
+      hsys: args.hsys,
+      siderealAyanamsa: args.siderealAyanamsa,
+      siderealConfig: args.siderealConfig,
+    ),
   );
 }
 
@@ -99,6 +113,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   bool _jumpingToNow = false;
   String? _error;
   List<Map<String, dynamic>> _l1 = const [];
+  List<GlobalKey> _l1Keys = const [];
+  Map<String, dynamic>? _natal;
 
   final Map<String, List<Map<String, dynamic>>> _childrenOf = {};
   final Set<String> _expandedKeys = {};
@@ -113,6 +129,9 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
   String? get _caseId => (_ctx?.caseId ?? _args?['caseId'] as String?)?.trim();
   String? get _chartId =>
       (_ctx?.chartId ?? _args?['chartId'] as String?)?.trim();
+
+  double get _birthJd =>
+      ((_args?['jdUt'] ?? _args?['jd']) as num?)?.toDouble() ?? _nowJd;
 
   @override
   void initState() {
@@ -343,7 +362,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       final siderealAyanamsa = (_args?['siderealAyanamsa'] as num?)?.toInt();
       final siderealConfig = (_args?['siderealConfig'] as Map?)
           ?.cast<String, dynamic>();
-      final result = await compute(
+      final (result, natal) = await compute(
         _zrIsolateEntry,
         _ZrArgs(
           jdUt,
@@ -369,17 +388,19 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       final l2 = (result['l2'] as List).cast<Map<String, dynamic>>();
       setState(() {
         _l1 = l1;
+        _l1Keys = [for (final _ in l1) GlobalKey()];
+        _natal = natal;
         for (var i = 0; i < l1.length; i++) {
           _childrenOf[_periodKey(l1[i])] = l2
               .where((c) => c['parent'] == i)
               .toList();
         }
-        if (_pendingExpandedKeys != null) {
-          _expandedKeys.addAll(_pendingExpandedKeys!);
-          _pendingExpandedKeys = null;
-        }
+        _expandedKeys.addAll(_pendingExpandedKeys ?? const []);
         _loading = false;
       });
+      final restored = _pendingExpandedKeys != null;
+      _pendingExpandedKeys = null;
+      if (!restored && l1.any(_isPeriodActive)) await _jumpToCurrent();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -484,19 +505,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
 
       if (!mounted) return;
       setState(() {});
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scrollController.hasClients) {
-          final targetOffset = (l1Idx * 96.0).clamp(
-            0.0,
-            _scrollController.position.maxScrollExtent,
-          );
-          _scrollController.animateTo(
-            targetOffset,
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeOutCubic,
-          );
-        }
-      });
+      _scrollToL1(l1Idx);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -506,6 +515,46 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     } finally {
       if (mounted) setState(() => _jumpingToNow = false);
     }
+  }
+
+  void _scrollToL1(int index) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final row = _l1Keys.elementAtOrNull(index)?.currentContext;
+      if (row == null) return;
+      Scrollable.ensureVisible(
+        row,
+        duration: MediaQuery.disableAnimationsOf(row)
+            ? Duration.zero
+            : const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  void _openL1(int index) {
+    setState(() => _expandedKeys.add(_periodKey(_l1[index])));
+    _scrollToL1(index);
+  }
+
+  /// "House 4 · Moon, Mars": what [sign] holds in this birth chart.
+  String? _signInChart(String sign) {
+    final asc = (_natal?['asc'] as num?)?.toDouble();
+    final signIndex = _kSignOrder.indexOf(sign);
+    if (asc == null || signIndex < 0) return null;
+    final l10n = l10nOf(context);
+    const classical = {
+      'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', //
+    };
+    final planets = [
+      for (final p in (_natal?['planets'] as List? ?? const []).whereType<Map>())
+        if (classical.contains(p['name']) &&
+            (p['signIndex'] as num?)?.toInt() == signIndex)
+          localizeAstroName(l10n, '${p['name']}'),
+    ];
+    return [
+      l10n.chartHouseN('${(signIndex - asc ~/ 30) % 12 + 1}'),
+      if (planets.isNotEmpty) planets.join(', '),
+    ].join(' · ');
   }
 
   @override
@@ -686,9 +735,22 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           )
         else ...[
           Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: ZrLifeStrip(
+              periods: _l1,
+              birthJd: _birthJd,
+              nowJd: _nowJd,
+              onSelect: _openL1,
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
             child: Text(
-              l10nOf(context).toolZrDrillHint(kLotNames[_lotIndex].toUpperCase(), kMaxZrLevel),
+              l10nOf(context).toolZrDrillHint(
+                localizeAstroName(l10nOf(context), kLotNames[_lotIndex])
+                    .toUpperCase(),
+                kMaxZrLevel,
+              ),
               style: TextStyle(
                 color: AppTheme.primaryText,
                 fontSize: 11,
@@ -699,12 +761,23 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
           ),
           const SizedBox(height: 6),
           Expanded(
-            child: ListView.builder(
+            // Built whole, a dozen rows at most, so any of them can be scrolled to.
+            child: SingleChildScrollView(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              itemCount: _l1.length,
-              itemBuilder: (context, index) =>
-                  _buildPeriodNode(_l1[index], depth: 0),
+              // Its own Material, so rows scrolled away are clipped with it.
+              child: Material(
+                type: MaterialType.transparency,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < _l1.length; i++)
+                      KeyedSubtree(
+                        key: _l1Keys[i],
+                        child: _buildPeriodNode(_l1[i], depth: 0),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
@@ -721,6 +794,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     final expanded = _expandedKeys.contains(key);
     final loading = _loadingKeys.contains(key);
     final canExpand = level < kMaxZrLevel;
+    final inChart = level <= 2 ? _signInChart(sign) : null;
 
     final startStr = formatZrTimestamp(period['start'] as String, level);
     final endStr = formatZrTimestamp(period['end'] as String, level);
@@ -806,7 +880,8 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                       AppTheme.secondary,
                                     ),
                                   if (isLob)
-                                    _badge('LOB', Colors.white, AppTheme.error),
+                                    _badge(l10nOf(context).toolObsLoosingOfBond,
+                                        Colors.white, AppTheme.error),
                                 ],
                               ),
                               if (depth == 0) ...[
@@ -819,16 +894,39 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
                                   ),
                                 ),
                               ],
+                              if (inChart != null) ...[
+                                const SizedBox(height: 3),
+                                Text(
+                                  inChart,
+                                  style: TextStyle(
+                                    color: AppTheme.textMuted,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
                               const SizedBox(height: 3),
+                              if (level <= 2)
+                                Text(
+                                  l10nOf(context).toolZrAge(
+                                    ageAt((period['startJd'] as num).toDouble(),
+                                        _birthJd),
+                                    ageAt((period['endJd'] as num).toDouble(),
+                                        _birthJd),
+                                  ),
+                                  style: TextStyle(
+                                    color: isActive
+                                        ? AppTheme.text
+                                        : AppTheme.textMuted,
+                                    fontSize: 12,
+                                  ),
+                                ),
                               Text(
                                 '$startStr → $endStr',
                                 style: TextStyle(
                                   color: isActive
                                       ? AppTheme.text
                                       : AppTheme.textMuted,
-                                  fontSize: level >= 5
-                                      ? 9.5
-                                      : (depth == 0 ? 11 : 10),
+                                  fontSize: 11,
                                   fontFamily: 'monospace',
                                 ),
                               ),
@@ -888,7 +986,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
     ),
     child: Text(
       text,
-      style: TextStyle(color: fg, fontSize: 9, fontWeight: FontWeight.w800),
+      style: TextStyle(color: fg, fontSize: 11, fontWeight: FontWeight.w800),
     ),
   );
 }
