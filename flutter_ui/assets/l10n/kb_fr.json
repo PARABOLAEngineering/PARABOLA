@@ -1873,6 +1873,13 @@
       "astronomy": "Le Human Design se calcule à partir de deux moments. Le premier est la naissance. Le second, appelé moment de design, est l'instant où le Soleil se tenait 88° de longitude écliptique plus tôt qu'à la naissance, soit environ trois mois avant. Pour les deux moments, les positions du Soleil, de la Terre (le point opposé au Soleil), de la Lune, des nœuds lunaires et des planètes de Mercure à Pluton sont prises dans le zodiaque tropical. La roue de 360° est découpée en 64 portes égales de 5,625° chacune, à partir de 2° du Verseau, et chaque porte est divisée en six lignes de 0,9375°. Chaque porte appartient à l'un des neuf centres. Deux portes jointes en l'une des 36 paires fixes forment un canal, et un centre est dit défini lorsqu'un canal complet le touche.",
       "astrology": "Le Human Design n'est pas une astrologie traditionnelle. Il a été introduit en 1987 par Alan Robert Krakower, qui publiait sous le nom de Ra Uru Hu. Il combine plusieurs systèmes plus anciens — les 64 hexagrammes du I Ching, l'Arbre de Vie kabbalistique, les chakras hindouo-tantriques et les positions astrologiques occidentales — avec des affirmations modernes sur les neutrinos et la génétique. Aucune de ces affirmations ne provient des traditions sources dont il s'inspire, et elles ne sont pas étayées par la physique ni la biologie. PARABOLA calcule les positions et la comptabilité qui en découle (portes, lignes, canaux, centres, les étiquettes de type et de profil) et les montre sur un diagramme. Il n'affirme pas que le système décrit une personne, et il ne donne pas de conseil sur la manière de vivre. Le Département de l'Invisible propose le Human Design dans son esprit d'exploration sans parti pris : comme un système moderne que vous pouvez examiner, comparer et juger par vous-même.",
       "preparationNotes": "Le Human Design reste caché jusqu'à ce que vous activiez sa lentille. Une fois activée, une vue Human Design apparaît dans l'écran du thème, et des articles sur les types, l'autorité, les centres, les canaux, les profils, les 64 portes et le moment de design rejoignent la base de connaissances. Désactivez-la à nouveau dans cet article à tout moment."
+    },
+    "kb://traditions/thema-mundi": {
+      "title": "Thema Mundi (Thème de naissance du monde)",
+      "subtitle": "Le thème pédagogique derrière les maîtrises des signes et la nature des aspects",
+      "astronomy": "Un thème symbolique, non un ciel observé : le Cancer se lève, le Bélier culmine, et les sept planètes visibles se tiennent à 15° de sept signes consécutifs, du Cancer au Capricorne. La séquence suit le mouvement réel. Mercure reste à environ 28° du Soleil et Vénus à environ 47°, si bien qu'elles prennent le premier et le deuxième signe après le Soleil, suivies de Mars, Jupiter et Saturne par ordre de distance. Aux degrés exacts, le thème est impossible : Mercure serait à 30° et Vénus à 60° du Soleil.",
+      "astrology": "Chaque planète est dans un signe qu'elle gouverne : Lune en Cancer, Soleil en Lion, Mercure en Vierge, Vénus en Balance, Mars en Scorpion, Jupiter en Sagittaire, Saturne en Capricorne. En reflétant l'ordre du côté de la Lune, on obtient les secondes demeures : Mercure en Gémeaux, Vénus en Taureau, Mars en Bélier, Jupiter en Poissons, Saturne en Verseau. Mesurés depuis les signes du Soleil et de la Lune, les signes de Vénus sont en sextile, ceux de Mars en carré, ceux de Jupiter en trigone et ceux de Saturne en opposition, ce qui est une explication du fait que ces aspects sont lus comme amicaux ou difficiles.",
+      "preparationNotes": "Dans le diagramme, les grands glyphes sont les sept planètes du thème et les glyphes pâles sont leurs secondes demeures. Les lignes montrent les aspects du Soleil à Vénus, Mars et Jupiter, et de la Lune à Saturne ; Mercure, auprès du Soleil, n'en a aucun. Pour comparer une nativité à ce thème, comptez combien des sept planètes traditionnelles se trouvent dans un signe qu'elles gouvernent."
     }
   },
   "zodiac": {
@@ -10086,6 +10093,51 @@
             {
               "traditionOrAuthor": "Médiéval (Abū Maʿšar)",
               "meaning": "Distinguée de la composition, du mélange et de la mixtion, avec « venue ensemble » choisi comme terme approprié."
+            }
+          ]
+        }
+      ]
+    },
+    "kb://traditions/thema-mundi": {
+      "disambiguation": "Le Thema Mundi (en grec kosmou genesis, « nativité du cosmos ») est un thème de naissance symbolique du monde, utilisé pour enseigner pourquoi chaque planète gouverne les signes qu'elle gouverne. Il ne s'agit pas d'une affirmation sur une date réelle : Firmicus, qui en conserve le récit le plus complet, déclare sans détour que le monde n'a pas eu de jour d'origine et que les sages ont conçu ce thème comme un modèle. Il diffère aussi des thèmes d'ingrès en Bélier de l'astrologie mondiale, qui sont dressés pour un moment réel chaque année.",
+      "inDepth": "Le thème a le Cancer à l'ascendant avec la Lune dedans, puis le Soleil en Lion, Mercure en Vierge, Vénus en Balance, Mars en Scorpion, Jupiter en Sagittaire et Saturne en Capricorne. Firmicus Maternus le donne au livre III des Mathesis (IVe siècle de notre ère), avec chaque planète et l'Ascendant à 15° de son signe. Il en crédite Pétosiris et Néchepso, qui le tenaient d'Esculape et d'Anubis, à qui Mercure avait confié le secret. Antiochus, Thrasylle, Paul d'Alexandrie et Macrobe le décrivent ou l'utilisent aussi.\n\nLu comme un diagramme, il explique les maîtrises des signes. Le Soleil et la Lune prennent les deux signes du plein été. Les planètes suivent par ordre de distance : Mercure, jamais à plus d'un signe du Soleil, prend le signe suivant ; Vénus, jamais à plus de deux signes, celui d'après ; puis Mars, Jupiter et Saturne. En reflétant cette séquence du côté de la Lune, chaque planète gagne une seconde demeure : les Gémeaux pour Mercure, le Taureau pour Vénus, le Bélier pour Mars, les Poissons pour Jupiter et le Verseau pour Saturne.\n\nIl suggère aussi d'où les aspects tirent leur caractère. Les signes de Vénus sont en sextile aux signes des luminaires, ceux de Mars en carré, ceux de Jupiter en trigone et ceux de Saturne en opposition : la Balance, le Scorpion et le Sagittaire depuis le Lion, et le Capricorne depuis le Cancer. Ainsi le sextile et le trigone partagent la nature des bénéfiques, et le carré et l'opposition celle des maléfiques. Les signes de Mercure se tiennent auprès des luminaires et ne forment aucun aspect avec eux ; Firmicus qualifie donc Mercure de commun. Firmicus raisonne différemment pour Mars, en renvoyant à ses trigones : à la Lune depuis le Scorpion et au Soleil depuis le Bélier. Robert Schmidt a relevé une autre régularité : chaque signe d'exaltation forme un aspect reconnu au Cancer, sauf celui de Jupiter, qui est le Cancer lui-même.\n\nLa raison pour laquelle le Cancer se lève n'est pas expliquée dans les textes conservés. Bouché-Leclercq renvoyait à l'Égypte, où le lever héliaque de Sirius annonçait la crue du Nil et la nouvelle année tandis que le Cancer se levait et que le Soleil était en Lion. Une autre racine possible est l'idée attribuée à Bérose selon laquelle le monde est périodiquement détruit lorsque les planètes se rassemblent dans le Cancer ou le Capricorne.\n\nLes astrologues anciens s'en servaient aussi comme étalon. Thrasylle l'appelle une norme à laquelle on compare les nativités, et Antiochus, qui le nomme la nativité de dieu, dit que plus une personne a de planètes dans leurs propres domiciles, plus sa vie est brillante.\n\nLe ciel ne pourrait jamais montrer exactement ce thème. Avec le Soleil à 15° du Lion, Mercure à 15° de la Vierge serait à 30° de lui et Vénus à 15° de la Balance à 60°, au-delà de leurs plus grandes élongations d'environ 28° et 47°.",
+      "ambiguities": [
+        {
+          "term": "Position du Soleil",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Hellénistique et romaine (Antiochus, Firmicus, Macrobe)",
+              "meaning": "Le Soleil se tient à 15° du Lion, dans son propre domicile, comme toute autre planète du thème."
+            },
+            {
+              "traditionOrAuthor": "Hellénistique (Paul d'Alexandrie)",
+              "meaning": "Les manuscrits conservés placent le Soleil à 19° du Bélier, son degré d'exaltation. Brennan juge qu'il s'agit d'une corruption ultérieure, car le même chapitre situe la naissance du cosmos à la onzième heure de la nuit."
+            }
+          ]
+        },
+        {
+          "term": "Degrés exacts",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Romain (Firmicus Maternus)",
+              "meaning": "Les sept planètes et l'Ascendant sont tous à 15° de leurs signes."
+            },
+            {
+              "traditionOrAuthor": "Érudition moderne (Chris Brennan)",
+              "meaning": "La forme la plus ancienne du thème ne nommait probablement que les signes ; les degrés semblent une précision ajoutée plus tard."
+            }
+          ]
+        },
+        {
+          "term": "Horoscope du monde",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Hellénistique (Antiochus, Thrasylle, Firmicus)",
+              "meaning": "Un thème pédagogique où chaque planète est dans un signe qu'elle gouverne et où le Cancer se lève."
+            },
+            {
+              "traditionOrAuthor": "Médiévale (Abū Maʿšar)",
+              "meaning": "Le Cancer se lève aussi, avec le Bélier au milieu du ciel, mais l'argument explique les degrés d'exaltation : Jupiter appartient à l'ascendant du monde et le Soleil à 19° du Bélier."
             }
           ]
         }

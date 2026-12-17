@@ -2687,6 +2687,13 @@
         "remedios",
         "upaya"
       ]
+    },
+    "kb://traditions/thema-mundi": {
+      "title": "Thema Mundi (Carta natal del mundo)",
+      "subtitle": "La carta didáctica que subyace a las regencias de los signos y a la naturaleza de los aspectos",
+      "astronomy": "Una carta simbólica, no un cielo observado: asciende Cáncer, culmina Aries y los siete planetas visibles están a 15° de siete signos consecutivos desde Cáncer hasta Capricornio. La secuencia sigue el movimiento real. Mercurio permanece a unos 28° del Sol y Venus a unos 47°, de modo que toman el primer y el segundo signo después del Sol, seguidos de Marte, Júpiter y Saturno por orden de distancia. En los grados exactos la carta es imposible: Mercurio estaría a 30° y Venus a 60° del Sol.",
+      "astrology": "Cada planeta está en un signo que rige: Luna en Cáncer, Sol en Leo, Mercurio en Virgo, Venus en Libra, Marte en Escorpio, Júpiter en Sagitario, Saturno en Capricornio. Reflejar el orden en el lado de la Luna da los segundos hogares: Mercurio en Géminis, Venus en Tauro, Marte en Aries, Júpiter en Piscis, Saturno en Acuario. Medidos desde los signos del Sol y la Luna, los signos de Venus están en sextil, los de Marte en cuadratura, los de Júpiter en trígono y los de Saturno en oposición, lo que es una explicación de por qué esos aspectos se leen como amistosos o difíciles.",
+      "preparationNotes": "En el diagrama, los glifos grandes son los siete planetas de la carta y los tenues son sus segundos hogares. Las líneas muestran los aspectos del Sol con Venus, Marte y Júpiter, y de la Luna con Saturno; Mercurio, junto al Sol, no tiene ninguno. Para comparar una natividad con ella, cuenta cuántos de los siete planetas tradicionales están en un signo que rigen."
     }
   },
   "zodiac": {
@@ -10900,6 +10907,51 @@
             {
               "traditionOrAuthor": "Védica (David Frawley)",
               "meaning": "Urano es aire, Plutón fuego y Neptuno agua, tratados como octavas superiores de Mercurio, Marte y Venus."
+            }
+          ]
+        }
+      ]
+    },
+    "kb://traditions/thema-mundi": {
+      "disambiguation": "El Thema Mundi (en griego kosmou genesis, «natividad del cosmos») es una carta natal simbólica del mundo, usada para enseñar por qué cada planeta rige los signos que rige. No es una afirmación sobre una fecha real: Firmico, que conserva el relato más completo, dice sin rodeos que el mundo no tuvo día de origen y que los sabios idearon la carta como modelo. También es distinto de las cartas de ingreso en Aries de la astrología mundana, que se levantan para un momento real cada año.",
+      "inDepth": "La carta tiene Cáncer ascendiendo con la Luna en él, luego el Sol en Leo, Mercurio en Virgo, Venus en Libra, Marte en Escorpio, Júpiter en Sagitario y Saturno en Capricornio. Firmico Materno la da en el Libro III de la Mathesis (siglo IV d. C.), con cada planeta y el Ascendente a 15° de su signo. Atribuye la autoría a Petosiris y Nequepso, que la recibieron de Esculapio y Anubis, a quienes Mercurio había confiado el secreto. Antíoco, Trasilo, Paulo de Alejandría y Macrobio también la describen o la usan.\n\nLeída como diagrama, explica las regencias de los signos. El Sol y la Luna toman los dos signos del pleno verano. Los planetas siguen en orden de distancia: Mercurio, que nunca se aleja más de un signo del Sol, toma el signo siguiente; Venus, que nunca se aleja más de dos signos, el posterior; luego Marte, Júpiter y Saturno. Refleja esa secuencia en el lado de la Luna y cada planeta gana un segundo hogar: Géminis para Mercurio, Tauro para Venus, Aries para Marte, Piscis para Júpiter y Acuario para Saturno.\n\nTambién sugiere de dónde toman su carácter los aspectos. Los signos de Venus están en sextil con los signos de las luminarias, los de Marte en cuadratura, los de Júpiter en trígono y los de Saturno en oposición: Libra, Escorpio y Sagitario desde Leo, y Capricornio desde Cáncer. Así, el sextil y el trígono comparten la naturaleza de los benéficos, y la cuadratura y la oposición la de los maléficos. Los signos de Mercurio están junto a las luminarias y no forman aspecto con ellas; por eso Firmico llama a Mercurio común. Firmico razona de otro modo sobre Marte, señalando sus trígonos: con la Luna desde Escorpio y con el Sol desde Aries. Robert Schmidt advirtió otro patrón: todo signo de exaltación forma un aspecto reconocido con Cáncer, salvo el de Júpiter, que es el propio Cáncer.\n\nPor qué asciende Cáncer no se explica en los textos conservados. Bouché-Leclercq señaló Egipto, donde el orto helíaco de Sirio anunciaba la crecida del Nilo y el año nuevo mientras ascendía Cáncer y el Sol estaba en Leo. Otra posible raíz es la idea atribuida a Beroso de que el mundo se destruye periódicamente cuando los planetas se reúnen en Cáncer o Capricornio.\n\nLos astrólogos antiguos también la usaban como vara de medir. Trasilo la llama un estándar con el que se comparan las natividades, y Antíoco, que la denomina natividad de dios, dice que cuantos más planetas tenga una persona en sus propios domicilios, más brillante será su vida.\n\nEl cielo nunca podría mostrar la carta exactamente. Con el Sol a 15° de Leo, Mercurio a 15° de Virgo estaría a 30° de él y Venus a 15° de Libra a 60°, más allá de sus elongaciones máximas de unos 28° y 47°.",
+      "ambiguities": [
+        {
+          "term": "Posición del Sol",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Helenística y romana (Antíoco, Firmico, Macrobio)",
+              "meaning": "El Sol está a 15° de Leo, en su propio domicilio, como todos los demás planetas de la carta."
+            },
+            {
+              "traditionOrAuthor": "Helenística (Paulo de Alejandría)",
+              "meaning": "Los manuscritos conservados sitúan el Sol a 19° de Aries, su grado de exaltación. Brennan lo juzga una corrupción posterior, porque el mismo capítulo fija el nacimiento del cosmos en la undécima hora de la noche."
+            }
+          ]
+        },
+        {
+          "term": "Grados exactos",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Romana (Firmico Materno)",
+              "meaning": "Los siete planetas y el Ascendente están a 15° de sus signos."
+            },
+            {
+              "traditionOrAuthor": "Estudios modernos (Chris Brennan)",
+              "meaning": "La forma más antigua de la carta probablemente nombraba solo los signos; los grados parecen una precisión posterior."
+            }
+          ]
+        },
+        {
+          "term": "Horóscopo del mundo",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Helenística (Antíoco, Trasilo, Firmico)",
+              "meaning": "Una carta didáctica con cada planeta en un signo que rige y Cáncer ascendiendo."
+            },
+            {
+              "traditionOrAuthor": "Medieval (Abū Maʿšar)",
+              "meaning": "También asciende Cáncer, con Aries en el medio cielo, pero el argumento explica los grados de exaltación: Júpiter corresponde al ascendente del mundo y el Sol a 19° de Aries."
             }
           ]
         }

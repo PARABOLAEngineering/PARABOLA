@@ -9006,5 +9006,57 @@
    "K. Subramaniam — Astro Secrets and Krishnamurti Padhdhati Part II",
    "Alice Bailey & Djwhal Khul — Esoteric Astrology (1998)"
   ]
+ },
+ "kb://traditions/thema-mundi": {
+  "ambiguities": [
+   {
+    "term": "Position of the Sun",
+    "meanings": [
+     {
+      "meaning": "The Sun stands at 15° Leo, in its own domicile, like every other planet in the chart.",
+      "traditionOrAuthor": "Hellenistic and Roman (Antiochus, Firmicus, Macrobius)"
+     },
+     {
+      "meaning": "The surviving manuscripts put the Sun at 19° Aries, its exaltation degree. Brennan judges that a later corruption, because the same chapter sets the birth of the cosmos in the eleventh hour of the night.",
+      "traditionOrAuthor": "Hellenistic (Paulus Alexandrinus)"
+     }
+    ]
+   },
+   {
+    "term": "Exact degrees",
+    "meanings": [
+     {
+      "meaning": "All seven planets and the Ascendant are at 15° of their signs.",
+      "traditionOrAuthor": "Roman (Firmicus Maternus)"
+     },
+     {
+      "meaning": "The earliest form of the chart probably named only the signs; the degrees look like a later clarification.",
+      "traditionOrAuthor": "Modern scholarship (Chris Brennan)"
+     }
+    ]
+   },
+   {
+    "term": "Horoscope of the world",
+    "meanings": [
+     {
+      "meaning": "A teaching chart with each planet in a sign it rules and Cancer rising.",
+      "traditionOrAuthor": "Hellenistic (Antiochus, Thrasyllus, Firmicus)"
+     },
+     {
+      "meaning": "Cancer also rises, with Aries on the midheaven, but the argument explains the exaltation degrees: Jupiter belongs on the world's ascendant and the Sun at 19° Aries.",
+      "traditionOrAuthor": "Medieval (Abū Maʿšar)"
+     }
+    ]
+   }
+  ],
+  "disambiguation": "The Thema Mundi (Greek kosmou genesis, \"nativity of the cosmos\") is a symbolic birth chart for the world, used to teach why each planet rules the signs it does. It is not a claim about a real date: Firmicus, who preserves the fullest account, says outright that the world had no day of origin and that wise men devised the chart as a model. It is also different from the Aries ingress charts of mundane astrology, which are cast for a real moment each year.",
+  "inDepth": "The chart has Cancer rising with the Moon in it, then the Sun in Leo, Mercury in Virgo, Venus in Libra, Mars in Scorpio, Jupiter in Sagittarius and Saturn in Capricorn. Firmicus Maternus gives it in Book III of the Mathesis (4th century CE), with every planet and the Ascendant at 15° of its sign. He credits Petosiris and Nechepso, who had it from Aesculapius and Anubius, to whom Mercury had entrusted the secret. Antiochus, Thrasyllus, Paulus Alexandrinus and Macrobius also describe or use it.\n\nRead as a diagram, it explains the sign rulerships. The Sun and Moon take the two signs of high summer. The planets follow in order of distance: Mercury, never more than one sign from the Sun, takes the next sign; Venus, never more than two signs away, the one after; then Mars, Jupiter and Saturn. Mirror that sequence on the Moon's side and each planet gains a second home: Gemini for Mercury, Taurus for Venus, Aries for Mars, Pisces for Jupiter and Aquarius for Saturn.\n\nIt also suggests where the aspects get their character. Venus's signs are in sextile to the signs of the lights, Mars's are in square, Jupiter's in trine and Saturn's in opposition: Libra, Scorpio and Sagittarius from Leo, and Capricorn from Cancer. So the sextile and trine share the nature of the benefics, and the square and opposition that of the malefics. Mercury's signs stand next to the lights and make no aspect to them; Firmicus accordingly calls Mercury common. Firmicus reasons differently about Mars, pointing to its trines: to the Moon from Scorpio and to the Sun from Aries. Robert Schmidt noted a further pattern: every exaltation sign makes a recognised aspect to Cancer, except Jupiter's, which is Cancer itself.\n\nWhy Cancer rises is not explained in the surviving texts. Bouché-Leclercq pointed to Egypt, where the heliacal rising of Sirius announced the Nile flood and the new year while Cancer was rising and the Sun was in Leo. Another possible root is the idea ascribed to Berossus that the world is periodically destroyed when the planets gather in Cancer or Capricorn.\n\nAncient astrologers also used it as a yardstick. Thrasyllus calls it a standard against which nativities are compared, and Antiochus, who names it the nativity of god, says that the more planets a person has in their own domiciles, the more brilliant the life.\n\nThe sky could never show the chart exactly. With the Sun at 15° Leo, Mercury at 15° Virgo would be 30° from it and Venus at 15° Libra 60° away, beyond their greatest elongations of about 28° and 47°.",
+  "sources": [
+   "Julius Firmicus Maternus — Mathesis, Book III.1; English in Thomas Taylor, Ocellus Lucanus on the Nature of the Universe (1831)",
+   "Chris Brennan — Hellenistic Astrology: The Study of Fate and Fortune (2017), ch. 8",
+   "Demetra George — Ancient Astrology in Theory and Practice: A Manual of Traditional Techniques, Volume One: Assessing Planetary Condition (2019)",
+   "Auguste Bouché-Leclercq — L'Astrologie grecque (1899), pp. 185–186",
+   "Abū Maʿšar — The Great Introduction to Astrology, Book V"
+  ]
  }
 }

@@ -49,7 +49,7 @@ Every technique subsystem shipped in Phases 1–7 receives dedicated, cross-link
 
 ### One expansion source for every article kind
 
-`assets/knowledge/kb_expansions.json` holds the deep layer for 136 slugs: a plain disambiguation paragraph, an in-depth section (origin, calculation, reading, variants and disputes), and tradition-specific ambiguity meanings. Each entry also keeps its citation list in the original language.
+`assets/knowledge/kb_expansions.json` holds the deep layer for 137 slugs: a plain disambiguation paragraph, an in-depth section (origin, calculation, reading, variants and disputes), and tradition-specific ambiguity meanings. Each entry also keeps its citation list in the original language.
 
 The catalog has two article paths, and both must carry the expansion:
 
@@ -66,7 +66,7 @@ The catalog has two article paths, and both must carry the expansion:
 - `knowledge_i18n.rs` → `apply_expansion_translation` (disambiguation, in-depth, ambiguity terms and meanings; citations untouched);
 - `flutter_ui/lib/l10n/kb_localizer.dart` → `_applyExpansion` before the static-article match.
 
-`every_expansion_is_translated_in_every_pack` requires all fourteen non-English packs to cover all 136 slugs, and `localized_expansion_replaces_english_on_a_dynamic_decan` verifies that a decan's deep note actually changes language. `scripts/build_kb_translations.py` produces both the `expansions` map and any missing article fields, with a per-entry response cache so reruns only translate what changed.
+`every_expansion_is_translated_in_every_pack` requires all fourteen non-English packs to cover all 137 slugs, and `localized_expansion_replaces_english_on_a_dynamic_decan` verifies that a decan's deep note actually changes language. `scripts/build_kb_translations.py` produces both the `expansions` map and any missing article fields, with a per-entry response cache so reruns only translate what changed.
 
 Each pack is parsed lazily, once, the first time a reader asks for that language: the fourteen packs are ~20 MB of JSON together, and a phone should not pay for eleven languages it never opens. Localized KB section headings (`CLARIFYING THE TERMS`, `IN DEPTH`) come from the same ARB packs as the rest of the interface.
 
