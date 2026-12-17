@@ -7,7 +7,7 @@ use clap::{Args, Subcommand};
 use crate::error::{ParabolaError, ParabolaErrorKind, RecoveryResult};
 use crate::intent::{Command, CommandResult};
 use crate::recon::{
-    RECON_FIREFOX_EXT_ID, ReconDossierInput, install_native_messaging_hosts, recon_host_status,
+    RECON_FIREFOX_EXT_ID, install_native_messaging_hosts, parse_recon_dossier, recon_host_status,
 };
 use crate::recon_host::run_native_messaging_host;
 
@@ -59,7 +59,7 @@ pub enum ReconSub {
     },
     /// Save a Recon dossier JSON file through the Intent Bus (optionally launching PARABOLA Desktop)
     Save {
-        /// Path to a ReconDossierInput JSON file
+        /// Dossier JSON, or the .parabola file exported by the extension
         file: String,
         #[arg(long)]
         launch: bool,
@@ -187,7 +187,7 @@ pub fn handle_recon_cli(args: ReconArgs) -> RecoveryResult<()> {
                     ));
                 }
             };
-            let mut dossier: ReconDossierInput = match serde_json::from_str(&text) {
+            let mut dossier = match parse_recon_dossier(&text) {
                 Ok(d) => d,
                 Err(e) => {
                     return RecoveryResult::Fatal(ParabolaError::new(

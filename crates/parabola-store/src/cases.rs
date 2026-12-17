@@ -1784,7 +1784,7 @@ fn parse_clock_hours_hms(raw: &str) -> Option<f64> {
     Some(h + m / 60.0 + s / 3600.0)
 }
 
-fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseChartRecord, String> {
+pub fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<CaseChartRecord, String> {
     let sidereal_ayanamsa = input.sidereal_ayanamsa.or_else(|| {
         input
             .sidereal_config

@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 
 use crate::cases::{
     CaseChartInput, CaseChartRecord, CaseNote, InvestigationCase, attach_case_media_bytes_in_dir,
-    create_case_in_dir, get_case_in_dir, resolve_vault_cases_dir, update_case_meta_in_dir,
+    build_chart_record, create_case_in_dir, get_case_in_dir, resolve_vault_cases_dir, update_case_meta_in_dir,
     upsert_case_chart_in_dir, upsert_case_note_in_dir,
 };
 
@@ -208,7 +208,22 @@ fn chart_matches_existing(existing: &CaseChartRecord, input: &CaseChartInput) ->
     if existing.rodden_rating != input.rodden_rating {
         return false;
     }
-    true
+    // A corrected time zone or zodiac changes neither the date nor the clock time,
+    // so compare the resolved moment too (within a second).
+    build_chart_record(Path::new(""), input.clone()).is_ok_and(|fresh| {
+        (fresh.jd_ut - existing.jd_ut).abs() < 1.0 / 86_400.0
+            && fresh.sidereal_ayanamsa == existing.sidereal_ayanamsa
+            && fresh.timezone == existing.timezone
+    })
+}
+
+/// Reads a dossier, bare or wrapped the way the extension exports it (`.parabola`).
+pub fn parse_recon_dossier(text: &str) -> Result<ReconDossierInput, String> {
+    let mut val: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    if let Some(inner) = val.get_mut("dossier") {
+        val = inner.take();
+    }
+    serde_json::from_value(val).map_err(|e| e.to_string())
 }
 
 fn note_matches_existing(existing: &CaseNote, input: &ReconNoteInput) -> bool {
@@ -343,6 +358,13 @@ pub(crate) fn save_recon_dossier_in_dir(
         let mut normalized = chart_in.clone();
         if normalized.source_format.is_none() {
             normalized.source_format = Some("browser_recon".to_string());
+        }
+        // Pages often give coordinates with a place no gazetteer knows; without a
+        // zone the local time would be taken as UTC.
+        if normalized.timezone.as_deref().is_none_or(|z| z.trim().is_empty())
+            && let (Some(lat), Some(lon)) = (normalized.lat, normalized.lon)
+        {
+            normalized.timezone = crate::location::nearest_city(lat, lon).map(|c| c.timezone);
         }
         let target_id = normalized
             .id
@@ -1061,6 +1083,7 @@ mod tests {
         assert_eq!(first.case.notes.len(), 1);
         assert_eq!(first.case.media.len(), 1);
         assert!(first.deep_link_uri.starts_with("parabola://v1/case/"));
+        assert_eq!(first.case.charts[0].timezone.as_deref(), Some("Europe/London"));
 
         // Re-save targeting the created caseId -> MUST NOT duplicate charts, notes, or media
         let mut second_input = input.clone();
@@ -1081,7 +1104,30 @@ mod tests {
         with_zero.charts[0].lat = Some(0.0);
         assert!(!chart_matches_existing(existing_ch, &with_zero.charts[0]));
 
+        // Correcting only the time zone or the zodiac must reach the vault.
+        let mut corrected = second.case.charts[0].clone();
+        let same = &input.charts[0];
+        assert!(chart_matches_existing(&corrected, same));
+        corrected.jd_ut += 5.0 / 24.0;
+        assert!(!chart_matches_existing(&corrected, same));
+        let mut sidereal = same.clone();
+        sidereal.sidereal_ayanamsa = Some(1);
+        assert!(!chart_matches_existing(&second.case.charts[0], &sidereal));
+
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn offline_export_opens_bare_or_wrapped() {
+        let bare = r#"{"title":"Ada","charts":[{"label":"Ada","year":1815,"month":12,"day":10}]}"#;
+        let wrapped = format!(r#"{{"schema":"parabola-recon-dossier-v1","dossier":{bare}}}"#);
+        assert_eq!(
+            parse_recon_dossier(bare).unwrap(),
+            parse_recon_dossier(&wrapped).unwrap()
+        );
+        let batch = crate::rival_import::parse_import_text(&wrapped, None, None).unwrap();
+        assert_eq!(batch.entries.len(), 1);
+        assert_eq!(batch.entries[0].year, 1815);
     }
 
     #[test]
