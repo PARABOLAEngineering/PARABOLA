@@ -2000,5 +2000,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "setLanRevokeConfirm": "{name} stops syncing until you pair it again.",
+  "setLinkRevoke": "Revoke",
+  "setLinkRevokeConfirm": "Apps that use this token lose access at once. It can't be restored; you would make a new one.",
+  "setLinkSeriesConfirm": "All its data points are deleted. This can't be undone."
 }

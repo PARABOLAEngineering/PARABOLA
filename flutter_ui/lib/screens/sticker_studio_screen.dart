@@ -13,6 +13,7 @@ import '../l10n/parabola_l10n.dart';
 import '../services/platform_service.dart';
 import '../services/user_location_service.dart';
 import '../theme.dart';
+import '../widgets/app_feedback.dart';
 
 /// Base designs that take studio text/icon/colour (the chart stickers don't).
 const _chartTemplates = {'natal_wheel', 'big_three_badge', 'moon_phase', 'transit_alert', 'synastry_spark'};
@@ -371,6 +372,13 @@ class _StickerStudioScreenState extends State<StickerStudioScreen> {
             onPressed: () {
               _savePrefs([...mine]..removeAt(i));
               _syncPack(l10nOf(context).toolStickerRemoved);
+              showUndoToast(context, l10nOf(context).toolStickerRemoved, () async {
+                final now = [
+                  ...AppThemeController.instance.workspacePreferences.customStickers
+                ];
+                _savePrefs(now..insert(i < now.length ? i : now.length, mine[i]));
+                if (mounted) await _syncPack(l10nOf(context).toolStickerAdded);
+              });
             },
           ),
         ),

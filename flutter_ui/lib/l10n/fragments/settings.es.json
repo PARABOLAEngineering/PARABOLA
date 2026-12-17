@@ -902,5 +902,9 @@
   "connOpenSettings": "Ajustes de conexión",
   "connOpenSettingsSub": "Elige qué controles de compartir, transmitir y emparejar aparecen",
   "connAllHidden": "Compartir, transmitir y sincronización LAN están ocultos. Vuelve a activar uno en Ajustes.",
-  "connPeersPaired": "{count, plural, =0{Ningún dispositivo emparejado} =1{1 dispositivo emparejado} other{{count} dispositivos emparejados}}"
+  "connPeersPaired": "{count, plural, =0{Ningún dispositivo emparejado} =1{1 dispositivo emparejado} other{{count} dispositivos emparejados}}",
+  "setLanRevokeConfirm": "{name} dejará de sincronizarse hasta que vuelvas a vincularlo.",
+  "setLinkRevoke": "Revocar",
+  "setLinkRevokeConfirm": "Las apps que usan este token pierden el acceso de inmediato. No se puede restaurar; tendrías que crear uno nuevo.",
+  "setLinkSeriesConfirm": "Se eliminan todos sus datos. No se puede deshacer."
 }

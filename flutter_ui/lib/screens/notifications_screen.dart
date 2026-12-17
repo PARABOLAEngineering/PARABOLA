@@ -12,6 +12,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/app_feedback.dart';
 
 /// Bodies offered when configuring a transit watch. Names come from the core.
 const List<int> kWatchBodyIds = [
@@ -1166,7 +1167,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             key: Key('watch_delete_$id'),
             tooltip: _l.setNotifDeleteWatch,
             icon: Icon(PIcons.delete_outline, color: AppTheme.error, size: 20),
-            onPressed: () => _deleteWatch(id),
+            onPressed: () => _deleteWatch(w),
           ),
         ],
       ),
@@ -1221,7 +1222,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     final next = Map<String, dynamic>.from(w)..['enabled'] = enabled;
     try {
       final watches = ParabolaBridge().savePatternWatch(next);
-      setState(() => _patternWatches = watches);
+      if (mounted) setState(() => _patternWatches = watches);
       await NotificationBusService.instance
           .evaluateNow(dispatchOsAlerts: false);
       if (!mounted) return;
@@ -1234,11 +1235,17 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     }
   }
 
-  Future<void> _deleteWatch(String id) async {
+  Future<void> _deleteWatch(Map<String, dynamic> w) async {
+    final id = (w['id'] as String?) ?? '';
     if (id.isEmpty || !ParabolaBridge.isAvailable) return;
     try {
       final watches = ParabolaBridge().deletePatternWatch(id);
       setState(() => _patternWatches = watches);
+      showUndoToast(
+        context,
+        _l.shellRemovedNamed((w['title'] as String?) ?? _watchSummary(w)),
+        () => _setWatchEnabled(w, w['enabled'] != false),
+      );
       await NotificationBusService.instance
           .evaluateNow(dispatchOsAlerts: false);
       if (!mounted) return;

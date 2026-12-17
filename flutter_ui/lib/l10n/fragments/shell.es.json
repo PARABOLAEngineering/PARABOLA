@@ -380,5 +380,10 @@
   "shellEditLegacyEntry": "Editar entrada antigua",
   "shellMenuMassImport": "Importar archivos de cartas",
   "welcomeImportInviteTitle": "¿Traer tus cartas contigo?",
-  "welcomeImportInviteBody": "Importa cartas natales desde Astro Gold, Solar Fire, TimePassages u otras apps (.sfcht, .chd, .qck, .aaf, .zbs y más). Puedes hacerlo en cualquier momento desde el menú › Importar archivos de cartas."
+  "welcomeImportInviteBody": "Importa cartas natales desde Astro Gold, Solar Fire, TimePassages u otras apps (.sfcht, .chd, .qck, .aaf, .zbs y más). Puedes hacerlo en cualquier momento desde el menú › Importar archivos de cartas.",
+  "shellRemoved": "Eliminado",
+  "shellRemovedNamed": "Se eliminó {name}",
+  "shellUndoFailed": "No se pudo recuperar",
+  "shellResetDone": "Se restauraron los valores predeterminados",
+  "dashUnpinNamed": "Desfijar {name}"
 }

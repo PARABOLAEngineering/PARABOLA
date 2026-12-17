@@ -1664,7 +1664,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                             caseId: _caseId ?? '',
                             charts: _charts,
                             links: _caseList('familyLinks'),
-                            onCaseChanged: (c) => setState(() => _caseData = c),
+                            onCaseChanged: (c) {
+                              if (mounted) setState(() => _caseData = c);
+                            },
                             onOpenChart: _openChart,
                             onPrint: () => showPrintSheet(context, _printJob),
                             onAddExisting: _addExistingChart,
@@ -1673,7 +1675,9 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                           CaseSheetsView(
                             caseId: _caseId ?? '',
                             sheets: _caseList('sheets'),
-                            onCaseChanged: (c) => setState(() => _caseData = c),
+                            onCaseChanged: (c) {
+                              if (mounted) setState(() => _caseData = c);
+                            },
                           ),
                           if (_showCalculationsTab) _buildCalculationsTab(),
                         ],
@@ -2591,9 +2595,10 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                   ? l10nOf(context).photoAdd
                                   : l10nOf(context).photoChange,
                               onPressed: () async {
-                                final up = await showChartPhotoActions(context,
-                                    caseId: _caseId!, chart: ch);
-                                if (up != null && mounted) setState(() => _caseData = up);
+                                await showChartPhotoActions(context,
+                                    caseId: _caseId!, chart: ch, onChanged: (up) {
+                                  if (mounted) setState(() => _caseData = up);
+                                });
                               },
                             ),
                           ),

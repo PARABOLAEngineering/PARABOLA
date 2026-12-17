@@ -15,6 +15,7 @@ import '../widgets/vedic_square_chart.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/app_feedback.dart';
 
 final List<Map<String, dynamic>> _kDefaultsPreviewPlanets = [
   {
@@ -442,6 +443,14 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
     }
   }
 
+  void _resetAll() {
+    final ctrl = AppThemeController.instance;
+    final before = ctrl.defaultChartSettings;
+    ctrl.resetDefaultChartSettings();
+    showUndoToast(context, _l.shellResetDone,
+        () => ctrl.updateDefaultChartSettings(before));
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -459,7 +468,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
             actions: [
               const LanguageQuickToggleButton(),
               TextButton.icon(
-                onPressed: () => ctrl.resetDefaultChartSettings(),
+                onPressed: _resetAll,
                 icon: Icon(PIcons.restart_alt_rounded,
                     size: 16, color: AppTheme.secondary),
                 label: Text(_l.setCdReset,
@@ -1683,7 +1692,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
                       child: OutlinedButton.icon(
                         key: const Key('chart_defaults_reset_btn'),
-                        onPressed: () => ctrl.resetDefaultChartSettings(),
+                        onPressed: _resetAll,
                         icon: const Icon(PIcons.restore_rounded, size: 18),
                         label: Text(_l.setCdResetAll),
                       ),

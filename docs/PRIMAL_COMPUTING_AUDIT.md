@@ -4,10 +4,10 @@ The whole codebase, measured against [PRIMAL_COMPUTING.md](PRIMAL_COMPUTING.md).
 
 ## In short
 
-- **Focus is strong, with one big hole: mistakes cannot be taken back.** Twelve places delete or reset something at one tap, with no question and no undo. Someone drunk will hit one of them.
+- **Focus is strong, with one big hole: mistakes cannot be taken back.** More than twenty places deleted or reset something at one tap, with no question and no undo. They now offer Undo, or ask first.
 - **Wonder is strongest where the sky and the Earth are shown, and weakest where lives are.** The globe and the solar system scored highest. Zodiacal Releasing, which shows a whole life, scored lowest.
 - **The sky was not entirely real.** The planetarium mixed 220 randomly placed stars with the real ones. A fix is written but not released.
-- **A few readings show the wrong facts.** Eleven messages put the right values in the wrong places, such as a planet's name where a nakshatra belongs. See the second reading.
+- **A few readings showed the wrong facts.** Ten messages put the right values in the wrong places, such as a planet's name where a nakshatra belongs. Fixed.
 - **Search cannot find most of the app.** It covers 28 research tools, but not the night sky, circles, the calendar, the studios or settings.
 - **The words slip most often.** Raw errors, internal names and bare spinners make up nearly half of all findings. A few shared fixes would clear most of them.
 
@@ -37,7 +37,7 @@ These changes were written alongside the report. They are committed separately a
 
 ## What breaks the mood
 
-### One tap, gone for good (F6)
+### One tap, gone for good (F6): fixed
 
 All confirmed in the code: no question first, no undo after.
 
@@ -56,7 +56,7 @@ All confirmed in the code: no question first, no undo after.
 | A pinned function, by a 14-pixel cross | `widgets/dashboard/pinned_features_strip.dart:199` |
 | A note in the browser extension | `recon/src/panel/panel.js:849` |
 
-**Fix:** delete at once and offer Undo, as cases already do. Where that is impossible (a token, a paired device), ask first with the existing `confirmDestructiveAction`.
+**Now:** each deletes at once and offers Undo for eight seconds, or until answered when a screen reader is on (`showUndoToast` in `widgets/app_feedback.dart`). A token, a paired device and a Link data series cannot be restored, so those ask first. So does a note in the browser extension, like its charts and images. Writing the tests also showed that the Desktop Widgets screen never listed saved widgets; that is fixed.
 
 ### A typing mistake ends the program (F6)
 
@@ -86,9 +86,9 @@ A separate pass by DeepSeek over the same commit, in 47 parts, gave 328 findings
 
 ### Something untrue is shown (W5)
 
-- **Swapped values in eleven messages.** Messages with several values expect them in alphabetical order, but these screens pass them in sentence order. Every language is affected.
+- **Swapped values in ten messages: fixed.** Messages with several values expect them in alphabetical order, but these screens pass them in sentence order. Every language was affected.
 
-| Where | What people see |
+| Where | What people saw |
 | :-- | :-- |
 | `screens/dasha_view_screen.dart:871`, `:898` | The pada where the nakshatra belongs, the ruling planet as the pada, the nakshatra as the lord |
 | `widgets/observatory/observatory_tropical_panels.dart:1220` | In the illness reading, the severity as the 8th house lord, and the 8th lord as the 6th |
@@ -97,7 +97,7 @@ A separate pass by DeepSeek over the same commit, in 47 parts, gave 328 findings
 | `widgets/kb/kb_library_and_editors.dart:645`, `:667` | Title and author swapped, title and file path swapped |
 | `widgets/knowledgebase_sheet.dart:668`, `:669`, `screens/media_studio_screen.dart:346` | Wrong picture descriptions for screen readers |
 
-  **Fix:** declare the value order once per message in `app_en.arb`, and add a test that compares the order with the sentence.
+  **Now:** `scripts/l10n_merge.py` declares the sentence order for every such message, so new ones cannot swap either. A test reads each message back.
 
 - **An export says "Saved locally" after the save window is cancelled.** It names a temporary file: `widgets/export_and_send_sheet.dart:261`.
 - **A failed Google Drive check looks like an empty Drive,** as if the backups were gone: `screens/backup_sync_screen.dart:127`. A failed alert scan looks like "no alerts" in the same way: `screens/pattern_search_screen.dart:530`.
@@ -105,9 +105,9 @@ A separate pass by DeepSeek over the same commit, in 47 parts, gave 328 findings
 - **The Moon and Venus are always lit from the same side,** wherever the Sun is: `planetarium/vector_planetarium_renderer.dart:1434` (W1).
 - **Made-up values stand in when a calculation is missing:** planets in `widgets/observatory/observatory_varga_panel.dart:68`, tithi and nakshatra in `widgets/observatory/observatory_jyotish_panels.dart:601`, and a demo sky in `screens/planetarium_screen.dart:296` and `screens/wide_stage_screen.dart:346`.
 
-### A label that promises too much (W5)
+### A label that promised too much (W5): fixed
 
-When someone chooses to add their chart to a problem report, the switch says honestly that its date, time and place are sent. The report itself then calls them "Chart (anonymized)", next to the exact birth moment and coordinates, which can identify a person: `services/report_diagnostics.dart:219`. **Fix:** drop the word "anonymized".
+When someone chooses to add their chart to a problem report, the switch says honestly that its date, time and place are sent. The report itself then called them "Chart (anonymized)", next to the exact birth moment and coordinates, which can identify a person: `services/report_diagnostics.dart:219`. **Now:** it says "Chart".
 
 ### Function search misses most functions (F4)
 
@@ -124,13 +124,13 @@ When someone chooses to add their chart to a problem report, the switch says hon
 - In the browser extension, switching to another case drops unsaved charts and notes. The question beforehand only says that media is kept: `recon/src/panel/panel.js:1454`.
 - Candlestick view on a price sheet with no complete row causes an error: `widgets/case/case_sheets_view.dart:853`.
 
-### More things gone at one tap (F6)
+### More things gone at one tap (F6): fixed
 
 | What is lost | Where |
 | :-- | :-- |
 | A person's photo | `widgets/chart_avatar.dart:283` |
 | A family link | `widgets/case/family_tree_view.dart:198` |
-| Someone's place in your circles | `screens/circles_screen.dart:295` |
+| Someone's place in your circles (the menu entry had in fact never worked; now it does) | `screens/circles_screen.dart:295` |
 | A saved numerology profile | `widgets/numerology_card.dart:359` |
 | A saved sidereal preset, or all sidereal settings | `widgets/advanced_sidereal_options_dropdown.dart:692`, `:636` |
 | A custom group of bodies | `widgets/body_categories.dart:189` |
@@ -203,8 +203,8 @@ Three of its ideas stand out:
 
 ## Suggested order
 
-1. The swapped values and the "anonymized" label, which are small fixes.
-2. Undo for the one-tap deletions, and the cases of lost work.
+1. Done: the swapped values, the "anonymized" label, and Undo for the one-tap deletions.
+2. The cases of lost work.
 3. The command-line crash, the guessed and made-up positions, and failures that look like "nothing there".
 4. Every screen in search.
 5. The shared error, waiting and "whose chart" pieces.

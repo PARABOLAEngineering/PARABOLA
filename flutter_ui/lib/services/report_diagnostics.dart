@@ -216,7 +216,7 @@ class ReportDiagnostics {
       out.writeln('Recent actions: ${_intents.map((e) => e.$2).join(' → ')}');
     }
     if (chart && hasRecentChart) {
-      out.writeln('Chart (anonymized): ${jsonEncode(_chartMoment)}');
+      out.writeln('Chart: ${jsonEncode(_chartMoment)}');
       final f = _chartFilled;
       if (f != null) {
         out.writeln('Fields filled in: ${[

@@ -12,6 +12,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../services/feed_sources.dart';
 import '../../services/user_location_service.dart';
 import '../../theme.dart';
+import '../app_feedback.dart';
 
 /// Chart fields a sheet can be built from; the core fills them per chart
 /// (`BuildCaseChartSheet`). "… degree" columns are absolute longitudes, ready to graph.
@@ -495,8 +496,22 @@ class _CaseSheetEditorState extends State<CaseSheetEditor> {
 
   Future<void> _delete() async {
     if (_id == null) return Navigator.pop(context);
-    final c = ParabolaBridge().deleteCaseSheet(caseId: widget.caseId, sheetId: _id!);
-    if (c != null) widget.onCaseChanged(c);
+    final caseId = widget.caseId, onCaseChanged = widget.onCaseChanged;
+    final c = ParabolaBridge().deleteCaseSheet(caseId: caseId, sheetId: _id!);
+    if (c != null) {
+      onCaseChanged(c);
+      final trashId = ParabolaBridge()
+          .listTrash()
+          .where((t) => t['caseId'] == caseId && t['kind'] == 'sheet' && t['itemId'] == _id)
+          .firstOrNull?['trashId'] as String?;
+      if (trashId != null) {
+        showUndoToast(context, l10nOf(context).shellRemovedNamed(_title.text), () {
+          ParabolaBridge().restoreTrashItem(trashId);
+          final restored = ParabolaBridge().getCase(caseId);
+          if (restored != null) onCaseChanged(restored);
+        });
+      }
+    }
     if (mounted) Navigator.pop(context);
   }
 

@@ -103,8 +103,8 @@ void main() {
     Map<String, dynamic>? updated;
     await tester.pumpWidget(app(Builder(
       builder: (ctx) => TextButton(
-        onPressed: () async =>
-            updated = await showChartPhotoActions(ctx, caseId: caseId!, chart: chartOf(c)),
+        onPressed: () => showChartPhotoActions(ctx,
+            caseId: caseId!, chart: chartOf(c), onChanged: (up) => updated = up),
         child: const Text('go'),
       ),
     ), locale: const Locale('es')));
@@ -116,6 +116,16 @@ void main() {
     c = updated!;
     final chart = chartOf(c);
     expect(ChartPhotoRef.of(chart)!.altText, isEmpty);
+
+    // Removing it offers an undo that brings the same photo back.
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('chart_photo_action_remove')));
+    await tester.pumpAndSettle();
+    expect(ChartPhotoRef.of(chartOf(updated!)), isNull);
+    await tester.tap(find.text('DESHACER'));
+    await tester.pumpAndSettle();
+    expect(ChartPhotoRef.of(chartOf(updated!))!.mediaId, ChartPhotoRef.of(chart)!.mediaId);
 
     await tester.pumpWidget(app(ChartAvatar(caseId: caseId, chart: chart, fallback: const Text('AD')),
         locale: const Locale('es')));

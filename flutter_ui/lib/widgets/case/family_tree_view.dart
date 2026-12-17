@@ -6,6 +6,7 @@ import '../../icons/parabola_icons.dart';
 import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../chart_avatar.dart';
+import '../app_feedback.dart';
 
 /// A case's charts arranged as a family tree, with the placements that repeat
 /// down the generations. Links live in the core (`SetCaseFamilyLinks`); the
@@ -98,9 +99,10 @@ class _FamilyTreeViewState extends State<FamilyTreeView> {
       (widget.charts.firstWhere((c) => c['id'] == id, orElse: () => const {})['label'] as String?) ?? id;
 
   Future<void> _save(List<Map<String, dynamic>> links) async {
+    final onCaseChanged = widget.onCaseChanged;
     try {
       final c = ParabolaBridge().setCaseFamilyLinks(caseId: widget.caseId, links: links);
-      widget.onCaseChanged(c);
+      onCaseChanged(c);
     } on StateError catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
@@ -196,6 +198,8 @@ class _FamilyTreeViewState extends State<FamilyTreeView> {
                 onTap: () {
                   Navigator.pop(ctx);
                   _save(widget.links.where((x) => !identical(x, l)).toList());
+                  showUndoToast(context, l10n.shellRemovedNamed(_describe(l10n, l)),
+                      () => _save([...widget.links, l]));
                 },
               ),
           ],

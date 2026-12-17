@@ -3,6 +3,8 @@ import '../ffi_bridge.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../l10n/parabola_l10n.dart';
+import 'app_feedback.dart';
 
 /// An option shown in the dropdown: id, label and a one-line description.
 class SiderealOptionSpec {
@@ -633,7 +635,13 @@ class _AdvancedSiderealOptionsDropdownState
                       ),
                       TextButton(
                         onPressed: () {
+                          final before = _buildConfigMap();
+                          final onChanged = widget.onChanged;
                           _applyBuiltinPreset(kBuiltinSiderealPresets.first);
+                          showUndoToast(context, l10nOf(context).shellResetDone, () {
+                            if (mounted) setState(() => _hydrateFromInitial(before));
+                            onChanged(before);
+                          });
                         },
                         style: TextButton.styleFrom(
                           foregroundColor: AppTheme.textMuted,
@@ -691,6 +699,16 @@ class _AdvancedSiderealOptionsDropdownState
                                   final next =
                                       ParabolaBridge().deleteSiderealPreset(id);
                                   setState(() => _savedPresets = next);
+                                  showUndoToast(
+                                    context,
+                                    l10nOf(context).shellRemovedNamed(
+                                        sp['label'] as String? ?? id),
+                                    () {
+                                      final back =
+                                          ParabolaBridge().saveSiderealPreset(sp);
+                                      if (mounted) setState(() => _savedPresets = back);
+                                    },
+                                  );
                                 }
                               : null,
                         );

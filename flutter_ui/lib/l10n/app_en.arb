@@ -8415,5 +8415,83 @@
   "wwSaved": "Chart wheel widget updated.",
   "wwSaveFailed": "The widget could not be updated. Try again.",
   "toolPlanStandInside": "Stand inside this sky",
-  "toolPlanSkyAppMissing": "PARABOLA Sky is not installed on this device."
+  "toolPlanSkyAppMissing": "PARABOLA Sky is not installed on this device.",
+  "setLanRevokeConfirm": "{name} stops syncing until you pair it again.",
+  "setLinkRevoke": "Revoke",
+  "setLinkRevokeConfirm": "Apps that use this token lose access at once. It can't be restored; you would make a new one.",
+  "setLinkSeriesConfirm": "All its data points are deleted. This can't be undone.",
+  "shellRemoved": "Removed",
+  "shellRemovedNamed": "{name} removed",
+  "shellResetDone": "Back to the defaults",
+  "dashUnpinNamed": "Unpin {name}",
+  "@toolZrDrillHint": {
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@toolKbNasaPhotoSemantics": {
+    "placeholders": {
+      "title": {},
+      "id": {}
+    }
+  },
+  "@toolKbIllustrationSemantics": {
+    "placeholders": {
+      "title": {},
+      "id": {}
+    }
+  },
+  "@toolKbEnterRange": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "@toolLibOpenedIn": {
+    "placeholders": {
+      "title": {},
+      "author": {},
+      "viewer": {}
+    }
+  },
+  "@toolLibNoViewer": {
+    "placeholders": {
+      "title": {},
+      "path": {}
+    }
+  },
+  "@toolObsDecumbitureSubtitle": {
+    "placeholders": {
+      "severity": {},
+      "sixth": {},
+      "eighth": {},
+      "twelfth": {}
+    }
+  },
+  "@toolDashaNakLine": {
+    "placeholders": {
+      "nakshatra": {},
+      "pada": {},
+      "lord": {}
+    }
+  },
+  "@toolMediaSlideSemantics": {
+    "placeholders": {
+      "index": {},
+      "total": {},
+      "alt": {}
+    }
+  },
+  "@toolMotionPositionOf": {
+    "placeholders": {
+      "position": {},
+      "duration": {}
+    }
+  },
+  "shellUndoFailed": "Couldn't bring that back"
 }

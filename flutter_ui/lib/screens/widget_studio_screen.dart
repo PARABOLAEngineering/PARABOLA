@@ -15,6 +15,7 @@ import '../widgets/body_categories.dart';
 import '../widgets/midpoint_picker.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../icons/parabola_icons.dart';
+import '../widgets/app_feedback.dart';
 
 class WidgetStudioScreen extends StatefulWidget {
   final String? initialWidgetId;
@@ -224,8 +225,15 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
     await _savePresetOrCustom(cfg);
   }
 
-  Future<void> _deleteSavedWidget(String id) async {
+  Future<void> _deleteSavedWidget(Map<String, dynamic> cfg) async {
+    final id = (cfg['id'] ?? '').toString();
+    final failed = _l.shellUndoFailed;
     _bridge.deleteWidgetConfig(id);
+    showUndoToast(context, _l.shellRemovedNamed((cfg['title'] ?? id).toString()), () async {
+      if (_bridge.saveWidgetConfig(cfg) == null) throw StateError(failed);
+      await WidgetSyncService.instance.syncWidget(cfg);
+      if (mounted) await _loadAll();
+    });
     await WidgetSyncService.instance.syncAllActiveWidgets();
     await _loadAll();
   }
@@ -565,7 +573,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                     size: 18,
                     color: AppTheme.error,
                   ),
-                  onPressed: () => _deleteSavedWidget(cid),
+                  onPressed: () => _deleteSavedWidget(cfg),
                 ),
               )
             else
@@ -575,7 +583,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
                 trailing: IconButton(
                   tooltip: _l.setWsDeleteSavedWidget,
                   icon: const Icon(PIcons.delete_outline),
-                  onPressed: () => _deleteSavedWidget(cid),
+                  onPressed: () => _deleteSavedWidget(cfg),
                 ),
               ),
           ],

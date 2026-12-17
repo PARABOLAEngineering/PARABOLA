@@ -1598,12 +1598,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolKbPublicDomainPlate => 'Public Domain Plate';
 
   @override
-  String toolKbNasaPhotoSemantics(Object id, Object title) {
+  String toolKbNasaPhotoSemantics(Object title, Object id) {
     return 'NASA Public Domain photography: $title ($id)';
   }
 
   @override
-  String toolKbIllustrationSemantics(Object id, Object title) {
+  String toolKbIllustrationSemantics(Object title, Object id) {
     return 'Public Domain illustration: $title ($id)';
   }
 
@@ -1685,7 +1685,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolKbSourcesHeading => 'SOURCES & ATTRIBUTION';
 
   @override
-  String toolKbEnterRange(Object max, Object min) {
+  String toolKbEnterRange(Object min, Object max) {
     return 'Enter $min–$max';
   }
 
@@ -2650,7 +2650,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolLibViewerBrowser => 'System Browser';
 
   @override
-  String toolLibOpenedIn(Object author, Object title, Object viewer) {
+  String toolLibOpenedIn(Object title, Object author, Object viewer) {
     return 'Opened \"$title\" ($author) in $viewer.';
   }
 
@@ -2660,7 +2660,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String toolLibNoViewer(Object path, Object title) {
+  String toolLibNoViewer(Object title, Object path) {
     return 'No configured ebook, PDF, or browser viewer handled \"$title\" (staged at $path).';
   }
 
@@ -6110,9 +6110,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String toolObsDecumbitureSubtitle(
-    Object eighth,
     Object severity,
     Object sixth,
+    Object eighth,
     Object twelfth,
   ) {
     return 'Severity: $severity • 6th lord $sixth • 8th lord $eighth • 12th lord $twelfth';
@@ -10011,7 +10011,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String toolDashaNakLine(Object lord, Object nakshatra, Object pada) {
+  String toolDashaNakLine(Object nakshatra, Object pada, Object lord) {
     return '$nakshatra (Pada $pada) • Lord: $lord';
   }
 
@@ -10187,7 +10187,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String toolZrDrillHint(Object level, Object lot) {
+  String toolZrDrillHint(String lot, int level) {
     return 'LOT OF $lot • TAP TO DRILL DOWN TO L$level';
   }
 
@@ -12644,7 +12644,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get toolMediaCelebrityBadge => 'CELEBRITY';
 
   @override
-  String toolMediaSlideSemantics(Object alt, Object index, Object total) {
+  String toolMediaSlideSemantics(Object index, Object total, Object alt) {
     return 'Slide $index of $total: $alt';
   }
 
@@ -12752,7 +12752,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String toolMotionPositionOf(Object duration, Object position) {
+  String toolMotionPositionOf(Object position, Object duration) {
     return '$position of $duration';
   }
 
@@ -14352,4 +14352,39 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get toolPlanSkyAppMissing =>
       'PARABOLA Sky is not installed on this device.';
+
+  @override
+  String setLanRevokeConfirm(Object name) {
+    return '$name stops syncing until you pair it again.';
+  }
+
+  @override
+  String get setLinkRevoke => 'Revoke';
+
+  @override
+  String get setLinkRevokeConfirm =>
+      'Apps that use this token lose access at once. It can\'t be restored; you would make a new one.';
+
+  @override
+  String get setLinkSeriesConfirm =>
+      'All its data points are deleted. This can\'t be undone.';
+
+  @override
+  String get shellRemoved => 'Removed';
+
+  @override
+  String shellRemovedNamed(Object name) {
+    return '$name removed';
+  }
+
+  @override
+  String get shellResetDone => 'Back to the defaults';
+
+  @override
+  String dashUnpinNamed(Object name) {
+    return 'Unpin $name';
+  }
+
+  @override
+  String get shellUndoFailed => 'Couldn\'t bring that back';
 }

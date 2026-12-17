@@ -682,5 +682,10 @@
   },
   "shellMenuMassImport": "Import Chart Files",
   "welcomeImportInviteTitle": "Bring your charts with you?",
-  "welcomeImportInviteBody": "Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files."
+  "welcomeImportInviteBody": "Import birth charts from Astro Gold, Solar Fire, TimePassages, or other apps (.sfcht, .chd, .qck, .aaf, .zbs, and more). You can do this anytime from the menu › Import Chart Files.",
+  "shellRemoved": "Removed",
+  "shellRemovedNamed": "{name} removed",
+  "shellUndoFailed": "Couldn't bring that back",
+  "shellResetDone": "Back to the defaults",
+  "dashUnpinNamed": "Unpin {name}"
 }

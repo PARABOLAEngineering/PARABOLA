@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
 import '../theme.dart';
+import '../l10n/parabola_l10n.dart';
+import 'app_feedback.dart';
 
 class BodyCategory {
   final String id;
@@ -194,6 +196,13 @@ class BodyCategoryBar extends StatelessWidget {
     if (!context.mounted) return;
     if (err != null) _snack(context, err);
     onCategoriesChanged();
+    if (action == 'delete' && err == null) {
+      showUndoToast(context, l10nOf(context).shellRemovedNamed(c.name), () {
+        final failed = saveBodyCategory(name: c.name, bodyIds: c.bodyIds);
+        if (failed != null) throw StateError(failed);
+        if (context.mounted) onCategoriesChanged();
+      });
+    }
   }
 
   Future<void> _create(BuildContext context) async {

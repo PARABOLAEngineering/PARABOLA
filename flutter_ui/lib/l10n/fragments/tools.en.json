@@ -517,6 +517,7 @@
   "toolZrSubperiodsFailed": "Failed to load subperiods: {error}",
   "toolZrExpandFailed": "Could not expand active period: {error}",
   "toolZrDrillHint": "LOT OF {lot} • TAP TO DRILL DOWN TO L{level}",
+  "@toolZrDrillHint": {"placeholders": {"lot": {"type": "String"}, "level": {"type": "int"}}},
   "toolZrRuledBy": "ruled by {ruler}",
   "toolZrVaultStorageRequiresNativeCoreLibrary": "Vault storage requires native core library.",
   "toolZrSaveZrInvestigationToCase": "Save ZR Investigation to Case",

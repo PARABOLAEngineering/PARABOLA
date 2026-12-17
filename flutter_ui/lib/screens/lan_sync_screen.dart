@@ -9,6 +9,7 @@ import '../services/platform_service.dart';
 import '../theme.dart';
 import '../widgets/qr_themes.dart';
 import '../icons/parabola_icons.dart';
+import '../widgets/ios_chrome.dart';
 
 /// Manage Desktop LAN WebSocket server, intentional short-TTL pairing QR/URIs,
 /// unlimited paired PARABOLA instances with per-peer permissions, and encrypted
@@ -547,7 +548,15 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                                   key: Key('lan_revoke_$pid'),
                                   tooltip: l10n.setLanRevokeDevice,
                                   icon: Icon(PIcons.link_off_rounded, color: AppTheme.error),
-                                  onPressed: () => lan.revokePeer(pid),
+                                  onPressed: () async {
+                                    final ok = await confirmDestructiveAction(
+                                      context,
+                                      title: l10n.setLanRevokeDevice,
+                                      message: l10n.setLanRevokeConfirm(name),
+                                      confirmLabel: l10n.setLanRevokeDevice,
+                                    );
+                                    if (ok) await lan.revokePeer(pid);
+                                  },
                                 ),
                               ],
                             ),

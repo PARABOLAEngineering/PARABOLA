@@ -15,6 +15,7 @@ import '../theme.dart';
 import 'liquid_glass.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import 'app_feedback.dart';
 
 Directory resolveLocalVaultRoot() {
   final custom = Platform.environment['PARABOLA_VAULT_DIR']?.trim() ?? '';
@@ -1844,10 +1845,15 @@ Future<void> showChartGlyphSheet(BuildContext context) =>
       icon: PIcons.palette_rounded,
       title: l10nOf(context).shellGlyphSheetTitle,
       trailingBuilder: (_, ctrl) {
-        if (ctrl.chartAppearance.glyphs.overrides.isEmpty) return null;
+        final before = ctrl.chartAppearance.glyphs;
+        if (before.overrides.isEmpty) return null;
         return TextButton(
           key: const Key('glyph_reset_all_btn'),
-          onPressed: () => ctrl.resetGlyphOverrides(),
+          onPressed: () {
+            ctrl.resetGlyphOverrides();
+            showUndoToast(context, l10nOf(context).shellResetDone,
+                () => ctrl.setGlyphStyle(before));
+          },
           child: Text(l10nOf(context).shellResetAll),
         );
       },

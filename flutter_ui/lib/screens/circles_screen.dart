@@ -13,6 +13,7 @@ import '../icons/parabola_icons.dart';
 import '../models/chart_query.dart';
 import '../services/voice_actions.dart';
 import '../theme.dart';
+import '../widgets/app_feedback.dart';
 
 /// The three rings around "me", innermost first.
 enum CircleRing {
@@ -194,10 +195,13 @@ class _CirclesScreenState extends State<CirclesScreen> {
 
   /// Sets [p]'s ring tag (null removes them) and persists it.
   void _setRing(Map<String, dynamic> p, CircleRing? ring) {
+    final before = ringOf(p);
     final tags = _tags(p)
       ..removeWhere((t) => t.startsWith('circle:') && t != kCircleMeTag);
     if (ring != null) tags.add(ring.tag);
-    if (!widget.source.setTags(p['id'] as String, tags)) {
+    final saved = widget.source.setTags(p['id'] as String, tags);
+    if (!mounted) return; // An undo after this screen closed.
+    if (!saved) {
       _say(_l.featCirclesSaveFailed(_name(p, _l)));
       return;
     }
@@ -210,9 +214,12 @@ class _CirclesScreenState extends State<CirclesScreen> {
             (p['primaryChart'] as Map).cast<String, dynamic>());
       }
     });
-    _say(ring == null
-        ? _l.featCirclesRemoved(_name(p, _l))
-        : _l.featCirclesMoved(_name(p, _l), ring.labelOf(_l)));
+    if (ring == null) {
+      showUndoToast(context, _l.featCirclesRemoved(_name(p, _l)),
+          () => _setRing(p, before));
+    } else {
+      _say(_l.featCirclesMoved(_name(p, _l), ring.labelOf(_l)));
+    }
   }
 
   void _setMe(String? caseId) {
@@ -291,7 +298,8 @@ class _CirclesScreenState extends State<CirclesScreen> {
               ),
           PopupMenuItem(
             key: const Key('circles_remove'),
-            value: null,
+            // A null value would count as closing the menu.
+            onTap: () => _setRing(p, null),
             child: Text(_l.featCirclesRemove),
           ),
         ],

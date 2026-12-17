@@ -9,6 +9,7 @@ import '../icons/parabola_icons.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../widgets/ios_chrome.dart';
+import '../widgets/app_feedback.dart';
 
 /// PARABOLA Link: the local API for scripts, apps and web pages on this device.
 class LinkSettingsScreen extends StatefulWidget {
@@ -172,7 +173,14 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
               trailing: IconButton(
                 tooltip: l10n.setLinkRevokeTooltip('${t['name']}'),
                 icon: const Icon(PIcons.delete_outline_rounded),
-                onPressed: () {
+                onPressed: () async {
+                  final ok = await confirmDestructiveAction(
+                    context,
+                    title: l10n.setLinkRevokeTooltip('${t['name']}'),
+                    message: l10n.setLinkRevokeConfirm,
+                    confirmLabel: l10n.setLinkRevoke,
+                  );
+                  if (!ok || !context.mounted) return;
                   _run('revokeToken', {'id': t['id']});
                   announceForAccessibility(context, l10n.setLinkRevokedAnnounce('${t['name']}'));
                 },
@@ -199,7 +207,19 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
                 trailing: IconButton(
                   tooltip: l10n.setLinkDeleteRuleTooltip('${r['name']}'),
                   icon: const Icon(PIcons.delete_outline_rounded),
-                  onPressed: () => _run('deleteRule', {'id': r['id']}),
+                  onPressed: () {
+                    _run('deleteRule', {'id': r['id']});
+                    if (_error != null) return;
+                    showUndoToast(context, l10n.shellRemovedNamed('${r['name']}'), () {
+                      if (mounted) {
+                        _run('saveRule', {'rule': r});
+                      } else {
+                        ParabolaBridge().dispatchIntent({
+                          'Link': {'action': 'saveRule', 'args': {'rule': r}},
+                        });
+                      }
+                    });
+                  },
                 ),
               ),
           ]),
@@ -216,7 +236,15 @@ class _LinkSettingsScreenState extends State<LinkSettingsScreen> {
                 trailing: IconButton(
                   tooltip: l10n.setDeleteNamedTooltip('${s['name']}'),
                   icon: const Icon(PIcons.delete_outline_rounded),
-                  onPressed: () => _run('deleteSeries', {'name': s['name']}),
+                  onPressed: () async {
+                    final ok = await confirmDestructiveAction(
+                      context,
+                      title: l10n.setDeleteNamedTooltip('${s['name']}'),
+                      message: l10n.setLinkSeriesConfirm,
+                      confirmLabel: l10n.actionDelete,
+                    );
+                    if (ok && mounted) _run('deleteSeries', {'name': s['name']});
+                  },
                 ),
               ),
           ]),

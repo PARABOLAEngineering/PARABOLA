@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../accessibility/astro_semantics.dart';
+import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import '../icons/parabola_icons.dart';
 
@@ -32,9 +34,39 @@ void showAppToast(
   );
 }
 
+/// Says what was removed or reset and offers to put it back, so deleting stays
+/// one tap and a slip costs nothing. [onUndo] may run after the screen closed.
+void showUndoToast(
+  BuildContext context,
+  String message,
+  FutureOr<void> Function() onUndo,
+) {
+  final overlay = Overlay.of(context, rootOverlay: true);
+  announceForAccessibility(context, message);
+  showAppToast(
+    context,
+    message,
+    duration: const Duration(seconds: 8),
+    actionLabel: l10nOf(context).shellUndo,
+    onAction: () async {
+      try {
+        await onUndo();
+      } catch (e) {
+        if (!overlay.mounted) return;
+        _AppToastHost.show(
+          overlay,
+          message: e is StateError ? e.message : '$e',
+          kind: AppToastKind.error,
+          duration: const Duration(seconds: 8),
+          reduceMotion: AppThemeController.instance.reduceMotionActive,
+        );
+      }
+    },
+  );
+}
+
 class _AppToastHost {
   static OverlayEntry? _entry;
-  static Timer? _timer;
 
   static void show(
     OverlayState overlay, {
@@ -45,11 +77,9 @@ class _AppToastHost {
     VoidCallback? onAction,
     required bool reduceMotion,
   }) {
-    _timer?.cancel();
     _entry?.remove();
     _entry = null;
 
-    final controller = _ToastController();
     final entry = OverlayEntry(
       builder: (context) => _AppToast(
         message: message,
@@ -58,9 +88,7 @@ class _AppToastHost {
         actionLabel: actionLabel,
         onAction: onAction,
         reduceMotion: reduceMotion,
-        controller: controller,
         onClosed: () {
-          _timer?.cancel();
           _entry?.remove();
           _entry = null;
         },
@@ -68,15 +96,7 @@ class _AppToastHost {
     );
     _entry = entry;
     overlay.insert(entry);
-    _timer = Timer(duration, controller.dismiss);
   }
-}
-
-/// Small indirection so the overlay entry can be dismissed from the timer
-/// without rebuilding the widget tree from outside.
-class _ToastController {
-  VoidCallback? _handler;
-  void dismiss() => _handler?.call();
 }
 
 class _AppToast extends StatefulWidget {
@@ -86,7 +106,6 @@ class _AppToast extends StatefulWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
   final bool reduceMotion;
-  final _ToastController controller;
   final VoidCallback onClosed;
 
   const _AppToast({
@@ -96,7 +115,6 @@ class _AppToast extends StatefulWidget {
     required this.actionLabel,
     required this.onAction,
     required this.reduceMotion,
-    required this.controller,
     required this.onClosed,
   });
 
@@ -111,16 +129,26 @@ class _AppToastState extends State<_AppToast>
     duration: widget.reduceMotion ? Duration.zero : AppMotion.base,
   );
   bool _closing = false;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    widget.controller._handler = _close;
     _anim.forward();
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A screen reader user needs time to reach the action, so it stays.
+    final stays = widget.onAction != null &&
+        MediaQuery.maybeAccessibleNavigationOf(context) == true;
+    if (!stays) _timer ??= Timer(widget.duration, _close);
+  }
+
+  @override
   void dispose() {
+    _timer?.cancel();
     _anim.dispose();
     super.dispose();
   }
@@ -227,8 +255,8 @@ class _AppToastState extends State<_AppToast>
                                       widget.onAction != null)
                                     TextButton(
                                       onPressed: () {
-                                        widget.onAction!();
                                         _close();
+                                        widget.onAction!();
                                       },
                                       child: Text(
                                         widget.actionLabel!,

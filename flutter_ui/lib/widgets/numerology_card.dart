@@ -6,6 +6,7 @@ import '../icons/parabola_icons.dart';
 import '../l10n/parabola_l10n.dart';
 import '../theme.dart';
 import 'knowledgebase_sheet.dart';
+import 'app_feedback.dart';
 
 /// Experiment id of the numerology lens (an adjacent system, off by default).
 const String kNumerologyExperiment = 'numerology';
@@ -185,14 +186,17 @@ class _NumerologyCardState extends State<NumerologyCard> {
     }
   }
 
-  void _save({required bool remove}) {
-    final l = l10nOf(context);
+  /// Saves [profile] with the chart; null removes the saved one.
+  void _save(Map<String, dynamic>? profile) {
+    final before = _stored;
     try {
       final c = ParabolaBridge().setChartNumerology(
         caseId: widget.caseId!,
         chartId: widget.chartId!,
-        profile: remove ? null : _profile,
+        profile: profile,
       );
+      if (!mounted) return; // An undo after this card closed.
+      final l = l10nOf(context);
       final rec = ((c?['charts'] as List?) ?? const [])
           .whereType<Map>()
           .where((x) => x['id'] == widget.chartId)
@@ -200,14 +204,18 @@ class _NumerologyCardState extends State<NumerologyCard> {
       final n = rec?['numerology'];
       setState(() {
         _stored = n is Map ? n.cast<String, dynamic>() : null;
-        if (remove) _profile = null;
+        _profile = profile;
         _error = null;
       });
-      final msg = remove ? l.numerologyRemovedMessage : l.numerologySavedMessage;
+      if (profile == null) {
+        return showUndoToast(context, l.numerologyRemovedMessage, () => _save(before));
+      }
+      final msg = l.numerologySavedMessage;
       announceForAccessibility(context, msg);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
     } catch (e) {
-      setState(() => _error = l.numerologyFailed(e is StateError ? e.message : '$e'));
+      if (!mounted) rethrow;
+      setState(() => _error = l10nOf(context).numerologyFailed(e is StateError ? e.message : '$e'));
     }
   }
 
@@ -350,13 +358,13 @@ class _NumerologyCardState extends State<NumerologyCard> {
                 if (_canSave && p != null && !_savedMatches)
                   OutlinedButton(
                     key: const Key('numerology_save'),
-                    onPressed: () => _save(remove: false),
+                    onPressed: () => _save(_profile),
                     child: Text(l.numerologySave),
                   ),
                 if (_canSave && _stored != null)
                   TextButton(
                     key: const Key('numerology_remove'),
-                    onPressed: () => _save(remove: true),
+                    onPressed: () => _save(null),
                     child: Text(l.numerologyRemove),
                   ),
               ],

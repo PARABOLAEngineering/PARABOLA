@@ -104,7 +104,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('report_message_field')), 'Moon looks off');
     await tester.pump();
     await tester.send();
-    expect(jsonDecode(sent!)['message'], isNot(contains('Chart (anonymized)')));
+    expect(jsonDecode(sent!)['message'], isNot(contains('Chart: ')));
     ReportService.instance.resetForTest();
     ReportService.instance.transportOverride = (json) async {
       sent = json;
