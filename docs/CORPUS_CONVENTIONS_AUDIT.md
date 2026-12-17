@@ -148,7 +148,7 @@ The 36 Faces reading is now embedded as interpretive content, not just flagship 
 
 - 36 decan expansions (`kb://decans/*`) each cite *Austin Coppock — 36 Faces (2014)* and blend the Chaldean face lord with the Drekkana ruler and the face's image/theme.
 - 27 nakshatra expansions and 27 tradition expansions; 12 bodies, 12 signs, 12 houses, 10 aspects.
-- Total embedded entries: **136** (`assets/knowledge/kb_expansions.json`), parsed by `parabola-store/src/knowledge.rs::kb_expansions()`.
+- Total embedded entries: **137** (`assets/knowledge/kb_expansions.json`), parsed by `parabola-store/src/knowledge.rs::kb_expansions()`.
 
 This satisfies the requirement that 36 Faces content enrich the canonical `KnowledgeArticle` system rather than creating a second docs system.
 

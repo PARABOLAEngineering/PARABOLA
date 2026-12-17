@@ -216,6 +216,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
+  /// A case exported offline by the browser extension, with its notes and images.
+  Map<String, dynamic>? _importReconDossier(String rawText) {
+    if (!ParabolaBridge.isAvailable) return null;
+    // Always a new case: a file must not overwrite one that is already here.
+    final dossier = Map<String, dynamic>.from((jsonDecode(rawText) as Map)['dossier'] as Map)
+      ..['caseId'] = null;
+    final res = ParabolaBridge().dispatchIntent({
+      'SaveReconDossier': {'dossier': dossier},
+    });
+    final saved = ((res as Map?)?['ReconDossierSaved'] as Map?)?['result'] as Map?;
+    return (saved?['case'] as Map?)?.cast<String, dynamic>();
+  }
+
   Future<void> _handleIncomingPayload(IncomingPlatformPayload payload) async {
     if (_handlingIncoming || !mounted) return;
     _handlingIncoming = true;
@@ -452,10 +465,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
             final rawText = (await File(file.path).readAsString()).trim();
             await ParabolaPlatformService.instance.safeDeleteTempFile(file);
             if (!mounted || rawText.isEmpty) return;
-            final imported = await showQrImportSheet(
-              context,
-              initialPayloads: [rawText],
-            );
+            final imported = rawText.contains('"parabola-recon-dossier-v1"')
+                ? _importReconDossier(rawText)
+                : await showQrImportSheet(
+                    context,
+                    initialPayloads: [rawText],
+                  );
             if (imported != null && mounted) {
               await _loadCases();
               if (!mounted) return;

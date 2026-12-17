@@ -1873,6 +1873,13 @@
       "astronomy": "O MC é o ponto da eclíptica que cruza o meridiano superior local, fixado pelo tempo sideral local (o ARMC) e pela obliquidade da eclíptica. Como os signos nascem em tempos desiguais (ascensão oblíqua), o ângulo entre o grau ascendente e o MC não é um 90° fixo. Ele varia amplamente com a latitude e com os signos que estão nascendo. Assim, o grau do MC frequentemente cai no 9º ou 11º signo contado a partir do signo ascendente, e em latitudes altas pode chegar ao 8º ou 12º.",
       "astrology": "Na astrologia helenística, o Meio do Céu (mesouranēma) é antes de tudo um lugar: o 10º signo inteiro a partir do Hōroskopos, que carrega ação, carreira e reputação. O grau de culminação é um ponto separado. Quando ele cai em outro signo, Valens trata esse signo como ativo e proeminente também para assuntos de ação, sendo o MC no 11º lugar o caso clássico. Valens e Porfírio também dividem os quadrantes por grau (o método depois chamado casas de Porfírio) para julgar quão ocupado ou declinante está um planeta, enquanto os temas permanecem com os signos inteiros. Do período medieval em diante, os sistemas de casas de quadrante fizeram do MC a cúspide da 10ª casa, fundindo as duas ideias. A maioria dos softwares modernos segue essa convenção.",
       "preparationNotes": "Sob a Lente da Tradição Helenística, leia carreira e reputação a partir do 10º signo, e observe em qual lugar cai o grau do MC. As profecções e os períodos de pico do Zodiacal Releasing permanecem baseados em signos. Veja docs/MC_VS_MIDHEAVEN.md para a doutrina e o plano de exibição."
+    },
+    "kb://traditions/thema-mundi": {
+      "title": "Thema Mundi (Mapa Natal do Mundo)",
+      "subtitle": "O mapa didático por trás das regências dos signos e da natureza dos aspectos",
+      "astronomy": "Um mapa simbólico, não um céu observado: Câncer ascende, Áries culmina e os sete planetas visíveis estão a 15° de sete signos consecutivos, de Câncer a Capricórnio. A sequência segue o movimento real. Mercúrio permanece a cerca de 28° do Sol e Vênus a cerca de 47°, de modo que ocupam o primeiro e o segundo signos depois do Sol, seguidos por Marte, Júpiter e Saturno em ordem de distância. Nos graus exatos, o mapa é impossível: Mercúrio estaria a 30° e Vênus a 60° do Sol.",
+      "astrology": "Todo planeta está em um signo que rege: Lua em Câncer, Sol em Leão, Mercúrio em Virgem, Vênus em Libra, Marte em Escorpião, Júpiter em Sagitário, Saturno em Capricórnio. Espelhar a ordem do lado da Lua dá as segundas moradas: Mercúrio em Gêmeos, Vênus em Touro, Marte em Áries, Júpiter em Peixes, Saturno em Aquário. Medidos a partir dos signos do Sol e da Lua, os signos de Vênus estão em sextil, os de Marte em quadratura, os de Júpiter em trígono e os de Saturno em oposição, o que é uma explicação de por que esses aspectos são lidos como amistosos ou difíceis.",
+      "preparationNotes": "No diagrama, os glifos grandes são os sete planetas do mapa e os tênues são suas segundas moradas. As linhas mostram os aspectos do Sol com Vênus, Marte e Júpiter, e da Lua com Saturno; Mercúrio, ao lado do Sol, não tem nenhum. Para comparar um mapa natal com ele, conte quantos dos sete planetas tradicionais estão em um signo que regem."
     }
   },
   "zodiac": {
@@ -10086,6 +10093,51 @@
             {
               "traditionOrAuthor": "Sergey V. Yelanin",
               "meaning": "É descrito simplesmente como o sistema preditivo védico mais popular."
+            }
+          ]
+        }
+      ]
+    },
+    "kb://traditions/thema-mundi": {
+      "disambiguation": "O Thema Mundi (em grego kosmou genesis, \"natividade do cosmos\") é um mapa natal simbólico para o mundo, usado para ensinar por que cada planeta rege os signos que rege. Não é uma afirmação sobre uma data real: Firmico, que preserva o relato mais completo, diz explicitamente que o mundo não teve dia de origem e que os sábios conceberam o mapa como um modelo. Também é diferente dos mapas de ingresso em Áries da astrologia mundana, que são levantados para um momento real a cada ano.",
+      "inDepth": "O mapa tem Câncer ascendendo com a Lua nele, depois o Sol em Leão, Mercúrio em Virgem, Vênus em Libra, Marte em Escorpião, Júpiter em Sagitário e Saturno em Capricórnio. Firmico Materno o apresenta no Livro III da Mathesis (século IV d.C.), com todos os planetas e o Ascendente a 15° de seu signo. Ele credita Petosíris e Nequepso, que o teriam recebido de Esculápio e Anúbis, a quem Mercúrio havia confiado o segredo. Antíoco, Trasilo, Paulo de Alexandria e Macróbio também o descrevem ou o utilizam.\n\nLido como um diagrama, ele explica as regências dos signos. O Sol e a Lua tomam os dois signos do auge do verão. Os planetas seguem em ordem de distância: Mercúrio, nunca a mais de um signo do Sol, toma o signo seguinte; Vênus, nunca a mais de dois signos de distância, o seguinte; depois Marte, Júpiter e Saturno. Espelhe essa sequência do lado da Lua e cada planeta ganha uma segunda morada: Gêmeos para Mercúrio, Touro para Vênus, Áries para Marte, Peixes para Júpiter e Aquário para Saturno.\n\nTambém sugere de onde os aspectos tiram seu caráter. Os signos de Vênus estão em sextil com os signos dos luminares, os de Marte em quadratura, os de Júpiter em trígono e os de Saturno em oposição: Libra, Escorpião e Sagitário a partir de Leão, e Capricórnio a partir de Câncer. Assim, o sextil e o trígono compartilham a natureza dos benéficos, e a quadratura e a oposição a dos maléficos. Os signos de Mercúrio ficam ao lado dos luminares e não formam aspecto com eles; Firmico, por isso, chama Mercúrio de comum. Firmico raciocina de modo diferente sobre Marte, apontando para seus trígonos: com a Lua a partir de Escorpião e com o Sol a partir de Áries. Robert Schmidt observou um padrão adicional: todo signo de exaltação forma um aspecto reconhecido com Câncer, exceto o de Júpiter, que é o próprio Câncer.\n\nPor que Câncer ascende não é explicado nos textos que sobreviveram. Bouché-Leclercq apontou para o Egito, onde o nascer helíaco de Sírio anunciava a cheia do Nilo e o ano novo enquanto Câncer ascendia e o Sol estava em Leão. Outra raiz possível é a ideia atribuída a Beroso de que o mundo é periodicamente destruído quando os planetas se reúnem em Câncer ou Capricórnio.\n\nOs antigos astrólogos também o usavam como régua. Trasilo o chama de padrão com o qual se comparam os mapas natais, e Antíoco, que o nomeia natividade de deus, diz que quanto mais planetas uma pessoa tem em seus próprios domicílios, mais brilhante é a vida.\n\nO céu nunca poderia mostrar o mapa exatamente. Com o Sol a 15° de Leão, Mercúrio a 15° de Virgem estaria a 30° dele e Vênus a 15° de Libra a 60° de distância, além de suas maiores elongações de cerca de 28° e 47°.",
+      "ambiguities": [
+        {
+          "term": "Posição do Sol",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Helenístico e romano (Antíoco, Firmico, Macróbio)",
+              "meaning": "O Sol está a 15° de Leão, em seu próprio domicílio, como todos os outros planetas do mapa."
+            },
+            {
+              "traditionOrAuthor": "Helenístico (Paulo de Alexandria)",
+              "meaning": "Os manuscritos que sobreviveram colocam o Sol a 19° de Áries, seu grau de exaltação. Brennan julga que se trata de uma corrupção posterior, porque o mesmo capítulo situa o nascimento do cosmos na décima primeira hora da noite."
+            }
+          ]
+        },
+        {
+          "term": "Graus exatos",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Romano (Firmico Materno)",
+              "meaning": "Todos os sete planetas e o Ascendente estão a 15° de seus signos."
+            },
+            {
+              "traditionOrAuthor": "Estudo moderno (Chris Brennan)",
+              "meaning": "A forma mais antiga do mapa provavelmente nomeava apenas os signos; os graus parecem ser um esclarecimento posterior."
+            }
+          ]
+        },
+        {
+          "term": "Horóscopo do mundo",
+          "meanings": [
+            {
+              "traditionOrAuthor": "Helenístico (Antíoco, Trasilo, Firmico)",
+              "meaning": "Um mapa didático com cada planeta em um signo que rege e Câncer ascendendo."
+            },
+            {
+              "traditionOrAuthor": "Medieval (Abū Maʿšar)",
+              "meaning": "Câncer também ascende, com Áries no meio do céu, mas o argumento explica os graus de exaltação: Júpiter pertence ao ascendente do mundo e o Sol a 19° de Áries."
             }
           ]
         }

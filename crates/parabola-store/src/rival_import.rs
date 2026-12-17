@@ -460,7 +460,11 @@ pub fn parse_import_text(
     ) || trimmed.starts_with('{')
         || trimmed.starts_with('[')
     {
-        if let Ok(val) = serde_json::from_str::<Value>(trimmed) {
+        if let Ok(mut val) = serde_json::from_str::<Value>(trimmed) {
+            // The browser extension's offline export wraps its charts in a dossier.
+            if val["schema"] == "parabola-recon-dossier-v1" {
+                val = val["dossier"].take();
+            }
             if val.get("astrodatabank_export").is_some()
                 || val.get("adb_entry").is_some()
                 || hint.as_deref() == Some("adb_json")

@@ -2134,6 +2134,56 @@ const ARTICLES: &[ArticleDef] = &[
         ],
     },
     ArticleDef {
+        slug: "kb://traditions/thema-mundi",
+        category: "traditions",
+        title: "Thema Mundi (Birth Chart of the World)",
+        subtitle: "The teaching chart behind the sign rulerships and the nature of the aspects",
+        symbol: "♋",
+        astronomy: "A symbolic chart, not an observed sky: Cancer rises, Aries culminates, and the seven visible planets stand at 15° of seven consecutive signs from Cancer to Capricorn. The sequence follows real motion. Mercury stays within about 28° of the Sun and Venus within about 47°, so they take the first and second signs after the Sun, followed by Mars, Jupiter and Saturn in order of distance. At the exact degrees the chart is impossible: Mercury would be 30° and Venus 60° from the Sun.",
+        astrology: "Every planet is in a sign it rules: Moon in Cancer, Sun in Leo, Mercury in Virgo, Venus in Libra, Mars in Scorpio, Jupiter in Sagittarius, Saturn in Capricorn. Mirroring the order on the Moon's side gives the second homes: Mercury in Gemini, Venus in Taurus, Mars in Aries, Jupiter in Pisces, Saturn in Aquarius. Measured from the signs of the Sun and Moon, Venus's signs are in sextile, Mars's in square, Jupiter's in trine and Saturn's in opposition, which is one explanation of why those aspects are read as friendly or difficult.",
+        preparation_notes: "In the diagram, the large glyphs are the seven planets of the chart and the faint ones are their second homes. The lines show the aspects from the Sun to Venus, Mars and Jupiter, and from the Moon to Saturn; Mercury, next to the Sun, has none. To compare a nativity with it, count how many of the seven traditional planets are in a sign they rule.",
+        keywords: &[
+            "Thema Mundi",
+            "Birth Chart of the World",
+            "Nativity of the Cosmos",
+            "Domicile",
+            "Rulership",
+            "Aspects",
+            "Cancer Rising",
+            "Firmicus Maternus",
+            "Nechepso",
+            "Petosiris",
+            "Hellenistic",
+        ],
+        related_slugs: &[
+            "kb://traditions/essential-dignities-receptions",
+            "kb://traditions/sect-hairesis",
+            "kb://traditions/hellenistic-and-medieval-methods",
+            "kb://signs/cancer",
+            "kb://signs/leo",
+            "kb://aspects/sextile",
+            "kb://aspects/square",
+            "kb://aspects/trine",
+            "kb://aspects/opposition",
+        ],
+        preset_query_key: None,
+        image_asset: None, // the app draws the chart itself (thema_mundi_diagram.dart)
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Ascendant", "15° Cancer (Firmicus)"),
+            FactPair("Midheaven Sign", "Aries"),
+            FactPair("Greatest Elongation", "Mercury ≈ 28° • Venus ≈ 47°"),
+        ],
+        sources: &[
+            "Julius Firmicus Maternus — Mathesis, Book III.1",
+            "Macrobius — Commentary on the Dream of Scipio, I.21",
+            "Paulus Alexandrinus — Introduction, ch. 37",
+            "Claudius Ptolemy — Tetrabiblos, Book I (Houses of the Planets)",
+        ],
+    },
+    ArticleDef {
         slug: "kb://traditions/zodiacal-releasing",
         category: "traditions",
         title: "Zodiacal Releasing (Aphesis from the Lots)",
@@ -2302,6 +2352,7 @@ const ARTICLES: &[ArticleDef] = &[
             "Hellenistic",
         ],
         related_slugs: &[
+            "kb://traditions/thema-mundi",
             "kb://traditions/decans-faces",
             "kb://traditions/sect-hairesis",
             "kb://bodies/saturn",
@@ -4201,7 +4252,7 @@ fn builtin_traditions_and_factoids(
                 factoids.push(bf("medieval", "al-kindi", "Triplicity Mutation Epochs (~200 yrs)", "Tracked by Al-Kindi, Abu Ma'shar, and Masha'allah as Jupiter–Saturn shifts elemental triplicities."));
             }
         }
-        "traditions/sect-hairesis" => {
+        "traditions/sect-hairesis" | "traditions/thema-mundi" => {
             traditions = vec![
                 "hellenistic".to_string(),
                 "medieval".to_string(),
@@ -8156,7 +8207,7 @@ mod tests {
         // them up in `to_article`, but signs, decans, nakshatras and houses are
         // generated procedurally and used to drop the whole note set.
         let expansions = kb_expansions();
-        assert_eq!(expansions.len(), 136);
+        assert_eq!(expansions.len(), 137);
         for slug in expansions.keys() {
             let article = get_knowledge_article(slug)
                 .unwrap_or_else(|| panic!("expansion slug {slug} has no article"));

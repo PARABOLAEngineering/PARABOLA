@@ -14,6 +14,7 @@ import '../accessibility/astro_semantics.dart' show announceForAccessibility;
 import '../theme.dart';
 import 'ios_chrome.dart';
 import 'nakshatra_pictograms.dart';
+import 'thema_mundi_diagram.dart';
 import 'numerology_card.dart' show kNumerologyExperiment, showNumerologyDisclaimer;
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
@@ -637,6 +638,10 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
             ),
           ),
           const SizedBox(height: 14),
+          if (art['slug'] == 'kb://traditions/thema-mundi') ...[
+            const ThemaMundiDiagram(),
+            const SizedBox(height: 16),
+          ],
           if (imageAsset != null && imageAsset.isNotEmpty) ...[
             GestureDetector(
               key: const Key('kb_hero_image_tap'),
