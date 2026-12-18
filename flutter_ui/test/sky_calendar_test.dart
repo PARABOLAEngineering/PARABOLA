@@ -60,4 +60,26 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Mercury stations retrograde'), findsOneWidget);
   }, skip: !ParabolaBridge.isAvailable);
+
+  testWidgets('April 2024 shows the total solar eclipse with its Saros series', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final label = RegExp(r'April 2024: .*Solar eclipse \(total\).*Saros series 139');
+    await tester.runAsync(() async {
+      await tester.pumpWidget(MaterialApp(home: SkyCalendarScreen(initialMonth: DateTime(2024, 4, 1))));
+      for (var i = 0; i < 40; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+        await tester.pump();
+        if (find.bySemanticsLabel(label).evaluate().isNotEmpty) break;
+      }
+    });
+    await tester.pump();
+    final day = find.bySemanticsLabel(label);
+    expect(day, findsOneWidget);
+    await tester.tap(day);
+    await tester.pump();
+    // The detail row reads as one sentence for a screen reader and keeps the place's visibility.
+    expect(find.bySemanticsLabel(RegExp(r'^\d+:\d\d .*Solar eclipse \(total\), magnitude 1\.\d+\. Saros series 139.*place')), findsOneWidget);
+  }, skip: !ParabolaBridge.isAvailable);
 }

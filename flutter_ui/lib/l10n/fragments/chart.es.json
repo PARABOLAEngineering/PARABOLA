@@ -475,5 +475,15 @@
   "chartWheelAxisMc": "Medio Cielo (meridiano superior)",
   "chartWheelAxisDsc": "Descendente (horizonte derecho, 3 en punto)",
   "chartWheelAxisIc": "Fondo del Cielo (meridiano inferior)",
-  "chartKarakaSentence": "{body} es el {karaka} ({code}): {meaning}"
+  "chartKarakaSentence": "{body} es el {karaka} ({code}): {meaning}",
+  "suggestionDirect": "¿Qué tal {title}?",
+  "suggestionWildcard": "{topic}: ¿{title}?",
+  "suggestionHint": "Abre el artículo",
+  "chartSkyVisibleMargin": "Visible desde aquí, {mag} mag por encima del límite del cielo",
+  "chartSkyNotVisible": "No es visible desde aquí en este momento",
+  "chartPhasisLine": "Fase: {event}, {date}",
+  "chartPhasisEvent": "{kind, select, heliacal_rising{orto helíaco} heliacal_setting{ocaso helíaco} evening_first{primera aparición vespertina} morning_last{última aparición matutina} station_retrograde{estación, se vuelve retrógrado} station_direct{estación, se vuelve directo} other{aparición}}",
+  "chartHouseInMundo": "in mundo: casa {n}",
+  "chartOrbitElements": "a {a} UA • e {e} • i {i}° • período {p} años",
+  "chartOrbitDistance": "Distancia al Sol {min}–{max} UA"
 }

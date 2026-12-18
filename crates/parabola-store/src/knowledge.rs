@@ -6012,6 +6012,7 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
         .chain(sabians.iter().cloned())
         .chain(crate::knowledge_gemstones::articles().iter().cloned())
         .chain(crate::knowledge_stars::articles().iter().cloned())
+        .chain(crate::kb_index::guide_articles().iter().cloned())
         .chain(adjacent_articles);
     for mut art in builtins {
         for a in &adjacent {
@@ -6253,7 +6254,7 @@ fn resolve_builtin_by_canonical(canonical: &str) -> Option<KnowledgeArticle> {
     if let Some(gem) = crate::knowledge_gemstones::get(canonical) {
         return Some(gem);
     }
-    crate::knowledge_stars::get(canonical)
+    crate::knowledge_stars::get(canonical).or_else(|| crate::kb_index::guide_article(canonical))
 }
 
 pub(crate) fn get_knowledge_article_in_root(

@@ -532,6 +532,35 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
     });
   }
 
+  /// A planet's card gains its osculating orbit (a, e, i, period, Sun distance).
+  PlanetariumHit _withOrbit(PlanetariumHit hit) {
+    final id = hit.kind == 'body' ? int.tryParse(hit.id.replaceFirst('body_', '')) : null;
+    if (id == null || id < 2 || id > 9 || !ParabolaBridge.isAvailable) return hit;
+    try {
+      final list = ParabolaBridge().getPlanetaryPhenomena(jdUt: _jdUt, bodyId: id);
+      final o = list.isEmpty ? null : list.first['orbit'];
+      if (o is! Map) return hit;
+      String f(String k, int d) => ((o[k] as num).toDouble()).toStringAsFixed(d);
+      final l10n = l10nOf(context);
+      return PlanetariumHit(
+        kind: hit.kind,
+        id: hit.id,
+        name: hit.name,
+        subtitle: hit.subtitle,
+        detailLines: [
+          ...hit.detailLines,
+          l10n.chartOrbitElements(f('semiMajorAxisAu', 3), f('eccentricity', 4),
+              f('inclinationDeg', 2), f('siderealPeriodYears', 2)),
+          l10n.chartOrbitDistance(f('perihelionAu', 2), f('aphelionAu', 2)),
+        ],
+        screenPos: hit.screenPos,
+        kbSlug: hit.kbSlug,
+      );
+    } catch (_) {
+      return hit;
+    }
+  }
+
   void _handleTap(Offset localPos) {
     _stopMomentum();
     final scene = _scene;
@@ -544,8 +573,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
       camera: _camera,
       options: _options,
     );
+    final shown = hit == null ? null : _withOrbit(hit);
     setState(() {
-      _selectedHit = hit;
+      _selectedHit = shown;
     });
     if (hit != null) {
       announceForAccessibility(
@@ -1077,7 +1107,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                         _hoveredHit = hit;
                         _hoverPos = pos;
                       }),
-                      onTap: (hit) => setState(() => _selectedHit = hit),
+                      onTap: (hit) => setState(() => _selectedHit = hit == null ? null : _withOrbit(hit)),
                     ),
                   ),
                 ),

@@ -687,5 +687,7 @@
   "shellRemovedNamed": "{name} removed",
   "shellUndoFailed": "Couldn't bring that back",
   "shellResetDone": "Back to the defaults",
-  "dashUnpinNamed": "Unpin {name}"
+  "dashUnpinNamed": "Unpin {name}",
+  "shellMyChart": "My chart",
+  "shellMyChartSetUp": "My chart: add your birth details"
 }

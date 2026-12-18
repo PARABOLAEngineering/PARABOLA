@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../widgets/knowledgebase_sheet.dart';
 
 import '../utils/civil_time.dart';
 import '../ffi_bridge.dart';
@@ -1259,6 +1260,23 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                         ),
                       ),
               ),
+              if (!_createEmptyCase && !_isEditingChart && !_isAddingToCase && !_isEditing && !_editAdHoc)
+                TextButton(
+                  key: const Key('create_case_open_without_saving_btn'),
+                  style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  onPressed: _saving ? null : () => _onCalculatePressed(saveCase: false),
+                  child: Text(l10n.caseOpenWithoutSaving),
+                ),
+              Align(
+                alignment: Alignment.center,
+                child: TextButton.icon(
+                  key: const Key('create_case_how_cases_work_btn'),
+                  onPressed: () => showKnowledgebaseArticleSheet(context,
+                      slug: 'kb://guides/cases'),
+                  icon: const Icon(PIcons.info_outline_rounded, size: 16),
+                  label: Text(l10n.caseHowCasesWork),
+                ),
+              ),
             ],
           ),
         ),
@@ -1533,7 +1551,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     );
   }
 
-  Future<void> _onCalculatePressed() async {
+  Future<void> _onCalculatePressed({bool saveCase = true}) async {
     final label = _nameController.text.trim().isNotEmpty
         ? _nameController.text.trim()
         : 'Unknown';
@@ -1753,6 +1771,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
           caseId: editCaseId,
           chart: editInput,
         );
+      } else if (!saveCase) {
+        // Open without saving: no case is created; chart view gets the input.
       } else if (!_isEditing && ParabolaBridge.isAvailable) {
         savedCase = ParabolaBridge().createCase(
           title: label,
@@ -1825,6 +1845,8 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         'pronouns': pronouns,
         'timeType': _timeType,
         'sparseQuery': chartInput,
+        if (!saveCase) 'saveAsCaseInput': chartInput,
+        if (!saveCase) 'saveAsCaseCategory': _caseCategory,
         if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
         if (_sidereal && _siderealConfig != null)
           'siderealConfig': _siderealConfig,

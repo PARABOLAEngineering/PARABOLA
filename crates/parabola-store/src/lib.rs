@@ -16,6 +16,7 @@ pub mod export;
 pub mod feature_registry;
 pub mod importer;
 pub mod input;
+pub mod kb_index;
 pub mod keymap;
 pub mod knowledge;
 pub mod knowledge_gemstones;

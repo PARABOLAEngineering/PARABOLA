@@ -385,5 +385,7 @@
   "shellRemovedNamed": "Se eliminó {name}",
   "shellUndoFailed": "No se pudo recuperar",
   "shellResetDone": "Se restauraron los valores predeterminados",
-  "dashUnpinNamed": "Desfijar {name}"
+  "dashUnpinNamed": "Desfijar {name}",
+  "shellMyChart": "Mi carta",
+  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento"
 }

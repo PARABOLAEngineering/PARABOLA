@@ -14680,4 +14680,178 @@ class AppLocalizationsAr extends AppLocalizations {
   String chartStarContactHeading(String target, String orb) {
     return '☌ $target · $orb°';
   }
+
+  @override
+  String get caseHowCasesWork => 'How cases work';
+
+  @override
+  String get caseOpenWithoutSaving => 'Open without saving';
+
+  @override
+  String get chartMenuSaveAsCase => 'Save as case';
+
+  @override
+  String suggestionDirect(String title) {
+    return 'What about $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: $title?';
+  }
+
+  @override
+  String get suggestionHint => 'Opens the article';
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible from here, $mag mag above the sky\'s limit';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'Not visible from here at this moment';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Phasis: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'heliacal rising',
+      'heliacal_setting': 'heliacal setting',
+      'evening_first': 'first evening appearance',
+      'morning_last': 'last morning appearance',
+      'station_retrograde': 'station, turning retrograde',
+      'station_direct': 'station, turning direct',
+      'other': 'appearance',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: house $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a AU • e $e • i $i° • period $p yr';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Sun distance $min–$max AU';
+  }
+
+  @override
+  String get featSkyKindEclipses => 'Eclipses';
+
+  @override
+  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+
+  @override
+  String get featSkyKindOccultations => 'Occultations';
+
+  @override
+  String get featSkyEclipseTotal => 'total';
+
+  @override
+  String get featSkyEclipseAnnular => 'annular';
+
+  @override
+  String get featSkyEclipseHybrid => 'hybrid';
+
+  @override
+  String get featSkyEclipsePartial => 'partial';
+
+  @override
+  String get featSkyEclipsePenumbral => 'penumbral';
+
+  @override
+  String featSkyEclipseSolar(Object type, Object magnitude) {
+    return 'Solar eclipse ($type), magnitude $magnitude';
+  }
+
+  @override
+  String featSkyEclipseLunar(Object type, Object magnitude) {
+    return 'Lunar eclipse ($type), magnitude $magnitude';
+  }
+
+  @override
+  String featSkyEclipseSaros(Object series, Object member) {
+    return 'Saros series $series, member $member';
+  }
+
+  @override
+  String featSkyEclipseSeen(Object time, Object magnitude) {
+    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+  }
+
+  @override
+  String get featSkyEclipseUnseen => 'Not visible from your place';
+
+  @override
+  String featSkyHeliacalRising(Object body) {
+    return '$body rises heliacally: first seen again before dawn';
+  }
+
+  @override
+  String featSkyHeliacalSetting(Object body) {
+    return '$body sets heliacally: last seen after dusk';
+  }
+
+  @override
+  String featSkyHeliacalEveningFirst(Object body) {
+    return '$body first appears in the evening sky';
+  }
+
+  @override
+  String featSkyHeliacalMorningLast(Object body) {
+    return '$body is last seen in the morning sky';
+  }
+
+  @override
+  String featSkyOccults(Object target) {
+    return 'Moon occults $target, visible from your place';
+  }
+
+  @override
+  String featSkyPlaceNote(Object place) {
+    return 'Visibility is computed for $place';
+  }
+
+  @override
+  String get lotCardAbout => 'About this lot';
+
+  @override
+  String get lotCardHowZr => 'How Zodiacal Releasing works';
+
+  @override
+  String get lotCardRelease => 'Release from this lot';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'By day: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'By night: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Opens an explanation of this lot';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Release from the Lot of $name';
+  }
+
+  @override
+  String get shellMyChart => 'My chart';
+
+  @override
+  String get shellMyChartSetUp => 'My chart: add your birth details';
 }

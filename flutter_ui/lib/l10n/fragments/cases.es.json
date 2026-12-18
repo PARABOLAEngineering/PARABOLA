@@ -476,5 +476,8 @@
   "caseWsExportCalc": "Exportar / enviar cálculo",
   "caseWsMoveCalcToBin": "Mover el cálculo a la papelera de recuperación",
   "caseWsRerunPowerGlove": "Volver a ejecutar en PowerGlove Studio",
-  "caseWsActionZr": "LZ"
+  "caseWsActionZr": "LZ",
+  "caseHowCasesWork": "Cómo funcionan los casos",
+  "caseOpenWithoutSaving": "Abrir sin guardar",
+  "chartMenuSaveAsCase": "Guardar como caso"
 }

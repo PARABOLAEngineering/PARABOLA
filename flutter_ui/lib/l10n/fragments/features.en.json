@@ -1189,5 +1189,78 @@
   "featYeHouseless": "Houseless",
   "featYeSparseWheel": "Sparse Wheel",
   "featYeNoMonthEvents": "No major filtered events in this month.",
-  "featYeSky2": "Sky ↗"
+  "featYeSky2": "Sky ↗",
+  "featSkyKindEclipses": "Eclipses",
+  "featSkyKindHeliacal": "Heliacal risings & settings",
+  "featSkyKindOccultations": "Occultations",
+  "featSkyEclipseTotal": "total",
+  "featSkyEclipseAnnular": "annular",
+  "featSkyEclipseHybrid": "hybrid",
+  "featSkyEclipsePartial": "partial",
+  "featSkyEclipsePenumbral": "penumbral",
+  "featSkyEclipseSolar": "Solar eclipse ({type}), magnitude {magnitude}",
+  "@featSkyEclipseSolar": {
+    "placeholders": {
+      "type": {},
+      "magnitude": {}
+    }
+  },
+  "featSkyEclipseLunar": "Lunar eclipse ({type}), magnitude {magnitude}",
+  "@featSkyEclipseLunar": {
+    "placeholders": {
+      "type": {},
+      "magnitude": {}
+    }
+  },
+  "featSkyEclipseSaros": "Saros series {series}, member {member}",
+  "@featSkyEclipseSaros": {
+    "placeholders": {
+      "series": {},
+      "member": {}
+    }
+  },
+  "featSkyEclipseSeen": "Visible from your place: greatest at {time}, magnitude {magnitude}",
+  "@featSkyEclipseSeen": {
+    "placeholders": {
+      "time": {},
+      "magnitude": {}
+    }
+  },
+  "featSkyEclipseUnseen": "Not visible from your place",
+  "featSkyHeliacalRising": "{body} rises heliacally: first seen again before dawn",
+  "@featSkyHeliacalRising": {
+    "placeholders": {
+      "body": {}
+    }
+  },
+  "featSkyHeliacalSetting": "{body} sets heliacally: last seen after dusk",
+  "@featSkyHeliacalSetting": {
+    "placeholders": {
+      "body": {}
+    }
+  },
+  "featSkyHeliacalEveningFirst": "{body} first appears in the evening sky",
+  "@featSkyHeliacalEveningFirst": {
+    "placeholders": {
+      "body": {}
+    }
+  },
+  "featSkyHeliacalMorningLast": "{body} is last seen in the morning sky",
+  "@featSkyHeliacalMorningLast": {
+    "placeholders": {
+      "body": {}
+    }
+  },
+  "featSkyOccults": "Moon occults {target}, visible from your place",
+  "@featSkyOccults": {
+    "placeholders": {
+      "target": {}
+    }
+  },
+  "featSkyPlaceNote": "Visibility is computed for {place}",
+  "@featSkyPlaceNote": {
+    "placeholders": {
+      "place": {}
+    }
+  }
 }

@@ -583,13 +583,20 @@ pub enum Command {
         lat: f64,
         lon: f64,
     },
-    /// Retrograde stations, sign ingresses and new / full Moons between two dates.
+    /// Stations, ingresses, new / full Moons, eclipses, heliacal events and occultations between two dates.
     GetSkyEvents {
         jd_start: f64,
         jd_end: f64,
         /// "station", "ingress", "lunation", "moon_ingress"; empty = all but Moon ingresses.
         #[serde(default)]
         kinds: Vec<String>,
+        /// Observer; heliacal events, occultations and local eclipse visibility need it.
+        #[serde(default)]
+        lat: Option<f64>,
+        #[serde(default)]
+        lon: Option<f64>,
+        #[serde(default)]
+        alt_m: Option<f64>,
     },
     /// Verifies and installs the shards the app downloaded into the status's `stagingDir`.
     InstallAsteroidCatalog,
@@ -749,6 +756,26 @@ pub enum Command {
         #[serde(default)]
         lang: Option<String>,
     },
+    /// The one best next step from what is in view (the suggestion spot, F9).
+    /// `focus` is a node: `body:venus`, `house:7`, `sign:libra`,
+    /// `lot:eros_hermetic`, `aspect:trine` or a `kb://` slug.
+    SuggestNext {
+        focus: String,
+        #[serde(default)]
+        seed: Option<u64>,
+    },
+    /// Records that a node was looked at (`focus`), a suggestion followed
+    /// (`follow`) or passed over (`ignore`). Stays in the vault.
+    RecordInterest {
+        node: String,
+        kind: String,
+    },
+    /// What a lot (Arabic part) represents, by catalogue id or chart name.
+    GetLotInfo {
+        lot: String,
+    },
+    /// The knowledge base's 15 topics and their weighted members.
+    GetTopicMatrix,
     GetKnowledgeArticle {
         slug: String,
         #[serde(default)]
@@ -827,6 +854,11 @@ pub enum Command {
         body_id: Option<i32>,
         #[serde(default)]
         body_ids: Vec<i32>,
+        /// Observer place; with both, results add real visibility and the 7-day phasis.
+        #[serde(default)]
+        lat: Option<f64>,
+        #[serde(default)]
+        lon: Option<f64>,
     },
     ListLibraryBooks,
     ReadLibraryBook {
@@ -2346,6 +2378,15 @@ pub enum CommandResult {
     KnowledgeArticles {
         articles: Vec<crate::knowledge::KnowledgeArticle>,
     },
+    SuggestionResult {
+        suggestion: Option<crate::kb_index::Suggestion>,
+    },
+    LotInfoResult {
+        lot: crate::kb_index::LotInfo,
+    },
+    TopicMatrixResult {
+        topics: Vec<crate::kb_index::Topic>,
+    },
     KnowledgeArticleResult {
         article: crate::knowledge::KnowledgeArticle,
     },
@@ -3848,10 +3889,14 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::twilight::analyze_twilight(*jd_ut, *lat, *lon),
             TwilightReport { report }
         ),
-        Command::GetSkyEvents { jd_start, jd_end, kinds } => {
+        Command::GetSkyEvents { jd_start, jd_end, kinds, lat, lon, alt_m } => {
             laminar_one::ensure_ephe_blob_mounted();
+            let obs = match (lat, lon) {
+                (Some(lat), Some(lon)) => Some(crate::sky_events::Observer { lat: *lat, lon: *lon, alt_m: alt_m.unwrap_or(0.0) }),
+                _ => None,
+            };
             ok_res!(
-                crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds),
+                crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds, obs),
                 SkyEvents { events }
             )
         }
@@ -4090,6 +4135,44 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ),
         },
 
+        Command::SuggestNext { focus, seed } => CommandResult::SuggestionResult {
+            suggestion: crate::kb_index::suggest_in_root(
+                &crate::ui_theme::resolve_vault_root_dir(),
+                focus,
+                chrono::Utc::now().timestamp(),
+                *seed,
+            ),
+        },
+        Command::RecordInterest { node, kind } => {
+            let kind = match kind.as_str() {
+                "focus" => crate::kb_index::InterestKind::Focus,
+                "follow" => crate::kb_index::InterestKind::Follow,
+                "ignore" => crate::kb_index::InterestKind::Ignore,
+                other => {
+                    return CommandResult::Error {
+                        reason: format!("RecordInterest kind is focus, follow or ignore, not '{other}'"),
+                    }
+                }
+            };
+            match crate::kb_index::record_in_root(
+                &crate::ui_theme::resolve_vault_root_dir(),
+                node,
+                kind,
+                chrono::Utc::now().timestamp(),
+            ) {
+                Ok(()) => CommandResult::Success { message: "Recorded".into() },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+        Command::GetLotInfo { lot } => some_res!(
+            crate::kb_index::lot_info(lot),
+            LotInfoResult { lot },
+            format!("Unknown lot '{lot}'")
+        ),
+        Command::GetTopicMatrix => CommandResult::TopicMatrixResult {
+            topics: crate::kb_index::topics().to_vec(),
+        },
+
         Command::GetKnowledgeArticle { slug, lang } => some_res!(
             crate::knowledge_i18n::get_knowledge_article_localized(slug, lang.as_deref()),
             KnowledgeArticleResult { article },
@@ -4191,9 +4274,12 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             jd_ut,
             body_id,
             body_ids,
+            lat,
+            lon,
         } => {
+            let place = lat.zip(*lon).map(|(la, lo)| (lo, la));
             if let Some(id) = body_id {
-                match crate::phenomena::compute_body_phenomena(*jd_ut, *id) {
+                match crate::phenomena::compute_body_phenomena_at(*jd_ut, *id, place) {
                     Ok(item) => CommandResult::PlanetaryPhenomenaResult {
                         jd_ut: *jd_ut,
                         items: vec![item],
@@ -4203,7 +4289,7 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             } else {
                 CommandResult::PlanetaryPhenomenaResult {
                     jd_ut: *jd_ut,
-                    items: crate::phenomena::compute_sky_phenomena(*jd_ut, body_ids),
+                    items: crate::phenomena::compute_sky_phenomena_at(*jd_ut, body_ids, place),
                 }
             }
         }
@@ -7467,6 +7553,8 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             jd_ut: d.opt_date(0, &["jd_ut", "jd"])?.unwrap_or_else(crate::ops::utc_now_jd),
             body_id: d.opt_num(1, &["body_id", "body"], "integer", "body_id")?,
             body_ids: Vec::new(),
+            lat: d.opt_num(2, &["lat"], "number", "lat")?,
+            lon: d.opt_num(3, &["lon"], "number", "lon")?,
         }),
 
         "listlibrarybooks" | "librarybooks" => Ok(Command::ListLibraryBooks),

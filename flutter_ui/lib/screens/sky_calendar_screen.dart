@@ -12,6 +12,7 @@ import '../l10n/parabola_l10n.dart';
 
 import '../ffi_bridge.dart';
 import '../icons/parabola_icons.dart';
+import '../services/user_location_service.dart';
 import '../theme.dart';
 import '../widgets/case/case_sheets_view.dart' show julianDay;
 
@@ -67,6 +68,9 @@ Map<String, String> _kindNames(AppLocalizations l) => {
       'ingress': l.featSkyKindIngresses,
       'lunation': l.featSkyKindLunations,
       'moon_ingress': l.featSkyKindMoonIngress,
+      'eclipse': l.featSkyKindEclipses,
+      'heliacal': l.featSkyKindHeliacal,
+      'occultation': l.featSkyKindOccultations,
     };
 
 List<String> _phaseNames(AppLocalizations l) => [
@@ -103,7 +107,8 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
   late DateTime _month;
   late DateTime _selected;
   bool _agenda = false;
-  final Set<String> _kinds = {'station', 'ingress', 'lunation'};
+  // Heliacal events run a visibility model per object, so they start off.
+  final Set<String> _kinds = {'station', 'ingress', 'lunation', 'eclipse'};
   List<Map<String, dynamic>> _events = const [];
   Map<DateTime, List<String>> _journal = const {};
   bool _loading = false;
@@ -112,6 +117,7 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
   final List<FocusNode> _dayNodes = List.generate(31, (i) => FocusNode(debugLabel: 'day ${i + 1}'));
 
   AppLocalizations get _l => l10nOf(context);
+  DetectedUserLocationConfig get _place => UserLocationService.instance.currentLocation;
   DateFormat get _dayFmt => appDateFormat(_l.featSkyDayPattern);
   DateFormat get _monthFmt => appDateFormat('yMMMM');
 
@@ -174,6 +180,8 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
         jdStart: julianDay(_month.toUtc()),
         jdEnd: julianDay(DateTime(_month.year, _month.month + 1).toUtc()),
         kinds: _kinds.toList(),
+        lat: _place.lat,
+        lon: _place.lon,
       );
       ev.sort((a, b) => (a['jdUt'] as num).compareTo(b['jdUt'] as num));
       if (!mounted || seq != _loadSeq) return;
@@ -241,17 +249,68 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
   String _dayLabel(DateTime day, List<Map<String, dynamic>> ev) {
     final l = _l;
     final parts = [
-      ...ev.map((e) => localizeAstroPhrase(l, '${e['label']}')),
+      ...ev.map((e) => [_text(e), ..._extra(e)].join('. ')),
       ...?_journal[day]?.map(l.featSkyJournalEntry),
     ];
     final phase = _phaseNames(l)[_phaseIndex(day)];
     return l.featSkyDayLabel(_dayFmt.format(day), parts.isEmpty ? l.featSkyNoEventsShort : parts.join(', '), phase);
   }
 
+  /// The event as one localized sentence. Eclipses, heliacal events and occultations are built
+  /// here from the core's structured fields; the older kinds translate the core's label.
+  String _text(Map<String, dynamic> e) {
+    final l = _l;
+    final body = localizeAstroName(l, '${e['body']}');
+    final type = '${e['subType'] ?? ''}';
+    switch (e['kind']) {
+      case 'eclipse':
+        final typeName = switch (type) {
+          'total' => l.featSkyEclipseTotal,
+          'annular' => l.featSkyEclipseAnnular,
+          'hybrid' => l.featSkyEclipseHybrid,
+          'partial' => l.featSkyEclipsePartial,
+          _ => l.featSkyEclipsePenumbral,
+        };
+        final mag = ((e['magnitude'] as num?) ?? 0).toStringAsFixed(2);
+        return e['body'] == 'Sun' ? l.featSkyEclipseSolar(typeName, mag) : l.featSkyEclipseLunar(typeName, mag);
+      case 'heliacal':
+        return switch (type) {
+          'setting' => l.featSkyHeliacalSetting(body),
+          'evening_first' => l.featSkyHeliacalEveningFirst(body),
+          'morning_last' => l.featSkyHeliacalMorningLast(body),
+          _ => l.featSkyHeliacalRising(body),
+        };
+      case 'occultation':
+        return l.featSkyOccults(localizeAstroName(l, type));
+      default:
+        return localizeAstroPhrase(l, '${e['label']}');
+    }
+  }
+
+  /// Second line of an eclipse: its Saros series and what the observer sees.
+  List<String> _extra(Map<String, dynamic> e) {
+    if (e['kind'] != 'eclipse') return const [];
+    final l = _l;
+    final saros = e['saros'], member = e['sarosMember'];
+    return [
+      if (saros != null && member != null) l.featSkyEclipseSaros('$saros', '$member'),
+      if (e['visible'] == true && e['localMaxJd'] != null)
+        l.featSkyEclipseSeen(
+          TimeOfDay.fromDateTime(jdToUtc((e['localMaxJd'] as num).toDouble()).toLocal()).format(context),
+          ((e['localMagnitude'] as num?) ?? 0).toStringAsFixed(2),
+        )
+      else if (e['visible'] == false)
+        l.featSkyEclipseUnseen,
+    ];
+  }
+
   String _symbol(Map<String, dynamic> e) {
     final label = '${e['label']}';
     return switch (e['kind']) {
       'station' => label.contains('retrograde') ? '℞' : 'D',
+      'eclipse' => e['body'] == 'Sun' ? '☉' : '☽',
+      'heliacal' => '✧',
+      'occultation' => '◍',
       'lunation' => label.startsWith('New') ? '●' : (label.startsWith('Full') ? '○' : '◎'),
       _ => e['body'] == 'Moon' ? '☽→' : '→',
     };
@@ -293,7 +352,7 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
                 columns: [l.printDate, l.printTime, l.caseCreateRoleEvent],
                 rows: [
                   for (final e in _events)
-                    [formatCivilDate(_localOf(e)), _time(context, e), localizeAstroPhrase(l, '${e['label']}')],
+                    [formatCivilDate(_localOf(e)), _time(context, e), _text(e)],
                 ],
               ),
             ),
@@ -310,6 +369,11 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
         children: [
           _header(),
           _chips(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Text(_l.featSkyPlaceNote(_place.locationName),
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
+          ),
           if (_loading) LinearProgressIndicator(color: AppTheme.primary, semanticsLabel: l.featSkyLoading),
           if (_error != null)
             Padding(
@@ -458,7 +522,7 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
                       for (final e in ev)
                         Text(_symbol(e),
                             style: TextStyle(
-                                color: e['kind'] == 'station' ? AppTheme.warning : AppTheme.secondary, fontSize: 11)),
+                                color: e['kind'] == 'station' ? AppTheme.warning : (e['kind'] == 'eclipse' ? AppTheme.gold : AppTheme.secondary), fontSize: 11)),
                       if (journal) Text('✎', style: TextStyle(color: AppTheme.gold, fontSize: 11)),
                     ]),
                   ),
@@ -467,6 +531,23 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _eventRow(Map<String, dynamic> e) {
+    final extra = _extra(e);
+    final line = '${_time(context, e)}  ${_text(e)}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Semantics(
+        container: true,
+        label: [line, ...extra].join('. '),
+        excludeSemantics: true,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(line, style: TextStyle(color: AppTheme.text)),
+          for (final x in extra) Text(x, style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
+        ]),
       ),
     );
   }
@@ -482,7 +563,7 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
           const SizedBox(height: 6),
           if (ev.isEmpty && _journal[day] == null)
             Text(_l.featSkyNoEventsDay, style: TextStyle(color: AppTheme.textMuted)),
-          for (final e in ev) Text('${_time(context, e)}  ${localizeAstroPhrase(_l, '${e['label']}')}', style: TextStyle(color: AppTheme.text)),
+          for (final e in ev) _eventRow(e),
           for (final j in _journal[day] ?? const <String>[]) Text('✎ $j', style: TextStyle(color: AppTheme.gold)),
         ]),
       );
@@ -511,7 +592,7 @@ class _SkyCalendarScreenState extends State<SkyCalendarScreen> {
               ),
             ),
             for (final e in byDay[d] ?? const <Map<String, dynamic>>[])
-              Text('${_time(context, e)}  ${localizeAstroPhrase(_l, '${e['label']}')}', style: TextStyle(color: AppTheme.text)),
+              _eventRow(e),
             for (final j in _journal[d] ?? const <String>[]) Text('✎ $j', style: TextStyle(color: AppTheme.gold)),
           ],
         ],
