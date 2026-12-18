@@ -105,46 +105,53 @@ Verdict: no crate cycles and little dead Dart, but two layers hold the same stat
 
 ## DeepSeek: PARABOLA's own algorithms
 
-### Security
+Five engineers implemented every DeepSeek finding the same week. Each change kept every existing test passing, and output that must not move (ephemeris positions, asteroid orbits, Chart Code bits) is identical. Findings the engineers proved wrong against the code are listed as not changed, with the reason.
 
-Ephemeris and asteroid downloads are checked against pinned SHA-256 hashes before they are parsed. The parser findings below therefore defend against a tampered file on disk, not against the network, and are rated one level lower than DeepSeek rated them.
+### Fixed
 
-| Sev | Finding | Where | Status |
-|---|---|---|---|
-| High | Importer path traversal through subject and case names | crates/parabola-store/src/importer.rs:400, 521 | **Fixed** (verified) |
-| High | LAN WebSocket accepted any Origin: web pages could reach the pairing handshake | lan_sync.rs handshake | **Fixed** (verified) |
-| High | `intent_allowed` is a substring denylist: an `intents`-scope token can run any future command whose name avoids 24 words | src/link_api.rs:292-307 | Open. Move to a per-scope allowlist |
-| Medium | Vault item paths joined from `case_id`, `item_id` and manifest `relPath` without a segment check | crates/parabola-store/src/vault_crypto.rs:872-957 | Open. Reuse `cases::is_safe_segment` |
-| Medium | `delete_local_backup_in_root` checks only the extension | backup.rs:2023-2037 | Open. Confine to the backups folder (the local user only) |
-| Medium | Backup restore reads the whole archive and decodes base64 before any size cap; entry count unbounded; Argon2 cost taken from the file (up to ~4 GiB of work) | backup.rs:1241-1364; vault_crypto.rs:419-434 | Open |
-| Medium | Blob, codec and MPCORB parsers use unchecked offset arithmetic and `expect` on header fields | core/LaminarOne/src/cz_codec.rs, blob.rs, mpcorb.rs | Open. `checked_add` / `get()` |
-| Medium | LAN pairing code compared with `!=` and no attempt limit; replay window per connection only | lan_sync.rs:547-558, 1708-1716 | Open |
-| Medium | Panic on a multibyte character after a quote in imported XML (caught at the FFI boundary); quadratic `strip_html_tags` | rival_import.rs:1116, 3353 | Open |
-| Medium | Shell wrapper for the browser native host escapes only `"` in the binary path | src/recon.rs:936-940 | Open. Single-quote the path |
-| Medium | FFI: unchecked `n_jds * bodies.len()`; JNI allocates the caller's length without a cap; 11 of 13 exports without `catch_unwind` | src/ffi.rs | Open (also Architect 6, 15) |
-| Low | Global auth-failure counter lets a local process lock out good Link tokens; audit log stores 16 KiB paths | link_api.rs:1194-1262 | Open |
-| Not a bug | LAN `exported_file` traversal: names are reduced to `[A-Za-z0-9._-]`, and `..` resolves to a folder that cannot be written as a file | lan_sync.rs:1185-1205 | Checked, no change |
+| Area | What changed |
+|---|---|
+| Ephemeris blobs (`core/LaminarOne/src/cz_codec.rs`, `blob.rs`) | Every header, offset and count is checked with overflow-safe arithmetic; malformed carrier data no longer panics; DE, asteroid, centaur and SPK parsers reject hostile input (fuzz-style test); blob CRC is always verified (≈0.3 s worst case at mount) |
+| Chebyshev kernels (`simd_cheb.rs`) | New AVX2 kernel for 4-epoch batches, bit-identical to scalar; alignment check hoisted; FFI refuses `ncf > 64` |
+| Speed (`cz_codec.rs`, `blob.rs`) | Table CRC-32; body lookup by map instead of scan |
+| Asteroid catalogue (`mpcorb.rs`) | Overflow-safe header checks; out-of-range objects return nothing; poisoned locks recover; lazy name index for search; planets evaluated once per integration step; four cached states per asteroid (JPL agreement unchanged) |
+| Pack scripts | Real JSON parsing (byte-identical output); UTF-8-safe truncation; symlinked output refused |
+| Link (`src/link_api.rs`) | Commands on an exact allowlist; failures counted per token; audit path cleaned and capped; body read to exactly `Content-Length`; event-journal cache; no float drift in sampling |
+| FFI (`src/ffi.rs`) | Every export catches panics; checked sizes; JNI allocation capped; ZR level 2-8 |
+| Browser extension host (`src/recon.rs`) | Shell and `.bat` wrappers quote hostile paths; deep-link override must be `parabola://` |
+| LAN sync | Browsers refused; 32-connection cap; pairing compared in constant time and closed after 5 wrong tries; peer errors generic; random failures fail closed; 64 MiB cap and no symlink writes for received files; private temp folder; config never reset on a read error |
+| Vault and backup | Case, item and media paths checked per segment; Argon2 cost capped; corrupt manifest fails closed; restore checks size, base64 length and entry count before decoding; deletes only inside backup folders; atomic, symlink-safe writes; backups compress with the fast setting |
+| Base (`parabola-base`) | Atomic writes use unpredictable temp names with `create_new`; overflow-safe base64 capacity; no extra plaintext copy when opening a seal |
+| Importers | Case names cannot leave `cases/`; case files built with the TOML serializer; never overwrite an existing case; duplicate check read once per folder |
+| Sharing and Chart Code | Bundle size checked on the open handle; photo count and size capped; QR image decode bounded; Chart Code arithmetic and medians cannot panic; Reed-Solomon generator built once |
+| Other-app import (`rival_import.rs`) | No panics on malformed XML or dates; linear HTML strip; record and file-size caps; years validated before Julian-day conversion; errors name the file, not its folder |
 
-### Improvements worth doing
+### Not changed, on purpose
 
-| Where | Idea | Expected gain |
-|---|---|---|
-| core/LaminarOne/src/mpcorb.rs:204-217 | Name index built once, instead of decoding 1.6 M names per keystroke | Search ~100-500 ms → <5 ms |
-| mpcorb.rs:369-449 | Cache the 10 perturber positions per RK step; keep several cached states per asteroid | ~30-40 % faster orbit integration |
-| spk.rs:487-500 | Step 5e-5 d instead of 2e-3 d for the Moon's velocity in the Moshier fallback | Moon velocity ~1e-6 → ~1e-9 AU/day |
-| cz_codec.rs:112-122 | Table-driven CRC-32 | ~8× faster blob verification at mount |
-| simd_cheb.rs:247-291 | AVX2 kernel for `eval_cheb3_batch4` | ~3-4× on 4-epoch batches |
-| blob.rs:466, 690 | Map from NAIF id to index instead of a linear scan | O(1) lookup per evaluation |
-| scripts/pack_mpcorb.py:60-71 | Real JSON parsing instead of splitting on `:` | Correct on names containing `:` or `}` |
+- **Would change numbers:** harmonic precompute for |m|>16, a frozen Moon frame, Brent root-finding for transits.
+- **Not a bug:**
+  - the MPCORB step-size "precedence" item;
+  - the Moon's 2e-3-day step, which the Moon never uses;
+  - `write_c_err` (fits the 256-byte buffer);
+  - `percent_decode` and the `.sfcht` slice;
+  - `blake3::Hash` equality, which is constant-time;
+  - LAN `exported_file` names;
+  - inbox titles as paths.
+- **Needs a protocol change:** a LAN replay floor across reconnects. Both clients restart their sequence on reconnect, so a fix has to bind frames to the server's challenge in Rust and Dart together.
+- **Deferred as risky or negligible:**
+  - freeing old mounted blobs (live `&'static` references);
+  - a direct-mapped DE441 memo;
+  - the `tai-utc` parser;
+  - a streaming share-bundle deserializer;
+  - the media dedup format change;
+  - the recon 32 MiB frame cap;
+  - small parser micro-optimizations.
 
 ## Suggested order
 
 1. **Before any App Store submission:** Store Advocate 1-3 (support links on Apple builds, ATT or house-only, the rest of the macOS entitlements) and 5 (the public iCloud container).
 2. **Before release everywhere:**
-   - Link's intent allowlist.
-   - Vault path segments.
-   - Backup size caps.
-   - Architect 5 (Link store loads) and 6-7 (`catch_unwind`, sync heavy calls).
+   - Architect 5 (Link store loads) and 7 (sync heavy calls); 6 (`catch_unwind`) is done.
    - Architect 10 (CWD vault fallback).
 3. **Biggest felt win:** one persistent worker isolate with latest-wins coalescing, which covers Sentinel 1, 3 and 4. Then cache the Actual Sky statics (Sentinel 2).
 4. **Then cut:**
