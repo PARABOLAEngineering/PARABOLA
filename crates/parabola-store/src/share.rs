@@ -317,6 +317,8 @@ pub struct BundleChartPhoto {
 
 /// Room for a few 25 MiB photos as base64 next to the chart data.
 const MAX_BUNDLE_BYTES: u64 = 96 * 1024 * 1024;
+const MAX_BUNDLE_PHOTOS: usize = 64;
+const MAX_BUNDLE_PHOTO_B64: usize = 16 * 1024 * 1024;
 
 pub fn encode_payload_to_qr_bundle(payload: &SharedPayload) -> Result<ShareQrBundle, String> {
     let (hash8, compressed_bytes, encoded) = compress_and_hash_payload(payload)?;
@@ -327,8 +329,8 @@ pub fn encode_payload_to_qr_bundle(payload: &SharedPayload) -> Result<ShareQrBun
         let chunks: Vec<&str> = encoded
             .as_bytes()
             .chunks(MULTIPART_CHUNK_LEN)
-            .map(|c| std::str::from_utf8(c).unwrap_or(""))
-            .collect();
+            .map(|c| std::str::from_utf8(c).map_err(|e| format!("Share encoding is not ASCII: {e}")))
+            .collect::<Result<_, _>>()?;
         let total = chunks.len();
         if total > MAX_MULTIPART_FRAMES {
             return Err(format!(
@@ -596,13 +598,23 @@ fn read_bundle_file_text(file_path: &str) -> Result<String, String> {
     if trimmed.is_empty() {
         return Err("file_path cannot be empty".to_string());
     }
-    let meta = std::fs::metadata(trimmed)
+    // One handle for the size check and the read, and a hard cap on the read itself.
+    let f = std::fs::File::open(trimmed)
         .map_err(|e| format!("Cannot read .parabola bundle '{trimmed}': {e}"))?;
-    if meta.len() > MAX_BUNDLE_BYTES {
-        return Err("Bundle file exceeds the 96 MB safety limit".to_string());
+    let too_big = || "Bundle file exceeds the 96 MB safety limit".to_string();
+    if f.metadata().map_err(|e| format!("Cannot read .parabola bundle '{trimmed}': {e}"))?.len()
+        > MAX_BUNDLE_BYTES
+    {
+        return Err(too_big());
     }
-    std::fs::read_to_string(trimmed)
-        .map_err(|e| format!("Failed to read .parabola bundle '{trimmed}': {e}"))
+    let mut text = String::new();
+    f.take(MAX_BUNDLE_BYTES + 1)
+        .read_to_string(&mut text)
+        .map_err(|e| format!("Failed to read .parabola bundle '{trimmed}': {e}"))?;
+    if text.len() as u64 > MAX_BUNDLE_BYTES {
+        return Err(too_big());
+    }
+    Ok(text)
 }
 
 pub fn inspect_share_bundle_file(file_path: &str) -> Result<ShareInspection, String> {
@@ -615,9 +627,12 @@ pub fn import_share_bundle_file(
     target_case_id: Option<&str>,
 ) -> Result<InvestigationCase, String> {
     let text = read_bundle_file_text(file_path)?;
-    let photos = serde_json::from_str::<ShareBundleFileEnvelope>(&text)
+    // The whole bundle is already capped at 96 MB; also bound how many photos we act on.
+    let mut photos = serde_json::from_str::<ShareBundleFileEnvelope>(&text)
         .map(|e| e.photos)
         .unwrap_or_default();
+    photos.truncate(MAX_BUNDLE_PHOTOS);
+    photos.retain(|p| p.photo.data_base64.len() <= MAX_BUNDLE_PHOTO_B64);
     let (mut case, created) = import_share_payload_tracked(&[text], target_case_id)?;
     let cases_root = crate::cases::resolve_vault_cases_dir();
     for p in &photos {
@@ -735,6 +750,8 @@ fn decode_and_verify_payload(expected_hash8: &str, encoded: &str) -> Result<Shar
 
     let actual_hex = blake3::hash(&json_bytes).to_hex().to_string();
     let actual_hash8 = &actual_hex[..8];
+    // Threat model: BLAKE3-8 is an integrity check against corruption only. Anyone can
+    // recompute it, so it does not authenticate the sender.
     if actual_hash8 != expected_hash8 {
         return Err(format!(
             "BLAKE3 checksum mismatch (expected {expected_hash8}, got {actual_hash8}); payload may be truncated or tampered"
@@ -848,7 +865,7 @@ pub fn inspect_share_payload(raw_inputs: &[String]) -> Result<ShareInspection, S
         });
     }
 
-    let mut combined = String::new();
+    let mut combined = String::with_capacity(expected_total * MULTIPART_CHUNK_LEN);
     for idx in 1..=expected_total {
         let Some(chunk) = parts.get(&idx) else {
             return Ok(ShareInspection::Incomplete {
@@ -1039,8 +1056,18 @@ pub fn decode_qr_image_file(image_path: &str) -> Result<Vec<String>, String> {
     if trimmed.is_empty() {
         return Err("image_path cannot be empty".to_string());
     }
-    let dyn_img: DynamicImage =
-        image::open(trimmed).map_err(|e| format!("Failed to open image '{trimmed}': {e}"))?;
+    // Bound decode size so a huge or decompression-bomb image cannot exhaust memory.
+    let mut reader = image::ImageReader::open(trimmed)
+        .and_then(|r| r.with_guessed_format())
+        .map_err(|e| format!("Failed to open image '{trimmed}': {e}"))?;
+    let mut limits = image::Limits::default();
+    limits.max_image_width = Some(16_384);
+    limits.max_image_height = Some(16_384);
+    limits.max_alloc = Some(512 * 1024 * 1024);
+    reader.limits(limits);
+    let dyn_img: DynamicImage = reader
+        .decode()
+        .map_err(|e| format!("Failed to open image '{trimmed}': {e}"))?;
 
     let w = dyn_img.width();
     let h = dyn_img.height();
@@ -1595,10 +1622,10 @@ pub fn render_qr_themed_png_with_spec(
     let finder_rgb = parse_hex_rgb(&theme.finder_hex);
 
     let mut img = RgbaImage::new(width, height);
-    for y in 0..height {
+    for (y, row) in img.enumerate_rows_mut() {
         let rgb = lerp_rgb(bg_start, bg_end, y as f32 / (height - 1) as f32);
-        for x in 0..width {
-            img.put_pixel(x, y, Rgba([rgb[0], rgb[1], rgb[2], 255]));
+        for (_, _, px) in row {
+            *px = Rgba([rgb[0], rgb[1], rgb[2], 255]);
         }
     }
 
@@ -1893,6 +1920,16 @@ pub fn render_qr_themed_png_with_spec(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn oversized_bundle_is_refused_and_themes_exist() {
+        let p = std::env::temp_dir().join(format!("big_{}.parabola", std::process::id()));
+        std::fs::File::create(&p).unwrap().set_len(MAX_BUNDLE_BYTES + 1).unwrap();
+        let r = read_bundle_file_text(p.to_str().unwrap());
+        let _ = std::fs::remove_file(&p);
+        assert!(r.unwrap_err().contains("96 MB"));
+        assert!(!get_qr_themes().is_empty());
+    }
+
     use super::*;
     use std::fs;
     use std::sync::{Mutex, OnceLock};
