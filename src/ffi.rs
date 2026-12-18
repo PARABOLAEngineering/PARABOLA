@@ -34,12 +34,23 @@ pub extern "C" fn free_parabola_string(ptr: *mut c_char) {
 /// Ephemeris IDs of any length. See [`get_body_name`] and
 /// [`get_default_body_ids`] to resolve names / discover the default set
 /// without hardcoding either on the caller's side.
-unsafe fn resolve_body_ids(ptr: *const i32, n: usize) -> Vec<i32> {
+unsafe fn resolve_body_ids(ptr: *const i32, n: usize) -> Option<Vec<i32>> {
     if ptr.is_null() || n == 0 {
-        crate::bodies::DEFAULT_BODY_IDS.to_vec()
+        Some(crate::bodies::DEFAULT_BODY_IDS.to_vec())
+    } else if n > MAX_FFI_BODIES {
+        None
     } else {
-        unsafe { std::slice::from_raw_parts(ptr, n) }.to_vec()
+        Some(unsafe { std::slice::from_raw_parts(ptr, n) }.to_vec())
     }
+}
+
+/// Most bodies one FFI call may name; more is a corrupt length, not a request.
+const MAX_FFI_BODIES: usize = 1024;
+
+/// Runs an exported function's body so a panic never unwinds across `extern "C"`;
+/// returns `fallback` (the function's own error value) instead.
+fn guarded<T>(fallback: T, f: impl FnOnce() -> T) -> T {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).unwrap_or(fallback)
 }
 
 /// Display name for a legacy ephemeris body ID (e.g. 0 -> "Sun"). Falls back
@@ -48,9 +59,9 @@ unsafe fn resolve_body_ids(ptr: *const i32, n: usize) -> Vec<i32> {
 /// usable label. Free the result with [`free_parabola_string`].
 #[unsafe(no_mangle)]
 pub extern "C" fn get_body_name(body_id: i32) -> *mut c_char {
-    CString::new(crate::bodies::body_name(body_id))
-        .map(|c| c.into_raw())
-        .unwrap_or(std::ptr::null_mut())
+    guarded(std::ptr::null_mut(), || {
+        CString::new(crate::bodies::body_name(body_id)).map(|c| c.into_raw()).unwrap_or(std::ptr::null_mut())
+    })
 }
 
 /// Writes the default tracked body set (legacy ephemeris IDs, in display
@@ -98,26 +109,27 @@ pub extern "C" fn resolve_local_datetime_json(
     let Ok(name_str) = c_str.to_str() else {
         return std::ptr::null_mut();
     };
-    match crate::ops::resolve_local_datetime(year, month, day, hour, minute, second, name_str) {
+    guarded(std::ptr::null_mut(), || match crate::ops::resolve_local_datetime(year, month, day, hour, minute, second, name_str) {
         Some(resolved) => json_to_c_string(&resolved),
         None => std::ptr::null_mut(),
-    }
+    })
 }
 
 /// Initializes the high-performance Rust parallel engine.
 /// Must be called once before making queries, passing the path to the directory containing cities500.tsv.
 #[unsafe(no_mangle)]
 pub extern "C" fn init_astrology_engine(data_dir: *const c_char) -> bool {
-    laminar_one::ensure_ephe_blob_mounted();
-    if data_dir.is_null() {
-        return false;
-    }
-    let c_str = unsafe { CStr::from_ptr(data_dir) };
-    if let Ok(dir_str) = c_str.to_str() {
-        init_engine(dir_str)
-    } else {
-        false
-    }
+    guarded(false, || {
+        laminar_one::ensure_ephe_blob_mounted();
+        if data_dir.is_null() {
+            return false;
+        }
+        let c_str = unsafe { CStr::from_ptr(data_dir) };
+        match c_str.to_str() {
+            Ok(dir_str) => init_engine(dir_str),
+            Err(_) => false,
+        }
+    })
 }
 
 /// A simple FFI interface for React Native JSI or Flutter.
@@ -143,13 +155,18 @@ pub extern "C" fn get_chart_planets_batch(
         return 0;
     }
 
-    let bodies = unsafe { resolve_body_ids(body_ids, n_bodies) };
-    let jds = unsafe { std::slice::from_raw_parts(jd_uts, n_jds) };
-    let lons = unsafe { std::slice::from_raw_parts_mut(out_lons, n_jds * bodies.len()) };
-    let lats = unsafe { std::slice::from_raw_parts_mut(out_lats, n_jds * bodies.len()) };
-    let dists = unsafe { std::slice::from_raw_parts_mut(out_dists, n_jds * bodies.len()) };
-
-    parallel_get_chart_planets_batch(jds, &bodies, lons, lats, dists)
+    guarded(0, || {
+        let Some(bodies) = (unsafe { resolve_body_ids(body_ids, n_bodies) }) else { return 0 };
+        let Some(total) = n_jds.checked_mul(bodies.len()) else { return 0 };
+        if total.checked_mul(std::mem::size_of::<f64>()).is_none_or(|b| b > isize::MAX as usize) {
+            return 0;
+        }
+        let jds = unsafe { std::slice::from_raw_parts(jd_uts, n_jds) };
+        let lons = unsafe { std::slice::from_raw_parts_mut(out_lons, total) };
+        let lats = unsafe { std::slice::from_raw_parts_mut(out_lats, total) };
+        let dists = unsafe { std::slice::from_raw_parts_mut(out_dists, total) };
+        parallel_get_chart_planets_batch(jds, &bodies, lons, lats, dists)
+    })
 }
 
 /// A simple FFI interface to calculate house cusps for a batch of Julian Dates using massive parallelization.
@@ -167,13 +184,17 @@ pub extern "C" fn get_chart_houses_batch(
         return 0;
     }
 
-    let jds = unsafe { std::slice::from_raw_parts(jd_uts, n_jds) };
-    let lats = unsafe { std::slice::from_raw_parts(geolats, n_jds) };
-    let lons = unsafe { std::slice::from_raw_parts(geolons, n_jds) };
-    let cusps = unsafe { std::slice::from_raw_parts_mut(out_cusps, n_jds * 13) };
-    let ascmc = unsafe { std::slice::from_raw_parts_mut(out_ascmc, n_jds * 10) };
-
-    parallel_get_chart_houses_batch(jds, lats, lons, hsys, cusps, ascmc)
+    if n_jds.checked_mul(13 * std::mem::size_of::<f64>()).is_none_or(|b| b > isize::MAX as usize) {
+        return 0;
+    }
+    guarded(0, || {
+        let jds = unsafe { std::slice::from_raw_parts(jd_uts, n_jds) };
+        let lats = unsafe { std::slice::from_raw_parts(geolats, n_jds) };
+        let lons = unsafe { std::slice::from_raw_parts(geolons, n_jds) };
+        let cusps = unsafe { std::slice::from_raw_parts_mut(out_cusps, n_jds * 13) };
+        let ascmc = unsafe { std::slice::from_raw_parts_mut(out_ascmc, n_jds * 10) };
+        parallel_get_chart_houses_batch(jds, lats, lons, hsys, cusps, ascmc)
+    })
 }
 
 /// Looks up a city by name in the in-memory database and returns its coordinates.
@@ -188,17 +209,19 @@ pub extern "C" fn get_city_coordinates(
         return 0;
     }
 
-    let c_str = unsafe { CStr::from_ptr(city_name) };
-    if let Ok(name_str) = c_str.to_str() {
-        if let Some((lat, lon)) = crate::ops::lookup_city(name_str) {
-            unsafe {
-                *out_lat = lat;
-                *out_lon = lon;
+    guarded(0, || {
+        let c_str = unsafe { CStr::from_ptr(city_name) };
+        if let Ok(name_str) = c_str.to_str() {
+            if let Some((lat, lon)) = crate::ops::lookup_city(name_str) {
+                unsafe {
+                    *out_lat = lat;
+                    *out_lon = lon;
+                }
+                return 1;
             }
-            return 1;
         }
-    }
-    0
+        0
+    })
 }
 
 /// Search for the next (or previous) time `planet_id` reaches `target_lon` within
@@ -220,13 +243,13 @@ pub extern "C" fn find_planet_ingress(
     if out_jd.is_null() {
         return false;
     }
-    match crate::ops::find_planet_ingress(jd_start, jd_end, planet_id, target_lon, forward != 0) {
+    guarded(false, || match crate::ops::find_planet_ingress(jd_start, jd_end, planet_id, target_lon, forward != 0) {
         Some(jd) => {
             unsafe { *out_jd = jd; }
             true
         }
         None => false,
-    }
+    })
 }
 
 /// Computes Zodiacal Releasing L1 (major) and L2 (sub) periods from the Lot
@@ -256,11 +279,13 @@ pub extern "C" fn get_zr_periods_json(
     body_ids: *const i32,
     n_bodies: usize,
 ) -> *mut c_char {
-    let bodies = unsafe { resolve_body_ids(body_ids, n_bodies) };
-    match crate::ops::zr_periods_for_chart(jd_ut, geolat, geolon, hsys, span_years, use_spirit != 0, &bodies) {
-        Some((l1, l2)) => json_to_c_string(&serde_json::json!({ "l1": l1, "l2": l2 })),
-        None => std::ptr::null_mut(),
-    }
+    guarded(std::ptr::null_mut(), || {
+        let Some(bodies) = (unsafe { resolve_body_ids(body_ids, n_bodies) }) else { return std::ptr::null_mut() };
+        match crate::ops::zr_periods_for_chart(jd_ut, geolat, geolon, hsys, span_years, use_spirit != 0, &bodies) {
+            Some((l1, l2)) => json_to_c_string(&serde_json::json!({ "l1": l1, "l2": l2 })),
+            None => std::ptr::null_mut(),
+        }
+    })
 }
 
 /// Computes the level-`level` subperiods of a *single* ZR period — the
@@ -279,17 +304,19 @@ pub extern "C" fn get_zr_subperiods_json(
     parent_sign: *const c_char,
     level: i32,
 ) -> *mut c_char {
-    if parent_sign.is_null() || level < 0 || level > 255 {
+    if parent_sign.is_null() || !(2..=8).contains(&level) {
         return std::ptr::null_mut();
     }
     let c_str = unsafe { CStr::from_ptr(parent_sign) };
     let Ok(sign_str) = c_str.to_str() else {
         return std::ptr::null_mut();
     };
-    match crate::ops::zr_subperiods_for_period(parent_start_jd, parent_end_jd, sign_str, level as u8) {
-        Some(periods) => json_to_c_string(&periods),
-        None => std::ptr::null_mut(),
-    }
+    guarded(std::ptr::null_mut(), || {
+        match crate::ops::zr_subperiods_for_period(parent_start_jd, parent_end_jd, sign_str, level as u8) {
+            Some(periods) => json_to_c_string(&periods),
+            None => std::ptr::null_mut(),
+        }
+    })
 }
 
 /// Computes astrocartography crossings for the chart at `jd_ut`: for each of
@@ -310,8 +337,10 @@ pub extern "C" fn get_acg_lines_json(
     body_ids: *const i32,
     n_bodies: usize,
 ) -> *mut c_char {
-    let bodies = unsafe { resolve_body_ids(body_ids, n_bodies) };
-    json_to_c_string(&crate::ops::acg_lines_for_chart(jd_ut, max_orb_deg, &bodies))
+    guarded(std::ptr::null_mut(), || {
+        let Some(bodies) = (unsafe { resolve_body_ids(body_ids, n_bodies) }) else { return std::ptr::null_mut() };
+        json_to_c_string(&crate::ops::acg_lines_for_chart(jd_ut, max_orb_deg, &bodies))
+    })
 }
 
 /// Scans for New/Full Moons and eclipses in `[jd_center - days_before, jd_center + days_after]`
@@ -327,7 +356,7 @@ pub extern "C" fn get_lunations_json(
     days_before: f64,
     days_after: f64,
 ) -> *mut c_char {
-    json_to_c_string(&crate::ops::lunations_in_range(jd_center, days_before, days_after))
+    guarded(std::ptr::null_mut(), || json_to_c_string(&crate::ops::lunations_in_range(jd_center, days_before, days_after)))
 }
 
 /// Dispatches any single-string intent or JSON `Command` through the in-process
@@ -376,6 +405,9 @@ pub extern "C" fn dispatch_intent_json(intent_json: *const c_char) -> *mut c_cha
 /// `jstring` because JNI strings are Modified UTF-8. Hand-indexed JNI function table (indices
 /// from `jni.h`), so no `jni` crate is needed.
 #[cfg(target_os = "android")]
+const MAX_JNI_REQUEST: i32 = 32 << 20;
+
+#[cfg(target_os = "android")]
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_science_deptoftheunseen_parabola_ChartWheelNative_dispatch(
     env: *mut *const *const std::ffi::c_void,
@@ -398,6 +430,9 @@ pub extern "system" fn Java_science_deptoftheunseen_parabola_ChartWheelNative_di
         let set_region: Region = std::mem::transmute(f(208));
 
         let n = get_len(env, request).max(0);
+        if n > MAX_JNI_REQUEST {
+            return std::ptr::null_mut();
+        }
         let mut buf = vec![0i8; n as usize];
         get_region(env, request, 0, n, buf.as_mut_ptr());
         let bytes: Vec<u8> = buf.into_iter().map(|b| b as u8).filter(|&b| b != 0).collect();
@@ -413,5 +448,25 @@ pub extern "system" fn Java_science_deptoftheunseen_parabola_ChartWheelNative_di
             set_region(env, arr, 0, res.len() as i32, res.as_mut_ptr());
         }
         arr
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn oversized_or_overflowing_calls_are_refused() {
+        let mut x = 0.0f64;
+        let p = &mut x as *mut f64;
+        let ids = [0i32];
+        // n_jds * bodies overflows usize: refused, not wrapped.
+        assert_eq!(get_chart_planets_batch(p, usize::MAX / 2, p, p, p, ids.as_ptr(), 1), 0);
+        assert_eq!(get_chart_planets_batch(p, 1, p, p, p, ids.as_ptr(), MAX_FFI_BODIES + 1), 0);
+        assert_eq!(get_chart_houses_batch(p, p, p, b'P' as i32, usize::MAX / 2, p, p), 0);
+        let sign = CString::new("Aries").unwrap();
+        assert!(get_zr_subperiods_json(0.0, 1.0, sign.as_ptr(), 9).is_null());
+        assert!(get_zr_subperiods_json(0.0, 1.0, sign.as_ptr(), 1).is_null());
+        assert_eq!(guarded(7, || panic!("boom")), 7);
     }
 }

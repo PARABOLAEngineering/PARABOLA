@@ -313,19 +313,30 @@ fn touch_token(root: &Path, id: &str) {
     }
 }
 
-/// Which commands a scope may run. Vault, file, token and process commands
-/// are never reachable over HTTP, whatever the scope.
+/// Commands an HTTP token may run: reads and pure computation only. Anything
+/// not named here (files, settings, secrets, vault, backups, sync, network,
+/// processes, `Link`) is refused, so a new command is closed until added.
+const ALLOWED_INTENTS: &[&str] = &[
+    "Ping", "ResolveLocalDateTime", "GetChartPlanets", "GetChartHouses", "GetChartAnalysis", "GetVargaChart",
+    "GetCityCoordinates", "SearchCities", "FindPlanetIngress", "GetZrPeriods", "GetZrSubperiods", "GetBodyRegistry",
+    "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
+    "ExplainAcgFeature", "GetLunations", "GetLunationContext", "ListCases", "GetCase", "FindCase", "GetCaseFamilyPatterns",
+    "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame",
+    "GetHumanDesignChart", "ComputeNumerology", "EncodeChartCode", "GetTwilightReport", "GetSkyEvents",
+    "GetSiderealCatalog", "InspectSiderealAyanamsha", "CompareSiderealConfigs", "ListSiderealPresets",
+    "FindCelestialPatterns", "ExtractChartPattern", "ListKnowledgeArticles", "GetKnowledgeArticle", "GetYearOfLife",
+    "GetSabianSymbol", "ListSabianSymbols", "GetChartSabianSymbols", "ListTraditionLenses", "GetPlanetaryPhenomena",
+    "ParseTimelineDate", "ParseDateTimeInput", "LocalTimeAt", "WindChartByAngle", "BuildTransitRing",
+    "ListArabicPartsCatalog", "GetArabicParts", "ListFixedStarsCatalog", "GetFixedStars", "GetAsteroidCatalog",
+    "ComputeAsteroidPositions", "ScanChartAsteroids", "GetDashaTimeline", "GetDashaSubperiods", "NarrateChart",
+    "NarrateCaseChart", "GetPlanetariumBodyFacts", "ValidateParabolaScript", "ListCalculationProfiles",
+    "GetCalculationProfile", "EvaluateTimelineFrame", "BuildTimelineManifest",
+];
+
+/// Which commands a scope may run. Matches the whole name, never a part of it.
 pub fn intent_allowed(name: &str, scopes: &[String]) -> bool {
-    const NEVER: &[&str] = &[
-        "Vault", "Backup", "Link", "Unlock", "Lock", "Passphrase", "Shutdown", "Media", "File", "Path", "Export",
-        "Import", "Bundle", "Mount", "Keymap", "Secret", "Token", "Subscribe", "Diagnostic", "Report", "Sync",
-        "Decode", "Image", "Png", "Open",
-    ];
-    const READ: &[&str] = &[
-        "Ping", "Get", "List", "Search", "Compare", "Find", "Read", "Explain", "Inspect", "Resolve", "Build", "Compute",
-        "Calculate", "Encode",
-    ];
-    if NEVER.iter().any(|w| name.contains(w)) {
+    const READ: &[&str] = &["Ping", "Get", "List", "Search", "Find", "Resolve", "Compare", "Explain", "Inspect", "Parse", "Local", "Narrate"];
+    if !ALLOWED_INTENTS.contains(&name) {
         return false;
     }
     let has = |s: &str| scopes.iter().any(|x| x == s);
@@ -387,8 +398,12 @@ pub fn push_series(root: &Path, name: &str, points: Vec<Point>) -> Result<(usize
     let len = {
         let _g = STORE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut all: Vec<Point> = load(&series_path(root, &name));
+        let in_order = all.last().zip(points.first()).is_none_or(|(l, f)| l.t <= f.t)
+            && points.windows(2).all(|w| w[0].t <= w[1].t);
         all.extend(points);
-        all.sort_by(|a, b| a.t.total_cmp(&b.t));
+        if !in_order {
+            all.sort_by(|a, b| a.t.total_cmp(&b.t));
+        }
         // Same second twice: keep the newer value.
         all.dedup_by(|later, kept| {
             let same = (later.t - kept.t).abs() < 0.5;
@@ -545,12 +560,12 @@ pub fn transit_events(
     for &(ipl, mover) in &movers {
         let step = if ipl == SE_MOON as i32 { 0.25 } else { 1.0 };
         let mut track = Vec::new();
-        let mut t = from_jd;
-        while t <= to_jd + step {
+        let n = ((to_jd + step - from_jd) / step).floor().max(-1.0) as i64;
+        for k in 0..=n {
+            let t = from_jd + k as f64 * step;
             if let Some(l) = sample(t, ipl) {
                 track.push((t, l));
             }
-            t += step;
         }
         for &(natal_name, nlon) in &natal_pts {
             for (ang, asp) in &aspects {
@@ -698,11 +713,28 @@ pub fn publish(root: &Path, kind: &str, data: Value) -> Result<LinkEvent, String
 
 /// Events after `after` (a sequence number), oldest first, at most `limit`.
 pub fn events_since(root: &Path, after: u64, limit: usize) -> Vec<LinkEvent> {
-    load::<Vec<LinkEvent>>(&events_path(root)).into_iter().filter(|e| e.seq > after).take(limit).collect()
+    with_events(root, |all| all.iter().filter(|e| e.seq > after).take(limit).cloned().collect())
 }
 
 fn last_seq(root: &Path) -> u64 {
-    load::<Vec<LinkEvent>>(&events_path(root)).last().map_or(0, |e| e.seq)
+    with_events(root, |all| all.last().map_or(0, |e| e.seq))
+}
+
+/// Parsed events.json, re-read only when the file's length or mtime changes
+/// (an SSE stream polls every 250 ms).
+type EventCache = Option<(PathBuf, u64, Option<std::time::SystemTime>, Vec<LinkEvent>)>;
+static EVENT_CACHE: Mutex<EventCache> = Mutex::new(None);
+
+fn with_events<R>(root: &Path, f: impl FnOnce(&[LinkEvent]) -> R) -> R {
+    let path = events_path(root);
+    let stamp = std::fs::metadata(&path).ok().map(|m| (m.len(), m.modified().ok()));
+    let mut c = EVENT_CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    let fresh = matches!((&*c, stamp), (Some((p, l, m, _)), Some((sl, sm))) if *p == path && *l == sl && *m == sm && sm.is_some());
+    if !fresh {
+        let all: Vec<LinkEvent> = load(&path);
+        *c = Some((path, stamp.map_or(0, |s| s.0), stamp.and_then(|s| s.1), all));
+    }
+    f(&c.as_ref().map(|x| &x.3[..]).unwrap_or(&[]))
 }
 
 // ── Rules and alerts ───────────────────────────────────────────────────────
@@ -1034,7 +1066,8 @@ struct Gate {
     streams: AtomicUsize,
     session_streams: AtomicUsize,
     buckets: Mutex<HashMap<String, (f64, Instant)>>,
-    failures: Mutex<(u32, Instant)>,
+    /// Bad tokens in the last minute: per presented-token prefix, a total, and the window start.
+    failures: Mutex<(HashMap<String, u32>, u32, Instant)>,
 }
 
 /// Binds 127.0.0.1 and serves until `stop()`. Port 0 picks a free port.
@@ -1056,7 +1089,7 @@ pub fn start_on(root: PathBuf, port: u16, origins: Vec<String>) -> Result<u16, S
         streams: AtomicUsize::new(0),
         session_streams: AtomicUsize::new(0),
         buckets: Mutex::new(HashMap::new()),
-        failures: Mutex::new((0, Instant::now())),
+        failures: Mutex::new((HashMap::new(), 0, Instant::now())),
     });
     RUNNING_PORT.store(port, Ordering::SeqCst);
     let thread = std::thread::Builder::new()
@@ -1201,6 +1234,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, (u16, &'static str)> 
         return Err((413, "Body too large (1 MiB at most)"));
     }
     let mut body = buf[head_end + 4..].to_vec();
+    body.truncate(len);
     while body.len() < len {
         if late() {
             return Err((408, "Timed out"));
@@ -1209,9 +1243,8 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, (u16, &'static str)> 
         if n == 0 {
             break;
         }
-        body.extend_from_slice(&chunk[..n]);
+        body.extend_from_slice(&chunk[..n.min(len - body.len())]);
     }
-    body.truncate(len);
     let (path, qs) = target.split_once('?').unwrap_or((target, ""));
     let query = qs
         .split('&')
@@ -1265,6 +1298,7 @@ fn audit(root: &Path, token: &str, method: &str, path: &str, code: u16) {
     if std::fs::metadata(&p).map(|m| m.len() > 1 << 20).unwrap_or(false) {
         let _ = std::fs::rename(&p, p.with_extension("jsonl.1"));
     }
+    let path: String = path.chars().filter(|c| !c.is_control()).take(256).collect();
     let line = json!({"at": utc(now_unix()), "token": token, "method": method, "path": path, "status": code});
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&p) {
         let _ = writeln!(f, "{line}");
@@ -1312,20 +1346,26 @@ fn handle(g: &Gate, mut stream: TcpStream) {
         let _ = respond(&stream, 200, &json!({"ok": true, "api": 1, "name": "PARABOLA Link"}), cors);
         return;
     }
-    // Brute force: more than 20 bad tokens a minute locks auth for a minute.
+    // Brute force: 20 bad tokens a minute from one token prefix, or 500 in all, lock that out for a minute.
+    let secret = req.headers.get("authorization").and_then(|a| a.strip_prefix("Bearer ")).map(str::trim);
+    let fail_key: String = secret.unwrap_or("").chars().take(12).collect();
     {
         let mut f = g.failures.lock().unwrap_or_else(|e| e.into_inner());
-        if f.1.elapsed() > Duration::from_secs(60) {
-            *f = (0, Instant::now());
+        if f.2.elapsed() > Duration::from_secs(60) {
+            *f = (HashMap::new(), 0, Instant::now());
         }
-        if f.0 >= 20 {
+        if f.0.get(&fail_key).is_some_and(|&n| n >= 20) || f.1 >= 500 {
+            drop(f);
             let _ = respond(&stream, 429, &json!({"error": "Too many bad tokens; wait a minute"}), cors);
             return;
         }
     }
-    let secret = req.headers.get("authorization").and_then(|a| a.strip_prefix("Bearer ")).map(str::trim);
     let Some(token) = secret.and_then(|s| authenticate(&g.root, s)) else {
-        g.failures.lock().unwrap_or_else(|e| e.into_inner()).0 += 1;
+        {
+            let mut f = g.failures.lock().unwrap_or_else(|e| e.into_inner());
+            *f.0.entry(fail_key).or_insert(0) += 1;
+            f.1 += 1;
+        }
         let _ = respond(&stream, 401, &json!({"error": "Send Authorization: Bearer <token> (make one in PARABOLA → Settings → Link)"}), cors);
         return;
     };
@@ -1638,7 +1678,11 @@ mod tests {
         let all = vec!["intents".to_string()];
         assert!(intent_allowed("GetCase", &read));
         assert!(!intent_allowed("DeleteCase", &read));
-        assert!(intent_allowed("DeleteCase", &all));
+        assert!(intent_allowed("GetChartPlanets", &all));
+        // Writes, secrets and look-alike names are refused even with the broad scope.
+        for no in ["DeleteCase", "ChangeVaultPassphrase", "GetChartPlanetsAndWriteFile", "Get", "Link", "RunParabolaScript", "ping"] {
+            assert!(!intent_allowed(no, &all), "{no}");
+        }
         for never in ["UnlockVault", "LinkCreateToken", "ExportShareBundleFile", "Shutdown", "DecodeQrImage", "DecodeChartCode", "SetKeymap"] {
             assert!(!intent_allowed(never, &all), "{never}");
         }
