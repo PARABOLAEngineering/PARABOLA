@@ -1340,6 +1340,26 @@
       }
     }
   },
+  "suggestionDirect": "What about {title}?",
+  "@suggestionDirect": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionWildcard": "{topic}: {title}?",
+  "@suggestionWildcard": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionHint": "Opens the article",
   "chartSkyVisibleMargin": "Visible from here, {mag} mag above the sky's limit",
   "@chartSkyVisibleMargin": {
     "placeholders": {

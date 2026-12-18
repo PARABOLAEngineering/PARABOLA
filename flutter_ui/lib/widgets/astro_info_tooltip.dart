@@ -1,3 +1,4 @@
+import '../services/suggestion_service.dart';
 import 'package:flutter/material.dart';
 
 import '../data/zodiac_kb_catalog.dart';
@@ -951,6 +952,7 @@ String nakshatraHoverSummary(int nakIndex, {int? pada}) {
 void showSignTooltipPopover(BuildContext context, int signIndex) {
   final i = ((signIndex % 12) + 12) % 12;
   final m = kZodiacSignKbCatalog[i];
+  SuggestionService.instance.focus(SuggestionService.signNode(m.name));
   final modNote = m.modernRuler != null ? ' / ${m.modernRuler}' : '';
   final color = AppTheme.zodiacColors[i];
   _showRichKbTooltipPopover(
@@ -1047,6 +1049,7 @@ void showHouseTooltipPopover(BuildContext context, int house1to12) {
   final idx = ((house1to12 - 1) % 12 + 12) % 12;
   final m = kHouseKbCatalog[idx];
   final opp = kHouseKbCatalog[(idx + 6) % 12];
+  SuggestionService.instance.focus(SuggestionService.houseNode(idx + 1));
   final joyLabel = m.joy ?? 'None';
   _showRichKbTooltipPopover(
     context: context,

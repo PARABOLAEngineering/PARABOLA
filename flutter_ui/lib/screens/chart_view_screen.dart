@@ -1,3 +1,5 @@
+import '../services/suggestion_service.dart';
+import '../widgets/suggestion_spot.dart';
 import 'dart:io';
 import '../widgets/transit_calendar_sheet.dart';
 import '../widgets/chart/sky_visibility_line.dart';
@@ -30,6 +32,7 @@ import '../print/print_document.dart';
 import '../print/print_jobs.dart';
 import '../print/print_sheet.dart';
 import '../theme.dart';
+import '../widgets/lot_card.dart';
 import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
 import '../planetarium/actual_sky_band.dart';
@@ -536,6 +539,29 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     adHoc.remove('chartId');
     adHoc['editAdHoc'] = true;
     return adHoc;
+  }
+
+  /// Saves an unsaved chart (opened without a case) as a new case.
+  void _saveAsCase() {
+    final input = Map<String, dynamic>.from(_caseData!['saveAsCaseInput'] as Map);
+    Map<String, dynamic>? created;
+    try {
+      created = ParabolaBridge.isAvailable
+          ? ParabolaBridge().createCase(
+              title: (input['label'] as String?) ?? _l.chartMenuSaveAsCase,
+              category: (_caseData!['saveAsCaseCategory'] as String?) ?? 'person',
+              initialChart: input,
+            )
+          : null;
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+      return;
+    }
+    if (created == null || !mounted) return;
+    Navigator.pushReplacementNamed(context, '/case_workspace',
+        arguments: {'caseId': created['id'], 'initialCaseData': created});
   }
 
   Future<void> _editCurrentChart(WindingController w) async {
@@ -3400,9 +3426,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'photo':
                   _openChartPhotoActions();
                   break;
+                case 'save_as_case':
+                  _saveAsCase();
+                  break;
               }
             },
             itemBuilder: (context) => [
+              if (_currentCaseId == null && _caseData?['saveAsCaseInput'] is Map)
+                themedMenuItem(
+                  key: const Key('chart_menu_save_as_case'),
+                  value: 'save_as_case',
+                  icon: PIcons.bookmark_add_outlined,
+                  iconColor: AppTheme.gold,
+                  label: _l.chartMenuSaveAsCase,
+                ),
               themedMenuItem(
                 key: const Key('chart_menu_wallpaper'),
                 value: 'wallpaper',
@@ -3685,6 +3722,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final box = context.findRenderObject() as RenderBox?;
     final c = box == null ? Offset.zero : box.localToGlobal(box.size.center(Offset.zero));
     final name = '${w.planets[i]['name']}';
+    SuggestionService.instance.focus(SuggestionService.bodyNode(name));
     showBodyTooltip(
       context,
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
@@ -3876,14 +3914,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         appearance: chartGlass,
         child: w == null
             ? const Center(child: CircularProgressIndicator.adaptive())
-            : (widget.embeddedInTabHost
-                ? Column(
-                    children: [
-                      _buildEmbeddedUtilityStrip(w),
-                      Expanded(child: _buildBody(w, size)),
-                    ],
-                  )
-                : _buildBody(w, size)),
+            : Column(
+                children: [
+                  if (widget.embeddedInTabHost) _buildEmbeddedUtilityStrip(w),
+                  const SuggestionSpot(),
+                  Expanded(child: _buildBody(w, size)),
+                ],
+              ),
       ),
       bottomNavigationBar:
           (w == null || (_isNatalTransitContext && !_showTransitsOverlay))
@@ -5410,6 +5447,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         );
         final analysisPanel = _AnalysisTabPanel(
           controller: w,
+          onLotTapped: (lot) => showLotCard(context,
+              lotName: lot, chartArgs: _natalNavArgs()),
           activeTab: _activeTab,
           selectedPlanetIndex: _selectedPlanetIndex,
           onTabChanged: (t) {

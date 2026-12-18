@@ -25229,6 +25229,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sun distance {min}–{max} AU'**
   String chartOrbitDistance(String min, String max);
+
+  /// No description provided for @caseHowCasesWork.
+  ///
+  /// In en, this message translates to:
+  /// **'How cases work'**
+  String get caseHowCasesWork;
+
+  /// No description provided for @caseOpenWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Open without saving'**
+  String get caseOpenWithoutSaving;
+
+  /// No description provided for @chartMenuSaveAsCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as case'**
+  String get chartMenuSaveAsCase;
+
+  /// No description provided for @suggestionDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'What about {title}?'**
+  String suggestionDirect(String title);
+
+  /// No description provided for @suggestionWildcard.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic}: {title}?'**
+  String suggestionWildcard(String topic, String title);
+
+  /// No description provided for @suggestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the article'**
+  String get suggestionHint;
+
+  /// No description provided for @lotCardAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this lot'**
+  String get lotCardAbout;
+
+  /// No description provided for @lotCardHowZr.
+  ///
+  /// In en, this message translates to:
+  /// **'How Zodiacal Releasing works'**
+  String get lotCardHowZr;
+
+  /// No description provided for @lotCardRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release from this lot'**
+  String get lotCardRelease;
+
+  /// No description provided for @lotCardDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day: {formula}'**
+  String lotCardDay(String formula);
+
+  /// No description provided for @lotCardNight.
+  ///
+  /// In en, this message translates to:
+  /// **'By night: {formula}'**
+  String lotCardNight(String formula);
+
+  /// No description provided for @lotCardTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens an explanation of this lot'**
+  String get lotCardTapHint;
+
+  /// No description provided for @kbReleaseFromLot.
+  ///
+  /// In en, this message translates to:
+  /// **'Release from the Lot of {name}'**
+  String kbReleaseFromLot(String name);
+
+  /// No description provided for @shellMyChart.
+  ///
+  /// In en, this message translates to:
+  /// **'My chart'**
+  String get shellMyChart;
+
+  /// No description provided for @shellMyChartSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'My chart: add your birth details'**
+  String get shellMyChartSetUp;
 }
 
 class _AppLocalizationsDelegate

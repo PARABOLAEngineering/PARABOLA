@@ -249,6 +249,7 @@ void main() {
         final pillBtn = find.byKey(const Key('dashboard_backup_pill_btn'));
         expect(pillBtn, findsOneWidget);
         await tester.ensureVisible(pillBtn);
+        await tester.pump(); // let the scroll land before tapping
         await tester.tap(pillBtn);
         await tester.pumpAndSettle();
 

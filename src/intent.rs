@@ -756,6 +756,26 @@ pub enum Command {
         #[serde(default)]
         lang: Option<String>,
     },
+    /// The one best next step from what is in view (the suggestion spot, F9).
+    /// `focus` is a node: `body:venus`, `house:7`, `sign:libra`,
+    /// `lot:eros_hermetic`, `aspect:trine` or a `kb://` slug.
+    SuggestNext {
+        focus: String,
+        #[serde(default)]
+        seed: Option<u64>,
+    },
+    /// Records that a node was looked at (`focus`), a suggestion followed
+    /// (`follow`) or passed over (`ignore`). Stays in the vault.
+    RecordInterest {
+        node: String,
+        kind: String,
+    },
+    /// What a lot (Arabic part) represents, by catalogue id or chart name.
+    GetLotInfo {
+        lot: String,
+    },
+    /// The knowledge base's 15 topics and their weighted members.
+    GetTopicMatrix,
     GetKnowledgeArticle {
         slug: String,
         #[serde(default)]
@@ -2357,6 +2377,15 @@ pub enum CommandResult {
     },
     KnowledgeArticles {
         articles: Vec<crate::knowledge::KnowledgeArticle>,
+    },
+    SuggestionResult {
+        suggestion: Option<crate::kb_index::Suggestion>,
+    },
+    LotInfoResult {
+        lot: crate::kb_index::LotInfo,
+    },
+    TopicMatrixResult {
+        topics: Vec<crate::kb_index::Topic>,
     },
     KnowledgeArticleResult {
         article: crate::knowledge::KnowledgeArticle,
@@ -4104,6 +4133,44 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
                 true,
                 lang.as_deref(),
             ),
+        },
+
+        Command::SuggestNext { focus, seed } => CommandResult::SuggestionResult {
+            suggestion: crate::kb_index::suggest_in_root(
+                &crate::ui_theme::resolve_vault_root_dir(),
+                focus,
+                chrono::Utc::now().timestamp(),
+                *seed,
+            ),
+        },
+        Command::RecordInterest { node, kind } => {
+            let kind = match kind.as_str() {
+                "focus" => crate::kb_index::InterestKind::Focus,
+                "follow" => crate::kb_index::InterestKind::Follow,
+                "ignore" => crate::kb_index::InterestKind::Ignore,
+                other => {
+                    return CommandResult::Error {
+                        reason: format!("RecordInterest kind is focus, follow or ignore, not '{other}'"),
+                    }
+                }
+            };
+            match crate::kb_index::record_in_root(
+                &crate::ui_theme::resolve_vault_root_dir(),
+                node,
+                kind,
+                chrono::Utc::now().timestamp(),
+            ) {
+                Ok(()) => CommandResult::Success { message: "Recorded".into() },
+                Err(reason) => CommandResult::Error { reason },
+            }
+        }
+        Command::GetLotInfo { lot } => some_res!(
+            crate::kb_index::lot_info(lot),
+            LotInfoResult { lot },
+            format!("Unknown lot '{lot}'")
+        ),
+        Command::GetTopicMatrix => CommandResult::TopicMatrixResult {
+            topics: crate::kb_index::topics().to_vec(),
         },
 
         Command::GetKnowledgeArticle { slug, lang } => some_res!(

@@ -2561,6 +2561,34 @@ class ParabolaBridge {
         false,
       );
 
+  /// The one best next step from [focus] (a node such as `body:venus`,
+  /// `house:7`, `lot:eros_hermetic` or a `kb://` slug), or null. Keys: node,
+  /// title, kbSlug?, wildcard, topic?, score.
+  Map<String, dynamic>? suggestNext(String focus) => _dispatchMap(
+        {'SuggestNext': {'focus': focus}},
+        'SuggestionResult',
+        'suggestion',
+        false,
+      );
+
+  /// [kind] is `focus`, `follow` or `ignore`. Stays in the vault.
+  bool recordInterest(String node, String kind) {
+    final res = dispatchIntent({
+      'RecordInterest': {'node': node, 'kind': kind},
+    });
+    return res is Map && res['Success'] != null;
+  }
+
+  /// What a lot represents, by catalogue id or the name a chart shows
+  /// ("Eros"). Keys: id, name, category, meaning, topics, formulaDay,
+  /// formulaNight?, kbSlug?, zrLotIndex?.
+  Map<String, dynamic>? getLotInfo(String lot) => _dispatchMap(
+        {'GetLotInfo': {'lot': lot}},
+        'LotInfoResult',
+        'lot',
+        false,
+      );
+
   Map<String, dynamic>? getYearOfLife(int age) => _dispatchMap(
         {'GetYearOfLife': {'age': age}},
         'KnowledgeArticleResult',

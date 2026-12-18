@@ -15015,4 +15015,59 @@ class AppLocalizationsEs extends AppLocalizations {
   String chartOrbitDistance(String min, String max) {
     return 'Distancia al Sol $min–$max UA';
   }
+
+  @override
+  String get caseHowCasesWork => 'Cómo funcionan los casos';
+
+  @override
+  String get caseOpenWithoutSaving => 'Abrir sin guardar';
+
+  @override
+  String get chartMenuSaveAsCase => 'Guardar como caso';
+
+  @override
+  String suggestionDirect(String title) {
+    return '¿Qué tal $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: ¿$title?';
+  }
+
+  @override
+  String get suggestionHint => 'Abre el artículo';
+
+  @override
+  String get lotCardAbout => 'Sobre esta parte';
+
+  @override
+  String get lotCardHowZr => 'Cómo funciona la Liberación Zodiacal';
+
+  @override
+  String get lotCardRelease => 'Liberar desde esta parte';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'De día: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'De noche: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Abre una explicación de esta parte';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Liberar desde la Parte de $name';
+  }
+
+  @override
+  String get shellMyChart => 'Mi carta';
+
+  @override
+  String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
 }

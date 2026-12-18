@@ -14760,4 +14760,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String chartOrbitDistance(String min, String max) {
     return 'Sun distance $min–$max AU';
   }
+
+  @override
+  String get caseHowCasesWork => 'How cases work';
+
+  @override
+  String get caseOpenWithoutSaving => 'Open without saving';
+
+  @override
+  String get chartMenuSaveAsCase => 'Save as case';
+
+  @override
+  String suggestionDirect(String title) {
+    return 'What about $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: $title?';
+  }
+
+  @override
+  String get suggestionHint => 'Opens the article';
+
+  @override
+  String get lotCardAbout => 'About this lot';
+
+  @override
+  String get lotCardHowZr => 'How Zodiacal Releasing works';
+
+  @override
+  String get lotCardRelease => 'Release from this lot';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'By day: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'By night: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Opens an explanation of this lot';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Release from the Lot of $name';
+  }
+
+  @override
+  String get shellMyChart => 'My chart';
+
+  @override
+  String get shellMyChartSetUp => 'My chart: add your birth details';
 }

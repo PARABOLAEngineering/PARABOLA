@@ -4170,5 +4170,20 @@
   "chartPhasisEvent": "{kind, select, heliacal_rising{orto helíaco} heliacal_setting{ocaso helíaco} evening_first{primera aparición vespertina} morning_last{última aparición matutina} station_retrograde{estación, se vuelve retrógrado} station_direct{estación, se vuelve directo} other{aparición}}",
   "chartHouseInMundo": "in mundo: casa {n}",
   "chartOrbitElements": "a {a} UA • e {e} • i {i}° • período {p} años",
-  "chartOrbitDistance": "Distancia al Sol {min}–{max} UA"
+  "chartOrbitDistance": "Distancia al Sol {min}–{max} UA",
+  "caseHowCasesWork": "Cómo funcionan los casos",
+  "caseOpenWithoutSaving": "Abrir sin guardar",
+  "chartMenuSaveAsCase": "Guardar como caso",
+  "suggestionDirect": "¿Qué tal {title}?",
+  "suggestionWildcard": "{topic}: ¿{title}?",
+  "suggestionHint": "Abre el artículo",
+  "lotCardAbout": "Sobre esta parte",
+  "lotCardHowZr": "Cómo funciona la Liberación Zodiacal",
+  "lotCardRelease": "Liberar desde esta parte",
+  "lotCardDay": "De día: {formula}",
+  "lotCardNight": "De noche: {formula}",
+  "lotCardTapHint": "Abre una explicación de esta parte",
+  "kbReleaseFromLot": "Liberar desde la Parte de {name}",
+  "shellMyChart": "Mi carta",
+  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento"
 }
