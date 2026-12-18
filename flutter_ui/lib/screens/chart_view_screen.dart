@@ -540,13 +540,21 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   /// Saves an unsaved chart (opened without a case) as a new case.
   void _saveAsCase() {
     final input = Map<String, dynamic>.from(_caseData!['saveAsCaseInput'] as Map);
-    final created = ParabolaBridge.isAvailable
-        ? ParabolaBridge().createCase(
-            title: (input['label'] as String?) ?? 'Chart',
-            category: (_caseData!['saveAsCaseCategory'] as String?) ?? 'person',
-            initialChart: input,
-          )
-        : null;
+    Map<String, dynamic>? created;
+    try {
+      created = ParabolaBridge.isAvailable
+          ? ParabolaBridge().createCase(
+              title: (input['label'] as String?) ?? _l.chartMenuSaveAsCase,
+              category: (_caseData!['saveAsCaseCategory'] as String?) ?? 'person',
+              initialChart: input,
+            )
+          : null;
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+      return;
+    }
     if (created == null || !mounted) return;
     Navigator.pushReplacementNamed(context, '/case_workspace',
         arguments: {'caseId': created['id'], 'initialCaseData': created});
