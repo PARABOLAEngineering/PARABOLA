@@ -38,7 +38,7 @@ The browser extension's native host refuses Link commands too.
 | `series` | Push and delete data series |
 | `rules` | Create and delete notification rules |
 | `events` | The live event stream, its journal, and adding namespaced events |
-| `intents` | Any command except vault, file, token and shutdown ones |
+| `intents` | Read-only and computation commands on an explicit list (`ALLOWED_INTENTS` in `src/link_api.rs`); nothing that writes, deletes, or touches files, backups, the vault, tokens or settings |
 
 ## Endpoints
 

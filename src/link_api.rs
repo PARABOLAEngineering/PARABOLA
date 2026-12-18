@@ -331,6 +331,24 @@ const ALLOWED_INTENTS: &[&str] = &[
     "ComputeAsteroidPositions", "ScanChartAsteroids", "GetDashaTimeline", "GetDashaSubperiods", "NarrateChart",
     "NarrateCaseChart", "GetPlanetariumBodyFacts", "ValidateParabolaScript", "ListCalculationProfiles",
     "GetCalculationProfile", "EvaluateTimelineFrame", "BuildTimelineManifest",
+    // Pure computation and static catalogues; nothing here reads the user's
+    // location, files, backups, diagnostics or preferences.
+    "GetCurrentSky",
+    "EncodeChartShareQr",
+    "EncodeTextQr",
+    "BuildPresetPatternQuery",
+    "ComputeWidgetTimeline",
+    "GetDefaultChartSettings",
+    "GetEphemerisStatus",
+    "GetAsteroidCatalogStatus",
+    "GetSiderealDiagnostics",
+    "GetScriptCompletions",
+    "GetScriptLanguageGuide",
+    "GetLicenseInfo",
+    "GetQrThemes",
+    "ListImportFormats",
+    "ListStickerTemplates",
+    "ListWidgetPresets",
 ];
 
 /// Which commands a scope may run. Matches the whole name, never a part of it.
@@ -1677,6 +1695,7 @@ mod tests {
         let read = vec!["read".to_string()];
         let all = vec!["intents".to_string()];
         assert!(intent_allowed("GetCase", &read));
+        assert!(intent_allowed("GetCurrentSky", &all), "the docs' sky example");
         assert!(!intent_allowed("DeleteCase", &read));
         assert!(intent_allowed("GetChartPlanets", &all));
         // Writes, secrets and look-alike names are refused even with the broad scope.
