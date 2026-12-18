@@ -70,16 +70,18 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
         .and_then(|s| s.to_str())
         .unwrap_or("file");
     let seq = ATOMIC_SEQ.fetch_add(1, Ordering::Relaxed);
-    let tmp_path = path.with_file_name(format!(".{fname}.tmp.{}.{seq}", std::process::id()));
+    let mut rnd = [0u8; 8];
+    getrandom::getrandom(&mut rnd).map_err(|e| format!("OS randomness unavailable: {e}"))?;
+    let rnd = u64::from_le_bytes(rnd);
+    let tmp_path = path.with_file_name(format!(".{fname}.tmp.{}.{seq}.{rnd:016x}", std::process::id()));
 
     let write_res: Result<(), std::io::Error> = (|| {
         let mut f = fs::OpenOptions::new()
             .write(true)
-            .create(true)
-            .truncate(true)
+            .create_new(true) // O_EXCL: never follows a planted symlink
             .open(&tmp_path)?;
         f.write_all(bytes)?;
-        f.sync_all()?;
+        f.sync_data()?;
         Ok(())
     })();
 
@@ -93,4 +95,26 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
         return Err(e.to_string());
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn write_atomic_ignores_planted_symlinks_and_leaves_no_temp() {
+        let dir = std::env::temp_dir().join(format!("parabola_wa_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let victim = dir.join("victim");
+        fs::write(&victim, b"keep").unwrap();
+        let f = dir.join("f.txt");
+        write_atomic(&f, b"one").unwrap();
+        write_atomic(&f, b"two").unwrap();
+        assert_eq!(fs::read(&f).unwrap(), b"two");
+        assert_eq!(fs::read(&victim).unwrap(), b"keep");
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

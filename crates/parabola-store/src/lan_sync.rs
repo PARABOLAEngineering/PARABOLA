@@ -166,10 +166,39 @@ fn default_device_name() -> String {
     }
 }
 
-fn new_random_hex(bytes_len: usize) -> String {
+fn new_random_hex(bytes_len: usize) -> Result<String, String> {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut buf = vec![0u8; bytes_len];
-    let _ = getrandom::getrandom(&mut buf);
-    buf.iter().map(|b| format!("{b:02x}")).collect()
+    getrandom::getrandom(&mut buf).map_err(|e| format!("OS randomness unavailable: {e}"))?;
+    let mut out = String::with_capacity(bytes_len * 2);
+    for b in buf {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 15) as usize] as char);
+    }
+    Ok(out)
+}
+
+const LAN_MAX_CONNECTIONS: usize = 32;
+
+/// A fresh temp folder only this user can open (0700), removed on drop even on
+/// error: snapshots in it are unencrypted vault copies.
+struct PrivateTmpDir(PathBuf);
+
+impl PrivateTmpDir {
+    fn new() -> Result<Self, String> {
+        let p = std::env::temp_dir().join(format!("parabola_lan_{}", new_random_hex(16)?));
+        let mut b = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o700);
+        b.create(&p).map_err(|e| format!("Could not make a private temp folder: {e}"))?;
+        Ok(Self(p))
+    }
+}
+
+impl Drop for PrivateTmpDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 const LAN_MAX_CONNECTIONS: usize = 32;
@@ -214,7 +243,7 @@ pub fn load_lan_config_in_root(vault_root: &Path) -> Result<LanSyncConfig, Strin
         Err(VaultIoError::Io(e)) if path.exists() => Err(format!("Could not read the LAN config: {e}")),
         Err(VaultIoError::Io(_)) => {
             let cfg = LanSyncConfig {
-                device_id: format!("parabola_{}", new_random_hex(12)),
+                device_id: format!("parabola_{}", new_random_hex(12)?),
                 device_name: default_device_name(),
                 platform: current_platform_tag(),
                 listen_port: LAN_DEFAULT_WS_PORT,
@@ -291,7 +320,11 @@ struct ActivePairingSession {
     code: String,
     pairing_secret: Zeroizing<[u8; 32]>,
     expires_utc: DateTime<Utc>,
+    failed_attempts: u32,
 }
+
+/// Wrong code/proof tries before the window closes (6 digits must not be brute-forced).
+const MAX_PAIRING_ATTEMPTS: u32 = 5;
 
 static PAIRING_SESSIONS: OnceLock<Mutex<HashMap<PathBuf, ActivePairingSession>>> = OnceLock::new();
 
@@ -402,7 +435,7 @@ pub fn open_pairing_session_in_root(
 ) -> Result<PairingSessionOffer, String> {
     let cfg = load_lan_config_in_root(vault_root)?;
     let secret = random_bytes::<32>()?;
-    let session_id = new_random_hex(12);
+    let session_id = new_random_hex(12)?;
     let rand_u32_bytes = random_bytes::<4>()?;
     let code_num = u32::from_le_bytes(*rand_u32_bytes) % 1_000_000;
     let code = format!("{code_num:06}");
@@ -438,6 +471,7 @@ pub fn open_pairing_session_in_root(
                 code: code.clone(),
                 pairing_secret: secret,
                 expires_utc: expires,
+                failed_attempts: 0,
             },
         );
     }
@@ -557,7 +591,7 @@ pub fn handle_pair_request_in_root(
     let key = normalize_root_key(vault_root);
     let session = {
         let mut guard = pairing_sessions().lock().unwrap_or_else(|e| e.into_inner());
-        let Some(active) = guard.get(&key) else {
+        let Some(active) = guard.get_mut(&key) else {
             return Err(
                 "PAIRING_CLOSED: No active pairing window is open on this PARABOLA instance"
                     .to_string(),
@@ -570,20 +604,29 @@ pub fn handle_pair_request_in_root(
                     .to_string(),
             );
         }
-        if active.session_id != req.session_id || active.code != req.code.trim() {
-            return Err("PAIRING_REJECTED: Invalid pairing session or 6-digit code".to_string());
-        }
         let expected = compute_pairing_proof(
             &active.pairing_secret,
             &req.session_id,
             &req.client_device_id,
             &req.client_nonce_b64,
         );
-        if !constant_time_eq_ascii(&expected, &req.proof_tag) {
-            return Err("PAIRING_REJECTED: Invalid pairing proof signature".to_string());
+        // `&` not `&&`: every check runs, so timing says nothing about which failed.
+        let ok = constant_time_eq_ascii(&active.session_id, &req.session_id)
+            & constant_time_eq_ascii(&active.code, req.code.trim())
+            & constant_time_eq_ascii(&expected, &req.proof_tag);
+        if !ok {
+            active.failed_attempts += 1;
+            if active.failed_attempts >= MAX_PAIRING_ATTEMPTS {
+                guard.remove(&key);
+                return Err("PAIRING_CLOSED: Too many wrong attempts; generate a new pairing code".to_string());
+            }
+            return Err("PAIRING_REJECTED: Invalid pairing session, code or proof".to_string());
         }
         // Single-use: close session immediately once verified!
-        guard.remove(&key).expect("session just verified")
+        let Some(session) = guard.remove(&key) else {
+            return Err("PAIRING_CLOSED: Pairing window closed".to_string());
+        };
+        session
     };
 
     let shared_key = random_bytes::<32>()?;
@@ -1038,6 +1081,8 @@ pub fn apply_lan_vault_snapshot_in_root(
     restore_vault_backup_with_auth_in_root(vault_root, &tmp.to_string_lossy(), RestoreMode::Merge, None, None)
 }
 
+const MAX_EXPORTED_FILE_BYTES: usize = 64 * 1024 * 1024;
+
 pub fn ingest_lan_document_handoff_in_root(
     vault_root: &Path,
     handoff: &LanDocumentHandoff,
@@ -1194,7 +1239,13 @@ pub fn ingest_lan_document_handoff_in_root(
                 .content_base64
                 .as_deref()
                 .ok_or("exported_file requires 'contentBase64'")?;
+            if b64.len() > MAX_EXPORTED_FILE_BYTES / 3 * 4 + 4 {
+                return Err("exported_file is larger than the 64 MiB limit".to_string());
+            }
             let bytes = decode_base64_standard(b64)?;
+            if bytes.len() > MAX_EXPORTED_FILE_BYTES {
+                return Err("exported_file is larger than the 64 MiB limit".to_string());
+            }
             let safe_name: String = handoff
                 .filename
                 .as_deref()
@@ -1210,11 +1261,14 @@ pub fn ingest_lan_document_handoff_in_root(
                 .collect();
             let dir = vault_root.join("inbox_exports");
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            let dest = dir.join(if safe_name.is_empty() {
+            let dest = dir.join(if safe_name.is_empty() || safe_name.chars().all(|c| c == '.') {
                 "lan_export.txt"
             } else {
                 &safe_name
             });
+            if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) {
+                return Err("Refusing to write through a symbolic link".to_string());
+            }
             std::fs::write(&dest, &bytes).map_err(|e| e.to_string())?;
             Ok(LanHandoffIngestResult {
                 kind,
@@ -1373,15 +1427,16 @@ fn write_ws_frame(
     }
     if mask {
         let mut mkey = [0u8; 4];
-        let _ = getrandom::getrandom(&mut mkey);
+        getrandom::getrandom(&mut mkey)
+            .map_err(|e| std::io::Error::other(format!("OS randomness unavailable: {e}")))?;
         header.extend_from_slice(&mkey);
         stream.write_all(&header)?;
-        let masked: Vec<u8> = payload
-            .iter()
-            .enumerate()
-            .map(|(i, &b)| b ^ mkey[i % 4])
-            .collect();
-        stream.write_all(&masked)?;
+        // Masked in 16 KiB chunks: no full copy of a large payload.
+        for (n, chunk) in payload.chunks(16 * 1024).enumerate() {
+            let base = n * 16 * 1024;
+            let masked: Vec<u8> = chunk.iter().enumerate().map(|(i, &b)| b ^ mkey[(base + i) % 4]).collect();
+            stream.write_all(&masked)?;
+        }
     } else {
         stream.write_all(&header)?;
         stream.write_all(payload)?;
@@ -1657,8 +1712,8 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
         };
         let val: serde_json::Value = match serde_json::from_str(&msg_txt) {
             Ok(v) => v,
-            Err(e) => {
-                write_ws_error(&mut stream, &format!("Invalid JSON: {e}"), false);
+            Err(_) => {
+                write_ws_error(&mut stream, "Invalid message", false);
                 continue;
             }
         };
@@ -1677,9 +1732,7 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                         }
                         Err(e) => serde_json::json!({ "op": "error", "reason": e }),
                     },
-                    Err(e) => {
-                        serde_json::json!({ "op": "error", "reason": format!("Invalid pair_request: {e}") })
-                    }
+                    Err(_) => serde_json::json!({ "op": "error", "reason": "Invalid pair_request" }),
                 };
                 let _ = write_ws_json(&mut stream, &reply, false);
                 break;
@@ -1721,8 +1774,8 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                 let env_val = val.get("envelope").cloned().unwrap_or_default();
                 let env: EncryptedEnvelope = match serde_json::from_value(env_val) {
                     Ok(e) => e,
-                    Err(e) => {
-                        write_ws_error(&mut stream, &format!("Invalid envelope: {e}"), false);
+                    Err(_) => {
+                        write_ws_error(&mut stream, "Invalid envelope", false);
                         continue;
                     }
                 };
@@ -1773,9 +1826,9 @@ fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(),
                                         }
                                     }
                                 }
-                                Err(e) => (
+                                Err(_) => (
                                     "error".to_string(),
-                                    serde_json::json!({"reason": format!("Invalid handoff payload: {e}")}),
+                                    serde_json::json!({"reason": "Invalid handoff payload"}),
                                 ),
                             }
                         }
@@ -2055,6 +2108,39 @@ pub fn ws_client_two_way_sync_in_root(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pairing_window_closes_after_wrong_attempts() {
+        let host = tmp_vault("pair_attempts");
+        let offer = open_pairing_session_in_root(&host, None, Some(60)).unwrap();
+        let bad = PairRequestPayload {
+            session_id: offer.session_id.clone(),
+            code: "000000".to_string(),
+            client_device_id: "rogue".to_string(),
+            client_device_name: "x".to_string(),
+            client_platform: "linux".to_string(),
+            client_nonce_b64: encode_base64_standard(&[1u8; 24]),
+            proof_tag: "deadbeef".to_string(),
+        };
+        for _ in 0..MAX_PAIRING_ATTEMPTS {
+            assert!(handle_pair_request_in_root(&host, &bad).is_err());
+        }
+        let cv = tmp_vault("pair_attempts_client");
+        let (_, good) = build_pair_request_in_root(&cv, &offer.pair_uri).unwrap();
+        assert!(handle_pair_request_in_root(&host, &good).unwrap_err().starts_with("PAIRING_CLOSED"));
+    }
+
+    #[test]
+    fn exported_file_size_cap_and_dot_names() {
+        let root = tmp_vault("exported");
+        let mut h: LanDocumentHandoff = serde_json::from_value(serde_json::json!({
+            "kind": "exported_file", "filename": "..", "contentBase64": encode_base64_standard(b"hi")
+        })).unwrap();
+        let r = ingest_lan_document_handoff_in_root(&root, &h).unwrap();
+        assert!(r.saved_path.unwrap().ends_with("lan_export.txt"));
+        h.content_base64 = Some("A".repeat(MAX_EXPORTED_FILE_BYTES / 3 * 4 + 8));
+        assert!(ingest_lan_document_handoff_in_root(&root, &h).is_err());
+    }
     use crate::cases::{CaseChartInput, create_case_in_dir, save_script_result_to_case_in_dir};
 
     fn tmp_vault(tag: &str) -> PathBuf {

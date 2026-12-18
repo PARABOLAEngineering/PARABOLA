@@ -25,6 +25,10 @@ use crate::ui_theme::resolve_vault_root_dir;
 pub const BACKUP_FORMAT_VERSION: &str = "parabola-vault-backup-v1";
 pub const BACKUP_FILE_EXTENSION: &str = "parabola-backup";
 const MAX_BACKUP_DECOMPRESSED_BYTES: usize = 256 * 1024 * 1024;
+/// Archive file on disk (JSON + base64 of the deflated payload) and its entry table.
+const MAX_BACKUP_FILE_BYTES: u64 = 512 * 1024 * 1024;
+const MAX_BACKUP_B64_CHARS: usize = MAX_BACKUP_DECOMPRESSED_BYTES / 3 * 4 + 8;
+const MAX_BACKUP_ENTRIES: usize = 100_000;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -1012,7 +1016,7 @@ pub fn create_vault_backup_with_options_in_root(
         .map_err(|e| format!("Failed serializing vault snapshot: {e}"))?;
     let uncompressed_bytes = payload_bytes.len() as u64;
 
-    let mut encoder = DeflateEncoder::new(Vec::new(), Compression::best());
+    let mut encoder = DeflateEncoder::new(Vec::new(), Compression::fast());
     encoder
         .write_all(&payload_bytes)
         .map_err(|e| format!("Failed compressing backup snapshot: {e}"))?;
@@ -1169,7 +1173,10 @@ pub fn create_vault_backup_with_options_in_root(
 
     let envelope_json = serde_json::to_vec_pretty(&envelope)
         .map_err(|e| format!("Failed encoding backup envelope: {e}"))?;
-    fs::write(&dest_path, &envelope_json).map_err(|e| {
+    if fs::symlink_metadata(&dest_path).is_ok_and(|m| m.file_type().is_symlink()) {
+        return Err(format!("Refusing to write through symbolic link '{}'", dest_path.display()));
+    }
+    crate::fsutil::write_atomic(&dest_path, &envelope_json).map_err(|e| {
         format!(
             "Failed writing backup archive '{}': {e}",
             dest_path.display()
@@ -1237,6 +1244,9 @@ fn decode_and_verify_backup_file_with_auth(
             "'{}' is not a regular file",
             archive_path.display()
         ));
+    }
+    if meta.len() > MAX_BACKUP_FILE_BYTES {
+        return Err("Backup archive file is larger than the 512 MiB safety limit".to_string());
     }
     let raw = fs::read(archive_path)
         .map_err(|e| format!("Failed reading backup '{}': {e}", archive_path.display()))?;
@@ -1309,6 +1319,9 @@ fn decode_and_verify_backup_file_with_auth(
             }
         }
     } else {
+        if env.payload_deflate_b64.len() > MAX_BACKUP_B64_CHARS {
+            return Err("Backup payload exceeds the safety limit".to_string());
+        }
         decode_base64_standard(&env.payload_deflate_b64)
             .map_err(|e| format!("Invalid backup payload encoding: {e}"))?
     };
@@ -1323,6 +1336,9 @@ fn decode_and_verify_backup_file_with_auth(
         return Err("Backup archive exceeds 256 MiB decompressed safety limit".to_string());
     }
 
+    if env.uncompressed_bytes != 0 && env.uncompressed_bytes != payload_bytes.len() as u64 {
+        return Err("Backup size does not match its header".to_string());
+    }
     if !env.encrypted {
         let computed_hex = blake3::hash(&payload_bytes).to_hex().to_string();
         if !computed_hex.eq_ignore_ascii_case(&env.blake3_hex)
@@ -1338,6 +1354,9 @@ fn decode_and_verify_backup_file_with_auth(
     let payload: VaultSnapshotPayload = serde_json::from_slice(&payload_bytes)
         .map_err(|e| format!("Corrupted backup snapshot JSON: {e}"))?;
 
+    if payload.entries.len() > MAX_BACKUP_ENTRIES {
+        return Err(format!("Backup has too many files (limit {MAX_BACKUP_ENTRIES})"));
+    }
     let mut verified_files = Vec::with_capacity(payload.entries.len());
     for entry in &payload.entries {
         if !is_safe_backup_rel_path(&entry.rel_path) {
@@ -1345,6 +1364,9 @@ fn decode_and_verify_backup_file_with_auth(
                 "Backup rejected unsafe archive path '{}'",
                 entry.rel_path
             ));
+        }
+        if entry.data_b64.len() > MAX_BACKUP_B64_CHARS {
+            return Err(format!("File '{}' exceeds the safety limit", entry.rel_path));
         }
         let data = decode_base64_standard(&entry.data_b64)
             .map_err(|e| format!("Failed decoding '{}': {e}", entry.rel_path))?;
@@ -2032,7 +2054,23 @@ pub fn delete_local_backup_in_root(vault_root: &Path, path: &str) -> Result<bool
             p.display()
         ));
     }
-    let _ = vault_root;
+    // Only plain files inside the vault's backups folder or the chosen cloud folder.
+    if fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink()) {
+        return Err(format!("Refusing to delete symbolic link '{}'", p.display()));
+    }
+    let parent = p
+        .canonicalize()
+        .ok()
+        .and_then(|c| c.parent().map(Path::to_path_buf))
+        .ok_or_else(|| format!("Cannot resolve '{}'", p.display()))?;
+    let mut allowed = vec![vault_root.join("backups")];
+    allowed.extend(load_backup_settings_in_root(vault_root).cloud_folder_path.map(PathBuf::from));
+    if !allowed.iter().filter_map(|a| a.canonicalize().ok()).any(|a| parent == a) {
+        return Err(format!(
+            "Refusing to delete '{}': it is outside the backup folders",
+            p.display()
+        ));
+    }
     fs::remove_file(p).map_err(|e| format!("Failed deleting backup '{}': {e}", p.display()))?;
     Ok(true)
 }
@@ -2041,8 +2079,11 @@ fn dir_is_writable(dir: &Path) -> bool {
     if !dir.is_dir() {
         return false;
     }
-    let probe = dir.join(format!(".parabola_write_probe_{}", std::process::id()));
-    match fs::write(&probe, b"ok") {
+    let mut rnd = [0u8; 8];
+    let _ = getrandom::getrandom(&mut rnd);
+    let probe = dir.join(format!(".parabola_write_probe_{}_{:016x}", std::process::id(), u64::from_le_bytes(rnd)));
+    // create_new: never follows a planted symlink.
+    match fs::OpenOptions::new().write(true).create_new(true).open(&probe).and_then(|mut f| f.write_all(b"ok")) {
         Ok(_) => {
             let _ = fs::remove_file(&probe);
             true
@@ -2276,6 +2317,34 @@ pub fn get_backup_system_status_in_root(vault_root: &Path) -> BackupSystemStatus
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn delete_local_backup_refuses_files_outside_backup_folders() {
+        let tmp = std::env::temp_dir().join(format!("parabola_del_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        let (vault, other) = (tmp.join("vault"), tmp.join("other"));
+        fs::create_dir_all(vault.join("backups")).unwrap();
+        fs::create_dir_all(&other).unwrap();
+        let outside = other.join("x.parabola-backup");
+        let inside = vault.join("backups/y.parabola-backup");
+        fs::write(&outside, b"x").unwrap();
+        fs::write(&inside, b"y").unwrap();
+        assert!(delete_local_backup_in_root(&vault, &outside.to_string_lossy()).is_err());
+        assert!(outside.exists());
+        assert!(delete_local_backup_in_root(&vault, &inside.to_string_lossy()).unwrap());
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn restore_refuses_garbage_archive() {
+        let tmp = std::env::temp_dir().join(format!("parabola_cap_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let p = tmp.join("a.parabola-backup");
+        fs::write(&p, b"{not json").unwrap();
+        assert!(restore_vault_backup_in_root(&tmp, &p.to_string_lossy(), RestoreMode::Merge).is_err());
+        let _ = fs::remove_dir_all(&tmp);
+    }
 
     #[test]
     fn case_scoped_backup_keeps_linked_chart_and_its_photo() {
