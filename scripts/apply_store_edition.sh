@@ -250,7 +250,9 @@ if "google_mobile_ads" not in text:
         marker,
         marker
         + "  # Store edition only (scripts/apply_store_edition.sh).\n"
-        + f"  google_mobile_ads: {version}\n",
+        + f"  google_mobile_ads: {version}\n"
+        # Apple requires the ATT prompt when the iOS build declares tracking.
+        + "  app_tracking_transparency: ^2.0.7\n",
         1,
     )
     pubspec.write_text(text)
@@ -298,7 +300,7 @@ if "GADApplicationIdentifier" not in text and ios_app_id:
     text = text.replace(anchor, node + anchor, 1)
     plist.write_text(text)
 
-if android_app_id or ios_app_id:
+if ios_app_id:
     # AdMob performs tracking when inventory is configured. Declare it
     # honestly in the task-based privacy manifests (App Store requirement).
     import plistlib
@@ -336,7 +338,9 @@ if android_app_id or ios_app_id:
             ],
         },
     ]
-    for manifest_path in (privacy_ios, privacy_macos):
+    # AdMob runs only on iOS here; macOS uses the desktop overlay's SDK,
+    # which does no cross-app tracking, so its manifest must not claim it.
+    for manifest_path in (privacy_ios,):
         if not manifest_path.is_file():
             continue
         with manifest_path.open("rb") as f:

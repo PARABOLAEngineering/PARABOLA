@@ -906,5 +906,6 @@
   "setLanRevokeConfirm": "{name} dejará de sincronizarse hasta que vuelvas a vincularlo.",
   "setLinkRevoke": "Revocar",
   "setLinkRevokeConfirm": "Las apps que usan este token pierden el acceso de inmediato. No se puede restaurar; tendrías que crear uno nuevo.",
-  "setLinkSeriesConfirm": "Se eliminan todos sus datos. No se puede deshacer."
+  "setLinkSeriesConfirm": "Se eliminan todos sus datos. No se puede deshacer.",
+  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras."
 }

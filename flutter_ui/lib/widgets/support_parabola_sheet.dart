@@ -44,7 +44,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
     if (_openingDonate) return;
     setState(() => _openingDonate = true);
     try {
-      final opened = await ParabolaPlatformService.instance.openExternalUrl(url);
+      final opened = await ParabolaPlatformService.instance.openExternalUrl(
+        url,
+      );
       if (!mounted) return;
       if (!opened) {
         await Clipboard.setData(ClipboardData(text: url));
@@ -65,9 +67,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
   Future<void> _copyUrl(String url) async {
     await Clipboard.setData(ClipboardData(text: url));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Copied link: $url')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Copied link: $url')));
   }
 
   IconData _iconForSupportId(String id) {
@@ -115,7 +117,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                 Icon(
                   _iconForSupportId(opt.id),
                   size: 16,
-                  color: opt.comingSoon ? AppTheme.textMuted : AppTheme.secondary,
+                  color: opt.comingSoon
+                      ? AppTheme.textMuted
+                      : AppTheme.secondary,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -145,8 +149,10 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                 ),
                 if (opt.comingSoon || activeUrl == null)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppTheme.surfaceHighlight,
                       borderRadius: BorderRadius.circular(6),
@@ -170,8 +176,11 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                       minimumSize: const Size.square(36),
                       padding: EdgeInsets.zero,
                     ),
-                    icon: Icon(PIcons.copy_rounded,
-                        size: 14, color: AppTheme.textMuted),
+                    icon: Icon(
+                      PIcons.copy_rounded,
+                      size: 14,
+                      color: AppTheme.textMuted,
+                    ),
                     onPressed: () => _copyUrl(activeUrl),
                   ),
                   Icon(
@@ -190,7 +199,9 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final sponsorLinks = _supportLinks.where((l) => l.kind != 'social').toList();
+    final sponsorLinks = _supportLinks
+        .where((l) => l.kind != 'social')
+        .toList();
     final socialLinks = _supportLinks.where((l) => l.kind == 'social').toList();
     final primaryDonateUrl = SupportService.defaultDonateUrl;
 
@@ -276,64 +287,70 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    AdEditionPolicy.adsAllowed
-                        ? 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — no paid tiers, no paywalls. Store builds are ad-supported; the FOSS build never is.'
-                        : 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — zero tracking, no paid tiers.',
-                    style: TextStyle(
-                      color: AppTheme.text,
-                      fontSize: 12,
-                      height: 1.35,
+                  if (AppEdition.allowsOutsidePayments) ...[
+                    Text(
+                      AdEditionPolicy.adsAllowed
+                          ? 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — no paid tiers, no paywalls. Store builds are ad-supported; the FOSS build never is.'
+                          : 'Help fund high-precision DE441 ephemeris packaging, cross-platform builds, and computational research — zero tracking, no paid tiers.',
+                      style: TextStyle(
+                        color: AppTheme.text,
+                        fontSize: 12,
+                        height: 1.35,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          key: const Key('donate_launch_btn'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primary,
-                            foregroundColor: AppTheme.onPrimary,
-                            padding: const EdgeInsets.symmetric(vertical: 11),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            key: const Key('donate_launch_btn'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.primary,
+                              foregroundColor: AppTheme.onPrimary,
+                              padding: const EdgeInsets.symmetric(vertical: 11),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            icon: const Icon(PIcons.favorite_rounded, size: 17),
+                            label: Text(
+                              _openingDonate
+                                  ? 'Opening...'
+                                  : 'Sponsor on Patreon',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            onPressed: _openingDonate
+                                ? null
+                                : () => _openUrl(
+                                    primaryDonateUrl,
+                                    label: 'Donate',
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton.icon(
+                          key: const Key('donate_copy_btn'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppTheme.secondary,
+                            side: BorderSide(color: AppTheme.border),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 11,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          icon: const Icon(PIcons.favorite_rounded, size: 17),
-                          label: Text(
-                            _openingDonate ? 'Opening...' : 'Sponsor on Patreon',
-                            style: const TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          onPressed: _openingDonate
-                              ? null
-                              : () => _openUrl(
-                                    primaryDonateUrl,
-                                    label: 'Donate',
-                                  ),
+                          icon: const Icon(PIcons.copy_rounded, size: 16),
+                          label: const Text('Copy'),
+                          onPressed: () => _copyUrl(primaryDonateUrl),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      OutlinedButton.icon(
-                        key: const Key('donate_copy_btn'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppTheme.secondary,
-                          side: BorderSide(color: AppTheme.border),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 11,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        icon: const Icon(PIcons.copy_rounded, size: 16),
-                        label: const Text('Copy'),
-                        onPressed: () => _copyUrl(primaryDonateUrl),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   // Store editions only: the one switch that turns every placement
                   // (and the ad SDK itself) off, on every platform.
                   if (AppEdition.isStore && !AdEditionPolicy.inIndia)
@@ -343,19 +360,24 @@ class _SupportParabolaSheetState extends State<_SupportParabolaSheet> {
                       title: Text(l10nOf(context).adsShowPlacementsTitle),
                       subtitle: Text(l10nOf(context).adsShowPlacementsSubtitle),
                       value: AdEditionPolicy.userAllowsSponsorPlacements,
-                      onChanged: (on) => setState(() => AdEditionPolicy.setUserAllowsSponsorPlacements(on)),
+                      onChanged: (on) => setState(
+                        () =>
+                            AdEditionPolicy.setUserAllowsSponsorPlacements(on),
+                      ),
                     ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'SPONSORSHIP OPTIONS',
-                    style: TextStyle(
-                      color: AppTheme.textMuted,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
+                  if (AppEdition.allowsOutsidePayments) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      'SPONSORSHIP OPTIONS',
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
+                      ),
                     ),
-                  ),
-                  for (final opt in sponsorLinks) _buildSupportOptionRow(opt),
+                    for (final opt in sponsorLinks) _buildSupportOptionRow(opt),
+                  ],
                   if (socialLinks.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Text(

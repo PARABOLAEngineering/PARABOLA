@@ -2004,5 +2004,6 @@
   "setLanRevokeConfirm": "{name} stops syncing until you pair it again.",
   "setLinkRevoke": "Revoke",
   "setLinkRevokeConfirm": "Apps that use this token lose access at once. It can't be restored; you would make a new one.",
-  "setLinkSeriesConfirm": "All its data points are deleted. This can't be undone."
+  "setLinkSeriesConfirm": "All its data points are deleted. This can't be undone.",
+  "shellAboutAstrologyNote": "PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions."
 }

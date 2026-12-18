@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -111,6 +112,20 @@ class _StoreAdProvider extends AdProvider {
   Future<bool> _ensureConsent() => _consentFuture ??= _runConsentFlow();
 
   Future<bool> _runConsentFlow() async {
+    // iOS: the store build declares tracking, so Apple requires the App
+    // Tracking Transparency prompt before any ad request. It only runs after
+    // the user turned sponsor placements on; "Ask App Not to Track" still
+    // gets non-personalised ads, which the SDK handles from the ATT status.
+    if (Platform.isIOS) {
+      try {
+        if (await AppTrackingTransparency.trackingAuthorizationStatus ==
+            TrackingStatus.notDetermined) {
+          await AppTrackingTransparency.requestTrackingAuthorization();
+        }
+      } catch (_) {
+        // No prompt possible: the SDK treats the status as not authorised.
+      }
+    }
     final settled = Completer<bool>();
     void finish(bool value) {
       if (!settled.isCompleted) settled.complete(value);

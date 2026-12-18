@@ -17,6 +17,11 @@ the ephemeris and city lookup, run offline. You can encrypt the vault with a
 passphrase and unlock it with your device's biometrics; the passphrase and
 keys never leave the device.
 
+On iPhone and iPad the vault is a normal folder you own: the Files app shows
+it under On My iPhone › PARABOLA, so you can copy it or back it up yourself.
+Anyone who can unlock your device can open it there too; turn on vault
+encryption if that matters to you.
+
 ## Device permissions
 
 PARABOLA asks for these only when you use the feature, and each works
@@ -57,6 +62,10 @@ None of these is on by default.
   uploaded to your own Drive, using access limited to files PARABOLA creates.
   You can encrypt backups before upload. Google's privacy policy applies to
   your Drive: https://policies.google.com/privacy
+- **iCloud backup (iPhone, iPad, Mac).** If you choose to save a backup to
+  iCloud, it is stored in your own iCloud Drive under PARABOLA › Backups,
+  where you can see and delete it. Apple's privacy policy applies to iCloud.
+  Encrypted backups stay encrypted there.
 - **Gemini assistant.** If you enter your own Google Gemini API key and use
   the assistant, the text, page or image you give it is sent to Google's
   Gemini API to extract chart data. Google's terms for the Gemini API apply.

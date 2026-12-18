@@ -4143,5 +4143,6 @@
   "sessRecordingStopped": "Grabación detenida.",
   "sessInviteHint": "parabola-session://…",
   "sessRecordingFileName": "Grabación de PARABOLA",
-  "sessNoteFrom": "{name}: "
+  "sessNoteFrom": "{name}: ",
+  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras."
 }

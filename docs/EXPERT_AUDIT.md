@@ -23,7 +23,15 @@
 
 ## The Store Advocate (former Apple HIG designer and App Reviewer)
 
-Likely review outcome today: **rejected** (3.1.1 outside payment links; ATT/manifest mismatch if AdMob is on; macOS missing camera/contacts/calendar entitlements and purpose strings). After findings 1-3: approval with notes.
+**Fixed on 2026-12-18:**
+- **1:** outside payment links are hidden in the store edition on iOS and macOS (`AppEdition.allowsOutsidePayments`). The sponsor-placement switch stays.
+- **2:** the iOS store build asks for App Tracking Transparency before any ad request, after sponsor opt-in. The overlay adds `app_tracking_transparency`, and only the iOS manifest declares AdMob tracking.
+- **3:** macOS has Contacts, camera and microphone entitlements and purpose strings. macOS uses no EventKit or Photos.
+- **5:** `PRIVACY.md` says the iOS vault is visible in Files and where iCloud backups go.
+- **11:** the ad wording now only shows where donation links show.
+- **14:** About has a "reflection and enjoyment" note.
+
+Original assessment: likely review outcome **rejected** (3.1.1 outside payment links; ATT/manifest mismatch if AdMob is on; macOS missing camera/contacts/calendar entitlements and purpose strings). After findings 1-3: approval with notes.
 
 | # | Sev | Finding | Where | Fix |
 |---|---|---|---|---|

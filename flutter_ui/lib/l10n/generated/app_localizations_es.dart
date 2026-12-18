@@ -14892,4 +14892,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessNoteFrom(String name) {
     return '$name: ';
   }
+
+  @override
+  String get shellAboutAstrologyNote =>
+      'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
 }

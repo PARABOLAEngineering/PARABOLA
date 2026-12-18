@@ -14,6 +14,20 @@ PARABOLA sets two moods at once.
 
 Both moods are worn lightly. **PARABOLA is fun and mainstream,** even though it holds enough to initiate someone into deep mysteries. It should be such a default that people who don't believe in astrology use it anyway, just to join in when their friends compare charts. The depth waits behind the first screen for whoever wants it. It never makes anyone feel they have walked into a temple they don't belong in, and it never talks down to the person who has studied for years.
 
+## Information flows to you
+
+Relevant information comes to the person; they never have to go looking for the next question. The model is the short-video app: swipe to a new video and the search bar quietly fills with something relevant to it, so going deeper is one tap and ignoring it costs nothing.
+
+In PARABOLA, whatever is in view changes one small, familiar spot into the most relevant next step. That might be a planet you tapped, a moment you scrubbed to, an aspect, a person or a search result. Look at Saturn on your Ascendant and the search field offers "When did Saturn last cross your Ascendant?". Scrub the timeline to a lunation and it offers "Who else has the Moon here?". Open a friend's chart and it offers the synastry.
+
+- **Subtle.** It changes in place: a placeholder, a hint under the title, an accent on the control that already does the job. It doesn't pop up, slide in or ask. No badge, sheet or sound.
+- **One at a time, always in the same spot.** The suggestion is the single best next question, with its answer one tap away. More is a search away.
+- **True to what's on screen.** It is derived on the device from the chart, moment and selection in view, never from ads, trends or other people. Wrong is worse than empty, so with nothing good to offer it shows nothing.
+- **Deeper, not elsewhere.** Following it keeps the chart, date and place (F8), and the way back is one step (F2).
+- **Everyone gets it.** A screen reader reaches it in the same place with a plain label. Text changes crossfade or simply swap, and no motion competes with the chart.
+
+This serves both moods. Focus, because the next step is always at hand and the goal stays in view. Wonder, because the chart keeps opening onto something more.
+
 ## How to decide
 
 Ask of every element, in this order:
@@ -43,6 +57,7 @@ Cite these by number in reviews, issues and pull requests.
 | **F6** | **It works drunk.** Big targets, readable text, plain words. Nothing needs to be remembered, and mistakes can be undone. | A small or crowded target, an icon with no label, a destructive action without undo, a gesture with no visible alternative. |
 | **F7** | **Nothing interrupts.** The app speaks up only when it matters to the goal. | A dialog, badge, message or movement takes attention without serving the task. |
 | **F8** | **Any technique, freely.** People can switch or combine techniques mid-investigation and carry their chart, date and place along. | Changing technique means picking the chart again or losing settings. |
+| **F9** | **The next question comes to you.** What is in view quietly turns one familiar spot (usually the search field) into the most relevant deeper step, one tap away; see *Information flows to you*. | Rich content offers no way deeper except menus; or a suggestion interrupts, moves, competes with others, changes place, or has nothing to do with what is on screen. |
 
 ### Wonder
 
@@ -66,7 +81,7 @@ Focus and wonder must reach everyone. A screen that has them by sight but not th
 
 A finding names the criterion, the file and line, what the person experiences, and the smallest change that fixes it.
 
-The first audit is in [PRIMAL_COMPUTING_AUDIT.md](PRIMAL_COMPUTING_AUDIT.md).
+The first audit is in [PRIMAL_COMPUTING_AUDIT.md](PRIMAL_COMPUTING_AUDIT.md); the information-flow (F9) audit is in [INFO_FLOW_AUDIT.md](INFO_FLOW_AUDIT.md).
 
 ## Related documents
 
