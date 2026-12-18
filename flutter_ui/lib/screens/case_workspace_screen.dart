@@ -2946,14 +2946,11 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                     crossAspects: activeCrossAspects,
                                     showLots: false,
                                     drawInnerPlanetGlyphs: true,
-                                    backgroundOpacity: chartGlass
-                                            .wheelFrostedGlass
-                                        ? chartGlass.wheelGlassOpacity
-                                        : (AppTheme.isLiquidGlass
-                                            ? 0.78
-                                            : (AppTheme.isHeavyFrosted
-                                                ? 0.82
-                                                : 1.0)),
+                                    backgroundOpacity:
+                                        chartGlass.wheelFrostedGlass ||
+                                                AppTheme.isGlassTheme
+                                            ? chartGlass.wheelGlassOpacity
+                                            : 1.0,
                                   ),
                                 ),
                               ),

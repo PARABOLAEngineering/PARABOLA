@@ -141,9 +141,10 @@ on hardware before the first production rollout.
 
 * Windows, macOS and iOS binaries are CI-built but **not tested on physical
   hardware**; the release notes say so.
-* Microsoft Advertising has no supported Win32/Flutter SDK, so Windows store
-  builds use the in-house supporter card (see `editions/store/README.md`).
-* macOS has no third-party in-app ad SDK; the same house card is used.
+* Windows and macOS store builds use Flutter Ads (Voyant Networks) through the
+  `--desktop` overlay, after the person opts in. Without its credentials, or
+  when it has no ad, they show the in-house supporter card instead (see
+  `editions/store/README.md`).
 * Play Console upload is manual: the workflow produces and audits the AAB, it
   does not publish it. Store listing text lives in
   `fastlane/metadata/android/en-US/`.
