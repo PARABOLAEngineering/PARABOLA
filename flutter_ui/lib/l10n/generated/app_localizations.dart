@@ -25073,6 +25073,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.'**
   String get shellAboutAstrologyNote;
+
+  /// No description provided for @featSkyKindEclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses'**
+  String get featSkyKindEclipses;
+
+  /// No description provided for @featSkyKindHeliacal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heliacal risings & settings'**
+  String get featSkyKindHeliacal;
+
+  /// No description provided for @featSkyKindOccultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Occultations'**
+  String get featSkyKindOccultations;
+
+  /// No description provided for @featSkyEclipseTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'total'**
+  String get featSkyEclipseTotal;
+
+  /// No description provided for @featSkyEclipseAnnular.
+  ///
+  /// In en, this message translates to:
+  /// **'annular'**
+  String get featSkyEclipseAnnular;
+
+  /// No description provided for @featSkyEclipseHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'hybrid'**
+  String get featSkyEclipseHybrid;
+
+  /// No description provided for @featSkyEclipsePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'partial'**
+  String get featSkyEclipsePartial;
+
+  /// No description provided for @featSkyEclipsePenumbral.
+  ///
+  /// In en, this message translates to:
+  /// **'penumbral'**
+  String get featSkyEclipsePenumbral;
+
+  /// No description provided for @featSkyEclipseSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar eclipse ({type}), magnitude {magnitude}'**
+  String featSkyEclipseSolar(Object type, Object magnitude);
+
+  /// No description provided for @featSkyEclipseLunar.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar eclipse ({type}), magnitude {magnitude}'**
+  String featSkyEclipseLunar(Object type, Object magnitude);
+
+  /// No description provided for @featSkyEclipseSaros.
+  ///
+  /// In en, this message translates to:
+  /// **'Saros series {series}, member {member}'**
+  String featSkyEclipseSaros(Object series, Object member);
+
+  /// No description provided for @featSkyEclipseSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible from your place: greatest at {time}, magnitude {magnitude}'**
+  String featSkyEclipseSeen(Object time, Object magnitude);
+
+  /// No description provided for @featSkyEclipseUnseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible from your place'**
+  String get featSkyEclipseUnseen;
+
+  /// No description provided for @featSkyHeliacalRising.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} rises heliacally: first seen again before dawn'**
+  String featSkyHeliacalRising(Object body);
+
+  /// No description provided for @featSkyHeliacalSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} sets heliacally: last seen after dusk'**
+  String featSkyHeliacalSetting(Object body);
+
+  /// No description provided for @featSkyHeliacalEveningFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} first appears in the evening sky'**
+  String featSkyHeliacalEveningFirst(Object body);
+
+  /// No description provided for @featSkyHeliacalMorningLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} is last seen in the morning sky'**
+  String featSkyHeliacalMorningLast(Object body);
+
+  /// No description provided for @featSkyOccults.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon occults {target}, visible from your place'**
+  String featSkyOccults(Object target);
+
+  /// No description provided for @featSkyPlaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility is computed for {place}'**
+  String featSkyPlaceNote(Object place);
 }
 
 class _AppLocalizationsDelegate

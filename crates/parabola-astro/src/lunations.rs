@@ -52,14 +52,12 @@ pub struct LunationContext {
 
 #[derive(Debug, Clone, Copy)]
 pub struct ScanOptions {
-    pub eclipse_node_orb_deg: f64,
     pub step_days: f64,
 }
 
 impl Default for ScanOptions {
     fn default() -> Self {
         Self {
-            eclipse_node_orb_deg: 1.5,
             step_days: 0.5,
         }
     }
@@ -114,7 +112,6 @@ pub fn scan_lunations(
                     t_next,
                     0.0,
                     LunationKind::New,
-                    opts.eclipse_node_orb_deg,
                     eph,
                 ) {
                     local_out.push(lun);
@@ -128,7 +125,6 @@ pub fn scan_lunations(
                     t_next,
                     180.0,
                     LunationKind::Full,
-                    opts.eclipse_node_orb_deg,
                     eph,
                 ) {
                     local_out.push(lun);
@@ -362,7 +358,6 @@ fn refine_lunation(
     t1: f64,
     target: f64,
     base_kind: LunationKind,
-    _eclipse_orb: f64,
     eph: &EphemerisConfig,
 ) -> Option<Lunation> {
     let mid = brent_root_angle_offset(
@@ -395,7 +390,7 @@ fn refine_lunation(
                     0,
                     serr_ecl.as_mut_ptr(),
                 );
-                rc > 0 && (tret[0] - mid).abs() < 0.25
+                rc > 0 && (tret[0] - mid).abs() < 1.0
             }
             LunationKind::Full | LunationKind::LunarEclipse => {
                 let rc = laminar_one::bindings::swe_lun_eclipse_when(
@@ -406,7 +401,7 @@ fn refine_lunation(
                     0,
                     serr_ecl.as_mut_ptr(),
                 );
-                rc > 0 && (tret[0] - mid).abs() < 0.25
+                rc > 0 && (tret[0] - mid).abs() < 1.0
             }
         }
     };

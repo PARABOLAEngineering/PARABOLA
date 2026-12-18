@@ -583,13 +583,20 @@ pub enum Command {
         lat: f64,
         lon: f64,
     },
-    /// Retrograde stations, sign ingresses and new / full Moons between two dates.
+    /// Stations, ingresses, new / full Moons, eclipses, heliacal events and occultations between two dates.
     GetSkyEvents {
         jd_start: f64,
         jd_end: f64,
         /// "station", "ingress", "lunation", "moon_ingress"; empty = all but Moon ingresses.
         #[serde(default)]
         kinds: Vec<String>,
+        /// Observer; heliacal events, occultations and local eclipse visibility need it.
+        #[serde(default)]
+        lat: Option<f64>,
+        #[serde(default)]
+        lon: Option<f64>,
+        #[serde(default)]
+        alt_m: Option<f64>,
     },
     /// Verifies and installs the shards the app downloaded into the status's `stagingDir`.
     InstallAsteroidCatalog,
@@ -3848,10 +3855,14 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             crate::twilight::analyze_twilight(*jd_ut, *lat, *lon),
             TwilightReport { report }
         ),
-        Command::GetSkyEvents { jd_start, jd_end, kinds } => {
+        Command::GetSkyEvents { jd_start, jd_end, kinds, lat, lon, alt_m } => {
             laminar_one::ensure_ephe_blob_mounted();
+            let obs = match (lat, lon) {
+                (Some(lat), Some(lon)) => Some(crate::sky_events::Observer { lat: *lat, lon: *lon, alt_m: alt_m.unwrap_or(0.0) }),
+                _ => None,
+            };
             ok_res!(
-                crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds),
+                crate::sky_events::scan_sky_events(*jd_start, *jd_end, kinds, obs),
                 SkyEvents { events }
             )
         }

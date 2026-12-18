@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14641,4 +14642,81 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get shellAboutAstrologyNote =>
       'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+
+  @override
+  String get featSkyKindEclipses => 'Eclipses';
+
+  @override
+  String get featSkyKindHeliacal => 'Heliacal risings & settings';
+
+  @override
+  String get featSkyKindOccultations => 'Occultations';
+
+  @override
+  String get featSkyEclipseTotal => 'total';
+
+  @override
+  String get featSkyEclipseAnnular => 'annular';
+
+  @override
+  String get featSkyEclipseHybrid => 'hybrid';
+
+  @override
+  String get featSkyEclipsePartial => 'partial';
+
+  @override
+  String get featSkyEclipsePenumbral => 'penumbral';
+
+  @override
+  String featSkyEclipseSolar(Object type, Object magnitude) {
+    return 'Solar eclipse ($type), magnitude $magnitude';
+  }
+
+  @override
+  String featSkyEclipseLunar(Object type, Object magnitude) {
+    return 'Lunar eclipse ($type), magnitude $magnitude';
+  }
+
+  @override
+  String featSkyEclipseSaros(Object series, Object member) {
+    return 'Saros series $series, member $member';
+  }
+
+  @override
+  String featSkyEclipseSeen(Object time, Object magnitude) {
+    return 'Visible from your place: greatest at $time, magnitude $magnitude';
+  }
+
+  @override
+  String get featSkyEclipseUnseen => 'Not visible from your place';
+
+  @override
+  String featSkyHeliacalRising(Object body) {
+    return '$body rises heliacally: first seen again before dawn';
+  }
+
+  @override
+  String featSkyHeliacalSetting(Object body) {
+    return '$body sets heliacally: last seen after dusk';
+  }
+
+  @override
+  String featSkyHeliacalEveningFirst(Object body) {
+    return '$body first appears in the evening sky';
+  }
+
+  @override
+  String featSkyHeliacalMorningLast(Object body) {
+    return '$body is last seen in the morning sky';
+  }
+
+  @override
+  String featSkyOccults(Object target) {
+    return 'Moon occults $target, visible from your place';
+  }
+
+  @override
+  String featSkyPlaceNote(Object place) {
+    return 'Visibility is computed for $place';
+  }
 }
