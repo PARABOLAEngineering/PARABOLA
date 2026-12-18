@@ -589,7 +589,7 @@ pub fn launch_parabola_gui_window(
     deep_link_override: Option<&str>,
     new_window: bool,
 ) -> GuiLaunchResult {
-    let deep_link_uri = match deep_link_override.map(str::trim).filter(|s| !s.is_empty()) {
+    let deep_link_uri = match deep_link_override.map(str::trim).filter(|s| s.starts_with("parabola://")) {
         Some(u) => u.to_string(),
         None => match case_id.map(str::trim).filter(|s| !s.is_empty()) {
             Some(cid) => build_case_deep_link(cid, chart_id),
@@ -914,6 +914,19 @@ pub fn recon_host_status(
     }
 }
 
+/// `sh` wrapper: the path is single-quoted, so `$`, backticks, `"` and `\` stay literal.
+#[cfg_attr(target_os = "windows", allow(dead_code))]
+fn sh_wrapper_script(bin: &str) -> String {
+    format!("#!/bin/sh\nexec '{}' recon host \"$@\"\n", bin.replace('\'', "'\\''"))
+}
+
+/// `.bat` wrapper: inside quotes only `%` needs doubling; `"` and newlines (never in a real path) are dropped.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn windows_wrapper_script(bin: &str) -> String {
+    let clean: String = bin.chars().filter(|c| !matches!(c, '"' | '\r' | '\n')).collect();
+    format!("@echo off\r\n\"{}\" recon host %*\r\n", clean.replace('%', "%%"))
+}
+
 pub fn install_native_messaging_hosts(
     chrome_ids: &[String],
     firefox_id: &str,
@@ -931,12 +944,9 @@ pub fn install_native_messaging_hosts(
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
         #[cfg(target_os = "windows")]
-        let script = format!("@echo off\r\n\"{}\" recon host %*\r\n", cli_bin.display());
+        let script = windows_wrapper_script(&cli_bin.to_string_lossy());
         #[cfg(not(target_os = "windows"))]
-        let script = format!(
-            "#!/bin/sh\nexec \"{}\" recon host \"$@\"\n",
-            cli_bin.to_string_lossy().replace('"', "\\\"")
-        );
+        let script = sh_wrapper_script(&cli_bin.to_string_lossy());
         fs::write(&wrapper, script.as_bytes()).map_err(|e| e.to_string())?;
         #[cfg(unix)]
         {
@@ -1002,6 +1012,15 @@ fn install_windows_registry_keys(targets: &[BrowserHostTarget]) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn wrapper_scripts_quote_hostile_paths() {
+        let hostile = "/tmp/$(id)/`x`/\"q\"/it's";
+        let sh = super::sh_wrapper_script(hostile);
+        assert_eq!(sh, "#!/bin/sh\nexec '/tmp/$(id)/`x`/\"q\"/it'\\''s' recon host \"$@\"\n");
+        let bat = super::windows_wrapper_script("C:\\a&b\\100%\"x");
+        assert_eq!(bat, "@echo off\r\n\"C:\\a&b\\100%%x\" recon host %*\r\n");
+    }
+
     use super::*;
 
     fn unique_temp_dir(tag: &str) -> PathBuf {

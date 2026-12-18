@@ -96,9 +96,11 @@ def main() -> int:
     profile = args.profile.strip() or profile_from_pin()
     output = args.output_dir
     tmp = output.with_name(output.name + ".tmp")
+    if output.is_symlink() or tmp.is_symlink():
+        parser.error(f"refusing to replace a symlink: {output} or {tmp}")
     if tmp.exists():
         shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
+    tmp.mkdir(parents=True, exist_ok=False)
 
     width = max(3, len(str(count)))
     part_records = []
@@ -157,6 +159,8 @@ def main() -> int:
         if h.hexdigest() != whole_sha.hexdigest():
             parser.error("verification failed: reassembled SHA mismatch")
 
+    if output.is_symlink():
+        parser.error(f"refusing to replace a symlink: {output}")
     if output.exists():
         shutil.rmtree(output)
     tmp.rename(output)

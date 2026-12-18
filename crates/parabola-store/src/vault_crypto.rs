@@ -31,7 +31,7 @@ pub const DEFAULT_ARGON2_M_KIB: u32 = 19_456;
 pub const DEFAULT_ARGON2_T_COST: u32 = 2;
 pub const DEFAULT_ARGON2_P_COST: u32 = 1;
 pub const MAX_ARGON2_M_KIB: u32 = 262_144;
-pub const MAX_ARGON2_T_COST: u32 = 16;
+pub const MAX_ARGON2_T_COST: u32 = 10;
 pub const MAX_ARGON2_P_COST: u32 = 8;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -470,6 +470,7 @@ pub fn load_security_manifest_in_root(vault_root: &Path) -> VaultSecurityManifes
         let _ = fs::copy(&path, path.with_extension("json.corrupt"));
         VaultSecurityManifest {
             vault_encrypted: true,
+            auth_mode: "corrupt".to_string(),
             ..Default::default()
         }
     })
@@ -869,6 +870,11 @@ pub fn scope_files_in_vault(
     case_id: &str,
     item_id: Option<&str>,
 ) -> Result<(String, Vec<PathBuf>), String> {
+    // Ids and relPaths come from callers and manifests: never let them leave the case folder.
+    let safe = |s: &str| crate::cases::is_safe_segment(s) && !s.contains('\0');
+    if !safe(case_id) || item_id.is_some_and(|i| !i.is_empty() && !safe(i.trim())) {
+        return Err("Invalid case or item id".to_string());
+    }
     let case_dir = vault_root.join("cases").join(case_id);
     if !case_dir.is_dir() {
         return Err(format!("Case '{case_id}' not found"));
@@ -954,6 +960,9 @@ pub fn scope_files_in_vault(
                     .into_iter()
                     .find(|it| it.id == mid)
                     .ok_or_else(|| format!("Media item '{mid}' not found in case '{case_id}'"))?;
+                if !matched.rel_path.split('/').all(safe) {
+                    return Err(format!("Unsafe media path '{}'", matched.rel_path));
+                }
                 let target = case_dir.join(&matched.rel_path);
                 if !target.is_file() {
                     return Err(format!(
@@ -1824,6 +1833,16 @@ pub fn vault_root_from_cases_dir(cases_root: &Path) -> PathBuf {
 mod tests {
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn scope_files_refuses_path_traversal() {
+        let root = temp_vault_dir("traversal");
+        fs::create_dir_all(root.join("cases/ok/charts")).unwrap();
+        for (case, item) in [("..", None), ("../x", None), ("/etc", None), ("a\\b", None), ("ok", Some("../../x")), ("ok", Some("/abs")), ("ok", Some("a\\b"))] {
+            assert!(scope_files_in_vault(&root, "chart", case, item).is_err(), "{case} {item:?}");
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
 
     fn temp_vault_dir(tag: &str) -> PathBuf {
         let nanos = SystemTime::now()

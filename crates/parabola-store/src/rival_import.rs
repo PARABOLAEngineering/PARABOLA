@@ -357,6 +357,9 @@ pub fn parse_import_bytes(
     file_name: Option<&str>,
     format_hint: Option<&str>,
 ) -> Result<ParsedImportBatch, String> {
+    if bytes.len() as u64 > MAX_IMPORT_BYTES {
+        return Err("Import data is larger than the 64 MB limit".to_string());
+    }
     let source_name = file_name
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
@@ -398,16 +401,34 @@ pub fn parse_import_bytes(
     parse_import_text(&text, Some(&source_name), eff_hint)
 }
 
+/// Largest import file read into memory.
+const MAX_IMPORT_BYTES: u64 = 64 * 1024 * 1024;
+/// Most records any one import will produce.
+const MAX_IMPORT_RECORDS: usize = 100_000;
+
 pub fn parse_import_file(
     file_path: &str,
     format_hint: Option<&str>,
 ) -> Result<ParsedImportBatch, String> {
-    let bytes =
-        std::fs::read(file_path).map_err(|e| format!("Failed to read '{file_path}': {e}"))?;
+    use std::io::Read;
     let name = Path::new(file_path)
         .file_name()
         .and_then(|s| s.to_str())
-        .unwrap_or(file_path);
+        .unwrap_or("import");
+    // Errors name only the file, never the directory it sits in.
+    let f = std::fs::File::open(file_path).map_err(|e| format!("Failed to read '{name}': {e}"))?;
+    let too_big = || format!("'{name}' is larger than the 64 MB import limit");
+    let len = f.metadata().map_err(|e| format!("Failed to read '{name}': {e}"))?.len();
+    if len > MAX_IMPORT_BYTES {
+        return Err(too_big());
+    }
+    let mut bytes = Vec::new();
+    f.take(MAX_IMPORT_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|e| format!("Failed to read '{name}': {e}"))?;
+    if bytes.len() as u64 > MAX_IMPORT_BYTES {
+        return Err(too_big());
+    }
     parse_import_bytes(&bytes, Some(name), format_hint)
 }
 
@@ -922,7 +943,7 @@ fn parse_chd_bytes(bytes: &[u8], source_name: &str) -> Result<ParsedImportBatch,
             "File shorter than 1 Janus .chd record ({CHD_RECORD_SIZE} bytes)"
         ));
     }
-    let nrecs = bytes.len() / CHD_RECORD_SIZE;
+    let mut nrecs = bytes.len() / CHD_RECORD_SIZE;
     let mut warnings = Vec::new();
     if bytes.len() % CHD_RECORD_SIZE != 0 {
         warnings.push(format!(
@@ -932,6 +953,10 @@ fn parse_chd_bytes(bytes: &[u8], source_name: &str) -> Result<ParsedImportBatch,
         ));
     }
 
+    if nrecs > MAX_IMPORT_RECORDS {
+        warnings.push(format!("Only the first {MAX_IMPORT_RECORDS} of {nrecs} records were read"));
+        nrecs = MAX_IMPORT_RECORDS;
+    }
     let mut entries = Vec::with_capacity(nrecs);
     for idx in 0..nrecs {
         let rec = &bytes[idx * CHD_RECORD_SIZE..(idx + 1) * CHD_RECORD_SIZE];
@@ -1081,12 +1106,16 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
         {
             i += 1;
         }
-        let key = attr_str[k_start..i].trim().to_string();
+        let key = attr_str.get(k_start..i).unwrap_or("").trim().to_string();
         while i < n && bytes[i].is_ascii_whitespace() {
             i += 1;
         }
         if i >= n || bytes[i] != b'=' {
+            // Step a whole character so the next slice starts on a boundary.
             i += 1;
+            while i < n && !attr_str.is_char_boundary(i) {
+                i += 1;
+            }
             continue;
         }
         i += 1; // skip '='
@@ -1103,7 +1132,7 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
                 i += 1;
             }
             if !key.is_empty() {
-                map.insert(key, decode_xml_entities(&attr_str[v_start..i]));
+                map.insert(key, decode_xml_entities(attr_str.get(v_start..i).unwrap_or("")));
             }
             continue;
         }
@@ -1113,7 +1142,7 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
         while i < n {
             if bytes[i] == quote {
                 // Closing quote if followed by EOF or whitespace+[ident=]|> or > or /
-                let after = attr_str[i + 1..].trim_start();
+                let after = attr_str.get(i + 1..).unwrap_or("").trim_start();
                 let is_closing =
                     after.is_empty() || after.starts_with('>') || after.starts_with("/>") || {
                         // check if next token is `attr=`
@@ -1125,7 +1154,7 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
                             k += 1;
                         }
                         if k > 0 {
-                            let rest = after[k..].trim_start();
+                            let rest = after.get(k..).unwrap_or("").trim_start();
                             rest.starts_with('=')
                         } else {
                             false
@@ -1140,7 +1169,7 @@ fn parse_xml_attrs_tolerant(attr_str: &str) -> BTreeMap<String, String> {
             i += 1;
         }
         if !key.is_empty() {
-            map.insert(key, decode_xml_entities(&attr_str[v_start..v_end]));
+            map.insert(key, decode_xml_entities(attr_str.get(v_start..v_end).unwrap_or("")));
         }
     }
     map
@@ -1151,6 +1180,9 @@ fn find_all_xml_elements<'a>(src: &'a str, tag: &str) -> Vec<(BTreeMap<String, S
     let open_pat = format!("<{tag}");
     let close_pat = format!("</{tag}>");
     let mut pos = 0usize;
+    // Once a close tag is missing from the rest of the text it is missing for good;
+    // remembering that keeps unclosed-tag input linear.
+    let mut no_more_close = false;
     while let Some(rel) = src[pos..].find(&open_pat) {
         let start = pos + rel;
         let after_name = start + open_pat.len();
@@ -1180,12 +1212,16 @@ fn find_all_xml_elements<'a>(src: &'a str, tag: &str) -> Vec<(BTreeMap<String, S
         if self_closing {
             out.push((attrs, ""));
             pos = gt + 1;
-        } else if let Some(rel_close) = src[gt + 1..].find(&close_pat) {
+        } else if let Some(rel_close) = (!no_more_close)
+            .then(|| src[gt + 1..].find(&close_pat))
+            .flatten()
+        {
             let body_start = gt + 1;
             let body_end = body_start + rel_close;
             out.push((attrs, &src[body_start..body_end]));
             pos = body_end + close_pat.len();
         } else {
+            no_more_close = true;
             pos = gt + 1;
         }
     }
@@ -1412,9 +1448,12 @@ fn julian_jd_fallback(
     time_str: Option<&str>,
     off_hrs: Option<f64>,
 ) -> Option<f64> {
+    if !(-5000..=5000).contains(&year) {
+        return None;
+    }
     is_julian.then(|| {
-        let m = month.unwrap_or(1) as i32;
-        let d = day.unwrap_or(1) as i32;
+        let m = month.unwrap_or(1).clamp(1, 12) as i32;
+        let d = day.unwrap_or(1).clamp(1, 31) as i32;
         let ut_h = time_str
             .and_then(parse_hhmm_to_hours)
             .map(|h| h - off_hrs.unwrap_or(0.0))
@@ -2466,6 +2505,9 @@ fn parse_sfcht_binary_records(bytes: &[u8], source_name: &str) -> Option<ParsedI
                 continue;
             }
 
+            if entries.len() >= MAX_IMPORT_RECORDS {
+                break;
+            }
             seen_positions.insert(tz_pos);
 
             // Extract printable text fields (name, city, state) before the binary block.
@@ -3018,7 +3060,7 @@ fn parse_csv_or_tsv(text: &str, source_name: &str) -> ParsedImportBatch {
 
     let mut entries = Vec::new();
     let mut total = 0usize;
-    for row_line in &lines[1..] {
+    for row_line in lines[1..].iter().take(MAX_IMPORT_RECORDS) {
         total += 1;
         let cols = split_delimited_row(row_line, delim);
         let mut obj = serde_json::Map::new();
@@ -3153,7 +3195,9 @@ fn object_to_chart_draft(
     obj: &serde_json::Map<String, Value>,
     default_fmt: &str,
 ) -> Option<ImportedChartDraft> {
-    let year_num = get_obj_f64(obj, &["year", "birth_year", "iyear"]).map(|f| f as i32);
+    let year_num = get_obj_f64(obj, &["year", "birth_year", "iyear"])
+        .filter(|f| (-5000.0..=5000.0).contains(f))
+        .map(|f| f as i32);
     let month_num = get_obj_f64(obj, &["month", "birth_month", "imonth"]).map(|f| f as u32);
     let day_num = get_obj_f64(obj, &["day", "birth_day", "iday"]).map(|f| f as u32);
     let date_raw = get_obj_str(obj, &["date", "birth_date", "birthdate", "dob", "bdate"]);
@@ -3338,22 +3382,27 @@ fn object_to_chart_draft(
 
 // ── 11. Smart HTML & Natural-Language Birth Data Extractor ───────────────────
 
+/// Removes every `<tag ...> ... </tag>` block in one forward pass (no re-scans).
+fn strip_blocks(src: &str, tag: &str) -> String {
+    let (open, close) = (format!("<{tag}"), format!("</{tag}>"));
+    let lower = src.to_ascii_lowercase(); // ASCII only, so byte offsets match `src`
+    let mut out = String::with_capacity(src.len());
+    let mut pos = 0;
+    while let Some(s) = lower[pos..].find(&open).map(|r| pos + r) {
+        let Some(e) = lower[s..].find(&close) else { break };
+        out.push_str(&src[pos..s]);
+        out.push(' ');
+        pos = s + e + close.len();
+    }
+    out.push_str(&src[pos..]);
+    out
+}
+
 fn strip_html_tags(html: &str) -> String {
-    let lower = html.to_ascii_lowercase();
     let mut clean = html.to_string();
     for tag in ["script", "style", "noscript", "svg"] {
-        let open = format!("<{tag}");
-        let close = format!("</{tag}>");
-        loop {
-            let low = clean.to_ascii_lowercase();
-            let Some(s) = low.find(&open) else { break };
-            let Some(rel_e) = low[s..].find(&close) else {
-                break;
-            };
-            clean.replace_range(s..s + rel_e + close.len(), " ");
-        }
+        clean = strip_blocks(&clean, tag);
     }
-    let _ = lower;
     let mut out = String::with_capacity(clean.len());
     let mut in_tag = false;
     for ch in clean.chars() {
@@ -3774,7 +3823,7 @@ fn parse_iso_like_ymd(s: &str) -> Option<(i32, Option<u32>, Option<u32>)> {
     let first_tok = s.split_whitespace().next().unwrap_or(s);
     if let Some(after_sign) = first_tok.strip_prefix('-') {
         let p: Vec<&str> = after_sign.split('-').collect();
-        let y = -p[0].parse::<i32>().ok()?;
+        let y = p[0].parse::<i32>().ok()?.checked_neg()?;
         let m = p
             .get(1)
             .and_then(|v| v.parse::<u32>().ok())
@@ -4053,6 +4102,43 @@ fn map_house_name_to_code(raw: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn malformed_input_does_not_panic() {
+        // non-ASCII right after a bare key used to slice mid-codepoint
+        let _ = parse_xml_attrs_tolerant("é x=\"1\" ü=\"é");
+        let _ = parse_xml_attrs_tolerant("a=\"é");
+        assert_eq!(parse_iso_like_ymd("-2147483648-01-01"), None);
+        assert!(julian_jd_fallback(true, i32::MAX, Some(99), Some(99), None, None).is_none());
+        // unclosed tags stay linear and finish
+        let many = "<adb_entry a=\"1\">".repeat(20_000);
+        assert_eq!(find_all_xml_elements(&many, "adb_entry").len(), 0);
+        // percent sign at the very end
+        assert_eq!(percent_decode("a%4"), "a%4");
+        assert_eq!(percent_decode("a%41"), "aA");
+    }
+
+    #[test]
+    fn strip_html_is_linear_and_correct() {
+        let html = format!("<p>hi</p>{}<SCRIPT>x</SCRIPT>end", "<script>a</script>".repeat(20_000));
+        let t = std::time::Instant::now();
+        let out = strip_html_tags(&html);
+        assert!(t.elapsed().as_secs() < 2);
+        assert!(out.contains("hi") && out.contains("end") && !out.contains('a'));
+    }
+
+    #[test]
+    fn import_file_limits_and_error_paths() {
+        let d = std::env::temp_dir().join(format!("rival_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let p = d.join("big.csv");
+        std::fs::File::create(&p).unwrap().set_len(MAX_IMPORT_BYTES + 1).unwrap();
+        let e = parse_import_file(p.to_str().unwrap(), None).unwrap_err();
+        assert!(e.contains("big.csv") && !e.contains(d.to_str().unwrap()));
+        let e = parse_import_file(d.join("none.csv").to_str().unwrap(), None).unwrap_err();
+        assert!(!e.contains(d.to_str().unwrap()));
+        let _ = std::fs::remove_dir_all(&d);
+    }
     use std::fs;
     use std::path::PathBuf;
 

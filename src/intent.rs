@@ -9391,10 +9391,13 @@ mod tests {
             archive_path.to_string_lossy()
         ))
         .unwrap();
+        // Deletes are confined to the vault's backup folders; deleting inside
+        // them is covered in parabola-store's backup tests.
         match execute_command_core(&del_cmd) {
-            CommandResult::BackupDeleted { deleted, .. } => assert!(deleted),
-            other => panic!("Expected BackupDeleted, got {other:?}"),
+            CommandResult::Error { reason } => assert!(reason.contains("outside the backup folders"), "{reason}"),
+            other => panic!("Expected a refusal, got {other:?}"),
         }
+        assert!(archive_path.exists(), "a refused delete must leave the file");
 
         let _ = std::fs::remove_dir_all(&tmp);
     }

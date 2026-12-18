@@ -1,5 +1,6 @@
 use blake3;
 use chrono::Utc;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -45,9 +46,11 @@ fn import_file_internal(path: &str, vault_root: &Path) -> Result<()> {
     let ledger = vault_root.join("ledger.log");
     ensure_ledger_exists(&ledger)?;
 
+    // Hashes already present per subject folder, read once (not once per line).
+    let mut seen: HashMap<PathBuf, HashSet<String>> = HashMap::new();
     for (i, line) in raw.lines().enumerate() {
         if let Some(entry) = parse_line_fuzzy(line) {
-            match create_or_skip_case(&entry, vault_root, &ledger) {
+            match create_or_skip_case(&entry, vault_root, &ledger, &mut seen) {
                 Ok(ImportOutcome::Imported { case_path, hash }) => {
                     // We already logged it to the ledger, just FYI:
                     eprintln!(
@@ -120,16 +123,22 @@ fn write_case_safely(folder: &Path, base: &str, content: &str) -> Result<PathBuf
     let mut candidate = folder.join(format!("{}.toml", base));
     let mut n = 2;
 
-    while candidate.exists() {
-        candidate = folder.join(format!("{}_v{}.toml", base, n));
-        n += 1;
+    // create_new fails atomically if the path exists (or is a symlink), so no race.
+    loop {
+        match fs::OpenOptions::new().write(true).create_new(true).open(&candidate) {
+            Ok(mut f) => {
+                f.write_all(content.as_bytes())?;
+                return Ok(candidate);
+            }
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+                candidate = folder.join(format!("{}_v{}.toml", base, n));
+                n += 1;
+            }
+            Err(e) => return Err(e),
+        }
     }
-
-    fs::write(&candidate, content)?;
-    Ok(candidate)
 }
 
-/// ============================================================
 /// TIME CLASSIFICATION
 ///
 /// - sunrise/noon/unknown/blank/etc → UNKNOWN
@@ -204,36 +213,27 @@ fn compute_entry_hash(entry: &ParsedEntry, time_raw: &str, time_type: &str) -> S
     hash.to_hex().to_string()
 }
 
-/// Check whether a subject folder already has a case with the same hash
-fn subject_has_hash(subject_folder: &Path, hash: &str) -> bool {
-    if !subject_folder.exists() {
-        return false;
-    }
-
+/// Hashes of every case already in a subject folder
+fn subject_hashes(subject_folder: &Path) -> HashSet<String> {
+    let mut out = HashSet::new();
     let Ok(entries) = fs::read_dir(subject_folder) else {
-        return false;
+        return out;
     };
-
     for entry in entries.flatten() {
         let path = entry.path();
         if path.extension().and_then(|e| e.to_str()) != Some("toml") {
             continue;
         }
-
         let Ok(content) = fs::read_to_string(&path) else {
             continue;
         };
-
         if let Ok(value) = content.parse::<TomlValue>() {
             if let Some(h) = value.get("hash").and_then(|v| v.as_str()) {
-                if h == hash {
-                    return true;
-                }
+                out.insert(h.to_string());
             }
         }
     }
-
-    false
+    out
 }
 
 /// Zero-allocation scanner equivalent to `([A-Za-z]+\.?\s+\d{1,2},?\s+\d{4})`.
@@ -392,16 +392,21 @@ fn create_or_skip_case(
     entry: &ParsedEntry,
     vault_root: &Path,
     ledger: &Path,
+    seen: &mut HashMap<PathBuf, HashSet<String>>,
 ) -> Result<ImportOutcome> {
     let (time_raw, time_norm, time_type) = classify_time(&entry.time);
 
     let hash = compute_entry_hash(entry, &time_raw, &time_type);
 
-    let subject_path = vault_root.join("cases").join(&entry.name);
+    // Names come from the imported file: never let one leave the cases folder.
+    let subject_path = vault_root.join("cases").join(case_dir_name(&entry.name)?);
     fs::create_dir_all(&subject_path)?;
 
     // If any existing case for this subject has this hash → skip
-    if subject_has_hash(&subject_path, &hash) {
+    let hashes = seen
+        .entry(subject_path.clone())
+        .or_insert_with(|| subject_hashes(&subject_path));
+    if hashes.contains(&hash) {
         return Ok(ImportOutcome::SkippedDuplicate);
     }
 
@@ -418,6 +423,7 @@ fn create_or_skip_case(
 
     // Log to ledger
     log_import(ledger, &entry.name, &case_path, &hash, entry.is_event)?;
+    seen.entry(subject_path).or_default().insert(hash.clone());
 
     Ok(ImportOutcome::Imported { case_path, hash })
 }
@@ -454,31 +460,28 @@ fn build_case_toml(
     time_norm: &str,
     time_type: &str,
 ) -> String {
-    let mut toml = format!(
-        r#"{header_key} = "{header_val}"
-type = "{case_type}"
-hash = "{hash}"
-
-[birth]
-date = "{date}"
-time_raw = "{time_raw}"
-time = "{time_norm}"
-time_type = "{time_type}"
-location = "{location}"
-"#,
-        date = entry.date,
-        location = entry.location,
-    );
-
+    use toml::{Table, Value};
+    let mut birth = Table::new();
+    birth.insert("date".into(), Value::String(entry.date.clone()));
+    birth.insert("time_raw".into(), Value::String(time_raw.into()));
+    birth.insert("time".into(), Value::String(time_norm.into()));
+    birth.insert("time_type".into(), Value::String(time_type.into()));
+    birth.insert("location".into(), Value::String(entry.location.clone()));
     if let Some(loc) = location::find_city(&entry.location) {
-        toml.push_str(&format!(
-            "location_resolved = true\nlat = {}\nlon = {}\ncountry = \"{}\"\nadmin1 = \"{}\"\n",
-            loc.latitude, loc.longitude, loc.country_code, loc.admin1_code
-        ));
+        birth.insert("location_resolved".into(), Value::Boolean(true));
+        birth.insert("lat".into(), Value::Float(loc.latitude as f64));
+        birth.insert("lon".into(), Value::Float(loc.longitude as f64));
+        birth.insert("country".into(), Value::String(loc.country_code.to_string()));
+        birth.insert("admin1".into(), Value::String(loc.admin1_code.to_string()));
     } else {
-        toml.push_str("location_resolved = false\n");
+        birth.insert("location_resolved".into(), Value::Boolean(false));
     }
-    toml
+    let mut root = Table::new();
+    root.insert(header_key.into(), Value::String(header_val.into()));
+    root.insert("type".into(), Value::String(case_type.into()));
+    root.insert("hash".into(), Value::String(hash.into()));
+    root.insert("birth".into(), Value::Table(birth));
+    toml::to_string(&root).unwrap_or_default()
 }
 
 /// Create the natal/event record under the subject's own folder
@@ -518,10 +521,10 @@ fn link_case_to_subjects(
         if linked.is_empty() {
             continue;
         }
-        let linked_path = vault_root.join("cases").join(linked);
+        let linked_path = vault_root.join("cases").join(case_dir_name(linked)?);
         fs::create_dir_all(&linked_path)?;
 
-        let base = format!("{}.event", entry.name.replace("/", "_"));
+        let base = format!("{}.event", case_dir_name(&entry.name)?);
         let toml = build_case_toml(
             "source_subject",
             &entry.name,
@@ -537,9 +540,26 @@ fn link_case_to_subjects(
     Ok(())
 }
 
+/// A subject or case name usable as one folder inside `cases/`.
+fn case_dir_name(name: &str) -> Result<&str> {
+    if crate::cases::is_safe_segment(name) && !name.contains([':', '\0']) {
+        Ok(name)
+    } else {
+        Err(io::Error::new(io::ErrorKind::InvalidInput, format!("'{name}' cannot be a case name")))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn imported_names_cannot_leave_the_cases_folder() {
+        for bad in ["../../etc", "..", "a/b", "a\\b", "C:evil", "/abs"] {
+            assert!(case_dir_name(bad).is_err(), "{bad}");
+        }
+        assert_eq!(case_dir_name("Ana María").unwrap(), "Ana María");
+    }
 
     #[test]
     fn fuzzy_parser_handles_tab_double_space_ampm_24h_and_flags() {
@@ -571,5 +591,30 @@ mod tests {
 
         assert!(parse_line_fuzzy("").is_none());
         assert!(parse_line_fuzzy("NoDateHere  1900  London").is_none());
+    }
+
+    #[test]
+    fn toml_injection_is_escaped_and_files_never_overwritten() {
+        let e = ParsedEntry {
+            name: "N\"x\n[evil]".into(),
+            date: "Jan 1, 2000".into(),
+            time: "12:00".into(),
+            location: "Paris\", lat = 999, x = \"\n]".into(),
+            is_event: false,
+            case_links: vec![],
+        };
+        let t = build_case_toml("name", &e.name, "natal", &e, "h", "12:00", "12:00", "exact");
+        let v: toml::Table = t.parse().unwrap();
+        assert_eq!(v["name"].as_str().unwrap(), e.name);
+        assert_eq!(v["birth"]["location"].as_str().unwrap(), e.location);
+        assert!(v.get("evil").is_none() && v["birth"].get("x").is_none());
+
+        let d = std::env::temp_dir().join(format!("imp_{}", std::process::id()));
+        fs::create_dir_all(&d).unwrap();
+        let a = write_case_safely(&d, "natal", "1").unwrap();
+        let b = write_case_safely(&d, "natal", "2").unwrap();
+        assert_ne!(a, b);
+        assert_eq!(fs::read_to_string(&a).unwrap(), "1");
+        let _ = fs::remove_dir_all(&d);
     }
 }

@@ -58,17 +58,23 @@ def scaled(v: float, scale: float, what: str) -> int:
 
 
 def records(path: Path):
-    rec: dict = {}
+    """Streams the objects of the MPC's pretty-printed JSON array (never loads it whole).
+
+    A raw newline cannot occur inside a JSON string, so a line that is exactly "{" or
+    "}" always opens or closes an object, whatever the names contain.
+    """
+    buf: list[str] = []
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-            if line in ("{",):
-                rec = {}
-            elif line in ("}", "},"):
-                yield rec
-            elif line.startswith('"'):
-                k, _, v = line.rstrip(",").partition(":")
-                rec[k.strip('"')] = v.strip()
+            if line == "{":
+                buf = [line]
+            elif line in ("}", "},") and buf:
+                buf.append("}")
+                yield json.loads("\n".join(buf))
+                buf = []
+            elif buf:
+                buf.append(line)
 
 
 def main() -> int:
@@ -82,15 +88,15 @@ def main() -> int:
 
     def intern(s: str) -> int:
         if s not in string_at:
-            b = s.encode("utf-8")[:255]
+            b = s.encode("utf-8")[:255].decode("utf-8", "ignore").encode("utf-8")  # whole characters only
             string_at[s] = len(strings)
             strings.extend(bytes([len(b)]) + b)
         return string_at[s]
 
     for r in records(args.input):
-        desig = json.loads(r["Principal_desig"])
+        desig = r["Principal_desig"]
         if "Number" in r:
-            key = int(json.loads(r["Number"]).strip("()"))
+            key = int(r["Number"].strip("()"))
         else:
             code = provisional_code(desig)
             if code is None:
@@ -102,12 +108,14 @@ def main() -> int:
             skipped["e >= 1"] = skipped.get("e >= 1", 0) + 1
             continue
         epoch = float(r["Epoch"]) - 2400000.5
-        assert epoch == int(epoch), r
+        if epoch != int(epoch):
+            skipped["fractional epoch"] = skipped.get("fractional epoch", 0) + 1
+            continue
         h = float(r["H"]) if "H" in r else None
         flags = (1 if "NEO_flag" in r else 0) | (2 if "PHA_flag" in r else 0) | (
             4 if "One_opposition_object_flag" in r else 0)
-        otype = json.loads(r.get("Orbit_type", '""'))
-        name = json.loads(r["Name"]) if "Name" in r else None
+        otype = r.get("Orbit_type", "")
+        name = r.get("Name")
         rows.append((
             key, int(epoch), float(r["a"]),
             scaled(float(r["M"]), 1e5, "M"), scaled(float(r["Peri"]), 1e5, "Peri"),

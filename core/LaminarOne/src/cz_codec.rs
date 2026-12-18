@@ -109,16 +109,37 @@ pub fn pow2_i8(exp: i8) -> f64 {
     f64::from_bits((e as u64) << 52)
 }
 
+const fn crc32_table() -> [u32; 256] {
+    let mut t = [0u32; 256];
+    let mut i = 0;
+    while i < 256 {
+        let mut c = i as u32;
+        let mut k = 0;
+        while k < 8 {
+            c = (c >> 1) ^ (0xEDB8_8320u32 & (c & 1).wrapping_neg());
+            k += 1;
+        }
+        t[i] = c;
+        i += 1;
+    }
+    t
+}
+static CRC32_TABLE: [u32; 256] = crc32_table();
+
 pub fn crc32_ieee(data: &[u8]) -> u32 {
     let mut crc = 0xFFFF_FFFFu32;
     for &byte in data {
-        crc ^= byte as u32;
-        for _ in 0..8 {
-            let mask = (crc & 1).wrapping_neg();
-            crc = (crc >> 1) ^ (0xEDB8_8320u32 & mask);
-        }
+        crc = (crc >> 8) ^ CRC32_TABLE[((crc ^ byte as u32) & 0xFF) as usize];
     }
     !crc
+}
+
+/// True when `off + n * mul <= len` without any intermediate overflow.
+#[inline]
+pub(crate) fn span_fits(off: usize, n: usize, mul: usize, len: usize) -> bool {
+    n.checked_mul(mul)
+        .and_then(|x| x.checked_add(off))
+        .is_some_and(|e| e <= len)
 }
 
 #[inline(always)]
@@ -421,7 +442,7 @@ pub fn apply_carrier_forward(
     match car_mode {
         CARRIER_NONE => (res_pos, res_vel),
         CARRIER_KEPLER_SF => {
-            let (kp, t_c, flags) = kepler_sf.expect("kepler sf present");
+            let Some((kp, t_c, flags)) = kepler_sf else { return (res_pos, res_vel) };
             let dt = (jd_tdb - t_c) + dt_offset;
             let (p0, v0) = eval_kepler_raw(
                 &[kp[0], kp[1], kp[2]],
@@ -438,7 +459,7 @@ pub fn apply_carrier_forward(
             )
         }
         CARRIER_COROTATING | CARRIER_HARM_COROT => {
-            let c = car.expect("body carrier present");
+            let Some(c) = car else { return (res_pos, res_vel) };
             let mut p_loc = res_pos;
             let mut v_loc = res_vel;
             if car_mode == CARRIER_HARM_COROT {
@@ -467,7 +488,7 @@ pub fn apply_carrier_forward(
             (mat3_mul_vec(&c.q_mat, r_orb), mat3_mul_vec(&c.q_mat, v_orb))
         }
         CARRIER_KEPLER_HARM => {
-            let (kp, t_c, flags) = kepler_sf.expect("kepler sf present");
+            let Some((kp, t_c, flags)) = kepler_sf else { return (res_pos, res_vel) };
             let dt = (jd_tdb - t_c) + dt_offset;
             let (p0, v0) = eval_kepler_raw(
                 &[kp[0], kp[1], kp[2]],
@@ -478,7 +499,7 @@ pub fn apply_carrier_forward(
                 dt,
                 (flags & 1) != 0,
             );
-            let c = car.expect("body carrier present");
+            let Some(c) = car else { return (res_pos, res_vel) };
             let (hp, hv) = eval_harmonic_frame(c, jd_tdb, dt_offset);
             let h_icrs = mat3_mul_vec(&c.q_mat, hp);
             let hv_icrs = mat3_mul_vec(&c.q_mat, hv);
@@ -502,7 +523,7 @@ pub fn remove_carrier_pos(
     match car_mode {
         CARRIER_NONE => pos_icrs,
         CARRIER_KEPLER_SF => {
-            let (kp, t_c, flags) = kepler_sf.unwrap();
+            let Some((kp, t_c, flags)) = kepler_sf else { return pos_icrs };
             let (p0, _) = eval_kepler_raw(
                 &[kp[0], kp[1], kp[2]],
                 &[kp[3], kp[4], kp[5]],
@@ -515,7 +536,7 @@ pub fn remove_carrier_pos(
             [pos_icrs[0] - p0[0], pos_icrs[1] - p0[1], pos_icrs[2] - p0[2]]
         }
         CARRIER_COROTATING | CARRIER_HARM_COROT => {
-            let c = car.unwrap();
+            let Some(c) = car else { return pos_icrs };
             let r_orb = mat3_mul_vec(&c.q_t, pos_icrs);
             let mut u = if c.omega_rad_day == 0.0 {
                 r_orb
@@ -533,7 +554,7 @@ pub fn remove_carrier_pos(
             u
         }
         CARRIER_KEPLER_HARM => {
-            let (kp, t_c, flags) = kepler_sf.unwrap();
+            let Some((kp, t_c, flags)) = kepler_sf else { return pos_icrs };
             let (p0, _) = eval_kepler_raw(
                 &[kp[0], kp[1], kp[2]],
                 &[kp[3], kp[4], kp[5]],
@@ -543,7 +564,7 @@ pub fn remove_carrier_pos(
                 jd_tdb - t_c,
                 (flags & 1) != 0,
             );
-            let c = car.unwrap();
+            let Some(c) = car else { return pos_icrs };
             let (hp, _) = eval_harmonic_frame(c, jd_tdb, 0.0);
             let h_icrs = mat3_mul_vec(&c.q_mat, hp);
             [
@@ -994,7 +1015,7 @@ fn aux_set_index(arch_tag: u8, body_idx: usize) -> usize {
 }
 
 pub fn parse_cz01(root: &[u8], start_off: usize, len: usize, arch_tag: u8) -> Result<ParCz01Archive, String> {
-    if start_off + len > root.len() || len < 64 {
+    if !span_fits(start_off, len, 1, root.len()) || len < 64 {
         return Err("PARABOLA-CZ-01 span out of bounds".to_string());
     }
     let b = &root[start_off..start_off + len];
@@ -1016,7 +1037,7 @@ pub fn parse_cz01(root: &[u8], start_off: usize, len: usize, arch_tag: u8) -> Re
     if b.len() < 64 + TAIL_SLOP_BYTES {
         return Err("PARABOLA-CZ-01 missing trailing slop".to_string());
     }
-    if std::env::var_os("PARABOLA_VERIFY_BLOB_CRC").is_some() && stored_crc != 0 {
+    if stored_crc != 0 {
         let calc = crc32_ieee(&b[64..b.len() - TAIL_SLOP_BYTES]);
         if calc != stored_crc {
             return Err(format!(
@@ -1025,7 +1046,7 @@ pub fn parse_cz01(root: &[u8], start_off: usize, len: usize, arch_tag: u8) -> Re
         }
     }
 
-    if dir_off + body_count * 256 > b.len() {
+    if !span_fits(dir_off, body_count, 256, b.len()) {
         return Err("PARABOLA-CZ-01 BodyDir table out of bounds".to_string());
     }
 
@@ -1058,12 +1079,24 @@ pub fn parse_cz01(root: &[u8], start_off: usize, len: usize, arch_tag: u8) -> Re
         if ncf == 0 || ncf > MAX_NCF || sf_segs == 0 || seg_days <= 0.0 || nrec == 0 {
             return Err(format!("PARABOLA-CZ-01 body {naif_id} has invalid geometry"));
         }
-        if sf_index_off + (nsf + 1) * 4 > b.len() {
+        if carrier_mode > CARRIER_KEPLER_HARM {
+            return Err(format!("PARABOLA-CZ-01 body {naif_id} unknown carrier mode {carrier_mode}"));
+        }
+        if !span_fits(sf_index_off, nsf.saturating_add(1), 4, b.len()) {
             return Err(format!("PARABOLA-CZ-01 body {naif_id} sf_index out of bounds"));
         }
-        let last_rel = le_u32(b, sf_index_off + nsf * 4) as usize;
-        if sf_data_off + last_rel > b.len() {
-            return Err(format!("PARABOLA-CZ-01 body {naif_id} sf_data out of bounds"));
+        // Every superframe must exist for every segment, and each header must lie inside the blob,
+        // so decode_superframe_segments can index without further checks.
+        if nsf.saturating_mul(sf_segs) < nrec {
+            return Err(format!("PARABOLA-CZ-01 body {naif_id} sf_index too short"));
+        }
+        let sf_hdr = 4 + if matches!(carrier_mode, CARRIER_KEPLER_SF | CARRIER_KEPLER_HARM) { 72 } else { 0 } + 2 * ncf;
+        for i in 0..=nsf {
+            let rel = le_u32(b, sf_index_off + i * 4) as usize;
+            let need = if i < nsf { sf_hdr } else { 0 }; // entry nsf is the end marker
+            if !sf_data_off.checked_add(rel).is_some_and(|so| span_fits(so, need, 1, b.len())) {
+                return Err(format!("PARABOLA-CZ-01 body {naif_id} sf_data out of bounds"));
+            }
         }
 
         let mut exp2 = [0i8; MAX_NCF];
@@ -1173,7 +1206,7 @@ pub fn parse_cz01(root: &[u8], start_off: usize, len: usize, arch_tag: u8) -> Re
 }
 
 fn parse_carrier(b: &[u8], off: usize) -> Result<BodyCarrier, String> {
-    if off + 144 > b.len() {
+    if !span_fits(off, 144, 1, b.len()) {
         return Err("PARABOLA-CZ-01 BodyCarrier out of bounds".to_string());
     }
     let mut q_mat = [[0.0f64; 3]; 3];
@@ -1202,7 +1235,7 @@ fn parse_carrier(b: &[u8], off: usize) -> Result<BodyCarrier, String> {
     }
     let fund_off = off + 144;
     let terms_off = fund_off + n_fund * 64;
-    if terms_off + n_terms * 56 > b.len() {
+    if !span_fits(terms_off, n_terms, 56, b.len()) {
         return Err("PARABOLA-CZ-01 BodyCarrier tables out of bounds".to_string());
     }
     let mut fund = Vec::with_capacity(n_fund);
@@ -1784,5 +1817,61 @@ mod tests {
         // Also verify `two_sum(jd_tdb, -JD_J2000)` captures discarded low bits of `jd_tdb`.
         let (_hi, lo) = two_sum(t0, -JD_J2000);
         assert_ne!(lo, 0.0);
+    }
+
+    fn cz_stub(sf0: u32, carrier_mode: u8, carrier_off: u64) -> Vec<u8> {
+        let mut b = vec![0u8; 1024];
+        b[0..16].copy_from_slice(&CZ01_MAGIC);
+        b[16..20].copy_from_slice(&CZ01_VERSION.to_le_bytes());
+        b[20..24].copy_from_slice(&1u32.to_le_bytes());
+        b[48..56].copy_from_slice(&64u64.to_le_bytes());
+        let o = 64;
+        b[o + 8] = 4; // ncf
+        b[o + 9] = 1; // sf_segs
+        b[o + 10] = carrier_mode;
+        b[o + 16..o + 20].copy_from_slice(&1u32.to_le_bytes()); // nrec
+        b[o + 20..o + 24].copy_from_slice(&1u32.to_le_bytes()); // nsf
+        b[o + 40..o + 48].copy_from_slice(&1.0f64.to_le_bytes());
+        b[o + 48..o + 56].copy_from_slice(&carrier_off.to_le_bytes());
+        b[o + 56..o + 64].copy_from_slice(&400u64.to_le_bytes()); // sf_index_off
+        b[o + 64..o + 72].copy_from_slice(&500u64.to_le_bytes()); // sf_data_off
+        b[400..404].copy_from_slice(&sf0.to_le_bytes());
+        b[404..408].copy_from_slice(&16u32.to_le_bytes());
+        b
+    }
+
+    #[test]
+    fn cz01_rejects_hostile_headers() {
+        let ok = cz_stub(0, CARRIER_NONE, 0);
+        assert!(parse_cz01(&ok, 0, ok.len(), 0).is_ok());
+        let bad_sf = cz_stub(0xFFFF_FFFF, CARRIER_NONE, 0);
+        assert!(parse_cz01(&bad_sf, 0, bad_sf.len(), 0).is_err());
+        let bad_mode = cz_stub(0, 9, 0);
+        assert!(parse_cz01(&bad_mode, 0, bad_mode.len(), 0).is_err());
+        let bad_car = cz_stub(0, CARRIER_COROTATING, u64::MAX - 3);
+        assert!(parse_cz01(&bad_car, 0, bad_car.len(), 0).is_err());
+        let mut huge = ok.clone();
+        huge[20..24].copy_from_slice(&0x0400_0000u32.to_le_bytes());
+        huge[48..56].copy_from_slice(&(usize::MAX as u64 - 100).to_le_bytes());
+        assert!(parse_cz01(&huge, 0, huge.len(), 0).is_err());
+        assert!(parse_cz01(&ok, usize::MAX - 5, 100, 0).is_err());
+        for n in 0..ok.len() {
+            let _ = parse_cz01(&ok[..n], 0, n, 0); // truncation: no panic
+        }
+    }
+
+    #[test]
+    fn carrier_without_data_does_not_panic() {
+        let p = [1.0, 2.0, 3.0];
+        for mode in [CARRIER_KEPLER_SF, CARRIER_COROTATING, CARRIER_HARM_COROT, CARRIER_KEPLER_HARM] {
+            assert_eq!(apply_carrier_forward(mode, None, None, p, p, 2451545.0, 0.0), (p, p));
+            assert_eq!(remove_carrier_pos(mode, None, None, p, 2451545.0), p);
+        }
+    }
+
+    #[test]
+    fn crc32_table_matches_check_value() {
+        assert_eq!(crc32_ieee(b"123456789"), 0xCBF4_3926);
+        assert_eq!(crc32_ieee(b""), 0);
     }
 }

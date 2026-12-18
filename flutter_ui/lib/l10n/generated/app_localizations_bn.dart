@@ -14384,4 +14384,245 @@ class AppLocalizationsBn extends AppLocalizations {
   String toolZrAge(int from, int to) {
     return 'Age $from–$to';
   }
+
+  @override
+  String get sessTitle => 'Live session';
+
+  @override
+  String get sessEntrySub => 'Look at charts together, or record a video';
+
+  @override
+  String get sessIntro =>
+      'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.';
+
+  @override
+  String sessHostingSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are here.',
+      one: '1 person is here.',
+      zero: 'Nobody has joined yet.',
+    );
+    return 'You\'re hosting. $_temp0';
+  }
+
+  @override
+  String get sessGuestSub =>
+      'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.';
+
+  @override
+  String get sessEnded => 'This session has ended.';
+
+  @override
+  String get sessHostHeader => 'Host a session';
+
+  @override
+  String get sessTitleLabel => 'Session name';
+
+  @override
+  String get sessTitleHint => 'Tuesday class, Saturn return chat…';
+
+  @override
+  String get sessStart => 'Start session';
+
+  @override
+  String get sessJoinHeader => 'Join a session';
+
+  @override
+  String get sessInviteLabel => 'Invite link';
+
+  @override
+  String get sessYourName => 'Your name';
+
+  @override
+  String get sessConsentTitle => 'I agree to be recorded';
+
+  @override
+  String get sessConsentSub =>
+      'The host can record only when everyone here has agreed. You can change your mind at any time.';
+
+  @override
+  String get sessConsentWithdrawSub =>
+      'Turning this off stops any recording at once.';
+
+  @override
+  String get sessJoin => 'Join';
+
+  @override
+  String get sessGuest => 'Guest';
+
+  @override
+  String get sessInviteHeader => 'Invite someone';
+
+  @override
+  String get sessGuestNameLabel => 'Their name';
+
+  @override
+  String get sessMakeInvite => 'Make invite';
+
+  @override
+  String get sessInviteCopied =>
+      'Invite link copied. It works for this one person until the session ends.';
+
+  @override
+  String get sessCopyInvite => 'Copy invite link';
+
+  @override
+  String get sessInviteNote =>
+      'Each invite is for one person and stops working when the session ends. For now, guests join on this device.';
+
+  @override
+  String get sessPeopleHeader => 'People';
+
+  @override
+  String get sessNobodyYet => 'Nobody invited yet.';
+
+  @override
+  String get sessHere => 'Here';
+
+  @override
+  String get sessInvited => 'Invited';
+
+  @override
+  String get sessAgreedToRecording => 'Agreed to recording';
+
+  @override
+  String sessRemoveNamed(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String sessWaitingConsent(String names) {
+    return 'Recording waits for a yes from $names.';
+  }
+
+  @override
+  String get sessRecordHeader => 'Record';
+
+  @override
+  String get sessRecordSub =>
+      'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.';
+
+  @override
+  String get sessRecordUnsupported =>
+      'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.';
+
+  @override
+  String get sessFacecam => 'Facecam';
+
+  @override
+  String get sessFacecamSub =>
+      'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.';
+
+  @override
+  String get sessFacecamLabel => 'Your camera';
+
+  @override
+  String get sessFacecamHint => 'Drag to move';
+
+  @override
+  String get sessFacecamSize => 'Facecam size';
+
+  @override
+  String sessFacecamSizeValue(int px) {
+    return '$px pixels';
+  }
+
+  @override
+  String get sessShapeRound => 'Circle';
+
+  @override
+  String get sessShapeFrame => 'Frame';
+
+  @override
+  String get sessMicrophone => 'Microphone';
+
+  @override
+  String get sessRecordSession => 'Record session';
+
+  @override
+  String get sessRecord => 'Record';
+
+  @override
+  String get sessStopRecording => 'Stop recording';
+
+  @override
+  String sessSaved(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get sessErrNothingRecorded =>
+      'Nothing was recorded. Check that ffmpeg is installed.';
+
+  @override
+  String get sessErrInvalidInvite =>
+      'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.';
+
+  @override
+  String get sessErrNoFfmpeg =>
+      'Recording needs ffmpeg. Install it, for example from your package manager, then try again.';
+
+  @override
+  String get sessErrNoCamera =>
+      'No camera found. Plug one in, or check that PARABOLA may use it.';
+
+  @override
+  String get sessErrCameraStopped =>
+      'The camera stopped. Turn the facecam off and on again.';
+
+  @override
+  String get sessErrNotReady =>
+      'PARABOLA isn\'t ready to record yet. Try again in a moment.';
+
+  @override
+  String get sessNotesHeader => 'Notes';
+
+  @override
+  String get sessNoNotes => 'Questions and notes from everyone appear here.';
+
+  @override
+  String get sessNoteLabel => 'Write a note';
+
+  @override
+  String get sessSend => 'Send';
+
+  @override
+  String get sessRaiseHand => '✋ Raise hand';
+
+  @override
+  String get sessRaisedHand => '✋ raised a hand';
+
+  @override
+  String get sessEnd => 'End session';
+
+  @override
+  String get sessLeave => 'Leave session';
+
+  @override
+  String get sessClose => 'Close';
+
+  @override
+  String get sessHost => 'Host';
+
+  @override
+  String get sessRecordingBadge => 'Recording';
+
+  @override
+  String get sessRecordingStarted => 'Recording started.';
+
+  @override
+  String get sessRecordingStopped => 'Recording stopped.';
+
+  @override
+  String get sessInviteHint => 'parabola-session://…';
+
+  @override
+  String get sessRecordingFileName => 'PARABOLA recording';
+
+  @override
+  String sessNoteFrom(String name) {
+    return '$name: ';
+  }
 }

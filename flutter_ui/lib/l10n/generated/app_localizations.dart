@@ -24653,6 +24653,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Age {from}–{to}'**
   String toolZrAge(int from, int to);
+
+  /// No description provided for @sessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live session'**
+  String get sessTitle;
+
+  /// No description provided for @sessEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at charts together, or record a video'**
+  String get sessEntrySub;
+
+  /// No description provided for @sessIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.'**
+  String get sessIntro;
+
+  /// No description provided for @sessHostingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re hosting. {count, plural, =0{Nobody has joined yet.} =1{1 person is here.} other{{count} people are here.}}'**
+  String sessHostingSub(int count);
+
+  /// No description provided for @sessGuestSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re following the host\'s chart. Your pointer and notes are shared with everyone here.'**
+  String get sessGuestSub;
+
+  /// No description provided for @sessEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'This session has ended.'**
+  String get sessEnded;
+
+  /// No description provided for @sessHostHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Host a session'**
+  String get sessHostHeader;
+
+  /// No description provided for @sessTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session name'**
+  String get sessTitleLabel;
+
+  /// No description provided for @sessTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday class, Saturn return chat…'**
+  String get sessTitleHint;
+
+  /// No description provided for @sessStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start session'**
+  String get sessStart;
+
+  /// No description provided for @sessJoinHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a session'**
+  String get sessJoinHeader;
+
+  /// No description provided for @sessInviteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get sessInviteLabel;
+
+  /// No description provided for @sessYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get sessYourName;
+
+  /// No description provided for @sessConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to be recorded'**
+  String get sessConsentTitle;
+
+  /// No description provided for @sessConsentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The host can record only when everyone here has agreed. You can change your mind at any time.'**
+  String get sessConsentSub;
+
+  /// No description provided for @sessConsentWithdrawSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning this off stops any recording at once.'**
+  String get sessConsentWithdrawSub;
+
+  /// No description provided for @sessJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get sessJoin;
+
+  /// No description provided for @sessGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get sessGuest;
+
+  /// No description provided for @sessInviteHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get sessInviteHeader;
+
+  /// No description provided for @sessGuestNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get sessGuestNameLabel;
+
+  /// No description provided for @sessMakeInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Make invite'**
+  String get sessMakeInvite;
+
+  /// No description provided for @sessInviteCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied. It works for this one person until the session ends.'**
+  String get sessInviteCopied;
+
+  /// No description provided for @sessCopyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get sessCopyInvite;
+
+  /// No description provided for @sessInviteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each invite is for one person and stops working when the session ends. For now, guests join on this device.'**
+  String get sessInviteNote;
+
+  /// No description provided for @sessPeopleHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get sessPeopleHeader;
+
+  /// No description provided for @sessNobodyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody invited yet.'**
+  String get sessNobodyYet;
+
+  /// No description provided for @sessHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here'**
+  String get sessHere;
+
+  /// No description provided for @sessInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get sessInvited;
+
+  /// No description provided for @sessAgreedToRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed to recording'**
+  String get sessAgreedToRecording;
+
+  /// No description provided for @sessRemoveNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String sessRemoveNamed(String name);
+
+  /// No description provided for @sessWaitingConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording waits for a yes from {names}.'**
+  String sessWaitingConsent(String names);
+
+  /// No description provided for @sessRecordHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get sessRecordHeader;
+
+  /// No description provided for @sessRecordSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Records PARABOLA\'s window only, never other apps or notifications. Videos are saved in your vault\'s recordings folder.'**
+  String get sessRecordSub;
+
+  /// No description provided for @sessRecordUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.'**
+  String get sessRecordUnsupported;
+
+  /// No description provided for @sessFacecam.
+  ///
+  /// In en, this message translates to:
+  /// **'Facecam'**
+  String get sessFacecam;
+
+  /// No description provided for @sessFacecamSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.'**
+  String get sessFacecamSub;
+
+  /// No description provided for @sessFacecamLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera'**
+  String get sessFacecamLabel;
+
+  /// No description provided for @sessFacecamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move'**
+  String get sessFacecamHint;
+
+  /// No description provided for @sessFacecamSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Facecam size'**
+  String get sessFacecamSize;
+
+  /// No description provided for @sessFacecamSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{px} pixels'**
+  String sessFacecamSizeValue(int px);
+
+  /// No description provided for @sessShapeRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get sessShapeRound;
+
+  /// No description provided for @sessShapeFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get sessShapeFrame;
+
+  /// No description provided for @sessMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get sessMicrophone;
+
+  /// No description provided for @sessRecordSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Record session'**
+  String get sessRecordSession;
+
+  /// No description provided for @sessRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get sessRecord;
+
+  /// No description provided for @sessStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get sessStopRecording;
+
+  /// No description provided for @sessSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String sessSaved(String path);
+
+  /// No description provided for @sessErrNothingRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was recorded. Check that ffmpeg is installed.'**
+  String get sessErrNothingRecorded;
+
+  /// No description provided for @sessErrInvalidInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a PARABOLA invite for this device. Ask the host for a new link.'**
+  String get sessErrInvalidInvite;
+
+  /// No description provided for @sessErrNoFfmpeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording needs ffmpeg. Install it, for example from your package manager, then try again.'**
+  String get sessErrNoFfmpeg;
+
+  /// No description provided for @sessErrNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera found. Plug one in, or check that PARABOLA may use it.'**
+  String get sessErrNoCamera;
+
+  /// No description provided for @sessErrCameraStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera stopped. Turn the facecam off and on again.'**
+  String get sessErrCameraStopped;
+
+  /// No description provided for @sessErrNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA isn\'t ready to record yet. Try again in a moment.'**
+  String get sessErrNotReady;
+
+  /// No description provided for @sessNotesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sessNotesHeader;
+
+  /// No description provided for @sessNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and notes from everyone appear here.'**
+  String get sessNoNotes;
+
+  /// No description provided for @sessNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note'**
+  String get sessNoteLabel;
+
+  /// No description provided for @sessSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sessSend;
+
+  /// No description provided for @sessRaiseHand.
+  ///
+  /// In en, this message translates to:
+  /// **'✋ Raise hand'**
+  String get sessRaiseHand;
+
+  /// No description provided for @sessRaisedHand.
+  ///
+  /// In en, this message translates to:
+  /// **'✋ raised a hand'**
+  String get sessRaisedHand;
+
+  /// No description provided for @sessEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get sessEnd;
+
+  /// No description provided for @sessLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave session'**
+  String get sessLeave;
+
+  /// No description provided for @sessClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get sessClose;
+
+  /// No description provided for @sessHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get sessHost;
+
+  /// No description provided for @sessRecordingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get sessRecordingBadge;
+
+  /// No description provided for @sessRecordingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording started.'**
+  String get sessRecordingStarted;
+
+  /// No description provided for @sessRecordingStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording stopped.'**
+  String get sessRecordingStopped;
+
+  /// No description provided for @sessInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'parabola-session://…'**
+  String get sessInviteHint;
+
+  /// No description provided for @sessRecordingFileName.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA recording'**
+  String get sessRecordingFileName;
+
+  /// No description provided for @sessNoteFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: '**
+  String sessNoteFrom(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -88,8 +88,7 @@ fn mul(a: u8, b: u8) -> u8 {
 }
 
 fn div(a: u8, b: u8) -> u8 {
-    assert!(b != 0);
-    if a == 0 {
+    if a == 0 || b == 0 {
         return 0;
     }
     let g = gf();
@@ -106,16 +105,21 @@ fn poly_eval(p: &[u8], x: u8) -> u8 {
 }
 
 fn rs_encode(data: &[u8; K]) -> [u8; N] {
-    // Generator (x - a^0)(x - a^1)...(x - a^4), highest power first.
-    let mut g = vec![1u8];
-    for i in 0..(N - K) {
-        let mut next = vec![0u8; g.len() + 1];
-        for (j, &c) in g.iter().enumerate() {
-            next[j] ^= c;
-            next[j + 1] ^= mul(c, alpha_pow(i));
+    // Generator (x - a^0)(x - a^1)...(x - a^4), highest power first; built once.
+    static GEN: std::sync::OnceLock<[u8; N - K + 1]> = std::sync::OnceLock::new();
+    let g = GEN.get_or_init(|| {
+        let mut g = [0u8; N - K + 1];
+        g[0] = 1;
+        for i in 0..(N - K) {
+            let mut next = [0u8; N - K + 1];
+            for j in 0..=i {
+                next[j] ^= g[j];
+                next[j + 1] ^= mul(g[j], alpha_pow(i));
+            }
+            g = next;
         }
-        g = next;
-    }
+        g
+    });
     let mut rem = [0u8; N];
     rem[..K].copy_from_slice(data);
     for i in 0..K {
@@ -135,7 +139,10 @@ fn rs_encode(data: &[u8; K]) -> [u8; N] {
 /// Corrects up to two symbol errors; `None` if the word is beyond repair.
 fn rs_decode(word: &[u8; N]) -> Option<[u8; K]> {
     let nsym = N - K;
-    let synd: Vec<u8> = (0..nsym).map(|j| poly_eval(word, alpha_pow(j))).collect();
+    let mut synd = [0u8; N - K];
+    for (j, s) in synd.iter_mut().enumerate() {
+        *s = poly_eval(word, alpha_pow(j));
+    }
     let mut fixed = *word;
     if synd.iter().any(|&s| s != 0) {
         // Berlekamp–Massey; polynomials lowest power first.
@@ -176,7 +183,7 @@ fn rs_decode(word: &[u8; N]) -> Option<[u8; K]> {
             return None;
         }
         // Omega = S(x) * Lambda(x) mod x^nsym.
-        let mut omega = vec![0u8; nsym];
+        let mut omega = [0u8; N - K];
         for (i, &s) in synd.iter().enumerate() {
             for (j, &lc) in lambda.iter().enumerate() {
                 if i + j < nsym {
@@ -541,7 +548,7 @@ struct Blob {
     ay: f64,
     sd_major: f64,
     sd_minor: f64,
-    pixels: Vec<(f64, f64)>,
+    pixels: Vec<(u32, u32)>,
 }
 
 fn blobs(img: &image::GrayImage, thresh: u8, dark_fg: bool) -> Vec<Blob> {
@@ -560,7 +567,7 @@ fn blobs(img: &image::GrayImage, thresh: u8, dark_fg: bool) -> Vec<Blob> {
             stack.push((sx, sy));
             let mut px = Vec::new();
             while let Some((x, y)) = stack.pop() {
-                px.push((x as f64, y as f64));
+                px.push((x, y));
                 for (nx, ny) in [
                     (x.wrapping_sub(1), y),
                     (x + 1, y),
@@ -580,10 +587,11 @@ fn blobs(img: &image::GrayImage, thresh: u8, dark_fg: bool) -> Vec<Blob> {
                 continue;
             }
             let n = px.len() as f64;
-            let (cx, cy) = px.iter().fold((0.0, 0.0), |a, p| (a.0 + p.0, a.1 + p.1));
+            let (cx, cy) = px.iter().fold((0.0, 0.0), |a, p| (a.0 + p.0 as f64, a.1 + p.1 as f64));
             let (cx, cy) = (cx / n, cy / n);
             let (mut sxx, mut syy, mut sxy) = (0.0, 0.0, 0.0);
             for &(x, y) in &px {
+                let (x, y) = (x as f64, y as f64);
                 sxx += (x - cx).powi(2);
                 syy += (y - cy).powi(2);
                 sxy += (x - cx) * (y - cy);
@@ -719,7 +727,7 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
         .filter_map(|r| {
             r.pixels
                 .iter()
-                .map(|&(x, y)| (x - center.0, y - center.1))
+                .map(|&(x, y)| (x as f64 - center.0, y as f64 - center.1))
                 .min_by(|a, b| (a.0.hypot(a.1)).total_cmp(&b.0.hypot(b.1)))
         })
         .collect();
@@ -737,7 +745,7 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
         .map(|r| {
             let (mut lo, mut hi) = (f64::MAX, 0f64);
             for &(x, y) in &r.pixels {
-                let (u, v) = map(x, y);
+                let (u, v) = map(x as f64, y as f64);
                 let d = u.hypot(v);
                 lo = lo.min(d);
                 hi = hi.max(d);
@@ -749,6 +757,9 @@ fn read_blobs(all: &[Blob]) -> Result<ChartCodeData, String> {
             (ang, lo, hi, wu.hypot(wv) * 12f64.sqrt())
         })
         .collect();
+    if measured.len() < 20 {
+        return Err("No Chart Code found in that picture.".into());
+    }
     measured.sort_by(|a, b| a.0.total_cmp(&b.0));
     let inner = median(measured.iter().map(|m| m.1).collect());
     let width = median(measured.iter().map(|m| m.3).collect());
@@ -868,12 +879,18 @@ fn ellipse_to_circle(pts: &[(f64, f64)]) -> Option<[[f64; 2]; 2]> {
 
 fn median(mut v: Vec<f64>) -> f64 {
     v.sort_by(|a, b| a.total_cmp(b));
-    v[v.len() / 2]
+    v.get(v.len() / 2).copied().unwrap_or(0.0)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn degenerate_inputs_do_not_panic() {
+        assert_eq!(median(vec![]), 0.0);
+        assert_eq!(div(5, 0), 0);
+    }
 
     fn sample() -> ChartCodeData {
         ChartCodeData {

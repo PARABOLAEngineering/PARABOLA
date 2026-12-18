@@ -252,6 +252,77 @@ pub fn eval_cheb3_batch4(
     scale_vel: f64,
     half_c0: bool,
 ) -> ([[f64; 3]; 4], [[f64; 3]; 4]) {
+    #[cfg(target_arch = "x86_64")]
+    if avx2_fma_enabled() {
+        return unsafe { eval_cheb3_batch4_avx2_fma(xs, cx, cy, cz, scale_vel, half_c0) };
+    }
+    eval_cheb3_batch4_scalar(xs, cx, cy, cz, scale_vel, half_c0)
+}
+
+/// One axis, 4 epochs in the 4 lanes; same operation order as the scalar kernel (bit-identical).
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn eval_cheb3_batch4_avx2_fma(
+    xs: [f64; 4],
+    cx: &[f64],
+    cy: &[f64],
+    cz: &[f64],
+    scale_vel: f64,
+    half_c0: bool,
+) -> ([[f64; 3]; 4], [[f64; 3]; 4]) {
+    use std::arch::x86_64::*;
+
+    let mut p_out = [[0.0f64; 3]; 4];
+    let mut v_out = [[0.0f64; 3]; 4];
+    let xv = unsafe { _mm256_loadu_pd(xs.as_ptr()) };
+    let two_x = _mm256_mul_pd(_mm256_set1_pd(2.0), xv);
+    let two = _mm256_set1_pd(2.0);
+    for (ax, coeffs) in [cx, cy, cz].iter().enumerate() {
+        let n = coeffs.len();
+        if n == 0 {
+            continue;
+        }
+        let c0 = _mm256_set1_pd(if half_c0 { 0.5 * coeffs[0] } else { coeffs[0] });
+        let mut b1 = _mm256_setzero_pd();
+        let mut b2 = _mm256_setzero_pd();
+        let mut v1 = _mm256_setzero_pd();
+        let mut v2 = _mm256_setzero_pd();
+        for k in (1..n).rev() {
+            let ck = _mm256_set1_pd(coeffs[k]);
+            let b = _mm256_fmadd_pd(two_x, b1, _mm256_sub_pd(ck, b2));
+            let v = _mm256_fmadd_pd(two_x, v1, _mm256_fmsub_pd(two, b1, v2));
+            b2 = b1;
+            b1 = b;
+            v2 = v1;
+            v1 = v;
+        }
+        let pos = _mm256_fmadd_pd(xv, b1, _mm256_sub_pd(c0, b2));
+        let vel = _mm256_mul_pd(
+            _mm256_fmadd_pd(xv, v1, _mm256_sub_pd(b1, v2)),
+            _mm256_set1_pd(scale_vel),
+        );
+        let mut p = [0.0f64; 4];
+        let mut v = [0.0f64; 4];
+        unsafe {
+            _mm256_storeu_pd(p.as_mut_ptr(), pos);
+            _mm256_storeu_pd(v.as_mut_ptr(), vel);
+        }
+        for i in 0..4 {
+            p_out[i][ax] = p[i];
+            v_out[i][ax] = v[i];
+        }
+    }
+    (p_out, v_out)
+}
+
+fn eval_cheb3_batch4_scalar(
+    xs: [f64; 4],
+    cx: &[f64],
+    cy: &[f64],
+    cz: &[f64],
+    scale_vel: f64,
+    half_c0: bool,
+) -> ([[f64; 3]; 4], [[f64; 3]; 4]) {
     let mut p_out = [[0.0f64; 3]; 4];
     let mut v_out = [[0.0f64; 3]; 4];
     for (ax, coeffs) in [cx, cy, cz].iter().enumerate() {
@@ -393,10 +464,12 @@ unsafe fn eval_cheb3_aos_avx2_fma(
     let mut v1 = _mm256_setzero_pd();
     let mut v2 = _mm256_setzero_pd();
 
+    // Every row is 32 bytes, so one check on the first row covers the whole slice.
+    let aligned = (c_aos.as_ptr() as usize) & 31 == 0;
     let mut k = n - 1;
     while k >= 1 {
         let ptr = c_aos[k].as_ptr();
-        let ck = if (ptr as usize) & 31 == 0 {
+        let ck = if aligned {
             unsafe { _mm256_load_pd(ptr) }
         } else {
             unsafe { _mm256_loadu_pd(ptr) }
@@ -411,7 +484,7 @@ unsafe fn eval_cheb3_aos_avx2_fma(
     }
 
     let c0_ptr = c_aos[0].as_ptr();
-    let mut c0 = if (c0_ptr as usize) & 31 == 0 {
+    let mut c0 = if aligned {
         unsafe { _mm256_load_pd(c0_ptr) }
     } else {
         unsafe { _mm256_loadu_pd(c0_ptr) }
@@ -497,10 +570,13 @@ unsafe fn eval_cheb3_aos_neon(
     ([p_xy[0], p_xy[1], pos_z], [d_xy[0], d_xy[1], vel_z])
 }
 
+/// Largest `ncf` the C entry points accept; real ephemeris series use at most 32.
+const MAX_FFI_NCF: c_int = 64;
+
 /// C-ABI compatible scalar Chebyshev evaluator (`half_c0 = true`: `0.5*c[0] + sum c[k] T_k(x)`).
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swi_echeb(x: f64, coef: *const f64, ncf: c_int) -> f64 {
-    if coef.is_null() || ncf <= 0 {
+    if coef.is_null() || ncf <= 0 || ncf > MAX_FFI_NCF {
         return 0.0;
     }
     let slice = unsafe { std::slice::from_raw_parts(coef, ncf as usize) };
@@ -510,7 +586,7 @@ pub unsafe extern "C" fn swi_echeb(x: f64, coef: *const f64, ncf: c_int) -> f64 
 /// C-ABI compatible scalar Chebyshev derivative evaluator (`d/dx`).
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn swi_edcheb(x: f64, coef: *const f64, ncf: c_int) -> f64 {
-    if coef.is_null() || ncf <= 0 {
+    if coef.is_null() || ncf <= 0 || ncf > MAX_FFI_NCF {
         return 0.0;
     }
     let slice = unsafe { std::slice::from_raw_parts(coef, ncf as usize) };
@@ -529,7 +605,7 @@ pub unsafe extern "C" fn swi_echeb3_simd(
     out_pos: *mut f64,
     out_vel: *mut f64,
 ) -> c_int {
-    if cx.is_null() || cy.is_null() || cz.is_null() || ncf <= 0 || half_seg_days == 0.0 {
+    if cx.is_null() || cy.is_null() || cz.is_null() || ncf <= 0 || ncf > MAX_FFI_NCF || half_seg_days == 0.0 {
         return -1;
     }
     let n = ncf as usize;
@@ -569,6 +645,34 @@ mod tests {
         let c3 = [1.0, 2.0, 3.0];
         assert!(eval_cheb_scalar(0.5, &c3, true).abs() < 1e-15);
         assert!((eval_dcheb_scalar(0.5, &c3) - 8.0).abs() < 1e-15);
+
+        let xs = [-0.95, -0.37, 0.5, 0.99];
+        for &half_c0 in &[false, true] {
+            for n in [0usize, 1, 2, 7] {
+                let (bp, bv) = eval_cheb3_batch4(xs, &cx[..n], &cy[..n], &cz[..n], 0.125, half_c0);
+                let (sp, sv) = eval_cheb3_batch4_scalar(xs, &cx[..n], &cy[..n], &cz[..n], 0.125, half_c0);
+                for i in 0..4 {
+                    if n > 0 {
+                        let (rp, rv) = eval_cheb3_pos_vel(xs[i], &cx[..n], &cy[..n], &cz[..n], 0.125, half_c0);
+                        for a in 0..3 {
+                            assert!((bp[i][a] - rp[a]).abs() < 1e-15);
+                            assert!((bv[i][a] - rv[a]).abs() < 1e-15);
+                        }
+                    }
+                    assert_eq!(bp[i], sp[i]);
+                    assert_eq!(bv[i], sv[i]);
+                }
+            }
+        }
+        // Oversized ncf from C is refused instead of building a slice past the buffer.
+        let c = [1.0f64; 4];
+        assert_eq!(unsafe { swi_echeb(0.5, c.as_ptr(), 1_000_000) }, 0.0);
+        assert_eq!(unsafe { swi_edcheb(0.5, c.as_ptr(), i32::MAX) }, 0.0);
+        let mut out = [0.0f64; 3];
+        assert_eq!(
+            unsafe { swi_echeb3_simd(0.5, c.as_ptr(), c.as_ptr(), c.as_ptr(), 1_000_000, 1.0, out.as_mut_ptr(), out.as_mut_ptr()) },
+            -1
+        );
 
         let aos: Vec<[f64; 4]> = (0..cx.len()).map(|k| [cx[k], cy[k], cz[k], 0.0]).collect();
         for &x in &[-0.95, -0.37, 0.0, 0.5, 0.99] {

@@ -32,6 +32,12 @@ entirely on the device:
   or to write a chart's person back to your contacts when you ask.
 - **Camera:** to scan PARABOLA QR codes and for the AR sky view. Images are
   processed on the device and not stored or sent.
+- **Camera and microphone for live sessions (desktop):** only while you have
+  the facecam or microphone switched on, to show your face over the chart and
+  to put you in a recording. Recordings capture PARABOLA's own window, need
+  everyone in the session to agree, and are saved only in your vault's
+  `recordings` folder (unencrypted). Sessions stay on this computer; nothing
+  is uploaded.
 - **Notifications and start at boot:** to deliver the astrological alerts you
   turn on, which are computed on the device.
 - **Local network (Wi-Fi, multicast):** to find your own devices and TVs for

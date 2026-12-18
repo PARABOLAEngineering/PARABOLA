@@ -60,6 +60,10 @@
 	<string>PARABOLA uses your location to make charts and sky views for where you are now, and to suggest a place when you add a chart.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>PARABOLA uses your location to make charts and sky views for where you are now, and to suggest a place when you add a chart.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>PARABOLA shows your camera in a bubble over the chart when you turn on the facecam, so it can appear in a recording you make. It is never sent anywhere.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PARABOLA records your voice with a screen recording only while you are recording. It is saved in your vault and never sent anywhere.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>PARABOLA can use a contact's name and address to make their chart, and can save people to your Contacts. It only does this when you ask.</string>
 	<key>NSHumanReadableCopyright</key>

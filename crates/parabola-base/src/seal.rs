@@ -50,7 +50,7 @@ pub fn mac(key: &[u8; 32], domain: &str, msg: &[u8]) -> [u8; 32] {
     *blake3::keyed_hash(&k, msg).as_bytes()
 }
 
-/// Constant-time MAC check.
+/// Constant-time MAC check (`blake3::Hash`'s `PartialEq` is documented constant-time).
 pub fn verify_mac(key: &[u8; 32], domain: &str, msg: &[u8], tag: &[u8]) -> bool {
     let Ok(tag) = <[u8; 32]>::try_from(tag) else {
         return false;
@@ -112,7 +112,7 @@ pub fn open(key: &[u8; 32], domain: &str, blob: &[u8]) -> Result<Zeroizing<Vec<u
         return Err(ERR.to_string());
     }
     let (nonce, ct) = blob[MAGIC.len()..].split_at(NONCE_LEN);
-    let framed = Zeroizing::new(
+    let mut framed = Zeroizing::new(
         XChaCha20Poly1305::new(key.into())
             .decrypt(XNonce::from_slice(nonce), Payload { msg: ct, aad: &aad(domain) })
             .map_err(|_| ERR.to_string())?,
@@ -122,7 +122,9 @@ pub fn open(key: &[u8; 32], domain: &str, blob: &[u8]) -> Result<Zeroizing<Vec<u
         .map(|b| u32::from_le_bytes(b.try_into().unwrap()) as usize)
         .filter(|l| 4 + l <= framed.len())
         .ok_or_else(|| ERR.to_string())?;
-    Ok(Zeroizing::new(framed[4..4 + len].to_vec()))
+    framed.truncate(4 + len);
+    framed.drain(..4);
+    Ok(framed)
 }
 
 /// What [`open_at`] found inside a location-bound blob.

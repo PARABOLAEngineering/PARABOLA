@@ -92,7 +92,7 @@ fn decode_base64_inner(raw: &str, lut: &[i8; 256], require_valid_pad: bool) -> R
         return Err("Invalid base64 padding".to_string());
     }
 
-    let mut out = Vec::with_capacity((payload.len() * 3) / 4);
+    let mut out = Vec::with_capacity(payload.len() / 4 * 3 + 3);
     let mut i = 0usize;
     while i + 4 <= payload.len() {
         let a = lut[payload[i] as usize];

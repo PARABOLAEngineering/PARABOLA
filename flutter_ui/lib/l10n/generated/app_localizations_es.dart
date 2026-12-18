@@ -14650,4 +14650,246 @@ class AppLocalizationsEs extends AppLocalizations {
   String toolZrAge(int from, int to) {
     return 'De $from a $to años';
   }
+
+  @override
+  String get sessTitle => 'Sesión en vivo';
+
+  @override
+  String get sessEntrySub => 'Miren cartas juntos o graba un video';
+
+  @override
+  String get sessIntro =>
+      'Miren una carta juntos: tú compartes la carta y el momento, todos señalan y conversan sobre ella, y puedes grabarlo con tu cara en una esquina. Por ahora los invitados se unen en este dispositivo; unirse desde otros dispositivos llegará pronto.';
+
+  @override
+  String sessHostingSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hay $count personas.',
+      one: 'Hay 1 persona.',
+      zero: 'Aún no se ha unido nadie.',
+    );
+    return 'Eres el anfitrión. $_temp0';
+  }
+
+  @override
+  String get sessGuestSub =>
+      'Estás siguiendo la carta del anfitrión. Tu puntero y tus notas se comparten con todos.';
+
+  @override
+  String get sessEnded => 'Esta sesión ha terminado.';
+
+  @override
+  String get sessHostHeader => 'Organiza una sesión';
+
+  @override
+  String get sessTitleLabel => 'Nombre de la sesión';
+
+  @override
+  String get sessTitleHint =>
+      'Clase del martes, charla del retorno de Saturno…';
+
+  @override
+  String get sessStart => 'Empezar sesión';
+
+  @override
+  String get sessJoinHeader => 'Únete a una sesión';
+
+  @override
+  String get sessInviteLabel => 'Enlace de invitación';
+
+  @override
+  String get sessYourName => 'Tu nombre';
+
+  @override
+  String get sessConsentTitle => 'Acepto que me graben';
+
+  @override
+  String get sessConsentSub =>
+      'El anfitrión solo puede grabar cuando todos han aceptado. Puedes cambiar de opinión cuando quieras.';
+
+  @override
+  String get sessConsentWithdrawSub =>
+      'Si lo desactivas, cualquier grabación se detiene al instante.';
+
+  @override
+  String get sessJoin => 'Unirme';
+
+  @override
+  String get sessGuest => 'Invitado';
+
+  @override
+  String get sessInviteHeader => 'Invita a alguien';
+
+  @override
+  String get sessGuestNameLabel => 'Su nombre';
+
+  @override
+  String get sessMakeInvite => 'Crear invitación';
+
+  @override
+  String get sessInviteCopied =>
+      'Enlace copiado. Sirve solo para esta persona hasta que termine la sesión.';
+
+  @override
+  String get sessCopyInvite => 'Copiar enlace de invitación';
+
+  @override
+  String get sessInviteNote =>
+      'Cada invitación es para una persona y deja de funcionar al terminar la sesión. Por ahora, los invitados se unen en este dispositivo.';
+
+  @override
+  String get sessPeopleHeader => 'Personas';
+
+  @override
+  String get sessNobodyYet => 'Aún no has invitado a nadie.';
+
+  @override
+  String get sessHere => 'Presente';
+
+  @override
+  String get sessInvited => 'Invitado';
+
+  @override
+  String get sessAgreedToRecording => 'Aceptó la grabación';
+
+  @override
+  String sessRemoveNamed(String name) {
+    return 'Quitar a $name';
+  }
+
+  @override
+  String sessWaitingConsent(String names) {
+    return 'La grabación espera el sí de $names.';
+  }
+
+  @override
+  String get sessRecordHeader => 'Grabar';
+
+  @override
+  String get sessRecordSub =>
+      'Graba solo la ventana de PARABOLA, nunca otras apps ni notificaciones. Los videos se guardan en la carpeta de grabaciones de tu bóveda.';
+
+  @override
+  String get sessRecordUnsupported =>
+      'Por ahora, grabar desde PARABOLA funciona en computadoras. En un teléfono, usa su propio grabador de pantalla.';
+
+  @override
+  String get sessFacecam => 'Cámara';
+
+  @override
+  String get sessFacecamSub =>
+      'Tu cámara en una burbuja sobre la carta. Arrástrala donde quieras; aparece en la grabación.';
+
+  @override
+  String get sessFacecamLabel => 'Tu cámara';
+
+  @override
+  String get sessFacecamHint => 'Arrastra para mover';
+
+  @override
+  String get sessFacecamSize => 'Tamaño de la cámara';
+
+  @override
+  String sessFacecamSizeValue(int px) {
+    return '$px píxeles';
+  }
+
+  @override
+  String get sessShapeRound => 'Círculo';
+
+  @override
+  String get sessShapeFrame => 'Marco';
+
+  @override
+  String get sessMicrophone => 'Micrófono';
+
+  @override
+  String get sessRecordSession => 'Grabar sesión';
+
+  @override
+  String get sessRecord => 'Grabar';
+
+  @override
+  String get sessStopRecording => 'Detener grabación';
+
+  @override
+  String sessSaved(String path) {
+    return 'Guardado en $path';
+  }
+
+  @override
+  String get sessErrNothingRecorded =>
+      'No se grabó nada. Comprueba que ffmpeg esté instalado.';
+
+  @override
+  String get sessErrInvalidInvite =>
+      'Eso no es una invitación de PARABOLA para este dispositivo. Pide al anfitrión un enlace nuevo.';
+
+  @override
+  String get sessErrNoFfmpeg =>
+      'Para grabar hace falta ffmpeg. Instálalo, por ejemplo con tu gestor de paquetes, y vuelve a intentarlo.';
+
+  @override
+  String get sessErrNoCamera =>
+      'No se encontró ninguna cámara. Conecta una o comprueba que PARABOLA pueda usarla.';
+
+  @override
+  String get sessErrCameraStopped =>
+      'La cámara se detuvo. Apaga y vuelve a encender la cámara.';
+
+  @override
+  String get sessErrNotReady =>
+      'PARABOLA aún no está listo para grabar. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get sessNotesHeader => 'Notas';
+
+  @override
+  String get sessNoNotes => 'Aquí aparecen las preguntas y notas de todos.';
+
+  @override
+  String get sessNoteLabel => 'Escribe una nota';
+
+  @override
+  String get sessSend => 'Enviar';
+
+  @override
+  String get sessRaiseHand => '✋ Levantar la mano';
+
+  @override
+  String get sessRaisedHand => '✋ levantó la mano';
+
+  @override
+  String get sessEnd => 'Terminar sesión';
+
+  @override
+  String get sessLeave => 'Salir de la sesión';
+
+  @override
+  String get sessClose => 'Cerrar';
+
+  @override
+  String get sessHost => 'Anfitrión';
+
+  @override
+  String get sessRecordingBadge => 'Grabando';
+
+  @override
+  String get sessRecordingStarted => 'Grabación iniciada.';
+
+  @override
+  String get sessRecordingStopped => 'Grabación detenida.';
+
+  @override
+  String get sessInviteHint => 'parabola-session://…';
+
+  @override
+  String get sessRecordingFileName => 'Grabación de PARABOLA';
+
+  @override
+  String sessNoteFrom(String name) {
+    return '$name: ';
+  }
 }

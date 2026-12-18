@@ -9,7 +9,7 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
 use crate::bindings::{
     SE_EARTH, SE_JUPITER, SE_MARS, SE_MERCURY, SE_MOON, SE_NEPTUNE, SE_SATURN, SE_SUN,
@@ -57,6 +57,8 @@ pub struct MpcorbCatalog {
     pub numbered: u32,
     pub build_date: u32,
     pub path: String,
+    /// (record index, lowercased name) of every named object, built on the first search.
+    names: OnceLock<Vec<(u32, Box<str>)>>,
 }
 
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
@@ -96,7 +98,8 @@ impl MpcorbCatalog {
         let count = u32_at(b, 20) as usize;
         let strings_off = u64::from_le_bytes(b[40..48].try_into().unwrap()) as usize;
         let strings_len = u64::from_le_bytes(b[48..56].try_into().unwrap()) as usize;
-        if HEADER + count * REC != strings_off || strings_off + strings_len != b.len() {
+        let recs_end = count.checked_mul(REC).and_then(|n| n.checked_add(HEADER));
+        if recs_end != Some(strings_off) || strings_off.checked_add(strings_len) != Some(b.len()) {
             return Err(format!("{} is truncated or corrupt", path.display()));
         }
         Ok(Self {
@@ -107,6 +110,7 @@ impl MpcorbCatalog {
             build_date: u32_at(b, 60),
             path: path.display().to_string(),
             map,
+            names: OnceLock::new(),
         })
     }
 
@@ -114,6 +118,7 @@ impl MpcorbCatalog {
         self.count
     }
 
+    /// Callers keep `idx < self.count`, which `open` proved fits inside the file.
     fn rec(&self, idx: usize) -> &[u8] {
         &self.map.as_slice()[HEADER + idx * REC..HEADER + (idx + 1) * REC]
     }
@@ -128,7 +133,7 @@ impl MpcorbCatalog {
         }
         let s = &self.map.as_slice()[self.strings_off..];
         let at = off as usize;
-        let n = s[at] as usize;
+        let n = *s.get(at)? as usize;
         s.get(at + 1..at + 1 + n).map(|b| String::from_utf8_lossy(b).into_owned())
     }
 
@@ -149,9 +154,14 @@ impl MpcorbCatalog {
         None
     }
 
-    pub fn object(&self, idx: usize) -> MpcorbObject {
+    /// `None` when `idx` is out of range or the record's key cannot be a body id.
+    pub fn object(&self, idx: usize) -> Option<MpcorbObject> {
+        if idx >= self.count {
+            return None;
+        }
         let r = self.rec(idx);
         let key = u32_at(r, 0);
+        let body_id = i32::try_from(crate::bindings::SE_AST_OFFSET.checked_add(key)?).ok()?;
         let ang = |o: usize| u32_at(r, o) as f64 / 1e5;
         let h = i16::from_le_bytes([r[36], r[37]]);
         let name = self.string(u32_at(r, 40));
@@ -162,9 +172,9 @@ impl MpcorbCatalog {
             (None, Some(num)) => format!("({num}) {designation}"),
             (None, None) => designation.clone(),
         };
-        MpcorbObject {
+        Some(MpcorbObject {
             key,
-            body_id: (crate::bindings::SE_AST_OFFSET + key) as i32,
+            body_id,
             number,
             name,
             designation,
@@ -180,11 +190,11 @@ impl MpcorbCatalog {
             orbit_type: ORBIT_TYPES.get(r[38] as usize).copied().unwrap_or("Other").to_string(),
             neo: r[39] & 1 != 0,
             pha: r[39] & 2 != 0,
-        }
+        })
     }
 
     pub fn lookup(&self, key: u32) -> Option<MpcorbObject> {
-        self.index_of(key).map(|i| self.object(i))
+        self.index_of(key).and_then(|i| self.object(i))
     }
 
     /// Number ("433", "#433", "(433)"), designation ("2024 AB12") or part of a name.
@@ -201,18 +211,18 @@ impl MpcorbCatalog {
         }
         let ql = q.to_lowercase();
         if ql.len() >= 2 {
-            for idx in 0..self.count {
+            let names = self.names.get_or_init(|| {
+                (0..self.count)
+                    .filter_map(|i| Some((i as u32, self.string(u32_at(self.rec(i), 40))?.to_lowercase().into())))
+                    .collect()
+            });
+            for (idx, name) in names {
                 if out.len() >= limit {
                     break;
                 }
-                let off = u32_at(self.rec(idx), 40);
-                if off == u32::MAX {
-                    continue;
-                }
-                if self.string(off).is_some_and(|n| n.to_lowercase().contains(&ql))
-                    && !out.iter().any(|o| o.key == self.key_at(idx))
-                {
-                    out.push(self.object(idx));
+                let idx = *idx as usize;
+                if name.contains(&ql) && !out.iter().any(|o| o.key == self.key_at(idx)) {
+                    out.extend(self.object(idx));
                 }
             }
         }
@@ -288,10 +298,10 @@ pub fn default_dlc_dir() -> PathBuf {
 
 /// The mounted catalogue, finding one on first use.
 pub fn catalog() -> Option<Arc<MpcorbCatalog>> {
-    if let Some(c) = CATALOG.read().unwrap().as_ref() {
+    if let Some(c) = CATALOG.read().unwrap_or_else(|e| e.into_inner()).as_ref() {
         return Some(c.clone());
     }
-    let mut searched = SEARCHED.lock().unwrap();
+    let mut searched = SEARCHED.lock().unwrap_or_else(|e| e.into_inner());
     if !*searched {
         *searched = true;
         for p in candidates() {
@@ -300,22 +310,22 @@ pub fn catalog() -> Option<Arc<MpcorbCatalog>> {
             }
         }
     }
-    CATALOG.read().unwrap().clone()
+    CATALOG.read().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
 /// Mounts `path` as the catalogue, replacing any other.
 pub fn mount(path: &Path) -> Result<Arc<MpcorbCatalog>, String> {
     let cat = Arc::new(MpcorbCatalog::open(path)?);
-    *CATALOG.write().unwrap() = Some(cat.clone());
-    *STATES.lock().unwrap() = None;
+    *CATALOG.write().unwrap_or_else(|e| e.into_inner()) = Some(cat.clone());
+    *STATES.lock().unwrap_or_else(|e| e.into_inner()) = None;
     Ok(cat)
 }
 
 /// Releases the catalogue (before replacing its file on disk).
 pub fn unmount() {
-    *CATALOG.write().unwrap() = None;
-    *SEARCHED.lock().unwrap() = true;
-    *STATES.lock().unwrap() = None;
+    *CATALOG.write().unwrap_or_else(|e| e.into_inner()) = None;
+    *SEARCHED.lock().unwrap_or_else(|e| e.into_inner()) = true;
+    *STATES.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 // ── Orbit propagation ─────────────────────────────────────────────────────────
@@ -366,16 +376,35 @@ fn planet_helio(blob: &crate::blob::EpheBlob, ipl: u32, t: f64, sun: [f64; 3]) -
         .ok_or_else(|| format!("JD {t:.1} is outside the loaded planetary ephemeris"))
 }
 
-fn deriv(blob: &crate::blob::EpheBlob, t: f64, y: &State) -> Result<State, String> {
-    let sun = crate::spk::eval_planet_in_blob(blob, SE_SUN as i32, t)
-        .map(|(p, _)| p)
-        .ok_or_else(|| format!("JD {t:.1} is outside the loaded planetary ephemeris"))?;
+/// Sun and perturber heliocentric positions at one time. They do not depend on the
+/// asteroid, and Dormand-Prince asks for the same time twice per step (stages 5 and 7).
+type Perturbers = Option<(f64, [[f64; 3]; 9])>;
+
+fn perturbers_at<'a>(
+    blob: &crate::blob::EpheBlob,
+    t: f64,
+    cache: &'a mut Perturbers,
+) -> Result<&'a [[f64; 3]; 9], String> {
+    if cache.as_ref().map(|c| c.0) != Some(t) {
+        let sun = crate::spk::eval_planet_in_blob(blob, SE_SUN as i32, t)
+            .map(|(p, _)| p)
+            .ok_or_else(|| format!("JD {t:.1} is outside the loaded planetary ephemeris"))?;
+        let mut pos = [[0.0; 3]; 9];
+        for (slot, (ipl, _)) in pos.iter_mut().zip(PERTURBERS) {
+            *slot = planet_helio(blob, ipl, t, sun)?;
+        }
+        *cache = Some((t, pos));
+    }
+    Ok(&cache.as_ref().expect("just filled").1)
+}
+
+fn deriv(blob: &crate::blob::EpheBlob, t: f64, y: &State, cache: &mut Perturbers) -> Result<State, String> {
+    let pos = perturbers_at(blob, t, cache)?;
     let r = [y[0], y[1], y[2]];
     let r3 = (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).powf(1.5);
     let mut acc = [-GM_SUN * r[0] / r3, -GM_SUN * r[1] / r3, -GM_SUN * r[2] / r3];
-    for (ipl, ratio) in PERTURBERS {
+    for ((_, ratio), &p) in PERTURBERS.iter().zip(pos) {
         let gm = GM_SUN / ratio;
-        let p = planet_helio(blob, ipl, t, sun)?;
         let d = [p[0] - r[0], p[1] - r[1], p[2] - r[2]];
         let d3 = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).powf(1.5);
         let p3 = (p[0] * p[0] + p[1] * p[1] + p[2] * p[2]).powf(1.5);
@@ -406,7 +435,8 @@ fn integrate(blob: &crate::blob::EpheBlob, t0: f64, y0: State, t1: f64) -> Resul
     let dir = if t1 >= t0 { 1.0 } else { -1.0 };
     let (mut t, mut y) = (t0, y0);
     let mut h = dir * 2.0_f64.min((t1 - t0).abs()).max(1e-6);
-    let mut k1 = deriv(blob, t, &y)?;
+    let mut cache: Perturbers = None;
+    let mut k1 = deriv(blob, t, &y, &mut cache)?;
     let mut steps = 0u32;
     while (t1 - t) * dir > 1e-9 {
         steps += 1;
@@ -426,7 +456,7 @@ fn integrate(blob: &crate::blob::EpheBlob, t0: f64, y0: State, t1: f64) -> Resul
             }
             if s == 5 {
                 // Stage 7 is evaluated at the 5th-order solution (FSAL).
-                k[6] = deriv(blob, t + h, &ys)?;
+                k[6] = deriv(blob, t + h, &ys, &mut cache)?;
                 let mut err = 0.0f64;
                 for i in 0..6 {
                     let ei = h * (0..7).map(|j| E[j] * k[j][i]).sum::<f64>();
@@ -442,15 +472,16 @@ fn integrate(blob: &crate::blob::EpheBlob, t0: f64, y0: State, t1: f64) -> Resul
                 h *= factor;
                 break;
             }
-            k[s + 1] = deriv(blob, t + C[s] * h, &ys)?;
+            k[s + 1] = deriv(blob, t + C[s] * h, &ys, &mut cache)?;
         }
     }
     Ok(y)
 }
 
-/// Last integrated state per object, so the nearby times a chart asks for (light-time,
-/// speed) start from there instead of from the catalogue epoch.
-static STATES: Mutex<Option<HashMap<u32, (f64, State)>>> = Mutex::new(None);
+/// The last few integrated states per object, so the nearby times a chart asks for
+/// (light-time, speed, several dates) start from the closest one instead of the epoch.
+static STATES: Mutex<Option<HashMap<u32, Vec<(f64, State)>>>> = Mutex::new(None);
+const STATES_PER_KEY: usize = 4;
 
 /// Heliocentric ICRS position (AU) and velocity (AU/day) of catalogue object `key` at TDB.
 pub fn helio_icrs(key: u32, jd_tdb: f64) -> Result<([f64; 3], [f64; 3]), String> {
@@ -462,19 +493,26 @@ pub fn helio_icrs(key: u32, jd_tdb: f64) -> Result<([f64; 3], [f64; 3]), String>
     crate::blob::ensure_auto_mounted(None);
     let blob = crate::blob::mounted_blob().ok_or("Ephemeris blob not mounted")?;
     let (t0, y0) = {
-        let g = STATES.lock().unwrap();
-        match g.as_ref().and_then(|m| m.get(&key)) {
-            Some(&(tc, yc)) if (jd_tdb - tc).abs() < (jd_tdb - obj.epoch_jd).abs() => (tc, yc),
+        let g = STATES.lock().unwrap_or_else(|e| e.into_inner());
+        let nearest = g.as_ref().and_then(|m| m.get(&key)).and_then(|v| {
+            v.iter().copied().min_by(|a, b| (jd_tdb - a.0).abs().total_cmp(&(jd_tdb - b.0).abs()))
+        });
+        match nearest {
+            Some((tc, yc)) if (jd_tdb - tc).abs() < (jd_tdb - obj.epoch_jd).abs() => (tc, yc),
             _ => (obj.epoch_jd, elements_to_state(&obj)?),
         }
     };
     let y = integrate(blob, t0, y0, jd_tdb)?;
-    let mut g = STATES.lock().unwrap();
+    let mut g = STATES.lock().unwrap_or_else(|e| e.into_inner());
     let m = g.get_or_insert_with(HashMap::new);
     if m.len() > 50_000 {
         m.clear();
     }
-    m.insert(key, (jd_tdb, y));
+    let v = m.entry(key).or_default();
+    if v.len() >= STATES_PER_KEY {
+        v.remove(0);
+    }
+    v.push((jd_tdb, y));
     Ok(([y[0], y[1], y[2]], [y[3], y[4], y[5]]))
 }
 
@@ -488,6 +526,90 @@ mod tests {
         assert_eq!(provisional_code("2024 AB12"), Some((((224 * 24) * 25) + 1) * 1000 + 12));
         assert_eq!(provisional_code("2040 P-L"), None);
         assert_eq!(provisional_code("2024 IA1"), None, "no I half-month");
+    }
+
+    #[test]
+    fn crafted_header_is_refused_not_wrapped() {
+        let mut b = vec![0u8; HEADER + 16];
+        b[..16].copy_from_slice(MAGIC);
+        b[16..20].copy_from_slice(&1u32.to_le_bytes());
+        b[24..28].copy_from_slice(&(REC as u32).to_le_bytes());
+        // 0x0555_5556 * 48 wraps a 32-bit usize to 16, so the old check passed on such targets.
+        b[20..24].copy_from_slice(&0x0555_5556u32.to_le_bytes());
+        b[40..48].copy_from_slice(&(HEADER as u64).to_le_bytes());
+        b[48..56].copy_from_slice(&16u64.to_le_bytes());
+        let p = std::env::temp_dir().join(format!("parabola_bad_mpcorb_{}.bin", std::process::id()));
+        std::fs::write(&p, &b).unwrap();
+        let r = MpcorbCatalog::open(&p);
+        let _ = std::fs::remove_file(&p);
+        assert!(r.is_err());
+    }
+
+    #[test]
+    fn out_of_range_object_is_none() {
+        let Some(cat) = catalog() else { return };
+        assert!(cat.object(cat.len()).is_none());
+        assert!(cat.object(usize::MAX).is_none());
+        assert!(cat.object(0).is_some());
+    }
+
+    /// The lazy name index must give the same hits, in the same order, as scanning every record.
+    #[test]
+    fn indexed_search_matches_a_full_scan() {
+        let Some(cat) = catalog() else { return };
+        let naive = |q: &str, limit: usize| -> Vec<u32> {
+            let ql = q.trim().to_lowercase();
+            let mut out = Vec::new();
+            for idx in 0..cat.len() {
+                if out.len() >= limit {
+                    break;
+                }
+                let off = u32_at(cat.rec(idx), 40);
+                if off != u32::MAX && cat.string(off).is_some_and(|n| n.to_lowercase().contains(&ql)) {
+                    out.push(cat.key_at(idx));
+                }
+            }
+            out
+        };
+        for q in ["ceres", "VES", "ta", "eri", "nessus", "zzzzqq", "a b", "ö", "pal", "Hygiea"] {
+            // Names only: a query that is also a number or designation prepends exact matches.
+            let got: Vec<u32> = cat.search(q, 40).iter().map(|o| o.key).collect();
+            assert_eq!(got, naive(q, 40), "query {q:?}");
+        }
+    }
+
+    /// Cached perturbers and several cached states per object must reproduce a cold integration.
+    #[test]
+    fn cached_integration_matches_cold_run() {
+        if catalog().is_none() {
+            return;
+        }
+        crate::blob::ensure_auto_mounted(None);
+        let Some(blob) = crate::blob::mounted_blob() else { return };
+        let key = 1234u32;
+        let obj = catalog().unwrap().lookup(key).unwrap();
+        let t = obj.epoch_jd + 4000.0;
+        let y0 = elements_to_state(&obj).unwrap();
+        // Perturber cache: a reused cache gives the same acceleration as a fresh one.
+        let mut shared: Perturbers = None;
+        let a = deriv(blob, t, &y0, &mut shared).unwrap();
+        let b = deriv(blob, t, &y0, &mut shared).unwrap();
+        let c = deriv(blob, t, &y0, &mut None).unwrap();
+        assert_eq!(a, b);
+        assert_eq!(a, c);
+        // State cache: warm several nearby times, then ask again.
+        *STATES.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        let cold = helio_icrs(key, t).unwrap();
+        *STATES.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        for dt in [-900.0, 1500.0, 3000.0, 3800.0] {
+            helio_icrs(key, obj.epoch_jd + 4000.0 + dt).unwrap();
+        }
+        let warm = helio_icrs(key, t).unwrap();
+        // Restarting from another cached state differs only by the integrator's own tolerance
+        // (RTOL 1e-11, so a few 1e-12 AU), the same spread the single-state cache always had.
+        for i in 0..3 {
+            assert!((cold.0[i] - warm.0[i]).abs() < 1e-10, "pos[{i}] {} vs {}", cold.0[i], warm.0[i]);
+        }
     }
 
     #[test]
@@ -534,7 +656,7 @@ mod jpl_agreement {
             for year in [1900.0, 1950.0, 1990.0, 2000.0, 2026.0, 2050.0, 2100.0] {
                 let jd = 2451545.0 + (year - 2000.0) * 365.25;
                 let started = std::time::Instant::now();
-                *STATES.lock().unwrap() = None;
+                *STATES.lock().unwrap_or_else(|e| e.into_inner()) = None;
                 let (p, _) = helio_icrs(mpc, jd).unwrap();
                 let ms = started.elapsed().as_secs_f64() * 1e3;
                 let (j, _) = crate::spk::eval_ast300_helio_icrs(mpc, jd).unwrap();
