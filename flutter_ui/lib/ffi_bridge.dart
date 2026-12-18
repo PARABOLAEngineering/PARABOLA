@@ -3370,6 +3370,8 @@ class ParabolaBridge {
     required double jdUt,
     int? bodyId,
     List<int> bodyIds = const [],
+    double? lat,
+    double? lon,
   }) =>
       _dispatchList(
         {
@@ -3377,6 +3379,8 @@ class ParabolaBridge {
             'jd_ut': jdUt,
             'body_id': ?bodyId,
             if (bodyIds.isNotEmpty) 'body_ids': bodyIds,
+            'lat': ?lat,
+            'lon': ?lon,
           },
         },
         'PlanetaryPhenomenaResult',

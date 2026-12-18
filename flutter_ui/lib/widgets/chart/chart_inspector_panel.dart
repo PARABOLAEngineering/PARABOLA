@@ -571,18 +571,29 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
   Map<String, dynamic>? _pheno;
   int? _phenoBodyId;
   double? _phenoJdUt;
+  double? _phenoLat;
+  double? _phenoLon;
 
   void _refreshPhenomenaIfNeeded() {
     final bodyId = (widget.planet['id'] as num?)?.toInt();
-    if (_phenoBodyId == bodyId && _phenoJdUt == widget.jdUt) return;
+    if (_phenoBodyId == bodyId &&
+        _phenoJdUt == widget.jdUt &&
+        _phenoLat == widget.lat &&
+        _phenoLon == widget.lon) {
+      return;
+    }
     _phenoBodyId = bodyId;
     _phenoJdUt = widget.jdUt;
+    _phenoLat = widget.lat;
+    _phenoLon = widget.lon;
     Map<String, dynamic>? next;
     if (bodyId != null && ParabolaBridge.isAvailable) {
       try {
         final list = ParabolaBridge().getPlanetaryPhenomena(
           jdUt: widget.jdUt,
           bodyId: bodyId,
+          lat: widget.lat,
+          lon: widget.lon,
         );
         if (list.isNotEmpty) next = list.first;
       } catch (_) {}
@@ -627,6 +638,12 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
         .map((e) => e.toString())
         .toList();
     final houseNum = (house as num?)?.toInt() ?? 0;
+    // Latitude-aware house, shown only when it differs from the ecliptic one.
+    final mundo = (planet['houseInMundo'] as num?)?.toDouble();
+    final mundoHouse = mundo?.floor();
+    final mundoNote = (mundoHouse != null && houseNum > 0 && mundoHouse != houseNum)
+        ? ' (${l10n.chartHouseInMundo(formatDecimal(mundo!, 2))})'
+        : '';
     final lon = (planet['lon'] as num?)?.toDouble();
     final sabian = lon != null ? resolveSabianSummaryForLon(lon) : null;
     final normLon = lon != null ? (((lon % 360.0) + 360.0) % 360.0) : 0.0;
@@ -710,7 +727,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                           fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      '${houseNum > 0 ? l10n.chartHouseN('$houseNum') : l10n.chartStageHouseless} • ${l10n.chartSpeed('${speed >= 0 ? "+" : ""}${formatDecimal(speed, 4)}')}'
+                      '${houseNum > 0 ? l10n.chartHouseN('$houseNum') : l10n.chartStageHouseless}$mundoNote • ${l10n.chartSpeed('${speed >= 0 ? "+" : ""}${formatDecimal(speed, 4)}')}'
                       '${uncSpan >= 0.4 ? " • ±${(uncSpan / 2).toStringAsFixed(1)}°" : ""}',
                       style: TextStyle(
                           color: AppTheme.textMuted, fontSize: 11),
@@ -862,6 +879,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
               );
             },
           ),
+          if (pheno != null) SkyVisibilityLine(pheno: pheno),
           Wrap(
             spacing: 6,
             runSpacing: 6,

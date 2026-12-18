@@ -296,6 +296,9 @@ pub struct AnalyzedPlanet {
     /// Set only in Actual-Sky mode: the IAU constellation this body is in.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub constellation: Option<crate::constellations::ConstellationPlacement>,
+    /// Latitude-aware (in mundo) fractional house, e.g. 7.43. Tropical geocentric charts only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub house_in_mundo: Option<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1124,6 +1127,7 @@ mod moiety_tests {
             d60_deity: None,
             d60_is_benefic: None,
             constellation: None,
+            house_in_mundo: None,
         }
     }
 

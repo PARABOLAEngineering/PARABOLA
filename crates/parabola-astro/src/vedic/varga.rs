@@ -335,6 +335,7 @@ pub fn project_analysis_to_varga(
                 d60_deity: d60_deity.map(|(nm, _)| nm.to_string()),
                 d60_is_benefic: d60_deity.map(|(_, b)| b),
                 constellation: None,
+                house_in_mundo: None,
             }
         })
         .collect();

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14973,5 +14972,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String featSkyPlaceNote(Object place) {
     return 'La visibilidad se calcula para $place';
+  }
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible desde aquí, $mag mag por encima del límite del cielo';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'No es visible desde aquí en este momento';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Fase: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'orto helíaco',
+      'heliacal_setting': 'ocaso helíaco',
+      'evening_first': 'primera aparición vespertina',
+      'morning_last': 'última aparición matutina',
+      'station_retrograde': 'estación, se vuelve retrógrado',
+      'station_direct': 'estación, se vuelve directo',
+      'other': 'aparición',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: casa $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a UA • e $e • i $i° • período $p años';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Distancia al Sol $min–$max UA';
   }
 }

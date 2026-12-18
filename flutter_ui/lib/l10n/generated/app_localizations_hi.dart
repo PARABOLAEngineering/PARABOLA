@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14708,5 +14707,47 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String featSkyPlaceNote(Object place) {
     return 'Visibility is computed for $place';
+  }
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible from here, $mag mag above the sky\'s limit';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'Not visible from here at this moment';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Phasis: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'heliacal rising',
+      'heliacal_setting': 'heliacal setting',
+      'evening_first': 'first evening appearance',
+      'morning_last': 'last morning appearance',
+      'station_retrograde': 'station, turning retrograde',
+      'station_direct': 'station, turning direct',
+      'other': 'appearance',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: house $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a AU • e $e • i $i° • period $p yr';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Sun distance $min–$max AU';
   }
 }

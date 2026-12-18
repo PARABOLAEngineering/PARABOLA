@@ -1,5 +1,6 @@
 import 'dart:io';
 import '../widgets/transit_calendar_sheet.dart';
+import '../widgets/chart/sky_visibility_line.dart';
 import '../widgets/chart/twilight_card.dart';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart'

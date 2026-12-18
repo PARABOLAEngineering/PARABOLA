@@ -534,6 +534,8 @@ pub fn handle_knowledge_cli(args: KnowledgeArgs) -> RecoveryResult<()> {
                     jd_ut,
                     body_id,
                     body_ids: Vec::new(),
+                    lat: None,
+                    lon: None,
                 },
                 CommandResult::PlanetaryPhenomenaResult { items, .. } => {
                     crate::error::print_json_or(json, &items, |list| {

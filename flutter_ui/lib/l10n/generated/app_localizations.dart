@@ -25187,6 +25187,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visibility is computed for {place}'**
   String featSkyPlaceNote(Object place);
+
+  /// No description provided for @chartSkyVisibleMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible from here, {mag} mag above the sky\'s limit'**
+  String chartSkyVisibleMargin(String mag);
+
+  /// No description provided for @chartSkyNotVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible from here at this moment'**
+  String get chartSkyNotVisible;
+
+  /// No description provided for @chartPhasisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Phasis: {event}, {date}'**
+  String chartPhasisLine(String event, String date);
+
+  /// No description provided for @chartPhasisEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, heliacal_rising{heliacal rising} heliacal_setting{heliacal setting} evening_first{first evening appearance} morning_last{last morning appearance} station_retrograde{station, turning retrograde} station_direct{station, turning direct} other{appearance}}'**
+  String chartPhasisEvent(String kind);
+
+  /// No description provided for @chartHouseInMundo.
+  ///
+  /// In en, this message translates to:
+  /// **'in mundo: house {n}'**
+  String chartHouseInMundo(String n);
+
+  /// No description provided for @chartOrbitElements.
+  ///
+  /// In en, this message translates to:
+  /// **'a {a} AU • e {e} • i {i}° • period {p} yr'**
+  String chartOrbitElements(String a, String e, String i, String p);
+
+  /// No description provided for @chartOrbitDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun distance {min}–{max} AU'**
+  String chartOrbitDistance(String min, String max);
 }
 
 class _AppLocalizationsDelegate

@@ -735,6 +735,15 @@ pub fn compute_full_chart_analysis_with_options(
         dec_speeds.push(speed_dec);
         let zp = ZodiacPosition::from_lon(p_lon);
         let house = house_for_longitude(p_lon, eff_hsys_char, asc, &cusps);
+        let house_in_mundo = (!is_sidereal && wheel_offset_deg.is_none() && harmonic_h <= 1 && !matches!(eff_hsys_char, 'G' | 'W' | 'V'))
+            .then(|| {
+                let xpin = [p_lon, p_lat];
+                let pos = unsafe {
+                    laminar_one::housepos::swe_house_pos(armc, lat, true_obliquity_deg, eff_hsys_char as i32, xpin.as_ptr(), std::ptr::null_mut())
+                };
+                (pos >= 1.0).then(|| (pos * 100.0).round() / 100.0)
+            })
+            .flatten();
         let (nakshatra, nakshatra_index, nakshatra_pada, nakshatra_lord) =
             nakshatra_fields(is_sidereal, p_lon);
 
@@ -770,6 +779,7 @@ pub fn compute_full_chart_analysis_with_options(
             d60_deity: None,
             d60_is_benefic: None,
             constellation: None,
+            house_in_mundo,
         });
     }
 
@@ -2706,6 +2716,29 @@ mod tests {
             }
         }
         assert!(saw_non_voc && (saw_voc || saw_non_voc));
+    }
+
+    #[test]
+    fn in_mundo_house_follows_latitude_and_is_in_chart() {
+        // A body on a cusp's longitude but 8 degrees off the ecliptic lands in another house
+        // in mundo at 60N, while the ecliptic house sees only longitude.
+        let jd = unsafe { laminar_one::bindings::swe_julday(2000, 6, 21, 12.0, 1) };
+        let c = compute_full_chart_analysis_with_options(jd, 60.0, 10.0, "P", None, None, &[], None).unwrap();
+        let lon = c.cusps[2] + 0.5; // just inside house 2 by longitude
+        let h_at = |blat: f64| {
+            let xpin = [lon, blat];
+            unsafe {
+                laminar_one::housepos::swe_house_pos(c.armc, 60.0, c.true_obliquity_deg, 'P' as i32, xpin.as_ptr(), std::ptr::null_mut())
+            }
+        };
+        assert_eq!(house_for_longitude(lon, 'P', c.asc, &c.cusps.clone().try_into().unwrap()), 2);
+        assert!(h_at(8.0).floor() != h_at(-8.0).floor(), "{} vs {}", h_at(8.0), h_at(-8.0));
+        // The chart carries the fractional position, and it agrees with the integer house within one.
+        for p in &c.planets {
+            let m = p.house_in_mundo.expect("tropical Placidus chart has in-mundo houses");
+            let d = ((m.floor() as i32 - p.house as i32) + 18).rem_euclid(12) - 6;
+            assert!(d.abs() <= 1, "{} h{} mundo {m}", p.name, p.house);
+        }
     }
 }
 
