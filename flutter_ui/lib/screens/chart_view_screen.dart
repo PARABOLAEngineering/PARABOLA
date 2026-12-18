@@ -79,6 +79,9 @@ import 'dasha_view_screen.dart'
         formatDashaDuration,
         formatDashaTimestamp;
 import '../widgets/app_feedback.dart';
+import '../services/collab_session.dart';
+import '../widgets/session_pointers.dart';
+import 'collab_session_sheet.dart';
 
 
 part '../widgets/chart/chart_inspector_panel.dart';
@@ -239,6 +242,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   @override
   void initState() {
     super.initState();
+    CollabSession.instance.addListener(_onSessionChanged);
     _tickController = AnimationController(
       vsync: this,
       duration: AppMotion.base,
@@ -2269,7 +2273,35 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     );
   }
 
+  String? _sessionChartKey;
+
+  /// Host: share this chart, then the moment it is wound to. The chart is
+  /// shared as opened (not as wound), so guests wind the same chart.
+  void _shareToSession() {
+    final s = CollabSession.instance, w = _winding, data = _caseData;
+    if (!s.isHost || w == null || data == null) return;
+    final key = '${identityHashCode(data)}';
+    if (key != _sessionChartKey || s.sharedChart == null) {
+      _sessionChartKey = key;
+      s.shareChart(data, momentJd: w.currentJd);
+    } else {
+      s.shareMoment(w.currentJd);
+    }
+  }
+
+  /// Guest: follow the host's moment on the chart they shared.
+  void _onSessionChanged() {
+    final s = CollabSession.instance, w = _winding;
+    if (s.isHost) return _shareToSession();
+    if (!s.isGuest || w == null || _caseData?['sessionShared'] != true) return;
+    final m = s.sharedMomentJd;
+    if (m != null && (m - w.currentJd).abs() > 1e-7 && !w.isDragging) {
+      w.jumpToJd(m);
+    }
+  }
+
   void _onWindingChanged() {
+    _shareToSession();
     final w = _winding;
     if (w != null && !w.isDragging && !_isSettlingRelease) {
       _tickController.forward(from: 0);
@@ -2359,6 +2391,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   @override
   void dispose() {
+    CollabSession.instance.removeListener(_onSessionChanged);
     hideBodyTooltip();
     WorkspaceTabManager.instance.epochBus
         .removeListener(_onWorkspaceEpochSignal);
@@ -2911,6 +2944,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               icon: PIcons.edit_outlined,
               tooltip: l10n.chartEditTooltip,
               onPressed: () => _editCurrentChart(w),
+            ),
+          if (w != null && (!isCompactBar || CollabSession.instance.active))
+            _barIconBtn(
+              key: const Key('chart_session_btn'),
+              icon: PIcons.people_outline_rounded,
+              color: CollabSession.instance.active ? AppTheme.primary : null,
+              tooltip: _l.sessTitle,
+              onPressed: () => showCollabSessionSheet(context),
             ),
           if (w != null && MediaQuery.sizeOf(context).width >= 600)
             _barIconBtn(
@@ -4601,7 +4642,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       },
     );
 
-    return wheelAnim;
+    return SessionPointers(child: wheelAnim);
   }
 
   /// Small destination tag during a hand-wind: the exact sign glyph and

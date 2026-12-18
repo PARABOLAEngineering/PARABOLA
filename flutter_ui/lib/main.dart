@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'widgets/session_shell.dart';
 import 'widgets/app_shortcuts.dart';
 import 'screens/keyboard_shortcuts_screen.dart';
 import 'screens/link_settings_screen.dart';
@@ -547,7 +548,9 @@ class _ParabolaAppState extends State<ParabolaApp>
                     child: SelectionArea(
                       child: AppShortcuts(
                           navigatorKey: navKey,
-                          child: ParabolaCastShell(child: base)),
+                          child: SessionShell(
+                              navigatorKey: navKey,
+                              child: ParabolaCastShell(child: base))),
                     ));
             if ((a11y.largeTextScale - 1.0).abs() > 0.01) {
               // On top of the phone's own text size, never instead of it.

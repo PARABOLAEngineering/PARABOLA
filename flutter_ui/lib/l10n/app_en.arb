@@ -8504,5 +8504,116 @@
         "type": "int"
       }
     }
+  },
+  "sessTitle": "Live session",
+  "sessEntrySub": "Look at charts together, or record a video",
+  "sessIntro": "Look at a chart together: you share the chart and the moment, everyone points and talks over it, and you can record it with your face in the corner. For now guests join on this device; joining from other devices comes next.",
+  "sessHostingSub": "You're hosting. {count, plural, =0{Nobody has joined yet.} =1{1 person is here.} other{{count} people are here.}}",
+  "@sessHostingSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessGuestSub": "You're following the host's chart. Your pointer and notes are shared with everyone here.",
+  "sessEnded": "This session has ended.",
+  "sessHostHeader": "Host a session",
+  "sessTitleLabel": "Session name",
+  "sessTitleHint": "Tuesday class, Saturn return chat…",
+  "sessStart": "Start session",
+  "sessJoinHeader": "Join a session",
+  "sessInviteLabel": "Invite link",
+  "sessYourName": "Your name",
+  "sessConsentTitle": "I agree to be recorded",
+  "sessConsentSub": "The host can record only when everyone here has agreed. You can change your mind at any time.",
+  "sessConsentWithdrawSub": "Turning this off stops any recording at once.",
+  "sessJoin": "Join",
+  "sessGuest": "Guest",
+  "sessInviteHeader": "Invite someone",
+  "sessGuestNameLabel": "Their name",
+  "sessMakeInvite": "Make invite",
+  "sessInviteCopied": "Invite link copied. It works for this one person until the session ends.",
+  "sessCopyInvite": "Copy invite link",
+  "sessInviteNote": "Each invite is for one person and stops working when the session ends. For now, guests join on this device.",
+  "sessPeopleHeader": "People",
+  "sessNobodyYet": "Nobody invited yet.",
+  "sessHere": "Here",
+  "sessInvited": "Invited",
+  "sessAgreedToRecording": "Agreed to recording",
+  "sessRemoveNamed": "Remove {name}",
+  "@sessRemoveNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessWaitingConsent": "Recording waits for a yes from {names}.",
+  "@sessWaitingConsent": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sessRecordHeader": "Record",
+  "sessRecordSub": "Records PARABOLA's window only, never other apps or notifications. Videos are saved in your vault's recordings folder.",
+  "sessRecordUnsupported": "Recording from inside PARABOLA works on computers for now. On a phone, use its own screen recorder.",
+  "sessFacecam": "Facecam",
+  "sessFacecamSub": "Your camera in a bubble over the chart. Drag it where you like; it appears in the recording.",
+  "sessFacecamLabel": "Your camera",
+  "sessFacecamHint": "Drag to move",
+  "sessFacecamSize": "Facecam size",
+  "sessFacecamSizeValue": "{px} pixels",
+  "@sessFacecamSizeValue": {
+    "placeholders": {
+      "px": {
+        "type": "int"
+      }
+    }
+  },
+  "sessShapeRound": "Circle",
+  "sessShapeFrame": "Frame",
+  "sessMicrophone": "Microphone",
+  "sessRecordSession": "Record session",
+  "sessRecord": "Record",
+  "sessStopRecording": "Stop recording",
+  "sessSaved": "Saved to {path}",
+  "@sessSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "sessErrNothingRecorded": "Nothing was recorded. Check that ffmpeg is installed.",
+  "sessErrInvalidInvite": "That isn't a PARABOLA invite for this device. Ask the host for a new link.",
+  "sessErrNoFfmpeg": "Recording needs ffmpeg. Install it, for example from your package manager, then try again.",
+  "sessErrNoCamera": "No camera found. Plug one in, or check that PARABOLA may use it.",
+  "sessErrCameraStopped": "The camera stopped. Turn the facecam off and on again.",
+  "sessErrNotReady": "PARABOLA isn't ready to record yet. Try again in a moment.",
+  "sessNotesHeader": "Notes",
+  "sessNoNotes": "Questions and notes from everyone appear here.",
+  "sessNoteLabel": "Write a note",
+  "sessSend": "Send",
+  "sessRaiseHand": "✋ Raise hand",
+  "sessRaisedHand": "✋ raised a hand",
+  "sessEnd": "End session",
+  "sessLeave": "Leave session",
+  "sessClose": "Close",
+  "sessHost": "Host",
+  "sessRecordingBadge": "Recording",
+  "sessRecordingStarted": "Recording started.",
+  "sessRecordingStopped": "Recording stopped.",
+  "sessInviteHint": "parabola-session://…",
+  "sessRecordingFileName": "PARABOLA recording",
+  "sessNoteFrom": "{name}: ",
+  "@sessNoteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

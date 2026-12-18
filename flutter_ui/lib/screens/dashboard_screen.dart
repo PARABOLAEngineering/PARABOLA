@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../utils/civil_time.dart';
+import 'collab_session_sheet.dart';
 import '../services/report_diagnostics.dart';
 import '../services/report_service.dart';
 import '../models/case_categories.dart';
@@ -2108,6 +2109,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: _l.shellToolCircles,
               subtitle: _l.shellToolCirclesSub,
               onTap: () => Navigator.pushNamed(context, '/circles'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_live_session_row'),
+              icon: PIcons.videocam_rounded,
+              iconBgColor: const Color(0xFFBF5AF2),
+              title: _l.sessTitle,
+              subtitle: _l.sessEntrySub,
+              onTap: () => showCollabSessionSheet(context),
             ),
             IosGroupedRow(
               key: const Key('tools_multi_wheel_row'),

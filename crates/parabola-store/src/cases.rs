@@ -604,7 +604,7 @@ pub(crate) fn trash_dir_for_cases_dir(cases_dir: &Path) -> PathBuf {
         .join("trash")
 }
 
-fn is_safe_segment(seg: &str) -> bool {
+pub(crate) fn is_safe_segment(seg: &str) -> bool {
     !seg.is_empty()
         && !seg.contains('/')
         && !seg.contains('\\')

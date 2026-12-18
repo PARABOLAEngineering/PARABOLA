@@ -397,7 +397,8 @@ fn create_or_skip_case(
 
     let hash = compute_entry_hash(entry, &time_raw, &time_type);
 
-    let subject_path = vault_root.join("cases").join(&entry.name);
+    // Names come from the imported file: never let one leave the cases folder.
+    let subject_path = vault_root.join("cases").join(case_dir_name(&entry.name)?);
     fs::create_dir_all(&subject_path)?;
 
     // If any existing case for this subject has this hash → skip
@@ -518,7 +519,7 @@ fn link_case_to_subjects(
         if linked.is_empty() {
             continue;
         }
-        let linked_path = vault_root.join("cases").join(linked);
+        let linked_path = vault_root.join("cases").join(case_dir_name(linked)?);
         fs::create_dir_all(&linked_path)?;
 
         let base = format!("{}.event", entry.name.replace("/", "_"));
@@ -537,9 +538,26 @@ fn link_case_to_subjects(
     Ok(())
 }
 
+/// A subject or case name usable as one folder inside `cases/`.
+fn case_dir_name(name: &str) -> Result<&str> {
+    if crate::cases::is_safe_segment(name) && !name.contains([':', '\0']) {
+        Ok(name)
+    } else {
+        Err(io::Error::new(io::ErrorKind::InvalidInput, format!("'{name}' cannot be a case name")))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn imported_names_cannot_leave_the_cases_folder() {
+        for bad in ["../../etc", "..", "a/b", "a\\b", "C:evil", "/abs"] {
+            assert!(case_dir_name(bad).is_err(), "{bad}");
+        }
+        assert_eq!(case_dir_name("Ana María").unwrap(), "Ana María");
+    }
 
     #[test]
     fn fuzzy_parser_handles_tab_double_space_ampm_24h_and_flags() {

@@ -172,6 +172,29 @@ fn new_random_hex(bytes_len: usize) -> String {
     buf.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+const LAN_MAX_CONNECTIONS: usize = 32;
+
+/// A fresh temp folder only this user can open (0700), removed on drop even on
+/// error: snapshots in it are unencrypted vault copies.
+struct PrivateTmpDir(PathBuf);
+
+impl PrivateTmpDir {
+    fn new() -> Result<Self, String> {
+        let p = std::env::temp_dir().join(format!("parabola_lan_{}", new_random_hex(16)));
+        let mut b = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o700);
+        b.create(&p).map_err(|e| format!("Could not make a private temp folder: {e}"))?;
+        Ok(Self(p))
+    }
+}
+
+impl Drop for PrivateTmpDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 fn normalize_root_key(vault_root: &Path) -> PathBuf {
     vault_root
         .canonicalize()
@@ -186,6 +209,9 @@ pub fn load_lan_config_in_root(vault_root: &Path) -> Result<LanSyncConfig, Strin
         Err(VaultIoError::Locked { scope_key, .. }) => Err(format!(
             "VAULT_LOCKED: Unlock '{scope_key}' to access paired LAN devices"
         )),
+        // First run only when there is no file: any other read error must not
+        // replace a config that holds every pairing and shared key.
+        Err(VaultIoError::Io(e)) if path.exists() => Err(format!("Could not read the LAN config: {e}")),
         Err(VaultIoError::Io(_)) => {
             let cfg = LanSyncConfig {
                 device_id: format!("parabola_{}", new_random_hex(12)),
@@ -968,10 +994,8 @@ pub fn build_lan_vault_snapshot_in_root(
     if manifest.vault_encrypted && get_active_vault_key_in_root(vault_root).is_none() {
         return Err("VAULT_LOCKED: Unlock vault before syncing with paired devices".to_string());
     }
-    let tmp = std::env::temp_dir().join(format!(
-        "parabola_lan_snap_{}.parabola-backup",
-        new_random_hex(8)
-    ));
+    let tmp_dir = PrivateTmpDir::new()?;
+    let tmp = tmp_dir.0.join("snapshot.parabola-backup");
     let scope = if case_ids.is_empty() {
         None
     } else {
@@ -994,7 +1018,6 @@ pub fn build_lan_vault_snapshot_in_root(
         }),
     )?;
     let raw = std::fs::read(&tmp).map_err(|e| format!("Failed reading temp snapshot: {e}"))?;
-    let _ = std::fs::remove_file(&tmp);
     let b3 = blake3::hash(&raw).to_hex().to_string();
     Ok(LanVaultSnapshotBundle {
         archive_b64: encode_base64_standard(&raw),
@@ -1009,20 +1032,10 @@ pub fn apply_lan_vault_snapshot_in_root(
     archive_b64: &str,
 ) -> Result<BackupRestoreReport, String> {
     let bytes = decode_base64_standard(archive_b64)?;
-    let tmp = std::env::temp_dir().join(format!(
-        "parabola_lan_recv_{}.parabola-backup",
-        new_random_hex(8)
-    ));
+    let tmp_dir = PrivateTmpDir::new()?;
+    let tmp = tmp_dir.0.join("received.parabola-backup");
     std::fs::write(&tmp, &bytes).map_err(|e| e.to_string())?;
-    let res = restore_vault_backup_with_auth_in_root(
-        vault_root,
-        &tmp.to_string_lossy(),
-        RestoreMode::Merge,
-        None,
-        None,
-    );
-    let _ = std::fs::remove_file(&tmp);
-    res
+    restore_vault_backup_with_auth_in_root(vault_root, &tmp.to_string_lossy(), RestoreMode::Merge, None, None)
 }
 
 pub fn ingest_lan_document_handoff_in_root(
@@ -1552,6 +1565,7 @@ pub fn spawn_lan_ws_server_in_root(
     let stop = Arc::new(AtomicBool::new(false));
     let stop_flag = Arc::clone(&stop);
 
+    let open_conns = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let join = std::thread::spawn(move || {
         while !stop_flag.load(Ordering::SeqCst) {
             match listener.accept() {
@@ -1559,9 +1573,16 @@ pub fn spawn_lan_ws_server_in_root(
                     if stop_flag.load(Ordering::SeqCst) {
                         break;
                     }
+                    // Anyone on the network can connect before pairing: cap them.
+                    if open_conns.fetch_add(1, Ordering::SeqCst) >= LAN_MAX_CONNECTIONS {
+                        open_conns.fetch_sub(1, Ordering::SeqCst);
+                        continue;
+                    }
                     let vr = vault_root.clone();
+                    let count = Arc::clone(&open_conns);
                     std::thread::spawn(move || {
                         let _ = handle_ws_server_conn(stream, &vr);
+                        count.fetch_sub(1, Ordering::SeqCst);
                     });
                 }
                 Err(ref e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -1583,11 +1604,18 @@ pub fn spawn_lan_ws_server_in_root(
 fn handle_ws_server_conn(mut stream: TcpStream, vault_root: &Path) -> Result<(), String> {
     let _ = stream.set_nonblocking(false);
     let _ = stream.set_read_timeout(Some(Duration::from_secs(15)));
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(15)));
 
     let mut cloned = stream.try_clone().map_err(|e| e.to_string())?;
     let mut reader = BufReader::new(&mut cloned);
 
     let (_, headers) = read_http_headers(&mut reader)?;
+    // PARABOLA peers send no Origin; a browser always does. Web pages may not
+    // reach the pairing handshake.
+    if headers.iter().any(|(k, _)| k.eq_ignore_ascii_case("Origin")) {
+        let _ = stream.write_all(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        return Err("Refused a browser connection".into());
+    }
     let key = headers
         .iter()
         .find(|(k, _)| k.eq_ignore_ascii_case("Sec-WebSocket-Key"))
@@ -2116,6 +2144,24 @@ mod tests {
         for cv in client_vaults {
             let _ = std::fs::remove_dir_all(&cv);
         }
+    }
+
+    #[test]
+    fn web_pages_cannot_reach_the_pairing_handshake() {
+        use std::io::{Read, Write};
+        let root = tmp_vault("origin_refused");
+        let server = spawn_lan_ws_server_in_root(root, "127.0.0.1:0").unwrap();
+        let mut c = std::net::TcpStream::connect(&server.local_addr).unwrap();
+        write!(
+            c,
+            "GET /parabola-sync HTTP/1.1\r\nHost: {}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nOrigin: https://evil.example\r\n\r\n",
+            server.local_addr
+        )
+        .unwrap();
+        let mut out = String::new();
+        let _ = c.read_to_string(&mut out);
+        assert!(out.starts_with("HTTP/1.1 403"), "{out}");
+        server.stop();
     }
 
     #[test]

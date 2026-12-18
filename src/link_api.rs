@@ -84,6 +84,9 @@ pub struct TokenRecord {
     /// BLAKE3 of the secret, hex. Never sent anywhere.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub hash: String,
+    /// Set on a session invite: the token reaches only that session.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -228,6 +231,29 @@ pub fn create_token(root: &Path, name: &str, scopes: &[String], expires_days: Op
         expires_unix: expires_days.map(|d| now + d as f64 * 86_400.0),
         last_used_unix: None,
         hash: hex(blake3::hash(secret.as_bytes()).as_bytes()),
+        session_id: None,
+    };
+    let _g = STORE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut all: Vec<TokenRecord> = load(&tokens_path(root));
+    all.push(rec.clone());
+    save(&tokens_path(root), &all)?;
+    Ok((TokenRecord { hash: String::new(), ..rec }, secret))
+}
+
+/// An invite to one collaborative session: only the `session` scope, bound to
+/// the session, expiring after `hours`. Never creatable over HTTP or by scope name.
+pub fn create_session_token(root: &Path, name: &str, session_id: &str, hours: f64) -> Result<(TokenRecord, String), String> {
+    let secret = format!("plk_{}", random_hex::<32>()?);
+    let now = now_unix();
+    let rec = TokenRecord {
+        id: random_hex::<6>()?,
+        name: format!("Session guest: {}", name.trim()),
+        scopes: vec!["session".into()],
+        created_unix: now,
+        expires_unix: Some(now + hours * 3600.0),
+        last_used_unix: None,
+        hash: hex(blake3::hash(secret.as_bytes()).as_bytes()),
+        session_id: Some(session_id.to_string()),
     };
     let _g = STORE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut all: Vec<TokenRecord> = load(&tokens_path(root));
@@ -830,7 +856,9 @@ pub fn get_config(root: &Path) -> LinkConfig {
 }
 
 static RUNNING_PORT: AtomicU16 = AtomicU16::new(0);
-static STOP: OnceLock<Arc<AtomicBool>> = OnceLock::new();
+/// The running server's own stop flag and thread, so `stop` waits for it to let
+/// go of the port and a late-waking old server can never keep serving.
+static SERVER: Mutex<Option<(Arc<AtomicBool>, u16, std::thread::JoinHandle<()>)>> = Mutex::new(None);
 
 pub fn status(root: &Path) -> Value {
     json!({
@@ -881,13 +909,13 @@ pub fn start_if_enabled(root: &Path) {
 }
 
 pub fn stop() {
-    if let Some(s) = STOP.get() {
-        s.store(true, Ordering::SeqCst);
-    }
-    let port = RUNNING_PORT.swap(0, Ordering::SeqCst);
-    if port != 0 {
-        // Wake the accept loop so it sees the stop flag.
+    let running = SERVER.lock().unwrap_or_else(|e| e.into_inner()).take();
+    RUNNING_PORT.store(0, Ordering::SeqCst);
+    if let Some((flag, port, thread)) = running {
+        flag.store(true, Ordering::SeqCst);
+        // Wake the accept loop so it sees the stop flag, then wait for it to close the port.
         let _ = TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(200));
+        let _ = thread.join();
     }
 }
 
@@ -960,6 +988,37 @@ pub fn run_action(root: &Path, action: &str, a: &Value) -> Result<Value, String>
         "evaluate" => Ok(json!({"fired": evaluate_rules(root, None)?})),
         "publish" => Ok(json!({"event": publish(root, s("type").unwrap_or(""), a.get("data").cloned().unwrap_or(Value::Null))?})),
         "journal" => Ok(json!({"events": events_since(root, a.get("after").and_then(Value::as_u64).unwrap_or(0), 5000)})),
+        // Collaborative sessions (host side). Starting one turns Link on for it.
+        "sessionStart" => {
+            let mut port = RUNNING_PORT.load(Ordering::SeqCst);
+            let started_link = port == 0;
+            if started_link {
+                port = start(root.to_path_buf())?;
+            }
+            crate::collab::start(root, s("title").unwrap_or(""), port, started_link).inspect_err(|_| {
+                if started_link {
+                    stop();
+                }
+            })
+        }
+        "sessionInvite" => crate::collab::invite(root, s("name").unwrap_or(""), RUNNING_PORT.load(Ordering::SeqCst)),
+        "sessionRemoveGuest" => crate::collab::remove_guest(root, s("id").ok_or("Give id")?),
+        "sessionPublish" => Ok(json!({"event": crate::collab::host_publish(s("type").unwrap_or(""), a.get("data").cloned().unwrap_or(Value::Null))?})),
+        "sessionRecording" => crate::collab::set_recording(a.get("on").and_then(Value::as_bool).unwrap_or(false)),
+        "sessionEvents" => Ok(json!({"events": crate::collab::host_events_since(a.get("after").and_then(Value::as_u64).unwrap_or(0), 2000)})),
+        // Where screen recordings go: inside the vault, beside its backups.
+        "recordingsDir" => {
+            let d = root.join("recordings");
+            std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+            Ok(json!({"dir": d.to_string_lossy()}))
+        }
+        "sessionStatus" => Ok(json!({"session": crate::collab::status(RUNNING_PORT.load(Ordering::SeqCst))})),
+        "sessionEnd" => {
+            if crate::collab::end(root)? && !get_config(root).enabled {
+                stop();
+            }
+            Ok(json!({"ended": true}))
+        }
         _ => Err(format!("Unknown Link action '{action}'")),
     }
 }
@@ -973,6 +1032,7 @@ struct Gate {
     stop: Arc<AtomicBool>,
     conns: AtomicUsize,
     streams: AtomicUsize,
+    session_streams: AtomicUsize,
     buckets: Mutex<HashMap<String, (f64, Instant)>>,
     failures: Mutex<(u32, Instant)>,
 }
@@ -987,8 +1047,6 @@ pub fn start_on(root: PathBuf, port: u16, origins: Vec<String>) -> Result<u16, S
     let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("Could not listen on 127.0.0.1:{port}: {e}"))?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     let stop_flag = Arc::new(AtomicBool::new(false));
-    let shared = STOP.get_or_init(|| Arc::new(AtomicBool::new(false)));
-    shared.store(false, Ordering::SeqCst);
     let gate = Arc::new(Gate {
         root,
         port,
@@ -996,20 +1054,19 @@ pub fn start_on(root: PathBuf, port: u16, origins: Vec<String>) -> Result<u16, S
         stop: stop_flag.clone(),
         conns: AtomicUsize::new(0),
         streams: AtomicUsize::new(0),
+        session_streams: AtomicUsize::new(0),
         buckets: Mutex::new(HashMap::new()),
         failures: Mutex::new((0, Instant::now())),
     });
     RUNNING_PORT.store(port, Ordering::SeqCst);
-    let shared = shared.clone();
-    std::thread::Builder::new()
+    let thread = std::thread::Builder::new()
         .name("parabola-link".into())
         .spawn(move || {
             // Transit rules have no data push to trigger them: check every 10 minutes.
             let ticker_gate = gate.clone();
-            let ticker_shared = shared.clone();
             let _ = std::thread::Builder::new().name("parabola-link-rules".into()).spawn(move || {
                 let mut last = Instant::now() - Duration::from_secs(600);
-                while !ticker_gate.stop.load(Ordering::SeqCst) && !ticker_shared.load(Ordering::SeqCst) {
+                while !ticker_gate.stop.load(Ordering::SeqCst) {
                     if last.elapsed() >= Duration::from_secs(600) {
                         last = Instant::now();
                         if vault_open(&ticker_gate.root) {
@@ -1020,8 +1077,7 @@ pub fn start_on(root: PathBuf, port: u16, origins: Vec<String>) -> Result<u16, S
                 }
             });
             for stream in listener.incoming() {
-                if shared.load(Ordering::SeqCst) {
-                    gate.stop.store(true, Ordering::SeqCst);
+                if gate.stop.load(Ordering::SeqCst) {
                     break;
                 }
                 let Ok(stream) = stream else { continue };
@@ -1029,19 +1085,32 @@ pub fn start_on(root: PathBuf, port: u16, origins: Vec<String>) -> Result<u16, S
                     let _ = respond(&stream, 503, &json!({"error": "Busy"}), None);
                     continue;
                 }
-                gate.conns.fetch_add(1, Ordering::SeqCst);
-                let g = gate.clone();
+                // The guard gives the slot back even if the handler panics or never starts.
+                let slot = ConnSlot::take(gate.clone());
                 let _ = std::thread::Builder::new().name("parabola-link-conn".into()).spawn(move || {
-                    handle(&g, stream);
-                    g.conns.fetch_sub(1, Ordering::SeqCst);
+                    handle(&slot.0, stream);
                 });
-            }
-            if RUNNING_PORT.load(Ordering::SeqCst) == gate.port {
-                RUNNING_PORT.store(0, Ordering::SeqCst);
             }
         })
         .map_err(|e| e.to_string())?;
+    // Callers stop the old server first; tests run several side by side.
+    *SERVER.lock().unwrap_or_else(|e| e.into_inner()) = Some((stop_flag, port, thread));
     Ok(port)
+}
+
+struct ConnSlot(Arc<Gate>);
+
+impl ConnSlot {
+    fn take(g: Arc<Gate>) -> Self {
+        g.conns.fetch_add(1, Ordering::SeqCst);
+        ConnSlot(g)
+    }
+}
+
+impl Drop for ConnSlot {
+    fn drop(&mut self) {
+        self.0.conns.fetch_sub(1, Ordering::SeqCst);
+    }
 }
 
 fn vault_open(root: &Path) -> bool {
@@ -1279,6 +1348,11 @@ fn handle(g: &Gate, mut stream: TcpStream) {
         return;
     }
     touch_token(&g.root, &token.id);
+    // A session invite reaches its session and nothing else.
+    if token.scopes.iter().any(|s| s == "session") {
+        session_route(g, stream, &req, &token, cors);
+        return;
+    }
     if req.method == "GET" && req.path == "/v1/events" {
         if !token.scopes.iter().any(|s| s == "events") {
             let _ = respond(&stream, 403, &json!({"error": "This token lacks the 'events' scope"}), cors);
@@ -1299,6 +1373,77 @@ fn handle(g: &Gate, mut stream: TcpStream) {
             let _ = respond_raw(&mut &stream, code, ctype, &bytes, cors);
         }
     }
+}
+
+const MAX_SESSION_STREAMS: usize = 24;
+
+fn session_route(g: &Gate, stream: TcpStream, req: &Request, token: &TokenRecord, cors: Option<&str>) {
+    let Some(sid) = token.session_id.as_deref() else {
+        let _ = respond(&stream, 403, &json!({"error": "This token is not a session invite"}), cors);
+        return;
+    };
+    let gone = || json!({"error": "This session has ended"});
+    let (code, body) = match (req.method.as_str(), req.path.trim_end_matches('/')) {
+        ("GET", "/v1/session") => match crate::collab::guest_view(&token.id, sid, g.port) {
+            Some(v) => (200, v),
+            None => (410, gone()),
+        },
+        ("GET", "/v1/session/journal") => {
+            let after = req.query.get("after").and_then(|x| x.parse().ok()).unwrap_or(0);
+            match crate::collab::events_since(sid, after, 2000) {
+                Some(e) => (200, json!({"events": e})),
+                None => (410, gone()),
+            }
+        }
+        ("GET", "/v1/session/events") => {
+            audit(&g.root, &token.id, &req.method, &req.path, 200);
+            let after = req.headers.get("last-event-id").or(req.query.get("after")).and_then(|s| s.parse().ok()).unwrap_or(0);
+            stream_session(g, stream, cors.map(str::to_string), sid, after);
+            return;
+        }
+        ("POST", "/v1/session/events") => {
+            let body: Value = serde_json::from_slice(&req.body).unwrap_or(Value::Null);
+            let kind = body.get("type").and_then(Value::as_str).unwrap_or("");
+            match crate::collab::guest_publish(&token.id, sid, kind, body.get("data").cloned().unwrap_or(Value::Null)) {
+                Ok(e) => (200, json!({"event": e})),
+                Err((c, e)) => (c, json!({"error": e})),
+            }
+        }
+        _ => (404, json!({"error": "A session invite reaches only /v1/session, /v1/session/events and /v1/session/journal"})),
+    };
+    audit(&g.root, &token.id, &req.method, &req.path, code);
+    let _ = respond(&stream, code, &body, cors);
+}
+
+/// Server-sent session events; ends when the session does.
+fn stream_session(g: &Gate, mut stream: TcpStream, cors: Option<String>, sid: &str, after: u64) {
+    if g.session_streams.fetch_add(1, Ordering::SeqCst) >= MAX_SESSION_STREAMS {
+        g.session_streams.fetch_sub(1, Ordering::SeqCst);
+        let _ = respond(&stream, 429, &json!({"error": "Too many people are following this session"}), cors.as_deref());
+        return;
+    }
+    let cors = cors.map(|o| format!("Access-Control-Allow-Origin: {o}\r\nVary: Origin\r\n")).unwrap_or_default();
+    let head = format!("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n{cors}Connection: close\r\n\r\nretry: 1000\n\n");
+    let mut cursor = after;
+    let mut ok = stream.write_all(head.as_bytes()).is_ok();
+    let mut beat = Instant::now();
+    while ok && !g.stop.load(Ordering::SeqCst) && vault_open(&g.root) {
+        let Some(events) = crate::collab::events_since(sid, cursor, 500) else {
+            let _ = stream.write_all(b"event: session.end\ndata: {}\n\n");
+            break;
+        };
+        for e in events {
+            cursor = e.seq;
+            ok &= write!(stream, "id: {}\nevent: {}\ndata: {}\n\n", e.seq, e.kind, serde_json::to_string(&e).unwrap_or_default()).is_ok();
+        }
+        if beat.elapsed() > Duration::from_secs(15) {
+            beat = Instant::now();
+            ok &= stream.write_all(b": ping\n\n").is_ok();
+        }
+        // Pointers should feel live; 50 ms keeps a class of guests cheap.
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    g.session_streams.fetch_sub(1, Ordering::SeqCst);
 }
 
 enum Reply {

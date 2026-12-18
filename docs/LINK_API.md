@@ -137,32 +137,87 @@ parabola intent 'SaveMomentFromText("4 July 1776 at 12:00 pm in Philadelphia", "
 such as a first name). `SaveMomentFromText` parses free text with the same
 extractor as a shared chart and saves an event case.
 
-## Toward shared and recorded sessions
+## Live sessions
 
-Link's event journal is the timeline that collaborative sessions will build on.
-Each event has a sequence number and a time, so a recording is the journal plus
-any media, aligned on `atUnix`, and a late joiner catches up by replaying from a
-sequence number.
+A live session lets people watch and work on one chart together: researchers
+working privately, someone teaching a class, or a creator recording a video.
+Open it from **Tools → Live session** or the people button on a chart.
 
-The plan for live sessions between people:
+**State, not pixels.** The host's chart travels as small `session.*` events.
+Each guest's PARABOLA redraws the wheel itself, so it stays sharp and a screen
+reader on either side reads the real chart. Guests follow the host's chart and
+moment; everyone's pointer shows with their name; anyone can send a note or
+raise a hand.
 
-1. **State, not pixels.** Each side runs PARABOLA locally. A session sends
-   chart changes (moment, place, winding, layers, a note, a pointer) as small
-   `session.*` events over a WebRTC data channel. Each side redraws the wheel
-   itself, so it stays sharp and accessible, and a screen reader on either side
-   reads the real chart.
-2. **Media alongside.** Camera and microphone travel as ordinary WebRTC tracks.
-   A "picture-in-picture" layout puts a face over the wheel the way short-video
-   apps do. Recording muxes those tracks with the event journal, so a recording
-   can be replayed as a live chart, not just watched.
-3. **Signalling without a PARABOLA server.** Peers meet through the existing LAN
-   pairing (QR or Chart Code) on the same network, or a signalling server the
-   user chooses. Session keys come from the pairing; the media is DTLS-SRTP
-   end to end.
-4. **Consent is explicit.** Recording needs every participant's yes. A visible
-   and spoken "recording" indicator shows throughout. Recordings are stored in
-   the vault, encrypted when the vault is.
+**Local only for now.** Sessions run over Link on `127.0.0.1`, so everyone is
+on the same computer: a second window, a companion app, or a person sharing the
+screen in a video call. Joining from another machine waits for the WebRTC
+transport.
 
-What exists now: the journal (`publish`, `events_since`, SSE with resume), and
-namespaced custom events that a session layer or companion app can write. The
-WebRTC transport, media and recording are not built yet.
+### Invites
+
+The host makes one invite per person:
+
+```
+parabola-session://127.0.0.1:<port>/<session id>#plk_<token>
+```
+
+Each invite is a Link token with the `session` scope. Only the app can make
+one: no scope name creates it. It is bound to one session, lasts at most 12
+hours, and is revoked when the session ends or the host removes that person.
+The app refuses an invite whose host is not loopback.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /v1/session` | The session as this guest sees it: title, people, recording, `you` |
+| `GET /v1/session/journal?since=N` | Events after sequence N |
+| `GET /v1/session/events?since=N` | The same as a live SSE stream (at most 24 open) |
+| `POST /v1/session/events` | `{"kind": "...", "data": {...}}` |
+
+Every other Link endpoint answers 404 to a session token.
+
+### What guests can and cannot do
+
+- **Allowed:** guests may post only `session.join`, `session.leave`,
+  `session.consent`, `session.pointer`, `session.note` and `session.hand`.
+  Anything else gets 403. Only the host publishes the chart, recording state
+  and the end of the session.
+- **Server-stamped:** the server stamps `from` and the name on every event, so
+  no one can speak as someone else.
+- **Size and count limits:**
+  - guest events are capped at 16 KiB (413);
+  - a session keeps at most 5,000 events and 24 guests;
+  - Link's rate limits apply.
+- **Chart privacy:** a shared chart carries only its moment, place, house
+  system, zodiac and display settings. Notes, files and the rest of the case
+  stay on the host.
+- **Order:** posting before joining, or after the end, gets 409 or 410.
+
+### Recording
+
+- **Consent:**
+  - recording starts only when every guest present has said yes;
+  - someone who has not said yes cannot join while recording is on;
+  - anyone withdrawing consent stops it at once.
+- **Indicator:** a red badge shows throughout, and VoiceOver, TalkBack and
+  Narrator announce the start and the stop.
+- **Desktop recorder:** on Linux, macOS and Windows, the host's recorder
+  captures PARABOLA's own window, not the screen. No OS screen-recording
+  permission is needed, and other apps and notifications never appear. ffmpeg
+  encodes it to H.264 MP4 at 30 fps (up to 1920 wide), with the microphone if
+  the host turns it on.
+- **Facecam:** a camera bubble, round or framed, can be dragged anywhere over
+  the chart and is recorded as part of the picture.
+- **Storage:**
+  - files go to `recordings/` in the vault and are not encrypted, even in an
+    encrypted vault;
+  - the session's event journal is kept in `link/sessions/<id>.jsonl` (pointer
+    moves excluded).
+- **Phones and tablets:** use the system screen recorder.
+
+### Still to come
+
+- **WebRTC transport:** to join from other machines. Peers meet through LAN
+  pairing or a signalling server the user chooses, with DTLS-SRTP end to end.
+- **Shared camera and microphone tracks.**
+- **Replaying a recording as a live chart** from its journal.
