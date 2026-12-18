@@ -730,11 +730,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 height: 1.35,
               ),
             ),
+            // In the column, not a SnackBarAction: beside the close icon it overflows narrow phones.
+            TextButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                _openMassImport();
+              },
+              child: Text(l10n.shellMenuMassImport),
+            ),
           ],
-        ),
-        action: SnackBarAction(
-          label: l10n.shellMenuMassImport,
-          onPressed: () => _openMassImport(),
         ),
         backgroundColor: AppTheme.surface,
       ),
