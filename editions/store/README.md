@@ -104,21 +104,13 @@ and every banner and house card has a hide menu with *Hide for now* (this
 session) and *Turn off sponsor placements* (saved). Preferences:
 `sponsorOptIn` and `sponsorPromptAnswered` in workspace preferences.
 
-### Windows / Microsoft Advertising (historical)
+### Why not Microsoft Advertising or Apple's own ads
 
-Microsoft Advertising's SDK targets UWP/WinUI (`Microsoft.Advertising.WinRT.UI`).
-Flutter's Windows runner is Win32, so there is no supported in-process ad view.
-The store edition therefore serves the house card, which is a real, functional
-placement. If a WinUI shell is added later, register a `FlutterPlatformView`
-that hosts `Microsoft.Advertising.WinRT.UI.AdControl` and return
-`AdRender.banner` from a Windows branch of the store provider — the Dart seam
-already supports it.
-
-### macOS / App Store
-
-Mac App Store builds may not host third-party ad SDKs that fingerprint the
-device; the house card is compliant. A future Apple Search Ads attribution
-integration belongs in the App Store build metadata, not in this slot.
+Microsoft Advertising's SDK needs a UWP/WinUI view, which Flutter's Win32
+runner cannot host, and Apple has no in-app ad network for Mac apps. Both
+desktop stores therefore use Flutter Ads above. Its SDK does no cross-app
+tracking, so it fits the Mac App Store's rules; the house card remains the
+fallback whenever it has no ad.
 
 ## No full-screen or "watch to support us" ads
 

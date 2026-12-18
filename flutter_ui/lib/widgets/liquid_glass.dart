@@ -11,14 +11,16 @@ import '../theme.dart';
 /// Two layers make it read as a lens instead of as frosted plastic:
 ///
 /// 1. **Refraction.** On Impeller, a fragment-shader [ui.ImageFilter]
-///    (`shaders/liquid_glass.frag`) samples the blurred backdrop and displaces
-///    it along the rounded-rect normal, strongest in a ~18 px rim band. That is
-///    the bulge Apple's Liquid Glass shows at the edges.
-/// 2. **Specular rim.** A sweep-gradient stroke, brightest upper-left, plus a
-///    top sheen and a bottom inner shadow.
+///    (`shaders/liquid_glass.frag`) samples the lightly blurred backdrop and
+///    displaces it along the rounded-rect normal by the slope of a convex
+///    bevel profile, strongest in a ~14 px rim band. The centre is untouched,
+///    so content behind stays readable and alive.
+/// 2. **Specular rim.** A thin sweep-gradient stroke, brightest upper-left,
+///    with a fainter reflected highlight on the opposite rim.
 ///
 /// On Skia (or before the shader program is ready) it degrades to a blurred,
-/// tinted slab with the same painted rim — still glass, just without lensing.
+/// lightly tinted slab with a single painted rim line — still glass, just
+/// without lensing.
 ///
 /// Cost control: keep this on chrome surfaces only (nav bar, sheets, hero
 /// cards, the wheel frame), and wrap it in a [RepaintBoundary] so scrolling
@@ -45,14 +47,14 @@ class LiquidGlassSurface extends StatefulWidget {
     super.key,
     this.child,
     this.borderRadius,
-    this.blurSigma = 18.0,
+    this.blurSigma = 5.0,
     this.refraction = 14.0,
-    this.band = 18.0,
+    this.band = 14.0,
     this.specular = 0.55,
     this.tint,
-    this.tintAmount = 0.16,
-    this.edgeLight = 0.05,
-    this.sheen = 0.05,
+    this.tintAmount = 0.05,
+    this.edgeLight = 0.04,
+    this.sheen = 0.03,
     this.shadow,
     this.padding,
     this.animateSheen = false,
@@ -122,7 +124,9 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface>
       ..setFloat(8, tint.b)
       ..setFloat(9, widget.tintAmount)
       ..setFloat(10, widget.edgeLight)
-      ..setFloat(11, widget.sheen);
+      ..setFloat(11, widget.sheen)
+      // Appended after the original uniforms: backdrop vibrancy.
+      ..setFloat(12, 1.20);
   }
 
   double get _radiusPx {
@@ -175,12 +179,12 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface>
                       tint.withValues(
                         alpha: canRefract
                             ? widget.tintAmount * 0.4
-                            : (dark ? 0.42 : 0.30),
+                            : (dark ? 0.24 : 0.18),
                       ),
                       tint.withValues(
                         alpha: canRefract
                             ? widget.tintAmount
-                            : (dark ? 0.30 : 0.22),
+                            : (dark ? 0.18 : 0.12),
                       ),
                     ],
                   ),
@@ -202,6 +206,9 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface>
                     strength: canRefract ? 1.0 : 1.35,
                     dark: dark,
                     phase: (_sheenController?.value ?? 0.0) * 2 * math.pi,
+                    // The shader draws its own specular rim; the painted one
+                    // is only the Skia fallback's edge line.
+                    fallback: !canRefract,
                   ),
                 ),
               ),
@@ -233,18 +240,21 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface>
   }
 }
 
-/// Painted glass rim: specular sweep + inner bottom shadow + hairline.
+/// Painted glass rim: a thin specular sweep, plus a single hairline on the
+/// Skia fallback where the shader cannot draw the edge itself.
 class _GlassRimPainter extends CustomPainter {
   final BorderRadius radius;
   final double strength;
   final bool dark;
   final double phase;
+  final bool fallback;
 
   const _GlassRimPainter({
     required this.radius,
     required this.strength,
     required this.dark,
     this.phase = 0.0,
+    this.fallback = false,
   });
 
   @override
@@ -253,58 +263,42 @@ class _GlassRimPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final rrect = radius.toRRect(rect.deflate(0.5));
 
-    // Specular sweep: brightest upper-left, dimmest lower-right.
+    // Thin specular sweep: brightest upper-left, faint reflected highlight on
+    // the opposite rim. No thick white strokes.
     final sweep = SweepGradient(
       startAngle: -2.35,
       endAngle: 3.05,
       colors: [
-        Colors.white.withValues(alpha: 0.62 * strength),
-        Colors.white.withValues(alpha: 0.10 * strength),
-        Colors.white.withValues(alpha: 0.02 * strength),
-        Colors.white.withValues(alpha: 0.26 * strength),
-        Colors.white.withValues(alpha: 0.62 * strength),
+        Colors.white.withValues(alpha: 0.55 * strength),
+        Colors.white.withValues(alpha: 0.06 * strength),
+        Colors.white.withValues(alpha: 0.0),
+        Colors.white.withValues(alpha: 0.14 * strength),
+        Colors.white.withValues(alpha: 0.55 * strength),
       ],
-      stops: const [0.0, 0.16, 0.52, 0.78, 1.0],
+      stops: const [0.0, 0.14, 0.52, 0.80, 1.0],
       transform: GradientRotation(phase),
     ).createShader(rect);
     canvas.drawRRect(
       rrect,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.15
+        ..strokeWidth = 0.9
         ..shader = sweep,
     );
 
-    // Hairline just inside the rim for volume.
-    canvas.drawRRect(
-      rrect.deflate(1.4),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.6
-        ..color = Colors.white.withValues(
-          alpha: (dark ? 0.10 : 0.35) * strength,
-        ),
-    );
-
-    // Bottom inner shadow: the slab has thickness.
-    canvas.save();
-    canvas.clipRRect(rrect);
-    canvas.drawRect(
-      Rect.fromLTRB(0, size.height * 0.78, size.width, size.height),
-      Paint()
-        ..shader =
-            LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.transparent,
-                Colors.black.withValues(alpha: dark ? 0.13 : 0.07),
-              ],
-            ).createShader(
-              Rect.fromLTRB(0, size.height * 0.78, size.width, size.height),
-            ),
-    );
-    canvas.restore();
+    // One very thin rim line, only where the shader is unavailable, so the
+    // edge stays visible on Skia.
+    if (fallback) {
+      canvas.drawRRect(
+        rrect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.6
+          ..color = Colors.white.withValues(
+            alpha: (dark ? 0.10 : 0.30) * strength,
+          ),
+      );
+    }
   }
 
   @override
@@ -312,5 +306,6 @@ class _GlassRimPainter extends CustomPainter {
       old.radius != radius ||
       old.strength != strength ||
       old.dark != dark ||
-      old.phase != phase;
+      old.phase != phase ||
+      old.fallback != fallback;
 }

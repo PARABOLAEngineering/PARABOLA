@@ -261,7 +261,7 @@ fn default_wheel_blur_sigma() -> f64 {
 }
 
 fn default_wheel_glass_opacity() -> f64 {
-    0.62
+    0.35
 }
 
 /// One imported custom chart wallpaper kept in the vault library.
@@ -359,7 +359,7 @@ impl ChartAppearancePreferences {
         }
         self.wallpaper_dim = self.wallpaper_dim.clamp(0.0, 0.85);
         self.wheel_blur_sigma = self.wheel_blur_sigma.clamp(0.0, 28.0);
-        self.wheel_glass_opacity = self.wheel_glass_opacity.clamp(0.25, 0.96);
+        self.wheel_glass_opacity = self.wheel_glass_opacity.clamp(0.0, 0.96);
         self.glyphs = std::mem::take(&mut self.glyphs).sanitized();
         self
     }
@@ -3354,11 +3354,12 @@ mod tests {
         let mut custom_app = with_wp.chart_appearance.clone();
         custom_app.wheel_frosted_glass = true;
         custom_app.wheel_blur_sigma = 18.0;
-        custom_app.wheel_glass_opacity = 0.55;
+        custom_app.wheel_glass_opacity = 0.0; // fully clear glass is allowed
         custom_app.wallpaper_dim = 0.42;
         let saved_app = set_chart_appearance_in_root(&tmp, custom_app).unwrap();
         assert!(saved_app.chart_appearance.wheel_frosted_glass);
         assert!((saved_app.chart_appearance.wheel_blur_sigma - 18.0).abs() < 1e-6);
+        assert_eq!(saved_app.chart_appearance.wheel_glass_opacity, 0.0);
 
         assert_eq!(
             initial.timeline_lenses.enabled_lenses,

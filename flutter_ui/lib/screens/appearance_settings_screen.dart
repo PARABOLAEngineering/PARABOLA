@@ -273,13 +273,10 @@ class _AppearanceAndAccessibilityScreenState
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: AppTheme.surface.withValues(
-                                  alpha: appearance.wheelFrostedGlass
+                                  alpha: appearance.wheelFrostedGlass ||
+                                          AppTheme.isGlassTheme
                                       ? appearance.wheelGlassOpacity
-                                      : (AppTheme.isLiquidGlass
-                                          ? 0.78
-                                          : (AppTheme.isHeavyFrosted
-                                              ? 0.82
-                                              : 0.92)),
+                                      : 0.92,
                                 ),
                                 border: Border.all(
                                   color: AppTheme.secondary,

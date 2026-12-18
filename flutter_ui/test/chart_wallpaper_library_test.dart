@@ -104,4 +104,17 @@ void main() {
     expect(find.byKey(const Key('custom_wallpaper_wp_a')), findsOneWidget);
     expect(find.byKey(const Key('custom_wallpaper_wp_b')), findsOneWidget);
   });
+
+  test('the wheel glass can be fully clear', () {
+    final ctrl = AppThemeController.instance;
+    ctrl.updateChartAppearance(
+      const ChartAppearanceConfig(wheelGlassOpacity: 0.0),
+      persistToRust: false,
+    );
+    addTearDown(() => ctrl.updateChartAppearance(
+          const ChartAppearanceConfig(),
+          persistToRust: false,
+        ));
+    expect(ctrl.chartAppearance.wheelGlassOpacity, 0.0);
+  });
 }

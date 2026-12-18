@@ -12,6 +12,8 @@ PARABOLA sets two moods at once.
 
 **Wonder.** Wonder at the scope of the universe and its influence. Wonder at the beauty of the night sky, and at how the stars can be seen in the people we love.
 
+Both moods are worn lightly. **PARABOLA is fun and mainstream,** even though it holds enough to initiate someone into deep mysteries. It should be such a default that people who don't believe in astrology use it anyway, just to join in when their friends compare charts. The depth waits behind the first screen for whoever wants it. It never makes anyone feel they have walked into a temple they don't belong in, and it never talks down to the person who has studied for years.
+
 ## How to decide
 
 Ask of every element, in this order:
@@ -52,6 +54,7 @@ Cite these by number in reviews, issues and pull requests.
 | **W4** | **People are people.** A chart belongs to someone loved, met or remembered: a name, a face, a relationship. | A person is presented as a record, file, row or ID. |
 | **W5** | **The words carry the mood.** Clear, calm, warm and exact. | Internal names, error codes, jargon without help, or hype reach the user. |
 | **W6** | **The quiet moments count.** First run, empty, loading, finished and error states belong to the same world, and say what to do next. | A bare spinner, "No data", or a raw error. |
+| **W7** | **Anyone can join in.** A newcomer, a sceptic or a friend handed the phone gets something fun and shareable in the first minute, without belief, study or an account. | The first screens need jargon, assume faith, feel solemn or exclusive, or bury the fun under the depth. |
 
 Focus and wonder must reach everyone. A screen that has them by sight but not through a screen reader, with large text, reduced motion, high contrast or a weak device, fails the criterion it misses.
 

@@ -1428,7 +1428,7 @@ class ChartAppearanceConfig {
     this.wallpaperDim = 0.35,
     this.wheelFrostedGlass = false,
     this.wheelBlurSigma = 14.0,
-    this.wheelGlassOpacity = 0.62,
+    this.wheelGlassOpacity = 0.35,
     this.glyphs = const GlyphStyleConfig(),
   });
 
@@ -1465,7 +1465,7 @@ class ChartAppearanceConfig {
       wheelFrostedGlass: j['wheelFrostedGlass'] == true,
       wheelBlurSigma:
           ((j['wheelBlurSigma'] as num?)?.toDouble() ?? 14.0).clamp(0.0, 28.0),
-      wheelGlassOpacity: ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.62)
+      wheelGlassOpacity: ((j['wheelGlassOpacity'] as num?)?.toDouble() ?? 0.35)
           .clamp(0.25, 0.96),
       glyphs: GlyphStyleConfig.fromWire(j['glyphs']),
     );
@@ -3379,7 +3379,7 @@ class AppThemeController extends ChangeNotifier {
       wallpaperDim: next.wallpaperDim.clamp(0.0, 0.85),
       wheelFrostedGlass: next.wheelFrostedGlass,
       wheelBlurSigma: next.wheelBlurSigma.clamp(0.0, 28.0),
-      wheelGlassOpacity: next.wheelGlassOpacity.clamp(0.25, 0.96),
+      wheelGlassOpacity: next.wheelGlassOpacity.clamp(0.0, 0.96),
       glyphs: next.glyphs,
     );
     GlyphAssetCache.instance.warmAll(_chartAppearance.glyphs);

@@ -112,9 +112,9 @@ scratch dir, apply the overlay, `flutter pub get --offline`, and
   cannot resolve Flutter for `architecture: arm64`; those matrix entries are
   `continue-on-error` until the action supports arm64 or a pinned Flutter SDK
   tarball is used.
-* Microsoft Advertising has no Win32/Flutter SDK and macOS has no third-party
-  in-app ad SDK, so store builds on those platforms serve the in-house supporter
-  card. The Dart seam supports a future WinUI/AppKit placement.
+* Windows and macOS store builds use Flutter Ads (Voyant Networks) through the
+  `--desktop` overlay, after the person opts in, and fall back to the in-house
+  supporter card without credentials or an ad (`editions/store/README.md`).
 * Play screenshots and Chromebook 1280×800 screenshots must be captured on
   hardware; `featureGraphic.png` and the icon are in place.
 * Play Console upload is manual by design; the workflow stages and audits the

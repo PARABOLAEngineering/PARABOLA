@@ -6,11 +6,13 @@
 //   * the first sampler2D is set by the engine to the filter input.
 // Everything after that is ours.
 //
-// The effect: a rounded-rect glass slab that *refracts* the backdrop near its
-// rim (inward displacement, strongest in a band ~14-20 px wide), disperses
-// colour by a fraction of a pixel at the very edge, tints the whole surface,
-// and adds a specular rim light from the upper-left. The result reads as a
-// lens rather than as frosted plastic.
+// The effect: a clear, lightly blurred slab that behaves like a convex lens at
+// its rim. A smooth bevel height profile gives a slope; samples are displaced
+// along the surface normal by that slope, so the edge magnifies and bends the
+// backdrop while the centre is untouched. The backdrop is slightly more
+// saturated and brighter than outside (vibrancy), the rim carries a thin
+// specular highlight from the upper-left plus a fainter reflected one on the
+// opposite rim, and the slab adapts its contrast to the backdrop luminance.
 
 #include <flutter/runtime_effect.glsl>
 
@@ -25,6 +27,7 @@ uniform vec3 u_tint;          // glass tint
 uniform float u_tint_amount;  // 0 = clear, 1 = opaque tint
 uniform float u_edge_light;   // rim luminance lift
 uniform float u_sheen;        // top sheen
+uniform float u_vibrancy;     // backdrop saturation boost (appended)
 
 out vec4 frag_color;
 
@@ -46,6 +49,10 @@ vec2 roundRectNormal(vec2 c, vec2 halfSize, float r) {
   return vec2(0.0, c.y < 0.0 ? -1.0 : 1.0);
 }
 
+float luma(vec3 c) {
+  return dot(c, vec3(0.2126, 0.7152, 0.0722));
+}
+
 void main() {
   vec2 uv = FlutterFragCoord().xy / u_size;
 #ifdef IMPELLER_TARGET_OPENGLES
@@ -60,36 +67,57 @@ void main() {
 
   float sd = sdRoundRect(c, halfSize, r);
   float inside = -sd;                                   // > 0 inside the slab
-  float k = 1.0 - smoothstep(0.0, max(u_band, 1.0), inside);  // 1 at rim
-  float lens = k * k;
+  float band = max(u_band, 1.0);
+  float t = clamp(inside / band, 0.0, 1.0);             // 0 at rim, 1 at centre
+  float k = 1.0 - smoothstep(0.0, 1.0, t);              // 1 at rim, 0 inside
   vec2 n = roundRectNormal(c, halfSize, r);
 
-  // Pull the backdrop inward along the normal: the rim magnifies, the centre
-  // stays untouched.
+  // Circular bevel h(t) = sqrt(1 - (1 - t)^2): steepest at the rim, flat at
+  // the centre, so the edge bends the backdrop most, as a real lens does.
+  float u = 1.0 - t;
+  float lens = clamp(u / max(sqrt(1.0 - u * u), 0.2), 0.0, 5.0) / 5.0;
+
+  // Displace samples along the normal by the profile slope: the rim
+  // magnifies, the centre stays untouched.
   vec2 offset = -n * (u_refract * lens) / u_size;
   vec2 tuv = clamp(uv + offset, vec2(0.0), vec2(1.0));
 
   // Chromatic dispersion, rim only: a fraction of a pixel is enough.
-  float dispersion = (u_refract * 0.055) * lens / u_size.x;
+  float dispersion = (u_refract * 0.05) * lens / u_size.x;
   vec3 col;
   col.r = texture(u_backdrop, clamp(tuv + n * dispersion, vec2(0.0), vec2(1.0))).r;
   col.g = texture(u_backdrop, tuv).g;
   col.b = texture(u_backdrop, clamp(tuv - n * dispersion, vec2(0.0), vec2(1.0))).b;
 
-  // Glass tint + rim luminance: the slab gathers light where it bends.
+  // Vibrancy: the backdrop seen through the glass is a touch more saturated
+  // and brighter than outside, so it stays alive instead of going milky.
+  float l = luma(col);
+  col = mix(vec3(l), col, u_vibrancy);
+  col *= 1.0 + 0.04 * u_vibrancy;
+
+  // Adaptive contrast: darken slightly over a bright backdrop, lighten
+  // slightly over a dark one, so text on the glass keeps contrast.
+  float adapt = smoothstep(0.35, 0.85, l) * 0.06 - smoothstep(0.35, 0.05, l) * 0.05;
+  col *= 1.0 - adapt;
+
+  // Clear glass: almost no tint.
   col = mix(col, u_tint, u_tint_amount);
+
+  // Rim luminance lift where the lens gathers light.
   col += vec3(u_edge_light) * pow(k, 2.4);
 
-  // Specular sweep, light from the upper-left.
-  float spec = pow(max(dot(n, normalize(vec2(-0.55, -0.83))), 0.0), 2.0);
-  col += vec3(u_specular) * spec * pow(k, 1.6);
+  // Thin specular highlight hugging the rim where it faces the light
+  // (upper-left), plus a fainter reflected highlight on the opposite rim.
+  vec3 lightDir = normalize(vec3(-0.55, -0.83, 0.0));
+  float facing = max(dot(vec3(n, 0.0), lightDir), 0.0);
+  float spec = pow(facing, 8.0) * pow(k, 3.0);
+  float bounce = pow(max(dot(vec3(n, 0.0), -lightDir), 0.0), 8.0) * pow(k, 3.0);
+  col += vec3(u_specular) * spec;
+  col += vec3(u_specular * 0.35) * bounce;
 
-  // Soft sheen across the top, and the volume shadow underneath.
+  // Soft sheen across the top.
   float sheen = smoothstep(0.42, 0.0, p.y / u_size.y) * u_sheen;
   col += vec3(sheen);
-
-  float bottom = smoothstep(0.86, 1.0, p.y / u_size.y) * 0.10;
-  col *= 1.0 - bottom;
 
   frag_color = vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
 }

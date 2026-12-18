@@ -1736,8 +1736,8 @@ Future<void> showChartWallpaperSheet(BuildContext context) =>
                           l10n.shellWheelSurfaceTint,
                           '${(app.wheelGlassOpacity * 100).round()}%',
                           app.wheelGlassOpacity,
-                          0.25,
-                          0.95,
+                          0.0,
+                          0.96,
                           (v) => ctrl.updateChartAppearance(
                             app.copyWith(wheelGlassOpacity: v),
                           ),

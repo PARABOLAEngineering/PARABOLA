@@ -4324,11 +4324,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         final chartDefs = _effectiveBaseSettings;
         final effectiveWheelGlass =
             chartGlass.wheelFrostedGlass || AppTheme.isGlassTheme;
-        final effectiveWheelOpacity = chartGlass.wheelFrostedGlass
-            ? chartGlass.wheelGlassOpacity
-            : (AppTheme.isLiquidGlass
-                ? 0.78
-                : (AppTheme.isHeavyFrosted ? 0.82 : 1.0));
+        final effectiveWheelOpacity =
+            effectiveWheelGlass ? chartGlass.wheelGlassOpacity : 1.0;
         return Transform.scale(
           scale: scale,
           child: FrostedWheelFrame(
