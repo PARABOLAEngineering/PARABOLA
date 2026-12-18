@@ -29,7 +29,6 @@ class FixedStarContactRow extends StatelessWidget {
     final target = localizeAstroName(l10n, '${contact['targetName']}');
     final orb = formatDecimal((contact['orbDeg'] as num?)?.toDouble() ?? 0.0, 2);
     final reading = ((contact['interpretation'] as String?) ?? '').trim();
-    final source = ((contact['interpretationSource'] as String?) ?? '').trim();
     final slug = 'kb://stars/$id';
     return Semantics(
       button: true,
@@ -63,12 +62,6 @@ class FixedStarContactRow extends StatelessWidget {
                     style: TextStyle(
                         color: AppTheme.text, fontSize: 12, height: 1.35),
                   ),
-                  if (source.isNotEmpty)
-                    Text(
-                      l10n.chartStarContactSource(source),
-                      style:
-                          TextStyle(color: AppTheme.textMuted, fontSize: 10),
-                    ),
                 ],
               ],
             ),

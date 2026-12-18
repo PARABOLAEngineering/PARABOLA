@@ -4155,7 +4155,6 @@
   "kbStarNakshatra": "Nakshatra",
   "kbStarLunarMansion": "Mansión lunar",
   "chartStarContactSemantics": "{target} en conjunción con {star}, orbe {orb} grados. {reading} Abre el artículo sobre {star}.",
-  "chartStarContactSource": "Fuente: {source}",
   "chartStarsRoyalBehenian": "Reales + behenianas",
   "setCdStarsRoyalBehenian": "Reales + behenianas",
   "chartStarContactHeading": "☌ {target} · {orb}°"

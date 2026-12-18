@@ -23,14 +23,12 @@ void main() {
             'targetName': 'Sun',
             'orbDeg': 0.4,
             'interpretation': 'Gifts and brilliance.',
-            'interpretationSource': 'Ptolemy',
           },
           onOpen: (s) => opened = s,
         ),
       ),
     ));
     expect(find.text('Gifts and brilliance.'), findsOneWidget);
-    expect(find.text('Source: Ptolemy'), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp(r'Sun conjunct Spica.*Gifts and brilliance')),
       findsOneWidget,

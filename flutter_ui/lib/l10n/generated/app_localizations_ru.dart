@@ -14677,11 +14677,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String chartStarContactSource(String source) {
-    return 'Source: $source';
-  }
-
-  @override
   String get chartStarsRoyalBehenian => 'Royal + Behenian';
 
   @override

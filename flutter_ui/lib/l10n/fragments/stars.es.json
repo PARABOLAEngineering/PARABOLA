@@ -25,14 +25,6 @@
       }
     }
   },
-  "chartStarContactSource": "Fuente: {source}",
-  "@chartStarContactSource": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
   "chartStarsRoyalBehenian": "Reales + behenianas",
   "setCdStarsRoyalBehenian": "Reales + behenianas",
   "chartStarContactHeading": "☌ {target} · {orb}°",

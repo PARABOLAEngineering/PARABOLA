@@ -25139,12 +25139,6 @@ abstract class AppLocalizations {
     String reading,
   );
 
-  /// No description provided for @chartStarContactSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Source: {source}'**
-  String chartStarContactSource(String source);
-
   /// No description provided for @chartStarsRoyalBehenian.
   ///
   /// In en, this message translates to:

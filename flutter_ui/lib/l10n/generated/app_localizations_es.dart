@@ -14935,11 +14935,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String chartStarContactSource(String source) {
-    return 'Fuente: $source';
-  }
-
-  @override
   String get chartStarsRoyalBehenian => 'Reales + behenianas';
 
   @override
