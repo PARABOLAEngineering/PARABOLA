@@ -2839,6 +2839,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ],
         ),
+        // App Store Guideline 1.4.1-style note, shown in every edition.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Text(
+            _l.shellAboutAstrologyNote,
+            key: const Key('settings_astrology_note'),
+            style: TextStyle(color: AppTheme.textMuted, fontSize: 13, height: 1.35),
+          ),
+        ),
       ],
     );
   }

@@ -14637,4 +14637,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessNoteFrom(String name) {
     return '$name: ';
   }
+
+  @override
+  String get shellAboutAstrologyNote =>
+      'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
 }

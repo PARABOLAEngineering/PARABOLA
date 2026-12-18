@@ -25067,6 +25067,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: '**
   String sessNoteFrom(String name);
+
+  /// No description provided for @shellAboutAstrologyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.'**
+  String get shellAboutAstrologyNote;
 }
 
 class _AppLocalizationsDelegate
