@@ -70,6 +70,7 @@ fn matrix() -> &'static Matrix {
                 .expect("assets/knowledge/kb_matrix.json is valid");
         let mut neighbors: HashMap<String, Vec<(String, f64)>> = HashMap::new();
         for (a, b, w) in raw.edges {
+            let (a, b) = (canonical_node(&a), canonical_node(&b));
             neighbors.entry(a.clone()).or_default().push((b.clone(), w));
             neighbors.entry(b).or_default().push((a, w));
         }
@@ -78,7 +79,10 @@ fn matrix() -> &'static Matrix {
             .topics
             .into_iter()
             .enumerate()
-            .map(|(i, t)| {
+            .map(|(i, mut t)| {
+                for m in &mut t.members {
+                    m.0 = canonical_node(&m.0);
+                }
                 for (n, w) in &t.members {
                     topics_of.entry(n.clone()).or_default().push((i, *w));
                 }
@@ -278,7 +282,8 @@ pub fn load_history_in_root(root: &Path) -> InterestHistory {
 
 /// Records one event; the history keeps the latest few hundred.
 pub fn record_in_root(root: &Path, node: &str, kind: InterestKind, at_unix: i64) -> Result<(), String> {
-    let node = node.trim();
+    let node = canonical_node(node);
+    let node = node.as_str();
     if node.is_empty() || node.len() > 160 {
         return Err("A node is 1-160 characters".into());
     }
@@ -359,6 +364,25 @@ fn titled(s: &str) -> String {
     c.next().map(|f| f.to_uppercase().chain(c).collect()).unwrap_or_default()
 }
 
+/// The matrix node for what is in view: article addresses of bodies, houses,
+/// signs, aspects and lots become their nodes (`kb://signs/taurus` →
+/// `sign:taurus`, `kb://lots/eros` → `lot:eros_hermetic`); anything else is
+/// kept as it is.
+pub fn canonical_node(focus: &str) -> String {
+    let f = focus.trim();
+    let Some(rest) = f.strip_prefix("kb://") else { return f.to_string() };
+    let (kind, name) = rest.split_once('/').unwrap_or((rest, ""));
+    match kind {
+        "bodies" if name == "lunar-nodes" => "body:nodes".into(),
+        "bodies" => format!("body:{name}"),
+        "houses" => format!("house:{name}"),
+        "signs" => format!("sign:{name}"),
+        "aspects" => format!("aspect:{name}"),
+        "lots" => lot_info(name).map(|l| format!("lot:{}", l.id)).unwrap_or_else(|| f.to_string()),
+        _ => f.to_string(),
+    }
+}
+
 /// The article a node opens, and its display title.
 pub fn node_target(node: &str) -> (String, Option<String>) {
     let (kind, rest) = node.split_once(':').unwrap_or(("", node));
@@ -391,7 +415,8 @@ pub fn node_target(node: &str) -> (String, Option<String>) {
 /// focus and how often it was examined, so a refresh does not flicker.
 pub fn suggest(focus: &str, history: &InterestHistory, now_unix: i64, seed: Option<u64>) -> Option<Suggestion> {
     let m = matrix();
-    let focus = focus.trim();
+    let focus_node = canonical_node(focus);
+    let focus = focus_node.as_str();
 
     // Focus fatigue: decayed count of looks at this node.
     let fatigue: f64 = history
@@ -582,6 +607,15 @@ mod tests {
         let a = suggest("lot:fortune", &InterestHistory::default(), now, None);
         let b = suggest("lot:fortune", &InterestHistory::default(), now, None);
         assert_eq!(a, b);
+        // An article address counts as its node, so following a suggestion
+        // into an article leads on instead of going blank.
+        assert_eq!(canonical_node("kb://signs/taurus"), "sign:taurus");
+        assert_eq!(canonical_node("kb://lots/eros"), "lot:eros_hermetic");
+        for (_, slug) in topics().iter().flat_map(|t| t.members.iter()).map(|(n, _)| node_target(n)) {
+            if let Some(slug) = slug {
+                assert!(suggest(&slug, &InterestHistory::default(), now, None).is_some(), "{slug}");
+            }
+        }
         assert!(suggest("nothing:here", &InterestHistory::default(), now, None).is_none());
 
         let root = std::env::temp_dir().join(format!("parabola_kb_index_{}", std::process::id()));

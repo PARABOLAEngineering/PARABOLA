@@ -46,6 +46,7 @@ class SuggestionSpot extends StatelessWidget {
                 )
               : Semantics(
                   key: ValueKey(s.node),
+                  container: true,
                   button: true,
                   label: text,
                   hint: l.suggestionHint,

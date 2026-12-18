@@ -706,6 +706,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       SnackBar(
         key: const Key('welcome_import_invite'),
         duration: const Duration(seconds: 8),
+        // With VoiceOver or TalkBack on, a snack bar stays until dismissed.
+        showCloseIcon: true,
+        closeIconColor: AppTheme.textMuted,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2365,6 +2368,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 FilledButton.tonalIcon(
                   key: const Key('dashboard_my_chart_btn'),
                   onPressed: () {
+                    // Beginners mostly want their own wheel: open it directly when there is one.
+                    final own = _cases
+                        .where((c) => c['id'] == prof.caseId)
+                        .firstOrNull;
+                    if (own != null && own['primaryChart'] is Map) {
+                      _openPrimaryChartDirect(own);
+                      return;
+                    }
                     Navigator.pushNamed(
                       context,
                       '/case_workspace',
