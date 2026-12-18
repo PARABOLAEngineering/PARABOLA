@@ -14898,6 +14898,125 @@ class AppLocalizationsEs extends AppLocalizations {
       'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
 
   @override
+  String get featSkyKindEclipses => 'Eclipses';
+
+  @override
+  String get featSkyKindHeliacal => 'Orto y ocaso helíacos';
+
+  @override
+  String get featSkyKindOccultations => 'Ocultaciones';
+
+  @override
+  String get featSkyEclipseTotal => 'total';
+
+  @override
+  String get featSkyEclipseAnnular => 'anular';
+
+  @override
+  String get featSkyEclipseHybrid => 'híbrido';
+
+  @override
+  String get featSkyEclipsePartial => 'parcial';
+
+  @override
+  String get featSkyEclipsePenumbral => 'penumbral';
+
+  @override
+  String featSkyEclipseSolar(Object type, Object magnitude) {
+    return 'Eclipse solar ($type), magnitud $magnitude';
+  }
+
+  @override
+  String featSkyEclipseLunar(Object type, Object magnitude) {
+    return 'Eclipse lunar ($type), magnitud $magnitude';
+  }
+
+  @override
+  String featSkyEclipseSaros(Object series, Object member) {
+    return 'Serie Saros $series, miembro $member';
+  }
+
+  @override
+  String featSkyEclipseSeen(Object time, Object magnitude) {
+    return 'Visible desde tu lugar: máximo a las $time, magnitud $magnitude';
+  }
+
+  @override
+  String get featSkyEclipseUnseen => 'No es visible desde tu lugar';
+
+  @override
+  String featSkyHeliacalRising(Object body) {
+    return '$body sale helíacamente: vuelve a verse antes del amanecer';
+  }
+
+  @override
+  String featSkyHeliacalSetting(Object body) {
+    return '$body se pone helíacamente: se ve por última vez tras el anochecer';
+  }
+
+  @override
+  String featSkyHeliacalEveningFirst(Object body) {
+    return '$body aparece por primera vez en el cielo vespertino';
+  }
+
+  @override
+  String featSkyHeliacalMorningLast(Object body) {
+    return '$body se ve por última vez en el cielo matutino';
+  }
+
+  @override
+  String featSkyOccults(Object target) {
+    return 'La Luna oculta a $target, visible desde tu lugar';
+  }
+
+  @override
+  String featSkyPlaceNote(Object place) {
+    return 'La visibilidad se calcula para $place';
+  }
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible desde aquí, $mag mag por encima del límite del cielo';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'No es visible desde aquí en este momento';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Fase: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'orto helíaco',
+      'heliacal_setting': 'ocaso helíaco',
+      'evening_first': 'primera aparición vespertina',
+      'morning_last': 'última aparición matutina',
+      'station_retrograde': 'estación, se vuelve retrógrado',
+      'station_direct': 'estación, se vuelve directo',
+      'other': 'aparición',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: casa $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a UA • e $e • i $i° • período $p años';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Distancia al Sol $min–$max UA';
+  }
+
+  @override
   String get caseHowCasesWork => 'Cómo funcionan los casos';
 
   @override
@@ -14907,10 +15026,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chartMenuSaveAsCase => 'Guardar como caso';
 
   @override
-  String get shellMyChart => 'Mi carta';
+  String suggestionDirect(String title) {
+    return '¿Qué tal $title?';
+  }
 
   @override
-  String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: ¿$title?';
+  }
+
+  @override
+  String get suggestionHint => 'Abre el artículo';
 
   @override
   String get lotCardAbout => 'Sobre esta parte';
@@ -14940,15 +15066,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String suggestionDirect(String title) {
-    return '¿Qué tal $title?';
-  }
+  String get shellMyChart => 'Mi carta';
 
   @override
-  String suggestionWildcard(String topic, String title) {
-    return '$topic: ¿$title?';
-  }
-
-  @override
-  String get suggestionHint => 'Abre el artículo';
+  String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
 }

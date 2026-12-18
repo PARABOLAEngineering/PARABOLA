@@ -25074,6 +25074,162 @@ abstract class AppLocalizations {
   /// **'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.'**
   String get shellAboutAstrologyNote;
 
+  /// No description provided for @featSkyKindEclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses'**
+  String get featSkyKindEclipses;
+
+  /// No description provided for @featSkyKindHeliacal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heliacal risings & settings'**
+  String get featSkyKindHeliacal;
+
+  /// No description provided for @featSkyKindOccultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Occultations'**
+  String get featSkyKindOccultations;
+
+  /// No description provided for @featSkyEclipseTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'total'**
+  String get featSkyEclipseTotal;
+
+  /// No description provided for @featSkyEclipseAnnular.
+  ///
+  /// In en, this message translates to:
+  /// **'annular'**
+  String get featSkyEclipseAnnular;
+
+  /// No description provided for @featSkyEclipseHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'hybrid'**
+  String get featSkyEclipseHybrid;
+
+  /// No description provided for @featSkyEclipsePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'partial'**
+  String get featSkyEclipsePartial;
+
+  /// No description provided for @featSkyEclipsePenumbral.
+  ///
+  /// In en, this message translates to:
+  /// **'penumbral'**
+  String get featSkyEclipsePenumbral;
+
+  /// No description provided for @featSkyEclipseSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar eclipse ({type}), magnitude {magnitude}'**
+  String featSkyEclipseSolar(Object type, Object magnitude);
+
+  /// No description provided for @featSkyEclipseLunar.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar eclipse ({type}), magnitude {magnitude}'**
+  String featSkyEclipseLunar(Object type, Object magnitude);
+
+  /// No description provided for @featSkyEclipseSaros.
+  ///
+  /// In en, this message translates to:
+  /// **'Saros series {series}, member {member}'**
+  String featSkyEclipseSaros(Object series, Object member);
+
+  /// No description provided for @featSkyEclipseSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible from your place: greatest at {time}, magnitude {magnitude}'**
+  String featSkyEclipseSeen(Object time, Object magnitude);
+
+  /// No description provided for @featSkyEclipseUnseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible from your place'**
+  String get featSkyEclipseUnseen;
+
+  /// No description provided for @featSkyHeliacalRising.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} rises heliacally: first seen again before dawn'**
+  String featSkyHeliacalRising(Object body);
+
+  /// No description provided for @featSkyHeliacalSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} sets heliacally: last seen after dusk'**
+  String featSkyHeliacalSetting(Object body);
+
+  /// No description provided for @featSkyHeliacalEveningFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} first appears in the evening sky'**
+  String featSkyHeliacalEveningFirst(Object body);
+
+  /// No description provided for @featSkyHeliacalMorningLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} is last seen in the morning sky'**
+  String featSkyHeliacalMorningLast(Object body);
+
+  /// No description provided for @featSkyOccults.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon occults {target}, visible from your place'**
+  String featSkyOccults(Object target);
+
+  /// No description provided for @featSkyPlaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility is computed for {place}'**
+  String featSkyPlaceNote(Object place);
+
+  /// No description provided for @chartSkyVisibleMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible from here, {mag} mag above the sky\'s limit'**
+  String chartSkyVisibleMargin(String mag);
+
+  /// No description provided for @chartSkyNotVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible from here at this moment'**
+  String get chartSkyNotVisible;
+
+  /// No description provided for @chartPhasisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Phasis: {event}, {date}'**
+  String chartPhasisLine(String event, String date);
+
+  /// No description provided for @chartPhasisEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, heliacal_rising{heliacal rising} heliacal_setting{heliacal setting} evening_first{first evening appearance} morning_last{last morning appearance} station_retrograde{station, turning retrograde} station_direct{station, turning direct} other{appearance}}'**
+  String chartPhasisEvent(String kind);
+
+  /// No description provided for @chartHouseInMundo.
+  ///
+  /// In en, this message translates to:
+  /// **'in mundo: house {n}'**
+  String chartHouseInMundo(String n);
+
+  /// No description provided for @chartOrbitElements.
+  ///
+  /// In en, this message translates to:
+  /// **'a {a} AU • e {e} • i {i}° • period {p} yr'**
+  String chartOrbitElements(String a, String e, String i, String p);
+
+  /// No description provided for @chartOrbitDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun distance {min}–{max} AU'**
+  String chartOrbitDistance(String min, String max);
+
   /// No description provided for @caseHowCasesWork.
   ///
   /// In en, this message translates to:
@@ -25092,17 +25248,23 @@ abstract class AppLocalizations {
   /// **'Save as case'**
   String get chartMenuSaveAsCase;
 
-  /// No description provided for @shellMyChart.
+  /// No description provided for @suggestionDirect.
   ///
   /// In en, this message translates to:
-  /// **'My chart'**
-  String get shellMyChart;
+  /// **'What about {title}?'**
+  String suggestionDirect(String title);
 
-  /// No description provided for @shellMyChartSetUp.
+  /// No description provided for @suggestionWildcard.
   ///
   /// In en, this message translates to:
-  /// **'My chart: add your birth details'**
-  String get shellMyChartSetUp;
+  /// **'{topic}: {title}?'**
+  String suggestionWildcard(String topic, String title);
+
+  /// No description provided for @suggestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the article'**
+  String get suggestionHint;
 
   /// No description provided for @lotCardAbout.
   ///
@@ -25146,23 +25308,17 @@ abstract class AppLocalizations {
   /// **'Release from the Lot of {name}'**
   String kbReleaseFromLot(String name);
 
-  /// No description provided for @suggestionDirect.
+  /// No description provided for @shellMyChart.
   ///
   /// In en, this message translates to:
-  /// **'What about {title}?'**
-  String suggestionDirect(String title);
+  /// **'My chart'**
+  String get shellMyChart;
 
-  /// No description provided for @suggestionWildcard.
+  /// No description provided for @shellMyChartSetUp.
   ///
   /// In en, this message translates to:
-  /// **'{topic}: {title}?'**
-  String suggestionWildcard(String topic, String title);
-
-  /// No description provided for @suggestionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens the article'**
-  String get suggestionHint;
+  /// **'My chart: add your birth details'**
+  String get shellMyChartSetUp;
 }
 
 class _AppLocalizationsDelegate

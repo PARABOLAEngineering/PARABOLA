@@ -8,6 +8,7 @@
 //! - Live apsides (Perihelion / Aphelion, and Lunar Perigee / Apogee) + nodes
 //! - Planetocentric Solar Longitude (`L_s`), subsolar latitude & Northern/Southern seasons
 
+use std::ffi::CString;
 use std::os::raw::c_char;
 
 use laminar_one::bindings::{
@@ -16,6 +17,8 @@ use laminar_one::bindings::{
     SE_NODBIT_MEAN, SE_NODBIT_OSCU, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
     SE_VENUS, swe_calc_ut, swe_nod_aps_ut, swe_pheno_ut,
 };
+use laminar_one::heliacal::swe_vis_limit_mag;
+use laminar_one::orbit::swe_get_orbital_elements;
 use serde::{Deserialize, Serialize};
 
 use crate::bodies::{DEFAULT_BODY_IDS, body_name};
@@ -72,6 +75,127 @@ pub struct PlanetaryPhenomena {
     pub season_summary: String,
     pub has_distinct_seasons: bool,
     pub kb_slug: String,
+    /// Real visibility from the chart's place (needs lon/lat): above the horizon and brighter
+    /// than the sky's limiting magnitude. `None` without a place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actually_visible: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub limiting_magnitude: Option<f64>,
+    /// Limiting magnitude minus the body's magnitude; positive means visible with room to spare.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub visibility_margin_mag: Option<f64>,
+    /// Hellenistic phasis: a heliacal event or station within 7 days of the chart time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phasis: Option<Phasis>,
+    /// Osculating heliocentric orbit (planets Mercury to Pluto).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub orbit: Option<OrbitSummary>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OrbitSummary {
+    pub semi_major_axis_au: f64,
+    pub eccentricity: f64,
+    pub inclination_deg: f64,
+    pub sidereal_period_years: f64,
+    pub perihelion_au: f64,
+    pub aphelion_au: f64,
+}
+
+fn orbit_summary(jd_ut: f64, body_id: i32) -> Option<OrbitSummary> {
+    if !(2..=9).contains(&body_id) {
+        return None;
+    }
+    let mut d = [0.0f64; 50];
+    let rc = unsafe { swe_get_orbital_elements(jd_ut, body_id, SEFLG_SWIEPH as i32, d.as_mut_ptr(), std::ptr::null_mut()) };
+    let r = |x: f64, k: f64| (x * k).round() / k;
+    (rc >= 0).then(|| OrbitSummary {
+        semi_major_axis_au: r(d[0], 1e4),
+        eccentricity: r(d[1], 1e4),
+        inclination_deg: r(d[2], 1e3),
+        sidereal_period_years: r(d[10], 1e2),
+        perihelion_au: r(d[15], 1e3),
+        aphelion_au: r(d[16], 1e3),
+    })
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Phasis {
+    /// heliacal_rising, heliacal_setting, evening_first, morning_last, station_retrograde, station_direct
+    pub kind: String,
+    pub jd_ut: f64,
+    /// Negative: before the chart time.
+    pub days_from_chart: f64,
+}
+
+const PHASIS_WINDOW_DAYS: f64 = 7.0;
+
+fn visibility_at(jd_ut: f64, body_id: i32, lon: f64, lat: f64) -> Option<(bool, f64, f64)> {
+    let name = CString::new(*["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"]
+        .get(usize::try_from(body_id).ok()?)?).ok()?;
+    if body_id == 0 {
+        return None;
+    }
+    let (dgeo, datm, dobs) = ([lon, lat, 0.0], crate::sky_events::HELIACAL_ATMOSPHERE, crate::sky_events::HELIACAL_OBSERVER);
+    let mut d = [0.0f64; 50];
+    let rc = unsafe {
+        swe_vis_limit_mag(jd_ut, dgeo.as_ptr(), datm.as_ptr(), dobs.as_ptr(), name.as_ptr(), SEFLG_SWIEPH as i32, d.as_mut_ptr(), std::ptr::null_mut())
+    };
+    match rc {
+        -2 => Some((false, f64::NAN, f64::NAN)), // below the horizon: no limit to report
+        r if r >= 0 => Some((d[7] <= d[0], d[0], d[0] - d[7])),
+        _ => None,
+    }
+}
+
+fn lon_speed(jd: f64, body_id: i32) -> Option<f64> {
+    let (mut xx, mut serr) = ([0.0f64; 6], [0 as c_char; 256]);
+    let rc = unsafe { swe_calc_ut(jd, body_id, (SEFLG_SWIEPH | SEFLG_SPEED) as i32, xx.as_mut_ptr(), serr.as_mut_ptr()) };
+    (rc >= 0).then_some(xx[3])
+}
+
+/// The heliacal event or station nearest to `jd_ut` within the 7-day window.
+fn find_phasis(jd_ut: f64, body_id: i32, lon: f64, lat: f64, elong_deg: f64) -> Option<Phasis> {
+    let (lo, hi) = (jd_ut - PHASIS_WINDOW_DAYS, jd_ut + PHASIS_WINDOW_DAYS);
+    let mut found: Vec<(&str, f64)> = Vec::new();
+    // Only the five naked-eye planets make a phasis, and only near the Sun. The Sky Calendar's
+    // search is reused so that the chart and the calendar name the same day.
+    if (2..=6).contains(&body_id) && elong_deg <= 45.0 {
+        let name = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn"][(body_id - 2) as usize];
+        let (obs, mut events) = (crate::sky_events::Observer { lat, lon, alt_m: 0.0 }, Vec::new());
+        if crate::sky_events::heliacals(lo, hi, obs, &[name], &mut events).is_ok() {
+            for e in events {
+                let kind = match e.sub_type.as_str() {
+                    "rising" => "heliacal_rising",
+                    "setting" => "heliacal_setting",
+                    "evening_first" => "evening_first",
+                    _ => "morning_last",
+                };
+                found.push((kind, e.jd_ut));
+            }
+        }
+    }
+    if (2..=9).contains(&body_id) && body_id != SE_EARTH as i32 {
+        if let (Some(a), Some(b)) = (lon_speed(lo, body_id), lon_speed(hi, body_id)) {
+            if a * b < 0.0 {
+                let (mut x, mut y) = (lo, hi);
+                for _ in 0..30 {
+                    let m = 0.5 * (x + y);
+                    match lon_speed(m, body_id) {
+                        Some(v) if v * a > 0.0 => x = m,
+                        _ => y = m,
+                    }
+                }
+                found.push((if a > 0.0 { "station_retrograde" } else { "station_direct" }, 0.5 * (x + y)));
+            }
+        }
+    }
+    found
+        .into_iter()
+        .min_by(|a, b| (a.1 - jd_ut).abs().total_cmp(&(b.1 - jd_ut).abs()))
+        .map(|(k, jd)| Phasis { kind: k.to_string(), jd_ut: jd, days_from_chart: ((jd - jd_ut) * 100.0).round() / 100.0 })
 }
 
 fn body_symbol(body_id: i32) -> &'static str {
@@ -406,6 +530,11 @@ fn visibility_state(body_id: i32, abs_elong: f64, signed_elong: f64) -> String {
 }
 
 pub fn compute_body_phenomena(jd_ut: f64, body_id: i32) -> Result<PlanetaryPhenomena, String> {
+    compute_body_phenomena_at(jd_ut, body_id, None)
+}
+
+/// With a `(lon, lat)` place, adds real visibility and the phasis.
+pub fn compute_body_phenomena_at(jd_ut: f64, body_id: i32, place: Option<(f64, f64)>) -> Result<PlanetaryPhenomena, String> {
     if !jd_ut.is_finite() {
         return Err("jd_ut must be finite".to_string());
     }
@@ -549,8 +678,15 @@ pub fn compute_body_phenomena(jd_ut: f64, body_id: i32) -> Result<PlanetaryPheno
         };
 
     let seasons = compute_planetary_seasons(jd_ut, body_id);
+    let vis = place.and_then(|(lon, lat)| visibility_at(jd_ut, body_id, lon, lat));
+    let phasis = place.and_then(|(lon, lat)| find_phasis(jd_ut, body_id, lon, lat, abs_elong));
 
     Ok(PlanetaryPhenomena {
+        actually_visible: vis.map(|v| v.0),
+        limiting_magnitude: vis.filter(|v| v.1.is_finite()).map(|v| (v.1 * 100.0).round() / 100.0),
+        visibility_margin_mag: vis.filter(|v| v.2.is_finite()).map(|v| (v.2 * 100.0).round() / 100.0),
+        phasis,
+        orbit: orbit_summary(jd_ut, body_id),
         body_id,
         name: if body_id as u32 == SE_EARTH {
             "Earth".to_string()
@@ -592,13 +728,17 @@ pub fn compute_body_phenomena(jd_ut: f64, body_id: i32) -> Result<PlanetaryPheno
 }
 
 pub fn compute_sky_phenomena(jd_ut: f64, body_ids: &[i32]) -> Vec<PlanetaryPhenomena> {
+    compute_sky_phenomena_at(jd_ut, body_ids, None)
+}
+
+pub fn compute_sky_phenomena_at(jd_ut: f64, body_ids: &[i32], place: Option<(f64, f64)>) -> Vec<PlanetaryPhenomena> {
     let ids = if body_ids.is_empty() {
         DEFAULT_BODY_IDS
     } else {
         body_ids
     };
     ids.iter()
-        .filter_map(|&id| compute_body_phenomena(jd_ut, id).ok())
+        .filter_map(|&id| compute_body_phenomena_at(jd_ut, id, place).ok())
         .collect()
 }
 
@@ -650,5 +790,40 @@ mod tests {
         assert!(venus.visual_magnitude < -3.0);
         assert!(venus.apparent_diameter_arcsec > 9.0);
         assert!(!venus.has_distinct_seasons);
+    }
+
+    #[test]
+    fn mars_orbit_elements() {
+        let o = compute_body_phenomena(2459880.5, SE_MARS as i32).unwrap().orbit.unwrap();
+        assert!((o.semi_major_axis_au - 1.5237).abs() < 0.002, "{o:?}");
+        assert!((o.eccentricity - 0.0934).abs() < 0.001);
+        assert!((o.sidereal_period_years - 1.88).abs() < 0.01);
+        assert!(compute_body_phenomena(2459880.5, SE_MOON as i32).unwrap().orbit.is_none());
+    }
+
+    #[test]
+    fn venus_visibility_from_zurich_region() {
+        // Inferior conjunction 2022-01-09: lost in the Sun's glare. A month later: a morning star.
+        let conj = compute_body_phenomena_at(2459589.5 + 0.25, SE_VENUS as i32, Some((8.0, 47.0))).unwrap();
+        assert_eq!(conj.actually_visible, Some(false));
+        let later = compute_body_phenomena_at(2459620.5 + 0.24, SE_VENUS as i32, Some((8.0, 47.0))).unwrap();
+        assert_eq!(later.actually_visible, Some(true), "{later:?}");
+        assert!(later.visibility_margin_mag.unwrap() > 0.0);
+        assert!(compute_body_phenomena(2459620.74, SE_VENUS as i32).unwrap().actually_visible.is_none());
+    }
+
+    #[test]
+    fn phasis_finds_heliacal_event_and_station_within_a_week() {
+        let place = Some((8.0, 47.0));
+        // The engine's own swe_heliacal_ut puts Venus's morning first at JD 2459592.78 (2022-01-12).
+        let v = compute_body_phenomena_at(2459590.5, SE_VENUS as i32, place).unwrap().phasis.unwrap();
+        assert_eq!(v.kind, "heliacal_rising");
+        assert!((v.jd_ut - 2459592.78).abs() < 4.0, "{v:?}");
+        // Far from any event: nothing within a week.
+        assert!(compute_body_phenomena_at(2459589.5 + 100.0, SE_VENUS as i32, place).unwrap().phasis.is_none());
+        // Mars stationed retrograde on 2022-10-30 (~ JD 2459882).
+        let st = compute_body_phenomena_at(2459880.5, SE_MARS as i32, place).unwrap().phasis.unwrap();
+        assert_eq!(st.kind, "station_retrograde");
+        assert!(st.days_from_chart.abs() <= 7.0);
     }
 }

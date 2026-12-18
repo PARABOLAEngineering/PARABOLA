@@ -3607,6 +3607,7 @@ mod tests {
             d60_deity: None,
             d60_is_benefic: None,
             constellation: None,
+            house_in_mundo: None,
         };
         let natal = vec![make_planet("Sun", 10.0, 1.0)];
         let approaching = vec![make_planet("Mars", 8.5, 0.7)];

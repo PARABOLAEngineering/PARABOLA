@@ -1714,14 +1714,23 @@ class ParabolaBridge {
     return null;
   }
 
-  /// Retrograde stations, sign ingresses and new / full Moons between two dates.
+  /// Stations, ingresses, new / full Moons, eclipses and (with a place) heliacal events and
+  /// occultations between two dates; eclipses carry local visibility when a place is given.
   Future<List<Map<String, dynamic>>> getSkyEvents({
     required double jdStart,
     required double jdEnd,
     List<String> kinds = const [],
+    double? lat,
+    double? lon,
+    double? altM,
   }) async {
     final res = await dispatchIntentAsync({
-      'GetSkyEvents': {'jd_start': jdStart, 'jd_end': jdEnd, 'kinds': kinds},
+      'GetSkyEvents': {
+        'jd_start': jdStart,
+        'jd_end': jdEnd,
+        'kinds': kinds,
+        if (lat != null && lon != null) ...{'lat': lat, 'lon': lon, 'alt_m': ?altM},
+      },
     });
     if (res is Map && res['SkyEvents'] is Map) {
       return asMapList((res['SkyEvents'] as Map)['events']);
@@ -3389,6 +3398,8 @@ class ParabolaBridge {
     required double jdUt,
     int? bodyId,
     List<int> bodyIds = const [],
+    double? lat,
+    double? lon,
   }) =>
       _dispatchList(
         {
@@ -3396,6 +3407,8 @@ class ParabolaBridge {
             'jd_ut': jdUt,
             'body_id': ?bodyId,
             if (bodyIds.isNotEmpty) 'body_ids': bodyIds,
+            'lat': ?lat,
+            'lon': ?lon,
           },
         },
         'PlanetaryPhenomenaResult',
