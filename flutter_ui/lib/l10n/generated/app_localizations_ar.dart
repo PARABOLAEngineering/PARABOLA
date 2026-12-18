@@ -14674,4 +14674,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String kbReleaseFromLot(String name) {
     return 'Release from the Lot of $name';
   }
+
+  @override
+  String suggestionDirect(String title) {
+    return 'What about $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: $title?';
+  }
+
+  @override
+  String get suggestionHint => 'Opens the article';
 }

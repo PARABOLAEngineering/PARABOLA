@@ -475,5 +475,8 @@
   "chartWheelAxisMc": "Medio Cielo (meridiano superior)",
   "chartWheelAxisDsc": "Descendente (horizonte derecho, 3 en punto)",
   "chartWheelAxisIc": "Fondo del Cielo (meridiano inferior)",
-  "chartKarakaSentence": "{body} es el {karaka} ({code}): {meaning}"
+  "chartKarakaSentence": "{body} es el {karaka} ({code}): {meaning}",
+  "suggestionDirect": "¿Qué tal {title}?",
+  "suggestionWildcard": "{topic}: ¿{title}?",
+  "suggestionHint": "Abre el artículo"
 }

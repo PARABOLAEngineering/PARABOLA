@@ -4156,5 +4156,8 @@
   "lotCardDay": "De día: {formula}",
   "lotCardNight": "De noche: {formula}",
   "lotCardTapHint": "Abre una explicación de esta parte",
-  "kbReleaseFromLot": "Liberar desde la Parte de {name}"
+  "kbReleaseFromLot": "Liberar desde la Parte de {name}",
+  "suggestionDirect": "¿Qué tal {title}?",
+  "suggestionWildcard": "{topic}: ¿{title}?",
+  "suggestionHint": "Abre el artículo"
 }

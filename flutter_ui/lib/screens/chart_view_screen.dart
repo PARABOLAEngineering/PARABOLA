@@ -1,3 +1,5 @@
+import '../services/suggestion_service.dart';
+import '../widgets/suggestion_spot.dart';
 import 'dart:io';
 import '../widgets/transit_calendar_sheet.dart';
 import '../widgets/chart/twilight_card.dart';
@@ -3719,6 +3721,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final box = context.findRenderObject() as RenderBox?;
     final c = box == null ? Offset.zero : box.localToGlobal(box.size.center(Offset.zero));
     final name = '${w.planets[i]['name']}';
+    SuggestionService.instance.focus(SuggestionService.bodyNode(name));
     showBodyTooltip(
       context,
       BodyTooltipData.fromPlanet(_inspectorPlanet(w, w.planets[i]),
@@ -3910,14 +3913,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         appearance: chartGlass,
         child: w == null
             ? const Center(child: CircularProgressIndicator.adaptive())
-            : (widget.embeddedInTabHost
-                ? Column(
-                    children: [
-                      _buildEmbeddedUtilityStrip(w),
-                      Expanded(child: _buildBody(w, size)),
-                    ],
-                  )
-                : _buildBody(w, size)),
+            : Column(
+                children: [
+                  if (widget.embeddedInTabHost) _buildEmbeddedUtilityStrip(w),
+                  const SuggestionSpot(),
+                  Expanded(child: _buildBody(w, size)),
+                ],
+              ),
       ),
       bottomNavigationBar:
           (w == null || (_isNatalTransitContext && !_showTransitsOverlay))

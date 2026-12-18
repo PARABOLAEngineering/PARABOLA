@@ -25145,6 +25145,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Release from the Lot of {name}'**
   String kbReleaseFromLot(String name);
+
+  /// No description provided for @suggestionDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'What about {title}?'**
+  String suggestionDirect(String title);
+
+  /// No description provided for @suggestionWildcard.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic}: {title}?'**
+  String suggestionWildcard(String topic, String title);
+
+  /// No description provided for @suggestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the article'**
+  String get suggestionHint;
 }
 
 class _AppLocalizationsDelegate

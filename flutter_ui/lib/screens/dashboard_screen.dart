@@ -1,3 +1,5 @@
+import '../services/suggestion_service.dart';
+import '../widgets/suggestion_spot.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -3489,13 +3491,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildSearchAndFilters() {
     return Column(
       children: [
-        TextField(
+        ListenableBuilder(listenable: SuggestionService.instance, builder: (_, __) => TextField(
           focusNode: _searchFocus,
           onChanged: (v) => setState(() => _searchQuery = v),
           style: TextStyle(color: AppTheme.text, fontSize: 14),
           decoration: InputDecoration(
-            hintText: _l.shellSearchCasesHint,
+            hintText: suggestionHint(_l, SuggestionService.instance.current) ??
+                _l.shellSearchCasesHint,
             hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 13),
+            suffixIcon: SuggestionService.instance.current == null
+                ? null
+                : const SuggestionHintButton(),
             prefixIcon: Icon(PIcons.search, color: AppTheme.textMuted, size: 18),
             filled: true,
             fillColor: AppTheme.surface,
@@ -3509,7 +3515,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               borderSide: BorderSide(color: AppTheme.primary),
             ),
           ),
-        ),
+        )),
         const SizedBox(height: 10),
         Align(
           alignment: Alignment.centerLeft,

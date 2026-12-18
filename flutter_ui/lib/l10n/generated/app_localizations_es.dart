@@ -14938,4 +14938,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String kbReleaseFromLot(String name) {
     return 'Liberar desde la Parte de $name';
   }
+
+  @override
+  String suggestionDirect(String title) {
+    return '¿Qué tal $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: ¿$title?';
+  }
+
+  @override
+  String get suggestionHint => 'Abre el artículo';
 }

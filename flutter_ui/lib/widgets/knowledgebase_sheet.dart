@@ -1,3 +1,4 @@
+import '../services/suggestion_service.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -226,6 +227,7 @@ Future<void> showKnowledgebaseArticleSheet(
 }) async {
   final article = resolveKnowledgeArticle(slug);
   if (article == null) return;
+  SuggestionService.instance.focus(slug);
 
   await showModalBottomSheet<void>(
     context: context,
