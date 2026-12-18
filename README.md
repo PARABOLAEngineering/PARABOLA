@@ -25,7 +25,7 @@ PARABOLA is a ground-up, zero-telemetry astrological research workbench engineer
 - [Unique Features & Research Workflow](#unique-features--research-workflow)
   - [Browser-Grade Multi-Tab & Desktop Multi-Window Workspace](#browser-grade-multi-tab--desktop-multi-window-workspace)
   - [Clean Natal Wheels, On-Demand Transits & Watch-Hand Winding](#clean-natal-wheels-on-demand-transits--watch-hand-winding)
-  - [154 Arabic Parts, 52 Fixed Stars & 36 Decans](#154-arabic-parts-52-fixed-stars--36-decans)
+  - [154 Arabic Parts, 60 Fixed Stars & 36 Decans](#154-arabic-parts-60-fixed-stars--36-decans)
   - [Tradition Depth: 22 House Systems, 47 Ayanamshas, 7-Lot ZR & Sparse Times](#tradition-depth-22-house-systems-47-ayanamshas-7-lot-zr--sparse-times)
   - [3D Astrocartography, Spherical Parans & 3D Planetarium](#3d-astrocartography-spherical-parans--3d-planetarium)
   - [All-Time Deep-Time Pattern Search & Lifecycle Alerts](#all-time-deep-time-pattern-search--lifecycle-alerts)
@@ -91,9 +91,9 @@ The charts shown are from the example case that comes with the app (Ada Lovelace
 - **Context-Aware Embedded Timeline Scrubber**: Scrub smoothly across epochs with visual transit-activity spike strips and expanded tooltips linked directly to the Knowledgebase — defaulting to a calm **±5Y Horizon** for natal/biwheel charts, Full DE441 bounds for live sky/historical charts, and an opt-in multi-decade/century Orbital Cycle Map.
 - **Continuous Watch-Hand Winding (`crates/parabola-store/src/winding.rs`)**: Grab and drag any planet directly on the chart wheel using signed unwrapped angular tracking (`WindChartByAngle`) with cached secular rates and exact finger-lock interpolation — moving smoothly through ingresses and retrograde stations without coarse step jumps.
 
-### 154 Arabic Parts, 52 Fixed Stars & 36 Decans
+### 154 Arabic Parts, 60 Fixed Stars & 36 Decans
 - **Opt-In Arabic Parts Catalog ([`crates/parabola-astro/src/arabic_parts.rs`](crates/parabola-astro/src/arabic_parts.rs))**: Hidden by default to keep new charts uncluttered. Enabling the catalog reveals **154** curated parts — all 7 Hermetic Lots plus traditional medieval and modern planetary/cusp/house-ruler/fixed-degree formulas — with day/night sect polarity modes (`day_night`, `always_day`, `always_night`), full text/category/traditional-only filters, and individual pin buttons (`◇`) to plot only chosen parts onto the chart wheel.
-- **Configurable Fixed Stars Catalog ([`crates/parabola-astro/src/fixed_stars.rs`](crates/parabola-astro/src/fixed_stars.rs))**: Off by default on new charts; includes **52** Hipparcos/ICRS J2000 stars propagated natively through Laminar One `StellarAnchor` precession (`Vondrak2011`) and nutation. Choose presets (`Royal 4`, `Behenian 15`, `Major 30`, `All Stars`), tune conjunction orb (`0.5°–3.0°`), filter to tight conjunctions with natal planets or angles (`ASC`, `MC`, `DSC`, `IC`), and pin favorite stars (`✦`) onto the wheel rim.
+- **Configurable Fixed Stars Catalog ([`crates/parabola-astro/src/fixed_stars.rs`](crates/parabola-astro/src/fixed_stars.rs))**: On by default on new charts (Royal and Behenian stars); includes **60** Hipparcos/ICRS J2000 stars propagated natively through Laminar One `StellarAnchor` precession (`Vondrak2011`) and nutation. Choose presets (`Royal 4`, `Behenian 15`, `Major 30`, `All Stars`), tune conjunction orb (`0.5°–3.0°`), filter to tight conjunctions with natal planets or angles (`ASC`, `MC`, `DSC`, `IC`), and pin favorite stars (`✦`) onto the wheel rim.
 - **36 Decans / Faces (`10°` Wheel Sectors & KB Explainer)**: Switch Zodiac Ring Style to **Decans (`10°`)** to render `10°` dividers and subtle classical Chaldean Face glyphs (`♂ ☉ ♀ ☿ ☽ ♄ ♃`), paired with a **What are Decans?** shortcut opening [`kb://traditions/decans-faces`](crates/parabola-store/src/knowledge.rs) explaining both Chaldean Faces and Triplicity / Vedic Drekkana (`D-3`).
 
 ### Tradition Depth: 22 House Systems, 47 Ayanamshas, 7-Lot ZR & Sparse Times

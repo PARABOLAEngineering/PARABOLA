@@ -87,7 +87,7 @@ The lookup must cover all 88, and the mode must say "constellation", not "one of
 | Boundary polygons for drawing | MISSING | Generate from the same table, or ship the Davenhall & Leggett (1989) vertex file. Constant-δ arcs must be densified before precessing, because they curve at other epochs |
 | Distance to the nearest boundary | MISSING | Needed so near-boundary results are labelled "within 0.2° of Scorpius". This is the honest answer for ΔT and parallax uncertainty |
 | Constellation-ingress search | MISSING (optional) | The existing ingress search takes target *longitudes* (`engine.rs:379-413`); boundary crossings need a root-find on the classification instead |
-| Fixed stars with proper motion | EXISTS | 52 chart stars (`fixed_stars.rs`) plus about 355 FK6 stars in the ephemeris blob (CC0, with pm, parallax and RV). Full apparent path: `swe_fixstar2_ut` (`astrometry.rs:1553-1668`) |
+| Fixed stars with proper motion | EXISTS | 60 chart stars (`fixed_stars.rs`) plus about 355 FK6 stars in the ephemeris blob (CC0, with pm, parallax and RV). Full apparent path: `swe_fixstar2_ut` (`astrometry.rs:1553-1668`) |
 
 ### Astrology framework (Rust)
 
