@@ -201,29 +201,6 @@ impl Drop for PrivateTmpDir {
     }
 }
 
-const LAN_MAX_CONNECTIONS: usize = 32;
-
-/// A fresh temp folder only this user can open (0700), removed on drop even on
-/// error: snapshots in it are unencrypted vault copies.
-struct PrivateTmpDir(PathBuf);
-
-impl PrivateTmpDir {
-    fn new() -> Result<Self, String> {
-        let p = std::env::temp_dir().join(format!("parabola_lan_{}", new_random_hex(16)));
-        let mut b = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o700);
-        b.create(&p).map_err(|e| format!("Could not make a private temp folder: {e}"))?;
-        Ok(Self(p))
-    }
-}
-
-impl Drop for PrivateTmpDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
-
 fn normalize_root_key(vault_root: &Path) -> PathBuf {
     vault_root
         .canonicalize()
