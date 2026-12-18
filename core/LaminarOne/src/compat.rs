@@ -515,11 +515,13 @@ fn crossing(t0: f64, is_ut: bool, ipl: i32, iflag: i32, target: f64, dir: i32) -
         rest = if rest == 0.0 { 0.0 } else { rest - 360.0 };
     }
     // Walk in steps of at most 30 degrees, so that the whole way is counted even on eccentric orbits.
+    // The Sun's speed varies by only ~3.4%, so it may stride 150 (under the 180 that difdeg2n can count).
+    let max_step = if ipl == SE_SUN as i32 { 150.0 } else { 30.0 };
     for _ in 0..200 {
         if speed == 0.0 || !speed.is_finite() {
             break;
         }
-        t += rest.clamp(-30.0, 30.0) / speed;
+        t += rest.clamp(-max_step, max_step) / speed;
         let (l, s) = at(t)?;
         rest -= difdeg2n(l, lon);
         (lon, speed) = (l, s);
