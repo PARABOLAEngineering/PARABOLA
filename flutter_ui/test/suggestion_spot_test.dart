@@ -48,4 +48,17 @@ void main() {
     expect(find.text('What about First house?'), findsOneWidget);
     expect(log, contains('ignore:lot:eros'));
   });
+
+  testWidgets('the search-field button follows the current suggestion', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: SuggestionHintButton()),
+    ));
+    svc.focus('body:venus');
+    await tester.pump();
+    svc.focus('body:mars');
+    await tester.pump();
+    expect(find.byTooltip('What about First house?'), findsOneWidget);
+  });
 }

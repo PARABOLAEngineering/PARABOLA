@@ -94,17 +94,23 @@ class SuggestionHintButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = SuggestionService.instance.current;
     final l = l10nOf(context);
-    return IconButton(
-      tooltip: suggestionHint(l, s),
-      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-      icon: Icon(
-        PIcons.chevron_right_rounded,
-        size: 18,
-        color: AppTheme.primary,
-      ),
-      onPressed: s == null ? null : () => followSuggestion(context, s),
+    // Listens itself: a const instance is never rebuilt by its parent.
+    return ListenableBuilder(
+      listenable: SuggestionService.instance,
+      builder: (context, _) {
+        final s = SuggestionService.instance.current;
+        return IconButton(
+          tooltip: suggestionHint(l, s),
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          icon: Icon(
+            PIcons.chevron_right_rounded,
+            size: 18,
+            color: AppTheme.primary,
+          ),
+          onPressed: s == null ? null : () => followSuggestion(context, s),
+        );
+      },
     );
   }
 }
