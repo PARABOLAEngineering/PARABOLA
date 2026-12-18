@@ -16,17 +16,21 @@ use std::sync::OnceLock;
 const PREFIX: &str = "kb://stars/";
 const GENERIC: &str = "kb://astronomy/fixed-stars-and-proper-motion";
 
-/// Junction stars (yogataras), Burgess' Surya-Siddhanta identifications, curated by hand;
-/// only those whose star is in the catalogue. Abhijit (alf_lyr) has no article here: the
-/// codebase's 27 nakshatras do not include it. The lore's own `nakshatra` field is never
-/// used to link, since it mixes "junction star of" with "lies in".
+/// Junction stars (yogataras), one per nakshatra, after Burgess' Surya-Siddhanta and curated
+/// by hand. Bharani is 41 Arietis, which he prefers to 35; Vishakha is the bright α Librae of
+/// his original pair, since the text's own position fits only the faint ι Librae. Abhijit
+/// (alf_lyr) has no article here: the codebase's 27 nakshatras do not include it. The lore's
+/// own `nakshatra` field is never used to link, since it mixes "junction star of" with "lies in".
 const YOGATARAS: &[(usize, &[&str])] = &[
     (0, &["bet_ari"]),
+    (1, &["41_ari"]),
     (2, &["eta_tau"]),
     (3, &["alf_tau"]),
+    (4, &["lam_ori"]),
     (5, &["alf_ori"]),
     (6, &["bet_gem"]),
     (7, &["del_cnc"]),
+    (8, &["eps_hya"]),
     (9, &["alf_leo"]),
     (10, &["del_leo"]),
     (11, &["bet_leo"]),
@@ -34,12 +38,17 @@ const YOGATARAS: &[(usize, &[&str])] = &[
     (13, &["alf_vir"]),
     (14, &["alf_boo"]),
     (15, &["alf_lib"]),
+    (16, &["del_sco"]),
     (17, &["alf_sco"]),
     (18, &["lam_sco"]),
+    (19, &["del_sgr"]),
     (20, &["sig_sgr"]),
     (21, &["alf_aql"]),
+    (22, &["bet_del"]),
+    (23, &["lam_aqr"]),
     (24, &["alf_peg"]),
     (25, &["gam_peg"]),
+    (26, &["zet_psc"]),
 ];
 
 fn catalog() -> &'static [FixedStarCatalogEntry] {
@@ -218,9 +227,13 @@ mod tests {
         for (i, ids) in YOGATARAS {
             let y = NAKSHATRA_METAS[*i].yogatra;
             for id in *ids {
-                let name = catalog().iter().find(|s| s.id == *id).expect(id).name.clone();
-                assert!(y.contains(&name), "{id} {name} not in {y}");
+                let star = catalog().iter().find(|s| s.id == *id).expect(id);
+                let designation = star.bayer.split(' ').next().unwrap();
+                assert!(y.contains(&star.name) || y.contains(designation), "{id} not in {y}");
             }
+        }
+        for i in 0..NAKSHATRA_METAS.len() {
+            assert_eq!(stars_for_nakshatra(i).len(), 1, "nakshatra {i}");
         }
     }
 }
