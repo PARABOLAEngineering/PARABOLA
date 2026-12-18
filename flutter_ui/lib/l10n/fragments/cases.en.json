@@ -1221,5 +1221,8 @@
   "caseWsExportCalc": "Export / Send Calculation",
   "caseWsMoveCalcToBin": "Move Calculation to Recovery Bin",
   "caseWsRerunPowerGlove": "Re-run in PowerGlove Studio",
-  "caseWsActionZr": "ZR"
+  "caseWsActionZr": "ZR",
+  "caseHowCasesWork": "How cases work",
+  "caseOpenWithoutSaving": "Open without saving",
+  "chartMenuSaveAsCase": "Save as case"
 }

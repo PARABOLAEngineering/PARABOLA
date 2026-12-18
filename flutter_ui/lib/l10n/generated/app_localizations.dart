@@ -25073,6 +25073,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.'**
   String get shellAboutAstrologyNote;
+
+  /// No description provided for @caseHowCasesWork.
+  ///
+  /// In en, this message translates to:
+  /// **'How cases work'**
+  String get caseHowCasesWork;
+
+  /// No description provided for @caseOpenWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Open without saving'**
+  String get caseOpenWithoutSaving;
+
+  /// No description provided for @chartMenuSaveAsCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as case'**
+  String get chartMenuSaveAsCase;
+
+  /// No description provided for @shellMyChart.
+  ///
+  /// In en, this message translates to:
+  /// **'My chart'**
+  String get shellMyChart;
+
+  /// No description provided for @shellMyChartSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'My chart: add your birth details'**
+  String get shellMyChartSetUp;
 }
 
 class _AppLocalizationsDelegate

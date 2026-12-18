@@ -1678,10 +1678,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     if (AppThemeController.instance.investigatorProfile.hasProfile) ...[
                       _buildInvestigatorProfileCard(AppThemeController.instance),
                       const SizedBox(height: 12),
+                    ] else ...[
+                      FilledButton.tonalIcon(
+                        key: const Key('dashboard_my_chart_setup_btn'),
+                        onPressed: () => _openInvestigatorProfileSheet(),
+                        icon: const Icon(PIcons.badge_outlined, size: 18),
+                        label: Text(l10n.shellMyChartSetUp),
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48)),
+                      ),
+                      const SizedBox(height: 12),
                     ],
                     _buildExploreToolsSection(),
                     const SizedBox(height: 14),
                     _buildSearchAndFilters(),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        key: const Key('dashboard_how_cases_work_btn'),
+                        onPressed: () => showKnowledgebaseArticleSheet(context,
+                            slug: 'kb://guides/cases'),
+                        icon: const Icon(PIcons.info_outline_rounded, size: 16),
+                        label: Text(l10n.caseHowCasesWork),
+                      ),
+                    ),
                     if (!_loading && visibleCases.isEmpty)
                       Center(
                         child: Padding(
@@ -2341,6 +2361,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               if (prof.caseId != null)
                 FilledButton.tonalIcon(
+                  key: const Key('dashboard_my_chart_btn'),
                   onPressed: () {
                     Navigator.pushNamed(
                       context,
@@ -2351,7 +2372,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     });
                   },
                   icon: const Icon(PIcons.auto_graph_rounded, size: 15),
-                  label: Text(_l.shellMyCase, style: const TextStyle(fontSize: 12)),
+                  label: Text(_l.shellMyChart, style: const TextStyle(fontSize: 12)),
                   style: FilledButton.styleFrom(
                     visualDensity: AppDensity.compact,
                     padding: const EdgeInsets.symmetric(

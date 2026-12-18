@@ -4144,5 +4144,10 @@
   "sessInviteHint": "parabola-session://…",
   "sessRecordingFileName": "Grabación de PARABOLA",
   "sessNoteFrom": "{name}: ",
-  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras."
+  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.",
+  "caseHowCasesWork": "Cómo funcionan los casos",
+  "caseOpenWithoutSaving": "Abrir sin guardar",
+  "chartMenuSaveAsCase": "Guardar como caso",
+  "shellMyChart": "Mi carta",
+  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento"
 }

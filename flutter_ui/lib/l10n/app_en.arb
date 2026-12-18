@@ -8616,5 +8616,10 @@
       }
     }
   },
-  "shellAboutAstrologyNote": "PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions."
+  "shellAboutAstrologyNote": "PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.",
+  "caseHowCasesWork": "How cases work",
+  "caseOpenWithoutSaving": "Open without saving",
+  "chartMenuSaveAsCase": "Save as case",
+  "shellMyChart": "My chart",
+  "shellMyChartSetUp": "My chart: add your birth details"
 }

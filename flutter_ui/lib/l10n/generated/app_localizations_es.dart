@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14896,4 +14897,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get shellAboutAstrologyNote =>
       'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
+
+  @override
+  String get caseHowCasesWork => 'Cómo funcionan los casos';
+
+  @override
+  String get caseOpenWithoutSaving => 'Abrir sin guardar';
+
+  @override
+  String get chartMenuSaveAsCase => 'Guardar como caso';
+
+  @override
+  String get shellMyChart => 'Mi carta';
+
+  @override
+  String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
 }

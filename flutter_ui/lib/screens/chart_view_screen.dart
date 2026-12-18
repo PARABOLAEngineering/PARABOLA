@@ -537,6 +537,21 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return adHoc;
   }
 
+  /// Saves an unsaved chart (opened without a case) as a new case.
+  void _saveAsCase() {
+    final input = Map<String, dynamic>.from(_caseData!['saveAsCaseInput'] as Map);
+    final created = ParabolaBridge.isAvailable
+        ? ParabolaBridge().createCase(
+            title: (input['label'] as String?) ?? 'Chart',
+            category: (_caseData!['saveAsCaseCategory'] as String?) ?? 'person',
+            initialChart: input,
+          )
+        : null;
+    if (created == null || !mounted) return;
+    Navigator.pushReplacementNamed(context, '/case_workspace',
+        arguments: {'caseId': created['id'], 'initialCaseData': created});
+  }
+
   Future<void> _editCurrentChart(WindingController w) async {
     final res = await Navigator.pushNamed(
       context,
@@ -3399,9 +3414,20 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 case 'photo':
                   _openChartPhotoActions();
                   break;
+                case 'save_as_case':
+                  _saveAsCase();
+                  break;
               }
             },
             itemBuilder: (context) => [
+              if (_currentCaseId == null && _caseData?['saveAsCaseInput'] is Map)
+                themedMenuItem(
+                  key: const Key('chart_menu_save_as_case'),
+                  value: 'save_as_case',
+                  icon: PIcons.bookmark_add_outlined,
+                  iconColor: AppTheme.gold,
+                  label: _l.chartMenuSaveAsCase,
+                ),
               themedMenuItem(
                 key: const Key('chart_menu_wallpaper'),
                 value: 'wallpaper',
