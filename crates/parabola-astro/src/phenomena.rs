@@ -12,10 +12,10 @@ use std::ffi::CString;
 use std::os::raw::c_char;
 
 use laminar_one::bindings::{
-    SEFLG_EQUATORIAL, SE_ECL2HOR, SEFLG_HELCTR, SEFLG_J2000, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_XYZ, SE_CHIRON,
+    SEFLG_EQUATORIAL, SEFLG_HELCTR, SEFLG_J2000, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_XYZ, SE_CHIRON,
     SE_EARTH, SE_JUPITER, SE_MARS, SE_MEAN_NODE, SE_MERCURY, SE_MOON, SE_NEPTUNE,
     SE_NODBIT_MEAN, SE_NODBIT_OSCU, SE_PLUTO, SE_SATURN, SE_SUN, SE_TRUE_NODE, SE_URANUS,
-    SE_VENUS, swe_azalt, swe_calc_ut, swe_nod_aps_ut, swe_pheno_ut,
+    SE_VENUS, swe_calc_ut, swe_nod_aps_ut, swe_pheno_ut,
 };
 use laminar_one::heliacal::swe_vis_limit_mag;
 use laminar_one::orbit::swe_get_orbital_elements;
@@ -138,7 +138,7 @@ fn visibility_at(jd_ut: f64, body_id: i32, lon: f64, lat: f64) -> Option<(bool, 
     if body_id == 0 {
         return None;
     }
-    let (dgeo, datm, dobs) = ([lon, lat, 0.0], [1013.25, 15.0, 40.0, 0.0], [36.0, 1.0, 0.0, 0.0, 0.0, 0.0]);
+    let (dgeo, datm, dobs) = ([lon, lat, 0.0], crate::sky_events::HELIACAL_ATMOSPHERE, crate::sky_events::HELIACAL_OBSERVER);
     let mut d = [0.0f64; 50];
     let rc = unsafe {
         swe_vis_limit_mag(jd_ut, dgeo.as_ptr(), datm.as_ptr(), dobs.as_ptr(), name.as_ptr(), SEFLG_SWIEPH as i32, d.as_mut_ptr(), std::ptr::null_mut())
@@ -156,68 +156,24 @@ fn lon_speed(jd: f64, body_id: i32) -> Option<f64> {
     (rc >= 0).then_some(xx[3])
 }
 
-const TWILIGHT_SUN_ALT_DEG: f64 = -9.0;
-
-fn sun_alt(jd: f64, lon: f64, lat: f64) -> Option<f64> {
-    let (mut xx, mut serr) = ([0.0f64; 6], [0 as c_char; 256]);
-    let rc = unsafe { swe_calc_ut(jd, SE_SUN as i32, SEFLG_SWIEPH as i32, xx.as_mut_ptr(), serr.as_mut_ptr()) };
-    if rc < 0 {
-        return None;
-    }
-    let (geo, xin, mut xaz) = ([lon, lat, 0.0], [xx[0], xx[1], xx[2]], [0.0f64; 3]);
-    unsafe { swe_azalt(jd, SE_ECL2HOR as i32, geo.as_ptr(), 1013.25, 15.0, xin.as_ptr(), xaz.as_mut_ptr()) };
-    Some(xaz[1])
-}
-
-/// When the Sun crosses the twilight altitude between `from` and `to` (JD), by bisection.
-fn twilight_time(from: f64, to: f64, lon: f64, lat: f64) -> Option<f64> {
-    let (fa, ta) = (sun_alt(from, lon, lat)? - TWILIGHT_SUN_ALT_DEG, sun_alt(to, lon, lat)? - TWILIGHT_SUN_ALT_DEG);
-    if fa * ta > 0.0 {
-        return None; // no such twilight that day (polar summer or winter)
-    }
-    let (mut x, mut y) = (from, to);
-    for _ in 0..20 {
-        let m = 0.5 * (x + y);
-        if (sun_alt(m, lon, lat)? - TWILIGHT_SUN_ALT_DEG) * fa > 0.0 { x = m } else { y = m }
-    }
-    Some(0.5 * (x + y))
-}
-
 /// The heliacal event or station nearest to `jd_ut` within the 7-day window.
-///
-/// shortcut: heliacal events are found at day granularity by sampling real visibility
-/// (limiting magnitude) when the Sun is 9 degrees down; swe_heliacal_ut takes 2-30 s per
-/// event, too slow for a card. Upgrade to it for an exact-moment almanac.
 fn find_phasis(jd_ut: f64, body_id: i32, lon: f64, lat: f64, elong_deg: f64) -> Option<Phasis> {
     let (lo, hi) = (jd_ut - PHASIS_WINDOW_DAYS, jd_ut + PHASIS_WINDOW_DAYS);
     let mut found: Vec<(&str, f64)> = Vec::new();
-    // Heliacal events happen near the Sun; far from it nothing changes within a week.
-    if (2..=9).contains(&body_id) && elong_deg <= 45.0 {
-        let inner = body_id <= 3;
-        let noon0 = (jd_ut + lon / 360.0).round() - lon / 360.0; // local noon nearest the chart
-        for (morning, rise, set) in [(true, "heliacal_rising", "morning_last"), (false, "evening_first", "heliacal_setting")] {
-            // one sample per day: Some(visible, time) or None when there is no such twilight
-            let days: Vec<Option<(bool, f64)>> = (-8..=8)
-                .map(|k| {
-                    let noon = noon0 + k as f64;
-                    let t = if morning { twilight_time(noon - 0.5, noon, lon, lat) } else { twilight_time(noon, noon + 0.5, lon, lat) }?;
-                    Some((visibility_at(t, body_id, lon, lat).is_some_and(|v| v.0), t))
-                })
-                .collect();
-            for w in days.windows(2) {
-                let (Some((v0, t0)), Some((v1, t1))) = (w[0], w[1]) else { continue };
-                if v0 == v1 {
-                    continue;
-                }
-                // appearing: first visible day; vanishing: last visible day
-                let (kind, t) = if v1 { (rise, t1) } else { (set, t0) };
-                // outer planets have only a morning first and an evening last
-                if (kind == "evening_first" || kind == "morning_last") && !inner {
-                    continue;
-                }
-                if t >= lo && t <= hi {
-                    found.push((kind, t));
-                }
+    // Only the five naked-eye planets make a phasis, and only near the Sun. The Sky Calendar's
+    // search is reused so that the chart and the calendar name the same day.
+    if (2..=6).contains(&body_id) && elong_deg <= 45.0 {
+        let name = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn"][(body_id - 2) as usize];
+        let (obs, mut events) = (crate::sky_events::Observer { lat, lon, alt_m: 0.0 }, Vec::new());
+        if crate::sky_events::heliacals(lo, hi, obs, &[name], &mut events).is_ok() {
+            for e in events {
+                let kind = match e.sub_type.as_str() {
+                    "rising" => "heliacal_rising",
+                    "setting" => "heliacal_setting",
+                    "evening_first" => "evening_first",
+                    _ => "morning_last",
+                };
+                found.push((kind, e.jd_ut));
             }
         }
     }

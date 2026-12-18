@@ -56,6 +56,10 @@ const SWE_EPHE: i32 = SEFLG_SWIEPH as i32;
 const HELIACAL_OBJECTS: [&str; 9] =
     ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Sirius", "Aldebaran", "Regulus", "Spica"];
 const STARS: [&str; 5] = ["Sirius", "Aldebaran", "Regulus", "Spica", "Antares"];
+/// Pressure hPa, temperature C, humidity %, extinction coefficient: a clear standard sky.
+pub(crate) const HELIACAL_ATMOSPHERE: [f64; 4] = [1013.25, 15.0, 40.0, 0.15];
+/// Observer age and Snellen ratio (normal sight), naked eye.
+pub(crate) const HELIACAL_OBSERVER: [f64; 6] = [36.0, 1.0, 0.0, 0.0, 0.0, 0.0];
 /// Heliacal-visibility longest span: each search runs a full visibility model.
 pub const MAX_VISIBILITY_SPAN_DAYS: f64 = 20.0 * 365.25;
 
@@ -161,9 +165,9 @@ fn eclipses(jd_start: f64, jd_end: f64, obs: Option<Observer>, out: &mut Vec<Sky
 }
 
 /// Heliacal risings and settings (and, for the inner planets, evening first / morning last).
-fn heliacals(jd_start: f64, jd_end: f64, obs: Observer, objects: &[&str], out: &mut Vec<SkyEvent>) -> Result<(), String> {
+pub(crate) fn heliacals(jd_start: f64, jd_end: f64, obs: Observer, objects: &[&str], out: &mut Vec<SkyEvent>) -> Result<(), String> {
     let dgeo = [obs.lon, obs.lat, obs.alt_m];
-    let (datm, dobs) = ([1013.25, 15.0, 40.0, 0.15], [36.0, 1.0, 0.0, 0.0, 0.0, 0.0]);
+    let (datm, dobs) = (HELIACAL_ATMOSPHERE, HELIACAL_OBSERVER);
     for &name in objects {
         let inner = name == "Mercury" || name == "Venus";
         let cname = cbuf(name);
