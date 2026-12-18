@@ -1339,5 +1339,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "suggestionDirect": "What about {title}?",
+  "@suggestionDirect": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionWildcard": "{topic}: {title}?",
+  "@suggestionWildcard": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionHint": "Opens the article"
 }

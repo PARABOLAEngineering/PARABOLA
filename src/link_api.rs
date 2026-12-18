@@ -345,6 +345,8 @@ const ALLOWED_INTENTS: &[&str] = &[
     "GetScriptCompletions",
     "GetScriptLanguageGuide",
     "GetLicenseInfo",
+    "GetLotInfo",
+    "GetTopicMatrix",
     "GetQrThemes",
     "ListImportFormats",
     "ListStickerTemplates",

@@ -108,6 +108,7 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const Key('dashboard_appearance_pill_btn')),
         );
+        await tester.pump(); // let the scroll land before tapping
         await tester.tap(find.byKey(const Key('dashboard_appearance_pill_btn')));
         await tester.pumpAndSettle();
 

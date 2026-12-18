@@ -8616,5 +8616,58 @@
       }
     }
   },
-  "shellAboutAstrologyNote": "PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions."
+  "shellAboutAstrologyNote": "PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.",
+  "caseHowCasesWork": "How cases work",
+  "caseOpenWithoutSaving": "Open without saving",
+  "chartMenuSaveAsCase": "Save as case",
+  "shellMyChart": "My chart",
+  "shellMyChartSetUp": "My chart: add your birth details",
+  "lotCardAbout": "About this lot",
+  "lotCardHowZr": "How Zodiacal Releasing works",
+  "lotCardRelease": "Release from this lot",
+  "lotCardDay": "By day: {formula}",
+  "@lotCardDay": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "lotCardNight": "By night: {formula}",
+  "@lotCardNight": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "lotCardTapHint": "Opens an explanation of this lot",
+  "kbReleaseFromLot": "Release from the Lot of {name}",
+  "@kbReleaseFromLot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionDirect": "What about {title}?",
+  "@suggestionDirect": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionWildcard": "{topic}: {title}?",
+  "@suggestionWildcard": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionHint": "Opens the article"
 }

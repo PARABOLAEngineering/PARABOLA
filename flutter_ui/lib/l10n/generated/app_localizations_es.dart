@@ -14896,4 +14896,59 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get shellAboutAstrologyNote =>
       'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
+
+  @override
+  String get caseHowCasesWork => 'Cómo funcionan los casos';
+
+  @override
+  String get caseOpenWithoutSaving => 'Abrir sin guardar';
+
+  @override
+  String get chartMenuSaveAsCase => 'Guardar como caso';
+
+  @override
+  String get shellMyChart => 'Mi carta';
+
+  @override
+  String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
+
+  @override
+  String get lotCardAbout => 'Sobre esta parte';
+
+  @override
+  String get lotCardHowZr => 'Cómo funciona la Liberación Zodiacal';
+
+  @override
+  String get lotCardRelease => 'Liberar desde esta parte';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'De día: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'De noche: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Abre una explicación de esta parte';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Liberar desde la Parte de $name';
+  }
+
+  @override
+  String suggestionDirect(String title) {
+    return '¿Qué tal $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: ¿$title?';
+  }
+
+  @override
+  String get suggestionHint => 'Abre el artículo';
 }

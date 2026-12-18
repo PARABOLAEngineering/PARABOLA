@@ -1,0 +1,728 @@
+[
+ {
+  "slug": "kb://lots/overview",
+  "category": "traditions",
+  "title": "Lots: overview",
+  "subtitle": "Seven Hermetic lots, their formulas, and why sect reverses them",
+  "symbol": "⊕",
+  "astronomy": "A lot is not a body in the sky. It is a point on the ecliptic computed from the zodiacal positions of two or three chart factors, usually the Ascendant, the Sun and the Moon, or the Ascendant and two planets. Because it is arithmetic on longitudes, it moves with the chart and has no physical counterpart to observe.",
+  "astrology": "Hellenistic astrologers used lots (Greek kleroi, Latin partes) to mark where a topic of life is located in a chart. The seven Hermetic lots are Fortune, Spirit, Eros, Necessity, Courage, Victory and Nemesis. Each is found by adding the Ascendant to one factor and subtracting another, with the order of addition reversed for night charts. Sect matters because the Sun and Moon exchange roles after sunset: the lot that measures the Moon's relation to the Sun by day measures the Sun's relation to the Moon by night. Paulus Alexandrinus gives the formulas in his Introduction, chapter 23, and Vettius Valens uses lots throughout the Anthology. In PARABOLA, lots appear in the chart view and can be selected under Chart View -> Techniques; Zodiacal Releasing from Fortune and Spirit is covered in its own article.",
+  "preparation_notes": "Every lot in a chart is listed in the chart view's Lots tab; Fortune (⊗) and Spirit (⊕) are also marked on the wheel.",
+  "keywords": [
+   "lots",
+   "kleroi",
+   "partes",
+   "Hermetic lots",
+   "sect",
+   "Fortune",
+   "Spirit"
+  ],
+  "related_slugs": [
+   "kb://lots/fortune",
+   "kb://lots/spirit",
+   "kb://lots/eros",
+   "kb://lots/victory",
+   "kb://lots/necessity",
+   "kb://lots/courage",
+   "kb://lots/nemesis",
+   "kb://traditions/sect-hairesis",
+   "kb://traditions/zodiacal-releasing"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23",
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://lots/fortune",
+  "category": "traditions",
+  "title": "Lot of Fortune",
+  "subtitle": "The Moon's place relative to the Sun: body, health and circumstance",
+  "symbol": "☽",
+  "astronomy": "Fortune is computed from the Ascendant, the Moon and the Sun. By day it is Ascendant plus Moon minus Sun; by night the order is reversed, Ascendant plus Sun minus Moon. The result is a degree of the ecliptic, not a planet, and it shifts whenever the birth time or the sect of the chart changes.",
+  "astrology": "Fortune is the lot of the body and of circumstance: health, livelihood, and the conditions a person is born into. It is the Moon's lot, which is why the Moon's condition and the ruler of Fortune's sign are read alongside it. In Zodiacal Releasing, periods released from Fortune describe the body, health and material circumstances across a life. Paulus Alexandrinus gives the day and night formulas in Introduction, chapter 23, and Valens treats Fortune as a primary indicator in the Anthology. Read it with the Ascendant and the Moon before drawing conclusions.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Fortune",
+   "Lot of Fortune",
+   "body",
+   "health",
+   "circumstance",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/spirit",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/health",
+   "kb://topics/fortune",
+   "kb://bodies/moon"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23",
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://lots/spirit",
+  "category": "traditions",
+  "title": "Lot of Spirit",
+  "subtitle": "The Sun's place relative to the Moon: career, action and will",
+  "symbol": "☉",
+  "astronomy": "Spirit is the reverse of Fortune. By day it is Ascendant plus Sun minus Moon; by night, Ascendant plus Moon minus Sun. Like Fortune it is a computed degree of the ecliptic, and the two lots are mirror images of each other across the Ascendant.",
+  "astrology": "Spirit is the lot of the Sun and of purposeful action: career, vocation, will, and what a person does rather than what happens to them. Its sign ruler and the planets aspecting it are read with the Sun and the tenth house. In Zodiacal Releasing, periods from Spirit describe career, action and the exercise of will, and are often compared with the Fortune sequence. Paulus Alexandrinus gives the formula in Introduction, chapter 23. Because Spirit and Fortune swap under sect, always confirm which chart you are reading.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Spirit",
+   "Lot of Spirit",
+   "career",
+   "vocation",
+   "will",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/fortune",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/career",
+   "kb://topics/spirit",
+   "kb://bodies/sun"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23",
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://lots/eros",
+  "category": "traditions",
+  "title": "Lot of Eros",
+  "subtitle": "Desire and love, computed from Venus and Spirit",
+  "symbol": "♥",
+  "astronomy": "Eros is derived from the Ascendant, Venus and the Lot of Spirit. By day it is Ascendant plus Venus minus Spirit; by night the order is reversed, Ascendant plus Spirit minus Venus. It is a degree of the ecliptic and depends on the sect-correct Spirit.",
+  "astrology": "Eros is the lot of desire, attraction and love: what a person reaches toward and why. Paulus Alexandrinus lists it among the seven Hermetic lots in Introduction, chapter 23, and it is read with Venus, the fifth and seventh houses, and the condition of its sign ruler. In Zodiacal Releasing, periods from Eros describe desire and love as themes of a chapter of life. Because Eros is built on Spirit, an error in sect will move it, so check the day or night formula first.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Eros",
+   "Lot of Eros",
+   "desire",
+   "love",
+   "Venus",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/spirit",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/love",
+   "kb://bodies/venus"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://lots/victory",
+  "category": "traditions",
+  "title": "Lot of Victory",
+  "subtitle": "Success and contest, computed from Jupiter and Spirit",
+  "symbol": "🏆",
+  "astronomy": "Victory is computed from the Ascendant, Jupiter and the Lot of Spirit. By day it is Ascendant plus Jupiter minus Spirit; by night, Ascendant plus Spirit minus Jupiter. It is a computed degree, and its position depends on the sect-correct Spirit.",
+  "astrology": "Victory is the lot of success, contest and the ability to prevail: where effort meets reward. Paulus Alexandrinus includes it among the seven Hermetic lots in Introduction, chapter 23. Read it with Jupiter, the tenth and eleventh houses, and the ruler of its sign. In Zodiacal Releasing, periods from Victory describe success and recognition as a chapter theme. It is a marker of potential, not a promise of outcome.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Victory",
+   "Lot of Victory",
+   "success",
+   "contest",
+   "Jupiter",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/spirit",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/courage",
+   "kb://topics/career",
+   "kb://bodies/jupiter"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://lots/necessity",
+  "category": "traditions",
+  "title": "Lot of Necessity",
+  "subtitle": "Constraint and obligation, computed from Mercury and Fortune",
+  "symbol": "⛓",
+  "astronomy": "Necessity is computed from the Ascendant, Mercury and the Lot of Fortune. By day it is Ascendant plus Fortune minus Mercury; by night, Ascendant plus Mercury minus Fortune. It is a degree of the ecliptic and depends on the sect-correct Fortune.",
+  "astrology": "Necessity is the lot of constraint, obligation and the things a person cannot avoid: duty, limitation, and the terms life sets. Paulus Alexandrinus lists it among the seven Hermetic lots in Introduction, chapter 23. Read it with Mercury, Saturn, and the ruler of its sign. In Zodiacal Releasing, periods from Necessity describe constraint and obligation as a chapter theme. It is best read as a description of conditions, not a forecast of hardship.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Necessity",
+   "Lot of Necessity",
+   "constraint",
+   "obligation",
+   "Mercury",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/fortune",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/loss",
+   "kb://topics/money",
+   "kb://bodies/mercury"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://lots/courage",
+  "category": "traditions",
+  "title": "Lot of Courage",
+  "subtitle": "Boldness and conflict, computed from Mars and Fortune",
+  "symbol": "⚔",
+  "astronomy": "Courage is computed from the Ascendant, Mars and the Lot of Fortune. By day it is Ascendant plus Mars minus Fortune; by night, Ascendant plus Fortune minus Mars. It is a computed degree and depends on the sect-correct Fortune.",
+  "astrology": "Courage is the lot of boldness, conflict and the capacity to act under pressure. Paulus Alexandrinus includes it among the seven Hermetic lots in Introduction, chapter 23. Read it with Mars, the first and sixth houses, and the ruler of its sign. In Zodiacal Releasing, periods from Courage describe conflict and bold action as a chapter theme. It marks where a person is willing to fight, not whether they will win.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Courage",
+   "Lot of Courage",
+   "conflict",
+   "boldness",
+   "Mars",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/fortune",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/courage",
+   "kb://bodies/mars"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://lots/nemesis",
+  "category": "traditions",
+  "title": "Lot of Nemesis",
+  "subtitle": "Limit and consequence, computed from Saturn and Fortune",
+  "symbol": "⚖",
+  "astronomy": "Nemesis is computed from the Ascendant, Saturn and the Lot of Fortune. By day it is Ascendant plus Saturn minus Fortune; by night, Ascendant plus Fortune minus Saturn. It is a degree of the ecliptic and depends on the sect-correct Fortune.",
+  "astrology": "Nemesis is the lot of limit, consequence and the check that follows excess: what a person must answer for. Paulus Alexandrinus lists it among the seven Hermetic lots in Introduction, chapter 23. Read it with Saturn, the twelfth house, and the ruler of its sign. In Zodiacal Releasing, periods from Nemesis describe endings and consequence as a chapter theme. It is a marker of limits, not a prediction of misfortune.",
+  "preparation_notes": "Tap the lot in the chart's Lots tab, or its mark on the wheel, to see what it shows; from its explainer, Zodiacal Releasing can start from this lot.",
+  "keywords": [
+   "Nemesis",
+   "Lot of Nemesis",
+   "limit",
+   "consequence",
+   "Saturn",
+   "Zodiacal Releasing"
+  ],
+  "related_slugs": [
+   "kb://lots/overview",
+   "kb://lots/fortune",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/loss",
+   "kb://bodies/saturn"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/love",
+  "category": "traditions",
+  "title": "Love & relationships",
+  "subtitle": "How astrology reads attraction, partnership and affection",
+  "symbol": "💞",
+  "astronomy": "Astrology has no special sky for love; it reads the same planets and angles as for any other topic. What changes is which factors are given weight: Venus and the Moon, the seventh house and its ruler, and the Lot of Eros.",
+  "astrology": "Love is read from Venus for attraction and affection, the Moon for emotional need, and the seventh house for partnership and its ruler. The fifth house covers romance and pleasure, and the Lot of Eros marks desire. Aspects between Venus, Mars and the Moon describe how attraction and feeling meet. Compare the natal chart with charts for relationships and events to see how a bond plays out over time.",
+  "preparation_notes": "Start in the chart view, then use Chart View -> Techniques to show the Lot of Eros; Cases keeps relationship charts together.",
+  "keywords": [
+   "love",
+   "relationships",
+   "Venus",
+   "seventh house",
+   "Eros"
+  ],
+  "related_slugs": [
+   "kb://houses/7",
+   "kb://houses/5",
+   "kb://bodies/venus",
+   "kb://bodies/moon",
+   "kb://bodies/mars",
+   "kb://lots/eros",
+   "kb://aspects/opposition",
+   "kb://topics/family"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/family",
+  "category": "traditions",
+  "title": "Family & home",
+  "subtitle": "Reading household, roots and the people you come from",
+  "symbol": "🏠",
+  "astronomy": "Family is read from the same chart as everything else, with emphasis on the angles and the houses that describe home and kin. No extra bodies are needed; the weight falls on the Moon, the fourth house and its ruler.",
+  "astrology": "Family is read from the fourth house for home and roots, the Moon for the mother and early nurture, and Saturn for the father and structure. The third house covers siblings and the immediate environment. The Lot of Fortune describes the circumstances a person is born into. Read the rulers of the fourth and tenth together to see how home and public life interact.",
+  "preparation_notes": "Open the chart view and check the fourth house; the timeline shows transits to it over the years.",
+  "keywords": [
+   "family",
+   "home",
+   "fourth house",
+   "Moon",
+   "Saturn"
+  ],
+  "related_slugs": [
+   "kb://houses/4",
+   "kb://houses/10",
+   "kb://houses/3",
+   "kb://bodies/moon",
+   "kb://bodies/saturn",
+   "kb://lots/fortune",
+   "kb://topics/children",
+   "kb://topics/self"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/children",
+  "category": "traditions",
+  "title": "Children & creativity",
+  "subtitle": "The fifth house, fertility, and what you make and raise",
+  "symbol": "🧒",
+  "astronomy": "Children and creativity share the fifth house in traditional astrology. The same factors are read for offspring, teaching, play and works of the imagination.",
+  "astrology": "The fifth house covers children, creativity and pleasure, and its ruler describes how those themes are supported. Jupiter and Venus are read as benefic indicators, and the Moon for nurture. The Lot of Eros and the Lot of Victory can be compared for desire and success in creative work. Traditional texts also weigh the condition of the fifth house ruler for fertility questions, without treating any chart as a guarantee.",
+  "preparation_notes": "Use the chart view to inspect the fifth house and its ruler, then Chart View -> Techniques for the lots.",
+  "keywords": [
+   "children",
+   "creativity",
+   "fifth house",
+   "fertility",
+   "Jupiter"
+  ],
+  "related_slugs": [
+   "kb://houses/5",
+   "kb://bodies/jupiter",
+   "kb://bodies/venus",
+   "kb://bodies/moon",
+   "kb://lots/eros",
+   "kb://lots/victory",
+   "kb://topics/family",
+   "kb://topics/love"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/career",
+  "category": "traditions",
+  "title": "Career & vocation",
+  "subtitle": "Work, reputation and the direction of a working life",
+  "symbol": "💼",
+  "astronomy": "Career is read from the tenth house and the Midheaven, the highest point of the chart. The Sun and the Lot of Spirit are the other main indicators of purposeful action.",
+  "astrology": "Career is read from the tenth house and its ruler, the Midheaven, and the Sun for vocation and will. The Lot of Spirit marks purposeful action, and Zodiacal Releasing from Spirit describes career chapters across a life. The sixth house covers daily work and service, and the second house the income that follows. Compare the tenth house ruler's condition with the Lot of Spirit before drawing conclusions.",
+  "preparation_notes": "Find the tenth house in the chart view, then follow Spirit's periods on the timeline.",
+  "keywords": [
+   "career",
+   "vocation",
+   "tenth house",
+   "Midheaven",
+   "Spirit"
+  ],
+  "related_slugs": [
+   "kb://houses/10",
+   "kb://houses/6",
+   "kb://houses/2",
+   "kb://bodies/sun",
+   "kb://lots/spirit",
+   "kb://traditions/zodiacal-releasing",
+   "kb://topics/money",
+   "kb://topics/self"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/money",
+  "category": "traditions",
+  "title": "Money & resources",
+  "subtitle": "Income, property and the means a life is built on",
+  "symbol": "💰",
+  "astronomy": "Money is read from the second house for income and the eighth for shared or inherited resources. The Lot of Fortune describes material circumstance more broadly.",
+  "astrology": "Money is read from the second house and its ruler for income and possessions, and the eighth house for shared, borrowed or inherited resources. Venus and Jupiter are read as indicators of value and increase, Saturn for limits and saving. The Lot of Fortune and the Lot of Necessity describe circumstance and obligation. Zodiacal Releasing from Fortune can be followed for chapters of material life.",
+  "preparation_notes": "Inspect the second house in the chart view, then Chart View -> Techniques for Fortune and Necessity.",
+  "keywords": [
+   "money",
+   "resources",
+   "second house",
+   "eighth house",
+   "Fortune"
+  ],
+  "related_slugs": [
+   "kb://houses/2",
+   "kb://houses/8",
+   "kb://bodies/venus",
+   "kb://bodies/jupiter",
+   "kb://bodies/saturn",
+   "kb://lots/fortune",
+   "kb://lots/necessity",
+   "kb://topics/career"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/health",
+  "category": "traditions",
+  "title": "Health & the body",
+  "subtitle": "Vitality, constitution and the body's own chart",
+  "symbol": "🩺",
+  "astronomy": "Health is read from the Ascendant and the Moon, which describe the body and its rhythms. The Lot of Fortune is the traditional lot of the body.",
+  "astrology": "Health is read from the Ascendant and its ruler for constitution, the Moon for the body's rhythms, and the sixth house for illness and daily regimen. The Lot of Fortune is the lot of the body and its circumstances. The Sun describes vitality, and Saturn describes chronic limits. Astrology here is a traditional language of temperament, not a substitute for medical advice.",
+  "preparation_notes": "Open the chart view to see the Ascendant and sixth house, then Chart View -> Techniques for Fortune.",
+  "keywords": [
+   "health",
+   "body",
+   "Ascendant",
+   "sixth house",
+   "Fortune"
+  ],
+  "related_slugs": [
+   "kb://houses/1",
+   "kb://houses/6",
+   "kb://bodies/moon",
+   "kb://bodies/sun",
+   "kb://bodies/saturn",
+   "kb://lots/fortune",
+   "kb://topics/self",
+   "kb://topics/loss"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/mind",
+  "category": "traditions",
+  "title": "Mind, learning & communication",
+  "subtitle": "Mercury, the third house, and how a person thinks and speaks",
+  "symbol": "🧠",
+  "astronomy": "Mind and communication are read from Mercury and the third house. Mercury's speed and retrograde cycles make it the most changeable of the traditional planets.",
+  "astrology": "Mind is read from Mercury for reasoning and speech, the Moon for instinctive response, and the third house for learning and local communication. The ninth house covers higher learning and belief. The Lot of Necessity, built on Mercury, describes constraint on thought and obligation. Mercury's condition by sign, aspect and retrograde state matters more than its sign alone.",
+  "preparation_notes": "Find Mercury in the chart view and the planetarium, then check the third house and Chart View -> Techniques.",
+  "keywords": [
+   "mind",
+   "learning",
+   "communication",
+   "Mercury",
+   "third house"
+  ],
+  "related_slugs": [
+   "kb://houses/3",
+   "kb://houses/9",
+   "kb://bodies/mercury",
+   "kb://bodies/moon",
+   "kb://lots/necessity",
+   "kb://astronomy/retrograde-and-synodic-cycles",
+   "kb://topics/spirit",
+   "kb://topics/self"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/spirit",
+  "category": "traditions",
+  "title": "Spirit, faith & meaning",
+  "subtitle": "Belief, purpose and the search for what a life is for",
+  "symbol": "🕯",
+  "astronomy": "Faith and meaning are read from the ninth house and Jupiter, with the Sun and the Lot of Spirit for purpose. These are interpretive factors, not measurable quantities.",
+  "astrology": "Spirit and meaning are read from the ninth house for belief and higher learning, Jupiter for faith and expansion, and the Sun for purpose. The Lot of Spirit marks will and vocation, and Zodiacal Releasing from Spirit describes chapters of purposeful action. Neptune is read in modern practice for transcendence and idealism. Traditional and modern readings differ here, and both are worth comparing.",
+  "preparation_notes": "Inspect the ninth house in the chart view, then Chart View -> Techniques for Spirit and the timeline for its periods.",
+  "keywords": [
+   "spirit",
+   "faith",
+   "meaning",
+   "ninth house",
+   "Jupiter",
+   "Spirit"
+  ],
+  "related_slugs": [
+   "kb://houses/9",
+   "kb://bodies/jupiter",
+   "kb://bodies/sun",
+   "kb://bodies/neptune",
+   "kb://lots/spirit",
+   "kb://traditions/zodiacal-releasing",
+   "kb://topics/mind",
+   "kb://topics/self"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/travel",
+  "category": "traditions",
+  "title": "Travel & foreign lands",
+  "subtitle": "Journeys, distance and life away from home",
+  "symbol": "🧭",
+  "astronomy": "Travel is read from the ninth house for long journeys and foreign places, and the third for short trips. The Moon and Mercury describe movement and change of place.",
+  "astrology": "Travel is read from the ninth house for long journeys, foreign lands and pilgrimage, and the third house for short trips and local movement. The Moon describes change of place and Mercury the journey's logistics. Jupiter is read for foreign expansion. For a specific trip, a chart cast for departure can be examined alongside the natal chart.",
+  "preparation_notes": "Check the ninth house in the chart view, and keep trip charts with the person in Cases.",
+  "keywords": [
+   "travel",
+   "foreign lands",
+   "ninth house",
+   "third house",
+   "Moon"
+  ],
+  "related_slugs": [
+   "kb://houses/9",
+   "kb://houses/3",
+   "kb://bodies/moon",
+   "kb://bodies/mercury",
+   "kb://bodies/jupiter",
+   "kb://topics/spirit",
+   "kb://topics/timing"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/friends",
+  "category": "traditions",
+  "title": "Friends & community",
+  "subtitle": "Allies, groups and the people who support a life",
+  "symbol": "🤝",
+  "astronomy": "Friends and community are read from the eleventh house, with Venus and Jupiter as indicators of goodwill. The Lot of Victory is associated with success through others.",
+  "astrology": "Friends and community are read from the eleventh house and its ruler for allies and groups, and the seventh house for close partnerships. Venus and Jupiter describe goodwill and benefit, and the Lot of Victory marks success in contest and cooperation. The third house covers siblings and neighbours. Read the eleventh house ruler's condition to see how support arrives.",
+  "preparation_notes": "Inspect the eleventh house in the chart view, then Chart View -> Techniques for Victory.",
+  "keywords": [
+   "friends",
+   "community",
+   "eleventh house",
+   "Venus",
+   "Jupiter"
+  ],
+  "related_slugs": [
+   "kb://houses/11",
+   "kb://houses/7",
+   "kb://bodies/venus",
+   "kb://bodies/jupiter",
+   "kb://lots/victory",
+   "kb://topics/love",
+   "kb://topics/career"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/courage",
+  "category": "traditions",
+  "title": "Conflict & courage",
+  "subtitle": "Mars, the sixth house, and the will to act under pressure",
+  "symbol": "🛡",
+  "astronomy": "Conflict and courage are read from Mars and the sixth house, with the Lot of Courage as the traditional marker of boldness. Mars's retrograde cycles shape how its themes unfold.",
+  "astrology": "Conflict is read from Mars for action and aggression, the sixth house for struggle and adversaries, and the twelfth for hidden opposition. The Lot of Courage marks where a person is willing to fight. The Sun describes will, and Saturn describes endurance. Read Mars by sign, aspect and retrograde state before judging its strength.",
+  "preparation_notes": "Find Mars in the chart view and the planetarium, then Chart View -> Techniques for Courage.",
+  "keywords": [
+   "courage",
+   "conflict",
+   "Mars",
+   "sixth house",
+   "Lot of Courage"
+  ],
+  "related_slugs": [
+   "kb://houses/6",
+   "kb://houses/12",
+   "kb://bodies/mars",
+   "kb://bodies/sun",
+   "kb://bodies/saturn",
+   "kb://lots/courage",
+   "kb://astronomy/retrograde-and-synodic-cycles",
+   "kb://topics/loss"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/loss",
+  "category": "traditions",
+  "title": "Loss, endings & transformation",
+  "subtitle": "Saturn, the eighth and twelfth houses, and what must end",
+  "symbol": "🕯",
+  "astronomy": "Loss and endings are read from Saturn, the eighth house and the twelfth. Pluto is read in modern practice for deep transformation. These are interpretive factors, not predictions of events.",
+  "astrology": "Loss is read from Saturn for limit and ending, the eighth house for death and shared resources, and the twelfth for dissolution and what is hidden. The Lot of Nemesis marks consequence and limit. Pluto is read in modern practice for transformation. Traditional and modern readings differ, and both are worth comparing. Read these factors as descriptions of process, not forecasts of certainty.",
+  "preparation_notes": "Inspect the eighth and twelfth houses in the chart view, then Chart View -> Techniques for Nemesis.",
+  "keywords": [
+   "loss",
+   "endings",
+   "transformation",
+   "Saturn",
+   "eighth house",
+   "Nemesis"
+  ],
+  "related_slugs": [
+   "kb://houses/8",
+   "kb://houses/12",
+   "kb://bodies/saturn",
+   "kb://bodies/pluto",
+   "kb://lots/nemesis",
+   "kb://transits/challenging-periods",
+   "kb://topics/health",
+   "kb://topics/courage"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://topics/fortune",
+  "category": "traditions",
+  "title": "Fortune & luck",
+  "subtitle": "Circumstance, opportunity and the lot that names them",
+  "symbol": "🍀",
+  "astronomy": "Fortune is read from the Lot of Fortune, the Moon and Jupiter. The lot is a computed degree, not a body, and shifts with birth time and sect.",
+  "astrology": "Fortune is read from the Lot of Fortune for circumstance and the body, the Moon for change and flow, and Jupiter for increase and opportunity. The Lot of Victory marks success in contest. Zodiacal Releasing from Fortune describes chapters of material and bodily life. Read the ruler of Fortune's sign to see how circumstance is supported. Luck here means condition and opportunity, not a guarantee.",
+  "preparation_notes": "Show Fortune in the chart view with Chart View -> Techniques, then follow its periods on the timeline.",
+  "keywords": [
+   "fortune",
+   "luck",
+   "Lot of Fortune",
+   "Jupiter",
+   "Moon"
+  ],
+  "related_slugs": [
+   "kb://lots/fortune",
+   "kb://lots/victory",
+   "kb://bodies/moon",
+   "kb://bodies/jupiter",
+   "kb://traditions/zodiacal-releasing",
+   "kb://topics/money",
+   "kb://topics/timing"
+  ],
+  "sources": [
+   "Paulus Alexandrinus, Introduction, ch. 23",
+   "Vettius Valens, Anthology"
+  ]
+ },
+ {
+  "slug": "kb://topics/timing",
+  "category": "traditions",
+  "title": "Timing & life chapters",
+  "subtitle": "Transits, returns, releasing and the shape of a life over time",
+  "symbol": "⏳",
+  "astronomy": "Timing techniques compare a moving sky to a fixed natal chart. Transits track planets' current positions, returns mark a planet's cycle back to its natal degree, and releasing systems divide a life into periods.",
+  "astrology": "Timing is read from transits for current conditions, returns for cycles such as the Saturn return, and Zodiacal Releasing for chapters of a life. Annual profections and firdaria are traditional time-lord methods. The timeline shows these periods alongside the natal chart. Read timing as a description of themes and pressure, not a schedule of certain events.",
+  "preparation_notes": "Use the timeline to see transits and releasing periods, and Chart View -> Techniques for the lots that anchor them.",
+  "keywords": [
+   "timing",
+   "transits",
+   "returns",
+   "Zodiacal Releasing",
+   "life chapters"
+  ],
+  "related_slugs": [
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/annual-profections",
+   "kb://traditions/firdaria-time-lords",
+   "kb://transits/saturn-return",
+   "kb://transits/solar-return",
+   "kb://lots/fortune",
+   "kb://lots/spirit",
+   "kb://topics/fortune"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction"
+  ]
+ },
+ {
+  "slug": "kb://topics/self",
+  "category": "traditions",
+  "title": "Self & identity",
+  "subtitle": "The Ascendant, the Sun and the making of a person",
+  "symbol": "🪞",
+  "astronomy": "Identity is read from the Ascendant, the Sun and the Moon. The Ascendant is the degree of the ecliptic rising at birth and depends on exact time and place.",
+  "astrology": "Identity is read from the Ascendant and its ruler for the body and persona, the Sun for will and purpose, and the Moon for emotional life. The first house covers appearance and manner. The Lot of Spirit marks purposeful action, and the Lot of Fortune circumstance. Read the Ascendant ruler's condition before judging the chart as a whole.",
+  "preparation_notes": "Open the chart view to see the Ascendant and first house, then Chart View -> Techniques for Spirit and Fortune.",
+  "keywords": [
+   "self",
+   "identity",
+   "Ascendant",
+   "Sun",
+   "Moon"
+  ],
+  "related_slugs": [
+   "kb://houses/1",
+   "kb://bodies/sun",
+   "kb://bodies/moon",
+   "kb://lots/spirit",
+   "kb://lots/fortune",
+   "kb://traditions/sect-hairesis",
+   "kb://topics/health",
+   "kb://topics/career"
+  ],
+  "sources": [
+   "Vettius Valens, Anthology",
+   "Paulus Alexandrinus, Introduction, ch. 23"
+  ]
+ },
+ {
+  "slug": "kb://guides/cases",
+  "category": "traditions",
+  "title": "Cases: keeping a life's charts together",
+  "subtitle": "One person, one subject, many charts, all in one place",
+  "symbol": "🗂",
+  "astronomy": "A natal chart is cast for a moment and place of birth. Event charts are cast the same way for a wedding, a move, a launch or a question, using the same sky and the same maths.",
+  "astrology": "A natal chart represents a life; an event chart represents the nature of a moment. A case keeps one person's or one subject's charts, events, relationships and notes together, so a life full of events stays organized. The investigator chart is your own chart and the natural place to start. You can also make a quick chart without a case and save it to a case later.",
+  "preparation_notes": "Make a case from Home. Your own chart is the investigator chart at the top of Home; a quick chart can be made without a case and saved to one later.",
+  "keywords": [
+   "cases",
+   "event charts",
+   "natal chart",
+   "investigator chart",
+   "organization"
+  ],
+  "related_slugs": [
+   "kb://topics/self",
+   "kb://topics/timing",
+   "kb://lots/overview",
+   "kb://traditions/zodiacal-releasing",
+   "kb://traditions/sect-hairesis"
+  ],
+  "sources": []
+ }
+]

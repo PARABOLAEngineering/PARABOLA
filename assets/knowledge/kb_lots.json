@@ -1,0 +1,1304 @@
+{
+ "fortune": {
+  "meaning": "Points to everyday luck, wellbeing and the good things life offers; traditionally shows where ease and opportunity gather.",
+  "topics": [
+   "fortune",
+   "money",
+   "self"
+  ]
+ },
+ "spirit": {
+  "meaning": "Signifies your inner purpose, faith and sense of meaning; traditionally shows what the soul is reaching toward.",
+  "topics": [
+   "spirit",
+   "self"
+  ]
+ },
+ "eros_hermetic": {
+  "meaning": "Points to romantic longing and the pull of attraction; traditionally shows where the heart feels most alive.",
+  "topics": [
+   "love"
+  ]
+ },
+ "victory_hermetic": {
+  "meaning": "Signifies triumph and the confidence to win; traditionally shows where effort is rewarded with success.",
+  "topics": [
+   "fortune",
+   "courage"
+  ]
+ },
+ "necessity_hermetic": {
+  "meaning": "Points to what life requires of you, the unavoidable; traditionally shows where duty and constraint shape your path.",
+  "topics": [
+   "timing",
+   "self"
+  ]
+ },
+ "courage_hermetic": {
+  "meaning": "Signifies boldness in the face of fear; traditionally shows where you find strength to act despite difficulty.",
+  "topics": [
+   "courage"
+  ]
+ },
+ "nemesis_hermetic": {
+  "meaning": "Points to limits, consequences and the shadow of pride; traditionally shows where humility is learned.",
+  "topics": [
+   "loss",
+   "timing"
+  ]
+ },
+ "ability": {
+  "meaning": "Signifies practical skill and competence; traditionally shows where your hands and will work well together.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "abundance": {
+  "meaning": "Points to plenty and generous flow; traditionally shows where resources multiply and life feels full.",
+  "topics": [
+   "money",
+   "fortune"
+  ]
+ },
+ "accident": {
+  "meaning": "Signifies sudden mishaps and physical risk; traditionally shows where care and caution are wise.",
+  "topics": [
+   "health",
+   "courage"
+  ]
+ },
+ "accomplishment": {
+  "meaning": "Points to achievement and recognition of effort; traditionally shows where your work bears visible fruit.",
+  "topics": [
+   "career",
+   "fortune"
+  ]
+ },
+ "action_reasoning": {
+  "meaning": "Signifies how thought turns into action; traditionally shows the link between planning and doing.",
+  "topics": [
+   "mind",
+   "career"
+  ]
+ },
+ "addiction": {
+  "meaning": "Points to habits that grip and escape; traditionally shows where longing for relief can become a trap.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "administrators": {
+  "meaning": "Signifies dealings with officials and managers; traditionally shows where order and authority meet your affairs.",
+  "topics": [
+   "career",
+   "friends"
+  ]
+ },
+ "agriculture": {
+  "meaning": "Points to land, growing things and patient work; traditionally shows where slow cultivation brings reward.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "allegiance": {
+  "meaning": "Signifies loyalty and commitment to a person or cause; traditionally shows where devotion is tested.",
+  "topics": [
+   "love",
+   "friends"
+  ]
+ },
+ "ancestors_relations": {
+  "meaning": "Points to family lineage and inherited bonds; traditionally shows where the past shapes present relationships.",
+  "topics": [
+   "family",
+   "self"
+  ]
+ },
+ "ancestral_heritage": {
+  "meaning": "Signifies what you inherit from family and roots; traditionally shows the legacy carried into your life.",
+  "topics": [
+   "family",
+   "money"
+  ]
+ },
+ "armies": {
+  "meaning": "Points to collective force and organized conflict; traditionally shows where many hands gather for a cause.",
+  "topics": [
+   "courage",
+   "career"
+  ]
+ },
+ "art": {
+  "meaning": "Signifies creative expression and beauty made by hand; traditionally shows where imagination finds form.",
+  "topics": [
+   "children",
+   "mind"
+  ]
+ },
+ "assassination_1": {
+  "meaning": "Points to hidden hostility and sudden threat; traditionally shows where secrecy and danger may meet.",
+  "topics": [
+   "loss",
+   "courage"
+  ]
+ },
+ "assassination_2": {
+  "meaning": "Signifies covert attack and betrayal; traditionally shows where trust is fragile and vigilance matters.",
+  "topics": [
+   "loss",
+   "courage"
+  ]
+ },
+ "assurance": {
+  "meaning": "Points to confidence and inner security; traditionally shows where trust in life steadies you.",
+  "topics": [
+   "mind",
+   "spirit"
+  ]
+ },
+ "astrology": {
+  "meaning": "Signifies the study of stars and cycles; traditionally shows where cosmic patterns draw your curiosity.",
+  "topics": [
+   "mind",
+   "spirit"
+  ]
+ },
+ "bad_luck": {
+  "meaning": "Points to setbacks and unlucky turns; traditionally shows where patience and perspective are needed.",
+  "topics": [
+   "fortune",
+   "loss"
+  ]
+ },
+ "bankruptcy_1": {
+  "meaning": "Signifies financial collapse and overreach; traditionally shows where resources may drain unexpectedly.",
+  "topics": [
+   "money",
+   "loss"
+  ]
+ },
+ "bankruptcy_2": {
+  "meaning": "Points to financial ruin through excess; traditionally shows where caution with money is essential.",
+  "topics": [
+   "money",
+   "loss"
+  ]
+ },
+ "beauty": {
+  "meaning": "Signifies charm and physical grace; traditionally shows where attractiveness and harmony draw others near.",
+  "topics": [
+   "love",
+   "self"
+  ]
+ },
+ "benefic_change": {
+  "meaning": "Points to fortunate transformation; traditionally shows where upheaval brings unexpected gifts.",
+  "topics": [
+   "fortune",
+   "loss"
+  ]
+ },
+ "benevolence": {
+  "meaning": "Signifies kindness and generosity of spirit; traditionally shows where giving comes naturally.",
+  "topics": [
+   "spirit",
+   "friends"
+  ]
+ },
+ "bondage": {
+  "meaning": "Points to restriction and feeling trapped; traditionally shows where freedom feels limited.",
+  "topics": [
+   "loss",
+   "health"
+  ]
+ },
+ "brethren": {
+  "meaning": "Signifies siblings and close kin; traditionally shows the bonds and tensions among brothers and sisters.",
+  "topics": [
+   "family",
+   "friends"
+  ]
+ },
+ "business_partnerships": {
+  "meaning": "Points to shared enterprise and commercial allies; traditionally shows where partnership shapes work and money.",
+  "topics": [
+   "career",
+   "money"
+  ]
+ },
+ "cancer": {
+  "meaning": "Signifies growth that turns harmful; traditionally shows where something spreads beyond its bounds.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "catastrophe_1": {
+  "meaning": "Points to sudden upheaval and shock; traditionally shows where life changes abruptly.",
+  "topics": [
+   "loss",
+   "courage"
+  ]
+ },
+ "catastrophe_2": {
+  "meaning": "Signifies major disruption and collapse; traditionally shows where structures may give way.",
+  "topics": [
+   "loss",
+   "timing"
+  ]
+ },
+ "caution": {
+  "meaning": "Points to prudence and careful steps; traditionally shows where patience prevents trouble.",
+  "topics": [
+   "mind",
+   "timing"
+  ]
+ },
+ "children": {
+  "meaning": "Signifies children and the joy of raising them; traditionally shows where nurturing and play matter.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "children_female": {
+  "meaning": "Points to daughters and feminine young energy; traditionally shows where tenderness and care bloom.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "children_male": {
+  "meaning": "Signifies sons and youthful masculine energy; traditionally shows where guidance and growth meet.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "commerce_1": {
+  "meaning": "Points to trade and exchange; traditionally shows where buying, selling and negotiation shape fortune.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "commerce_2": {
+  "meaning": "Signifies energetic business dealings; traditionally shows where drive and competition fuel trade.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "controversy": {
+  "meaning": "Points to dispute and disagreement; traditionally shows where opinions clash and debate arises.",
+  "topics": [
+   "courage",
+   "mind"
+  ]
+ },
+ "cooperation": {
+  "meaning": "Signifies working together and mutual support; traditionally shows where partnership brings harmony.",
+  "topics": [
+   "friends",
+   "love"
+  ]
+ },
+ "corruptness": {
+  "meaning": "Points to dishonesty and moral compromise; traditionally shows where integrity is tested.",
+  "topics": [
+   "loss",
+   "money"
+  ]
+ },
+ "curiosity": {
+  "meaning": "Signifies inquisitiveness and wonder; traditionally shows where questions lead to discovery.",
+  "topics": [
+   "mind"
+  ]
+ },
+ "damage": {
+  "meaning": "Points to harm and wear; traditionally shows where things break down and need repair.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "danger_violence_debt": {
+  "meaning": "Signifies risk, conflict and financial strain; traditionally shows where caution and boundaries matter.",
+  "topics": [
+   "courage",
+   "money"
+  ]
+ },
+ "daughters": {
+  "meaning": "Points to daughters and feminine youth; traditionally shows where care and affection flow.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "death_delay": {
+  "meaning": "Signifies endings that linger; traditionally shows where closure comes slowly.",
+  "topics": [
+   "loss",
+   "timing"
+  ]
+ },
+ "death_brother": {
+  "meaning": "Points to loss among siblings; traditionally shows where grief touches family bonds.",
+  "topics": [
+   "loss",
+   "family"
+  ]
+ },
+ "death_parents": {
+  "meaning": "Signifies loss of elders; traditionally shows where family endings bring reflection.",
+  "topics": [
+   "loss",
+   "family"
+  ]
+ },
+ "death_siblings": {
+  "meaning": "Points to loss within the sibling circle; traditionally shows where family grief is felt.",
+  "topics": [
+   "loss",
+   "family"
+  ]
+ },
+ "debt": {
+  "meaning": "Signifies obligations owed and financial burden; traditionally shows where money is tied to others.",
+  "topics": [
+   "money",
+   "loss"
+  ]
+ },
+ "desire_sexual_attraction": {
+  "meaning": "Points to attraction and romantic desire; traditionally shows where chemistry and longing arise.",
+  "topics": [
+   "love"
+  ]
+ },
+ "destiny": {
+  "meaning": "Signifies your life direction and calling; traditionally shows where purpose and timing converge.",
+  "topics": [
+   "timing",
+   "spirit"
+  ]
+ },
+ "destruction": {
+  "meaning": "Points to breakdown and loss; traditionally shows where energy is spent and things end.",
+  "topics": [
+   "loss",
+   "courage"
+  ]
+ },
+ "discord": {
+  "meaning": "Signifies friction and conflict; traditionally shows where harmony is disrupted.",
+  "topics": [
+   "courage",
+   "friends"
+  ]
+ },
+ "disease": {
+  "meaning": "Points to illness and imbalance; traditionally shows where the body asks for attention.",
+  "topics": [
+   "health"
+  ]
+ },
+ "divorce_1": {
+  "meaning": "Signifies separation in partnership; traditionally shows where bonds loosen and change.",
+  "topics": [
+   "love",
+   "loss"
+  ]
+ },
+ "divorce_2": {
+  "meaning": "Points to marital endings; traditionally shows where commitment is tested and released.",
+  "topics": [
+   "love",
+   "loss"
+  ]
+ },
+ "eccentricity": {
+  "meaning": "Signifies unusual thinking and individuality; traditionally shows where you stand apart from the crowd.",
+  "topics": [
+   "mind",
+   "self"
+  ]
+ },
+ "energy_sex_drive": {
+  "meaning": "Points to vitality and passion; traditionally shows where drive and desire fuel life.",
+  "topics": [
+   "love",
+   "health"
+  ]
+ },
+ "expected_birth_1": {
+  "meaning": "Signifies the arrival of a child; traditionally shows where new life is anticipated.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "expected_birth_2": {
+  "meaning": "Points to childbirth and new beginnings; traditionally shows where nurturing brings new life.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "faith_trust": {
+  "meaning": "Signifies belief and confidence in others; traditionally shows where trust is given and tested.",
+  "topics": [
+   "spirit",
+   "friends"
+  ]
+ },
+ "fame": {
+  "meaning": "Points to recognition and public notice; traditionally shows where your name travels widely.",
+  "topics": [
+   "career",
+   "fortune"
+  ]
+ },
+ "famous_friends": {
+  "meaning": "Signifies influential allies; traditionally shows where notable people support your path.",
+  "topics": [
+   "friends",
+   "career"
+  ]
+ },
+ "fascination": {
+  "meaning": "Points to enchantment and magnetic appeal; traditionally shows where attraction captivates.",
+  "topics": [
+   "love",
+   "mind"
+  ]
+ },
+ "fate_brotherly_love": {
+  "meaning": "Signifies destined affection among kin; traditionally shows where family love feels fated.",
+  "topics": [
+   "family",
+   "love"
+  ]
+ },
+ "fate_karma": {
+  "meaning": "Points to karmic lessons and destiny; traditionally shows where past actions shape the present.",
+  "topics": [
+   "timing",
+   "spirit"
+  ]
+ },
+ "father": {
+  "meaning": "Signifies the father and paternal influence; traditionally shows where authority and guidance are felt.",
+  "topics": [
+   "family",
+   "self"
+  ]
+ },
+ "find_lost_objects": {
+  "meaning": "Points to recovering what is misplaced; traditionally shows where lost things may be found.",
+  "topics": [
+   "fortune",
+   "mind"
+  ]
+ },
+ "fraud": {
+  "meaning": "Signifies deception and trickery; traditionally shows where appearances mislead.",
+  "topics": [
+   "money",
+   "loss"
+  ]
+ },
+ "friends_1": {
+  "meaning": "Points to friendship and social warmth; traditionally shows where companionship brings comfort.",
+  "topics": [
+   "friends"
+  ]
+ },
+ "friends_2": {
+  "meaning": "Signifies friendly conversation and connection; traditionally shows where talk builds bonds.",
+  "topics": [
+   "friends",
+   "mind"
+  ]
+ },
+ "friends_3": {
+  "meaning": "Points to unusual friendships; traditionally shows where unconventional people enrich your life.",
+  "topics": [
+   "friends",
+   "self"
+  ]
+ },
+ "frugality_husbandry": {
+  "meaning": "Signifies thrift and careful management; traditionally shows where saving and stewardship pay off.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "genius": {
+  "meaning": "Points to brilliance and inspired insight; traditionally shows where exceptional creativity shines.",
+  "topics": [
+   "mind",
+   "self"
+  ]
+ },
+ "grandparents_1": {
+  "meaning": "Signifies grandparents and elder care; traditionally shows where family wisdom is passed down.",
+  "topics": [
+   "family"
+  ]
+ },
+ "grandparents_2": {
+  "meaning": "Points to ancestral elders; traditionally shows where age and tradition guide you.",
+  "topics": [
+   "family",
+   "spirit"
+  ]
+ },
+ "guidance": {
+  "meaning": "Signifies inner direction and intuition; traditionally shows where subtle help leads the way.",
+  "topics": [
+   "spirit",
+   "mind"
+  ]
+ },
+ "happiness": {
+  "meaning": "Points to joy and contentment; traditionally shows where life feels light and good.",
+  "topics": [
+   "fortune",
+   "self"
+  ]
+ },
+ "homosexuality": {
+  "meaning": "Signifies same-sex attraction and love; traditionally shows where affection flows outside convention.",
+  "topics": [
+   "love",
+   "self"
+  ]
+ },
+ "honour": {
+  "meaning": "Points to dignity and respect earned; traditionally shows where integrity brings esteem.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "honourable_acquaintance": {
+  "meaning": "Signifies worthy companions; traditionally shows where noble people enter your circle.",
+  "topics": [
+   "friends",
+   "fortune"
+  ]
+ },
+ "hopes_imagination": {
+  "meaning": "Points to dreams and creative vision; traditionally shows where imagination shapes the future.",
+  "topics": [
+   "mind",
+   "spirit"
+  ]
+ },
+ "hopes_wishes": {
+  "meaning": "Signifies aspirations and longing; traditionally shows where the heart reaches forward.",
+  "topics": [
+   "spirit",
+   "fortune"
+  ]
+ },
+ "horsemanship": {
+  "meaning": "Points to riding and animal skill; traditionally shows where grace with animals matters.",
+  "topics": [
+   "travel",
+   "courage"
+  ]
+ },
+ "identity": {
+  "meaning": "Signifies sense of self and personal name; traditionally shows where identity is formed and tested.",
+  "topics": [
+   "self"
+  ]
+ },
+ "illusion": {
+  "meaning": "Points to confusion and mirage; traditionally shows where perception may deceive.",
+  "topics": [
+   "mind",
+   "loss"
+  ]
+ },
+ "imprisonment_sorrow": {
+  "meaning": "Signifies confinement and grief; traditionally shows where freedom feels restricted and sorrow lingers.",
+  "topics": [
+   "loss",
+   "health"
+  ]
+ },
+ "increase": {
+  "meaning": "Points to growth and gain; traditionally shows where expansion and generosity flow.",
+  "topics": [
+   "money",
+   "fortune"
+  ]
+ },
+ "inheritance_1": {
+  "meaning": "Signifies what is passed down; traditionally shows where family resources and legacy arrive.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "inheritance_2": {
+  "meaning": "Points to gifts and bequests; traditionally shows where fortune is received from others.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "journeys_air": {
+  "meaning": "Signifies travel by air; traditionally shows where flight and distant skies call.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "journeys_land": {
+  "meaning": "Points to overland travel; traditionally shows where roads and journeys shape experience.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "journeys_water": {
+  "meaning": "Signifies sea travel; traditionally shows where water and voyage bring change.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "kings_rulers": {
+  "meaning": "Points to authority and leadership; traditionally shows where power and command are exercised.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "knowledge": {
+  "meaning": "Signifies learning and understanding; traditionally shows where study and insight grow.",
+  "topics": [
+   "mind"
+  ]
+ },
+ "leave_job": {
+  "meaning": "Points to changing or leaving work; traditionally shows where career transitions begin.",
+  "topics": [
+   "career",
+   "timing"
+  ]
+ },
+ "legal_affairs": {
+  "meaning": "Signifies contracts and legal matters; traditionally shows where law and agreements shape life.",
+  "topics": [
+   "mind",
+   "career"
+  ]
+ },
+ "life_reincarnation": {
+  "meaning": "Points to the soul's journey and renewal; traditionally shows where life feels reborn.",
+  "topics": [
+   "spirit",
+   "timing"
+  ]
+ },
+ "loss": {
+  "meaning": "Signifies grief and letting go; traditionally shows where endings bring transformation.",
+  "topics": [
+   "loss",
+   "health"
+  ]
+ },
+ "love": {
+  "meaning": "Points to affection and romance; traditionally shows where the heart opens and bonds form.",
+  "topics": [
+   "love"
+  ]
+ },
+ "lovers": {
+  "meaning": "Signifies romantic partners and desire; traditionally shows where intimacy and attraction meet.",
+  "topics": [
+   "love"
+  ]
+ },
+ "luck": {
+  "meaning": "Points to fortunate turns; traditionally shows where chance favors your steps.",
+  "topics": [
+   "fortune",
+   "travel"
+  ]
+ },
+ "marriage": {
+  "meaning": "Signifies committed partnership; traditionally shows where union and shared life are blessed.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "marriage_of_man_1": {
+  "meaning": "Points to a man's marriage; traditionally shows where commitment and duty meet love.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "marriage_of_man_2": {
+  "meaning": "Signifies a man's romantic union; traditionally shows where affection leads to partnership.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "marriage_of_woman_1": {
+  "meaning": "Points to a woman's marriage; traditionally shows where partnership and stability join.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "marriage_of_woman_2": {
+  "meaning": "Signifies a woman's union; traditionally shows where passion and commitment meet.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "merchandise": {
+  "meaning": "Points to goods and trade; traditionally shows where buying and selling shape fortune.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "mother_1": {
+  "meaning": "Signifies the mother and maternal care; traditionally shows where nurture and roots are felt.",
+  "topics": [
+   "family",
+   "self"
+  ]
+ },
+ "mother_2": {
+  "meaning": "Points to maternal love; traditionally shows where tenderness and comfort flow.",
+  "topics": [
+   "family",
+   "love"
+  ]
+ },
+ "organisation": {
+  "meaning": "Signifies structure and group effort; traditionally shows where order and teamwork build results.",
+  "topics": [
+   "career",
+   "friends"
+  ]
+ },
+ "partners": {
+  "meaning": "Points to close allies and spouses; traditionally shows where partnership shapes life.",
+  "topics": [
+   "love",
+   "friends"
+  ]
+ },
+ "passion": {
+  "meaning": "Signifies intense desire and drive; traditionally shows where energy burns brightly.",
+  "topics": [
+   "love",
+   "courage"
+  ]
+ },
+ "peril": {
+  "meaning": "Points to risk and danger; traditionally shows where caution and awareness are needed.",
+  "topics": [
+   "courage",
+   "health"
+  ]
+ },
+ "peril_dangerous_year": {
+  "meaning": "Signifies a risky period; traditionally shows where care and patience protect you.",
+  "topics": [
+   "timing",
+   "courage"
+  ]
+ },
+ "play": {
+  "meaning": "Points to fun and recreation; traditionally shows where joy and lightness restore you.",
+  "topics": [
+   "children",
+   "self"
+  ]
+ },
+ "possessions": {
+  "meaning": "Signifies belongings and resources; traditionally shows where what you own shapes security.",
+  "topics": [
+   "money"
+  ]
+ },
+ "real_estate_investment": {
+  "meaning": "Points to property investment; traditionally shows where land and buildings build wealth.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "real_estate_land": {
+  "meaning": "Signifies land and property; traditionally shows where roots and real estate matter.",
+  "topics": [
+   "money",
+   "family"
+  ]
+ },
+ "regrowth": {
+  "meaning": "Points to renewal after loss; traditionally shows where life returns and rebuilds.",
+  "topics": [
+   "loss",
+   "fortune"
+  ]
+ },
+ "reputation": {
+  "meaning": "Signifies standing and public image; traditionally shows where others' regard shapes opportunity.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "sacrifice": {
+  "meaning": "Points to giving up something for a greater good; traditionally shows where devotion costs.",
+  "topics": [
+   "spirit",
+   "loss"
+  ]
+ },
+ "secret_enemies_1": {
+  "meaning": "Signifies hidden opposition; traditionally shows where unseen rivals may act.",
+  "topics": [
+   "courage",
+   "friends"
+  ]
+ },
+ "secret_enemies_2": {
+  "meaning": "Points to concealed hostility; traditionally shows where trust needs care.",
+  "topics": [
+   "courage",
+   "friends"
+  ]
+ },
+ "servants": {
+  "meaning": "Signifies helpers and employees; traditionally shows where service and support matter.",
+  "topics": [
+   "career",
+   "friends"
+  ]
+ },
+ "short_journeys": {
+  "meaning": "Points to brief trips and local travel; traditionally shows where nearby movement brings change.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "siblings": {
+  "meaning": "Signifies brothers and sisters; traditionally shows the bonds and rivalries among kin.",
+  "topics": [
+   "family",
+   "friends"
+  ]
+ },
+ "sickness": {
+  "meaning": "Points to illness and weakness; traditionally shows where the body needs rest and care.",
+  "topics": [
+   "health"
+  ]
+ },
+ "son_in_laws": {
+  "meaning": "Signifies in-laws through marriage; traditionally shows where family grows by union.",
+  "topics": [
+   "family",
+   "love"
+  ]
+ },
+ "sons": {
+  "meaning": "Points to sons and masculine youth; traditionally shows where guidance and pride meet.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "success": {
+  "meaning": "Signifies achievement and good fortune; traditionally shows where effort meets reward.",
+  "topics": [
+   "career",
+   "fortune"
+  ]
+ },
+ "success_investment": {
+  "meaning": "Points to profitable ventures; traditionally shows where wise investment bears fruit.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "sudden_advancement": {
+  "meaning": "Signifies rapid rise and breakthrough; traditionally shows where fortune shifts quickly upward.",
+  "topics": [
+   "fortune",
+   "career"
+  ]
+ },
+ "suicide_1": {
+  "meaning": "Points to deep despair and crisis; traditionally shows where support and care are vital.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "suicide_2": {
+  "meaning": "Signifies overwhelming sorrow; traditionally shows where hope feels distant and help matters.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "surgery": {
+  "meaning": "Points to medical intervention; traditionally shows where cutting and healing meet.",
+  "topics": [
+   "health"
+  ]
+ },
+ "torture": {
+  "meaning": "Signifies hardship and suffering; traditionally shows where endurance is tested.",
+  "topics": [
+   "health",
+   "loss"
+  ]
+ },
+ "tragedy": {
+  "meaning": "Points to sorrow and misfortune; traditionally shows where grief and loss shape life.",
+  "topics": [
+   "loss",
+   "health"
+  ]
+ },
+ "travels_by_air": {
+  "meaning": "Signifies air travel; traditionally shows where flight and distant horizons call.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "travels_by_water": {
+  "meaning": "Points to sea voyages; traditionally shows where water journeys bring change.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "travels_long": {
+  "meaning": "Signifies long-distance travel; traditionally shows where far places expand your world.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "travels_short": {
+  "meaning": "Points to short trips; traditionally shows where local movement brings variety.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "treachery": {
+  "meaning": "Signifies betrayal and deceit; traditionally shows where loyalty is broken.",
+  "topics": [
+   "loss",
+   "friends"
+  ]
+ },
+ "understanding": {
+  "meaning": "Points to comprehension and clarity; traditionally shows where insight deepens.",
+  "topics": [
+   "mind"
+  ]
+ },
+ "unusual_events": {
+  "meaning": "Signifies surprising turns; traditionally shows where the unexpected reshapes life.",
+  "topics": [
+   "fortune",
+   "timing"
+  ]
+ },
+ "victory": {
+  "meaning": "Points to triumph and success; traditionally shows where effort is crowned with reward.",
+  "topics": [
+   "fortune",
+   "courage"
+  ]
+ },
+ "vocation": {
+  "meaning": "Signifies calling and career purpose; traditionally shows where work aligns with the soul.",
+  "topics": [
+   "career",
+   "spirit"
+  ]
+ },
+ "weddings_legal_contracts": {
+  "meaning": "Points to marriage and formal agreements; traditionally shows where vows and contracts bind.",
+  "topics": [
+   "love",
+   "mind"
+  ]
+ },
+ "widowhood": {
+  "meaning": "Signifies loss of a partner; traditionally shows where grief and solitude are felt.",
+  "topics": [
+   "loss",
+   "love"
+  ]
+ },
+ "saham_punya": {
+  "meaning": "Points to merit and good deeds; traditionally shows where virtue brings blessing.",
+  "topics": [
+   "spirit",
+   "fortune"
+  ]
+ },
+ "saham_vidya": {
+  "meaning": "Signifies learning and wisdom; traditionally shows where study and insight flourish.",
+  "topics": [
+   "mind"
+  ]
+ },
+ "saham_yasas": {
+  "meaning": "Points to fame and honour; traditionally shows where reputation and esteem grow.",
+  "topics": [
+   "career",
+   "fortune"
+  ]
+ },
+ "saham_mitra": {
+  "meaning": "Signifies friendship and allies; traditionally shows where companionship supports you.",
+  "topics": [
+   "friends"
+  ]
+ },
+ "saham_mahatmya": {
+  "meaning": "Points to greatness and courage; traditionally shows where strength and nobility shine.",
+  "topics": [
+   "courage",
+   "self"
+  ]
+ },
+ "saham_asha": {
+  "meaning": "Signifies hope and aspiration; traditionally shows where longing points forward.",
+  "topics": [
+   "spirit",
+   "fortune"
+  ]
+ },
+ "saham_samartha": {
+  "meaning": "Points to capability and skill; traditionally shows where competence brings confidence.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "saham_bhratri": {
+  "meaning": "Signifies siblings and kin; traditionally shows the bonds among brothers and sisters.",
+  "topics": [
+   "family",
+   "friends"
+  ]
+ },
+ "saham_gaurava": {
+  "meaning": "Points to pride and dignity; traditionally shows where honour and self-respect matter.",
+  "topics": [
+   "self",
+   "career"
+  ]
+ },
+ "saham_pitri": {
+  "meaning": "Signifies the father and ancestors; traditionally shows where paternal lineage shapes you.",
+  "topics": [
+   "family",
+   "spirit"
+  ]
+ },
+ "saham_rajya": {
+  "meaning": "Points to authority and kingdom; traditionally shows where leadership and rule are exercised.",
+  "topics": [
+   "career",
+   "self"
+  ]
+ },
+ "saham_matri": {
+  "meaning": "Signifies the mother and nurture; traditionally shows where maternal care and roots lie.",
+  "topics": [
+   "family",
+   "love"
+  ]
+ },
+ "saham_putra": {
+  "meaning": "Points to children and creativity; traditionally shows where offspring and creative joy bloom.",
+  "topics": [
+   "children",
+   "family"
+  ]
+ },
+ "saham_jiva": {
+  "meaning": "Signifies life and vitality; traditionally shows where the life force is strong.",
+  "topics": [
+   "health",
+   "self"
+  ]
+ },
+ "saham_karma": {
+  "meaning": "Points to action and work; traditionally shows where deeds shape destiny.",
+  "topics": [
+   "career",
+   "timing"
+  ]
+ },
+ "saham_roga": {
+  "meaning": "Signifies illness and imbalance; traditionally shows where health needs attention.",
+  "topics": [
+   "health"
+  ]
+ },
+ "saham_kali": {
+  "meaning": "Points to conflict and strife; traditionally shows where discord and struggle arise.",
+  "topics": [
+   "courage",
+   "loss"
+  ]
+ },
+ "saham_shastra": {
+  "meaning": "Signifies sacred learning and texts; traditionally shows where study and wisdom deepen.",
+  "topics": [
+   "mind",
+   "spirit"
+  ]
+ },
+ "saham_bandhu": {
+  "meaning": "Points to relatives and community; traditionally shows where kinship and belonging matter.",
+  "topics": [
+   "family",
+   "friends"
+  ]
+ },
+ "saham_mrityu": {
+  "meaning": "Signifies endings and mortality; traditionally shows where loss and transformation touch life.",
+  "topics": [
+   "loss",
+   "timing"
+  ]
+ },
+ "saham_paradesa": {
+  "meaning": "Points to foreign lands; traditionally shows where distant places and travel shape you.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "saham_artha": {
+  "meaning": "Signifies wealth and resources; traditionally shows where money and security are built.",
+  "topics": [
+   "money"
+  ]
+ },
+ "saham_paradara": {
+  "meaning": "Points to attraction outside partnership; traditionally shows where desire tests commitment.",
+  "topics": [
+   "love",
+   "courage"
+  ]
+ },
+ "saham_vanik": {
+  "meaning": "Signifies trade and commerce; traditionally shows where exchange and negotiation bring gain.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "saham_karyasiddhi": {
+  "meaning": "Points to accomplishment of goals; traditionally shows where effort reaches completion.",
+  "topics": [
+   "career",
+   "fortune"
+  ]
+ },
+ "saham_vivaha": {
+  "meaning": "Signifies marriage and union; traditionally shows where partnership is blessed.",
+  "topics": [
+   "love",
+   "family"
+  ]
+ },
+ "saham_santapa": {
+  "meaning": "Points to sorrow and distress; traditionally shows where grief and hardship are felt.",
+  "topics": [
+   "loss",
+   "health"
+  ]
+ },
+ "saham_shraddha": {
+  "meaning": "Signifies devotion and remembrance; traditionally shows where faith and ritual matter.",
+  "topics": [
+   "spirit",
+   "family"
+  ]
+ },
+ "saham_preeti": {
+  "meaning": "Points to affection and delight; traditionally shows where love and joy flow.",
+  "topics": [
+   "love",
+   "fortune"
+  ]
+ },
+ "saham_jadya": {
+  "meaning": "Signifies inertia and dullness; traditionally shows where energy feels blocked.",
+  "topics": [
+   "health",
+   "mind"
+  ]
+ },
+ "saham_vyapara": {
+  "meaning": "Points to business and enterprise; traditionally shows where trade and effort build gain.",
+  "topics": [
+   "money",
+   "career"
+  ]
+ },
+ "saham_shatru": {
+  "meaning": "Signifies enemies and opposition; traditionally shows where conflict and rivalry arise.",
+  "topics": [
+   "courage",
+   "friends"
+  ]
+ },
+ "saham_jalapatana": {
+  "meaning": "Points to water and sea travel; traditionally shows where voyages and water shape life.",
+  "topics": [
+   "travel"
+  ]
+ },
+ "saham_bandhana": {
+  "meaning": "Signifies bonds and restriction; traditionally shows where obligation and confinement are felt.",
+  "topics": [
+   "loss",
+   "timing"
+  ]
+ },
+ "saham_apamanyu": {
+  "meaning": "Points to disgrace and insult; traditionally shows where reputation is wounded.",
+  "topics": [
+   "loss",
+   "self"
+  ]
+ },
+ "saham_labha": {
+  "meaning": "Signifies gain and income; traditionally shows where profit and rewards arrive.",
+  "topics": [
+   "money",
+   "fortune"
+  ]
+ }
+}

@@ -26,6 +26,10 @@ In PARABOLA, whatever is in view changes one small, familiar spot into the most 
 - **Deeper, not elsewhere.** Following it keeps the chart, date and place (F8), and the way back is one step (F2).
 - **Everyone gets it.** A screen reader reaches it in the same place with a plain label. Text changes crossfade or simply swap, and no motion competes with the chart.
 
+**Learning remembers where it started.** A beginner who taps a lot sees what it represents, in one line. From there, "How Zodiacal Releasing works" opens the explainer, and the explainer then offers "Release from the Lot of Eros". It remembers which lot the flow started from and goes straight to that lot's timeline on their own chart. The same goes for every learning path: an explanation ends in the person's own chart, at the place they came from, never in a generic example. PARABOLA stays approachable for beginners, and the way in keeps adapting to what each person is exploring.
+
+**The matrix behind it.** The knowledge base is indexed as a glossary-style matrix of topics (love and relationships, career, timing, and so on), linking bodies, houses, signs, aspects, lots and techniques. Usually the suggestion is a direct neighbour of what is in view, like Venus → Taurus. When someone keeps returning to the same thing, it sometimes reaches into the main topic instead: Venus → the 7th house, the Lot of Eros, or Love & relationships. It works on the device from what the person looks at and follows, like a small, private version of a feed algorithm. `crates/parabola-store/src/kb_index.rs` holds the engine and `assets/knowledge/kb_matrix.json` holds the matrix.
+
 This serves both moods. Focus, because the next step is always at hand and the goal stays in view. Wonder, because the chart keeps opening onto something more.
 
 ## How to decide

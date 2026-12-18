@@ -1,3 +1,5 @@
+import '../services/suggestion_service.dart';
+import '../widgets/suggestion_spot.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -704,6 +706,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       SnackBar(
         key: const Key('welcome_import_invite'),
         duration: const Duration(seconds: 8),
+        // With VoiceOver or TalkBack on, a snack bar stays until dismissed.
+        showCloseIcon: true,
+        closeIconColor: AppTheme.textMuted,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,11 +730,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 height: 1.35,
               ),
             ),
+            // In the column, not a SnackBarAction: beside the close icon it overflows narrow phones.
+            TextButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                _openMassImport();
+              },
+              child: Text(l10n.shellMenuMassImport),
+            ),
           ],
-        ),
-        action: SnackBarAction(
-          label: l10n.shellMenuMassImport,
-          onPressed: () => _openMassImport(),
         ),
         backgroundColor: AppTheme.surface,
       ),
@@ -1678,10 +1687,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     if (AppThemeController.instance.investigatorProfile.hasProfile) ...[
                       _buildInvestigatorProfileCard(AppThemeController.instance),
                       const SizedBox(height: 12),
+                    ] else ...[
+                      FilledButton.tonalIcon(
+                        key: const Key('dashboard_my_chart_setup_btn'),
+                        onPressed: () => _openInvestigatorProfileSheet(),
+                        icon: const Icon(PIcons.badge_outlined, size: 18),
+                        label: Text(l10n.shellMyChartSetUp),
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48)),
+                      ),
+                      const SizedBox(height: 12),
                     ],
                     _buildExploreToolsSection(),
                     const SizedBox(height: 14),
                     _buildSearchAndFilters(),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        key: const Key('dashboard_how_cases_work_btn'),
+                        onPressed: () => showKnowledgebaseArticleSheet(context,
+                            slug: 'kb://guides/cases'),
+                        icon: const Icon(PIcons.info_outline_rounded, size: 16),
+                        label: Text(l10n.caseHowCasesWork),
+                      ),
+                    ),
                     if (!_loading && visibleCases.isEmpty)
                       Center(
                         child: Padding(
@@ -2341,7 +2370,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               if (prof.caseId != null)
                 FilledButton.tonalIcon(
+                  key: const Key('dashboard_my_chart_btn'),
                   onPressed: () {
+                    // Beginners mostly want their own wheel: open it directly when there is one.
+                    final own = _cases
+                        .where((c) => c['id'] == prof.caseId)
+                        .firstOrNull;
+                    if (own != null && own['primaryChart'] is Map) {
+                      _openPrimaryChartDirect(own);
+                      return;
+                    }
                     Navigator.pushNamed(
                       context,
                       '/case_workspace',
@@ -2351,7 +2389,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     });
                   },
                   icon: const Icon(PIcons.auto_graph_rounded, size: 15),
-                  label: Text(_l.shellMyCase, style: const TextStyle(fontSize: 12)),
+                  label: Text(_l.shellMyChart, style: const TextStyle(fontSize: 12)),
                   style: FilledButton.styleFrom(
                     visualDensity: AppDensity.compact,
                     padding: const EdgeInsets.symmetric(
@@ -3468,13 +3506,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildSearchAndFilters() {
     return Column(
       children: [
-        TextField(
+        ListenableBuilder(listenable: SuggestionService.instance, builder: (_, __) => TextField(
           focusNode: _searchFocus,
           onChanged: (v) => setState(() => _searchQuery = v),
           style: TextStyle(color: AppTheme.text, fontSize: 14),
           decoration: InputDecoration(
-            hintText: _l.shellSearchCasesHint,
+            hintText: suggestionHint(_l, SuggestionService.instance.current) ??
+                _l.shellSearchCasesHint,
             hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 13),
+            suffixIcon: SuggestionService.instance.current == null
+                ? null
+                : const SuggestionHintButton(),
             prefixIcon: Icon(PIcons.search, color: AppTheme.textMuted, size: 18),
             filled: true,
             fillColor: AppTheme.surface,
@@ -3488,7 +3530,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               borderSide: BorderSide(color: AppTheme.primary),
             ),
           ),
-        ),
+        )),
         const SizedBox(height: 10),
         Align(
           alignment: Alignment.centerLeft,
