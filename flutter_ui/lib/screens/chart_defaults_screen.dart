@@ -1599,6 +1599,7 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                             keyOf: (v) => Key('chart_defaults_star_catalog_$v'),
                             options: [
                               ('royal_4', _l.setCdStarsRoyal),
+                              ('royal_behenian', _l.setCdStarsRoyalBehenian),
                               ('behenian_15', _l.setCdStarsBehenian),
                               ('major_30', _l.setCdStarsMajor),
                               ('all', _l.setCdStarsAll),

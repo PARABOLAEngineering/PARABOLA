@@ -627,6 +627,36 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
         final inDepth = ((expansion?['inDepth'] as String?) ?? '').trim();
         final ambiguities = asMapList(expansion?['ambiguities']);
         final isUser = art['isUserContributed'] == true;
+        const contactOrder = [
+          'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn',
+          'Ascendant', 'Midheaven',
+        ];
+        final contactMap = (expansion?['contacts'] as Map?) ?? const {};
+        final starContacts = [
+          for (final k in contactOrder)
+            if ((contactMap[k] as String?)?.trim().isNotEmpty ?? false)
+              '${localizeAstroName(l10n, k)}: ${contactMap[k]}',
+        ].join('\n\n');
+        final magic = (expansion?['magic'] as Map?)?.cast<String, dynamic>();
+        String field(Map? m, String k) => ((m?[k] as String?) ?? '').trim();
+        final starMagic = [
+          for (final e in [
+            (l10n.kbStarMagicStone, field(magic, 'stone')),
+            (l10n.kbStarMagicPlant, field(magic, 'plant')),
+            (l10n.kbStarMagicSigil, field(magic, 'sigil')),
+            (l10n.kbStarMagicUse, field(magic, 'use')),
+          ])
+            if (e.$2.isNotEmpty) '${e.$1}: ${e.$2}',
+          if (field(magic, 'source').isNotEmpty) field(magic, 'source'),
+        ].join('\n\n');
+        final nakMap = (expansion?['nakshatra'] as Map?);
+        final lunarMap = (expansion?['lunarMansion'] as Map?);
+        final starMansions = [
+          for (final e in [(l10n.kbStarNakshatra, nakMap), (l10n.kbStarLunarMansion, lunarMap)])
+            if (field(e.$2, 'name').isNotEmpty)
+              '${e.$1}: ${field(e.$2, 'name')}. ${field(e.$2, 'role')}'
+                  '${field(e.$2, 'source').isEmpty ? '' : ' (${field(e.$2, 'source')})'}',
+        ].join('\n\n');
         final yearAge = parseYearOfLifeAge(slug);
         final isYearArticle = art['category'] == 'years_of_life';
         final sabianIdx = parseSabianSlugIndex(slug);
@@ -1210,6 +1240,33 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               body: inDepth,
             ),
           ],
+          if (starContacts.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_star_contacts'),
+              title: l10n.kbSectionStarContacts,
+              icon: PIcons.auto_awesome_rounded,
+              body: starContacts,
+            ),
+          ],
+          if (starMagic.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_star_magic'),
+              title: l10n.kbSectionStarMagic,
+              icon: PIcons.auto_stories_rounded,
+              body: starMagic,
+            ),
+          ],
+          if (starMansions.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_star_mansions'),
+              title: l10n.kbSectionStarMansions,
+              icon: PIcons.public_rounded,
+              body: starMansions,
+            ),
+          ],
           if (prepNotes.isNotEmpty) ...[
             const SizedBox(height: 10),
             Builder(
@@ -1663,6 +1720,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
             ('all', 'All'),
             ('signs', 'Zodiac Signs (12)'),
             ('decans', 'Decans / Faces (36)'),
+            ('stars', 'Fixed Stars'),
             ('nakshatras', 'Nakshatras (27)'),
             ('houses', 'Houses / Bhavas (12)'),
             ('bodies', 'Celestial Bodies (NASA)'),

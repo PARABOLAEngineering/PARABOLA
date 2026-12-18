@@ -1,6 +1,7 @@
 //! Knowledgebase article types shared by `knowledge` and `knowledge_zodiac`.
 
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -86,6 +87,15 @@ pub struct KbExpansion {
     pub ambiguities: Vec<KbAmbiguity>,
     #[serde(default)]
     pub sources: Vec<String>,
+    /// Fixed-star articles only: what the star does with each planet or angle.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub contacts: BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub magic: Option<parabola_astro::star_lore::StarMagic>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nakshatra: Option<parabola_astro::star_lore::StarMansion>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lunar_mansion: Option<parabola_astro::star_lore::StarMansion>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]

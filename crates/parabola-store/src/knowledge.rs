@@ -139,6 +139,9 @@ pub(crate) fn kb_expansions() -> &'static HashMap<String, KbExpansion> {
 /// tradition-specific ambiguities) to any article, including the procedurally
 /// generated zodiac articles that do not go through `to_article`.
 pub(crate) fn kb_expansion_for(slug: &str) -> Option<KbExpansion> {
+    if let Some(id) = slug.strip_prefix("kb://stars/") {
+        return crate::knowledge_stars::expansion_for(id);
+    }
     kb_expansions().get(slug).cloned()
 }
 
@@ -298,6 +301,12 @@ pub fn normalize_knowledge_slug(raw: &str) -> String {
 
     if let Some(body) = stripped.strip_prefix("planetarium/bodies/") {
         return format!("kb://bodies/{body}");
+    }
+    if let Some(id) = stripped.strip_prefix("planetarium/stars/") {
+        let id = id.trim_end_matches('/').to_ascii_lowercase();
+        if crate::knowledge_stars::is_star_id(&id) {
+            return format!("kb://stars/{id}");
+        }
     }
     if stripped.starts_with("planetarium/stars/") {
         return "kb://astronomy/fixed-stars-and-proper-motion".to_string();
@@ -6002,6 +6011,7 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
         .chain(years.iter().cloned())
         .chain(sabians.iter().cloned())
         .chain(crate::knowledge_gemstones::articles().iter().cloned())
+        .chain(crate::knowledge_stars::articles().iter().cloned())
         .chain(crate::kb_index::guide_articles().iter().cloned())
         .chain(adjacent_articles);
     for mut art in builtins {
@@ -6244,7 +6254,7 @@ fn resolve_builtin_by_canonical(canonical: &str) -> Option<KnowledgeArticle> {
     if let Some(gem) = crate::knowledge_gemstones::get(canonical) {
         return Some(gem);
     }
-    crate::kb_index::guide_article(canonical)
+    crate::knowledge_stars::get(canonical).or_else(|| crate::kb_index::guide_article(canonical))
 }
 
 pub(crate) fn get_knowledge_article_in_root(

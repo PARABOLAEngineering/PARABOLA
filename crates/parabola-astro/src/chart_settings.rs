@@ -86,7 +86,7 @@ crate::define_serde_defaults! {
     default_dasha_system: String = "vimshottari".to_string();
     default_dasha_year_basis: String = "tropical_365_2422".to_string();
     default_varga_division: String = "D1".to_string();
-    default_fixed_star_catalog: String = "behenian_15".to_string();
+    default_fixed_star_catalog: String = "royal_behenian".to_string();
     default_fixed_star_orb: f64 = 1.5;
     default_asteroid_catalog_tier: String = "goddess_4".to_string();
     default_asteroid_orb: f64 = 1.5;
@@ -225,7 +225,7 @@ pub struct DefaultChartSettings {
     pub show_arabic_parts_default: bool,
     #[serde(default)]
     pub pinned_arabic_part_ids: Vec<String>,
-    #[serde(default)]
+    #[serde(default = "default_true_flag")]
     pub show_fixed_stars_default: bool,
     #[serde(default = "default_fixed_star_catalog")]
     pub fixed_star_catalog: String,
@@ -319,7 +319,7 @@ impl Default for DefaultChartSettings {
             default_timeline_span: default_timeline_span(),
             show_arabic_parts_default: false,
             pinned_arabic_part_ids: Vec::new(),
-            show_fixed_stars_default: false,
+            show_fixed_stars_default: true,
             fixed_star_catalog: default_fixed_star_catalog(),
             fixed_star_orb_deg: 1.5,
             fixed_star_conjunctions_only: true,
@@ -491,6 +491,7 @@ impl DefaultChartSettings {
         self.fixed_star_catalog = match fsc.as_str() {
             "royal" | "royal_4" | "royal4" => "royal_4".to_string(),
             "behenian" | "behenian_15" | "behenian15" => "behenian_15".to_string(),
+            "royal_behenian" | "royal_and_behenian" | "royal19" => "royal_behenian".to_string(),
             "major" | "major_30" | "major30" | "standard" => "major_30".to_string(),
             "all" | "full" | "extended" => "all".to_string(),
             _ => default_fixed_star_catalog(),

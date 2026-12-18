@@ -26,6 +26,7 @@ pub mod twilight;
 pub mod kp;
 pub mod tajika;
 pub mod fixed_stars;
+pub mod star_lore;
 pub mod arabic_parts;
 pub mod phenomena;
 pub mod temporal;

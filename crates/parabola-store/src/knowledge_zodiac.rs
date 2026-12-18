@@ -778,6 +778,7 @@ fn build_nakshatra_article(idx: usize) -> KnowledgeArticle {
         related_slugs.push(format!("kb://signs/{}", SIGN_METAS[sign_end].slug));
     }
     related_slugs.push(body_slug_for_name(m.lord).to_string());
+    related_slugs.extend(crate::knowledge_stars::stars_for_nakshatra(idx));
     related_slugs.push("kb://traditions/nakshatras-lunar-mansions".to_string());
     related_slugs.push("kb://traditions/vimshottari-dasha".to_string());
 

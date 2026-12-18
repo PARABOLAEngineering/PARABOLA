@@ -14898,6 +14898,118 @@ class AppLocalizationsEs extends AppLocalizations {
       'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
 
   @override
+  String get kbSectionStarContacts => 'Con los planetas y los ángulos';
+
+  @override
+  String get kbSectionStarMagic => 'Magia y talismanes';
+
+  @override
+  String get kbSectionStarMansions => 'Nakshatra y mansión lunar';
+
+  @override
+  String get kbStarMagicStone => 'Piedra';
+
+  @override
+  String get kbStarMagicPlant => 'Planta';
+
+  @override
+  String get kbStarMagicSigil => 'Sigilo';
+
+  @override
+  String get kbStarMagicUse => 'Uso';
+
+  @override
+  String get kbStarNakshatra => 'Nakshatra';
+
+  @override
+  String get kbStarLunarMansion => 'Mansión lunar';
+
+  @override
+  String chartStarContactSemantics(
+    String target,
+    String star,
+    String orb,
+    String reading,
+  ) {
+    return '$target en conjunción con $star, orbe $orb grados. $reading Abre el artículo sobre $star.';
+  }
+
+  @override
+  String get chartStarsRoyalBehenian => 'Reales + behenianas';
+
+  @override
+  String get setCdStarsRoyalBehenian => 'Reales + behenianas';
+
+  @override
+  String chartStarContactHeading(String target, String orb) {
+    return '☌ $target · $orb°';
+  }
+
+  @override
+  String get caseHowCasesWork => 'Cómo funcionan los casos';
+
+  @override
+  String get caseOpenWithoutSaving => 'Abrir sin guardar';
+
+  @override
+  String get chartMenuSaveAsCase => 'Guardar como caso';
+
+  @override
+  String suggestionDirect(String title) {
+    return '¿Qué tal $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: ¿$title?';
+  }
+
+  @override
+  String get suggestionHint => 'Abre el artículo';
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible desde aquí, $mag mag por encima del límite del cielo';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'No es visible desde aquí en este momento';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Fase: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'orto helíaco',
+      'heliacal_setting': 'ocaso helíaco',
+      'evening_first': 'primera aparición vespertina',
+      'morning_last': 'última aparición matutina',
+      'station_retrograde': 'estación, se vuelve retrógrado',
+      'station_direct': 'estación, se vuelve directo',
+      'other': 'aparición',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: casa $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a UA • e $e • i $i° • período $p años';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Distancia al Sol $min–$max UA';
+  }
+
+  @override
   String get featSkyKindEclipses => 'Eclipses';
 
   @override
@@ -14973,70 +15085,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String featSkyPlaceNote(Object place) {
     return 'La visibilidad se calcula para $place';
   }
-
-  @override
-  String chartSkyVisibleMargin(String mag) {
-    return 'Visible desde aquí, $mag mag por encima del límite del cielo';
-  }
-
-  @override
-  String get chartSkyNotVisible => 'No es visible desde aquí en este momento';
-
-  @override
-  String chartPhasisLine(String event, String date) {
-    return 'Fase: $event, $date';
-  }
-
-  @override
-  String chartPhasisEvent(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'orto helíaco',
-      'heliacal_setting': 'ocaso helíaco',
-      'evening_first': 'primera aparición vespertina',
-      'morning_last': 'última aparición matutina',
-      'station_retrograde': 'estación, se vuelve retrógrado',
-      'station_direct': 'estación, se vuelve directo',
-      'other': 'aparición',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String chartHouseInMundo(String n) {
-    return 'in mundo: casa $n';
-  }
-
-  @override
-  String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a UA • e $e • i $i° • período $p años';
-  }
-
-  @override
-  String chartOrbitDistance(String min, String max) {
-    return 'Distancia al Sol $min–$max UA';
-  }
-
-  @override
-  String get caseHowCasesWork => 'Cómo funcionan los casos';
-
-  @override
-  String get caseOpenWithoutSaving => 'Abrir sin guardar';
-
-  @override
-  String get chartMenuSaveAsCase => 'Guardar como caso';
-
-  @override
-  String suggestionDirect(String title) {
-    return '¿Qué tal $title?';
-  }
-
-  @override
-  String suggestionWildcard(String topic, String title) {
-    return '$topic: ¿$title?';
-  }
-
-  @override
-  String get suggestionHint => 'Abre el artículo';
 
   @override
   String get lotCardAbout => 'Sobre esta parte';

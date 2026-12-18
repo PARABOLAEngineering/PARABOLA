@@ -14631,6 +14631,118 @@ class AppLocalizationsBn extends AppLocalizations {
       'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
 
   @override
+  String get kbSectionStarContacts => 'With the planets and angles';
+
+  @override
+  String get kbSectionStarMagic => 'Magic and talismans';
+
+  @override
+  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+
+  @override
+  String get kbStarMagicStone => 'Stone';
+
+  @override
+  String get kbStarMagicPlant => 'Plant';
+
+  @override
+  String get kbStarMagicSigil => 'Sigil';
+
+  @override
+  String get kbStarMagicUse => 'Use';
+
+  @override
+  String get kbStarNakshatra => 'Nakshatra';
+
+  @override
+  String get kbStarLunarMansion => 'Lunar mansion';
+
+  @override
+  String chartStarContactSemantics(
+    String target,
+    String star,
+    String orb,
+    String reading,
+  ) {
+    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+  }
+
+  @override
+  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+
+  @override
+  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+
+  @override
+  String chartStarContactHeading(String target, String orb) {
+    return '☌ $target · $orb°';
+  }
+
+  @override
+  String get caseHowCasesWork => 'How cases work';
+
+  @override
+  String get caseOpenWithoutSaving => 'Open without saving';
+
+  @override
+  String get chartMenuSaveAsCase => 'Save as case';
+
+  @override
+  String suggestionDirect(String title) {
+    return 'What about $title?';
+  }
+
+  @override
+  String suggestionWildcard(String topic, String title) {
+    return '$topic: $title?';
+  }
+
+  @override
+  String get suggestionHint => 'Opens the article';
+
+  @override
+  String chartSkyVisibleMargin(String mag) {
+    return 'Visible from here, $mag mag above the sky\'s limit';
+  }
+
+  @override
+  String get chartSkyNotVisible => 'Not visible from here at this moment';
+
+  @override
+  String chartPhasisLine(String event, String date) {
+    return 'Phasis: $event, $date';
+  }
+
+  @override
+  String chartPhasisEvent(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'heliacal_rising': 'heliacal rising',
+      'heliacal_setting': 'heliacal setting',
+      'evening_first': 'first evening appearance',
+      'morning_last': 'last morning appearance',
+      'station_retrograde': 'station, turning retrograde',
+      'station_direct': 'station, turning direct',
+      'other': 'appearance',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chartHouseInMundo(String n) {
+    return 'in mundo: house $n';
+  }
+
+  @override
+  String chartOrbitElements(String a, String e, String i, String p) {
+    return 'a $a AU • e $e • i $i° • period $p yr';
+  }
+
+  @override
+  String chartOrbitDistance(String min, String max) {
+    return 'Sun distance $min–$max AU';
+  }
+
+  @override
   String get featSkyKindEclipses => 'Eclipses';
 
   @override
@@ -14706,70 +14818,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String featSkyPlaceNote(Object place) {
     return 'Visibility is computed for $place';
   }
-
-  @override
-  String chartSkyVisibleMargin(String mag) {
-    return 'Visible from here, $mag mag above the sky\'s limit';
-  }
-
-  @override
-  String get chartSkyNotVisible => 'Not visible from here at this moment';
-
-  @override
-  String chartPhasisLine(String event, String date) {
-    return 'Phasis: $event, $date';
-  }
-
-  @override
-  String chartPhasisEvent(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'heliacal_rising': 'heliacal rising',
-      'heliacal_setting': 'heliacal setting',
-      'evening_first': 'first evening appearance',
-      'morning_last': 'last morning appearance',
-      'station_retrograde': 'station, turning retrograde',
-      'station_direct': 'station, turning direct',
-      'other': 'appearance',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String chartHouseInMundo(String n) {
-    return 'in mundo: house $n';
-  }
-
-  @override
-  String chartOrbitElements(String a, String e, String i, String p) {
-    return 'a $a AU • e $e • i $i° • period $p yr';
-  }
-
-  @override
-  String chartOrbitDistance(String min, String max) {
-    return 'Sun distance $min–$max AU';
-  }
-
-  @override
-  String get caseHowCasesWork => 'How cases work';
-
-  @override
-  String get caseOpenWithoutSaving => 'Open without saving';
-
-  @override
-  String get chartMenuSaveAsCase => 'Save as case';
-
-  @override
-  String suggestionDirect(String title) {
-    return 'What about $title?';
-  }
-
-  @override
-  String suggestionWildcard(String topic, String title) {
-    return '$topic: $title?';
-  }
-
-  @override
-  String get suggestionHint => 'Opens the article';
 
   @override
   String get lotCardAbout => 'About this lot';
