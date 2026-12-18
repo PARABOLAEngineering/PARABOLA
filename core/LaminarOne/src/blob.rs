@@ -17,7 +17,7 @@ use std::ptr;
 use std::sync::atomic::{AtomicPtr, Ordering};
 use std::sync::Mutex;
 
-use crate::cz_codec::{BLOB_GEN, ParCz01Archive, crc32_ieee, parse_cz01, pow2_i8};
+use crate::cz_codec::{BLOB_GEN, ParCz01Archive, crc32_ieee, parse_cz01, pow2_i8, span_fits};
 use crate::simd_cheb::eval_cheb3_pos_vel;
 
 #[derive(Debug, Clone, Copy)]
@@ -236,6 +236,7 @@ pub(crate) struct ParDe01Archive {
     pub t0_jd: f64,
     pub t1_jd: f64,
     pub bodies: Vec<ParDe01Body>,
+    by_naif: HashMap<i32, usize>,
 }
 
 #[derive(Debug, Clone)]
@@ -279,6 +280,7 @@ pub(crate) struct CentaurEntry {
 pub(crate) struct ParCentaursArchive {
     span: Span,
     pub entries: Vec<CentaurEntry>,
+    by_body: HashMap<u32, usize>,
 }
 
 #[derive(Debug, Clone)]
@@ -388,7 +390,7 @@ fn parse_de01(root: &[u8], span: Span) -> Result<ParDe01Archive, String> {
     let t0_jd = le_f64(b, 32);
     let t1_jd = le_f64(b, 40);
     let dir_off = le_u64(b, 48) as usize;
-    if dir_off + count * 96 > b.len() {
+    if !span_fits(dir_off, count, 96, b.len()) {
         return Err("PARABOLA-DE-01 directory out of bounds".to_string());
     }
     let mut bodies = Vec::with_capacity(count);
@@ -402,11 +404,16 @@ fn parse_de01(root: &[u8], span: Span) -> Result<ParDe01Archive, String> {
         let bt1 = le_f64(b, o + 24);
         let seg_days = le_f64(b, o + 32);
         let data_off = le_u64(b, o + 40) as usize;
-        if act_ncf == 0 || act_ncf > 16 || data_off + nrec * rec_bytes > b.len() {
+        if act_ncf == 0 || act_ncf > 16 || !span_fits(data_off, nrec, rec_bytes, b.len()) {
             return Err(format!("PARABOLA-DE-01 body {naif_id} record out of bounds"));
         }
         let mut widths = [0u8; 16];
         widths.copy_from_slice(&b[o + 48..o + 64]);
+        // Each record must hold all 3 * act_ncf coefficients, so eval never reads outside it.
+        let coef_bytes: usize = widths[..act_ncf].iter().map(|&w| w as usize).sum::<usize>() * 3;
+        if widths.iter().any(|&w| w > 8) || coef_bytes > rec_bytes {
+            return Err(format!("PARABOLA-DE-01 body {naif_id} coefficient widths invalid"));
+        }
         let mut scales = [1.0f64; 16];
         for k in 0..16 {
             let exp = b[o + 64 + k] as i8;
@@ -426,12 +433,17 @@ fn parse_de01(root: &[u8], span: Span) -> Result<ParDe01Archive, String> {
             scales,
         });
     }
+    let mut by_naif = HashMap::with_capacity(bodies.len());
+    for (i, bd) in bodies.iter().enumerate() {
+        by_naif.entry(bd.naif_id).or_insert(i); // first match wins, like the old linear find
+    }
     Ok(ParDe01Archive {
         span,
         emrat,
         t0_jd,
         t1_jd,
         bodies,
+        by_naif,
     })
 }
 
@@ -439,16 +451,15 @@ impl ParDe01Archive {
     #[inline]
     pub fn has_body_at(&self, naif_id: i32, jd_tdb: f64) -> Option<(f64, f64)> {
         self.bodies
-            .iter()
-            .find(|b| b.naif_id == naif_id && jd_tdb >= b.t0_jd && jd_tdb <= b.t1_jd)
+            .get(*self.by_naif.get(&naif_id)?)
+            .filter(|b| jd_tdb >= b.t0_jd && jd_tdb <= b.t1_jd)
             .map(|b| (b.t0_jd, b.t1_jd))
     }
 
     #[inline]
     pub fn span_for(&self, naif_id: i32) -> Option<(f64, f64)> {
         self.bodies
-            .iter()
-            .find(|b| b.naif_id == naif_id)
+            .get(*self.by_naif.get(&naif_id)?)
             .map(|b| (b.t0_jd, b.t1_jd))
     }
 
@@ -463,7 +474,7 @@ impl ParDe01Archive {
         jd_tdb: f64,
         dt_offset: f64,
     ) -> Option<([f64; 3], [f64; 3])> {
-        let meta = self.bodies.iter().find(|b| b.naif_id == naif_id)?;
+        let meta = self.bodies.get(*self.by_naif.get(&naif_id)?)?;
         let t_eff = jd_tdb + dt_offset;
         if !t_eff.is_finite() || t_eff < meta.t0_jd || t_eff > meta.t1_jd || meta.nrec == 0 {
             return None;
@@ -474,8 +485,8 @@ impl ParDe01Archive {
         let x = (((jd_tdb - s0) + dt_offset) * meta.inv_half_seg - 1.0).clamp(-1.0, 1.0);
 
         let bytes = self.span.slice(root);
-        let rec_off = meta.data_off + idx * meta.rec_bytes;
-        let rec_end = rec_off + meta.rec_bytes;
+        let rec_off = meta.data_off.checked_add(idx.checked_mul(meta.rec_bytes)?)?;
+        let rec_end = rec_off.checked_add(meta.rec_bytes)?;
         if rec_end > bytes.len() {
             return None;
         }
@@ -546,13 +557,10 @@ fn parse_ast300(root: &[u8], span: Span) -> Result<ParAst300Archive, String> {
     let banner_off = le_u32(b, 44) as usize;
     let data_off = le_u32(b, 48) as usize;
     let stored_crc = le_u32(b, 56);
-    if stored_crc == 0
-        || (std::env::var_os("PARABOLA_VERIFY_BLOB_CRC").is_some()
-            && crc32_ieee(&b[64..]) != stored_crc)
-    {
+    if stored_crc == 0 || crc32_ieee(&b[64..]) != stored_crc {
         return Err("PARABOLA-AST-01 CRC32 mismatch".to_string());
     }
-    if index_off + count * 64 > banner_off || data_off > b.len() {
+    if !span_fits(index_off, count, 64, banner_off) || data_off > b.len() || banner_off > data_off {
         return Err("PARABOLA-AST-01 table bounds invalid".to_string());
     }
     let mut entries = Vec::with_capacity(count);
@@ -574,7 +582,7 @@ fn parse_ast300(root: &[u8], span: Span) -> Result<ParAst300Archive, String> {
             scales[k] = pow2_i8(b[o + 40 + k] as i8);
         }
         let name_start = banner_off + name_rel;
-        let name = if name_start < data_off {
+        let name = if name_start < data_off && data_off <= b.len() {
             let tail = &b[name_start..data_off];
             let end = tail.iter().position(|&c| c == 0).unwrap_or(tail.len());
             String::from_utf8_lossy(&tail[..end]).into_owned()
@@ -618,8 +626,11 @@ impl ParAst300Archive {
         let s0 = e.t0_jd + (seg_idx as f64) * step;
         let x = (2.0 * (jd_tdb - s0) / step - 1.0).clamp(-1.0, 1.0);
         let b = self.span.slice(root);
-        let seg_off = self.data_off + e.data_rel_off + seg_idx * 96;
-        if seg_off + 96 > b.len() {
+        let seg_off = self
+            .data_off
+            .checked_add(e.data_rel_off)?
+            .checked_add(seg_idx.checked_mul(96)?)?;
+        if !span_fits(seg_off, 96, 1, b.len()) {
             return None;
         }
         let mut axes = [[0.0f64; 12]; 3];
@@ -654,7 +665,7 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
         return Err("Invalid PARABOLA-CTR-01 header".to_string());
     }
     let count = le_u32(b, 20) as usize;
-    if 32 + count * 48 > b.len() {
+    if !span_fits(32, count, 48, b.len()) {
         return Err("PARABOLA-CTR-01 directory out of bounds".to_string());
     }
     let mut entries = Vec::with_capacity(count);
@@ -668,7 +679,8 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
         let nrec = le_u32(b, o + 32) as usize;
         let ncf = le_u32(b, o + 36) as usize;
         let data_off = le_u64(b, o + 40) as usize;
-        if ncf == 0 || ncf > 24 || data_off + nrec * ncf * 24 > b.len() {
+        let rec_len = ncf.checked_mul(24).and_then(|r| r.checked_mul(nrec));
+        if ncf == 0 || ncf > 24 || !rec_len.is_some_and(|r| span_fits(data_off, r, 1, b.len())) {
             return Err(format!("PARABOLA-CTR-01 body {body_id} bounds invalid"));
         }
         entries.push(CentaurEntry {
@@ -682,12 +694,16 @@ fn parse_centaurs(root: &[u8], span: Span) -> Result<ParCentaursArchive, String>
             data_off,
         });
     }
-    Ok(ParCentaursArchive { span, entries })
+    let mut by_body = HashMap::with_capacity(entries.len());
+    for (i, e) in entries.iter().enumerate() {
+        by_body.entry(e.body_id).or_insert(i);
+    }
+    Ok(ParCentaursArchive { span, entries, by_body })
 }
 
 impl ParCentaursArchive {
     pub fn eval_ssb_icrs(&self, root: &[u8], body_id: u32, jd_tdb: f64) -> Option<([f64; 3], [f64; 3])> {
-        let e = self.entries.iter().find(|c| c.body_id == body_id)?;
+        let e = &self.entries[*self.by_body.get(&body_id)?];
         if !jd_tdb.is_finite() || jd_tdb < e.t0_jd || jd_tdb > e.t1_jd || e.nrec == 0 {
             return None;
         }
@@ -720,16 +736,17 @@ fn parse_spk_type2(root: &[u8], span: Span) -> Result<SpkType2Archive, String> {
     if b.len() < 1024 || &b[0..7] != b"DAF/SPK" {
         return Err("Invalid DAF/SPK header".to_string());
     }
-    let fward = le_i32(b, 76) as usize;
+    let fward = le_i32(b, 76).max(0) as usize;
     let mut segs = Vec::new();
     let mut rec_num = fward;
     let mut guard = 0usize;
     while rec_num > 0 && guard < 4096 {
         guard += 1;
-        let off = (rec_num - 1) * 1024;
-        if off + 1024 > b.len() {
+        let Some(off) = (rec_num - 1).checked_mul(1024) else { break };
+        if !span_fits(off, 1024, 1, b.len()) {
             break;
         }
+        // Summary-record link and count are doubles; a NaN, negative or huge value saturates safely.
         let next = le_f64(b, off) as usize;
         let nsum = le_f64(b, off + 16) as usize;
         for s in 0..nsum.min(25) {
@@ -743,9 +760,14 @@ fn parse_spk_type2(root: &[u8], span: Span) -> Result<SpkType2Archive, String> {
             let center = le_i32(b, so + 20);
             let _frame = le_i32(b, so + 24);
             let spk_type = le_i32(b, so + 28);
-            let start_word = le_i32(b, so + 32) as usize;
-            let end_word = le_i32(b, so + 36) as usize;
-            if spk_type == 2 && end_word >= start_word + 4 && end_word * 8 <= b.len() {
+            let start_word = le_i32(b, so + 32) as i64;
+            let end_word = le_i32(b, so + 36) as i64;
+            // Words are 1-based; the 4-double footer must sit after the first data word.
+            if spk_type != 2 || start_word < 1 || end_word < start_word + 4 {
+                continue;
+            }
+            let (start_word, end_word) = (start_word as usize, end_word as usize);
+            if end_word.checked_mul(8).is_some_and(|e| e <= b.len()) {
                 let meta_off = (end_word - 4) * 8;
                 let init_sec = le_f64(b, meta_off);
                 let intlen_sec = le_f64(b, meta_off + 8);
@@ -785,8 +807,8 @@ impl SpkType2Archive {
             .find(|s| s.target == target && et >= s.t0_sec && et <= s.t1_sec)?;
         let idx = (((et - seg.init_sec) / seg.intlen_sec).floor().max(0.0) as usize).min(seg.nrec - 1);
         let b = self.span.slice(root);
-        let rec_off = seg.array_start_byte + idx * seg.rsize * 8;
-        if rec_off + seg.rsize * 8 > b.len() {
+        let rec_off = seg.array_start_byte.checked_add(idx.checked_mul(seg.rsize)?.checked_mul(8)?)?;
+        if !span_fits(rec_off, seg.rsize, 8, b.len()) {
             return None;
         }
         let mid = le_f64(b, rec_off);
@@ -1130,7 +1152,8 @@ impl EpheBlob {
     }
 
     fn load_from_path(path: &Path, is_external: bool) -> Result<Self, String> {
-        let canon = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+        let canon = std::fs::canonicalize(path)
+            .map_err(|e| format!("canonicalize {}: {e}", path.display()))?;
         let backing = MappedRegion::open(&canon)?;
         let raw = backing.as_slice();
         if raw.len() < 56 || &raw[0..16] != b"PARABOLA-EPHE-00" {
@@ -1146,10 +1169,10 @@ impl EpheBlob {
         let toc_off = le_u64(raw, 40) as usize;
         let size_bytes = raw.len() as u64;
 
-        let mut dir = HashMap::<String, Span>::with_capacity(entry_count as usize);
-        if toc_off + (entry_count as usize) * 48 > raw.len() {
+        if !span_fits(toc_off, entry_count as usize, 48, raw.len()) {
             return Err("PARABOLA-EPHE-00 TOC out of bounds".to_string());
         }
+        let mut dir = HashMap::<String, Span>::with_capacity(entry_count as usize);
         for i in 0..entry_count as usize {
             let o = toc_off + i * 48;
             let nb = &raw[o..o + 32];
@@ -1266,7 +1289,7 @@ pub(crate) fn mount_blob_at(path: &Path, is_external: bool) -> Result<(), String
         return Err(format!("Ephemeris blob does not exist: {}", path.display()));
     }
     let canon = std::fs::canonicalize(path)
-        .unwrap_or_else(|_| path.to_path_buf())
+        .map_err(|e| format!("canonicalize {}: {e}", path.display()))?
         .to_string_lossy()
         .into_owned();
 
@@ -1358,6 +1381,8 @@ pub(crate) fn ensure_auto_mounted(ephe_dir_hint: Option<&str>) {
     }
 }
 
+/// Writes at most 255 bytes plus NUL: callers must pass a buffer of at least 256 bytes
+/// (the `char serr[256]` convention of the Swiss-Ephemeris-compatible C API).
 fn write_c_err(serr: *mut c_char, msg: &str) {
     if serr.is_null() {
         return;
@@ -1441,6 +1466,7 @@ pub unsafe extern "C" fn swi_mount_external_ephe_blob(blob_path: *const c_char) 
     if blob_path.is_null() {
         return 0;
     }
+    // SAFETY: the caller guarantees `blob_path` is a NUL-terminated C string.
     let path_str = unsafe { CStr::from_ptr(blob_path) }.to_string_lossy();
     let p = Path::new(path_str.trim());
     if mount_blob_at(p, true).is_ok() {
@@ -1627,3 +1653,76 @@ pub unsafe extern "C" fn swi_ast300_eval_helio(
     }
 }
 
+
+#[cfg(test)]
+mod malformed_tests {
+    use super::*;
+
+    fn put(b: &mut [u8], o: usize, v: &[u8]) {
+        b[o..o + v.len()].copy_from_slice(v);
+    }
+
+    fn lcg_blob(seed: u64, len: usize, magic: &[u8]) -> Vec<u8> {
+        let mut x = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        let mut v: Vec<u8> = (0..len)
+            .map(|_| {
+                x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                (x >> 56) as u8
+            })
+            .collect();
+        let n = magic.len().min(len);
+        v[..n].copy_from_slice(&magic[..n]);
+        v
+    }
+
+    #[test]
+    fn garbage_and_truncated_blobs_never_panic() {
+        for seed in 0..64u64 {
+            for len in [0usize, 7, 31, 63, 64, 100, 1023, 1024, 1100, 4096] {
+                for (magic, kind) in [
+                    (&b"PARABOLA-DE-01\0\0"[..], 0),
+                    (&b"PARABOLA-AST-01"[..], 1),
+                    (&b"PARABOLA-CTR-01"[..], 2),
+                    (&b"DAF/SPK"[..], 3),
+                    (&b"PARABOLA-CZ-01\0\0"[..], 4),
+                ] {
+                    let b = lcg_blob(seed, len, magic);
+                    let sp = Span { off: 0, len };
+                    match kind {
+                        0 => drop(parse_de01(&b, sp)),
+                        1 => drop(parse_ast300(&b, sp)),
+                        2 => drop(parse_centaurs(&b, sp)),
+                        3 => drop(parse_spk_type2(&b, sp)),
+                        _ => drop(parse_cz01(&b, 0, len, 0)),
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn hostile_counts_and_offsets_are_rejected() {
+        let mut de = vec![0u8; 256];
+        put(&mut de, 0, b"PARABOLA-DE-01");
+        put(&mut de, 20, &0x1000_0000u32.to_le_bytes());
+        put(&mut de, 48, &(u64::MAX - 10).to_le_bytes());
+        assert!(parse_de01(&de, Span { off: 0, len: 256 }).is_err());
+
+        let mut ctr = vec![0u8; 256];
+        put(&mut ctr, 0, b"PARABOLA-CTR-01");
+        put(&mut ctr, 20, &u32::MAX.to_le_bytes());
+        assert!(parse_centaurs(&ctr, Span { off: 0, len: 256 }).is_err());
+
+        // SPK: one Type 2 summary with start_word 0 / negative end_word must be skipped, not wrapped.
+        let mut spk = vec![0u8; 4096];
+        put(&mut spk, 0, b"DAF/SPK");
+        put(&mut spk, 76, &2i32.to_le_bytes());
+        put(&mut spk, 1024 + 16, &1.0f64.to_le_bytes());
+        put(&mut spk, 1024 + 24 + 28, &2i32.to_le_bytes());
+        put(&mut spk, 1024 + 24 + 32, &0i32.to_le_bytes());
+        put(&mut spk, 1024 + 24 + 36, &(-1i32).to_le_bytes());
+        assert!(parse_spk_type2(&spk, Span { off: 0, len: 4096 }).unwrap().segs.is_empty());
+        put(&mut spk, 76, &(-5i32).to_le_bytes());
+        assert!(parse_spk_type2(&spk, Span { off: 0, len: 4096 }).unwrap().segs.is_empty());
+    }
+}
