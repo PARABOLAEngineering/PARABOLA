@@ -4144,5 +4144,19 @@
   "sessInviteHint": "parabola-session://…",
   "sessRecordingFileName": "Grabación de PARABOLA",
   "sessNoteFrom": "{name}: ",
-  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras."
+  "shellAboutAstrologyNote": "PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.",
+  "kbSectionStarContacts": "Con los planetas y los ángulos",
+  "kbSectionStarMagic": "Magia y talismanes",
+  "kbSectionStarMansions": "Nakshatra y mansión lunar",
+  "kbStarMagicStone": "Piedra",
+  "kbStarMagicPlant": "Planta",
+  "kbStarMagicSigil": "Sigilo",
+  "kbStarMagicUse": "Uso",
+  "kbStarNakshatra": "Nakshatra",
+  "kbStarLunarMansion": "Mansión lunar",
+  "chartStarContactSemantics": "{target} en conjunción con {star}, orbe {orb} grados. {reading} Abre el artículo sobre {star}.",
+  "chartStarContactSource": "Fuente: {source}",
+  "chartStarsRoyalBehenian": "Reales + behenianas",
+  "setCdStarsRoyalBehenian": "Reales + behenianas",
+  "chartStarContactHeading": "☌ {target} · {orb}°"
 }

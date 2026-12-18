@@ -61,6 +61,7 @@ import '../widgets/chart_case_actions_sheet.dart';
 import '../widgets/chart_zoom_resize_frame.dart';
 import '../widgets/export_and_send_sheet.dart';
 import '../widgets/ios_chrome.dart';
+import '../widgets/chart/fixed_star_contact_row.dart';
 import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../widgets/numerology_card.dart';
@@ -210,8 +211,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   int _arabicPartsTotalCatalog = 0;
   bool _arabicPartsEffectiveDay = true;
 
-  bool _showFixedStarsOnWheel = false;
-  String _fixedStarCatalog = 'behenian_15';
+  bool _showFixedStarsOnWheel = true;
+  String _fixedStarCatalog = 'royal_behenian';
   double _fixedStarOrbDeg = 1.5;
   bool _fixedStarConjunctionsOnly = true;
   String _fixedStarsQuery = '';

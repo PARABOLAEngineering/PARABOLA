@@ -1759,7 +1759,7 @@ class DefaultChartSettingsConfig {
   final bool showArabicPartsDefault;
   final List<String> pinnedArabicPartIds;
   final bool showFixedStarsDefault;
-  final String fixedStarCatalog; // royal_4 | behenian_15 | major_30 | all
+  final String fixedStarCatalog; // royal_4 | behenian_15 | royal_behenian | major_30 | all
   final double fixedStarOrbDeg;
   final bool fixedStarConjunctionsOnly;
   final List<String> pinnedFixedStarIds;
@@ -1829,8 +1829,8 @@ class DefaultChartSettingsConfig {
     this.defaultTimelineSpan = 'rolling_5y',
     this.showArabicPartsDefault = false,
     this.pinnedArabicPartIds = const [],
-    this.showFixedStarsDefault = false,
-    this.fixedStarCatalog = 'behenian_15',
+    this.showFixedStarsDefault = true,
+    this.fixedStarCatalog = 'royal_behenian',
     this.fixedStarOrbDeg = 1.5,
     this.fixedStarConjunctionsOnly = true,
     this.pinnedFixedStarIds = const [],
@@ -2023,8 +2023,8 @@ class DefaultChartSettingsConfig {
           .map((e) => e.toString())
           .where((s) => s.trim().isNotEmpty)
           .toList(),
-      showFixedStarsDefault: j['showFixedStarsDefault'] == true,
-      fixedStarCatalog: (j['fixedStarCatalog'] as String?) ?? 'behenian_15',
+      showFixedStarsDefault: j['showFixedStarsDefault'] != false,
+      fixedStarCatalog: (j['fixedStarCatalog'] as String?) ?? 'royal_behenian',
       fixedStarOrbDeg:
           ((j['fixedStarOrbDeg'] as num?)?.toDouble() ?? 1.5).clamp(0.5, 3.0),
       fixedStarConjunctionsOnly: j['fixedStarConjunctionsOnly'] != false,

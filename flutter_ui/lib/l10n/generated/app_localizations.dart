@@ -25073,6 +25073,95 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.'**
   String get shellAboutAstrologyNote;
+
+  /// No description provided for @kbSectionStarContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'With the planets and angles'**
+  String get kbSectionStarContacts;
+
+  /// No description provided for @kbSectionStarMagic.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic and talismans'**
+  String get kbSectionStarMagic;
+
+  /// No description provided for @kbSectionStarMansions.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra and lunar mansion'**
+  String get kbSectionStarMansions;
+
+  /// No description provided for @kbStarMagicStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get kbStarMagicStone;
+
+  /// No description provided for @kbStarMagicPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant'**
+  String get kbStarMagicPlant;
+
+  /// No description provided for @kbStarMagicSigil.
+  ///
+  /// In en, this message translates to:
+  /// **'Sigil'**
+  String get kbStarMagicSigil;
+
+  /// No description provided for @kbStarMagicUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get kbStarMagicUse;
+
+  /// No description provided for @kbStarNakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra'**
+  String get kbStarNakshatra;
+
+  /// No description provided for @kbStarLunarMansion.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar mansion'**
+  String get kbStarLunarMansion;
+
+  /// No description provided for @chartStarContactSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} conjunct {star}, orb {orb} degrees. {reading} Opens the article on {star}.'**
+  String chartStarContactSemantics(
+    String target,
+    String star,
+    String orb,
+    String reading,
+  );
+
+  /// No description provided for @chartStarContactSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String chartStarContactSource(String source);
+
+  /// No description provided for @chartStarsRoyalBehenian.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal + Behenian'**
+  String get chartStarsRoyalBehenian;
+
+  /// No description provided for @setCdStarsRoyalBehenian.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal + Behenian'**
+  String get setCdStarsRoyalBehenian;
+
+  /// No description provided for @chartStarContactHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'☌ {target} · {orb}°'**
+  String chartStarContactHeading(String target, String orb);
 }
 
 class _AppLocalizationsDelegate

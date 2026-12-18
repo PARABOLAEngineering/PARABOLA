@@ -3582,10 +3582,10 @@ mod tests {
                 .pinned_arabic_part_ids
                 .is_empty()
         );
-        assert!(!initial.default_chart_settings.show_fixed_stars_default);
+        assert!(initial.default_chart_settings.show_fixed_stars_default);
         assert_eq!(
             initial.default_chart_settings.fixed_star_catalog,
-            "behenian_15"
+            "royal_behenian"
         );
         assert!((initial.default_chart_settings.fixed_star_orb_deg - 1.5).abs() < 1e-6);
         assert!(initial.default_chart_settings.fixed_star_conjunctions_only);

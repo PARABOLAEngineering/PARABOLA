@@ -1541,6 +1541,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     children: [
                       for (final cat in [
                         ('royal_4', 'Royal 4'),
+                        ('royal_behenian', l10n.chartStarsRoyalBehenian),
                         ('behenian_15', 'Behenian 15'),
                         ('major_30', 'Major 30'),
                         ('all', l10n.chartStarsAll),
@@ -1721,33 +1722,11 @@ class _AnalysisTabPanel extends StatelessWidget {
                       ],
                       if (contacts.isNotEmpty) ...[
                         const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            for (final c in contacts.whereType<Map>())
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 7, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: AppTheme.gold.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(
-                                    color:
-                                        AppTheme.gold.withValues(alpha: 0.45),
-                                  ),
-                                ),
-                                child: Text(
-                                  '☌ ${localizeAstroName(l10n, '${c['targetName']}')} ${formatDecimal((c['orbDeg'] as num?)?.toDouble() ?? 0.0, 2)}°',
-                                  style: TextStyle(
-                                    color: AppTheme.gold,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
+                        for (final c in contacts.whereType<Map>())
+                          FixedStarContactRow(
+                            star: star,
+                            contact: c.cast<String, dynamic>(),
+                          ),
                       ],
                     ],
                   ),

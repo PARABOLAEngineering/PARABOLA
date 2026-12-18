@@ -1,0 +1,49 @@
+{
+  "kbSectionStarContacts": "With the planets and angles",
+  "kbSectionStarMagic": "Magic and talismans",
+  "kbSectionStarMansions": "Nakshatra and lunar mansion",
+  "kbStarMagicStone": "Stone",
+  "kbStarMagicPlant": "Plant",
+  "kbStarMagicSigil": "Sigil",
+  "kbStarMagicUse": "Use",
+  "kbStarNakshatra": "Nakshatra",
+  "kbStarLunarMansion": "Lunar mansion",
+  "chartStarContactSemantics": "{target} conjunct {star}, orb {orb} degrees. {reading} Opens the article on {star}.",
+  "@chartStarContactSemantics": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "star": {
+        "type": "String"
+      },
+      "orb": {
+        "type": "String"
+      },
+      "reading": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStarContactSource": "Source: {source}",
+  "@chartStarContactSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "chartStarsRoyalBehenian": "Royal + Behenian",
+  "setCdStarsRoyalBehenian": "Royal + Behenian",
+  "chartStarContactHeading": "☌ {target} · {orb}°",
+  "@chartStarContactHeading": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "orb": {
+        "type": "String"
+      }
+    }
+  }
+}

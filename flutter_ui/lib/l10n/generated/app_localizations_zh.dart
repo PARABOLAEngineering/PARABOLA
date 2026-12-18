@@ -14608,6 +14608,59 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get shellAboutAstrologyNote =>
       'PARABOLA computes the sky precisely. Astrology readings are for reflection and enjoyment, not for medical, legal or financial decisions.';
+
+  @override
+  String get kbSectionStarContacts => 'With the planets and angles';
+
+  @override
+  String get kbSectionStarMagic => 'Magic and talismans';
+
+  @override
+  String get kbSectionStarMansions => 'Nakshatra and lunar mansion';
+
+  @override
+  String get kbStarMagicStone => 'Stone';
+
+  @override
+  String get kbStarMagicPlant => 'Plant';
+
+  @override
+  String get kbStarMagicSigil => 'Sigil';
+
+  @override
+  String get kbStarMagicUse => 'Use';
+
+  @override
+  String get kbStarNakshatra => 'Nakshatra';
+
+  @override
+  String get kbStarLunarMansion => 'Lunar mansion';
+
+  @override
+  String chartStarContactSemantics(
+    String target,
+    String star,
+    String orb,
+    String reading,
+  ) {
+    return '$target conjunct $star, orb $orb degrees. $reading Opens the article on $star.';
+  }
+
+  @override
+  String chartStarContactSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get chartStarsRoyalBehenian => 'Royal + Behenian';
+
+  @override
+  String get setCdStarsRoyalBehenian => 'Royal + Behenian';
+
+  @override
+  String chartStarContactHeading(String target, String orb) {
+    return '☌ $target · $orb°';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

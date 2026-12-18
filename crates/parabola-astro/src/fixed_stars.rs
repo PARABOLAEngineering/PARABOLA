@@ -204,6 +204,12 @@ pub struct FixedStarContact {
     pub target_kind: String, // "planet" | "angle"
     pub orb_deg: f64,
     pub is_applying: bool,
+    /// What the star's lore says of this planet or angle (empty when none is written).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub interpretation: Option<String>,
+    /// Where that reading comes from (the star's cited authors).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub interpretation_source: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -244,12 +250,13 @@ pub struct FixedStarsResult {
 }
 
 pub fn normalize_star_catalog_name(raw: Option<&str>) -> String {
-    match raw.map(str::trim).unwrap_or("behenian_15").to_ascii_lowercase().as_str() {
+    match raw.map(str::trim).unwrap_or("royal_behenian").to_ascii_lowercase().as_str() {
         "royal" | "royal_4" | "royal4" => "royal_4".to_string(),
         "behenian" | "behenian_15" | "behenian15" => "behenian_15".to_string(),
+        "royal_behenian" | "royal_and_behenian" | "royal19" => "royal_behenian".to_string(),
         "major" | "major_30" | "major30" | "standard" => "major_30".to_string(),
         "all" | "full" | "extended" => "all".to_string(),
-        _ => "behenian_15".to_string(),
+        _ => "royal_behenian".to_string(),
     }
 }
 
@@ -257,6 +264,7 @@ fn star_in_catalog(def: &FixedStarDef, catalog: &str) -> bool {
     match catalog {
         "royal_4" => def.is_royal,
         "behenian_15" => def.is_behenian,
+        "royal_behenian" => def.is_royal || def.is_behenian,
         "major_30" => def.is_major_30 || def.is_royal || def.is_behenian,
         _ => true,
     }
@@ -462,6 +470,7 @@ pub fn compute_fixed_stars(
             eff_orb
         };
 
+        let lore = crate::star_lore::star_lore(def.id);
         let mut contacts = Vec::new();
         for (t_name, t_kind, t_lon, t_speed) in &targets {
             let signed = signed_lon_diff(star_lon, *t_lon);
@@ -481,6 +490,11 @@ pub fn compute_fixed_stars(
                     target_kind: (*t_kind).to_string(),
                     orb_deg: (abs_orb * 100.0).round() / 100.0,
                     is_applying,
+                    interpretation: lore.and_then(|l| l.contacts.get(t_name.as_str()).cloned()),
+                    interpretation_source: lore
+                        .filter(|l| l.contacts.contains_key(t_name.as_str()))
+                        .map(|l| l.sources.iter().take(2).cloned().collect::<Vec<_>>().join("; "))
+                        .filter(|s| !s.is_empty()),
                 });
             }
         }
@@ -534,6 +548,23 @@ pub fn compute_fixed_stars(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sun_on_spica_reports_its_lore_interpretation() {
+        // 2000-10-16 12:00 UT: the Sun is within a degree of Spica (~203.8 deg).
+        let res = compute_fixed_stars(
+            2451834.0, 40.7128, -74.0060, "W", None, None, None, &[],
+            Some("royal_behenian"), Some(1.5), Some(true), None, &[],
+        )
+        .expect("royal_behenian");
+        let spica = res.stars.iter().find(|s| s.id == "alf_vir").expect("Spica in contact");
+        let sun = spica.contacts.iter().find(|c| c.target_name == "Sun").expect("Sun contact");
+        assert!(sun.interpretation.as_deref().is_some_and(|t| !t.is_empty()));
+        assert!(sun.interpretation_source.is_some());
+        // Fomalhaut (Royal, not Behenian) is part of the combined catalogue.
+        let ids: Vec<_> = list_fixed_stars_catalog(Some("royal_behenian")).into_iter().map(|s| s.id).collect();
+        assert!(ids.contains(&"alf_psa".to_string()) && ids.contains(&"alf_vir".to_string()));
+    }
 
     #[test]
     fn j2000_classical_longitudes_match_astronomical_reference() {

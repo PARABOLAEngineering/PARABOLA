@@ -207,11 +207,10 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
 
-          // Arabic Parts and Fixed Stars must both start OFF on the wheel.
+          // Arabic Parts start OFF; Fixed Stars start ON (Royal + Behenian).
           expect(_getWheelPainter(tester).showArabicPartsOnWheel, isFalse);
           expect(_getWheelPainter(tester).arabicParts, isEmpty);
-          expect(_getWheelPainter(tester).showFixedStarsOnWheel, isFalse);
-          expect(_getWheelPainter(tester).fixedStars, isEmpty);
+          expect(_getWheelPainter(tester).showFixedStarsOnWheel, isTrue);
 
           // Open Lots tab: Arabic Parts Catalog toggle is present and OFF.
           final lotsChip = find.textContaining('Lots (').first;
@@ -301,7 +300,7 @@ void main() {
           final starWheelSwitch =
               find.byKey(const Key('chart_fixed_stars_wheel_switch'));
           expect(starWheelSwitch, findsOneWidget);
-          expect(tester.widget<SwitchListTile>(starWheelSwitch).value, isFalse);
+          expect(tester.widget<SwitchListTile>(starWheelSwitch).value, isTrue);
 
           // Show all stars in Royal 4 preset (not only conjunctions).
           final conjSwitch =
@@ -394,11 +393,11 @@ void main() {
             scrollable: _verticalScrollable(),
           );
           await tester.pump();
-          expect(tester.widget<SwitchListTile>(starsDefSwitch).value, isFalse);
+          expect(tester.widget<SwitchListTile>(starsDefSwitch).value, isTrue);
           await _tapVisible(tester, starsDefSwitch);
           expect(
             AppThemeController.instance.defaultChartSettings.showFixedStarsDefault,
-            isTrue,
+            isFalse,
           );
 
           final royalDefChip =

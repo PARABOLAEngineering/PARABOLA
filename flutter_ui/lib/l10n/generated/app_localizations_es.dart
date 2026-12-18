@@ -14896,4 +14896,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get shellAboutAstrologyNote =>
       'PARABOLA calcula el cielo con precisión. Las lecturas astrológicas son para reflexionar y disfrutar, no para decisiones médicas, legales ni financieras.';
+
+  @override
+  String get kbSectionStarContacts => 'Con los planetas y los ángulos';
+
+  @override
+  String get kbSectionStarMagic => 'Magia y talismanes';
+
+  @override
+  String get kbSectionStarMansions => 'Nakshatra y mansión lunar';
+
+  @override
+  String get kbStarMagicStone => 'Piedra';
+
+  @override
+  String get kbStarMagicPlant => 'Planta';
+
+  @override
+  String get kbStarMagicSigil => 'Sigilo';
+
+  @override
+  String get kbStarMagicUse => 'Uso';
+
+  @override
+  String get kbStarNakshatra => 'Nakshatra';
+
+  @override
+  String get kbStarLunarMansion => 'Mansión lunar';
+
+  @override
+  String chartStarContactSemantics(
+    String target,
+    String star,
+    String orb,
+    String reading,
+  ) {
+    return '$target en conjunción con $star, orbe $orb grados. $reading Abre el artículo sobre $star.';
+  }
+
+  @override
+  String chartStarContactSource(String source) {
+    return 'Fuente: $source';
+  }
+
+  @override
+  String get chartStarsRoyalBehenian => 'Reales + behenianas';
+
+  @override
+  String get setCdStarsRoyalBehenian => 'Reales + behenianas';
+
+  @override
+  String chartStarContactHeading(String target, String orb) {
+    return '☌ $target · $orb°';
+  }
 }
