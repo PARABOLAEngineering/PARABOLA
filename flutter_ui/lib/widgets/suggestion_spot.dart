@@ -38,7 +38,12 @@ class SuggestionSpot extends StatelessWidget {
         return AnimatedSwitcher(
           duration: still ? Duration.zero : const Duration(milliseconds: 200),
           child: s == null || text == null
-              ? const SizedBox(key: ValueKey('none'), width: double.infinity)
+              // Keeps its line when empty, so the wheel never jumps (F9: same spot).
+              ? const SizedBox(
+                  key: ValueKey('none'),
+                  width: double.infinity,
+                  height: 44,
+                )
               : Semantics(
                   key: ValueKey(s.node),
                   button: true,
