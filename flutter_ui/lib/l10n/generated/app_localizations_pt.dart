@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14654,6 +14653,33 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shellMyChartSetUp => 'My chart: add your birth details';
+
+  @override
+  String get lotCardAbout => 'About this lot';
+
+  @override
+  String get lotCardHowZr => 'How Zodiacal Releasing works';
+
+  @override
+  String get lotCardRelease => 'Release from this lot';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'By day: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'By night: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Opens an explanation of this lot';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Release from the Lot of $name';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

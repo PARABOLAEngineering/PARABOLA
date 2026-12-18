@@ -9,6 +9,7 @@ import '../ffi_bridge.dart';
 import '../l10n/astro_names.dart';
 import '../l10n/parabola_l10n.dart';
 import '../services/feature_route_dispatcher.dart';
+import '../services/learning_trail.dart';
 import '../services/platform_service.dart';
 import '../accessibility/astro_semantics.dart' show announceForAccessibility;
 import '../theme.dart';
@@ -421,6 +422,29 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
     _article = widget.initialArticle;
   }
 
+  /// The lot this article can release from, when the learning trail holds a
+  /// chart: the trail's lot on the ZR article, the article's own on a lot page.
+  ({String name, int index, Map<String, dynamic> args})? _releaseTarget(
+      String slug) {
+    final t = LearningTrail.instance;
+    final args = t.chartArgs;
+    if (args == null) return null;
+    if (slug == 'kb://traditions/zodiacal-releasing') {
+      if (t.kind != 'lot' || t.zrLotIndex == null || t.name == null) return null;
+      return (name: t.name!, index: t.zrLotIndex!, args: args);
+    }
+    const p = 'kb://lots/';
+    if (!slug.startsWith(p) || !ParabolaBridge.isAvailable) return null;
+    final info = ParabolaBridge().getLotInfo(slug.substring(p.length));
+    final i = (info?['zrLotIndex'] as num?)?.toInt();
+    if (info == null || i == null) return null;
+    return (
+      name: '${info['name']}'.replaceFirst('Lot of ', ''),
+      index: i,
+      args: args
+    );
+  }
+
   void _openRelated(String slug) {
     final next = resolveKnowledgeArticle(slug);
     if (next != null) {
@@ -641,6 +665,17 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
           const SizedBox(height: 14),
           if (art['slug'] == 'kb://traditions/thema-mundi') ...[
             const ThemaMundiDiagram(),
+            const SizedBox(height: 16),
+          ],
+          if (_releaseTarget(slug) case final t?) ...[
+            FilledButton.tonal(
+              key: const Key('kb_release_from_lot'),
+              style: const ButtonStyle(
+                  minimumSize: WidgetStatePropertyAll(Size(0, 48))),
+              onPressed: () => Navigator.of(context).pushNamed('/zr_view',
+                  arguments: {...t.args, 'initialLotIndex': t.index}),
+              child: Text(l10n.kbReleaseFromLot(t.name)),
+            ),
             const SizedBox(height: 16),
           ],
           if (imageAsset != null && imageAsset.isNotEmpty) ...[

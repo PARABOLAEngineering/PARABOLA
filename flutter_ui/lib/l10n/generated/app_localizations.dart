@@ -25103,6 +25103,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My chart: add your birth details'**
   String get shellMyChartSetUp;
+
+  /// No description provided for @lotCardAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this lot'**
+  String get lotCardAbout;
+
+  /// No description provided for @lotCardHowZr.
+  ///
+  /// In en, this message translates to:
+  /// **'How Zodiacal Releasing works'**
+  String get lotCardHowZr;
+
+  /// No description provided for @lotCardRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release from this lot'**
+  String get lotCardRelease;
+
+  /// No description provided for @lotCardDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day: {formula}'**
+  String lotCardDay(String formula);
+
+  /// No description provided for @lotCardNight.
+  ///
+  /// In en, this message translates to:
+  /// **'By night: {formula}'**
+  String lotCardNight(String formula);
+
+  /// No description provided for @lotCardTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens an explanation of this lot'**
+  String get lotCardTapHint;
+
+  /// No description provided for @kbReleaseFromLot.
+  ///
+  /// In en, this message translates to:
+  /// **'Release from the Lot of {name}'**
+  String kbReleaseFromLot(String name);
 }
 
 class _AppLocalizationsDelegate

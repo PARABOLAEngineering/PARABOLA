@@ -4149,5 +4149,12 @@
   "caseOpenWithoutSaving": "Abrir sin guardar",
   "chartMenuSaveAsCase": "Guardar como caso",
   "shellMyChart": "Mi carta",
-  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento"
+  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento",
+  "lotCardAbout": "Sobre esta parte",
+  "lotCardHowZr": "Cómo funciona la Liberación Zodiacal",
+  "lotCardRelease": "Liberar desde esta parte",
+  "lotCardDay": "De día: {formula}",
+  "lotCardNight": "De noche: {formula}",
+  "lotCardTapHint": "Abre una explicación de esta parte",
+  "kbReleaseFromLot": "Liberar desde la Parte de {name}"
 }

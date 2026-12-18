@@ -141,6 +141,7 @@ class _AnalysisTabPanel extends StatelessWidget {
   final _ArabicPartsTabConfig arabicParts;
   final _FixedStarsTabConfig fixedStars;
   final _AsteroidsTabConfig asteroids;
+  final ValueChanged<String>? onLotTapped;
 
   const _AnalysisTabPanel({
     required this.controller,
@@ -152,6 +153,7 @@ class _AnalysisTabPanel extends StatelessWidget {
     required this.arabicParts,
     required this.fixedStars,
     required this.asteroids,
+    this.onLotTapped,
   });
 
   static Widget _catalogCard({required List<Widget> children}) => Material(
@@ -1218,8 +1220,14 @@ class _AnalysisTabPanel extends StatelessWidget {
                 name == 'Fortune' ? '⊗' : (name == 'Spirit' ? '⊕' : '◈');
             return Semantics(
               label: formatSpokenLot(lot),
+              hint: l10n.lotCardTapHint,
+              button: true,
               excludeSemantics: true,
-              child: Container(
+              child: InkWell(
+                key: Key('lot_row_$name'),
+                borderRadius: BorderRadius.circular(10),
+                onTap: onLotTapped == null ? null : () => onLotTapped!(name),
+                child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -1260,6 +1268,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
               ),
             );
           }),

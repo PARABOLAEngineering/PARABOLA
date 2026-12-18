@@ -29,6 +29,7 @@ import '../print/print_document.dart';
 import '../print/print_jobs.dart';
 import '../print/print_sheet.dart';
 import '../theme.dart';
+import '../widgets/lot_card.dart';
 import '../monetization/ad_bridge.dart' show AdEditionPolicy;
 import '../ffi_bridge.dart';
 import '../planetarium/actual_sky_band.dart';
@@ -5443,6 +5444,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         );
         final analysisPanel = _AnalysisTabPanel(
           controller: w,
+          onLotTapped: (lot) => showLotCard(context,
+              lotName: lot, chartArgs: _natalNavArgs()),
           activeTab: _activeTab,
           selectedPlanetIndex: _selectedPlanetIndex,
           onTabChanged: (t) {

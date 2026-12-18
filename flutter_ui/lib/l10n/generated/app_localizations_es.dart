@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14912,4 +14911,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
+
+  @override
+  String get lotCardAbout => 'Sobre esta parte';
+
+  @override
+  String get lotCardHowZr => 'Cómo funciona la Liberación Zodiacal';
+
+  @override
+  String get lotCardRelease => 'Liberar desde esta parte';
+
+  @override
+  String lotCardDay(String formula) {
+    return 'De día: $formula';
+  }
+
+  @override
+  String lotCardNight(String formula) {
+    return 'De noche: $formula';
+  }
+
+  @override
+  String get lotCardTapHint => 'Abre una explicación de esta parte';
+
+  @override
+  String kbReleaseFromLot(String name) {
+    return 'Liberar desde la Parte de $name';
+  }
 }
