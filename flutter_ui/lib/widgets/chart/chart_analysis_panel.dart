@@ -446,7 +446,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                   message: nakIdx != null
                       ? nakshatraHoverSummary(nakIdx, pada: pada)
                       : l10n.chartNakshatraPadaLord(nakName, '$pada', localizeAstroName(l10n, nakLord)),
-                  child: InkWell(
+                  child: ButtonInkWell(
                     key: const Key('chart_dasha_nak_kb_tap'),
                     borderRadius: BorderRadius.circular(6),
                     onTap: nakIdx == null
@@ -555,7 +555,7 @@ class _AnalysisTabPanel extends StatelessWidget {
       ),
       child: Column(
         children: [
-          InkWell(
+          ButtonInkWell(
             onTap: subs.isNotEmpty ? () => dashas.onTogglePath(path) : null,
             borderRadius: BorderRadius.circular(8),
             child: Padding(
@@ -726,7 +726,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           selected: isSelected,
           label: spokenPlanet,
           excludeSemantics: true,
-          child: InkWell(
+          child: ButtonInkWell(
             onTap: () => onPlanetTapped(i),
           borderRadius: BorderRadius.circular(8),
           child: Container(
@@ -826,7 +826,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                                         pNakIdx,
                                         pada: pPada,
                                       ),
-                                      child: InkWell(
+                                      child: ButtonInkWell(
                                         borderRadius: BorderRadius.circular(6),
                                         onTap: () => showNakshatraTooltipPopover(
                                           itemCtx,
@@ -873,7 +873,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                               if (pSignIdx == null) return fmtText;
                               return Tooltip(
                                 message: signHoverSummary(pSignIdx),
-                                child: InkWell(
+                                child: ButtonInkWell(
                                   borderRadius: BorderRadius.circular(4),
                                   onTap: () => showSignTooltipPopover(
                                     posCtx,
@@ -1025,7 +1025,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                         fontWeight: FontWeight.w600)),
                 Tooltip(
                   message: signHoverSummary(signIdx),
-                  child: InkWell(
+                  child: ButtonInkWell(
                     borderRadius: BorderRadius.circular(4),
                     onTap: () => showSignTooltipPopover(context, signIdx),
                     child: Text(
@@ -1100,7 +1100,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                 children: [
                   Tooltip(
                     message: houseHoverSummary(house),
-                    child: InkWell(
+                    child: ButtonInkWell(
                       key: Key('house_cusp_kb_link_$house'),
                       borderRadius: BorderRadius.circular(4),
                       onTap: () => showHouseTooltipPopover(context, house),
@@ -1223,7 +1223,7 @@ class _AnalysisTabPanel extends StatelessWidget {
               hint: l10n.lotCardTapHint,
               button: true,
               excludeSemantics: true,
-              child: InkWell(
+              child: ButtonInkWell(
                 key: Key('lot_row_$name'),
                 borderRadius: BorderRadius.circular(10),
                 onTap: onLotTapped == null ? null : () => onLotTapped!(name),
@@ -1777,7 +1777,7 @@ class _AnalysisTabPanel extends StatelessWidget {
           excludeSemantics: true,
           child: Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: InkWell(
+            child: ButtonInkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: () => showTransitTooltipDialog(
                 context,

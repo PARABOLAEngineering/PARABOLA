@@ -10,7 +10,9 @@ param(
     [string]$VersionQuad = "",
     [string]$CertPfxPath = "",
     [string]$CertPassword = "",
-    [string]$DonateUrl = ""
+    [string]$DonateUrl = "",
+    # The SDK's bin\<version> folder; build_windows.ps1 passes the one it found.
+    [string]$WindowsKitBin = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
 )
 
 $ErrorActionPreference = "Stop"
@@ -37,12 +39,20 @@ if ([string]::IsNullOrWhiteSpace($VersionQuad)) {
     Write-Host "==> MSIX package version derived from pubspec: $VersionQuad"
 }
 
+# Clean checkouts carry no ephe_blob.bin (gitignored, ~124 MiB). Fetched first, so
+# a download problem shows up before the long compile.
+$EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
+& (Join-Path $PSScriptRoot "fetch_ephemeris_blob.ps1")
+
 if (-not $SkipRustBuild) {
     Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
     # blaze first when installed; cargo otherwise. Both accept the same flags.
     $RustTool = if (Get-Command blaze -ErrorAction SilentlyContinue) { "blaze" } else { "cargo" }
+    # Stop on failure: an older parabola.dll in target\ would be packaged instead.
     & $RustTool build --release -p parabola_cli --lib
+    if ($LASTEXITCODE -ne 0) { throw "Building parabola.dll failed with exit code $LASTEXITCODE" }
     & $RustTool build --release -p parabola_cli --bin parabola
+    if ($LASTEXITCODE -ne 0) { throw "Building parabola.exe failed with exit code $LASTEXITCODE" }
 }
 
 $DllCandidates = @(
@@ -78,7 +88,9 @@ if ($env:PARABOLA_EDITION -in @("store", "steam")) {
 
 Set-Location (Join-Path $RootDir "flutter_ui")
 flutter pub get
+if ($LASTEXITCODE -ne 0) { throw "flutter pub get failed with exit code $LASTEXITCODE" }
 flutter build windows --release @DartDefines
+if ($LASTEXITCODE -ne 0) { throw "flutter build windows failed with exit code $LASTEXITCODE" }
 
 $RunnerReleaseDir = Get-ChildItem -Path (Join-Path $RootDir "flutter_ui\build\windows") -Recurse -Directory -Filter "Release" |
     Where-Object { (Test-Path (Join-Path $_.FullName "parabola.exe")) -or (Test-Path (Join-Path $_.FullName "flutter_ui.exe")) } |
@@ -99,18 +111,6 @@ if ($null -ne $CliSource) {
     Copy-Item -Path $CliSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola-cli.exe") -Force
 }
 
-# Clean checkouts carry no ephe_blob.bin (gitignored, ~124 MiB). Provision it
-# from the published SHA-256-verified shards with ensure_ephemeris_blob.sh,
-# which runs under Git Bash on Windows runners.
-$EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
-Write-Host "==> Ensuring the ephemeris blob (profile: $EpheProfile)..."
-$EnsureScript = (Join-Path $RootDir "scripts\ensure_ephemeris_blob.sh").Replace("\", "/")
-try {
-    & bash $EnsureScript --profile $EpheProfile
-    if ($LASTEXITCODE -ne 0) { throw "ensure_ephemeris_blob.sh exited with $LASTEXITCODE" }
-} catch {
-    throw "Could not provision the pinned ephemeris blob: $($_.Exception.Message)"
-}
 if (Test-Path $EpheBlobSource) {
     # External ephe_blob.bin ensures MSVC-built parabola.dll also resolves full DE441 zero-copy mmap.
     Copy-Item -Path $EpheBlobSource -Destination (Join-Path $RunnerReleaseDir.FullName "ephe_blob.bin") -Force
@@ -168,7 +168,7 @@ if ($Msix) {
         -replace "__PROCESSOR_ARCH__", $Arch
     Set-Content -Path (Join-Path $MsixStage "AppxManifest.xml") -Value $ManifestContent -Encoding UTF8
 
-    $MakeAppx = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
+    $MakeAppx = Get-ChildItem -Path $WindowsKitBin -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
         Where-Object { $_.FullName -match "\\x64\\" } |
         Sort-Object FullName -Descending |
         Select-Object -First 1
@@ -184,7 +184,7 @@ if ($Msix) {
     }
 
     if (-not [string]::IsNullOrWhiteSpace($CertPfxPath) -and (Test-Path $CertPfxPath)) {
-        $SignTool = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
+        $SignTool = Get-ChildItem -Path $WindowsKitBin -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
             Where-Object { $_.FullName -match "\\x64\\" } |
             Sort-Object FullName -Descending |
             Select-Object -First 1

@@ -309,7 +309,8 @@ See [`WINDOWS_RELEASE.md`](WINDOWS_RELEASE.md) for Windows 10/11 toolchain setup
 ```
 ```powershell
 # On Windows 10/11:
-.\scripts\build_windows_release.ps1         # Ad-free portable ZIP + GUI
+powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1   # Finds your SDKs, then builds the portable ZIP (-CheckOnly just lists them)
+.\scripts\build_windows_release.ps1         # Same build when every tool is already on PATH
 .\scripts\build_windows_release.ps1 -Msix   # Signed or sideloadable .msix bundle
 # Microsoft Store submission (sign with the store certificate):
 .\scripts\build_windows_release.ps1 -Msix -CertPfxPath .\store.pfx -CertPassword '…' -VersionQuad 1.0.0.0

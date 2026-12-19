@@ -12,6 +12,7 @@ import '../icons/parabola_icons.dart';
 import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../design_tokens.dart';
+import 'button_ink_well.dart';
 
 List<Map<String, dynamic>> _extractActiveLensFactoids(
     Map<String, dynamic>? article) {
@@ -43,7 +44,7 @@ Widget _buildTooltipFactoidSection(
               ),
             ),
           ),
-          InkWell(
+          ButtonInkWell(
             onTap: () {
               Navigator.pop(ctx);
               showTraditionLensesSheet(openerContext);
@@ -630,7 +631,7 @@ Future<void> showTransitTooltipDialog(
               side: BorderSide(color: color.withValues(alpha: 0.45)),
               avatar: Icon(links[i].icon, size: 14, color: color),
               label: Text(
-                '${links[i].label} ↗',
+                '${links[i].label} →',
                 style: TextStyle(
                   color: color,
                   fontSize: 11.5,
@@ -735,7 +736,7 @@ class TransitTooltipCard extends StatelessWidget {
     return Material(
       color: color.withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(12),
-      child: InkWell(
+      child: ButtonInkWell(
         onTap: openFullTooltip,
         borderRadius: BorderRadius.circular(12),
         child: Container(
@@ -805,7 +806,7 @@ class TransitTooltipCard extends StatelessWidget {
                 runSpacing: 5,
                 children: [
                   for (final link in links.take(3))
-                    InkWell(
+                    ButtonInkWell(
                       onTap: () => showKnowledgebaseArticleSheet(
                         context,
                         slug: link.slug,
@@ -833,7 +834,7 @@ class TransitTooltipCard extends StatelessWidget {
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(
-                                '${link.label} ↗',
+                                '${link.label} →',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -1130,7 +1131,7 @@ class AstroInfoTooltipBadge extends StatelessWidget {
       label: '$label astronomical info and knowledgebase link',
       child: Tooltip(
         message: '$label — $summary (Tap for Knowledgebase)',
-        child: InkWell(
+        child: ButtonInkWell(
           borderRadius: BorderRadius.circular(8),
           onTap: () => _showPopover(context),
           child: Container(

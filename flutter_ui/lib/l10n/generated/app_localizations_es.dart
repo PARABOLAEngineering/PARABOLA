@@ -2969,7 +2969,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chartStageSwitchViewsHint =>
-      '◀ ▶ en tu teléfono para cambiar de vista';
+      '← → en tu teléfono para cambiar de vista';
 
   @override
   String get chartStageBigSun => 'SOL';
@@ -12740,7 +12740,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay eventos importantes filtrados este mes.';
 
   @override
-  String get featYeSky2 => 'Cielo ↗';
+  String get featYeSky2 => 'Cielo →';
 
   @override
   String get toolStickerColourCyan => 'Cian';
@@ -15118,4 +15118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shellMyChartSetUp => 'Mi carta: añade tus datos de nacimiento';
+
+  @override
+  String get kbFactsGeneralHeading => 'DATOS CLAVE';
 }

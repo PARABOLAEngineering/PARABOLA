@@ -2907,7 +2907,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartStagePaused => 'PAUSED';
 
   @override
-  String get chartStageSwitchViewsHint => '◀ ▶ on your phone to switch views';
+  String get chartStageSwitchViewsHint => '← → on your phone to switch views';
 
   @override
   String get chartStageBigSun => 'SUN';
@@ -12498,7 +12498,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featYeNoMonthEvents => 'No major filtered events in this month.';
 
   @override
-  String get featYeSky2 => 'Sky ↗';
+  String get featYeSky2 => 'Sky →';
 
   @override
   String get toolStickerColourCyan => 'Cyan';
@@ -14863,4 +14863,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shellMyChartSetUp => 'My chart: add your birth details';
+
+  @override
+  String get kbFactsGeneralHeading => 'KEY FACTS';
 }

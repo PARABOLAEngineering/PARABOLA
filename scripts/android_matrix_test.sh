@@ -66,7 +66,7 @@ for api in "${APIS[@]}"; do
   SERIAL="emulator-$port"
   echo "==> API $api: booting $avd on $SERIAL"
   emulator -avd "$avd" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -read-only \
-    -gpu "${PARABOLA_ANDROID_GPU:-swiftshader_indirect}" -accel on >"$LOG_DIR/api$api.emulator.log" 2>&1 &
+    -gpu "${PARABOLA_ANDROID_GPU:-swiftshader_indirect}" -accel on -memory 4096 -cores 4 >"$LOG_DIR/api$api.emulator.log" 2>&1 &
   EMU_PID=$!
 
   booted=0

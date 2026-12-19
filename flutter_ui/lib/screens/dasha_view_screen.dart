@@ -17,6 +17,7 @@ import '../widgets/knowledgebase_sheet.dart';
 import '../widgets/nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/button_ink_well.dart';
 
 const int kMaxDashaLevel = 5;
 
@@ -783,7 +784,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              InkWell(
+              ButtonInkWell(
                 key: const Key('dasha_kb_link'),
                 borderRadius: BorderRadius.circular(10),
                 onTap: () => showKnowledgebaseArticleSheet(
@@ -869,7 +870,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
                           message: nakIdx != null
                               ? nakshatraHoverSummary(nakIdx, pada: pada)
                               : l10nOf(context).toolDashaNakLine(nakName, '$pada', localizeAstroName(l10nOf(context), nakLord)),
-                          child: InkWell(
+                          child: ButtonInkWell(
                             key: const Key('dasha_nakshatra_kb_tap'),
                             borderRadius: BorderRadius.circular(8),
                             onTap: nakIdx == null
@@ -1152,7 +1153,7 @@ class _DashaViewScreenState extends State<DashaViewScreen> {
       ),
       child: Column(
         children: [
-          InkWell(
+          ButtonInkWell(
             key: Key('dasha_period_${period['path'] ?? key}'),
             onTap: canExpand ? () => _toggleExpand(period) : null,
             borderRadius: BorderRadius.circular(depth == 0 ? 12.0 : 9.0),

@@ -49,6 +49,23 @@ void main() {
     });
   }
 
+  testWidgets('tabs say their name once; tool tiles are buttons', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.themeData,
+      home: const DashboardScreen(debugEmptyVault: true, forceFirstRunPrompt: false),
+    ));
+    await settle(tester);
+    expect(tester.getSemantics(find.byKey(const Key('nav_tab_tools'))).label, 'Tools');
+    final tile = find.byKey(const Key('dashboard_knowledgebase_btn'));
+    await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
+    expect(tester.getSemantics(tile).flagsCollection.isButton, isTrue);
+    await tester.tap(find.byKey(const Key('nav_tab_tools')));
+    await settle(tester);
+    expect(tester.getSemantics(find.byKey(const Key('tools_sky_calendar_row'))).flagsCollection.isButton, isTrue);
+    handle.dispose();
+  });
+
   testWidgets('chart: every control and body is labelled', (tester) async {
     final handle = tester.ensureSemantics();
     tester.view.physicalSize = const Size(1280, 900);

@@ -87,6 +87,7 @@ import '../widgets/app_feedback.dart';
 import '../services/collab_session.dart';
 import '../widgets/session_pointers.dart';
 import 'collab_session_sheet.dart';
+import '../widgets/button_ink_well.dart';
 
 
 part '../widgets/chart/chart_inspector_panel.dart';
@@ -3267,7 +3268,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                   label: _l.chartTechHumanDesign,
                 ),
             ],
-            child: Container(
+            child: Semantics(button: true, child: Container(
               margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
               constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
               padding: EdgeInsets.symmetric(
@@ -3301,7 +3302,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       size: 15, color: AppTheme.secondary),
                 ],
               ),
-            ),
+            )),
           ),
           PopupMenuButton<String>(
             key: const Key('chart_more_menu_btn'),
@@ -4078,7 +4079,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 ),
               ),
               if (_pinnedTransitRings.length > 1)
-                InkWell(
+                ButtonInkWell(
                   key: const Key('chart_pinned_rings_clear_btn'),
                   onTap: _clearPinnedTransitRings,
                   borderRadius: BorderRadius.circular(6),
@@ -4132,7 +4133,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                       ),
                     ),
                     const SizedBox(width: 6),
-                    InkWell(
+                    ButtonInkWell(
                       key: Key('chart_pinned_ring_save_btn_$i'),
                       onTap: ring.isSaved
                           ? null
@@ -4184,7 +4185,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     const SizedBox(width: 4),
                     Tooltip(
                       message: _l.chartRingOpenTooltip,
-                      child: InkWell(
+                      child: ButtonInkWell(
                         key: Key('chart_pinned_ring_open_btn_$i'),
                         onTap: () => _openPinnedTransitRingInTab(w, i),
                         borderRadius: BorderRadius.circular(6),
@@ -4200,7 +4201,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                     Tooltip(
                       message: _l.chartRingRemoveTooltip,
-                      child: InkWell(
+                      child: ButtonInkWell(
                         key: Key('chart_pinned_ring_remove_btn_$i'),
                         onTap: () => _removePinnedTransitRing(i),
                         borderRadius: BorderRadius.circular(6),
@@ -4238,7 +4239,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                     ),
                   ),
                 ),
-                InkWell(
+                ButtonInkWell(
                   key: const Key('chart_pinned_hide_live_transits_btn'),
                   onTap: () => _setShowTransitsOverlay(false),
                   borderRadius: BorderRadius.circular(5),
@@ -4858,7 +4859,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     required VoidCallback onTap,
   }) {
     final radius = BorderRadius.circular(AppRadius.card);
-    return InkWell(
+    return ButtonInkWell(
       key: key,
       borderRadius: radius,
       onTap: onTap,
@@ -5100,7 +5101,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         selected: active,
         label: semanticLabel ?? label,
         excludeSemantics: true,
-        child: InkWell(
+        child: ButtonInkWell(
         key: key,
         borderRadius: BorderRadius.circular(8),
         onTap: onTap,
@@ -5284,7 +5285,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           if (nakIdx != null)
             Tooltip(
               message: nakshatraHoverSummary(nakIdx, pada: pada),
-              child: InkWell(
+              child: ButtonInkWell(
                 key: const Key('chart_baked_dasha_nak_tap'),
                 borderRadius: BorderRadius.circular(6),
                 onTap: () => showNakshatraTooltipPopover(
@@ -5310,7 +5311,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               message: nakIdx != null
                   ? nakshatraHoverSummary(nakIdx, pada: pada)
                   : '$nakName P$pada ($nakLord)',
-              child: InkWell(
+              child: ButtonInkWell(
                 borderRadius: BorderRadius.circular(6),
                 onTap: nakIdx == null
                     ? null
@@ -5819,15 +5820,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ? _l.chartWheelNotesOnTooltip
           : _l.chartWheelNotesOffTooltip,
       child: Semantics(
-        button: true,
+        enabled: true,
         toggled: enabled,
-        label: _l.chartWheelNotes,
-        excludeSemantics: true,
         child: Material(
           color:
               enabled ? AppTheme.secondary.withValues(alpha: 0.14) : AppTheme.surface,
           borderRadius: BorderRadius.circular(10),
-          child: InkWell(
+          child: ButtonInkWell(
             key: const Key('chart_tooltips_toggle_btn'),
             borderRadius: BorderRadius.circular(10),
             onTap: () {
@@ -5926,7 +5925,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       child: Material(
         color: color.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(10),
-        child: InkWell(
+        child: ButtonInkWell(
           key: const Key('chart_settings_source_toggle'),
           borderRadius: BorderRadius.circular(10),
           onTap: _toggleSettingsSource,
@@ -5970,15 +5969,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ? _l.chartTransitsHideTooltip
           : _l.chartTransitsShowTooltip,
       child: Semantics(
-        button: true,
+        enabled: true,
         toggled: active,
-        label: _l.chartTransits,
         child: Material(
         color: active
             ? AppTheme.secondary.withValues(alpha: 0.18)
             : AppTheme.surface,
         borderRadius: BorderRadius.circular(10),
-        child: InkWell(
+        child: ButtonInkWell(
           key: const Key('chart_transits_toggle_btn'),
           borderRadius: BorderRadius.circular(10),
           onTap: () => _setShowTransitsOverlay(!active),
@@ -6033,7 +6031,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       button: true,
       label: _l.chartQuickSettingsSemantic(_houseSystemLabel(w.hsys), w.zodiacMode, w.bodyIds.length),
       excludeSemantics: true,
-      child: InkWell(
+      child: ButtonInkWell(
       onTap: _openSettingsSheet,
       borderRadius: BorderRadius.circular(10),
       child: Container(
@@ -6172,7 +6170,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
               if (_canToggleTransits &&
                   !_showTransitsOverlay &&
                   _biwheelOuterChartArgs == null)
-                InkWell(
+                ButtonInkWell(
                   key: const Key('chart_panel_enable_transits_btn'),
                   onTap: () => _setShowTransitsOverlay(true),
                   borderRadius: BorderRadius.circular(8),
@@ -6318,7 +6316,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                               ? _l.chartTimelineSaveMomentSemantic
                               : _l.chartTimelineOpenMomentSemantic,
                           excludeSemantics: true,
-                          child: InkWell(
+                          child: ButtonInkWell(
                           key: const Key('timeline_derive_chart_btn'),
                           onTap: () => _deriveChartFromMoment(
                             w,

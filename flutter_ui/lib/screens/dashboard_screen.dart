@@ -2072,6 +2072,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onTap: _openPlanetariumNow,
             ),
             IosGroupedRow(
+              key: const Key('tools_sky_calendar_row'),
+              icon: PIcons.calendar_month_rounded,
+              iconBgColor: AppTheme.gold,
+              title: _l.shellTabSkyCalendar,
+              subtitle: _l.shellNewTabSkyCalendarSub,
+              onTap: () => Navigator.pushNamed(context, '/sky_calendar'),
+            ),
+            IosGroupedRow(
               key: const Key('tools_progressions_row'),
               icon: PIcons.trending_up_rounded,
               iconBgColor: const Color(0xFFFF9F0A),
@@ -3439,7 +3447,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       VoidCallback onTap,
     }) item,
   ) {
-    return Material(
+    return Semantics(button: true, child: Material(
       color: AppTheme.surface,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
@@ -3500,7 +3508,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildSearchAndFilters() {

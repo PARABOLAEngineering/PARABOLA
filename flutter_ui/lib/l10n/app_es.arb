@@ -831,7 +831,7 @@
   "chartStageNoBirthplace": "Sin lugar de nacimiento (solo cielo)",
   "chartStageSkyRightNow": "El cielo ahora mismo",
   "chartStagePaused": "EN PAUSA",
-  "chartStageSwitchViewsHint": "◀ ▶ en tu teléfono para cambiar de vista",
+  "chartStageSwitchViewsHint": "← → en tu teléfono para cambiar de vista",
   "chartStageBigSun": "SOL",
   "chartStageBigMoon": "LUNA",
   "chartStageBigRising": "ASCENDENTE",
@@ -3549,7 +3549,7 @@
   "featYeHouseless": "Sin casas",
   "featYeSparseWheel": "Rueda básica",
   "featYeNoMonthEvents": "No hay eventos importantes filtrados este mes.",
-  "featYeSky2": "Cielo ↗",
+  "featYeSky2": "Cielo →",
   "toolStickerColourCyan": "Cian",
   "toolStickerColourViolet": "Violeta",
   "toolStickerColourPink": "Rosa",
@@ -4198,5 +4198,6 @@
   "lotCardTapHint": "Abre una explicación de esta parte",
   "kbReleaseFromLot": "Liberar desde la Parte de {name}",
   "shellMyChart": "Mi carta",
-  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento"
+  "shellMyChartSetUp": "Mi carta: añade tus datos de nacimiento",
+  "kbFactsGeneralHeading": "DATOS CLAVE"
 }

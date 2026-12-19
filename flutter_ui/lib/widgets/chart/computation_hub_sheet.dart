@@ -4,6 +4,7 @@ import '../../l10n/parabola_l10n.dart';
 import '../../theme.dart';
 import '../liquid_glass.dart';
 import '../../icons/parabola_icons.dart';
+import '../button_ink_well.dart';
 
 /// One destination in the Computation Hub.
 class ComputationHubAction {
@@ -193,7 +194,7 @@ class _HubTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.card),
         side: AppTheme.cardBorderSide,
       ),
-      child: InkWell(
+      child: ButtonInkWell(
         onTap: onTap,
         child: Ink(
           decoration: BoxDecoration(gradient: AppTheme.cardGradient),

@@ -3166,7 +3166,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
                                                       .withValues(alpha: 0.4)),
                                             ),
                                             child: Text(
-                                              '${link.label} ↗',
+                                              '${link.label} →',
                                               style: TextStyle(
                                                 color: AppTheme.secondary,
                                                 fontSize: 10.5,

@@ -95,6 +95,8 @@ class NotificationBusService extends ChangeNotifier {
 
     _evaluating = true;
     _lastError = null;
+    // Screens call this from initState: let the build finish before notifying.
+    await null;
     notifyListeners();
 
     try {
