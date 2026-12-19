@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show mapEquals, setEquals;
+import 'package:flutter/foundation.dart' show listEquals, mapEquals, setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'dart:math' as math;
@@ -6,7 +6,7 @@ import '../accessibility/astro_semantics.dart';
 import '../chart/glyph_assets.dart';
 import '../chart/glyph_emoji_pack.dart';
 import '../chart/glyph_style.dart';
-import '../data/zodiac_kb_catalog.dart' show zodiacCatalogJson;
+import '../data/zodiac_kb_catalog.dart' show mansionIndexFor, zodiacCatalogJson;
 import '../theme.dart';
 import '../utils/astro_symbols.dart' show bodyGlyph, appL10n;
 import '../ffi_bridge.dart' show kSignGlyphs;
@@ -260,6 +260,8 @@ class ChartWheelGeometry {
   final double outerNakshatra;
   final double innerNakshatra;
   final bool hasNakshatras;
+  /// The lunar-mansion band lies between [innerNakshatra] and this.
+  final double innerMansion;
   final double outerHouse;
   final double innerHouse;
   final double innerCore;
@@ -275,6 +277,7 @@ class ChartWheelGeometry {
     this.outerNakshatra = 0.0,
     this.innerNakshatra = 0.0,
     this.hasNakshatras = false,
+    required this.innerMansion,
     required this.outerHouse,
     required this.innerHouse,
     required this.innerCore,
@@ -290,6 +293,7 @@ class ChartWheelGeometry {
     int extraRingCount = 0,
     String zodiacRingStyle = 'standard',
     bool showNakshatras = false,
+    bool showMansions = false,
   }) {
     final cappedExtra = extraRingCount.clamp(0, 3);
     final s = (radius / 160.0).clamp(0.65, 2.50);
@@ -330,8 +334,12 @@ class ChartWheelGeometry {
     final innerNakshatra = effNakshatras
         ? math.max(innerZodiac * 0.45, math.min(innerZodiac - 6.0, innerZodiac - nakBand))
         : innerZodiac;
-    final outerHouse = effNakshatras
-        ? math.min(innerNakshatra, math.max(18.0, innerNakshatra - 2.0 * s))
+    final innerMansion = showMansions
+        ? math.max(innerNakshatra * 0.6,
+            innerNakshatra - (radius < 90.0 ? 7.0 : (14.0 * s).clamp(10.0, 30.0)))
+        : innerNakshatra;
+    final outerHouse = effNakshatras || showMansions
+        ? math.min(innerMansion, math.max(18.0, innerMansion - 2.0 * s))
         : math.min(innerZodiac, math.max(20.0, innerZodiac - 2.0 * s));
     final innerHouse = math.min(outerHouse, math.max(14.0, outerHouse - houseBand));
     final innerCore = math.min(innerHouse, math.max(12.0, innerHouse - 3.0 * s));
@@ -361,6 +369,7 @@ class ChartWheelGeometry {
       outerNakshatra: outerNakshatra,
       innerNakshatra: innerNakshatra,
       hasNakshatras: effNakshatras,
+      innerMansion: innerMansion,
       outerHouse: outerHouse,
       innerHouse: innerHouse,
       innerCore: innerCore,
@@ -371,7 +380,7 @@ class ChartWheelGeometry {
   }
 }
 
-enum ChartWheelRingHitKind { sign, decan, nakshatra }
+enum ChartWheelRingHitKind { sign, decan, nakshatra, mansion }
 
 class ChartWheelRingHit {
   final ChartWheelRingHitKind kind;
@@ -379,6 +388,7 @@ class ChartWheelRingHit {
   final int decan1to3;
   final int nakshatraIndex;
   final int pada1to4;
+  final int mansionIndex;
   final double lonDeg;
 
   const ChartWheelRingHit._({
@@ -387,6 +397,7 @@ class ChartWheelRingHit {
     this.decan1to3 = 1,
     this.nakshatraIndex = 0,
     this.pada1to4 = 1,
+    this.mansionIndex = 0,
     this.lonDeg = 0.0,
   });
 
@@ -421,6 +432,15 @@ class ChartWheelRingHit {
           lonDeg: lonDeg,
         );
 
+  const ChartWheelRingHit.mansion({
+    required int mansionIndex,
+    required double lonDeg,
+  }) : this._(
+          kind: ChartWheelRingHitKind.mansion,
+          mansionIndex: mansionIndex,
+          lonDeg: lonDeg,
+        );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -429,16 +449,18 @@ class ChartWheelRingHit {
           signIndex == other.signIndex &&
           decan1to3 == other.decan1to3 &&
           nakshatraIndex == other.nakshatraIndex &&
-          pada1to4 == other.pada1to4;
+          pada1to4 == other.pada1to4 &&
+          mansionIndex == other.mansionIndex;
 
   @override
   int get hashCode =>
-      Object.hash(kind, signIndex, decan1to3, nakshatraIndex, pada1to4);
+      Object.hash(
+      kind, signIndex, decan1to3, nakshatraIndex, pada1to4, mansionIndex);
 }
 
 /// Hit-tests a local pointer position inside a [wheelSize]x[wheelSize] square
 /// wheel canvas and identifies whether it lies in a Zodiac Sign, Decan (Face),
-/// or Nakshatra sector. Returns `null` outside those rings.
+/// Nakshatra, or lunar mansion. Returns `null` outside those rings.
 ChartWheelRingHit? hitTestChartWheelRing({
   required Offset localPos,
   required double wheelSize,
@@ -451,6 +473,7 @@ ChartWheelRingHit? hitTestChartWheelRing({
   required String zodiacRingStyle,
   required bool showNakshatras,
   double nakshatraOffsetDeg = 0.0,
+  List<double>? mansionStarts,
 }) {
   if (wheelSize <= 0.0) return null;
   final radius = wheelSize / 2.0;
@@ -464,6 +487,7 @@ ChartWheelRingHit? hitTestChartWheelRing({
     extraRingCount: extraRingCount,
     zodiacRingStyle: zodiacRingStyle,
     showNakshatras: showNakshatras,
+    showMansions: mansionStarts != null,
   );
   final lon = wheelScreenPosToLon(
     localPos,
@@ -480,6 +504,15 @@ ChartWheelRingHit? hitTestChartWheelRing({
     return ChartWheelRingHit.nakshatra(
       nakshatraIndex: nakshatraIndexForSiderealLon(sidLon),
       pada1to4: nakshatraPadaForSiderealLon(sidLon),
+      lonDeg: lon,
+    );
+  }
+
+  if (mansionStarts != null &&
+      dist >= geom.innerMansion &&
+      dist < geom.innerNakshatra) {
+    return ChartWheelRingHit.mansion(
+      mansionIndex: mansionIndexFor(lon, mansionStarts),
       lonDeg: lon,
     );
   }
@@ -661,6 +694,8 @@ class ChartWheelPainter extends CustomPainter {
   final String vargaDivision;
   final bool showNakshatras;
   final double nakshatraOffsetDeg;
+  /// Where the 28 lunar mansions begin, in chart longitude; null draws no ring.
+  final List<double>? mansionStarts;
   final ChartOverlayPreferencesConfig chartOverlays;
   final String? masterOfNativityPlanetName;
   final bool traditionalLensActive;
@@ -716,6 +751,7 @@ class ChartWheelPainter extends CustomPainter {
     String vargaDivision = 'D1',
     bool? showNakshatras,
     this.nakshatraOffsetDeg = 0.0,
+    this.mansionStarts,
     ChartOverlayPreferencesConfig? chartOverlays,
     this.masterOfNativityPlanetName,
     bool? traditionalLensActive,
@@ -815,6 +851,7 @@ class ChartWheelPainter extends CustomPainter {
       extraRingCount: extraRings.length,
       zodiacRingStyle: zodiacRingStyle,
       showNakshatras: showNakshatras,
+      showMansions: mansionStarts != null,
     );
 
     _drawBackground(canvas, center, radius);
@@ -829,6 +866,10 @@ class ChartWheelPainter extends CustomPainter {
         geom.outerNakshatra,
         geom.innerNakshatra,
       );
+    }
+    if (mansionStarts case final starts?) {
+      _drawMansionRing(
+          canvas, center, geom.innerNakshatra, geom.innerMansion, starts);
     }
     _drawHouseRing(canvas, center, geom, radius);
     _drawInnerDegreeScale(canvas, center, geom.innerCore, radius);
@@ -1100,6 +1141,50 @@ class ChartWheelPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9 * s,
     );
+  }
+
+  /// The 28 mansions, numbered, with the Moon's own lit.
+  void _drawMansionRing(Canvas canvas, Offset center, double outer, double inner,
+      List<double> starts) {
+    final band = outer - inner;
+    if (band < 5.0) return;
+    final s = (outer / 150.0).clamp(0.75, 2.25);
+    final line = Paint()
+      ..color = _structureInk(0.48)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.75 * s;
+    canvas.drawCircle(center, inner, line);
+    final moon = planets.where((p) => p['name'] == 'Moon').firstOrNull;
+    final moonIn = moon == null
+        ? -1
+        : mansionIndexFor((moon['lon'] as num).toDouble(), starts);
+    final midR = (outer + inner) / 2;
+    final fill = Paint()..style = PaintingStyle.fill;
+    for (var i = 0; i < 28; i++) {
+      final width = (starts[(i + 1) % 28] - starts[i] + 360.0) % 360.0;
+      final startRad = _lonToRad(starts[i]);
+      final sweep = (clockwise ? width : -width) * math.pi / 180.0;
+      final lit = i == moonIn;
+      fill.color = AppTheme.primary
+          .withValues(alpha: lit ? 0.34 : (i.isEven ? 0.10 : 0.04));
+      canvas.drawPath(
+          _annularSectorPath(center, inner, outer, startRad, sweep), fill);
+      canvas.drawLine(_polar(center, inner, startRad),
+          _polar(center, outer, startRad), line);
+      // A very narrow star mansion (the 28th) has no room for its number.
+      final room = midR * sweep.abs();
+      final size = math.min(band * 0.62, room * 0.62).clamp(0.0, 15.0);
+      if (size < 5.0) continue;
+      _paintText(
+        canvas,
+        '${i + 1}',
+        _polar(center, midR, startRad + sweep / 2),
+        color: lit ? AppTheme.text : AppTheme.text.withValues(alpha: 0.78),
+        fontSize: size,
+        bold: lit,
+        tabular: true,
+      );
+    }
   }
 
   void _drawNakshatraRing(
@@ -1494,7 +1579,7 @@ class ChartWheelPainter extends CustomPainter {
     final houseSpan = (outer - inner).abs();
     final badgeR = houseSpan >= 14.0
         ? (inner + outer) * 0.5
-        : math.max(geom.innerCore + 6.0 * s, geom.innerNakshatra - 6.0 * s);
+        : math.max(geom.innerCore + 6.0 * s, geom.innerMansion - 6.0 * s);
     _drawAxisLabel(
       canvas,
       center,
@@ -3546,6 +3631,7 @@ class ChartWheelPainter extends CustomPainter {
       old.vargaDivision != vargaDivision ||
       old.showNakshatras != showNakshatras ||
       old.nakshatraOffsetDeg != nakshatraOffsetDeg ||
+      !listEquals(old.mansionStarts, mansionStarts) ||
       old.chartOverlays != chartOverlays ||
       old.masterOfNativityPlanetName != masterOfNativityPlanetName ||
       old.traditionalLensActive != traditionalLensActive ||

@@ -100,6 +100,16 @@ pub(crate) fn sph(v: [f64; 3]) -> (f64, f64) {
 }
 
 /// ICRS → true equator and equinox of date (precession, nutation and frame bias).
+/// Angle on the sphere between two `(longitude, latitude)` places, in degrees.
+pub(crate) fn sky_separation_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
+    let at = |p: (f64, f64)| laminar_one::sidereal::SphericalPosition {
+        longitude: p.0.to_radians(),
+        latitude: p.1.to_radians(),
+        distance: 1.0,
+    };
+    at(a).angular_separation(at(b)).to_degrees()
+}
+
 pub(crate) fn icrs_to_true_of_date(jd_tt: f64) -> Mat3 {
     let eps = mean_obliquity_rad(jd_tt, PREC);
     let (dpsi, deps) = compute_nutation_rad(jd_tt, SEMOD_NUT_IAU_2000B as i32, PREC);

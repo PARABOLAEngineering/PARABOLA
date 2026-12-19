@@ -79,6 +79,7 @@ Map<String, dynamic> buildCaseChartInputFromArgs(
     'lon': ?lon,
     'hsys': hsys,
     'siderealAyanamsa': ?ayanamsa,
+    'zodiacMode': ?chartArgs['zodiacMode'],
     if (sidCfg is Map) 'siderealConfig': sidCfg,
     'jdUtOverride': jd,
     'utcOffsetHours': (chartArgs['utcOffsetHours'] as num?)?.toDouble() ?? 0.0,

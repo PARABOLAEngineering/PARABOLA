@@ -319,7 +319,7 @@ fn touch_token(root: &Path, id: &str) {
 const ALLOWED_INTENTS: &[&str] = &[
     "Ping", "ResolveLocalDateTime", "GetChartPlanets", "GetChartHouses", "GetChartAnalysis", "GetVargaChart",
     "GetCityCoordinates", "SearchCities", "FindPlanetIngress", "GetZrPeriods", "GetZrSubperiods", "GetBodyRegistry",
-    "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
+    "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetLunarMansionStars", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
     "ExplainAcgFeature", "GetLunations", "GetLunationContext", "ListCases", "GetCase", "FindCase", "GetCaseFamilyPatterns",
     "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame",
     "GetHumanDesignChart", "ComputeNumerology", "EncodeChartCode", "GetTwilightReport", "GetSkyEvents",

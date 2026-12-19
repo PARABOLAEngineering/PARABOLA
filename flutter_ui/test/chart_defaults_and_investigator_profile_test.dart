@@ -144,9 +144,9 @@ void main() {
       expect(roundTripped.showOobBadge, isFalse);
     });
 
-    test('all 7 presets apply cleanly and effectiveBodyIds includes extras', () {
+    test('all 8 presets apply cleanly and effectiveBodyIds includes extras', () {
       final ctrl = AppThemeController.instance;
-      expect(kChartSettingsPresets.length, 7);
+      expect(kChartSettingsPresets.length, 8);
       for (final preset in kChartSettingsPresets) {
         ctrl.applyChartSettingsPreset(preset.id, persistToRust: false);
         expect(ctrl.defaultChartSettings.houseSystem, preset.settings.houseSystem);

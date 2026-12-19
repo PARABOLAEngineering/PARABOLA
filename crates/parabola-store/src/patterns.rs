@@ -2833,6 +2833,7 @@ mod tests {
             "id = \"Saturn Return Subject\"\ntitle = \"Saturn Return Subject\"\ncategory = \"person\"\nsummary = \"\"\ntags = []\nprimary_chart_id = \"natal\"\ncreated_utc = \"2026-01-01T00:00:00Z\"\nupdated_utc = \"2026-01-01T00:00:00Z\"\n",
         ).unwrap();
         let chart_rec = crate::cases::CaseChartRecord {
+            zodiac_mode: None,
             id: "natal".to_string(),
             label: "Natal Chart".to_string(),
             role: "natal".to_string(),

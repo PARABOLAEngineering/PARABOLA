@@ -2,6 +2,7 @@
 //! mean ecliptic of date. Nothing here uses the 30° signs; the lookup is in `constellations`.
 
 use std::ffi::c_char;
+use std::sync::{Arc, Mutex};
 
 use laminar_one::bindings::{SEFLG_EQUATORIAL, SEFLG_SPEED, SEFLG_SWIEPH, SEFLG_TOPOCTR, swe_calc_ut, swe_set_topo};
 use laminar_one::frames::{gcrs_to_mean_ecliptic_matrix, mat3_apply, mat3_transpose};
@@ -34,7 +35,12 @@ pub struct SkyStar {
     pub con: String,
     pub lon: f64,
     pub lat: f64,
+    pub ra: f64,
+    pub dec: f64,
     pub mag: f64,
+    /// In the fixed-star catalogue, so `kb://stars/<key>` is its article.
+    #[serde(default)]
+    pub catalogue: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -72,8 +78,36 @@ pub struct ActualSkyFrame {
     pub figures: Vec<SkyFigure>,
 }
 
+/// The part of the frame that only precession and proper motion change.
+#[derive(Default)]
+struct SkyBackdrop {
+    stars: Vec<SkyStar>,
+    boundaries: Vec<SkyBoundary>,
+    labels: Vec<SkyLabel>,
+    figures: Vec<SkyFigure>,
+}
+
+/// One backdrop per Julian year (it drifts 0.014° in that time), because drawing the whole sky's
+/// boundaries takes far longer than the planets and the chart's time can be dragged.
+fn sky_backdrop(jd_tt: f64, band: f64) -> Arc<SkyBackdrop> {
+    type Slot = ((i64, u64), Arc<SkyBackdrop>);
+    static LAST: Mutex<Option<Slot>> = Mutex::new(None);
+    let year = (jd_tt / 365.25).floor() as i64;
+    let key = (year, band.to_bits());
+    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((k, b)) = last.as_ref() {
+        if *k == key {
+            return b.clone();
+        }
+    }
+    let b = Arc::new(compute_backdrop((year as f64 + 0.5) * 365.25, band));
+    *last = Some((key, b.clone()));
+    b
+}
+
 const DEFAULT_SKY_BODIES: [i32; 10] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+/// `bodies_only` leaves the backdrop out, for a caller that already holds this year's.
 pub fn compute_actual_sky_frame(
     jd_ut: f64,
     lat: Option<f64>,
@@ -81,6 +115,7 @@ pub fn compute_actual_sky_frame(
     topocentric: bool,
     body_ids: Option<&[i32]>,
     band_deg: Option<f64>,
+    bodies_only: bool,
 ) -> Result<ActualSkyFrame, String> {
     if !jd_ut.is_finite() {
         return Err("jd_ut must be finite".into());
@@ -126,15 +161,44 @@ pub fn compute_actual_sky_frame(
         });
     }
 
-    // shortcut: planetarium stars are J2000 without proper motion (Arcturus drifts ~1.6° by 500 BCE);
-    // switch to the FK6 table with its proper motions if deep-time star figures matter.
+    let b = if bodies_only { Arc::default() } else { sky_backdrop(jd_tt, band) };
+    Ok(ActualSkyFrame {
+        jd_ut,
+        topocentric: topo,
+        band_deg: band,
+        bodies,
+        stars: b.stars.clone(),
+        boundaries: b.boundaries.clone(),
+        labels: b.labels.clone(),
+        figures: b.figures.clone(),
+    })
+}
+
+fn compute_backdrop(jd_tt: f64, band: f64) -> SkyBackdrop {
+    let to_ecl = gcrs_to_mean_ecliptic_matrix(jd_tt, PREC, BIAS);
+    let ecl = |icrs: [f64; 3]| sph(mat3_apply(&to_ecl, icrs));
+    let to_true = icrs_to_true_of_date(jd_tt);
     let mut star_pos = std::collections::HashMap::new();
     let mut stars = Vec::new();
-    for s in crate::planetarium::STARS {
-        let (l, b) = ecl(unit(s.ra_deg, s.dec_deg));
-        star_pos.insert(s.id, (l, b));
+    let mut add = |key: &'static str, name: &str, mag: f64, icrs: [f64; 3], catalogue: bool| {
+        let (l, b) = ecl(icrs);
+        star_pos.insert(key, (l, b));
         if b.abs() <= band + 5.0 {
-            stars.push(SkyStar { key: s.id.into(), name: s.name.into(), con: s.con.into(), lon: l, lat: b, mag: s.mag });
+            let old = sph(mat3_apply(icrs_to_b1875(), icrs));
+            let con = constellation_at_b1875(old.0, old.1).to_string();
+            let (ra, dec) = sph(mat3_apply(&to_true, icrs));
+            stars.push(SkyStar { key: key.into(), name: name.into(), con, lon: l, lat: b, ra, dec, mag, catalogue });
+        }
+    };
+    let catalogue = crate::fixed_stars::catalogue_directions(jd_tt);
+    for &(id, name, mag, icrs) in &catalogue {
+        add(id, name, mag, icrs, true);
+    }
+    // shortcut: the stars that only draw the figures stay at their J2000 places; give them proper
+    // motions if deep-time figures matter.
+    for s in crate::planetarium::STARS {
+        if !catalogue.iter().any(|c| c.0 == s.id) {
+            add(s.id, s.name, s.mag, unit(s.ra_deg, s.dec_deg), false);
         }
     }
     let mut figures: Vec<SkyFigure> = Vec::new();
@@ -206,7 +270,7 @@ pub fn compute_actual_sky_frame(
         })
         .collect();
 
-    Ok(ActualSkyFrame { jd_ut, topocentric: topo, band_deg: band, bodies, stars, boundaries, labels, figures })
+    SkyBackdrop { stars, boundaries, labels, figures }
 }
 
 
@@ -217,7 +281,7 @@ mod tests {
     #[test]
     fn early_december_sun_is_in_ophiuchus_and_the_band_has_everything() {
         let t = std::time::Instant::now();
-        let f = compute_actual_sky_frame(2_461_014.5, None, None, false, None, None).unwrap(); // 2025-12-05
+        let f = compute_actual_sky_frame(2_461_014.5, None, None, false, None, Some(90.0), false).unwrap(); // 2025-12-05
         let sun = f.bodies.iter().find(|b| b.id == 0).unwrap();
         assert_eq!(sun.constellation.abbr, "Oph");
         assert!(sun.lat.abs() < 0.01 && sun.lon > 252.0 && sun.lon < 255.0, "{} {}", sun.lon, sun.lat);
@@ -231,7 +295,61 @@ mod tests {
         // The analysis path, fed the same apparent RA/Dec, agrees with the band.
         let p = place_true_of_date(sun.ra, sun.dec, jd_tt(2_461_014.5));
         assert_eq!(p.abbr, "Oph");
-        eprintln!("frame in {:?}: {} boundaries, {} labels", t.elapsed(), f.boundaries.len(), f.labels.len());
+        eprintln!("frame in {:?}: {} boundaries, {} labels, {} KB", t.elapsed(), f.boundaries.len(), f.labels.len(),
+            serde_json::to_string(&f).unwrap().len() / 1024);
+        let t = std::time::Instant::now();
+        compute_actual_sky_frame(2_461_015.5, None, None, false, None, Some(90.0), false).unwrap();
+        eprintln!("next day in {:?}", t.elapsed());
+    }
+
+    #[test]
+    fn the_whole_sky_holds_every_catalogue_star_and_moves_them() {
+        let star = |jd: f64, key: &str| {
+            let f = compute_actual_sky_frame(jd, None, None, false, None, Some(90.0), false).unwrap();
+            assert_eq!(f.stars.iter().filter(|s| s.catalogue).count(), crate::fixed_stars::list_fixed_stars_catalog(Some("all")).len());
+            f.stars.into_iter().find(|s| s.key == key).unwrap()
+        };
+        let sirius = star(2_451_545.0, "alf_cma");
+        assert_eq!(sirius.con, "CMa");
+        assert!((sirius.lon - 104.08).abs() < 0.05 && (sirius.lat + 39.6).abs() < 0.05, "{sirius:?}");
+        // Arcturus runs 2.3″ a year: over 2000 years its latitude changes by more than a degree.
+        let (now, then) = (star(2_451_545.0, "alf_boo"), star(2_451_545.0 - 730_500.0, "alf_boo"));
+        assert!((now.lat - then.lat).abs() > 0.9, "{} {}", now.lat, then.lat);
+    }
+
+    #[test]
+    fn aspects_and_star_contacts_are_real_angles_seen_from_the_place() {
+        use crate::analysis::compute_full_chart_analysis_with_options as chart;
+        let sky = crate::chart_settings::DefaultChartSettings { zodiac_mode: "actual_sky".into(), ..Default::default() };
+        // 2000-07-01: the Sun and Moon are close in longitude, but the Moon is off the ecliptic.
+        let jd = 2_451_727.0;
+        let a = chart(jd, 51.5, 0.0, "W", None, None, &[], Some(&sky)).unwrap();
+        let body = |c: &crate::chart_calc::FullChartAnalysis, id| c.planets.iter().find(|p| p.id == id).unwrap().clone();
+        assert!(!a.aspects.is_empty());
+        for asp in &a.aspects {
+            let find = |n: &str| a.planets.iter().find(|p| p.name == n).unwrap();
+            let (p, q) = (find(&asp.body_a), find(&asp.body_b));
+            let real = sky_separation_deg((p.ra, p.dec), (q.ra, q.dec));
+            assert!(((real - asp.exact_angle).abs() - asp.orb_deg).abs() < 0.01, "{asp:?} is really {real}");
+        }
+        // Parallax: the sky chart's Moon is the one seen from London, not from the Earth's centre.
+        let plain = chart(jd, 51.5, 0.0, "W", None, None, &[], None).unwrap();
+        let (m, g) = (body(&a, 1), body(&plain, 1));
+        let shift = sky_separation_deg((m.ra, m.dec), (g.ra, g.dec));
+        assert!(shift > 0.05 && shift < 1.1, "{shift}");
+        let frame = compute_actual_sky_frame(jd, Some(51.5), Some(0.0), true, None, None, false).unwrap();
+        let drawn = frame.bodies.iter().find(|b| b.id == 1).unwrap();
+        assert!(sky_separation_deg((drawn.ra, drawn.dec), (m.ra, m.dec)) < 0.001);
+
+        // Sirius shares a longitude with the Sun every July and is never within 39° of it.
+        let touches = |o: Option<&crate::chart_settings::DefaultChartSettings>| {
+            let r = crate::fixed_stars::compute_fixed_stars(
+                2_451_730.6, 51.5, 0.0, "W", None, None, o, &[], Some("all"), Some(1.5), Some(false), None, &[],
+            )
+            .unwrap();
+            r.stars.iter().find(|s| s.id == "alf_cma").unwrap().contacts.iter().any(|c| c.target_name == "Sun")
+        };
+        assert!(touches(None) && !touches(Some(&sky)));
     }
 
     #[test]
@@ -257,7 +375,7 @@ mod tests {
 fn write_flutter_fixtures() {
     let Ok(dir) = std::env::var("PARABOLA_WRITE_FIXTURE") else { return };
     let jd = 2_461_014.5; // 2025-12-05 00:00 UT, Sun in Ophiuchus
-    let frame = compute_actual_sky_frame(jd, Some(51.5), Some(0.0), false, None, Some(20.0)).unwrap();
+    let frame = compute_actual_sky_frame(jd, Some(51.5), Some(0.0), false, None, Some(20.0), false).unwrap();
     std::fs::write(format!("{dir}/actual_sky_frame.json"), serde_json::to_string(&frame).unwrap()).unwrap();
     let hd = crate::human_design::compute_human_design(jd).unwrap();
     std::fs::write(format!("{dir}/human_design_chart.json"), serde_json::to_string_pretty(&hd).unwrap()).unwrap();

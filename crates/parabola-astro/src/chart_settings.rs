@@ -258,12 +258,19 @@ pub struct DefaultChartSettings {
     pub vedic_planet_label_style: String,
     #[serde(default)]
     pub show_nakshatras_default: bool,
+    /// The lunar-mansion ring: `off`, `equal` (28 parts from 0° Aries) or `stars`.
+    #[serde(default = "default_lunar_mansions")]
+    pub lunar_mansions: String,
     #[serde(default = "default_varga_division")]
     pub varga_division: String,
     #[serde(default)]
     pub varga_conventions: crate::chart_model::VargaConventions,
     #[serde(default)]
     pub chart_overlays: ChartOverlayPreferences,
+}
+
+fn default_lunar_mansions() -> String {
+    "off".to_string()
 }
 
 impl Default for DefaultChartSettings {
@@ -335,6 +342,7 @@ impl Default for DefaultChartSettings {
             dasha_year_basis: default_dasha_year_basis(),
             vedic_planet_label_style: default_vedic_planet_label_style(),
             show_nakshatras_default: false,
+            lunar_mansions: default_lunar_mansions(),
             varga_division: default_varga_division(),
             varga_conventions: crate::chart_model::VargaConventions::default(),
             chart_overlays: ChartOverlayPreferences::default(),
@@ -473,6 +481,11 @@ impl DefaultChartSettings {
             &self.zodiac_ring_style,
             &["standard", "element_tint", "decans", "bounds_egyptian", "nakshatras"],
             default_standard_str,
+        );
+        self.lunar_mansions = sanitize_choice(
+            &self.lunar_mansions,
+            &["off", "equal", "stars"],
+            default_lunar_mansions,
         );
         self.planet_glyph_spread_deg = clamp_finite_or(self.planet_glyph_spread_deg, 5.0, 16.0, 9.5);
 

@@ -76,6 +76,7 @@ Map<String, dynamic> buildEditChartRouteArgs({
     if (chartRecord['hsys'] != null) 'hsys': chartRecord['hsys'],
     if (chartRecord['siderealAyanamsa'] != null)
       'siderealAyanamsa': chartRecord['siderealAyanamsa'],
+    if (chartRecord['zodiacMode'] != null) 'zodiacMode': chartRecord['zodiacMode'],
     if (chartRecord['siderealConfig'] is Map)
       'siderealConfig': chartRecord['siderealConfig'],
     if (chartRecord['receivedSettings'] is Map)
@@ -130,7 +131,13 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
   String _timeType = 'EXACT'; // EXACT, SUNRISE, NOON, UNKNOWN
   String _hsys = 'W';
   bool _createEmptyCase = false;
-  bool _sidereal = false;
+  String _zodiac = 'tropical'; // tropical | sidereal | actual_sky
+  bool _tropicalChosen = false;
+  bool get _sidereal => _zodiac == 'sidereal';
+
+  /// Saved with the chart when its zodiac is not simply the default one.
+  String? get _ownZodiac =>
+      _zodiac == 'actual_sky' || (_zodiac == 'tropical' && _tropicalChosen) ? _zodiac : null;
   int _ayanamsaId = 1;
   Map<String, dynamic>? _siderealConfig;
   Map<String, dynamic>? _siderealCatalog;
@@ -218,7 +225,9 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
     final defs = AppThemeController.instance.defaultChartSettings;
     _hsys = defs.houseSystem;
     _timeType = defs.defaultTimePrecision;
-    _sidereal = defs.zodiacMode == 'sidereal';
+    _zodiac = const {'sidereal', 'actual_sky'}.contains(defs.zodiacMode)
+        ? defs.zodiacMode
+        : 'tropical';
     _ayanamsaId = defs.siderealAyanamsa ?? 1;
 
     final args = ModalRoute.of(context)?.settings.arguments;
@@ -276,14 +285,18 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
           'timezone': (args['timezone'] as String?) ?? 'UTC',
         };
       }
-      if (args['siderealAyanamsa'] is num) {
-        _sidereal = true;
+      if (args['zodiacMode'] is String) {
+        _zodiac = args['zodiacMode'] as String;
+        _tropicalChosen = _zodiac == 'tropical';
+      } else if (args['siderealAyanamsa'] is num) {
+        _zodiac = 'sidereal';
         _ayanamsaId = (args['siderealAyanamsa'] as num).toInt();
-      } else if (_editFolderName != null || _editChartId != null || _editAdHoc) {
-        _sidereal = false;
+      } else if (_sidereal &&
+          (_editFolderName != null || _editChartId != null || _editAdHoc)) {
+        _zodiac = 'tropical';
       }
       if (args['siderealConfig'] is Map) {
-        _sidereal = true;
+        _zodiac = 'sidereal';
         _siderealConfig =
             (args['siderealConfig'] as Map).cast<String, dynamic>();
       }
@@ -1167,22 +1180,29 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
                   spacing: 10,
                   runSpacing: 8,
                   children: [
-                    ChoiceChip(
-                      label: Text(l10n.chartTropicalLabel),
-                      selected: !_sidereal,
-                      selectedColor: AppTheme.primary,
-                      backgroundColor: AppTheme.surface,
-                      onSelected: (_) => setState(() => _sidereal = false),
-                    ),
-                    ChoiceChip(
-                      label: Text(l10n.chartSiderealLabel),
-                      selected: _sidereal,
-                      selectedColor: AppTheme.primary,
-                      backgroundColor: AppTheme.surface,
-                      onSelected: (_) => setState(() => _sidereal = true),
-                    ),
+                    for (final z in [
+                      ('tropical', l10n.chartTropicalLabel),
+                      ('sidereal', l10n.chartSiderealLabel),
+                      ('actual_sky', l10n.setCdActualSky),
+                    ])
+                      ChoiceChip(
+                        key: Key('create_case_zodiac_${z.$1}'),
+                        label: Text(z.$2),
+                        selected: _zodiac == z.$1,
+                        selectedColor: AppTheme.primary,
+                        backgroundColor: AppTheme.surface,
+                        onSelected: (_) => setState(() {
+                          _zodiac = z.$1;
+                          _tropicalChosen = z.$1 == 'tropical';
+                        }),
+                      ),
                   ],
                 ),
+                if (_zodiac == 'actual_sky') ...[
+                  const SizedBox(height: 6),
+                  Text(l10n.skyZodiacHint,
+                      style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
+                ],
                 if (_sidereal) ...[
                   const SizedBox(height: 10),
                   Wrap(
@@ -1708,6 +1728,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
       'lon': ?lon,
       'hsys': _hsys,
       if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+      'zodiacMode': ?_ownZodiac,
       if (_sidereal && _siderealConfig != null)
         'siderealConfig': _siderealConfig,
       if (_preservedReceivedSettings != null)
@@ -1742,6 +1763,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         'hsys': _hsys,
         'sparseQuery': chartInput,
         if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+        'zodiacMode': ?_ownZodiac,
         if (_sidereal && _siderealConfig != null)
           'siderealConfig': _siderealConfig,
         'jdUt': jdUt,
@@ -1848,6 +1870,7 @@ class _CreateCaseScreenState extends State<CreateCaseScreen> {
         if (!saveCase) 'saveAsCaseInput': chartInput,
         if (!saveCase) 'saveAsCaseCategory': _caseCategory,
         if (_sidereal) 'siderealAyanamsa': _ayanamsaId,
+        'zodiacMode': ?_ownZodiac,
         if (_sidereal && _siderealConfig != null)
           'siderealConfig': _siderealConfig,
         'chartData': {

@@ -49,6 +49,10 @@ pub struct CaseChartRecord {
     pub hsys: String,
     #[serde(default)]
     pub sidereal_ayanamsa: Option<i32>,
+    /// The chart's own zodiac when it was chosen over the default: `"tropical"` or
+    /// `"actual_sky"`. A sidereal chart has `sidereal_ayanamsa` instead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zodiac_mode: Option<String>,
     pub jd_ut: f64,
     pub jd_min: f64,
     pub jd_max: f64,
@@ -190,6 +194,10 @@ pub struct CaseChartInput {
     pub hsys: String,
     #[serde(default)]
     pub sidereal_ayanamsa: Option<i32>,
+    /// The chart's own zodiac when it was chosen over the default: `"tropical"` or
+    /// `"actual_sky"`. A sidereal chart has `sidereal_ayanamsa` instead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zodiac_mode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sidereal_config: Option<SiderealConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -273,6 +281,7 @@ mod sparse_chart_settings_opt {
 impl Default for CaseChartInput {
     fn default() -> Self {
         Self {
+            zodiac_mode: None,
             id: None,
             label: "Untitled Chart".to_string(),
             role: default_role(),
@@ -818,6 +827,7 @@ fn parse_legacy_chart_toml(
     let id = slugify_filename(&stem, "natal");
 
     let query = SparseChartQuery {
+        zodiac_mode: None,
         year,
         month,
         day,
@@ -849,6 +859,7 @@ fn parse_legacy_chart_toml(
             && analyzed.time_type != "UNKNOWN");
 
     Some(CaseChartRecord {
+        zodiac_mode: None,
         id,
         label,
         role: if chart_type == "event" {
@@ -928,6 +939,7 @@ fn locked_label_hint(
 
 fn redacted_locked_chart(id: &str, label: String) -> CaseChartRecord {
     CaseChartRecord {
+        zodiac_mode: None,
         id: id.to_string(),
         label,
         role: "locked".to_string(),
@@ -1792,6 +1804,7 @@ pub fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<Ca
             .map(|c| c.ayanamsha.preset_id())
     });
     let q = SparseChartQuery {
+        zodiac_mode: None,
         year: input.year,
         month: input.month,
         day: input.day,
@@ -1921,6 +1934,9 @@ pub fn build_chart_record(charts_dir: &Path, input: CaseChartInput) -> Result<Ca
         lon: analyzed.lon,
         hsys: analyzed.hsys,
         sidereal_ayanamsa,
+        zodiac_mode: input
+            .zodiac_mode
+            .filter(|z| matches!(z.as_str(), "tropical" | "actual_sky")),
         jd_ut,
         jd_min,
         jd_max,
@@ -3062,6 +3078,7 @@ pub fn record_to_chart_input(rec: &CaseChartRecord) -> CaseChartInput {
         lon: rec.lon,
         hsys: rec.hsys.clone(),
         sidereal_ayanamsa: rec.sidereal_ayanamsa,
+        zodiac_mode: rec.zodiac_mode.clone(),
         sidereal_config: rec.sidereal_config.clone(),
         jd_ut_override: Some(rec.jd_ut),
         utc_offset_hours: None,
@@ -3106,7 +3123,9 @@ pub fn attach_outgoing_chart_settings(input: &mut CaseChartInput, default_label:
         if !input.hsys.trim().is_empty() {
             snap.house_system = input.hsys.trim().to_string();
         }
-        if let Some(ay) = input.sidereal_ayanamsa {
+        if let Some(ref z) = input.zodiac_mode {
+            snap.zodiac_mode = z.clone();
+        } else if let Some(ay) = input.sidereal_ayanamsa {
             snap.zodiac_mode = "sidereal".to_string();
             snap.sidereal_ayanamsa = Some(ay);
         } else if let Some(ref sc) = input.sidereal_config {

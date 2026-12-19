@@ -1742,6 +1742,7 @@ class DefaultChartSettingsConfig {
   final String dashaYearBasis; // tropical_365_2422 | julian_365_25 | sidereal_365_2564 | savana_360
   final String vedicPlanetLabelStyle; // vedic_abbr | western_glyphs | both
   final bool showNakshatrasDefault;
+  final String lunarMansions; // off | equal | stars
   final bool showAspectsDefault;
   final bool showLotsDefault;
   final bool showTransitsDefault;
@@ -1815,6 +1816,7 @@ class DefaultChartSettingsConfig {
     this.dashaYearBasis = 'tropical_365_2422',
     this.vedicPlanetLabelStyle = 'vedic_abbr',
     this.showNakshatrasDefault = false,
+    this.lunarMansions = 'off',
     this.showAspectsDefault = true,
     this.showLotsDefault = true,
     this.showTransitsDefault = false,
@@ -1881,6 +1883,7 @@ class DefaultChartSettingsConfig {
       if (chartStyle == 'vedic_north') 'North Indian Square',
       if (chartStyle == 'vedic_south') 'South Indian Square',
       if (showNakshatrasDefault || zodiacRingStyle == 'nakshatras') 'Nakshatras',
+      if (lunarMansions != 'off') 'Lunar mansions',
       if (harmonicNumber > 1) 'H$harmonicNumber',
       if (coordinateCenter != 'geocentric') coordinateCenter,
       if (wheelDirection == 'clockwise') 'CW',
@@ -2004,6 +2007,11 @@ class DefaultChartSettingsConfig {
         _ => 'vedic_abbr',
       },
       showNakshatrasDefault: j['showNakshatrasDefault'] == true,
+      lunarMansions: switch (j['lunarMansions'] as String?) {
+        'equal' => 'equal',
+        'stars' => 'stars',
+        _ => 'off',
+      },
       showAspectsDefault: j['showAspectsDefault'] != false,
       showLotsDefault: j['showLotsDefault'] != false,
       showTransitsDefault: j['showTransitsDefault'] == true,
@@ -2101,6 +2109,7 @@ class DefaultChartSettingsConfig {
         'dashaYearBasis': dashaYearBasis,
         'vedicPlanetLabelStyle': vedicPlanetLabelStyle,
         'showNakshatrasDefault': showNakshatrasDefault,
+        'lunarMansions': lunarMansions,
         'showAspectsDefault': showAspectsDefault,
         'showLotsDefault': showLotsDefault,
         'showTransitsDefault': showTransitsDefault,
@@ -2173,6 +2182,7 @@ class DefaultChartSettingsConfig {
     String? dashaYearBasis,
     String? vedicPlanetLabelStyle,
     bool? showNakshatrasDefault,
+    String? lunarMansions,
     bool? showAspectsDefault,
     bool? showLotsDefault,
     bool? showTransitsDefault,
@@ -2249,6 +2259,7 @@ class DefaultChartSettingsConfig {
             vedicPlanetLabelStyle ?? this.vedicPlanetLabelStyle,
         showNakshatrasDefault:
             showNakshatrasDefault ?? this.showNakshatrasDefault,
+        lunarMansions: lunarMansions ?? this.lunarMansions,
         showAspectsDefault: showAspectsDefault ?? this.showAspectsDefault,
         showLotsDefault: showLotsDefault ?? this.showLotsDefault,
         showTransitsDefault: showTransitsDefault ?? this.showTransitsDefault,
@@ -2291,14 +2302,12 @@ class DefaultChartSettingsConfig {
 class ChartSettingsPresetMeta {
   final String id;
   final String name;
-  final String subtitle;
   final String badge;
   final DefaultChartSettingsConfig settings;
 
   const ChartSettingsPresetMeta({
     required this.id,
     required this.name,
-    required this.subtitle,
     required this.badge,
     required this.settings,
   });
@@ -2308,14 +2317,12 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
   ChartSettingsPresetMeta(
     id: 'parabola_standard',
     name: 'PARABOLA Standard',
-    subtitle: 'Tropical Whole Sign, Sun–Pluto + Chiron, classic Hermetic Lots',
     badge: 'DEFAULT',
     settings: DefaultChartSettingsConfig(),
   ),
   ChartSettingsPresetMeta(
     id: 'hellenistic_purist',
     name: 'Hellenistic Purist',
-    subtitle: 'Whole Sign, Classical 7 + Nodes, Whole-Sign Aspects, Egyptian Bounds',
     badge: 'ANCIENT',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'W',
@@ -2329,7 +2336,6 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
   ChartSettingsPresetMeta(
     id: 'vedic_jyotish',
     name: 'Jyotish / Sidereal',
-    subtitle: 'Lahiri Ayanamsa, North Indian Square, Vimshottari Dasha & Rahu/Ketu',
     badge: 'SIDEREAL',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'W',
@@ -2349,9 +2355,19 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
     ),
   ),
   ChartSettingsPresetMeta(
+    id: 'actual_sky',
+    name: 'Actual Sky',
+    badge: 'SKY',
+    settings: DefaultChartSettingsConfig(
+      houseSystem: 'P',
+      zodiacMode: 'actual_sky',
+      chartStyle: 'actual_sky',
+      showFixedStarsDefault: true,
+    ),
+  ),
+  ChartSettingsPresetMeta(
     id: 'modern_psychological',
     name: 'Modern Psychological',
-    subtitle: 'Placidus, Outers + Chiron + True Lilith + Asteroids + Minor Aspects',
     badge: 'MODERN',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'P',
@@ -2366,7 +2382,6 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
   ChartSettingsPresetMeta(
     id: 'uranian_cosmobiology',
     name: 'Uranian & Cosmobiology',
-    subtitle: 'Meridian houses, 8 Hamburg TNPs, 4th Harmonic dial, 1.5° hard aspects',
     badge: 'URANIAN',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'X',
@@ -2383,7 +2398,6 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
   ChartSettingsPresetMeta(
     id: 'astronomer_odd_lab',
     name: 'Astronomer Odd Lab',
-    subtitle: 'Topocentric, True Geometric, MC Top, Declination Parallels, Decimal °',
     badge: 'ODD / LAB',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'M',
@@ -2402,7 +2416,6 @@ const List<ChartSettingsPresetMeta> kChartSettingsPresets = [
   ChartSettingsPresetMeta(
     id: 'draconic_mystic',
     name: 'Draconic & Harmonic',
-    subtitle: 'Draconic 0°♈ = North Node, H5 Quintile Harmonics, Selena, South-Up',
     badge: 'DRACONIC',
     settings: DefaultChartSettingsConfig(
       houseSystem: 'W',

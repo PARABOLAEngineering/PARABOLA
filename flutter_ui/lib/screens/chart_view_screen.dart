@@ -194,6 +194,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
   String? _chartStyleOverride;
   String? _vedicLabelStyleOverride;
   bool? _showNakshatrasOverride;
+  String? _mansionsOverride;
   bool _preferUserDefaults = false;
   ChartWheelRingHit? _hoveredWheelHit;
   Map<String, dynamic>? _liveDashaTimeline;
@@ -518,6 +519,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       'hsys': w.hsys,
       if (w.siderealAyanamsa != null) 'siderealAyanamsa': w.siderealAyanamsa,
       if (w.siderealConfig != null) 'siderealConfig': w.siderealConfig,
+      if (data['zodiacMode'] != null) 'zodiacMode': data['zodiacMode'],
       if (data['receivedSettings'] is Map)
         'receivedSettings': data['receivedSettings'],
       if (data['preferUserDefaults'] != null)
@@ -608,6 +610,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       } else {
         next.remove('siderealAyanamsa');
       }
+      next['zodiacMode'] = r['zodiacMode'];
       if (r['siderealConfig'] != null) {
         next['siderealConfig'] = r['siderealConfig'];
       } else {
@@ -664,6 +667,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         } else {
           next.remove('siderealAyanamsa');
         }
+        next['zodiacMode'] = editedRec['zodiacMode'];
         if (editedRec['siderealConfig'] != null) {
           next['siderealConfig'] = editedRec['siderealConfig'];
         } else {
@@ -958,7 +962,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       final raw = _caseData!['receivedSettings'] as Map;
       return DefaultChartSettingsConfig.fromWire(raw.cast<String, dynamic>());
     }
-    return userDefs;
+    if (_hasReceivedSettings) return userDefs;
+    // A zodiac chosen for this chart outlives a change of the default.
+    final own = _caseData?['zodiacMode'] as String?;
+    if (own != null) return userDefs.copyWith(zodiacMode: own);
+    final aya = (_caseData?['siderealAyanamsa'] as num?)?.toInt();
+    return aya != null && userDefs.zodiacMode == 'actual_sky'
+        ? userDefs.copyWith(zodiacMode: 'sidereal', siderealAyanamsa: aya)
+        : userDefs;
   }
 
   void _applySettingsProfile(DefaultChartSettingsConfig next) {
@@ -1011,6 +1022,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       _chartStyleOverride = null;
       _vedicLabelStyleOverride = null;
       _showNakshatrasOverride = null;
+      _mansionsOverride = null;
       _caseData = <String, dynamic>{
         ...(_caseData ?? const {}),
         'preferUserDefaults': _preferUserDefaults,
@@ -1032,27 +1044,32 @@ class _ChartViewScreenState extends State<ChartViewScreen>
 
   String get _effectiveChartStyle {
     // An Actual-Sky chart has no 30° signs, so the wheel's sign ring would mislead.
-    if (_winding?.isActualSky == true) return 'actual_sky';
+    if (_winding?.isActualSky == true ||
+        _effectiveBaseSettings.zodiacMode == 'actual_sky') {
+      return 'actual_sky';
+    }
     final raw = _chartStyleOverride ??
         (_preferUserDefaults
             ? _effectiveBaseSettings.chartStyle
             : ((_caseData?['chartStyle'] as String?) ??
                 _effectiveBaseSettings.chartStyle));
-    if (raw == 'vedic_north' || raw == 'vedic_south') return raw;
-    if (raw == 'actual_sky' &&
-        AppThemeController.instance.isExperimentUnlocked('actual_sky')) {
-      return raw;
-    }
-    return 'western_wheel';
+    return const {'vedic_north', 'vedic_south', 'actual_sky'}.contains(raw)
+        ? raw
+        : 'western_wheel';
   }
 
   ActualSkyFrame? _skyFrame;
   String? _skyFrameKey;
+  int? _skyYear;
 
   Widget _buildActualSkyView(WindingController w, double size) {
     final key = '${w.currentJd}|${w.lat}|${w.lon}|${w.hasLocation}|${w.bodyIds.join(',')}';
     if (key != _skyFrameKey) {
       _skyFrameKey = key;
+      // Stars and boundaries drift 50″ a year: within one year only the bodies are asked for.
+      final year = w.currentJd ~/ 365.25;
+      final kept = _skyYear == year ? _skyFrame : null;
+      _skyYear = year;
       Map<String, dynamic>? raw;
       try {
         raw = ParabolaBridge.isAvailable
@@ -1060,11 +1077,14 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 jdUt: w.currentJd,
                 lat: w.hasLocation ? w.lat : null,
                 lon: w.hasLocation ? w.lon : null,
+                topocentric: w.hasLocation,
                 bodyIds: w.bodyIds,
+                bandDeg: 90,
+                bodiesOnly: kept != null,
               )
             : null;
       } catch (_) {}
-      _skyFrame = raw == null ? null : ActualSkyFrame.fromWire(raw);
+      _skyFrame = raw == null ? null : ActualSkyFrame.fromWire(raw, backdrop: kept);
     }
     final frame = _skyFrame;
     final sel = _selectedPlanetIndex;
@@ -1074,7 +1094,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     return SizedBox(
       key: const Key('chart_actual_sky_view'),
       width: size,
-      height: math.min(size * 0.62, 380.0),
+      height: size,
       child: frame == null
           ? Center(
               child: Text(_l.chartActualSkyUnavailable,
@@ -1082,7 +1102,11 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             )
           : ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: ActualSkyBand(frame: frame, focusBodyId: focusId),
+              child: ActualSkyBand(
+                frame: frame,
+                focusBodyId: focusId,
+                onOpenStar: (id) => showKnowledgebaseArticleSheet(context, slug: 'kb://stars/$id'),
+              ),
             ),
     );
   }
@@ -1102,6 +1126,23 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     if (_showNakshatrasOverride != null) return _showNakshatrasOverride!;
     if (!_preferUserDefaults && fromCase is bool) return fromCase;
     return defs.showNakshatrasDefault || defs.zodiacRingStyle == 'nakshatras';
+  }
+
+  String get _effectiveMansions =>
+      _mansionsOverride ?? _effectiveBaseSettings.lunarMansions;
+
+  /// Where the lunar mansions begin on this chart; null when they are off, or
+  /// when the chart's longitudes are not places in the sky (a varga, a harmonic
+  /// or an equatorial chart).
+  List<double>? _mansionStartsFor(WindingController w) {
+    final o = w.chartOptions;
+    if (w.vargaDivision != 'D1' ||
+        ((o?['harmonicNumber'] as num?) ?? 1) > 1 ||
+        o?['planeMode'] == 'equatorial_ra') {
+      return null;
+    }
+    return mansionStarts(_effectiveMansions,
+        jdUt: w.currentJd, ayanamsaDeg: w.ayanamsaDeg);
   }
 
   double _effectiveNakshatraOffset(WindingController w) =>
@@ -4329,6 +4370,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final effectiveVedicLabelStyle = _effectiveVedicLabelStyle;
     final effectiveShowNakshatras = _effectiveShowNakshatras;
     final effectiveNakshatraOffset = _effectiveNakshatraOffset(w);
+    final mansionStarts = _mansionStartsFor(w);
     final hoverTooltipsEnabled =
         AppThemeController.instance.accessibility.chartHoverTooltips;
     _ensureMasterOfNativityLoaded(w);
@@ -4457,6 +4499,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         zodiacRingStyle: chartDefs.zodiacRingStyle,
                         showNakshatras: effectiveShowNakshatras,
                         nakshatraOffsetDeg: effectiveNakshatraOffset,
+                        mansionStarts: mansionStarts,
                         degreeLabelPrecision:
                             chartDefs.degreeLabelPrecision,
                         planetGlyphSpreadDeg:
@@ -4503,6 +4546,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                         zodiacRingStyle: chartDefs.zodiacRingStyle,
                         showNakshatras: effectiveShowNakshatras,
                         nakshatraOffsetDeg: effectiveNakshatraOffset,
+                        mansionStarts: mansionStarts,
                       );
                   return Directionality(
                     textDirection: TextDirection.ltr,
@@ -4559,6 +4603,12 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                     hit.nakshatraIndex,
                                     pada: hit.pada1to4,
                                   );
+                                case ChartWheelRingHitKind.mansion:
+                                  showMansionTooltipPopover(
+                                    wheelCtx,
+                                    hit.mansionIndex,
+                                    starts: mansionStarts!,
+                                  );
                               }
                             },
                             child: CustomPaint(
@@ -4576,6 +4626,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           wheelAnchorLon: wheelAnchorLon,
                           spreadFactor: spreadFactor,
                           showNakshatras: effectiveShowNakshatras,
+                          showMansions: mansionStarts != null,
                           masterOfNativityPlanetName: masterPlanetName,
                           showMasterCrown: _shouldShowMasterOfNativity(w),
                         ),
@@ -4591,6 +4642,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                           extraRingCount: extraRings.length,
                           zodiacRingStyle: chartDefs.zodiacRingStyle,
                           showNakshatras: effectiveShowNakshatras,
+                          showMansions: mansionStarts != null,
                         ),
                       ),
                       if (hoverTooltipsEnabled && _hoveredWheelHit != null)
@@ -4638,6 +4690,8 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                                           h.nakshatraIndex,
                                           pada: h.pada1to4,
                                         ),
+                                      ChartWheelRingHitKind.mansion =>
+                                        mansionHoverSummary(_l, h.mansionIndex),
                                     };
                                     return Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -4699,6 +4753,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     required int extraRingCount,
     required String zodiacRingStyle,
     required bool showNakshatras,
+    required bool showMansions,
   }) {
     final target = w.dragPlanetLon;
     if (!w.isDragging || target == null) return const SizedBox.shrink();
@@ -4711,6 +4766,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       extraRingCount: extraRingCount,
       zodiacRingStyle: zodiacRingStyle,
       showNakshatras: showNakshatras,
+      showMansions: showMansions,
     );
     final rad = wheelLonToRad(
       target,
@@ -5143,6 +5199,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     final style = _effectiveChartStyle;
     final labelStyle = _effectiveVedicLabelStyle;
     final showNakshatras = _effectiveShowNakshatras;
+    final mansions = _effectiveMansions;
     // Nakshatras, vargas and square charts are sign-based: not defined there.
     final sky = w.isActualSky;
     return Container(
@@ -5160,13 +5217,13 @@ class _ChartViewScreenState extends State<ChartViewScreen>
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final opt in [
-            if (!sky) ...[
+            if (!sky)
               ('western_wheel', _l.chartStyleWheel, PIcons.adjust_rounded, _l.chartStyleWheelSemantic),
+            ('actual_sky', _l.chartStyleSky, PIcons.public_rounded, _l.chartStyleSkySemantic),
+            if (!sky) ...[
               ('vedic_north', _l.chartStyleNorthSq, PIcons.grid_view_rounded, _l.chartStyleNorthSqSemantic),
               ('vedic_south', _l.chartStyleSouthSq, PIcons.apps_rounded, _l.chartStyleSouthSqSemantic),
             ],
-            if (sky || AppThemeController.instance.isExperimentUnlocked('actual_sky'))
-              ('actual_sky', _l.chartStyleSky, PIcons.public_rounded, _l.chartStyleSkySemantic),
           ])
             _switcherPill(
               semanticLabel: opt.$4,
@@ -5202,6 +5259,37 @@ class _ChartViewScreenState extends State<ChartViewScreen>
             onTap: () =>
                 setState(() => _showNakshatrasOverride = !showNakshatras),
           ),
+          _switcherPill(
+            key: const Key('chart_mansions_toggle_btn'),
+            semanticLabel: _l.chartMansionsSemantic,
+            active: mansions != 'off',
+            activeColor: AppTheme.primary,
+            inactiveBorderColor: AppTheme.border.withValues(alpha: 0.5),
+            leading: ExcludeSemantics(
+              child: Text('☽',
+                  style: TextStyle(
+                      color: mansions != 'off' ? AppTheme.primary : AppTheme.textMuted,
+                      fontSize: 12,
+                      fontFamily: 'AstroSymbols')),
+            ),
+            label: _l.chartMansions,
+            onTap: () => setState(() => _mansionsOverride = mansions != 'off'
+                ? 'off'
+                : (_effectiveBaseSettings.lunarMansions == 'stars' ? 'stars' : 'equal')),
+          ),
+          if (mansions != 'off')
+            for (final m in [
+              ('equal', _l.chartMansionsEqual, _l.chartMansionsEqualSemantic),
+              ('stars', _l.chartMansionsStars, _l.chartMansionsStarsSemantic),
+            ])
+              _switcherPill(
+                semanticLabel: m.$3,
+                key: Key('chart_mansions_${m.$1}'),
+                active: mansions == m.$1,
+                activeColor: AppTheme.primary,
+                label: m.$2,
+                onTap: () => setState(() => _mansionsOverride = m.$1),
+              ),
           if (style.startsWith('vedic_'))
             for (final vs in [
               ('vedic_abbr', 'Ab', _l.chartVedicLabelAbbr),
@@ -5252,6 +5340,64 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           ? _l.chartVargaCurrentSemantic(w.vargaDivision, meta.sanskrit)
           : _l.chartVargaChooseSemantic,
       onTap: () => _openVargaAccordion(w),
+    );
+  }
+
+  /// The mansion the chart's Moon is in, with its birth reading; null when the
+  /// mansions are off or the chart has no Moon.
+  Widget? _buildMoonMansionBanner(WindingController w) {
+    final starts = _mansionStartsFor(w);
+    final moon = w.planets.where((p) => p['name'] == 'Moon').firstOrNull;
+    if (starts == null || moon == null) return null;
+    final i = mansionIndexFor((moon['lon'] as num).toDouble(), starts);
+    final m = kMansionKbCatalog[i];
+    return Material(
+      color: AppTheme.primary.withValues(alpha: 0.08),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: AppTheme.primary.withValues(alpha: 0.35)),
+      ),
+      child: ButtonInkWell(
+        key: const Key('chart_moon_mansion_banner'),
+        borderRadius: BorderRadius.circular(10),
+        onTap: () =>
+            showMansionTooltipPopover(context, i, starts: starts, natal: true),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+          child: Row(
+            children: [
+              ExcludeSemantics(
+                child: Text('☽',
+                    style: TextStyle(
+                        color: AppTheme.primary,
+                        fontSize: 18,
+                        fontFamily: 'AstroSymbols')),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _l.chartMoonMansion(m.name, '${m.number}'),
+                      style: TextStyle(
+                          color: AppTheme.text,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    Text(
+                      m.summary,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -5416,6 +5562,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       builder: (context, constraints) {
         final showUncertainty = !w.hasHouses || w.windowHours > 0.01;
         final showBakedDashas = _shouldShowBakedDashas(w);
+        final moonMansion = _buildMoonMansionBanner(w);
         final effectiveDasha = _liveDashaTimeline ?? w.dashaSummary;
         final activeDasha =
             (effectiveDasha?['active'] as Map?)?.cast<String, dynamic>();
@@ -5430,6 +5577,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
                 aspects: w.aspects,
                 activeDasha: showBakedDashas ? activeDasha : null,
                 nakshatraOffsetDeg: _effectiveNakshatraOffset(w),
+                mansionStarts: _mansionStartsFor(w),
                 masterOfNativityReport: _shouldShowMasterOfNativity(w)
                     ? _masterOfNativityReport
                     : null,
@@ -5616,6 +5764,10 @@ class _ChartViewScreenState extends State<ChartViewScreen>
           if (showBakedDashas && effectiveDasha != null) ...[
             const SizedBox(height: 10),
             _buildBakedDashaBanner(w),
+          ],
+          if (moonMansion != null) ...[
+            const SizedBox(height: 10),
+            moonMansion,
           ],
         ];
 
@@ -6683,6 +6835,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
     required double wheelAnchorLon,
     required double spreadFactor,
     bool showNakshatras = false,
+    bool showMansions = false,
     String? masterOfNativityPlanetName,
     bool showMasterCrown = false,
   }) {
@@ -6724,6 +6877,7 @@ class _ChartViewScreenState extends State<ChartViewScreen>
       extraRingCount: extraRingCount,
       zodiacRingStyle: defs.zodiacRingStyle,
       showNakshatras: showNakshatras,
+      showMansions: showMansions,
     );
     final glyphR = geom.glyphR;
     final l10n = l10nOf(context);

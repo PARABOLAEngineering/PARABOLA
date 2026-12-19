@@ -883,10 +883,13 @@ pub(crate) fn resolve_effective_sidereal(
     (eff_sidereal_cfg, eff_sidereal_ayanamsa)
 }
 
+/// `on_sphere` measures the real angle between bodies (latitude included) instead of the
+/// difference in longitude, for charts of the actual sky.
 pub(crate) fn compute_chart_aspects(
     planets: &[AnalyzedPlanet],
     dec_speeds: &[f64],
     opts: Option<&DefaultChartSettings>,
+    on_sphere: bool,
 ) -> Vec<AnalyzedAspect> {
     const ASPECT_PTOLEMAIC: &[(&str, f64, f64)] = &[
         ("Conjunction", 0.0, 8.0),
@@ -983,10 +986,27 @@ pub(crate) fn compute_chart_aspects(
             let a = &planets[i];
             let b = &planets[j];
             let d = signed_lon_diff(a.lon, b.lon);
-            let abs_d = d.abs();
             let v_rel = a.speed_lon - b.speed_lon;
+            // shortcut: latitude is held still over the step, so "applying" can be wrong within
+            // minutes of a closest approach; carry latitude speeds if that ever matters.
+            let sky_sep = |days: f64| {
+                crate::constellations::sky_separation_deg(
+                    (a.lon + a.speed_lon * days, a.lat),
+                    (b.lon + b.speed_lon * days, b.lat),
+                )
+            };
+            let abs_d = if on_sphere { sky_sep(0.0) } else { d.abs() };
+            let applying = |exact: f64, orb: f64| {
+                orb < 1e-4
+                    || if on_sphere {
+                        (sky_sep(0.01) - exact).abs() < orb
+                    } else {
+                        ((abs_d - exact) * d * v_rel) < 0.0
+                    }
+            };
 
-            if aspect_set == "whole_sign" {
+            // Whole-sign aspects need 30° signs, which the actual sky does not have.
+            if aspect_set == "whole_sign" && !on_sphere {
                 let sdiff = ((a.sign_index as i32 - b.sign_index as i32).rem_euclid(12))
                     .min(12 - ((a.sign_index as i32 - b.sign_index as i32).rem_euclid(12)));
                 let matched = match sdiff {
@@ -999,11 +1019,7 @@ pub(crate) fn compute_chart_aspects(
                 };
                 if let Some((aspect_name, exact_angle)) = matched {
                     let orb_deg = (abs_d - exact_angle).abs();
-                    let is_applying = if orb_deg < 1e-4 {
-                        true
-                    } else {
-                        ((abs_d - exact_angle) * d * v_rel) < 0.0
-                    };
+                    let is_applying = applying(exact_angle, orb_deg);
                     if !applying_only || is_applying {
                         aspects.push(AnalyzedAspect {
                             body_a: a.name.clone(),
@@ -1021,11 +1037,7 @@ pub(crate) fn compute_chart_aspects(
                     let max_orb = effective_max_orb(base_orb, a.id, b.id, aspect_name);
                     let orb_deg = (abs_d - exact_angle).abs();
                     if orb_deg <= max_orb {
-                        let is_applying = if orb_deg < 1e-4 {
-                            true
-                        } else {
-                            ((abs_d - exact_angle) * d * v_rel) < 0.0
-                        };
+                        let is_applying = applying(exact_angle, orb_deg);
                         if best_asp.as_ref().map(|b| orb_deg < b.2).unwrap_or(true) {
                             best_asp = Some((aspect_name, exact_angle, orb_deg, is_applying));
                         }
@@ -1164,7 +1176,7 @@ mod moiety_tests {
                 probe_body(SE_JUPITER as i32, "Jupiter", 0.0),
                 probe_body(SE_SATURN as i32, "Saturn", sep),
             ];
-            compute_chart_aspects(&planets, &[1.0, 1.0], Some(&settings))
+            compute_chart_aspects(&planets, &[1.0, 1.0], Some(&settings), false)
                 .iter()
                 .any(|a| a.aspect_name == "Trine")
         };

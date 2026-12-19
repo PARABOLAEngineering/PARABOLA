@@ -3125,36 +3125,6 @@ abstract class AppLocalizations {
   /// **'EXPERIMENTAL'**
   String get toolExperimentalBadge;
 
-  /// No description provided for @toolExpActualSkyBlurb.
-  ///
-  /// In en, this message translates to:
-  /// **'An experimental mode places each body in the IAU constellation it actually appears in, Ophiuchus included. Signs, dignities and other 30° techniques are not defined there.'**
-  String get toolExpActualSkyBlurb;
-
-  /// No description provided for @toolExpActualSkyTurnOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Show me the actual sky'**
-  String get toolExpActualSkyTurnOn;
-
-  /// No description provided for @toolExpActualSkyTurnOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide Actual-Sky mode'**
-  String get toolExpActualSkyTurnOff;
-
-  /// No description provided for @toolExpActualSkyOnMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Actual-Sky mode is on. Open a chart and choose Sky above the wheel, or pick Actual sky in Chart defaults.'**
-  String get toolExpActualSkyOnMessage;
-
-  /// No description provided for @toolExpActualSkyOffMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Actual-Sky mode is off. Your default zodiac is tropical again.'**
-  String get toolExpActualSkyOffMessage;
-
   /// No description provided for @toolExpHumanDesignBlurb.
   ///
   /// In en, this message translates to:
@@ -11499,7 +11469,7 @@ abstract class AppLocalizations {
   /// No description provided for @setCdActualSky.
   ///
   /// In en, this message translates to:
-  /// **'Actual sky (experimental)'**
+  /// **'Actual sky'**
   String get setCdActualSky;
 
   /// No description provided for @setCdAyanamsa.
@@ -14042,7 +14012,7 @@ abstract class AppLocalizations {
   /// No description provided for @chartActualSkyPlanetsNote.
   ///
   /// In en, this message translates to:
-  /// **'Actual sky: each body is in the IAU constellation it appears in. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.'**
+  /// **'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.'**
   String get chartActualSkyPlanetsNote;
 
   /// No description provided for @chartDegFrom.
@@ -25408,6 +25378,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'KEY FACTS'**
   String get kbFactsGeneralHeading;
+
+  /// No description provided for @chartMansions.
+  ///
+  /// In en, this message translates to:
+  /// **'Mansions'**
+  String get chartMansions;
+
+  /// No description provided for @chartMansionsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar mansions, the Moon\'s 28 stations'**
+  String get chartMansionsSemantic;
+
+  /// No description provided for @chartMansionsEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get chartMansionsEqual;
+
+  /// No description provided for @chartMansionsEqualSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'28 equal mansions counted from 0° Aries'**
+  String get chartMansionsEqualSemantic;
+
+  /// No description provided for @chartMansionsStars.
+  ///
+  /// In en, this message translates to:
+  /// **'By the stars'**
+  String get chartMansionsStars;
+
+  /// No description provided for @chartMansionsStarsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mansions measured from their marker stars'**
+  String get chartMansionsStarsSemantic;
+
+  /// No description provided for @chartMansionsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All 28'**
+  String get chartMansionsAll;
+
+  /// No description provided for @chartMansionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · mansion {number}'**
+  String chartMansionTitle(String name, String number);
+
+  /// No description provided for @chartMoonMansion.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon in {name}, lunar mansion {number}'**
+  String chartMoonMansion(String name, String number);
+
+  /// No description provided for @chartMansionSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String chartMansionSpan(String from, String to);
+
+  /// No description provided for @chartMansionStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker star: {star}'**
+  String chartMansionStar(String star);
+
+  /// No description provided for @setCdMansions.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar Mansions on New Charts'**
+  String get setCdMansions;
+
+  /// No description provided for @setCdMansionsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get setCdMansionsOff;
+
+  /// No description provided for @setCdMansionsEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'28 equal parts'**
+  String get setCdMansionsEqual;
+
+  /// No description provided for @setCdMansionsStars.
+  ///
+  /// In en, this message translates to:
+  /// **'By their stars'**
+  String get setCdMansionsStars;
+
+  /// No description provided for @setCdWhatMansions.
+  ///
+  /// In en, this message translates to:
+  /// **'What are lunar mansions?'**
+  String get setCdWhatMansions;
+
+  /// No description provided for @kbSectionMansionNatal.
+  ///
+  /// In en, this message translates to:
+  /// **'Born with the Moon here'**
+  String get kbSectionMansionNatal;
+
+  /// No description provided for @kbSectionMansionTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing times'**
+  String get kbSectionMansionTiming;
+
+  /// No description provided for @kbMansionFavours.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for'**
+  String get kbMansionFavours;
+
+  /// No description provided for @kbMansionAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Best avoided'**
+  String get kbMansionAvoid;
+
+  /// No description provided for @kbMansionPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get kbMansionPurpose;
+
+  /// No description provided for @kbMansionImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get kbMansionImage;
+
+  /// No description provided for @kbMansionMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get kbMansionMaterial;
+
+  /// No description provided for @kbMansionIncense.
+  ///
+  /// In en, this message translates to:
+  /// **'Incense'**
+  String get kbMansionIncense;
+
+  /// No description provided for @kbMansionSpirit.
+  ///
+  /// In en, this message translates to:
+  /// **'Lord of the mansion'**
+  String get kbMansionSpirit;
+
+  /// No description provided for @skyZodiacHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Real constellations, true positions seen from the place, and the fixed stars.'**
+  String get skyZodiacHint;
+
+  /// No description provided for @skyBodyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} in {constellation}'**
+  String skyBodyIn(String body, String constellation);
+
+  /// No description provided for @skyNearBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the boundary with {constellation} ({deg}°)'**
+  String skyNearBoundary(String constellation, String deg);
+
+  /// No description provided for @skyFromBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'{deg}° from the {constellation} boundary'**
+  String skyFromBoundary(String deg, String constellation);
+
+  /// No description provided for @skySpokenBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'{base}, {deg} degrees from the {constellation} boundary'**
+  String skySpokenBoundary(String base, String deg, String constellation);
+
+  /// No description provided for @skyRaDec.
+  ///
+  /// In en, this message translates to:
+  /// **'RA {ra}, Dec {dec}'**
+  String skyRaDec(String ra, String dec);
+
+  /// No description provided for @skyEclipticLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'{deg}° from the ecliptic'**
+  String skyEclipticLatitude(String deg);
+
+  /// No description provided for @skyStarMag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed star, magnitude {mag}'**
+  String skyStarMag(String mag);
+
+  /// No description provided for @skyStarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{star}, fixed star in {constellation}, magnitude {mag}'**
+  String skyStarSpoken(String star, String constellation, String mag);
+
+  /// No description provided for @skyOpenStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Read about {star}'**
+  String skyOpenStar(String star);
+
+  /// No description provided for @skyBandSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual sky, from {from} to {to} degrees along the ecliptic. {held}.'**
+  String skyBandSummary(String from, String to, String held);
+
+  /// No description provided for @skyBandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.'**
+  String get skyBandHint;
+
+  /// No description provided for @skyOffLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, off to the left'**
+  String skyOffLeft(String label);
+
+  /// No description provided for @skyOffRight.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, off to the right'**
+  String skyOffRight(String label);
+
+  /// No description provided for @skyConstellation.
+  ///
+  /// In en, this message translates to:
+  /// **'{constellation}, constellation'**
+  String skyConstellation(String constellation);
+
+  /// No description provided for @skyConstellationHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'{constellation}, constellation, holds {bodies}'**
+  String skyConstellationHolds(String constellation, String bodies);
+
+  /// No description provided for @skyAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get skyAnd;
+
+  /// No description provided for @skyLookNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Look further north'**
+  String get skyLookNorth;
+
+  /// No description provided for @skyLookSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Look further south'**
+  String get skyLookSouth;
 }
 
 class _AppLocalizationsDelegate

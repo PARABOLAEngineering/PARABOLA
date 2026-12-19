@@ -889,7 +889,7 @@
   "chartDashaBalanceSuffix": " (bal)",
   "chartActiveBadge": "ACTIVE",
   "chartNoPlanetaryData": "No planetary data.",
-  "chartActualSkyPlanetsNote": "Actual sky: each body is in the IAU constellation it appears in. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.",
+  "chartActualSkyPlanetsNote": "Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart's place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.",
   "chartDegFrom": "{deg}° from {name}",
   "@chartDegFrom": {
     "placeholders": {

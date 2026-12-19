@@ -773,6 +773,288 @@
       "wshAspect": "In Aversion (-30°)"
     }
   ],
+  "mansions": [
+    {
+      "arabic": "الشرطين",
+      "meaning": "the two signs",
+      "name": "Al-Sharatain",
+      "natal": "The Astromagia's entry for the first mansion is marked as omitted in the original. Volguine reports that the old western tradition links it with ardent imagination, an interest in occult studies and many changes of employment. Warnock’s description of the mansion’s character points to strong initiating force, with anger or excess as risks. Volguine reports that the Hindu reading stresses charm, elegance, love of jewelry, popularity and quick understanding, while the Chinese reading points to an eventful, non-level career.",
+      "number": 1,
+      "star": "Mesarthim (γ Arietis)",
+      "starId": "gam_ari",
+      "summary": "First lunar mansion, Al-Sharatain: forceful beginnings, journeys and medicine, with Aries star lore and destructive talisman history."
+    },
+    {
+      "arabic": "البطين",
+      "meaning": "the little belly",
+      "name": "Al-Butain",
+      "natal": "A birth under this mansion is called fortunate in legal matters and ventures by Astromagia. Volguine reads it as courage and a drive to steer life by ambition or thought rather than feeling, but also as recklessness, and reports Cardan on wealth that does not hold steady. Warnock's character of the mansion describes a volatile situation in which a ruler can be appeased through tact and deference rather than command. Volguine reports that the Hindu Bharani gives luck in life, maternal love and resolve in work, while the Chinese Snare warns that rash action can trap the subject. Volguine also gives house-based verdicts about an extravagant, flirtatious woman and inconstancy in love; she presents these as house-based indications.",
+      "number": 2,
+      "star": "Botein (δ Arietis)",
+      "starId": "del_ari",
+      "summary": "Second lunar mansion, traditionally linked to calming anger, repairing conflict, seeking a ruler's favour and finding hidden treasure."
+    },
+    {
+      "arabic": "الثريا",
+      "meaning": "the Pleiades",
+      "name": "Al-Thurayya",
+      "natal": "Astromagia gives a good outcome for someone whose birth Moon falls in this mansion: their ventures go well. Warnock's character of the mansion indicates abundance and positive outcomes in questions of wealth, prosperity and career, and may indicate a flowering of art, beauty and creativity, with a warning against excess. Volguine says the placement appears to strengthen emotion and resolve, supports practical sciences and outdoor work, and is unfavorable for marriage or water travel. Volguine also reports the Hindu verdict of Krittika: he says it makes one very susceptible to women, with adultery and complicated love affairs, while granting good reputation and personality. The same source reports the Chinese reading that the native has independent thought, which can lead to debates and even quarrels with significant results.",
+      "number": 3,
+      "star": "Alcyone (η Tauri)",
+      "starId": "eta_tau",
+      "summary": "The third lunar mansion, named for the Pleiades, is tied in tradition to abundance, safe sailing, fire, learning and caution about excess."
+    },
+    {
+      "arabic": "الدبران",
+      "meaning": "the follower",
+      "name": "Al-Dabaran",
+      "natal": "Astromagia’s old birth reading says a man’s estate would be moderate, while its verdict for a woman is harsh—many illnesses and afflictions, not being given to men, and little intelligence; that is the medieval text’s judgement, not a modern one. Volguine says the Moon here gives considerable diplomacy, with strong and hard-to-resist passions beneath an apparently good temper, especially in a sensual person. Taking Warnock’s character of the mansion into a birth chart points to argument, anger, enmity and conflict, alongside real strength that needs restraint. Volguine reports that Hindu astrologers connect this station with a steady mind and kindness, an ability to evade obstacles, and a possible streak of coarseness or trickery. He also reports that Chinese astrologers warn of early hardship and of the person born then causing quarrels and vexations.",
+      "number": 4,
+      "star": "Aldebaran (α Tauri)",
+      "starId": "alf_tau",
+      "summary": "Argument, enmity and contested wills, named for the follower star Aldebaran, with a historical talisman tradition for hostility."
+    },
+    {
+      "arabic": "الهقعة",
+      "meaning": "the white spot",
+      "name": "Al-Haqa",
+      "natal": "Astromagia's old verdict is blunt: a person born here who turns out bad is said to harm everyone and be hated, while a female born here is good, sparing with words, and favored by her husband. Volguine reads the mansion as favoring a talented, artistic disposition. Warnock characterizes it as thought and mind, pointing to intellectual problem-solving or the need to apply intelligence to a dilemma. Volguine reports that the Hindu Mrigashira makes a person shy early on and clever, persuasive, sensual, and fickle, while the Chinese Tsing is said to favor slow wealth and poets.",
+      "number": 5,
+      "star": "Meissa (λ Orionis)",
+      "starId": "lam_ori",
+      "summary": "Fifth mansion of mind and intellect, linked to Orion's head stars, held to bring learning, favor, safe travel and health."
+    },
+    {
+      "arabic": "الهنعة",
+      "meaning": "the brand",
+      "name": "Al-Hana",
+      "natal": "Astromagia says that a person born with the Moon here is courteous and well regarded by others. Volguine links the mansion to lifelong providential protection, some financial loss and slow recovery from illness. Warnock's character of the mansion points to love, friendship and affection—a new bond or a stronger existing one—while warning that its polarity is not to be treated lightly. Volguine reports the Hindu verdict for Ardra as pride in one's own worth, a streak of malice, little gratitude and a tendency to deceive in business or finance. He also reports the Chinese station Kew, the Ghost, as favorable for business, with a seeming tie to social and political matters, though traditionally considered life-draining and a sign of short life.",
+      "number": 6,
+      "star": "Alhena (γ Geminorum)",
+      "starId": "gam_gem",
+      "summary": "Sixth lunar mansion: love, friendship and reconciliation, with old traditions also using it for hunting, war and spoiling medicines."
+    },
+    {
+      "arabic": "الذراع",
+      "meaning": "the forearm",
+      "name": "Al-Dhira",
+      "natal": "Astromagia's old text has no birth reading for the seventh mansion. Volguine's Hindu reading of Punarvasu describes an amiable, reasonable person content with little, drawn to a retired life of family and friends, loving travel yet tied to home; he adds that the native's work often enforces that retirement. Volguine reports that the Chinese Willow Branch station favors family life while bringing large changes of lifestyle in youth. Warnock's character of Al-Dhira suggests success in business and answered prayers, but with help needing to be asked for first and generosity required when requests come. Volguine's Western description adds a scholarly, mental and intuitive cast.",
+      "number": 7,
+      "star": "Castor (α Geminorum)",
+      "starId": "alf_gem",
+      "summary": "Warnock and Picatrix link the seventh mansion, Al-Dhira, with prayer, gain, friendship and safe travel."
+    },
+    {
+      "arabic": "النثرة",
+      "meaning": "the gap, or the lion's nose",
+      "name": "Al-Nathrah",
+      "natal": "Astromagia gives a bleak verdict for anyone born with the Moon here: the old text says the person will be hurt and suffer. Volguine says the native is somewhat credulous, deeply attached to family and to children—even other people’s—and inclined to philanthropy; travel may begin a friendship or love. Warnock’s character of the mansion links this Moon to ambition, winning, love, marriage, and the achievement of a goal. Volguine reports that the Chinese station Hsing signifies charity and readiness to sacrifice for loved ones or ideas. He also reports that Hindu Pushya brings fame and popularity, a thrifty, upright, and peaceful character, tenacity, and a will hard to stop once it takes a wrong course.",
+      "number": 8,
+      "star": "Asellus Borealis (γ Cancri)",
+      "starId": "gam_cnc",
+      "summary": "Al-Nathrah, eighth Moon mansion: victory, love, travel, family; Praesepe is its indicator star. Shams al-Ma'arif: an evil spirit creates corruption."
+    },
+    {
+      "arabic": "الطرف",
+      "meaning": "the glance, or the lion's eyes",
+      "name": "Al-Tarf",
+      "natal": "Astromagia's old verdict is that a person born with the Moon here will be unhappy. Volguine's old text says the position gives romantic feeling that shapes action, a need for faith and authority, and gives no sign of a sense of responsibility; for a man's chart it is said to help marriage when the Moon is not afflicted and to strengthen the personality, while for a woman's chart it is said to damage marriage and leave her easily discouraged, sullen and unhappy. Volguine reports the Hindu Aslesha as inclining the person to insincerity, greed, deceptions, disappointments and painful separations, while the Chinese station Chang is said to give prudence, tenacity and stability. He also says Far Eastern astrologers warn against beginning a journey with the Moon there.",
+      "number": 9,
+      "star": "Alterf (λ Leonis)",
+      "starId": "lam_leo",
+      "summary": "Al-Tarf, the Lion's Eyes: the ninth mansion, mostly read as a warning of illness, bad travel and misfortune."
+    },
+    {
+      "arabic": "الجبهة",
+      "meaning": "the lion's forehead",
+      "name": "Al-Jabhah",
+      "natal": "Astromagia’s old text says that a person born with the Moon here is high-spirited, speaks well, and is playful and something of a trickster in what he does. Volguine calls this Mansion favourable for study, earnings, professional success and love, but says the person born under it tends to be very sensitive to other people’s feelings and may overuse drugs or medicines. Warnock’s character of the Mansion is recovery and returning strength and confidence, with good feeling in love and friendship. Volguine also reports the Hindu Magha reading of an industrious, religious person with tact and many chances of wealth but restlessness born of ambition, and a Chinese reading that favours social rise through personal effort.",
+      "number": 10,
+      "star": "Regulus (α Leonis)",
+      "starId": "alf_leo",
+      "summary": "Al-Jabhah, the Lion’s brow: the tenth mansion, linked with recovery, strength, love, building and help."
+    },
+    {
+      "arabic": "الزبرة",
+      "meaning": "the lion's mane",
+      "name": "Al-Zubrah",
+      "natal": "Astromagia says that anyone whose birth Moon falls in this mansion can expect success in whatever they attempt. Volguine describes refined taste and idealism with unstable fortune, assistance in trade, marriage and travel, wealth through others (especially in women's charts), and an adverse effect on women's health. Warnock's portrait of the mansion is of bold, noble authority, gain and public respect rather than petty aggression. Volguine reports the Hindu Purva Phalguni as giving eloquence, love of travel, pride and vanity with a risk of fire accidents, and the Chinese Chin as giving patient courage and sensitivity while warning against careless speech and anger.",
+      "number": 11,
+      "star": "Zosma (δ Leonis)",
+      "starId": "del_leo",
+      "summary": "Warnock's Al-Zubrah, the Lion's Mane: authority, gain and respect; Picatrix pictures a man riding a lion."
+    },
+    {
+      "arabic": "الصرفة",
+      "meaning": "the changer of the weather",
+      "name": "Al-Sarfah",
+      "natal": "Astromagia’s old verdict says that a person born with the Moon in this mansion is ardent and strong, and that the person’s deeds are evil. Warnock’s reading of the mansion would stress conflict, obstruction and the need for self-restraint and inner work rather than pressing a relationship or contest. Volguine reports that the Hindu Uttara Phalguni gives love, sensuality, happiness, knowledge and wealth won by personal merit, and that sensuality can become a major force in career and love. Volguine also reports the Chinese verdict: men are promised wisdom, success and a good marriage, while women are told they may remain celibate or suffer womb trouble and romantic disappointment. Volguine adds that aspects and the whole chart modify the Hindu claim about unions.",
+      "number": 12,
+      "star": "Denebola (β Leonis)",
+      "starId": "bet_leo",
+      "summary": "Al-Sarfah, the twelfth lunar mansion, concerns change, conflict, separation and blocked movement, with agricultural and servant-related uses."
+    },
+    {
+      "arabic": "العواء",
+      "meaning": "the barker",
+      "name": "Al-Awwa",
+      "natal": "According to Astromagia, someone born with the Moon here will have habits resembling a woman's; that is the old text's blunt verdict. Volguine reads the placement as financial cleverness and cites John Pierpont Morgan and Camille Chautemps as examples, while noting that a Moon just outside the mansion can still show its influence. By Warnock's account of the mansion's character, the Moon here points to union, sexual love, fulfilled desire and new creative work. Volguine reports a Chinese reading of Kang as bringing troubles outside the person's control, often collective disasters such as floods or wars, and warns sensual natives that desire may rule them; he also advises care over food and excess. Volguine's Indian reading, Hasta, describes an industrious, inventive and subtle person, often with a flexible conscience; its image is daily work achieved rather than leadership, and he says morality needs careful attention.",
+      "number": 13,
+      "star": "Zavijava (β Virginis)",
+      "starId": "bet_vir",
+      "summary": "Al-Awwa, the Wings: traditionally a mansion of union, love, trade, harvests, building, travel and freeing captives."
+    },
+    {
+      "arabic": "السماك",
+      "meaning": "the unarmed one",
+      "name": "Al-Simak",
+      "natal": "Astromagia gives no birth reading for this mansion. Volguine says that in horoscopes it strengthens prudence and analysis and encourages divinatory study, while the early years of marriage may be difficult and affection can deepen later. Warnock's account emphasizes severing unsuitable ties, leaving a job, moving home, and guarding against conflict with people of opposite temperament. Volguine reports the Hindu Chitra type as elegant and charming, intuitive but sometimes indecisive, with Hindu astrologers judging a lack of courage. Volguine also reports the Chinese Tz, the Roof, as favoring responsibility, serious thought, and advancement to a responsible post that depends on others.",
+      "number": 14,
+      "star": "Spica (α Virginis)",
+      "starId": "alf_vir",
+      "summary": "Used by Picatrix IV.9 for separation and, in Warnock's reading, associated with severance, breaking unsuitable bonds, and the closeness of love and aversion."
+    },
+    {
+      "arabic": "الغفر",
+      "meaning": "the covering",
+      "name": "Al-Ghafr",
+      "natal": "Astromagia’s medieval birth reading says the person is well mannered. Volguine’s old text gives a harsh verdict for married life in a woman’s chart and cites Catherine de’ Medici and Blavatsky as unhappy examples; it also reports the Chinese belief that the Moon here brings high position or great wealth, especially with age, and the Hindu Swati type as generous, modest, often quick-tempered, fair, sociable and businesslike. Warnock’s character of the mansion points to money, trade and messages rather than romance, while Volguine’s Arabs allow only hostile-scheme discovery and treasure hunting. These are the old texts’ verdicts, not predictions.",
+      "number": 15,
+      "star": "Syrma (ι Virginis)",
+      "starId": "iot_vir",
+      "summary": "Al-Ghafr, the fifteenth lunar mansion: a covering linked to money, trade and friendship, and in older texts to separation and blocked travel."
+    },
+    {
+      "arabic": "الزبانى",
+      "meaning": "the scorpion's claws",
+      "name": "Al-Zubana",
+      "natal": "The old Astromagia verdict is blunt: a person born with the Moon here finds everything tastes bad. Volguine reads the position as a threat to reputation and social standing from jealous or vengeful people, with the Moon’s aspects (its angular links to other planets) and the rest of the chart showing how that danger takes shape. Warnock’s character of the mansion points toward money, trade and careful planning, while warning that obsession with gain can damage love and balance. Volguine reports that the Hindu Vishakha gives clever money handling and good judgment, with possible greed, thoughtless commitments and a pleasing appearance. He also reports a Chinese station whose influence is contradictory: sociable and amiable, yet quarrelsome within the family.",
+      "number": 16,
+      "star": "Zubenelgenubi (α Librae)",
+      "starId": "alf_lib",
+      "summary": "Al-Zubana, the sixteenth lunar mansion: a mansion of trade, money and scales, with mixed old judgements."
+    },
+    {
+      "arabic": "الإكليل",
+      "meaning": "the crown",
+      "name": "Al-Iklil",
+      "natal": "Astromagia gives a harsh old verdict: someone born with the Moon here, it says, will do wrong along with those close to them. Volguine reports that an Arab tradition favors marriage and helps the native gain responsibility, but warns of lifelong slander and heavy criticism from those around them. Volguine reports the Hindu reading of Anuradha as many opportunities, travel and living away from one's birthplace, with vanity and restlessness; he calls the mansion wet and links its Far Eastern form to the Dragon’s Tail. Warnock's character of the mansion suggests a life concerned with guarding resources and watching for possible loss, though he calls the financial indication generally positive.",
+      "number": 17,
+      "star": "Dschubba (δ Scorpii)",
+      "starId": "del_sco",
+      "summary": "Warnock treats the seventeenth mansion as being about protecting resources, lasting friendship and resisting thieves."
+    },
+    {
+      "arabic": "القلب",
+      "meaning": "the scorpion's heart",
+      "name": "Al-Qalb",
+      "natal": "Astromagia's old birth reading says that a person born with the Moon here will do good deeds. Volguine's old reading of the Hindu mansion Jyeshtha paints a figure too pleased with himself and poor at friendship, and he says a woman's chart may point to marriage with an older man. Volguine also passes on the old warning that the mother is threatened with premature death, often in childbirth, and he says the position seems to provoke unfair trials. Volguine reports that the Chinese station Chi, the Basket, tends to leave efforts unrewarded and bring reversals in shameful circumstances such as a trial, bankruptcy or scandal. Warnock describes protection of health and warns of stomach upset under this mansion, while Shams al-Ma'arif says a spirit helping good actions descends when the Moon is here.",
+      "number": 18,
+      "star": "Antares (α Scorpii)",
+      "starId": "alf_sco",
+      "summary": "Al-Qalb, the Heart of Scorpio: an 18th lunar mansion linked to Antares, with old rules for health, buildings and snakes."
+    },
+    {
+      "arabic": "الشولة",
+      "meaning": "the sting",
+      "name": "Al-Shaulah",
+      "natal": "Astromagia's old verdict is harsh: a person born with the Moon here would act badly toward father and mother and be villainous. Warnock reads the placement as strongly Martian, requiring assertion and confrontation, with possible conflict or excessive aggression and an awareness of loss that passes in time. Volguine says political and very prominent charts are not tranquil and cites prominent figures who were assassinated, abdicated, resigned a seat, or died in prison. He reports the Chinese station Tou, the Ladle, as favoring people who work for others rather than employers or the self-employed and as promising better earnings late in life. Volguine also reports Hindu Mula as a proud, moderately happy person afraid of the future yet attached to comfort and ease, and a Hebrew Severity reading as unfavorable for friendships and children and suggesting separation from children or parents.",
+      "number": 19,
+      "star": "Shaula (λ Scorpii)",
+      "starId": "lam_sco",
+      "summary": "The nineteenth lunar mansion, the Scorpion's Sting: confrontation, caution, sieges and harvest, with old talismans for menstruation and birth."
+    },
+    {
+      "arabic": "النعائم",
+      "meaning": "the ostriches",
+      "name": "Al-Naaim",
+      "natal": "Astromagia's old verdict says that someone born while the Moon occupies this mansion will have good luck and do worthy works. Volguine's old text gives the verdict that the mansion promotes love and success through personal merit or through a woman; it says marriage is often unhappy because the woman may seek authority at home, and that a free liaison may suit better, while also noting involuntary changes of residence. Volguine's Hindu reading of Purva Ashadha portrays the native as loyal in love, proud, driven, frequently conceited, fond of spectacle, but still able to retain a measure of simplicity. His Chinese reading, Niu the Cow, promises trade with some risk of loss, improvement by inheritance or gift, and often weak eyes. Warnock's character of the mansion points to a life of targeted pursuit, where success comes through energy and concentration rather than passivity.",
+      "number": 20,
+      "star": "Alnasl (γ Sagittarii)",
+      "starId": "gam_sgr",
+      "summary": "Al-Naaim, the twentieth mansion. Warnock characterizes it as a hunter's mansion for targeted pursuit, taming aggressive forces, and success in a quest."
+    },
+    {
+      "arabic": "البلدة",
+      "meaning": "the empty place",
+      "name": "Al-Baldah",
+      "natal": "Astromagia's medieval verdict on birth under this Moon is harsh: the child will grieve or hurt the parents, one parent will die, and the old text calls the native badly disposed, fond of drink and drawn to evil. Volguine says this Moon makes the native rash, easily influenced and changeable, while also being believed to promote travel and income. He adds that it is believed to speed recovery from sickness. Warnock associates the mansion with conflict, two-faced conduct, argument and endings. In Volguine's Hindu reading, the station's image is a gracious, well-mannered and dutiful though impulsive man; he says it especially seems to favor military men and attributes a hunting bent and a tendency toward sexual excess to it; the Chinese station Mo, the Woman, symbolizes shifting fortune, affection for children and reliability in business.",
+      "number": 21,
+      "star": "Albaldah (π Sagittarii)",
+      "starId": "pi_sgr",
+      "summary": "An empty patch behind Sagittarius; Warnock ties the 21st mansion to endings, conflict, building, divorce and a two-faced image."
+    },
+    {
+      "arabic": "سعد الذابح",
+      "meaning": "the fortune of the sacrificer",
+      "name": "Sa'd al-Dhabih",
+      "natal": "Astromagia's old birth verdict is mixed: the native is said to live a middling life, with both good and bad. Volguine calls the mansion one of personal power, reports that Arab tradition expects trouble in marriage and money loans, and says the native often escapes the consequences of his actions. He could not supply Hindu readings for Abhijit, but reports that the Chinese station Hsu gives creative force, strong will and fairness, advancement through effort, and risk of wounds or losing a hard-won post. Warnock's reading of the mansion adds speed, release, deliverance and recovery from illness.",
+      "number": 22,
+      "star": "Dabih (β Capricorni)",
+      "starId": "bet_cap",
+      "summary": "Sa'd al-Dhabih, the 22nd mansion: speed, escape, deliverance and healing near Capricorn's horn."
+    },
+    {
+      "arabic": "سعد بلع",
+      "meaning": "the fortune of the swallower",
+      "name": "Sa'd Bula",
+      "natal": "Astromagia's old verdict is that a person born with the Moon here has a spirit blending good and evil and stays moderate in conduct. Warnock reads the mansion as conflict, separation, or an incompatible situation, yet also as a push to leave what cannot last and make room for something new, with illness sometimes marking the weak point before recovery. Volguine reports that Arabs found it favourable for doctors, soldiers and politicians but adverse for marriage, children and contracts. Volguine also reports the Chinese Precipice as pointing to some wealth loss late in life and danger in horary questions, while Shravana in India brings fame, popularity and women's love, with its promised wealth doubted by Volguine.",
+      "number": 23,
+      "star": "Albali (ε Aquarii)",
+      "starId": "eps_aqr",
+      "summary": "Sa'd Bula, the Fortune of the Glutton: a mansion of separation and mixed judgement, used traditionally for medicine, travel, captives and divorce."
+    },
+    {
+      "arabic": "سعد السعود",
+      "meaning": "the luckiest of the lucky",
+      "name": "Sa'd al-Su'ud",
+      "natal": "Astromagia's natal reading says simply that a man or woman born in this mansion will be well mannered. Volguine's old text gives a much harsher career verdict, describing a life full of events and ending in considerable unhappiness, especially adverse for those governing a country or city, and cites Napoleon and Archduke Rudolf as examples; that is Volguine's old judgement. Warnock's character of the mansion is nurturing and prosperous, with needs met by support suited to the person, new birth or creative beginnings, and a caution about an over-smothering maternal atmosphere. Volguine also reports the Hindu reading of Dhanishta as wide knowledge joined to restrained sensitivity and limited emotional breadth, and the Chinese Western Wall as favoring building, especially houses, while making water travel risky.",
+      "number": 24,
+      "star": "Sadalsuud (β Aquarii)",
+      "starId": "bet_aqr",
+      "summary": "The twenty-fourth lunar mansion, the Luckiest of the Lucky: a temperate, fertile station of increase, nurture, and good fortune."
+    },
+    {
+      "arabic": "سعد الأخبية",
+      "meaning": "the fortune of the tents",
+      "name": "Sa'd al-Akhbiyah",
+      "natal": "Astromagia says that one born with the Moon in this mansion is good-natured. Volguine reports that in feminine charts it foretells womb illness and relays an Arab reading that women's interventions may affect the native's business and that pregnancy is harmed; those are the old texts' verdicts. Warnock's account of the mansion's character emphasizes stability, protection, contemplation, and careful discernment rather than a specific birth forecast. Volguine reports the Hindu reading that those born here are courageous, stubborn, and able to defeat enemies but sometimes unlucky in business because of ambition or rough manners, and that illnesses from this division were thought incurable. Volguine also reports the Chinese station's sign of inheritance.",
+      "number": 25,
+      "star": "Sadachbia (γ Aquarii)",
+      "starId": "gam_aqr",
+      "summary": "A lunar mansion of planting, growth, and protection, also linked to hidden things, messages, and separation."
+    },
+    {
+      "arabic": "الفرغ الأول",
+      "meaning": "the first spout",
+      "name": "Al-Fargh al-Awwal",
+      "natal": "Astromagia judges a person whose Moon falls here at birth to be kindly and courteous. Volguine’s reading holds out a position gained through friends or relatives, but with many deceptions and painful efforts before eventual success. Warnock’s account of the mansion’s character makes it benefic and affectionate: a Moon here points to love, marriage, friendship, goodwill and possible recovery from illness. Volguine reports that the Indian Purva Bhadrapada can give patience and dignity along with a melancholy, mournful imagination and a life that may be difficult, with some wealth but not assured happiness; he also relays an older verdict attributing obedience to women and restraint on tender feelings to greed. Volguine further reports that the Chinese Ket, the Stride, was held in Se-Ma-Ts’ien’s time to mark the zero point of the constellations, as Revati did in India.",
+      "number": 26,
+      "star": "Markab (α Pegasi)",
+      "starId": "alf_peg",
+      "summary": "Warnock treats the 26th mansion, Al-Fargh al-Awwal, as a benefic mansion of love, friendship, goodwill and recovery."
+    },
+    {
+      "arabic": "الفرغ الثاني",
+      "meaning": "the second spout",
+      "name": "Al-Fargh al-Thani",
+      "natal": "Astromagia gives a blunt old verdict: a birth with the Moon here is said to produce wicked conduct. Volguine says such a birth brings love of the open air and poor luck with money or weak money management, while the Moon here also facilitates psychism and clairvoyance; he warns against launching a project under this Moon. Warnock says that when this mansion appears one person gains at another’s expense, and that apparent good fortune may prove hollow. Reported by Volguine, the Hindu reading of Uttara Bhadrapada promises a retired life, early uncertainty, later happiness through children, a charitable sensitive nature, ease with people, and a taste for meditation. Reported by Volguine, the Chinese station Lu shows idealism and high hopes but meager practical results, with a tendency to demand instant fulfillment and spend energy on planning rather than action.",
+      "number": 27,
+      "star": "Algenib (γ Pegasi)",
+      "starId": "gam_peg",
+      "summary": "Warnock, citing Picatrix and Agrippa, describes profit gained at another’s loss, with obstruction, sea danger, and a destructive spring talisman."
+    },
+    {
+      "arabic": "بطن الحوت",
+      "meaning": "the belly of the fish",
+      "name": "Batn al-Hut",
+      "natal": "Volguine reports that the Arabic manazal was judged favorable for married happiness and business but unfavorable for sick people, often a sign of poverty yet also of help in danger. He adds that in feminine charts with the Moon here it is clearly unfavorable, and mentions a connection with seduction, a child born outside marriage, or divorce; he presents this as his own observation from charts he possesses and says his own checks support most of the significations. Warnock reads the placement as culmination and completion: a harvest of effort, guidance and faith, with active participation needed rather than waiting. Volguine reports that Hindu Revati signified popularity, many virtues and courage, and that the Chinese Wei, the Belly, signified frequent journeys through life.",
+      "number": 28,
+      "star": "Mirach (β Andromedae)",
+      "starId": "bet_and",
+      "summary": "Batn al-Hut, the Belly of the Fish, is the final mansion, linked to culmination, harvest, trade, marriage and gathering fish."
+    }
+  ],
   "nakshatras": [
     {
       "deity": "Ashwini Kumaras (Divine Physicians)",

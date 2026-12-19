@@ -305,6 +305,18 @@ pub fn list_fixed_stars_catalog(catalog: Option<&str>) -> Vec<FixedStarCatalogEn
         .collect()
 }
 
+/// `(id, name, magnitude, ICRS direction)` of every catalogue star, carried to the date by its
+/// own proper motion.
+pub(crate) fn catalogue_directions(jd_tt: f64) -> Vec<(&'static str, &'static str, f64, [f64; 3])> {
+    FIXED_STARS
+        .iter()
+        .filter_map(|d| {
+            let v = build_stellar_anchor(d).icrs_unit_vector_at(JulianDate::from_f64(jd_tt)).ok()?;
+            Some((d.id, d.name, d.mag, [v.x, v.y, v.z]))
+        })
+        .collect()
+}
+
 fn build_stellar_anchor(def: &FixedStarDef) -> StellarAnchor {
     match def.anchor {
         Some(StellarAnchorKind::Aldebaran) => StellarAnchor::Aldebaran,
@@ -405,16 +417,19 @@ pub fn compute_fixed_stars(
         .unwrap_or('W')
         .to_ascii_uppercase();
 
-    // Targets for conjunctions: active planets + 4 angles + Vertex.
-    let mut targets: Vec<(String, &'static str, f64, f64)> = Vec::with_capacity(analysis.planets.len() + 5);
+    // In the actual sky a contact is a real angle on the sphere, not a shared longitude.
+    let on_sphere = analysis.framework.as_deref() == Some("actual_sky") && harmonic == 1;
+
+    // Targets for conjunctions: active planets + 4 angles + Vertex, as (name, kind, lon, speed, lat).
+    let mut targets: Vec<(String, &'static str, f64, f64, f64)> = Vec::with_capacity(analysis.planets.len() + 5);
     for p in &analysis.planets {
-        targets.push((p.name.clone(), "planet", p.lon, p.speed_lon));
+        targets.push((p.name.clone(), "planet", p.lon, p.speed_lon, p.lat));
     }
-    targets.push(("Ascendant".to_string(), "angle", analysis.asc, 0.0));
-    targets.push(("Midheaven".to_string(), "angle", analysis.mc, 0.0));
-    targets.push(("Descendant".to_string(), "angle", analysis.dsc, 0.0));
-    targets.push(("IC".to_string(), "angle", analysis.ic, 0.0));
-    targets.push(("Vertex".to_string(), "angle", analysis.vertex, 0.0));
+    targets.push(("Ascendant".to_string(), "angle", analysis.asc, 0.0, 0.0));
+    targets.push(("Midheaven".to_string(), "angle", analysis.mc, 0.0, 0.0));
+    targets.push(("Descendant".to_string(), "angle", analysis.dsc, 0.0, 0.0));
+    targets.push(("IC".to_string(), "angle", analysis.ic, 0.0, 0.0));
+    targets.push(("Vertex".to_string(), "angle", analysis.vertex, 0.0, 0.0));
 
     let is_pinned = |def: &FixedStarDef| -> bool {
         pinned_ids
@@ -477,9 +492,13 @@ pub fn compute_fixed_stars(
 
         let lore = crate::star_lore::star_lore(def.id);
         let mut contacts = Vec::new();
-        for (t_name, t_kind, t_lon, t_speed) in &targets {
+        for (t_name, t_kind, t_lon, t_speed, t_lat) in &targets {
             let signed = signed_lon_diff(star_lon, *t_lon);
-            let abs_orb = signed.abs();
+            let abs_orb = if on_sphere {
+                crate::constellations::sky_separation_deg((star_lon, ecl_lat_deg), (*t_lon, *t_lat))
+            } else {
+                signed.abs()
+            };
             if abs_orb <= star_max_orb {
                 // Target moves toward star if (t_speed > 0 and star is ahead, i.e., signed > 0)
                 // or (t_speed < 0 and signed < 0).

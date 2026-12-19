@@ -96,6 +96,16 @@ pub struct KbExpansion {
     pub nakshatra: Option<parabola_astro::star_lore::StarMansion>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lunar_mansion: Option<parabola_astro::star_lore::StarMansion>,
+    /// Lunar-mansion articles only: the birth reading, what the Moon here favours or
+    /// warns against, and the old books' talisman.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub natal: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub favours: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub avoid: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub talisman: Option<parabola_astro::lunar_mansions::MansionTalisman>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]

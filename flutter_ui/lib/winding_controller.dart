@@ -500,13 +500,12 @@ class WindingController extends ChangeNotifier {
       final lonDeg = (p['lon'] as num).toDouble();
       final con = p['constellation'];
       if (con is Map) {
-        // Actual sky: the ecliptic longitude and the constellation, no 30° sign.
-        final total = (((lonDeg % 360) + 360) % 360 * 60).round();
+        // Actual sky: where the body really stands (right ascension and declination).
         return {
           ...p,
           'glyph': bodyGlyph(name),
           'formatted':
-              '${(total ~/ 60).toString().padLeft(3, '0')}°${(total % 60).toString().padLeft(2, '0')}\' ${con['name'] ?? ''}',
+              '${formatRaDec((p['ra'] as num).toDouble(), (p['dec'] as num).toDouble())} ${con['name'] ?? ''}',
           'angle': (lonDeg + 180.0) % 360.0,
         };
       }
@@ -562,6 +561,7 @@ class WindingController extends ChangeNotifier {
           };
           if (siderealAyanamsa == null) q.remove('siderealAyanamsa');
           if (siderealConfig == null) q.remove('siderealConfig');
+          q.remove('zodiacMode');
         } else {
           final dt = jdToUtcDateTime(currentJd);
           q = {
@@ -580,6 +580,7 @@ class WindingController extends ChangeNotifier {
             'bodyIds': bodyIds,
           };
         }
+        if (chartOptions?['zodiacMode'] == 'actual_sky') q['zodiacMode'] = 'actual_sky';
         result = await compute(_sparseChartIsolate, q);
       } else {
         result = await compute(

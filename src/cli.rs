@@ -1839,6 +1839,7 @@ fn handle_open_investigative_case(case_id: &str) {
                     continue;
                 }
                 let to_q = |ch: &crate::cases::CaseChartRecord| crate::sparse::SparseChartQuery {
+                    zodiac_mode: ch.zodiac_mode.clone(),
                     year: ch.year,
                     month: ch.month,
                     day: ch.day,

@@ -103,6 +103,7 @@ pub(crate) fn expansion_for(id: &str) -> Option<KbExpansion> {
         magic: l.magic.clone(),
         nakshatra: l.nakshatra.clone(),
         lunar_mansion: l.lunar_mansion.clone(),
+        ..Default::default()
     })
 }
 
@@ -128,6 +129,7 @@ fn build(s: &FixedStarCatalogEntry) -> KnowledgeArticle {
     if let Some(i) = nakshatra_index(&s.id) {
         related.push(format!("kb://nakshatras/{}", NAKSHATRA_METAS[i].slug));
     }
+    related.extend(crate::knowledge_mansions::mansion_for_star(&s.id));
     related.push(GENERIC.to_string());
     let mut keywords: Vec<String> =
         vec![s.name.clone(), s.bayer.clone(), s.constellation.clone(), "fixed star".into()];
@@ -200,7 +202,7 @@ mod tests {
     fn no_category_opens_empty_on_a_new_vault() {
         let lenses = crate::ui_theme::KnowledgeLensPreferences::default().enabled_lenses;
         for c in [
-            "signs", "decans", "stars", "nakshatras", "houses", "bodies", "astronomy", "traditions",
+            "signs", "decans", "stars", "mansions", "nakshatras", "houses", "bodies", "astronomy", "traditions",
             "sabian_symbols", "years_of_life", "transits", "aspects", "lunations", "cycles",
         ] {
             let shown = crate::knowledge::list_knowledge_articles_filtered(Some(c), None, Some(&lenses), None, false);

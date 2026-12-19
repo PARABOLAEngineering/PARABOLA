@@ -820,6 +820,7 @@ pub(crate) fn narrate_case_chart_in_dir(
     }
 
     let query = SparseChartQuery {
+        zodiac_mode: chart.zodiac_mode.clone(),
         year: chart.year,
         month: chart.month,
         day: chart.day,

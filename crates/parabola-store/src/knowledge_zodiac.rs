@@ -1736,6 +1736,7 @@ pub fn zodiac_catalog() -> serde_json::Value {
         "signs": signs,
         "houses": HOUSE_METAS,
         "nakshatras": NAKSHATRA_METAS,
+        "mansions": crate::knowledge_mansions::catalog(),
         "vargas": vargas,
         "egyptianBounds": crate::chart_calc::EGYPTIAN_BOUNDS,
     })

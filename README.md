@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache-2.0" /></a>
   <a href="#four-layer-architecture"><img src="https://img.shields.io/badge/Core-Laminar%20One%20DE441%20Clean--Room-7CE0F4.svg" alt="Engine: Laminar One DE441" /></a>
-  <a href="#universal-aphelion-intent-bus--cli-parity"><img src="https://img.shields.io/badge/Intent%20Bus-apheliond%20(167%20Commands)-5E8BFF.svg" alt="Intent Bus: apheliond" /></a>
+  <a href="#universal-aphelion-intent-bus--cli-parity"><img src="https://img.shields.io/badge/Intent%20Bus-apheliond%20(168%20Commands)-5E8BFF.svg" alt="Intent Bus: apheliond" /></a>
   <a href="#investigative-case-vault-mass-rival-importer--recovery-bin"><img src="https://img.shields.io/badge/Data-100%25%20Local--First%20Vault-34C759.svg" alt="100% Local-First Vault" /></a>
 </p>
 
@@ -100,7 +100,9 @@ The charts shown are from the example case that comes with the app (Ada Lovelace
 - **Calculation Granularity**:
   - **22 House Systems** (`Whole Sign`, `Placidus`, `Koch`, `Equal`, `Porphyry`, `Regiomontanus`, `Campanus`, `Alcabitius`, `Topocentric`, `Meridian`, `Vehlow`, `Horizontal/Azimuth`, `Morinus`, `Krusinski-Pisa-Goelzer`, `APC`, `Sunshine`, `Pullen SD/SR`, `Sripati`, `Carter`, `Equal from MC`, `Whole Sign 0° Aries`).
   - **47 Sidereal Ayanamshas** plus Tropical, Draconic, Custom Zodiac Offsets, harmonics (`H1–H360`), topocentric observer elevation, parallax Moon correction, declination parallel/contra-parallel aspects, Mean/True/Osculating Lilith, Chiron, Pholus, Ceres/Pallas/Juno/Vesta, White Moon Selena, and Uranian Transneptunians.
-  - **7 Built-In Chart Settings Presets**: *PARABOLA Standard*, *Hellenistic Purist*, *Jyotish / Sidereal*, *Modern Psychological*, *Uranian & Cosmobiology*, *Astronomer Odd Lab*, and *Draconic & Harmonic*.
+  - **Actual Sky (astronomical astrology)**: a zodiac choice beside Tropical and Sidereal. Planets stand in the 88 IAU constellations at their true right ascension and declination, seen from the chart's own place; aspects and fixed-star conjunctions are real angles across the sky rather than shared ecliptic longitudes; every catalogue star is named on a pannable map of the whole sky and opens its article.
+  - **28 Lunar Mansions**: an optional wheel ring, in equal mansions or by their marker stars, with the Moon's birth mansion, readings, what each favours and warns against, and its talisman lore from the Picatrix, Agrippa and the Arabic sources.
+  - **8 Built-In Chart Settings Presets**: *PARABOLA Standard*, *Hellenistic Purist*, *Jyotish / Sidereal*, *Actual Sky*, *Modern Psychological*, *Uranian & Cosmobiology*, *Astronomer Odd Lab*, and *Draconic & Harmonic*.
 - **Seven-Lot Hellenistic Zodiacal Releasing (`L1–L8`)**: Fortune, Spirit, Eros, Victory, Necessity, Courage, and Nemesis with sect-aware lot derivation, loosing of the bond detection, culmination indicators, and sub-period drill-down down to `L8`.
 - **Sparse, Unknown-Time & Houseless Charts**: Handles `exact_date`, `year_month`, `year_only` (with Year Ephemeris lookup tables), `UNKNOWN` birth times (Noon reference positions overlaid with full-day Moon uncertainty arcs), and missing-location charts cleanly.
 
@@ -145,7 +147,7 @@ flowchart TB
     GUI["<b>Layer 4 · Modular Cross-Platform GUI</b><br/>Flutter (Linux, macOS, Windows, Android, iOS)<br/><i>Direct C-ABI Dart FFI + Multi-Tab Workspace + Platform Channels</i>"]
     EXT["<b>Browser Recon Extension</b><br/>MV3 WebExtension (Chromium, Firefox, Safari)<br/><i>Native Messaging Host</i>"]
     CLI["<b>Layer 3 · Standalone &amp; Fallback Rust CLI</b><br/>parabola / parabola_cli<br/><i>100% Feature Parity + Interactive &amp; Scriptable Modes</i>"]
-    DAEMON["<b>Layer 2 · Aphelion Daemon &amp; Intent Bus</b><br/>apheliond + src/intent.rs<br/><i>167 String DSL &amp; JSON Commands + Flight Recorder</i>"]
+    DAEMON["<b>Layer 2 · Aphelion Daemon &amp; Intent Bus</b><br/>apheliond + src/intent.rs<br/><i>168 String DSL &amp; JSON Commands + Flight Recorder</i>"]
     CORE["<b>Layer 1 · Laminar One Clean-Room Computational Core</b><br/>Pure-Rust SIMD (AVX2+FMA / NEON) + Rayon Parallelism<br/><i>PARABOLA-CZ-01 Compressed DE441/AST300 Blob + TLS Cache + Location SOA</i>"]
 
     GUI --> DAEMON
@@ -166,7 +168,7 @@ Every computation and workflow in PARABOLA is designed around strict separation 
 - **Reproducible Clean-Tree Builds**: [`crates/parabola-base/build.rs`](crates/parabola-base/build.rs) compiles the `32,854`-entry plain-text GeoNames dataset (`location.tsv`) directly into a Structure-of-Arrays binary lookup index (`location.soa.bin`) whenever the binary index is absent or `PARABOLA_REBUILD_LOCATION_SOA=1` is set — delivering instant offline city search with zero precompiled opaque binary dependencies.
 
 ### Universal Aphelion Intent Bus & CLI Parity
-- **167 Unified Command Intents (`src/intent.rs`)**: Every application action — from chart calculation, continuous watch-hand winding, Arabic Parts, and Fixed Stars to Knowledgebase contributions, multi-tab workspace sync, theme auditing, and Vault Recovery Bin operations — is modeled as a strongly typed Rust `Command` / `CommandResult` reachable via JSON IPC, human-friendly single-string DSL (`"GetFixedStars(2451545.0, 40.71, -74.01, \"W\")"`), Dart FFI (`ParabolaBridge.dispatchIntent`), Unix domain socket (`apheliond`), Native Messaging, and `parabola intent`.
+- **168 Unified Command Intents (`src/intent.rs`)**: Every application action — from chart calculation, continuous watch-hand winding, Arabic Parts, and Fixed Stars to Knowledgebase contributions, multi-tab workspace sync, theme auditing, and Vault Recovery Bin operations — is modeled as a strongly typed Rust `Command` / `CommandResult` reachable via JSON IPC, human-friendly single-string DSL (`"GetFixedStars(2451545.0, 40.71, -74.01, \"W\")"`), Dart FFI (`ParabolaBridge.dispatchIntent`), Unix domain socket (`apheliond`), Native Messaging, and `parabola intent`.
 
 ### Precession-Strict Research Sidereal Engine
 - **Modular Reference Frame & Precession Pipeline (`LaminarOne/src/sidereal/`)**: Separates **`PrecessionModel`** (`Vondrak2011` valid ±200 millennia, `Iau2006`, `Iau2000`, `LegacyIau1976`, `Laskar1986`, custom polynomials), **`NutationModel`** (`Iau2000A`, `Iau2000B`, `Iau1980`, `None`), **`ReferenceFrame`** (`EclipticOfDate`, `MeanEclipticOfDate`, `J2000`, `B1950`, `FixedEpoch`, `SolarSystemInvariable`, `ExperimentalInstantaneousInvariable`, `Galactic`), and `28` core `Ayanamsha` anchors (including True Chitrapaksha, True Revati, True Pushya, True Mula, and Galactic Center) alongside strict model-compatibility and deep-time extrapolation diagnostics.

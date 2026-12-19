@@ -62,6 +62,9 @@ pub struct SparseChartQuery {
     pub body_ids: Vec<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sidereal_config: Option<SiderealConfig>,
+    /// `"actual_sky"` names constellations and measures real angles; anything else is a zodiac of signs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zodiac_mode: Option<String>,
 }
 
 fn default_time_type() -> String {
@@ -106,6 +109,8 @@ pub struct SparsePlanetPos {
     pub nakshatra_pada: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nakshatra_lord: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constellation: Option<crate::constellations::ConstellationPlacement>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -164,6 +169,9 @@ pub struct SparseChartAnalysis {
     pub sidereal_diagnostics: Option<SiderealDiagnosticReport>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sidereal_config: Option<SiderealConfig>,
+    /// `"actual_sky"` when signs are replaced by constellations.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub framework: Option<String>,
 }
 
 fn sign_title(idx: usize) -> String {
@@ -328,6 +336,7 @@ fn compute_sunrise_jd(
 /// - Year+Month or Year-only -> houseless chart centered in month/year with full span uncertainty.
 pub fn compute_sparse_chart(query: &SparseChartQuery) -> SparseChartAnalysis {
     compute_sparse_chart_checked(query).unwrap_or_else(|err| SparseChartAnalysis {
+        framework: None,
         date_precision: "error".to_string(),
         year: query.year,
         month: query.month,
@@ -587,6 +596,8 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
             prep_opt.as_ref(),
         );
     let is_sidereal = query.sidereal_config.is_some() || query.sidereal_ayanamsa.is_some();
+    let actual_sky = query.zodiac_mode.as_deref() == Some("actual_sky");
+    let zodiac_mode = if actual_sky { "Actual sky".to_string() } else { zodiac_mode };
 
     // Sample window for uncertainty arcs.
     let span_days = (jd_max - jd_min).max(0.0);
@@ -632,6 +643,8 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
 
     // Houses if available
     let hsys_char = query.hsys.trim().chars().next().unwrap_or('W');
+    // Whole-sign houses need 30° signs, as in the full analysis.
+    let hsys_char = if actual_sky && matches!(hsys_char, 'W' | 'N') { 'O' } else { hsys_char };
     let mut cusps_arr = [0.0f64; 13];
     let mut asc_val: Option<f64> = None;
     let mut mc_val: Option<f64> = None;
@@ -805,7 +818,7 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
             min: zp.minutes,
             sec: zp.seconds,
             house,
-            dignity: traditional_dignity(id, zp.sign),
+            dignity: traditional_dignity(id, zp.sign).filter(|_| !actual_sky),
             uncertainty_span_deg,
             arc_start_lon,
             arc_end_lon,
@@ -816,6 +829,9 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
             nakshatra_index,
             nakshatra_pada,
             nakshatra_lord,
+            constellation: actual_sky.then(|| {
+                crate::constellations::place_true_of_date(ra, dec, crate::constellations::jd_tt(jd_ut))
+            }),
         });
     }
 
@@ -878,7 +894,9 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
             let a = &planets[i];
             let b = &planets[j];
             let d = signed_lon_diff(a.lon, b.lon);
-            let abs_d = d.abs();
+            // The actual sky measures the real angle, latitude included.
+            let sky_sep = |p: (f64, f64), q: (f64, f64)| crate::constellations::sky_separation_deg(p, q);
+            let abs_d = if actual_sky { sky_sep((a.lon, a.lat), (b.lon, b.lat)) } else { d.abs() };
             for &(aspect_name, exact_angle, max_orb) in ASPECT_STD {
                 let orb_deg = (abs_d - exact_angle).abs();
                 let mut hit_samples = 0usize;
@@ -891,11 +909,13 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
                     body_idx_by_id.get(j).copied(),
                 ) {
                     for s in 0..sample_count {
-                        let ds = signed_lon_diff(
-                            s_lons[bi * sample_count + s],
-                            s_lons[bj * sample_count + s],
-                        );
-                        if (ds.abs() - exact_angle).abs() <= max_orb {
+                        let (x, y) = (bi * sample_count + s, bj * sample_count + s);
+                        let ds = if actual_sky {
+                            sky_sep((s_lons[x], s_lats[x]), (s_lons[y], s_lats[y]))
+                        } else {
+                            signed_lon_diff(s_lons[x], s_lons[y]).abs()
+                        };
+                        if (ds - exact_angle).abs() <= max_orb {
                             hit_samples += 1;
                         }
                     }
@@ -982,6 +1002,7 @@ pub fn compute_sparse_chart_checked(query: &SparseChartQuery) -> Result<SparseCh
         reproducibility_fingerprint,
         sidereal_diagnostics,
         sidereal_config: sidereal_config_out,
+        framework: actual_sky.then(|| "actual_sky".to_string()),
     })
 }
 
@@ -1787,6 +1808,7 @@ mod tests {
     #[test]
     fn sparse_chart_unknown_time_is_houseless_with_moon_uncertainty() {
         let q = SparseChartQuery {
+            zodiac_mode: None,
             year: 1998,
             month: Some(5),
             day: Some(12),
@@ -1817,6 +1839,7 @@ mod tests {
     #[test]
     fn sparse_chart_exact_time_missing_location_is_houseless() {
         let q = SparseChartQuery {
+            zodiac_mode: None,
             year: 1998,
             month: Some(5),
             day: Some(12),

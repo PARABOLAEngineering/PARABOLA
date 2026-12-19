@@ -1717,24 +1717,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolExperimentalBadge => 'EXPERIMENTAL';
 
   @override
-  String get toolExpActualSkyBlurb =>
-      'An experimental mode places each body in the IAU constellation it actually appears in, Ophiuchus included. Signs, dignities and other 30° techniques are not defined there.';
-
-  @override
-  String get toolExpActualSkyTurnOn => 'Show me the actual sky';
-
-  @override
-  String get toolExpActualSkyTurnOff => 'Hide Actual-Sky mode';
-
-  @override
-  String get toolExpActualSkyOnMessage =>
-      'Actual-Sky mode is on. Open a chart and choose Sky above the wheel, or pick Actual sky in Chart defaults.';
-
-  @override
-  String get toolExpActualSkyOffMessage =>
-      'Actual-Sky mode is off. Your default zodiac is tropical again.';
-
-  @override
   String get toolExpHumanDesignBlurb =>
       'An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.';
 
@@ -6616,7 +6598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setCdCustomOffset => 'Custom Offset °';
 
   @override
-  String get setCdActualSky => 'Actual sky (experimental)';
+  String get setCdActualSky => 'Actual sky';
 
   @override
   String get setCdAyanamsa => 'Ayanamsa (47 Built-in Choices)';
@@ -8083,7 +8065,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chartActualSkyPlanetsNote =>
-      'Actual sky: each body is in the IAU constellation it appears in. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
+      'Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart\'s place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.';
 
   @override
   String chartDegFrom(String deg, String name) {
@@ -14857,4 +14839,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kbFactsGeneralHeading => 'KEY FACTS';
+
+  @override
+  String get chartMansions => 'Mansions';
+
+  @override
+  String get chartMansionsSemantic => 'Lunar mansions, the Moon\'s 28 stations';
+
+  @override
+  String get chartMansionsEqual => 'Equal';
+
+  @override
+  String get chartMansionsEqualSemantic =>
+      '28 equal mansions counted from 0° Aries';
+
+  @override
+  String get chartMansionsStars => 'By the stars';
+
+  @override
+  String get chartMansionsStarsSemantic =>
+      'Mansions measured from their marker stars';
+
+  @override
+  String get chartMansionsAll => 'All 28';
+
+  @override
+  String chartMansionTitle(String name, String number) {
+    return '$name · mansion $number';
+  }
+
+  @override
+  String chartMoonMansion(String name, String number) {
+    return 'Moon in $name, lunar mansion $number';
+  }
+
+  @override
+  String chartMansionSpan(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String chartMansionStar(String star) {
+    return 'Marker star: $star';
+  }
+
+  @override
+  String get setCdMansions => 'Lunar Mansions on New Charts';
+
+  @override
+  String get setCdMansionsOff => 'Off';
+
+  @override
+  String get setCdMansionsEqual => '28 equal parts';
+
+  @override
+  String get setCdMansionsStars => 'By their stars';
+
+  @override
+  String get setCdWhatMansions => 'What are lunar mansions?';
+
+  @override
+  String get kbSectionMansionNatal => 'Born with the Moon here';
+
+  @override
+  String get kbSectionMansionTiming => 'Choosing times';
+
+  @override
+  String get kbMansionFavours => 'Good for';
+
+  @override
+  String get kbMansionAvoid => 'Best avoided';
+
+  @override
+  String get kbMansionPurpose => 'Purpose';
+
+  @override
+  String get kbMansionImage => 'Image';
+
+  @override
+  String get kbMansionMaterial => 'Material';
+
+  @override
+  String get kbMansionIncense => 'Incense';
+
+  @override
+  String get kbMansionSpirit => 'Lord of the mansion';
+
+  @override
+  String get skyZodiacHint =>
+      'Real constellations, true positions seen from the place, and the fixed stars.';
+
+  @override
+  String skyBodyIn(String body, String constellation) {
+    return '$body in $constellation';
+  }
+
+  @override
+  String skyNearBoundary(String constellation, String deg) {
+    return 'Near the boundary with $constellation ($deg°)';
+  }
+
+  @override
+  String skyFromBoundary(String deg, String constellation) {
+    return '$deg° from the $constellation boundary';
+  }
+
+  @override
+  String skySpokenBoundary(String base, String deg, String constellation) {
+    return '$base, $deg degrees from the $constellation boundary';
+  }
+
+  @override
+  String skyRaDec(String ra, String dec) {
+    return 'RA $ra, Dec $dec';
+  }
+
+  @override
+  String skyEclipticLatitude(String deg) {
+    return '$deg° from the ecliptic';
+  }
+
+  @override
+  String skyStarMag(String mag) {
+    return 'Fixed star, magnitude $mag';
+  }
+
+  @override
+  String skyStarSpoken(String star, String constellation, String mag) {
+    return '$star, fixed star in $constellation, magnitude $mag';
+  }
+
+  @override
+  String skyOpenStar(String star) {
+    return 'Read about $star';
+  }
+
+  @override
+  String skyBandSummary(String from, String to, String held) {
+    return 'Actual sky, from $from to $to degrees along the ecliptic. $held.';
+  }
+
+  @override
+  String get skyBandHint =>
+      'Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.';
+
+  @override
+  String skyOffLeft(String label) {
+    return '$label, off to the left';
+  }
+
+  @override
+  String skyOffRight(String label) {
+    return '$label, off to the right';
+  }
+
+  @override
+  String skyConstellation(String constellation) {
+    return '$constellation, constellation';
+  }
+
+  @override
+  String skyConstellationHolds(String constellation, String bodies) {
+    return '$constellation, constellation, holds $bodies';
+  }
+
+  @override
+  String get skyAnd => ' and ';
+
+  @override
+  String get skyLookNorth => 'Look further north';
+
+  @override
+  String get skyLookSouth => 'Look further south';
 }

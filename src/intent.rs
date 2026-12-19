@@ -197,6 +197,8 @@ pub enum Command {
 
     /// Sign, house, nakshatra, varga and Egyptian-bound tables for the UI.
     GetZodiacCatalog,
+    /// Tropical longitudes where the 28 star-based lunar mansions begin at a moment.
+    GetLunarMansionStars { jd_ut: f64 },
 
     /// Astrocartography crossings for the chart at `jd_ut`.
     GetAcgLines {
@@ -426,6 +428,8 @@ pub enum Command {
         body_ids: Option<Vec<i32>>,
         #[serde(default)]
         band_deg: Option<f64>,
+        #[serde(default)]
+        bodies_only: bool,
     },
 
     /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
@@ -833,7 +837,7 @@ pub enum Command {
         #[serde(default)]
         enabled_lenses: Vec<String>,
     },
-    /// Switches a hidden mode (`actual_sky`, `human_design`) on or off.
+    /// Switches a hidden mode (such as `human_design`) on or off.
     SetExperimentUnlocked {
         id: String,
         unlocked: bool,
@@ -2237,6 +2241,7 @@ pub enum CommandResult {
     BodySelection { body_ids: Vec<i32> },
     SystemCatalog { catalog: crate::analysis::SystemCatalog },
     ZodiacCatalog { catalog: serde_json::Value },
+    LunarMansionStars { starts: Vec<f64> },
     AcgLines { lines: Vec<crate::ops::AcgHit> },
     AcgMapData { map: crate::analysis::AcgMapData },
     AcgParans { parans: Vec<crate::acg::AcgParan> },
@@ -3353,6 +3358,10 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
         Command::GetZodiacCatalog => CommandResult::ZodiacCatalog {
             catalog: crate::knowledge_zodiac::zodiac_catalog(),
         },
+        Command::GetLunarMansionStars { jd_ut } => ok_res!(
+            crate::lunar_mansions::star_mansion_starts(*jd_ut),
+            LunarMansionStars { starts }
+        ),
 
         Command::GetAcgLines {
             jd_ut,
@@ -3636,15 +3645,11 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             YearEphemeris { breakdown }
         ),
 
-        Command::GetActualSkyFrame { jd_ut, lat, lon, topocentric, body_ids, band_deg } => {
-            if crate::ui_theme::is_experiment_unlocked("actual_sky") {
-                ok_res!(
-                    crate::actual_sky::compute_actual_sky_frame(*jd_ut, *lat, *lon, *topocentric, body_ids.as_deref(), *band_deg),
-                    ActualSkyFrame { frame }
-                )
-            } else {
-                CommandResult::Error { reason: "Actual-Sky mode is not switched on".into() }
-            }
+        Command::GetActualSkyFrame { jd_ut, lat, lon, topocentric, body_ids, band_deg, bodies_only } => {
+            ok_res!(
+                crate::actual_sky::compute_actual_sky_frame(*jd_ut, *lat, *lon, *topocentric, body_ids.as_deref(), *band_deg, *bodies_only),
+                ActualSkyFrame { frame }
+            )
         }
 
         Command::GetHumanDesignChart { jd_ut } => {
@@ -7125,6 +7130,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
 
         "getsparsechart" | "sparsechart" => Ok(Command::GetSparseChart {
             query: crate::sparse::SparseChartQuery {
+                zodiac_mode: None,
                 year: d.req_num(0, &["year"], "integer", "year", "GetSparseChart requires (year[, month, day, time_type, time_str, location_name])")?,
                 month: d.opt_num(1, &["month"], "unsigned integer", "month")?,
                 day: d.opt_num(2, &["day"], "unsigned integer", "day")?,
@@ -7165,6 +7171,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
             topocentric: d.bool_or(3, &["topocentric", "topo"], "topocentric", false)?,
             body_ids: d.opt_i32_list_opt(4, &["body_ids", "bodies"], "body_ids")?,
             band_deg: d.opt_num(5, &["band_deg", "band"], "number", "band_deg")?,
+            bodies_only: d.bool_or(6, &["bodies_only"], "bodies_only", false)?,
         }),
 
         "gethumandesignchart" | "humandesign" => Ok(Command::GetHumanDesignChart {
@@ -8617,7 +8624,7 @@ fn parse_dsl_command(input: &str) -> Result<Command, String> {
 
         other => Err(format!(
             "Unknown intent '{other}'. Supported: Ping, GetCurrentSky, GetDiagnostics, GetFlightRecord, \
-             GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, GetZodiacCatalog, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
+             GetBodyRegistry, ListBodyCategories, SaveBodyCategory, DeleteBodyCategory, ApplyBodyCategory, GetSystemCatalog, GetZodiacCatalog, GetLunarMansionStars, SearchCities, GetCityCoordinates, ResolveLocalDateTime, \
              GetChartPlanets, GetChartHouses, GetChartAnalysis, GetVargaChart, SetChartVarga, FindPlanetIngress, GetZrPeriods, \
              GetZrSubperiods, GetAcgLines, GetAcgMapData, GetAcgParans, ExplainAcgFeature, \
              GetLunations, GetLunationContext, ListCases, GetCase, FindCase, CreateCase, UpdateCaseMeta, \

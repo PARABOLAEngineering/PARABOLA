@@ -470,6 +470,7 @@ fn lower_first(s: &str) -> String {
 /// The chart that a saved record was cast from, as a comparison query.
 pub fn query_from_record(r: &CaseChartRecord) -> SparseChartQuery {
     SparseChartQuery {
+        zodiac_mode: r.zodiac_mode.clone(),
         year: r.year,
         month: r.month,
         day: r.day,
@@ -931,6 +932,7 @@ mod tests {
     fn harmony_scores_above_tension() {
         use crate::sparse::{CrossAspect, compute_chart_comparison};
         let q = |m: u32| SparseChartQuery {
+            zodiac_mode: None,
             year: 1990,
             month: Some(m),
             day: Some(1),

@@ -911,11 +911,6 @@
   "toolKbAddCustomEntry": "Add Custom Entry",
   "toolKbMyNote": "MY NOTE",
   "toolExperimentalBadge": "EXPERIMENTAL",
-  "toolExpActualSkyBlurb": "An experimental mode places each body in the IAU constellation it actually appears in, Ophiuchus included. Signs, dignities and other 30° techniques are not defined there.",
-  "toolExpActualSkyTurnOn": "Show me the actual sky",
-  "toolExpActualSkyTurnOff": "Hide Actual-Sky mode",
-  "toolExpActualSkyOnMessage": "Actual-Sky mode is on. Open a chart and choose Sky above the wheel, or pick Actual sky in Chart defaults.",
-  "toolExpActualSkyOffMessage": "Actual-Sky mode is off. Your default zodiac is tropical again.",
   "toolExpHumanDesignBlurb": "An experimental lens adds Human Design readings next to the astrology. It is a separate system and is labelled as such.",
   "toolExpHumanDesignTurnOn": "Turn on the Human Design lens",
   "toolExpHumanDesignTurnOff": "Turn off the Human Design lens",
@@ -3791,7 +3786,7 @@
   "setCdSidereal": "Sidereal",
   "setCdDraconic": "Draconic (0°♈ = Node)",
   "setCdCustomOffset": "Custom Offset °",
-  "setCdActualSky": "Actual sky (experimental)",
+  "setCdActualSky": "Actual sky",
   "setCdAyanamsa": "Ayanamsa (47 Built-in Choices)",
   "setCdPrecessionPreset": "Precession & Reference Frame Preset",
   "setCdSecFrame": "2. ASTRONOMICAL FRAME & ODD MECHANICS",
@@ -4671,7 +4666,7 @@
   "chartDashaBalanceSuffix": " (bal)",
   "chartActiveBadge": "ACTIVE",
   "chartNoPlanetaryData": "No planetary data.",
-  "chartActualSkyPlanetsNote": "Actual sky: each body is in the IAU constellation it appears in. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.",
+  "chartActualSkyPlanetsNote": "Actual sky: each body is in the IAU constellation it appears in, placed by right ascension and declination as seen from the chart's place. Aspects and star contacts are real angles across the sky. Signs, dignity, rulership, bounds, decans and nakshatras are not defined in Actual-Sky mode.",
   "chartDegFrom": "{deg}° from {name}",
   "@chartDegFrom": {
     "placeholders": {
@@ -8846,5 +8841,217 @@
   },
   "shellMyChart": "My chart",
   "shellMyChartSetUp": "My chart: add your birth details",
-  "kbFactsGeneralHeading": "KEY FACTS"
+  "kbFactsGeneralHeading": "KEY FACTS",
+  "chartMansions": "Mansions",
+  "chartMansionsSemantic": "Lunar mansions, the Moon's 28 stations",
+  "chartMansionsEqual": "Equal",
+  "chartMansionsEqualSemantic": "28 equal mansions counted from 0° Aries",
+  "chartMansionsStars": "By the stars",
+  "chartMansionsStarsSemantic": "Mansions measured from their marker stars",
+  "chartMansionsAll": "All 28",
+  "chartMansionTitle": "{name} · mansion {number}",
+  "@chartMansionTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMoonMansion": "Moon in {name}, lunar mansion {number}",
+  "@chartMoonMansion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMansionSpan": "From {from} to {to}",
+  "@chartMansionSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMansionStar": "Marker star: {star}",
+  "@chartMansionStar": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdMansions": "Lunar Mansions on New Charts",
+  "setCdMansionsOff": "Off",
+  "setCdMansionsEqual": "28 equal parts",
+  "setCdMansionsStars": "By their stars",
+  "setCdWhatMansions": "What are lunar mansions?",
+  "kbSectionMansionNatal": "Born with the Moon here",
+  "kbSectionMansionTiming": "Choosing times",
+  "kbMansionFavours": "Good for",
+  "kbMansionAvoid": "Best avoided",
+  "kbMansionPurpose": "Purpose",
+  "kbMansionImage": "Image",
+  "kbMansionMaterial": "Material",
+  "kbMansionIncense": "Incense",
+  "kbMansionSpirit": "Lord of the mansion",
+  "skyZodiacHint": "Real constellations, true positions seen from the place, and the fixed stars.",
+  "skyBodyIn": "{body} in {constellation}",
+  "@skyBodyIn": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyNearBoundary": "Near the boundary with {constellation} ({deg}°)",
+  "@skyNearBoundary": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyFromBoundary": "{deg}° from the {constellation} boundary",
+  "@skyFromBoundary": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skySpokenBoundary": "{base}, {deg} degrees from the {constellation} boundary",
+  "@skySpokenBoundary": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyRaDec": "RA {ra}, Dec {dec}",
+  "@skyRaDec": {
+    "placeholders": {
+      "ra": {
+        "type": "String"
+      },
+      "dec": {
+        "type": "String"
+      }
+    }
+  },
+  "skyEclipticLatitude": "{deg}° from the ecliptic",
+  "@skyEclipticLatitude": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyStarMag": "Fixed star, magnitude {mag}",
+  "@skyStarMag": {
+    "placeholders": {
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "skyStarSpoken": "{star}, fixed star in {constellation}, magnitude {mag}",
+  "@skyStarSpoken": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "skyOpenStar": "Read about {star}",
+  "@skyOpenStar": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "skyBandSummary": "Actual sky, from {from} to {to} degrees along the ecliptic. {held}.",
+  "@skyBandSummary": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "held": {
+        "type": "String"
+      }
+    }
+  },
+  "skyBandHint": "Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.",
+  "skyOffLeft": "{label}, off to the left",
+  "@skyOffLeft": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "skyOffRight": "{label}, off to the right",
+  "@skyOffRight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "skyConstellation": "{constellation}, constellation",
+  "@skyConstellation": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyConstellationHolds": "{constellation}, constellation, holds {bodies}",
+  "@skyConstellationHolds": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      },
+      "bodies": {
+        "type": "String"
+      }
+    }
+  },
+  "skyAnd": " and ",
+  "skyLookNorth": "Look further north",
+  "skyLookSouth": "Look further south"
 }

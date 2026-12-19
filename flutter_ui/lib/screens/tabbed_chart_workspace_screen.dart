@@ -255,6 +255,7 @@ class _TabbedChartWorkspaceScreenState
                               'hsys': ch['hsys'] ?? 'W',
                               if (ch['siderealAyanamsa'] != null)
                                 'siderealAyanamsa': ch['siderealAyanamsa'],
+                              if (ch['zodiacMode'] != null) 'zodiacMode': ch['zodiacMode'],
                               if (ch['siderealConfig'] != null)
                                 'siderealConfig': ch['siderealConfig'],
                               if (ch['roddenRating'] != null)

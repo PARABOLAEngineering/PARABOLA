@@ -1678,7 +1678,7 @@ class _AnalysisTabPanel extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '$name ($bayer • $constellation)',
+                                  controller.isActualSky ? '$name ($bayer)' : '$name ($bayer • $constellation)',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -1688,7 +1688,9 @@ class _AnalysisTabPanel extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' ${localizeAstroName(l10n, sign)} (H$house)',
+                                  controller.isActualSky
+                                      ? constellation
+                                      : '${deg.toString().padLeft(2, '0')}°${min.toString().padLeft(2, '0')}\' ${localizeAstroName(l10n, sign)} (H$house)',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(

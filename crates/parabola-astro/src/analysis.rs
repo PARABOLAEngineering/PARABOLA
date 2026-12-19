@@ -157,6 +157,13 @@ pub fn compute_full_chart_analysis_with_options(
     let opts_sanitized = options.cloned().map(DefaultChartSettings::sanitized);
     let opts = opts_sanitized.as_ref();
 
+    // The actual sky is seen from somewhere: from the chart's place the Moon stands up to a
+    // degree away from where it would be seen from the Earth's centre.
+    let seen_from_place = opts
+        .filter(|o| o.zodiac_mode == "actual_sky" && o.coordinate_center == "geocentric")
+        .map(|o| DefaultChartSettings { coordinate_center: "topocentric".to_string(), ..o.clone() });
+    let opts = seen_from_place.as_ref().or(opts);
+
     let requested_bodies: Vec<i32> = if !body_ids.is_empty() {
         body_ids.to_vec()
     } else if let Some(o) = opts {
@@ -863,7 +870,7 @@ pub fn compute_full_chart_analysis_with_options(
         build_hermetic_lots(jd_ut, chart_planets, cusps, Some(ascmc), eff_hsys_char, asc, lot_day, false);
 
     // 6. Aspects & Orbs (including Kepler Harmonics, Whole-Sign, Uranian Hard, & Declination Parallels)
-    let aspects = compute_chart_aspects(&planets, &dec_speeds, opts);
+    let aspects = compute_chart_aspects(&planets, &dec_speeds, opts, actual_sky && harmonic_h <= 1);
 
     let mut antiscia_aspects = Vec::new();
     for i in 0..planets.len() {
@@ -1043,6 +1050,7 @@ fn annotate_actual_sky(a: &mut FullChartAnalysis) {
         p.nakshatra_lord = None;
     }
     a.framework = Some("actual_sky".to_string());
+    a.zodiac_mode = "Actual sky".to_string();
 }
 
 /// Lightweight sidereal-aware `(body_id, name, lon_deg, speed_lon_deg_per_day)` computation
@@ -2423,6 +2431,7 @@ mod tests {
         assert!(acg.curves.len() == 10);
 
         let sp = crate::sparse::compute_sparse_chart(&crate::sparse::SparseChartQuery {
+            zodiac_mode: None,
             year: 500,
             month: Some(6),
             day: Some(15),
@@ -2846,6 +2855,7 @@ mod technique_tests {
         use crate::sparse::{SparseChartQuery, compute_sparse_chart};
         let bodies = [0, 1];
         let sp = compute_sparse_chart(&SparseChartQuery {
+            zodiac_mode: None,
             year: 2000,
             month: Some(1),
             day: Some(1),

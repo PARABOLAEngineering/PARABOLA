@@ -717,7 +717,7 @@
   "setCdSidereal": "Sidereal",
   "setCdDraconic": "Draconic (0°♈ = Node)",
   "setCdCustomOffset": "Custom Offset °",
-  "setCdActualSky": "Actual sky (experimental)",
+  "setCdActualSky": "Actual sky",
   "setCdAyanamsa": "Ayanamsa (47 Built-in Choices)",
   "setCdPrecessionPreset": "Precession & Reference Frame Preset",
   "setCdSecFrame": "2. ASTRONOMICAL FRAME & ODD MECHANICS",

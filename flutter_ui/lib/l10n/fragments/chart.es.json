@@ -330,7 +330,7 @@
   "chartDashaBalanceSuffix": " (saldo)",
   "chartActiveBadge": "ACTIVO",
   "chartNoPlanetaryData": "No hay datos planetarios.",
-  "chartActualSkyPlanetsNote": "Cielo real: cada cuerpo está en la constelación IAU donde se ve. Signos, dignidad, regencia, términos, decanatos y nakshatras no se definen en este modo.",
+  "chartActualSkyPlanetsNote": "Cielo real: cada cuerpo está en la constelación IAU donde se ve, situado por ascensión recta y declinación desde el lugar de la carta. Los aspectos y contactos con estrellas son ángulos reales en el cielo. Signos, dignidad, regencia, términos, decanatos y nakshatras no se definen en este modo.",
   "chartDegFrom": "a {deg}° de {name}",
   "chartSignsList": "Signos: {signs}",
   "chartHousesOmitted": "Omitidas (sin casas)",

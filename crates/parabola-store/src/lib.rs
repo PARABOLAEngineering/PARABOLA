@@ -21,6 +21,7 @@ pub mod keymap;
 pub mod knowledge;
 pub mod knowledge_gemstones;
 pub mod knowledge_human_design;
+pub mod knowledge_mansions;
 pub mod knowledge_stars;
 pub mod knowledge_tarot;
 pub mod numerology;

@@ -1,4 +1,7 @@
 // The core's `ActualSkyFrame`: everything in ecliptic-of-date degrees.
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
+import '../utils/astro_symbols.dart' show appL10n;
 
 double _d(Object? v) => (v as num?)?.toDouble() ?? 0.0;
 
@@ -37,10 +40,11 @@ class ActualSkyBody {
 
   /// "Mars in Ophiuchus, 1.2 degrees from the Scorpius boundary".
   String get spokenSummary {
+    final l = appL10n();
     final n = nearestNeighbour;
-    final base = '$name in ${constellation.name}';
+    final base = l.skyBodyIn(localizeAstroName(l, name), constellation.name);
     if (n == null) return base;
-    return '$base, ${boundaryDistDeg.toStringAsFixed(1)} degrees from the ${n.name} boundary';
+    return l.skySpokenBoundary(base, formatDecimal(boundaryDistDeg, 1), n.name);
   }
 
   factory ActualSkyBody.fromWire(Map j) => ActualSkyBody(
@@ -60,8 +64,12 @@ class ActualSkyBody {
 
 class ActualSkyStar {
   final String key, name, con;
-  final double lon, lat, mag;
-  const ActualSkyStar(this.key, this.name, this.con, this.lon, this.lat, this.mag);
+  final double lon, lat, mag, ra, dec;
+
+  /// In the fixed-star catalogue: named on the strip, with an article of its own.
+  final bool catalogue;
+  const ActualSkyStar(this.key, this.name, this.con, this.lon, this.lat, this.mag,
+      {this.ra = 0, this.dec = 0, this.catalogue = false});
 }
 
 class ActualSkyLabel {
@@ -108,18 +116,20 @@ class ActualSkyFrame {
   static List<double> _nums(Object? v) =>
       v is List ? v.map(_d).toList() : const <double>[];
 
-  factory ActualSkyFrame.fromWire(Map<String, dynamic> j) {
+  /// [backdrop] lends its stars, boundaries, labels and figures when [j] holds only bodies.
+  factory ActualSkyFrame.fromWire(Map<String, dynamic> j, {ActualSkyFrame? backdrop}) {
     List<Map> maps(String k) => ((j[k] as List?) ?? const []).whereType<Map>().toList();
     return ActualSkyFrame(
       jdUt: _d(j['jdUt']),
       topocentric: j['topocentric'] == true,
       bandDeg: (j['bandDeg'] as num?)?.toDouble() ?? 30.0,
       bodies: maps('bodies').map(ActualSkyBody.fromWire).toList(),
-      stars: maps('stars')
+      stars: backdrop?.stars ?? maps('stars')
           .map((s) => ActualSkyStar('${s['key'] ?? ''}', '${s['name'] ?? ''}',
-              '${s['con'] ?? ''}', _d(s['lon']), _d(s['lat']), _d(s['mag'])))
+              '${s['con'] ?? ''}', _d(s['lon']), _d(s['lat']), _d(s['mag']),
+              ra: _d(s['ra']), dec: _d(s['dec']), catalogue: s['catalogue'] == true))
           .toList(),
-      boundaries: maps('boundaries')
+      boundaries: backdrop?.boundaries ?? maps('boundaries')
           .map((b) => ActualSkyBoundary(
               '${b['a'] ?? ''}',
               '${b['b'] ?? ''}',
@@ -128,11 +138,11 @@ class ActualSkyFrame {
                   .where((p) => p.length >= 2)
                   .toList()))
           .toList(),
-      labels: maps('labels')
+      labels: backdrop?.labels ?? maps('labels')
           .map((l) => ActualSkyLabel('${l['abbr'] ?? ''}',
               '${l['name'] ?? l['abbr'] ?? ''}', _d(l['lon']), _d(l['lat'])))
           .toList(),
-      figures: maps('figures')
+      figures: backdrop?.figures ?? maps('figures')
           .map((f) => ActualSkyFigure(
               '${f['abbr'] ?? ''}',
               ((f['segments'] as List?) ?? const [])
