@@ -39,6 +39,11 @@ if ([string]::IsNullOrWhiteSpace($VersionQuad)) {
     Write-Host "==> MSIX package version derived from pubspec: $VersionQuad"
 }
 
+# Clean checkouts carry no ephe_blob.bin (gitignored, ~124 MiB). Fetched first, so
+# a download problem shows up before the long compile.
+$EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
+& (Join-Path $PSScriptRoot "fetch_ephemeris_blob.ps1")
+
 if (-not $SkipRustBuild) {
     Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
     # blaze first when installed; cargo otherwise. Both accept the same flags.
@@ -106,18 +111,6 @@ if ($null -ne $CliSource) {
     Copy-Item -Path $CliSource -Destination (Join-Path $RunnerReleaseDir.FullName "parabola-cli.exe") -Force
 }
 
-# Clean checkouts carry no ephe_blob.bin (gitignored, ~124 MiB). Provision it
-# from the published SHA-256-verified shards with ensure_ephemeris_blob.sh,
-# which runs under Git Bash on Windows runners.
-$EpheBlobSource = Join-Path $RootDir "core\LaminarOne\ephe\ephe_blob.bin"
-Write-Host "==> Ensuring the ephemeris blob (profile: $EpheProfile)..."
-$EnsureScript = (Join-Path $RootDir "scripts\ensure_ephemeris_blob.sh").Replace("\", "/")
-try {
-    & bash $EnsureScript --profile $EpheProfile
-    if ($LASTEXITCODE -ne 0) { throw "ensure_ephemeris_blob.sh exited with $LASTEXITCODE" }
-} catch {
-    throw "Could not provision the pinned ephemeris blob: $($_.Exception.Message)"
-}
 if (Test-Path $EpheBlobSource) {
     # External ephe_blob.bin ensures MSVC-built parabola.dll also resolves full DE441 zero-copy mmap.
     Copy-Item -Path $EpheBlobSource -Destination (Join-Path $RunnerReleaseDir.FullName "ephe_blob.bin") -Force

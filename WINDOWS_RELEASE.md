@@ -28,12 +28,12 @@ This outputs:
 Because Flutter's Windows desktop runner (`flutter build windows`) links the MSVC Flutter Win32 embedding (`flutter_windows.dll` / C++20/17 runner), run the release script on Windows 10/11 with **Visual Studio 2022 ("Desktop development with C++")**, **Flutter**, and the **Windows 10/11 SDK** installed:
 
 ### Portable Ad-Free Build (`.exe` + `.zip`)
-Start here. This finds Git, Python, Rust, Flutter, Visual Studio and the Windows SDK wherever they are installed, lists anything missing, then builds:
+Start here. This finds Git, Rust, Flutter, Visual Studio and the Windows SDK wherever they are installed, lists anything missing, then builds:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1              # add -Msix for the Store package
 powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1 -CheckOnly   # only look for the tools
 ```
-If it picks the wrong copy of a tool, pass `-FlutterRoot`, `-GitRoot`, `-PythonRoot` or `-CargoBin`.
+If it picks the wrong copy of a tool, pass `-FlutterRoot`, `-GitRoot` or `-CargoBin`.
 
 When every tool is already on `PATH` (as in CI), call the release script directly:
 ```powershell

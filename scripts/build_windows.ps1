@@ -4,7 +4,7 @@
     Builds the full Windows version of PARABOLA on any Windows 10/11 PC.
 
 .DESCRIPTION
-    Finds Git, Python, Rust, Flutter, Visual Studio and the Windows SDK wherever
+    Finds Git, Rust, Flutter, Visual Studio and the Windows SDK wherever
     they are installed, then runs build_windows_release.ps1 with those paths.
     Nothing is installed and your saved PATH is not changed. If something is
     missing, it lists everything missing at once and how to get it.
@@ -27,7 +27,6 @@ param(
     # Use these folders instead of searching.
     [string]$FlutterRoot = $env:FLUTTER_ROOT,
     [string]$GitRoot = "",
-    [string]$PythonRoot = "",
     [string]$CargoBin = ""
 )
 
@@ -46,7 +45,7 @@ function Get-Output([string]$Exe, [string[]]$Arguments) {
     return "$($out | Select-Object -First 1)".Trim()
 }
 
-# Folders holding $Name on PATH. The Store's fake python.exe is dropped later by running it.
+# Folders holding $Name on PATH.
 function Get-PathFolders([string]$Name) {
     Get-Command $Name -All -CommandType Application -ErrorAction SilentlyContinue |
         ForEach-Object { Split-Path $_.Source }
@@ -82,26 +81,17 @@ function Get-SdkParents {
 
 Write-Host "==> Looking for build tools ($Arch)..."
 
-# Git: also provides the bash that fetches the ephemeris. System32\bash.exe is WSL, not this one.
+# Git: Flutter and the build number need it.
 $git = Find-Folder (@($GitRoot) +
     (Get-RegistryValue "HKLM:\SOFTWARE\GitForWindows", "HKCU:\SOFTWARE\GitForWindows" "InstallPath") +
     (Get-PathFolders "git.exe" | ForEach-Object { Split-Path $_; Split-Path (Split-Path $_ ) }) +
     "$env:ProgramFiles\Git" + "$env:LOCALAPPDATA\Programs\Git" + "$env:USERPROFILE\scoop\apps\git\current") {
-    param($f) (Test-Path "$f\bin\bash.exe") -and (Test-Path "$f\cmd\git.exe") }
+    param($f) Test-Path "$f\cmd\git.exe" }
 if (-not $git) {
     $Missing.Add("Git for Windows:    winget install --id Git.Git -e")
 } elseif (-not (Get-Output "$git\cmd\git.exe" "-C", $RootDir, "rev-parse", "HEAD")) {
     $Missing.Add("Git history:        use 'git clone', not a ZIP download. If this is a clone another user made, run: git config --global --add safe.directory '$($RootDir.Replace('\', '/'))'")
 }
-
-# Python: run each one, because the Microsoft Store puts a fake python.exe on PATH.
-$python = Find-Folder (@($PythonRoot) +
-    (Get-PathFolders "python.exe") +
-    (Get-RegistryValue "HKCU:\SOFTWARE\Python\PythonCore\*\InstallPath", "HKLM:\SOFTWARE\Python\PythonCore\*\InstallPath" "(default)") +
-    (Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*", "$env:ProgramFiles\Python3*" -Directory -ErrorAction SilentlyContinue |
-        Sort-Object Name -Descending | ForEach-Object { $_.FullName })) {
-    param($f) (Test-Path "$f\python.exe") -and (Get-Output "$f\python.exe" "-c", "import sys; print(sys.version_info[0])") -eq "3" }
-if (-not $python) { $Missing.Add("Python 3:           winget install --id Python.Python.3.12 -e") }
 
 # Rust: needs the Microsoft toolchain, and at least the version in Cargo.toml.
 $needRust = [version](Select-String -Path (Join-Path $RootDir "Cargo.toml") -Pattern '^rust-version\s*=\s*"([\d.]+)"').Matches[0].Groups[1].Value
@@ -154,7 +144,7 @@ $kitBin = Find-Folder $kitVersions {
     param($f) ((Test-Path "$f\x64\makeappx.exe") -or -not $Msix) -and (Test-Path (Join-Path (Split-Path (Split-Path $f)) "Include\$(Split-Path $f -Leaf)\um\windows.h")) }
 if (-not $kitBin) { $Missing.Add("Windows SDK:        winget install --id Microsoft.WindowsSDK.10.0.26100 -e") }
 
-foreach ($t in @(("Git", $git), ("Python", $python), ("Rust", $cargo), ("Flutter", $flutter), ("Visual Studio", $vs), ("Windows SDK", $kitBin))) {
+foreach ($t in @(("Git", $git), ("Rust", $cargo), ("Flutter", $flutter), ("Visual Studio", $vs), ("Windows SDK", $kitBin))) {
     Write-Host ("    {0,-14} {1}" -f $t[0], $(if ($t[1]) { $t[1] } else { "NOT FOUND" }))
 }
 
@@ -169,20 +159,11 @@ if ($Missing.Count -gt 0) {
 }
 if ($CheckOnly) { Write-Host "==> Everything needed is here."; exit 0 }
 
-# Undone at the end. Git\bin goes first so `bash` is Git's, and the Store's
-# fake python3 is dropped unless the real Python lives there.
-$rest = $env:PATH -split ';' | Where-Object { $_ -and ($_ -notlike '*\Microsoft\WindowsApps*' -or $_.TrimEnd('\') -eq $python) }
+# Undone at the end.
 $oldPath = $env:PATH
 $oldToolchain = $env:RUSTUP_TOOLCHAIN
-$env:PATH = (@("$git\bin", "$git\cmd", $python, $cargo, "$flutter\bin") + $rest) -join ';'
+$env:PATH = "$git\cmd;$cargo;$flutter\bin;$oldPath"
 if (Test-Path "$cargo\rustup.exe") { $env:RUSTUP_TOOLCHAIN = $toolchain }
-
-# Clones made before .gitattributes have Windows line endings here, which bash rejects.
-Get-ChildItem (Join-Path $RootDir "scripts\*.sh"), (Join-Path $RootDir "scripts\lib\*.sh"), (Join-Path $RootDir "core\LaminarOne\ephe\EPHE_*") |
-    ForEach-Object {
-        $text = [IO.File]::ReadAllText($_.FullName)
-        if ($text.Contains("`r`n")) { [IO.File]::WriteAllText($_.FullName, $text.Replace("`r`n", "`n")) }
-    }
 
 $here = Get-Location
 try {
