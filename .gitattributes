@@ -1,0 +1,4 @@
+# Bash can't run scripts with Windows line endings, and Git for Windows adds them by default.
+*.sh text eol=lf
+core/LaminarOne/ephe/EPHE_* text eol=lf
+*.sha256 text eol=lf

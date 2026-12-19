@@ -10,7 +10,9 @@ param(
     [string]$VersionQuad = "",
     [string]$CertPfxPath = "",
     [string]$CertPassword = "",
-    [string]$DonateUrl = ""
+    [string]$DonateUrl = "",
+    # The SDK's bin\<version> folder; build_windows.ps1 passes the one it found.
+    [string]$WindowsKitBin = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,8 +43,11 @@ if (-not $SkipRustBuild) {
     Write-Host "==> Building Rust core parabola.dll & parabola.exe (profile: $EpheProfile)..."
     # blaze first when installed; cargo otherwise. Both accept the same flags.
     $RustTool = if (Get-Command blaze -ErrorAction SilentlyContinue) { "blaze" } else { "cargo" }
+    # Stop on failure: an older parabola.dll in target\ would be packaged instead.
     & $RustTool build --release -p parabola_cli --lib
+    if ($LASTEXITCODE -ne 0) { throw "Building parabola.dll failed with exit code $LASTEXITCODE" }
     & $RustTool build --release -p parabola_cli --bin parabola
+    if ($LASTEXITCODE -ne 0) { throw "Building parabola.exe failed with exit code $LASTEXITCODE" }
 }
 
 $DllCandidates = @(
@@ -78,7 +83,9 @@ if ($env:PARABOLA_EDITION -in @("store", "steam")) {
 
 Set-Location (Join-Path $RootDir "flutter_ui")
 flutter pub get
+if ($LASTEXITCODE -ne 0) { throw "flutter pub get failed with exit code $LASTEXITCODE" }
 flutter build windows --release @DartDefines
+if ($LASTEXITCODE -ne 0) { throw "flutter build windows failed with exit code $LASTEXITCODE" }
 
 $RunnerReleaseDir = Get-ChildItem -Path (Join-Path $RootDir "flutter_ui\build\windows") -Recurse -Directory -Filter "Release" |
     Where-Object { (Test-Path (Join-Path $_.FullName "parabola.exe")) -or (Test-Path (Join-Path $_.FullName "flutter_ui.exe")) } |
@@ -168,7 +175,7 @@ if ($Msix) {
         -replace "__PROCESSOR_ARCH__", $Arch
     Set-Content -Path (Join-Path $MsixStage "AppxManifest.xml") -Value $ManifestContent -Encoding UTF8
 
-    $MakeAppx = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
+    $MakeAppx = Get-ChildItem -Path $WindowsKitBin -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
         Where-Object { $_.FullName -match "\\x64\\" } |
         Sort-Object FullName -Descending |
         Select-Object -First 1
@@ -184,7 +191,7 @@ if ($Msix) {
     }
 
     if (-not [string]::IsNullOrWhiteSpace($CertPfxPath) -and (Test-Path $CertPfxPath)) {
-        $SignTool = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
+        $SignTool = Get-ChildItem -Path $WindowsKitBin -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
             Where-Object { $_.FullName -match "\\x64\\" } |
             Sort-Object FullName -Descending |
             Select-Object -First 1

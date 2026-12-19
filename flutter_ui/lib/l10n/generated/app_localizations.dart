@@ -5143,7 +5143,7 @@ abstract class AppLocalizations {
   /// No description provided for @chartStageSwitchViewsHint.
   ///
   /// In en, this message translates to:
-  /// **'◀ ▶ on your phone to switch views'**
+  /// **'← → on your phone to switch views'**
   String get chartStageSwitchViewsHint;
 
   /// No description provided for @chartStageBigSun.
@@ -21498,7 +21498,7 @@ abstract class AppLocalizations {
   /// No description provided for @featYeSky2.
   ///
   /// In en, this message translates to:
-  /// **'Sky ↗'**
+  /// **'Sky →'**
   String get featYeSky2;
 
   /// No description provided for @toolStickerColourCyan.
@@ -25402,6 +25402,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My chart: add your birth details'**
   String get shellMyChartSetUp;
+
+  /// No description provided for @kbFactsGeneralHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'KEY FACTS'**
+  String get kbFactsGeneralHeading;
 }
 
 class _AppLocalizationsDelegate

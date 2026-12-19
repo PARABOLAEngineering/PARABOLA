@@ -296,7 +296,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
         child: Semantics(
           button: true,
           label: l10n.chartTapToManage(spoken),
-          child: InkWell(
+          child: ButtonInkWell(
             key: const Key('chart_case_chip'),
             onTap: widget.onManageCase,
             borderRadius: BorderRadius.circular(AppRadius.chip),
@@ -325,7 +325,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                   Semantics(
                     button: true,
                     label: l10n.chartManageSavedChart,
-                    child: InkWell(
+                    child: ButtonInkWell(
                       key: const Key('chart_case_manage_btn'),
                       onTap: widget.onManageCase,
                       customBorder: const CircleBorder(),
@@ -378,7 +378,7 @@ class _JdStatusBarState extends State<_JdStatusBar> {
           button: true,
           label: label,
           excludeSemantics: true,
-          child: InkWell(
+          child: ButtonInkWell(
             key: key,
             onTap: onTap,
             borderRadius: BorderRadius.circular(AppRadius.chip),
@@ -1059,7 +1059,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
           ),
           if (sabian != null) ...[
             const SizedBox(height: 10),
-            InkWell(
+            ButtonInkWell(
               key: const Key('planet_inspector_sabian_card'),
               borderRadius: BorderRadius.circular(10),
               onTap: () => showKnowledgebaseArticleSheet(
@@ -1140,7 +1140,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                 final orb = (a['orbDeg'] as num?)?.toDouble() ?? 0.0;
                 final applying = a['isApplying'] == true;
                 final col = kAspectColors[aspName] ?? AppTheme.textMuted;
-                return InkWell(
+                return ButtonInkWell(
                   key: Key('inspector_aspect_tooltip_$idx'),
                   borderRadius: BorderRadius.circular(10),
                   onTap: () => showTransitTooltipDialog(
@@ -1177,7 +1177,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                         const SizedBox(width: 5),
                         Flexible(
                           child: Text(
-                            '${kAspectGlyphs[aspName] ?? ""} ${localizeAstroName(l10n, other)} ${localizeAstroName(l10n, aspName)} ${formatDecimal(orb, 2)}° ${applying ? l10n.chartApplyingLetter : l10n.chartSeparatingLetter} ↗',
+                            '${kAspectGlyphs[aspName] ?? ""} ${localizeAstroName(l10n, other)} ${localizeAstroName(l10n, aspName)} ${formatDecimal(orb, 2)}° ${applying ? l10n.chartApplyingLetter : l10n.chartSeparatingLetter} →',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -1226,7 +1226,7 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
   }) =>
       Tooltip(
         message: tooltip,
-        child: InkWell(
+        child: ButtonInkWell(
           key: key,
           borderRadius: BorderRadius.circular(8),
           onTap: onTap,
@@ -1294,7 +1294,10 @@ class _StepControls extends StatelessWidget {
         runSpacing: 6,
         children: stepOptions.asMap().entries.map((e) {
           final selected = e.key == selectedStep;
-          return GestureDetector(
+          return Semantics(
+            button: true,
+            selected: selected,
+            child: GestureDetector(
             onTap: () => onStepSelected(e.key),
             child: AnimatedContainer(
               duration: AppMotion.fast,
@@ -1319,7 +1322,7 @@ class _StepControls extends StatelessWidget {
                 ),
               ),
             ),
-          );
+          ),);
         }).toList(),
       ),
       const SizedBox(height: 10),

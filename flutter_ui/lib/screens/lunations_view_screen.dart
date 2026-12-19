@@ -12,6 +12,7 @@ import '../services/case_tab_session.dart';
 import '../services/user_location_service.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../icons/parabola_icons.dart';
+import '../widgets/button_ink_well.dart';
 
 String _kindLabel(AppLocalizations l, String kind) => switch (kind) {
       'New' => l.featPsPhaseNewMoon,
@@ -446,7 +447,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
               final lJd = (lun['jd'] as num).toDouble();
               final isEclipse = lun['isEclipse'] as bool? ?? false;
 
-              return InkWell(
+              return ButtonInkWell(
                 onTap: () => _openLunationChart(lun),
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
@@ -532,7 +533,7 @@ class _LunationsViewScreenState extends State<LunationsViewScreen> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14.0),
-      child: InkWell(
+      child: ButtonInkWell(
         onTap: () => _openLunationChart(l),
         borderRadius: BorderRadius.circular(14),
         child: Container(

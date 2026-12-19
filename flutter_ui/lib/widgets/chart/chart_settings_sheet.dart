@@ -721,7 +721,7 @@ class _TimelineDockChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return ButtonInkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(

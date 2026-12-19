@@ -548,8 +548,8 @@ class IosFrostedNavBar extends StatelessWidget {
               children: [
                 for (var i = 0; i < items.length; i++)
                   Expanded(
+                    // The visible text is the label; naming it here too reads it twice.
                     child: Semantics(
-                      label: items[i].label,
                       selected: currentIndex == i,
                       button: true,
                       child: InkWell(
@@ -862,7 +862,7 @@ class IosGroupedRow extends StatelessWidget {
   Widget build(BuildContext context) {
     // One VoiceOver stop: "title, subtitle, switch, on" rather than an
     // unlabelled switch after the text.
-    return MergeSemantics(child: Material(
+    return MergeSemantics(child: Semantics(button: onTap != null ? true : null, child: Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
@@ -915,7 +915,7 @@ class IosGroupedRow extends StatelessWidget {
           ),
         ),
       ),
-    ));
+    )));
   }
 }
 

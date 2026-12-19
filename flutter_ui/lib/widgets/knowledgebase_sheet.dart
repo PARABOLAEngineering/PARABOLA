@@ -1127,7 +1127,9 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                                       ? l10n.kbFactsNakshatraHeading
                                       : (isHouseArticle
                                           ? l10n.kbFactsHouseHeading
-                                          : l10n.kbFactsTelemetryHeading))))),
+                                          : (const {'bodies', 'astronomy'}.contains(art['category'])
+                                              ? l10n.kbFactsTelemetryHeading
+                                              : l10n.kbFactsGeneralHeading)))))),
                   style: TextStyle(
                     color: AppTheme.secondary,
                     fontSize: 10,
@@ -2034,7 +2036,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
             Expanded(
               child: articles.isEmpty
                   ? Center(
-                      child: Padding(
+                      child: SingleChildScrollView(
                         padding: const EdgeInsets.all(24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

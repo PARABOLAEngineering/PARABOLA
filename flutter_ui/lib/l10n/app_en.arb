@@ -1682,7 +1682,7 @@
   "chartStageNoBirthplace": "No birthplace (sky only)",
   "chartStageSkyRightNow": "The sky right now",
   "chartStagePaused": "PAUSED",
-  "chartStageSwitchViewsHint": "◀ ▶ on your phone to switch views",
+  "chartStageSwitchViewsHint": "← → on your phone to switch views",
   "chartStageBigSun": "SUN",
   "chartStageBigMoon": "MOON",
   "chartStageBigRising": "RISING",
@@ -7307,7 +7307,7 @@
   "featYeHouseless": "Houseless",
   "featYeSparseWheel": "Sparse Wheel",
   "featYeNoMonthEvents": "No major filtered events in this month.",
-  "featYeSky2": "Sky ↗",
+  "featYeSky2": "Sky →",
   "toolStickerColourCyan": "Cyan",
   "toolStickerColourViolet": "Violet",
   "toolStickerColourPink": "Pink",
@@ -8845,5 +8845,6 @@
     }
   },
   "shellMyChart": "My chart",
-  "shellMyChartSetUp": "My chart: add your birth details"
+  "shellMyChartSetUp": "My chart: add your birth details",
+  "kbFactsGeneralHeading": "KEY FACTS"
 }

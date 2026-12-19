@@ -13,6 +13,7 @@ import '../widgets/export_and_send_sheet.dart';
 import '../widgets/zr_life_strip.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/button_ink_well.dart';
 
 const int kMaxZrLevel = 8;
 
@@ -806,7 +807,7 @@ class _ZRViewScreenState extends State<ZRViewScreen> {
       ),
       child: Column(
         children: [
-          InkWell(
+          ButtonInkWell(
             onTap: canExpand ? () => _toggleExpand(period) : null,
             borderRadius: BorderRadius.circular(depth == 0 ? 14.0 : 10.0),
             child: Ink(

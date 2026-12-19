@@ -12,6 +12,7 @@ import 'timeline_controller.dart';
 import 'timeline_models.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/button_ink_well.dart';
 
 Color _timelineCategoryColor(
   String category, {
@@ -236,7 +237,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                           button: true,
                           label: 'Explain ${activeHeaderSpoken ?? activeHeaderLabel}',
                           excludeSemantics: true,
-                          child: InkWell(
+                          child: ButtonInkWell(
                           key: const Key('timeline_active_transit_tooltip_btn'),
                           borderRadius: BorderRadius.circular(10),
                           onTap: () {
@@ -468,7 +469,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                           selected: selected,
                           label: 'Chapter ${ch.title} at ${ch.displayUtc}',
                           excludeSemantics: true,
-                          child: TouchTarget(child: InkWell(
+                          child: TouchTarget(child: ButtonInkWell(
                             key: Key('timeline_chapter_chip_$i'),
                             onTap: () {
                               controller.jumpToChapter(ch);
@@ -917,7 +918,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
-        InkWell(
+        ButtonInkWell(
           key: const Key('timeline_speed_chip'),
           onTap: controller.cyclePlaybackSpeed,
           borderRadius: BorderRadius.circular(12),
@@ -1037,7 +1038,7 @@ class ChartTimelineScrubberBar extends StatelessWidget {
       button: true,
       selected: selected,
       label: '$label peak activity lens',
-      child: InkWell(
+      child: ButtonInkWell(
         key: chipKey,
         onTap: onTap,
         borderRadius: BorderRadius.circular(11),

@@ -18,6 +18,7 @@ import '../widgets/astro_info_tooltip.dart';
 import 'chart_wheel_painter.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/button_ink_well.dart';
 
 /// Tactile YouTube-style chart timeline scrubber & deep-time winding studio.
 ///
@@ -859,7 +860,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   button: true,
                   selected: active,
                   label: _l.featTsQuickSpan(preset.code),
-                  child: InkWell(
+                  child: ButtonInkWell(
                     key: Key('timeline_span_${preset.code.toLowerCase()}'),
                     onTap: () => _applyQuickSpan(preset),
                     borderRadius: BorderRadius.circular(14),
@@ -984,7 +985,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   Positioned(
                     top: 6,
                     right: 6,
-                    child: InkWell(
+                    child: ButtonInkWell(
                       onTap: () => setState(() => _showAspects = !_showAspects),
                       borderRadius: BorderRadius.circular(10),
                       child: Container(
@@ -1279,7 +1280,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
           final selected = _selectedPlanetIndex == i;
           final rx = p['isRetrograde'] == true;
           final houseNum = (p['house'] as num?)?.toInt() ?? 0;
-          return InkWell(
+          return ButtonInkWell(
             onTap: () => setState(() {
               _selectedPlanetIndex = selected ? null : i;
             }),

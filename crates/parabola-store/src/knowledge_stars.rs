@@ -155,7 +155,7 @@ fn build(s: &FixedStarCatalogEntry) -> KnowledgeArticle {
         nasa_url: None,
         science_facts: facts,
         sources: Vec::new(),
-        traditions: vec!["hellenistic".into(), "medieval".into(), "vedic".into()],
+        traditions: vec!["astronomy".into(), "hellenistic".into(), "medieval".into(), "vedic".into()],
         user_tags: Vec::new(),
         factoids: Vec::new(),
         is_user_contributed: false,
@@ -194,6 +194,18 @@ mod tests {
         }
         // Royal and Behenian first.
         assert!(articles()[0].science_facts[3].value.starts_with("Royal"));
+    }
+
+    #[test]
+    fn no_category_opens_empty_on_a_new_vault() {
+        let lenses = crate::ui_theme::KnowledgeLensPreferences::default().enabled_lenses;
+        for c in [
+            "signs", "decans", "stars", "nakshatras", "houses", "bodies", "astronomy", "traditions",
+            "sabian_symbols", "years_of_life", "transits", "aspects", "lunations", "cycles",
+        ] {
+            let shown = crate::knowledge::list_knowledge_articles_filtered(Some(c), None, Some(&lenses), None, false);
+            assert!(!shown.is_empty(), "{c} is empty with the default lenses");
+        }
     }
 
     #[test]

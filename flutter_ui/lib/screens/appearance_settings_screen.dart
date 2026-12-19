@@ -14,6 +14,7 @@ import '../widgets/globe_location_picker.dart';
 import 'chart_wheel_painter.dart';
 import 'dashboard_screen.dart';
 import '../icons/parabola_icons.dart';
+import '../widgets/button_ink_well.dart';
 
 const List<Color> _kCuratedSwatches = [
   Color(0xFF0B0C0F),
@@ -549,7 +550,7 @@ class _AppearanceAndAccessibilityScreenState
                   width: selected ? 2.0 : 0.9,
                 ),
               ),
-              child: InkWell(
+              child: ButtonInkWell(
                 borderRadius: BorderRadius.circular(t.cornerRadius),
                 onTap: () {
                   ctrl.setActiveTheme(t.id);
@@ -1760,7 +1761,7 @@ class _AppearanceAndAccessibilityScreenState
                     runSpacing: 8,
                     children: _kCuratedSwatches
                         .map(
-                          (sw) => InkWell(
+                          (sw) => ButtonInkWell(
                             onTap: () => Navigator.pop(ctx, sw),
                             child: Container(
                               width: 30,

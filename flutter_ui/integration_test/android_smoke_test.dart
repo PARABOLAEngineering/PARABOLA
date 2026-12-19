@@ -9,13 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_ui/ffi_bridge.dart';
 import 'package:flutter_ui/main.dart';
 import 'package:flutter_ui/theme.dart';
+import 'package:flutter_ui/widgets/knowledgebase_sheet.dart';
+import 'package:flutter_ui/widgets/lot_card.dart';
 import 'package:integration_test/integration_test.dart';
 
 const routes = [
   '/sidereal_observatory', '/observatory', '/dasha_view', '/zr_view',
   '/lunations_view', '/pattern_search', '/year_ephemeris', '/acg_view',
   '/planetarium', '/timeline', '/chart_view', '/chart_defaults',
-  '/knowledgebase', '/developer_console', '/audio_studio',
+  '/knowledgebase', '/developer_console', '/audio_studio', '/sky_calendar',
+  '/progressions', '/multi_wheel', '/circles', '/wheel_widget', '/library',
 ];
 
 Future<List<String>> settleCollectingErrors(WidgetTester t, Widget app) async {
@@ -93,4 +96,52 @@ void main() {
       expect(errors, isEmpty, reason: r);
     });
   }
+
+  Future<void> openFrom(WidgetTester t, void Function(BuildContext) open) async {
+    await t.pumpWidget(MaterialApp(
+      key: UniqueKey(),
+      theme: AppTheme.darkTheme,
+      onGenerateRoute: (r) => r.name == '/' ? null : buildParabolaRoute(r),
+      home: Scaffold(
+        body: Builder(builder: (c) => TextButton(onPressed: () => open(c), child: const Text('go'))),
+      ),
+    ));
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('a star article shows its sections and is usable with TalkBack', (t) async {
+    final semantics = t.ensureSemantics();
+    await openFrom(t, (c) => showKnowledgebaseArticleSheet(c, slug: 'kb://stars/zet_psc'));
+    expect(find.byKey(const Key('knowledge_article_modal')), findsOneWidget);
+    await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+    await t.scrollUntilVisible(find.byKey(const Key('kb_section_star_mansions')), 300,
+        scrollable: find
+            .descendant(of: find.byKey(const Key('knowledge_article_modal')), matching: find.byType(Scrollable))
+            .first);
+    expect(t.takeException(), isNull);
+    semantics.dispose();
+  });
+
+  testWidgets('a lot leads to the releasing article and back to that lot', (t) async {
+    await openFrom(
+        t,
+        (c) => showLotCard(c, lotName: 'Eros', chartArgs: {'jdUt': 2451545.0, 'lat': 0.0, 'lon': 0.0}));
+    await t.tap(find.text('How Zodiacal Releasing works'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('kb_release_from_lot')));
+    for (var i = 0; i < 20; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+    }
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('a month of heliacal events loads', (t) async {
+    final b = ParabolaBridge();
+    final sw = Stopwatch()..start();
+    final ev = await t.runAsync(() => b.getSkyEvents(
+        jdStart: 2461375.5, jdEnd: 2461406.5, kinds: ['heliacal'], lat: 51.5, lon: 0.0));
+    expect(ev, isNotEmpty); // December 2026: Mercury's last morning
+    debugPrint('PARABOLA heliacal month: ${ev!.length} events in ${sw.elapsedMilliseconds} ms');
+  });
 }

@@ -26,6 +26,7 @@ import '../theme.dart';
 import '../widgets/cast_remote_sheet.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
+import '../widgets/button_ink_well.dart';
 
 class PlanetariumScreen extends StatefulWidget {
   final PlanetariumScene? initialScene;
@@ -769,7 +770,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                 letterSpacing: 1.0,
               ),
             ),
-            InkWell(
+            ButtonInkWell(
               key: const Key('planetarium_location_btn'),
               onTap: _pickObserverCity,
               child: Text(
@@ -957,7 +958,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: ButtonInkWell(
         onTap: () {
           // A mode change stops any fling aimed at the old view.
           _stopMomentum();
@@ -1036,6 +1037,8 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     _hoverPos = null;
                   }),
                   child: GestureDetector(
+                    // Screen readers reach each body through the painter instead.
+                    excludeFromSemantics: true,
                     onScaleStart: (details) {
                       _stopMomentum();
                       _twistEngaged = false;
@@ -1331,7 +1334,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
         side: BorderSide(color: AppTheme.border),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: ButtonInkWell(
         onTap: () {
           _stopMomentum();
           onTap();
@@ -1547,7 +1550,9 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
             for (final o in _windowOptions)
               PopupMenuItem(value: o.$1, child: Text('± ${o.$2}')),
           ],
-          child: Padding(
+          child: Semantics(
+            button: true,
+            child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -1561,6 +1566,7 @@ class _PlanetariumScreenState extends State<PlanetariumScreen>
                     size: 14, color: AppTheme.textMuted),
               ],
             ),
+          ),
           ),
         ),
         Expanded(
