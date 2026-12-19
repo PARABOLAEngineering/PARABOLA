@@ -336,6 +336,14 @@ String formatJdUtc(double jd, {bool includeSeconds = true}) {
   );
 }
 
+/// "16h47m −22°18'": a true place in the sky, to the minute.
+String formatRaDec(double raDeg, double decDeg) {
+  final ra = (((raDeg % 360.0) + 360.0) % 360.0 * 4).round() % 1440;
+  final dec = (decDeg.abs() * 60).round();
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${two(ra ~/ 60)}h${two(ra % 60)}m ${decDeg < 0 ? '−' : '+'}${two(dec ~/ 60)}°${two(dec % 60)}\'';
+}
+
 /// Strings in the app language for code without a BuildContext (painters, formatters).
 AppLocalizations appL10n() {
   try {

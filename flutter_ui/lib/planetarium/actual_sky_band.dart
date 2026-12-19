@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/astro_names.dart';
+import '../l10n/locale_format.dart';
 import '../theme.dart';
 import '../utils/astro_symbols.dart';
 import 'actual_sky_frame.dart';
@@ -36,6 +38,9 @@ class _BandView {
   final double spanDeg;
   final double bandDeg;
 
+  /// Ecliptic latitude at mid-height.
+  final double centerLat;
+
   /// -1 when longitude grows to the left (the sky seen facing south).
   final double dir;
 
@@ -44,16 +49,26 @@ class _BandView {
     this.centerLon,
     this.spanDeg,
     this.bandDeg,
-    this.dir,
-  );
+    this.dir, [
+    this.centerLat = 0,
+  ]);
 
-  double get k => size.width / spanDeg;
+  double get _scale => size.width / spanDeg;
+  // Circles of latitude shrink away from the ecliptic, so the scale across follows the
+  // middle of the view: shapes and distances there are the ones in the sky.
+  double get k => math.max(
+    _scale * math.cos(centerLat * math.pi / 180),
+    size.width / 360,
+  );
   // Same scale both ways when zoomed in; fill the height when zoomed out.
-  double get ky => math.max(k, size.height / (2 * bandDeg));
+  double get ky => math.max(_scale, size.height / (2 * bandDeg));
+
+  /// How far the view can tilt before it runs past the last latitude drawn.
+  double get maxLat => math.max(0, bandDeg - size.height / (2 * ky));
 
   Offset at(double lon, double lat) => Offset(
     size.width / 2 + dir * _wrap180(lon - centerLon) * k,
-    size.height / 2 - lat * ky,
+    size.height / 2 - (lat - centerLat) * ky,
   );
 
   double lonAtX(double x) =>
@@ -66,7 +81,7 @@ class _BandView {
 /// The ecliptic as a horizontal strip of the real sky: IAU constellation
 /// boundaries, figures, stars, and the bodies in the constellations that hold
 /// them. Drag or arrow keys pan (wrapping at 360°), pinch, wheel or +/- zoom,
-/// Tab steps between bodies.
+/// Tab steps between bodies and N between the named stars in view.
 class ActualSkyBand extends StatefulWidget {
   final ActualSkyFrame frame;
 
@@ -77,11 +92,15 @@ class ActualSkyBand extends StatefulWidget {
   /// from the northern hemisphere.
   final bool lonIncreasesLeft;
 
+  /// Opens the article of a fixed star, by its catalogue id.
+  final ValueChanged<String>? onOpenStar;
+
   const ActualSkyBand({
     super.key,
     required this.frame,
     this.focusBodyId,
     this.lonIncreasesLeft = true,
+    this.onOpenStar,
   });
 
   @override
@@ -94,31 +113,46 @@ class _ActualSkyBandState extends State<ActualSkyBand>
   static const _maxSpan = 360.0;
 
   late double _center;
+  double _centerLat = 0;
   double _span = 90.0;
+
+  /// Index into the bodies, then the named stars.
   int? _selected;
+  late List<ActualSkyStar> _stars = _named(widget.frame);
   final _focus = FocusNode(debugLabel: 'ActualSkyBand');
   late final AnimationController _glide = AnimationController(
     vsync: this,
     duration: AppMotion.enter,
   );
-  double _glideFrom = 0, _glideBy = 0;
+  double _glideFrom = 0, _glideBy = 0, _glideFromLat = 0, _glideByLat = 0;
   // Scale-gesture anchor.
-  double _anchorLon = 0, _anchorSpan = 90;
+  double _anchorLon = 0, _anchorLat = 0, _anchorSpan = 90;
   _StaticLayer? _layer;
 
   double get _dir => widget.lonIncreasesLeft ? -1.0 : 1.0;
   List<ActualSkyBody> get _bodies => widget.frame.bodies;
+
+  static List<ActualSkyStar> _named(ActualSkyFrame f) =>
+      f.stars.where((s) => s.catalogue).toList();
+
+  (double, double) _placeOf(int i) => i < _bodies.length
+      ? (_bodies[i].lon, _bodies[i].lat)
+      : (_stars[i - _bodies.length].lon, _stars[i - _bodies.length].lat);
+
+  String _spokenOf(int i) => i < _bodies.length
+      ? _bodies[i].spokenSummary
+      : _spokenStar(widget.frame, _stars[i - _bodies.length]);
 
   @override
   void initState() {
     super.initState();
     _center = _initialCenter();
     _glide.addListener(
-      () => setState(
-        () => _center = _norm360(
-          _glideFrom + _glideBy * Curves.easeInOutCubic.transform(_glide.value),
-        ),
-      ),
+      () => setState(() {
+        final t = Curves.easeInOutCubic.transform(_glide.value);
+        _center = _norm360(_glideFrom + _glideBy * t);
+        _centerLat = _glideFromLat + _glideByLat * t;
+      }),
     );
   }
 
@@ -134,7 +168,11 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     super.didUpdateWidget(old);
     if (old.frame != widget.frame) {
       _layer = null;
-      if (_selected != null && _selected! >= _bodies.length) _selected = null;
+      final named = _named(widget.frame);
+      if (old.frame.bodies.length != _bodies.length || named.length != _stars.length) {
+        _selected = null;
+      }
+      _stars = named;
     }
     if (old.focusBodyId != widget.focusBodyId) _center = _initialCenter();
   }
@@ -151,25 +189,34 @@ class _ActualSkyBandState extends State<ActualSkyBand>
       (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ||
       AppThemeController.instance.reduceMotionActive;
 
-  void _glideTo(double lon) {
+  void _glideTo(double lon, double lat) {
     _glide.stop();
     final by = _wrap180(lon - _center);
+    // Stay level with the ecliptic unless that would leave the target out of sight.
+    final view = _view(context.size ?? const Size(360, 220));
+    final level = view.size.height / 2 / view.ky - 4;
+    final toLat = lat.abs() < level ? 0.0 : lat.clamp(-view.maxLat, view.maxLat).toDouble();
     if (_reduceMotion) {
-      setState(() => _center = _norm360(lon));
+      setState(() {
+        _center = _norm360(lon);
+        _centerLat = toLat;
+      });
       return;
     }
     _glideFrom = _center;
     _glideBy = by;
+    _glideFromLat = _centerLat;
+    _glideByLat = toLat - _centerLat;
     _glide.forward(from: 0);
   }
 
   void _select(int? i, {bool centre = false}) {
     setState(() => _selected = i);
     if (i == null) return;
-    if (centre) _glideTo(_bodies[i].lon);
+    if (centre) _glideTo(_placeOf(i).$1, _placeOf(i).$2);
     SemanticsService.sendAnnouncement(
       View.of(context),
-      _bodies[i].spokenSummary,
+      _spokenOf(i),
       Directionality.of(context),
     );
   }
@@ -179,6 +226,26 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     setState(() => _center = _norm360(_center + _dir * steps * _span / 8));
   }
 
+  void _tilt(Size size, double steps) {
+    _glide.stop();
+    final max = _view(size).maxLat;
+    setState(() => _centerLat = (_centerLat + steps * _span / 8).clamp(-max, max));
+  }
+
+  /// The next named star in view, left to right.
+  void _nextStar(Size size, bool back) {
+    final view = _view(size);
+    final seen = [
+      for (var i = 0; i < _stars.length; i++)
+        if ((Offset.zero & size).contains(view.at(_stars[i].lon, _stars[i].lat)))
+          (_bodies.length + i, view.at(_stars[i].lon, _stars[i].lat).dx),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
+    if (seen.isEmpty) return;
+    final at = seen.indexWhere((s) => s.$1 == _selected);
+    final next = at < 0 ? (back ? seen.length - 1 : 0) : at + (back ? -1 : 1);
+    _select(seen[next % seen.length].$1);
+  }
+
   void _zoom(double factor, Size size, [double? focalX]) {
     final view = _view(size);
     final fx = focalX ?? size.width / 2;
@@ -186,14 +253,16 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     final span = (_span * factor).clamp(_minSpan, _maxSpan);
     setState(() {
       _span = span;
+      final zoomed = _view(size);
+      _centerLat = _centerLat.clamp(-zoomed.maxLat, zoomed.maxLat).toDouble();
       _center = _norm360(
-        lon - _dir * (fx - size.width / 2) * span / size.width,
+        lon - _dir * (fx - size.width / 2) / _view(size).k,
       );
     });
   }
 
   _BandView _view(Size size) =>
-      _BandView(size, _center, _span, widget.frame.bandDeg, _dir);
+      _BandView(size, _center, _span, widget.frame.bandDeg, _dir, _centerLat);
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e, Size size) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
@@ -202,6 +271,12 @@ class _ActualSkyBandState extends State<ActualSkyBand>
       _pan(size, -1);
     } else if (key == LogicalKeyboardKey.arrowRight) {
       _pan(size, 1);
+    } else if (key == LogicalKeyboardKey.arrowUp) {
+      _tilt(size, 1);
+    } else if (key == LogicalKeyboardKey.arrowDown) {
+      _tilt(size, -1);
+    } else if (key == LogicalKeyboardKey.keyN) {
+      _nextStar(size, HardwareKeyboard.instance.isShiftPressed);
     } else if (key == LogicalKeyboardKey.equal ||
         key == LogicalKeyboardKey.add ||
         key == LogicalKeyboardKey.numpadAdd) {
@@ -213,9 +288,10 @@ class _ActualSkyBandState extends State<ActualSkyBand>
       _select(null);
     } else if (key == LogicalKeyboardKey.tab && _bodies.isNotEmpty) {
       final back = HardwareKeyboard.instance.isShiftPressed;
-      final next = _selected == null
+      final sel = _selected;
+      final next = sel == null || sel >= _bodies.length
           ? (back ? _bodies.length - 1 : 0)
-          : _selected! + (back ? -1 : 1);
+          : sel + (back ? -1 : 1);
       // Past the last body Tab leaves the band, so focus is never trapped.
       if (next < 0 || next >= _bodies.length) {
         _select(null);
@@ -228,7 +304,8 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     return KeyEventResult.handled;
   }
 
-  int? _hitBody(Offset p, _BandView view) {
+  /// A body under the finger first, then a named star.
+  int? _hit(Offset p, _BandView view) {
     int? best;
     var bestD = 24.0;
     for (var i = 0; i < _bodies.length; i++) {
@@ -236,6 +313,14 @@ class _ActualSkyBandState extends State<ActualSkyBand>
       if (d < bestD) {
         bestD = d;
         best = i;
+      }
+    }
+    if (best != null) return best;
+    for (var i = 0; i < _stars.length; i++) {
+      final d = (view.at(_stars[i].lon, _stars[i].lat) - p).distance;
+      if (d < bestD) {
+        bestD = d;
+        best = _bodies.length + i;
       }
     }
     return best;
@@ -251,11 +336,11 @@ class _ActualSkyBandState extends State<ActualSkyBand>
   String _summary(_BandView view) {
     final from = view.lonAtX(widget.lonIncreasesLeft ? view.size.width : 0);
     final to = view.lonAtX(widget.lonIncreasesLeft ? 0 : view.size.width);
+    final l = appL10n();
     final held = _bodies
-        .map((b) => '${b.name} in ${b.constellation.name}')
+        .map((b) => l.skyBodyIn(localizeAstroName(l, b.name), b.constellation.name))
         .join('; ');
-    return 'Actual sky along the ecliptic, ecliptic longitude '
-        '${from.round()} to ${to.round()} degrees. $held.';
+    return l.skyBandSummary('${from.round()}', '${to.round()}', held);
   }
 
   @override
@@ -272,8 +357,7 @@ class _ActualSkyBandState extends State<ActualSkyBand>
           child: Semantics(
             container: true,
             label: _summary(view),
-            hint:
-                'Swipe up or down to move along the sky. Drag to pan, pinch to zoom.',
+            hint: appL10n().skyBandHint,
             onIncrease: () => _pan(size, 1),
             onDecrease: () => _pan(size, -1),
             child: Listener(
@@ -288,20 +372,29 @@ class _ActualSkyBandState extends State<ActualSkyBand>
               },
               child: GestureDetector(
                 onTapDown: (_) => _focus.requestFocus(),
-                onTapUp: (d) => _select(_hitBody(d.localPosition, view)),
+                onTapUp: (d) => _select(_hit(d.localPosition, view)),
                 onScaleStart: (d) {
                   _glide.stop();
                   _anchorLon = view.lonAtX(d.localFocalPoint.dx);
+                  _anchorLat =
+                      _centerLat -
+                      (d.localFocalPoint.dy - size.height / 2) / view.ky;
                   _anchorSpan = _span;
                 },
                 onScaleUpdate: (d) => setState(() {
                   _span = (_anchorSpan / d.scale).clamp(_minSpan, _maxSpan);
+                  final moved = _view(size);
+                  _centerLat =
+                      (_anchorLat +
+                              (d.localFocalPoint.dy - size.height / 2) /
+                                  moved.ky)
+                          .clamp(-moved.maxLat, moved.maxLat)
+                          .toDouble();
                   _center = _norm360(
                     _anchorLon -
                         _dir *
-                            (d.localFocalPoint.dx - size.width / 2) *
-                            _span /
-                            size.width,
+                            (d.localFocalPoint.dx - size.width / 2) /
+                            _view(size).k,
                   );
                 }),
                 child: Stack(
@@ -313,14 +406,28 @@ class _ActualSkyBandState extends State<ActualSkyBand>
                         frame: widget.frame,
                         view: view,
                         layer: layer,
+                        stars: _stars,
                         selected: sel,
                         onSelect: (i) => _select(i, centre: true),
                       ),
                     ),
+                    // A finger moving up or down scrolls the page, so tilting has buttons too.
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _tiltButton('▲', appL10n().skyLookNorth, 2, size, view),
+                          _tiltButton('▼', appL10n().skyLookSouth, -2, size, view),
+                        ],
+                      ),
+                    ),
                     if (sel != null)
                       _tooltip(
-                        _bodies[sel],
-                        view.at(_bodies[sel].lon, _bodies[sel].lat),
+                        sel,
+                        view.at(_placeOf(sel).$1, _placeOf(sel).$2),
                         size,
                       ),
                   ],
@@ -333,22 +440,81 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     );
   }
 
-  Widget _tooltip(ActualSkyBody b, Offset at, Size size) {
+  Widget _tiltButton(
+    String mark,
+    String label,
+    double steps,
+    Size size,
+    _BandView view,
+  ) {
+    final can = _centerLat * steps.sign < view.maxLat - 0.01;
+    return Semantics(
+      button: true,
+      enabled: can,
+      label: label,
+      excludeSemantics: true,
+      onTap: can ? () => _tilt(size, steps) : null,
+      child: GestureDetector(
+        key: Key(steps > 0 ? 'sky_look_north' : 'sky_look_south'),
+        behavior: HitTestBehavior.opaque,
+        onTap: can ? () => _tilt(size, steps) : null,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: Text(
+              mark,
+              style: TextStyle(
+                color: _kWhite.withValues(alpha: can ? 0.8 : 0.25),
+                fontSize: 14,
+                fontFamily: 'AstroSymbols',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _tooltip(int index, Offset at, Size size) {
     const w = 236.0;
     final left = (at.dx - w / 2)
         .clamp(4.0, math.max(4.0, size.width - w - 4))
         .toDouble();
     final below = at.dy < size.height / 2;
-    final n = b.nearestNeighbour;
-    final boundary = n == null
-        ? null
-        : b.nearBoundary
-        ? 'Near the boundary with ${n.name} (${b.boundaryDistDeg.toStringAsFixed(1)}°)'
-        : '${b.boundaryDistDeg.toStringAsFixed(1)}° from the ${n.name} boundary';
     final small = TextStyle(
       color: _kWhite.withValues(alpha: 0.78),
       fontSize: 12,
     );
+    final l = appL10n();
+    String raDec(double ra, double dec) =>
+        l.skyRaDec(_hms(ra), '${formatDecimal(dec, 2)}°');
+    final String title;
+    final List<String> lines;
+    VoidCallback? open;
+    String? openLabel;
+    if (index < _bodies.length) {
+      final b = _bodies[index];
+      final n = b.nearestNeighbour;
+      final deg = formatDecimal(b.boundaryDistDeg, 1);
+      title = l.skyBodyIn(localizeAstroName(l, b.name), b.constellation.name);
+      lines = [
+        raDec(b.ra, b.dec),
+        if (n != null)
+          b.nearBoundary
+              ? l.skyNearBoundary(n.name, deg)
+              : l.skyFromBoundary(deg, n.name),
+        l.skyEclipticLatitude(formatDecimal(b.lat.abs(), 1)),
+      ];
+    } else {
+      final s = _stars[index - _bodies.length];
+      title = l.skyBodyIn(s.name, _constellationName(widget.frame, s.con));
+      lines = [raDec(s.ra, s.dec), l.skyStarMag(formatDecimal(s.mag, 1))];
+      if (widget.onOpenStar != null) {
+        open = () => widget.onOpenStar!(s.key);
+        openLabel = l.skyOpenStar(s.name);
+      }
+    }
     return Positioned(
       left: left,
       top: below ? at.dy + 18 : null,
@@ -368,24 +534,35 @@ class _ActualSkyBandState extends State<ActualSkyBand>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '${b.name} in ${b.constellation.name}',
+                title,
                 style: const TextStyle(
                   color: _kWhite,
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                 ),
               ),
-              if (boundary != null) Text(boundary, style: small),
-              const SizedBox(height: 4),
-              Text(
-                'Ecliptic ${b.lon.toStringAsFixed(2)}°, '
-                'latitude ${b.lat.toStringAsFixed(2)}°',
-                style: small,
-              ),
-              Text(
-                'RA ${_hms(b.ra)}, Dec ${b.dec.toStringAsFixed(2)}°',
-                style: small,
-              ),
+              for (final t in lines) Text(t, style: small),
+              if (open != null)
+                Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    key: const Key('sky_open_star'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: open,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        openLabel!,
+                        style: const TextStyle(
+                          color: _kEcliptic,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -398,6 +575,15 @@ class _ActualSkyBandState extends State<ActualSkyBand>
     return '${totalMin ~/ 60}h ${(totalMin % 60).toString().padLeft(2, '0')}m';
   }
 }
+
+String _constellationName(ActualSkyFrame f, String abbr) =>
+    f.labels.where((l) => l.abbr == abbr).firstOrNull?.name ?? abbr;
+
+String _spokenStar(ActualSkyFrame f, ActualSkyStar s) => appL10n().skyStarSpoken(
+  s.name,
+  _constellationName(f, s.con),
+  formatDecimal(s.mag, 1),
+);
 
 /// Stars, boundaries, figures, labels and the longitude scale, recorded once
 /// per frame and scale; panning only translates it.
@@ -494,9 +680,10 @@ class _StaticLayer {
       canvas.drawCircle(o, r, Paint()..color = _kStar.withValues(alpha: 0.92));
     }
 
+    final taken = <Rect>[];
     for (final l in frame.labels) {
       final hot = held.contains(l.abbr);
-      _text(
+      taken.add(_text(
         canvas,
         l.name.toUpperCase(),
         p(l.lon, l.lat),
@@ -506,14 +693,48 @@ class _StaticLayer {
         size: hot ? 11 : 10,
         bold: hot,
         spacing: 1.6,
-      );
+      ));
+    }
+
+    // Names of the fixed stars, brightest first; one that would cover another waits for a zoom.
+    final named = frame.stars.where((s) => s.catalogue).toList()
+      ..sort((a, b) => a.mag.compareTo(b.mag));
+    for (final s in named) {
+      final tp = _layout(s.name, color: _kStar.withValues(alpha: 0.85), size: 10.5);
+      final at = p(s.lon, s.lat) + Offset(6, -tp.height / 2);
+      final box = (at & tp.size).inflate(2);
+      if (taken.any(box.overlaps)) continue;
+      taken.add(box);
+      tp.paint(canvas, at);
     }
 
     return _StaticLayer(frame, k, ky, h, dir, rec.endRecording());
   }
 }
 
-void _text(
+TextPainter _layout(
+  String s, {
+  required Color color,
+  double size = 10,
+  bool bold = false,
+  double spacing = 0,
+  String? family,
+}) => TextPainter(
+  text: TextSpan(
+    text: s,
+    style: TextStyle(
+      color: color,
+      fontSize: size,
+      fontFamily: family,
+      letterSpacing: spacing,
+      fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+    ),
+  ),
+  textDirection: TextDirection.ltr,
+)..layout();
+
+/// Draws [s] centred on [c] and returns the box it fills.
+Rect _text(
   Canvas canvas,
   String s,
   Offset c, {
@@ -523,26 +744,24 @@ void _text(
   double spacing = 0,
   String? family,
 }) {
-  final tp = TextPainter(
-    text: TextSpan(
-      text: s,
-      style: TextStyle(
-        color: color,
-        fontSize: size,
-        fontFamily: family,
-        letterSpacing: spacing,
-        fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+  final tp = _layout(
+    s,
+    color: color,
+    size: size,
+    bold: bold,
+    spacing: spacing,
+    family: family,
+  );
+  final at = c - Offset(tp.width / 2, tp.height / 2);
+  tp.paint(canvas, at);
+  return at & tp.size;
 }
 
 class _BandPainter extends CustomPainter {
   final ActualSkyFrame frame;
   final _BandView view;
   final _StaticLayer layer;
+  final List<ActualSkyStar> stars;
   final int? selected;
   final ValueChanged<int> onSelect;
 
@@ -550,6 +769,7 @@ class _BandPainter extends CustomPainter {
     required this.frame,
     required this.view,
     required this.layer,
+    required this.stars,
     required this.selected,
     required this.onSelect,
   });
@@ -570,13 +790,14 @@ class _BandPainter extends CustomPainter {
     canvas.clipRect(rect);
     // Glow of the zodiacal band, then the ecliptic itself.
     final band = view.ky * 8;
+    final ecliptic = view.at(view.centerLon, 0).dy;
     canvas.drawRect(
-      Rect.fromLTWH(0, size.height / 2 - band, size.width, band * 2),
+      Rect.fromLTWH(0, ecliptic - band, size.width, band * 2),
       Paint()..color = _kEcliptic.withValues(alpha: 0.035),
     );
     canvas.drawLine(
-      Offset(0, size.height / 2),
-      Offset(size.width, size.height / 2),
+      Offset(0, ecliptic),
+      Offset(size.width, ecliptic),
       Paint()
         ..color = _kEcliptic.withValues(alpha: 0.45)
         ..strokeWidth = 1,
@@ -591,9 +812,22 @@ class _BandPainter extends CustomPainter {
           hi = math.max(x, x + view.dir * full);
       if (hi < -200 || lo > size.width + 200) continue;
       canvas.save();
-      canvas.translate(x, 0);
+      canvas.translate(x, view.centerLat * view.ky);
       canvas.drawPicture(layer.picture);
       canvas.restore();
+    }
+
+    final sel = selected;
+    if (sel != null && sel >= frame.bodies.length) {
+      final s = stars[sel - frame.bodies.length];
+      canvas.drawCircle(
+        view.at(s.lon, s.lat),
+        10,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = _kWhite.withValues(alpha: 0.9),
+      );
     }
 
     for (var i = 0; i < frame.bodies.length; i++) {
@@ -652,6 +886,7 @@ class _BandPainter extends CustomPainter {
       old.layer != layer ||
       old.selected != selected ||
       old.view.centerLon != view.centerLon ||
+      old.view.centerLat != view.centerLat ||
       old.view.spanDeg != view.spanDeg;
 
   @override
@@ -659,15 +894,16 @@ class _BandPainter extends CustomPainter {
 
   @override
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
+    final l10n = appL10n();
     final nodes = <CustomPainterSemantics>[];
     for (var i = 0; i < frame.bodies.length; i++) {
       final b = frame.bodies[i];
       final o = view.at(b.lon, b.lat);
-      final off = o.dx < 0
-          ? ', off to the left'
+      final label = o.dx < 0
+          ? l10n.skyOffLeft(b.spokenSummary)
           : o.dx > size.width
-          ? ', off to the right'
-          : '';
+          ? l10n.skyOffRight(b.spokenSummary)
+          : b.spokenSummary;
       final x = o.dx.clamp(12.0, size.width - 12.0);
       final y = o.dy.clamp(12.0, size.height - 12.0);
       nodes.add(
@@ -675,7 +911,7 @@ class _BandPainter extends CustomPainter {
           key: ValueKey('sky-body-${b.id}'),
           rect: Rect.fromCenter(center: Offset(x, y), width: 24, height: 24),
           properties: SemanticsProperties(
-            label: '${b.spokenSummary}$off',
+            label: label,
             selected: i == selected,
             button: true,
             onTap: () => onSelect(i),
@@ -684,9 +920,26 @@ class _BandPainter extends CustomPainter {
         ),
       );
     }
+    for (var i = 0; i < stars.length; i++) {
+      final o = view.at(stars[i].lon, stars[i].lat);
+      if (!(Offset.zero & size).contains(o)) continue;
+      nodes.add(
+        CustomPainterSemantics(
+          key: ValueKey('sky-star-${stars[i].key}'),
+          rect: Rect.fromCenter(center: o, width: 24, height: 24),
+          properties: SemanticsProperties(
+            label: _spokenStar(frame, stars[i]),
+            selected: frame.bodies.length + i == selected,
+            button: true,
+            onTap: () => onSelect(frame.bodies.length + i),
+            textDirection: TextDirection.ltr,
+          ),
+        ),
+      );
+    }
     final held = <String, List<String>>{};
     for (final b in frame.bodies) {
-      (held[b.constellation.abbr] ??= []).add(b.name);
+      (held[b.constellation.abbr] ??= []).add(localizeAstroName(l10n, b.name));
     }
     for (final l in frame.labels) {
       final o = view.at(l.lon, l.lat);
@@ -698,8 +951,8 @@ class _BandPainter extends CustomPainter {
           rect: Rect.fromCenter(center: o, width: 80, height: 18),
           properties: SemanticsProperties(
             label: names == null
-                ? '${l.name}, constellation'
-                : '${l.name}, constellation, holds ${names.join(' and ')}',
+                ? l10n.skyConstellation(l.name)
+                : l10n.skyConstellationHolds(l.name, names.join(l10n.skyAnd)),
             textDirection: TextDirection.ltr,
           ),
         ),

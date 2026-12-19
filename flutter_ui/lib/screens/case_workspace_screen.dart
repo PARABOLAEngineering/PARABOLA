@@ -700,6 +700,7 @@ class _CaseWorkspaceScreenState extends State<CaseWorkspaceScreen>
       'hsys': ch['hsys'] ?? 'W',
       if (ch['siderealAyanamsa'] != null)
         'siderealAyanamsa': (ch['siderealAyanamsa'] as num).toInt(),
+      if (ch['zodiacMode'] != null) 'zodiacMode': ch['zodiacMode'],
       'sparseQuery': _chartRecordToQuery(ch),
       'caseId': _caseId,
       'chartId': ch['id'],

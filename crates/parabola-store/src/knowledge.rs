@@ -1062,8 +1062,8 @@ const ARTICLES: &[ArticleDef] = &[
         subtitle: "The constellation the Sun crosses every December, and why the zodiac leaves it out",
         symbol: "⛎",
         astronomy: "The zodiac's twelve signs are equal 30° slices of the ecliptic, counted from the March equinox (tropical) or from a fixed star (sidereal). The constellations are something else: 88 regions of sky with uneven borders, fixed by the International Astronomical Union in 1930 (Delporte) as lines of constant right ascension and declination for the year 1875. The ecliptic passes through thirteen of them. The Sun spends about 18 days in Ophiuchus, the Serpent-Bearer (roughly 29 November to 17 December today), only about a week in Scorpius, and about 45 days in Virgo. Because the Moon and planets wander a few degrees from the ecliptic, they also pass through Cetus, Orion, Sextans, Corvus, Crater, Scutum, Serpens and others. Precession moves the equinox about 1° every 72 years, so the thirty-degree signs and the constellations that once matched their names have drifted almost a full sign apart.",
-        astrology: "PARABOLA's tropical and sidereal zodiacs keep twelve equal signs on purpose: rulerships, dignities, bounds, decans, whole-sign houses, lots, nakshatras and vargas are all built on that equal division, and none of them has a traditional meaning for Ophiuchus or for unequal constellations. Actual-Sky mode is a separate, experimental view for people who want to see the sky itself. Each body is placed in the IAU constellation its apparent position falls in at the chart's moment, using the official boundaries, and the wheel is replaced by a map of the ecliptic band. Techniques that depend on 30° signs are shown as not defined in that mode rather than adapted. Aspects, declinations, midpoints and quadrant houses still apply, because they don't depend on signs. Any meaning you read into a constellation placement is your own exploration, not an established method.",
-        preparation_notes: "Actual-Sky mode is hidden by default. Switch it on below to add \"Actual sky (experimental)\" to the chart settings and an \"Actual sky\" view to the chart screen. Switching it off returns your default chart settings to the tropical wheel.",
+        astrology: "PARABOLA's tropical and sidereal zodiacs keep twelve equal signs on purpose: rulerships, dignities, bounds, decans, whole-sign houses, lots, nakshatras and vargas are all built on that equal division, and none of them has a traditional meaning for Ophiuchus or for unequal constellations. The Sky view is for people who want to see the sky itself, as astronomical and true-sky astrologers do. Each body is placed in the IAU constellation its apparent position falls in at the chart's moment, using the official boundaries, and the wheel is replaced by a map of the ecliptic band. Techniques that depend on 30° signs are shown as not defined in that mode rather than adapted. Aspects are measured as the real angle between two bodies in the sky, latitude included, and positions are the ones seen from the chart's place. Declinations, midpoints and quadrant houses still apply, because they don't depend on signs. Any meaning you read into a constellation placement is your own exploration, not an established method.",
+        preparation_notes: "Open any chart and choose Sky above the wheel to see its planets among the real constellations and fixed stars. To read every new chart that way, pick Actual sky as the zodiac in Chart defaults.",
         keywords: &[
             "Ophiuchus",
             "13th sign",
@@ -2246,6 +2246,7 @@ const ARTICLES: &[ArticleDef] = &[
             "Chandra",
         ],
         related_slugs: &[
+            "kb://mansions/overview",
             "kb://bodies/moon",
             "kb://traditions/ayanamsa-sidereal-zodiac",
             "kb://traditions/vimshottari-dasha",
@@ -6012,6 +6013,7 @@ fn all_merged_articles_in_root(vault_root: &Path) -> Vec<KnowledgeArticle> {
         .chain(sabians.iter().cloned())
         .chain(crate::knowledge_gemstones::articles().iter().cloned())
         .chain(crate::knowledge_stars::articles().iter().cloned())
+        .chain(crate::knowledge_mansions::articles().iter().cloned())
         .chain(crate::kb_index::guide_articles().iter().cloned())
         .chain(adjacent_articles);
     for mut art in builtins {
@@ -6254,7 +6256,9 @@ fn resolve_builtin_by_canonical(canonical: &str) -> Option<KnowledgeArticle> {
     if let Some(gem) = crate::knowledge_gemstones::get(canonical) {
         return Some(gem);
     }
-    crate::knowledge_stars::get(canonical).or_else(|| crate::kb_index::guide_article(canonical))
+    crate::knowledge_stars::get(canonical)
+        .or_else(|| crate::knowledge_mansions::get(canonical))
+        .or_else(|| crate::kb_index::guide_article(canonical))
 }
 
 pub(crate) fn get_knowledge_article_in_root(

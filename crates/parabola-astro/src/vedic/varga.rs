@@ -361,7 +361,7 @@ pub fn project_analysis_to_varga(
         })
         .collect();
 
-    let aspects = crate::chart_calc::compute_chart_aspects(&planets, &[], opts);
+    let aspects = crate::chart_calc::compute_chart_aspects(&planets, &[], opts, false);
     let mp_count = if planets.len() <= 14 { planets.len() } else { 11 };
     let midpoints = crate::chart_calc::compute_analyzed_midpoints(
         planets.iter().take(mp_count).map(|p| (p.name.as_str(), p.lon)),

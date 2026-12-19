@@ -1,0 +1,21 @@
+{
+  "skyZodiacHint": "Constelaciones reales, posiciones verdaderas vistas desde el lugar y las estrellas fijas.",
+  "skyBodyIn": "{body} en {constellation}",
+  "skyNearBoundary": "Cerca del límite con {constellation} ({deg}°)",
+  "skyFromBoundary": "A {deg}° del límite de {constellation}",
+  "skySpokenBoundary": "{base}, a {deg} grados del límite de {constellation}",
+  "skyRaDec": "AR {ra}, dec. {dec}",
+  "skyEclipticLatitude": "A {deg}° de la eclíptica",
+  "skyStarMag": "Estrella fija, magnitud {mag}",
+  "skyStarSpoken": "{star}, estrella fija en {constellation}, magnitud {mag}",
+  "skyOpenStar": "Leer sobre {star}",
+  "skyBandSummary": "Cielo real, de {from} a {to} grados a lo largo de la eclíptica. {held}.",
+  "skyBandHint": "Desliza arriba o abajo para recorrer el cielo. Arrastra para mover, pellizca para ampliar. Pulsa N para la siguiente estrella con nombre.",
+  "skyOffLeft": "{label}, fuera de la vista a la izquierda",
+  "skyOffRight": "{label}, fuera de la vista a la derecha",
+  "skyConstellation": "{constellation}, constelación",
+  "skyConstellationHolds": "{constellation}, constelación, contiene {bodies}",
+  "skyAnd": " y ",
+  "skyLookNorth": "Mirar más al norte",
+  "skyLookSouth": "Mirar más al sur"
+}

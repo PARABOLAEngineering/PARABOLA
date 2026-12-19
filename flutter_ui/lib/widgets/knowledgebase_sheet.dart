@@ -657,6 +657,27 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               '${e.$1}: ${field(e.$2, 'name')}. ${field(e.$2, 'role')}'
                   '${field(e.$2, 'source').isEmpty ? '' : ' (${field(e.$2, 'source')})'}',
         ].join('\n\n');
+        final mansionNatal = field(expansion, 'natal');
+        final mansionTiming = [
+          for (final e in [
+            (l10n.kbMansionFavours, expansion?['favours']),
+            (l10n.kbMansionAvoid, expansion?['avoid']),
+          ])
+            if (e.$2 case final List items when items.isNotEmpty)
+              [e.$1, for (final i in items) '• $i'].join('\n'),
+        ].join('\n\n');
+        final tal = (expansion?['talisman'] as Map?);
+        final mansionTalisman = [
+          for (final e in [
+            (l10n.kbMansionPurpose, field(tal, 'purpose')),
+            (l10n.kbMansionImage, field(tal, 'image')),
+            (l10n.kbMansionMaterial, field(tal, 'material')),
+            (l10n.kbMansionIncense, field(tal, 'incense')),
+            (l10n.kbMansionSpirit, field(tal, 'spirit')),
+          ])
+            if (e.$2.isNotEmpty) '${e.$1}: ${e.$2}',
+          if (field(tal, 'source').isNotEmpty) field(tal, 'source'),
+        ].join('\n\n');
         final yearAge = parseYearOfLifeAge(slug);
         final isYearArticle = art['category'] == 'years_of_life';
         final sabianIdx = parseSabianSlugIndex(slug);
@@ -665,6 +686,7 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
         final isSignArticle = art['category'] == 'signs';
         final decIdx = parseDecanSlugIndex(slug);
         final isDecanArticle = art['category'] == 'decans';
+        final mansionIdx = parseMansionSlugIndex(slug);
         final nakIdx = parseNakshatraSlugIndex(slug);
         final isNakArticle = art['category'] == 'nakshatras';
         final houseIdx = parseHouseSlugIndex(slug);
@@ -1067,6 +1089,17 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               ]);
             }(),
           ],
+          if (mansionIdx != null)
+            _buildArticleStepBar([
+              for (final (key, i) in [('prev', (mansionIdx + 27) % 28), ('next', (mansionIdx + 1) % 28)])
+                (
+                  key: Key('kb_mansion_${key}_btn'),
+                  label: key == 'prev'
+                      ? '‹ ${kMansionKbCatalog[i].name}'
+                      : '${kMansionKbCatalog[i].name} ›',
+                  slug: kMansionKbCatalog[i].slugUri,
+                ),
+            ]),
           if (nakIdx != null) ...[
             () {
               final prevIdx = (nakIdx + 26) % 27;
@@ -1216,6 +1249,19 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               },
             ),
           ],
+          for (final (key, title, icon, body) in [
+            ('natal', l10n.kbSectionMansionNatal, PIcons.auto_awesome_rounded, mansionNatal),
+            ('timing', l10n.kbSectionMansionTiming, PIcons.visibility_outlined, mansionTiming),
+          ])
+            if (body.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              _SectionCard(
+                key: Key('kb_section_mansion_$key'),
+                title: title,
+                icon: icon,
+                body: body,
+              ),
+            ],
           if (disambiguation.isNotEmpty || ambiguities.isNotEmpty) ...[
             const SizedBox(height: 10),
             _SectionCard(
@@ -1249,6 +1295,15 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               title: l10n.kbSectionStarContacts,
               icon: PIcons.auto_awesome_rounded,
               body: starContacts,
+            ),
+          ],
+          if (mansionTalisman.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _SectionCard(
+              key: const Key('kb_section_mansion_talisman'),
+              title: l10n.kbSectionStarMagic,
+              icon: PIcons.auto_stories_rounded,
+              body: mansionTalisman,
             ),
           ],
           if (starMagic.isNotEmpty) ...[
@@ -1723,6 +1778,7 @@ class _KnowledgebaseBrowserViewState extends State<KnowledgebaseBrowserView> {
             ('signs', 'Zodiac Signs (12)'),
             ('decans', 'Decans / Faces (36)'),
             ('stars', 'Fixed Stars'),
+            ('mansions', 'Lunar Mansions (28)'),
             ('nakshatras', 'Nakshatras (27)'),
             ('houses', 'Houses / Bhavas (12)'),
             ('bodies', 'Celestial Bodies (NASA)'),
@@ -2328,14 +2384,6 @@ typedef ExperimentUnlockText = ({
 
 /// The only way into the hidden modes: a card at the end of one article each.
 final Map<String, ExperimentUnlockText> kExperimentUnlockArticles = {
-  'kb://astronomy/where-is-ophiuchus': (
-    id: 'actual_sky',
-    blurb: (l) => l.toolExpActualSkyBlurb,
-    turnOn: (l) => l.toolExpActualSkyTurnOn,
-    turnOff: (l) => l.toolExpActualSkyTurnOff,
-    onMessage: (l) => l.toolExpActualSkyOnMessage,
-    offMessage: (l) => l.toolExpActualSkyOffMessage,
-  ),
   'kb://traditions/human-design': (
     id: 'human_design',
     blurb: (l) => l.toolExpHumanDesignBlurb,

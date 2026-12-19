@@ -293,7 +293,7 @@
   "setCdSidereal": "Sideral",
   "setCdDraconic": "Dracónico (0°♈ = Nodo)",
   "setCdCustomOffset": "Desfase personalizado °",
-  "setCdActualSky": "Cielo real (experimental)",
+  "setCdActualSky": "Cielo real",
   "setCdAyanamsa": "Ayanamsa (47 opciones integradas)",
   "setCdPrecessionPreset": "Preajuste de precesión y marco de referencia",
   "setCdSecFrame": "2. MARCO ASTRONÓMICO Y MECÁNICAS POCO COMUNES",

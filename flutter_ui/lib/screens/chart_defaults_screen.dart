@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
+import '../data/zodiac_kb_catalog.dart';
 import '../theme.dart';
 import '../widgets/investigator_profile_sheet.dart';
 import '../widgets/ios_chrome.dart';
@@ -518,6 +519,8 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                                   zodiacRingStyle: defs.zodiacRingStyle,
                                   showNakshatras: defs.showNakshatrasDefault ||
                                       defs.zodiacRingStyle == 'nakshatras',
+                                  mansionStarts: mansionStarts(
+                                      defs.lunarMansions, jdUt: 2451545.0),
                                   degreeLabelPrecision:
                                       defs.degreeLabelPrecision,
                                   planetGlyphSpreadDeg:
@@ -673,10 +676,9 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       options: [
                         ('tropical', _l.setCdTropical),
                         ('sidereal', _l.setCdSidereal),
+                        ('actual_sky', _l.setCdActualSky),
                         ('draconic', _l.setCdDraconic),
                         ('custom_offset', _l.setCdCustomOffset),
-                        if (ctrl.isExperimentUnlocked('actual_sky'))
-                          ('actual_sky', _l.setCdActualSky),
                       ],
                       onSelected: (v) => _update(defs.copyWith(zodiacMode: v)),
                     ),
@@ -1545,6 +1547,30 @@ class _ChartDefaultsScreenState extends State<ChartDefaultsScreen> {
                       value: defs.showNakshatrasDefault,
                       onChanged: (v) =>
                           _update(defs.copyWith(showNakshatrasDefault: v)),
+                    ),
+                    _chipGroup<String>(
+                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+                      title: _l.setCdMansions,
+                      selectedValue: defs.lunarMansions,
+                      keyOf: (v) => Key('chart_defaults_mansions_$v'),
+                      options: [
+                        ('off', _l.setCdMansionsOff),
+                        ('equal', _l.setCdMansionsEqual),
+                        ('stars', _l.setCdMansionsStars),
+                      ],
+                      onSelected: (v) =>
+                          _update(defs.copyWith(lunarMansions: v)),
+                      footer: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () => showKnowledgebaseArticleSheet(
+                            context,
+                            slug: 'kb://mansions/overview',
+                          ),
+                          icon: const Icon(PIcons.menu_book_outlined, size: 15),
+                          label: Text(_l.setCdWhatMansions),
+                        ),
+                      ),
                     ),
                     _switchRow(
                       key: const Key('chart_defaults_rx_badge_switch'),

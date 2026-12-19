@@ -257,6 +257,7 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
         'lon': ?lon,
         'hsys': _hsys,
         if (_zodiacMode == 'sidereal') 'siderealAyanamsa': _ayanamsaId,
+        if (_zodiacMode == 'actual_sky') 'zodiacMode': _zodiacMode,
       };
 
       final nextActive = (_secondaryLanguage != null &&
@@ -894,9 +895,10 @@ class _InvestigatorProfileSheetState extends State<_InvestigatorProfileSheet> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final zm in const [
+                for (final zm in [
                   ('tropical', 'Tropical'),
                   ('sidereal', 'Sidereal'),
+                  ('actual_sky', l10nOf(context).setCdActualSky),
                   ('draconic', 'Draconic'),
                 ])
                   ChoiceChip(

@@ -892,6 +892,14 @@ pub fn builtin_chart_settings_presets() -> Vec<ChartSettingsPresetInfo> {
         ..DefaultChartSettings::default()
     };
 
+    let actual_sky = DefaultChartSettings {
+        house_system: "P".to_string(),
+        zodiac_mode: "actual_sky".to_string(),
+        chart_style: "actual_sky".to_string(),
+        show_fixed_stars_default: true,
+        ..DefaultChartSettings::default()
+    };
+
     let modern = DefaultChartSettings {
         house_system: "P".to_string(),
         zodiac_mode: "tropical".to_string(),
@@ -972,6 +980,14 @@ pub fn builtin_chart_settings_presets() -> Vec<ChartSettingsPresetInfo> {
                 .to_string(),
             badge: "SIDEREAL".to_string(),
             settings: vedic,
+        },
+        ChartSettingsPresetInfo {
+            id: "actual_sky".to_string(),
+            name: "Actual Sky".to_string(),
+            subtitle: "Real constellations and fixed stars, true positions from the birthplace"
+                .to_string(),
+            badge: "SKY".to_string(),
+            settings: actual_sky,
         },
         ChartSettingsPresetInfo {
             id: "modern_psychological".to_string(),
@@ -2676,7 +2692,7 @@ pub(crate) fn set_default_chart_settings_in_root(
 ) -> Result<UiPreferencesPayload, String> {
     let mut store = load_store_file_in_root(vault_root);
     store.default_chart_settings =
-        lock_chart_settings(settings.sanitized(), &effective_unlocks(&store.unlocked_experiments));
+        settings.sanitized();
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
 }
@@ -2807,7 +2823,7 @@ pub(crate) fn reset_default_chart_settings_in_root(
 }
 
 /// Modes kept out of every menu until the user opens their article and switches them on.
-pub const HIDDEN_EXPERIMENTS: &[&str] = &["actual_sky", "human_design", "tarot", "numerology"];
+pub const HIDDEN_EXPERIMENTS: &[&str] = &["human_design", "tarot", "numerology"];
 
 /// Debug Flutter builds turn this on at start-up so testers see every gated
 /// feature without walking the unlocks. Never persisted: release builds and the
@@ -2861,9 +2877,6 @@ pub(crate) fn set_experiment_unlocked_in_root(
     store.unlocked_experiments.retain(|e| e != id);
     if unlocked {
         store.unlocked_experiments.push(id.to_string());
-    } else {
-        store.default_chart_settings =
-            lock_chart_settings(store.default_chart_settings, &store.unlocked_experiments);
     }
     save_store_file_in_root(vault_root, &store)?;
     Ok(materialize_payload(&store))
@@ -2871,19 +2884,6 @@ pub(crate) fn set_experiment_unlocked_in_root(
 
 pub fn set_experiment_unlocked(id: &str, unlocked: bool) -> Result<UiPreferencesPayload, String> {
     set_experiment_unlocked_in_root(&resolve_vault_root_dir(), id, unlocked)
-}
-
-/// Locked modes fall back to the tropical wheel, so a stale setting can't reach them.
-fn lock_chart_settings(mut s: DefaultChartSettings, unlocked: &[String]) -> DefaultChartSettings {
-    if !unlocked.iter().any(|e| e == "actual_sky") {
-        if s.zodiac_mode == "actual_sky" {
-            s.zodiac_mode = "tropical".to_string();
-        }
-        if s.chart_style == "actual_sky" {
-            s.chart_style = "western_wheel".to_string();
-        }
-    }
-    s
 }
 
 pub fn set_user_location_in_root(
@@ -3618,7 +3618,7 @@ mod tests {
                 .promoted_asteroid_body_ids
                 .is_empty()
         );
-        assert_eq!(initial.chart_settings_presets.len(), 7);
+        assert_eq!(initial.chart_settings_presets.len(), 8);
         assert!(!initial.investigator_profile.prompt_completed);
         assert!(!initial.investigator_profile.welcome_completed);
 

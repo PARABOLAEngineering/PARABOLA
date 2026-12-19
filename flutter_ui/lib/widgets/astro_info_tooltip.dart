@@ -9,6 +9,7 @@ import 'ios_chrome.dart';
 import 'knowledgebase_sheet.dart';
 import 'nakshatra_pictograms.dart';
 import '../icons/parabola_icons.dart';
+import '../l10n/astro_names.dart';
 import '../l10n/locale_format.dart';
 import '../l10n/parabola_l10n.dart';
 import '../design_tokens.dart';
@@ -998,6 +999,46 @@ void showDecanTooltipPopover(
       'Drekkana D-3 / Triplicity: ${d.d3Sign.glyph} ${d.d3Sign.name} (Lord: ${d.d3Sign.traditionalRuler})',
     ],
     secondaryLink: (label: 'Open ${s.name}', slug: s.slugUri),
+  );
+}
+
+String mansionHoverSummary(AppLocalizations l, int mansionIndex) {
+  final m = kMansionKbCatalog[mansionIndex];
+  return '${l.chartMansionTitle(m.name, '${m.number}')}: ${m.summary}';
+}
+
+/// [natal] shows the reading for a Moon that is in this mansion at birth;
+/// otherwise the mansion's own short description.
+void showMansionTooltipPopover(
+  BuildContext context,
+  int mansionIndex, {
+  required List<double> starts,
+  bool natal = false,
+}) {
+  final l = l10nOf(context);
+  final m = kMansionKbCatalog[mansionIndex];
+  String at(double lon) {
+    final min = (lon * 60.0 + 1e-6).floor() % 21600;
+    final sign = localizeAstroName(l, kZodiacSignKbCatalog[min ~/ 1800].name);
+    return '${min % 1800 ~/ 60}°${(min % 60).toString().padLeft(2, '0')}′ $sign';
+  }
+
+  _showRichKbTooltipPopover(
+    context: context,
+    title: l.chartMansionTitle(m.name, '${m.number}'),
+    summary: natal ? m.natal : m.summary,
+    kbSlug: m.slugUri,
+    accentColor: AppTheme.primary,
+    leadingIcon: Text('☽',
+        style: TextStyle(
+            color: AppTheme.primary, fontSize: 20, fontFamily: 'AstroSymbols')),
+    bulletFacts: [
+      '${m.arabic} · ${m.meaning}',
+      l.chartMansionSpan(
+          at(starts[mansionIndex]), at(starts[(mansionIndex + 1) % 28])),
+      l.chartMansionStar(m.star),
+    ],
+    secondaryLink: (label: l.chartMansionsAll, slug: 'kb://mansions/overview'),
   );
 }
 

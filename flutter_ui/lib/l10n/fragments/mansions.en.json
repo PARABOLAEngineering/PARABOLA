@@ -1,0 +1,64 @@
+{
+  "chartMansions": "Mansions",
+  "chartMansionsSemantic": "Lunar mansions, the Moon's 28 stations",
+  "chartMansionsEqual": "Equal",
+  "chartMansionsEqualSemantic": "28 equal mansions counted from 0° Aries",
+  "chartMansionsStars": "By the stars",
+  "chartMansionsStarsSemantic": "Mansions measured from their marker stars",
+  "chartMansionsAll": "All 28",
+  "chartMansionTitle": "{name} · mansion {number}",
+  "@chartMansionTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMoonMansion": "Moon in {name}, lunar mansion {number}",
+  "@chartMoonMansion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMansionSpan": "From {from} to {to}",
+  "@chartMansionSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMansionStar": "Marker star: {star}",
+  "@chartMansionStar": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "setCdMansions": "Lunar Mansions on New Charts",
+  "setCdMansionsOff": "Off",
+  "setCdMansionsEqual": "28 equal parts",
+  "setCdMansionsStars": "By their stars",
+  "setCdWhatMansions": "What are lunar mansions?",
+  "kbSectionMansionNatal": "Born with the Moon here",
+  "kbSectionMansionTiming": "Choosing times",
+  "kbMansionFavours": "Good for",
+  "kbMansionAvoid": "Best avoided",
+  "kbMansionPurpose": "Purpose",
+  "kbMansionImage": "Image",
+  "kbMansionMaterial": "Material",
+  "kbMansionIncense": "Incense",
+  "kbMansionSpirit": "Lord of the mansion"
+}

@@ -2048,6 +2048,7 @@ class ParabolaBridge {
     bool topocentric = false,
     List<int>? bodyIds,
     double? bandDeg,
+    bool bodiesOnly = false,
   }) =>
       _dispatchMap(
         {
@@ -2058,6 +2059,7 @@ class ParabolaBridge {
             'topocentric': topocentric,
             'body_ids': ?bodyIds,
             'band_deg': ?bandDeg,
+            'bodies_only': bodiesOnly,
           },
         },
         'ActualSkyFrame',

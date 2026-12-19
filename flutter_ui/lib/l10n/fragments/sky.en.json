@@ -1,0 +1,152 @@
+{
+  "skyZodiacHint": "Real constellations, true positions seen from the place, and the fixed stars.",
+  "skyBodyIn": "{body} in {constellation}",
+  "@skyBodyIn": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyNearBoundary": "Near the boundary with {constellation} ({deg}°)",
+  "@skyNearBoundary": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyFromBoundary": "{deg}° from the {constellation} boundary",
+  "@skyFromBoundary": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skySpokenBoundary": "{base}, {deg} degrees from the {constellation} boundary",
+  "@skySpokenBoundary": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyRaDec": "RA {ra}, Dec {dec}",
+  "@skyRaDec": {
+    "placeholders": {
+      "ra": {
+        "type": "String"
+      },
+      "dec": {
+        "type": "String"
+      }
+    }
+  },
+  "skyEclipticLatitude": "{deg}° from the ecliptic",
+  "@skyEclipticLatitude": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyStarMag": "Fixed star, magnitude {mag}",
+  "@skyStarMag": {
+    "placeholders": {
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "skyStarSpoken": "{star}, fixed star in {constellation}, magnitude {mag}",
+  "@skyStarSpoken": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "constellation": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "skyOpenStar": "Read about {star}",
+  "@skyOpenStar": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "skyBandSummary": "Actual sky, from {from} to {to} degrees along the ecliptic. {held}.",
+  "@skyBandSummary": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "held": {
+        "type": "String"
+      }
+    }
+  },
+  "skyBandHint": "Swipe up or down to move along the sky. Drag to pan, pinch to zoom. Press N for the next named star.",
+  "skyOffLeft": "{label}, off to the left",
+  "@skyOffLeft": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "skyOffRight": "{label}, off to the right",
+  "@skyOffRight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "skyConstellation": "{constellation}, constellation",
+  "@skyConstellation": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      }
+    }
+  },
+  "skyConstellationHolds": "{constellation}, constellation, holds {bodies}",
+  "@skyConstellationHolds": {
+    "placeholders": {
+      "constellation": {
+        "type": "String"
+      },
+      "bodies": {
+        "type": "String"
+      }
+    }
+  },
+  "skyAnd": " and ",
+  "skyLookNorth": "Look further north",
+  "skyLookSouth": "Look further south"
+}

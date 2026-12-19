@@ -543,6 +543,7 @@ class _PlanetInspectorCard extends StatefulWidget {
   final List<Map<String, dynamic>> aspects;
   final Map<String, dynamic>? activeDasha;
   final double nakshatraOffsetDeg;
+  final List<double>? mansionStarts;
   final Map<String, dynamic>? masterOfNativityReport;
   final String? masterPlanetName;
   final VoidCallback onClose;
@@ -558,6 +559,7 @@ class _PlanetInspectorCard extends StatefulWidget {
     required this.aspects,
     this.activeDasha,
     this.nakshatraOffsetDeg = 0.0,
+    this.mansionStarts,
     this.masterOfNativityReport,
     this.masterPlanetName,
     required this.onClose,
@@ -1007,6 +1009,19 @@ class _PlanetInspectorCardState extends State<_PlanetInspectorCard> {
                   ),
                 ),
               ],
+              if (widget.mansionStarts case final starts? when lon != null)
+                () {
+                  final i = mansionIndexFor(normLon, starts);
+                  return _kbPill(
+                    key: const Key('inspector_mansion_tooltip_pill'),
+                    tooltip: mansionHoverSummary(l10n, i),
+                    label: l10n.chartMansionTitle(
+                        kMansionKbCatalog[i].name, '${i + 1}'),
+                    color: AppTheme.primary,
+                    onTap: () => showMansionTooltipPopover(context, i,
+                        starts: starts, natal: name == 'Moon'),
+                  );
+                }(),
               if (houseNum >= 1 && houseNum <= 12)
                 _kbPill(
                   key: const Key('inspector_house_tooltip_pill'),

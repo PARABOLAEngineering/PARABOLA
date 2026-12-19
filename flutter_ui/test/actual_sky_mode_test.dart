@@ -58,7 +58,7 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
       // Painter nodes have no widget of their own, so search the semantics tree.
-      expect(find.semantics.byLabel(RegExp(r'^Actual sky along the ecliptic')), findsOne);
+      expect(find.semantics.byLabel(RegExp(r'^Actual sky, from \d+ to \d+ degrees along the ecliptic')), findsOne);
       expect(find.semantics.byLabel('Sun in Ophiuchus, 2.5 degrees from the Scorpius boundary'),
           findsOne);
       // Jupiter is half the sky away from the Sun: still reachable, marked off-screen.
@@ -99,22 +99,57 @@ void main() {
     });
   });
 
-  group('Experiment unlock card', () {
-    testWidgets('toggles Actual-Sky mode and announces it', (tester) async {
-      await tester.pumpWidget(_host(
-          const ExperimentUnlockCard(slug: 'kb://astronomy/where-is-ophiuchus')));
-      final ctrl = AppThemeController.instance;
-      expect(ctrl.isExperimentUnlocked('actual_sky'), isFalse);
-      await tester.tap(find.text('Show me the actual sky'));
-      await tester.pump();
-      expect(ctrl.isExperimentUnlocked('actual_sky'), isTrue);
-      expect(find.text('Hide Actual-Sky mode'), findsOneWidget);
-      expect(find.textContaining('Actual-Sky mode is on'), findsOneWidget);
-      await tester.tap(find.text('Hide Actual-Sky mode'));
-      await tester.pump();
-      expect(ctrl.isExperimentUnlocked('actual_sky'), isFalse);
+  group('fixed stars on the strip', () {
+    ActualSkyFrame wholeSky() => ActualSkyFrame.fromWire(ParabolaBridge()
+        .getActualSkyFrame(jdUt: 2461014.5, lat: 51.5, lon: 0, topocentric: true, bandDeg: 90)!);
+
+    testWidgets('a named star is read out, opens its article and reaches past the ecliptic',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final f = wholeSky();
+      expect(f.topocentric, isTrue);
+      // Sirius, Vega and Canopus are far from the ecliptic and still on the map.
+      for (final id in ['alf_cma', 'alf_lyr', 'alf_car']) {
+        expect(f.stars.where((s) => s.key == id && s.catalogue), hasLength(1), reason: id);
+      }
+      String? opened;
+      await tester.pumpWidget(_host(ActualSkyBand(frame: f, onOpenStar: (id) => opened = id)));
+      // Antares stands beside the Sun in early December.
+      final antares = find.semantics.byLabel(RegExp(r'^Antares, fixed star in Scorpius, magnitude'));
+      expect(antares, findsOne);
+      tester.semantics.tap(antares);
+      await tester.pumpAndSettle();
+      expect(find.text('Antares in Scorpius'), findsOneWidget);
+      await tester.tap(find.text('Read about Antares'));
+      expect(opened, 'alf_sco');
+      // Looking north brings stars into view that the ecliptic strip never held.
+      final vega = find.semantics.byLabel(RegExp(r'^Vega,'));
+      expect(vega, findsNothing);
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.byKey(const Key('sky_look_north')));
+        await tester.pump();
+      }
+      await tester.tapAt(tester.getTopLeft(find.byType(ActualSkyBand)) + const Offset(4, 4));
+      for (var i = 0; i < 4; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pump();
+      }
+      expect(vega, findsOne);
+      expect(tester.takeException(), isNull);
+      handle.dispose();
     });
 
+    test('a bodies-only frame keeps the stars it is given', () {
+      final f = wholeSky();
+      final next = ActualSkyFrame.fromWire(
+          ParabolaBridge().getActualSkyFrame(jdUt: 2461015.5, bandDeg: 90, bodiesOnly: true)!,
+          backdrop: f);
+      expect(next.stars, same(f.stars));
+      expect(next.bodies.first.lon, isNot(f.bodies.first.lon));
+    });
+  });
+
+  group('Experiment unlock card', () {
     testWidgets('Human Design article gets its own lens switch; others get nothing',
         (tester) async {
       await tester.pumpWidget(_host(const Column(children: [
@@ -129,21 +164,21 @@ void main() {
     });
   });
 
-  testWidgets('the Sky chart style is hidden until Actual-Sky mode is unlocked',
-      (tester) async {
+  Future<void> openChart(WidgetTester tester, Map<String, dynamic> extra) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.themeData,
       onGenerateRoute: buildParabolaRoute,
-      home: const ChartViewScreen(initialArgs: {
+      home: ChartViewScreen(initialArgs: {
         'label': 'Sky Test',
         'type': 'natal',
         'hasLocation': true,
         'hasHouses': true,
         'hsys': 'P',
         'chartData': {'jdUt': 2451545.0, 'lat': 51.5, 'lon': -0.12, 'hsys': 'P'},
+        ...extra,
       }),
     ));
     for (var i = 0; i < 40; i++) {
@@ -152,20 +187,40 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(find.byKey(const Key('chart_style_switcher')), findsOneWidget);
-    expect(find.byKey(const Key('chart_style_actual_sky')), findsNothing);
+  }
 
-    // The core refuses the frame while the mode is locked.
-    ParabolaBridge().setExperimentUnlocked('actual_sky', true);
-    addTearDown(() => ParabolaBridge().setExperimentUnlocked('actual_sky', false));
-    AppThemeController.instance.setExperimentUnlocked('actual_sky', true, persistToRust: false);
-    await tester.pump();
+  testWidgets('any chart can show the sky, with nothing to unlock first', (tester) async {
+    await openChart(tester, const {});
     final sky = find.byKey(const Key('chart_style_actual_sky'));
-    expect(sky, findsOneWidget);
     await tester.ensureVisible(sky);
     await tester.tap(sky);
     await tester.pump();
     expect(find.byKey(const Key('chart_actual_sky_view')), findsOneWidget);
+    final band = tester.widget<ActualSkyBand>(find.byType(ActualSkyBand));
+    expect(band.frame.topocentric, isTrue, reason: 'seen from the birthplace');
+    expect(band.frame.stars.where((s) => s.catalogue), isNotEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a chart saved in the actual sky opens in it, and a chart without a time does too',
+      (tester) async {
+    await openChart(tester, const {'zodiacMode': 'actual_sky'});
     expect(find.byType(ActualSkyBand), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await openChart(tester, const {
+      'zodiacMode': 'actual_sky',
+      'timeType': 'UNKNOWN',
+      'year': 2000,
+      'month': 1,
+      'day': 1,
+    });
+    expect(find.byType(ActualSkyBand), findsOneWidget);
+    // The untimed chart's own analysis is in constellations too, not only its picture.
+    final bodies = ParabolaBridge().getSparseChart(const {
+      'year': 2000, 'month': 1, 'day': 1, 'timeType': 'UNKNOWN', 'zodiacMode': 'actual_sky',
+    });
+    expect(bodies!['framework'], 'actual_sky');
+    expect(((bodies['planets'] as List).first as Map)['constellation']['name'], 'Sagittarius');
     expect(tester.takeException(), isNull);
   });
 }

@@ -65,6 +65,24 @@ class DecanKbInfo {
   String get slugUri => 'kb://decans/${sign.slug}-$decan1to3';
 }
 
+/// One of the 28 lunar mansions (manazil al-qamar).
+class MansionKbMeta {
+  const MansionKbMeta._(this._j);
+  final Map<String, dynamic> _j;
+
+  /// 1–28.
+  int get number => _j['number'] as int;
+  String get name => _j['name'] as String;
+  String get arabic => _j['arabic'] as String;
+  String get meaning => _j['meaning'] as String;
+  String get star => _j['star'] as String;
+  String get summary => _j['summary'] as String;
+  /// What it means to be born with the Moon here.
+  String get natal => _j['natal'] as String;
+
+  String get slugUri => 'kb://mansions/$number';
+}
+
 class NakshatraKbMeta {
   const NakshatraKbMeta._(this._j);
   final Map<String, dynamic> _j;
@@ -113,6 +131,53 @@ final List<ZodiacSignKbMeta> kZodiacSignKbCatalog = [
 final List<NakshatraKbMeta> kNakshatraKbCatalog = [
   for (final j in _table('nakshatras')) NakshatraKbMeta._(j),
 ];
+
+final List<MansionKbMeta> kMansionKbCatalog = [
+  for (final j in _table('mansions')) MansionKbMeta._(j),
+];
+
+final Map<int, List<double>> _starMansionStarts = {};
+
+/// The 28 longitudes where the mansions begin, in the chart's own zodiac
+/// ([ayanamsaDeg] is its offset from the tropical one). [mode] is `equal` or
+/// `stars`; anything else, or no answer from the core, gives null.
+List<double>? mansionStarts(String mode, {required double jdUt, double ayanamsaDeg = 0.0}) {
+  List<double>? tropical;
+  if (mode == 'equal') {
+    tropical = [for (var i = 0; i < 28; i++) i * 360.0 / 28.0];
+  } else if (mode == 'stars') {
+    // Precession moves these under a minute of arc a year, so one answer a year will do.
+    final year = jdUt ~/ 365.25;
+    tropical = _starMansionStarts[year];
+    if (tropical == null && ParabolaBridge.isAvailable) {
+      final r = ParabolaBridge().dispatchIntent({
+        'GetLunarMansionStars': {'jd_ut': jdUt},
+      });
+      final body = r is Map ? r['LunarMansionStars'] : null;
+      final starts = body is Map ? body['starts'] : null;
+      if (starts is List) {
+        if (_starMansionStarts.length >= 200) _starMansionStarts.clear();
+        tropical = _starMansionStarts[year] = [for (final v in starts) (v as num).toDouble()];
+      }
+    }
+  }
+  if (tropical == null) return null;
+  return [for (final v in tropical) ((v - ayanamsaDeg) % 360.0 + 360.0) % 360.0];
+}
+
+/// Index (0–27) of the mansion that holds [lon].
+int mansionIndexFor(double lon, List<double> starts) {
+  for (var i = 0; i < 28; i++) {
+    final width = (starts[(i + 1) % 28] - starts[i] + 360.0) % 360.0;
+    if ((lon - starts[i] + 360.0) % 360.0 < width) return i;
+  }
+  return 27;
+}
+
+int? parseMansionSlugIndex(String raw) {
+  final n = int.tryParse(_stripKbPrefix(raw, const ['mansions/']) ?? '');
+  return n != null && n >= 1 && n <= 28 ? n - 1 : null;
+}
 
 String _formatNakDegree(int totalArcMin) {
   final signIdx = (totalArcMin ~/ 1800) % 12;
