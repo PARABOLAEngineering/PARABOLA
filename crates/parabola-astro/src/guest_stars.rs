@@ -206,7 +206,7 @@ fn parse_month_day(date: &str) -> Option<(u32, u32)> {
 /// Compute the Sun's apparent altitude (degrees) at `lat`/`lon` for `jd_ut`.
 fn sun_altitude_at(jd_ut: f64, lat: f64, lon: f64) -> f64 {
     let mut xx_eq = [0.0f64; 6];
-    let mut serr = [0i8; 256];
+    let mut serr = [0 as std::ffi::c_char; 256];
     let eq_flag = (SEFLG_SWIEPH | SEFLG_EQUATORIAL) as i32;
     if unsafe { swe_calc_ut(jd_ut, SE_SUN as i32, eq_flag, xx_eq.as_mut_ptr(), serr.as_mut_ptr()) } < 0 {
         return f64::NAN;
