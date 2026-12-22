@@ -13,9 +13,10 @@
   <a href="#four-layer-architecture"><img src="https://img.shields.io/badge/Core-Laminar%20One%20DE441%20Clean--Room-7CE0F4.svg" alt="Engine: Laminar One DE441" /></a>
   <a href="#universal-aphelion-intent-bus--cli-parity"><img src="https://img.shields.io/badge/Intent%20Bus-apheliond%20(168%20Commands)-5E8BFF.svg" alt="Intent Bus: apheliond" /></a>
   <a href="#investigative-case-vault-mass-rival-importer--recovery-bin"><img src="https://img.shields.io/badge/Data-100%25%20Local--First%20Vault-34C759.svg" alt="100% Local-First Vault" /></a>
+  <a href="#actual-sky-astronomical-astrology-beside-tropical--sidereal"><img src="https://img.shields.io/badge/Zodiacs-Tropical%20%C2%B7%20Sidereal%20%C2%B7%20Actual%20Sky-9B5DE5.svg" alt="Zodiacs: Tropical, Sidereal, Actual Sky" /></a>
 </p>
 
-PARABOLA is a ground-up, zero-telemetry astrological research workbench engineered in **Pure Rust (SIMD/Rayon)** and **Flutter**. Built for multi-chart investigative casework, deep-time astronomical pattern searches (`~13,199 BCE – ~17,191 CE`), classical Hellenistic and Jyotish techniques, spherical astrocartography, 3D sky and heliocentric orbital visualization, web research capture, and offline peer-to-peer sharing — with **no accounts, no cloud lock-in, and full feature parity between the GUI and CLI**.
+PARABOLA is a ground-up, zero-telemetry astrological research workbench engineered in **Pure Rust (SIMD/Rayon)** and **Flutter**. Built for **seamless Tropical, Sidereal, and Actual Sky (astronomical) astrology in one chart**, multi-chart investigative casework, deep-time astronomical pattern searches (`~13,199 BCE – ~17,191 CE`), classical Hellenistic and Jyotish techniques, spherical astrocartography, 3D sky and heliocentric orbital visualization, web research capture, and offline peer-to-peer sharing — with **no accounts, no cloud lock-in, and full feature parity between the GUI and CLI**.
 
 ---
 
@@ -23,6 +24,7 @@ PARABOLA is a ground-up, zero-telemetry astrological research workbench engineer
 
 - [Screenshots Showcase](#screenshots-showcase)
 - [Unique Features & Research Workflow](#unique-features--research-workflow)
+  - [Actual Sky: Astronomical Astrology Beside Tropical & Sidereal](#actual-sky-astronomical-astrology-beside-tropical--sidereal)
   - [Browser-Grade Multi-Tab & Desktop Multi-Window Workspace](#browser-grade-multi-tab--desktop-multi-window-workspace)
   - [Clean Natal Wheels, On-Demand Transits & Watch-Hand Winding](#clean-natal-wheels-on-demand-transits--watch-hand-winding)
   - [154 Arabic Parts, 60 Fixed Stars & 36 Decans](#154-arabic-parts-60-fixed-stars--36-decans)
@@ -80,6 +82,12 @@ The charts shown are from the example case that comes with the app (Ada Lovelace
 ---
 
 ## Unique Features & Research Workflow
+
+### Actual Sky: Astronomical Astrology Beside Tropical & Sidereal
+- **Three Zodiacs, One Seamless Workbench**: PARABOLA treats **Actual Sky (astronomical astrology)** as a first-class zodiac choice right beside **Tropical** and **Sidereal** — not a separate app, side table, or stripped-down viewer. Switch Zodiac Mode on the same chart, keep the same bodies, aspects, transits, cases, and vault, or start from the one-click **Actual Sky** chart preset; the choice sits in the same controls as Tropical, the 47 Sidereal ayanamshas, Draconic, and custom offsets.
+- **Real Constellations, Not 30° Signs**: In Actual Sky mode, the familiar twelve 30° signs give way to the **88 IAU constellations** (Delporte boundaries, looked up at B1875.0 and precessed to the chart date). Every body is placed in its true constellation from its apparent right ascension and declination, topocentric for the chart's own place, so the Moon and planets can honestly visit Cetus, Orion, Sextans, and beyond.
+- **True Sky Geometry**: Aspects and fixed-star conjunctions are computed as **real angular separations across the sky**, not shared ecliptic longitudes. A pannable whole-sky map draws constellation boundaries, figures, and stars, names every catalogue star, and opens its Knowledgebase article directly from the sky.
+- **No Hidden Retrofit**: Interpretation and astronomy stay distinct. Actual Sky articles and chart views report what the sky is doing — constellation, boundary proximity, true equatorial coordinates — while Tropical and Sidereal meanings remain where their traditions put them. See [`docs/ACTUAL_SKY_FEASIBILITY.md`](docs/ACTUAL_SKY_FEASIBILITY.md) and [`crates/parabola-astro/src/actual_sky.rs`](crates/parabola-astro/src/actual_sky.rs).
 
 ### Browser-Grade Multi-Tab & Desktop Multi-Window Workspace
 - **Toggleable Workspace Tabs (`ParabolaWorkspaceShell`)**: Switch seamlessly between classic single-screen navigation and a browser-like multi-tab workspace with pinned tabs, quick tab duplication, and persistent session restoration (`SaveWorkspaceSession`).
