@@ -381,6 +381,10 @@ pub struct FullChartAnalysis {
     /// Jaimini chara karakas (7-karaka scheme) as (role, body name), AK first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub chara_karakas: Vec<(String, String)>,
+    /// The 8-karaka scheme (Rahu ranked on degrees counted back from the end of its sign, adding PiK);
+    /// empty when the chart has no lunar node.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub chara_karakas8: Vec<(String, String)>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub antiscia_aspects: Vec<AnalyzedAspect>,
     pub midpoints: Vec<AnalyzedMidpoint>,

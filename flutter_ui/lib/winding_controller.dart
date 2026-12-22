@@ -23,6 +23,10 @@ class WindingController extends ChangeNotifier {
   List<Map<String, dynamic>> aspects = [];
   /// Body name -> Jaimini chara-karaka role ("AK" … "DK").
   Map<String, String> karakaRoles = const {};
+  /// The same in the eight-karaka scheme, which ranks Rahu too.
+  Map<String, String> karakaRoles8 = const {};
+
+  Map<String, String> karakaRolesFor(bool eight) => eight && karakaRoles8.isNotEmpty ? karakaRoles8 : karakaRoles;
   List<Map<String, dynamic>> midpoints = [];
   List<double> cusps = [];
   List<double> ascmc = [];
@@ -203,6 +207,7 @@ class WindingController extends ChangeNotifier {
     // shortcut: timeline frames carry no karakas, so badges hide while scrubbing
     // rather than show stale roles; upgrade by adding charaKarakas to TimelineFrameModel.
     karakaRoles = const {};
+    karakaRoles8 = const {};
     lots = frame.lots;
     aspects = frame.aspects;
     _safeNotify();
@@ -527,10 +532,12 @@ class WindingController extends ChangeNotifier {
             .map((e) => (e as Map).cast<String, dynamic>())
             .toList()
         : const [];
-    karakaRoles = {
-      for (final e in (data['charaKarakas'] as List?) ?? const [])
-        if (e is List && e.length == 2) '${e[1]}': '${e[0]}',
-    };
+    Map<String, String> roles(Object? list) => {
+          for (final e in (list as List?) ?? const [])
+            if (e is List && e.length == 2) '${e[1]}': '${e[0]}',
+        };
+    karakaRoles = roles(data['charaKarakas']);
+    karakaRoles8 = roles(data['charaKarakas8']);
     aspects = ((data['aspects'] as List?) ?? const [])
         .map((e) => (e as Map).cast<String, dynamic>())
         .toList();

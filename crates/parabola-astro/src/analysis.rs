@@ -1004,6 +1004,7 @@ pub fn compute_full_chart_analysis_with_options(
         aspects,
         antiscia_aspects,
         chara_karakas: Vec::new(),
+        chara_karakas8: Vec::new(),
         midpoints,
         reproducibility_fingerprint,
         sidereal_diagnostics,
@@ -1019,7 +1020,8 @@ pub fn compute_full_chart_analysis_with_options(
         framework: None,
     };
     let mut base = base;
-    base.chara_karakas = chart_chara_karakas(&base);
+    base.chara_karakas = chart_chara_karakas(&base, false);
+    base.chara_karakas8 = chart_chara_karakas(&base, true);
     if actual_sky {
         annotate_actual_sky(&mut base);
         return Ok(base);
@@ -2882,8 +2884,10 @@ mod technique_tests {
 
 /// Chara karakas for chart badges: sidereal degrees (the chart's own ayanamsa when
 /// sidereal, Lahiri otherwise) ranked by the Jaimini rules in [`crate::jaimini`].
-fn chart_chara_karakas(chart: &FullChartAnalysis) -> Vec<(String, String)> {
-    use crate::jaimini::{CharaKarakaConfig, Navagraha, compute_chara_karakas};
+/// `eight` ranks Rahu too: the chart's own True or Mean Node, or the True Node when the chart
+/// draws none, since Rahu's rank shifts every other role whether or not its glyph is shown.
+fn chart_chara_karakas(chart: &FullChartAnalysis, eight: bool) -> Vec<(String, String)> {
+    use crate::jaimini::{CharaKarakaConfig, CharaKarakaProfile, Navagraha, compute_chara_karakas};
     const NAMES: [&str; 7] = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
     let shift = if chart.ayanamsa_deg > 0.0 { 0.0 } else { chart.lahiri_ayanamsa_deg };
     let mut lons = [0.0f64; 9];
@@ -2893,11 +2897,31 @@ fn chart_chara_karakas(chart: &FullChartAnalysis) -> Vec<(String, String)> {
             None => return Vec::new(),
         }
     }
+    let node = chart.planets.iter().find(|p| p.name == "True Node" || p.name == "Mean Node");
+    if eight {
+        lons[Navagraha::Rahu.idx()] = match node {
+            Some(p) => (p.lon - shift).rem_euclid(360.0),
+            None => {
+                let mut xx = [0.0f64; 6];
+                let mut serr = [0 as c_char; 256];
+                let rc = unsafe { swe_calc_ut(chart.jd_ut, SE_TRUE_NODE as i32, SEFLG_SWIEPH as i32, xx.as_mut_ptr(), serr.as_mut_ptr()) };
+                if rc < 0 {
+                    return Vec::new();
+                }
+                let off = if chart.ayanamsa_deg > 0.0 { chart.ayanamsa_deg } else { chart.lahiri_ayanamsa_deg };
+                (xx[0] - off).rem_euclid(360.0)
+            }
+        };
+    }
     let signs: [usize; 9] = std::array::from_fn(|i| ((lons[i] / 30.0).floor() as usize) % 12);
-    let (entries, _, _) = compute_chara_karakas(0, &lons, &signs, &CharaKarakaConfig::default());
+    let profile = if eight { CharaKarakaProfile::SanjayRathEightFixed } else { CharaKarakaProfile::KnRaoSevenFixed };
+    let (entries, _, _) = compute_chara_karakas(0, &lons, &signs, &CharaKarakaConfig { profile, ..Default::default() });
     entries
         .into_iter()
-        .filter(|e| e.graha != Navagraha::Rahu)
-        .map(|e| (e.role, NAMES[e.graha.idx()].to_string()))
+        .filter_map(|e| match e.graha {
+            Navagraha::Rahu if eight => Some((e.role, node.map_or("True Node", |p| p.name.as_str()).to_string())),
+            Navagraha::Rahu => None,
+            g => Some((e.role, NAMES[g.idx()].to_string())),
+        })
         .collect()
 }

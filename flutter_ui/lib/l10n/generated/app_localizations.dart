@@ -12288,6 +12288,24 @@ abstract class AppLocalizations {
   /// **'Atmakaraka, Darakaraka and the rest, ranked on sidereal degrees. Tap a planet to read about its role.'**
   String get setCdShowKarakasSub;
 
+  /// No description provided for @setCdKarakaEight.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight Karakas (Rank Rahu Too)'**
+  String get setCdKarakaEight;
+
+  /// No description provided for @setCdKarakaEightSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: seven karakas, Sun to Saturn. On: eight, with Rahu ranked on its degrees counted back from the end of its sign, adding the Pitrikaraka (father).'**
+  String get setCdKarakaEightSub;
+
+  /// No description provided for @chartKarakasChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Karakas'**
+  String get chartKarakasChip;
+
   /// No description provided for @setCdShowArabicParts.
   ///
   /// In en, this message translates to:

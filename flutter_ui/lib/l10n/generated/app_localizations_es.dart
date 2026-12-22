@@ -7148,6 +7148,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Atmakaraka, darakaraka y el resto, ordenados por grados siderales. Toca un planeta para leer sobre su papel.';
 
   @override
+  String get setCdKarakaEight => 'Ocho karakas (contar también a Rahu)';
+
+  @override
+  String get setCdKarakaEightSub =>
+      'Desactivado: siete karakas, del Sol a Saturno. Activado: ocho, con Rahu ordenado por sus grados contados hacia atrás desde el final de su signo, lo que añade el pitrikaraka (el padre).';
+
+  @override
+  String get chartKarakasChip => 'Karakas';
+
+  @override
   String get setCdShowArabicParts =>
       'Mostrar por defecto el catálogo de partes árabes';
 

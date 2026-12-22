@@ -1753,6 +1753,7 @@ class DefaultChartSettingsConfig {
   final bool showRetrogradeBadge;
   final bool showOobBadge;
   final bool showKarakaBadges;
+  final bool karakaEight; // rank Rahu too: the eight-karaka scheme
 
   final String defaultTimePrecision; // EXACT | NOON | SUNRISE | UNKNOWN
   final String defaultTimelineSpan; // rolling_1y | rolling_5y | rolling_10y | life_120y
@@ -1827,6 +1828,7 @@ class DefaultChartSettingsConfig {
     this.showRetrogradeBadge = true,
     this.showOobBadge = true,
     this.showKarakaBadges = false,
+    this.karakaEight = false,
     this.defaultTimePrecision = 'EXACT',
     this.defaultTimelineSpan = 'rolling_5y',
     this.showArabicPartsDefault = false,
@@ -2024,6 +2026,7 @@ class DefaultChartSettingsConfig {
       showRetrogradeBadge: j['showRetrogradeBadge'] != false,
       showOobBadge: j['showOobBadge'] != false,
       showKarakaBadges: j['showKarakaBadges'] == true,
+      karakaEight: j['karakaEight'] == true,
       defaultTimePrecision: (j['defaultTimePrecision'] as String?) ?? 'EXACT',
       defaultTimelineSpan: (j['defaultTimelineSpan'] as String?) ?? 'rolling_5y',
       showArabicPartsDefault: j['showArabicPartsDefault'] == true,
@@ -2120,6 +2123,7 @@ class DefaultChartSettingsConfig {
         'showRetrogradeBadge': showRetrogradeBadge,
         'showOobBadge': showOobBadge,
         'showKarakaBadges': showKarakaBadges,
+        'karakaEight': karakaEight,
         'defaultTimePrecision': defaultTimePrecision,
         'defaultTimelineSpan': defaultTimelineSpan,
         'showArabicPartsDefault': showArabicPartsDefault,
@@ -2193,6 +2197,7 @@ class DefaultChartSettingsConfig {
     bool? showRetrogradeBadge,
     bool? showOobBadge,
     bool? showKarakaBadges,
+    bool? karakaEight,
     String? defaultTimePrecision,
     String? defaultTimelineSpan,
     bool? showArabicPartsDefault,
@@ -2272,6 +2277,7 @@ class DefaultChartSettingsConfig {
         showRetrogradeBadge: showRetrogradeBadge ?? this.showRetrogradeBadge,
         showOobBadge: showOobBadge ?? this.showOobBadge,
         showKarakaBadges: showKarakaBadges ?? this.showKarakaBadges,
+        karakaEight: karakaEight ?? this.karakaEight,
         defaultTimePrecision: defaultTimePrecision ?? this.defaultTimePrecision,
         defaultTimelineSpan: defaultTimelineSpan ?? this.defaultTimelineSpan,
         showArabicPartsDefault:
