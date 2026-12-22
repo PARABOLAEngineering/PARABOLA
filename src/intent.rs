@@ -20,6 +20,10 @@ fn default_true() -> bool {
     true
 }
 
+fn default_comet_window_days() -> f64 {
+    365.0
+}
+
 /// Commands represent deterministic requests that mutate state or return a specific response.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub enum Command {
@@ -430,6 +434,17 @@ pub enum Command {
         band_deg: Option<f64>,
         #[serde(default)]
         bodies_only: bool,
+    },
+
+    /// Historical comet / guest-star events from guest-stars.csv that fall
+    /// within `window_days` of `jd_ut`, flagged with nighttime visibility at
+    /// `(lat, lon)`.
+    GetCometEvents {
+        jd_ut: f64,
+        lat: f64,
+        lon: f64,
+        #[serde(default = "default_comet_window_days")]
+        window_days: f64,
     },
 
     /// Human Design bodygraph for a birth moment. Refused until the lens is unlocked.
@@ -2278,6 +2293,7 @@ pub enum CommandResult {
     YearEphemeris { breakdown: crate::sparse::YearEphemerisBreakdown },
     PlanetariumFrame { frame: crate::planetarium::PlanetariumFrame },
     ActualSkyFrame { frame: crate::actual_sky::ActualSkyFrame },
+    CometEvents { events: Vec<crate::guest_stars::CometEvent> },
     HumanDesignChart { chart: crate::human_design::Bodygraph },
     Numerology { profile: crate::numerology::NumerologyProfile },
     ShareQr { bundle: crate::share::ShareQrBundle },
@@ -3649,6 +3665,13 @@ pub fn execute_command_core(cmd: &Command) -> CommandResult {
             ok_res!(
                 crate::actual_sky::compute_actual_sky_frame(*jd_ut, *lat, *lon, *topocentric, body_ids.as_deref(), *band_deg, *bodies_only),
                 ActualSkyFrame { frame }
+            )
+        }
+
+        Command::GetCometEvents { jd_ut, lat, lon, window_days } => {
+            ok_res!(
+                Ok(crate::guest_stars::visible_comet_events(*jd_ut, *lat, *lon, *window_days)),
+                CometEvents { events }
             )
         }
 
