@@ -29,21 +29,15 @@ void main() {
     KbLocalizer.clearCacheForTest();
   });
 
-  test('localizes a dynamic article and keeps its expansion structure', () async {
+  test('localizes a dynamic article and leaves its expansion as the core sent it', () async {
     await KbLocalizer.ensureLoaded('ar');
 
     final out = KbLocalizer.localizeArticle(_rawDecan(), 'ar');
     expect(out['slug'], 'kb://decans/aries-1');
     expect(out['title'], isNot('♈ Aries Decan I (0°–9°)'));
 
-    final expansion = out['expansion'] as Map<String, dynamic>;
-    expect(expansion['disambiguation'], isNot('English disambiguation.'));
-    expect(expansion['inDepth'], isNot('English in-depth notes.'));
-    // Citations stay in their original language on purpose.
-    expect(expansion['sources'], ['Austin Coppock — 36 Faces (2014)']);
-    final ambiguities = expansion['ambiguities'] as List;
-    expect(ambiguities.length, 1);
-    expect((ambiguities.first as Map)['term'], isNot('Face'));
+    // The core localizes the expansion; a second pass here would be redundant.
+    expect(out['expansion'], _rawDecan()['expansion']);
   });
 
   test('English leaves the curated expansion untouched', () {

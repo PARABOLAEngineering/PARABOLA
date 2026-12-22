@@ -93,63 +93,78 @@ static KB_PACKS: OnceLock<HashMap<&'static str, OnceLock<Option<KbPack>>>> = Onc
 /// The raw source of each localized pack. Parsing is deferred per language:
 /// a visitor only pays for the pack they actually read, not every pack the
 /// binary can ship. `include_str!` keeps the JSON in read-only data, so even
-/// the unparsed packs cost nothing on the heap.
-const PACK_SOURCES: &[(&str, &str)] = &[
+/// the unparsed packs cost nothing on the heap. The long expansions sit in a
+/// second file that only the core carries: the app gets them already localized.
+const PACK_SOURCES: &[(&str, &str, &str)] = &[
     (
         "es",
         include_str!("../../../flutter_ui/assets/l10n/kb_es.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/es.json"),
     ),
     (
         "fr",
         include_str!("../../../flutter_ui/assets/l10n/kb_fr.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/fr.json"),
     ),
     (
         "ja",
         include_str!("../../../flutter_ui/assets/l10n/kb_ja.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/ja.json"),
     ),
     (
         "el",
         include_str!("../../../flutter_ui/assets/l10n/kb_el.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/el.json"),
     ),
     (
         "ru",
         include_str!("../../../flutter_ui/assets/l10n/kb_ru.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/ru.json"),
     ),
     (
         "ar",
         include_str!("../../../flutter_ui/assets/l10n/kb_ar.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/ar.json"),
     ),
     (
         "pt_BR",
         include_str!("../../../flutter_ui/assets/l10n/kb_pt_BR.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/pt_BR.json"),
     ),
     (
         "hi",
         include_str!("../../../flutter_ui/assets/l10n/kb_hi.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/hi.json"),
     ),
     (
         "bn",
         include_str!("../../../flutter_ui/assets/l10n/kb_bn.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/bn.json"),
     ),
     (
         "mr",
         include_str!("../../../flutter_ui/assets/l10n/kb_mr.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/mr.json"),
     ),
     (
         "ta",
         include_str!("../../../flutter_ui/assets/l10n/kb_ta.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/ta.json"),
     ),
     (
         "zh_Hans",
         include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hans.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/zh_Hans.json"),
     ),
     (
         "zh_Hant",
         include_str!("../../../flutter_ui/assets/l10n/kb_zh_Hant.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/zh_Hant.json"),
     ),
     (
         "ko",
         include_str!("../../../flutter_ui/assets/l10n/kb_ko.json"),
+        include_str!("../../../assets/knowledge/expansions_i18n/ko.json"),
     ),
 ];
 
@@ -158,13 +173,17 @@ fn kb_pack(code: &str) -> Option<&'static KbPack> {
     let slots = KB_PACKS.get_or_init(|| {
         PACK_SOURCES
             .iter()
-            .map(|(code, _)| (*code, OnceLock::new()))
+            .map(|(code, _, _)| (*code, OnceLock::new()))
             .collect()
     });
-    let raw = PACK_SOURCES.iter().find(|(c, _)| *c == code)?.1;
+    let (_, raw, expansions) = PACK_SOURCES.iter().find(|(c, _, _)| *c == code)?;
     slots
         .get(code)?
-        .get_or_init(|| serde_json::from_str::<KbPack>(raw).ok())
+        .get_or_init(|| {
+            let mut pack = serde_json::from_str::<KbPack>(raw).ok()?;
+            pack.expansions = serde_json::from_str(expansions).ok()?;
+            Some(pack)
+        })
         .as_ref()
 }
 
@@ -455,7 +474,7 @@ mod tests {
         // Tamil once shipped 64 of 82; a reader then got English mid-browse.
         let reference: std::collections::BTreeSet<_> =
             kb_pack("hi").unwrap().articles.keys().collect();
-        for code in PACK_SOURCES.iter().map(|(code, _)| *code) {
+        for code in PACK_SOURCES.iter().map(|(code, _, _)| *code) {
             let pack = kb_pack(code).expect("pack parses");
             let have: std::collections::BTreeSet<_> = pack.articles.keys().collect();
             let missing: Vec<_> = reference.difference(&have).collect();
@@ -539,7 +558,7 @@ mod tests {
         // and tradition meanings. A half-translated pack would drop a reader
         // back into English mid-article, so every pack must cover every slug.
         let expansions = crate::knowledge::kb_expansions();
-        for code in PACK_SOURCES.iter().map(|(code, _)| *code) {
+        for code in PACK_SOURCES.iter().map(|(code, _, _)| *code) {
             let pack = kb_pack(code).expect("pack parses");
             let missing: Vec<_> = expansions
                 .keys()

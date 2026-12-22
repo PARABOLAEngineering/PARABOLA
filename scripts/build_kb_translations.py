@@ -132,9 +132,9 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str
         },
     )
     last_err: Exception | None = None
-    for attempt in range(5):
+    for attempt in range(12):
         try:
-            with urllib.request.urlopen(req, timeout=240) as resp:
+            with urllib.request.urlopen(req, timeout=900) as resp:
                 data = json.load(resp)
             return data["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as exc:
@@ -145,12 +145,14 @@ def call_api(messages: list[dict[str, str]], max_tokens: int, model: str) -> str
             except Exception:
                 pass
             if exc.code in (429, 500, 502, 503, 504):
-                time.sleep(2 ** attempt + 1)
+                # A spent 5-hour allowance says how long to wait; otherwise back off.
+                hint = exc.headers.get("Retry-After") or ""
+                time.sleep(int(hint) + 30 if hint.isdigit() else min(300, (15 if exc.code == 429 else 1) * 2 ** attempt))
                 continue
             raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
         except Exception as exc:  # network hiccup
             last_err = exc
-            time.sleep(2 ** attempt + 1)
+            time.sleep(min(60, 2 ** attempt + 1))
     raise RuntimeError(f"translation request failed: {last_err}")
 
 
@@ -264,6 +266,10 @@ def translate_batch(
                                 "astronomy", "astrology", "preparationNotes"):
                         if src.get(key) and not str(dst.get(key, "")).strip():
                             raise ValueError(f"empty {key} for {src.get('slug')}")
+                    # Long articles tend to come back condensed: every paragraph must survive.
+                    want, got = (len(str(x.get("inDepth", "")).split("\n\n")) for x in (src, dst))
+                    if want != got:
+                        raise ValueError(f"{got} of {want} paragraphs for {src.get('slug')}")
                     src_amb = src.get("ambiguities") or []
                     dst_amb = dst.get("ambiguities") or []
                     if len(src_amb) != len(dst_amb):
@@ -352,7 +358,8 @@ def translate_kb(
             batch,
             model=model,
             force=force,
-            max_tokens=max(6000, batch_size * 3500 + 2000),
+            # Indic scripts need up to about two tokens per English character.
+            max_tokens=min(64000, max(6000, 2 * len(json.dumps(batch, ensure_ascii=False)))),
         )
 
     completed = 0
@@ -398,7 +405,8 @@ def translate_kb(
 def merge_kb(lang: str, items: list[dict[str, Any]]) -> None:
     pack_path = KB_DIR / f"kb_{lang}.json"
     pack = json.loads(pack_path.read_text())
-    expansions = pack.setdefault("expansions", {})
+    exp_path = EXPANSIONS.parent / "expansions_i18n" / f"{lang}.json"
+    expansions = json.loads(exp_path.read_text()) if exp_path.exists() else {}
     articles = pack.setdefault("articles", {})
     for item in items:
         slug = item["slug"]
@@ -412,9 +420,10 @@ def merge_kb(lang: str, items: list[dict[str, Any]]) -> None:
             for key in ("title", "subtitle", "astronomy", "astrology", "preparationNotes"):
                 if item.get(key):
                     entry[key] = item[key]
-    tmp = pack_path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n")
-    tmp.replace(pack_path)
+    for path, data, indent in ((pack_path, pack, 2), (exp_path, expansions, 1)):
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n")
+        tmp.replace(path)
 
 
 def translate_welcome(languages: list[str], model: str, force: bool) -> None:

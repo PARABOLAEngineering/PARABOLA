@@ -752,7 +752,8 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                       Container(color: const Color(0xFF06080F)),
                       Image.asset(
                         imageAsset,
-                        fit: BoxFit.cover,
+                        // Old plates such as the Zodiac Man are tall; show them whole, not cropped.
+                        fit: isNasaImage ? BoxFit.cover : BoxFit.contain,
                         cacheWidth: 1920,
                         semanticLabel: isNasaImage
                             ? l10n.toolKbNasaPhotoSemantics('${art['title']}', nasaId ?? 'NASA')
@@ -1279,15 +1280,6 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
               ].join('\n\n'),
             ),
           ],
-          if (inDepth.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            _SectionCard(
-              key: const Key('kb_section_in_depth'),
-              title: l10n.kbSectionInDepth,
-              icon: PIcons.auto_stories_rounded,
-              body: inDepth,
-            ),
-          ],
           if (starContacts.isNotEmpty) ...[
             const SizedBox(height: 10),
             _SectionCard(
@@ -1580,6 +1572,16 @@ class _KnowledgeArticleModalState extends State<_KnowledgeArticleModal> {
                     ),
                   )
                   .toList(),
+            ),
+          ],
+          // The long read comes last, beside its sources, so notes stay within reach.
+          if (inDepth.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            _SectionCard(
+              key: const Key('kb_section_in_depth'),
+              title: l10n.kbSectionInDepth,
+              icon: PIcons.auto_stories_rounded,
+              body: inDepth,
             ),
           ],
           if (sources.isNotEmpty) ...[
