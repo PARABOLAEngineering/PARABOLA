@@ -811,6 +811,129 @@ const ARTICLES: &[ArticleDef] = &[
             "JPL Small-Body Database 2060 Chiron",
         ],
     },
+    // ── HISTORICAL COMETS (guest-stars.csv) ─────────────────────────────────
+    ArticleDef {
+        slug: "kb://comets/comet",
+        category: "comets",
+        title: "Comet (Broom Star • Guest Star)",
+        subtitle: "Icy Solar System visitor • coma and tail near perihelion • recorded since antiquity",
+        symbol: "☄",
+        astronomy: "A comet is a small icy body that, when passing close to the Sun, warms and releases gas in a process called outgassing, producing a visible atmosphere (coma) and often a tail that points away from the Sun. Short-period comets (like Halley, ~76 years) return on human timescales; long-period comets may never be seen again. Historical records in guest-stars.csv span ~687 BCE to the modern era, with 'comet' rows from Chinese annals, Babylonian diaries, and Greek and Roman sources.",
+        astrology: "Traditionally read as omens and portents—'broom stars' sweeping away the old, heralds of change, war, famine, or the death of great men. PARABOLA overlays historical comet events on a chart's date when they fall within the visibility window, and flags them as nighttime-visible when the Sun is below −6° at the observer's location.",
+        preparation_notes: "Comet records are historical observations, not computed ephemerides: PARABOLA shows *that* a comet was seen and *where* it was reported, not its orbital position. Visibility is estimated from solar altitude (nighttime only) plus region match against the record.",
+        keywords: &["Comet", "Broom Star", "Guest Star", "Halley", "Swift-Tuttle", "Coma", "Tail", "Omen"],
+        related_slugs: &[
+            "kb://comets/comet-or-nova-unclear",
+            "kb://comets/halleys-comet",
+            "kb://comets/comet-swift-tuttle",
+            "kb://astronomy/syzygy",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Type", "Small Solar System body (ice, dust, rock)"),
+            FactPair("Coma", "Gaseous atmosphere released near the Sun"),
+            FactPair("Tail", "Points anti-sunward, driven by solar wind & radiation pressure"),
+            FactPair("Short-period example", "Halley's Comet, ~76-year orbit"),
+            FactPair("Historical records", "1090 'comet' rows in guest-stars.csv"),
+        ],
+        sources: &[
+            "guest-stars.csv — PARABOLA historical guest-star catalogue",
+            "NASA Comet Science — https://science.nasa.gov/solar-system/comets/",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://comets/comet-or-nova-unclear",
+        category: "comets",
+        title: "Comet or Nova (Unclear)",
+        subtitle: "Historical 'guest star' whose nature is uncertain • comet vs nova ambiguity",
+        symbol: "☄",
+        astronomy: "Some historical 'guest star' records cannot be confidently assigned to either a comet (moving, tailed) or a nova (stationary new star). Chinese, Babylonian, and European sources list ~106 such cases in guest-stars.csv, often marked 'uncertain' trust. Modern retro-analysis sometimes resolves them (e.g. a 134 BCE guest star may have been a T Coronae Borealis outburst).",
+        astrology: "Even when the object's nature is unknown, its appearance as a 'new star' carried weight as a portent. The ambiguity itself is part of the record—ancient observers saw something unexpected in the sky and noted it without being able to classify it.",
+        preparation_notes: "Treat as a historical event overlay, not a computed body. Cross-check against the 'nova' / 'guest star' records for the same date.",
+        keywords: &["Comet or Nova", "Unclear", "Guest Star", "Historical", "Ambiguous"],
+        related_slugs: &[
+            "kb://comets/comet",
+            "kb://traditions/guest-stars",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Category", "Uncertain historical sky object"),
+            FactPair("Comet-like", "May have tail or motion"),
+            FactPair("Nova-like", "May be stationary new star"),
+            FactPair("Records in guest-stars.csv", "106 uncertain comet/nova rows"),
+        ],
+        sources: &[
+            "guest-stars.csv — PARABOLA historical guest-star catalogue",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://comets/halleys-comet",
+        category: "comets",
+        title: "Halley's Comet (1P/Halley)",
+        subtitle: "~76-year periodic comet • earliest confirmed return 240 BCE",
+        symbol: "☄",
+        astronomy: "1P/Halley is a short-period comet with an orbital period of roughly 76 years. Its appearances are recorded in guest-stars.csv at 240 BCE (the earliest generally accepted return, from Chinese Shiji records), 164 BCE, 87 BCE, and many later returns. It was the first comet recognized as periodic, after Edmund Halley used Newtonian mechanics to predict its 1758 return.",
+        astrology: "Halley's Comet has long been read as a herald of major events—its 1066 appearance was depicted on the Bayeux Tapestry before the Norman Conquest, and its 1456 passage coincided with the Ottoman siege of Belgrade. In PARABOLA it is flagged when its recorded date falls within the chart's visibility window.",
+        preparation_notes: "guest-stars.csv records historical sightings; PARABOLA does not compute Halley's orbit. Match by date and region.",
+        keywords: &["Halley's Comet", "1P/Halley", "Periodic Comet", "76 Years", "Bayeux Tapestry"],
+        related_slugs: &[
+            "kb://comets/comet",
+            "kb://astronomy/syzygy",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Designation", "1P/Halley"),
+            FactPair("Orbital Period", "~76 years"),
+            FactPair("Earliest Confirmed Record", "240 BCE (Chinese Shiji)"),
+            FactPair("Type", "Short-period comet (Halley-type)"),
+        ],
+        sources: &[
+            "guest-stars.csv — PARABOLA historical guest-star catalogue",
+            "NASA JPL Small-Body Database 1P/Halley",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://comets/comet-swift-tuttle",
+        category: "comets",
+        title: "Comet Swift–Tuttle (109P)",
+        subtitle: "Perseid meteor shower parent • 133-year period • 69 BCE guest star",
+        symbol: "☄",
+        astronomy: "109P/Swift–Tuttle is a periodic comet with an ~133-year orbit and the parent body of the Perseid meteor shower. A 69 BCE Chinese 'guest star' record (Hanshu 26, near Guansuo) has been identified by Yau, Yeomans and Weissman (1994) as a Swift–Tuttle apparition, with perihelion on 27 August 69 BCE.",
+        astrology: "The Perseid meteors—Swift–Tuttle's debris trail—peak each August and have been observed as 'tears of Saint Lawrence' since medieval times. The comet itself appears in guest-stars.csv as a 69 BCE Chinese guest star, showing how ancient 'new star' records can be matched to known periodic comets.",
+        preparation_notes: "Identification of the 69 BCE guest star with Swift–Tuttle is scholarly consensus but not certain. PARABOLA shows the record as reported.",
+        keywords: &["Comet Swift-Tuttle", "109P", "Perseid Meteor Shower", "69 BCE", "Hanshu"],
+        related_slugs: &[
+            "kb://comets/comet",
+            "kb://astronomy/meteor-showers",
+        ],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Designation", "109P/Swift–Tuttle"),
+            FactPair("Orbital Period", "~133 years"),
+            FactPair("Meteor Shower", "Perseids (August)"),
+            FactPair("69 BCE Record", "Chinese guest star near Guansuo (Hanshu 26)"),
+        ],
+        sources: &[
+            "guest-stars.csv — PARABOLA historical guest-star catalogue",
+            "Yau, Yeomans & Weissman 1994 — https://doi.org/10.1093/mnras/266.2.305",
+        ],
+    },
     ArticleDef {
         slug: "kb://bodies/lunar-nodes",
         category: "bodies",
@@ -3815,6 +3938,84 @@ const ARTICLES: &[ArticleDef] = &[
             "T. Susan Chang & M. M. Meleen — Tarot Deciphered (2021)",
         ],
     },
+    ArticleDef {
+        slug: "kb://traditions/financial-astrology",
+        category: "traditions",
+        title: "Financial Astrology",
+        subtitle: "Market cycles and timing techniques, taught as other people's methods and never as advice",
+        symbol: "📈",
+        astronomy: "Merchants and bankers have consulted astrologers since antiquity, but financial astrology became a field of its own with modern exchanges. W. D. Gann (1878–1955), a cotton and stock trader, wrote of time cycles and a 'law of vibration', and wrapped much of his method in the novel The Tunnel Thru the Air (1927). Louise McWhirter's Astrology and Stock Market Forecasting (1938) tied the American business cycle to the Moon's nodes, which take about 18.6 years to travel backwards around the zodiac. Donald Bradley's Stock Market Prediction (1948) introduced the siderograph, a running sum of weighted planetary aspects. Later writers such as David Williams studied the synodic cycles of the outer planets against centuries of prices, and practitioners today apply the same tools to indices, currencies and commodities.",
+        astrology: "Common techniques: first-trade and incorporation charts for exchanges and companies, the New York Stock Exchange's Buttonwood Agreement of 17 May 1792 being a favourite; the synodic cycles of the slow planets, above all Jupiter and Saturn, who meet about every 20 years; planetary stations and sign ingresses as timing points; the phases of the Moon and the position of its nodes; Gann's squares of price and time, which treat divisions of the circle such as 90°, 120°, 180° and 360° as intervals of both price and time; and Bradley's siderograph. Jyotisha practitioners add the sign changes of Jupiter and Saturn and transits through the nakshatras to the charts of nations and market indices. Writers disagree about which of these works and how well, and published tests give mixed results.",
+        preparation_notes: "Please read this first. Nothing in PARABOLA is financial or investment advice. This lens teaches techniques that other people have used and written about. It does not tell you to buy, sell or hold anything, and it makes no claim that these methods work. How you use what you learn is up to you. Markets carry a real risk of loss; for decisions about your money, talk to a licensed financial adviser.",
+        keywords: &[
+            "financial astrology",
+            "market astrology",
+            "stock market",
+            "W. D. Gann",
+            "Gann",
+            "Bradley siderograph",
+            "McWhirter",
+            "business cycle",
+            "first-trade chart",
+            "Jupiter–Saturn cycle",
+        ],
+        related_slugs: &["kb://bodies/jupiter", "kb://bodies/saturn", "kb://bodies/lunar-nodes", "kb://bodies/mercury"],
+        preset_query_key: None,
+        image_asset: None,
+        nasa_id: None,
+        nasa_credit: None,
+        nasa_url: None,
+        science_facts: &[
+            FactPair("Jupiter–Saturn conjunctions", "≈ every 19.86 years"),
+            FactPair("Lunar nodes", "One backward circuit ≈ 18.6 years"),
+            FactPair("Status", "Teaches techniques; never advice"),
+        ],
+        sources: &[
+            "W. D. Gann — The Tunnel Thru the Air (1927)",
+            "Louise McWhirter — Astrology and Stock Market Forecasting (1938)",
+            "Donald Bradley — Stock Market Prediction (1948)",
+            "David Williams — Financial Astrology (1982)",
+            "L. Pesavento — A Trader's Guide to Financial Astrology",
+        ],
+    },
+    ArticleDef {
+        slug: "kb://traditions/medical-astrology",
+        category: "traditions",
+        title: "Medical Astrology and the Zodiac Man",
+        subtitle: "Melothesia, the old map of the signs onto the body, read as history and for personal study only",
+        symbol: "⚕",
+        astronomy: "The teaching that each sign governs a part of the body, called melothesia, appears in Manilius in the first century and in later astrologers such as Ptolemy and Vettius Valens. Medieval physicians learned it together with Galen's four humours, and almanacs and books of hours printed the Zodiac Man so that physicians and barber-surgeons would not bleed or cut a part of the body while the Moon was in its sign. Jyotisha has a parallel figure, the Kalapurusha, whose body runs from Aries at the head to Pisces at the feet. Nicholas Culpeper's herbal of the 1650s joined plants to planets, and modern medical astrologers such as Eileen Nauman and Judith Hill continue the practice.",
+        astrology: "The usual order runs from head to foot: Aries the head and face; Taurus the neck and throat; Gemini the shoulders, arms, hands and lungs; Cancer the chest, breasts and stomach; Leo the heart and upper back; Virgo the intestines; Libra the kidneys and lower back; Scorpio the genitals and bladder; Sagittarius the hips and thighs; Capricorn the knees and bones; Aquarius the shins and ankles; Pisces the feet. The planets have their own correspondences, such as the Sun with the heart and vitality, the Moon with the body's fluids and Saturn with bones and teeth. In the plate, a late-medieval manuscript with Welsh text, each sign is drawn on the part it rules, from the ram on the head to the fishes under the feet.",
+        preparation_notes: "Please read this first. This is history and symbolism, not medicine. Medical astrology is most ethically used only for your own learning and reflection. It cannot diagnose, treat or prevent anything, and it must never replace modern medicine or delay seeing a doctor. Don't use it to make health decisions for yourself or for anyone else. If you are unwell, see a qualified health professional.",
+        keywords: &[
+            "medical astrology",
+            "Zodiac Man",
+            "melothesia",
+            "Kalapurusha",
+            "body parts",
+            "humours",
+            "Culpeper",
+            "decumbiture",
+        ],
+        related_slugs: &["kb://signs/aries", "kb://signs/pisces", "kb://bodies/moon", "kb://traditions/thema-mundi"],
+        preset_query_key: None,
+        image_asset: Some("assets/knowledge/plates/zodiac_man.jpg"),
+        nasa_id: None,
+        nasa_credit: Some("Zodiac Man, late-medieval manuscript with Welsh text • CC0, Wikimedia Commons"),
+        nasa_url: Some("https://commons.wikimedia.org/wiki/File:P._26_%27The_Zodiac_Man%27_a_diagram_of_a_human_body_and_astrological_symbols_with_instructions_explaining_the_importance_of_astrology_from_a_medical_perspective.jpg"),
+        science_facts: &[
+            FactPair("Order", "Aries at the head to Pisces at the feet"),
+            FactPair("Medieval rule", "Don't cut a part while the Moon is in its sign"),
+            FactPair("Status", "History and personal study; not medicine"),
+        ],
+        sources: &[
+            "Manilius — Astronomica, book 2",
+            "Claudius Ptolemy — Tetrabiblos, book III",
+            "Nicholas Culpeper — The English Physitian (1652)",
+            "Eileen Nauman — Medical Astrology",
+            "Judith Hill — Medical Astrology (2004)",
+        ],
+    },
     // Entrance to the numerology lens: always listed, carries the disclaimer; the
     // number articles (numerology.rs) appear only once the user turns the lens on.
     ArticleDef {
@@ -3966,6 +4167,18 @@ const BUILTIN_TRADITION_LENSES: &[BuiltinLensDef] = &[
         description: "Secular synodic conjunctions, eclipse series (Saros), solstitial ingresses, and deep-time clusters.",
     },
     BuiltinLensDef {
+        id: "financial",
+        label: "Financial Astrology",
+        symbol: "📈",
+        description: "Market cycles and timing techniques from Gann, McWhirter, Bradley and later writers. Never financial or investment advice: it teaches other people's techniques, and how you use them is up to you.",
+    },
+    BuiltinLensDef {
+        id: "medical",
+        label: "Medical Astrology",
+        symbol: "⚕",
+        description: "The Zodiac Man and the old map of signs and planets onto the body, as history. For personal study only; it never replaces modern medicine.",
+    },
+    BuiltinLensDef {
         id: "personal",
         label: "My Notes",
         symbol: "✎",
@@ -4032,6 +4245,32 @@ fn clean_list(items: &[String], normalize_lower: bool) -> Vec<String> {
     }
     out
 }
+
+/// The sign each body part belongs to in the classical Zodiac Man, for the medical lens.
+const MELOTHESIA: &[(&str, &str)] = &[
+    ("aries", "Rules the head and face in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("taurus", "Rules the neck and throat in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("gemini", "Rules the shoulders, arms, hands and lungs in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("cancer", "Rules the chest, breasts and stomach in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("leo", "Rules the heart and upper back in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("virgo", "Rules the intestines in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("libra", "Rules the kidneys and lower back in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("scorpio", "Rules the genitals and bladder in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("sagittarius", "Rules the hips and thighs in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("capricorn", "Rules the knees and bones in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("aquarius", "Rules the shins and ankles in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+    ("pisces", "Rules the feet in the classical Zodiac Man. History and personal study only; never a substitute for medical care."),
+];
+
+/// One teaching per body for the financial lens: what market astrologers watch, never advice.
+const FINANCIAL_FACTOIDS: &[(&str, &str, &str, &str)] = &[
+    ("bodies/jupiter", "jupiter", "Jupiter–Saturn cycle", "Market astrologers read the conjunctions of Jupiter and Saturn, about every 20 years, as markers of long business cycles. A technique taught, not advice."),
+    ("bodies/saturn", "saturn", "Saturn's cycles", "Saturn's 29.5-year orbit and its cycles with Jupiter and Uranus are read by market astrologers as phases of contraction and restructuring. A technique taught, not advice."),
+    ("bodies/moon", "moon", "Lunar phases", "Gann and later traders watched new and full moons as possible short-term turning points; published tests give mixed results. A technique taught, not advice."),
+    ("bodies/lunar-nodes", "lunar-nodes", "McWhirter's node cycle", "Louise McWhirter (1938) tied the American business cycle to the nodes' 18.6-year circuit of the zodiac. A technique taught, not advice."),
+    ("bodies/mercury", "mercury", "Mercury stations", "Market astrologers watch the stations around each Mercury retrograde as possible reversals and times for errors in data and contracts. A technique taught, not advice."),
+    ("bodies/uranus", "uranus", "Uranus cycle", "Some market astrologers link Uranus's 84-year return to the same signs with periods of upheaval in American history and markets. A technique taught, not advice."),
+];
 
 fn builtin_traditions_and_factoids(
     slug: &str,
@@ -4426,6 +4665,19 @@ fn builtin_traditions_and_factoids(
             ));
         }
         _ => {}
+    }
+    match tail {
+        "traditions/financial-astrology" => traditions.push("financial".to_string()),
+        "traditions/medical-astrology" => traditions.push("medical".to_string()),
+        _ => {}
+    }
+    if let Some(&(_, key, term, text)) = FINANCIAL_FACTOIDS.iter().find(|(s, ..)| *s == tail) {
+        traditions.push("financial".to_string());
+        factoids.push(bf("financial", key, term, text));
+    }
+    if let Some(&(sign, part)) = tail.strip_prefix("signs/").and_then(|s| MELOTHESIA.iter().find(|(m, _)| *m == s)) {
+        traditions.push("medical".to_string());
+        factoids.push(bf("medical", sign, "Zodiac Man (melothesia)", part));
     }
 
     let mut dedup_trad = Vec::new();

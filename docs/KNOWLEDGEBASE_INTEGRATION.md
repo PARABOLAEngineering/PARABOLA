@@ -61,14 +61,14 @@ The catalog has two article paths, and both must carry the expansion:
 
 ### Localized expansions
 
-`kb_<lang>.json` packs gained an `expansions` map keyed by the same slug. Both localizers apply it:
+`assets/knowledge/expansions_i18n/<lang>.json` holds the translated expansions, keyed by the same slug. Only the core carries these files (44 MB), and only the core applies them, so the app does not ship a second copy:
 
 - `knowledge_i18n.rs` → `apply_expansion_translation` (disambiguation, in-depth, ambiguity terms and meanings; citations untouched);
-- `flutter_ui/lib/l10n/kb_localizer.dart` → `_applyExpansion` before the static-article match.
+- `flutter_ui/lib/l10n/kb_localizer.dart` passes `expansion` through as received.
 
-`every_expansion_is_translated_in_every_pack` requires all fourteen non-English packs to cover all 137 slugs, and `localized_expansion_replaces_english_on_a_dynamic_decan` verifies that a decan's deep note actually changes language. `scripts/build_kb_translations.py` produces both the `expansions` map and any missing article fields, with a per-entry response cache so reruns only translate what changed.
+`every_expansion_is_translated_in_every_pack` requires all fourteen non-English packs to cover all 137 slugs, and `localized_expansion_replaces_english_on_a_dynamic_decan` verifies that a decan's deep note actually changes language. `scripts/build_kb_translations.py` produces both the expansion files and any missing article fields, with a per-entry response cache so reruns only translate what changed.
 
-Each pack is parsed lazily, once, the first time a reader asks for that language: the fourteen packs are ~20 MB of JSON together, and a phone should not pay for eleven languages it never opens. Localized KB section headings (`CLARIFYING THE TERMS`, `IN DEPTH`) come from the same ARB packs as the rest of the interface.
+Each pack is parsed lazily, once, the first time a reader asks for that language: the fourteen packs are ~49 MB of JSON together, and a phone should not pay for eleven languages it never opens. Localized KB section headings (`CLARIFYING THE TERMS`, `IN DEPTH`) come from the same ARB packs as the rest of the interface.
 
 ### First-install welcome flow
 

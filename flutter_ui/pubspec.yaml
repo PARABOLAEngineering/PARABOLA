@@ -41,6 +41,7 @@ flutter:
     - assets/wallpapers/
     - assets/planetarium/
     - assets/knowledge/sabian/
+    - assets/knowledge/plates/
     - assets/ebooks/
     - assets/l10n/
 
