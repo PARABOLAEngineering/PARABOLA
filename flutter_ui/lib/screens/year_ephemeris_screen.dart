@@ -1021,14 +1021,13 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                   letterSpacing: 1.2,
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              Wrap(
                 children: [
                   if (_caseId != null)
                     TextButton.icon(
                       onPressed: () => _addMonthToCase(month, monthName),
                       icon: const Icon(PIcons.add_circle_outline_rounded, size: 15),
-                      label: Text(_l.featYeAddMonthChart, softWrap: false),
+                      label: Text(_l.featYeAddMonthChart),
                       style: TextButton.styleFrom(
                         foregroundColor: AppTheme.secondary,
                         visualDensity: AppDensity.compact,
@@ -1066,7 +1065,7 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
                       );
                     },
                     icon: const Icon(PIcons.donut_small_rounded, size: 15),
-                    label: Text(_l.featYeSparseWheel, softWrap: false),
+                    label: Text(_l.featYeSparseWheel),
                     style: TextButton.styleFrom(
                       foregroundColor: AppTheme.primary,
                       visualDensity: AppDensity.compact,

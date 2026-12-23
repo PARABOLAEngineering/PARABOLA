@@ -690,9 +690,13 @@ class _ACGViewScreenState extends State<ACGViewScreen>
         ),
         actions: [
           const LanguageQuickToggleButton(),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-            child: _buildModeToggle(),
+          // The bar cannot grow: long labels or large text shrink the toggle
+          // to fit (the full labels stay in the semantics tree and tooltips).
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+              child: FittedBox(fit: BoxFit.scaleDown, child: _buildModeToggle()),
+            ),
           ),
           // Phones can't fit three more icons beside the mode toggle.
           if (narrowBar)
