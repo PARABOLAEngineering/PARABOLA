@@ -336,13 +336,18 @@ class ChartTimelineScrubberBar extends StatelessWidget {
                       ),
                     ],
                     const Spacer(),
+                    // Flexible so large text cannot squeeze the chips beside it to nothing.
                     if (manifest != null)
-                      Text(
-                        manifest.spanHumanLabel,
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          manifest.spanHumanLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     if (controller.isLoadingManifest) ...[

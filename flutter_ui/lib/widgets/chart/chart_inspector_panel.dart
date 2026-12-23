@@ -98,10 +98,15 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                   ),
                 ),
               ),
-              if (widget.isInCase)
-                _caseChip(context)
-              else
-                _saveButton(context),
+              // Capped so a long translation or large text wraps the button
+              // label instead of overflowing; English fits well under the cap.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.45),
+                child: widget.isInCase
+                    ? _caseChip(context)
+                    : _saveButton(context),
+              ),
             ],
           ),
           const SizedBox(height: AppSpace.sm),
@@ -314,11 +319,13 @@ class _JdStatusBarState extends State<_JdStatusBar> {
                   Icon(PIcons.folder_special_rounded,
                       size: 13, color: AppTheme.primary),
                   const SizedBox(width: 4),
-                  Text(
-                    l10n.chartSaved,
-                    style: AppText.micro(context).copyWith(
-                      color: AppTheme.primaryText,
-                      fontWeight: FontWeight.w800,
+                  Flexible(
+                    child: Text(
+                      l10n.chartSaved,
+                      style: AppText.micro(context).copyWith(
+                        color: AppTheme.primaryText,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 3),
@@ -361,7 +368,6 @@ class _JdStatusBarState extends State<_JdStatusBar> {
         icon: const Icon(PIcons.bookmark_add_rounded, size: 15),
         label: Text(
           MediaQuery.sizeOf(context).width < 340 ? l10nOf(context).actionSave : l10nOf(context).chartSaveChart,
-          softWrap: false,
           style: AppText.micro(context).copyWith(fontWeight: FontWeight.w800),
         ),
       );

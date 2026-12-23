@@ -1317,7 +1317,7 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                   ),
                   if (rx)
                     Padding(
-                      padding: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsetsDirectional.only(end: 6),
                       child: Text(
                         'Rx',
                         style: TextStyle(
@@ -1327,12 +1327,16 @@ class _TimeScrubberScreenState extends State<TimeScrubberScreen> {
                         ),
                       ),
                     ),
-                  Text(
-                    (p['formatted'] as String?) ?? '',
-                    style: TextStyle(
-                      color: AppTheme.textMuted,
-                      fontSize: 11,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  // Flexible so long names or large text wrap instead of overflowing.
+                  Flexible(
+                    child: Text(
+                      (p['formatted'] as String?) ?? '',
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        color: AppTheme.textMuted,
+                        fontSize: 11,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ),
                   if (frame.hasHouses && houseNum > 0) ...[

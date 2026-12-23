@@ -593,22 +593,28 @@ class _MultiWheelWorkspaceScreenState extends State<MultiWheelWorkspaceScreen> {
                   ),
                 ),
                 const SizedBox(width: 6),
-                DropdownButton<String>(
-                  key: Key('multi_wheel_mode_$i'),
-                  isDense: true,
-                  underline: const SizedBox.shrink(),
-                  dropdownColor: AppTheme.surface,
-                  value: slot.mode,
-                  style: TextStyle(color: AppTheme.primary, fontSize: 13),
-                  items: [
-                    for (final m in kMultiWheelModes)
-                      DropdownMenuItem(value: m, child: Text(_modeLabel(_l, m))),
-                  ],
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => slot.mode = v);
-                    _loadSlot(i);
-                  },
+                // A tight grid cell: very large text scales the mode picker down to fit.
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: DropdownButton<String>(
+                      key: Key('multi_wheel_mode_$i'),
+                      isDense: true,
+                      underline: const SizedBox.shrink(),
+                      dropdownColor: AppTheme.surface,
+                      value: slot.mode,
+                      style: TextStyle(color: AppTheme.primary, fontSize: 13),
+                      items: [
+                        for (final m in kMultiWheelModes)
+                          DropdownMenuItem(value: m, child: Text(_modeLabel(_l, m))),
+                      ],
+                      onChanged: (v) {
+                        if (v == null) return;
+                        setState(() => slot.mode = v);
+                        _loadSlot(i);
+                      },
+                    ),
+                  ),
                 ),
               ],
             ),

@@ -441,7 +441,8 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
     if (visibleAlerts.isEmpty) {
       return Center(
-        child: Padding(
+        // Scrolls when large text makes the message taller than the tab.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
             mainAxisSize: MainAxisSize.min,

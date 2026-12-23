@@ -659,10 +659,11 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        SizedBox(
-          height: 90,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
+        // Sized by its content, so long labels or large text grow it.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               tile(
                 null,
@@ -674,7 +675,7 @@ class _WidgetStudioScreenState extends State<WidgetStudioScreen> {
               ),
               for (final p in kChartWallpaperPresets)
                 Padding(
-                  padding: const EdgeInsets.only(left: 10),
+                  padding: const EdgeInsetsDirectional.only(start: 10),
                   child: tile(
                     p.id,
                     localizedWallpaperTitle(_l, p),

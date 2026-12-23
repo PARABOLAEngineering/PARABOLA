@@ -1006,7 +1006,11 @@ class _AudioStudioScreenState extends State<AudioStudioScreen> {
               },
             ),
           ),
-          ExcludeSemantics(child: Text('${fmtTime(pos)} / ${fmtTime(dur)}', style: TextStyle(color: AppTheme.text))),
+          // Capped so large text wraps the time instead of squeezing the slider out.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 110),
+            child: ExcludeSemantics(child: Text('${fmtTime(pos)} / ${fmtTime(dur)}', style: TextStyle(color: AppTheme.text))),
+          ),
         ]),
         Wrap(spacing: 8, children: [
           OutlinedButton.icon(
@@ -1121,7 +1125,11 @@ class _AudioStudioScreenState extends State<AudioStudioScreen> {
     return SizedBox(
       width: 230,
       child: Row(children: [
-        ExcludeSemantics(child: Text('$label ${fmt(value)}', style: TextStyle(color: AppTheme.text, fontSize: 12))),
+        // Long translations or large text wrap the label instead of squeezing the slider out.
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 120),
+          child: ExcludeSemantics(child: Text('$label ${fmt(value)}', style: TextStyle(color: AppTheme.text, fontSize: 12))),
+        ),
         Expanded(
           child: Slider(
             value: value.clamp(min, hi).toDouble(),
