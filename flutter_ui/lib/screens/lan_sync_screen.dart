@@ -457,10 +457,12 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                         icon: const Icon(PIcons.qr_code_scanner_rounded),
                         onPressed: _scanPairingQr,
                       ),
-                      ElevatedButton(
-                        key: const Key('lan_pair_connect_btn'),
-                        onPressed: _busy ? null : _pairWithHostUri,
-                        child: Text(l10n.setLanPair),
+                      Flexible(
+                        child: ElevatedButton(
+                          key: const Key('lan_pair_connect_btn'),
+                          onPressed: _busy ? null : _pairWithHostUri,
+                          child: Text(l10n.setLanPair, textAlign: TextAlign.center),
+                        ),
                       ),
                     ],
                   ),

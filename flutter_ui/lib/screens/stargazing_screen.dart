@@ -310,7 +310,7 @@ class _StargazingScreenState extends State<StargazingScreen> {
   }
 
   Widget _needPlace() => Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
