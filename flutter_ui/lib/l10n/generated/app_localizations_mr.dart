@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15008,4 +15009,86 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get skyLookSouth => 'Look further south';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }

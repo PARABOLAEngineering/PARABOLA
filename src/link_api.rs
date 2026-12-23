@@ -321,7 +321,7 @@ const ALLOWED_INTENTS: &[&str] = &[
     "GetCityCoordinates", "SearchCities", "FindPlanetIngress", "GetZrPeriods", "GetZrSubperiods", "GetBodyRegistry",
     "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetLunarMansionStars", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
     "ExplainAcgFeature", "GetLunations", "GetLunationContext", "ListCases", "GetCase", "FindCase", "GetCaseFamilyPatterns",
-    "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame", "GetCometEvents",
+    "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame", "GetCometEvents", "GetCyclicIndex",
     "GetHumanDesignChart", "ComputeNumerology", "EncodeChartCode", "GetTwilightReport", "GetSkyEvents",
     "GetSiderealCatalog", "InspectSiderealAyanamsha", "CompareSiderealConfigs", "ListSiderealPresets",
     "FindCelestialPatterns", "ExtractChartPattern", "ListKnowledgeArticles", "GetKnowledgeArticle", "GetYearOfLife",

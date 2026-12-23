@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15276,4 +15277,86 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get skyLookSouth => 'Mirar más al sur';
+
+  @override
+  String get cyclesSectionTitle => 'Índice cíclico';
+
+  @override
+  String get cyclesIntro =>
+      'Suma los diez ángulos entre Júpiter, Saturno, Urano, Neptuno y Plutón. Un total bajo significa que los planetas lentos se reúnen en una parte del cielo y varios de sus ciclos vuelven a empezar a la vez; un total alto significa que están repartidos. Barbault leía los mínimos como épocas de tensión colectiva y los máximos como tramos más tranquilos. El techo es de 1080°, cuando los cinco están tan repartidos como pueden estarlo.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'El $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Subiendo, del mínimo de $from hacia el máximo de $to';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Bajando, del máximo de $from hacia el mínimo de $to';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Próximo mínimo: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Próximo máximo: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Gráfico del índice cíclico, de $from a $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'El $date el índice vale $value grados';
+  }
+
+  @override
+  String get cyclesScrub => 'Fecha en el gráfico';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years años';
+  }
+
+  @override
+  String get cyclesToday => 'Hoy';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'Las diez parejas el $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'Los cinco caben en $deg° del zodíaco';
+  }
+
+  @override
+  String get cyclesWaxing => 'creciente';
+
+  @override
+  String get cyclesWaning => 'menguante';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a y $b, a $deg grados, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Sumando tres siglos de ángulos entre los planetas lentos…';
+
+  @override
+  String get cyclesUnavailable =>
+      'El índice cíclico necesita las efemérides planetarias, que ahora no están disponibles.';
 }

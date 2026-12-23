@@ -9053,5 +9053,128 @@
   },
   "skyAnd": " and ",
   "skyLookNorth": "Look further north",
-  "skyLookSouth": "Look further south"
+  "skyLookSouth": "Look further south",
+  "cyclesSectionTitle": "Cyclic Index",
+  "cyclesIntro": "Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.",
+  "cyclesValueOn": "On {date}",
+  "@cyclesValueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesRising": "Rising, from the {from} low toward the {to} high",
+  "@cyclesRising": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesFalling": "Falling, from the {from} high toward the {to} low",
+  "@cyclesFalling": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesNextLow": "Next low: {date}, {value}°",
+  "@cyclesNextLow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesNextHigh": "Next high: {date}, {value}°",
+  "@cyclesNextHigh": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesChartLabel": "Cyclic index chart, {from} to {to}",
+  "@cyclesChartLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesValueSpoken": "On {date} the index is {value} degrees",
+  "@cyclesValueSpoken": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesScrub": "Date on the chart",
+  "cyclesZoomYears": "{years} years",
+  "@cyclesZoomYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "cyclesToday": "Today",
+  "cyclesPairsHeader": "The ten pairs on {date}",
+  "@cyclesPairsHeader": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesSpan": "All five lie within {deg}° of the zodiac",
+  "@cyclesSpan": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesWaxing": "waxing",
+  "cyclesWaning": "waning",
+  "cyclesPairSpoken": "{a} and {b}, {deg} degrees apart, {phase}",
+  "@cyclesPairSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclesLoading": "Adding up three centuries of slow-planet angles…",
+  "cyclesUnavailable": "The cyclic index needs the planetary ephemeris, which isn't available right now."
 }

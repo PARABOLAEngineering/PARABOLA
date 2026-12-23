@@ -37,3 +37,4 @@ pub mod constellations;
 pub mod guest_stars;
 pub mod human_design;
 pub mod body_categories;
+pub mod cyclic_index;
