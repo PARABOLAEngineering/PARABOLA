@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../icons/parabola_icons.dart';
 import '../design_tokens.dart';
 import '../widgets/app_feedback.dart';
+import 'almanac_screen.dart' show kAlmanacJobs;
 
 /// Bodies offered when configuring a transit watch. Names come from the core.
 const List<int> kWatchBodyIds = [
@@ -881,6 +882,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 cats.elections,
                 (bool v) => cats.copyWith(elections: v),
               ),
+              (
+                'notify_cat_almanac',
+                _l.almNotifCategory,
+                cats.almanac,
+                (bool v) => cats.copyWith(almanac: v),
+              ),
             ];
             return [
               for (final (keyName, title, value, updateCat)
@@ -919,6 +926,32 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                         },
                       );
                     }).toList(),
+                  ),
+                ],
+                if (keyName == 'notify_cat_almanac' && cats.almanac) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    _l.almNotifJobsHint,
+                    style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final job in kAlmanacJobs)
+                        FilterChip(
+                          key: Key('notify_almanac_$job'),
+                          label: Text(_l.almJob(job)),
+                          selected: prefs.almanacJobs.contains(job),
+                          onSelected: (on) => _savePreferences(prefs.copyWith(
+                            almanacJobs: [
+                              for (final j in kAlmanacJobs)
+                                if (j == job ? on : prefs.almanacJobs.contains(j)) j,
+                            ],
+                          )),
+                        ),
+                    ],
                   ),
                 ],
                 if (keyName == 'notify_cat_dashas' && cats.dashaShifts) ...[

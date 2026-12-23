@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15016,4 +15017,312 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get skyLookSouth => 'Look further south';
+
+  @override
+  String get almTitle => 'Almanac';
+
+  @override
+  String get almSubtitle => 'Planting by the signs';
+
+  @override
+  String get almFeatureSub =>
+      'Moon signs, the Man of Signs and best days for garden and farm work';
+
+  @override
+  String get almHeritageNote =>
+      'This is the old almanac way of working by the Moon, kept here as heritage from Appalachian and American farm families. It is folklore, not growing advice: your soil, your weather and your seed packet still have the last word.';
+
+  @override
+  String get almReadTradition => 'Planting by the signs';
+
+  @override
+  String get almReadManOfSigns => 'The Man of Signs';
+
+  @override
+  String get almReadLore => 'Almanac lore';
+
+  @override
+  String almPlaceNote(String zone, String place) {
+    return 'Days run midnight to midnight in $zone, for $place.';
+  }
+
+  @override
+  String get almZodiacMenu => 'Which signs';
+
+  @override
+  String get almZodiacTropical => 'Tropical signs, as most almanacs';
+
+  @override
+  String get almZodiacSidereal =>
+      'Sidereal signs, closer to the stars the Moon is among';
+
+  @override
+  String almFertility(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'fruitful': 'Fruitful',
+      'semi_fruitful': 'Fair',
+      'other': 'Barren',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almElement(String element) {
+    String _temp0 = intl.Intl.selectLogic(element, {
+      'fire': 'Fire sign',
+      'earth': 'Earth sign',
+      'air': 'Air sign',
+      'other': 'Water sign',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almBodyPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'head': 'the head',
+      'neck': 'the neck',
+      'arms': 'the arms',
+      'breast': 'the breast',
+      'heart': 'the heart',
+      'bowels': 'the bowels',
+      'loins': 'the loins',
+      'secrets': 'the secrets',
+      'thighs': 'the thighs',
+      'knees': 'the knees',
+      'legs': 'the legs',
+      'other': 'the feet',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almMoonIn(String sign) {
+    return 'Moon in $sign';
+  }
+
+  @override
+  String almSignsIn(String part) {
+    return 'The signs are in $part';
+  }
+
+  @override
+  String get almLight => 'Light of the Moon (waxing)';
+
+  @override
+  String get almDark => 'Dark of the Moon (waning)';
+
+  @override
+  String almQuarter(String quarter) {
+    String _temp0 = intl.Intl.selectLogic(quarter, {
+      '1': 'First quarter',
+      '2': 'Second quarter',
+      '3': 'Third quarter',
+      'other': 'Fourth quarter',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almPhaseEvent(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'new_moon': 'New Moon',
+      'first_quarter': 'First quarter',
+      'full_moon': 'Full Moon',
+      'other': 'Last quarter',
+    });
+    return '$_temp0 at $time';
+  }
+
+  @override
+  String almSignChange(String sign, String time) {
+    return 'The Moon enters $sign at $time';
+  }
+
+  @override
+  String get almGoodFor => 'Good for';
+
+  @override
+  String get almAvoid => 'Better to wait';
+
+  @override
+  String get almNothingToday => 'The almanac says nothing either way today.';
+
+  @override
+  String almVerdict(String verdict) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'best': 'Best',
+      'good': 'Good',
+      'neutral': 'Neither',
+      'other': 'Avoid',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almJob(String job) {
+    String _temp0 = intl.Intl.selectLogic(job, {
+      'plant_above': 'Plant above-ground crops',
+      'plant_root': 'Plant root crops',
+      'transplant': 'Transplant',
+      'graft': 'Graft',
+      'flowers': 'Plant flowers',
+      'weed': 'Weed, clear and kill pests',
+      'harvest': 'Harvest and store',
+      'can': 'Can and pickle',
+      'kraut': 'Make kraut',
+      'cut_timber': 'Cut timber, posts and shingles',
+      'set_posts': 'Set posts and lay roofs',
+      'hair': 'Cut hair to grow',
+      'wean': 'Wean',
+      'castrate': 'Castrate and dehorn',
+      'butcher': 'Butcher',
+      'set_eggs': 'Set eggs',
+      'other': 'Other work',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almStance(String stance) {
+    String _temp0 = intl.Intl.selectLogic(stance, {
+      'favour': 'In favour',
+      'avoid': 'Against',
+      'other': 'Sources disagree',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String almRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'fruitful': 'Moon in a fruitful water sign (Cancer, Scorpio, Pisces), the best planting signs. Seward called Cancer the most fruitful of all.',
+      'semi_fruitful': 'Moon in a middling sign (Taurus, Libra, Capricorn), fair for hardy crops and roots.',
+      'barren': 'Barren sign: seed sown now comes up poorly. Save the day for clearing and weeding.',
+      'quarter_change': 'The Moon changes quarter today. Foxfire informants never planted on such a day, nor on the first day of the new Moon.',
+      'virgo_flowers': 'Signs in the bowels, ’the flowers’ (Virgo): crops bloom themselves out, or beans and corn speck and rot.',
+      'light_above': 'Light of the Moon (waxing): plant crops that bear above ground, so they grow up with it.',
+      'dark_above': 'Dark of the Moon (waning): the old rule keeps these days for root crops.',
+      'corn_old_moon': 'For corn some said the reverse: on the full or old Moon it grows shorter with fuller ears, while new-Moon corn runs tall with small ears at the top.',
+      'leo_corn':
+          'Corn planted in Leo makes a hard round stalk and small ears.',
+      'gemini_vines': 'Some gardeners plant beans, cucumbers and other vines ’in the arms’ (Gemini) so they reach and climb, though the lists call Gemini barren.',
+      'dark_root': 'Dark of the Moon (waning): plant root crops so the growth goes down. Less vine, more potatoes.',
+      'light_root': 'Light of the Moon: root crops planted now make vine instead of roots.',
+      'potatoes_low': 'Potatoes do well with the signs in the feet (Pisces) or the knees (Capricorn, a dry, productive earth sign).',
+      'potatoes_nubs': 'Other Foxfire voices warn that potatoes planted in the feet grow toe-like nubs, and plant them on a dark night in March instead.',
+      'peas_increase': 'Pennsylvania Dutch lore plants peas and potatoes on the increase of the Moon instead.',
+      'death_signs':
+          'Head and heart (Aries, Leo) are the death signs for transplanting.',
+      'graft_quarter':
+          'Graft in the first or second quarter, just before the sap rises.',
+      'graft_sign': 'Graft in a fruitful water sign or in Capricorn.',
+      'graft_sunday':
+          'Some never grafted or planted on Sunday, a barren, hot sun-day.',
+      'flowers_libra': 'Libra, the airy sign of beauty, is the flower sign.',
+      'flowers_quarter': 'Flowers set in the first quarter bloom best; from the second quarter to the full Moon if you want seed.',
+      'weed_barren': 'Barren sign: what you cut, pull or kill now stays gone, and the work stays done.',
+      'weed_waning': 'Old Moon: a time to destroy rather than grow.',
+      'weed_fourth':
+          'Fourth quarter: the time to turn sod, pull weeds and destroy.',
+      'weed_fruitful':
+          'Fruitful sign: better kept for sowing; what you cut may come back.',
+      'harvest_waning': 'Gather on the old Moon: bruised apples and pears dry instead of rotting, and hay dries about a third faster.',
+      'harvest_water': 'Never gather fruit in a watery sign, Hand’s Appalachian collection says: it will spoil.',
+      'harvest_new_moon': 'Nor at the new Moon, for the same reason.',
+      'harvest_roots_low': 'Foxfire: gather roots in the last quarter with the signs in the knees or feet. The feet are a water sign, which other sources say spoils a harvest.',
+      'can_last_quarter': 'Can, preserve and pickle in the last quarter.',
+      'pickle_bowels': 'Pickles put up with the signs in the bowels spoil (the Brown collection says it of beets).',
+      'kraut_increase':
+          'Make kraut on the increase of the Moon so the brine rises over it.',
+      'kraut_decrease':
+          'On the decrease the water won’t rise and the kraut spoils.',
+      'kraut_vs_pickles': 'Foxfire puts pickling in the last quarter, while the Brown collection makes kraut only on the increase. Families followed their own almanac.',
+      'timber_waning': 'Cut timber, posts and shingle wood on the old Moon: drier wood that won’t spew water in the fire.',
+      'timber_waxing': 'Wood cut on the new or growing Moon holds its sap, warps and rots, and the stump sprouts again.',
+      'timber_barren': 'A barren, dry sign (Leo above all) keeps cut brush and stumps from growing back.',
+      'deaden_heart': 'Deaden trees on the dark nights with the signs in the heart; May was the month for it.',
+      'posts_waning': 'Set posts and lay shingles on the old Moon: the post settles tight and shingles lie flat.',
+      'posts_waxing': 'On the growing Moon a post hole has dirt left over, the post works loose and shingles curl.',
+      'posts_low': 'Signs low in the body (knees, legs, feet) keep posts down and roofs in place.',
+      'hair_waxing': 'Hair cut on the growing Moon grows back fast.',
+      'hair_full': 'Hair cut at the full Moon grows fastest of all.',
+      'hair_waning':
+          'Cut on the waning Moon, some said, and it thins or falls out.',
+      'wean_low': 'Wean when the signs are going down the legs to the feet, so the fretting passes off.',
+      'wean_head_heart': 'Never wean with the signs in the head or the heart.',
+      'castrate_low': 'Castrate and dehorn with the signs below the loins, for less bleeding and less stress.',
+      'castrate_feet':
+          'Best in the feet, so the influence has gone down and out.',
+      'castrate_loins': 'Never with the signs in the loins or the secrets: heavy bleeding was feared.',
+      'castrate_upper': 'Not with the signs in the head, chest, heart or bowels. The oldest rule: leave alone the part the Moon rules.',
+      'castrate_change': 'One Foxfire informant blamed a lost hog on the Moon changing during the work.',
+      'butcher_waxing': 'Butcher on the growing Moon so the meat won’t shrink or curl in the pan.',
+      'butcher_low':
+          'With the signs low, below the bowels, toward the knees and feet.',
+      'eggs_cancer': 'Set eggs under a hen with the Moon in fruitful Cancer for chicks that mature fast and lay well.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get almBestDaysTitle => 'Best days for…';
+
+  @override
+  String almBestDaysHint(String days) {
+    return 'The next $days days, best first.';
+  }
+
+  @override
+  String almBestDaysNone(String days) {
+    return 'No good days for this in the next $days days. The signs come round again; look at a later month.';
+  }
+
+  @override
+  String almBestDayLabel(
+    String date,
+    String verdict,
+    String sign,
+    String quarter,
+  ) {
+    return '$date: $verdict. Moon in $sign, $quarter.';
+  }
+
+  @override
+  String almCellJob(String verdict, String job) {
+    return '$verdict for $job';
+  }
+
+  @override
+  String get almAlertMe => 'Remind me the evening before the next good day';
+
+  @override
+  String almAlertOn(String job) {
+    return 'Reminder on: $job. It comes the evening before.';
+  }
+
+  @override
+  String almAlertOff(String job) {
+    return 'Reminder off: $job.';
+  }
+
+  @override
+  String get almLoading => 'Turning the almanac page…';
+
+  @override
+  String almLoadFailed(String reason) {
+    return 'The almanac page would not open: $reason';
+  }
+
+  @override
+  String get almLightDarkNote =>
+      'Light and dark follow the almanacs: waxing is the light of the Moon, waning the dark. Some old-timers kept the dark nights for the last three nights before the new Moon.';
+
+  @override
+  String get almNotifCategory => 'Almanac: planting by the signs';
+
+  @override
+  String get almNotifJobsHint =>
+      'Remind me the evening before the next good day to:';
 }

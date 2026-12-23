@@ -293,6 +293,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           await Navigator.pushNamed(context, '/pattern_search');
           return;
         }
+        if (rawShare.startsWith('parabola://v1/almanac')) {
+          final q = Uri.tryParse(rawShare)?.queryParameters ?? const {};
+          await Navigator.pushNamed(context, '/almanac', arguments: q);
+          return;
+        }
         // Alert digests open the full list, grouped by person.
         if (rawShare.startsWith('parabola://v1/notifications')) {
           await Navigator.pushNamed(context, '/notifications');
@@ -2078,6 +2083,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: _l.shellTabSkyCalendar,
               subtitle: _l.shellNewTabSkyCalendarSub,
               onTap: () => Navigator.pushNamed(context, '/sky_calendar'),
+            ),
+            IosGroupedRow(
+              key: const Key('tools_almanac_row'),
+              icon: PIcons.nights_stay_rounded,
+              iconBgColor: AppTheme.success,
+              title: _l.almTitle,
+              subtitle: _l.almFeatureSub,
+              onTap: () => Navigator.pushNamed(context, '/almanac'),
             ),
             IosGroupedRow(
               key: const Key('tools_progressions_row'),

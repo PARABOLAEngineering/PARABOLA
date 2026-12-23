@@ -334,6 +334,9 @@ class NotificationCategorySettings {
   final bool customWatches;
   final bool elections;
 
+  /// Planting-by-the-signs reminders; off until the user asks for one.
+  final bool almanac;
+
   const NotificationCategorySettings({
     this.lunations = true,
     this.eclipses = true,
@@ -344,6 +347,7 @@ class NotificationCategorySettings {
     this.stations = true,
     this.customWatches = true,
     this.elections = true,
+    this.almanac = false,
   });
 
   NotificationCategorySettings copyWith({
@@ -356,6 +360,7 @@ class NotificationCategorySettings {
     bool? stations,
     bool? customWatches,
     bool? elections,
+    bool? almanac,
   }) {
     return NotificationCategorySettings(
       lunations: lunations ?? this.lunations,
@@ -367,6 +372,7 @@ class NotificationCategorySettings {
       stations: stations ?? this.stations,
       customWatches: customWatches ?? this.customWatches,
       elections: elections ?? this.elections,
+      almanac: almanac ?? this.almanac,
     );
   }
 
@@ -381,6 +387,7 @@ class NotificationCategorySettings {
       stations: raw['stations'] != false,
       customWatches: raw['customWatches'] != false,
       elections: raw['elections'] != false,
+      almanac: raw['almanac'] == true,
     );
   }
 
@@ -394,6 +401,7 @@ class NotificationCategorySettings {
         'stations': stations,
         'customWatches': customWatches,
         'elections': elections,
+        'almanac': almanac,
       };
 }
 
@@ -426,6 +434,8 @@ class ChartNotificationOverride {
       };
 }
 
+const Object _keep = Object();
+
 class NotificationPreferences {
   final bool enabled;
   final bool investigatorAlertsEnabled;
@@ -446,6 +456,12 @@ class NotificationPreferences {
   /// Natal midpoints (virtual body IDs) that transit alerts also watch.
   final List<int> midpointTargets;
 
+  /// Almanac jobs (e.g. `plant_root`) with an evening-before reminder.
+  final List<String> almanacJobs;
+
+  /// Sidereal ayanamsa for the almanac's Moon signs; null is tropical.
+  final int? almanacSiderealAyanamsa;
+
   const NotificationPreferences({
     this.enabled = true,
     this.investigatorAlertsEnabled = true,
@@ -463,6 +479,8 @@ class NotificationPreferences {
     this.quietEndHour = 7,
     this.perChartOverrides = const {},
     this.midpointTargets = const [],
+    this.almanacJobs = const [],
+    this.almanacSiderealAyanamsa,
   });
 
   NotificationPreferences copyWith({
@@ -482,6 +500,8 @@ class NotificationPreferences {
     int? quietEndHour,
     Map<String, ChartNotificationOverride>? perChartOverrides,
     List<int>? midpointTargets,
+    List<String>? almanacJobs,
+    Object? almanacSiderealAyanamsa = _keep,
   }) {
     return NotificationPreferences(
       enabled: enabled ?? this.enabled,
@@ -501,6 +521,10 @@ class NotificationPreferences {
       quietEndHour: quietEndHour ?? this.quietEndHour,
       perChartOverrides: perChartOverrides ?? this.perChartOverrides,
       midpointTargets: midpointTargets ?? this.midpointTargets,
+      almanacJobs: almanacJobs ?? this.almanacJobs,
+      almanacSiderealAyanamsa: identical(almanacSiderealAyanamsa, _keep)
+          ? this.almanacSiderealAyanamsa
+          : almanacSiderealAyanamsa as int?,
     );
   }
 
@@ -543,6 +567,9 @@ class NotificationPreferences {
               .map((e) => e.toInt())
               .toList() ??
           const [],
+      almanacJobs: (raw['almanacJobs'] as List?)?.map((e) => '$e').toList() ??
+          const [],
+      almanacSiderealAyanamsa: (raw['almanacSiderealAyanamsa'] as num?)?.toInt(),
     );
   }
 
@@ -565,6 +592,8 @@ class NotificationPreferences {
           for (final e in perChartOverrides.entries) e.key: e.value.toJson(),
         },
         'midpointTargets': midpointTargets,
+        'almanacJobs': almanacJobs,
+        'almanacSiderealAyanamsa': ?almanacSiderealAyanamsa,
       };
 }
 
@@ -1736,6 +1765,43 @@ class ParabolaBridge {
       return asMapList((res['SkyEvents'] as Map)['events']);
     }
     throw StateError(_extractErrorReason(res) ?? 'Could not scan sky events');
+  }
+
+  /// Planting-by-the-signs pages, one per local day from [start] ("YYYY-MM-DD") in [tz].
+  Future<List<Map<String, dynamic>>> getAlmanac({
+    required String start,
+    required int days,
+    required String tz,
+    int? siderealAyanamsa,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetAlmanac': {'start': start, 'days': days, 'tz': tz, 'sidereal_ayanamsa': ?siderealAyanamsa},
+    });
+    if (res is Map && res['Almanac'] is Map) return asMapList((res['Almanac'] as Map)['days']);
+    throw StateError(_extractErrorReason(res) ?? 'Could not read the almanac');
+  }
+
+  /// The almanac's best days for one job, best first.
+  Future<List<Map<String, dynamic>>> findAlmanacBestDays({
+    required String job,
+    required String start,
+    required int days,
+    required String tz,
+    int? siderealAyanamsa,
+    int limit = 8,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'FindAlmanacBestDays': {
+        'job': job,
+        'start': start,
+        'days': days,
+        'tz': tz,
+        'sidereal_ayanamsa': ?siderealAyanamsa,
+        'limit': limit,
+      },
+    });
+    if (res is Map && res['AlmanacBestDays'] is Map) return asMapList((res['AlmanacBestDays'] as Map)['days']);
+    throw StateError(_extractErrorReason(res) ?? 'Could not find best days');
   }
 
   /// `{sampleRate, channels, durationSec, peaks: [[min, max], …]}` of an audio file.
