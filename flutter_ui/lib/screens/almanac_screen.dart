@@ -376,7 +376,7 @@ class _AlmanacScreenState extends State<AlmanacScreen> {
         skipTraversal: true,
         child: Column(children: [
           for (var r = 0; r < rows; r++)
-            Row(children: [
+            IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (var c = 0; c < 7; c++)
                 Expanded(child: () {
                   final d = r * 7 + c - leading + 1;
@@ -384,7 +384,7 @@ class _AlmanacScreenState extends State<AlmanacScreen> {
                   final day = DateTime(_month.year, _month.month, d);
                   return _cell(day, _dayData(day));
                 }()),
-            ]),
+            ])),
         ]),
       ),
     ]);
@@ -417,8 +417,8 @@ class _AlmanacScreenState extends State<AlmanacScreen> {
             onFocusChange: (f) {
               if (f && _selected != day) setState(() => _selected = day);
             },
-            child: SizedBox(
-              height: 76,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 76), // grows with long names and large text
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
