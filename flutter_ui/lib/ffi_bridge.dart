@@ -648,6 +648,12 @@ class AstroAlertItem {
   final bool dismissed;
   final bool delivered;
 
+  /// ARB message keys and raw arguments for [title] and [body], which stay the
+  /// core's English fallback (see services/alert_text.dart).
+  final String titleKey;
+  final String bodyKey;
+  final Map<String, String> args;
+
   const AstroAlertItem({
     required this.id,
     required this.category,
@@ -667,9 +673,43 @@ class AstroAlertItem {
     required this.deepLinkUri,
     this.dismissed = false,
     this.delivered = false,
+    this.titleKey = '',
+    this.bodyKey = '',
+    this.args = const {},
   });
 
   bool get isClientAlert => audience == 'client';
+
+  /// The same alert with its words in the app language.
+  AstroAlertItem withText({
+    required String title,
+    required String body,
+    required String chartLabel,
+    String? signName,
+  }) =>
+      AstroAlertItem(
+        id: id,
+        category: category,
+        audience: audience,
+        severity: severity,
+        caseId: caseId,
+        chartId: chartId,
+        chartLabel: chartLabel,
+        title: title,
+        body: body,
+        eventUtc: eventUtc,
+        eventJd: eventJd,
+        notifyAtUtc: notifyAtUtc,
+        daysUntil: daysUntil,
+        houseNumber: houseNumber,
+        signName: signName,
+        deepLinkUri: deepLinkUri,
+        dismissed: dismissed,
+        delivered: delivered,
+        titleKey: titleKey,
+        bodyKey: bodyKey,
+        args: args,
+      );
 
   factory AstroAlertItem.fromJson(Map<String, dynamic> raw) {
     return AstroAlertItem(
@@ -691,6 +731,12 @@ class AstroAlertItem {
       deepLinkUri: (raw['deepLinkUri'] as String?) ?? '',
       dismissed: raw['dismissed'] == true,
       delivered: raw['delivered'] == true,
+      titleKey: (raw['titleKey'] as String?) ?? '',
+      bodyKey: (raw['bodyKey'] as String?) ?? '',
+      args: {
+        for (final e in ((raw['args'] as Map?) ?? const {}).entries)
+          '${e.key}': '${e.value}',
+      },
     );
   }
 }

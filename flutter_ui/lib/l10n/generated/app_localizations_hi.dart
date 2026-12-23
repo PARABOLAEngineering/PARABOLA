@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15257,69 +15256,106 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String almRule(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
-      'fruitful': 'चंद्रमा एक उपजाऊ जल राशि में है (कर्क, वृश्चिक, मीन), सर्वोत्तम रोपण राशियाँ। सीवर्ड ने कर्क को सबसे उपजाऊ बताया।',
-      'semi_fruitful': 'चंद्रमा एक मध्यम राशि में है (वृषभ, तुला, मकर), कठोर फसलों और जड़ों के लिए उचित।',
-      'barren': 'बंजर राशि: अब बोया बीज खराब उगता है। सफाई और खरपतवार हटाने के लिए दिन बचाएं।',
-      'quarter_change': 'चंद्रमा आज चतुर्थांश बदलता है। फॉक्सफायर सूत्रधार ऐसे दिन या नए चंद्रमा के पहले दिन कभी नहीं बोते।',
-      'virgo_flowers': 'कन्या में आंतों के संकेत, \'फूल\': फसलें स्वयं ही खिल जाती हैं, या बीन्स और मक्का धब्बेदार होकर सड़ जाते हैं।',
-      'light_above': 'चंद्रमा का प्रकाश (वर्धमान): ऊपर उगने वाली फसलें लगाएं ताकि वे इसके साथ बढ़ें।',
-      'dark_above': 'चंद्रमा का अंधकार (क्षीण): पुराना नियम इन दिनों जड़ वाली फसलों के लिए रखता है।',
-      'corn_old_moon': 'मक्के के लिए कुछ ने उल्टा कहा: पूर्ण या पुराने चंद्रमा पर यह छोटा बढ़ता है लेकिन अधिक भरे हुए कान के साथ, जबकि नए चंद्रमा का मक्का लंबा चलता है और शीर्ष पर छोटे कान होते हैं।',
+      'fruitful':
+          'चंद्रमा एक उपजाऊ जल राशि में है (कर्क, वृश्चिक, मीन), सर्वोत्तम रोपण राशियाँ। सीवर्ड ने कर्क को सबसे उपजाऊ बताया।',
+      'semi_fruitful':
+          'चंद्रमा एक मध्यम राशि में है (वृषभ, तुला, मकर), कठोर फसलों और जड़ों के लिए उचित।',
+      'barren':
+          'बंजर राशि: अब बोया बीज खराब उगता है। सफाई और खरपतवार हटाने के लिए दिन बचाएं।',
+      'quarter_change':
+          'चंद्रमा आज चतुर्थांश बदलता है। फॉक्सफायर सूत्रधार ऐसे दिन या नए चंद्रमा के पहले दिन कभी नहीं बोते।',
+      'virgo_flowers':
+          'कन्या में आंतों के संकेत, \'फूल\': फसलें स्वयं ही खिल जाती हैं, या बीन्स और मक्का धब्बेदार होकर सड़ जाते हैं।',
+      'light_above':
+          'चंद्रमा का प्रकाश (वर्धमान): ऊपर उगने वाली फसलें लगाएं ताकि वे इसके साथ बढ़ें।',
+      'dark_above':
+          'चंद्रमा का अंधकार (क्षीण): पुराना नियम इन दिनों जड़ वाली फसलों के लिए रखता है।',
+      'corn_old_moon':
+          'मक्के के लिए कुछ ने उल्टा कहा: पूर्ण या पुराने चंद्रमा पर यह छोटा बढ़ता है लेकिन अधिक भरे हुए कान के साथ, जबकि नए चंद्रमा का मक्का लंबा चलता है और शीर्ष पर छोटे कान होते हैं।',
       'leo_corn':
           'सिंह में लगाया गया मक्का एक कठोर गोल डंठल और छोटे कान बनाता है।',
-      'gemini_vines': 'कुछ माली बीन्स, खीरे और अन्य बेलों को \'बाहुओं में\' (मिथुन) लगाते हैं ताकि वे पहुंचें और चढ़ें, हालांकि सूचियाँ मिथुन को बंजर कहती हैं।',
-      'dark_root': 'चंद्रमा का अंधकार (क्षीण): जड़ वाली फसलें लगाएं ताकि वृद्धि नीचे जाए। कम बेल, अधिक आलू।',
-      'light_root': 'चंद्रमा का प्रकाश: अब लगाई गई जड़ वाली फसलें जड़ों के बजाय बेल बनाती हैं।',
-      'potatoes_low': 'आलू पैरों के संकेत (मीन) या घुटनों (मकर, एक शुष्क, उत्पादक पृथ्वी राशि) के साथ अच्छा करता है।',
-      'potatoes_nubs': 'अन्य फॉक्सफायर आवाज़ें चेतावनी देती हैं कि पैरों में लगाए गए आलू पैर के अंगूठे जैसे नब्स उगाते हैं, और मार्च में एक अंधेरी रात पर लगाएं।',
-      'peas_increase': 'पेंसिल्वेनिया डच लोर मटर और आलू को चंद्रमा की वृद्धि के बजाय लगाता है।',
+      'gemini_vines':
+          'कुछ माली बीन्स, खीरे और अन्य बेलों को \'बाहुओं में\' (मिथुन) लगाते हैं ताकि वे पहुंचें और चढ़ें, हालांकि सूचियाँ मिथुन को बंजर कहती हैं।',
+      'dark_root':
+          'चंद्रमा का अंधकार (क्षीण): जड़ वाली फसलें लगाएं ताकि वृद्धि नीचे जाए। कम बेल, अधिक आलू।',
+      'light_root':
+          'चंद्रमा का प्रकाश: अब लगाई गई जड़ वाली फसलें जड़ों के बजाय बेल बनाती हैं।',
+      'potatoes_low':
+          'आलू पैरों के संकेत (मीन) या घुटनों (मकर, एक शुष्क, उत्पादक पृथ्वी राशि) के साथ अच्छा करता है।',
+      'potatoes_nubs':
+          'अन्य फॉक्सफायर आवाज़ें चेतावनी देती हैं कि पैरों में लगाए गए आलू पैर के अंगूठे जैसे नब्स उगाते हैं, और मार्च में एक अंधेरी रात पर लगाएं।',
+      'peas_increase':
+          'पेंसिल्वेनिया डच लोर मटर और आलू को चंद्रमा की वृद्धि के बजाय लगाता है।',
       'death_signs':
           'सिर और हृदय (मेष, सिंह) स्थानांतरित करने के लिए मृत्यु संकेत हैं।',
       'graft_quarter':
           'पहले या दूसरे चतुर्थांश में कलम लगाएं, ठीक पहले रस बढ़ता है।',
       'graft_sign': 'एक उपजाऊ जल राशि या मकर में कलम लगाएं।',
-      'graft_sunday': 'कुछ ने कभी रविवार को कलम नहीं लगाई या बोया, एक बंजर, गर्म सूर्य-दिवस।',
+      'graft_sunday':
+          'कुछ ने कभी रविवार को कलम नहीं लगाई या बोया, एक बंजर, गर्म सूर्य-दिवस।',
       'flowers_libra': 'तुला, सुंदरता की वायु राशि, फूल की राशि है।',
-      'flowers_quarter': 'पहले चतुर्थांश में लगाए गए फूल सबसे अच्छे खिलते हैं; बीज के लिए दूसरे चतुर्थांश से पूर्ण चंद्रमा तक।',
-      'weed_barren': 'बंजर राशि: अब जो काटते, खींचते या मारते हैं वह चला जाता है, और काम पूरा रहता है।',
+      'flowers_quarter':
+          'पहले चतुर्थांश में लगाए गए फूल सबसे अच्छे खिलते हैं; बीज के लिए दूसरे चतुर्थांश से पूर्ण चंद्रमा तक।',
+      'weed_barren':
+          'बंजर राशि: अब जो काटते, खींचते या मारते हैं वह चला जाता है, और काम पूरा रहता है।',
       'weed_waning': 'पुराना चंद्रमा: बढ़ाने के बजाय नष्ट करने का समय।',
       'weed_fourth':
           'चौथा चतुर्थांश: घास पलटने, खरपतवार खींचने और नष्ट करने का समय।',
-      'weed_fruitful': 'उपजाऊ राशि: बोने के लिए बेहतर रखा जाता है; जो काटते हैं वह वापस आ सकता है।',
-      'harvest_waning': 'पुराने चंद्रमा पर इकट्ठा करें: चोटिल सेब और नाशपाती सड़ने के बजाय सूख जाते हैं, और घास लगभग एक तिहाई तेजी से सूखती है।',
-      'harvest_water': 'हैंड के अपलाचियन संग्रह के अनुसार कभी भी जल राशि में फल इकट्ठा न करें: यह खराब हो जाएगा।',
+      'weed_fruitful':
+          'उपजाऊ राशि: बोने के लिए बेहतर रखा जाता है; जो काटते हैं वह वापस आ सकता है।',
+      'harvest_waning':
+          'पुराने चंद्रमा पर इकट्ठा करें: चोटिल सेब और नाशपाती सड़ने के बजाय सूख जाते हैं, और घास लगभग एक तिहाई तेजी से सूखती है।',
+      'harvest_water':
+          'हैंड के अपलाचियन संग्रह के अनुसार कभी भी जल राशि में फल इकट्ठा न करें: यह खराब हो जाएगा।',
       'harvest_new_moon': 'नए चंद्रमा पर भी नहीं, उसी कारण से।',
-      'harvest_roots_low': 'फॉक्सफायर: अंतिम चतुर्थांश में जड़ें इकट्ठा करें जब संकेत घुटनों या पैरों में हों। पैर एक जल राशि है, जिसे अन्य स्रोत फसल खराब करने वाला कहते हैं।',
+      'harvest_roots_low':
+          'फॉक्सफायर: अंतिम चतुर्थांश में जड़ें इकट्ठा करें जब संकेत घुटनों या पैरों में हों। पैर एक जल राशि है, जिसे अन्य स्रोत फसल खराब करने वाला कहते हैं।',
       'can_last_quarter':
           'अंतिम चतुर्थांश में डिब्बाबंद करें, संरक्षित करें और अचार बनाएं।',
-      'pickle_bowels': 'आंतों के संकेत के साथ रखे गए अचार खराब हो जाते हैं (ब्राउन संग्रह चुकंदर के बारे में कहता है)।',
+      'pickle_bowels':
+          'आंतों के संकेत के साथ रखे गए अचार खराब हो जाते हैं (ब्राउन संग्रह चुकंदर के बारे में कहता है)।',
       'kraut_increase':
           'चंद्रमा की वृद्धि पर सॉरक्राउट बनाएं ताकि नमक पानी इसके ऊपर बढ़े।',
       'kraut_decrease': 'घटने पर पानी नहीं बढ़ेगा और सॉरक्राउट खराब हो जाएगा।',
-      'kraut_vs_pickles': 'फॉक्सफायर अचार को अंतिम चतुर्थांश में रखता है, जबकि ब्राउन संग्रह सॉरक्राउट केवल वृद्धि पर बनाता है। परिवारों ने अपनी पंचांग का पालन किया।',
-      'timber_waning': 'पुराने चंद्रमा पर लकड़ी, खंभे और शिंगल लकड़ी काटें: आग में पानी नहीं उगलने वाली सूखी लकड़ी।',
-      'timber_waxing': 'नए या बढ़ते चंद्रमा पर काटी गई लकड़ी अपना रस रखती है, मुड़ती है और सड़ती है, और ठूंठ फिर से अंकुरित होता है।',
-      'timber_barren': 'एक बंजर, शुष्क राशि (सिंह विशेष रूप से) कटी हुई झाड़ियों और ठूंठों को वापस बढ़ने से रोकती है।',
-      'deaden_heart': 'अंधेरी रातों में पेड़ों को मारें जब संकेत हृदय में हों; मई इसके लिए महीना था।',
-      'posts_waning': 'पुराने चंद्रमा पर खंभे लगाएं और शिंगल डालें: खंभा कसकर बैठता है और शिंगल सपाट रहते हैं।',
-      'posts_waxing': 'बढ़ते चंद्रमा पर एक खंभे के गड्ढे में मिट्टी बच जाती है, खंभा ढीला हो जाता है और शिंगल मुड़ जाते हैं।',
-      'posts_low': 'शरीर में निचले संकेत (घुटने, पैर, पैर) खंभों को नीचे रखते हैं और छतों को जगह पर रखते हैं।',
+      'kraut_vs_pickles':
+          'फॉक्सफायर अचार को अंतिम चतुर्थांश में रखता है, जबकि ब्राउन संग्रह सॉरक्राउट केवल वृद्धि पर बनाता है। परिवारों ने अपनी पंचांग का पालन किया।',
+      'timber_waning':
+          'पुराने चंद्रमा पर लकड़ी, खंभे और शिंगल लकड़ी काटें: आग में पानी नहीं उगलने वाली सूखी लकड़ी।',
+      'timber_waxing':
+          'नए या बढ़ते चंद्रमा पर काटी गई लकड़ी अपना रस रखती है, मुड़ती है और सड़ती है, और ठूंठ फिर से अंकुरित होता है।',
+      'timber_barren':
+          'एक बंजर, शुष्क राशि (सिंह विशेष रूप से) कटी हुई झाड़ियों और ठूंठों को वापस बढ़ने से रोकती है।',
+      'deaden_heart':
+          'अंधेरी रातों में पेड़ों को मारें जब संकेत हृदय में हों; मई इसके लिए महीना था।',
+      'posts_waning':
+          'पुराने चंद्रमा पर खंभे लगाएं और शिंगल डालें: खंभा कसकर बैठता है और शिंगल सपाट रहते हैं।',
+      'posts_waxing':
+          'बढ़ते चंद्रमा पर एक खंभे के गड्ढे में मिट्टी बच जाती है, खंभा ढीला हो जाता है और शिंगल मुड़ जाते हैं।',
+      'posts_low':
+          'शरीर में निचले संकेत (घुटने, पैर, पैर) खंभों को नीचे रखते हैं और छतों को जगह पर रखते हैं।',
       'hair_waxing': 'बढ़ते चंद्रमा पर काटे गए बाल तेजी से वापस बढ़ते हैं।',
       'hair_full': 'पूर्ण चंद्रमा पर काटे गए बाल सबसे तेजी से बढ़ते हैं।',
-      'hair_waning': 'कुछ ने कहा, क्षीण चंद्रमा पर काटें, और यह पतला हो जाता है या गिर जाता है।',
-      'wean_low': 'दूध छुड़ाएं जब संकेत पैरों तक पैरों से नीचे जा रहे हों, ताकि चिड़चिड़ापन दूर हो जाए।',
+      'hair_waning':
+          'कुछ ने कहा, क्षीण चंद्रमा पर काटें, और यह पतला हो जाता है या गिर जाता है।',
+      'wean_low':
+          'दूध छुड़ाएं जब संकेत पैरों तक पैरों से नीचे जा रहे हों, ताकि चिड़चिड़ापन दूर हो जाए।',
       'wean_head_heart': 'कभी भी सिर या हृदय में संकेत के साथ दूध न छुड़ाएं।',
-      'castrate_low': 'कमर के नीचे संकेत के साथ बांझ करें और सींग हटाएं, कम रक्तस्राव और कम तनाव के लिए।',
+      'castrate_low':
+          'कमर के नीचे संकेत के साथ बांझ करें और सींग हटाएं, कम रक्तस्राव और कम तनाव के लिए।',
       'castrate_feet':
           'पैरों में सबसे अच्छा, ताकि प्रभाव नीचे और बाहर चला जाए।',
-      'castrate_loins': 'कभी भी कमर या गुप्तांगों में संकेत के साथ नहीं: भारी रक्तस्राव का डर था।',
-      'castrate_upper': 'सिर, छाती, हृदय या आंतों में संकेत के साथ नहीं। सबसे पुराना नियम: उस भाग को अकेला छोड़ दें जिस पर चंद्रमा शासन करता है।',
-      'castrate_change': 'एक फॉक्सफायर सूत्रधार ने काम के दौरान चंद्रमा बदलने पर एक खोए हुए सूअर को दोषी ठहराया।',
+      'castrate_loins':
+          'कभी भी कमर या गुप्तांगों में संकेत के साथ नहीं: भारी रक्तस्राव का डर था।',
+      'castrate_upper':
+          'सिर, छाती, हृदय या आंतों में संकेत के साथ नहीं। सबसे पुराना नियम: उस भाग को अकेला छोड़ दें जिस पर चंद्रमा शासन करता है।',
+      'castrate_change':
+          'एक फॉक्सफायर सूत्रधार ने काम के दौरान चंद्रमा बदलने पर एक खोए हुए सूअर को दोषी ठहराया।',
       'butcher_waxing':
           'बढ़ते चंद्रमा पर कसाई करें ताकि मांस पैन में सिकुड़े या मुड़े नहीं।',
       'butcher_low':
           'निचले संकेत के साथ, आंतों के नीचे, घुटनों और पैरों की ओर।',
-      'eggs_cancer': 'उपजाऊ कर्क में चंद्रमा के साथ मुर्गी के नीचे अंडे रखें ताकि चूजे तेजी से परिपक्व हों और अच्छी तरह से अंडे दें।',
+      'eggs_cancer':
+          'उपजाऊ कर्क में चंद्रमा के साथ मुर्गी के नीचे अंडे रखें ताकि चूजे तेजी से परिपक्व हों और अच्छी तरह से अंडे दें।',
       'other': '',
     });
     return '$_temp0';
@@ -15846,4 +15882,576 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stargazeCatEclipses => 'आपके स्थान से दिखाई देने वाले ग्रहण';
+
+  @override
+  String alertTimingIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertTimingAgo(int days) {
+    return '${days}d ago';
+  }
+
+  @override
+  String alertHouse(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1': 'first house',
+      '2': 'second house',
+      '3': 'third house',
+      '4': 'fourth house',
+      '5': 'fifth house',
+      '6': 'sixth house',
+      '7': 'seventh house',
+      '8': 'eighth house',
+      '9': 'ninth house',
+      '10': 'tenth house',
+      '11': 'eleventh house',
+      '12': 'twelfth house',
+      'other': 'chart',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertNatalChart => 'natal chart';
+
+  @override
+  String alertHouseGuidance(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1':
+          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+      '2':
+          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+      '3':
+          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+      '4':
+          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
+      '5':
+          'creativity, romance, children, and playfulness come forward — make room for joy.',
+      '6':
+          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
+      '7':
+          'partnerships, close allies, and agreements come into view — listen with patience.',
+      '8':
+          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+      '9':
+          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+      '10':
+          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+      '11':
+          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+      '12':
+          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
+      'other': 'notable themes come into focus — stay grounded and observant.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertLunationName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'new_moon': 'New Moon',
+      'full_moon': 'Full Moon',
+      'solar_eclipse': 'Solar Eclipse',
+      'other': 'Lunar Eclipse',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertEclipseNote =>
+      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+
+  @override
+  String alertLunationTitle(String lunation, String sign) {
+    return '$lunation in $sign';
+  }
+
+  @override
+  String alertLunationBodyHouse(
+    String lunation,
+    String timing,
+    String house,
+    String sign,
+    String guidance,
+  ) {
+    return '$lunation $timing in your $house ($sign) — $guidance';
+  }
+
+  @override
+  String alertLunationBody(String lunation, String timing, String sign) {
+    return '$lunation $timing in $sign — take a quiet moment to note what is shifting.';
+  }
+
+  @override
+  String alertClientLunationTitle(String name, String lunation, String sign) {
+    return '$name • $lunation ($sign)';
+  }
+
+  @override
+  String alertClientLunationBodyHouse(
+    String name,
+    String lunation,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientLunationBody(
+    String name,
+    String lunation,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in $sign $timing; check in?';
+  }
+
+  @override
+  String alertStationTitle(String body, String direction, String sign) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$body Stations $_temp0 in $sign';
+  }
+
+  @override
+  String alertStationBodyHouse(
+    String body,
+    String direction,
+    String timing,
+    String house,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in your $house ($sign) — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertStationBody(
+    String body,
+    String direction,
+    String timing,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in $sign — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertClientStationTitle(String name, String body, String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$name • $body Stations $_temp0';
+  }
+
+  @override
+  String alertClientStationBodyHouse(
+    String name,
+    String body,
+    String direction,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientStationBody(
+    String name,
+    String body,
+    String direction,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in $sign $timing; check in?';
+  }
+
+  @override
+  String alertReturnName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return': 'Saturn Return',
+      'saturn_opposition': 'Saturn Opposition',
+      'saturn_square': 'Saturn Square',
+      'jupiter_return': 'Jupiter Return',
+      'uranus_opposition': 'Uranus Opposition',
+      'nodal_return': 'Nodal Return',
+      'chiron_return': 'Chiron Return',
+      'other': 'Return',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnLine(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return':
+          'traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.',
+      'saturn_square':
+          'traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.',
+      'saturn_opposition':
+          'traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.',
+      'uranus_opposition':
+          'traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.',
+      'chiron_return':
+          'old wounds may resurface to be understood; be patient and kind with yourself.',
+      'nodal_return':
+          'a cycle of direction comes round again; revisit where you are headed.',
+      'other': 'an important milestone for long-term commitments.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnTitle(String ret, String sign) {
+    return 'Your $ret ($sign)';
+  }
+
+  @override
+  String alertReturnBody(
+    String ret,
+    String timing,
+    String house,
+    String sign,
+    String line,
+  ) {
+    return 'Your $ret hits exact $timing in your $house ($sign) — $line';
+  }
+
+  @override
+  String alertClientReturnTitle(String name, String ret) {
+    return '$name • $ret';
+  }
+
+  @override
+  String alertClientReturnSoonBody(String name, String ret) {
+    return '$name\'s $ret is coming up; check in?';
+  }
+
+  @override
+  String alertClientReturnBody(String name, String ret, String timing) {
+    return '$name\'s $ret is $timing; check in?';
+  }
+
+  @override
+  String alertAspectWord(String aspect) {
+    String _temp0 = intl.Intl.selectLogic(aspect, {
+      'conjunct': 'conjunct',
+      'square': 'square',
+      'other': 'opposite',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitLine(String line) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'saturn':
+          'a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.',
+      'jupiter_hard':
+          'growth can overreach under this contact; right-size plans and promises.',
+      'jupiter':
+          'an opening for growth; say yes to what fits your real priorities.',
+      'uranus':
+          'traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.',
+      'neptune_hard':
+          'a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.',
+      'neptune':
+          'a softening, imaginative contact; keep one foot on practical ground.',
+      'pluto':
+          'an intense, slow pressure for change; name what has run its course and let help in.',
+      'chiron': 'old sore spots may surface; treat them gently and with care.',
+      'other': 'reflect on what needs patience or steady focus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitTitle(String body, String aspect, String point) {
+    return 'Transit $body $aspect natal $point';
+  }
+
+  @override
+  String alertTransitBody(
+    String body,
+    String aspect,
+    String point,
+    String sign,
+    String timing,
+    String line,
+  ) {
+    return 'Transiting $body peaks $aspect your natal $point in $sign $timing — $line';
+  }
+
+  @override
+  String alertClientTransitTitle(
+    String name,
+    String body,
+    String aspect,
+    String point,
+  ) {
+    return '$name • $body $aspect $point';
+  }
+
+  @override
+  String alertClientTransitBody(
+    String name,
+    String body,
+    String aspect,
+    String point,
+    String timing,
+  ) {
+    return '$name has transiting $body $aspect natal $point $timing; check in?';
+  }
+
+  @override
+  String get alertLoosingBond => '(Loosing of the Bond)';
+
+  @override
+  String alertActivatingHouse(String house) {
+    return '(activating your $house)';
+  }
+
+  @override
+  String alertZrTitle(String lot, String level, String sign, String lb) {
+    return 'ZR $lot L$level shift -> $sign$lb';
+  }
+
+  @override
+  String alertZrBody(
+    String lot,
+    String level,
+    String sign,
+    String house,
+    String lb,
+    String timing,
+  ) {
+    return 'Your Zodiacal Releasing from $lot enters a Level $level period in $sign$house$lb $timing.';
+  }
+
+  @override
+  String alertClientZrTitle(
+    String name,
+    String lot,
+    String level,
+    String sign,
+  ) {
+    return '$name • ZR $lot L$level ($sign)';
+  }
+
+  @override
+  String alertClientZrBody(
+    String name,
+    String lot,
+    String level,
+    String sign,
+    String lb,
+    String timing,
+  ) {
+    return '$name enters a new ZR $lot L$level period in $sign$lb $timing; check in?';
+  }
+
+  @override
+  String alertDashaLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      '1': 'Mahadasha',
+      '2': 'Antardasha',
+      '3': 'Pratyantardasha',
+      '4': 'Sookshmadasha',
+      '5': 'Pranadasha',
+      'other': 'Period',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaLine(String lord) {
+    String _temp0 = intl.Intl.selectLogic(lord, {
+      'saturn':
+          'Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.',
+      'mars':
+          'Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.',
+      'rahu':
+          'Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.',
+      'ketu':
+          'Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.',
+      'sun':
+          'Sun periods can test pride and authority; lead by example and stay open to feedback.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaTitle(String system, String level, String path) {
+    return '$system $level shifts to $path';
+  }
+
+  @override
+  String alertDashaBody(
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return 'Your $system $level shifts into $lord ($path) $timing.';
+  }
+
+  @override
+  String alertClientDashaTitle(
+    String name,
+    String system,
+    String level,
+    String path,
+  ) {
+    return '$name • $system $level: $path';
+  }
+
+  @override
+  String alertClientDashaBody(
+    String name,
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+  }
+
+  @override
+  String alertWatchTitle(String title) {
+    return 'Pattern Watch: $title';
+  }
+
+  @override
+  String alertWatchBody(
+    String title,
+    String start,
+    String end,
+    String peak,
+    String symbol,
+    String phase,
+  ) {
+    return '$title window $start – $end (peak $peak, $symbol $phase)';
+  }
+
+  @override
+  String alertClientWatchBody(String name, String timing) {
+    return '$name: pattern watch window peaks $timing; check in?';
+  }
+
+  @override
+  String get alertSkyTransit => 'Sky transit';
+
+  @override
+  String alertElectionScore(String score) {
+    return 'Fitness score $score.';
+  }
+
+  @override
+  String get alertElectionDefault => 'Custom election reminder.';
+
+  @override
+  String get alertClearSkies => 'Clear skies.';
+
+  @override
+  String alertFromPlace(String place) {
+    return 'From $place.';
+  }
+
+  @override
+  String alertAlmanacJob(String job) {
+    String _temp0 = intl.Intl.selectLogic(job, {
+      'plant_above': 'plant above-ground crops',
+      'plant_root': 'plant root crops',
+      'transplant': 'transplant',
+      'graft': 'graft',
+      'flowers': 'plant flowers',
+      'weed': 'weed and clear',
+      'harvest': 'harvest and store',
+      'can': 'can and pickle',
+      'kraut': 'make kraut',
+      'cut_timber': 'cut timber',
+      'set_posts': 'set posts and lay shingles',
+      'hair': 'cut hair',
+      'wean': 'wean',
+      'castrate': 'castrate or dehorn',
+      'butcher': 'butcher',
+      'set_eggs': 'set eggs',
+      'other': 'work by the signs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacTitle(String verdict, String job) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'best': 'Tomorrow is one of the best days to $job',
+      'other': 'Tomorrow is a good day to $job',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacBody(String sign, String part, String light) {
+    String _temp0 = intl.Intl.selectLogic(light, {
+      'light': 'light of the Moon',
+      'other': 'dark of the Moon',
+    });
+    return 'Moon in $sign ($part), $_temp0.';
+  }
+
+  @override
+  String get alertChartFallback => 'Chart';
+
+  @override
+  String alertDigestTitleOne(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alerts for $name',
+      one: '1 alert for $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDigestTitleMany(int count, int people) {
+    return '$count alerts for $people people';
+  }
+
+  @override
+  String alertDigestMore(int count) {
+    return '+$count more';
+  }
 }

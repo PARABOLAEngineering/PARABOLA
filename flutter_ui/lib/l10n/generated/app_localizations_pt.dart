@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15407,65 +15406,106 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String almRule(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
-      'fruitful': 'Lua num signo de água fértil (Caranguejo, Escorpião, Peixes), os melhores signos para plantar. Seward chamou ao Caranguejo o mais fértil de todos.',
-      'semi_fruitful': 'Lua num signo mediano (Touro, Balança, Capricórnio), razoável para culturas resistentes e raízes.',
-      'barren': 'Signo estéril: a semente semeada agora nasce mal. Guarde o dia para limpar e ervar.',
-      'quarter_change': 'A Lua muda de quarto hoje. Os informantes do Foxfire nunca plantaram num dia assim, nem no primeiro dia da Lua nova.',
-      'virgo_flowers': 'Signos nos intestinos, \'as flores\' (Virgem): as culturas florescem por si próprias, ou os feijões e o milho mancham e apodrecem.',
-      'light_above': 'Luz da Lua (crescente): plante culturas que dão fruto acima do solo, para que cresçam com ela.',
-      'dark_above': 'Escuridão da Lua (minguante): a regra antiga guarda estes dias para culturas de raiz.',
-      'corn_old_moon': 'Para o milho, alguns diziam o contrário: na Lua cheia ou velha cresce mais baixo com espigas mais cheias, enquanto o milho da Lua nova cresce alto com espigas pequenas no topo.',
-      'leo_corn': 'O milho plantado em Leão faz um caule duro e redondo e espigas pequenas.',
-      'gemini_vines': 'Alguns jardineiros plantam feijões, pepinos e outras trepadeiras \'nos braços\' (Gémeos) para que alcancem e subam, embora as listas chamem estéril a Gémeos.',
-      'dark_root': 'Escuridão da Lua (minguante): plante culturas de raiz para que o crescimento vá para baixo. Menos videira, mais batatas.',
-      'light_root': 'Luz da Lua: as culturas de raiz plantadas agora fazem videira em vez de raízes.',
-      'potatoes_low': 'As batatas dão bem com os signos nos pés (Peixes) ou nos joelhos (Capricórnio, um signo de terra seco e produtivo).',
-      'potatoes_nubs': 'Outras vozes do Foxfire avisam que as batatas plantadas nos pés crescem com nódulos semelhantes a dedos, e que devem ser plantadas numa noite escura de março.',
-      'peas_increase': 'A tradição dos holandeses da Pensilvânia planta ervilhas e batatas no aumento da Lua.',
-      'death_signs': 'Cabeça e coração (Carneiro, Leão) são os signos de morte para transplantes.',
+      'fruitful':
+          'Lua num signo de água fértil (Caranguejo, Escorpião, Peixes), os melhores signos para plantar. Seward chamou ao Caranguejo o mais fértil de todos.',
+      'semi_fruitful':
+          'Lua num signo mediano (Touro, Balança, Capricórnio), razoável para culturas resistentes e raízes.',
+      'barren':
+          'Signo estéril: a semente semeada agora nasce mal. Guarde o dia para limpar e ervar.',
+      'quarter_change':
+          'A Lua muda de quarto hoje. Os informantes do Foxfire nunca plantaram num dia assim, nem no primeiro dia da Lua nova.',
+      'virgo_flowers':
+          'Signos nos intestinos, \'as flores\' (Virgem): as culturas florescem por si próprias, ou os feijões e o milho mancham e apodrecem.',
+      'light_above':
+          'Luz da Lua (crescente): plante culturas que dão fruto acima do solo, para que cresçam com ela.',
+      'dark_above':
+          'Escuridão da Lua (minguante): a regra antiga guarda estes dias para culturas de raiz.',
+      'corn_old_moon':
+          'Para o milho, alguns diziam o contrário: na Lua cheia ou velha cresce mais baixo com espigas mais cheias, enquanto o milho da Lua nova cresce alto com espigas pequenas no topo.',
+      'leo_corn':
+          'O milho plantado em Leão faz um caule duro e redondo e espigas pequenas.',
+      'gemini_vines':
+          'Alguns jardineiros plantam feijões, pepinos e outras trepadeiras \'nos braços\' (Gémeos) para que alcancem e subam, embora as listas chamem estéril a Gémeos.',
+      'dark_root':
+          'Escuridão da Lua (minguante): plante culturas de raiz para que o crescimento vá para baixo. Menos videira, mais batatas.',
+      'light_root':
+          'Luz da Lua: as culturas de raiz plantadas agora fazem videira em vez de raízes.',
+      'potatoes_low':
+          'As batatas dão bem com os signos nos pés (Peixes) ou nos joelhos (Capricórnio, um signo de terra seco e produtivo).',
+      'potatoes_nubs':
+          'Outras vozes do Foxfire avisam que as batatas plantadas nos pés crescem com nódulos semelhantes a dedos, e que devem ser plantadas numa noite escura de março.',
+      'peas_increase':
+          'A tradição dos holandeses da Pensilvânia planta ervilhas e batatas no aumento da Lua.',
+      'death_signs':
+          'Cabeça e coração (Carneiro, Leão) são os signos de morte para transplantes.',
       'graft_quarter':
           'Enxerte no primeiro ou segundo quarto, pouco antes da seiva subir.',
       'graft_sign': 'Enxerte num signo de água fértil ou em Capricórnio.',
-      'graft_sunday': 'Alguns nunca enxertaram ou plantaram ao domingo, um dia de sol estéril e quente.',
+      'graft_sunday':
+          'Alguns nunca enxertaram ou plantaram ao domingo, um dia de sol estéril e quente.',
       'flowers_libra':
           'A Balança, o signo aéreo da beleza, é o signo das flores.',
-      'flowers_quarter': 'As flores plantadas no primeiro quarto florescem melhor; do segundo quarto até à Lua cheia se quiser semente.',
-      'weed_barren': 'Signo estéril: o que cortar, arrancar ou matar agora fica fora, e o trabalho fica feito.',
+      'flowers_quarter':
+          'As flores plantadas no primeiro quarto florescem melhor; do segundo quarto até à Lua cheia se quiser semente.',
+      'weed_barren':
+          'Signo estéril: o que cortar, arrancar ou matar agora fica fora, e o trabalho fica feito.',
       'weed_waning': 'Lua velha: um tempo para destruir em vez de crescer.',
-      'weed_fourth': 'Quarto quarto: a hora de virar a relva, arrancar ervas daninhas e destruir.',
-      'weed_fruitful': 'Signo fértil: melhor guardado para semear; o que cortar pode voltar a crescer.',
-      'harvest_waning': 'Reuna na Lua velha: maçãs e peras magoadas secam em vez de apodrecer, e o feno seca cerca de um terço mais rápido.',
-      'harvest_water': 'Nunca recolha fruta num signo de água, diz a coleção de Hand dos Apalaches: vai estragar.',
+      'weed_fourth':
+          'Quarto quarto: a hora de virar a relva, arrancar ervas daninhas e destruir.',
+      'weed_fruitful':
+          'Signo fértil: melhor guardado para semear; o que cortar pode voltar a crescer.',
+      'harvest_waning':
+          'Reuna na Lua velha: maçãs e peras magoadas secam em vez de apodrecer, e o feno seca cerca de um terço mais rápido.',
+      'harvest_water':
+          'Nunca recolha fruta num signo de água, diz a coleção de Hand dos Apalaches: vai estragar.',
       'harvest_new_moon': 'Nem na Lua nova, pela mesma razão.',
-      'harvest_roots_low': 'Foxfire: recolha raízes no último quarto com os signos nos joelhos ou pés. Os pés são um signo de água, que outras fontes dizem estragar a colheita.',
+      'harvest_roots_low':
+          'Foxfire: recolha raízes no último quarto com os signos nos joelhos ou pés. Os pés são um signo de água, que outras fontes dizem estragar a colheita.',
       'can_last_quarter': 'Enlate, preserve e faça pickles no último quarto.',
-      'pickle_bowels': 'Os pickles feitos com os signos nos intestinos estragam (a coleção Brown diz isso das beterrabas).',
+      'pickle_bowels':
+          'Os pickles feitos com os signos nos intestinos estragam (a coleção Brown diz isso das beterrabas).',
       'kraut_increase':
           'Faça chucrute no aumento da Lua para que a salmoura suba sobre ele.',
       'kraut_decrease': 'Na diminuição a água não sobe e o chucrute estraga.',
-      'kraut_vs_pickles': 'O Foxfire coloca a conserva no último quarto, enquanto a coleção Brown faz chucrute apenas no aumento. As famílias seguiam o seu próprio almanaque.',
-      'timber_waning': 'Corte madeira, postes e madeira de telha na Lua velha: madeira mais seca que não deita água no fogo.',
-      'timber_waxing': 'A madeira cortada na Lua nova ou crescente retém a seiva, empenha e apodrece, e o tocão rebenta novamente.',
-      'timber_barren': 'Um signo estéril e seco (Leão acima de tudo) impede que a escova cortada e os tocões voltem a crescer.',
-      'deaden_heart': 'Enfraqueça árvores nas noites escuras com os signos no coração; Maio era o mês para isso.',
-      'posts_waning': 'Coloque postes e coloque telhas na Lua velha: o poste assenta firme e as telhas ficam planas.',
-      'posts_waxing': 'Na Lua crescente um buraco de poste tem terra a mais, o poste solta-se e as telhas enrolam.',
-      'posts_low': 'Os signos baixos no corpo (joelhos, pernas, pés) mantêm os postes firmes e os telhados no lugar.',
+      'kraut_vs_pickles':
+          'O Foxfire coloca a conserva no último quarto, enquanto a coleção Brown faz chucrute apenas no aumento. As famílias seguiam o seu próprio almanaque.',
+      'timber_waning':
+          'Corte madeira, postes e madeira de telha na Lua velha: madeira mais seca que não deita água no fogo.',
+      'timber_waxing':
+          'A madeira cortada na Lua nova ou crescente retém a seiva, empenha e apodrece, e o tocão rebenta novamente.',
+      'timber_barren':
+          'Um signo estéril e seco (Leão acima de tudo) impede que a escova cortada e os tocões voltem a crescer.',
+      'deaden_heart':
+          'Enfraqueça árvores nas noites escuras com os signos no coração; Maio era o mês para isso.',
+      'posts_waning':
+          'Coloque postes e coloque telhas na Lua velha: o poste assenta firme e as telhas ficam planas.',
+      'posts_waxing':
+          'Na Lua crescente um buraco de poste tem terra a mais, o poste solta-se e as telhas enrolam.',
+      'posts_low':
+          'Os signos baixos no corpo (joelhos, pernas, pés) mantêm os postes firmes e os telhados no lugar.',
       'hair_waxing': 'O cabelo cortado na Lua crescente cresce rápido.',
       'hair_full': 'O cabelo cortado na Lua cheia cresce mais rápido de todos.',
       'hair_waning':
           'Corte na Lua minguante, diziam alguns, e fica fino ou cai.',
-      'wean_low': 'Desmame quando os signos estão a descer as pernas até aos pés, para que a irritação passe.',
+      'wean_low':
+          'Desmame quando os signos estão a descer as pernas até aos pés, para que a irritação passe.',
       'wean_head_heart': 'Nunca desmame com os signos na cabeça ou no coração.',
-      'castrate_low': 'Castre e descorne com os signos abaixo dos lombos, para menos sangramento e menos stress.',
+      'castrate_low':
+          'Castre e descorne com os signos abaixo dos lombos, para menos sangramento e menos stress.',
       'castrate_feet':
           'Melhor nos pés, para que a influência tenha descido e saído.',
-      'castrate_loins': 'Nunca com os signos nos lombos ou nas partes íntimas: temia-se sangramento intenso.',
-      'castrate_upper': 'Não com os signos na cabeça, peito, coração ou intestinos. A regra mais antiga: deixe em paz a parte que a Lua rege.',
-      'castrate_change': 'Um informante do Foxfire culpou a perda de um porco pela Lua mudar durante o trabalho.',
-      'butcher_waxing': 'Abata na Lua crescente para que a carne não encolha ou enrole na frigideira.',
-      'butcher_low': 'Com os signos baixos, abaixo dos intestinos, em direção aos joelhos e pés.',
-      'eggs_cancer': 'Coloque ovos debaixo de uma galinha com a Lua no fértil Caranguejo para pintos que amadurecem rápido e põem bem.',
+      'castrate_loins':
+          'Nunca com os signos nos lombos ou nas partes íntimas: temia-se sangramento intenso.',
+      'castrate_upper':
+          'Não com os signos na cabeça, peito, coração ou intestinos. A regra mais antiga: deixe em paz a parte que a Lua rege.',
+      'castrate_change':
+          'Um informante do Foxfire culpou a perda de um porco pela Lua mudar durante o trabalho.',
+      'butcher_waxing':
+          'Abata na Lua crescente para que a carne não encolha ou enrole na frigideira.',
+      'butcher_low':
+          'Com os signos baixos, abaixo dos intestinos, em direção aos joelhos e pés.',
+      'eggs_cancer':
+          'Coloque ovos debaixo de uma galinha com a Lua no fértil Caranguejo para pintos que amadurecem rápido e põem bem.',
       'other': '',
     });
     return '$_temp0';
@@ -15995,6 +16035,578 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stargazeCatEclipses => 'Eclipses visíveis do seu local';
+
+  @override
+  String alertTimingIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertTimingAgo(int days) {
+    return '${days}d ago';
+  }
+
+  @override
+  String alertHouse(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1': 'first house',
+      '2': 'second house',
+      '3': 'third house',
+      '4': 'fourth house',
+      '5': 'fifth house',
+      '6': 'sixth house',
+      '7': 'seventh house',
+      '8': 'eighth house',
+      '9': 'ninth house',
+      '10': 'tenth house',
+      '11': 'eleventh house',
+      '12': 'twelfth house',
+      'other': 'chart',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertNatalChart => 'natal chart';
+
+  @override
+  String alertHouseGuidance(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1':
+          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+      '2':
+          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+      '3':
+          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+      '4':
+          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
+      '5':
+          'creativity, romance, children, and playfulness come forward — make room for joy.',
+      '6':
+          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
+      '7':
+          'partnerships, close allies, and agreements come into view — listen with patience.',
+      '8':
+          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+      '9':
+          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+      '10':
+          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+      '11':
+          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+      '12':
+          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
+      'other': 'notable themes come into focus — stay grounded and observant.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertLunationName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'new_moon': 'New Moon',
+      'full_moon': 'Full Moon',
+      'solar_eclipse': 'Solar Eclipse',
+      'other': 'Lunar Eclipse',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertEclipseNote =>
+      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+
+  @override
+  String alertLunationTitle(String lunation, String sign) {
+    return '$lunation in $sign';
+  }
+
+  @override
+  String alertLunationBodyHouse(
+    String lunation,
+    String timing,
+    String house,
+    String sign,
+    String guidance,
+  ) {
+    return '$lunation $timing in your $house ($sign) — $guidance';
+  }
+
+  @override
+  String alertLunationBody(String lunation, String timing, String sign) {
+    return '$lunation $timing in $sign — take a quiet moment to note what is shifting.';
+  }
+
+  @override
+  String alertClientLunationTitle(String name, String lunation, String sign) {
+    return '$name • $lunation ($sign)';
+  }
+
+  @override
+  String alertClientLunationBodyHouse(
+    String name,
+    String lunation,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientLunationBody(
+    String name,
+    String lunation,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in $sign $timing; check in?';
+  }
+
+  @override
+  String alertStationTitle(String body, String direction, String sign) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$body Stations $_temp0 in $sign';
+  }
+
+  @override
+  String alertStationBodyHouse(
+    String body,
+    String direction,
+    String timing,
+    String house,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in your $house ($sign) — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertStationBody(
+    String body,
+    String direction,
+    String timing,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in $sign — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertClientStationTitle(String name, String body, String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$name • $body Stations $_temp0';
+  }
+
+  @override
+  String alertClientStationBodyHouse(
+    String name,
+    String body,
+    String direction,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientStationBody(
+    String name,
+    String body,
+    String direction,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in $sign $timing; check in?';
+  }
+
+  @override
+  String alertReturnName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return': 'Saturn Return',
+      'saturn_opposition': 'Saturn Opposition',
+      'saturn_square': 'Saturn Square',
+      'jupiter_return': 'Jupiter Return',
+      'uranus_opposition': 'Uranus Opposition',
+      'nodal_return': 'Nodal Return',
+      'chiron_return': 'Chiron Return',
+      'other': 'Return',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnLine(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return':
+          'traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.',
+      'saturn_square':
+          'traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.',
+      'saturn_opposition':
+          'traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.',
+      'uranus_opposition':
+          'traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.',
+      'chiron_return':
+          'old wounds may resurface to be understood; be patient and kind with yourself.',
+      'nodal_return':
+          'a cycle of direction comes round again; revisit where you are headed.',
+      'other': 'an important milestone for long-term commitments.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnTitle(String ret, String sign) {
+    return 'Your $ret ($sign)';
+  }
+
+  @override
+  String alertReturnBody(
+    String ret,
+    String timing,
+    String house,
+    String sign,
+    String line,
+  ) {
+    return 'Your $ret hits exact $timing in your $house ($sign) — $line';
+  }
+
+  @override
+  String alertClientReturnTitle(String name, String ret) {
+    return '$name • $ret';
+  }
+
+  @override
+  String alertClientReturnSoonBody(String name, String ret) {
+    return '$name\'s $ret is coming up; check in?';
+  }
+
+  @override
+  String alertClientReturnBody(String name, String ret, String timing) {
+    return '$name\'s $ret is $timing; check in?';
+  }
+
+  @override
+  String alertAspectWord(String aspect) {
+    String _temp0 = intl.Intl.selectLogic(aspect, {
+      'conjunct': 'conjunct',
+      'square': 'square',
+      'other': 'opposite',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitLine(String line) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'saturn':
+          'a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.',
+      'jupiter_hard':
+          'growth can overreach under this contact; right-size plans and promises.',
+      'jupiter':
+          'an opening for growth; say yes to what fits your real priorities.',
+      'uranus':
+          'traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.',
+      'neptune_hard':
+          'a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.',
+      'neptune':
+          'a softening, imaginative contact; keep one foot on practical ground.',
+      'pluto':
+          'an intense, slow pressure for change; name what has run its course and let help in.',
+      'chiron': 'old sore spots may surface; treat them gently and with care.',
+      'other': 'reflect on what needs patience or steady focus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitTitle(String body, String aspect, String point) {
+    return 'Transit $body $aspect natal $point';
+  }
+
+  @override
+  String alertTransitBody(
+    String body,
+    String aspect,
+    String point,
+    String sign,
+    String timing,
+    String line,
+  ) {
+    return 'Transiting $body peaks $aspect your natal $point in $sign $timing — $line';
+  }
+
+  @override
+  String alertClientTransitTitle(
+    String name,
+    String body,
+    String aspect,
+    String point,
+  ) {
+    return '$name • $body $aspect $point';
+  }
+
+  @override
+  String alertClientTransitBody(
+    String name,
+    String body,
+    String aspect,
+    String point,
+    String timing,
+  ) {
+    return '$name has transiting $body $aspect natal $point $timing; check in?';
+  }
+
+  @override
+  String get alertLoosingBond => '(Loosing of the Bond)';
+
+  @override
+  String alertActivatingHouse(String house) {
+    return '(activating your $house)';
+  }
+
+  @override
+  String alertZrTitle(String lot, String level, String sign, String lb) {
+    return 'ZR $lot L$level shift -> $sign$lb';
+  }
+
+  @override
+  String alertZrBody(
+    String lot,
+    String level,
+    String sign,
+    String house,
+    String lb,
+    String timing,
+  ) {
+    return 'Your Zodiacal Releasing from $lot enters a Level $level period in $sign$house$lb $timing.';
+  }
+
+  @override
+  String alertClientZrTitle(
+    String name,
+    String lot,
+    String level,
+    String sign,
+  ) {
+    return '$name • ZR $lot L$level ($sign)';
+  }
+
+  @override
+  String alertClientZrBody(
+    String name,
+    String lot,
+    String level,
+    String sign,
+    String lb,
+    String timing,
+  ) {
+    return '$name enters a new ZR $lot L$level period in $sign$lb $timing; check in?';
+  }
+
+  @override
+  String alertDashaLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      '1': 'Mahadasha',
+      '2': 'Antardasha',
+      '3': 'Pratyantardasha',
+      '4': 'Sookshmadasha',
+      '5': 'Pranadasha',
+      'other': 'Period',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaLine(String lord) {
+    String _temp0 = intl.Intl.selectLogic(lord, {
+      'saturn':
+          'Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.',
+      'mars':
+          'Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.',
+      'rahu':
+          'Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.',
+      'ketu':
+          'Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.',
+      'sun':
+          'Sun periods can test pride and authority; lead by example and stay open to feedback.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaTitle(String system, String level, String path) {
+    return '$system $level shifts to $path';
+  }
+
+  @override
+  String alertDashaBody(
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return 'Your $system $level shifts into $lord ($path) $timing.';
+  }
+
+  @override
+  String alertClientDashaTitle(
+    String name,
+    String system,
+    String level,
+    String path,
+  ) {
+    return '$name • $system $level: $path';
+  }
+
+  @override
+  String alertClientDashaBody(
+    String name,
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+  }
+
+  @override
+  String alertWatchTitle(String title) {
+    return 'Pattern Watch: $title';
+  }
+
+  @override
+  String alertWatchBody(
+    String title,
+    String start,
+    String end,
+    String peak,
+    String symbol,
+    String phase,
+  ) {
+    return '$title window $start – $end (peak $peak, $symbol $phase)';
+  }
+
+  @override
+  String alertClientWatchBody(String name, String timing) {
+    return '$name: pattern watch window peaks $timing; check in?';
+  }
+
+  @override
+  String get alertSkyTransit => 'Sky transit';
+
+  @override
+  String alertElectionScore(String score) {
+    return 'Fitness score $score.';
+  }
+
+  @override
+  String get alertElectionDefault => 'Custom election reminder.';
+
+  @override
+  String get alertClearSkies => 'Clear skies.';
+
+  @override
+  String alertFromPlace(String place) {
+    return 'From $place.';
+  }
+
+  @override
+  String alertAlmanacJob(String job) {
+    String _temp0 = intl.Intl.selectLogic(job, {
+      'plant_above': 'plant above-ground crops',
+      'plant_root': 'plant root crops',
+      'transplant': 'transplant',
+      'graft': 'graft',
+      'flowers': 'plant flowers',
+      'weed': 'weed and clear',
+      'harvest': 'harvest and store',
+      'can': 'can and pickle',
+      'kraut': 'make kraut',
+      'cut_timber': 'cut timber',
+      'set_posts': 'set posts and lay shingles',
+      'hair': 'cut hair',
+      'wean': 'wean',
+      'castrate': 'castrate or dehorn',
+      'butcher': 'butcher',
+      'set_eggs': 'set eggs',
+      'other': 'work by the signs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacTitle(String verdict, String job) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'best': 'Tomorrow is one of the best days to $job',
+      'other': 'Tomorrow is a good day to $job',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacBody(String sign, String part, String light) {
+    String _temp0 = intl.Intl.selectLogic(light, {
+      'light': 'light of the Moon',
+      'other': 'dark of the Moon',
+    });
+    return 'Moon in $sign ($part), $_temp0.';
+  }
+
+  @override
+  String get alertChartFallback => 'Chart';
+
+  @override
+  String alertDigestTitleOne(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alerts for $name',
+      one: '1 alert for $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDigestTitleMany(int count, int people) {
+    return '$count alerts for $people people';
+  }
+
+  @override
+  String alertDigestMore(int count) {
+    return '+$count more';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -31384,64 +31996,105 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String almRule(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
-      'fruitful': 'Lua em um signo de água fértil (Câncer, Escorpião, Peixes), os melhores signos para plantio. Seward chamou Câncer de o mais fértil de todos.',
-      'semi_fruitful': 'Lua em um signo mediano (Touro, Libra, Capricórnio), justo para culturas resistentes e raízes.',
-      'barren': 'Signo estéril: a semente plantada agora nasce mal. Guarde o dia para limpar e capinar.',
-      'quarter_change': 'A Lua muda de quarto hoje. Informantes do Foxfire nunca plantaram em tal dia, nem no primeiro dia da Lua nova.',
-      'virgo_flowers': 'Signos nos intestinos, \'as flores\' (Virgem): as culturas florescem por si mesmas, ou feijão e milho mancham e apodrecem.',
-      'light_above': 'Lua crescente: plante culturas que dão fruto acima do solo, para que cresçam com ela.',
-      'dark_above': 'Lua minguante: a regra antiga guarda esses dias para culturas de raiz.',
-      'corn_old_moon': 'Para o milho, alguns diziam o contrário: na Lua cheia ou velha, cresce mais baixo com espigas mais cheias, enquanto o milho da Lua nova cresce alto com espigas pequenas no topo.',
-      'leo_corn': 'Milho plantado em Leão faz um caule duro e redondo e espigas pequenas.',
-      'gemini_vines': 'Alguns jardineiros plantam feijão, pepinos e outras trepadeiras \'nos braços\' (Gêmeos) para que alcancem e subam, embora as listas chamem Gêmeos de estéril.',
-      'dark_root': 'Lua minguante: plante culturas de raiz para que o crescimento vá para baixo. Menos videira, mais batatas.',
-      'light_root': 'Lua crescente: culturas de raiz plantadas agora fazem videira em vez de raízes.',
-      'potatoes_low': 'Batatas se dão bem com os signos nos pés (Peixes) ou nos joelhos (Capricórnio, um signo de terra seco e produtivo).',
-      'potatoes_nubs': 'Outras vozes do Foxfire alertam que batatas plantadas nos pés crescem nódulos semelhantes a dedos, e as plantam em uma noite escura de março em vez disso.',
-      'peas_increase': 'O folclore da Pensilvânia Alemã planta ervilhas e batatas no aumento da Lua em vez disso.',
-      'death_signs': 'Cabeça e coração (Áries, Leão) são os signos de morte para transplante.',
+      'fruitful':
+          'Lua em um signo de água fértil (Câncer, Escorpião, Peixes), os melhores signos para plantio. Seward chamou Câncer de o mais fértil de todos.',
+      'semi_fruitful':
+          'Lua em um signo mediano (Touro, Libra, Capricórnio), justo para culturas resistentes e raízes.',
+      'barren':
+          'Signo estéril: a semente plantada agora nasce mal. Guarde o dia para limpar e capinar.',
+      'quarter_change':
+          'A Lua muda de quarto hoje. Informantes do Foxfire nunca plantaram em tal dia, nem no primeiro dia da Lua nova.',
+      'virgo_flowers':
+          'Signos nos intestinos, \'as flores\' (Virgem): as culturas florescem por si mesmas, ou feijão e milho mancham e apodrecem.',
+      'light_above':
+          'Lua crescente: plante culturas que dão fruto acima do solo, para que cresçam com ela.',
+      'dark_above':
+          'Lua minguante: a regra antiga guarda esses dias para culturas de raiz.',
+      'corn_old_moon':
+          'Para o milho, alguns diziam o contrário: na Lua cheia ou velha, cresce mais baixo com espigas mais cheias, enquanto o milho da Lua nova cresce alto com espigas pequenas no topo.',
+      'leo_corn':
+          'Milho plantado em Leão faz um caule duro e redondo e espigas pequenas.',
+      'gemini_vines':
+          'Alguns jardineiros plantam feijão, pepinos e outras trepadeiras \'nos braços\' (Gêmeos) para que alcancem e subam, embora as listas chamem Gêmeos de estéril.',
+      'dark_root':
+          'Lua minguante: plante culturas de raiz para que o crescimento vá para baixo. Menos videira, mais batatas.',
+      'light_root':
+          'Lua crescente: culturas de raiz plantadas agora fazem videira em vez de raízes.',
+      'potatoes_low':
+          'Batatas se dão bem com os signos nos pés (Peixes) ou nos joelhos (Capricórnio, um signo de terra seco e produtivo).',
+      'potatoes_nubs':
+          'Outras vozes do Foxfire alertam que batatas plantadas nos pés crescem nódulos semelhantes a dedos, e as plantam em uma noite escura de março em vez disso.',
+      'peas_increase':
+          'O folclore da Pensilvânia Alemã planta ervilhas e batatas no aumento da Lua em vez disso.',
+      'death_signs':
+          'Cabeça e coração (Áries, Leão) são os signos de morte para transplante.',
       'graft_quarter':
           'Enxerte no primeiro ou segundo quarto, pouco antes da seiva subir.',
       'graft_sign': 'Enxerte em um signo de água fértil ou em Capricórnio.',
-      'graft_sunday': 'Alguns nunca enxertaram ou plantaram no domingo, um dia de sol estéril e quente.',
+      'graft_sunday':
+          'Alguns nunca enxertaram ou plantaram no domingo, um dia de sol estéril e quente.',
       'flowers_libra': 'Libra, o signo aéreo da beleza, é o signo das flores.',
-      'flowers_quarter': 'Flores plantadas no primeiro quarto florescem melhor; do segundo quarto até a Lua cheia se você quiser semente.',
-      'weed_barren': 'Signo estéril: o que você corta, arranca ou mata agora permanece fora, e o trabalho fica feito.',
+      'flowers_quarter':
+          'Flores plantadas no primeiro quarto florescem melhor; do segundo quarto até a Lua cheia se você quiser semente.',
+      'weed_barren':
+          'Signo estéril: o que você corta, arranca ou mata agora permanece fora, e o trabalho fica feito.',
       'weed_waning': 'Lua velha: um momento para destruir em vez de crescer.',
-      'weed_fourth': 'Quarto quarto: a hora de virar o solo, arrancar ervas daninhas e destruir.',
-      'weed_fruitful': 'Signo fértil: melhor mantido para semear; o que você cortar pode voltar.',
-      'harvest_waning': 'Colha na Lua velha: maçãs e peras machucadas secam em vez de apodrecer, e o feno seca cerca de um terço mais rápido.',
-      'harvest_water': 'Nunca colha frutas em um signo de água, diz a coleção de Hand dos Apalaches: estragará.',
+      'weed_fourth':
+          'Quarto quarto: a hora de virar o solo, arrancar ervas daninhas e destruir.',
+      'weed_fruitful':
+          'Signo fértil: melhor mantido para semear; o que você cortar pode voltar.',
+      'harvest_waning':
+          'Colha na Lua velha: maçãs e peras machucadas secam em vez de apodrecer, e o feno seca cerca de um terço mais rápido.',
+      'harvest_water':
+          'Nunca colha frutas em um signo de água, diz a coleção de Hand dos Apalaches: estragará.',
       'harvest_new_moon': 'Nem na Lua nova, pela mesma razão.',
-      'harvest_roots_low': 'Foxfire: colha raízes no último quarto com os signos nos joelhos ou pés. Os pés são um signo de água, que outras fontes dizem estragar uma colheita.',
+      'harvest_roots_low':
+          'Foxfire: colha raízes no último quarto com os signos nos joelhos ou pés. Os pés são um signo de água, que outras fontes dizem estragar uma colheita.',
       'can_last_quarter': 'Enlatado, preservação e conservas no último quarto.',
-      'pickle_bowels': 'Picles feitos com os signos nos intestinos estragam (a coleção Brown diz isso sobre beterrabas).',
+      'pickle_bowels':
+          'Picles feitos com os signos nos intestinos estragam (a coleção Brown diz isso sobre beterrabas).',
       'kraut_increase':
           'Faça chucrute no aumento da Lua para que a salmoura suba sobre ele.',
       'kraut_decrease': 'Na diminuição, a água não sobe e o chucrute estraga.',
-      'kraut_vs_pickles': 'O Foxfire coloca a conservação em vinagre no último quarto, enquanto a coleção Brown faz chucrute apenas no aumento. As famílias seguiam seu próprio almanaque.',
-      'timber_waning': 'Corte madeira, postes e madeira de telha na Lua velha: madeira mais seca que não vai cuspir água no fogo.',
-      'timber_waxing': 'Madeira cortada na Lua nova ou crescente mantém sua seiva, empenha e apodrece, e o toco brota novamente.',
-      'timber_barren': 'Um signo estéril e seco (Leão acima de tudo) impede que arbustos e tocos cortados cresçam novamente.',
-      'deaden_heart': 'Envenene árvores nas noites escuras com os signos no coração; maio era o mês para isso.',
-      'posts_waning': 'Coloque postes e coloque telhas na Lua velha: o poste se assenta firme e as telhas ficam planas.',
-      'posts_waxing': 'Na Lua crescente, um buraco de poste tem terra sobrando, o poste solta e as telhas se enrolam.',
-      'posts_low': 'Signos baixos no corpo (joelhos, pernas, pés) mantêm os postes firmes e os telhados no lugar.',
+      'kraut_vs_pickles':
+          'O Foxfire coloca a conservação em vinagre no último quarto, enquanto a coleção Brown faz chucrute apenas no aumento. As famílias seguiam seu próprio almanaque.',
+      'timber_waning':
+          'Corte madeira, postes e madeira de telha na Lua velha: madeira mais seca que não vai cuspir água no fogo.',
+      'timber_waxing':
+          'Madeira cortada na Lua nova ou crescente mantém sua seiva, empenha e apodrece, e o toco brota novamente.',
+      'timber_barren':
+          'Um signo estéril e seco (Leão acima de tudo) impede que arbustos e tocos cortados cresçam novamente.',
+      'deaden_heart':
+          'Envenene árvores nas noites escuras com os signos no coração; maio era o mês para isso.',
+      'posts_waning':
+          'Coloque postes e coloque telhas na Lua velha: o poste se assenta firme e as telhas ficam planas.',
+      'posts_waxing':
+          'Na Lua crescente, um buraco de poste tem terra sobrando, o poste solta e as telhas se enrolam.',
+      'posts_low':
+          'Signos baixos no corpo (joelhos, pernas, pés) mantêm os postes firmes e os telhados no lugar.',
       'hair_waxing': 'Cabelo cortado na Lua crescente cresce rápido.',
       'hair_full': 'Cabelo cortado na Lua cheia cresce mais rápido de todos.',
       'hair_waning':
           'Corte na Lua minguante, alguns diziam, e ele afinará ou cairá.',
-      'wean_low': 'Desmame quando os signos estão descendo as pernas até os pés, para que a irritação passe.',
+      'wean_low':
+          'Desmame quando os signos estão descendo as pernas até os pés, para que a irritação passe.',
       'wean_head_heart': 'Nunca desmame com os signos na cabeça ou no coração.',
-      'castrate_low': 'Castre e deschifre com os signos abaixo dos lombos, para menos sangramento e menos estresse.',
+      'castrate_low':
+          'Castre e deschifre com os signos abaixo dos lombos, para menos sangramento e menos estresse.',
       'castrate_feet':
           'Melhor nos pés, para que a influência tenha descido e saído.',
-      'castrate_loins': 'Nunca com os signos nos lombos ou nas partes íntimas: sangramento intenso era temido.',
-      'castrate_upper': 'Não com os signos na cabeça, peito, coração ou intestinos. A regra mais antiga: deixe em paz a parte que a Lua rege.',
-      'castrate_change': 'Um informante do Foxfire culpou a perda de um porco pela Lua mudar durante o trabalho.',
-      'butcher_waxing': 'Abate na Lua crescente para que a carne não encolha ou se enrole na frigideira.',
-      'butcher_low': 'Com os signos baixos, abaixo dos intestinos, em direção aos joelhos e pés.',
-      'eggs_cancer': 'Coloque ovos debaixo de uma galinha com a Lua em Câncer fértil para pintinhos que amadurecem rápido e botam bem.',
+      'castrate_loins':
+          'Nunca com os signos nos lombos ou nas partes íntimas: sangramento intenso era temido.',
+      'castrate_upper':
+          'Não com os signos na cabeça, peito, coração ou intestinos. A regra mais antiga: deixe em paz a parte que a Lua rege.',
+      'castrate_change':
+          'Um informante do Foxfire culpou a perda de um porco pela Lua mudar durante o trabalho.',
+      'butcher_waxing':
+          'Abate na Lua crescente para que a carne não encolha ou se enrole na frigideira.',
+      'butcher_low':
+          'Com os signos baixos, abaixo dos intestinos, em direção aos joelhos e pés.',
+      'eggs_cancer':
+          'Coloque ovos debaixo de uma galinha com a Lua em Câncer fértil para pintinhos que amadurecem rápido e botam bem.',
       'other': '',
     });
     return '$_temp0';

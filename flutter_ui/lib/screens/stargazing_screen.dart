@@ -75,6 +75,79 @@ double? _num(dynamic v) => v is num ? v.toDouble() : null;
 
 const _phaseGlyphs = ['●', '◐', '◐', '◐', '○', '◑', '◑', '◑'];
 
+String _durationText(AppLocalizations l, double hours) {
+  final m = (hours * 60).round();
+  return l.stargazeDuration('${m ~/ 60}', (m % 60).toString().padLeft(2, '0'));
+}
+
+String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+// The calendar's phase names are mid-sentence ("waning crescent Moon"); these start a line.
+String _phaseNameText(AppLocalizations l, int i) => _cap([
+      l.featSkyPhaseNew, l.featSkyPhaseWaxingCrescent, l.featSkyPhaseFirstQuarter,
+      l.featSkyPhaseWaxingGibbous, l.featSkyPhaseFull, l.featSkyPhaseWaningGibbous,
+      l.featSkyPhaseLastQuarter, l.featSkyPhaseWaningCrescent,
+    ][i % 8]);
+
+String _showerName(AppLocalizations l, String code) => switch (code) {
+      'QUA' => l.stargazeShowerQUA,
+      'LYR' => l.stargazeShowerLYR,
+      'ETA' => l.stargazeShowerETA,
+      'SDA' => l.stargazeShowerSDA,
+      'PER' => l.stargazeShowerPER,
+      'STA' => l.stargazeShowerSTA,
+      'ORI' => l.stargazeShowerORI,
+      'NTA' => l.stargazeShowerNTA,
+      'LEO' => l.stargazeShowerLEO,
+      'GEM' => l.stargazeShowerGEM,
+      'URS' => l.stargazeShowerURS,
+      _ => code,
+    };
+
+/// Localized title and detail line for an outlook event (the core's JSON), built from
+/// its fields; the screen and stargazing alerts share it.
+(String, String) stargazingEventText(AppLocalizations l, Map<String, dynamic> e) {
+  final value = _num(e['value']);
+  final bodies = [for (final b in (e['bodies'] as List? ?? const [])) localizeAstroName(l, '$b')];
+  switch (e['kind']) {
+    case 'planet_parade':
+      final n = (e['count'] as num?)?.toInt() ?? bodies.length;
+      final title = e['subType'] == 'morning' ? l.stargazeEvParadeMorning(n) : l.stargazeEvParadeEvening(n);
+      return (title, bodies.join(', '));
+    case 'meteor_shower':
+      final moon = switch (e['subType']) {
+        'strong' => l.stargazeMoonStrong,
+        'some' => l.stargazeMoonSome,
+        _ => l.stargazeMoonNone,
+      };
+      return (l.stargazeEvShower(_showerName(l, '${e['code']}')), l.stargazeEvShowerSub('${e['count'] ?? 0}', moon));
+    case 'milky_way':
+      return (l.stargazeEvMilkyWay, l.stargazeEvMilkyWaySub(_durationText(l, value ?? 0)));
+    case 'dark_weekend':
+      return (l.stargazeEvDarkWeekend, l.stargazeEvDarkWeekendSub(_durationText(l, value ?? 0)));
+    case 'eclipse':
+      final sub = '${e['subType']}';
+      final type = switch (sub.split('_').last) {
+        'total' => l.stargazeEclTotal,
+        'annular' => l.stargazeEclAnnular,
+        'hybrid' => l.stargazeEclHybrid,
+        'penumbral' => l.stargazeEclPenumbral,
+        _ => l.stargazeEclPartial,
+      };
+      return (
+        sub.startsWith('solar') ? l.stargazeEvSolarEclipse : l.stargazeEvLunarEclipse,
+        l.stargazeEvEclipseSub(type, (value ?? 0).toStringAsFixed(2)),
+      );
+    case 'occultation':
+      return (l.stargazeEvOccultation(bodies.isEmpty ? '' : bodies.first), '');
+    case 'new_moon':
+      return (_phaseNameText(l, 0), '');
+    case 'full_moon':
+      return (_phaseNameText(l, 4), '');
+  }
+  return ('${e['title'] ?? ''}', '');
+}
+
 /// Stargazing for the saved place: tonight's dark window, Moon, Milky Way core and planets,
 /// then the coming year's sky events, each with a one-tap alert.
 class StargazingScreen extends StatefulWidget {
@@ -154,83 +227,17 @@ class _StargazingScreenState extends State<StargazingScreen> {
 
   String _time(double? jd) => jd == null ? '—' : formatClockTime(_local(jd), context: context);
 
-  String _duration(double hours) {
-    final m = (hours * 60).round();
-    return _l.stargazeDuration('${m ~/ 60}', (m % 60).toString().padLeft(2, '0'));
-  }
+  String _duration(double hours) => _durationText(_l, hours);
 
   String _dir(double az) => [
         _l.stargazeDirN, _l.stargazeDirNE, _l.stargazeDirE, _l.stargazeDirSE,
         _l.stargazeDirS, _l.stargazeDirSW, _l.stargazeDirW, _l.stargazeDirNW,
       ][((az % 360) / 45 + 0.5).floor() % 8];
 
-  // The calendar's phase names are mid-sentence ("waning crescent Moon"); these start a line.
-  String _phaseName(int i) => _cap([
-        _l.featSkyPhaseNew, _l.featSkyPhaseWaxingCrescent, _l.featSkyPhaseFirstQuarter,
-        _l.featSkyPhaseWaxingGibbous, _l.featSkyPhaseFull, _l.featSkyPhaseWaningGibbous,
-        _l.featSkyPhaseLastQuarter, _l.featSkyPhaseWaningCrescent,
-      ][i % 8]);
-
-  String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
-
-  String _showerName(String code) => switch (code) {
-        'QUA' => _l.stargazeShowerQUA,
-        'LYR' => _l.stargazeShowerLYR,
-        'ETA' => _l.stargazeShowerETA,
-        'SDA' => _l.stargazeShowerSDA,
-        'PER' => _l.stargazeShowerPER,
-        'STA' => _l.stargazeShowerSTA,
-        'ORI' => _l.stargazeShowerORI,
-        'NTA' => _l.stargazeShowerNTA,
-        'LEO' => _l.stargazeShowerLEO,
-        'GEM' => _l.stargazeShowerGEM,
-        'URS' => _l.stargazeShowerURS,
-        _ => code,
-      };
+  String _phaseName(int i) => _phaseNameText(_l, i);
 
   /// Localized title and detail line for an outlook event, built from its fields.
-  (String, String) eventText(Map<String, dynamic> e) {
-    final l = _l;
-    final value = _num(e['value']);
-    final bodies = [for (final b in (e['bodies'] as List? ?? const [])) localizeAstroName(l, '$b')];
-    switch (e['kind']) {
-      case 'planet_parade':
-        final n = (e['count'] as num?)?.toInt() ?? bodies.length;
-        final title = e['subType'] == 'morning' ? l.stargazeEvParadeMorning(n) : l.stargazeEvParadeEvening(n);
-        return (title, bodies.join(', '));
-      case 'meteor_shower':
-        final moon = switch (e['subType']) {
-          'strong' => l.stargazeMoonStrong,
-          'some' => l.stargazeMoonSome,
-          _ => l.stargazeMoonNone,
-        };
-        return (l.stargazeEvShower(_showerName('${e['code']}')), l.stargazeEvShowerSub('${e['count'] ?? 0}', moon));
-      case 'milky_way':
-        return (l.stargazeEvMilkyWay, l.stargazeEvMilkyWaySub(_duration(value ?? 0)));
-      case 'dark_weekend':
-        return (l.stargazeEvDarkWeekend, l.stargazeEvDarkWeekendSub(_duration(value ?? 0)));
-      case 'eclipse':
-        final sub = '${e['subType']}';
-        final type = switch (sub.split('_').last) {
-          'total' => l.stargazeEclTotal,
-          'annular' => l.stargazeEclAnnular,
-          'hybrid' => l.stargazeEclHybrid,
-          'penumbral' => l.stargazeEclPenumbral,
-          _ => l.stargazeEclPartial,
-        };
-        return (
-          sub.startsWith('solar') ? l.stargazeEvSolarEclipse : l.stargazeEvLunarEclipse,
-          l.stargazeEvEclipseSub(type, (value ?? 0).toStringAsFixed(2)),
-        );
-      case 'occultation':
-        return (l.stargazeEvOccultation(bodies.isEmpty ? '' : bodies.first), '');
-      case 'new_moon':
-        return (_phaseName(0), '');
-      case 'full_moon':
-        return (_phaseName(4), '');
-    }
-    return ('${e['title'] ?? ''}', '');
-  }
+  (String, String) eventText(Map<String, dynamic> e) => stargazingEventText(_l, e);
 
   String _alertId(Map<String, dynamic> e) {
     final jd = (e['jdUt'] as num).toDouble();

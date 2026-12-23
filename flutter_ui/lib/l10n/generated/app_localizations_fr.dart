@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15477,64 +15476,111 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String almRule(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
-      'fruitful': 'Lune dans un signe d\'eau fécond (Cancer, Scorpion, Poissons), les meilleurs signes pour planter. Seward considérait le Cancer comme le plus fécond de tous.',
-      'semi_fruitful': 'Lune dans un signe intermédiaire (Taureau, Balance, Capricorne), convenable pour les cultures rustiques et les racines.',
-      'barren': 'Signe stérile : la semence levée maintenant pousse mal. Réservez la journée au nettoyage et au désherbage.',
-      'quarter_change': 'La Lune change de quartier aujourd\'hui. Les informateurs de Foxfire ne plantaient jamais un tel jour, ni le premier jour de la nouvelle Lune.',
-      'virgo_flowers': 'Signes dans les entrailles, \'les fleurs\' (Vierge) : les cultures s\'épuisent, ou les haricots et le maïs présentent des taches et pourrissent.',
-      'light_above': 'Lumière de la Lune (croissante) : plantez les cultures qui portent au-dessus du sol, pour qu\'elles grandissent avec elle.',
-      'dark_above': 'Obscurité de la Lune (décroissante) : l\'ancienne règle réserve ces jours aux cultures racines.',
-      'corn_old_moon': 'Pour le maïs, certains disaient le contraire : à la pleine ou vieille Lune, il pousse plus court avec des épis plus pleins, tandis que le maïs de nouvelle Lune pousse haut avec de petits épis au sommet.',
-      'leo_corn': 'Le maïs planté en Lion donne une tige dure et ronde et de petits épis.',
-      'gemini_vines': 'Certains jardiniers plantent les haricots, les concombres et autres plantes grimpantes \'dans les bras\' (Gémeaux) pour qu\'elles s\'étendent et grimpent, bien que les listes appellent Gémeaux stérile.',
-      'dark_root': 'Obscurité de la Lune (décroissante) : plantez les cultures racines pour que la croissance aille vers le bas. Moins de vigne, plus de pommes de terre.',
-      'light_root': 'Lumière de la Lune : les cultures racines plantées maintenant font de la vigne au lieu de racines.',
-      'potatoes_low': 'Les pommes de terre se portent bien avec les signes dans les pieds (Poissons) ou les genoux (Capricorne, un signe de terre sec et productif).',
-      'potatoes_nubs': 'D\'autres voix de Foxfire avertissent que les pommes de terre plantées dans les pieds poussent en bosses en forme d\'orteils, et conseillent de les planter par une nuit noire en mars.',
-      'peas_increase': 'La tradition des Pennsylvaniens allemands plante les pois et les pommes de terre à la croissante de la Lune.',
-      'death_signs': 'Tête et cœur (Bélier, Lion) sont les signes de mort pour le repiquage.',
-      'graft_quarter': 'Greffer au premier ou deuxième quartier, juste avant la montée de la sève.',
+      'fruitful':
+          'Lune dans un signe d\'eau fécond (Cancer, Scorpion, Poissons), les meilleurs signes pour planter. Seward considérait le Cancer comme le plus fécond de tous.',
+      'semi_fruitful':
+          'Lune dans un signe intermédiaire (Taureau, Balance, Capricorne), convenable pour les cultures rustiques et les racines.',
+      'barren':
+          'Signe stérile : la semence levée maintenant pousse mal. Réservez la journée au nettoyage et au désherbage.',
+      'quarter_change':
+          'La Lune change de quartier aujourd\'hui. Les informateurs de Foxfire ne plantaient jamais un tel jour, ni le premier jour de la nouvelle Lune.',
+      'virgo_flowers':
+          'Signes dans les entrailles, \'les fleurs\' (Vierge) : les cultures s\'épuisent, ou les haricots et le maïs présentent des taches et pourrissent.',
+      'light_above':
+          'Lumière de la Lune (croissante) : plantez les cultures qui portent au-dessus du sol, pour qu\'elles grandissent avec elle.',
+      'dark_above':
+          'Obscurité de la Lune (décroissante) : l\'ancienne règle réserve ces jours aux cultures racines.',
+      'corn_old_moon':
+          'Pour le maïs, certains disaient le contraire : à la pleine ou vieille Lune, il pousse plus court avec des épis plus pleins, tandis que le maïs de nouvelle Lune pousse haut avec de petits épis au sommet.',
+      'leo_corn':
+          'Le maïs planté en Lion donne une tige dure et ronde et de petits épis.',
+      'gemini_vines':
+          'Certains jardiniers plantent les haricots, les concombres et autres plantes grimpantes \'dans les bras\' (Gémeaux) pour qu\'elles s\'étendent et grimpent, bien que les listes appellent Gémeaux stérile.',
+      'dark_root':
+          'Obscurité de la Lune (décroissante) : plantez les cultures racines pour que la croissance aille vers le bas. Moins de vigne, plus de pommes de terre.',
+      'light_root':
+          'Lumière de la Lune : les cultures racines plantées maintenant font de la vigne au lieu de racines.',
+      'potatoes_low':
+          'Les pommes de terre se portent bien avec les signes dans les pieds (Poissons) ou les genoux (Capricorne, un signe de terre sec et productif).',
+      'potatoes_nubs':
+          'D\'autres voix de Foxfire avertissent que les pommes de terre plantées dans les pieds poussent en bosses en forme d\'orteils, et conseillent de les planter par une nuit noire en mars.',
+      'peas_increase':
+          'La tradition des Pennsylvaniens allemands plante les pois et les pommes de terre à la croissante de la Lune.',
+      'death_signs':
+          'Tête et cœur (Bélier, Lion) sont les signes de mort pour le repiquage.',
+      'graft_quarter':
+          'Greffer au premier ou deuxième quartier, juste avant la montée de la sève.',
       'graft_sign': 'Greffer dans un signe d\'eau fécond ou en Capricorne.',
-      'graft_sunday': 'Certains ne greffaient ni ne plantaient jamais le dimanche, un jour stérile et chaud du soleil.',
+      'graft_sunday':
+          'Certains ne greffaient ni ne plantaient jamais le dimanche, un jour stérile et chaud du soleil.',
       'flowers_libra':
           'La Balance, le signe aérien de la beauté, est le signe des fleurs.',
-      'flowers_quarter': 'Les fleurs plantées au premier quartier fleurissent le mieux ; du deuxième quartier à la pleine Lune si vous voulez des graines.',
-      'weed_barren': 'Signe stérile : ce que vous coupez, arrachez ou tuez maintenant reste parti, et le travail reste fait.',
-      'weed_waning': 'Vieille Lune : un temps pour détruire plutôt que pour faire pousser.',
-      'weed_fourth': 'Quatrième quartier : le moment de retourner la terre, d\'arracher les mauvaises herbes et de détruire.',
-      'weed_fruitful': 'Signe fécond : mieux vaut le réserver aux semis ; ce que vous coupez peut repousser.',
-      'harvest_waning': 'Récoltez à la vieille Lune : les pommes et les poires abîmées sèchent au lieu de pourrir, et le foin sèche environ un tiers plus vite.',
-      'harvest_water': 'Ne jamais cueillir de fruits dans un signe d\'eau, dit la collection d\'Hand des Appalaches : ils se gâteraient.',
+      'flowers_quarter':
+          'Les fleurs plantées au premier quartier fleurissent le mieux ; du deuxième quartier à la pleine Lune si vous voulez des graines.',
+      'weed_barren':
+          'Signe stérile : ce que vous coupez, arrachez ou tuez maintenant reste parti, et le travail reste fait.',
+      'weed_waning':
+          'Vieille Lune : un temps pour détruire plutôt que pour faire pousser.',
+      'weed_fourth':
+          'Quatrième quartier : le moment de retourner la terre, d\'arracher les mauvaises herbes et de détruire.',
+      'weed_fruitful':
+          'Signe fécond : mieux vaut le réserver aux semis ; ce que vous coupez peut repousser.',
+      'harvest_waning':
+          'Récoltez à la vieille Lune : les pommes et les poires abîmées sèchent au lieu de pourrir, et le foin sèche environ un tiers plus vite.',
+      'harvest_water':
+          'Ne jamais cueillir de fruits dans un signe d\'eau, dit la collection d\'Hand des Appalaches : ils se gâteraient.',
       'harvest_new_moon': 'Ni à la nouvelle Lune, pour la même raison.',
-      'harvest_roots_low': 'Foxfire : rassemblez les racines au dernier quartier avec les signes dans les genoux ou les pieds. Les pieds sont un signe d\'eau, ce que d\'autres sources disent gâter une récolte.',
+      'harvest_roots_low':
+          'Foxfire : rassemblez les racines au dernier quartier avec les signes dans les genoux ou les pieds. Les pieds sont un signe d\'eau, ce que d\'autres sources disent gâter une récolte.',
       'can_last_quarter':
           'Mettre en conserve, préserver et mariner au dernier quartier.',
-      'pickle_bowels': 'Les cornichons préparés avec les signes dans les entrailles se gâtent (la collection Brown le dit des betteraves).',
-      'kraut_increase': 'Faire de la choucroute à la croissante de la Lune pour que la saumure monte par-dessus.',
+      'pickle_bowels':
+          'Les cornichons préparés avec les signes dans les entrailles se gâtent (la collection Brown le dit des betteraves).',
+      'kraut_increase':
+          'Faire de la choucroute à la croissante de la Lune pour que la saumure monte par-dessus.',
       'kraut_decrease':
           'À la décroissante, l\'eau ne monte pas et la choucroute se gâte.',
-      'kraut_vs_pickles': 'Foxfire met la mise en conserve au dernier quartier, tandis que la collection Brown ne fait de la choucroute qu\'à la croissante. Les familles suivaient leur propre almanach.',
-      'timber_waning': 'Couper le bois, les poteaux et le bois de bardeaux à la vieille Lune : bois plus sec qui ne crache pas d\'eau dans le feu.',
-      'timber_waxing': 'Le bois coupé à la nouvelle ou croissante Lune garde sa sève, se déforme et pourrit, et la souche repousse.',
-      'timber_barren': 'Un signe stérile et sec (Lion surtout) empêche les broussailles et les souches coupées de repousser.',
-      'deaden_heart': 'Girdler les arbres par les nuits sombres avec les signes dans le cœur ; mai était le mois pour cela.',
-      'posts_waning': 'Poser les poteaux et couvrir les bardeaux à la vieille Lune : le poteau se tasse bien et les bardeaux restent plats.',
-      'posts_waxing': 'À la croissante, un trou de poteau a de la terre en trop, le poteau se desserre et les bardeaux se recourbent.',
-      'posts_low': 'Les signes bas dans le corps (genoux, jambes, pieds) maintiennent les poteaux en place et les toits stables.',
+      'kraut_vs_pickles':
+          'Foxfire met la mise en conserve au dernier quartier, tandis que la collection Brown ne fait de la choucroute qu\'à la croissante. Les familles suivaient leur propre almanach.',
+      'timber_waning':
+          'Couper le bois, les poteaux et le bois de bardeaux à la vieille Lune : bois plus sec qui ne crache pas d\'eau dans le feu.',
+      'timber_waxing':
+          'Le bois coupé à la nouvelle ou croissante Lune garde sa sève, se déforme et pourrit, et la souche repousse.',
+      'timber_barren':
+          'Un signe stérile et sec (Lion surtout) empêche les broussailles et les souches coupées de repousser.',
+      'deaden_heart':
+          'Girdler les arbres par les nuits sombres avec les signes dans le cœur ; mai était le mois pour cela.',
+      'posts_waning':
+          'Poser les poteaux et couvrir les bardeaux à la vieille Lune : le poteau se tasse bien et les bardeaux restent plats.',
+      'posts_waxing':
+          'À la croissante, un trou de poteau a de la terre en trop, le poteau se desserre et les bardeaux se recourbent.',
+      'posts_low':
+          'Les signes bas dans le corps (genoux, jambes, pieds) maintiennent les poteaux en place et les toits stables.',
       'hair_waxing': 'Les cheveux coupés à la croissante repoussent vite.',
-      'hair_full': 'Les cheveux coupés à la pleine Lune repoussent le plus vite de tous.',
-      'hair_waning': 'Couper à la décroissante, disaient certains, et ils s\'amincissent ou tombent.',
-      'wean_low': 'Sevrer quand les signes descendent vers les jambes et les pieds, pour que l\'agitation passe.',
+      'hair_full':
+          'Les cheveux coupés à la pleine Lune repoussent le plus vite de tous.',
+      'hair_waning':
+          'Couper à la décroissante, disaient certains, et ils s\'amincissent ou tombent.',
+      'wean_low':
+          'Sevrer quand les signes descendent vers les jambes et les pieds, pour que l\'agitation passe.',
       'wean_head_heart':
           'Ne jamais sevrer avec les signes dans la tête ou le cœur.',
-      'castrate_low': 'Castrer et déscorner avec les signes sous les reins, pour moins de saignement et moins de stress.',
-      'castrate_feet': 'Idéal dans les pieds, pour que l\'influence soit descendue et sortie.',
-      'castrate_loins': 'Jamais avec les signes dans les reins ou les parties secrètes : on craignait des saignements abondants.',
-      'castrate_upper': 'Pas avec les signes dans la tête, la poitrine, le cœur ou les entrailles. La règle la plus ancienne : ne touchez pas à la partie que la Lune gouverne.',
-      'castrate_change': 'Un informateur de Foxfire a imputé la perte d\'un cochon au changement de Lune pendant le travail.',
-      'butcher_waxing': 'Abattre à la croissante pour que la viande ne rétrécisse ni ne se recourbe dans la poêle.',
-      'butcher_low': 'Avec les signes bas, sous les entrailles, vers les genoux et les pieds.',
-      'eggs_cancer': 'Mettre les œufs sous une poule avec la Lune dans le Cancer fécond pour des poussins qui mûrissent vite et pondent bien.',
+      'castrate_low':
+          'Castrer et déscorner avec les signes sous les reins, pour moins de saignement et moins de stress.',
+      'castrate_feet':
+          'Idéal dans les pieds, pour que l\'influence soit descendue et sortie.',
+      'castrate_loins':
+          'Jamais avec les signes dans les reins ou les parties secrètes : on craignait des saignements abondants.',
+      'castrate_upper':
+          'Pas avec les signes dans la tête, la poitrine, le cœur ou les entrailles. La règle la plus ancienne : ne touchez pas à la partie que la Lune gouverne.',
+      'castrate_change':
+          'Un informateur de Foxfire a imputé la perte d\'un cochon au changement de Lune pendant le travail.',
+      'butcher_waxing':
+          'Abattre à la croissante pour que la viande ne rétrécisse ni ne se recourbe dans la poêle.',
+      'butcher_low':
+          'Avec les signes bas, sous les entrailles, vers les genoux et les pieds.',
+      'eggs_cancer':
+          'Mettre les œufs sous une poule avec la Lune dans le Cancer fécond pour des poussins qui mûrissent vite et pondent bien.',
       'other': '',
     });
     return '$_temp0';
@@ -16065,4 +16111,576 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stargazeCatEclipses => 'Éclipses visibles depuis votre lieu';
+
+  @override
+  String alertTimingIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertTimingAgo(int days) {
+    return '${days}d ago';
+  }
+
+  @override
+  String alertHouse(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1': 'first house',
+      '2': 'second house',
+      '3': 'third house',
+      '4': 'fourth house',
+      '5': 'fifth house',
+      '6': 'sixth house',
+      '7': 'seventh house',
+      '8': 'eighth house',
+      '9': 'ninth house',
+      '10': 'tenth house',
+      '11': 'eleventh house',
+      '12': 'twelfth house',
+      'other': 'chart',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertNatalChart => 'natal chart';
+
+  @override
+  String alertHouseGuidance(String house) {
+    String _temp0 = intl.Intl.selectLogic(house, {
+      '1':
+          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+      '2':
+          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+      '3':
+          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+      '4':
+          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
+      '5':
+          'creativity, romance, children, and playfulness come forward — make room for joy.',
+      '6':
+          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
+      '7':
+          'partnerships, close allies, and agreements come into view — listen with patience.',
+      '8':
+          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+      '9':
+          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+      '10':
+          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+      '11':
+          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+      '12':
+          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
+      'other': 'notable themes come into focus — stay grounded and observant.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertLunationName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'new_moon': 'New Moon',
+      'full_moon': 'Full Moon',
+      'solar_eclipse': 'Solar Eclipse',
+      'other': 'Lunar Eclipse',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get alertEclipseNote =>
+      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+
+  @override
+  String alertLunationTitle(String lunation, String sign) {
+    return '$lunation in $sign';
+  }
+
+  @override
+  String alertLunationBodyHouse(
+    String lunation,
+    String timing,
+    String house,
+    String sign,
+    String guidance,
+  ) {
+    return '$lunation $timing in your $house ($sign) — $guidance';
+  }
+
+  @override
+  String alertLunationBody(String lunation, String timing, String sign) {
+    return '$lunation $timing in $sign — take a quiet moment to note what is shifting.';
+  }
+
+  @override
+  String alertClientLunationTitle(String name, String lunation, String sign) {
+    return '$name • $lunation ($sign)';
+  }
+
+  @override
+  String alertClientLunationBodyHouse(
+    String name,
+    String lunation,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientLunationBody(
+    String name,
+    String lunation,
+    String sign,
+    String timing,
+  ) {
+    return '$name has a $lunation in $sign $timing; check in?';
+  }
+
+  @override
+  String alertStationTitle(String body, String direction, String sign) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$body Stations $_temp0 in $sign';
+  }
+
+  @override
+  String alertStationBodyHouse(
+    String body,
+    String direction,
+    String timing,
+    String house,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in your $house ($sign) — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertStationBody(
+    String body,
+    String direction,
+    String timing,
+    String sign,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$body stations $_temp0 $timing in $sign — pause before rushing key decisions.';
+  }
+
+  @override
+  String alertClientStationTitle(String name, String body, String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'Retrograde',
+      'other': 'Direct',
+    });
+    return '$name • $body Stations $_temp0';
+  }
+
+  @override
+  String alertClientStationBodyHouse(
+    String name,
+    String body,
+    String direction,
+    String house,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in their $house ($sign) $timing; check in?';
+  }
+
+  @override
+  String alertClientStationBody(
+    String name,
+    String body,
+    String direction,
+    String sign,
+    String timing,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'retrograde': 'retrograde',
+      'other': 'direct',
+    });
+    return '$name\'s chart sees $body station $_temp0 in $sign $timing; check in?';
+  }
+
+  @override
+  String alertReturnName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return': 'Saturn Return',
+      'saturn_opposition': 'Saturn Opposition',
+      'saturn_square': 'Saturn Square',
+      'jupiter_return': 'Jupiter Return',
+      'uranus_opposition': 'Uranus Opposition',
+      'nodal_return': 'Nodal Return',
+      'chiron_return': 'Chiron Return',
+      'other': 'Return',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnLine(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'saturn_return':
+          'traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.',
+      'saturn_square':
+          'traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.',
+      'saturn_opposition':
+          'traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.',
+      'uranus_opposition':
+          'traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.',
+      'chiron_return':
+          'old wounds may resurface to be understood; be patient and kind with yourself.',
+      'nodal_return':
+          'a cycle of direction comes round again; revisit where you are headed.',
+      'other': 'an important milestone for long-term commitments.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertReturnTitle(String ret, String sign) {
+    return 'Your $ret ($sign)';
+  }
+
+  @override
+  String alertReturnBody(
+    String ret,
+    String timing,
+    String house,
+    String sign,
+    String line,
+  ) {
+    return 'Your $ret hits exact $timing in your $house ($sign) — $line';
+  }
+
+  @override
+  String alertClientReturnTitle(String name, String ret) {
+    return '$name • $ret';
+  }
+
+  @override
+  String alertClientReturnSoonBody(String name, String ret) {
+    return '$name\'s $ret is coming up; check in?';
+  }
+
+  @override
+  String alertClientReturnBody(String name, String ret, String timing) {
+    return '$name\'s $ret is $timing; check in?';
+  }
+
+  @override
+  String alertAspectWord(String aspect) {
+    String _temp0 = intl.Intl.selectLogic(aspect, {
+      'conjunct': 'conjunct',
+      'square': 'square',
+      'other': 'opposite',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitLine(String line) {
+    String _temp0 = intl.Intl.selectLogic(line, {
+      'saturn':
+          'a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.',
+      'jupiter_hard':
+          'growth can overreach under this contact; right-size plans and promises.',
+      'jupiter':
+          'an opening for growth; say yes to what fits your real priorities.',
+      'uranus':
+          'traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.',
+      'neptune_hard':
+          'a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.',
+      'neptune':
+          'a softening, imaginative contact; keep one foot on practical ground.',
+      'pluto':
+          'an intense, slow pressure for change; name what has run its course and let help in.',
+      'chiron': 'old sore spots may surface; treat them gently and with care.',
+      'other': 'reflect on what needs patience or steady focus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertTransitTitle(String body, String aspect, String point) {
+    return 'Transit $body $aspect natal $point';
+  }
+
+  @override
+  String alertTransitBody(
+    String body,
+    String aspect,
+    String point,
+    String sign,
+    String timing,
+    String line,
+  ) {
+    return 'Transiting $body peaks $aspect your natal $point in $sign $timing — $line';
+  }
+
+  @override
+  String alertClientTransitTitle(
+    String name,
+    String body,
+    String aspect,
+    String point,
+  ) {
+    return '$name • $body $aspect $point';
+  }
+
+  @override
+  String alertClientTransitBody(
+    String name,
+    String body,
+    String aspect,
+    String point,
+    String timing,
+  ) {
+    return '$name has transiting $body $aspect natal $point $timing; check in?';
+  }
+
+  @override
+  String get alertLoosingBond => '(Loosing of the Bond)';
+
+  @override
+  String alertActivatingHouse(String house) {
+    return '(activating your $house)';
+  }
+
+  @override
+  String alertZrTitle(String lot, String level, String sign, String lb) {
+    return 'ZR $lot L$level shift -> $sign$lb';
+  }
+
+  @override
+  String alertZrBody(
+    String lot,
+    String level,
+    String sign,
+    String house,
+    String lb,
+    String timing,
+  ) {
+    return 'Your Zodiacal Releasing from $lot enters a Level $level period in $sign$house$lb $timing.';
+  }
+
+  @override
+  String alertClientZrTitle(
+    String name,
+    String lot,
+    String level,
+    String sign,
+  ) {
+    return '$name • ZR $lot L$level ($sign)';
+  }
+
+  @override
+  String alertClientZrBody(
+    String name,
+    String lot,
+    String level,
+    String sign,
+    String lb,
+    String timing,
+  ) {
+    return '$name enters a new ZR $lot L$level period in $sign$lb $timing; check in?';
+  }
+
+  @override
+  String alertDashaLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      '1': 'Mahadasha',
+      '2': 'Antardasha',
+      '3': 'Pratyantardasha',
+      '4': 'Sookshmadasha',
+      '5': 'Pranadasha',
+      'other': 'Period',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaLine(String lord) {
+    String _temp0 = intl.Intl.selectLogic(lord, {
+      'saturn':
+          'Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.',
+      'mars':
+          'Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.',
+      'rahu':
+          'Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.',
+      'ketu':
+          'Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.',
+      'sun':
+          'Sun periods can test pride and authority; lead by example and stay open to feedback.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertDashaTitle(String system, String level, String path) {
+    return '$system $level shifts to $path';
+  }
+
+  @override
+  String alertDashaBody(
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return 'Your $system $level shifts into $lord ($path) $timing.';
+  }
+
+  @override
+  String alertClientDashaTitle(
+    String name,
+    String system,
+    String level,
+    String path,
+  ) {
+    return '$name • $system $level: $path';
+  }
+
+  @override
+  String alertClientDashaBody(
+    String name,
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  ) {
+    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+  }
+
+  @override
+  String alertWatchTitle(String title) {
+    return 'Pattern Watch: $title';
+  }
+
+  @override
+  String alertWatchBody(
+    String title,
+    String start,
+    String end,
+    String peak,
+    String symbol,
+    String phase,
+  ) {
+    return '$title window $start – $end (peak $peak, $symbol $phase)';
+  }
+
+  @override
+  String alertClientWatchBody(String name, String timing) {
+    return '$name: pattern watch window peaks $timing; check in?';
+  }
+
+  @override
+  String get alertSkyTransit => 'Sky transit';
+
+  @override
+  String alertElectionScore(String score) {
+    return 'Fitness score $score.';
+  }
+
+  @override
+  String get alertElectionDefault => 'Custom election reminder.';
+
+  @override
+  String get alertClearSkies => 'Clear skies.';
+
+  @override
+  String alertFromPlace(String place) {
+    return 'From $place.';
+  }
+
+  @override
+  String alertAlmanacJob(String job) {
+    String _temp0 = intl.Intl.selectLogic(job, {
+      'plant_above': 'plant above-ground crops',
+      'plant_root': 'plant root crops',
+      'transplant': 'transplant',
+      'graft': 'graft',
+      'flowers': 'plant flowers',
+      'weed': 'weed and clear',
+      'harvest': 'harvest and store',
+      'can': 'can and pickle',
+      'kraut': 'make kraut',
+      'cut_timber': 'cut timber',
+      'set_posts': 'set posts and lay shingles',
+      'hair': 'cut hair',
+      'wean': 'wean',
+      'castrate': 'castrate or dehorn',
+      'butcher': 'butcher',
+      'set_eggs': 'set eggs',
+      'other': 'work by the signs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacTitle(String verdict, String job) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'best': 'Tomorrow is one of the best days to $job',
+      'other': 'Tomorrow is a good day to $job',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String alertAlmanacBody(String sign, String part, String light) {
+    String _temp0 = intl.Intl.selectLogic(light, {
+      'light': 'light of the Moon',
+      'other': 'dark of the Moon',
+    });
+    return 'Moon in $sign ($part), $_temp0.';
+  }
+
+  @override
+  String get alertChartFallback => 'Chart';
+
+  @override
+  String alertDigestTitleOne(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alerts for $name',
+      one: '1 alert for $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDigestTitleMany(int count, int people) {
+    return '$count alerts for $people people';
+  }
+
+  @override
+  String alertDigestMore(int count) {
+    return '+$count more';
+  }
 }
