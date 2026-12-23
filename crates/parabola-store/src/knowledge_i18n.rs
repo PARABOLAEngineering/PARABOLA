@@ -560,8 +560,13 @@ mod tests {
         let expansions = crate::knowledge::kb_expansions();
         for code in PACK_SOURCES.iter().map(|(code, _, _)| *code) {
             let pack = kb_pack(code).expect("pack parses");
+            // An expansion holding only disagreements has no text to translate: they stay English.
             let missing: Vec<_> = expansions
-                .keys()
+                .iter()
+                .filter(|(_, e)| {
+                    !e.disambiguation.trim().is_empty() || !e.in_depth.trim().is_empty() || !e.ambiguities.is_empty()
+                })
+                .map(|(slug, _)| slug)
                 .filter(|slug| !pack.expansions.contains_key(slug.as_str()))
                 .collect();
             assert!(

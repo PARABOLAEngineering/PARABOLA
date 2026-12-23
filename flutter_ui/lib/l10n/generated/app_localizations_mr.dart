@@ -476,6 +476,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'संज्ञांची स्पष्टता';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'सविस्तर';
 
   @override

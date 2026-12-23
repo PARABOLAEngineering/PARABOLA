@@ -1001,6 +1001,12 @@ abstract class AppLocalizations {
   /// **'CLARIFYING THE TERMS'**
   String get kbSectionClarifyingTerms;
 
+  /// No description provided for @kbSectionDisagreements.
+  ///
+  /// In en, this message translates to:
+  /// **'WHERE PRACTITIONERS DISAGREE'**
+  String get kbSectionDisagreements;
+
   /// No description provided for @kbSectionInDepth.
   ///
   /// In en, this message translates to:

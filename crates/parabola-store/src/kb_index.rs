@@ -207,6 +207,7 @@ pub fn guide_articles() -> &'static [KnowledgeArticle] {
                 .expect("assets/knowledge/kb_guides.json is valid");
         raw.into_iter()
             .map(|r| KnowledgeArticle {
+                expansion: crate::knowledge::kb_expansions().get(&r.slug).cloned(),
                 deep_link_uri: crate::knowledge::make_knowledge_deep_link(&r.slug),
                 slug: r.slug,
                 category: r.category,
@@ -231,7 +232,6 @@ pub fn guide_articles() -> &'static [KnowledgeArticle] {
                 is_user_contributed: false,
                 created_utc: None,
                 updated_utc: None,
-                expansion: None,
             })
             .collect()
     })

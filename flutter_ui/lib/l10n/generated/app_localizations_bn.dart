@@ -477,6 +477,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'পরিভাষা স্পষ্টকরণ';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'গভীরে';
 
   @override

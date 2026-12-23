@@ -465,6 +465,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kbSectionClarifyingTerms => '术语澄清';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => '深入解读';
 
   @override

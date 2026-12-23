@@ -480,6 +480,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'சொற்களின் தெளிவு';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'ஆழமாக';
 
   @override

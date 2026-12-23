@@ -480,6 +480,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get kbSectionClarifyingTerms => 'ΑΠΟΣΑΦΗΝΙΣΗ ΤΩΝ ΟΡΩΝ';
 
   @override
+  String get kbSectionDisagreements => 'WHERE PRACTITIONERS DISAGREE';
+
+  @override
   String get kbSectionInDepth => 'ΣΕ ΒΑΘΟΣ';
 
   @override
