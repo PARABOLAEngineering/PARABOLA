@@ -16055,34 +16055,34 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'in $days days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: 'σε $days ημέρες',
+      one: 'αύριο',
+      zero: 'σήμερα',
     );
     return '$_temp0';
   }
 
   @override
   String alertTimingAgo(int days) {
-    return '${days}d ago';
+    return '${days}d πριν';
   }
 
   @override
   String alertHouse(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1': 'first house',
-      '2': 'second house',
-      '3': 'third house',
-      '4': 'fourth house',
-      '5': 'fifth house',
-      '6': 'sixth house',
-      '7': 'seventh house',
-      '8': 'eighth house',
-      '9': 'ninth house',
-      '10': 'tenth house',
-      '11': 'eleventh house',
-      '12': 'twelfth house',
-      'other': 'chart',
+      '1': 'πρώτο σπίτι',
+      '2': 'δεύτερο σπίτι',
+      '3': 'τρίτο σπίτι',
+      '4': 'τέταρτο σπίτι',
+      '5': 'πέμπτο σπίτι',
+      '6': 'έκτο σπίτι',
+      '7': 'έβδομο σπίτι',
+      '8': 'ογδόο σπίτι',
+      '9': 'ένατο σπίτι',
+      '10': 'δέκατο σπίτι',
+      '11': 'ενδέκατο σπίτι',
+      '12': 'δωδέκατο σπίτι',
+      'other': 'χάρτης',
     });
     return '$_temp0';
   }
@@ -16094,30 +16094,31 @@ class AppLocalizationsEl extends AppLocalizations {
   String alertHouseGuidance(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
       '1':
-          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+          'αυτοσυνείδηση, ζωητική δύναμη και προσωπική κατεύθυνση έρχονται στο κέντρο — ρυθμίστε τον rythme και θέστε σαφείς στόχους.',
       '2':
-          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+          'οικονομικά, κτήματα και προσωπικές αξίες έρχονται στην πρώτη γραμμή — αναθεωρήστε τις δεσμεύσεις με ηρεμία.',
       '3':
-          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+          'μηνύματα, αδελφοί, γείτονες και σύντομα ταξίδια ενισχύονται — επαληθεύστε τα λεπτά και τον τόνο.',
       '4':
-          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
+          'σπίτι, οικογένεια, ρίζες και ηρεμία έχουν προτεραιότητα — βρείτε χρόνο για ανάπαυση.',
       '5':
-          'creativity, romance, children, and playfulness come forward — make room for joy.',
+          'δημιουργικότητα, έρωτας, παιδιά και παιχνιδιάρικη διάθεση έρχονται στο μπροστινό πλάνο — κρατήστε χώρο για χαρά.',
       '6':
-          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
+          'δουλειά, υποχρεώσεις, υγεία ή ζώα μπορεί να έρθουν στο μπροστινό πλάνο. Βεβαιωθείτε ότι πίνετε αρκετό νερό.',
       '7':
-          'partnerships, close allies, and agreements come into view — listen with patience.',
+          'συνεργασίες, στενές συμμαχίες και συμφωνίες γίνονται ορατές — ακούστε με υπομονή.',
       '8':
-          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+          'κοινόχρηστες πόροι, υποχρεώσεις ή βαθύτερες μεταβολές εμφανίζονται — κινήστεστε με σκέψη.',
       '9':
-          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+          'σπουδές, ταξίδια, εκδόσεις και μεγάλες πεποιθήσεις επεκτείνονται — αφήστε επιπλέον margen στα σχέδια.',
       '10':
-          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+          'επάγγελμα, δημόσια ορατότητα και βασικές υποχρεώσεις παίρνουν το κέντρο — διανείμετε την ενέργεια σας.',
       '11':
-          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+          'φίλοι, κοινότητες, δικτύωση και ελπίδες για το μέλλον αναφέννουν — συνδεθείτε με σκοπό.',
       '12':
-          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
-      'other': 'notable themes come into focus — stay grounded and observant.',
+          'μονωσιμότητα, όνειρα, κρυφά μοτίβα και ανάπαυση ζητούν χώρο — προστατεύστε τις ήσυχες σας ώρες.',
+      'other':
+          'σημαντικά θέματα έρχονται στο κέντρο — μείνετε σταθεροί και παρατηρητές.',
     });
     return '$_temp0';
   }
@@ -16125,17 +16126,17 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String alertLunationName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'full_moon': 'Full Moon',
-      'solar_eclipse': 'Solar Eclipse',
-      'other': 'Lunar Eclipse',
+      'new_moon': 'Νεomenia',
+      'full_moon': 'Πλημήνιση',
+      'solar_eclipse': 'Ηλιακή Έκλειψη',
+      'other': 'Σελήνια Έκλειψη',
     });
     return '$_temp0';
   }
 
   @override
   String get alertEclipseNote =>
-      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+      'Οι εκλείψεις παραδοσιακά διαβάζονται ως ανασταλτικά σημεία στροφής; παρατηρήστε τι αλλάζει πριν πάρετε αποφάσεις.';
 
   @override
   String alertLunationTitle(String lunation, String sign) {
@@ -16479,7 +16480,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String alertDashaTitle(String system, String level, String path) {
-    return '$system $level shifts to $path';
+    return '$system $level μεταβαίνει σε $path';
   }
 
   @override
@@ -16490,7 +16491,7 @@ class AppLocalizationsEl extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return 'Your $system $level shifts into $lord ($path) $timing.';
+    return 'Το $system $level σας μεταβαίνει σε $lord ($path) $timing.';
   }
 
   @override
@@ -16512,12 +16513,12 @@ class AppLocalizationsEl extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+    return 'Το $name\'s $system $level μεταβαίνει σε $lord ($path) $timing; επαφή με τον πελάτη;';
   }
 
   @override
   String alertWatchTitle(String title) {
-    return 'Pattern Watch: $title';
+    return 'Παρακολούθηση Μοτίβου: $title';
   }
 
   @override
@@ -16529,53 +16530,53 @@ class AppLocalizationsEl extends AppLocalizations {
     String symbol,
     String phase,
   ) {
-    return '$title window $start – $end (peak $peak, $symbol $phase)';
+    return 'Παράθυρο $title $start – $end (κορυφή $peak, $symbol $phase)';
   }
 
   @override
   String alertClientWatchBody(String name, String timing) {
-    return '$name: pattern watch window peaks $timing; check in?';
+    return '$name: το παράθυρο παρακολούθησης μοτίβου φτάνει στην κορυφή $timing; επαφή με τον πελάτη;';
   }
 
   @override
-  String get alertSkyTransit => 'Sky transit';
+  String get alertSkyTransit => 'Μετέωρο διάβαση';
 
   @override
   String alertElectionScore(String score) {
-    return 'Fitness score $score.';
+    return 'Βαθμολογία ικανότητας $score.';
   }
 
   @override
-  String get alertElectionDefault => 'Custom election reminder.';
+  String get alertElectionDefault => 'Προσαρμοσμένη υπενθύμιση εκλογής.';
 
   @override
-  String get alertClearSkies => 'Clear skies.';
+  String get alertClearSkies => 'Καθαρός ουρανός.';
 
   @override
   String alertFromPlace(String place) {
-    return 'From $place.';
+    return 'Από $place.';
   }
 
   @override
   String alertAlmanacJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'plant above-ground crops',
-      'plant_root': 'plant root crops',
-      'transplant': 'transplant',
-      'graft': 'graft',
-      'flowers': 'plant flowers',
-      'weed': 'weed and clear',
-      'harvest': 'harvest and store',
-      'can': 'can and pickle',
-      'kraut': 'make kraut',
-      'cut_timber': 'cut timber',
-      'set_posts': 'set posts and lay shingles',
-      'hair': 'cut hair',
-      'wean': 'wean',
-      'castrate': 'castrate or dehorn',
-      'butcher': 'butcher',
-      'set_eggs': 'set eggs',
-      'other': 'work by the signs',
+      'plant_above': 'φύτευση επάνω από το έδαφος',
+      'plant_root': 'φύτευση ριζικών',
+      'transplant': 'μεταφύτευση',
+      'graft': 'εμβολή',
+      'flowers': 'φύτευση λουλουδιών',
+      'weed': 'εξαλείψιζε και καθάρισμα',
+      'harvest': 'συγκομιδή και αποθήκευση',
+      'can': 'συντήρηση και μαρμελάδα',
+      'kraut': 'καύστο κρέοντο',
+      'cut_timber': 'κοπή ξυλείας',
+      'set_posts': 'θέση στύλων και επάχνηση',
+      'hair': 'κοπή μαλλιών',
+      'wean': 'απογαλάκτωση',
+      'castrate': 'ασθενεία ή αποκέφαλή',
+      'butcher': 'μαγειρική',
+      'set_eggs': 'θέση αυγών',
+      'other': 'δουλειά από τα σημεία',
     });
     return '$_temp0';
   }
@@ -16583,8 +16584,8 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String alertAlmanacTitle(String verdict, String job) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Tomorrow is one of the best days to $job',
-      'other': 'Tomorrow is a good day to $job',
+      'best': 'Αύριο είναι μία από τις καλύτερες ημέρες για $job',
+      'other': 'Αύριο είναι μια καλή ημέρα για $job',
     });
     return '$_temp0';
   }
@@ -16592,33 +16593,33 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String alertAlmanacBody(String sign, String part, String light) {
     String _temp0 = intl.Intl.selectLogic(light, {
-      'light': 'light of the Moon',
-      'other': 'dark of the Moon',
+      'light': 'φως της Σελήνης',
+      'other': 'σκοτάδι της Σελήνης',
     });
-    return 'Moon in $sign ($part), $_temp0.';
+    return 'Η Σελήνη σε $sign ($part), $_temp0.';
   }
 
   @override
-  String get alertChartFallback => 'Chart';
+  String get alertChartFallback => 'Χάρτης';
 
   @override
   String alertDigestTitleOne(int count, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count alerts for $name',
-      one: '1 alert for $name',
+      other: '$count ειδοποιήσεις για $name',
+      one: '1 ειδοποίηση για $name',
     );
     return '$_temp0';
   }
 
   @override
   String alertDigestTitleMany(int count, int people) {
-    return '$count alerts for $people people';
+    return '$count ειδοποιήσεις για $people άτομα';
   }
 
   @override
   String alertDigestMore(int count) {
-    return '+$count more';
+    return '+$count περισσότερα';
   }
 }

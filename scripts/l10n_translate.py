@@ -17,7 +17,7 @@ LANG = {"ar": "Arabic", "bn": "Bengali", "el": "Greek", "fr": "French", "hi": "H
         "mr": "Marathi", "pt": "European Portuguese", "pt_BR": "Brazilian Portuguese", "ru": "Russian", "ta": "Tamil",
         "zh": "Simplified Chinese", "zh_Hant": "Traditional Chinese (Taiwan)"}
 COPY = {"zh_Hans": "zh"}          # same language as another pack: copied, not asked again
-PH = re.compile(r"(?<![\w=])\{([A-Za-z_]\w*)\s*[,}]")    # a case body like other{direct} is not a placeholder
+PH = re.compile(r"(?<![A-Za-z0-9_=])\{([A-Za-z_]\w*)\s*[,}]")    # a case body like other{direct} is not a placeholder
 PROMPT = """Translate these user-interface strings of PARABOLA, an astrology and astronomy app, from English into {lang}.
 Rules:
 - Return ONLY a JSON object mapping each key to its translation; same keys, nothing else.
@@ -130,5 +130,6 @@ if __name__ == "__main__":
         assert not valid("{g, select, male{He} other{They}}", "{g, select, masculin{Il} other{Ils}}")
         assert not valid("Save", "") and not valid("{a}", "{a")
         assert valid("{d, select, retrograde{retrograde} other{direct}}", "{d, select, retrograde{逆行} other{順行}}")
+        assert valid("{duration} of darkness", "周六夜间{duration}的黑暗")   # CJK right before a placeholder
         print("ok"); sys.exit()
     main(sys.argv[1:] or [l for l in LANG] + list(COPY))

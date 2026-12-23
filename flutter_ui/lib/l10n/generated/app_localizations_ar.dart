@@ -15846,69 +15846,67 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'in $days days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: 'خلال $days أيام',
+      one: 'غدًا',
+      zero: 'اليوم',
     );
     return '$_temp0';
   }
 
   @override
   String alertTimingAgo(int days) {
-    return '${days}d ago';
+    return '${days}d منذ';
   }
 
   @override
   String alertHouse(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1': 'first house',
-      '2': 'second house',
-      '3': 'third house',
-      '4': 'fourth house',
-      '5': 'fifth house',
-      '6': 'sixth house',
-      '7': 'seventh house',
-      '8': 'eighth house',
-      '9': 'ninth house',
-      '10': 'tenth house',
-      '11': 'eleventh house',
-      '12': 'twelfth house',
-      'other': 'chart',
+      '1': 'البيت الأول',
+      '2': 'البيت الثاني',
+      '3': 'البيت الثالث',
+      '4': 'البيت الرابع',
+      '5': 'البيت الخامس',
+      '6': 'البيت السادس',
+      '7': 'البيت السابع',
+      '8': 'البيت الثامن',
+      '9': 'البيت التاسع',
+      '10': 'البيت العاشر',
+      '11': 'البيت الحادي عشر',
+      '12': 'البيت الثاني عشر',
+      'other': 'الخريطة',
     });
     return '$_temp0';
   }
 
   @override
-  String get alertNatalChart => 'natal chart';
+  String get alertNatalChart => 'خريطة الميلاد';
 
   @override
   String alertHouseGuidance(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
       '1':
-          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+          'الذات، الحيوية، والاتجاه الشخصي يركز — rythme نفسك وحدد نوايا واضحة.',
       '2':
-          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+          'المالية، الممتلكات، والقيم الشخصية تتصدر الواجهة — راجع الالتزامات بهدوء.',
       '3':
-          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+          'الرسائل، الإخوة، الجيران، والرحلات القصيرة قد تزداد — تحقق من التفاصيل والنبرة.',
       '4':
-          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
-      '5':
-          'creativity, romance, children, and playfulness come forward — make room for joy.',
+          'المنزل، العائلة، الجذور، والاستقرار الهادئ تأخذ الأولوية — خصص وقتًا للراحة المجددة.',
+      '5': 'الإبداع، الرومانسية، الأطفال، والمرح يتقدمون — امنح مساحة للفرح.',
       '6':
-          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
-      '7':
-          'partnerships, close allies, and agreements come into view — listen with patience.',
+          'العمل، المهام، الصحة، أو الحيوانات الأليفة قد تتصدر الواجهة. تأكد من شرب كمية كافية من الماء.',
+      '7': 'الشراكات، الحلفاء المقربون، والاتفاقيات تظهر — استمع بصبر.',
       '8':
-          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+          'الموارد المشتركة، الالتزامات، أو التحولات العميقة تظهر — تحرك بحكمة.',
       '9':
-          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+          'الدراسة، السفر، النشر، والمعتقدات الشاملة تتوسع — اترك هامشًا إضافيًا في الخطط.',
       '10':
-          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+          'المهنة، الظهور العام، والمسؤوليات الرئيسية تأخذ مركز الصدارة — rythme طاقتك.',
       '11':
-          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+          'الأصدقاء، المجتمعات، الشبكات، والآمال المستقبلية تضيء — تواصل بوعي.',
       '12':
-          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
-      'other': 'notable themes come into focus — stay grounded and observant.',
+          'الوحدة، الأحلام، الأنماط المخفية، والراحة تطلب مساحة — احفظ ساعات هدوئك.',
+      'other': 'موضوعات بارزة تظهر في الواجهة — ابق مستقرًا ومراقبًا.',
     });
     return '$_temp0';
   }
@@ -15916,21 +15914,21 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String alertLunationName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'full_moon': 'Full Moon',
-      'solar_eclipse': 'Solar Eclipse',
-      'other': 'Lunar Eclipse',
+      'new_moon': 'قمر جديد',
+      'full_moon': 'قمر كامل',
+      'solar_eclipse': 'كسوف شمسي',
+      'other': 'كسوف قمري',
     });
     return '$_temp0';
   }
 
   @override
   String get alertEclipseNote =>
-      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+      'تُقرأ الكسوفات تقليديًا كنقاط تحول مزعجة؛ راقب ما يتحول قبل إجبار القرارات.';
 
   @override
   String alertLunationTitle(String lunation, String sign) {
-    return '$lunation in $sign';
+    return '$lunation في $sign';
   }
 
   @override
@@ -15941,12 +15939,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
     String guidance,
   ) {
-    return '$lunation $timing in your $house ($sign) — $guidance';
+    return '$lunation $timing في بيتك $house ($sign) — $guidance';
   }
 
   @override
   String alertLunationBody(String lunation, String timing, String sign) {
-    return '$lunation $timing in $sign — take a quiet moment to note what is shifting.';
+    return '$lunation $timing في $sign — خذ لحظة هادئة لتسجل ما يتحول.';
   }
 
   @override
@@ -15962,7 +15960,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
     String timing,
   ) {
-    return '$name has a $lunation in their $house ($sign) $timing; check in?';
+    return '$name لديه $lunation في بيتهم $house ($sign) $timing; تواصل؟';
   }
 
   @override
@@ -15972,16 +15970,16 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
     String timing,
   ) {
-    return '$name has a $lunation in $sign $timing; check in?';
+    return '$name لديه $lunation في $sign $timing; تواصل؟';
   }
 
   @override
   String alertStationTitle(String body, String direction, String sign) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'Retrograde',
-      'other': 'Direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
-    return '$body Stations $_temp0 in $sign';
+    return '$body Stations $_temp0 في $sign';
   }
 
   @override
@@ -15993,10 +15991,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
-    return '$body stations $_temp0 $timing in your $house ($sign) — pause before rushing key decisions.';
+    return '$body stations $_temp0 $timing في بيتك $house ($sign) — توقف قبل التسرع في القرارات الرئيسية.';
   }
 
   @override
@@ -16007,17 +16005,17 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
-    return '$body stations $_temp0 $timing in $sign — pause before rushing key decisions.';
+    return '$body stations $_temp0 $timing في $sign — توقف قبل التسرع في القرارات الرئيسية.';
   }
 
   @override
   String alertClientStationTitle(String name, String body, String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'Retrograde',
-      'other': 'Direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
     return '$name • $body Stations $_temp0';
   }
@@ -16032,10 +16030,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String timing,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
-    return '$name\'s chart sees $body station $_temp0 in their $house ($sign) $timing; check in?';
+    return 'خريطة $name ترى $body station $_temp0 في بيتهم $house ($sign) $timing; تواصل؟';
   }
 
   @override
@@ -16047,23 +16045,23 @@ class AppLocalizationsAr extends AppLocalizations {
     String timing,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': 'تراجع',
+      'other': 'مباشر',
     });
-    return '$name\'s chart sees $body station $_temp0 in $sign $timing; check in?';
+    return 'خريطة $name ترى $body station $_temp0 في $sign $timing; تواصل؟';
   }
 
   @override
   String alertReturnName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'saturn_return': 'Saturn Return',
-      'saturn_opposition': 'Saturn Opposition',
-      'saturn_square': 'Saturn Square',
-      'jupiter_return': 'Jupiter Return',
-      'uranus_opposition': 'Uranus Opposition',
-      'nodal_return': 'Nodal Return',
-      'chiron_return': 'Chiron Return',
-      'other': 'Return',
+      'saturn_return': 'عودة زحل',
+      'saturn_opposition': 'مواجهة زحل',
+      'saturn_square': 'مربع زحل',
+      'jupiter_return': 'عودة المشتري',
+      'uranus_opposition': 'مواجهة أورانوس',
+      'nodal_return': 'عودة العقدة',
+      'chiron_return': 'عودة كيرون',
+      'other': 'عودة',
     });
     return '$_temp0';
   }
@@ -16072,25 +16070,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String alertReturnLine(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'saturn_return':
-          'traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.',
+          'تقليدًا مرور متطلب للنضج: راجع ما بنيته، احتفظ بما يصمد، والتزم بما تختاره — إنه محدود بالوقت.',
       'saturn_square':
-          'traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.',
+          'تقليدًا اختبار إجهاد لهياكلك؛ أصلح الاختناقات التي تستطيع، واحدة تلو الأخرى.',
       'saturn_opposition':
-          'traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.',
+          'تقليدًا وزن للالتزامات السابقة؛ أعد موازنة الالتزامات بينما لا يزال لديك مجال للاختيار.',
       'uranus_opposition':
-          'traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.',
+          'تقليدًا تحول متوسط العمر المضطرب؛ غيّر ما يحتاج للتغيير عن قصد، وليس في عجلة.',
       'chiron_return':
-          'old wounds may resurface to be understood; be patient and kind with yourself.',
-      'nodal_return':
-          'a cycle of direction comes round again; revisit where you are headed.',
-      'other': 'an important milestone for long-term commitments.',
+          'الجراح القديمة قد تظهر لتفهم؛ كن صبورًا ولطيفًا مع نفسك.',
+      'nodal_return': 'دورة اتجاه تعود مرة أخرى؛ أعد النظر إلى أين أنت متجه.',
+      'other': 'معلم مهم للالتزامات طويلة الأمد.',
     });
     return '$_temp0';
   }
 
   @override
   String alertReturnTitle(String ret, String sign) {
-    return 'Your $ret ($sign)';
+    return 'عائدك $ret ($sign)';
   }
 
   @override
@@ -16101,7 +16098,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String sign,
     String line,
   ) {
-    return 'Your $ret hits exact $timing in your $house ($sign) — $line';
+    return 'عائدك $ret يصل دقيقًا $timing في بيتك $house ($sign) — $line';
   }
 
   @override
@@ -16111,20 +16108,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertClientReturnSoonBody(String name, String ret) {
-    return '$name\'s $ret is coming up; check in?';
+    return 'عائد $name $ret قادم؛ تواصل؟';
   }
 
   @override
   String alertClientReturnBody(String name, String ret, String timing) {
-    return '$name\'s $ret is $timing; check in?';
+    return 'عائد $name $ret هو $timing; تواصل؟';
   }
 
   @override
   String alertAspectWord(String aspect) {
     String _temp0 = intl.Intl.selectLogic(aspect, {
-      'conjunct': 'conjunct',
-      'square': 'square',
-      'other': 'opposite',
+      'conjunct': 'متماشٍ',
+      'square': 'مربع',
+      'other': 'مقابل',
     });
     return '$_temp0';
   }
@@ -16133,28 +16130,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String alertTransitLine(String line) {
     String _temp0 = intl.Intl.selectLogic(line, {
       'saturn':
-          'a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.',
+          'اتصال تقليدي متطلب يختبر الهياكل؛ الجهد الثابت والالتزامات الواقعية تحملونك خلاله، ويمر.',
       'jupiter_hard':
-          'growth can overreach under this contact; right-size plans and promises.',
-      'jupiter':
-          'an opening for growth; say yes to what fits your real priorities.',
+          'النمو قد يتجاوز حدوده تحت هذا الاتصال؛ صمم الخطط والوعود بشكل مناسب.',
+      'jupiter': 'فرصة للنمو؛ قل نعم لما يناسب أولوياتك الحقيقية.',
       'uranus':
-          'traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.',
+          'تقليدًا مزعج؛ اترك مجالًا للمفاجآت وقم بالتغييرات عن قصد وليس رد فعل.',
       'neptune_hard':
-          'a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.',
-      'neptune':
-          'a softening, imaginative contact; keep one foot on practical ground.',
-      'pluto':
-          'an intense, slow pressure for change; name what has run its course and let help in.',
-      'chiron': 'old sore spots may surface; treat them gently and with care.',
-      'other': 'reflect on what needs patience or steady focus.',
+          'اتصال ضبابي؛ تحقق من الحقائق والاتفاقيات، وأعط الحدس وقتًا ليستقر قبل التصرف.',
+      'neptune': 'اتصال مريح وخيالي؛ حافظ على قدم واحدة على الأرض العملية.',
+      'pluto': 'ضغط بطيء وشديد للتغيير؛ سمِ ما أدى دوره ودع المساعدة تدخل.',
+      'chiron': 'النقاط المؤلمة القديمة قد تظهر؛عاملها بلطف وعناية.',
+      'other': 'تأمل في ما يحتاج صبرًا أو تركيزًا ثابتًا.',
     });
     return '$_temp0';
   }
 
   @override
   String alertTransitTitle(String body, String aspect, String point) {
-    return 'Transit $body $aspect natal $point';
+    return 'عبور $body ${aspect}natal $point';
   }
 
   @override
@@ -16166,7 +16160,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String timing,
     String line,
   ) {
-    return 'Transiting $body peaks $aspect your natal $point in $sign $timing — $line';
+    return 'عبور $body يصل ذروته ${aspect}natal $point في $sign $timing — $line';
   }
 
   @override
@@ -16187,20 +16181,20 @@ class AppLocalizationsAr extends AppLocalizations {
     String point,
     String timing,
   ) {
-    return '$name has transiting $body $aspect natal $point $timing; check in?';
+    return '$name لديه عبور $body ${aspect}natal $point $timing; تواصل؟';
   }
 
   @override
-  String get alertLoosingBond => '(Loosing of the Bond)';
+  String get alertLoosingBond => '(فك الرابطة)';
 
   @override
   String alertActivatingHouse(String house) {
-    return '(activating your $house)';
+    return '(تنشيط بيتك $house)';
   }
 
   @override
   String alertZrTitle(String lot, String level, String sign, String lb) {
-    return 'ZR $lot L$level shift -> $sign$lb';
+    return 'ZR $lot L$level -> $sign$lb';
   }
 
   @override
@@ -16212,7 +16206,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String lb,
     String timing,
   ) {
-    return 'Your Zodiacal Releasing from $lot enters a Level $level period in $sign$house$lb $timing.';
+    return 'إطلاقك البرجي من $lot يدخل فترة مستوى $level في $sign$house$lb $timing.';
   }
 
   @override
@@ -16234,7 +16228,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String lb,
     String timing,
   ) {
-    return '$name enters a new ZR $lot L$level period in $sign$lb $timing; check in?';
+    return '$name يدخل فترة ZR $lot L$level جديدة في $sign$lb $timing; تواصل؟';
   }
 
   @override
@@ -16254,15 +16248,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String alertDashaLine(String lord) {
     String _temp0 = intl.Intl.selectLogic(lord, {
       'saturn':
-          'Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.',
+          'Fترات زحل 전통ية تجلب مسؤوليات أثقل ونتائج أبطأ؛ الصبر والروتين والجهد الصادق هي ما تكافئه.',
       'mars':
-          'Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.',
+          'فترات المريخ 전통ية ترفع الحرارة والاحتكkah؛ وجه الدافع نحو هدف واضح واحد وتوقف قبل التفاعل.',
       'rahu':
-          'Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.',
-      'ketu':
-          'Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.',
+          'فترات راهو 전통ية تثير الطموح والاضطراب؛ تأكد أن ما تطارده هو حقًا لك.',
+      'ketu': 'فترات كيتو 전통ية تخفف الارتباطات؛ بسّط، واترك ما لم يعد مناسبًا.',
       'sun':
-          'Sun periods can test pride and authority; lead by example and stay open to feedback.',
+          'فترات الشمس قد تختبر الكبرياء والسلطة؛ قدوة بالمثال وكن منفتحًا على الملاحظات.',
       'other': '',
     });
     return '$_temp0';
@@ -16270,7 +16263,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertDashaTitle(String system, String level, String path) {
-    return '$system $level shifts to $path';
+    return '$system $level ينتقل إلى $path';
   }
 
   @override
@@ -16281,7 +16274,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return 'Your $system $level shifts into $lord ($path) $timing.';
+    return 'نظامك $system $level ينتقل إلى $lord ($path) $timing.';
   }
 
   @override
@@ -16303,12 +16296,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+    return '$name\'s $system $level ينتقل إلى $lord ($path) $timing; التحقق؟';
   }
 
   @override
   String alertWatchTitle(String title) {
-    return 'Pattern Watch: $title';
+    return 'مراقبة النمط: $title';
   }
 
   @override
@@ -16320,53 +16313,53 @@ class AppLocalizationsAr extends AppLocalizations {
     String symbol,
     String phase,
   ) {
-    return '$title window $start – $end (peak $peak, $symbol $phase)';
+    return 'نافذة $title من $start إلى $end (ذروة $peak, $symbol $phase)';
   }
 
   @override
   String alertClientWatchBody(String name, String timing) {
-    return '$name: pattern watch window peaks $timing; check in?';
+    return '$name: نافذة مراقبة النمط تصل ذروتها $timing; التحقق؟';
   }
 
   @override
-  String get alertSkyTransit => 'Sky transit';
+  String get alertSkyTransit => 'عبور سماوي';
 
   @override
   String alertElectionScore(String score) {
-    return 'Fitness score $score.';
+    return 'درجة اللياقة $score.';
   }
 
   @override
-  String get alertElectionDefault => 'Custom election reminder.';
+  String get alertElectionDefault => 'تذكير انتخاب مخصص.';
 
   @override
-  String get alertClearSkies => 'Clear skies.';
+  String get alertClearSkies => 'سماء صافية.';
 
   @override
   String alertFromPlace(String place) {
-    return 'From $place.';
+    return 'من $place.';
   }
 
   @override
   String alertAlmanacJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'plant above-ground crops',
-      'plant_root': 'plant root crops',
-      'transplant': 'transplant',
-      'graft': 'graft',
-      'flowers': 'plant flowers',
-      'weed': 'weed and clear',
-      'harvest': 'harvest and store',
-      'can': 'can and pickle',
-      'kraut': 'make kraut',
-      'cut_timber': 'cut timber',
-      'set_posts': 'set posts and lay shingles',
-      'hair': 'cut hair',
-      'wean': 'wean',
-      'castrate': 'castrate or dehorn',
-      'butcher': 'butcher',
-      'set_eggs': 'set eggs',
-      'other': 'work by the signs',
+      'plant_above': 'زراعة المحاصيل فوق الأرض',
+      'plant_root': 'زراعة المحاصيل الجذرية',
+      'transplant': 'نقل الشتلات',
+      'graft': 'التطعيم',
+      'flowers': 'زراعة الزهور',
+      'weed': 'إزالة الأعشاب وتنظيف',
+      'harvest': 'الحصاد والتخزين',
+      'can': 'التعليب والتخليل',
+      'kraut': 'صنع الكراوت',
+      'cut_timber': 'قطع الأخشاب',
+      'set_posts': 'تركيب الأعمدة ووضع القرميد',
+      'hair': 'قص الشعر',
+      'wean': 'الفطام',
+      'castrate': 'التخصية أو نزع القرون',
+      'butcher': 'الذبح',
+      'set_eggs': 'وضع البيض',
+      'other': 'العمل حسب العلامات',
     });
     return '$_temp0';
   }
@@ -16374,8 +16367,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String alertAlmanacTitle(String verdict, String job) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Tomorrow is one of the best days to $job',
-      'other': 'Tomorrow is a good day to $job',
+      'best': 'غدًا هو أحد أفضل الأيام لـ $job',
+      'other': 'غدًا هو يوم جيد لـ $job',
     });
     return '$_temp0';
   }
@@ -16383,33 +16376,33 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String alertAlmanacBody(String sign, String part, String light) {
     String _temp0 = intl.Intl.selectLogic(light, {
-      'light': 'light of the Moon',
-      'other': 'dark of the Moon',
+      'light': 'نور القمر',
+      'other': 'ظلام القمر',
     });
-    return 'Moon in $sign ($part), $_temp0.';
+    return 'القمر في $sign ($part), $_temp0.';
   }
 
   @override
-  String get alertChartFallback => 'Chart';
+  String get alertChartFallback => 'الخريطة';
 
   @override
   String alertDigestTitleOne(int count, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count alerts for $name',
-      one: '1 alert for $name',
+      other: '$count تنبيهات لـ $name',
+      one: 'تنبيه واحد لـ $name',
     );
     return '$_temp0';
   }
 
   @override
   String alertDigestTitleMany(int count, int people) {
-    return '$count alerts for $people people';
+    return '$count تنبيهات لـ $people أشخاص';
   }
 
   @override
   String alertDigestMore(int count) {
-    return '+$count more';
+    return '+$count المزيد';
   }
 }

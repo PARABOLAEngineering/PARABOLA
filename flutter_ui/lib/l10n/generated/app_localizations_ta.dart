@@ -16068,34 +16068,34 @@ class AppLocalizationsTa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'in $days days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: '$days நாட்களில்',
+      one: 'நாளை',
+      zero: 'இன்று',
     );
     return '$_temp0';
   }
 
   @override
   String alertTimingAgo(int days) {
-    return '${days}d ago';
+    return '${days}d முன்';
   }
 
   @override
   String alertHouse(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1': 'first house',
-      '2': 'second house',
-      '3': 'third house',
-      '4': 'fourth house',
-      '5': 'fifth house',
-      '6': 'sixth house',
-      '7': 'seventh house',
-      '8': 'eighth house',
-      '9': 'ninth house',
-      '10': 'tenth house',
-      '11': 'eleventh house',
-      '12': 'twelfth house',
-      'other': 'chart',
+      '1': 'முதல் வீடு',
+      '2': 'இரண்டாம் வீடு',
+      '3': 'மூன்றாம் வீடு',
+      '4': 'நான்காம் வீடு',
+      '5': 'ஐந்தாம் வீடு',
+      '6': 'ஆறாம் வீடு',
+      '7': 'ஏழாம் வீடு',
+      '8': 'எட்டாம் வீடு',
+      '9': 'ஒன்பதாம் வீடு',
+      '10': 'பத்மாம் வீடு',
+      '11': 'பன்னிரண்டாம் வீடு',
+      '12': 'பன்னிரண்டாம் வீடு',
+      'other': 'குரufen',
     });
     return '$_temp0';
   }
@@ -16107,30 +16107,31 @@ class AppLocalizationsTa extends AppLocalizations {
   String alertHouseGuidance(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
       '1':
-          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
+          'தன்மானம், உயிர் சக்தி மற்றும் தனிப்பட்ட திசை கவனத்திற்கு வருகிறது — தீவிரமில்லாமல் செயல்படவும், தெளிவான நோக்கம் வைக்கவும்.',
       '2':
-          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
+          'நிதி, சொத்துகள் மற்றும் தனிப்பட்ட மதிப்புகள் முன்னணிக்கு வருகின்றன — ஒப்பந்தங்களை அமைதியாக மறுஆய்வு செய்யவும்.',
       '3':
-          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
+          'செய்திகள், சகோதரர்கள், அண்டை வீட்டினர் மற்றும் சிறு பயணங்கள் அதிகரிக்கலாம் — விவரங்கள் மற்றும் ஒலியை சரிபார்க்கவும்.',
       '4':
-          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
+          'வீடு, குடும்பம், வேர்கள் மற்றும் அமைதியான நிலைமை முன்னுரிமை பெறுகிறது — மீட்பு ஓய்வுக்காக நேரம் ஒதுக்கவும்.',
       '5':
-          'creativity, romance, children, and playfulness come forward — make room for joy.',
+          'ஆபாசம், காதல், குழந்தைகள் மற்றும் விளையாட்டு முன்ன쪽으로 வருகிறது — மகிழ்ச்சிக்கு இடம் கொடுக்கவும்.',
       '6':
-          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
+          'பணி, வீட்டு வேலைகள், ஆரோக்கியம் அல்லது செல்லப்பிராணிகள் முன்னணிக்கு வரலாம். போதுமான தண்ணீர் குடிக்கவும்.',
       '7':
-          'partnerships, close allies, and agreements come into view — listen with patience.',
+          'பகிர்வுகள், நெருங்கிய நண்பர்கள் மற்றும் ஒப்பந்தங்கள் தெரிவருகின்றன — பொறுமையாக கேளுங்கள்.',
       '8':
-          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
+          'பகிரப்பட்ட வளங்கள், கடமைகள் அல்லது ஆழமான மாற்றங்கள் வெளிவருகின்றன — சிந்தனையுடன் நகரவும்.',
       '9':
-          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
+          'படிப்பு, பயணம், வெளியீடு மற்றும் பெரிய கண்ணோட்ட நம்பிக்கைகள் விரிவடைகின்றன — திட்டங்களில் கூடுதல் இடைவெளி வைக்கவும்.',
       '10':
-          'career, public visibility, and key responsibilities take center stage — pace your energy.',
+          'தொழில், பொது தெரிவுகள் மற்றும் முக்கிய பொறுப்புகள் மையமாக வருகின்றன — உங்கள் ஆற்றலை சமாளிக்கவும்.',
       '11':
-          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
+          'நண்பர்கள், சமூகங்கள், வலையமைப்புகள் மற்றும் எதிர்கால நம்பிக்கைகள் ஜொதிக்கின்றன — நோக்கத்துடன் மீண்டும் இணையுங்கள்.',
       '12':
-          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
-      'other': 'notable themes come into focus — stay grounded and observant.',
+          'ஒற்றைநிலை, கனவுகள், மறைக்கப்பட்ட முறைகள் மற்றும் ஓய்வு இடம் கேட்கிறது — உங்கள் அமைதியான மணிகளை பாதுகாக்கவும்.',
+      'other':
+          'கவனத்திற்குரிய கருப்பைகள் கவனத்திற்கு வருகின்றன — நிலைமையுடன் இருங்கள் மற்றும் கவனித்துக் கொள்ளுங்கள்.',
     });
     return '$_temp0';
   }
@@ -16138,17 +16139,17 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String alertLunationName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'full_moon': 'Full Moon',
-      'solar_eclipse': 'Solar Eclipse',
-      'other': 'Lunar Eclipse',
+      'new_moon': 'புதிய நிலவு',
+      'full_moon': 'பূর্ণ நிலவு',
+      'solar_eclipse': 'சூரியன் கிரಹണം',
+      'other': 'சந்திரன் கிரಹണം',
     });
     return '$_temp0';
   }
 
   @override
   String get alertEclipseNote =>
-      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+      'கிரஹணங்கள் பாரம்பரியமாக அசுத்தமான திருப்புமுனை புள்ளிகளாகக் கருதப்படுகின்றன; முடிவுகளை எடுப்பதற்கு முன் எதை மாற்றுகிறது என்பதை கவனிக்கவும்.';
 
   @override
   String alertLunationTitle(String lunation, String sign) {
@@ -16492,7 +16493,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String alertDashaTitle(String system, String level, String path) {
-    return '$system $level shifts to $path';
+    return '$system $level $pathக்கு மாறுகிறது';
   }
 
   @override
@@ -16503,7 +16504,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return 'Your $system $level shifts into $lord ($path) $timing.';
+    return 'உங்கள் $system $level $lord ($path) $timingக்கு மாறுகிறது.';
   }
 
   @override
@@ -16525,12 +16526,12 @@ class AppLocalizationsTa extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+    return '$name-ன் $system $level $lord ($path) $timingக்கு மாறுகிறது; சரிபார்க்கவுமா?';
   }
 
   @override
   String alertWatchTitle(String title) {
-    return 'Pattern Watch: $title';
+    return 'பாடை கண்காணிப்பு: $title';
   }
 
   @override
@@ -16542,53 +16543,53 @@ class AppLocalizationsTa extends AppLocalizations {
     String symbol,
     String phase,
   ) {
-    return '$title window $start – $end (peak $peak, $symbol $phase)';
+    return '$title ஜன்னல் $start – $end (உச்சம் $peak, $symbol $phase)';
   }
 
   @override
   String alertClientWatchBody(String name, String timing) {
-    return '$name: pattern watch window peaks $timing; check in?';
+    return '$name: பாடை கண்காணிப்பு ஜன்னல் $timingக்கு உச்சத்தை அடைகிறது; சரிபார்க்கவுமா?';
   }
 
   @override
-  String get alertSkyTransit => 'Sky transit';
+  String get alertSkyTransit => 'வானப் பயணம்';
 
   @override
   String alertElectionScore(String score) {
-    return 'Fitness score $score.';
+    return 'பொருத்த மதிப்பெண் $score.';
   }
 
   @override
-  String get alertElectionDefault => 'Custom election reminder.';
+  String get alertElectionDefault => 'சுயவிருப்ப தேர்வு நினைவூட்டம்.';
 
   @override
-  String get alertClearSkies => 'Clear skies.';
+  String get alertClearSkies => 'வானம் தெளிவாக உள்ளது.';
 
   @override
   String alertFromPlace(String place) {
-    return 'From $place.';
+    return '$place-லிருந்து.';
   }
 
   @override
   String alertAlmanacJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'plant above-ground crops',
-      'plant_root': 'plant root crops',
-      'transplant': 'transplant',
-      'graft': 'graft',
-      'flowers': 'plant flowers',
-      'weed': 'weed and clear',
-      'harvest': 'harvest and store',
-      'can': 'can and pickle',
-      'kraut': 'make kraut',
-      'cut_timber': 'cut timber',
-      'set_posts': 'set posts and lay shingles',
-      'hair': 'cut hair',
-      'wean': 'wean',
-      'castrate': 'castrate or dehorn',
-      'butcher': 'butcher',
-      'set_eggs': 'set eggs',
-      'other': 'work by the signs',
+      'plant_above': 'மேல் நிலை பயிர்களை வை',
+      'plant_root': 'மூலை பயிர்களை வை',
+      'transplant': 'மாற்று வை',
+      'graft': 'இலைச் சுருள்',
+      'flowers': 'பூக்களை வை',
+      'weed': 'களையை அகற்றி சுத்தம் செய்',
+      'harvest': 'வெட்டி சேமிக்க',
+      'can': 'கேன் மற்றும் பickle',
+      'kraut': 'க்ரவுட் செய்ய',
+      'cut_timber': 'மரத்தை வெட்ட',
+      'set_posts': 'தூண்களை வைத்து சிங்கிள்களை வை',
+      'hair': 'மുടியை வெட்ட',
+      'wean': 'பால் விட்டு நிறுத்து',
+      'castrate': 'புண்ணை வெட்டி அல்லது கொம்பை அகற்று',
+      'butcher': 'மருத்துவர்',
+      'set_eggs': 'முட்டைகளை வை',
+      'other': 'குறிகளின்படி செயல்',
     });
     return '$_temp0';
   }
@@ -16596,8 +16597,8 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String alertAlmanacTitle(String verdict, String job) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Tomorrow is one of the best days to $job',
-      'other': 'Tomorrow is a good day to $job',
+      'best': 'நாளை $job செய்ய சிறந்த நாடுகளில் ஒன்று',
+      'other': 'நாளை $job செய்ய நல்ல நாள்',
     });
     return '$_temp0';
   }
@@ -16605,33 +16606,33 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String alertAlmanacBody(String sign, String part, String light) {
     String _temp0 = intl.Intl.selectLogic(light, {
-      'light': 'light of the Moon',
-      'other': 'dark of the Moon',
+      'light': 'சந்திரனின் ஒளி',
+      'other': 'சந்திரனின் இருள்',
     });
-    return 'Moon in $sign ($part), $_temp0.';
+    return 'சந்திரன் $sign ($part) இல், $_temp0.';
   }
 
   @override
-  String get alertChartFallback => 'Chart';
+  String get alertChartFallback => 'குரு';
 
   @override
   String alertDigestTitleOne(int count, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count alerts for $name',
-      one: '1 alert for $name',
+      other: '$count எச்சரிக்கைகள் $name-க்கு',
+      one: '$name-க்கு 1 எச்சரிக்கை',
     );
     return '$_temp0';
   }
 
   @override
   String alertDigestTitleMany(int count, int people) {
-    return '$count alerts for $people people';
+    return '$people நபர்களுக்கு $count எச்சரிக்கைகள்';
   }
 
   @override
   String alertDigestMore(int count) {
-    return '+$count more';
+    return '+$count மேலும்';
   }
 }

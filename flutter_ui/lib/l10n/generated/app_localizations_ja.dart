@@ -15288,7 +15288,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String alt,
     String dir,
   ) {
-    return 'Up in a dark sky $from–$until. Best at $best, $alt° high in the $dir.';
+    return '暗い空に $from から $until まで。$best に $dir の $alt° で最も高く見えます。';
   }
 
   @override
@@ -15296,7 +15296,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeCoreLow(String alt) {
-    return 'Too low from here: at this latitude the core never climbs above $alt°.';
+    return 'この緯度からは低すぎます。$alt° 以上には昇りません。';
   }
 
   @override
@@ -15316,7 +15316,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String dir,
     String mag,
   ) {
-    return '$when. Best at $time, $alt° high in the $dir. Magnitude $mag.';
+    return '$when。$time に $dir の $alt° で最も高く見えます。等級 $mag。';
   }
 
   @override
@@ -15400,12 +15400,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvParadeEvening(int count) {
-    return '$count planets in the evening sky';
+    return '宵の空に $count 惑星';
   }
 
   @override
   String stargazeEvParadeMorning(int count) {
-    return '$count planets before dawn';
+    return '明け方に $count 惑星';
   }
 
   @override
@@ -15415,7 +15415,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvShowerSub(String rate, String moon) {
-    return 'Up to $rate meteors an hour. $moon';
+    return '1 時間あたり最大 $rate 個の流星。$moon';
   }
 
   @override
@@ -15440,7 +15440,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvDarkWeekendSub(String duration) {
-    return '$duration of true darkness on Saturday night';
+    return '土曜の夜に $duration の真の暗闇';
   }
 
   @override
@@ -15451,7 +15451,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvEclipseSub(String type, String mag) {
-    return '$type, magnitude $mag from here';
+    return 'ここから $type、等級 $mag';
   }
 
   @override
@@ -15471,7 +15471,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stargazeEvOccultation(String body) {
-    return 'The Moon covers $body';
+    return '月が $body を掩蔽';
   }
 
   @override
@@ -15533,69 +15533,57 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'in $days days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: '$days日後',
+      one: '明日',
+      zero: '今日',
     );
     return '$_temp0';
   }
 
   @override
   String alertTimingAgo(int days) {
-    return '${days}d ago';
+    return '${days}d前';
   }
 
   @override
   String alertHouse(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1': 'first house',
-      '2': 'second house',
-      '3': 'third house',
-      '4': 'fourth house',
-      '5': 'fifth house',
-      '6': 'sixth house',
-      '7': 'seventh house',
-      '8': 'eighth house',
-      '9': 'ninth house',
-      '10': 'tenth house',
-      '11': 'eleventh house',
-      '12': 'twelfth house',
-      'other': 'chart',
+      '1': '第1ハウス',
+      '2': '第2ハウス',
+      '3': '第3ハウス',
+      '4': '第4ハウス',
+      '5': '第5ハウス',
+      '6': '第6ハウス',
+      '7': '第7ハウス',
+      '8': '第8ハウス',
+      '9': '第9ハウス',
+      '10': '第10ハウス',
+      '11': '第11ハウス',
+      '12': '第12ハウス',
+      'other': 'チャート',
     });
     return '$_temp0';
   }
 
   @override
-  String get alertNatalChart => 'natal chart';
+  String get alertNatalChart => 'ネイタルチャート';
 
   @override
   String alertHouseGuidance(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1':
-          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
-      '2':
-          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
-      '3':
-          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
-      '4':
-          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
-      '5':
-          'creativity, romance, children, and playfulness come forward — make room for joy.',
-      '6':
-          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
-      '7':
-          'partnerships, close allies, and agreements come into view — listen with patience.',
-      '8':
-          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
-      '9':
-          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
-      '10':
-          'career, public visibility, and key responsibilities take center stage — pace your energy.',
-      '11':
-          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
-      '12':
-          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
-      'other': 'notable themes come into focus — stay grounded and observant.',
+      '1': '自己、活力、個人の方向性が焦点になります。無理せず、明確な意図を立てましょう。',
+      '2': '財産、所有物、個人の価値観が前面に出ます。約束事を落ち着いて見直しましょう。',
+      '3': 'メッセージ、きょうだい、近所、短い旅が増えるかもしれません。詳細と口調をもう一度確認しましょう。',
+      '4': '家、家族、ルーツ、静かな安定が優先されます。回復のための休息を確保しましょう。',
+      '5': '創造性、恋愛、子供、遊び心が前面に出ます。喜びのための場所を作りましょう。',
+      '6': '仕事、家事、健康、ペットが前面に出るかもしれません。十分な水分を摂るようにしましょう。',
+      '7': 'パートナーシップ、親しい同盟、合意が見えてきます。忍耐強く聞きましょう。',
+      '8': '共有資源、義務、より深い移行が現れます。思慮深く動きましょう。',
+      '9': '学習、旅行、出版、大きな視点の信念が拡大します。計画に余裕を持たせましょう。',
+      '10': 'キャリア、公の可視性、主要な責任が中心になります。エネルギーを配分しましょう。',
+      '11': '友人、コミュニティ、ネットワーク、未来への希望が輝きます。意図的に再接続しましょう。',
+      '12': '孤独、夢、隠れたパターン、休息がスペースを求めます。静かな時間を守りましょう。',
+      'other': '注目すべきテーマが焦点になります。落ち着いて観察しましょう。',
     });
     return '$_temp0';
   }
@@ -15603,17 +15591,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String alertLunationName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'full_moon': 'Full Moon',
-      'solar_eclipse': 'Solar Eclipse',
-      'other': 'Lunar Eclipse',
+      'new_moon': '新月',
+      'full_moon': '満月',
+      'solar_eclipse': '日食',
+      'other': '月食',
     });
     return '$_temp0';
   }
 
   @override
-  String get alertEclipseNote =>
-      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+  String get alertEclipseNote => '日食は伝統的に不安定な転換点と読まれます。決断を急ぐ前に、何が変化するか観察しましょう。';
 
   @override
   String alertLunationTitle(String lunation, String sign) {
@@ -15874,7 +15861,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String point,
     String timing,
   ) {
-    return '$name has transiting $body $aspect natal $point $timing; check in?';
+    return '$name に $body $aspect $point のトランジットが $timing にあります。確認しますか？';
   }
 
   @override
@@ -15882,12 +15869,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String alertActivatingHouse(String house) {
-    return '(activating your $house)';
+    return '($house を活性化)';
   }
 
   @override
   String alertZrTitle(String lot, String level, String sign, String lb) {
-    return 'ZR $lot L$level shift -> $sign$lb';
+    return 'ZR $lot L$level シフト → $sign$lb';
   }
 
   @override
@@ -15899,7 +15886,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String lb,
     String timing,
   ) {
-    return 'Your Zodiacal Releasing from $lot enters a Level $level period in $sign$house$lb $timing.';
+    return '$lot からのゾディアカル・リリースがレベル $level の $sign$house$lb $timing に入ります。';
   }
 
   @override
@@ -15921,7 +15908,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String lb,
     String timing,
   ) {
-    return '$name enters a new ZR $lot L$level period in $sign$lb $timing; check in?';
+    return '$name が新しい ZR $lot L$level の $sign$lb $timing に入ります。確認しますか？';
   }
 
   @override
@@ -15957,7 +15944,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String alertDashaTitle(String system, String level, String path) {
-    return '$system $level shifts to $path';
+    return '$system $level が $path にシフト';
   }
 
   @override
@@ -15968,7 +15955,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return 'Your $system $level shifts into $lord ($path) $timing.';
+    return 'あなたの $system $level が $lord ($path) $timing にシフトします。';
   }
 
   @override
@@ -15990,12 +15977,12 @@ class AppLocalizationsJa extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+    return '$name の $system $level が $lord ($path) $timing にシフトします。確認しますか？';
   }
 
   @override
   String alertWatchTitle(String title) {
-    return 'Pattern Watch: $title';
+    return 'パターンウォッチ: $title';
   }
 
   @override
@@ -16007,53 +15994,53 @@ class AppLocalizationsJa extends AppLocalizations {
     String symbol,
     String phase,
   ) {
-    return '$title window $start – $end (peak $peak, $symbol $phase)';
+    return '$title ウィンドウ $start – $end (ピーク $peak, $symbol $phase)';
   }
 
   @override
   String alertClientWatchBody(String name, String timing) {
-    return '$name: pattern watch window peaks $timing; check in?';
+    return '$name: パターンウォッチウィンドウが $timing にピークを迎えます。確認しますか？';
   }
 
   @override
-  String get alertSkyTransit => 'Sky transit';
+  String get alertSkyTransit => '空のトランジット';
 
   @override
   String alertElectionScore(String score) {
-    return 'Fitness score $score.';
+    return '適合スコア $score。';
   }
 
   @override
-  String get alertElectionDefault => 'Custom election reminder.';
+  String get alertElectionDefault => 'カスタム選挙リマインダー。';
 
   @override
-  String get alertClearSkies => 'Clear skies.';
+  String get alertClearSkies => '晴天を。';
 
   @override
   String alertFromPlace(String place) {
-    return 'From $place.';
+    return '$place から。';
   }
 
   @override
   String alertAlmanacJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'plant above-ground crops',
-      'plant_root': 'plant root crops',
-      'transplant': 'transplant',
-      'graft': 'graft',
-      'flowers': 'plant flowers',
-      'weed': 'weed and clear',
-      'harvest': 'harvest and store',
-      'can': 'can and pickle',
-      'kraut': 'make kraut',
-      'cut_timber': 'cut timber',
-      'set_posts': 'set posts and lay shingles',
-      'hair': 'cut hair',
-      'wean': 'wean',
-      'castrate': 'castrate or dehorn',
-      'butcher': 'butcher',
-      'set_eggs': 'set eggs',
-      'other': 'work by the signs',
+      'plant_above': '地上作物を植える',
+      'plant_root': '根菜を植える',
+      'transplant': '移植する',
+      'graft': '接ぎ木する',
+      'flowers': '花を植える',
+      'weed': '雑草を取り除く',
+      'harvest': '収穫して貯蔵する',
+      'can': '缶詰やピクルスを作る',
+      'kraut': 'ザワークラウトを作る',
+      'cut_timber': '材木を伐採する',
+      'set_posts': '柱を立て、屋根板を敷く',
+      'hair': '髪を切る',
+      'wean': '離乳させる',
+      'castrate': '去勢または角を取る',
+      'butcher': '屠殺する',
+      'set_eggs': '卵を抱かせる',
+      'other': 'サインに従って作業する',
     });
     return '$_temp0';
   }
@@ -16061,8 +16048,8 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String alertAlmanacTitle(String verdict, String job) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Tomorrow is one of the best days to $job',
-      'other': 'Tomorrow is a good day to $job',
+      'best': '明日は $job に最適な日の一つです',
+      'other': '明日は $job に適した日です',
     });
     return '$_temp0';
   }
@@ -16070,33 +16057,33 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String alertAlmanacBody(String sign, String part, String light) {
     String _temp0 = intl.Intl.selectLogic(light, {
-      'light': 'light of the Moon',
-      'other': 'dark of the Moon',
+      'light': '月の光',
+      'other': '月の闇',
     });
-    return 'Moon in $sign ($part), $_temp0.';
+    return '月が $sign ($part) にあり、$_temp0。';
   }
 
   @override
-  String get alertChartFallback => 'Chart';
+  String get alertChartFallback => 'チャート';
 
   @override
   String alertDigestTitleOne(int count, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count alerts for $name',
-      one: '1 alert for $name',
+      other: '$name へのアラート $count 件',
+      one: '$name へのアラート 1 件',
     );
     return '$_temp0';
   }
 
   @override
   String alertDigestTitleMany(int count, int people) {
-    return '$count alerts for $people people';
+    return '$people 人に $count 件のアラート';
   }
 
   @override
   String alertDigestMore(int count) {
-    return '+$count more';
+    return '他 $count 件';
   }
 }

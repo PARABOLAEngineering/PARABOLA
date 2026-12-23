@@ -15521,34 +15521,34 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'in $days days',
-      one: 'tomorrow',
-      zero: 'today',
+      other: '$days일 후',
+      one: '내일',
+      zero: '오늘',
     );
     return '$_temp0';
   }
 
   @override
   String alertTimingAgo(int days) {
-    return '${days}d ago';
+    return '${days}d 전';
   }
 
   @override
   String alertHouse(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1': 'first house',
-      '2': 'second house',
-      '3': 'third house',
-      '4': 'fourth house',
-      '5': 'fifth house',
-      '6': 'sixth house',
-      '7': 'seventh house',
-      '8': 'eighth house',
-      '9': 'ninth house',
-      '10': 'tenth house',
-      '11': 'eleventh house',
-      '12': 'twelfth house',
-      'other': 'chart',
+      '1': '제1하우스',
+      '2': '제2하우스',
+      '3': '제3하우스',
+      '4': '제4하우스',
+      '5': '제5하우스',
+      '6': '제6하우스',
+      '7': '제7하우스',
+      '8': '제8하우스',
+      '9': '제9하우스',
+      '10': '제10하우스',
+      '11': '제11하우스',
+      '12': '제12하우스',
+      'other': '차트',
     });
     return '$_temp0';
   }
@@ -15559,31 +15559,19 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertHouseGuidance(String house) {
     String _temp0 = intl.Intl.selectLogic(house, {
-      '1':
-          'selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.',
-      '2':
-          'finances, possessions, and personal values come to the forefront — review commitments calmly.',
-      '3':
-          'messages, siblings, neighbors, and short trips may pick up — double-check details and tone.',
-      '4':
-          'home, family, roots, and quiet grounding take priority — carve out restorative rest.',
-      '5':
-          'creativity, romance, children, and playfulness come forward — make room for joy.',
-      '6':
-          'work, chores, health, or pets may come to the forefront. Make sure to drink enough water.',
-      '7':
-          'partnerships, close allies, and agreements come into view — listen with patience.',
-      '8':
-          'shared resources, obligations, or deeper transitions emerge — move thoughtfully.',
-      '9':
-          'study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.',
-      '10':
-          'career, public visibility, and key responsibilities take center stage — pace your energy.',
-      '11':
-          'friends, communities, networks, and future hopes light up — reconnect intentionally.',
-      '12':
-          'solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.',
-      'other': 'notable themes come into focus — stay grounded and observant.',
+      '1': '자아, 활력, 개인적 방향이 주목받습니다 — 페이스를 조절하고 명확한 의도를 세우세요.',
+      '2': '재정, 소유물, 개인적 가치가 forefront에 옵니다 — 약속을 차분히 검토하세요.',
+      '3': '메시지, 형제자매, 이웃, 단거리 여행이 활발해질 수 있습니다 — 세부 사항과 톤을 다시 확인하세요.',
+      '4': '집, 가족, 뿌리, 조용한 안정이 우선입니다 — 회복적인 휴식을 마련하세요.',
+      '5': '창의성, 로맨스, 아이들, 유쾌함이 전면에 나옵니다 — 기쁨을 위한 공간을 만드세요.',
+      '6': '일, 가사, 건강, 반려동물이 forefront에 올 수 있습니다. 충분한 물을 마시도록 하세요.',
+      '7': '파트너십, 가까운 동맹, 계약이 드러납니다 — 인내심을 가지고 경청하세요.',
+      '8': '공유 자원, 의무, 더 깊은 전환이 나타납니다 — 신중하게 움직이세요.',
+      '9': '학습, 여행, 출판, 큰 그림의 신념이 확장됩니다 — 계획에 여분을 두세요.',
+      '10': '경력, 공적 가시성, 핵심 책임이 중심 무대에 섭니다 — 에너지를 배분하세요.',
+      '11': '친구, 커뮤니티, 네트워크, 미래의 희망이 빛납니다 — 의도적으로 재연결하세요.',
+      '12': '고독, 꿈, 숨겨진 패턴, 휴식이 공간을 요구합니다 — 조용한 시간을 보호하세요.',
+      'other': '주목할 만한 테마가 주목받습니다 — grounded하고 관찰하세요.',
     });
     return '$_temp0';
   }
@@ -15591,17 +15579,17 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertLunationName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'new_moon': 'New Moon',
-      'full_moon': 'Full Moon',
-      'solar_eclipse': 'Solar Eclipse',
-      'other': 'Lunar Eclipse',
+      'new_moon': '신월',
+      'full_moon': '보름달',
+      'solar_eclipse': '일식',
+      'other': '월식',
     });
     return '$_temp0';
   }
 
   @override
   String get alertEclipseNote =>
-      'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.';
+      '일식과 월식은 전통적으로 불안정한 전환점으로 읽힙니다; 결정을 서두르기 전에 무엇이 변하는지 관찰하세요.';
 
   @override
   String alertLunationTitle(String lunation, String sign) {
@@ -15653,8 +15641,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertStationTitle(String body, String direction, String sign) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'Retrograde',
-      'other': 'Direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$body Stations $_temp0 in $sign';
   }
@@ -15668,8 +15656,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String sign,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$body stations $_temp0 $timing in your $house ($sign) — pause before rushing key decisions.';
   }
@@ -15682,8 +15670,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String sign,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$body stations $_temp0 $timing in $sign — pause before rushing key decisions.';
   }
@@ -15691,8 +15679,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertClientStationTitle(String name, String body, String direction) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'Retrograde',
-      'other': 'Direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$name • $body Stations $_temp0';
   }
@@ -15707,8 +15695,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String timing,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$name\'s chart sees $body station $_temp0 in their $house ($sign) $timing; check in?';
   }
@@ -15722,8 +15710,8 @@ class AppLocalizationsKo extends AppLocalizations {
     String timing,
   ) {
     String _temp0 = intl.Intl.selectLogic(direction, {
-      'retrograde': 'retrograde',
-      'other': 'direct',
+      'retrograde': '역행',
+      'other': '정행',
     });
     return '$name\'s chart sees $body station $_temp0 in $sign $timing; check in?';
   }
@@ -15797,9 +15785,9 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertAspectWord(String aspect) {
     String _temp0 = intl.Intl.selectLogic(aspect, {
-      'conjunct': 'conjunct',
-      'square': 'square',
-      'other': 'opposite',
+      'conjunct': '합',
+      'square': '사각',
+      'other': '반대',
     });
     return '$_temp0';
   }
@@ -15945,7 +15933,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String alertDashaTitle(String system, String level, String path) {
-    return '$system $level shifts to $path';
+    return '$system $level이(가) $path(으)로 전환됨';
   }
 
   @override
@@ -15956,7 +15944,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return 'Your $system $level shifts into $lord ($path) $timing.';
+    return '귀하의 $system $level이(가) $lord ($path) $timing으로 전환됩니다.';
   }
 
   @override
@@ -15978,12 +15966,12 @@ class AppLocalizationsKo extends AppLocalizations {
     String path,
     String timing,
   ) {
-    return '$name\'s $system $level shifts into $lord ($path) $timing; check in?';
+    return '$name님의 $system $level이(가) $lord ($path) $timing으로 전환됩니다. 확인하시겠어요?';
   }
 
   @override
   String alertWatchTitle(String title) {
-    return 'Pattern Watch: $title';
+    return '패턴 감시: $title';
   }
 
   @override
@@ -15995,53 +15983,53 @@ class AppLocalizationsKo extends AppLocalizations {
     String symbol,
     String phase,
   ) {
-    return '$title window $start – $end (peak $peak, $symbol $phase)';
+    return '$title 기간 $start – $end (정점 $peak, $symbol $phase)';
   }
 
   @override
   String alertClientWatchBody(String name, String timing) {
-    return '$name: pattern watch window peaks $timing; check in?';
+    return '$name: 패턴 감시 기간이 $timing에 정점에 도달합니다. 확인하시겠어요?';
   }
 
   @override
-  String get alertSkyTransit => 'Sky transit';
+  String get alertSkyTransit => '하늘 이동';
 
   @override
   String alertElectionScore(String score) {
-    return 'Fitness score $score.';
+    return '적합도 점수 $score.';
   }
 
   @override
-  String get alertElectionDefault => 'Custom election reminder.';
+  String get alertElectionDefault => '맞춤 선거 점성 알림입니다.';
 
   @override
-  String get alertClearSkies => 'Clear skies.';
+  String get alertClearSkies => '맑은 하늘.';
 
   @override
   String alertFromPlace(String place) {
-    return 'From $place.';
+    return '$place에서 관측.';
   }
 
   @override
   String alertAlmanacJob(String job) {
     String _temp0 = intl.Intl.selectLogic(job, {
-      'plant_above': 'plant above-ground crops',
-      'plant_root': 'plant root crops',
-      'transplant': 'transplant',
-      'graft': 'graft',
-      'flowers': 'plant flowers',
-      'weed': 'weed and clear',
-      'harvest': 'harvest and store',
-      'can': 'can and pickle',
-      'kraut': 'make kraut',
-      'cut_timber': 'cut timber',
-      'set_posts': 'set posts and lay shingles',
-      'hair': 'cut hair',
-      'wean': 'wean',
-      'castrate': 'castrate or dehorn',
-      'butcher': 'butcher',
-      'set_eggs': 'set eggs',
-      'other': 'work by the signs',
+      'plant_above': '지상 작물 심기',
+      'plant_root': '뿌리 작물 심기',
+      'transplant': '이식',
+      'graft': '접목',
+      'flowers': '꽃 심기',
+      'weed': '잡초 제거 및 정리',
+      'harvest': '수확 및 저장',
+      'can': '통조림 및 피클 만들기',
+      'kraut': '사우어크라우트 만들기',
+      'cut_timber': '목재 벌채',
+      'set_posts': '기둥 설치 및 슁글 깔기',
+      'hair': '머리 자르기',
+      'wean': '유축 중단',
+      'castrate': '거세 또는 뿔 제거',
+      'butcher': '도축',
+      'set_eggs': '알 품기',
+      'other': '별자리에 따른 작업',
     });
     return '$_temp0';
   }
@@ -16049,8 +16037,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertAlmanacTitle(String verdict, String job) {
     String _temp0 = intl.Intl.selectLogic(verdict, {
-      'best': 'Tomorrow is one of the best days to $job',
-      'other': 'Tomorrow is a good day to $job',
+      'best': '내일은 $job하기에 가장 좋은 날 중 하나입니다',
+      'other': '내일은 $job하기에 좋은 날입니다',
     });
     return '$_temp0';
   }
@@ -16058,33 +16046,33 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String alertAlmanacBody(String sign, String part, String light) {
     String _temp0 = intl.Intl.selectLogic(light, {
-      'light': 'light of the Moon',
-      'other': 'dark of the Moon',
+      'light': '달의 밝은 시기',
+      'other': '달의 어두운 시기',
     });
-    return 'Moon in $sign ($part), $_temp0.';
+    return '달이 $sign ($part)에 위치, $_temp0.';
   }
 
   @override
-  String get alertChartFallback => 'Chart';
+  String get alertChartFallback => '차트';
 
   @override
   String alertDigestTitleOne(int count, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count alerts for $name',
-      one: '1 alert for $name',
+      other: '$count개의 $name 알림',
+      one: '$name에 대한 1개의 알림',
     );
     return '$_temp0';
   }
 
   @override
   String alertDigestTitleMany(int count, int people) {
-    return '$count alerts for $people people';
+    return '$people명에 대한 $count개의 알림';
   }
 
   @override
   String alertDigestMore(int count) {
-    return '+$count more';
+    return '+$count개 더 보기';
   }
 }
