@@ -257,6 +257,8 @@ class WorkspaceTabManager extends ChangeNotifier {
         return 'Lunations';
       case '/sky_calendar':
         return 'Sky Calendar';
+      case '/almanac':
+        return 'Almanac';
       case '/appearance':
         return 'Appearance';
       case '/chart_defaults':
@@ -305,6 +307,8 @@ class WorkspaceTabManager extends ChangeNotifier {
         return l10n.shellTabLunations;
       case 'Sky Calendar':
         return l10n.shellTabSkyCalendar;
+      case 'Almanac':
+        return l10n.almTitle;
       case 'Appearance':
         return l10n.shellTabAppearance;
       case 'Chart Defaults':
