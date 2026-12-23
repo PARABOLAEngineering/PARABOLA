@@ -49,6 +49,7 @@ import 'screens/lunations_view_screen.dart';
 import 'screens/multi_wheel_workspace_screen.dart';
 import 'screens/progressions_screen.dart';
 import 'screens/sky_calendar_screen.dart';
+import 'screens/stargazing_screen.dart';
 import 'screens/pattern_search_screen.dart';
 import 'screens/knowledgebase_screen.dart';
 import 'screens/resource_library_screen.dart';
@@ -111,6 +112,9 @@ Route<dynamic>? buildParabolaRoute(RouteSettings settings) {
       break;
     case '/sky_calendar':
       builder = (_) => const SkyCalendarScreen();
+      break;
+    case '/stargazing':
+      builder = (_) => const StargazingScreen();
       break;
     case '/pattern_search':
       builder = (_) => const PatternSearchScreen();
