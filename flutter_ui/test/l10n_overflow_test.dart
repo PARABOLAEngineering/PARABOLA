@@ -6,15 +6,16 @@ import 'package:flutter_ui/main.dart' show buildParabolaRoute;
 import 'package:flutter_ui/theme.dart';
 
 /// Localized-text overflow audit. Pumps every screen in [_screens] at a phone
-/// and a desktop size, in Tamil (long) and Arabic (right-to-left), with the
-/// text scaled 1.6x, and fails on any overflow ("RenderFlex overflowed",
-/// yellow-black stripes).
+/// and a desktop size in each of [_modes], and fails on any overflow
+/// ("RenderFlex overflowed", the yellow-black stripes).
 ///
-/// The 1.6x text scale is the pseudo-locale: it makes every string 1.6 times
-/// wider (and taller) whether or not its translation has landed, which also
-/// covers low-vision users on large text.
+/// The text scale is the pseudo-locale: 1.6x makes every string 1.6 times
+/// wider (and taller) whether or not its translation has landed. Tamil runs
+/// long, Arabic is right-to-left, and English at 2x is a low-vision user on
+/// the largest text.
 ///
-/// To audit a new screen, add its route to [_screens].
+/// To audit a new screen, add its route (and arguments) to [_screens]. Run with
+/// `--dart-define=OVERFLOW_VERBOSE=true` to print every full error report.
 const _screens = <(String, Object?)>[
   ('/', null),
   ('/new_tab', null),
@@ -74,8 +75,7 @@ const _sizes = <String, Size>{
   'desktop': Size(1280, 800),
 };
 
-const _locales = ['ta', 'ar'];
-const _textScale = 1.6;
+const _modes = <(String, double)>[('ta', 1.6), ('ar', 1.6), ('en', 2.0)];
 
 bool _isOverflow(FlutterErrorDetails d) {
   final s = d.exceptionAsString();
@@ -97,11 +97,11 @@ void main() {
 
   for (final (route, args) in _screens) {
     for (final MapEntry(key: sizeName, value: size) in _sizes.entries) {
-      for (final lang in _locales) {
-        testWidgets('$route fits in $lang at ${_textScale}x on $sizeName', (tester) async {
+      for (final (lang, scale) in _modes) {
+        testWidgets('$route fits in $lang at ${scale}x on $sizeName', (tester) async {
           tester.view.physicalSize = size;
           tester.view.devicePixelRatio = 1.0;
-          tester.platformDispatcher.textScaleFactorTestValue = _textScale;
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
           addTearDown(() {
             tester.view.reset();
             tester.platformDispatcher.clearTextScaleFactorTestValue();
@@ -112,7 +112,6 @@ void main() {
           final others = <String>[];
           final previous = FlutterError.onError;
           FlutterError.onError = (d) {
-            // `flutter test --dart-define=OVERFLOW_VERBOSE=true` prints each full report.
             if (const bool.fromEnvironment('OVERFLOW_VERBOSE')) debugPrint(d.toString());
             if (_isOverflow(d)) {
               overflows.add(_where(d));

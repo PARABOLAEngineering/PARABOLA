@@ -353,19 +353,25 @@ class _YearEphemerisScreenState extends State<YearEphemerisScreen> {
             icon: Icon(PIcons.chevron_left_rounded, color: AppTheme.text),
             onPressed: () => _changeYear(_year - 1),
           ),
-          TextButton(
-            style: TextButton.styleFrom(
-              visualDensity: AppDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              minimumSize: const Size(44, 32),
-            ),
-            onPressed: _pickYearDialog,
-            child: Text(
-              '$_year',
-              softWrap: false,
-              style: TextStyle(
-                color: AppTheme.secondary,
-                fontWeight: FontWeight.w800,
+          // The bar cannot grow: at very large text the year scales down to fit.
+          Flexible(
+            child: TextButton(
+              style: TextButton.styleFrom(
+                visualDensity: AppDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                minimumSize: const Size(44, 32),
+              ),
+              onPressed: _pickYearDialog,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '$_year',
+                  softWrap: false,
+                  style: TextStyle(
+                    color: AppTheme.secondary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             ),
           ),

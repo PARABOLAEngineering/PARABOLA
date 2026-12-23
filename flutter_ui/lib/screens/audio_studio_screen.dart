@@ -1006,7 +1006,11 @@ class _AudioStudioScreenState extends State<AudioStudioScreen> {
               },
             ),
           ),
-          ExcludeSemantics(child: Text('${fmtTime(pos)} / ${fmtTime(dur)}', style: TextStyle(color: AppTheme.text))),
+          // Capped so large text wraps the time instead of squeezing the slider out.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 110),
+            child: ExcludeSemantics(child: Text('${fmtTime(pos)} / ${fmtTime(dur)}', style: TextStyle(color: AppTheme.text))),
+          ),
         ]),
         Wrap(spacing: 8, children: [
           OutlinedButton.icon(
