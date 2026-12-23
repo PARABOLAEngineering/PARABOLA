@@ -27,7 +27,7 @@ class PlannedOsNotification {
 }
 
 String _person(AstroAlertItem a) =>
-    a.chartLabel.trim().isEmpty ? 'Chart' : a.chartLabel.trim();
+    a.chartLabel.trim().isEmpty ? appL10n().alertChartFallback : a.chartLabel.trim();
 
 String _personKey(AstroAlertItem a) => '${a.caseId}/${a.chartId}';
 
@@ -58,14 +58,15 @@ PlannedOsNotification _digest(String key, List<AstroAlertItem> items,
     people.putIfAbsent(_personKey(a), () => _person(a));
   }
   final n = items.length;
+  final l = appL10n();
   final title = people.length == 1
-      ? '$n alerts for ${people.values.first}'
-      : '$n alerts for ${people.length} people';
+      ? l.alertDigestTitleOne(n, people.values.first)
+      : l.alertDigestTitleMany(n, people.length);
   const maxLines = 6;
   final lines = [
     for (final a in items.take(maxLines))
       people.length == 1 ? a.title : '${_person(a)}: ${a.title}',
-    if (n > maxLines) '+${n - maxLines} more',
+    if (n > maxLines) l.alertDigestMore(n - maxLines),
   ];
   return PlannedOsNotification(
     key: key,

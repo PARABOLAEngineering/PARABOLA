@@ -9707,5 +9707,801 @@
   "stargazeCatMeteors": "Meteor shower peaks",
   "stargazeCatMilkyWay": "Milky Way dark nights",
   "stargazeCatDarkWeekends": "New-moon dark weekends",
-  "stargazeCatEclipses": "Eclipses visible from your place"
+  "stargazeCatEclipses": "Eclipses visible from your place",
+  "alertTimingIn": "{days, plural, =0{today} =1{tomorrow} other{in {days} days}}",
+  "@alertTimingIn": {
+    "description": "When an alert's event happens, used inside alert sentences.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "alertTimingAgo": "{days}d ago",
+  "@alertTimingAgo": {
+    "description": "An alert's event that has already passed, used inside alert sentences.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "alertHouse": "{house, select, 1{first house} 2{second house} 3{third house} 4{fourth house} 5{fifth house} 6{sixth house} 7{seventh house} 8{eighth house} 9{ninth house} 10{tenth house} 11{eleventh house} 12{twelfth house} other{chart}}",
+  "@alertHouse": {
+    "description": "A house of the birth chart, used mid-sentence after 'your' or 'their'.",
+    "placeholders": {
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNatalChart": "natal chart",
+  "@alertNatalChart": {
+    "description": "Used mid-sentence after 'your' when the birth time is unknown."
+  },
+  "alertHouseGuidance": "{house, select, 1{selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.} 2{finances, possessions, and personal values come to the forefront — review commitments calmly.} 3{messages, siblings, neighbors, and short trips may pick up — double-check details and tone.} 4{home, family, roots, and quiet grounding take priority — carve out restorative rest.} 5{creativity, romance, children, and playfulness come forward — make room for joy.} 6{work, chores, health, or pets may come to the forefront. Make sure to drink enough water.} 7{partnerships, close allies, and agreements come into view — listen with patience.} 8{shared resources, obligations, or deeper transitions emerge — move thoughtfully.} 9{study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.} 10{career, public visibility, and key responsibilities take center stage — pace your energy.} 11{friends, communities, networks, and future hopes light up — reconnect intentionally.} 12{solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.} other{notable themes come into focus — stay grounded and observant.}}",
+  "@alertHouseGuidance": {
+    "description": "What a New or Full Moon in this house of your chart asks of you. Calm, never alarming.",
+    "placeholders": {
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLunationName": "{kind, select, new_moon{New Moon} full_moon{Full Moon} solar_eclipse{Solar Eclipse} other{Lunar Eclipse}}",
+  "@alertLunationName": {
+    "description": "Name of a lunation in alert text.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "alertEclipseNote": "Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.",
+  "@alertEclipseNote": {
+    "description": "Added after an eclipse alert's text."
+  },
+  "alertLunationTitle": "{lunation} in {sign}",
+  "@alertLunationTitle": {
+    "description": "Alert title, e.g. 'Full Moon in Libra'.",
+    "placeholders": {
+      "lunation": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLunationBodyHouse": "{lunation} {timing} in your {house} ({sign}) — {guidance}",
+  "@alertLunationBodyHouse": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'sixth house'; {guidance} is one sentence.",
+    "placeholders": {
+      "lunation": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "guidance": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLunationBody": "{lunation} {timing} in {sign} — take a quiet moment to note what is shifting.",
+  "@alertLunationBody": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "lunation": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientLunationTitle": "{name} • {lunation} ({sign})",
+  "@alertClientLunationTitle": {
+    "description": "Alert title for a client's chart; {name} is the client.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lunation": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientLunationBodyHouse": "{name} has a {lunation} in their {house} ({sign}) {timing}; check in?",
+  "@alertClientLunationBodyHouse": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lunation": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientLunationBody": "{name} has a {lunation} in {sign} {timing}; check in?",
+  "@alertClientLunationBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lunation": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStationTitle": "{body} Stations {direction, select, retrograde{Retrograde} other{Direct}} in {sign}",
+  "@alertStationTitle": {
+    "description": "Alert title: a planet turns retrograde or direct.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStationBodyHouse": "{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in your {house} ({sign}) — pause before rushing key decisions.",
+  "@alertStationBodyHouse": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStationBody": "{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in {sign} — pause before rushing key decisions.",
+  "@alertStationBody": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientStationTitle": "{name} • {body} Stations {direction, select, retrograde{Retrograde} other{Direct}}",
+  "@alertClientStationTitle": {
+    "description": "Alert title for a client's chart.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientStationBodyHouse": "{name}'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in their {house} ({sign}) {timing}; check in?",
+  "@alertClientStationBodyHouse": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientStationBody": "{name}'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in {sign} {timing}; check in?",
+  "@alertClientStationBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertReturnName": "{kind, select, saturn_return{Saturn Return} saturn_opposition{Saturn Opposition} saturn_square{Saturn Square} jupiter_return{Jupiter Return} uranus_opposition{Uranus Opposition} nodal_return{Nodal Return} chiron_return{Chiron Return} other{Return}}",
+  "@alertReturnName": {
+    "description": "Name of a life-cycle transit in alert text.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "alertReturnLine": "{kind, select, saturn_return{traditionally a demanding passage of maturity: review what you've built, keep what holds, and commit to what you choose — it is time-limited.} saturn_square{traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.} saturn_opposition{traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.} uranus_opposition{traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.} chiron_return{old wounds may resurface to be understood; be patient and kind with yourself.} nodal_return{a cycle of direction comes round again; revisit where you are headed.} other{an important milestone for long-term commitments.}}",
+  "@alertReturnLine": {
+    "description": "What a life-cycle transit traditionally asks; ends an alert sentence. Name the difficulty plainly, then say it passes.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "alertReturnTitle": "Your {ret} ({sign})",
+  "@alertReturnTitle": {
+    "description": "Alert title, e.g. 'Your Saturn Return (Aries)'.",
+    "placeholders": {
+      "ret": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertReturnBody": "Your {ret} hits exact {timing} in your {house} ({sign}) — {line}",
+  "@alertReturnBody": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'tenth house' or 'natal chart'.",
+    "placeholders": {
+      "ret": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientReturnTitle": "{name} • {ret}",
+  "@alertClientReturnTitle": {
+    "description": "Alert title for a client's chart.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ret": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientReturnSoonBody": "{name}'s {ret} is coming up; check in?",
+  "@alertClientReturnSoonBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ret": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientReturnBody": "{name}'s {ret} is {timing}; check in?",
+  "@alertClientReturnBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ret": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAspectWord": "{aspect, select, conjunct{conjunct} square{square} other{opposite}}",
+  "@alertAspectWord": {
+    "description": "How a transiting planet meets a natal point, mid-sentence: 'Saturn square natal Sun'.",
+    "placeholders": {
+      "aspect": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTransitLine": "{line, select, saturn{a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.} jupiter_hard{growth can overreach under this contact; right-size plans and promises.} jupiter{an opening for growth; say yes to what fits your real priorities.} uranus{traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.} neptune_hard{a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.} neptune{a softening, imaginative contact; keep one foot on practical ground.} pluto{an intense, slow pressure for change; name what has run its course and let help in.} chiron{old sore spots may surface; treat them gently and with care.} other{reflect on what needs patience or steady focus.}}",
+  "@alertTransitLine": {
+    "description": "What an outer-planet transit traditionally asks; ends an alert sentence.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTransitTitle": "Transit {body} {aspect} natal {point}",
+  "@alertTransitTitle": {
+    "description": "Alert title, e.g. 'Transit Saturn square natal Sun'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTransitBody": "Transiting {body} peaks {aspect} your natal {point} in {sign} {timing} — {line}",
+  "@alertTransitBody": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "point": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientTransitTitle": "{name} • {body} {aspect} {point}",
+  "@alertClientTransitTitle": {
+    "description": "Alert title for a client's chart.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientTransitBody": "{name} has transiting {body} {aspect} natal {point} {timing}; check in?",
+  "@alertClientTransitBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "aspect": {
+        "type": "String"
+      },
+      "point": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLoosingBond": "(Loosing of the Bond)",
+  "@alertLoosingBond": {
+    "description": "Zodiacal Releasing term, added after a period's sign."
+  },
+  "alertActivatingHouse": "(activating your {house})",
+  "@alertActivatingHouse": {
+    "description": "Added after a sign in a Zodiacal Releasing alert.",
+    "placeholders": {
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "alertZrTitle": "ZR {lot} L{level} shift -> {sign}{lb}",
+  "@alertZrTitle": {
+    "description": "Zodiacal Releasing alert title. {lb} is empty or starts with a space: ' (Loosing of the Bond)'.",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "lb": {
+        "type": "String"
+      }
+    }
+  },
+  "alertZrBody": "Your Zodiacal Releasing from {lot} enters a Level {level} period in {sign}{house}{lb} {timing}.",
+  "@alertZrBody": {
+    "description": "{house} and {lb} are empty or start with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "lb": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientZrTitle": "{name} • ZR {lot} L{level} ({sign})",
+  "@alertClientZrTitle": {
+    "description": "Alert title for a client's chart.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lot": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientZrBody": "{name} enters a new ZR {lot} L{level} period in {sign}{lb} {timing}; check in?",
+  "@alertClientZrBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {lb} is empty or starts with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lot": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "lb": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDashaLevel": "{level, select, 1{Mahadasha} 2{Antardasha} 3{Pratyantardasha} 4{Sookshmadasha} 5{Pranadasha} other{Period}}",
+  "@alertDashaLevel": {
+    "description": "Sanskrit names of Vedic dasha levels; keep them as they are.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDashaLine": "{lord, select, saturn{Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.} mars{Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.} rahu{Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.} ketu{Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.} sun{Sun periods can test pride and authority; lead by example and stay open to feedback.} other{}}",
+  "@alertDashaLine": {
+    "description": "One sentence added after a dasha alert for the traditionally harder lords; empty for the rest.",
+    "placeholders": {
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDashaTitle": "{system} {level} shifts to {path}",
+  "@alertDashaTitle": {
+    "description": "Alert title, e.g. 'Vimshottari Antardasha shifts to Saturn/Mercury'.",
+    "placeholders": {
+      "system": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDashaBody": "Your {system} {level} shifts into {lord} ({path}) {timing}.",
+  "@alertDashaBody": {
+    "description": "Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "system": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientDashaTitle": "{name} • {system} {level}: {path}",
+  "@alertClientDashaTitle": {
+    "description": "Alert title for a client's chart.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "system": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientDashaBody": "{name}'s {system} {level} shifts into {lord} ({path}) {timing}; check in?",
+  "@alertClientDashaBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "system": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWatchTitle": "Pattern Watch: {title}",
+  "@alertWatchTitle": {
+    "description": "Alert title; {title} is the name the user gave the watch.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWatchBody": "{title} window {start} – {end} (peak {peak}, {symbol} {phase})",
+  "@alertWatchBody": {
+    "description": "Alert text for a pattern watch: dates, a Moon symbol and the Moon's phase name.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "peak": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "alertClientWatchBody": "{name}: pattern watch window peaks {timing}; check in?",
+  "@alertClientWatchBody": {
+    "description": "Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSkyTransit": "Sky transit",
+  "@alertSkyTransit": {
+    "description": "Shown where an alert names its chart, for watches on the sky alone."
+  },
+  "alertElectionScore": "Fitness score {score}.",
+  "@alertElectionScore": {
+    "description": "Reminder text for an electional moment the user saved; {score} is a number.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "alertElectionDefault": "Custom election reminder.",
+  "@alertElectionDefault": {
+    "description": "Reminder text when the user saved no note."
+  },
+  "alertClearSkies": "Clear skies.",
+  "@alertClearSkies": {
+    "description": "A stargazer's good wish, used when a stargazing reminder has no note."
+  },
+  "alertFromPlace": "From {place}.",
+  "@alertFromPlace": {
+    "description": "Stargazing alert text: where the sky is seen from.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAlmanacJob": "{job, select, plant_above{plant above-ground crops} plant_root{plant root crops} transplant{transplant} graft{graft} flowers{plant flowers} weed{weed and clear} harvest{harvest and store} can{can and pickle} kraut{make kraut} cut_timber{cut timber} set_posts{set posts and lay shingles} hair{cut hair} wean{wean} castrate{castrate or dehorn} butcher{butcher} set_eggs{set eggs} other{work by the signs}}",
+  "@alertAlmanacJob": {
+    "description": "Farm or household job, lower case, after 'a good day to'.",
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAlmanacTitle": "{verdict, select, best{Tomorrow is one of the best days to {job}} other{Tomorrow is a good day to {job}}}",
+  "@alertAlmanacTitle": {
+    "description": "Almanac reminder title, sent the evening before.",
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      },
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAlmanacBody": "Moon in {sign} ({part}), {light, select, light{light of the Moon} other{dark of the Moon}}.",
+  "@alertAlmanacBody": {
+    "description": "Almanac reminder text; {part} is the body part the Moon's sign rules, e.g. 'the head'. Light is the waxing Moon, dark the waning.",
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      },
+      "light": {
+        "type": "String"
+      }
+    }
+  },
+  "alertChartFallback": "Chart",
+  "@alertChartFallback": {
+    "description": "Names an alert's chart when it has no label."
+  },
+  "alertDigestTitleOne": "{count, plural, =1{1 alert for {name}} other{{count} alerts for {name}}}",
+  "@alertDigestTitleOne": {
+    "description": "Title of one notification that gathers several alerts for one person.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDigestTitleMany": "{count} alerts for {people} people",
+  "@alertDigestTitleMany": {
+    "description": "Title of one notification that gathers alerts for several people.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "alertDigestMore": "+{count} more",
+  "@alertDigestMore": {
+    "description": "Last line of a gathered notification: how many alerts are not listed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

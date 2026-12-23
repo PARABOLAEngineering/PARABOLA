@@ -26660,6 +26660,464 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Eclipses visible from your place'**
   String get stargazeCatEclipses;
+
+  /// When an alert's event happens, used inside alert sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String alertTimingIn(int days);
+
+  /// An alert's event that has already passed, used inside alert sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d ago'**
+  String alertTimingAgo(int days);
+
+  /// A house of the birth chart, used mid-sentence after 'your' or 'their'.
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, 1{first house} 2{second house} 3{third house} 4{fourth house} 5{fifth house} 6{sixth house} 7{seventh house} 8{eighth house} 9{ninth house} 10{tenth house} 11{eleventh house} 12{twelfth house} other{chart}}'**
+  String alertHouse(String house);
+
+  /// Used mid-sentence after 'your' when the birth time is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'natal chart'**
+  String get alertNatalChart;
+
+  /// What a New or Full Moon in this house of your chart asks of you. Calm, never alarming.
+  ///
+  /// In en, this message translates to:
+  /// **'{house, select, 1{selfhood, vitality, and personal direction step into focus — pace yourself and set clear intentions.} 2{finances, possessions, and personal values come to the forefront — review commitments calmly.} 3{messages, siblings, neighbors, and short trips may pick up — double-check details and tone.} 4{home, family, roots, and quiet grounding take priority — carve out restorative rest.} 5{creativity, romance, children, and playfulness come forward — make room for joy.} 6{work, chores, health, or pets may come to the forefront. Make sure to drink enough water.} 7{partnerships, close allies, and agreements come into view — listen with patience.} 8{shared resources, obligations, or deeper transitions emerge — move thoughtfully.} 9{study, travel, publishing, and big-picture beliefs expand — leave extra margin in plans.} 10{career, public visibility, and key responsibilities take center stage — pace your energy.} 11{friends, communities, networks, and future hopes light up — reconnect intentionally.} 12{solitude, dreams, hidden patterns, and rest ask for space — protect your quiet hours.} other{notable themes come into focus — stay grounded and observant.}}'**
+  String alertHouseGuidance(String house);
+
+  /// Name of a lunation in alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, new_moon{New Moon} full_moon{Full Moon} solar_eclipse{Solar Eclipse} other{Lunar Eclipse}}'**
+  String alertLunationName(String kind);
+
+  /// Added after an eclipse alert's text.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses are traditionally read as unsettling turning points; observe what shifts before forcing decisions.'**
+  String get alertEclipseNote;
+
+  /// Alert title, e.g. 'Full Moon in Libra'.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} in {sign}'**
+  String alertLunationTitle(String lunation, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'sixth house'; {guidance} is one sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} {timing} in your {house} ({sign}) — {guidance}'**
+  String alertLunationBodyHouse(
+    String lunation,
+    String timing,
+    String house,
+    String sign,
+    String guidance,
+  );
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{lunation} {timing} in {sign} — take a quiet moment to note what is shifting.'**
+  String alertLunationBody(String lunation, String timing, String sign);
+
+  /// Alert title for a client's chart; {name} is the client.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {lunation} ({sign})'**
+  String alertClientLunationTitle(String name, String lunation, String sign);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a {lunation} in their {house} ({sign}) {timing}; check in?'**
+  String alertClientLunationBodyHouse(
+    String name,
+    String lunation,
+    String house,
+    String sign,
+    String timing,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a {lunation} in {sign} {timing}; check in?'**
+  String alertClientLunationBody(
+    String name,
+    String lunation,
+    String sign,
+    String timing,
+  );
+
+  /// Alert title: a planet turns retrograde or direct.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} Stations {direction, select, retrograde{Retrograde} other{Direct}} in {sign}'**
+  String alertStationTitle(String body, String direction, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in your {house} ({sign}) — pause before rushing key decisions.'**
+  String alertStationBodyHouse(
+    String body,
+    String direction,
+    String timing,
+    String house,
+    String sign,
+  );
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} stations {direction, select, retrograde{retrograde} other{direct}} {timing} in {sign} — pause before rushing key decisions.'**
+  String alertStationBody(
+    String body,
+    String direction,
+    String timing,
+    String sign,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {body} Stations {direction, select, retrograde{Retrograde} other{Direct}}'**
+  String alertClientStationTitle(String name, String body, String direction);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in their {house} ({sign}) {timing}; check in?'**
+  String alertClientStationBodyHouse(
+    String name,
+    String body,
+    String direction,
+    String house,
+    String sign,
+    String timing,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s chart sees {body} station {direction, select, retrograde{retrograde} other{direct}} in {sign} {timing}; check in?'**
+  String alertClientStationBody(
+    String name,
+    String body,
+    String direction,
+    String sign,
+    String timing,
+  );
+
+  /// Name of a life-cycle transit in alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, saturn_return{Saturn Return} saturn_opposition{Saturn Opposition} saturn_square{Saturn Square} jupiter_return{Jupiter Return} uranus_opposition{Uranus Opposition} nodal_return{Nodal Return} chiron_return{Chiron Return} other{Return}}'**
+  String alertReturnName(String kind);
+
+  /// What a life-cycle transit traditionally asks; ends an alert sentence. Name the difficulty plainly, then say it passes.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, saturn_return{traditionally a demanding passage of maturity: review what you\'ve built, keep what holds, and commit to what you choose — it is time-limited.} saturn_square{traditionally a stress test of your structures; fix the bottlenecks you can, one at a time.} saturn_opposition{traditionally a weigh-in on past commitments; rebalance obligations while you still have room to choose.} uranus_opposition{traditionally a restless midlife turn; change what needs changing on purpose, not in a rush.} chiron_return{old wounds may resurface to be understood; be patient and kind with yourself.} nodal_return{a cycle of direction comes round again; revisit where you are headed.} other{an important milestone for long-term commitments.}}'**
+  String alertReturnLine(String kind);
+
+  /// Alert title, e.g. 'Your Saturn Return (Aries)'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {ret} ({sign})'**
+  String alertReturnTitle(String ret, String sign);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'. {house} is e.g. 'tenth house' or 'natal chart'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {ret} hits exact {timing} in your {house} ({sign}) — {line}'**
+  String alertReturnBody(
+    String ret,
+    String timing,
+    String house,
+    String sign,
+    String line,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {ret}'**
+  String alertClientReturnTitle(String name, String ret);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {ret} is coming up; check in?'**
+  String alertClientReturnSoonBody(String name, String ret);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {ret} is {timing}; check in?'**
+  String alertClientReturnBody(String name, String ret, String timing);
+
+  /// How a transiting planet meets a natal point, mid-sentence: 'Saturn square natal Sun'.
+  ///
+  /// In en, this message translates to:
+  /// **'{aspect, select, conjunct{conjunct} square{square} other{opposite}}'**
+  String alertAspectWord(String aspect);
+
+  /// What an outer-planet transit traditionally asks; ends an alert sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{line, select, saturn{a traditionally demanding contact that tests structures; steady effort and realistic commitments carry you through, and it passes.} jupiter_hard{growth can overreach under this contact; right-size plans and promises.} jupiter{an opening for growth; say yes to what fits your real priorities.} uranus{traditionally unsettling; leave room for the unexpected and make changes on purpose rather than in reaction.} neptune_hard{a foggy contact; double-check facts and agreements, and give intuition time to settle before acting.} neptune{a softening, imaginative contact; keep one foot on practical ground.} pluto{an intense, slow pressure for change; name what has run its course and let help in.} chiron{old sore spots may surface; treat them gently and with care.} other{reflect on what needs patience or steady focus.}}'**
+  String alertTransitLine(String line);
+
+  /// Alert title, e.g. 'Transit Saturn square natal Sun'.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit {body} {aspect} natal {point}'**
+  String alertTransitTitle(String body, String aspect, String point);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Transiting {body} peaks {aspect} your natal {point} in {sign} {timing} — {line}'**
+  String alertTransitBody(
+    String body,
+    String aspect,
+    String point,
+    String sign,
+    String timing,
+    String line,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {body} {aspect} {point}'**
+  String alertClientTransitTitle(
+    String name,
+    String body,
+    String aspect,
+    String point,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has transiting {body} {aspect} natal {point} {timing}; check in?'**
+  String alertClientTransitBody(
+    String name,
+    String body,
+    String aspect,
+    String point,
+    String timing,
+  );
+
+  /// Zodiacal Releasing term, added after a period's sign.
+  ///
+  /// In en, this message translates to:
+  /// **'(Loosing of the Bond)'**
+  String get alertLoosingBond;
+
+  /// Added after a sign in a Zodiacal Releasing alert.
+  ///
+  /// In en, this message translates to:
+  /// **'(activating your {house})'**
+  String alertActivatingHouse(String house);
+
+  /// Zodiacal Releasing alert title. {lb} is empty or starts with a space: ' (Loosing of the Bond)'.
+  ///
+  /// In en, this message translates to:
+  /// **'ZR {lot} L{level} shift -> {sign}{lb}'**
+  String alertZrTitle(String lot, String level, String sign, String lb);
+
+  /// {house} and {lb} are empty or start with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Zodiacal Releasing from {lot} enters a Level {level} period in {sign}{house}{lb} {timing}.'**
+  String alertZrBody(
+    String lot,
+    String level,
+    String sign,
+    String house,
+    String lb,
+    String timing,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • ZR {lot} L{level} ({sign})'**
+  String alertClientZrTitle(String name, String lot, String level, String sign);
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {lb} is empty or starts with a space. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} enters a new ZR {lot} L{level} period in {sign}{lb} {timing}; check in?'**
+  String alertClientZrBody(
+    String name,
+    String lot,
+    String level,
+    String sign,
+    String lb,
+    String timing,
+  );
+
+  /// Sanskrit names of Vedic dasha levels; keep them as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, 1{Mahadasha} 2{Antardasha} 3{Pratyantardasha} 4{Sookshmadasha} 5{Pranadasha} other{Period}}'**
+  String alertDashaLevel(String level);
+
+  /// One sentence added after a dasha alert for the traditionally harder lords; empty for the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'{lord, select, saturn{Saturn periods traditionally bring heavier duties and slower results; patience, routine and honest effort are what they reward.} mars{Mars periods traditionally raise heat and friction; channel the drive into one clear goal and pause before reacting.} rahu{Rahu periods traditionally stir ambition and restlessness; check that what you chase is really yours.} ketu{Ketu periods traditionally loosen attachments; simplify, and let go of what no longer fits.} sun{Sun periods can test pride and authority; lead by example and stay open to feedback.} other{}}'**
+  String alertDashaLine(String lord);
+
+  /// Alert title, e.g. 'Vimshottari Antardasha shifts to Saturn/Mercury'.
+  ///
+  /// In en, this message translates to:
+  /// **'{system} {level} shifts to {path}'**
+  String alertDashaTitle(String system, String level, String path);
+
+  /// Alert text. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {system} {level} shifts into {lord} ({path}) {timing}.'**
+  String alertDashaBody(
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  );
+
+  /// Alert title for a client's chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {system} {level}: {path}'**
+  String alertClientDashaTitle(
+    String name,
+    String system,
+    String level,
+    String path,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {system} {level} shifts into {lord} ({path}) {timing}; check in?'**
+  String alertClientDashaBody(
+    String name,
+    String system,
+    String level,
+    String lord,
+    String path,
+    String timing,
+  );
+
+  /// Alert title; {title} is the name the user gave the watch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern Watch: {title}'**
+  String alertWatchTitle(String title);
+
+  /// Alert text for a pattern watch: dates, a Moon symbol and the Moon's phase name.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} window {start} – {end} (peak {peak}, {symbol} {phase})'**
+  String alertWatchBody(
+    String title,
+    String start,
+    String end,
+    String peak,
+    String symbol,
+    String phase,
+  );
+
+  /// Ends with a gentle prompt to the practitioner to contact their client. {timing} is a localized phrase such as 'today', 'tomorrow' or 'in 5 days'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: pattern watch window peaks {timing}; check in?'**
+  String alertClientWatchBody(String name, String timing);
+
+  /// Shown where an alert names its chart, for watches on the sky alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky transit'**
+  String get alertSkyTransit;
+
+  /// Reminder text for an electional moment the user saved; {score} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness score {score}.'**
+  String alertElectionScore(String score);
+
+  /// Reminder text when the user saved no note.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom election reminder.'**
+  String get alertElectionDefault;
+
+  /// A stargazer's good wish, used when a stargazing reminder has no note.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear skies.'**
+  String get alertClearSkies;
+
+  /// Stargazing alert text: where the sky is seen from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {place}.'**
+  String alertFromPlace(String place);
+
+  /// Farm or household job, lower case, after 'a good day to'.
+  ///
+  /// In en, this message translates to:
+  /// **'{job, select, plant_above{plant above-ground crops} plant_root{plant root crops} transplant{transplant} graft{graft} flowers{plant flowers} weed{weed and clear} harvest{harvest and store} can{can and pickle} kraut{make kraut} cut_timber{cut timber} set_posts{set posts and lay shingles} hair{cut hair} wean{wean} castrate{castrate or dehorn} butcher{butcher} set_eggs{set eggs} other{work by the signs}}'**
+  String alertAlmanacJob(String job);
+
+  /// Almanac reminder title, sent the evening before.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict, select, best{Tomorrow is one of the best days to {job}} other{Tomorrow is a good day to {job}}}'**
+  String alertAlmanacTitle(String verdict, String job);
+
+  /// Almanac reminder text; {part} is the body part the Moon's sign rules, e.g. 'the head'. Light is the waxing Moon, dark the waning.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon in {sign} ({part}), {light, select, light{light of the Moon} other{dark of the Moon}}.'**
+  String alertAlmanacBody(String sign, String part, String light);
+
+  /// Names an alert's chart when it has no label.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get alertChartFallback;
+
+  /// Title of one notification that gathers several alerts for one person.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 alert for {name}} other{{count} alerts for {name}}}'**
+  String alertDigestTitleOne(int count, String name);
+
+  /// Title of one notification that gathers alerts for several people.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} alerts for {people} people'**
+  String alertDigestTitleMany(int count, int people);
+
+  /// Last line of a gathered notification: how many alerts are not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String alertDigestMore(int count);
 }
 
 class _AppLocalizationsDelegate
