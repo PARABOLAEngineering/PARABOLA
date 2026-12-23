@@ -12,6 +12,7 @@ import '../widgets/astro_primitives.dart';
 import '../widgets/chart_context_selector_bar.dart';
 import '../widgets/dashboard/universal_search_sheet.dart';
 import '../widgets/knowledgebase_sheet.dart';
+import '../widgets/observatory/cyclic_index_view.dart';
 import '../widgets/observatory/observatory_jyotish_panels.dart';
 import '../widgets/observatory/observatory_tropical_panels.dart';
 import '../widgets/observatory/observatory_varga_panel.dart';
@@ -25,6 +26,8 @@ class _ObservatorySectionDef {
   final String minExposure; // 'standard' | 'advanced' | 'research'
   final IconData icon;
   final String? kbSlug;
+  /// Knowledge lens that must be on for the section to be listed.
+  final String? lens;
 
   const _ObservatorySectionDef({
     required this.id,
@@ -33,6 +36,7 @@ class _ObservatorySectionDef {
     required this.minExposure,
     required this.icon,
     this.kbSlug,
+    this.lens,
   });
 }
 
@@ -63,6 +67,7 @@ const List<_ObservatorySectionDef> _kObservatorySections = [
   _ObservatorySectionDef(id: 'tropical_charts', title: 'Returns, Harmonics & 90° Dial', tradition: 'tropical', minExposure: 'research', icon: PIcons.donut_large_rounded, kbSlug: 'kb://traditions/uranian-midpoints-90-dial'),
   _ObservatorySectionDef(id: 'progressions_solar_arc', title: 'Progressions, Solar Arc & Returns', tradition: 'tropical', minExposure: 'standard', icon: PIcons.timeline_rounded, kbSlug: 'kb://traditions/annual-profections'),
   _ObservatorySectionDef(id: 'electional_lab', title: 'Electional, Horary & Hours', tradition: 'tropical', minExposure: 'advanced', icon: PIcons.event_available_rounded, kbSlug: 'kb://traditions/hellenistic-and-medieval-methods'),
+  _ObservatorySectionDef(id: 'cyclic_index', title: 'Cyclic Index', tradition: 'both', minExposure: 'standard', icon: PIcons.show_chart_rounded, kbSlug: 'kb://traditions/barbault-cyclic-index', lens: 'mundane'),
   _ObservatorySectionDef(id: 'temporal_research_lab', title: 'Temporal Query Lab', tradition: 'both', minExposure: 'research', icon: PIcons.query_stats_rounded),
 ];
 
@@ -105,6 +110,7 @@ String _sectionTitle(BuildContext context, _ObservatorySectionDef s) {
     'progressions_solar_arc' => l.toolObsSectionProgressions,
     'electional_lab' => l.toolObsSectionElectional,
     'temporal_research_lab' => l.toolObsSectionTemporalLab,
+    'cyclic_index' => l.cyclesSectionTitle,
     _ => s.title,
   };
 }
@@ -623,7 +629,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
               s.tradition == 'both';
           final expOk = _expRank(s.minExposure) <= curRank ||
               s.id == _activeFeatureId;
-          return tradOk && expOk;
+          final lensOk = s.lens == null || ctrl.knowledgeLenses.isLensActive(s.lens!);
+          return tradOk && expOk && lensOk;
         }).toList();
         final l10n = l10nOf(context);
         final meta = _activeMeta;
@@ -1063,6 +1070,8 @@ class _AdvancedAnalysisHubScreenState extends State<AdvancedAnalysisHubScreen> {
         );
       case 'temporal_research_lab':
         return _buildTemporalLabTemplate();
+      case 'cyclic_index':
+        return CyclicIndexView(key: ValueKey(_jdUt), jdUt: _jdUt);
       default:
         return buildObservatoryTropicalPanel(
           context,

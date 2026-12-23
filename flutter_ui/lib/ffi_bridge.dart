@@ -2133,6 +2133,26 @@ class ParabolaBridge {
         false,
       );
 
+  /// Barbault's cyclic index at [jdUt] (`at`: value, span, pairs) and, when a
+  /// range is given, the series with its turning points (`series`).
+  Future<Map<String, dynamic>> getCyclicIndex({
+    required double jdUt,
+    double? startJd,
+    double? endJd,
+    double? stepDays,
+  }) async {
+    final res = await dispatchIntentAsync({
+      'GetCyclicIndex': {
+        'jd_ut': jdUt,
+        'start_jd': ?startJd,
+        'end_jd': ?endJd,
+        'step_days': ?stepDays,
+      },
+    });
+    return _unwrapMap(res, 'CyclicIndex', 'report') ??
+        (throw StateError('Could not compute the cyclic index'));
+  }
+
   // ── Portable QR Sharing & Decoding ─────────────────────────────────────────
 
   String? _extractErrorReason(dynamic res) {

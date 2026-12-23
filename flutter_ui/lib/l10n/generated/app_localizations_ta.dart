@@ -5500,125 +5500,127 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'நட்சத்திர மைக்ரோ-மெட்ரிக்ஸ் & 36-புள்ளி அஷ்டக்கூடா';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'செயல்முறை சidereal சந்திரன்';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'அஷ்டக்கூடா ஸ்கோர்';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'நாடி தோஷம் (ரத்து செய்யப்பட்டது)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'நாடி தோஷம் உள்ளது';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'நாடி தோஷம் இல்லை';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'வால்ட் சார்ட் சந்திரனுடன் ஒப்பிடு';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'புள்ளிகள்';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'அதிகபட்சம்';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'குறிப்பு';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'நாள் பஞ்சாங்கம் & அங்கங்கள்';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'பாரம்பரிய 5-அங்க சidereal எபhemerிஸ்';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'வாரம் / ஆட்சியாளர்';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'தேர்வு முகூர்த்த ஸ்கேனர் (7-நாள் ஜன்னல்)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC தொடக்கம்';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'ஸ்கோர்';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'பஞ்சாங்க அங்கங்கள், அபிஜித்/ராகு காலம் & தாரபாலை சுத்தமாக மதிப்பீடு செய்கிறது.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 சப்-லார்ட்ஸ் & தஜிகா வார்ஷபாலா';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP பிரஷ்ண சீட் (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'ஏற்று';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'சூரிய திரும்புதல் (தஜிகா)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'கஸ்ப்';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'நட்சத்திர ஆட்சியாளர்';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'சப் லார்ட்';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'சப்-சப்';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'மொத்த பாலா';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'வலிமை';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'இரட்டை சக்கர குறுக்கு அம்சங்கள்';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'வெளி வட்ட சஞ்சரிப்பு வட்ட அம்சங்கள்';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'உரத்த சஞ்சரிப்புகள் & சுழற்சிகள்';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects =>
+      'செயல்முறை அம்சங்கள் & அறைஞானக் களஞ்சியம்';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ சஞ்சரிப்புகள்';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'கார்டு அல்லது இணைப்பைட்டி';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'குறுக்கு அம்சங்கள் எதுவும் ஒர்ப் வரம்பிற்குள் இல்லை ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'தெளியான வடிகட்டி ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'காலவரிசையில் எடுத்துக்காட்டப்பட்ட தீவிர உச்சிகளில் ஸ்க்ரப் செய்யவும் அல்லது கீழே கிரக சுழற்சிகளை ஆராயவும்.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'கிரக சுழற்சிகள்';
 
   @override
   String chartTransitingToNatal(
@@ -5627,17 +5629,17 @@ class AppLocalizationsTa extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'சஞ்சரிக்கும் $bodyA $aspect பிறவி $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'இரட்டை சக்கர சஞ்சரிப்பு காலவரிசை • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'எபhemerிஸ் காலவரிசை • $title';
   }
 
   @override
@@ -10646,156 +10648,162 @@ class AppLocalizationsTa extends AppLocalizations {
       'The note will be kept safely in the Recovery Bin until you restore or purge it.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle =>
+      'சேமிக்கப்பட்ட ZR அமர்வுகள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, ஜோதிட விமர்சனங்களைப் பார்க்கவும்.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'இன்னும் எந்த ஜோதிட விமர்சன பக்கங்களும் புக்மார்க் செய்யப்படவில்லை.\nஎந்த ஒரு வரைபடத்தின் ஜோதிட காலவரிசையைத் திறக்கவும் மற்றும் \"சேமிக்க\" ஐயை அழுத்தவும்.';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (குறியாக்கப்பட்ட ஜோதிட ஆய்வு)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'ஜோதிட ஆய்வை மட்டுமே குறியாக்கவும்';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption =>
+      'ஜோதிட குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'ஜோதிட பக்கத்தை நீக்கவும்';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return '\"$title\" ஜோதிட பக்கத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+      'இந்த சேமிக்கப்பட்ட ஜோதிட ஆய்வை எப்போதும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கலாம்.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return '\"$filename\" க்கான பார்வையாளர் கிடைக்கவில்லை — பகிர்வை முயற்சிக்கவும்.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'கேஸ் ஊடகங்கள் பூட்டப்பட்டுள்ளன';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      'இந்த குறியாக்கப்பட்ட விவரத்தை திறக்க, குறியாக்கப்பட்ட இணைப்புகளைப் பார்க்கவும்.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'கேஸ் ஆவணங்கள் & புகைப்படங்கள்';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'கோப்பை இணைக்கவும்';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia =>
+      'இந்த விவரத்திற்கு இன்னும் ஊடகக் கோப்புகள் இணைக்கப்படவில்லை.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (குறியாக்கப்பட்ட ஊடகம்)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • குறியாக்கப்பட்ட';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'பகிரவும்';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'ஊடகத்தை மட்டுமே குறியாக்கவும்';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption =>
+      'ஊடக குறியாக்கம் / பூட்டை நிர்வகிக்கவும்';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'கோப்பை பகிரவும்';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'ஊடகத்தை நீக்கவும்';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return '\"$filename\" ஊடகத்தை மீட்பு பெட்டிக்கு நகர்த்த வேண்டுமா?';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      'இணைப்பு கோப்பு மற்றும் அதன் கேப்ஷன் மெட்டாடேட்டா இரண்டும் மீட்பு பெட்டியிலிருந்து மீட்டெடுக்கக்கூடியவை.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => 'திறக்கவும்';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'உருப்படியைத் திறக்கவும்';
 
   @override
   String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+      'இந்த உருப்பಡிக்கு எந்த பாரம்பரிய லினக்ஸ் கீரிங் கீயும் கிடைக்கவில்லை.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'திறக்குதல் தோல்வி: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return '$label-ஐ திறக்கவும்';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'உருப்படி கடவுச்சொல்';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return '\"$label\"-ஐ திறக்கவும்';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return '\"$label\"-ஐ உங்கள் சாதன பூட்டுடன் பாதுகாக்கவும்';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return 'குறியாக்கம் தோல்வி: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'பாதுகாப்பு: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'இந்த $scope குறியாக்கப்பட்டுள்ளது மற்றும் தற்போது நினைவகத்தில் திறக்கப்பட்டுள்ளது.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => 'இப்போது பூட்டவும்';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => 'குறியாக்கத்தை நீக்கவும்';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return 'குறியாக்கத்தை நீக்க முடியவில்லை: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn =>
+      'கிளையண்ட் சீக்-இன் எச்சரிக்கைகளுக்கு ஒப்புக்கொள்ளவும்';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn =>
+      'இந்த வரைபடத்திற்கு முன்கூட்டிய எச்சரிக்கைகளை இயக்கவும்';
 
   @override
   String get caseWsAlertsDescription =>
@@ -15342,4 +15350,86 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get almNotifJobsHint =>
       'Remind me the evening before the next good day to:';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }

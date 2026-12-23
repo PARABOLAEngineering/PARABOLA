@@ -25917,6 +25917,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remind me the evening before the next good day to:'**
   String get almNotifJobsHint;
+
+  /// No description provided for @cyclesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic Index'**
+  String get cyclesSectionTitle;
+
+  /// No description provided for @cyclesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.'**
+  String get cyclesIntro;
+
+  /// No description provided for @cyclesValueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}'**
+  String cyclesValueOn(String date);
+
+  /// No description provided for @cyclesRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising, from the {from} low toward the {to} high'**
+  String cyclesRising(String from, String to);
+
+  /// No description provided for @cyclesFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling, from the {from} high toward the {to} low'**
+  String cyclesFalling(String from, String to);
+
+  /// No description provided for @cyclesNextLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Next low: {date}, {value}°'**
+  String cyclesNextLow(String date, String value);
+
+  /// No description provided for @cyclesNextHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Next high: {date}, {value}°'**
+  String cyclesNextHigh(String date, String value);
+
+  /// No description provided for @cyclesChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic index chart, {from} to {to}'**
+  String cyclesChartLabel(String from, String to);
+
+  /// No description provided for @cyclesValueSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} the index is {value} degrees'**
+  String cyclesValueSpoken(String date, String value);
+
+  /// No description provided for @cyclesScrub.
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the chart'**
+  String get cyclesScrub;
+
+  /// No description provided for @cyclesZoomYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years'**
+  String cyclesZoomYears(int years);
+
+  /// No description provided for @cyclesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get cyclesToday;
+
+  /// No description provided for @cyclesPairsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'The ten pairs on {date}'**
+  String cyclesPairsHeader(String date);
+
+  /// No description provided for @cyclesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'All five lie within {deg}° of the zodiac'**
+  String cyclesSpan(String deg);
+
+  /// No description provided for @cyclesWaxing.
+  ///
+  /// In en, this message translates to:
+  /// **'waxing'**
+  String get cyclesWaxing;
+
+  /// No description provided for @cyclesWaning.
+  ///
+  /// In en, this message translates to:
+  /// **'waning'**
+  String get cyclesWaning;
+
+  /// No description provided for @cyclesPairSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b}, {deg} degrees apart, {phase}'**
+  String cyclesPairSpoken(String a, String b, String deg, String phase);
+
+  /// No description provided for @cyclesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding up three centuries of slow-planet angles…'**
+  String get cyclesLoading;
+
+  /// No description provided for @cyclesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The cyclic index needs the planetary ephemeris, which isn\'t available right now.'**
+  String get cyclesUnavailable;
 }
 
 class _AppLocalizationsDelegate

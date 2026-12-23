@@ -4729,129 +4729,129 @@ class AppLocalizationsEl extends AppLocalizations {
       'Vimshottari and other life-period timelines';
 
   @override
-  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC lines and spherical parans';
+  String get chartHubAcgSubtitle => 'MC/IC/ASC/DSC γραμμές και σφαιρικά parans';
 
   @override
-  String get chartHubLunations => 'Lunations';
+  String get chartHubLunations => 'Λευκάνσεις';
 
   @override
   String get chartHubLunationsSubtitle =>
-      'New and full moons, eclipses, void-of-course windows';
+      'Νεomenia και plenilunia, εκλείψεις, παράθυρα void-of-course';
 
   @override
-  String get chartHubPlanetarium => 'Planetarium';
+  String get chartHubPlanetarium => 'Πλανητάριο';
 
   @override
   String get chartHubPlanetariumSubtitle =>
-      'Local sky dome and 3D heliocentric orbit view';
+      'Τοπικό ουρανό και 3D θελικτή θέα τροχιάς';
 
   @override
-  String get chartHubYearEphemeris => 'Year Ephemeris';
+  String get chartHubYearEphemeris => 'Εφημερίδα έτους';
 
   @override
   String get chartHubYearEphemerisSubtitle =>
-      'Twelve months of positions for this location';
+      'Δώδεκα μήνες θέσεων για αυτήν την τοποθεσία';
 
   @override
-  String get chartHubPatternSearch => 'Pattern Search';
+  String get chartHubPatternSearch => 'Αναζήτηση Μοτίβων';
 
   @override
   String get chartHubPatternSearchSubtitle =>
-      'Multi-condition temporal research queries';
+      'Πολλαπλή συνθήκη χρονικών ερωτημάτων έρευνας';
 
   @override
-  String get chartHubTimeline => 'Timeline Scrubber';
+  String get chartHubTimeline => 'Χρονολόγιο Scrubber';
 
   @override
   String get chartHubTimelineSubtitle =>
-      'Scrub epochs and broadcast them across linked tabs';
+      'Σκραμπάρισμα εποχών και εκπομπή τους σε συνδεδεμένες καρτέλες';
 
   @override
-  String get chartStyleWheel => 'Wheel';
+  String get chartStyleWheel => 'Κύκλος';
 
   @override
-  String get chartStyleWheelSemantic => 'Wheel chart';
+  String get chartStyleWheelSemantic => 'Κυκλικός χάρτης';
 
   @override
-  String get chartStyleNorthSq => 'North Sq';
+  String get chartStyleNorthSq => 'Βορ. Τετράγωνο';
 
   @override
-  String get chartStyleNorthSqSemantic => 'North Indian square chart';
+  String get chartStyleNorthSqSemantic => 'Βορειοϊνδικός τετραγωνικός χάρτης';
 
   @override
-  String get chartStyleSouthSq => 'South Sq';
+  String get chartStyleSouthSq => 'Νοτ. Τετράγωνο';
 
   @override
-  String get chartStyleSouthSqSemantic => 'South Indian square chart';
+  String get chartStyleSouthSqSemantic => 'Νοτιοϊνδικός τετραγωνικός χάρτης';
 
   @override
-  String get chartStyleSky => 'Sky';
+  String get chartStyleSky => 'Ουρανός';
 
   @override
   String get chartStyleSkySemantic =>
-      'Actual sky, constellations along the ecliptic';
+      'Πραγματικός ουρανός, созвездия κατά την εκλιπτική';
 
   @override
-  String get chartNakshatras => 'Nakshatras';
+  String get chartNakshatras => 'Νακシャτρές';
 
   @override
-  String get chartVedicLabelAbbr => 'Planet abbreviations';
+  String get chartVedicLabelAbbr => 'Συντόμευση πλανητών';
 
   @override
-  String get chartVedicLabelGlyphs => 'Planet glyphs';
+  String get chartVedicLabelGlyphs => 'Γλύφες πλανητών';
 
   @override
-  String get chartVedicLabelBoth => 'Glyphs and abbreviations';
+  String get chartVedicLabelBoth => 'Γλύφες και συντόμευση';
 
   @override
-  String get chartVargaBackToD1 => 'Back to the birth chart, D1';
+  String get chartVargaBackToD1 => 'Επιστροφή στο γενεθλιακό χάρτη, D1';
 
   @override
   String chartVargaCurrentSemantic(String code, String name) {
-    return 'Divisional chart $code, $name. Choose another';
+    return 'Μερισμένος χάρτης $code, $name. Επιλέξτε άλλο';
   }
 
   @override
   String get chartVargaChooseSemantic =>
-      'Choose a divisional chart, D1 to D150';
+      'Επιλέξτε μερισμένο χάρτη, D1 έως D150';
 
   @override
   String chartDashaBalance(String balance) {
-    return 'Balance: $balance';
+    return 'Υπόλοιπο: $balance';
   }
 
   @override
-  String get chartLahiriSidereal => 'Lahiri Sidereal';
+  String get chartLahiriSidereal => 'Λαχίρι Σιδηρικό';
 
   @override
-  String get featAudioToneEarthDay => 'Earth day';
+  String get featAudioToneEarthDay => 'Ημέρα Γης';
 
   @override
-  String get featAudioToneEarthYear => 'Earth year (Sun)';
+  String get featAudioToneEarthYear => 'Έτος Γης (Ήλιος)';
 
   @override
   String featAudioBasisSolarDay(Object value) {
-    return 'mean solar day, $value';
+    return 'μεσός ημερολόγιος ημέρας, $value';
   }
 
   @override
   String featAudioBasisTropicalYear(Object value) {
-    return 'tropical year, $value';
+    return 'τροπικό έτος, $value';
   }
 
   @override
   String featAudioBasisSynodicMonth(Object value) {
-    return 'synodic month, $value';
+    return 'συνοδικός μήνας, $value';
   }
 
   @override
   String featAudioBasisSiderealOrbit(Object value) {
-    return 'sidereal orbit, $value';
+    return 'σιδηρική τροχιά, $value';
   }
 
   @override
   String featAudioClipRange(Object start, Object end) {
-    return '$start to $end';
+    return '$start έως $end';
   }
 
   @override
@@ -4861,22 +4861,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String featAudioFadeInSec(Object value) {
-    return 'fade in $value s';
+    return 'fade in $value δευτερόλεπτα';
   }
 
   @override
   String featAudioFadeOutSec(Object value) {
-    return 'fade out $value s';
+    return 'fade out $value δευτερόλεπτα';
   }
 
   @override
   String featAudioOverlaidAt(Object time) {
-    return 'overlaid at $time';
+    return 'επικαλυπτόμενο στο $time';
   }
 
   @override
   String featAudioClipLabel(int n, int count, String label, String details) {
-    return 'Clip $n of $count: $label, $details';
+    return 'Κλιπ $n από $count: $label, $details';
   }
 
   @override
@@ -5496,125 +5496,126 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'Μικρομετρικά Ναξάτραντα & 36-Μονάδες Αστακούτα';
 
   @override
   String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'Βαθμολογία Αστακούτα';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'Νάντι Δόσα (Ακυρωμένη)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'Νάντι Δόσα Παρουσία';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'Χωρίς Νάντι Δόσα';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'Σύγκριση με Σελήνη Χάρτη Vault';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'Μονάδες';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'Μέγιστο';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'Σημείωση';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'Ημερήσιο Παντχάγκα & Μέλη';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'Παραδοσιακό 5-Μέλος Σιδερικό Εφημερίδα';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'Βάρα / Κυρίαρχος';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'Σαρωτής Εκλογικού Μουχούρτα (7-Ημεροχρόνο Παράθυρο)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'Αρχή UTC';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'Βαθμολογία';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'Αξιολογεί μέλη Παντχάγκα, Αμπίτζιτ/Ραχου Καλάμ & Ταράμπαλα καθαρά.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'Υποκυρίαρχοι KP 249 & Τατζίικα Βαρσφάλα';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'Σπόρος ΚΠ Πράσνα (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'Δημιουργία Χάρτη';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'Ηλιακή Επιστροφή (Τατζίικα)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'Κούσπ';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'Κυρίαρχος Αστέρα';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'Υποκυρίαρχος';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'Υπο-Υποκυρίαρχος';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'Συνολικό Μπάλα';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'Ισχύς';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'ΔΙΑΔΙΑΣΤΑΣΗ ΔΙΑΣΤΑΣΕΩΝ';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'ΔΙΑΣΤΑΣΕΩΝ ΕΞΩΤΕΡΙΚΟΥ ΚΥΚΛΟΥ ΜΕΤΑΒΑΣΕΩΝ';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'ΣΧΕΤΙΚΕΣ ΜΕΤΑΒΑΣΕΙΣ & ΚΥΚΛΟΙ';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects => 'ΕΝΕΡΓΕΣ ΔΙΑΣΤΑΣΕΣ & ΒΑΘΜΟΛΟΓΙΑ';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ Μεταβάσεις';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'Κάντε κλικ στην κάρτα ή σύνδεσμο';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'Καμιά στενή διασταςή εντός ορβ ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'Καθαρός γεωμετρικός ορίζοντας ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'Σκραμπάρετε στα επισημασμένα σπείκα της χρονικής άξονας ή εξερευνήστε πλανητικούς κύκλους παρακάτω.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'Πλανητικοί Κύκλοι';
 
   @override
   String chartTransitingToNatal(
@@ -5623,17 +5624,17 @@ class AppLocalizationsEl extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'Μεταβαίνων $bodyA $aspect γενεθλιακό $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'ΧΡΟΝΙΚΗ ΑΚΤΙΝΙΑ ΔΙΑΔΙΑΣΤΑΣΗ • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'ΧΡΟΝΙΚΗ ΑΚΤΙΝΙΑ ΕΦΗΜΕΡΙΔΑ • $title';
   }
 
   @override
@@ -10642,156 +10643,162 @@ class AppLocalizationsEl extends AppLocalizations {
       'The note will be kept safely in the Recovery Bin until you restore or purge it.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle =>
+      'Αποθηκευμένες συνεδρίες ZR σε κλειδωμένη κατάσταση';
 
   @override
   String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+      'Ξεκλειδώστε αυτό το κρυπτογραφημένο κέισο για να δείτε μελέτες Ζοδιακού Απελευθερώματος.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      'Δεν υπάρχουν σελίδες Ζοδιακού Απελευθερώματος σε σελιδοδείκτες ακόμα.\nΑνοίξτε οποιαδήποτε χρονολίγια ZR του χάρτη και πατήστε \"ΑΠΟΘΗΚΕΥΣΕ ΣΤΟ ΚΕΪΣΟ\".';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (Κρυπτογραφημένη Μελέτη ZR)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'Κρυπτογράφηση Μελέτης ZR Μόνη της';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption =>
+      'Διαχείριση Κρυπτογράφησης / Κλειδώματος ZR';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'Διαγραφή Σελίδας ZR';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'Μετακίνηση σελίδας ZR \"$title\" στο Κιβώτιο Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+      'Μπορείτε να επαναφέρετε αυτή την αποθηκευμένη μελέτη Ζοδιακού Απελευθερώματος οποιαδήποτε στιγμή από το Κιβώτιο Αποκατάστασης.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return 'Δεν βρέθηκε προβολέας για \"$filename\" — δοκιμάστε Κοινή Χρήση για αποστολή σε άλλη εφαρμογή.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => 'Μέσα Κέισου σε Κλειδωμένη Κατάσταση';
 
   @override
   String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+      'Ξεκλειδώστε αυτό το κρυπτογραφημένο κέισο για να δείτε τα κρυπτογραφημένα συνημμένα.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => 'ΑΠΟΔΕΙΓΜΑΤΑ, ΕΓΓΡΑΦΑ & ΕΙΚΟΝΕΣ ΚΕΪΣΟΥ';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => 'Σύναψη Αρχείου';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia =>
+      'Δεν έχουν συνδεθεί ακόμη αρχεία μέσων σε αυτό το κέισο.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (Κρυπτογραφημένα Μέσα)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • Κρυπτογραφημένα';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => 'Κοινή Χρήση';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => 'Κρυπτογράφηση Μέσων Μόνη της';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption =>
+      'Διαχείριση Κρυπτογράφησης / Κλειδώματος Μέσων';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => 'Κοινή Χρήση Αρχείου';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => 'Αφαίρεση Μέσων';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return 'Μετακίνηση μέσων \"$filename\" στο Κιβώτιο Αποκατάστασης;';
   }
 
   @override
   String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+      'Και το αρχείο συνημμένου και τα μεταδεδομένα επigraphής του θα παραμένουν ανακτήσιμα από το Κιβώτιο Αποκατάστασης.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => 'Ξεκλείδωμα';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => 'Ξεκλείδωμα Αντικειμένου';
 
   @override
   String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+      'Δεν βρέθηκε κλειδί legacy Linux Keyring για αυτό το αντικείμενο.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return 'Αποτυχία ξεκλειδώματος: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return 'Ξεκλείδωμα $label';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => 'Κωδικός Αντικειμένου';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return 'Ξεκλείδωμα \"$label\"';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return 'Προστασία \"$label\" με το κλείδωμα συσκευής σας';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return 'Αποτυχία κρυπτογράφησης: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return 'Ασφάλεια: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return 'Αυτό το $scope είναι κρυπτογραφημένο και τρέχοντα ξεκλειδωμένο στη μνήμη.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => 'Κλείδωμα Τώρα';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => 'Αφαίρεση Κρυπτογράφησης';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return 'Αδυναμία αφαίρεσης κρυπτογράφησης: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn =>
+      'Εγγραφή σε Ειδοποιήσεις Έλεγχου Πελάτη';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn =>
+      'Ενεργοποίηση Προενεργοποιούμενων Ειδοποιήσεων για αυτό το Χάρτη';
 
   @override
   String get caseWsAlertsDescription =>
@@ -15338,4 +15345,86 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get almNotifJobsHint =>
       'Remind me the evening before the next good day to:';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }

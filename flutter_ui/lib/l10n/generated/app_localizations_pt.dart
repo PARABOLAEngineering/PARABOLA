@@ -5497,125 +5497,126 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'Nakshatra Micro-Metrics & Ashtakoota de 36 Pontos';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'Lua Sidereal Ativa';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'Pontuação Ashtakoota';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelado)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'Nadi Dosha Presente';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'Sem Nadi Dosha';
 
   @override
-  String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+  String get toolObsCompareWithVaultChartMoon => 'Comparar com Lua do Cofre';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'Pontos';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'Máx';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'Nota';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'Panchanga Diário & Limbs';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'Efeméride Sidereal Tradicional de 5 Limbs';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'Vara / Regente';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'Scanner Eleitoral Muhurta (Janela de 7 Dias)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'Início UTC';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'Pontuação';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'Avalia limbs do Panchanga, Abhijit/Rahu Kalam & Tarabala de forma clara.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'Sub-Lords KP 249 & Tajika Varshaphala';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'Semente KP Prashna (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'Gerar';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'Retorno Solar (Tajika)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'Cúspide';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'Senhor da Estrela';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'Sub Senhor';
 
   @override
   String get toolObsSubSub => 'Sub-Sub';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'Bala Total';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'Força';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'ASPECTOS CRUZADOS BIWHEEL';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects =>
+      'ASPECTOS DO ANEL DE TRÂNSITO EXTERNO';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'TRÂNSITOS E CICLOS RELEVANTES';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects =>
+      'ASPECTOS ATIVOS E BASE DE CONHECIMENTO';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ Trânsitos';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'Toque no cartão ou link';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'Sem aspectos cruzados apertados dentro do orbe ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'Horizonte geométrico claro ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'Deslize pelos picos destacados na linha do tempo ou explore os ciclos planetários abaixo.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'Ciclos Planetários';
 
   @override
   String chartTransitingToNatal(
@@ -5624,17 +5625,17 @@ class AppLocalizationsPt extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return '$bodyA em trânsito $aspect natal $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'LINHA DO TEMPO BIWHEEL DE TRÂNSITOS • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'LINHA DO TEMPO DE EFEMÉRIDES • $title';
   }
 
   @override
@@ -15339,6 +15340,88 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get almNotifJobsHint =>
       'Remind me the evening before the next good day to:';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -16004,4 +16087,148 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get navBackToDashboard => 'Painel';
+
+  @override
+  String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
+      'Nakshatra Micro-Metrics & Ashtakoota de 36 Pontos';
+
+  @override
+  String get toolObsActiveSiderealMoon => 'Lua Siderial Ativa';
+
+  @override
+  String get toolObsAshtakootaScore => 'Pontuação Ashtakoota';
+
+  @override
+  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelado)';
+
+  @override
+  String get toolObsNadiDoshaPresent => 'Nadi Dosha Presente';
+
+  @override
+  String get toolObsNoNadiDosha => 'Sem Nadi Dosha';
+
+  @override
+  String get toolObsCompareWithVaultChartMoon =>
+      'Comparar com Lua do Mapa do Cofre';
+
+  @override
+  String get toolObsPoints => 'Pontos';
+
+  @override
+  String get toolObsMax => 'Máx';
+
+  @override
+  String get toolObsNote => 'Nota';
+
+  @override
+  String get toolObsDailyPanchangaLimbs => 'Panchanga Diário & Limbs';
+
+  @override
+  String get toolObsTraditional5LimbSiderealEphemeris =>
+      'Efeméride Siderial Tradicional de 5 Limbs';
+
+  @override
+  String get toolObsVaraRuler => 'Vara / Regente';
+
+  @override
+  String get toolObsElectionalMuhurtaScanner7DayWindow =>
+      'Scanner Eleitoral Muhurta (Janela de 7 Dias)';
+
+  @override
+  String get toolObsUtcStart => 'Início UTC';
+
+  @override
+  String get toolObsScore => 'Pontuação';
+
+  @override
+  String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
+      'Avalia limbs do Panchanga, Abhijit/Rahu Kalam & Tarabala de forma clara.';
+
+  @override
+  String get toolObsKp249SubLordsTajikaVarshaphala =>
+      'Sub-Lords KP 249 & Tajika Varshaphala';
+
+  @override
+  String get toolObsKpPrashnaSeed1249 => 'Semente KP Prashna (1–249)';
+
+  @override
+  String get toolObsCast => 'Gerar';
+
+  @override
+  String get toolObsSolarReturnTajika => 'Retorno Solar (Tajika)';
+
+  @override
+  String get toolObsCusp => 'Cúspide';
+
+  @override
+  String get toolObsStarLord => 'Senhor da Estrela';
+
+  @override
+  String get toolObsSubLord => 'Sub Senhor';
+
+  @override
+  String get toolObsSubSub => 'Sub-Sub';
+
+  @override
+  String get toolObsTotalBala => 'Bala Total';
+
+  @override
+  String get toolObsStrength => 'Força';
+
+  @override
+  String get chartPanelBiwheelCrossAspects => 'ASPECTOS CRUZADOS BIRODA';
+
+  @override
+  String get chartPanelOuterRingAspects =>
+      'ASPECTOS DO ANEL DE TRÂNSITO EXTERNO';
+
+  @override
+  String get chartPanelRelevantTransits => 'TRÂNSITOS E CICLOS RELEVANTES';
+
+  @override
+  String get chartPanelActiveAspects =>
+      'ASPECTOS ATIVOS E BASE DE CONHECIMENTO';
+
+  @override
+  String get chartPanelAddTransits => '+ Trânsitos';
+
+  @override
+  String get chartPanelTapCardHint => 'Toque no card ou link';
+
+  @override
+  String chartPanelNoCrossAspects(String date) {
+    return 'Sem aspectos cruzados apertados dentro do orbe ($date)';
+  }
+
+  @override
+  String chartPanelClearHorizon(String date) {
+    return 'Horizonte geométrico limpo ($date)';
+  }
+
+  @override
+  String get chartPanelScrubHint =>
+      'Passe pelo picos destacados na linha do tempo ou explore ciclos planetários abaixo.';
+
+  @override
+  String get chartPanelPlanetaryCycles => 'Ciclos Planetários';
+
+  @override
+  String chartTransitingToNatal(
+    String bodyA,
+    String aspect,
+    String bodyB,
+    String date,
+  ) {
+    return '$bodyA em trânsito $aspect $bodyB natal • $date';
+  }
+
+  @override
+  String chartTimelineBiwheelHeader(String title) {
+    return 'LINHA DO TEMPO DE TRÂNSITO BIRODA • $title';
+  }
+
+  @override
+  String chartTimelineEphemerisHeader(String title) {
+    return 'LINHA DO TEMPO DE EFEMÉRIDE • $title';
+  }
 }

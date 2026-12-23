@@ -322,7 +322,7 @@ const ALLOWED_INTENTS: &[&str] = &[
     "ListBodyCategories", "GetSystemCatalog", "GetZodiacCatalog", "GetLunarMansionStars", "GetAcgLines", "GetAcgMapData", "GetAcgParans",
     "ExplainAcgFeature", "GetLunations", "GetLunationContext", "ListCases", "GetCase", "FindCase", "GetCaseFamilyPatterns",
     "CompareCharts", "GetSparseChart", "GetYearEphemeris", "GetPlanetariumFrame", "GetActualSkyFrame", "GetCometEvents",
-    "GetAlmanac", "FindAlmanacBestDays",
+    "GetAlmanac", "FindAlmanacBestDays", "GetCyclicIndex",
     "GetHumanDesignChart", "ComputeNumerology", "EncodeChartCode", "GetTwilightReport", "GetSkyEvents",
     "GetSiderealCatalog", "InspectSiderealAyanamsha", "CompareSiderealConfigs", "ListSiderealPresets",
     "FindCelestialPatterns", "ExtractChartPattern", "ListKnowledgeArticles", "GetKnowledgeArticle", "GetYearOfLife",

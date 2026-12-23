@@ -4021,156 +4021,157 @@ class AppLocalizationsHi extends AppLocalizations {
   String get caseCreateManualLocationSet => 'set';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation =>
+      'मेरी वर्तमान लोकेशन का उपयोग करें';
 
   @override
   String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+      'वर्ष-केवल प्रविष्टियाँ 12-महीने का एफेमेरिस ब्रेकडाउन + विरल ग्रह सीमाएँ उत्पन्न करती हैं।';
 
   @override
   String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+      'माह-केवल प्रविष्टियाँ एक घर-रहित विरल चार्ट और अनिश्चितता चाप उत्पन्न करती हैं।';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      'खाली लोकेशन ±12h समय क्षेत्र अनिश्चितता के साथ एक घर-रहित चार्ट की गणना करती है।';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      'हल किए गए निर्देशांक प्लेसिडस/होल साइन घरों और स्थानीय आकाश को स्थिर करते हैं।';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => 'हाउस सिस्टम';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => 'हाउस सिस्टम चुनें';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => 'ज़ोडियाक सिस्टम';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => 'केस वर्कस्पेस बनाएं';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => 'परिवर्तन सहेजें';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => 'चार्ट गणना करें';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return '$when के रूप में पढ़ें';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => 'एक वर्ष, जैसे 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth => 'एक माह और वर्ष, जैसे जुलाई 1995';
 
   @override
   String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+      'एक तारीख और समय, जैसे जुलाई 14, 1995 6:12 PM';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => 'एक तारीख, जैसे जुलाई 14, 1995';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return '$format आज़माएं';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. $format आज़माएं';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return 'केस नहीं बनाया जा सका: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return 'तारीख और समय इस प्रकार दर्ज करें $format';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return '\"$place\" नहीं मिला — शहर सुझावों से चुनें';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return '\"$place\" नहीं मिला — शहर सुझावों से चुनें या खाली छोड़ दें';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return 'केस सहेजा नहीं जा सका: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return 'अलर्ट सेटिंग्स अपडेट नहीं की जा सकीं: $error';
   }
 
   @override
   String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+      'केस लोड नहीं किया जा सका (लॉक स्थिति जांचें)।';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => 'नोटिफिकेशन बस और क्लाइंट अलर्ट';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip => 'अब गोचर और अलर्ट मूल्यांकन करें';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return 'अलर्ट ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => 'सदस्यता और सेटिंग्स';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'PARABOLA के लिए सिस्टम नोटिफिकेशन बंद हैं। अलर्ट तब तक यहाँ रखे जाएँगे जब तक आप उन्हें अनुमति नहीं देते।';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => 'अनुमति दें';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => 'नोटिफिकेशन लोड करने में विफल';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle => 'वर्तमान विंडो में कोई आगामी अलर्ट नहीं है।';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      'आपका स्वयं का अन्वेषक चार्ट स्वचालित रूप से मॉनिटर किया जाता है जब तक कि आप बाहर न निकल जाएँ। अन्य मानव और क्लाइंट चार्ट यहाँ तब दिखाई देते हैं जब आप शामिल होते हैं।';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => 'आज';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return '${days}d में';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '${days}d पहले';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => 'क्लाइंट चेक-इन';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => 'व्यक्तिगत';
 
   @override
-  String get setNotifBadgeDasha => 'DASHA';
+  String get setNotifBadgeDasha => 'दशा';
 
   @override
   String get setNotifAlertActions => 'Alert actions';
@@ -5490,125 +5491,125 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'नक्षत्र माइक्रो-मेट्रिक्स और 36-पॉइंट अष्टकूट';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => 'सक्रिय सायरेलियस चंद्र';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => 'अष्टकूट स्कोर';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => 'नाड़ी दोष (रद्द)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => 'नाड़ी दोष मौजूद है';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => 'कोई नाड़ी दोष नहीं';
 
   @override
   String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+      'वॉल्ट चार्ट चंद्र के साथ तुलना करें';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => 'पॉइंट्स';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => 'अधिकतम';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => 'नोट';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => 'दैनिक पंचांग और अंग';
 
   @override
   String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+      'पारंपरिक 5-अंग सायरेलियस एफेमेरिस';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => 'वारा / स्वामी';
 
   @override
   String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+      'चुनावी मुहूर्त स्कैनर (7-दिन विंडो)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC प्रारंभ';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => 'स्कोर';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      'पंचांग अंग, अभिजीत/राहु काल और तराबला का मूल्यांकन करता है।';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 सब-लॉर्ड्स और ताजिका वर्षफल';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP प्रशना सीड (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => 'कास्ट';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => 'सोलर रिटर्न (ताजिका)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => 'कस्प';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => 'स्टार लॉर्ड';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => 'सब लॉर्ड';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => 'सब-सब';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => 'कुल बल';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => 'शक्ति';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => 'बाइव्हील क्रॉस-एस्पेक्ट्स';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects => 'बाहरी ट्रांजिट रिंग एस्पेक्ट्स';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => 'प्रासंगिक ट्रांजिट और चक्र';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects => 'सक्रिय एस्पेक्ट्स और नॉलेजबेस';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ ट्रांजिट';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => 'कार्ड या लिंक पर टैप करें';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return 'ऑर्ब ($date) के भीतर कोई तंग क्रॉस-एस्पेक्ट्स नहीं';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return 'स्वच्छ ज्यामितीय क्षितिज ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      'टाइमलाइन पर हाइलाइट किए गए स्पाइक्स पर स्क्रब करें या नीचे ग्रह चक्रों का अन्वेषण करें।';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => 'ग्रह चक्र';
 
   @override
   String chartTransitingToNatal(
@@ -5617,17 +5618,17 @@ class AppLocalizationsHi extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return 'ट्रांजिटिंग $bodyA $aspect नेटल $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return 'बाइव्हील ट्रांजिट टाइमलाइन • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return 'एफेमेरिस टाइमलाइन • $title';
   }
 
   @override
@@ -15332,4 +15333,86 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get almNotifJobsHint =>
       'Remind me the evening before the next good day to:';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }

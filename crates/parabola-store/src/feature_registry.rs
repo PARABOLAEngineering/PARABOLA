@@ -573,6 +573,24 @@ const RAW_CATALOG: &[(&str, &str, &str, &str, &str, &str, &[&str], Option<&str>)
         ],
         Some("kb://traditions/hellenistic-and-medieval-methods"),
     ),
+    entry(
+        "cyclic_index",
+        "Cyclic Index (Barbault)",
+        "observatory_page",
+        "both",
+        "standard",
+        "Sum of the ten Jupiter–Pluto pair angles over three centuries, with its lows, highs and the pairs at any date",
+        &[
+            "cyclic index",
+            "indice cyclique",
+            "barbault",
+            "gouchon",
+            "mundane",
+            "outer planet cycles",
+            "planetary concentration",
+        ],
+        Some("kb://traditions/barbault-cyclic-index"),
+    ),
 ];
 
 pub fn list_feature_catalog() -> Vec<FeatureCatalogEntry> {

@@ -4006,156 +4006,152 @@ class AppLocalizationsKo extends AppLocalizations {
   String get caseCreateManualLocationSet => 'set';
 
   @override
-  String get caseCreateUseCurrentLocation => 'Use My Current Location';
+  String get caseCreateUseCurrentLocation => '내 현재 위치 사용';
 
   @override
-  String get caseCreateYearOnlyNote =>
-      'Year-only entries generate a 12-month Ephemeris Breakdown + sparse planet ranges.';
+  String get caseCreateYearOnlyNote => '연도만 입력하면 12개월 천문표 분석과 희소 행성 범위가 생성됩니다.';
 
   @override
-  String get caseCreateMonthOnlyNote =>
-      'Month-only entries produce a houseless sparse chart with uncertainty arcs.';
+  String get caseCreateMonthOnlyNote => '월만 입력하면 하우스 없는 희소 차트와 불확실성 호가 생성됩니다.';
 
   @override
   String get caseCreateBlankLocationNote =>
-      'Blank location computes a houseless chart with ±12h timezone uncertainty.';
+      '위치 비우면 ±12h 시간대 불확실성으로 하우스 없는 차트가 계산됩니다.';
 
   @override
   String get caseCreateResolvedLocationNote =>
-      'Resolved coordinates anchor Placidus/Whole Sign houses & local sky.';
+      '해결된 좌표가 플라시두스/전체 별자리 하우스와 지역 하늘을 고정합니다.';
 
   @override
-  String get caseCreateHouseSystemSection => 'HOUSE SYSTEM';
+  String get caseCreateHouseSystemSection => '하우스 시스템';
 
   @override
-  String get caseCreateSelectHouseSystem => 'Select house system';
+  String get caseCreateSelectHouseSystem => '하우스 시스템 선택';
 
   @override
-  String get caseCreateZodiacSection => 'ZODIAC SYSTEM';
+  String get caseCreateZodiacSection => '황도대 시스템';
 
   @override
-  String get caseCreateWorkspaceButton => 'CREATE CASE WORKSPACE';
+  String get caseCreateWorkspaceButton => '사례 작업 공간 생성';
 
   @override
-  String get caseCreateSaveChangesButton => 'SAVE CHANGES';
+  String get caseCreateSaveChangesButton => '변경 사항 저장';
 
   @override
-  String get caseCreateCalculateButton => 'CALCULATE CHART';
+  String get caseCreateCalculateButton => '차트 계산';
 
   @override
   String caseCreateReadAs(String when) {
-    return 'Read as $when';
+    return '$when으로 읽기';
   }
 
   @override
-  String get caseCreateFormatYear => 'a year, like 1995';
+  String get caseCreateFormatYear => '연도, 예: 1995';
 
   @override
-  String get caseCreateFormatMonth => 'a month and year, like July 1995';
+  String get caseCreateFormatMonth => '월과 연도, 예: 1995년 7월';
 
   @override
-  String get caseCreateFormatDateTime =>
-      'a date and time, like Jul 14, 1995 6:12 PM';
+  String get caseCreateFormatDateTime => '날짜와 시간, 예: 1995년 7월 14일 오후 6:12';
 
   @override
-  String get caseCreateFormatDate => 'a date, like Jul 14, 1995';
+  String get caseCreateFormatDate => '날짜, 예: 1995년 7월 14일';
 
   @override
   String caseCreateTryFormat(String format) {
-    return 'Try $format';
+    return '$format 사용해 보기';
   }
 
   @override
   String caseCreateReasonTryFormat(String reason, String format) {
-    return '$reason. Try $format';
+    return '$reason. $format 사용해 보기';
   }
 
   @override
   String caseCreateCreateFailed(String error) {
-    return 'Could not create case: $error';
+    return '사례 생성 실패: $error';
   }
 
   @override
   String caseCreateEnterDateAs(String format) {
-    return 'Enter the date & time as $format';
+    return '날짜와 시간을 $format 형식으로 입력하세요';
   }
 
   @override
   String caseCreateLocationNotFound(String place) {
-    return 'Could not find \"$place\" — select from city suggestions';
+    return '\"$place\"을(를) 찾을 수 없습니다 — 도시 추천에서 선택하세요';
   }
 
   @override
   String caseCreateLocationNotFoundOrBlank(String place) {
-    return 'Could not find \"$place\" — select from city suggestions or leave blank';
+    return '\"$place\"을(를) 찾을 수 없습니다 — 도시 추천에서 선택하거나 비워 두세요';
   }
 
   @override
   String caseCreateSaveFailed(String error) {
-    return 'Could not save case: $error';
+    return '사례 저장 실패: $error';
   }
 
   @override
   String setNotifUpdateFailed(String error) {
-    return 'Could not update alert settings: $error';
+    return '알림 설정 업데이트 실패: $error';
   }
 
   @override
-  String get setNotifCaseLoadFailed =>
-      'Case could not be loaded (check lock status).';
+  String get setNotifCaseLoadFailed => '사례를 불러올 수 없습니다(잠금 상태 확인).';
 
   @override
-  String get setNotifTitle => 'Notification Bus & Client Alerts';
+  String get setNotifTitle => '알림 버스 및 클라이언트 알림';
 
   @override
-  String get setNotifEvaluateTooltip => 'Evaluate Transits & Alerts Now';
+  String get setNotifEvaluateTooltip => '지금 전행 및 알림 평가';
 
   @override
   String setNotifTabAlerts(int count) {
-    return 'Alerts ($count)';
+    return '알림 ($count)';
   }
 
   @override
-  String get setNotifTabSettings => 'Subscriptions & Settings';
+  String get setNotifTabSettings => '구독 및 설정';
 
   @override
   String get setNotifBlocked =>
-      'System notifications are off for PARABOLA. Alerts are kept here until you allow them.';
+      'PARABOLA의 시스템 알림이 꺼져 있습니다. 허용할 때까지 알림이 여기에 보관됩니다.';
 
   @override
-  String get setNotifAllow => 'Allow';
+  String get setNotifAllow => '허용';
 
   @override
-  String get setNotifLoadFailed => 'Failed loading notifications';
+  String get setNotifLoadFailed => '알림 불러오기 실패';
 
   @override
-  String get setNotifEmptyTitle => 'No upcoming alerts in the current window.';
+  String get setNotifEmptyTitle => '현재 기간에 예정된 알림이 없습니다.';
 
   @override
   String get setNotifEmptyBody =>
-      'Your own investigator chart is monitored automatically unless opted out. Other human & client charts appear here when opted in.';
+      '자신의 탐구 차트는 선택 해제하지 않는 한 자동으로 모니터링됩니다. 다른 사람 및 클라이언트 차트는 선택 시 여기에 표시됩니다.';
 
   @override
-  String get setNotifToday => 'Today';
+  String get setNotifToday => '오늘';
 
   @override
   String setNotifInDays(int days) {
-    return 'In ${days}d';
+    return '${days}d 후';
   }
 
   @override
   String setNotifDaysAgo(int days) {
-    return '${days}d ago';
+    return '${days}d 전';
   }
 
   @override
-  String get setNotifBadgeClient => 'CLIENT CHECK-IN';
+  String get setNotifBadgeClient => '클라이언트 체크인';
 
   @override
-  String get setNotifBadgePersonal => 'PERSONAL';
+  String get setNotifBadgePersonal => '개인';
 
   @override
-  String get setNotifBadgeDasha => 'DASHA';
+  String get setNotifBadgeDasha => '다샤';
 
   @override
   String get setNotifAlertActions => 'Alert actions';
@@ -5475,125 +5471,122 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get toolObsNakshatraMicroMetrics36PointAshtakoota =>
-      'Nakshatra Micro-Metrics & 36-Point Ashtakoota';
+      'nakshatra 마이크로 메트릭스 & 36점 아슈타쿠타';
 
   @override
-  String get toolObsActiveSiderealMoon => 'Active Sidereal Moon';
+  String get toolObsActiveSiderealMoon => '활성 항성월';
 
   @override
-  String get toolObsAshtakootaScore => 'Ashtakoota Score';
+  String get toolObsAshtakootaScore => '아슈타쿠타 점수';
 
   @override
-  String get toolObsNadiDoshaCancelled => 'Nadi Dosha (Cancelled)';
+  String get toolObsNadiDoshaCancelled => '나디 도샤 (취소됨)';
 
   @override
-  String get toolObsNadiDoshaPresent => 'Nadi Dosha Present';
+  String get toolObsNadiDoshaPresent => '나디 도샤 존재';
 
   @override
-  String get toolObsNoNadiDosha => 'No Nadi Dosha';
+  String get toolObsNoNadiDosha => '나디 도샤 없음';
 
   @override
-  String get toolObsCompareWithVaultChartMoon =>
-      'Compare with Vault Chart Moon';
+  String get toolObsCompareWithVaultChartMoon => '볼트 차트 달과 비교';
 
   @override
-  String get toolObsPoints => 'Points';
+  String get toolObsPoints => '점수';
 
   @override
-  String get toolObsMax => 'Max';
+  String get toolObsMax => '최대';
 
   @override
-  String get toolObsNote => 'Note';
+  String get toolObsNote => '참고';
 
   @override
-  String get toolObsDailyPanchangaLimbs => 'Daily Panchanga & Limbs';
+  String get toolObsDailyPanchangaLimbs => '일일 판차앙가 & 림브';
 
   @override
-  String get toolObsTraditional5LimbSiderealEphemeris =>
-      'Traditional 5-Limb Sidereal Ephemeris';
+  String get toolObsTraditional5LimbSiderealEphemeris => '전통 5림브 항성력';
 
   @override
-  String get toolObsVaraRuler => 'Vara / Ruler';
+  String get toolObsVaraRuler => '바라 / 지배자';
 
   @override
-  String get toolObsElectionalMuhurtaScanner7DayWindow =>
-      'Electional Muhurta Scanner (7-Day Window)';
+  String get toolObsElectionalMuhurtaScanner7DayWindow => '선거적 무후르타 스캐너 (7일 창)';
 
   @override
-  String get toolObsUtcStart => 'UTC Start';
+  String get toolObsUtcStart => 'UTC 시작';
 
   @override
-  String get toolObsScore => 'Score';
+  String get toolObsScore => '점수';
 
   @override
   String get toolObsEvaluatesPanchangaLimbsAbhijitRahuKalamTarab =>
-      'Evaluates Panchanga limbs, Abhijit/Rahu Kalam & Tarabala cleanly.';
+      '판차앙가 림브, 아비지트/라후 칼람 & 타라발라를 깔끔하게 평가합니다.';
 
   @override
   String get toolObsKp249SubLordsTajikaVarshaphala =>
-      'KP 249 Sub-Lords & Tajika Varshaphala';
+      'KP 249 서브 로드 & 타지카 바르샤팔라';
 
   @override
-  String get toolObsKpPrashnaSeed1249 => 'KP Prashna Seed (1–249)';
+  String get toolObsKpPrashnaSeed1249 => 'KP 프라슈나 시드 (1–249)';
 
   @override
-  String get toolObsCast => 'Cast';
+  String get toolObsCast => '차트 작성';
 
   @override
-  String get toolObsSolarReturnTajika => 'Solar Return (Tajika)';
+  String get toolObsSolarReturnTajika => '태양 회귀 (타지카)';
 
   @override
-  String get toolObsCusp => 'Cusp';
+  String get toolObsCusp => '쿠스프';
 
   @override
-  String get toolObsStarLord => 'Star Lord';
+  String get toolObsStarLord => '스타 로드';
 
   @override
-  String get toolObsSubLord => 'Sub Lord';
+  String get toolObsSubLord => '서브 로드';
 
   @override
-  String get toolObsSubSub => 'Sub-Sub';
+  String get toolObsSubSub => '서브-서브';
 
   @override
-  String get toolObsTotalBala => 'Total Bala';
+  String get toolObsTotalBala => '총 발라';
 
   @override
-  String get toolObsStrength => 'Strength';
+  String get toolObsStrength => '강도';
 
   @override
-  String get chartPanelBiwheelCrossAspects => 'BIWHEEL CROSS-ASPECTS';
+  String get chartPanelBiwheelCrossAspects => '바이휠 크로스 애스펙트';
 
   @override
-  String get chartPanelOuterRingAspects => 'OUTER TRANSIT RING ASPECTS';
+  String get chartPanelOuterRingAspects => '외부 통과 링 애스펙트';
 
   @override
-  String get chartPanelRelevantTransits => 'RELEVANT TRANSITS & CYCLES';
+  String get chartPanelRelevantTransits => '관련 통과 & 주기';
 
   @override
-  String get chartPanelActiveAspects => 'ACTIVE ASPECTS & KNOWLEDGEBASE';
+  String get chartPanelActiveAspects => '활성 애스펙트 & 지식 베이스';
 
   @override
-  String get chartPanelAddTransits => '+ Transits';
+  String get chartPanelAddTransits => '+ 통과';
 
   @override
-  String get chartPanelTapCardHint => 'Tap card or link';
+  String get chartPanelTapCardHint => '카드 또는 링크 탭';
 
   @override
   String chartPanelNoCrossAspects(String date) {
-    return 'No tight cross-aspects within orb ($date)';
+    return '오브 내 타이트한 크로스 애스펙트 없음 ($date)';
   }
 
   @override
   String chartPanelClearHorizon(String date) {
-    return 'Clear geometric horizon ($date)';
+    return '명확한 기하학적 지평선 ($date)';
   }
 
   @override
   String get chartPanelScrubHint =>
-      'Scrub across highlighted spikes on the timeline or explore planetary cycles below.';
+      '타임라인에서 강조된 스파이크를 스크럽하거나 아래에서 행성 주기를 탐색하세요.';
 
   @override
-  String get chartPanelPlanetaryCycles => 'Planetary Cycles';
+  String get chartPanelPlanetaryCycles => '행성 주기';
 
   @override
   String chartTransitingToNatal(
@@ -5602,17 +5595,17 @@ class AppLocalizationsKo extends AppLocalizations {
     String bodyB,
     String date,
   ) {
-    return 'Transiting $bodyA $aspect natal $bodyB • $date';
+    return '통과 $bodyA $aspect 출생 $bodyB • $date';
   }
 
   @override
   String chartTimelineBiwheelHeader(String title) {
-    return 'BIWHEEL TRANSIT TIMELINE • $title';
+    return '바이휠 통과 타임라인 • $title';
   }
 
   @override
   String chartTimelineEphemerisHeader(String title) {
-    return 'EPHEMERIS TIMELINE • $title';
+    return '항성력 타임라인 • $title';
   }
 
   @override
@@ -10621,156 +10614,151 @@ class AppLocalizationsKo extends AppLocalizations {
       'The note will be kept safely in the Recovery Bin until you restore or purge it.';
 
   @override
-  String get caseWsZrLockedTitle => 'Saved ZR Sessions are Locked';
+  String get caseWsZrLockedTitle => '저장된 ZR 세션 잠금';
 
   @override
-  String get caseWsZrLockedSubtitle =>
-      'Unlock this encrypted case to view Zodiacal Releasing studies.';
+  String get caseWsZrLockedSubtitle => '암호화된 케이스를 잠금 해제하여 황도방출 연구를 보세요.';
 
   @override
   String get caseWsNoZr =>
-      'No Zodiacal Releasing pages bookmarked yet.\nOpen any chart\'s ZR Timeline and tap \"SAVE TO CASE\".';
+      '북마크된 황도방출 페이지가 없습니다.\n차트의 ZR 타임라인을 열고 \"사례에 저장\"을 탭하세요.';
 
   @override
   String caseWsEncryptedZr(String title) {
-    return '$title (Encrypted ZR Study)';
+    return '$title (암호화된 ZR 연구)';
   }
 
   @override
-  String get caseWsEncryptZr => 'Encrypt ZR Study Alone';
+  String get caseWsEncryptZr => 'ZR 연구만 암호화';
 
   @override
-  String get caseWsManageZrEncryption => 'Manage ZR Encryption / Lock';
+  String get caseWsManageZrEncryption => 'ZR 암호화 / 잠금 관리';
 
   @override
-  String get caseWsDeleteZr => 'Delete ZR Page';
+  String get caseWsDeleteZr => 'ZR 페이지 삭제';
 
   @override
   String caseWsDeleteZrTitle(String title) {
-    return 'Move ZR page \"$title\" to Recovery Bin?';
+    return 'ZR 페이지 \"$title\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteZrMessage =>
-      'You can restore this saved Zodiacal Releasing study anytime from the Recovery Bin.';
+  String get caseWsDeleteZrMessage => '저장된 황도방출 연구를 언제든지 복구함에서 복원할 수 있습니다.';
 
   @override
   String caseWsNoViewer(String filename) {
-    return 'No viewer found for \"$filename\" — try Share to send to another app.';
+    return '\"$filename\"에 대한 뷰어 없음 — 다른 앱으로 공유를 시도하세요.';
   }
 
   @override
-  String get caseWsMediaLockedTitle => 'Case Media is Locked';
+  String get caseWsMediaLockedTitle => '케이스 미디어 잠금';
 
   @override
-  String get caseWsMediaLockedSubtitle =>
-      'Unlock this encrypted case to view encrypted attachments.';
+  String get caseWsMediaLockedSubtitle => '암호화된 케이스를 잠금 해제하여 암호화된 첨부 파일을 보세요.';
 
   @override
-  String get caseWsMediaHeading => 'CASE EVIDENCE, DOCUMENTS & IMAGES';
+  String get caseWsMediaHeading => '사례 증거, 문서 및 이미지';
 
   @override
-  String get caseWsAttachFile => 'Attach File';
+  String get caseWsAttachFile => '파일 첨부';
 
   @override
-  String get caseWsNoMedia => 'No media files attached to this case yet.';
+  String get caseWsNoMedia => '이 사례에 첨부된 미디어 파일이 없습니다.';
 
   @override
   String caseWsEncryptedMedia(String filename) {
-    return '$filename (Encrypted Media)';
+    return '$filename (암호화된 미디어)';
   }
 
   @override
-  String get caseWsEncryptedSuffix => ' • Encrypted';
+  String get caseWsEncryptedSuffix => ' • 암호화됨';
 
   @override
-  String get caseWsShare => 'Share';
+  String get caseWsShare => '공유';
 
   @override
-  String get caseWsEncryptMedia => 'Encrypt Media Alone';
+  String get caseWsEncryptMedia => '미디어만 암호화';
 
   @override
-  String get caseWsManageMediaEncryption => 'Manage Media Encryption / Lock';
+  String get caseWsManageMediaEncryption => '미디어 암호화 / 잠금 관리';
 
   @override
-  String get caseWsShareFile => 'Share File';
+  String get caseWsShareFile => '파일 공유';
 
   @override
-  String get caseWsRemoveMedia => 'Remove Media';
+  String get caseWsRemoveMedia => '미디어 제거';
 
   @override
   String caseWsDeleteMediaTitle(String filename) {
-    return 'Move media \"$filename\" to Recovery Bin?';
+    return '미디어 \"$filename\"을(를) 복구함으로 이동할까요?';
   }
 
   @override
-  String get caseWsDeleteMediaMessage =>
-      'Both the attachment file and its caption metadata will remain recoverable from the Recovery Bin.';
+  String get caseWsDeleteMediaMessage => '첨부 파일과 캡션 메타데이터 모두 복구함에서 복구 가능합니다.';
 
   @override
-  String get caseWsUnlock => 'Unlock';
+  String get caseWsUnlock => '잠금 해제';
 
   @override
-  String get caseWsUnlockItem => 'Unlock Item';
+  String get caseWsUnlockItem => '항목 잠금 해제';
 
   @override
-  String get caseWsNoKeyringKey =>
-      'No legacy Linux Keyring key found for this item.';
+  String get caseWsNoKeyringKey => '이 항목에 대한 레거시 Linux 키링 키를 찾을 수 없습니다.';
 
   @override
   String caseWsUnlockFailed(String error) {
-    return 'Unlock failed: $error';
+    return '잠금 해제 실패: $error';
   }
 
   @override
   String caseWsUnlockTitle(String label) {
-    return 'Unlock $label';
+    return '$label 잠금 해제';
   }
 
   @override
-  String get caseWsItemPassphrase => 'Item Passphrase';
+  String get caseWsItemPassphrase => '항목 패스프레이즈';
 
   @override
   String caseWsUnlockReason(String label) {
-    return 'Unlock \"$label\"';
+    return '\"$label\" 잠금 해제';
   }
 
   @override
   String caseWsProtectReason(String label) {
-    return 'Protect \"$label\" with your device lock';
+    return '기기 잠금으로 \"$label\" 보호';
   }
 
   @override
   String caseWsEncryptionFailed(String error) {
-    return 'Encryption failed: $error';
+    return '암호화 실패: $error';
   }
 
   @override
   String caseWsSecurityTitle(String label) {
-    return 'Security: $label';
+    return '보안: $label';
   }
 
   @override
   String caseWsSecurityBody(String scope) {
-    return 'This $scope is encrypted and currently unlocked in memory.';
+    return '이 $scope는 암호화되어 있으며 현재 메모리에서 잠금 해제된 상태입니다.';
   }
 
   @override
-  String get caseWsLockNow => 'Lock Now';
+  String get caseWsLockNow => '지금 잠금';
 
   @override
-  String get caseWsRemoveEncryption => 'Remove Encryption';
+  String get caseWsRemoveEncryption => '암호화 제거';
 
   @override
   String caseWsRemoveEncryptionFailed(String error) {
-    return 'Could not remove encryption: $error';
+    return '암호화를 제거할 수 없습니다: $error';
   }
 
   @override
-  String get caseWsClientAlertsOptIn => 'Opt-in to Client Check-In Alerts';
+  String get caseWsClientAlertsOptIn => '클라이언트 체크인 알림 수신 동의';
 
   @override
-  String get caseWsChartAlertsOptIn => 'Enable Proactive Alerts for this Chart';
+  String get caseWsChartAlertsOptIn => '이 차트에 대한 사전 알림 사용';
 
   @override
   String get caseWsAlertsDescription =>
@@ -15317,4 +15305,86 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get almNotifJobsHint =>
       'Remind me the evening before the next good day to:';
+
+  @override
+  String get cyclesSectionTitle => 'Cyclic Index';
+
+  @override
+  String get cyclesIntro =>
+      'Add up the ten angles between Jupiter, Saturn, Uranus, Neptune and Pluto. A low total means the slow planets are gathered in one part of the sky and several of their cycles begin again together; a high total means they are spread out. Barbault read the lows as times of collective strain and the highs as calmer stretches. 1080° is the ceiling, when the five are spread as widely as they can be.';
+
+  @override
+  String cyclesValueOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String cyclesRising(String from, String to) {
+    return 'Rising, from the $from low toward the $to high';
+  }
+
+  @override
+  String cyclesFalling(String from, String to) {
+    return 'Falling, from the $from high toward the $to low';
+  }
+
+  @override
+  String cyclesNextLow(String date, String value) {
+    return 'Next low: $date, $value°';
+  }
+
+  @override
+  String cyclesNextHigh(String date, String value) {
+    return 'Next high: $date, $value°';
+  }
+
+  @override
+  String cyclesChartLabel(String from, String to) {
+    return 'Cyclic index chart, $from to $to';
+  }
+
+  @override
+  String cyclesValueSpoken(String date, String value) {
+    return 'On $date the index is $value degrees';
+  }
+
+  @override
+  String get cyclesScrub => 'Date on the chart';
+
+  @override
+  String cyclesZoomYears(int years) {
+    return '$years years';
+  }
+
+  @override
+  String get cyclesToday => 'Today';
+
+  @override
+  String cyclesPairsHeader(String date) {
+    return 'The ten pairs on $date';
+  }
+
+  @override
+  String cyclesSpan(String deg) {
+    return 'All five lie within $deg° of the zodiac';
+  }
+
+  @override
+  String get cyclesWaxing => 'waxing';
+
+  @override
+  String get cyclesWaning => 'waning';
+
+  @override
+  String cyclesPairSpoken(String a, String b, String deg, String phase) {
+    return '$a and $b, $deg degrees apart, $phase';
+  }
+
+  @override
+  String get cyclesLoading =>
+      'Adding up three centuries of slow-planet angles…';
+
+  @override
+  String get cyclesUnavailable =>
+      'The cyclic index needs the planetary ephemeris, which isn\'t available right now.';
 }
