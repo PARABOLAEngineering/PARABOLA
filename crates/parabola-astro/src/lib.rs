@@ -34,6 +34,7 @@ pub mod temporal;
 pub mod planetarium;
 pub mod actual_sky;
 pub mod constellations;
+pub mod almanac;
 pub mod guest_stars;
 pub mod human_design;
 pub mod body_categories;
